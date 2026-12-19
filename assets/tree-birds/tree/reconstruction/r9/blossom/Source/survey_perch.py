@@ -24,6 +24,8 @@ SOURCE_KEYS={
 }
 GROUP='Yoshino R9 | A Crown Open to the Sky'
 COLLECTION='01 Woody organs'
+LIVING='Yoshino R9 | Living outer lateral'
+LIVING_MOD='Yoshino R9 | Native bark attachment'
 WINDOWS=((1374,1397),(1430,1453),(1625,1648))
 
 def sha(p):
@@ -61,25 +63,25 @@ def ring_sections(o):
 def y_at(p,c):
     return np.asarray(p)[c]
 
-def fit(section,ring_ids,center_index,art):
+def fit(section,ring_ids,center_index,art,support=2):
     """Candidates must have two measured bark contacts on the same near-level twig."""
-    win=ring_ids[center_index-2:center_index+3]
+    win=ring_ids[center_index-support:center_index+support+1]
     rings=section[win]
     c=rings.mean(axis=1)
-    tang=norm(c[3]-c[1])
+    tang=norm(c[support+1]-c[support-1])
     delta=np.diff(c,axis=0)
     lens=np.linalg.norm(delta,axis=1)
     if min(lens)<1.e-4: return None
     inner=art['footSpacingM']*.5
-    if np.linalg.norm(c[2]-c[0])<inner+.006 or np.linalg.norm(c[4]-c[2])<inner+.006: return None
+    if np.linalg.norm(c[support]-c[0])<inner+.006 or np.linalg.norm(c[-1]-c[support])<inner+.006: return None
     axes=delta/lens[:,None]
     if np.min(axes@tang)<math.cos(math.radians(8)): return None
     up=np.array([0.,0.,1.])
     if abs(tang[2])>math.sin(math.radians(art['artEnvelope']['maxAbsBranchInclinationDeg'])): return None
     nor=norm(up-tang*tang[2]);side=np.cross(nor,tang)
-    axis=(c-c[2])@tang
+    axis=(c-c[support])@tang
     if not np.all(np.diff(axis)>0.): return None
-    chord_error=float(np.max(np.linalg.norm(c-(c[2]+axis[:,None]*tang),axis=1)))
+    chord_error=float(np.max(np.linalg.norm(c-(c[support]+axis[:,None]*tang),axis=1)))
     if chord_error>.002: return None
     u=rings-c[:,None,:]
     rad=np.linalg.norm(u-(u@tang)[...,None]*tang,axis=2)
@@ -89,7 +91,7 @@ def fit(section,ring_ids,center_index,art):
     lo=art['gripRadiusM']['min']; hi=art['gripRadiusM']['max']
     if not (lo<a<hi and lo<b<hi and abs(a-b)<=.00020): return None
     # Surface ray-test later determines actual bark radius, not only vertex ring estimates.
-    return c[2],tang,nor,side,float(a),float(b),float(chord_error)
+    return c[support],tang,nor,side,float(a),float(b),float(chord_error)
 
 def section_cast(bvh,fit_row,art):
     c,t,n,s,a,b,curve=fit_row
@@ -136,11 +138,37 @@ def find(args):
     assert GROUP in bpy.data.node_groups
     if not args.report.exists():
         receipt=json.loads(args.crown_receipt.read_text())
-        assert receipt['generated_sha256']==sha(bpy.data.filepath)
+        habitat=json.loads(args.habitat_receipt.read_text()) if args.habitat_receipt else None
+        if args.live_native_audit:
+            # No fabricated output hash: the authorized in-memory author provides
+            # the matched before/after receipt for this exact still-loaded scene.
+            assert not receipt.get('generated_sha256')
+            assert receipt['parent_sha256']==sha(bpy.data.filepath)
+            assert receipt['original_wood_mesh_objects']==1503 and len(receipt['native_geometry_readback'])==9
+            assert receipt['original_corymb_template_group_preserved']
+            assert sum(o.modifiers.get(GROUP) is not None for o in scene.objects)==receipt['architecture_participants']
+        else:
+            if habitat:
+                assert habitat['generated_sha256']==sha(bpy.data.filepath)
+                assert habitat['yoshino_crown_source_sha256']==receipt['generated_sha256']
+            else:
+                assert receipt['generated_sha256']==sha(bpy.data.filepath)
     else: raise FileExistsError(args.report)
     trees={o.name:o for o in bpy.data.collections[COLLECTION].objects if o.type=='MESH'}
-    rings={n:rr for n,o in trees.items() if re.match(r'^B\d\d\.',n) and len(o.data.vertices)>=24
+    if habitat:
+        assert habitat['new_woody_mesh']==LIVING
+        if args.live_native_audit:
+            assert habitat['live_native_audit'] and habitat['yoshino_crown_source_sha256']==sha(bpy.data.filepath)
+        assert all(r['distance_to_native_calculated_root_m']<3.e-6 and r['measured_inset_below_parent_bark_m']>.001
+                   for r in habitat['root_and_growth'] if r['visible'])
+        twig=bpy.data.objects[LIVING]
+        assert twig.modifiers.get(LIVING_MOD) and twig['native_parent']==habitat['original_wood_host']
+        assert twig['native_parent'] in trees
+        trees[LIVING]=twig
+    rings={n:rr for n,o in trees.items() if (n==LIVING or re.match(r'^B\d\d\.',n)) and len(o.data.vertices)>=24
            and (rr:=ring_sections(o)) is not None}
+    if habitat:
+        assert LIVING in rings,'Actual living twig does not expose its verified support rings'
     assert rings,'No recognized sequential native woody rings'
     chosen=None
     for start,end in WINDOWS:
@@ -156,8 +184,9 @@ def find(args):
         for n,rr in rings.items():
             o=trees[n];p=get_coords(o.evaluated_get(g).data)
             if p.shape!=(len(o.data.vertices),3): continue
-            for i in range(2,len(rr)-2):
-                try: q=fit(p,rr,i,art)
+            n_support=4 if n==LIVING else 2
+            for i in range(n_support,len(rr)-n_support):
+                try: q=fit(p,rr,i,art,n_support)
                 except ValueError: continue
                 if q is None or not (3.2<=q[0][2]<=6.6 and 1.2<=np.linalg.norm(q[0][:2])<=3.8): continue
                 bvh=cache.get(n)
@@ -180,7 +209,7 @@ def find(args):
                 if n not in per_mesh:
                     per_mesh[n]=(get_coords(o.evaluated_get(g).data),BVHTree.FromObject(o,g,deform=True))
                 p,bvh=per_mesh[n]
-                try:q=fit(p,rr,i,art)
+                try:q=fit(p,rr,i,art,4 if n==LIVING else 2)
                 except ValueError:q=None
                 row=section_cast(bvh,q,art) if q else None
                 if row is None:
@@ -192,13 +221,15 @@ def find(args):
                 rows=results[n,i]; rr=rings[n]
                 drift=max(r['bark_r_m'] for r in rows)-min(r['bark_r_m'] for r in rows)
                 if drift>.00023: continue
-                chosen=dict(wood_object=n,native_ring_vertex_ids=rr[i-2:i+3].tolist(),sampled_frames=rows,
+                rad=4 if n==LIVING else 2
+                chosen=dict(wood_object=n,native_ring_vertex_ids=rr[i-rad:i+rad+1].tolist(),sampled_frames=rows,
+                            verified_original_wood_host=habitat['original_wood_host'] if n==LIVING else n,
                             maximum_radius_drift_m=drift,window=[start,end])
                 break
         if chosen:break
     with args.report.open('x') as f:
         json.dump(dict(art=art['assetId'],hashed_input=sha(bpy.data.filepath),adult_mount=chosen,
-                       not_a_published_or_rendered_bird=True,
+                       not_a_published_or_rendered_bird=True,live_native_audit=args.live_native_audit,
                        audit='Original radius and bark surface rechecked at both feet at each sampled adult frame; neighboring woody clearance checked at first frame. No claim of load capacity or climate suitability.'),f,indent=2)
         f.write('\n')
     print('YOSHINO_R9_PERCH_FIT',bool(chosen),flush=True)
@@ -208,4 +239,6 @@ if __name__=='__main__':
     p.add_argument('--report',required=True,type=Path)
     p.add_argument('--crown-receipt',required=True,type=Path)
     p.add_argument('--art-dir',required=True,type=Path)
+    p.add_argument('--live-native-audit',action='store_true')
+    p.add_argument('--habitat-receipt',type=Path)
     find(p.parse_args(sys.argv[sys.argv.index('--')+1:]))

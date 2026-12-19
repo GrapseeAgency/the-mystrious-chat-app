@@ -59,7 +59,13 @@ def author(args):
     art=json.loads(args.art.read_text())
     assert sha(args.art)==ART_SHA and sha(args.asset)==ASSET_SHA
     assert art['assetId']==fit['art']=='anuxeve.avifauna.ordinary.v1'
-    assert cert['wood_object'] in bpy.data.collections['01 Woody organs'].objects
+    live_wood=bpy.data.collections['01 Woody organs'].objects
+    if cert['wood_object'] not in live_wood:
+        assert cert['wood_object']=='Yoshino R9 | Living outer lateral'
+        twig=bpy.data.objects[cert['wood_object']]
+        host=cert.get('verified_original_wood_host')
+        assert host in live_wood and twig['native_parent']==host
+        assert twig.modifiers.get('Yoshino R9 | Native bark attachment')
     rows=cert['sampled_frames'];start,end=cert['window']
     assert start>=1374 and [r['frame'] for r in rows]==list(range(start,end+1))
     assert len(rows)>=20 and len(rows)<=80
