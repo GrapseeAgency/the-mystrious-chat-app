@@ -526,6 +526,7 @@ internal fun MirrorRoom(
     onTyping: (Boolean) -> Unit,
     onCall: (video: Boolean) -> Unit,
     onRoomInfo: () -> Unit,
+    onManageSavedSends: () -> Unit,
     onManageGroup: () -> Unit,
     onMuteChoice: (String?) -> Unit,
     onTtlChoice: (Int) -> Unit,
@@ -3309,19 +3310,12 @@ internal fun MirrorRoom(
                             expandedText = true,
                         )
                     }
-                    if (pendingOutbox > 0) {
+                    if (pendingOutbox + rejectedOutbox > 0) {
                         MirrorComposerBar(
-                            glyph = "LClock",
-                            tint = BotanicalChrome.muted,
-                            text = if (pendingOutbox == 1) "1 message waiting to send" else "$pendingOutbox messages waiting to send",
-                        )
-                    }
-                    if (rejectedOutbox > 0) {
-                        MirrorComposerBar(
-                            glyph = "LTriangleAlert",
-                            tint = BotanicalChrome.accent,
-                            title = if (rejectedOutbox == 1) "1 message not sent" else "$rejectedOutbox messages not sent",
-                            text = "Review this chat's outbox",
+                            glyph = if (rejectedOutbox > 0) "LTriangleAlert" else "LClock",
+                            tint = if (rejectedOutbox > 0) BotanicalChrome.accent else BotanicalChrome.muted,
+                            title = mirrorQueueStatusLabel(pendingOutbox, rejectedOutbox),
+                            text = "Outbox for this chat",
                             onClick = {
                                 if (mediaSession != null && readingEnabled && roomActionsLive.get() &&
                                     repository.attachmentSessionKey() == mediaSession && repository.viewerId == viewerId) {
@@ -4455,7 +4449,13 @@ internal fun MirrorRoom(
 
     // R73 - the message-level surfaces (web chat-room.tsx mounts)
     if (outboxReviewOpen && mediaSession != null) {
-        MirrorRoomOutboxReview(repository, viewerId, groupId, mediaSession) { outboxReviewOpen = false }
+        MirrorRoomOutboxReview(repository, viewerId, groupId, mediaSession, onManage = {
+            if (readingEnabled && roomActionsLive.get() && repository.viewerId == viewerId &&
+                repository.attachmentSessionKey() == mediaSession) {
+                outboxReviewOpen = false
+                onManageSavedSends()
+            }
+        }) { outboxReviewOpen = false }
     }
 
     actionFor?.let { target ->

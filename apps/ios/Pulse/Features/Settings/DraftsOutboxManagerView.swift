@@ -293,7 +293,8 @@ struct DraftsOutboxManagerView: View {
                 Text("Not sent: " + reason).font(.system(size: 12)).foregroundStyle(.red)
                 Button("Retry original message") {
                     guard ownedStore(ticket: ticket) != nil else { return }
-                    session.retryOutbox(clientId: row.clientId, conversationId: row.conversationId)
+                    let accepted = session.retryOutbox(clientId: row.clientId, conversationId: row.conversationId, expected: row)
+                    actionNotice = accepted ? "Original message queued for retry." : "Couldn’t requeue this saved message. Review its current state."
                     reload()
                 }
                     .font(.system(size: 12, weight: .semibold))

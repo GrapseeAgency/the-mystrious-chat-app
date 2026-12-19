@@ -384,6 +384,26 @@ final class PulseReferenceUITests: XCTestCase {
     }
 
     @MainActor
+    func testRoomOutboxReviewCancelAndRequeueOriginal() throws {
+        let app = try launch(launchOverrides: ["--pulse-reference-queue"])
+        _ = openRoom(app, row: "reference-sticker", name: "Nora Reed")
+        let summary = app.buttons["native-chat-room-queue-summary"]
+        requireHittable(summary); XCTAssertTrue(summary.label.contains("1 not sent")); summary.tap()
+        let preview = app.buttons["Review original message"]
+        requireHittable(preview)
+        XCTAssertFalse(app.staticTexts["A note kept for later"].exists)
+        XCTAssertFalse(app.staticTexts["Unrelated queue sentinel"].exists)
+        preview.tap(); require(app.staticTexts["A note kept for later"])
+        app.buttons["Keep without retrying"].tap()
+        requireHittable(preview); preview.tap()
+        app.buttons["Queue original message again"].tap()
+        require(app.staticTexts["Original message queued for retry."])
+        XCTAssertFalse(app.buttons["Queue original message again"].exists)
+        app.buttons["Done"].tap()
+        expectLabel("Outbox for this chat: 1 waiting", on: summary)
+    }
+
+    @MainActor
     func testReference04StickerAndComposer() throws {
         let app = try launch()
         _ = openRoom(app, row: "reference-sticker", name: "Nora Reed")

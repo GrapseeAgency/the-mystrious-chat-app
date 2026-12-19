@@ -2179,7 +2179,13 @@ public final class PulseSession: ObservableObject {
             guard viewer.id == PulseReferenceFixture.viewer.id, generation == epoch else { return }
             do {
                 // Preserve the real reconciliation/store paths without writing a real database.
-                store = try PulseStore(owner: viewer.id)
+                let fixtureStore = try PulseStore(owner: viewer.id)
+                if ProcessInfo.processInfo.arguments.contains("--pulse-reference-queue") {
+                    let msg = try PulseTextDelivery.enqueue(store: fixtureStore, viewer: viewer, conversationId: "reference-sticker", content: "A note kept for later")
+                    _ = try fixtureStore.rejectOutbox(clientId: String(msg.id.dropFirst("local_".count)), reason: "Simulator rejection")
+                    try fixtureStore.appendOutbox(conversationId: "reference-other-room", clientId: "elsewhere", content: "Unrelated queue sentinel")
+                }
+                store = fixtureStore
             } catch {
                 startupError = "Could not initialize the simulator evidence store."
                 return
@@ -3000,10 +3006,10 @@ public final class PulseSession: ObservableObject {
     }
 
     @discardableResult
-    public func retryOutbox(clientId: String, conversationId: String? = nil, threadRootId: String? = nil) -> Bool {
+    public func retryOutbox(clientId: String, conversationId: String? = nil, threadRootId: String? = nil, expected: OutboxRow? = nil) -> Bool {
         guard ready, let viewer, let store else { return false }
         do {
-            guard let row = try store.outboxAll().first(where: { $0.clientId == clientId && $0.failureReason != nil }) else { return false }
+            guard let row = try store.rejectedOutboxRow(clientId, room: conversationId), expected == nil || expected == row else { return false }
             if let conversationId, row.conversationId != conversationId { return false }
             let envelope = PulseOutboxForward.decode(row.payloadJson)
             if row.payloadJson != nil && envelope == nil { throw CocoaError(.coderReadCorrupt) }
@@ -3018,7 +3024,7 @@ public final class PulseSession: ObservableObject {
                 anonAlias: anonymous ? PulseRemediationLogic.anonAlias(viewerId: viewer.id, conversationId: row.conversationId) : nil,
                 topicId: envelope?.topicId, attachment: envelope)
             message.payload = envelope?.payload
-            if try store.retryOutbox(clientId: clientId, message: message, threadRootId: threadRootId) {
+            if try store.retryOutbox(clientId: clientId, message: message, threadRootId: threadRootId, expected: row) {
                 outbox?.reloadPending()
                 flushOutbox()
                 return true

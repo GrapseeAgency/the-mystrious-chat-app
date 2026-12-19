@@ -133,6 +133,7 @@ private enum class SettingsSection(val label: String, val glyph: String) {
     Realtime("Real-time & Voice", "PBroadcast"),
     Accessibility("Accessibility", "PPersonArmsSpread"),
     Data("Data & Storage", "PDatabase"),
+    Recovery("Drafts & outbox", "PDatabase"),
     Support("Support", "PInfoLine"),
     About("About", "PInfoLine"),
 }
@@ -242,6 +243,7 @@ private fun isQuietHoursNow(on: Boolean, start: String, end: String): Boolean =
 
 @Composable
 internal fun MirrorSettingsScreen(
+    openRecovery: Boolean = false,
     repository: PulseRepository,
     session: SessionViewModel,
     viewerId: String,
@@ -329,7 +331,7 @@ internal fun MirrorSettingsScreen(
     val connected by repository.observeConnected().collectAsState(initial = false)
     val presence by repository.observePresence().collectAsState(initial = emptySet())
 
-    var section by remember { mutableStateOf<SettingsSection?>(null) }
+    var section by remember(openRecovery) { mutableStateOf<SettingsSection?>(if (openRecovery) SettingsSection.Recovery else null) }
     val sectionPhase by recoveryLifecycle.currentStateFlow.collectAsState()
     val sectionMotion = sectionPhase == androidx.lifecycle.Lifecycle.State.RESUMED &&
         !app.pulse.ui.LocalPulseReducedMotion.current && !app.pulse.ui.PulseMotionGate.quiet
@@ -489,8 +491,8 @@ internal fun MirrorSettingsScreen(
                             .background(BotanicalChrome.field)
                             .then(if (app.pulse.ui.LocalPulseHighContrast.current)
                                 Modifier.border(1.dp, settingsOutline, CircleShape) else Modifier)
-                            .clickable(role = Role.Button) { section = null }
-                            .semantics { contentDescription = "Back to settings" },
+                            .clickable(role = Role.Button) { if (openRecovery && def == SettingsSection.Recovery) onClose() else section = null }
+                            .semantics { contentDescription = if (openRecovery && def == SettingsSection.Recovery) "Back to chat" else "Back to settings" },
                         contentAlignment = Alignment.Center,
                     ) {
                         MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.accent, modifier = Modifier.size(20.dp))
@@ -569,6 +571,7 @@ internal fun MirrorSettingsScreen(
                             onPrefs = { savePrefs(it) },
                             onHaptics = { value -> session.setHapticsOn(value) },
                         )
+                        SettingsSection.Recovery -> localRecovery()
                         SettingsSection.Data -> DataSection(
                             photoDownload=chatPhotoDownload,photoDownloadSaveFailed=photoDownloadSaveFailed,
                             onPhotoDownload=session::setChatPhotoDownload,

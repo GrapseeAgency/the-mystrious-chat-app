@@ -2280,6 +2280,42 @@ public final class PulseStore: Sendable {
         }
     }
 
+    /// Room chrome needs counts, never another chat's rows, message text or media blobs.
+    func observeRoomQueueCounts(_ room: String) -> DatabasePublishers.Value<RoomQueueCounts> {
+        ValueObservation.tracking { db in
+            let row = try Row.fetchOne(db, sql: """
+                SELECT count(*) AS total, count(failureReason) AS rejected FROM outbox WHERE conversationId=?
+                """, arguments: [room])
+            let total: Int = row?["total"] ?? 0
+            let rejected: Int = row?["rejected"] ?? 0
+            return RoomQueueCounts(waiting: total - rejected, rejected: rejected)
+        }.publisher(in: dbQueue)
+    }
+
+    /// Bounded metadata-only projection. A file's retained payload may contain
+    /// megabytes of local bytes; never decode it to draw a status row.
+    func observeRoomQueuePage(_ room: String, limit: Int) -> DatabasePublishers.Value<[RoomQueueStamp]> {
+        ValueObservation.tracking { db in
+            try RoomQueueStamp.fetchAll(db, sql: """
+                SELECT id, clientId, kind, createdAt, failureReason IS NOT NULL AS rejected,
+                       (kind='text' AND failureReason IS NOT NULL AND
+                        (payloadJson IS NULL OR payloadJson IN (?,?,?))) AS plainReview
+                FROM outbox WHERE conversationId=? ORDER BY (failureReason IS NOT NULL) DESC, id ASC LIMIT ?
+                """, arguments: [RoomQueueStamp.simpleKind, RoomQueueStamp.simpleNamed, RoomQueueStamp.namedSimple, room, max(1,min(limit,200))])
+        }.publisher(in: dbQueue)
+    }
+
+    func rejectedOutboxRow(_ clientId: String, room: String?) throws -> OutboxRow? {
+        try dbQueue.read { db in
+            if let room {
+                return try OutboxRow.fetchOne(db, sql: "SELECT * FROM outbox WHERE clientId=? AND conversationId=? AND failureReason IS NOT NULL",
+                    arguments: [clientId,room])
+            }
+            return try OutboxRow.fetchOne(db, sql: "SELECT * FROM outbox WHERE clientId=? AND failureReason IS NOT NULL",
+                arguments: [clientId])
+        }
+    }
+
     /// Queue snapshot - FIFO drain order (oldest first).
     public func outboxAll() throws -> [OutboxRow] {
         try dbQueue.read { db in
@@ -2351,7 +2387,7 @@ public final class PulseStore: Sendable {
     }
 
     /// Explicit retry keeps the original identity and metadata, including upload receipt.
-    public func retryOutbox(clientId: String, message: WireChatMessage, threadRootId: String? = nil) throws -> Bool {
+    public func retryOutbox(clientId: String, message: WireChatMessage, threadRootId: String? = nil, expected: OutboxRow? = nil) throws -> Bool {
         guard message.id == "local_" + clientId else { throw CocoaError(.coderInvalidValue) }
         if let threadRootId, message.parentId != threadRootId { return false }
         return try dbQueue.write { db in
@@ -2359,6 +2395,7 @@ public final class PulseStore: Sendable {
             guard let retained = try OutboxRow.fetchOne(db,
                 sql: "SELECT * FROM outbox WHERE clientId = ? AND conversationId = ? AND failureReason IS NOT NULL",
                 arguments: [clientId, message.conversationId]) else { return false }
+            if let expected, retained != expected { return false }
             if retained.content.utf16.count > 2000,
                retained.failureReason?.hasPrefix("Reply exceeds 2000 characters.") == true ||
                retained.failureReason == "Unlock Pulse before retrying this reply." {
@@ -3109,6 +3146,34 @@ struct PulseConversationRow: Codable, FetchableRecord, PersistableRecord, TableR
             isArchived: isArchived,
             wireJson: wireJson,
         )
+    }
+}
+
+struct RoomQueueCounts: Equatable, Sendable {
+    let waiting: Int
+    let rejected: Int
+    var total: Int { waiting + rejected }
+    var label: String { [rejected > 0 ? "\(rejected) not sent" : nil,
+                         waiting > 0 ? "\(waiting) waiting" : nil].compactMap { $0 }.joined(separator: " · ") }
+}
+
+struct RoomQueueStamp: Decodable, FetchableRecord, Identifiable, Equatable, Sendable {
+    let id: Int64
+    let clientId: String
+    let kind: String
+    let createdAt: String
+    let rejected: Bool
+    let plainReview: Bool
+    // Recognize only the byte-exact small envelopes emitted by PulseTextDelivery.
+    // Any unfamiliar or richer context stays in the existing full manager.
+    static let simpleKind = #"{"kind":"text"}"#
+    static let simpleNamed = #"{"kind":"text","anon":false}"#
+    static let namedSimple = #"{"anon":false,"kind":"text"}"#
+    static func plainEnvelope(_ raw: String?) -> Bool {
+        raw == nil || raw == simpleKind || raw == simpleNamed || raw == namedSimple
+    }
+    var title: String {
+        switch kind { case "image": "Photo"; case "audio", "voice": "Voice message"; case "file": "Document"; case "sticker": "Sticker"; default: "Message" }
     }
 }
 

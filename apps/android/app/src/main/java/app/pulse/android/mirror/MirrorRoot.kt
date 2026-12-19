@@ -347,6 +347,9 @@ internal fun MirrorRoot(
 
     // R71 - the web SettingsScreen + profile sub-surfaces (profile-tab.tsx)
     var settingsOpen by remember { mutableStateOf(false) }
+    var recoveryFromChat by remember(viewerId, sparkEpoch) { mutableStateOf(false) }
+    LaunchedEffect(settingsOpen) { if (!settingsOpen) recoveryFromChat = false }
+
     var profileEditOpen by remember { mutableStateOf(false) }
     var offlineProfileEditRequested by remember { mutableStateOf(false) }
     var profileRefresh by remember { mutableStateOf(0) }
@@ -1287,6 +1290,11 @@ internal fun MirrorRoot(
                         onTogglePip = { pipFor = if (pipFor?.id == convo.id) null else convo },
                         onClose = { pendingJump = null; openRoom = null },
                         onRoomInfo = { roomInfoFor = convo },
+                        onManageSavedSends = {
+                            if (openRoom?.id == convo.id && !settingsOpen && closingRoomId != convo.id) {
+                                recoveryFromChat = true; settingsOpen = true
+                            }
+                        },
                         onManageGroup = { managerFor = convo },
                         onStartCall = onStartCall,
                         onOpenLiveRoom = onOpenLiveRoom,
@@ -1412,6 +1420,7 @@ internal fun MirrorRoot(
         // R71 - the web SettingsScreen overlay (root + 9 sections)
         if (settingsOpen) {
             MirrorSettingsScreen(
+                openRecovery = recoveryFromChat,
                 repository = repository,
                 session = session,
                 viewerId = viewerId.orEmpty(),
@@ -1554,6 +1563,7 @@ private fun MirrorRoomScaffold(
     onTogglePip: () -> Unit,
     onClose: () -> Unit,
     onRoomInfo: () -> Unit,
+    onManageSavedSends: () -> Unit,
     onManageGroup: () -> Unit,
     onStartCall: ((Conversation, video: Boolean) -> Unit)?,
     onOpenLiveRoom: (String, app.pulse.feature.voice.VoiceRoomsEngine.RoomKind) -> Unit,
@@ -1794,6 +1804,7 @@ private fun MirrorRoomScaffold(
                     if (!convo.isSelf) onStartCall?.invoke(convo, video)
                 },
                 onRoomInfo = onRoomInfo,
+                onManageSavedSends = onManageSavedSends,
                 onManageGroup = onManageGroup,
                 roomSettingsBusy = settingsBusy,
                 onMuteChoice = { until ->

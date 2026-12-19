@@ -81,4 +81,11 @@ class MirrorMessagePresentationTest {
         assertFalse(mirrorCanPreviewIdleDraft(false, false, false, true))
         assertFalse(mirrorCanPreviewIdleDraft(false, false, true, false))
     }
+
+    @Test fun roomQueueSummaryKeepsWaitingAndRejectedDistinctWithoutDuplicatingChrome() {
+        assertEquals("", mirrorQueueStatusLabel(0, 0))
+        assertEquals("2 waiting", mirrorQueueStatusLabel(2, 0))
+        assertEquals("1 not sent", mirrorQueueStatusLabel(0, 1))
+        assertEquals("1 not sent · 2 waiting", mirrorQueueStatusLabel(2, 1))
+    }
 }

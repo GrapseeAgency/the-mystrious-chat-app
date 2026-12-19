@@ -596,7 +596,7 @@ internal fun MirrorForwardSheet(
     }
 }
 
-private data class MirrorRejectedSendStamp(val key: String, val kind: String, val createdAt: String)
+private data class MirrorRoomQueueStamp(val key: String, val kind: String, val createdAt: String, val rejected: Boolean)
 
 /** Read-only entry to the real, owner-scoped outbox. No unrelated drafts,
  * original message text, queue reason, or mutation crosses into this sheet. */
@@ -606,6 +606,7 @@ internal fun MirrorRoomOutboxReview(
     owner: String,
     roomId: String,
     expectedEpoch: String,
+    onManage: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     val target = remember(repository, owner, expectedEpoch) { repository.boundToCurrentAccount() }
@@ -614,21 +615,26 @@ internal fun MirrorRoomOutboxReview(
     val current = target.viewerId == owner && target.attachmentSessionKey() == expectedEpoch &&
         repository.viewerId == owner && repository.attachmentSessionKey() == expectedEpoch
     val stampsFlow = remember(target, owner, roomId, expectedEpoch, current) {
-        if (!current) kotlinx.coroutines.flow.flowOf(emptyList<MirrorRejectedSendStamp>())
+        if (!current) kotlinx.coroutines.flow.flowOf(emptyList<MirrorRoomQueueStamp>())
         else target.observeOutbox().map { rows ->
-            rows.asSequence().filter { it.conversationId == roomId && it.failureReason != null }
-                .map { MirrorRejectedSendStamp(it.clientId, it.kind, it.createdAt) }.toList()
+            rows.asSequence().filter { it.conversationId == roomId }
+                .map { MirrorRoomQueueStamp(it.clientId, it.kind, it.createdAt, it.failureReason != null) }
+                .sortedByDescending { it.rejected }.toList()
         }
     }
     val stamps by stampsFlow.collectAsStateWithLifecycle(initialValue = null)
     MirrorSheet(title = "Outbox for this chat", onDismiss = onDismiss) {
         if (!current || phase != androidx.lifecycle.Lifecycle.State.RESUMED) return@MirrorSheet
-        Text("To recover a send, open Settings → Data & Storage → Drafts & outbox.",
-            color = BotanicalChrome.muted, fontSize = 13.sp, lineHeight = 19.sp,
-            modifier = Modifier.padding(bottom = 10.dp))
+        TextButton(onClick = {
+            if (lifecycle.currentState == androidx.lifecycle.Lifecycle.State.RESUMED &&
+                target.attachmentSessionKey() == expectedEpoch && repository.attachmentSessionKey() == expectedEpoch &&
+                target.viewerId == owner && repository.viewerId == owner) onManage()
+        }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text("Manage drafts and outbox for all chats", color = BotanicalChrome.accent, fontSize = 14.sp)
+        }
         LazyColumn(Modifier.fillMaxWidth().heightIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             if (stamps.isNullOrEmpty()) item(key = "outbox-empty") {
-                Text(if (stamps == null) "Checking saved sends…" else "No rejected sends are kept for this chat.",
+                Text(if (stamps == null) "Checking saved sends…" else "No sends waiting in this chat.",
                     color = BotanicalChrome.text, fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.padding(8.dp))
             }
             items(stamps.orEmpty(), key = { it.key }) { row ->
@@ -644,7 +650,7 @@ internal fun MirrorRoomOutboxReview(
                     .padding(horizontal = 12.dp, vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(if (time.isBlank()) kind else "$kind · $time", color = BotanicalChrome.text,
                         fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold)
-                    Text("Not sent · kept for recovery", color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp)
+                    Text(if (row.rejected) "Not sent · kept for recovery" else "Waiting to send", color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp)
                 }
             }
         }

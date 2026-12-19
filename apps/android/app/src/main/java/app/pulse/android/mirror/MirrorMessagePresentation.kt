@@ -67,3 +67,9 @@ internal fun mirrorDraftArtFits(measuredHeightPx: Int, maxLinesHeightPx: Int, av
  * own text, including marked text, selection and directional cursor feedback. */
 internal fun mirrorCanPreviewIdleDraft(focused: Boolean, composing: Boolean, collapsed: Boolean, nonempty: Boolean): Boolean =
     nonempty && !focused && !composing && collapsed
+
+/** A single quiet status row even when both states are present. Never call
+ * a queued or rejected operation sent, delivered, or read. */
+internal fun mirrorQueueStatusLabel(waiting: Int, rejected: Int): String =
+    listOfNotNull(rejected.takeIf { it > 0 }?.let { "$it not sent" },
+        waiting.takeIf { it > 0 }?.let { "$it waiting" }).joinToString(" · ")

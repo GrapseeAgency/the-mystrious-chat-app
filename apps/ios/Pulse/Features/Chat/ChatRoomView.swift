@@ -750,7 +750,7 @@ private struct RoomContent: View {
         let messageSurface = deleteReview != nil || threadRoot != nil || retainedThreadRoot != nil || forwardSource != nil || infoTarget != nil ||
             lightbox != nil || reactionTarget != nil || whoReactedOpen
         let roomSurface = pinsOpen || searchOpen || showFileImporter || showPhotoPicker || showCamera || pollBuilderOpen ||
-            safetyOpen || dmInfoOpen || groupInfoOpen || departureEpoch != nil || scheduleOpen || scheduledManagerOpen || roomOutboxOpen ||
+            safetyOpen || dmInfoOpen || groupInfoOpen || departureEpoch != nil || scheduleOpen || scheduledManagerOpen || roomOutboxOpen || roomQueueReview != nil ||
             stickerOpen || emojiPickerOpen || emojiTryout != nil || locationOpen || phrasesOpen || leaderboardOpen ||
             viewModel.roomPhotoBatchProgress != nil || viewModel.roomPhotoBatch != nil
         let collaboration = wave7.redPacketCreateOpen || wave7.redPacketDetailId != nil || wave7.gameCreateOpen || wave7.tournamentCreateOpen ||
@@ -1207,6 +1207,8 @@ private struct RoomContent: View {
                 if !searchOpen { searchQuery = ""; viewModel.cancelRoomSearch() }
             }
             Button("Chat theme", systemImage: "paintpalette") { beginRoomTheme() }
+            Button("Outbox for this chat", action: reviewChatQueue)
+
             Button {
                 composerFocused = false
                 roomOutboxOpen = true
@@ -1496,6 +1498,9 @@ private struct RoomContent: View {
 
     private var chatBodyStyled5: some View {
         chatBodyStyled4
+        .sheet(item: $roomQueueReview) { review in
+            ChatRoomQueueSheet(session: session, review: review)
+        }
         .sheet(isPresented: $roomOutboxOpen) {
             DraftsOutboxManagerView(session: session).id(session.sessionGeneration)
         }
@@ -3059,6 +3064,24 @@ private struct RoomContent: View {
                 ($0.sealed ? allowed && mask != nil : mask == nil) && $0.expiresAt > ContinuousClock().now ? $0 : nil
         }
         let notice = scenePhase == .active && session.isForeground && !resolving ? viewModel.maskActionNotice?.message : nil
+        if let counts = viewModel.roomQueueCounts, counts.total > 0,
+           session.sessionGeneration == viewModel.readSessionGeneration, scenePhase == .active,
+           session.isForeground, session.ownsRoomReadVisit(conversationId: conversation.id, entryID: readVisitID) {
+            Button(action: reviewChatQueue) {
+                HStack(spacing: 8) {
+                    (counts.rejected > 0 ? ChatInk.failed : ChatInk.pending).glyph(16)
+                    Text(counts.label).font(.footnote.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 4)
+                    ChatInk.chevronRight.glyph(14)
+                }
+                .foregroundStyle(roomInk).padding(.horizontal, 12).frame(minHeight: 44)
+                .background(softRoom ? PulseSoftSurface.panel : PulseTheme.emberChrome,
+                    in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+            .buttonStyle(.plain).padding(.horizontal, ChatMeasure.gutter)
+            .accessibilityLabel(Text("Outbox for this chat: " + counts.label))
+            .accessibilityIdentifier("native-chat-room-queue-summary")
+        }
         if maskStudioOpen && maskStudioCurrent { maskStudio }
         if held || cue != nil || notice != nil {
             let status = viewModel.maskBusy ? "Confirming your mask. Your draft is kept." :
@@ -3439,6 +3462,17 @@ private struct RoomContent: View {
 
     @State private var attachmentMenuReadID = UUID()
     @State private var roomOutboxOpen = false
+    @State private var roomQueueReview: ChatRoomQueueReview?
+
+    private func reviewChatQueue() {
+        guard scenePhase == .active, departureEpoch == nil,
+              let scope = ReviewedRoomMediaScope(session: session, room: conversation.id, visit: readVisitID) else { return }
+        composerFocused = false
+        viewModel.readSurfaceObscured = true
+        session.setVisibleReadBoundaries(conversationId: conversation.id, messageIds: [])
+        roomQueueReview = ChatRoomQueueReview(scope: scope)
+    }
+
     private var attachMenu: some View {
         PulseAttentionMenu(symbol: "square", title: "Chat features",
             enabled: viewModel.editingTarget == nil, makeMenu: { attachmentActions },
@@ -5716,6 +5750,7 @@ final class RoomViewModel: ObservableObject {
     @Published private(set) var roomSearchNext: String?
     @Published private(set) var roomSearchError: String?
     @Published private(set) var roomSearchConfirmed = false
+    @Published private(set) var roomQueueCounts: RoomQueueCounts?
     @Published var editingTarget: WireChatMessage?
     @Published var staged: StagedMedia?
     @Published var caption = "" {
@@ -6152,6 +6187,14 @@ final class RoomViewModel: ObservableObject {
             .store(in: &cancellables)
         if let store = session.store {
             let epoch = session.sessionGeneration
+            store.observeRoomQueueCounts(conversationId)
+                .removeDuplicates().receive(on: DispatchQueue.main)
+                .sink(receiveCompletion: { [weak self] completion in
+                    if case .failure = completion, epoch == session.sessionGeneration { self?.roomQueueCounts = nil }
+                }, receiveValue: { [weak self] counts in
+                    guard epoch == session.sessionGeneration, store === session.store else { return }
+                    self?.roomQueueCounts = counts
+                }).store(in: &cancellables)
             store.observeThreadReplyCounts(conversationId: conversationId)
                 .receive(on: DispatchQueue.main)
                 .removeDuplicates()

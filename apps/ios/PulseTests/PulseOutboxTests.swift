@@ -1064,6 +1064,36 @@ final class PulseOutboxTests: XCTestCase {
         XCTAssertEqual(try store.countOutbox(), 0)
     }
 
+    func testRoomQueueCountsAndPlainReviewReflectActualComposerEnvelopes() async throws {
+        let store = try PulseStore()
+        let viewer = PulseViewer(id: "room-queue-viewer", name: "Sam")
+        let ordinary = try PulseTextDelivery.enqueue(store: store, viewer: viewer, conversationId: "a", content: "a note")
+        let key = String(ordinary.id.dropFirst("local_".count))
+        XCTAssertTrue(try store.rejectOutbox(clientId: key, reason: "rejected"))
+        try store.appendOutbox(conversationId: "a", clientId: "waiting", content: "draft")
+        try store.appendOutbox(conversationId: "b", clientId: "elsewhere", content: "another room")
+        try store.appendOutbox(conversationId: "a", clientId: "thread", content: "nested",
+            payloadJson: PulseOutboxForward.encode(PulseOutboxForward(kind: "text", parentId: "root")))
+        XCTAssertTrue(try store.rejectOutbox(clientId: "thread", reason: "rejected"))
+        let counts = expectation(description: "two rejected and one waiting for this room only")
+        let page = expectation(description: "metadata-only rows, with plain review only for ordinary text")
+        let c = store.observeRoomQueueCounts("a").first().sink(receiveCompletion: { _ in }, receiveValue: { value in
+            XCTAssertEqual(value, RoomQueueCounts(waiting: 1, rejected: 2)); counts.fulfill()
+        })
+        let p = store.observeRoomQueuePage("a", limit: 2).first().sink(receiveCompletion: { _ in }, receiveValue: { rows in
+            XCTAssertEqual(rows.map(\.clientId), [key, "thread"])
+            XCTAssertEqual(rows.map(\.plainReview), [true, false]); page.fulfill()
+        })
+        await fulfillment(of: [counts, page], timeout: 3); c.cancel(); p.cancel()
+        XCTAssertNil(try store.rejectedOutboxRow(key, room: "b"))
+        let reviewed = try XCTUnwrap(store.rejectedOutboxRow(key, room: "a"))
+        var stale = reviewed; stale.content = "older revision"
+        XCTAssertFalse(try store.retryOutbox(clientId: key, message: ordinary, expected: stale))
+        XCTAssertTrue(try store.retryOutbox(clientId: key, message: ordinary, expected: reviewed))
+        XCTAssertFalse(try store.retryOutbox(clientId: key, message: ordinary, expected: reviewed))
+        XCTAssertTrue(try store.isPendingOutbox(clientId: key))
+    }
+
     func testFailedThreadObservationFiltersRoomRootPendingAndMalformedEnvelope() async throws {
         let store = try PulseStore()
         for (id, room, root) in [("mine", "room", "root"), ("pending", "room", "root"), ("other-root", "room", "other"), ("other-room", "other", "root")] {
