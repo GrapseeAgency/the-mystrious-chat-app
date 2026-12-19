@@ -50,6 +50,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -69,6 +71,9 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
@@ -85,10 +90,12 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 import app.pulse.domain.model.MessageHit
+import app.pulse.domain.model.FeedPage
 import app.pulse.domain.repository.PulseRepository
 import coil.compose.AsyncImage
 import java.time.Instant
@@ -285,6 +292,12 @@ internal fun MirrorHome(
     var requestSearchOnEntry by remember(searching) { mutableStateOf(searching) }
     var editorFocused by remember(searching) { mutableStateOf(false) }
     val largeSearchType = LocalDensity.current.fontScale >= 1.45f
+    val searchKeyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    val searchFocusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    val query = if (searching) searchQuery.trim() else ""
+    val searchOwner = repository?.attachmentSessionKey()
+    val searchViewer = repository?.viewerId
+    val messageSearch = rememberMirrorHomeMessageSearch(repository, query, searchOwner, searchViewer)
     var pendingRows by remember { mutableStateOf(emptySet<String>()) }
     fun changeRow(id: String, work: suspend (PulseRepository) -> Result<Unit>) {
         val api = actionRepository ?: return
@@ -323,8 +336,13 @@ internal fun MirrorHome(
     val homeSurface = if (referenceMaterialActive()) {
         Modifier.referenceScene(ReferenceScene.Inbox)
     } else Modifier
+    val inboxList = rememberLazyListState()
+    val searchList = rememberLazyListState()
+    LaunchedEffect(searching) {
+        if (searching) searchList.scrollToItem(0)
+    }
     LazyColumn(
-        state = rememberLazyListState(),
+        state = if (searching) searchList else inboxList,
         modifier = Modifier
             .fillMaxSize()
             .then(homeSurface)
@@ -344,8 +362,10 @@ internal fun MirrorHome(
                             searchFocus.requestFocus()
                         }
                     }
+                    Text("Search", color = BotanicalChrome.text, fontSize = 21.sp, lineHeight = 26.sp, fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(start = 16.dp, top = 9.dp, end = 16.dp).semantics { heading() })
                     Row(
-                        Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 8.dp),
+                        Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
@@ -353,7 +373,9 @@ internal fun MirrorHome(
                         Row(
                             Modifier.weight(1f).heightIn(min = 48.dp)
                                 .clip(fieldShape).background(BotanicalChrome.composerField)
-                                .then(if (editorFocused) Modifier.border(1.dp, BotanicalChrome.composerFocus, fieldShape) else Modifier)
+                                .then(if (editorFocused || app.pulse.ui.LocalPulseHighContrast.current)
+                                    Modifier.border(1.dp, if (editorFocused) BotanicalChrome.accent else BotanicalChrome.border, fieldShape)
+                                else Modifier)
                                 .padding(start = if (largeSearchType) 10.dp else 14.dp, end = 4.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(if (largeSearchType) 2.dp else 8.dp),
@@ -363,14 +385,16 @@ internal fun MirrorHome(
                                 value = searchQuery,
                                 onValueChange = onSearchQuery,
                                 singleLine = true,
-                                textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 15.sp),
+                                textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 15.sp, lineHeight = 20.sp),
                                 cursorBrush = SolidColor(BotanicalChrome.accent),
+                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                                keyboardActions = KeyboardActions(onSearch = { searchKeyboard?.hide(); searchFocusManager.clearFocus() }),
                                 modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                                     .focusRequester(searchFocus).onFocusChanged { editorFocused = it.isFocused }
                                     .semantics { contentDescription = "Search chats and messages" },
                                 decorationBox = { input ->
                                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
-                                        if (searchQuery.isEmpty()) Text("Search chats and messages…",
+                                        if (searchQuery.isEmpty()) Text(if (largeSearchType) "Find a chat or message" else "Search chats and messages…",
                                             color = BotanicalChrome.muted, fontSize = 15.sp, maxLines = 1,
                                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                                             modifier = Modifier.clearAndSetSemantics {})
@@ -381,8 +405,8 @@ internal fun MirrorHome(
                             if (searchQuery.isNotEmpty()) Box(
                                 Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
                                     .semantics { contentDescription = "Clear search" }
-                                    .clickable(role = androidx.compose.ui.semantics.Role.Button) {
-                                        onSearchQuery(""); searchFocus.requestFocus()
+                                    .clickable(role = Role.Button) {
+                                        onSearchQuery(""); searchFocus.requestFocus(); searchKeyboard?.show()
                                     },
                                 contentAlignment = Alignment.Center,
                             ) { MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(14.dp)) }
@@ -391,7 +415,11 @@ internal fun MirrorHome(
                             Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                                 .clip(RoundedCornerShape(14.dp))
                                 .semantics { contentDescription = "Cancel search" }
-                                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onCloseSearch),
+                                .clickable(role = Role.Button) {
+                                    searchFocusManager.clearFocus()
+                                    searchKeyboard?.hide()
+                                    onCloseSearch()
+                                },
                             contentAlignment = Alignment.Center,
                         ) {
                             if (largeSearchType) MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.accent, modifier = Modifier.size(18.dp))
@@ -509,13 +537,37 @@ internal fun MirrorHome(
             }
         }
 
-        // web list container: px-3, pt-1, rows flat on the scene
-        val shown = visible
-            .filter { r -> searchQuery.isBlank() || r.title.contains(searchQuery, true) || r.preview.contains(searchQuery, true) }
+        // The active inbox filters are hidden in search. Search every chat in
+        // the inbox projection instead of claiming that a hidden filter has no matches.
+        val shown = if (searching) conversations.filter { row ->
+            query.isEmpty() || row.title.contains(query, ignoreCase = true) || row.preview.contains(query, ignoreCase = true)
+        } else visible
         item(key = "chat-list-label") {
-            Text("Conversations", color = BotanicalChrome.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+            Text(if (searching) "Chats in your inbox" else "Conversations", color = BotanicalChrome.muted,
+                fontSize = if (searching) 15.sp else 13.sp, fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.widthIn(max = maxW).fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)
                     .semantics { heading() })
+        }
+        if (searching && (inboxUnavailable || firstLoad || shown.isEmpty())) {
+            item(key = "home-local-search-state") {
+                val loading = firstLoad || retryPending
+                val label = when {
+                    loading -> if (shown.isEmpty()) "Checking inbox chats…" else "Checking for more inbox chats…"
+                    inboxUnavailable -> when {
+                        shown.isNotEmpty() -> "Showing saved inbox chats. A refresh couldn’t be confirmed."
+                        query.isBlank() -> "Couldn’t refresh the inbox."
+                        else -> "Couldn’t check the inbox for matching chats."
+                    }
+                    query.isBlank() -> "No chats in your inbox yet."
+                    else -> "No matching chats in your inbox."
+                }
+                MirrorSearchNotice(
+                    label = label,
+                    modifier = Modifier.widthIn(max = maxW).fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                    loading = loading, retry = retryConversations.takeIf { inboxUnavailable && !loading },
+                    retryLabel = "Retry inbox",
+                )
+            }
         }
         items(shown, key = { it.id }) { row ->
             Box(
@@ -537,7 +589,7 @@ internal fun MirrorHome(
                 )
             }
         }
-        if (shown.isEmpty()) {
+        if (!searching && shown.isEmpty()) {
             item {
                 if (firstLoad) {
                     app.pulse.ui.PulseConversationLoadingRows(5, "Checking conversations",
@@ -553,23 +605,19 @@ internal fun MirrorHome(
                             Modifier.widthIn(max = maxW).padding(horizontal = 12.dp, vertical = 8.dp), pinnedDark = true)
                     }
                 } else {
-                    val hasQuery = searchQuery.isNotBlank()
                     val title = when {
-                        hasQuery -> "No matching chats"
                         activeFolder != null -> "No chats in this folder"
                         filter == MirrorFilter.Unread -> "No unread chats"
                         filter == MirrorFilter.Groups -> "No group chats"
                         else -> "No chats here yet"
                     }
                     val detail = when {
-                        hasQuery -> "Try a different word or check the spelling."
                         activeFolder != null -> "Switch folders or clear this filter."
                         filter == MirrorFilter.Unread -> "You’re caught up."
                         filter == MirrorFilter.Groups -> "Your group conversations will appear here."
                         else -> "Start a conversation to see it here."
                     }
                     val action = when {
-                        hasQuery -> "Clear search"
                         activeFolder != null -> "Clear folder filter"
                         filter != MirrorFilter.All -> "Show all chats"
                         else -> null
@@ -588,7 +636,6 @@ internal fun MirrorHome(
                         if (action != null) {
                             androidx.compose.material3.TextButton(onClick = {
                                 when {
-                                    hasQuery -> onSearchQuery("")
                                     activeFolder != null -> onFolder(null)
                                     else -> onFilter(MirrorFilter.All)
                                 }
@@ -598,91 +645,202 @@ internal fun MirrorHome(
                 }
             }
         }
-        // R72 - MESSAGES section: the web home search ALSO queries the real
-        // /api/search endpoint and renders message hits (chats-tab 1880-1899).
-        // R73 CI fix: the fetch state must live INSIDE an item{} (LazyListScope
-        // is not a composable context).
-        if (searchQuery.length >= 2 && repository != null) {
-            item {
-                val searchOwner = repository.attachmentSessionKey()
-                var cursor by remember(searchQuery, repository, searchOwner) { mutableStateOf<String?>(null) }
-                var next by remember(searchQuery, repository, searchOwner) { mutableStateOf<String?>(null) }
-                var previous by remember(searchQuery, repository, searchOwner) { mutableStateOf(emptyList<String?>()) }
-                var loading by remember(searchQuery, repository, searchOwner) { mutableStateOf(false) }
-                var hits by remember(searchQuery, searchOwner) { mutableStateOf<List<MessageHit>?>(null) }
-                var searchError by remember(searchQuery, searchOwner) { mutableStateOf<String?>(null) }
-                LaunchedEffect(searchQuery, repository, cursor, searchOwner) {
-                    hits = null; loading = true; searchError = null
-                    val account = repository.boundToCurrentAccount()
-                    kotlinx.coroutines.delay(250)
-                    account.observeSearchPage(searchQuery, cursor).collect {
-                        if (repository.attachmentSessionKey() != searchOwner) {
-                            hits = emptyList(); next = null; loading = false; return@collect
+        if (searching && query.isNotEmpty()) {
+            item(key = "home-message-search-heading") {
+                MirrorHomeMessageSearchHeader(
+                    modifier = Modifier.widthIn(max = maxW).fillMaxWidth(), query = query,
+                    lookup = messageSearch, signed = searchOwner != null && !searchViewer.isNullOrBlank() && repository != null,
+                )
+            }
+            val hits = (messageSearch.load as? MirrorInboxMessageLookup.Page)?.value?.items.orEmpty()
+                .filter { it.id.isNotBlank() && it.conversationId.isNotBlank() && it.isVisibleSearchHit() }
+            items(hits, key = { "global-message-search:${it.conversationId}:${it.id}" }) { hit ->
+                MirrorHomeSearchHit(hit, modifier = Modifier.widthIn(max = maxW).fillMaxWidth().padding(horizontal = 16.dp),
+                    onOpen = {
+                        if (searchOwner != null && repository?.attachmentSessionKey() == searchOwner &&
+                            repository?.viewerId == searchViewer && hit.isVisibleSearchHit()) {
+                            onOpenConversationId(hit.conversationId, hit.id)
                         }
-                        hits = it.getOrNull()?.items; next = it.getOrNull()?.nextCursor
-                        loading = false; searchError = it.exceptionOrNull()?.message
-                    }
-                }
-                app.pulse.feature.chat.FeedPageButtons(previous.isNotEmpty(), next != null, loading,
-                    onPrevious = { if (loading || previous.isEmpty()) return@FeedPageButtons; loading = true; hits = null; cursor = previous.last(); previous = previous.dropLast(1) },
-                    onNext = { if (loading) return@FeedPageButtons; next?.let { value -> loading = true; hits = null; previous = previous + listOf(cursor); cursor = value } })
-                if (searchError != null) Text(searchError.orEmpty(), color = MirrorArt.Dim, modifier = Modifier.padding(16.dp))
-                val loaded = hits
-                if (loaded != null && loaded.isNotEmpty()) {
-                    Column {
-                        Text(
-                            "MESSAGES",
-                            color = MirrorArt.Faint,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.2.sp,
-                            modifier = Modifier.padding(start = 16.dp, top = 10.dp, bottom = 4.dp),
-                        )
-                        for (hit in loaded) {
-                            Column(
-                                Modifier
-                                    .widthIn(max = maxW)
-                                    .fillMaxWidth()
-                                    .clickable { if (hit.isVisibleSearchHit()) onOpenConversationId(hit.conversationId, hit.id) }
-                                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                            ) {
-                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    Text(
-                                        hit.senderName,
-                                        color = MirrorArt.Text,
-                                        fontSize = 12.5.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                    Text(
-                                        hit.conversationName,
-                                        color = MirrorArt.Faint,
-                                        fontSize = 10.5.sp,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                }
-                                Text(
-                                    hit.content,
-                                    color = MirrorArt.Dim,
-                                    fontSize = 12.sp,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                        }
-                    }
-                } else if (loaded != null && loaded.isEmpty() && shown.isEmpty() && next == null) {
-                    Text(
-                        "No messages found for \u201C$searchQuery\u201D",
-                        color = MirrorArt.Faint,
-                        fontSize = 12.sp,
-                        modifier = Modifier.padding(start = 16.dp, top = 8.dp),
-                    )
-                }
+                    },
+                )
             }
         }
+    }
+}
+
+private sealed interface MirrorInboxMessageLookup {
+    data object Loading : MirrorInboxMessageLookup
+    data object Unavailable : MirrorInboxMessageLookup
+    data class Page(val value: FeedPage<MessageHit>) : MirrorInboxMessageLookup
+}
+
+private class MirrorInboxMessageSearchUi(
+    val load: MirrorInboxMessageLookup,
+    val position: MirrorInboxSearchPosition,
+    val onMove: (MirrorInboxSearchPosition) -> Unit,
+)
+
+/** Own page state above the lazy items so a scroll cannot reopen the first
+ * page or restart the query. The existing signed repository remains the only
+ * source of message result visibility and pagination. */
+@Composable
+private fun rememberMirrorHomeMessageSearch(
+    repository: PulseRepository?,
+    query: String,
+    owner: String?,
+    viewer: String?,
+): MirrorInboxMessageSearchUi {
+    var position by remember(repository, query, owner, viewer) { mutableStateOf(MirrorInboxSearchPosition()) }
+    var load by remember(repository, query, owner, viewer, position) {
+        mutableStateOf<MirrorInboxMessageLookup>(MirrorInboxMessageLookup.Loading)
+    }
+    LaunchedEffect(repository, query, owner, viewer, position) {
+        if (repository == null || owner == null || viewer.isNullOrBlank() ||
+            mirrorInboxMessageQueryState(query) != MirrorInboxMessageQueryState.Ready
+        ) return@LaunchedEffect
+        val requested = position
+        val account = repository.boundToCurrentAccount()
+        fun ownsRequest(): Boolean = requested == position && account.viewerId == viewer &&
+            account.attachmentSessionKey() == owner && repository.viewerId == viewer && repository.attachmentSessionKey() == owner
+        kotlinx.coroutines.delay(250)
+        if (!ownsRequest()) return@LaunchedEffect
+        try {
+            account.observeSearchPage(query, requested.cursor).collect { result ->
+                if (!ownsRequest()) {
+                    if (requested == position) load = MirrorInboxMessageLookup.Unavailable
+                    return@collect
+                }
+                load = result.fold(
+                    onSuccess = { MirrorInboxMessageLookup.Page(it) },
+                    onFailure = { MirrorInboxMessageLookup.Unavailable },
+                )
+            }
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            if (ownsRequest()) load = MirrorInboxMessageLookup.Unavailable
+        }
+    }
+    val display = if (repository != null && owner != null && repository.attachmentSessionKey() == owner &&
+        repository.viewerId == viewer) load else MirrorInboxMessageLookup.Unavailable
+    return MirrorInboxMessageSearchUi(display, position) { chosen -> position = chosen }
+}
+
+@Composable
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+private fun MirrorHomeMessageSearchHeader(
+    modifier: Modifier,
+    query: String,
+    lookup: MirrorInboxMessageSearchUi,
+    signed: Boolean,
+) {
+    val position = lookup.position
+    val page = (lookup.load as? MirrorInboxMessageLookup.Page)?.value
+    val older = page?.let { position.older(it.hasMore, it.nextCursor) }
+    val newer = position.newer()
+    val eligibility = mirrorInboxMessageQueryState(query)
+    val ready = signed && eligibility == MirrorInboxMessageQueryState.Ready
+    val loading = ready && lookup.load == MirrorInboxMessageLookup.Loading
+    val landing = when {
+        eligibility == MirrorInboxMessageQueryState.TooShort -> "Type at least two characters to search messages."
+        eligibility == MirrorInboxMessageQueryState.TooLong -> "Use a shorter phrase to search messages."
+        !signed -> "Message search isn’t available in this session."
+        loading -> "Searching messages…"
+        page == null -> "Couldn’t check messages. You can still open the chats above."
+        else -> when (mirrorInboxMessageSummary(page.items.count { it.isVisibleSearchHit() }, page.cached, page.hasMore, older != null, newer != null)) {
+            MirrorInboxMessageSummary.CurrentResults ->
+                if (page.hasMore && older == null) "Older results couldn’t be confirmed." else null
+            MirrorInboxMessageSummary.SavedResults -> "Showing saved results. A refresh couldn’t be confirmed."
+            MirrorInboxMessageSummary.SavedPageEmpty -> "No saved matches on this page. Current results couldn’t be confirmed."
+            MirrorInboxMessageSummary.MoreHistory -> "No visible matches on this page. You can search older history."
+            MirrorInboxMessageSummary.PageUnavailable -> "No visible matches on this page. The next page couldn’t be confirmed."
+            MirrorInboxMessageSummary.LaterPageEmpty -> "No visible matches on this page."
+            MirrorInboxMessageSummary.NoMatches -> "No matching messages."
+        }
+    }
+    Column(modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 5.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        Text("Messages", color = BotanicalChrome.text, fontSize = 16.sp, lineHeight = 21.sp, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.semantics { heading() })
+        if (landing != null) MirrorSearchNotice(
+            label = landing,
+            modifier = Modifier.fillMaxWidth(),
+            loading = loading,
+            retry = if (ready && !loading && (page == null || page.cached || (page.hasMore && older == null))) {
+                { lookup.onMove(position.retry()) }
+            } else null,
+            retryLabel = "Retry messages",
+        )
+        if (ready && (newer != null || older != null)) {
+            androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (newer != null) androidx.compose.material3.TextButton(
+                    modifier = Modifier.heightIn(min = 48.dp), enabled = !loading,
+                    onClick = { lookup.onMove(newer) },
+                ) { Text("Newer results", color = if (loading) BotanicalChrome.muted else BotanicalChrome.accent) }
+                if (older != null) androidx.compose.material3.TextButton(
+                    modifier = Modifier.heightIn(min = 48.dp), enabled = !loading,
+                    onClick = { lookup.onMove(older) },
+                ) { Text("Search older history", color = if (loading) BotanicalChrome.muted else BotanicalChrome.accent) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MirrorSearchNotice(label: String, modifier: Modifier, loading: Boolean, retry: (() -> Unit)?, retryLabel: String) {
+    Column(modifier.background(BotanicalChrome.groupSurface, RoundedCornerShape(14.dp))
+        .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            if (loading) {
+                if (app.pulse.ui.LocalPulseReducedMotion.current) {
+                    MirrorLucideIcon("LClock", tint = BotanicalChrome.muted, modifier = Modifier.size(16.dp))
+                } else androidx.compose.material3.CircularProgressIndicator(
+                    color = BotanicalChrome.accent, strokeWidth = 2.dp,
+                    modifier = Modifier.size(16.dp).clearAndSetSemantics {},
+                )
+            }
+            Text(label, color = BotanicalChrome.muted, fontSize = 13.sp, lineHeight = 18.sp,
+                modifier = Modifier.weight(1f).then(if (loading) Modifier else Modifier.semantics { liveRegion = LiveRegionMode.Polite }))
+        }
+        if (retry != null) androidx.compose.material3.TextButton(onClick = retry, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(retryLabel, color = BotanicalChrome.accent)
+        }
+    }
+}
+
+@Composable
+private fun MirrorHomeSearchHit(hit: MessageHit, modifier: Modifier, onOpen: () -> Unit) {
+    val interaction = remember(hit.id, hit.conversationId) { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    val pressed by interaction.collectIsPressedAsState()
+    val shape = RoundedCornerShape(14.dp)
+    val chat = hit.conversationName.ifBlank { "Chat" }
+    val sender = hit.senderName.takeIf { it.isNotBlank() }
+    val time = MirrorRowTime(hit.createdAt)
+    val displayContent = hit.content.ifBlank { if (hit.imageOnly) "Photo" else if (hit.isFile) "Document" else "Message" }
+    Row(modifier.padding(vertical = 2.dp).heightIn(min = 52.dp).clip(shape)
+        .background(if (focused || pressed) BotanicalChrome.pressedSurface else BotanicalChrome.groupSurface)
+        .then(if (focused) Modifier.border(1.dp, BotanicalChrome.accent, shape) else Modifier)
+        .clickable(interactionSource = interaction, indication = null, role = Role.Button,
+            onClickLabel = "Open message", onClick = onOpen)
+        .padding(horizontal = 10.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+        Box(Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(BotanicalChrome.field),
+            contentAlignment = Alignment.Center) {
+            MirrorLucideIcon(if (hit.imageOnly) "LImage" else if (hit.isFile) "LFile" else "LMessageCircle",
+                tint = BotanicalChrome.accent, modifier = Modifier.size(17.dp))
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(chat, color = BotanicalChrome.text, fontSize = 14.sp, lineHeight = 19.sp,
+                fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (sender != null || time.isNotBlank()) Text(listOfNotNull(sender, time.takeIf { it.isNotBlank() }).joinToString(" · "),
+                color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(displayContent, color = BotanicalChrome.text, fontSize = 14.sp, lineHeight = 19.sp, maxLines = 3,
+                overflow = TextOverflow.Ellipsis)
+        }
+        MirrorLucideIcon("LChevronRight", tint = BotanicalChrome.muted, modifier = Modifier.size(15.dp))
     }
 }
 

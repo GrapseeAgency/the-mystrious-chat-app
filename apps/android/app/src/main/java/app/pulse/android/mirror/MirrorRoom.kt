@@ -583,8 +583,7 @@ internal fun MirrorRoom(
         draftBeforeEdit = null
         replyBeforeEdit = null
     }
-    var actionFor by remember { mutableStateOf<Message?>(null) }
-    var forwardFor by remember { mutableStateOf<Message?>(null) }
+
     var threadFor by remember(repository, groupId, viewerId) { mutableStateOf<Message?>(null) }
     var threadJumpId by remember(repository, groupId, viewerId) { mutableStateOf<String?>(null) }
     var infoFor by remember { mutableStateOf<Message?>(null) }
@@ -670,6 +669,8 @@ internal fun MirrorRoom(
     var tournamentOpen by remember { mutableStateOf(false) }
     var topicsVisible by remember { mutableStateOf(false) }
     var activeTopicId by remember(groupId) { mutableStateOf<String?>(null) }
+    var actionFor by remember(repository, groupId, viewerId, mediaSession, activeTopicId, readingEnabled) { mutableStateOf<Message?>(null) }
+    var forwardFor by remember(repository, groupId, viewerId, mediaSession, activeTopicId, readingEnabled) { mutableStateOf<Message?>(null) }
     var quoteFocus by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
         mutableStateOf<MirrorRoomQuoteReview?>(null)
     }
@@ -941,6 +942,9 @@ internal fun MirrorRoom(
             }
     }
     val foreground by readerLifecycle.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    LaunchedEffect(foreground, readingEnabled) {
+        if (!foreground.isAtLeast(Lifecycle.State.RESUMED) || !readingEnabled) { actionFor = null; forwardFor = null }
+    }
     val motionKey="$mediaSession|$groupId|$activeTopicId"
     val ownDeletion=app.pulse.ui.rememberOwnDeletePresentation(motionKey)
     val stillRoom = reducedMotion || app.pulse.ui.LocalPulseReducedMotion.current
@@ -4450,6 +4454,9 @@ internal fun MirrorRoom(
             members = members,
             repository = repository,
             namedActionsAllowed = !maskHoldsComposer(),
+            roomCurrent = { roomActionsLive.get() && readingEnabled &&
+                readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+                repository.viewerId == viewerId && mediaSession != null && repository.attachmentSessionKey() == mediaSession },
             onReaction = { emoji -> toggleReaction(target, emoji, maskHoldsComposer()) },
             onReply = { selectReviewedReply(target) },
             onEdit = {
@@ -4481,6 +4488,9 @@ internal fun MirrorRoom(
         MirrorForwardSheet(
             repository = repository,
             source = target,
+            ownsView = { roomActionsLive.get() && readingEnabled &&
+                readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+                repository.viewerId == viewerId && mediaSession != null && repository.attachmentSessionKey() == mediaSession },
             onDismiss = { forwardFor = null },
             onForwarded = { name -> sendError = "Forward queued for $name" },
         )
@@ -5807,22 +5817,12 @@ private fun MirrorBubbleRow(
                             1.dp, inlineAccent.copy(alpha = 0.68f), mirrorBubbleShapeOf(mine, deleted = false, head = head, tail = tail),
                         ) else Modifier)
                         .then(
-                            if (isCard) {
-                                Modifier
-                            } else {
-                                Modifier.combinedClickable(
-                                    onClick = { if (message.deletedAt == null) onOpenMenu() },
-                                    onLongClick = {
-                                        if (message.deletedAt == null) {
-                                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                            onOpenMenu()
-                                        }
-                                    },
-                                    onDoubleClick = {
-                                        if (message.deletedAt == null) onToggleReaction(message.id, "heart")
-                                    },
-                                )
-                            },
+                            if (isCard || message.isDeleted) Modifier else Modifier.combinedClickable(
+                                onClickLabel = "Open message actions", onLongClickLabel = "Show message actions",
+                                onClick = onOpenMenu,
+                                onLongClick = { haptics.performHapticFeedback(HapticFeedbackType.LongPress); onOpenMenu() },
+                                onDoubleClick = { onToggleReaction(message.id, "heart") },
+                            ),
                         )
                         .then(
                             if (isCard || bareSticker) {

@@ -368,17 +368,13 @@ private struct RoomMessageRow: View {
             // separators are siblings, so they never absorb this adjustment.
             .padding(.top, cluster.head ? clusterLead : -clusterTighten)
             .contextMenu { contextMenu } preview: {
-                Group {
-                    // A UIKit preview is not the recipient's original note surface.
-                    if message.senderId != session.viewer?.id,
-                       WireChatMessage.hasWhisperlineMarker(kind: message.kind, payload: message.payload) {
-                        Text("Private chat note").font(.footnote)
-                    } else {
-                        bubble
-                    }
-                }
-                    .padding(8)
-                    .background(PulseTheme.emberChrome)
+                // Do not mount another media/voice/interactive message tree in
+                // UIKit’s detached preview. Keep identity and contents in the room.
+                Label("Message actions", image: ChatInk.message.asset)
+                    .font(.subheadline.weight(.medium))
+                    .padding(.horizontal, 16).padding(.vertical, 12)
+                    .foregroundStyle(menuTheme.usesSeasonalChatChrome ? PulseTheme.emberText : PulseSoftSurface.ink)
+                    .background(menuTheme.usesSeasonalChatChrome ? PulseTheme.emberChrome : PulseSoftSurface.panel)
                     .allowsHitTesting(false)
                     .onAppear { session.setTransientReadObscured(contextMenuReadID, true) }
                     .onDisappear { session.setTransientReadObscured(contextMenuReadID, false) }
@@ -395,6 +391,7 @@ private struct RoomMessageRow: View {
     }
 
     @State private var contextMenuReadID = UUID()
+    @Environment(\.pulseBotanicalTheme) private var menuTheme
 
     private var bubble: some View {
     BubbleView(
@@ -453,33 +450,45 @@ private struct RoomMessageRow: View {
 
     @ViewBuilder
     private var contextMenu: some View {
-        // R19-b - the quick reaction strip is the 7 REACTION_IDS rendered as
-        // SF Symbol glyphs; the button sends the STABLE ID (the react body
-        // key keeps its historical name).
-        ForEach(PulseReactionId.allCases, id: \.self) { reaction in
-            Button {
-                viewModel.react(message, emoji: reaction.rawValue, session: session)
-            } label: {
-                Label("\(reaction.label)", systemImage: reaction.symbolName)
+        if message.deletedAt != nil {
+            if message.parentId == nil && (viewModel.signedReplyCounts[message.id] ?? 0) > 0 {
+                Button { onOpenThread(message) } label: { Label("View replies", image: ChatInk.thread.asset) }
+            } else {
+                Text("This message was deleted")
             }
+        } else if message.id.hasPrefix("local_") {
+            Text("Waiting for message confirmation")
+        } else {
+            availableActions
         }
+    }
+
+    @ViewBuilder
+    private var availableActions: some View {
+        Menu {
+            ForEach(PulseReactionId.allCases, id: \.self) { reaction in
+                Button { viewModel.react(message, emoji: reaction.rawValue, session: session) } label: {
+                    Label(reaction.label, systemImage: reaction.symbolName)
+                }
+            }
+        } label: { Label("React", image: ChatInk.heart.asset) }
         Button {
             viewModel.beginReply(to: message)
         } label: {
-            Label("Reply", systemImage: "arrowshape.turn.up.left.fill")
+            Label("Reply", image: ChatInk.reply.asset)
         }
         if message.parentId == nil {
             Button {
                 onOpenThread(message)
             } label: {
-                Label("Reply in thread", systemImage: "bubble.left.and.bubble.right.fill")
+                Label("Reply in thread", image: ChatInk.thread.asset)
             }
         }
         if message.senderId == session.viewer?.id && message.kind == "text" && message.deletedAt == nil {
             Button {
                 viewModel.beginEdit(message)
             } label: {
-                Label("Edit", systemImage: "pencil")
+                Label("Edit", image: ChatInk.edit.asset)
             }
         }
         Button {
@@ -491,7 +500,7 @@ private struct RoomMessageRow: View {
                   PulseForwardDelivery.matchesReviewedSource(message, live) else { return }
             PulseClipboard.copyText(live.content)
         } label: {
-            Label("Copy", systemImage: "doc.on.doc.fill")
+            Label("Copy", image: ChatInk.copy.asset)
         }.disabled(message.deletedAt != nil || !message.allowsDetachedInteractionBody || (message.viewOnce == true && message.senderId != session.viewer?.id))
         // R1-W2B F-MD-06 - on-demand LLM translation (POST /translate);
         // the fresh row's translations render inline in the bubble.
@@ -505,56 +514,58 @@ private struct RoomMessageRow: View {
         Button {
             viewModel.togglePin(message, session: session)
         } label: {
-            Label(message.pinnedAt == nil ? "Pin" : "Unpin", systemImage: "pin")
+            Label(message.pinnedAt == nil ? "Pin" : "Unpin", image: ChatInk.pin.asset)
         }
         Button {
             viewModel.saveMessage(message, session: session)
         } label: {
-            Label("Save", systemImage: "bookmark")
+            Label("Save", image: ChatInk.bookmark.asset)
         }.disabled(!message.canUseSavedLibrary)
         Button {
             onForward(message)
         } label: {
-            Label("Forward", systemImage: "arrowshape.turn.up.right.fill")
+            Label("Forward", image: ChatInk.forward.asset)
         }.disabled(!message.mayPrepareForward())
-        if message.senderId == session.viewer?.id && message.deletedAt == nil {
-            Button(role: .destructive) {
-                onDelete(message)
-            } label: {
-                Label("Delete", systemImage: "trash.fill")
-            }
-        }
         Button {
             onInfo(message)
         } label: {
-            Label("Info", systemImage: "info.circle")
+            Label("Info", image: ChatInk.info.asset)
         }
-        // ── Wave 7 - message→kanban card + per-message reminder ──
-        if message.kind == "text" && message.deletedAt == nil {
-            Button {
-                wave7.kanbanSourceMessage = message
-                wave7.kanbanOpen = true
-            } label: {
-                Label("Add to board", systemImage: "square.stack.3d.up.fill")
+        Menu {
+            if message.kind == "text" && message.deletedAt == nil {
+                Button {
+                    wave7.kanbanSourceMessage = message
+                    wave7.kanbanOpen = true
+                } label: {
+                    Label("Add to board", systemImage: "square.stack.3d.up.fill")
+                }
             }
-        }
-        // R3-A item 11 - Chanty-style direct conversion (web chat-room.tsx
-        // "Convert to task" :6372-6379: text rows only, not deleted, thread
-        // roots only - the message itself becomes the board card via the
-        // messageId POST, no form).
-        if message.kind == "text" && message.deletedAt == nil && message.parentId == nil
-            && !message.id.hasPrefix("local_") {
-            Button {
-                viewModel.convertMessageToTask(message, session: session)
-            } label: {
-                Label("Convert to task", systemImage: "checklist")
+            // R3-A item 11 - Chanty-style direct conversion (web chat-room.tsx
+            // "Convert to task" :6372-6379: text rows only, not deleted, thread
+            // roots only - the message itself becomes the board card via the
+            // messageId POST, no form).
+            if message.kind == "text" && message.deletedAt == nil && message.parentId == nil
+                && !message.id.hasPrefix("local_") {
+                Button {
+                    viewModel.convertMessageToTask(message, session: session)
+                } label: {
+                    Label("Convert to task", systemImage: "checklist")
+                }
             }
-        }
-        Button {
-            wave7.reminderAnchor = message
-            wave7.remindersOpen = true
-        } label: {
-            Label("Remind me…", systemImage: "alarm")
+            Button {
+                wave7.reminderAnchor = message
+                wave7.remindersOpen = true
+            } label: {
+                Label("Remind me…", image: ChatInk.bell.asset)
+            }
+        } label: { Label("More tools", image: ChatInk.more.asset) }
+        if message.senderId == session.viewer?.id && message.deletedAt == nil {
+            Divider()
+            Button(role: .destructive) {
+                onDelete(message)
+            } label: {
+                Label("Delete for everyone…", image: ChatInk.trash.asset)
+            }
         }
     }
 }
@@ -623,6 +634,11 @@ private struct RoomContent: View {
     @State private var retainedThreadRoot: WireChatMessage?
     @State private var threadReadAuthority = PulseReadAuthority()
     @State private var threadJumpMessageId: String?
+    private struct MessageDeleteReview {
+        let source: WireChatMessage
+        let scope: ReviewedRoomMediaScope
+    }
+    @State private var deleteReview: MessageDeleteReview?
     @State private var forwardSource: WireChatMessage?
     @State private var infoTarget: WireChatMessage?
     @State private var pinsOpen = false
@@ -731,7 +747,7 @@ private struct RoomContent: View {
     }
 
     private var otherReadSurfaceObscured: Bool {
-        let messageSurface = threadRoot != nil || retainedThreadRoot != nil || forwardSource != nil || infoTarget != nil ||
+        let messageSurface = deleteReview != nil || threadRoot != nil || retainedThreadRoot != nil || forwardSource != nil || infoTarget != nil ||
             lightbox != nil || reactionTarget != nil || whoReactedOpen
         let roomSurface = pinsOpen || searchOpen || showFileImporter || showPhotoPicker || showCamera || pollBuilderOpen ||
             safetyOpen || dmInfoOpen || groupInfoOpen || departureEpoch != nil || scheduleOpen || scheduledManagerOpen || roomOutboxOpen ||
@@ -1389,8 +1405,40 @@ private struct RoomContent: View {
         }
     }
 
+    private func reviewMessageDeletion(_ target: WireChatMessage) {
+        guard target.senderId == session.viewer?.id, target.deletedAt == nil,
+              !target.id.hasPrefix("local_"), target.conversationId == conversation.id,
+              let scope = ReviewedRoomMediaScope(session: session, room: conversation.id,
+                  visit: readVisitID, topic: viewModel.activeTopicId) else { return }
+        deleteReview = MessageDeleteReview(source: target, scope: scope)
+    }
+
+    private func confirmMessageDeletion(_ review: MessageDeleteReview) {
+        guard scenePhase == .active, review.scope.topic == viewModel.activeTopicId,
+              let store = review.scope.currentStore(session, requireVisible: true),
+              let live = try? store.message(id: review.source.id), live.senderId == session.viewer?.id,
+              live.conversationId == conversation.id, PulseRemediationLogic.isAlive(live.expiresAt),
+              PulseForwardDelivery.matchesReviewedSource(review.source, live) else {
+            viewModel.messageDeleteReviewChanged()
+            return
+        }
+        let present = ownDeletion.begin(id: live.id, foreground: true)
+        viewModel.delete(live, session: session, onFreshDeletion: present)
+    }
+
     private var chatBodyStyled3: some View {
         chatBodyStyled2
+        .alert("Delete this message for everyone?", isPresented: Binding(
+            get: { deleteReview != nil }, set: { if !$0 { deleteReview = nil } }
+        ), presenting: deleteReview) { review in
+            Button("Cancel", role: .cancel) {}
+            Button("Delete for everyone", role: .destructive) { confirmMessageDeletion(review) }
+        } message: { _ in
+            Text("It will be removed from this chat for everyone. This cannot be undone.")
+        }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { deleteReview = nil } }
+        .onChange(of: session.sessionGeneration) { _, _ in deleteReview = nil }
+        .onChange(of: viewModel.activeTopicId) { _, _ in deleteReview = nil }
         .sheet(item: $forwardSource) { source in
             ForwardSheet(source: source, session: session)
         }
@@ -2299,10 +2347,7 @@ private struct RoomContent: View {
                                     clusterLead: index == 0 || index == unreadRow ? 0 : (prefs.density == .cozy ? 4 : 3),
                                     viewportWidth: viewport.size.width,
                                     deliveryCue:message.allowsOrdinaryRoomMotion ? deliveryMotion.cue(for:message.id,scope:motionScope) : nil,
-                                    onDelete: { target in
-                                        let present = ownDeletion.begin(id:target.id,foreground:scenePhase == .active && session.isForeground)
-                                        viewModel.delete(target,session:session,onFreshDeletion:present)
-                                    },
+                                    onDelete: reviewMessageDeletion,
                                     onOpenImage: { openLightbox($0) },
                                     onOpenThread: { target in
                                         if target.deletedAt != nil {
@@ -7987,6 +8032,10 @@ final class RoomViewModel: ObservableObject {
                 self.errorText = Self.describe(error)
             }
         }
+    }
+
+    func messageDeleteReviewChanged() {
+        errorText = "The message or chat changed. Nothing was deleted."
     }
 
     func delete(_ message: WireChatMessage, session: PulseSession, onFreshDeletion: @escaping ()->Void) {

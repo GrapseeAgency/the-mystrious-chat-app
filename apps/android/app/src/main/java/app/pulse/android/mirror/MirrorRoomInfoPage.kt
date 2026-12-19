@@ -50,6 +50,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -2089,7 +2090,7 @@ internal fun MirrorRoomInfoPage(
                 // AUTOMATIONS section (R39) - rows + honest management
                 Spacer(Modifier.height(16.dp))
                 InfoSectionLabel(
-                    if (!automationsLoaded || automationsError) "AUTOMATIONS" else "AUTOMATIONS · ${automations.size}",
+                    if (!automationsLoaded || automationsError != null) "AUTOMATIONS" else "AUTOMATIONS · ${automations.size}",
                     Modifier.padding(start = 8.dp, end = 8.dp, bottom = 6.dp),
                 )
                 InfoAutomationsSection(

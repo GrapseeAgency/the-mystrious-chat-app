@@ -43,6 +43,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -60,6 +62,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collect
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -278,39 +282,6 @@ internal fun MirrorSubPageEmpty(icon: String, title: String, copy: String) {
 
 // ── Calls sub-page (calls-page.tsx) ─────────────────────────────────────────
 
-private enum class CallBucket { Today, Yesterday, Earlier }
-
-private fun callBucketOf(iso: String): CallBucket {
-    val parsed = runCatching { Instant.parse(iso) }.getOrNull() ?: return CallBucket.Earlier
-    val day = parsed.atZone(ZoneId.systemDefault()).toLocalDate()
-    val today = java.time.LocalDate.now()
-    return when (day) {
-        today -> CallBucket.Today
-        today.minusDays(1) -> CallBucket.Yesterday
-        else -> CallBucket.Earlier
-    }
-}
-
-private val CALL_STAMP: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
-private val CALL_DAY_STAMP: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM d")
-
-private fun callStamp(iso: String): String {
-    val parsed = runCatching { Instant.parse(iso) }.getOrNull() ?: return ""
-    val zoned = parsed.atZone(ZoneId.systemDefault())
-    return if (zoned.toLocalDate() == java.time.LocalDate.now()) {
-        CALL_STAMP.format(zoned)
-    } else {
-        CALL_DAY_STAMP.format(zoned)
-    }
-}
-
-private fun callDurationLabel(durationSec: Long): String = when {
-    durationSec >= 3_600 -> "${durationSec / 3_600} h ${String.format("%02d", (durationSec % 3_600) / 60)} min"
-    durationSec >= 60 -> "${durationSec / 60} min"
-    durationSec > 0 -> "$durationSec sec"
-    else -> ""
-}
-
 /** Calls uses the same local log and authenticated refresh as the native call history. */
 @Composable
 internal fun MirrorCallsPage(
@@ -318,38 +289,62 @@ internal fun MirrorCallsPage(
     onOpenConversation: (String) -> Unit,
     onClose: () -> Unit,
 ) {
-    // R77 - tri-state truth (mentions-page pattern): null = first load in
-    // flight (skeleton), errorText + null = honest failure card, data +
-    // errorText = inline banner over stale rows. A network failure must
-    // never masquerade as the "No calls yet" empty state.
     val epoch = repository.attachmentSessionKey()
-    var log by remember(repository, epoch) { mutableStateOf<List<CallLogEntry>?>(null) }
-    var errorText by remember(repository, epoch) { mutableStateOf<String?>(null) }
-    var tick by remember { mutableStateOf(0) }
+    val owner = repository.viewerId
+    fun currentOwner() = epoch != null && !owner.isNullOrBlank() &&
+        repository.attachmentSessionKey() == epoch && repository.viewerId == owner
+    var cached by remember(repository, epoch, owner) { mutableStateOf<List<CallLogEntry>?>(null) }
+    var reviewed by remember(repository, epoch, owner) { mutableStateOf<List<CallLogEntry>?>(null) }
+    var errorText by remember(repository, epoch, owner) { mutableStateOf<String?>(null) }
+    var loading by remember(repository, epoch, owner) { mutableStateOf(true) }
+    var tick by remember(repository, epoch, owner) { mutableStateOf(0) }
 
+    fun List<CallLogEntry>.ownedRows() = filter { callHistoryBelongsTo(owner, it.callerId, it.calleeId) }
+
+    // The database is shared with call recording. Do not admit a row without
+    // both the currently mounted attachment and an explicit owner party.
+    LaunchedEffect(repository, epoch, owner) {
+        if (currentOwner()) {
+            repository.observeCallLog().catch { /* Remote refresh still reports its own state. */ }
+                .collect { records -> if (currentOwner()) cached = records.ownedRows() }
+        }
+    }
     suspend fun load() {
-        val result = repository.refreshCallLog()
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if (repository.attachmentSessionKey() != epoch) return
-        result.fold(
-            onSuccess = { log = it; errorText = null },
-            onFailure = { errorText = it.message ?: "Could not load the call log." },
-        )
+        if (!currentOwner()) {
+            loading = false
+            errorText = "Sign in again to view your call history."
+            return
+        }
+        loading = true
+        try {
+            val result = repository.refreshCallLog()
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (!currentOwner()) return
+            result.fold(
+                onSuccess = { reviewed = it.ownedRows(); errorText = null },
+                onFailure = { errorText = "Check your connection and try again." },
+            )
+        } finally {
+            if (currentOwner()) loading = false
+        }
     }
-    // web parity: immediate load + refetchInterval 20s; a refresh tap
-    // restarts the cycle with an instant reload (the old code waited 20s).
-    LaunchedEffect(repository, epoch, tick) {
+    LaunchedEffect(repository, epoch, owner, tick) {
         load()
-        kotlinx.coroutines.delay(20_000)
-        load()
+        if (currentOwner()) {
+            kotlinx.coroutines.delay(20_000)
+            load()
+        }
     }
 
-    val entries = log ?: emptyList()
-    val sections = listOf(
-        CallBucket.Today to entries.filter { callBucketOf(it.startedAt) == CallBucket.Today },
-        CallBucket.Yesterday to entries.filter { callBucketOf(it.startedAt) == CallBucket.Yesterday },
-        CallBucket.Earlier to entries.filter { callBucketOf(it.startedAt) == CallBucket.Earlier },
-    ).filter { it.second.isNotEmpty() }
+    // Keep following real local commits after the first remote result. That
+    // result is a fallback only until the current account cache first emits.
+    val ownsDisplayedHistory = currentOwner()
+    val entries = if (ownsDisplayedHistory) cached ?: reviewed.orEmpty() else emptyList()
+    val displayedError = if (!ownsDisplayedHistory && !loading) "Sign in again to view your call history." else errorText
+    val stage = callHistoryStage(entries.isNotEmpty(), loading, reviewed != null, displayedError != null)
+    val zone = ZoneId.systemDefault()
+    val today = java.time.LocalDate.now(zone)
+    val sections = entries.groupBy { callHistoryBucket(it.startedAt, today, zone) }.toSortedMap()
 
     Column(
         Modifier.fillMaxSize().then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier))
@@ -361,49 +356,49 @@ internal fun MirrorCallsPage(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            CallPageAction("LChevronLeft", "Close calls", onClose)
+            CallPageAction("LChevronLeft", "Close calls", onClick = onClose)
             Text(
                 "Calls", modifier = Modifier.weight(1f).semantics { heading() },
                 color = BotanicalChrome.text, fontSize = 28.sp, fontWeight = FontWeight.SemiBold,
             )
-            CallPageAction("LRefreshCw", "Refresh calls") { tick++ }
+            CallPageAction("LRefreshCw", when {
+                loading -> "Refreshing calls"
+                displayedError != null -> "Retry direct calls"
+                else -> "Refresh calls"
+            }, enabled = !loading) { tick++ }
         }
         val highContrast = app.pulse.ui.LocalPulseHighContrast.current
         LazyColumn(
             Modifier.widthIn(max = 560.dp).fillMaxSize(),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 110.dp),
         ) {
-            if (log == null && errorText == null) item(key = "loading-direct") {
-                Text("Loading direct calls…", color = BotanicalChrome.muted, fontSize = 14.sp,
-                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 18.dp))
-            }
-            if (log != null && entries.isEmpty() && errorText == null) item(key = "empty-direct") {
-                Column(
-                    Modifier.fillMaxWidth().profileSeasonalPanel().padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(5.dp),
-                ) {
-                    Text("No direct calls yet", color = BotanicalChrome.text, fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold)
-                    Text("Calls you make and take in direct chats will appear here.",
-                        color = BotanicalChrome.muted, fontSize = 14.sp, lineHeight = 20.sp)
+            when (stage) {
+                CallHistoryStage.Loading -> item(key = "loading-direct") {
+                    Text("Loading direct calls…", color = BotanicalChrome.muted, fontSize = 14.sp,
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 18.dp)
+                            .semantics { liveRegion = LiveRegionMode.Polite })
                 }
-            }
-            errorText?.let { error ->
-                item(key = "err") {
+                CallHistoryStage.Empty -> item(key = "empty-direct") {
+                    Text("No direct calls to show", color = BotanicalChrome.muted, fontSize = 15.sp,
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 18.dp))
+                }
+                CallHistoryStage.Error, CallHistoryStage.SavedWithError -> item(key = "err") {
                     Column(
-                        Modifier.fillMaxWidth().profileSeasonalPanel().padding(14.dp),
+                        Modifier.fillMaxWidth().profileSeasonalPanel().padding(12.dp)
+                            .semantics { liveRegion = LiveRegionMode.Polite },
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        Text(error, color = BotanicalChrome.text, fontSize = 14.sp)
-                        TextButton(onClick = { tick++ }, modifier = Modifier.heightIn(min = 48.dp)) {
-                            Text("Retry direct calls", color = BotanicalChrome.accent)
-                        }
+                        Text(if (stage == CallHistoryStage.SavedWithError) "Showing saved call history"
+                            else "Couldn’t load direct calls", color = BotanicalChrome.text,
+                            fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text(displayedError.orEmpty(), color = BotanicalChrome.muted, fontSize = 13.sp)
                     }
                 }
+                CallHistoryStage.Rows -> Unit
             }
             for ((bucket, rows) in sections) {
                 item(key = "sec-" + bucket.name) {
-                    Text(bucket.name, color = BotanicalChrome.text, fontSize = 16.sp,
+                    Text(bucket.title, color = BotanicalChrome.text, fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.padding(start = 6.dp, top = 16.dp, bottom = 6.dp).semantics { heading() })
                 }
@@ -424,7 +419,10 @@ internal fun MirrorCallsPage(
                             Spacer(Modifier.padding(start = 66.dp).fillMaxWidth().height(1.dp)
                                 .background(BotanicalChrome.border))
                         }
-                        MirrorCallLogRow(entry = entry, onPress = { onOpenConversation(entry.conversationId) })
+                        MirrorCallLogRow(entry = entry, zone = zone, today = today, onPress = {
+                            if (currentOwner() && callHistoryBelongsTo(owner, entry.callerId, entry.calleeId))
+                                onOpenConversation(entry.conversationId)
+                        })
                     }
                 }
             }
@@ -442,22 +440,25 @@ internal fun MirrorCallsPage(
 }
 
 @Composable
-private fun CallPageAction(icon: String, label: String, onClick: () -> Unit) {
+private fun CallPageAction(icon: String, label: String, enabled: Boolean = true, onClick: () -> Unit) {
     Box(
         Modifier.size(48.dp).clip(CircleShape).background(BotanicalChrome.field)
-            .clickable(role = Role.Button, onClick = onClick)
+            .then(if (app.pulse.ui.LocalPulseHighContrast.current)
+                Modifier.border(1.dp, BotanicalChrome.border, CircleShape) else Modifier)
+            .clickable(role = Role.Button, enabled = enabled, onClick = onClick)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) {
-        MirrorLucideIcon(icon, tint = BotanicalChrome.accent, modifier = Modifier.size(20.dp))
+        MirrorLucideIcon(icon, tint = if (enabled) BotanicalChrome.accent else BotanicalChrome.muted,
+            modifier = Modifier.size(20.dp))
     }
 }
 
 @Composable
-private fun MirrorCallLogRow(entry: CallLogEntry, onPress: () -> Unit) {
+private fun MirrorCallLogRow(entry: CallLogEntry, zone: ZoneId, today: java.time.LocalDate, onPress: () -> Unit) {
     val declined = entry.status == app.pulse.domain.model.CallStatus.DECLINED
     val missed = entry.status == app.pulse.domain.model.CallStatus.MISSED
-    val peerName = entry.peer?.name?.trim()?.takeIf { it.isNotEmpty() } ?: "Unknown"
+    val peerName = entry.peer?.name?.trim()?.takeIf { it.isNotEmpty() } ?: "Unknown caller"
     val verb = when {
         declined -> "Declined"
         missed && entry.outgoing -> "No answer"
@@ -467,15 +468,17 @@ private fun MirrorCallLogRow(entry: CallLogEntry, onPress: () -> Unit) {
     }
     val kind = if (entry.kind == app.pulse.domain.model.CallKind.VIDEO) "video" else "voice"
     val secondary = BotanicalChrome.muted
-    val duration = entry.durationSec.takeIf { !missed && !declined && it > 0 }?.let(::callDurationLabel)
-    val stamp = callStamp(entry.startedAt)
+    val duration = entry.durationSec.takeIf { !missed && !declined && it > 0 }?.let(::callHistoryDuration)
+    val stamp = callHistoryStamp(entry.startedAt, today, zone)
     BoxWithConstraints(
         Modifier.fillMaxWidth().heightIn(min = 64.dp)
-            .clickable(role = Role.Button, onClickLabel = "Open chat", onClick = onPress)
+            .then(if (entry.conversationId.isNotBlank())
+                Modifier.clickable(role = Role.Button, onClickLabel = "Open chat with $peerName", onClick = onPress)
+                else Modifier)
             .padding(horizontal = 12.dp, vertical = 9.dp),
     ) {
         val stack = maxWidth < 260.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.30f
-        val detail = listOfNotNull(stamp.takeIf { it.isNotBlank() }, duration).joinToString(" · ")
+        val detail = listOfNotNull(stamp, duration).joinToString(" · ")
         Row(
             Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -484,6 +487,7 @@ private fun MirrorCallLogRow(entry: CallLogEntry, onPress: () -> Unit) {
             MirrorAvatar(
                 name = peerName, color = entry.peer?.color, isGroup = false, groupId = "",
                 online = false, showPresence = false, sizeDp = 42, cornerDp = 21,
+                photo = entry.peer?.avatar, avatarSubject = entry.peer?.id,
             )
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(peerName, color = BotanicalChrome.text, fontSize = 16.sp, fontWeight = FontWeight.Medium)
@@ -499,7 +503,7 @@ private fun MirrorCallLogRow(entry: CallLogEntry, onPress: () -> Unit) {
             }
             if (!stack && detail.isNotEmpty()) {
                 Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text(stamp, color = secondary, fontSize = 12.sp)
+                    stamp?.let { Text(it, color = secondary, fontSize = 12.sp) }
                     duration?.let { Text(it, color = secondary, fontSize = 12.sp) }
                 }
             }

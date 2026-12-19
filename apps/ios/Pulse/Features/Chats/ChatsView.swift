@@ -477,10 +477,10 @@ struct ChatsView: View {
     @ViewBuilder
     private var content: some View {
         ZStack {
-            if viewModel.phase == .loading && viewModel.summaries.isEmpty {
-                ChatsSkeletonView()
-            } else if viewModel.searching {
+            if viewModel.searching {
                 searchResults
+            } else if viewModel.phase == .loading && viewModel.summaries.isEmpty {
+                ChatsSkeletonView()
             } else if viewModel.rows.isEmpty {
                 if case .failed(let message) = viewModel.phase {
                     ErrorCard(message: message) {
@@ -592,61 +592,59 @@ struct ChatsView: View {
         }
     }
 
-    // ── search results (§10) ─────────────────────────────────
+    // ── Inbox search: local matches remain useful while signed history loads ──
 
-    /// R14 5-b - the resolved dark verdict for the spotlight theme toggle
-    /// (web resolvedTheme parity).
     @Environment(\.pulseBotanicalTheme) private var spotlightTheme
-
-    private var spotlightAccent: Color {
-        spotlightTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
-    }
-
+    @State private var openingSearchMessage: (id: String, ticket: UUID)?
+    private var spotlightSeasonal: Bool { spotlightTheme.usesSeasonalChatChrome }
+    private var spotlightAccent: Color { spotlightSeasonal ? PulseTheme.emberGlowTop : PulseSoftSurface.accent }
+    private var spotlightInk: Color { spotlightSeasonal ? PulseTheme.emberText : PulseSoftSurface.ink }
+    private var spotlightQuiet: Color { spotlightSeasonal ? PulseTheme.emberText.opacity(0.77) : PulseSoftSurface.quiet }
+    private var spotlightPanel: Color { spotlightSeasonal ? PulseTheme.emberChrome : PulseSoftSurface.panel }
+    private var spotlightTerm: String { InboxMessageSearchPresentation.term(viewModel.query) }
     private var spotlightIsDark: Bool {
         prefs.appearance == "dark" || (prefs.appearance == "system" && colorScheme == .dark)
     }
 
-    /// R14 5-b - one spotlight action row (the recents-row visual language:
-    /// leading glyph, label, tertiary hint, full-row tap).
-    private func spotlightActionRow(
-        icon: String,
-        label: String,
-        hint: String,
-        action: @escaping () -> Void,
-    ) -> some View {
+    private var messageSearchPresentation: InboxMessageSearchPresentation {
+        .init(live: viewModel.query, requested: viewModel.deferredQuery,
+              isSearching: viewModel.serverSearching, error: viewModel.searchError,
+              visibleCount: viewModel.serverHits?.count, hasOlder: viewModel.searchHasOlder, hasNewer: viewModel.searchHasNewer)
+    }
+
+    private func spotlightPanelRows<Items: View>(@ViewBuilder _ items: () -> Items) -> some View {
+        LazyVStack(alignment: .leading, spacing: 1, content: items)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 5)
+            .background(spotlightPanel, in: RoundedRectangle(cornerRadius: 17, style: .continuous))
+    }
+
+    private func spotlightHeading(_ text: String, count: Int? = nil) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text(text).font(.headline).foregroundStyle(spotlightInk)
+                .accessibilityAddTraits(.isHeader)
+            if let count {
+                Text(count.formatted()).font(.caption.monospacedDigit()).foregroundStyle(spotlightQuiet)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 2)
+    }
+
+    private func spotlightActionRow(_ title: String, icon: ChatInk, detail: String? = nil,
+                                    action: @escaping () -> Void) -> some View {
         Button {
             PulseHaptics.tap()
             action()
         } label: {
-            HStack(spacing: 10) {
-                Image(systemName: icon)
-                    .font(.system(size: 14))
-                    .foregroundStyle(spotlightAccent)
-                    .frame(width: 22)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(label)
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundStyle(PulseTheme.titleOnWash)
-                        .lineLimit(1)
-                    Text(hint)
-                        .font(.system(size: 11))
-                        .foregroundStyle(PulseTheme.textTertiary)
-                        .lineLimit(1)
-                }
-                Spacer()
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-            .frame(minHeight: 44)
-            .contentShape(Rectangle())
+            ChatMetadataRow(title: title, glyph: icon, detail: detail)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(label) - \(hint)")
+        .accessibilityLabel(title)
+        .accessibilityHint(Text(detail ?? ""))
     }
 
-    /// R14 5-b - the real daily check-in (web spotlight runCheckin →
-    /// POST /api/hub/wallet/checkin parity; the toast + haptic + confetti
-    /// match the HubView check-in response handling exactly).
+    /// Existing Hub shortcut; its mutation and response handling are not part of search.
     private func runSpotlightCheckin() {
         guard !spotlightCheckinPending else { return }
         spotlightCheckinPending = true
@@ -666,215 +664,261 @@ struct ChatsView: View {
 
     private var searchResults: some View {
         ScrollView {
-            LazyVStack(spacing: 0) {
-                // R14 5-b - the ACTIONS block (web spotlight.tsx :260-291):
-                // New chat · Check in to Hub (the real POST
-                // /api/hub/wallet/checkin with the HubView response
-                // handling) · theme toggle. Shown on the empty query exactly
-                // like the web (the query filter drops them as you type).
-                if viewModel.query.isEmpty {
-                    SectionHeader(label: "ACTIONS", count: 3)
-                    spotlightActionRow(
-                        icon: "square.and.pencil",
-                        label: "New chat",
-                        hint: "Pick someone to message",
-                    ) {
-                        newChatOpen = true
-                    }
-                    spotlightActionRow(
-                        icon: "globe.americas.fill",
-                        label: spotlightCheckinPending ? "Checking in…" : "Check in to Hub",
-                        hint: "Daily Pulse Coins reward",
-                    ) {
-                        runSpotlightCheckin()
-                    }
-                    spotlightActionRow(
-                        icon: spotlightIsDark ? "sun.max" : "moon",
-                        label: spotlightIsDark ? "Switch to light theme" : "Switch to dark theme",
-                        hint: "Appearance",
-                    ) {
-                        // Web setTheme(resolved) parity - resolved light/dark,
-                        // system keeps resolving like every other surface.
-                        prefs.setAppearance(spotlightIsDark ? "light" : "dark")
-                    }
-                }
-
-                // R2-D ITEM 8 - the recent-searches rail (web spotlight.tsx
-                // Recents section + footer "Clear recents"): last 5 used
-                // queries, newest first, tap re-runs the query.
-                if viewModel.query.isEmpty, !viewModel.spotlightRecents.isEmpty {
-                    SectionHeader(label: "RECENT SEARCHES", count: viewModel.spotlightRecents.count)
-                    ForEach(Array(viewModel.spotlightRecents.enumerated()), id: \.offset) { pair in
-                        Button {
-                            PulseHaptics.tap()
-                            viewModel.searchTextChanged(pair.element, session: session)
-                        } label: {
-                            HStack(spacing: 10) {
-                                Image(systemName: "clock.arrow.circlepath")
-                                    .font(.system(size: 14))
-                                    .foregroundStyle(spotlightAccent)
-                                Text(pair.element)
-                                    .font(.system(size: 14))
-                                    .foregroundStyle(PulseTheme.titleOnWash)
-                                    .lineLimit(1)
-                                Spacer()
-                            }
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 11)
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Recent search \(pair.element)")
-                    }
-                    Button {
-                        PulseHaptics.tap()
-                        viewModel.clearSpotlightRecents()
-                    } label: {
-                        Text("Clear recents")
-                            .font(.system(size: 11, weight: .semibold))
-                            .foregroundStyle(PulseTheme.textTertiary)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 8)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Clear recent searches")
-                }
-
-                if !viewModel.filteredRows.isEmpty {
-                    SectionHeader(label: "CHATS", count: viewModel.filteredRows.count)
-                    ForEach(viewModel.filteredRows) { row in
-                        ConversationRow(
-                            row: row,
-                            viewerId: session.viewer?.id ?? "",
-                            archivedContext: false,
-                            entranceIndex: nil,
-                            selectMode: false,
-                            selected: false,
-                            onPress: { openRoom(row.conv) },
-                            onLongPress: { viewModel.sheet = SheetTarget(conversation: row.conv) },
-                            onPin: { viewModel.togglePin(row.conv, session: session) },
-                            onArchive: { viewModel.setArchived(row.conv, !row.isArchived, session: session) },
-                        )
-                    }
-                }
-
-                if !viewModel.peopleMatches.isEmpty {
-                    // R77 - web spotlight.tsx People group parity: directory
-                    // roster rows under the live query; tap starts/opens the DM
-                    // through the SAME creation path NewChatSheet uses.
-                    SectionHeader(label: "PEOPLE", count: viewModel.peopleMatches.count)
-                    ForEach(viewModel.peopleMatches) { user in
-                        Button {
-                            startDirectMessage(user)
-                        } label: {
-                            HStack(spacing: 10) {
-                                RowAvatar(name: user.name, colorName: user.color, photoPath: user.avatar, size: 36, personID: user.id)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(user.name)
-                                        .font(.system(size: 14, weight: .semibold))
-                                        .foregroundStyle(PulseTheme.titleOnWash)
-                                        .lineLimit(1)
-                                    Text("@\(user.username ?? user.id)")
-                                        .font(.system(size: 11.5))
-                                        .foregroundStyle(PulseTheme.textSecondary)
-                                        .lineLimit(1)
-                                }
-                                Spacer()
-                                Image(systemName: directMessageBusy ? "ellipsis" : "arrow.up.right")
-                                    .font(.system(size: 12, weight: .medium))
-                                    .foregroundStyle(PulseTheme.textTertiary)
-                            }
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 9)
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .disabled(directMessageBusy)
-                        .accessibilityLabel("Message \(user.name)")
-                    }
-                }
-
-                if viewModel.deferredQuery.count >= 2 {
-                    if viewModel.serverSearching {
-                        HStack(spacing: 8) {
-                            ProgressView()
-                                .controlSize(.small)
-                                .tint(spotlightAccent)
-                            Text("Searching messages…")
-                                .font(.system(size: 12, weight: .medium))
-                                .foregroundStyle(PulseTheme.textTertiary)
-                        }
-                        .padding(.vertical, 24)
-                        .frame(maxWidth: .infinity)
-                    } else if let error = viewModel.searchError {
-                        VStack(spacing: 8) {
-                            Text(error).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
-                            Button("Retry message search") { viewModel.searchTextChanged(viewModel.query, session: session) }
-                                .tint(spotlightAccent)
-                        }.padding(.vertical, 20)
-                    } else if let hits = viewModel.serverHits, !hits.isEmpty {
-                        SectionHeader(label: "MESSAGES", count: viewModel.serverTotal ?? hits.count)
-                        ForEach(hits, id: \.id) { hit in
-                            SearchMessageRowView(hit: hit, query: viewModel.deferredQuery) {
-                                guard hit.isVisibleSearchHit(), let viewer = session.viewer else { return }
-                                if let cached = viewModel.summaries.first(where: { $0.id == hit.conversationId }) {
-                                    openRoom(cached, jumpMessageId: hit.id)
-                                    return
-                                }
-                                let epoch = session.sessionGeneration, api = session.api
-                                Task {
-                                    do {
-                                        let conv = try await api.conversationDetail(id: hit.conversationId, userId: viewer.id)
-                                        guard session.sessionGeneration == epoch, hit.isVisibleSearchHit(),
-                                              viewModel.serverHits?.contains(where: { $0.id == hit.id }) == true else { return }
-                                        openRoom(conv, jumpMessageId: hit.id)
-                                    } catch {
-                                        guard session.sessionGeneration == epoch else { return }
-                                        session.toasts.show("Couldn’t open this result. Check your connection or try again.")
-                                    }
-                                }
-                            }
+            LazyVStack(alignment: .leading, spacing: 11) {
+                if spotlightTerm.isEmpty {
+                    spotlightIntro
+                    if !viewModel.spotlightRecents.isEmpty { spotlightRecentSearches }
+                    spotlightHeading("Shortcuts")
+                    spotlightPanelRows {
+                        spotlightActionRow("New chat", icon: .message, detail: "Pick someone to message") { newChatOpen = true }
+                        spotlightActionRow(spotlightCheckinPending ? "Checking in…" : "Check in to Hub", icon: .explore,
+                            detail: "Daily Pulse Coins reward", action: runSpotlightCheckin)
+                            .disabled(spotlightCheckinPending)
+                        spotlightActionRow(spotlightIsDark ? "Switch to light theme" : "Switch to dark theme",
+                            icon: .settings, detail: "Appearance") {
+                            prefs.setAppearance(spotlightIsDark ? "light" : "dark")
                         }
                     }
-                    if viewModel.searchHasOlder || viewModel.searchHasNewer {
-                        HStack {
-                            Button("Newer results") { viewModel.searchPage(older: false, session: session) }
-                                .disabled(viewModel.serverSearching || !viewModel.searchHasNewer)
-                            Spacer()
-                            Button("Search older history") { viewModel.searchPage(older: true, session: session) }
-                                .disabled(viewModel.serverSearching || !viewModel.searchHasOlder)
-                        }.font(.footnote).tint(spotlightAccent).padding()
-                    }
-                } else if viewModel.deferredQuery.count == 1 {
-                    Text("Keep typing to search inside messages…")
-                        .font(.system(size: 12))
-                        .foregroundStyle(PulseTheme.textTertiary)
-                        .padding(.top, 16)
-                        .frame(maxWidth: .infinity)
                 }
+                spotlightChats
+                if !spotlightTerm.isEmpty {
+                    spotlightPeople
+                    spotlightMessageResults
+                }
+            }
+            .padding(.horizontal, ChatMeasure.gutter)
+            .padding(.top, 8)
+            .padding(.bottom, 28)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .accessibilityIdentifier("native-inbox-search-results")
+        .onChange(of: viewModel.query) { _, _ in openingSearchMessage = nil }
+        .onChange(of: viewModel.serverSearching) { _, searching in
+            if searching { openingSearchMessage = nil }
+        }
+        .onDisappear { openingSearchMessage = nil }
+    }
 
-                if viewModel.filteredRows.isEmpty && viewModel.showNoMatches {
-                    VStack(spacing: 6) {
-                        Image(systemName: "magnifyingglass")
-                            .font(.system(size: 30, weight: .light))
-                            .foregroundStyle(PulseTheme.zinc(300))
-                        Text("No matches")
-                            .font(.system(size: 13, weight: .medium))
-                            .foregroundStyle(PulseTheme.textSecondary)
-                        Text("Nothing here for “\(viewModel.query)”.")
-                            .font(.system(size: 12))
-                            .foregroundStyle(PulseTheme.textTertiary)
+    private var spotlightIntro: some View {
+        HStack(alignment: .top, spacing: 10) {
+            ChatInk.search.glyph(20).foregroundStyle(spotlightAccent)
+                .frame(width: 36, height: 36)
+                .background(spotlightAccent.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Find a chat, person or message").font(.headline).foregroundStyle(spotlightInk)
+                    .accessibilityAddTraits(.isHeader)
+                Text("Enter two or more characters to search message history.")
+                    .font(.footnote).foregroundStyle(spotlightQuiet)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(spotlightPanel, in: RoundedRectangle(cornerRadius: 17, style: .continuous))
+    }
+
+    private var spotlightRecentSearches: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            spotlightHeading("Recent searches")
+            spotlightPanelRows {
+                ForEach(viewModel.spotlightRecents, id: \.self) { recent in
+                    spotlightActionRow(recent, icon: .pending) {
+                        viewModel.searchTextChanged(recent, session: session)
                     }
-                    .padding(.top, 90)
-                    .frame(maxWidth: .infinity)
+                    .accessibilityHint("Runs this recent search")
                 }
-                Color.clear.frame(height: 24)
+                Button(role: .destructive) {
+                    PulseHaptics.tap()
+                    viewModel.clearSpotlightRecents()
+                } label: {
+                    ChatMetadataRow(title: "Clear recent searches", glyph: .trash, chevron: false)
+                }
+                .buttonStyle(.plain)
             }
         }
-        .scrollDismissesKeyboard(.immediately)
     }
+
+    @ViewBuilder private var spotlightChats: some View {
+        let matches = viewModel.filteredRows
+        if !matches.isEmpty {
+            spotlightHeading(spotlightTerm.isEmpty ? "Your chats" : "Chats", count: matches.count)
+            if viewModel.summaries.isEmpty && !viewModel.cachedRows.isEmpty {
+                Text("From your saved inbox").font(.footnote).foregroundStyle(spotlightQuiet)
+            }
+            spotlightPanelRows {
+                ForEach(matches) { row in
+                    ConversationRow(
+                        row: row,
+                        viewerId: session.viewer?.id ?? "",
+                        archivedContext: false,
+                        entranceIndex: nil,
+                        selectMode: false,
+                        selected: false,
+                        onPress: { openRoom(row.conv) },
+                        onLongPress: { viewModel.sheet = SheetTarget(conversation: row.conv) },
+                        onPin: { viewModel.togglePin(row.conv, session: session) },
+                        onArchive: { viewModel.setArchived(row.conv, !row.isArchived, session: session) }
+                    )
+                }
+            }
+        } else if !spotlightTerm.isEmpty {
+            spotlightStatus(title: "Chats", detail: localChatSearchAvailability, mark: .message)
+        }
+    }
+
+    private var localChatSearchAvailability: String {
+        if !viewModel.cachedRows.isEmpty || !viewModel.summaries.isEmpty { return "No matches in loaded chats." }
+        switch viewModel.phase {
+        case .idle, .loading: return "Chats aren’t loaded yet."
+        case .failed: return "Chats aren’t available right now."
+        case .loaded: return "No matches in loaded chats."
+        }
+    }
+
+    @ViewBuilder private var spotlightPeople: some View {
+        let matches = viewModel.peopleMatches
+        if !matches.isEmpty {
+            spotlightHeading("People", count: matches.count)
+            if directMessageBusy { spotlightStatus(title: "Opening chat…", detail: nil, mark: .pending, busy: true) }
+            spotlightPanelRows {
+                ForEach(matches) { user in
+                    Button { startDirectMessage(user) } label: {
+                        HStack(spacing: 9) {
+                            RowAvatar(name: user.name, colorName: user.color, photoPath: user.avatar, size: 38, personID: user.id)
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(user.name).font(.subheadline.weight(.semibold)).foregroundStyle(spotlightInk)
+                                if let handle = user.username, !handle.isEmpty {
+                                    Text("@\(handle)").font(.footnote).foregroundStyle(spotlightQuiet)
+                                }
+                            }
+                            .fixedSize(horizontal: false, vertical: true)
+                            Spacer(minLength: 6)
+                            ChatInk.chevronRight.glyph(13).foregroundStyle(spotlightQuiet)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                        .padding(.vertical, 3)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(directMessageBusy)
+                    .accessibilityLabel("Message \(user.name)")
+                    .accessibilityValue(user.username.flatMap { $0.isEmpty ? nil : "@" + $0 } ?? "")
+                }
+            }
+        } else if viewModel.directoryUsers == nil {
+            spotlightStatus(title: "People", detail: "People results aren’t loaded.", mark: .account)
+        }
+    }
+
+    @ViewBuilder private var spotlightMessageResults: some View {
+        let presentation = messageSearchPresentation
+        let hits = viewModel.serverHits ?? []
+        switch presentation {
+        case .idle:
+            EmptyView()
+        case .shortQuery:
+            spotlightStatus(title: "Messages", detail: "Enter at least two characters to search message history.", mark: .search)
+        case .searching:
+            spotlightStatus(title: "Searching messages…", detail: nil, mark: .pending, busy: true)
+        case .failure(let error):
+            PulseRecoveryNotice(message: error, actionLabel: "Retry message search", onAction: {
+                viewModel.searchTextChanged(viewModel.query, session: session, resetPage: false)
+            })
+        case .unavailable:
+            PulseRecoveryNotice(message: "Message search isn’t available right now.", actionLabel: "Retry message search", onAction: {
+                viewModel.searchTextChanged(viewModel.query, session: session)
+            })
+        case .empty(let hasPage):
+            spotlightStatus(title: "Messages",
+                detail: hasPage ? "No visible matching messages on this page." : "No visible messages match this search.",
+                mark: .search)
+        case .matches:
+            spotlightHeading("Messages", count: hits.count)
+            spotlightPanelRows {
+                ForEach(hits, id: \.id) { hit in
+                    SearchMessageRowView(hit: hit, query: spotlightTerm,
+                        isOpening: openingSearchMessage?.id == hit.id) { openSearchMessage(hit) }
+                        .disabled(openingSearchMessage != nil)
+                }
+            }
+        }
+        if spotlightTerm == viewModel.deferredQuery && (viewModel.searchHasNewer || viewModel.searchHasOlder) {
+            ChatSheetActionRail {
+                if viewModel.searchHasNewer {
+                    Button { searchMessagePage(older: false) } label: {
+                        ChatSheetActionLabel(title: "Newer results")
+                    }
+                }
+                if viewModel.searchHasOlder {
+                    Button { searchMessagePage(older: true) } label: {
+                        ChatSheetActionLabel(title: "Search older history", mark: .pending)
+                    }
+                }
+            }
+            .buttonStyle(.plain)
+            .disabled(viewModel.serverSearching)
+        }
+    }
+
+    private func spotlightStatus(title: String, detail: String?, mark: ChatInk, busy: Bool = false) -> some View {
+        HStack(alignment: .top, spacing: 9) {
+            if busy { ProgressView().tint(spotlightAccent).controlSize(.small).accessibilityHidden(true) }
+            else { mark.glyph(17).foregroundStyle(spotlightAccent) }
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(spotlightInk)
+                if let detail { Text(detail).font(.footnote).foregroundStyle(spotlightQuiet) }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(11)
+        .background(spotlightPanel, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+
+    private func searchMessagePage(older: Bool) {
+        openingSearchMessage = nil
+        viewModel.searchPage(older: older, session: session)
+    }
+
+    private func openSearchMessage(_ hit: WireSearchMessage) {
+        let epoch = session.sessionGeneration, api = session.api, store = session.store
+        func hasExactHit() -> Bool {
+            viewModel.serverHits?.contains(where: { $0.id == hit.id && $0.conversationId == hit.conversationId }) == true
+        }
+        guard openingSearchMessage == nil, viewModel.searching,
+              spotlightTerm == viewModel.deferredQuery, hit.isVisibleSearchHit(), let viewer = session.viewer,
+              session.ownsSignedRoomRead(api, generation: epoch, store: store), hasExactHit() else { return }
+        if let cached = viewModel.summaries.first(where: { $0.id == hit.conversationId }) {
+            openRoom(cached, jumpMessageId: hit.id)
+            return
+        }
+        let ticket = UUID(), navigation = session.roomNavigationGeneration, term = spotlightTerm
+        openingSearchMessage = (hit.id, ticket)
+        Task { @MainActor in
+            defer { if openingSearchMessage?.ticket == ticket { openingSearchMessage = nil } }
+            func isCurrent() -> Bool {
+                !Task.isCancelled && openingSearchMessage?.ticket == ticket && viewModel.searching &&
+                    session.ownsSignedRoomRead(api, generation: epoch, store: store) &&
+                    session.roomNavigationGeneration == navigation && spotlightTerm == term &&
+                    viewModel.deferredQuery == term && hit.isVisibleSearchHit() && hasExactHit()
+            }
+            do {
+                let conv = try await api.conversationDetail(id: hit.conversationId, userId: viewer.id)
+                guard isCurrent() else { return }
+                guard conv.id == hit.conversationId else {
+                    session.toasts.show("Couldn’t verify this result’s chat. Search again to retry.")
+                    return
+                }
+                openRoom(conv, jumpMessageId: hit.id)
+            } catch {
+                guard isCurrent() else { return }
+                session.toasts.show("Couldn’t open this result. Check your connection or try again.")
+            }
+        }
+    }
+
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -1944,79 +1988,123 @@ private struct MultiSelectBar: View {
 // Search message hit row (spec §10)
 // ─────────────────────────────────────────────────────────────
 
+/// The Inbox renders a signed page alongside local data. A missing or
+/// stale page is never a confirmed empty message history.
+enum InboxMessageSearchPresentation: Equatable {
+    case idle, shortQuery, searching, unavailable, failure(String)
+    case empty(hasPage: Bool), matches
+
+    static func term(_ raw: String) -> String { raw.trimmingCharacters(in: .whitespaces) }
+
+    init(live: String, requested: String, isSearching: Bool, error: String?, visibleCount: Int?,
+         hasOlder: Bool, hasNewer: Bool) {
+        let term = Self.term(live)
+        if term.isEmpty { self = .idle }
+        else if term.count < 2 { self = .shortQuery }
+        else if isSearching { self = .searching }
+        else if term != requested { self = .unavailable }
+        else if let error { self = .failure(error) }
+        else if let visibleCount { self = visibleCount == 0 ? .empty(hasPage: hasOlder || hasNewer) : .matches }
+        else { self = .unavailable }
+    }
+}
+
+/// Search hits use the original string's indices (case folding may expand
+/// a Unicode grapheme). Visual wrapping and VoiceOver use the same excerpt.
+struct InboxSearchExcerpt: Equatable {
+    let before: String
+    let match: String
+    let after: String
+    var readingText: String { before + match + after }
+
+    init(content: String, query: String) {
+        let needle = query.trimmingCharacters(in: .whitespaces)
+        guard !needle.isEmpty, let range = content.range(of: needle, options: [.caseInsensitive, .diacriticInsensitive]) else {
+            before = String(content.prefix(88))
+            match = ""
+            after = content.count > 88 ? "…" : ""
+            return
+        }
+        let start = content.index(range.lowerBound, offsetBy: -24, limitedBy: content.startIndex) ?? content.startIndex
+        let end = content.index(start, offsetBy: 88, limitedBy: content.endIndex) ?? content.endIndex
+        let matchedEnd = min(end, range.upperBound)
+        before = (start == content.startIndex ? "" : "…") + String(content[start..<range.lowerBound])
+        match = String(content[range.lowerBound..<matchedEnd])
+        after = String(content[matchedEnd..<end]) + (end == content.endIndex ? "" : "…")
+    }
+}
+
 private struct SearchMessageRowView: View {
     let hit: WireSearchMessage
     let query: String
+    let isOpening: Bool
     let onPress: () -> Void
+    @Environment(\.pulseBotanicalTheme) private var theme
+
+    private var seasonal: Bool { theme.usesSeasonalChatChrome }
+    private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseSoftSurface.accent }
+    private var ink: Color { seasonal ? PulseTheme.emberText : PulseSoftSurface.ink }
+    private var quiet: Color { seasonal ? PulseTheme.emberText.opacity(0.77) : PulseSoftSurface.quiet }
+    private var room: String { hit.conversationName ?? "Chat" }
+    private var sender: String? { (hit.anon == true || hit.sender != nil) ? hit.searchSenderName : nil }
+    private var stamp: String { PulseFormat.listStamp(hit.createdAt) }
+    private var excerpt: InboxSearchExcerpt {
+        let existing = hit.interactionPreview ?? hit.content ?? ""
+        if hit.deletedAt != nil { return .init(content: "Deleted message", query: "") }
+        if hit.filePath != nil && !existing.localizedCaseInsensitiveContains(query) {
+            return .init(content: hit.fileName.map { "Document: " + $0 } ?? (existing.isEmpty ? "Document" : existing), query: query)
+        }
+        if hit.imagePath != nil && existing.isEmpty { return .init(content: "Photo", query: "") }
+        return .init(content: existing.isEmpty ? "Message" : existing, query: query)
+    }
 
     var body: some View {
         Button(action: onPress) {
-            HStack(spacing: 12) {
-                ZStack(alignment: .bottomTrailing) {
-                    RowAvatar(
-                        name: hit.searchSenderName,
-                        colorName: hit.anon == true ? nil : hit.sender?.color,
-                        photoPath: hit.anon == true ? nil : hit.sender?.avatar,
-                        size: 40,
-                        personID: hit.anon == true ? nil : hit.sender?.id,
-                    )
-                    if hit.isGroup == true {
-                        Image(systemName: "person.2")
-                            .font(.system(size: 8, weight: .bold))
-                            .foregroundStyle(PulseTheme.textSecondary)
-                            .frame(width: 16, height: 16)
-                            .background(Circle().fill(PulseTheme.chipFill))
-                            .overlay(Circle().strokeBorder(PulseTheme.badgeRing, lineWidth: 2))
-                            .offset(x: 4, y: 4)
-                    }
-                }
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text(hit.conversationName ?? "Chat")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(PulseTheme.titleOnPanel)
-                            .lineLimit(1)
-                        Spacer(minLength: 8)
-                        Text(PulseFormat.listStamp(hit.createdAt))
-                            .font(.system(size: 11))
-                            .foregroundStyle(PulseTheme.textTertiary)
-                    }
-                    snippet
+            HStack(alignment: .top, spacing: 9) {
+                RowAvatar(name: hit.searchSenderName, colorName: hit.anon == true ? nil : hit.sender?.color,
+                    photoPath: hit.anon == true ? nil : hit.sender?.avatar,
+                    size: 36, personID: hit.anon == true ? nil : hit.sender?.id)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(room).font(.subheadline.weight(.semibold)).foregroundStyle(ink)
+                    hitMetadata
+                    Text(attributedExcerpt).font(.callout)
+                        .lineLimit(3).foregroundStyle(ink)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+                if isOpening { ProgressView().tint(accent).controlSize(.small).accessibilityHidden(true) }
+                else { ChatInk.chevronRight.glyph(13).foregroundStyle(quiet) }
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 10)
+            .padding(.horizontal, 3)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .buttonStyle(PulseButtonStyle())
-        .accessibilityLabel("Message in \(hit.conversationName ?? "chat")")
+        .buttonStyle(.plain)
+        .accessibilityLabel("Message in \(room)")
+        .accessibilityValue(([sender, stamp.isEmpty ? nil : stamp, excerpt.readingText]).compactMap { $0 }.joined(separator: ", "))
+        .accessibilityHint(isOpening ? "Opening result" : "Opens this message in its chat")
     }
 
-    @ViewBuilder
-    private var snippet: some View {
-        let deleted = hit.deletedAt != nil
-        let content = hit.interactionPreview ?? hit.content ?? ""
-        let isFileHit = hit.filePath != nil
-        let captionMatches = !content.isEmpty && content.localizedCaseInsensitiveContains(query)
-        if deleted {
-            Text("Deleted message")
-                .font(.system(size: 13).italic())
-                .foregroundStyle(PulseTheme.textTertiary)
-                .lineLimit(1)
-        } else if hit.imagePath != nil && content.isEmpty {
-            Text("Photo")
-                .font(.system(size: 13))
-                .foregroundStyle(PulseTheme.textSecondary)
-                .lineLimit(1)
-        } else if isFileHit && !captionMatches {
-            HighlightedSnippet(
-                content: hit.fileName.map { "Document - \($0)" } ?? (content.isEmpty ? "Document" : content),
-                query: query,
-            )
-        } else {
-            HighlightedSnippet(content: content, query: query)
+    private var hitMetadata: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 5) { hitMetadataParts }.fixedSize(horizontal: true, vertical: false)
+            VStack(alignment: .leading, spacing: 2) { hitMetadataParts }
         }
+        .font(.caption).foregroundStyle(quiet)
+    }
+
+    @ViewBuilder private var hitMetadataParts: some View {
+        if let sender { Text(sender) }
+        if !stamp.isEmpty { Text(stamp).monospacedDigit() }
+    }
+
+    private var attributedExcerpt: AttributedString {
+        var highlighted = AttributedString(excerpt.match)
+        highlighted.foregroundColor = accent
+        highlighted.inlinePresentationIntent = .stronglyEmphasized
+        return AttributedString(excerpt.before) + highlighted + AttributedString(excerpt.after)
     }
 }
 
@@ -3117,16 +3205,6 @@ final class ChatsViewModel: ObservableObject {
 
     var subscribedChannelCount: Int {
         rows.filter { $0.isGroup && ($0.conv.broadcastMode == true) }.count
-    }
-
-    var showNoMatches: Bool {
-        let deferred = deferredQuery
-        if deferred.count < 2 { return true }
-        if serverSearching { return false }
-        // R77 - live PEOPLE hits are real matches too.
-        if !peopleMatches.isEmpty { return false }
-        if let hits = serverHits { return hits.isEmpty && !searchHasOlder }
-        return false // An unavailable remote search is not proof of no matches.
     }
 
     var folderCounts: [String: Int] {

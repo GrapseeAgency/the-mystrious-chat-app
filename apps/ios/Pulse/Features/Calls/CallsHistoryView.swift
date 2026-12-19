@@ -21,12 +21,29 @@ struct CallsHistoryView: View {
     @Environment(\.pulseRaisedContrast) private var stronger
     @Environment(\.colorSchemeContrast) private var contrast
     private var soft: Bool { theme == .glass }
+    private var actionInk: Color {
+        if soft { return PulseSoftSurface.accent }
+        return theme.seasonalAppearance != nil ? PulseTheme.readingSeasonAction : .primary
+    }
+    private var quietInk: Color { soft ? PulseSoftSurface.quiet : .secondary }
+    private var ownsVisibleHistory: Bool {
+        guard let store = session.store, ownerEpoch == session.sessionGeneration else { return false }
+        return session.ownsSignedRoomRead(session.api, generation: session.sessionGeneration, store: store)
+    }
+    private var visibleRows: [CallLogEntry] { ownsVisibleHistory ? rows : [] }
+    private var displayedError: String? {
+        if !ownsVisibleHistory && !loading {
+            return loadError ?? "The current session couldn’t confirm your call history."
+        }
+        return loadError
+    }
     /// R2-D - web calls-page.tsx `onOpenConversation(item.conversationId)`
     /// parity: the consumer closes the sheet and routes into the chat.
     var onOpenConversation: ((String) -> Void)? = nil
     var embedded = false
 
     @State private var loading = true
+    @State private var confirmed = false
     @State private var refreshTicket = UUID()
     @State private var ownerEpoch: UUID?
     @State private var rows: [CallLogEntry] = []
@@ -60,7 +77,7 @@ struct CallsHistoryView: View {
                 .frame(maxWidth: .infinity, alignment: .top)
             }
             .foregroundStyle(soft ? PulseSoftSurface.ink : Color.primary)
-            .tint(soft ? PulseSoftSurface.accent : PulseTheme.emberGlowTop)
+            .tint(actionInk)
             .background {
                 if soft {
                     PulseSoftSurface.floor.ignoresSafeArea()
@@ -82,63 +99,93 @@ struct CallsHistoryView: View {
     }
 
     private var directHistory: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Direct calls")
-                .font(.headline)
-                .accessibilityAddTraits(.isHeader)
-            VStack(alignment: .leading, spacing: 0) {
-                if let loadError {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(loadError).font(.subheadline)
-                            .foregroundStyle(soft ? PulseSoftSurface.quiet : Color.secondary)
-                        Button("Retry direct calls") { Task { await refresh() } }
-                            .frame(minHeight: 44)
-                    }
-                    .padding(12)
-                } else if rows.isEmpty {
-                    Group {
-                        if loading {
-                            ProgressView("Loading direct calls…")
-                        } else {
-                            HStack(spacing: 9) {
-                                ChatInk.call.glyph(18)
-                                Text("No direct calls yet")
-                            }
-                            .foregroundStyle(soft ? PulseSoftSurface.quiet : Color.secondary)
-                        }
-                    }
-                    .font(.subheadline)
-                    .padding(16)
+        let visible = visibleRows
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Text("Direct calls").font(.headline).accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 5)
+                refreshButton
+            }
+            if let displayedError {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(visible.isEmpty ? "Couldn’t load direct calls" : "Showing saved call history")
+                        .font(.subheadline.weight(.semibold))
+                    Text(displayedError).font(.footnote).foregroundStyle(quietInk)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(12)
+                .background(soft ? PulseSoftSurface.control : PulseTheme.glassFill,
+                            in: RoundedRectangle(cornerRadius: 14))
+            }
+            if visible.isEmpty && (loading || (displayedError == nil && !confirmed)) {
+                ProgressView("Loading direct calls…").font(.subheadline).padding(12)
+            } else if visible.isEmpty && displayedError == nil && confirmed {
+                HStack(spacing: 9) {
+                    ChatInk.call.glyph(18)
+                    Text("No direct calls yet").font(.subheadline)
+                }
+                .foregroundStyle(quietInk)
+                .padding(12)
+            }
+            if !visible.isEmpty {
                 LazyVStack(spacing: 0) {
-                    ForEach(rows) { row in
-                        if row.id != rows.first?.id {
+                    ForEach(visible) { row in
+                        if row.id != visible.first?.id {
                             Divider().overlay(soft ? PulseSoftSurface.stroke : Color.clear)
                                 .padding(.leading, 62)
                         }
                         CallHistoryRow(
                             row: row,
                             redialBusy: redialBusyId == row.id,
-                            onOpen: {
-                                guard ownerEpoch == session.sessionGeneration else { return }
-                                PulseHaptics.tap()
-                                onOpenConversation?(row.conversationId)
+                            redialDisabled: redialBusyId != nil,
+                            onOpen: onOpenConversation.map { open in
+                                {
+                                    guard visibleRows.contains(where: { $0.id == row.id }) else { return }
+                                    PulseHaptics.tap()
+                                    open(row.conversationId)
+                                }
                             },
                             onRedial: { redial(row) }
                         )
                     }
                 }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(soft ? PulseSoftSurface.panel : PulseTheme.emberChrome.opacity(0.78), in: RoundedRectangle(cornerRadius: 20))
-            .overlay {
-                if stronger || contrast == .increased {
-                    RoundedRectangle(cornerRadius: 20)
-                        .strokeBorder(soft ? PulseSoftSurface.strongStroke : Color.primary.opacity(0.65))
-                        .allowsHitTesting(false)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(soft ? PulseSoftSurface.panel : PulseTheme.readingSeasonField,
+                            in: RoundedRectangle(cornerRadius: 18))
+                .overlay {
+                    if stronger || contrast == .increased {
+                        RoundedRectangle(cornerRadius: 18)
+                            .strokeBorder(soft ? PulseSoftSurface.strongStroke : Color.primary.opacity(0.65))
+                            .allowsHitTesting(false)
+                    }
                 }
             }
         }
+    }
+
+    private var refreshButton: some View {
+        Button {
+            Task { await refresh() }
+        } label: {
+            HStack(spacing: 5) {
+                if loading {
+                    ProgressView().controlSize(.small).accessibilityHidden(true)
+                } else {
+                    ChatInk.retry.glyph(18)
+                }
+                if displayedError != nil { Text("Retry").font(.footnote.weight(.semibold)) }
+            }
+            .foregroundStyle(actionInk)
+            .padding(.horizontal, displayedError == nil ? 0 : 8)
+            .frame(minWidth: 44, minHeight: 44)
+            .background(soft ? PulseSoftSurface.control : PulseTheme.glassFill, in: RoundedRectangle(cornerRadius: 13))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(loading)
+        .accessibilityLabel(loading ? "Refreshing direct calls" :
+            displayedError != nil ? "Retry direct calls" : "Refresh direct calls")
+        .accessibilityIdentifier("calls.direct.refresh")
     }
 
     /// Cache first (instant paint), then the server (truth) - the store
@@ -146,27 +193,35 @@ struct CallsHistoryView: View {
     @MainActor private func refresh() async {
         let epoch = session.sessionGeneration, ticket = UUID()
         if ownerEpoch != epoch {
-            rows = []; loadError = nil; redialBusyId = nil
+            rows = []; loadError = nil; redialBusyId = nil; confirmed = false
             ownerEpoch = epoch
         }
         refreshTicket = ticket
         loading = true
         defer { if refreshTicket == ticket { loading = false } }
-        if let store = session.store, let cached = try? store.callLog() {
-            rows = cached
-        }
         guard let viewer = session.viewer, let store = session.store else {
-            loadError = "Call history is not available for this session."
+            confirmed = false
+            rows = []
+            loadError = "Sign in again to view your call history."
             return
         }
         let client = session.api
-        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else {
+            confirmed = false
+            rows = []
+            loadError = "The current session couldn’t confirm your call history."
+            return
+        }
+        if let cached = try? store.callLog(), !cached.isEmpty {
+            rows = cached
+        }
         do {
             let items = try await client.callHistory(userId: viewer.id)
             guard !Task.isCancelled, refreshTicket == ticket,
                   session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
             try store.syncCallLog(from: items)
             rows = try store.callLog()
+            confirmed = true
             loadError = nil
         } catch {
             guard !Task.isCancelled, refreshTicket == ticket,
@@ -179,7 +234,8 @@ struct CallsHistoryView: View {
     /// (conversation id + denormalized peer + voice/video kind), so no
     /// conversation fetch is required. Missing engine → honest toast.
     private func redial(_ row: CallLogEntry) {
-        guard ownerEpoch == session.sessionGeneration, redialBusyId == nil, !row.peerId.isEmpty else { return }
+        guard ownerEpoch == session.sessionGeneration, redialBusyId == nil, !row.peerId.isEmpty,
+              visibleRows.contains(where: { $0.id == row.id }) else { return }
         guard let engine = session.callEngine else {
             session.toasts.show("Calls aren't ready yet - try again in a moment")
             return
@@ -232,27 +288,41 @@ private struct GroupCallHistorySection: View {
             if request.active {
                 if let error {
                     Text(error).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
-                    Button("Retry group calls") { restart() }
+                    Button {
+                        restart()
+                    } label: {
+                        Text("Retry group calls").frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
+                    }
                 } else if let available {
                     if available.items.isEmpty {
                         Text(path.count == 1 ? "No group calls joined in the last 90 days." : "No more group calls.")
                             .foregroundStyle(PulseTheme.textSecondary)
                     }
                     ForEach(available.items) { row in
-                        Button { selected = row } label: {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(row.name).font(.body)
-                                Text(row.kind == "video" ? "Video · Joined" : "Voice · Joined")
-                                if let joined = row.joinedDate {
-                                    Text(joined, format: .dateTime.month().day().year().hour().minute())
-                                }
+                        let label = VStack(alignment: .leading, spacing: 3) {
+                            Text(row.name).font(.body.weight(.medium))
+                            Text(row.kind == "video" ? "Video · Joined" : "Voice · Joined")
+                                .font(.footnote).foregroundStyle(.secondary)
+                            if let joined = row.joinedDate {
+                                Text(joined, format: .dateTime.month().day().year().hour().minute())
+                                    .font(.caption).foregroundStyle(.secondary)
                             }
-                            .foregroundStyle(PulseTheme.textSecondary)
                         }
-                        .disabled(selected != nil || onOpenRoom == nil)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
+                        if onOpenRoom != nil {
+                            Button { selected = row } label: { label }
+                                .buttonStyle(.plain)
+                                .disabled(selected != nil)
+                                .accessibilityHint("Opens the group chat")
+                        } else {
+                            label.accessibilityElement(children: .combine)
+                        }
                     }
                     let actions = ViewThatFits(in: .horizontal) {
                         HStack(spacing: 16) { pagination(available.nextCursor) }
+                            .fixedSize(horizontal: true, vertical: false)
                         VStack(alignment: .leading) { pagination(available.nextCursor) }
                     }
                     actions.disabled(selected != nil)
@@ -322,108 +392,127 @@ private struct GroupCallHistorySection: View {
 
 private struct CallHistoryRow: View {
     @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var contrast
     private var soft: Bool { theme == .glass }
-    private var accent: Color { soft ? PulseSoftSurface.accent : PulseTheme.emberGlowTop }
+    private var accent: Color {
+        if soft { return PulseSoftSurface.accent }
+        return theme.seasonalAppearance != nil ? PulseTheme.readingSeasonAction : .primary
+    }
+    private var quiet: Color { soft ? PulseSoftSurface.quiet : .secondary }
+
     let row: CallLogEntry
-    var redialBusy: Bool = false
-    /// R2-D - reopen the chat (web calls-page row tap parity).
-    var onOpen: () -> Void = {}
-    /// R2-D - place a fresh outgoing call to the row's peer.
-    var onRedial: () -> Void = {}
+    let redialBusy: Bool
+    let redialDisabled: Bool
+    let onOpen: (() -> Void)?
+    let onRedial: () -> Void
 
     var body: some View {
-        HStack(spacing: 8) {
-            Button(action: onOpen) {
-                HStack(spacing: 12) {
-                    ZStack {
-                        Circle()
-                            .fill(soft ? PulseSoftSurface.control : accent.opacity(0.14))
-                            .frame(width: 40, height: 40)
-                        Text(initials)
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(accent)
-                    }
-                    .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(row.peerName)
-                            .font(.body.weight(.medium))
-                            .fixedSize(horizontal: false, vertical: true)
-                        Label(label, systemImage: directionIcon)
-                            .font(.footnote)
-                            .foregroundStyle(tint)
-                    }
-                    Spacer(minLength: 0)
-                }
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("\(row.peerName), \(label)")
-
-            if row.peerId.isEmpty {
-                ChatInk.call.glyph(16).foregroundStyle(.secondary)
+        let stack = textSize >= .xxLarge
+        let layout = stack ? AnyLayout(VStackLayout(alignment: .leading, spacing: 5))
+            : AnyLayout(HStackLayout(spacing: 8))
+        layout {
+            if let onOpen, !row.conversationId.isEmpty {
+                Button(action: onOpen) { identity }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Open chat with \(peerName)")
+                    .accessibilityValue(accessibilityDetail)
             } else {
+                identity.accessibilityElement(children: .ignore)
+                    .accessibilityLabel(peerName)
+                    .accessibilityValue(accessibilityDetail)
+            }
+            if !row.peerId.isEmpty {
                 Button(action: onRedial) {
-                    Group {
-                        if redialBusy {
-                            ProgressView().tint(accent).controlSize(.small)
-                        } else {
-                            (row.kind == "video" ? ChatInk.video : ChatInk.call).glyph(18).foregroundStyle(accent)
+                    HStack(spacing: 6) {
+                        if redialBusy { ProgressView().tint(accent).controlSize(.small).accessibilityHidden(true) }
+                        else { (video ? ChatInk.video : ChatInk.call).glyph(18) }
+                        if stack { Text(redialBusy ? "Starting call…" : "Redial").font(.footnote.weight(.semibold)) }
+                    }
+                    .foregroundStyle(accent)
+                    .padding(.horizontal, stack ? 8 : 0)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .background(soft ? PulseSoftSurface.control : PulseTheme.glassFill,
+                                in: RoundedRectangle(cornerRadius: 13))
+                    .overlay {
+                        if raised || contrast == .increased {
+                            RoundedRectangle(cornerRadius: 13)
+                                .strokeBorder(soft ? PulseSoftSurface.strongStroke : accent.opacity(0.68))
+                                .allowsHitTesting(false)
                         }
                     }
-                    .frame(width: 44, height: 44)
-                    .background(Circle().fill(soft ? PulseSoftSurface.control : accent.opacity(0.12)))
+                    .contentShape(Rectangle())
                 }
-                .buttonStyle(.borderless)
-                .disabled(redialBusy)
-                .accessibilityLabel(redialBusy ? "Starting call" : "Redial \(row.peerName)")
+                .buttonStyle(.plain)
+                .disabled(redialDisabled)
+                .accessibilityLabel(redialBusy ? "Starting call to \(peerName)" :
+                    "Redial \(peerName), \(video ? "video call" : "voice call")")
+                .accessibilityHint(redialBusy ? "" : "Starts a new call")
+                .accessibilityIdentifier("calls.direct.redial.\(row.id)")
             }
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, 7)
         .padding(.horizontal, 12)
         .accessibilityElement(children: .contain)
     }
 
-    private var initials: String {
-        let parts = row.peerName.trimmingCharacters(in: .whitespaces).split(separator: " ")
-        let joined = parts.prefix(2).compactMap { $0.first }.map { String($0).uppercased() }.joined()
-        return joined.isEmpty ? "?" : joined
-    }
-
-    /// The 8 directive cases → (icon, label, tint).
-    private var directionIcon: String {
-        switch (row.outgoing, row.status) {
-        case (true, "completed"): return "arrow.up.right"
-        case (true, "declined"): return "arrow.up.right"
-        case (true, _): return "arrow.up.right"
-        case (false, "missed"): return "arrow.down.right"
-        case (false, _): return "arrow.down.right"
+    private var identity: some View {
+        HStack(spacing: 10) {
+            Circle()
+                .fill(soft ? PulseSoftSurface.control : PulseTheme.glassFill)
+                .frame(width: 40, height: 40)
+                .overlay {
+                    Text(PulseFormat.initials(of: peerName))
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(accent)
+                }
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(peerName).font(.body.weight(.medium)).fixedSize(horizontal: false, vertical: true)
+                Text(status).font(.footnote).foregroundStyle(statusInk)
+                if let details { Text(details).font(.caption).foregroundStyle(quiet) }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .contentShape(Rectangle())
     }
 
-    private var label: String {
-        let duration = formatCallDuration(row.durationSec)
-        switch (row.outgoing, row.status) {
-        case (true, "completed"):
-            return duration.isEmpty ? "Outgoing" : "Outgoing · \(duration)"
-        case (true, "declined"):
-            return "Declined"
-        case (true, _):
-            return "No answer"
-        case (false, "completed"):
-            return duration.isEmpty ? "Incoming" : "Incoming · \(duration)"
-        case (false, "declined"):
-            return "Declined"
-        case (false, _):
-            return "Missed"
-        }
+    private var video: Bool { row.kind == "video" }
+
+    private var peerName: String {
+        let name = row.peerName.trimmingCharacters(in: .whitespacesAndNewlines)
+        return name.isEmpty ? "Unknown caller" : name
     }
 
-    private var tint: Color {
+    private var status: String {
+        let verb: String
         switch row.status {
-        case "completed": return soft ? PulseSoftSurface.quiet : PulseTheme.emberOnline
-        default: return soft ? PulseSoftSurface.failure : Color(red: 0.88, green: 0.11, blue: 0.28)
+        case "completed": verb = row.outgoing ? "Outgoing" : "Incoming"
+        case "declined": verb = "Declined"
+        case "missed": verb = row.outgoing ? "No answer" : "Missed"
+        default: verb = row.outgoing ? "Outgoing" : "Incoming"
         }
+        return verb + (video ? " · Video" : " · Voice")
+    }
+
+    private var details: String? {
+        let date = PulseFormat.date(row.startedAt).map {
+            $0.formatted(date: .abbreviated, time: .shortened)
+        }
+        let duration = row.status == "completed" && row.durationSec > 0 ? formatCallDuration(row.durationSec) : nil
+        let pieces = [date, duration].compactMap { $0 }
+        return pieces.isEmpty ? nil : pieces.joined(separator: " · ")
+    }
+
+    private var accessibilityDetail: String {
+        [status, details].compactMap { $0 }.joined(separator: ", ")
+    }
+
+    private var statusInk: Color {
+        guard row.status == "missed" || row.status == "declined" else { return quiet }
+        return soft ? PulseSoftSurface.failure : quiet
     }
 }
 
