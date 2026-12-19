@@ -26,11 +26,14 @@ jobs:
             /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Maple-Where-Years-Settle.blend
             /assets/tree-birds/tree/reconstruction/r8/maple/Source/five_and_seven.py
             /assets/tree-birds/tree/reconstruction/r8/maple/Source/morph-v1.json
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/archive_wide.py
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py
       - name: Create and reopen the native Maple master without repository credentials
         shell: bash
         env:
           R7_MASTER: assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Maple-Where-Years-Settle.blend
           MAPLE_SOURCE: assets/tree-birds/tree/reconstruction/r8/maple/Source
+          CODEC_SOURCE: assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source
         run: |
           set -euo pipefail
           base="$RUNNER_TEMP/maple-r8-native"
@@ -41,6 +44,9 @@ jobs:
           test "$(git hash-object "$MAPLE_SOURCE/morph-v1.json")" = '7ee1e48e70b84e156196b94d3be6abeca8b23148'
           cp "$R7_MASTER" "$base/input/r7.blend"
           cp "$MAPLE_SOURCE/five_and_seven.py" "$MAPLE_SOURCE/morph-v1.json" "$base/input/"
+          test "$(git hash-object "$CODEC_SOURCE/archive_wide.py")" = 'bfbbe7112dce66cc88cd17d49e7014fdc4c028ae'
+          test "$(git hash-object "$CODEC_SOURCE/validate_portable.py")" = '87e064c42d4aaac72ea1999bc412949a013d32c6'
+          cp "$CODEC_SOURCE/archive_wide.py" "$CODEC_SOURCE/validate_portable.py" "$base/input/"
           cat >"$base/input/verify_reopen.py" <<'PY'
           import json
           import math
@@ -136,8 +142,8 @@ jobs:
             "$image" sh -eu -c '
               export DEBIAN_FRONTEND=noninteractive
               apt-get update -qq
-              apt-get install -y --no-install-recommends blender=4.3.2+dfsg-2 blender-data=4.3.2+dfsg-2 python3-numpy=1:2.2.4+ds-1
-              dpkg-query -W blender blender-data python3-numpy
+              apt-get install -y --no-install-recommends blender=4.3.2+dfsg-2 blender-data=4.3.2+dfsg-2 python3-numpy=1:2.2.4+ds-1 python3-zstandard=0.23.0-4 libzstd1=1.5.7+dfsg-1+deb13u1 zstd=1.5.7+dfsg-1+deb13u1
+              dpkg-query -W blender blender-data python3-numpy python3-zstandard libzstd1 zstd
               blender --background --factory-startup --disable-autoexec --python-exit-code 17 \
                 --python-expr "import bpy, numpy; assert bpy.app.version[:3] == (4, 3, 2); print(numpy.__version__)"
               blender --background --factory-startup --disable-autoexec /input/r7.blend -t 2 \
@@ -146,21 +152,43 @@ jobs:
                 --python-exit-code 17 --python-expr "import sys; sys.path.insert(0, \"/input\")" \
                 --python /input/verify_reopen.py -- /input/r7.blend /out/maple.blend \
                 /input/morph-v1.json /out/author.json /out/receipt.json
+              python3 -c "import zstandard as z; assert z.ZSTD_VERSION == (1, 5, 7); print(z.__version__, z.ZSTD_VERSION)"
+              python3 /input/archive_wide.py /out/maple.blend /out/maple-packed.blend /out/archive-codec.json 17 40
+              python3 /input/validate_portable.py /out/maple-packed.blend /out/archive-codec.json
+              zstd --quiet --decompress --stdout -- /out/maple.blend > /out/original-native.bytes
+              zstd --quiet --decompress --stdout -- /out/maple-packed.blend > /out/packed-native.bytes
+              cmp /out/original-native.bytes /out/packed-native.bytes
+              sha256sum /out/packed-native.bytes > /out/decoded.sha256
+              stat -c %s /out/packed-native.bytes > /out/decoded.size
+              blender --background --factory-startup --disable-autoexec /input/r7.blend -t 2 \
+                --python-exit-code 17 --python-expr "import sys; sys.path.insert(0, \"/input\")" \
+                --python /input/verify_reopen.py -- /input/r7.blend /out/maple-packed.blend \
+                /input/morph-v1.json /out/author.json /out/packed-receipt.json
             '
-          bytes="$(stat -c %s "$base/out/maple.blend")"
-          digest="$(sha256sum "$base/out/maple.blend" | cut -d" " -f1)"
-          printf 'Reopened Maple master: %s bytes SHA-256 %s\n' "$bytes" "$digest"
-          printf 'Reopen receipt: %s\n' "$(jq -c '.editable_readback' "$base/out/receipt.json")"
-          test "$(jq -r .saved_sha256 "$base/out/receipt.json")" = "$digest"
-          test "$(jq -r .saved_bytes "$base/out/receipt.json")" = "$bytes"
-          if [ "$bytes" -gt 104857600 ]; then
-            echo 'Ordinary Git size cap exceeded. Not published; no Git LFS or billing action taken.'
-            exit 1
-          fi
+          raw_sha="$(sha256sum "$base/out/maple.blend" | cut -d" " -f1)"
+          raw_size="$(stat -c %s "$base/out/maple.blend")"
+          bytes="$(stat -c %s "$base/out/maple-packed.blend")"
+          digest="$(sha256sum "$base/out/maple-packed.blend" | cut -d" " -f1)"
+          decoded_sha="$(cut -d" " -f1 "$base/out/decoded.sha256")"
+          decoded_size="$(cat "$base/out/decoded.size")"
+          test "$raw_sha" = "$(jq -r .saved_sha256 "$base/out/author.json")"
+          test "$raw_sha" = "$(jq -r .input_sha256 "$base/out/archive-codec.json")"
+          test "$digest" = "$(jq -r .archive_sha256 "$base/out/archive-codec.json")"
+          test "$decoded_sha" = "$(jq -r .native_uncompressed_sha256 "$base/out/archive-codec.json")"
+          test "$bytes" = "$(jq -r .bytes "$base/out/archive-codec.json")"
+          test "$bytes" = "$(jq -r .saved_bytes "$base/out/packed-receipt.json")"
+          test "$bytes" -le 104857600
+          printf 'Raw Blender save %s B SHA-256 %s; publishable .blend %s B SHA-256 %s\n' "$raw_size" "$raw_sha" "$bytes" "$digest"
+          printf 'Identical decoded native data %s B SHA-256 %s\n' "$decoded_size" "$decoded_sha"
           jq --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             --arg sources '745e0bca4fd94f71af640f990aad8f29f11d1172' \
-            '. + {github_actions_run: $run, reconstruction_source_checkout: $sources}' \
-            "$base/out/receipt.json" >"$base/out/final-receipt.json"
+            --arg sha "$digest" --arg raw_sha "$raw_sha" --argjson raw_bytes "$raw_size" \
+            --argjson native_bytes "$decoded_size" --slurpfile codec "$base/out/archive-codec.json" \
+            '. + {saved_sha256: $sha, github_actions_run: $run, reconstruction_source_checkout: $sources,
+              generated_before_repack: {sha256: $raw_sha, bytes: $raw_bytes},
+              native_seekable_zstd: ($codec[0] + {decoded_byte_equality: true, native_uncompressed_bytes: $native_bytes,
+                debian_python_zstandard: "0.23.0-4", debian_zstd: "1.5.7+dfsg-1+deb13u1"})}' \
+            "$base/out/packed-receipt.json" >"$base/out/final-receipt.json"
       - name: Publish only the native master and receipt by nonforce Git push
         shell: bash
         env:
@@ -187,7 +215,7 @@ jobs:
           test ! -e "$RECEIPT_REPO_PATH"
           test -z "$(git ls-tree --name-only HEAD "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH")"
           mkdir -p "$(dirname "$MASTER_REPO_PATH")"
-          cp "$base/out/maple.blend" "$MASTER_REPO_PATH"
+          cp "$base/out/maple-packed.blend" "$MASTER_REPO_PATH"
           cp "$base/out/final-receipt.json" "$RECEIPT_REPO_PATH"
           git add --sparse -- "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH"
           expected="$(printf '%s\n' "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH" | LC_ALL=C sort)"
@@ -219,7 +247,29 @@ jobs:
           test "$(git rev-parse FETCH_HEAD)" = "$commit"
           git cat-file blob "$commit:$MASTER_REPO_PATH" >"$base/remote-maple.blend"
           git cat-file blob "$commit:$RECEIPT_REPO_PATH" >"$base/remote-receipt.json"
-          cmp "$base/out/maple.blend" "$base/remote-maple.blend"
+          cmp "$base/out/maple-packed.blend" "$base/remote-maple.blend"
           cmp "$base/out/final-receipt.json" "$base/remote-receipt.json"
           printf 'Independent GitHub readback of %s: %s bytes; SHA-256 ' "$commit" "$(stat -c %s "$base/remote-maple.blend")"
           sha256sum "$base/remote-maple.blend"
+          mkdir "$base/fresh-reopen-input" "$base/fresh-reopen-result"
+          mv "$base/remote-maple.blend" "$base/fresh-reopen-input/maple.blend"
+          cp "$base/out/author.json" "$base/fresh-reopen-input/"
+          jq '.native_seekable_zstd' "$base/remote-receipt.json" >"$base/fresh-reopen-input/codec.json"
+          image=docker.io/library/debian@sha256:110eb7328fd5fe79e6ffe98b9049db1d444f645f6978f5b3575aefdf998d4dea
+          docker run --rm --platform linux/amd64 \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/fresh-reopen-input,dst=/fresh,readonly" \
+            --mount "type=bind,src=$base/fresh-reopen-result,dst=/result" \
+            "$image" sh -eu -c '
+              export DEBIAN_FRONTEND=noninteractive
+              apt-get update -qq
+              apt-get install -y --no-install-recommends blender=4.3.2+dfsg-2 blender-data=4.3.2+dfsg-2 python3-numpy=1:2.2.4+ds-1 python3-zstandard=0.23.0-4 libzstd1=1.5.7+dfsg-1+deb13u1 zstd=1.5.7+dfsg-1+deb13u1
+              python3 /input/validate_portable.py /fresh/maple.blend /fresh/codec.json
+              blender --background --factory-startup --disable-autoexec /input/r7.blend -t 2 \
+                --python-exit-code 17 --python-expr "import sys; sys.path.insert(0, \"/input\")" \
+                --python /input/verify_reopen.py -- /input/r7.blend /fresh/maple.blend \
+                /input/morph-v1.json /fresh/author.json /result/reopened.json
+            '
+          jq -e '.editable_readback.reopened == true and .editable_readback.original_variant_identities == 19 and .editable_readback.preserved_carrier_points == 49633' \
+            "$base/fresh-reopen-result/reopened.json"
+          echo 'Fresh GitHub copy decoded to the original native stream hash and passed the full Blender reopen check.'
