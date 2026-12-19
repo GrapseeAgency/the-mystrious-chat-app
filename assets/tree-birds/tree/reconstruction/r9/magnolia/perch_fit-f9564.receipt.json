@@ -1,0 +1,119 @@
+{
+  "schema": "magnolia-r9-ambient-perch-candidate-v1",
+  "source_parent_sha256": "1c4ca946f932984fe4e20cd65811831641d342ccf759ccd3c99b7858c38d88ed",
+  "magnolia_r9_crown_source_commit": "69a487b8aa2b16310613713a47468ed0f8682247",
+  "magnolia_r9_author_source_commit": "d33002812f19ac110147aea4fb8c663cabeff731",
+  "frame": 9564,
+  "blender": "4.3.2",
+  "asset_id": "anuxeve.avifauna.ordinary.v1",
+  "reference_glb_sha256": "4fa568674d48026db591533bd174a4aedf2792d30285f54015fe82fe54059f08",
+  "scope": "Existing actual evaluated adult-winter candidate crown only; two bark rays per compatible twig sample, grip geometry and camera fit. Candidate count includes multiple fractions of some branch segments and is not a bird count. This receipt does not establish any imported bird, motion, all-frame support, branch mechanical strength, master save, or installed-app behavior.",
+  "scenes": {
+    "orchard": {
+      "candidate_positions": 56,
+      "examples": [
+        {
+          "branch_id": "trunk-lateBasal-lateSkirtRight-0-1",
+          "ring_index": 3,
+          "ring_fraction": 0.5,
+          "mean_radius_m": 0.0033871140146388297,
+          "inter_foot_radius_difference_m": 0.00002839269184723523,
+          "local_slope_deg": 1.6890423064893163
+        },
+        {
+          "branch_id": "trunk-lateBasal-lateSkirtRight-0-1",
+          "ring_index": 3,
+          "ring_fraction": 0.67,
+          "mean_radius_m": 0.00337062138265087,
+          "inter_foot_radius_difference_m": 0.00002862758568124204,
+          "local_slope_deg": 1.6890423064893163
+        },
+        {
+          "branch_id": "trunk-lateSkirtLeft-0-3",
+          "ring_index": 4,
+          "ring_fraction": 0.5,
+          "mean_radius_m": 0.0028601079104617943,
+          "inter_foot_radius_difference_m": 0.00004062146660952599,
+          "local_slope_deg": 16.060490518117316
+        },
+        {
+          "branch_id": "trunk-lateSkirtLeft-0-3",
+          "ring_index": 4,
+          "ring_fraction": 0.33,
+          "mean_radius_m": 0.0028822183809286027,
+          "inter_foot_radius_difference_m": 0.00004082025464164892,
+          "local_slope_deg": 16.060490518117316
+        },
+        {
+          "branch_id": "trunk-lateSkirtLeft-0-3",
+          "ring_index": 4,
+          "ring_fraction": 0.67,
+          "mean_radius_m": 0.0028379822774417416,
+          "inter_foot_radius_difference_m": 0.00004085057974813691,
+          "local_slope_deg": 16.060490518117316
+        },
+        {
+          "branch_id": "trunk-5-4-0",
+          "ring_index": 3,
+          "ring_fraction": 0.67,
+          "mean_radius_m": 0.00409927439111148,
+          "inter_foot_radius_difference_m": 0.0000558348838448873,
+          "local_slope_deg": 17.4244248793803
+        }
+      ]
+    },
+    "profile": {
+      "candidate_positions": 37,
+      "examples": [
+        {
+          "branch_id": "trunk-1-2-0-0",
+          "ring_index": 5,
+          "ring_fraction": 0.33,
+          "mean_radius_m": 0.0032688053778611127,
+          "inter_foot_radius_difference_m": 0.000027210208641059025,
+          "local_slope_deg": 24.395900149230602
+        },
+        {
+          "branch_id": "trunk-lateBasal-3-0-0",
+          "ring_index": 4,
+          "ring_fraction": 0.67,
+          "mean_radius_m": 0.003155487060403731,
+          "inter_foot_radius_difference_m": 0.00004503577630150151,
+          "local_slope_deg": 15.717947484219941
+        },
+        {
+          "branch_id": "trunk-lateBasal-3-0-0",
+          "ring_index": 4,
+          "ring_fraction": 0.5,
+          "mean_radius_m": 0.0031890704055951187,
+          "inter_foot_radius_difference_m": 0.00004503577630150194,
+          "local_slope_deg": 15.717947484219941
+        },
+        {
+          "branch_id": "trunk-lateBasal-3-0-0",
+          "ring_index": 4,
+          "ring_fraction": 0.33,
+          "mean_radius_m": 0.0032226150571671424,
+          "inter_foot_radius_difference_m": 0.000045035776301502375,
+          "local_slope_deg": 15.717947484219941
+        },
+        {
+          "branch_id": "trunk-1-3-3",
+          "ring_index": 3,
+          "ring_fraction": 0.67,
+          "mean_radius_m": 0.003614522137450572,
+          "inter_foot_radius_difference_m": 0.00005664957690943969,
+          "local_slope_deg": 19.4590570725771
+        },
+        {
+          "branch_id": "trunk-1-2-lateBridge-0",
+          "ring_index": 4,
+          "ring_fraction": 0.33,
+          "mean_radius_m": 0.003319058184337146,
+          "inter_foot_radius_difference_m": 0.00006797524649102818,
+          "local_slope_deg": 6.46826506986944
+        }
+      ]
+    }
+  }
+}
