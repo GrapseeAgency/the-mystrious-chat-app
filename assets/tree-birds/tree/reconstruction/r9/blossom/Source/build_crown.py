@@ -161,9 +161,17 @@ def sample(scene, targets, woody, frame):
     meshes={}
     origins={}
     unmodified=[]
+    visibility={}
     for o in targets:
         evaluated=o.evaluated_get(dg)
         assert np.array_equal(np.asarray(evaluated.matrix_world),np.eye(4)),(frame,o.name,'nonidentity animation')
+        flags=(o.hide_render,o.hide_viewport,evaluated.hide_render,evaluated.hide_viewport)
+        visibility[o.name]=flags
+        if all(flags):
+            # Disabled in both the render and viewport: an unevaluated bank
+            # can still offer its unmodified source points through to_mesh().
+            meshes[o.name]=(0,np.empty((0,3),'f'),'',[])
+            continue
         p=mesh_coords(evaluated)
         if len(p)==0:
             meshes[o.name]=(0,np.empty((0,3),'f'),'',[])
@@ -196,10 +204,10 @@ def sample(scene, targets, woody, frame):
     assert camera is not None
     camera_sig=np.asarray(camera.matrix_world).tolist()
     return dict(meshes=meshes,origins=origins,wood=bounds(widths),unmodified_instance_hash=non_scope.hexdigest(),
-                lens=[camera.name,camera.data.lens,*camera_sig])
+                lens=[camera.name,camera.data.lens,*camera_sig],visibility=visibility)
 
 def measure(a,b,frame):
-    assert a['lens']==b['lens'],frame
+    assert a['lens']==b['lens'] and a['visibility']==b['visibility'],(frame,'lens/visibility changed')
     assert a['unmodified_instance_hash']==b['unmodified_instance_hash'],(frame,'unmodified origins')
     assert a['meshes'].keys()==b['meshes'].keys() and a['origins'].keys()==b['origins'].keys(),(frame,'identity scope')
     mr=ir=mx=0.
@@ -232,13 +240,14 @@ def measure(a,b,frame):
         if frame in EARLY:
             assert np.array_equal(a_trans,b_trans),(frame,'younger origins changed')
         assert np.array_equal(a_trans[a_trans[:,2]<=FOOT[0]],b_trans[a_trans[:,2]<=FOOT[0]]),(frame,'landed origins changed')
-    assert mr<1.5e-5 and ir<1.5e-5,(frame,worst_mesh,mr,ir)
+    assert mr<1.5e-5 and ir<1.5e-5,(frame,worst_mesh,a['visibility'].get(worst_mesh),mr,ir)
     before=np.ptp(np.asarray(a['wood']),axis=0)
     after=np.ptp(np.asarray(b['wood']),axis=0)
     if frame in ADULT:
         assert shifted>30 and float(np.max(after[:2]-before[:2]))>.55,(frame,before,after,shifted)
     return dict(frame=frame,original_vertex_count=nc,original_organ_instances=len(a['origins']),
-                moved_organ_origins=shifted,maximum_sampled_mesh_delta_m=mx,max_mesh_model_residual_m=mr,
+                moved_organ_origins=shifted,inactive_mesh_banks=sum(all(v) for v in a['visibility'].values()),
+                maximum_sampled_mesh_delta_m=mx,max_mesh_model_residual_m=mr,
                 max_instance_model_residual_m=ir,original_wood_span_xyz_m=before.tolist(),
                 changed_wood_span_xyz_m=after.tolist(),matched_camera=a['lens'][0])
 
@@ -251,6 +260,17 @@ def author(args):
     objects,wood,parts=scope(scene)
     woody=wood|parts[CROWN]
     f0,s0=scene.frame_current,scene.frame_subframe
+    def original_data_signature():
+        h=hashlib.sha256()
+        for o in objects:
+            # Validate unchanged raw native data even for banks not visible in
+            # a sampled view; this signature is not used as a geometry result.
+            h.update(o.name.encode());m=o.data
+            p=np.empty(len(m.vertices)*3,'f')
+            if len(p):m.vertices.foreach_get('co',p)
+            h.update(p.tobytes())
+        return h.hexdigest()
+    old_raw=original_data_signature()
     g=create_group()
     mods=[o.modifiers.new(GROUP,'NODES') for o in objects]
     for m in mods:
@@ -266,7 +286,8 @@ def author(args):
         print('YOSHINO_R9_NATIVE',json.dumps(log[-1],sort_keys=True),flush=True)
     scene.frame_set(f0,subframe=s0)
     bpy.context.view_layer.update()
-    report=dict(title=GROUP,parent_master=master.name,parent_sha256=digest,original_r9_recovered=False,
+    assert original_data_signature()==old_raw,'original raw flower/wood data was modified'
+    report=dict(original_raw_mesh_sha256=old_raw,title=GROUP,parent_master=master.name,parent_sha256=digest,original_r9_recovered=False,
                 original_wood_mesh_objects=len(wood),architecture_participants=len(objects),
                 original_corymb_template_group_preserved='Yoshino | r8 recreated corymb wind' in bpy.data.node_groups,
                 native_geometry_readback=log,blender=bpy.app.version_string,
