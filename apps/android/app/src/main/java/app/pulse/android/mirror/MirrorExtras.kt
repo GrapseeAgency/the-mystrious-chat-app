@@ -70,7 +70,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
@@ -1678,96 +1682,66 @@ internal fun MirrorSheet(
     title: String,
     onDismiss: () -> Unit,
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
+) = MirrorMeasuredSheet(title, onDismiss, dismissEnabled = true, content = content)
+
+/** A common native sheet: dragging the header does not steal vertical scroll
+ * from its forms or lists. A committing review may temporarily retain focus. */
+@Composable
+internal fun MirrorMeasuredSheet(
+    title: String, onDismiss: () -> Unit, dismissEnabled: Boolean,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
 ) {
     val density = androidx.compose.ui.platform.LocalDensity.current
-    // Keep the dismissal contract but remove decorative motion when either
-    // the OS or the account's accessibility setting requests it.
-    val reducedMotion = app.pulse.ui.LocalPulseReducedMotion.current
-    // enter/exit progress 0..1 driven by spring physics (web AnimatePresence)
-    val progress = remember { androidx.compose.animation.core.Animatable(0f) }
+    val reduce = app.pulse.ui.LocalPulseReducedMotion.current
+    val contrast = app.pulse.ui.LocalPulseHighContrast.current
+    val shown = remember { androidx.compose.animation.core.Animatable(0f) }
     var leaving by remember { androidx.compose.runtime.mutableStateOf(false) }
     var dragPx by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
-    LaunchedEffect(leaving, reducedMotion) {
-        when {
-            reducedMotion -> progress.snapTo(if (leaving) 0f else 1f)
-            leaving -> progress.animateTo(
-                0f,
-                androidx.compose.animation.core.tween(170, easing = androidx.compose.animation.core.FastOutLinearInEasing),
-            )
-            else -> progress.animateTo(
-                1f,
-                androidx.compose.animation.core.spring(
-                    dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy,
-                    stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow,
-                ),
-            )
-        }
-        if (leaving) onDismiss()
+    val dismissNow by androidx.compose.runtime.rememberUpdatedState(onDismiss)
+    val canDismissNow by androidx.compose.runtime.rememberUpdatedState(dismissEnabled)
+    val requestClose: () -> Unit = { if (canDismissNow) leaving = true }
+    LaunchedEffect(leaving, reduce, dismissEnabled) {
+        val target = if (leaving && dismissEnabled) 0f else 1f
+        if (reduce) shown.snapTo(target) else shown.animateTo(target, androidx.compose.animation.core.tween(
+            durationMillis = if (leaving) 130 else 170, easing = androidx.compose.animation.core.FastOutSlowInEasing,
+        ))
+        if (leaving && canDismissNow) dismissNow() else if (!canDismissNow) { leaving = false; dragPx = 0f }
     }
-    androidx.activity.compose.BackHandler { leaving = true }
-    val scrimAlpha = androidx.compose.animation.core.animateFloatAsState(
-        targetValue = if (leaving) 0f else 0.4f,
-        animationSpec = if (reducedMotion) androidx.compose.animation.core.snap() else androidx.compose.animation.core.tween(170),
-        label = "sheetScrim",
-    )
-    val panelTranslation = with(density) { (1f - progress.value) * 220.dp.toPx() + dragPx }
-    val panelScale = 0.94f + 0.06f * progress.value
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(Color.Black.copy(alpha = scrimAlpha.value.coerceIn(0f, 0.66f))),
-    ) {
-        Box(Modifier.matchParentSize().clickable { leaving = true })
+    androidx.activity.compose.BackHandler { requestClose() }
+    val shape = RoundedCornerShape(topStart = 23.dp, topEnd = 23.dp)
+    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = .36f * shown.value.coerceIn(0f, 1f)))) {
+        Box(Modifier.matchParentSize().clickable(enabled = dismissEnabled, onClick = requestClose).clearAndSetSemantics {})
         Column(
-            Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
+            Modifier.align(Alignment.BottomCenter).widthIn(max = 620.dp).fillMaxWidth()
                 .graphicsLayer {
-                    translationY = panelTranslation
-                    scaleX = panelScale
-                    scaleY = panelScale
-                    alpha = progress.value.coerceIn(0f, 1f)
-                }
-                .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                .background(BotanicalChrome.sheet)
-                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                .padding(16.dp)
-                .navigationBarsPadding()
-                .imePadding()
-                // web drag-to-dismiss: pull down past the threshold releases the
-                // sheet, a short drag springs back (stories-sheet.tsx elastic 0.65)
-                .draggable(
-                    orientation = Orientation.Vertical,
-                    state = rememberDraggableState { delta ->
-                        dragPx = (dragPx + delta).coerceAtLeast(0f)
-                    },
-                    onDragStopped = {
-                        if (dragPx > with(density) { 88.dp.toPx() }) leaving = true else dragPx = 0f
-                    },
-                ),
+                    translationY = if (reduce) 0f else (1f - shown.value) * 28.dp.toPx() + dragPx
+                    alpha = shown.value.coerceIn(0f, 1f)
+                }.clip(shape).background(BotanicalChrome.sheet)
+                .then(if (contrast) Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier)
+                .semantics { paneTitle = title }
+                .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
+                .padding(horizontal = 16.dp).navigationBarsPadding().imePadding().padding(bottom = 12.dp),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    title,
-                    color = BotanicalChrome.text,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f),
-                )
-                Box(
-                    Modifier
-                        .size(48.dp)
-                        .clip(CircleShape)
-                        .background(BotanicalChrome.accent.copy(alpha = 0.10f))
-                        .clickable(role = Role.Button, onClick = { leaving = true }),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    // Section 15 accessibility: every sheet's close control is a
-                    // labeled icon-only button for TalkBack.
-                    MirrorLucideIcon("LX", tint = BotanicalChrome.accent, modifier = Modifier.size(18.dp), description = "Close sheet")
+            Column(Modifier.fillMaxWidth().draggable(
+                enabled = dismissEnabled && !leaving, orientation = Orientation.Vertical,
+                state = rememberDraggableState { delta -> dragPx = (dragPx + delta).coerceAtLeast(0f) },
+                onDragStopped = { if (dragPx > with(density) { 76.dp.toPx() }) requestClose() else dragPx = 0f },
+            )) {
+                Box(Modifier.fillMaxWidth().height(16.dp), contentAlignment = Alignment.Center) {
+                    Spacer(Modifier.size(width = 30.dp, height = 3.dp)
+                        .background(BotanicalChrome.muted.copy(alpha = .44f), CircleShape))
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(title, color = BotanicalChrome.text, fontSize = 19.sp, lineHeight = 24.sp,
+                        fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).semantics { heading() })
+                    Box(Modifier.size(48.dp).clip(CircleShape)
+                        .clickable(enabled = dismissEnabled, role = Role.Button, onClick = requestClose)
+                        .semantics { contentDescription = "Close " + title }, contentAlignment = Alignment.Center) {
+                        MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(18.dp))
+                    }
                 }
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(6.dp))
             content()
         }
     }

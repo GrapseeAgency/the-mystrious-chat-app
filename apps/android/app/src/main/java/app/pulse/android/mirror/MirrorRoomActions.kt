@@ -147,6 +147,7 @@ internal fun MirrorMessageActionPanel(
     members: List<ConversationMember>,
     repository: PulseRepository,
     namedActionsAllowed: Boolean,
+    roomCurrent: () -> Boolean,
     onReaction: (String) -> Unit,
     onReply: () -> Unit,
     onEdit: () -> Unit,
@@ -171,7 +172,9 @@ internal fun MirrorMessageActionPanel(
     var reviewedPinAt by remember(message.id, message.pinnedAt) { mutableStateOf(message.pinnedAt) }
     val pinnedLocal = reviewedPinAt != null
     var pendingOp by remember(message.id) { mutableStateOf<String?>(null) }
-    var note by remember { mutableStateOf<String?>(null) }
+    var note by remember(message.id) { mutableStateOf<String?>(null) }
+    var reviewDelete by remember(repository, conversationId, viewerId, message.id) { mutableStateOf(false) }
+    val currentRoom by androidx.compose.runtime.rememberUpdatedState(roomCurrent)
     val clipboard = LocalClipboardManager.current
     val clipboardContext = LocalContext.current
 
@@ -180,7 +183,7 @@ internal fun MirrorMessageActionPanel(
     val panelLive = remember(message.id, viewerId) { java.util.concurrent.atomic.AtomicBoolean(true) }
     androidx.compose.runtime.DisposableEffect(panelLive) { onDispose { panelLive.set(false) } }
     fun requireActionOwner() {
-        if (!panelLive.get() || repository.viewerId != viewerId || panelSession == null ||
+        if (!panelLive.get() || !currentRoom() || repository.viewerId != viewerId || panelSession == null ||
             repository.attachmentSessionKey() != panelSession) throw CancellationException("Message action owner changed")
     }
     fun op(name: String, block: suspend () -> String?) {
@@ -196,18 +199,28 @@ internal fun MirrorMessageActionPanel(
                 note = result
             } catch (cancelled: CancellationException) { throw cancelled } catch (error: Exception) {
                 requireActionOwner()
-                note = error.message ?: "This action could not be confirmed."
+                note = when (name) {
+                    "delete" -> "Deletion wasn't confirmed. Check the message before trying again."
+                    "save" -> "The saved state wasn't confirmed. Try again."
+                    "pin" -> "The pin change wasn't confirmed. Try again."
+                    else -> "This action couldn't be confirmed. Try again."
+                }
             } finally { pendingOp = null }
         }
     }
 
-    androidx.activity.compose.BackHandler(onBack = onDismiss)
+    val back: () -> Unit = {
+        if (pendingOp == null) {
+            if (reviewDelete) { reviewDelete = false; note = null } else onDismiss()
+        }
+    }
+    androidx.activity.compose.BackHandler(onBack = back)
     BoxWithConstraints(
         Modifier.fillMaxSize().background(Color(0x66000000))
             .statusBarsPadding().navigationBarsPadding().imePadding(),
         contentAlignment = Alignment.Center,
     ) {
-        Box(Modifier.matchParentSize().clickable(onClick = onDismiss).clearAndSetSemantics {})
+        Box(Modifier.matchParentSize().clickable(enabled = pendingOp == null, onClick = back).clearAndSetSemantics {})
         val compactHeight = maxHeight < 440.dp
         val shape = RoundedCornerShape(22.dp)
         Column(
@@ -216,23 +229,58 @@ internal fun MirrorMessageActionPanel(
                 .heightIn(max = if (compactHeight) maxHeight else 544.dp)
                 .clip(shape).background(BotanicalChrome.sheet)
                 .then(if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier)
-                .semantics { paneTitle = "Message actions" }
+                .semantics { paneTitle = if (reviewDelete) "Review message deletion" else "Message actions" }
                 .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } },
         ) {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 6.dp, top = 4.dp),
                 verticalAlignment = Alignment.CenterVertically) {
-                Text("Message actions", color = BotanicalChrome.text, fontSize = 20.sp, lineHeight = 24.sp,
+                Text(if (reviewDelete) "Delete this message?" else "Message actions", color = BotanicalChrome.text, fontSize = 20.sp, lineHeight = 24.sp,
                     fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).semantics { heading() })
                 Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
-                    .clickable(role = Role.Button, onClick = onDismiss), contentAlignment = Alignment.Center) {
-                    MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(20.dp),
-                        description = "Close message actions")
+                    .clickable(enabled = pendingOp == null, role = Role.Button, onClick = back)
+                    .semantics { contentDescription = if (reviewDelete) "Cancel deletion" else "Close message actions" }, contentAlignment = Alignment.Center) {
+                    MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(18.dp))
                 }
             }
+            if (note != null || pendingOp != null) {
+                val status = note ?: when (pendingOp) {
+                    "delete" -> "Waiting for deletion confirmation…"
+                    "save" -> "Updating saved state…"
+                    "pin" -> "Updating pin…"
+                    else -> "Confirming action…"
+                }
+                Text(status, color = BotanicalChrome.text, fontSize = 13.sp, lineHeight = 18.sp,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 5.dp)
+                        .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
+            }
+            if (reviewDelete) {
+                Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 6.dp, vertical = 8.dp)) {
+                    Text("This removes your message from this chat for everyone. It cannot be undone.",
+                        color = BotanicalChrome.muted, fontSize = 15.sp, lineHeight = 21.sp,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp))
+                    MirrorActionRow("LTrash2", "Delete for everyone", destructive = true, enabled = pendingOp == null) {
+                        op("delete") {
+                            val live = repository.observeMessage(conversationId, message.id).first()
+                            requireActionOwner()
+                            if (live == null || !live.matchesReviewedDeletion(message, viewerId, conversationId)) {
+                                reviewDelete = false
+                                "The message changed. Nothing was deleted."
+                            } else {
+                                val present = beginDeletePresentation(live.id)
+                                val fresh = repository.deleteMessageForPresentation(live.id, conversationId, live.topicId).getOrThrow()
+                                requireActionOwner()
+                                if (fresh) present()
+                                onDeleted()
+                                null
+                            }
+                        }
+                    }
+                }
+            } else
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
                 if (!deleted) {
                     MirrorActionHeading("React")
-                    MirrorReactionShelf(message, viewerId) { emoji -> onDismiss(); onReaction(emoji) }
+                    MirrorReactionShelf(message, viewerId, pendingOp == null) { emoji -> onDismiss(); onReaction(emoji) }
                 }
                 if (deleted) {
                     Text(
@@ -244,12 +292,12 @@ internal fun MirrorMessageActionPanel(
                     )
                 }
                 MirrorActionHeading("Respond")
-                MirrorActionRow(glyph = "LCornerDownRight", label = "Reply", enabled = !deleted) { onDismiss(); onReply() }
+                MirrorActionRow(glyph = "LCornerDownRight", label = "Reply", enabled = !deleted && pendingOp == null) { onDismiss(); onReply() }
                 if (message.threadRootId == null && !deleted) {
-                    MirrorActionRow(glyph = "LMessagesSquare", label = "Reply in thread") { onDismiss(); onThread() }
+                    MirrorActionRow(glyph = "LMessagesSquare", label = "Reply in thread", enabled = pendingOp == null) { onDismiss(); onThread() }
                 }
                 MirrorActionHeading("Message tools")
-                MirrorActionRow(glyph = "LCopy", label = "Copy text", enabled = !deleted && message.allowsDetachedInteractionBody && (!message.viewOnce || mine)) {
+                MirrorActionRow(glyph = "LCopy", label = "Copy text", enabled = pendingOp == null && !deleted && message.allowsDetachedInteractionBody && (!message.viewOnce || mine)) {
                     op("copy") {
                         val live = repository.observeMessage(conversationId, message.id).first()
                         requireActionOwner()
@@ -263,7 +311,7 @@ internal fun MirrorMessageActionPanel(
                     }
                 }
                 if (message.mayPrepareForward()) MirrorActionRow(glyph = "LExternalLink", label = "Forward to chat",
-                    enabled = !deleted && !message.viewOnce && !message.hasUnrevealedMask) { onDismiss(); onForward() }
+                    enabled = pendingOp == null && !deleted && !message.viewOnce && !message.hasUnrevealedMask) { onDismiss(); onForward() }
                 if (!deleted && (savedLocal || message.canUseSavedLibrary)) {
                     MirrorActionRow(
                         glyph = "LStar",
@@ -300,7 +348,7 @@ internal fun MirrorMessageActionPanel(
                     }
                 }
                 if (!deleted) {
-                    MirrorActionRow(glyph = "LBell", label = "Remind me") { onDismiss(); onRemind() }
+                    MirrorActionRow(glyph = "LBell", label = "Remind me", enabled = pendingOp == null) { onDismiss(); onRemind() }
                 }
                 if (!deleted) {
                     MirrorActionRow(
@@ -321,35 +369,17 @@ internal fun MirrorMessageActionPanel(
                     }
                 }
                 if (mine && !deleted) {
-                    MirrorActionRow(glyph = "LInfo", label = "Message info") { onDismiss(); onInfo() }
+                    MirrorActionRow(glyph = "LInfo", label = "Message info", enabled = pendingOp == null) { onDismiss(); onInfo() }
                 }
                 if (mine && !deleted && message.audioPath == null && message.filePath == null) {
-                    MirrorActionRow(glyph = "LPencilLine", label = "Edit message") { onDismiss(); onEdit() }
+                    MirrorActionRow(glyph = "LPencilLine", label = "Edit message", enabled = pendingOp == null) { onDismiss(); onEdit() }
                 }
-                MirrorActionHeading("Manage")
-                // canDelete = sender only (web DELETE /api/messages/{id} requesterId gate)
-                MirrorActionRow(
-                    glyph = "LTrash2",
-                    label = "Delete for everyone",
-                    destructive = true,
-                    enabled = mine && !deleted && pendingOp == null,
-                ) {
-                    val present=beginDeletePresentation(message.id)
-                    op("delete") {
-                        val fresh=repository.deleteMessageForPresentation(message.id,conversationId,message.topicId).getOrThrow()
-                        requireActionOwner()
-                        if(fresh)present()
-                        onDeleted()
-                        null
+                if (mine && !deleted && !message.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) {
+                    MirrorActionHeading("Manage")
+                    MirrorActionRow("LTrash2", "Review deletion…", destructive = true, enabled = pendingOp == null) {
+                        reviewDelete = true
+                        note = null
                     }
-                }
-                note?.let {
-                    Text(
-                        it,
-                        color = MirrorArt.TextSoft,
-                        fontSize = 11.sp,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
-                    )
                 }
             } // scrollable actions, with stable header
         }
@@ -363,7 +393,7 @@ private fun MirrorActionHeading(label: String) {
 }
 
 @Composable
-private fun MirrorReactionShelf(message: Message, viewerId: String, onReaction: (String) -> Unit) {
+private fun MirrorReactionShelf(message: Message, viewerId: String, enabled: Boolean, onReaction: (String) -> Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp)) {
         val cols = mirrorBalancedColumns(maxWidth.value, itemCount = MirrorReactions.ALL.size, minimumWidthDp = 48f, gapDp = 4f)
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -376,8 +406,8 @@ private fun MirrorReactionShelf(message: Message, viewerId: String, onReaction: 
                         val shape = RoundedCornerShape(13.dp)
                         Box(
                             Modifier.weight(1f).height(48.dp).clip(shape)
-                                .background(if (active) BotanicalChrome.selectionLow else BotanicalChrome.groupSurface)
-                                .selectable(selected = active, role = Role.Button, onClick = { onReaction(item.id) })
+                                .background(if (active) BotanicalChrome.selectionLow else Color.Transparent)
+                                .selectable(selected = active, enabled = enabled, role = Role.Button, onClick = { onReaction(item.id) })
                                 .semantics { contentDescription = if (active) "Remove ${item.label} reaction" else "React with ${item.label}" },
                             contentAlignment = Alignment.Center,
                         ) {
@@ -416,8 +446,7 @@ private fun MirrorActionRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(11.dp),
     ) {
-        Box(Modifier.size(30.dp).clip(RoundedCornerShape(10.dp))
-            .background(if (active && enabled) BotanicalChrome.selectionLow else BotanicalChrome.groupSurface),
+        Box(Modifier.size(28.dp),
             contentAlignment = Alignment.Center) {
             MirrorLucideIcon(glyph, tint = if (enabled) tint else BotanicalChrome.muted, modifier = Modifier.size(18.dp))
         }
@@ -435,28 +464,37 @@ private fun MirrorActionRow(
 internal fun MirrorForwardSheet(
     repository: PulseRepository,
     source: Message,
+    ownsView: () -> Boolean,
     onDismiss: () -> Unit,
     onForwarded: (String) -> Unit,
 ) {
+    val canContinue by androidx.compose.runtime.rememberUpdatedState(ownsView)
     val bound = remember(repository, source) { repository.boundMessageForward(source) }
     val owner = remember(bound) { bound?.viewerId }
     val epoch = remember(bound) { bound?.attachmentSessionKey() }
     val actionScope = rememberCoroutineScope()
     val destinations = remember(bound) { bound?.observeConversations() ?: kotlinx.coroutines.flow.flowOf(emptyList()) }
     val conversations by destinations.collectAsStateWithLifecycle(initialValue = null)
-    var query by remember { mutableStateOf("") }
-    var busyId by remember { mutableStateOf<String?>(null) }
-    var error by remember { mutableStateOf<String?>(null) }
-    MirrorSheet(title = "Forward message", onDismiss = onDismiss) {
+    var query by remember(bound, source.id) { mutableStateOf("") }
+    var picked by remember(bound, source.id) { mutableStateOf<Pair<String, String>?>(null) }
+    var busyId by remember(bound, source.id) { mutableStateOf<String?>(null) }
+    var error by remember(bound, source.id) { mutableStateOf<String?>(null) }
+    val selected = conversations?.firstOrNull { it.id == picked?.first && it.title == picked?.second }
+    LaunchedEffect(picked, selected, conversations) {
+        if (picked != null && selected == null && conversations != null && busyId == null) {
+            picked = null; error = "That chat changed. Choose it again before forwarding."
+        }
+    }
+    MirrorMeasuredSheet(title = "Forward message", onDismiss = onDismiss, dismissEnabled = busyId == null) {
         if (source.hasUnrevealedMask) {
             Text("Masked messages stay in their original conversation.", color = BotanicalChrome.muted, fontSize = 13.sp)
-            return@MirrorSheet
+            return@MirrorMeasuredSheet
         }
         if (bound == null || epoch == null || bound.attachmentSessionKey() != epoch) {
             Text("Reopen the original message before forwarding.", color = BotanicalChrome.muted, fontSize = 13.sp)
-            return@MirrorSheet
+            return@MirrorMeasuredSheet
         }
-        MirrorSheetSearchField(query = query, onQuery = { query = it })
+        MirrorSheetSearchField(query = query, enabled = busyId == null, onQuery = { query = it; picked = null; error = null })
         Spacer(Modifier.height(8.dp))
         val targets = conversations.orEmpty().filter { it.title.contains(query.trim(), ignoreCase = true) }
         error?.let { message ->
@@ -464,7 +502,43 @@ internal fun MirrorForwardSheet(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp)
                     .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
         }
-        LazyColumn(Modifier.fillMaxWidth().heightIn(max = 380.dp),
+        if (selected != null) {
+            val heading = if (busyId == null) "Queue forward to " + selected.title else "Queuing forward…"
+            TextButton(enabled = busyId == null, onClick = {
+                val destination = selected
+                if (busyId == null) {
+                    busyId = destination.id; error = null
+                    actionScope.launch {
+                        try {
+                            currentCoroutineContext().ensureActive()
+                            val current = bound.observeConversations().first().firstOrNull {
+                                it.id == destination.id && it.title == destination.title
+                            }
+                            if (!canContinue() || owner == null || bound.viewerId != owner || bound.attachmentSessionKey() != epoch)
+                                throw CancellationException("Forward account changed")
+                            if (current == null) {
+                                picked = null; error = "That chat changed. Choose it again."
+                                return@launch
+                            }
+                            bound.forwardMessage(current.id, source).getOrThrow()
+                            currentCoroutineContext().ensureActive()
+                            if (!canContinue() || bound.viewerId != owner || bound.attachmentSessionKey() != epoch)
+                                throw CancellationException("Forward account changed")
+                            onForwarded(current.title); onDismiss()
+                        } catch (cancelled: CancellationException) {
+                            currentCoroutineContext().ensureActive()
+                            error = "Reopen the original message before forwarding."
+                        } catch (_: Exception) {
+                            error = "Forward wasn't queued. Check the chat before trying again."
+                        } finally { busyId = null }
+                    }
+                }
+            }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text(heading, color = BotanicalChrome.accent, fontSize = 15.sp, lineHeight = 20.sp,
+                    modifier = Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
+            }
+        }
+        LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false).heightIn(max = 380.dp).selectableGroup(),
             verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (targets.isEmpty()) item(key = "forward-empty") {
                 val label = if (conversations == null) "Loading chats…" else if (query.isBlank()) "No chats available to forward to"
@@ -478,26 +552,10 @@ internal fun MirrorForwardSheet(
                         .fillMaxWidth()
                         .heightIn(min = 58.dp)
                         .clip(RoundedCornerShape(15.dp))
-                        .background(if (busyId == convo.id) BotanicalChrome.pressedSurface else Color.Transparent)
-                        .semantics { if (busyId == convo.id) stateDescription = "Queuing forward" }
-                        .clickable(enabled = busyId == null, role = Role.Button, onClickLabel = "Forward to ${convo.title}") {
-                            busyId = convo.id
+                        .background(if (selected?.id == convo.id) BotanicalChrome.selectionLow else Color.Transparent)
+                        .selectable(selected = selected?.id == convo.id, enabled = busyId == null, role = Role.RadioButton) {
+                            picked = convo.id to convo.title
                             error = null
-                            actionScope.launch {
-                                try {
-                                    currentCoroutineContext().ensureActive()
-                                    if (owner == null || bound.viewerId != owner || bound.attachmentSessionKey() != epoch) throw CancellationException("Forward account changed")
-                                    bound.forwardMessage(convo.id, source).getOrThrow()
-                                    if (bound.viewerId != owner || bound.attachmentSessionKey() != epoch) throw CancellationException("Forward account changed")
-                                    onForwarded(convo.title)
-                                    onDismiss()
-                                } catch (cancelled: CancellationException) {
-                                    currentCoroutineContext().ensureActive()
-                                    error = "Reopen the original message before forwarding."
-                                } catch (failure: Exception) {
-                                    error = failure.message ?: "Forward wasn't queued. Try again."
-                                } finally { busyId = null }
-                            }
                         }
                         .padding(horizontal = 8.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -529,12 +587,8 @@ internal fun MirrorForwardSheet(
                             color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp,
                         )
                     }
-                    if (busyId == convo.id) {
-                        androidx.compose.material3.CircularProgressIndicator(
-                            modifier = Modifier.size(16.dp),
-                            color = BotanicalChrome.accent,
-                            strokeWidth = 2.dp,
-                        )
+                    if (selected?.id == convo.id) {
+                        MirrorLucideIcon("LCheck", tint = BotanicalChrome.accent, modifier = Modifier.size(19.dp))
                     }
                 }
             }
@@ -1780,7 +1834,7 @@ internal fun MirrorPollBubble(
 }
 
 @Composable
-internal fun MirrorSheetSearchField(query: String, onQuery: (String) -> Unit) {
+internal fun MirrorSheetSearchField(query: String, enabled: Boolean = true, onQuery: (String) -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     val ink = BotanicalChrome.text
     val cursor = BotanicalChrome.accent
@@ -1794,7 +1848,7 @@ internal fun MirrorSheetSearchField(query: String, onQuery: (String) -> Unit) {
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         MirrorLucideIcon("LSearch", tint = BotanicalChrome.muted, modifier = Modifier.size(18.dp))
         androidx.compose.foundation.text.BasicTextField(
-            value = query, onValueChange = onQuery, singleLine = true,
+            value = query, onValueChange = onQuery, singleLine = true, enabled = enabled,
             textStyle = androidx.compose.material3.MaterialTheme.typography.bodyMedium.copy(color = ink),
             cursorBrush = androidx.compose.ui.graphics.SolidColor(cursor),
             keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
@@ -1811,7 +1865,7 @@ internal fun MirrorSheetSearchField(query: String, onQuery: (String) -> Unit) {
         )
         if (query.isNotEmpty()) {
             Box(Modifier.size(48.dp).clip(RoundedCornerShape(13.dp))
-                .clickable(role = Role.Button, onClick = { onQuery("") }), contentAlignment = Alignment.Center) {
+                .clickable(enabled = enabled, role = Role.Button, onClick = { onQuery("") }), contentAlignment = Alignment.Center) {
                 MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(17.dp), description = "Clear chat search")
             }
         }

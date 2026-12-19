@@ -5,7 +5,7 @@ import XCTest
 /// Starts the installed, normal Pulse app; there is no evidence-only UI tree.
 final class PulseReferenceUITests: XCTestCase {
     @MainActor
-    private func launch() throws -> XCUIApplication {
+    private func launch(launchOverrides: [String] = []) throws -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()
         if app.state != .notRunning { app.terminate() }
@@ -21,6 +21,9 @@ final class PulseReferenceUITests: XCTestCase {
             "-ui.mirrorAudit", "NO", "-chats.listFilter", "all", "-chat.photoDownload", "any",
             "-pulse.roompath.v1.<\(fixtureOwnerKey)>", "fresh-ui-test-launch"
         ]
+        // Additional preferences are process arguments for this synthetic app
+        // launch only, not writes to the simulator or a persistent user domain.
+        app.launchArguments += launchOverrides
         app.launchEnvironment["PULSE_REFERENCE_EVIDENCE"] = "1"
         var transportBytes = 0
         for index in 1...10 {
@@ -138,6 +141,117 @@ final class PulseReferenceUITests: XCTestCase {
         cancel.tap()
         require(open)
         XCTAssertTrue(open.isHittable)
+    }
+
+    /// Intentionally separate from the reference screenshots. This fixture
+    /// does not implement message-history search, so the query opens a known
+    /// signed *inbox* match and the room-search surface is only opened/closed.
+    @MainActor
+    func testSignedInboxSearchRoomToolsAtLargeTypeWithReducedMotion() throws {
+        let largeCategories: [UIContentSizeCategory] = [
+            .extraLarge, .extraExtraLarge, .extraExtraExtraLarge, .accessibilityMedium,
+            .accessibilityLarge, .accessibilityExtraLarge, .accessibilityExtraExtraLarge,
+            .accessibilityExtraExtraExtraLarge,
+        ]
+        try XCTSkipUnless(largeCategories.contains(UIApplication.shared.preferredContentSizeCategory),
+            "Boot a disposable simulator and set its genuine Dynamic Type to extra-large or above for this focused test.")
+        let app = try launch(launchOverrides: [
+            "-prefs.reducedMotion", "YES", "-ui.animationIntensity", "still",
+            "-ui.textSizeFloor", "largest",
+        ])
+
+        let inboxSearch = control(app, "native-inbox-search-open")
+        require(inboxSearch)
+        inboxSearch.tap()
+        let results = control(app, "native-inbox-search-results")
+        let queryEditor = control(app, "native-inbox-search-editor")
+        require(results)
+        requireHittable(queryEditor)
+        queryEditor.tap()
+        queryEditor.typeText("Nora")
+        XCTAssertEqual(queryEditor.value as? String, "Nora")
+        let signedChat = control(app, "native-chat-row-reference-sticker")
+        requireHittable(signedChat, "A known signed inbox match must remain actionable beside message search.")
+        signedChat.tap()
+
+        let identity = control(app, "native-chat-room-identity")
+        require(identity)
+        XCTAssertTrue(identity.label.contains("Nora Reed"))
+        let river = control(app, "native-chat-room-river")
+        require(river)
+        require(app.staticTexts["On my way now"], "Open the fixture's real signed message river, not just its title.")
+
+        // No room query is typed here: this fixture deliberately has no
+        // server message search. The actual text field and exit still work.
+        let roomOptions = control(app, "native-chat-room-options")
+        requireHittable(roomOptions)
+        roomOptions.tap()
+        let startRoomSearch = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Search messages")).firstMatch
+        requireHittable(startRoomSearch)
+        startRoomSearch.tap()
+        let roomSearchField = app.textFields["Search this chat"]
+        requireHittable(roomSearchField)
+        roomOptions.tap()
+        let closeRoomSearch = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Close search")).firstMatch
+        requireHittable(closeRoomSearch)
+        closeRoomSearch.tap()
+        let roomSearchClosed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: roomSearchField)
+        XCTAssertEqual(XCTWaiter.wait(for: [roomSearchClosed], timeout: 10), .completed)
+
+        let editor = app.textViews["native-chat-composer-editor"]
+        let tools = control(app, "native-chat-composer-features")
+        let camera = control(app, "native-chat-composer-camera")
+        let voiceSend = control(app, "native-chat-composer-voice-send")
+        for control in [editor, tools, camera, voiceSend] { requireHittable(control) }
+        assertSeparateComposerTargets(editor: editor, actions: [tools, camera, voiceSend])
+        let emptyHeight = editor.frame.height
+        expectLabel("Record voice note", on: voiceSend)
+        editor.tap()
+        let draft = "QA draft\nSecond line"
+        editor.typeText(draft)
+        XCTAssertEqual(editor.value as? String, draft)
+        expectLabel("Send message", on: voiceSend)
+        XCTAssertGreaterThan(editor.frame.height, emptyHeight + 4, "The native editor grows for the second line.")
+        assertSeparateComposerTargets(editor: editor, actions: [tools, camera, voiceSend])
+
+        editor.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: draft.count))
+        expectLabel("Record voice note", on: voiceSend)
+        XCTAssertFalse((editor.value as? String)?.contains("QA draft") ?? false)
+        requireHittable(tools)
+        tools.tap()
+        let photoLibrary = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Photo Library")).firstMatch
+        requireHittable(photoLibrary, "The fold must open the real tools menu. The test does not open Photos or send.")
+    }
+
+    @MainActor
+    private func requireHittable(_ element: XCUIElement, _ description: String = "",
+                                 file: StaticString = #filePath, line: UInt = #line) {
+        require(element, description, file: file, line: line)
+        let active = XCTNSPredicateExpectation(
+            predicate: NSPredicate { _, _ in element.isHittable }, object: element)
+        XCTAssertEqual(XCTWaiter.wait(for: [active], timeout: 10), .completed, description, file: file, line: line)
+    }
+
+    @MainActor
+    private func assertSeparateComposerTargets(editor: XCUIElement, actions: [XCUIElement],
+                                                file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertGreaterThanOrEqual(editor.frame.height, 43.5, file: file, line: line)
+        let frames = [editor.frame] + actions.map(\.frame)
+        for action in frames.dropFirst() {
+            XCTAssertGreaterThanOrEqual(action.width, 43.5, file: file, line: line)
+            XCTAssertGreaterThanOrEqual(action.height, 43.5, file: file, line: line)
+        }
+        for (index, frame) in frames.enumerated() {
+            for next in frames.dropFirst(index + 1) {
+                let overlap = frame.intersection(next)
+                XCTAssertTrue(overlap.isNull || overlap.width <= 1 || overlap.height <= 1,
+                    "Native composer hit areas must remain distinct, even if the editor reflows onto another row.",
+                    file: file, line: line)
+            }
+        }
     }
 
     @MainActor
