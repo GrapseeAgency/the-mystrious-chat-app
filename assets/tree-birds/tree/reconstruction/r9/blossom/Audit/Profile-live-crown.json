@@ -1,0 +1,203 @@
+{
+  "original_raw_mesh_sha256": "d862689660634e9e7e63f5c8bbe69c2d74668694e619e2ba4c10eabb497b88df",
+  "title": "Yoshino R9 | A Crown Open to the Sky",
+  "parent_master": "Yoshino-R8-Profile-Rebuilt.blend",
+  "parent_sha256": "128d29313a067451a4b779ed9c8ecbf298f10c5a92f23a092a31bb3d7281627c",
+  "original_r9_recovered": false,
+  "original_wood_mesh_objects": 1503,
+  "architecture_participants": 1567,
+  "original_corymb_template_group_preserved": true,
+  "native_geometry_readback": [
+    {
+      "frame": 1,
+      "original_vertex_count": 275955,
+      "original_organ_instances": 25,
+      "moved_organ_origins": 0,
+      "inactive_mesh_banks": 7,
+      "maximum_sampled_mesh_delta_m": 0.0,
+      "max_mesh_model_residual_m": 0.0,
+      "max_instance_model_residual_m": 0.0,
+      "original_wood_span_xyz_m": [
+        5.127852439880371,
+        4.957326889038086,
+        7.518234394519823
+      ],
+      "changed_wood_span_xyz_m": [
+        5.127852439880371,
+        4.957326889038086,
+        7.518234394519823
+      ],
+      "matched_camera": "Profile | 390 × 844"
+    },
+    {
+      "frame": 611,
+      "original_vertex_count": 290285,
+      "original_organ_instances": 60,
+      "moved_organ_origins": 0,
+      "inactive_mesh_banks": 7,
+      "maximum_sampled_mesh_delta_m": 0.0,
+      "max_mesh_model_residual_m": 0.0,
+      "max_instance_model_residual_m": 0.0,
+      "original_wood_span_xyz_m": [
+        5.417803764343262,
+        5.2593183517456055,
+        7.505742232489865
+      ],
+      "changed_wood_span_xyz_m": [
+        5.417803764343262,
+        5.2593183517456055,
+        7.505742232489865
+      ],
+      "matched_camera": "Profile | 390 × 844"
+    },
+    {
+      "frame": 928,
+      "original_vertex_count": 277581,
+      "original_organ_instances": 3577,
+      "moved_organ_origins": 0,
+      "inactive_mesh_banks": 7,
+      "maximum_sampled_mesh_delta_m": 0.0,
+      "max_mesh_model_residual_m": 0.0,
+      "max_instance_model_residual_m": 0.0,
+      "original_wood_span_xyz_m": [
+        5.188822269439697,
+        5.005584239959717,
+        7.533807366999099
+      ],
+      "changed_wood_span_xyz_m": [
+        5.188822269439697,
+        5.005584239959717,
+        7.533807366999099
+      ],
+      "matched_camera": "Profile | 390 × 844"
+    },
+    {
+      "frame": 1180,
+      "original_vertex_count": 275293,
+      "original_organ_instances": 38173,
+      "moved_organ_origins": 38125,
+      "inactive_mesh_banks": 7,
+      "maximum_sampled_mesh_delta_m": 0.9240941060606535,
+      "max_mesh_model_residual_m": 8.762406839014245e-07,
+      "max_instance_model_residual_m": 8.304663601050056e-07,
+      "original_wood_span_xyz_m": [
+        5.369919061660767,
+        5.401570558547974,
+        7.678902341169305
+      ],
+      "changed_wood_span_xyz_m": [
+        6.523926496505737,
+        6.441101551055908,
+        7.678902341169305
+      ],
+      "matched_camera": "Profile | 390 × 844"
+    },
+    {
+      "frame": 1374,
+      "original_vertex_count": 303655,
+      "original_organ_instances": 29328,
+      "moved_organ_origins": 29133,
+      "inactive_mesh_banks": 0,
+      "maximum_sampled_mesh_delta_m": 1.393494781483518,
+      "max_mesh_model_residual_m": 1.6927089477971705e-06,
+      "max_instance_model_residual_m": 1.198251686558189e-06,
+      "original_wood_span_xyz_m": [
+        5.437403440475464,
+        5.235344409942627,
+        7.715765832021134
+      ],
+      "changed_wood_span_xyz_m": [
+        7.2589335441589355,
+        6.805947780609131,
+        7.715765832021134
+      ],
+      "matched_camera": "Profile | 390 × 844"
+    },
+    {
+      "frame": 1430,
+      "original_vertex_count": 399445,
+      "original_organ_instances": 66557,
+      "moved_organ_origins": 52362,
+      "inactive_mesh_banks": 0,
+      "maximum_sampled_mesh_delta_m": 1.4298156826352686,
+      "max_mesh_model_residual_m": 1.1834382480561693e-06,
+      "max_instance_model_residual_m": 1.2077666194891578e-06,
+      "original_wood_span_xyz_m": [
+        5.505072593688965,
+        5.381672620773315,
+        7.694515498529654
+      ],
+      "changed_wood_span_xyz_m": [
+        7.349271774291992,
+        6.996174335479736,
+        7.694515498529654
+      ],
+      "matched_camera": "Profile | 390 × 844"
+    },
+    {
+      "frame": 1567,
+      "original_vertex_count": 303655,
+      "original_organ_instances": 29722,
+      "moved_organ_origins": 29534,
+      "inactive_mesh_banks": 0,
+      "maximum_sampled_mesh_delta_m": 1.3862858967021447,
+      "max_mesh_model_residual_m": 1.3090720587899528e-06,
+      "max_instance_model_residual_m": 1.2082642284846341e-06,
+      "original_wood_span_xyz_m": [
+        5.350213527679443,
+        5.159165143966675,
+        7.722105313325301
+      ],
+      "changed_wood_span_xyz_m": [
+        7.142534971237183,
+        6.706914663314819,
+        7.722105313325301
+      ],
+      "matched_camera": "Profile | 390 × 844"
+    },
+    {
+      "frame": 1625,
+      "original_vertex_count": 399445,
+      "original_organ_instances": 32425,
+      "moved_organ_origins": 32216,
+      "inactive_mesh_banks": 0,
+      "maximum_sampled_mesh_delta_m": 1.403815325884284,
+      "max_mesh_model_residual_m": 1.1604305315020036e-06,
+      "max_instance_model_residual_m": 1.1591352877418976e-06,
+      "original_wood_span_xyz_m": [
+        5.431287050247192,
+        5.223062515258789,
+        7.714510230056476
+      ],
+      "changed_wood_span_xyz_m": [
+        7.250768423080444,
+        6.789981365203857,
+        7.714510230056476
+      ],
+      "matched_camera": "Profile | 390 × 844"
+    },
+    {
+      "frame": 1807,
+      "original_vertex_count": 303655,
+      "original_organ_instances": 35589,
+      "moved_organ_origins": 28786,
+      "inactive_mesh_banks": 0,
+      "maximum_sampled_mesh_delta_m": 1.4505672873365543,
+      "max_mesh_model_residual_m": 4.406916078752004e-06,
+      "max_instance_model_residual_m": 1.2435980024568076e-06,
+      "original_wood_span_xyz_m": [
+        5.668248653411865,
+        5.536965370178223,
+        7.76933564725914
+      ],
+      "changed_wood_span_xyz_m": [
+        7.567111968994141,
+        7.198055267333984,
+        7.76933564725914
+      ],
+      "matched_camera": "Profile | 390 × 844"
+    }
+  ],
+  "blender": "4.3.2",
+  "scope": "Native crown geometry/organ-origin evidence. Wide visual review and physical-device/app verification are separate."
+}

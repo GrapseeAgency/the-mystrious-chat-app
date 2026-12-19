@@ -1,0 +1,20 @@
+{
+  "art_id": "anuxeve.avifauna.ordinary.v1",
+  "source_sha256": "128d29313a067451a4b779ed9c8ecbf298f10c5a92f23a092a31bb3d7281627c",
+  "asset_sha256": "4fa568674d48026db591533bd174a4aedf2792d30285f54015fe82fe54059f08",
+  "art_body_length_m": 0.145,
+  "perch": "Yoshino R9 | Living outer lateral",
+  "perch_frames": [
+    1374,
+    1397
+  ],
+  "certified_rig_frames": 24,
+  "maximum_actual_foot_to_seat_offset_m": 0.0005100283855746169,
+  "estimated_shared_bark_radius_m": [
+    0.0038319623076191415,
+    0.00383196847179728
+  ],
+  "native_rig_bones": 11,
+  "mature_perch": true,
+  "proof_scope": "Native adult perch with actual authored idle only; no app, flight, account data, or original-R9 recovery claimed."
+}
