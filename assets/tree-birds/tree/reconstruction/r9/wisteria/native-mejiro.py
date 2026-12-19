@@ -8,6 +8,7 @@ import re
 
 import bpy
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 TAG="Fujidana · Mejiro · "
 SHOW, LAND, RELEASE, CLEAR = 708, 720, 749, 762
@@ -26,17 +27,18 @@ def material(name,rgb,rough=.72):
 
 
 def rings(obj):
-    if obj.data.shape_keys or obj.modifiers or obj.constraints:
+    if obj.modifiers or obj.constraints:
         return
     action=obj.animation_data.action if obj.animation_data else None
     paths=[action.fcurves.find(q) if action else None for q in ("hide_render","hide_viewport")]
     for f in (SHOW,LAND,MARK,RELEASE,CLEAR):
         if any(curve and curve.evaluate(f)>.5 for curve in paths):
             return
-    vertices=[obj.matrix_world @ v.co for v in obj.data.vertices]
+    e=obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    vertices=[e.matrix_world @ v.co for v in e.data.vertices]
     if not (60 <= len(vertices) <= 3000):
         return
-    edges={tuple(sorted(e.vertices)) for e in obj.data.edges}
+    edges={tuple(sorted(edge.vertices)) for edge in e.data.edges}
     def cycle(a,n):
         return all(tuple(sorted((a+i,a+(i+1)%n))) in edges for i in range(n))
     # Find measured circumferential rings, not eyeballed model coordinates.
@@ -156,7 +158,8 @@ def eyes(c, parent, z, ring, pupil):
     return component(c,parent,"white feather rings and dark eyes",vs,fs,(ring,pupil),ids)
 
 
-def claws(c,parent,r, material):
+def claws(c,parent,r,material,seat_surface):
+    transfer=[]
     for side in (-1,1):
         x=side*.010;leg_z=r+.017
         cr=bpy.data.curves.new(TAG+f"toe tendons {side:+d}","CURVE")
@@ -168,13 +171,24 @@ def claws(c,parent,r, material):
                 t=arc*i/10
                 path.append((x+sp*i/10,sign*(r+.00068)*math.sin(t),(r+.00068)*math.cos(t)))
             lines.append(path)
-        for path in lines:
+        lines[0][-1]=seat_surface(Vector(lines[1][0]))[0]
+        for i,path in enumerate(lines):
+            if i:
+                # A real cone of contact points wraps the exact woody surface.
+                fitted=[]
+                for xyz in path:
+                    p,dist=seat_surface(Vector(xyz))
+                    assert dist < .008, "toe projection picked a different site"
+                    fitted.append(p);transfer.append(dist)
+                path=fitted
             q=cr.splines.new("POLY")
             q.points.add(len(path)-1)
             for point,co in zip(q.points,path):
                 point.co=(*co,1.0)
         ob=bpy.data.objects.new(TAG+f"natural grip {side:+d}",cr)
         c.objects.link(ob);ob.parent=parent;cr.materials.append(material)
+    return {"native_toe_points":len(transfer),"max_toe_fit_mm":round(max(transfer)*1000,4),
+            "toe_surface_offset_mm":.68}
 
 
 def keys(obj,prop,entries):
@@ -235,7 +249,22 @@ def build(collection=None):
         hinge=pivot(c,body,f"wing hinge {sign:+d}",(sign*.0133,.008,z0+.003))
         wing(c,hinge,sign,olive,umber);wings.append((hinge,sign))
     feet=pivot(c,root,"branch contact, tucked in flight")
-    claws(c,feet,r,toe)
+    deps=bpy.context.evaluated_depsgraph_get()
+    tree=BVHTree.FromObject(branch,deps)
+    branch_world=branch.matrix_world.copy()
+    branch_inverse=branch_world.inverted()
+    inverse=align.inverted()
+    def surface_contact(point):
+        sought=align @ point
+        local_point, normal, _, local_distance=tree.find_nearest(branch_inverse @ sought, .020)
+        assert local_point is not None and normal is not None and local_distance is not None
+        hit=branch_world @ local_point
+        n=(branch_inverse.transposed().to_3x3() @ normal).normalized()
+        radial=align.to_3x3() @ Vector((0,point.y,point.z))
+        if n.dot(radial)<0:
+            n=-n
+        return inverse @ (hit+n*.00068),(sought-hit).length
+    grip=claws(c,feet,r,toe,surface_contact)
     # Arrive and depart on actual arcs. Both feet share the measured twig
     # anchor for the full landed interval instead of drifting with the body.
     keys(root,"location",[(SHOW,seat-y*1.18-z*.19),(713,seat-y*.47+z*.13),
@@ -262,4 +291,4 @@ def build(collection=None):
     return {"species":"Zosterops japonicus","native_twig":name,"perch_center_world_m":list(seat),
             "radius_m":r,"frames":{"arrival":[SHOW,LAND],"landed":[LAND,RELEASE],
                                    "departure":[RELEASE,CLEAR]},
-            "source_original_bird":False}
+            "grip":grip,"source_original_bird":False}
