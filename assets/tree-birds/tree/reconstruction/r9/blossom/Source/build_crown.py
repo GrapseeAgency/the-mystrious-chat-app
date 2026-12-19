@@ -136,11 +136,18 @@ def scope(scene):
     return objects,wood,scopes
 
 def mesh_coords(o):
-    m=o.data
-    if m is None or not len(m.vertices): return np.empty((0,3),'f')
-    a=np.empty(len(m.vertices)*3,'f')
-    m.vertices.foreach_get('co',a)
-    return a.reshape(-1,3)
+    # A Geometry Nodes bank with only instances may retain an unrelated
+    # source-point mesh in evaluated .data. Only its actual evaluated mesh
+    # component is visible; its real instances are audited separately.
+    m=o.to_mesh()
+    if m is None: return np.empty((0,3),'f')
+    try:
+        a=np.empty(len(m.vertices)*3,'f')
+        if len(a):
+            m.vertices.foreach_get('co',a)
+        return a.reshape(-1,3)
+    finally:
+        o.to_mesh_clear()
 
 def bounds(rows):
     p=np.concatenate([q for q in rows if len(q)],axis=0)
@@ -196,6 +203,7 @@ def measure(a,b,frame):
     assert a['unmodified_instance_hash']==b['unmodified_instance_hash'],(frame,'unmodified origins')
     assert a['meshes'].keys()==b['meshes'].keys() and a['origins'].keys()==b['origins'].keys(),(frame,'identity scope')
     mr=ir=mx=0.
+    worst_mesh=None
     shifted=0
     nc=sum(z[0] for z in a['meshes'].values())
     for name,(n,p,h,idx) in a['meshes'].items():
@@ -209,7 +217,9 @@ def measure(a,b,frame):
         assert np.array_equal(p[p[:,2]<=FOOT[0]],q[p[:,2]<=FOOT[0]]),(frame,name,'root changed')
         d=s-r
         err=float(np.max(np.linalg.norm(d-field(r,frame),axis=1)))
-        mr=max(mr,err)
+        if err>mr:
+            mr=err
+            worst_mesh=name
         mx=max(mx,float(np.max(np.linalg.norm(d,axis=1))))
     a_trans=np.asarray([a['origins'][key][:3,3] for key in a['origins']],dtype='d')
     b_trans=np.asarray([b['origins'][key][:3,3] for key in a['origins']],dtype='d')
@@ -222,7 +232,7 @@ def measure(a,b,frame):
         if frame in EARLY:
             assert np.array_equal(a_trans,b_trans),(frame,'younger origins changed')
         assert np.array_equal(a_trans[a_trans[:,2]<=FOOT[0]],b_trans[a_trans[:,2]<=FOOT[0]]),(frame,'landed origins changed')
-    assert mr<1.5e-5 and ir<1.5e-5,(frame,mr,ir)
+    assert mr<1.5e-5 and ir<1.5e-5,(frame,worst_mesh,mr,ir)
     before=np.ptp(np.asarray(a['wood']),axis=0)
     after=np.ptp(np.asarray(b['wood']),axis=0)
     if frame in ADULT:
