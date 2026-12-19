@@ -1,0 +1,213 @@
+{
+  "source_checkpoint": "3c1ae9e9291e2998f54725c4bfa9010427a400fa",
+  "crown_sampler_checkpoint": "445a84a24ee36cc31015d4811809cb66131e4045",
+  "workflow_commit": "5a70e75e033213153985964abbd2324f71dcd276",
+  "run": "https://github.com/GrapseeAgency/the-mystrious-chat-app/actions/runs/50457535040",
+  "recovered_original_r9": false,
+  "master_sha256": "858adeffb63c18721584be1f9569d7d6adbe0cea0ec96d7b89852c14d6d71406",
+  "master_bytes": 102746883,
+  "native_seekable_zstd": {
+    "input_sha256": "1314429243b516558a44aa31d4eb69c7ec53029a351ee9589d5ca4aebcd4802c",
+    "archive_sha256": "858adeffb63c18721584be1f9569d7d6adbe0cea0ec96d7b89852c14d6d71406",
+    "native_uncompressed_sha256": "0c303cdccfa0c4178e3f90569caf996b0386f57973794adc19418e483e0b0998",
+    "bytes": 102746883,
+    "compression_level": 17,
+    "chunk_target_mib": 40,
+    "frames": 12,
+    "decoded_byte_equality": true,
+    "native_uncompressed_bytes": 490824190
+  },
+  "author_classes": {
+    "source_wood": 2889,
+    "original_leaf_banks": 12,
+    "bloom_and_seed": 298
+  },
+  "source_r8_sha256": "8390cacdf609c9b590521bf9754dda123ef452071ff66724d57c5cd96b8d9a8d",
+  "complementary_crown_audit": {
+    "wood_probes": 31,
+    "stages": [
+      "autumn",
+      "juvenile",
+      "spring",
+      "summer",
+      "winter"
+    ],
+    "max_near_joint_change_mm": 1.01669488254621
+  },
+  "archive_reopen": {
+    "unchanged": {
+      "stored_object_and_base_modifier_fingerprint": "433860d5352d599ae13b884c58a5a6ef6e0cf2c95b22553539020d24427ac232",
+      "mesh_keys_and_landings_fingerprint": "15d7143ed2a53f718536de8033df76e8edb310267a6c7d377823686d5feb39da",
+      "existing_action_fingerprint": "7b329c65f10949a54d024b731fa957e51161be38ef7c0a0b055c2dbf8cc4e04f",
+      "scene_camera_and_timeline_fingerprint": "4a315cefc04760533145771345f527473e186cf7c32d8a983a714e84bced5037",
+      "old_object_count": 20909,
+      "old_meshed_seed_origins": 90,
+      "scene_camera_bounds": {
+        "Maple | Between the Lobes": [
+          "F · From the first fork",
+          [
+            1,
+            3120,
+            1
+          ]
+        ],
+        "Maple | One continuous life": [
+          null,
+          [
+            1,
+            3287,
+            1
+          ]
+        ],
+        "Maple | Where the Wing Fell · origin": [
+          "Where the Wing Fell | OA · Lift from the seedbed",
+          [
+            1,
+            168,
+            1
+          ]
+        ]
+      }
+    },
+    "editable_crown_geometry_node_count": 48,
+    "edited_original_object_count": 19896,
+    "root_id": "1c73bbb2b483902c68e1709e",
+    "new_scene_sha256": "858adeffb63c18721584be1f9569d7d6adbe0cea0ec96d7b89852c14d6d71406",
+    "perch_studies": {
+      "species": "Zosterops japonicus",
+      "visual_reference": "https://www.mlit.go.jp/tagengo-db/common/001654323.pdf#page=1",
+      "fixed_original_timeline": true,
+      "scope": "Two brief study intervals on older Maple with actual native branch seats and authored subtle stationary head/body/tail motion; no approach or flight simulation.",
+      "authorship": "Native meshes, closed wing and tail vanes, orbital feathers, shaped beak and toe/grasp columns, bespoke color and surface materials; no external textures.",
+      "subjects": [
+        {
+          "subject": "Summer, olive in the light",
+          "wood": "Wood art9b-015233958e506790e2cb",
+          "original_seed_and_leaf_source_untouched": true,
+          "native_ring": 9,
+          "vertex_parent": [
+            130,
+            162,
+            158
+          ],
+          "radius_mm": 6.868075222419136,
+          "animated_seat_local_error_mm": 0.00036863436927953307,
+          "live_anchor_observations": [
+            [
+              2875,
+              0.003560791333925593
+            ],
+            [
+              2897,
+              0.00036863436927953307
+            ],
+            [
+              2921,
+              0.0016496838383073488
+            ]
+          ],
+          "source_frame_interval": [
+            2874,
+            2922
+          ],
+          "renderable_parts": 90
+        },
+        {
+          "subject": "Autumn, the copper bough",
+          "wood": "Wood art9b-4b1b4b3089e0e819418f",
+          "original_seed_and_leaf_source_untouched": true,
+          "native_ring": 4,
+          "vertex_parent": [
+            60,
+            92,
+            72
+          ],
+          "radius_mm": 6.786052927994821,
+          "animated_seat_local_error_mm": 0.0002388837865275353,
+          "live_anchor_observations": [
+            [
+              2951,
+              0.06011580734248852
+            ],
+            [
+              2972,
+              0.0002388837865275353
+            ],
+            [
+              2996,
+              0.07308856217193525
+            ]
+          ],
+          "source_frame_interval": [
+            2950,
+            2997
+          ],
+          "renderable_parts": 90
+        }
+      ]
+    },
+    "target_name_manifest_sha256": "200d9a8a3769992022f9aa93b301d596a21ddcd53a51bb22301ff8c42c070577",
+    "branch_fan_reconstruction_only": true,
+    "older_r9_recovered": false
+  },
+  "saved_bird_reopen": {
+    "scope": "Six evaluated active seats and four guarded off-season samples; no per-toe contact or approach-flight claim.",
+    "subjects": [
+      {
+        "active_native_seat_samples": [
+          {
+            "frame": 2875,
+            "live_anchor_residual_mm": 0.0036523,
+            "live_branch_surface_offset_mm": 0.0426221
+          },
+          {
+            "frame": 2897,
+            "live_anchor_residual_mm": 0.0,
+            "live_branch_surface_offset_mm": 0.0431007
+          },
+          {
+            "frame": 2921,
+            "live_anchor_residual_mm": 0.0015526,
+            "live_branch_surface_offset_mm": 0.0426267
+          }
+        ],
+        "animated_body_parts": 3,
+        "branch": "Wood art9b-015233958e506790e2cb",
+        "parts": 90,
+        "seasonal_visibility_frames": [
+          2873,
+          2923
+        ],
+        "subject": "Summer, olive in the light"
+      },
+      {
+        "active_native_seat_samples": [
+          {
+            "frame": 2951,
+            "live_anchor_residual_mm": 0.0599924,
+            "live_branch_surface_offset_mm": 0.714246
+          },
+          {
+            "frame": 2972,
+            "live_anchor_residual_mm": 0.0,
+            "live_branch_surface_offset_mm": 0.6963321
+          },
+          {
+            "frame": 2996,
+            "live_anchor_residual_mm": 0.0732167,
+            "live_branch_surface_offset_mm": 0.6749572
+          }
+        ],
+        "animated_body_parts": 3,
+        "branch": "Wood art9b-4b1b4b3089e0e819418f",
+        "parts": 90,
+        "seasonal_visibility_frames": [
+          2949,
+          2998
+        ],
+        "subject": "Autumn, the copper bough"
+      }
+    ]
+  },
+  "scope": "Reconstructed geometry and bounded native structural samples, not original R9 bytes, photorealism, full collision/flight simulation, or app testing."
+}
