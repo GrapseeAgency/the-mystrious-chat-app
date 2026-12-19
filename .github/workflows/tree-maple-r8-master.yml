@@ -136,8 +136,10 @@ jobs:
             "$image" sh -eu -c '
               export DEBIAN_FRONTEND=noninteractive
               apt-get update -qq
-              apt-get install -y --no-install-recommends blender=4.3.2+dfsg-2 blender-data=4.3.2+dfsg-2
-              dpkg-query -W blender blender-data
+              apt-get install -y --no-install-recommends blender=4.3.2+dfsg-2 blender-data=4.3.2+dfsg-2 python3-numpy=1:2.2.4+ds-1
+              dpkg-query -W blender blender-data python3-numpy
+              blender --background --factory-startup --disable-autoexec --python-exit-code 17 \
+                --python-expr "import bpy, numpy; assert bpy.app.version[:3] == (4, 3, 2); print(numpy.__version__)"
               blender --background --factory-startup --disable-autoexec /input/r7.blend -t 2 \
                 --python-exit-code 17 --python /input/five_and_seven.py -- /out/author.json /out/maple.blend
               blender --background --factory-startup --disable-autoexec /input/r7.blend -t 2 \
