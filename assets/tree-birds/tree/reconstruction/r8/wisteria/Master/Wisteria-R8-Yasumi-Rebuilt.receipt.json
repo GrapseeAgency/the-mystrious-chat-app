@@ -1,0 +1,78 @@
+{
+  "blender_distribution": "Debian trixie 4.3.2+dfsg-2",
+  "native_seekable_zstd": {
+    "archive_sha256": "c8d0c69a80b5bd3d94cf721d0a25a82ddcd3d4b5d38ed09ac2417d9f7b8aee06",
+    "bytes": 104661943,
+    "compression_level": 22,
+    "decoded_byte_equality": true,
+    "frames": 1,
+    "input_sha256": "60968f8d0f8fbdcaff39cc1e412193c0035df5749fb912714a10c7feca8d6283",
+    "native_frame_bytes": 505931817,
+    "native_uncompressed_bytes": 505931817,
+    "native_uncompressed_sha256": "d40f6716c3acd2c7fce4170f0c8a2926a56e32caaff6f3ec30b3fad9f8880e85",
+    "settings": {
+      "chain_log": 25,
+      "enable_ldm": 1,
+      "ldm_hash_log": 24,
+      "window_log": 27
+    }
+  },
+  "original_r8_recovered": false,
+  "r7_master_sha256": "69210b2a3c74d0e99a70acd08aa93acb73aec7de6107cf8e07989000be417684",
+  "reconstructed_asset": "wisteria",
+  "run": "https://github.com/GrapseeAgency/the-mystrious-chat-app/actions/runs/50450540393",
+  "saved_bytes": 104661943,
+  "saved_sha256": "c8d0c69a80b5bd3d94cf721d0a25a82ddcd3d4b5d38ed09ac2417d9f7b8aee06",
+  "scope": "Native reconstructed source and sampled structural behavior; not a synchronized render, app test, or restored historical binary.",
+  "semantic_reopen": {
+    "bud_seats": [
+      "Bronze primordium • 00",
+      "Bronze primordium • 02"
+    ],
+    "dates": [
+      1,
+      129,
+      137,
+      143,
+      151,
+      153,
+      155,
+      157,
+      159,
+      169,
+      171,
+      173,
+      175,
+      176,
+      217,
+      253,
+      254,
+      726,
+      978
+    ],
+    "full_blender_reopen": true,
+    "hooks": {
+      "Hooked apex • 00": {
+        "original_mm": 3.372373,
+        "reconstructed_mm": 3.3e-05
+      },
+      "Hooked apex • 01": {
+        "original_mm": 3.784178,
+        "reconstructed_mm": 4e-05
+      },
+      "Hooked apex • 02": {
+        "original_mm": 4.964209,
+        "reconstructed_mm": 3.3e-05
+      },
+      "Hooked apex • 03": {
+        "original_mm": 6.381691,
+        "reconstructed_mm": 3.3e-05
+      }
+    },
+    "master_bytes": 104661943,
+    "master_sha256": "c8d0c69a80b5bd3d94cf721d0a25a82ddcd3d4b5d38ed09ac2417d9f7b8aee06",
+    "original_r8": false,
+    "source_sha256": "69210b2a3c74d0e99a70acd08aa93acb73aec7de6107cf8e07989000be417684"
+  },
+  "source_checkout": "64040db536181acdaeba7220c51e0cb491f0124e"
+}
