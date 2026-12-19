@@ -1,0 +1,51 @@
+name: Wisteria R8 bounded native audit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-wisteria-r8-native-audit.yml']
+permissions:
+  contents: read
+jobs:
+  yasumi:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout only the exact R7 master and verified reconstruction script
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: 7ea3d6036cae39f28ea7378937475617ee14c0d0
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/archive/2026-12-18/07-nenrin-seasonal-bole/Wisteria/Wisteria-Nenrin.blend
+            /assets/tree-birds/tree/reconstruction/r8/wisteria/yasumi.py
+      - name: Run Yasumi’s isolated audit with Debian Blender 4.3.2
+        shell: bash
+        env:
+          R7_MASTER: assets/tree-birds/tree/archive/2026-12-18/07-nenrin-seasonal-bole/Wisteria/Wisteria-Nenrin.blend
+          R8_SCRIPT: assets/tree-birds/tree/reconstruction/r8/wisteria/yasumi.py
+          EXPECTED_R7_SHA: 69210b2a3c74d0e99a70acd08aa93acb73aec7de6107cf8e07989000be417684
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '7ea3d6036cae39f28ea7378937475617ee14c0d0'
+          printf '%s  %s\n' "$EXPECTED_R7_SHA" "$R7_MASTER" | sha256sum --check --strict
+          test "$(git hash-object "$R8_SCRIPT")" = '3211e6689f1d595e98e69a6b32f71bf3b6f134c8'
+          git rev-parse HEAD
+          sha256sum "$R8_SCRIPT"
+          image=docker.io/library/debian@sha256:110eb7328fd5fe79e6ffe98b9049db1d444f645f6978f5b3575aefdf998d4dea
+          docker run --rm --platform linux/amd64 \
+            --mount "type=bind,src=$GITHUB_WORKSPACE,dst=/repo,readonly" \
+            -w /repo -e R7_MASTER -e R8_SCRIPT -e YASUMI_ISOLATED_AUDIT=1 \
+            "$image" sh -eu -c '
+              export DEBIAN_FRONTEND=noninteractive
+              apt-get update -qq
+              apt-get install -y --no-install-recommends blender=4.3.2+dfsg-2 blender-data=4.3.2+dfsg-2
+              dpkg-query -W blender blender-data
+              unset YASUMI_SAVE
+              blender --background --factory-startup --disable-autoexec "$R7_MASTER" \
+                --python-exit-code 17 --python "$R8_SCRIPT"
+            ' 2>&1 | tee "$RUNNER_TEMP/tree-wisteria-native-audit.log"
+          grep -F 'Exact original seats and visibility; visible seats follow unchanged parent-local pose at 19 sampled source dates.' \
+            "$RUNNER_TEMP/tree-wisteria-native-audit.log"
