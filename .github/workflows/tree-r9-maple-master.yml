@@ -1,0 +1,297 @@
+name: Publish and reopen the rebuilt Maple R9 master
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r9-maple-master.yml']
+permissions: {}
+concurrency:
+  group: tree-r9-actual-main-publication
+  cancel-in-progress: false
+jobs:
+  maple:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    permissions:
+      contents: write
+    env:
+      MASTER_REPO_PATH: assets/tree-birds/tree/reconstruction/r9/maple/Master/Maple-Air-Between-the-Boughs-R9-Rebuilt.blend
+      RECEIPT_REPO_PATH: assets/tree-birds/tree/reconstruction/r9/maple/Master/Maple-Air-Between-the-Boughs-R9-Rebuilt.receipt.json
+    steps:
+      - name: Checkout pinned native inputs and existing signed runtime recipe
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/r9/maple/Source/air_between_the_boughs.py
+            /assets/tree-birds/tree/reconstruction/r9/maple/Source/perched_white_eyes.py
+            /assets/tree-birds/tree/reconstruction/r9/maple/Source/rebuild_maple_r9.py
+            /assets/tree-birds/tree/reconstruction/r9/maple/Source/validate_native_crown.py
+            /assets/tree-birds/tree/reconstruction/r9/maple/Source/integrated-native-dry-receipt.json
+            /assets/tree-birds/tree/reconstruction/r9/maple/Source/verify_evaluated_archive.py
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/archive_wide.py
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py
+            /assets/tree-birds/tree/reconstruction/r8/maple/Master/Maple-Five-and-Seven-R8-Rebuilt.blend
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+            /.github/workflows/tree-r9-maple-master.yml
+      - name: Prepare exact inputs and offline Blender audit code
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r9-native"
+          mkdir -p "$base/input/Source" "$base/out" "$base/docker-context"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          pin() {
+            test "$(git hash-object "$2")" = "$1"
+            printf '%s\t%s\n' "$1" "$2" >>"$base/pins"
+          }
+          pin 5eadd39fbd3ec7c3734faf7a2b93910cf81cc303 'assets/tree-birds/tree/reconstruction/r9/maple/Source/air_between_the_boughs.py'
+          pin c7865e4f0e2b9ed383f1cad8d243103a91603d80 'assets/tree-birds/tree/reconstruction/r9/maple/Source/perched_white_eyes.py'
+          pin 944c7346d608c6736d87dc1f11077e400e6ea9bb 'assets/tree-birds/tree/reconstruction/r9/maple/Source/rebuild_maple_r9.py'
+          pin 65287a65a28344afffa32b82f4124f263949b655 'assets/tree-birds/tree/reconstruction/r9/maple/Source/validate_native_crown.py'
+          pin e1c2d13117874c830aa6ca0f9b25c3bdaad59d92 'assets/tree-birds/tree/reconstruction/r9/maple/Source/integrated-native-dry-receipt.json'
+          pin 62b86ae2ffd75a5a45ab9f92f39540457413ce9c 'assets/tree-birds/tree/reconstruction/r9/maple/Source/verify_evaluated_archive.py'
+          pin bfbbe7112dce66cc88cd17d49e7014fdc4c028ae 'assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/archive_wide.py'
+          pin 87e064c42d4aaac72ea1999bc412949a013d32c6 'assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py'
+          pin 37eec16500d7cf54df477ac352ab6fb9a2fc2dc1 'assets/tree-birds/tree/reconstruction/r8/maple/Master/Maple-Five-and-Seven-R8-Rebuilt.blend'
+          for f in 'assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile' '.github/workflows/tree-r9-maple-master.yml'; do
+            pin "$(git rev-parse "$GITHUB_SHA:$f")" "$f"
+          done
+          printf '%s  %s\n' '8390cacdf609c9b590521bf9754dda123ef452071ff66724d57c5cd96b8d9a8d' 'assets/tree-birds/tree/reconstruction/r8/maple/Master/Maple-Five-and-Seven-R8-Rebuilt.blend' | sha256sum --check --strict
+          cp 'assets/tree-birds/tree/reconstruction/r8/maple/Master/Maple-Five-and-Seven-R8-Rebuilt.blend' "$base/input/r8.blend"
+          cp 'assets/tree-birds/tree/reconstruction/r9/maple/Source/air_between_the_boughs.py' 'assets/tree-birds/tree/reconstruction/r9/maple/Source/perched_white_eyes.py' \
+            'assets/tree-birds/tree/reconstruction/r9/maple/Source/rebuild_maple_r9.py' 'assets/tree-birds/tree/reconstruction/r9/maple/Source/validate_native_crown.py' \
+            'assets/tree-birds/tree/reconstruction/r9/maple/Source/verify_evaluated_archive.py' 'assets/tree-birds/tree/reconstruction/r9/maple/Source/integrated-native-dry-receipt.json' "$base/input/Source/"
+          cp 'assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/archive_wide.py' 'assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py' "$base/input/"
+          cat >"$base/input/Source/verify_saved_perches.py" <<'PY'
+          """Fresh saved Maple audit: evaluated live branch seat, timed visibility and articulated birds.
+          
+          This is a native cursor/mesh sample, not a photographic or collision-free flight claim.
+          It runs after the archive lineage verifier already reopened the nominated editable.
+          """
+          import json
+          from pathlib import Path
+          import sys
+          
+          sys.path.insert(0, "/input/Source")
+          import bpy
+          import numpy as np
+          from mathutils.bvhtree import BVHTree
+          from air_between_the_boughs import SCENE, ORIGIN, NS, require
+          from perched_white_eyes import BNS, PERCHES, frame_for
+          
+          saved, known, archive = map(Path, sys.argv[sys.argv.index("--") + 1:])
+          require(Path(bpy.data.filepath).resolve() == saved.resolve(), "not the nominated fresh saved master")
+          d = bpy.data
+          scene = d.scenes[SCENE]
+          bpy.context.window.scene = scene
+          coll = d.collections[BNS]
+          require(coll.name in scene.collection.children and coll.name not in d.scenes[ORIGIN].collection.children,
+                  "unexpected bird stage")
+          bird = json.loads(d.texts[BNS].as_string())
+          records = {row["subject"]: row for row in bird["subjects"]}
+          require(set(records) == {s["name"] for s in PERCHES}, "missing bounded seasonal bird study")
+          
+          def beneath(root):
+              out, pending = [], list(root.children)
+              while pending:
+                  node = pending.pop()
+                  out.append(node)
+                  pending.extend(node.children)
+              return out
+          
+          def basis(points):
+              x = np.array(points[1] - points[0]); y = np.array(points[2] - points[0])
+              return np.column_stack((x, y, np.cross(x, y)))
+          
+          def surface_distance(wood, position, dg):
+              native = wood.evaluated_get(dg)
+              mesh = native.to_mesh()
+              try:
+                  vertices = [native.matrix_world @ v.co for v in mesh.vertices]
+                  polygons = [tuple(p.vertices) for p in mesh.polygons]
+                  require(vertices and polygons, "perch has no branch surface")
+                  hit = BVHTree.FromPolygons(vertices, polygons).find_nearest(position)
+                  require(hit[0] is not None and hit[3] is not None, "no real branch surface at seat")
+                  return float(hit[3]) * 1000.0
+              finally:
+                  native.to_mesh_clear()
+          
+          results = []
+          for spec in PERCHES:
+              row = records[spec["name"]]
+              begin, end = row["source_frame_interval"]
+              require((begin, end) == (spec["begin"], spec["end"]), "season interval mismatch")
+              seats = [o for o in coll.objects if o.type == "EMPTY" and o.parent_type == "VERTEX_3" and
+                       o.parent and o.parent.name == row["wood"] and list(o.parent_vertices) == row["vertex_parent"]]
+              require(len(seats) == 1, "not one actual native vertex-parented branch seat")
+              seat = seats[0]
+              wood = seat.parent
+              require(wood.name in scene.objects and wood.modifiers.get(NS), "seat not on a living crown branch")
+              items = beneath(seat)
+              parts = [o for o in items if o.type == "MESH"]
+              require(len(parts) == row["renderable_parts"], "missing editable bird geometry")
+              joints = [o for o in items if o.type == "EMPTY" and o.animation_data and o.animation_data.action]
+              require(len(joints) == 3 and all(any(len(c.keyframe_points)>2 for c in o.animation_data.action.fcurves)
+                                              for o in joints), "saved head/body/tail motion not editable")
+          
+              scene.frame_set(spec["frame"])
+              dg = bpy.context.evaluated_depsgraph_get()
+              nominal = frame_for(scene, wood, tuple(seat.parent_vertices))
+              pos = seat.evaluated_get(dg).matrix_world.translation.copy()
+              local = np.linalg.solve(basis(nominal), np.array(pos - nominal[0]))
+              samples = []
+              for f in (begin - 1, begin + 1, spec["frame"], end - 1, end + 1):
+                  scene.frame_set(f)
+                  dg = bpy.context.evaluated_depsgraph_get()
+                  shown = begin <= f <= end
+                  require(all(p.evaluated_get(dg).hide_render == (not shown) for p in parts),
+                          (spec["name"], f, "saved render visibility did not match seasonal scope"))
+                  if not shown:
+                      continue
+                  require(not wood.evaluated_get(dg).hide_render, (spec["name"], f, "wood hidden during active seat"))
+                  triple = frame_for(scene, wood, tuple(seat.parent_vertices))
+                  predicted = np.array(triple[0]) + basis(triple) @ local
+                  active = seat.evaluated_get(dg).matrix_world.translation.copy()
+                  error = float(np.linalg.norm(np.array(active) - predicted) * 1000)
+                  require(error < 3.5, (spec["name"], f, "fresh affine support drift in mm", error))
+                  distance = surface_distance(wood, active, dg)
+                  # This bounded surface witness is seat origin to actual wood, not a claw-contact claim.
+                  require(distance < 3.5, (spec["name"], f, "fresh seat-to-branch surface gap in mm", distance))
+                  samples.append(dict(frame=f, live_anchor_residual_mm=round(error, 7),
+                                      live_branch_surface_offset_mm=round(distance, 7)))
+              results.append(dict(subject=spec["name"], branch=wood.name, parts=len(parts),
+                                  animated_body_parts=len(joints), seasonal_visibility_frames=[begin-1, end+1],
+                                  active_native_seat_samples=samples))
+          out = archive.with_suffix(".bird.json")
+          with out.open("x", encoding="utf-8") as f:
+              json.dump(dict(scope="Six evaluated active seats and four guarded off-season samples; no per-toe contact or approach-flight claim.",
+                             subjects=results), f, ensure_ascii=False, sort_keys=True, indent=2)
+              f.write("\n")
+          print("MAPLE FRESH BIRD SEATS", json.dumps(results, ensure_ascii=False, sort_keys=True), flush=True)
+          PY
+          docker build --tag maple-r9-verified:trixie --file 'assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile' "$base/docker-context"
+      - name: Build once, validate real crown and birds, and prove lossless native packing
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r9-native"
+          docker run --rm --network none --platform linux/amd64 \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/out,dst=/out" maple-r9-verified:trixie bash -eu -c '
+              src=/input/Source
+              array=(blender --background --factory-startup --disable-autoexec /input/r8.blend -t 2 --python-exit-code 17)
+              "${array[@]}" --python "$src/validate_native_crown.py" -- /out/native-crown.json
+              "${array[@]}" --python "$src/rebuild_maple_r9.py" -- /out/author.json /out/author.blend
+              python3 /input/archive_wide.py /out/author.blend /out/master.blend /out/codec.json 17 40
+              test "$(stat -c %s /out/master.blend)" -le 104857600
+              python3 /input/validate_portable.py /out/master.blend /out/codec.json
+              zstd --quiet --decompress --stdout -- /out/author.blend >/out/author.native
+              zstd --quiet --decompress --stdout -- /out/master.blend >/out/packed.native
+              cmp /out/author.native /out/packed.native
+              sha256sum /out/packed.native >/out/decoded.sha
+              stat -c %s /out/packed.native >/out/native.size
+              "${array[@]}" --python "$src/verify_evaluated_archive.py" --python "$src/verify_saved_perches.py" -- \
+                 /out/master.blend "$src/integrated-native-dry-receipt.json" /out/reopened.json
+            '
+          bytes="$(stat -c %s "$base/out/master.blend")"
+          digest="$(sha256sum "$base/out/master.blend" | cut -d" " -f1)"
+          decoded="$(cut -d" " -f1 "$base/out/decoded.sha")"
+          native_size="$(cat "$base/out/native.size")"
+          test "$bytes" -le 104857600
+          test "$digest" = "$(jq -r '.archive_sha256' "$base/out/codec.json")"
+          test "$decoded" = "$(jq -r '.native_uncompressed_sha256' "$base/out/codec.json")"
+          test "$(jq -r .saved_sha256 "$base/out/author.json")" = "$(jq -r .input_sha256 "$base/out/codec.json")"
+          jq -n --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --arg sources '3c1ae9e9291e2998f54725c4bfa9010427a400fa' --arg workflow "$GITHUB_SHA" \
+            --arg digest "$digest" --argjson bytes "$bytes" --argjson native_size "$native_size" \
+            --slurpfile authored "$base/out/author.json" --slurpfile crown "$base/out/native-crown.json" \
+            --slurpfile reopened "$base/out/reopened.json" --slurpfile birds "$base/out/reopened.bird.json" \
+            --slurpfile codec "$base/out/codec.json" \
+            '{source_checkpoint:$sources, workflow_commit:$workflow, run:$run, recovered_original_r9:false,
+              master_sha256:$digest, master_bytes:$bytes,
+              native_seekable_zstd:($codec[0]+{decoded_byte_equality:true,native_uncompressed_bytes:$native_size}),
+              author_classes:$authored[0].edited_object_classes, source_r8_sha256:$authored[0].input_sha256,
+              complementary_crown_audit:{wood_probes:$crown[0].wood_probes,stages:($crown[0].samples|keys), max_near_joint_change_mm:$crown[0].max_near_joint_change_mm},
+              archive_reopen:$reopened[0], saved_bird_reopen:$birds[0],
+              scope:"Reconstructed geometry and bounded native structural samples, not original R9 bytes, photorealism, full collision/flight simulation, or app testing."}' \
+            >"$base/out/receipt.json"
+          printf 'Maple R9 editable ready: %s bytes SHA-256 %s; decoded %s bytes SHA-256 %s\n' "$bytes" "$digest" "$native_size" "$decoded"
+      - name: Guard and publish only Maple R9 native master and receipt
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r9-native"
+          git init -q "$base/publish"
+          cd "$base/publish"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone "/$MASTER_REPO_PATH" "/$RECEIPT_REPO_PATH" '/.gitattributes' '/assets/**/.gitattributes'
+          git -c protocol.version=2 fetch --no-tags --depth=24 --filter=blob:none origin refs/heads/main
+          git switch -q --detach FETCH_HEAD
+          git merge-base --is-ancestor "$GITHUB_SHA" HEAD
+          while IFS="$(printf '\t')" read -r oid path; do
+            test "$(git rev-parse "HEAD:$path")" = "$oid"
+          done <"$base/pins"
+          test -z "$(git ls-tree --name-only HEAD "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH")"
+          test ! -e "$MASTER_REPO_PATH"
+          test ! -e "$RECEIPT_REPO_PATH"
+          mkdir -p "$(dirname "$MASTER_REPO_PATH")"
+          cp "$base/out/master.blend" "$MASTER_REPO_PATH"
+          cp "$base/out/receipt.json" "$RECEIPT_REPO_PATH"
+          git add --sparse -- "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH"
+          expected="$(printf '%s\n' "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH" | LC_ALL=C sort)"
+          test "$(git diff --cached --name-only | LC_ALL=C sort)" = "$expected"
+          test "$(git cat-file -s ":$MASTER_REPO_PATH")" = "$(stat -c %s "$MASTER_REPO_PATH")"
+          test "$(git rev-parse ":$MASTER_REPO_PATH")" = "$(git hash-object --no-filters "$MASTER_REPO_PATH")"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Preserve the rebuilt Maple R9 editable master and native proof'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+          git rev-parse HEAD >"$base/published"
+          printf 'PUBLISHED MAPLE R9 %s\n' "$(cat "$base/published")"
+      - name: Fetch actual remote bytes into a new checkout and reopen crown and birds
+        shell: bash
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r9-native"
+          commit="$(cat "$base/published")"
+          git init -q "$base/remote"
+          cd "$base/remote"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c protocol.version=2 fetch --no-tags --depth=24 --filter=blob:none origin refs/heads/main
+          git merge-base --is-ancestor "$commit" FETCH_HEAD
+          test "$(git rev-parse "$commit:$MASTER_REPO_PATH")" = "$(git rev-parse "FETCH_HEAD:$MASTER_REPO_PATH")"
+          test "$(git rev-parse "$commit:$RECEIPT_REPO_PATH")" = "$(git rev-parse "FETCH_HEAD:$RECEIPT_REPO_PATH")"
+          mkdir "$base/fresh" "$base/verify"
+          git cat-file blob "$commit:$MASTER_REPO_PATH" >"$base/fresh/master.blend"
+          git cat-file blob "$commit:$RECEIPT_REPO_PATH" >"$base/fresh/receipt.json"
+          cmp "$base/out/master.blend" "$base/fresh/master.blend"
+          cmp "$base/out/receipt.json" "$base/fresh/receipt.json"
+          jq '.native_seekable_zstd' "$base/fresh/receipt.json" >"$base/fresh/codec.json"
+          docker run --rm --network none --platform linux/amd64 \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/fresh,dst=/fresh,readonly" \
+            --mount "type=bind,src=$base/verify,dst=/verify" maple-r9-verified:trixie bash -eu -c '
+              src=/input/Source
+              python3 /input/validate_portable.py /fresh/master.blend /fresh/codec.json
+              blender --background --factory-startup --disable-autoexec /input/r8.blend -t 2 --python-exit-code 17 \
+                --python "$src/verify_evaluated_archive.py" --python "$src/verify_saved_perches.py" -- \
+                /fresh/master.blend "$src/integrated-native-dry-receipt.json" /verify/reopened.json
+            '
+          cmp "$base/out/reopened.json" "$base/verify/reopened.json"
+          cmp "$base/out/reopened.bird.json" "$base/verify/reopened.bird.json"
+          printf 'VERIFIED MAPLE R9 %s %s bytes ' "$commit" "$(stat -c %s "$base/fresh/master.blend")"
+          sha256sum "$base/fresh/master.blend"
