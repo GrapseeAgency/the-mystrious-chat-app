@@ -1,0 +1,306 @@
+{
+  "reconstruction": "Maple | Five and Seven reconstruction",
+  "input_commit": "ae7025417ea8b970620a3bb5cebb45eec799f677",
+  "input_sha256": "864fbca97fff8195c9feb0525d9ecb1609c163a883996b75b4ff254d051f7fdb",
+  "five_lobed_indices": [
+    1,
+    4,
+    7,
+    11,
+    14,
+    17
+  ],
+  "seven_lobed_indices": [
+    0,
+    2,
+    3,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    15,
+    16,
+    18
+  ],
+  "original_carrier_variant_point_counts": {
+    "0": 2665,
+    "1": 2817,
+    "2": 2569,
+    "3": 2633,
+    "4": 2773,
+    "5": 2482,
+    "6": 2607,
+    "7": 2575,
+    "8": 2744,
+    "9": 2471,
+    "10": 2499,
+    "11": 2685,
+    "12": 2510,
+    "13": 2498,
+    "14": 2368,
+    "15": 2682,
+    "16": 2644,
+    "17": 2712,
+    "18": 2699
+  },
+  "edit": {
+    "1": {
+      "basal_lobes": [
+        {
+          "first_sinus_ray": 14,
+          "last_sinus_ray": 24,
+          "original_basal_crest_ray": 19,
+          "crest_ratio": 0.3777748811497844
+        },
+        {
+          "first_sinus_ray": 81,
+          "last_sinus_ray": 91,
+          "original_basal_crest_ray": 85,
+          "crest_ratio": 0.460657195477145
+        }
+      ],
+      "stored_coordinates_changed": {
+        "Leaf · seven lobes · 01": {
+          "mesh": 122,
+          "Basis": 122,
+          "Membrane unfolds": 122,
+          "Seasonal curl": 122,
+          "Midrib flex": 122,
+          "Blade edge": 122,
+          "Acer | taper to deep sinuses": 122,
+          "Kaede | irregular teeth and curled tips": 122,
+          "Kaede | acuminate tip": 122,
+          "Marginal roll in the light": 122,
+          "Thaw | leaf opens off the petiole": 122,
+          "A ragged double edge": 122,
+          "From a fold to paper": 122,
+          "First green | the concertina opens": 122
+        },
+        "Windrow · 01": {
+          "mesh": 122
+        }
+      }
+    },
+    "4": {
+      "basal_lobes": [
+        {
+          "first_sinus_ray": 14,
+          "last_sinus_ray": 23,
+          "original_basal_crest_ray": 19,
+          "crest_ratio": 0.42842737998969094
+        },
+        {
+          "first_sinus_ray": 81,
+          "last_sinus_ray": 91,
+          "original_basal_crest_ray": 86,
+          "crest_ratio": 0.4031589943017607
+        }
+      ],
+      "stored_coordinates_changed": {
+        "Leaf · seven lobes · 04": {
+          "mesh": 117,
+          "Basis": 117,
+          "Membrane unfolds": 117,
+          "Seasonal curl": 117,
+          "Midrib flex": 117,
+          "Blade edge": 117,
+          "Acer | taper to deep sinuses": 117,
+          "Kaede | irregular teeth and curled tips": 117,
+          "Kaede | acuminate tip": 117,
+          "Marginal roll in the light": 117,
+          "Thaw | leaf opens off the petiole": 117,
+          "A ragged double edge": 117,
+          "From a fold to paper": 117,
+          "First green | the concertina opens": 117
+        },
+        "Windrow · 04": {
+          "mesh": 117
+        }
+      }
+    },
+    "7": {
+      "basal_lobes": [
+        {
+          "first_sinus_ray": 14,
+          "last_sinus_ray": 23,
+          "original_basal_crest_ray": 19,
+          "crest_ratio": 0.4285760637157692
+        },
+        {
+          "first_sinus_ray": 81,
+          "last_sinus_ray": 91,
+          "original_basal_crest_ray": 85,
+          "crest_ratio": 0.4396817965399198
+        }
+      ],
+      "stored_coordinates_changed": {
+        "Leaf · seven lobes · 07": {
+          "mesh": 117,
+          "Basis": 117,
+          "Membrane unfolds": 117,
+          "Seasonal curl": 117,
+          "Midrib flex": 117,
+          "Blade edge": 117,
+          "Acer | taper to deep sinuses": 117,
+          "Kaede | irregular teeth and curled tips": 117,
+          "Kaede | acuminate tip": 117,
+          "Marginal roll in the light": 117,
+          "Thaw | leaf opens off the petiole": 117,
+          "A ragged double edge": 117,
+          "From a fold to paper": 117,
+          "First green | the concertina opens": 117
+        },
+        "Windrow · 07": {
+          "mesh": 117
+        }
+      }
+    },
+    "11": {
+      "basal_lobes": [
+        {
+          "first_sinus_ray": 14,
+          "last_sinus_ray": 25,
+          "original_basal_crest_ray": 21,
+          "crest_ratio": 0.520450575976243
+        },
+        {
+          "first_sinus_ray": 81,
+          "last_sinus_ray": 91,
+          "original_basal_crest_ray": 85,
+          "crest_ratio": 0.4615233832920458
+        }
+      ],
+      "stored_coordinates_changed": {
+        "Leaf · seven lobes · 11": {
+          "mesh": 117,
+          "Basis": 117,
+          "Membrane unfolds": 117,
+          "Seasonal curl": 117,
+          "Midrib flex": 117,
+          "Blade edge": 117,
+          "Acer | taper to deep sinuses": 117,
+          "Kaede | irregular teeth and curled tips": 117,
+          "Kaede | acuminate tip": 117,
+          "Marginal roll in the light": 117,
+          "Thaw | leaf opens off the petiole": 117,
+          "A ragged double edge": 117,
+          "From a fold to paper": 117,
+          "First green | the concertina opens": 117
+        },
+        "Windrow · 11": {
+          "mesh": 117
+        }
+      }
+    },
+    "14": {
+      "basal_lobes": [
+        {
+          "first_sinus_ray": 14,
+          "last_sinus_ray": 23,
+          "original_basal_crest_ray": 20,
+          "crest_ratio": 0.5472627894364311
+        },
+        {
+          "first_sinus_ray": 81,
+          "last_sinus_ray": 91,
+          "original_basal_crest_ray": 85,
+          "crest_ratio": 0.5019188198519717
+        }
+      ],
+      "stored_coordinates_changed": {
+        "Leaf · seven lobes · 14": {
+          "mesh": 117,
+          "Basis": 117,
+          "Membrane unfolds": 117,
+          "Seasonal curl": 117,
+          "Midrib flex": 117,
+          "Blade edge": 117,
+          "Acer | taper to deep sinuses": 117,
+          "Kaede | irregular teeth and curled tips": 117,
+          "Kaede | acuminate tip": 117,
+          "Marginal roll in the light": 117,
+          "Thaw | leaf opens off the petiole": 117,
+          "A ragged double edge": 117,
+          "From a fold to paper": 117,
+          "First green | the concertina opens": 117
+        },
+        "Windrow · 14": {
+          "mesh": 117
+        }
+      }
+    },
+    "17": {
+      "basal_lobes": [
+        {
+          "first_sinus_ray": 14,
+          "last_sinus_ray": 24,
+          "original_basal_crest_ray": 20,
+          "crest_ratio": 0.439301654089819
+        },
+        {
+          "first_sinus_ray": 81,
+          "last_sinus_ray": 91,
+          "original_basal_crest_ray": 85,
+          "crest_ratio": 0.4458273369250493
+        }
+      ],
+      "stored_coordinates_changed": {
+        "Leaf · seven lobes · 17": {
+          "mesh": 117,
+          "Basis": 117,
+          "Membrane unfolds": 117,
+          "Seasonal curl": 117,
+          "Midrib flex": 117,
+          "Blade edge": 117,
+          "Acer | taper to deep sinuses": 117,
+          "Kaede | irregular teeth and curled tips": 117,
+          "Kaede | acuminate tip": 117,
+          "Marginal roll in the light": 117,
+          "Thaw | leaf opens off the petiole": 117,
+          "A ragged double edge": 117,
+          "From a fold to paper": 117,
+          "First green | the concertina opens": 117
+        },
+        "Windrow · 17": {
+          "mesh": 117
+        }
+      }
+    }
+  },
+  "kept": "Original palette and object names/order, carrier indices, attached/falling/landed selectors, wood, petiole seats, timing, stored keys and material topology.",
+  "limits": "Scripted reconstruction, not the original R8 bytes; metrics are in-memory structural checks, not a render or application test.",
+  "saved_sha256": "8390cacdf609c9b590521bf9754dda123ef452071ff66724d57c5cd96b8d9a8d",
+  "editable_readback": {
+    "blender": "4.3.2",
+    "distribution": "Debian trixie 4.3.2+dfsg-2",
+    "paired_palettes": 2,
+    "original_variant_identities": 19,
+    "preserved_carrier_points": 49633,
+    "matched_stored_coordinates": 10605,
+    "reopened": true
+  },
+  "saved_bytes": 101763835,
+  "recovered_original_r8": false,
+  "github_actions_run": "https://github.com/GrapseeAgency/the-mystrious-chat-app/actions/runs/50449822839",
+  "reconstruction_source_checkout": "745e0bca4fd94f71af640f990aad8f29f11d1172",
+  "generated_before_repack": {
+    "sha256": "7f5322f7002fb0e0e5debe429eb3d2da16676a227e133e4b72e95cee041aa4df",
+    "bytes": 116825766
+  },
+  "native_seekable_zstd": {
+    "input_sha256": "7f5322f7002fb0e0e5debe429eb3d2da16676a227e133e4b72e95cee041aa4df",
+    "archive_sha256": "8390cacdf609c9b590521bf9754dda123ef452071ff66724d57c5cd96b8d9a8d",
+    "native_uncompressed_sha256": "15e99de59da7fb7edac3b1bc5aa8a5daaeab057f68f3363f6dc7b79c75b07d8f",
+    "bytes": 101763835,
+    "compression_level": 17,
+    "chunk_target_mib": 40,
+    "frames": 12,
+    "decoded_byte_equality": true,
+    "native_uncompressed_bytes": 478538622,
+    "debian_python_zstandard": "0.23.0-4",
+    "debian_zstd": "1.5.7+dfsg-1+deb13u1"
+  }
+}
