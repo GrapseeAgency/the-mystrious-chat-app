@@ -32,7 +32,30 @@ ROLES = {
     "Edit": ("LPencilLine", "LPenLine", "PEdit", "PPencilSimpleBold"),
     "Heart": ("LHeart", "PHeartStraight"), "Visibility": ("LEye",),
     "Attachment": ("LPaperclip",), "Space": ("LLayers",),
+    "Thread": ("LMessagesSquare",),
+    "Reply": ("LReply",),
+    "Forward": ("LForward",),
+    "Copy": ("LCopy",),
+    "Archive": ("LArchive",),
+    "Mute": ("LVolumeX",),
+    "Pin": ("LPin",),
+    "Trash": ("LTrash2",),
+    "Flag": ("LFlag",),
+    "Share": ("LShare2", "PShare"),
+    "Star": ("LStar", "PStar"),
+    "Info": ("LInfo", "PInfoLine"),
+    "ChevronDown": ("LChevronDown",),
+    "Calendar": ("LCalendar", "LCalendarDays"),
+    "Verified": ("LBadgeCheck", "PSeal"),
+    "At": ("LAtSign", "PAt"),
+    "IncomingCall": ("LPhoneIncoming",),
+    "OutgoingCall": ("LPhoneOutgoing",),
+    "Grid": ("LGrid",),
+    "Repost": ("LRepeat",),
 }
+
+DIRECTIONAL = {"Back", "ChevronRight", "Reply", "Forward", "Send"}
+
 
 def produce():
     names = {p.name[7:-9] for p in ASSETS.glob("ChatInk*.imageset")}
@@ -58,7 +81,8 @@ def produce():
         d = path.attrib["d"]
         width = float(path.attrib["stroke-width"])
         fill = str(path.attrib["fill"] != "none").lower()
-        rows.append(f'        "{role}" to Mark("{d}", {width}f, {fill}),')
+        directional = str(role in DIRECTIONAL).lower()
+        rows.append(f'        "{role}" to Mark("{d}", {width}f, {fill}, {directional}),')
     cases = []
     for name, aliases in ROLES.items():
         if aliases:
@@ -68,7 +92,7 @@ def produce():
 package app.pulse.android.mirror
 
 internal object PulseInkPaths {
-    internal data class Mark(val d: String, val width: Float, val filled: Boolean)
+    internal data class Mark(val d: String, val width: Float, val filled: Boolean, val followsDirection: Boolean)
     private val marks = mapOf(
 """ + "\n".join(rows) + """
     )

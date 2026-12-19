@@ -11,21 +11,22 @@ enum PulseSoftTimeline {
         }
     }
 
-    static func canJoin(_ message: WireChatMessage) -> Bool {
+    static func canJoin(_ message: WireChatMessage, parentID: String? = nil) -> Bool {
         message.kind == "text" && message.deletedAt == nil &&
         message.anon != true && message.mask == nil && !message.hasUnrevealedMask &&
         message.viaAutomation != true && message.integrationLabel == nil &&
-        message.viewOnce != true && message.parentId == nil && message.replyTo == nil && message.linkPreview == nil &&
+        message.viewOnce != true && message.parentId == parentID && message.replyTo == nil && message.linkPreview == nil &&
         message.poll == nil && message.payload == nil && message.expiresAt == nil &&
         message.pinnedAt == nil && message.translations?.isEmpty != false
     }
 
-    static func clusters(_ messages: [WireChatMessage], unreadAt: Int?, calendar: Calendar = .current) -> [PulseCluster.Flags] {
+    static func clusters(_ messages: [WireChatMessage], unreadAt: Int?, parentID: String? = nil,
+                         calendar: Calendar = .current) -> [PulseCluster.Flags] {
         let dates = messages.map { PulseFormat.date($0.createdAt) }
         var heads = [Bool](repeating: true, count: messages.count)
         for index in messages.indices.dropFirst() {
             let row = messages[index], previous = messages[index - 1]
-            guard index != unreadAt, canJoin(row), canJoin(previous),
+            guard index != unreadAt, canJoin(row, parentID: parentID), canJoin(previous, parentID: parentID),
                   row.senderId == previous.senderId, row.conversationId == previous.conversationId,
                   row.topicId == previous.topicId, let at = dates[index], let before = dates[index - 1],
                   calendar.isDate(at, inSameDayAs: before),

@@ -46,6 +46,21 @@ final class PulseSoftTimelineTests: XCTestCase {
         XCTAssertEqual(PulseSoftTimeline.clusters(midnight, unreadAt: nil, calendar: utc), [single, single])
     }
 
+    func testThreadClustersRequireTheExactRootAndKeepRoomBoundaries() throws {
+        let thread = ["parentId": "root"]
+        let a = try row("a", first, changes: thread)
+        let b = try row("b", second, changes: thread)
+        let foreign = try row("c", third, changes: ["parentId": "other"])
+        let single = PulseCluster.Flags(head: true, tail: true)
+        XCTAssertFalse(PulseSoftTimeline.canJoin(a))
+        XCTAssertTrue(PulseSoftTimeline.canJoin(a, parentID: "root"))
+        XCTAssertEqual(PulseSoftTimeline.clusters([a, b, foreign], unreadAt: nil, parentID: "root"), [
+            .init(head: true, tail: false), .init(head: false, tail: true), single,
+        ])
+        XCTAssertEqual(PulseSoftTimeline.clusters([a, b, foreign], unreadAt: 1, parentID: "root"),
+                       [single, single, single])
+    }
+
     func testDirectionalCornersAndQueuePrecedence() {
         let outgoingMid = PulseSoftTimeline.radius(16, mine: true, head: false, tail: false)
         let incomingTail = PulseSoftTimeline.radius(16, mine: false, head: false, tail: true)

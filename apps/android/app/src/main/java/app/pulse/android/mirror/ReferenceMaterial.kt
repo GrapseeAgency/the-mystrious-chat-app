@@ -23,7 +23,18 @@ internal enum class ReferenceScene { Inbox, Room, Contact, Shell }
 
 /** Low-frequency depth only. Keeps dark text backgrounds away from photos,
  * physical display insets and burn-in-prone artificial highlights. */
-internal fun Modifier.referenceScene(s: ReferenceScene): Modifier {
+internal fun Modifier.referenceScene(s: ReferenceScene, nativeRoom: Boolean = true): Modifier {
+    if (s == ReferenceScene.Room && nativeRoom) return drawWithCache {
+        // One cached field, relative to the visible room. No bitmap, blur
+        // sampler, motion, or paint over authored wallpaper and previews.
+        val dusk = Brush.linearGradient(
+            0f to Color(0xFF302526), .27f to Color(0xFF43383C),
+            .48f to Color(0xFF533D3A), .71f to Color(0xFF322629), 1f to MirrorArt.Bg,
+            start = androidx.compose.ui.geometry.Offset.Zero,
+            end = androidx.compose.ui.geometry.Offset(size.width.coerceAtLeast(1f), size.height.coerceAtLeast(1f)),
+        )
+        onDrawBehind { drawRect(dusk) }
+    }
     val top = when (s) {
         ReferenceScene.Inbox -> Color(0xFF352A2B)
         ReferenceScene.Room -> Color(0xFF302526)

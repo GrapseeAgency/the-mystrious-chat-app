@@ -1066,14 +1066,11 @@ private struct RoomContent: View {
     private var chatBodyStyled0: some View {
         chatBodyStyled_view
             .background {
-                ZStack {
-                    PulseChatCanvas(room: true)
-                        .environment(\.colorScheme, botanicalTheme.usesSeasonalChatChrome ? .dark : colorScheme)
-                    PersonalRoomWallpaper(room: conversation.id, visit: readVisitID,
-                        session: session, prefs: prefs, dark: colorScheme == .dark, underChatChrome: false,
-                        look: roomThemeVisible ? roomThemeReview?.lookInRoom(conversation.id, readVisitID, session: session) : nil)
-                }
-                .ignoresSafeArea()
+                PersonalRoomWallpaper(room: conversation.id, visit: readVisitID,
+                    session: session, prefs: prefs, dark: colorScheme == .dark, underChatChrome: false,
+                    rendersNativeBase: true,
+                    look: roomThemeVisible ? roomThemeReview?.lookInRoom(conversation.id, readVisitID, session: session) : nil)
+                    .ignoresSafeArea()
             }
             .modifier(RoomThemeLookHost(review: $roomThemeReview, session: session, room: conversation.id,
                 visit: readVisitID, dark: colorScheme == .dark, underChatChrome: false, visible: roomThemeVisible))
@@ -4258,6 +4255,7 @@ struct BubbleView: View {
     var bubbleRadius: PulseBubbleRadius = .lg
     var warmRoomChrome = false
     var roomMediaWidth: CGFloat = 216
+    var threadRootID: String? = nil
     var onOpenImage: ((WireChatMessage) -> Void)? = nil
     var onOpenThread: ((WireChatMessage) -> Void)? = nil
     // Wave 2 - voice playback/transcribe, poll voting/close, view-once reveal.
@@ -4369,7 +4367,7 @@ struct BubbleView: View {
 
     private var bubbleShape: UnevenRoundedRectangle {
         let r = bubbleRadius.cornerRadius
-        if warmRoomChrome, PulseSoftTimeline.canJoin(message) {
+        if warmRoomChrome, PulseSoftTimeline.canJoin(message, parentID: threadRootID) {
             let edge = PulseSoftTimeline.radius(r, mine: mine, head: isClusterHead, tail: isClusterTail)
             return UnevenRoundedRectangle(topLeadingRadius: edge.tl, bottomLeadingRadius: edge.bl,
                 bottomTrailingRadius: edge.br, topTrailingRadius: edge.tr, style: .continuous)
@@ -4488,7 +4486,7 @@ struct BubbleView: View {
                 }
 
                 if warmRoomChrome && mine && !isDeleted && isClusterTail
-                    && (isPending || PulseSoftTimeline.canJoin(message) || standaloneSticker || message.allowsOrdinaryRoomMotion) {
+                    && (isPending || PulseSoftTimeline.canJoin(message, parentID: threadRootID) || standaloneSticker || message.allowsOrdinaryRoomMotion) {
                     RoomDeliveryStatus(pending: isPending, seen: seen, label: seenLabel)
                 } else if mine && !isDeleted && !isPending && (!warmRoomChrome || seen) {
                     Group {
@@ -8843,6 +8841,7 @@ struct PersonalRoomWallpaper: View {
     @ObservedObject var prefs:PulsePrefs
     let dark:Bool
     let underChatChrome:Bool
+    var rendersNativeBase = false
     var look: RoomThemeLook? = nil
     @Environment(\.pulseRaisedContrast) private var raised
     @Environment(\.pulseBotanicalTheme) private var season
@@ -8901,8 +8900,14 @@ struct PersonalRoomWallpaper: View {
     }
 
     private func layer(_ paper: PulseWallpaper, _ tint: String?) -> some View {
-        PersonalRoomWashLayer(paper: paper, tint: tint, dark: dark, hasArt: season.seasonalAppearance != nil,
-                              underChatChrome: underChatChrome, raised: raised)
+        ZStack {
+            if rendersNativeBase {
+                PulseChatCanvas(paper == .none && tint == nil ? .room : .authoredRoom)
+                    .environment(\.colorScheme, season.usesSeasonalChatChrome || dark ? .dark : .light)
+            }
+            PersonalRoomWashLayer(paper: paper, tint: tint, dark: dark, hasArt: season.seasonalAppearance != nil,
+                                  underChatChrome: underChatChrome, raised: raised)
+        }
     }
 
     @ViewBuilder private var comparedPaint: some View {

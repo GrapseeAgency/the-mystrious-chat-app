@@ -31,3 +31,24 @@ internal fun mirrorCanJoinTime(earlierMs: Long, laterMs: Long): Boolean =
 /** Replacement of a temporary echo must not impersonate a new append. */
 internal fun mirrorOwnTailAppend(own: Boolean, previousTailWasLocal: Boolean, previousTailStillPresent: Boolean): Boolean =
     own && (!previousTailWasLocal || previousTailStillPresent)
+
+/** Share a predictable grid in action and sticker shelves. First honor the
+ * minimum touch width, then distribute the content across balanced rows. */
+internal fun mirrorBalancedColumns(
+    widthDp: Float,
+    itemCount: Int,
+    minimumWidthDp: Float,
+    gapDp: Float,
+    columnCap: Int = Int.MAX_VALUE,
+): Int {
+    if (itemCount <= 1 || !widthDp.isFinite() || widthDp <= 0f || minimumWidthDp <= 0f) return 1
+    val gap = gapDp.coerceAtLeast(0f)
+    val fits = ((widthDp + gap) / (minimumWidthDp + gap)).toInt().coerceIn(1, minOf(itemCount, columnCap.coerceAtLeast(1)))
+    val rows = (itemCount - 1) / fits + 1
+    return (itemCount - 1) / rows + 1
+}
+
+/** Opening or jumping to any member exposes the entire reviewed run.
+ * A collapsed album never swallows a jump target or just some of its siblings. */
+internal fun mirrorAlbumCollapsed(ids: List<String>, expandedIds: Set<String>): Boolean =
+    ids.none { it in expandedIds }

@@ -1166,7 +1166,7 @@ struct PulseSeasonalBackdrop: View {
 /// Static tonal light on native first-party routes. No bitmap artwork,
 /// motion, blur sampling, or hit target. Personal room wallpaper layers over it.
 struct PulseChatCanvas: View {
-    enum Surface { case inbox, room, contact, shell }
+    enum Surface { case inbox, room, authoredRoom, contact, shell }
     let surface: Surface
     @Environment(\.pulseBotanicalTheme) private var theme
     @Environment(\.pulseRaisedContrast) private var raised
@@ -1195,6 +1195,15 @@ struct PulseChatCanvas: View {
     private var canvasStops: [Gradient.Stop] {
         switch surface {
         case .room:
+            // The warm middle opens up the space behind the conversation; the
+            // editor settles on deeper ink. One gradient, no media/blur texture.
+            return [.init(color: PulseSoftSurface.roomTop, location: 0),
+                    .init(color: PulseSoftSurface.roomShoulder, location: 0.27),
+                    .init(color: PulseSoftSurface.roomHorizon, location: 0.48),
+                    .init(color: PulseSoftSurface.roomShade, location: 0.71),
+                    .init(color: PulseSoftSurface.floor, location: 1)]
+        case .authoredRoom:
+            // A chosen wallpaper/tint still gets its original neutral base.
             return [.init(color: PulseSoftSurface.roomTop, location: 0),
                     .init(color: PulseSoftSurface.horizon.opacity(scheme == .dark ? 0.44 : 0.43), location: 0.48),
                     .init(color: PulseSoftSurface.floor, location: 1)]

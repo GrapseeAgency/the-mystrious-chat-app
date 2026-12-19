@@ -285,8 +285,12 @@ internal fun MirrorProfile(
                     Text("Loading your profile…",color=BotanicalChrome.text)
                 }else{
                     Text("Couldn’t load your profile",color=BotanicalChrome.text,fontWeight=FontWeight.SemiBold)
-                    androidx.compose.material3.TextButton(onClick={profileRetry++}){Text("Retry")}
-                    androidx.compose.material3.TextButton(onClick=onOpenSettings){Text("Open settings")}
+                    androidx.compose.material3.TextButton(onClick = { profileRetry++ }, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text("Retry", color = BotanicalChrome.accent)
+                    }
+                    androidx.compose.material3.TextButton(onClick = onOpenSettings, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text("Open settings", color = BotanicalChrome.accent)
+                    }
                 }
             }
         }

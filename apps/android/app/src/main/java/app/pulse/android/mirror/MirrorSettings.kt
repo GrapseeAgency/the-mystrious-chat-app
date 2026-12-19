@@ -739,21 +739,22 @@ private fun SettingsStaticRow(
     caption: String,
     trailing: @Composable (() -> Unit)? = null,
 ) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        SettingsIconTile(glyph)
-        Column(Modifier.weight(1f)) {
-            Text(title, color = settingsTitleInk, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-            if (caption.isNotBlank()) {
-                Text(caption, color = settingsSecondaryInk, fontSize = 13.sp, lineHeight = 18.sp)
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp)) {
+        val stack = maxWidth < 285.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
+        Row(
+            verticalAlignment = if (stack) Alignment.Top else Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(11.dp),
+        ) {
+            SettingsIconTile(glyph)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(title, color = settingsTitleInk, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                if (caption.isNotBlank()) {
+                    Text(caption, color = settingsSecondaryInk, fontSize = 13.sp, lineHeight = 18.sp)
+                }
+                if (stack) trailing?.invoke()
             }
+            if (!stack) trailing?.invoke()
         }
-        trailing?.invoke()
     }
 }
 
@@ -1702,16 +1703,17 @@ private fun NotificationsSection(
             onCheckedChange = onQuietOn,
         )
         if (quietHoursOn) {
-            val spacing = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)
-            if (androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f) {
-                Column(spacing, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    QuietTimeField("From", quietStart, onQuietStart, Modifier.fillMaxWidth())
-                    QuietTimeField("Until", quietEnd, onQuietEnd, Modifier.fillMaxWidth())
-                }
-            } else {
-                Row(spacing, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuietTimeField("From", quietStart, onQuietStart, Modifier.weight(1f))
-                    QuietTimeField("Until", quietEnd, onQuietEnd, Modifier.weight(1f))
+            BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+                if (maxWidth < 265.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        QuietTimeField("From", quietStart, onQuietStart, Modifier.fillMaxWidth())
+                        QuietTimeField("Until", quietEnd, onQuietEnd, Modifier.fillMaxWidth())
+                    }
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        QuietTimeField("From", quietStart, onQuietStart, Modifier.weight(1f))
+                        QuietTimeField("Until", quietEnd, onQuietEnd, Modifier.weight(1f))
+                    }
                 }
             }
             SettingsStaticRow(
@@ -1757,7 +1759,7 @@ private fun NotificationsSection(
             Box(
                 Modifier
                     .fillMaxWidth()
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(if(previewBlocked==null)BotanicalChrome.accent.copy(alpha=0.10f) else BotanicalChrome.field)
                     .border(1.dp, BotanicalChrome.border, RoundedCornerShape(12.dp))
@@ -1767,7 +1769,8 @@ private fun NotificationsSection(
                             PreviewAlertHook.playPreview(previewSound,previewVibration,style)
                             preview++
                         }
-                    },
+                    }
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -1776,7 +1779,7 @@ private fun NotificationsSection(
                     Text(
                         "Preview alert",
                         color = ink,
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                 }
@@ -1870,7 +1873,7 @@ private fun RemotePushRow() {
     )
     if (!allowed || push.armed) {
         androidx.compose.material3.TextButton(
-            modifier = Modifier.padding(horizontal = 12.dp),
+            modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 12.dp),
             onClick = {
                 if (!allowed) {
                     val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

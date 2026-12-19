@@ -38,4 +38,25 @@ class MirrorMessagePresentationTest {
         assertTrue(mirrorOwnTailAppend(own = true, previousTailWasLocal = true, previousTailStillPresent = true))
         assertFalse(mirrorOwnTailAppend(own = false, previousTailWasLocal = false, previousTailStillPresent = true))
     }
+
+    @Test fun reactionGridKeepsTargetsAndBalancesSevenActions() {
+        assertEquals(4, mirrorBalancedColumns(268f, 7, 48f, 4f))
+        assertEquals(4, mirrorBalancedColumns(308f, 7, 48f, 4f))
+        assertEquals(7, mirrorBalancedColumns(388f, 7, 48f, 4f))
+        assertEquals(1, mirrorBalancedColumns(47f, 7, 48f, 4f))
+    }
+
+    @Test fun toolsUseOneColumnWhenLargeTypeNeedsIt() {
+        assertEquals(1, mirrorBalancedColumns(330f, 6, 170f, 7f, 2))
+        assertEquals(2, mirrorBalancedColumns(360f, 6, 170f, 7f, 2))
+        assertEquals(1, mirrorBalancedColumns(360f, 6, 255f, 7f, 2))
+    }
+
+    @Test fun openingOnePhotoExpandsTheWholeReviewedRun() {
+        val run = listOf("a", "b", "c")
+        assertTrue(mirrorAlbumCollapsed(run, emptySet()))
+        assertTrue(mirrorAlbumCollapsed(run, setOf("outside")))
+        assertFalse(mirrorAlbumCollapsed(run, setOf("b")))
+        assertTrue(mirrorAlbumCollapsed(run, (setOf("a", "b", "c", "other") - run.toSet())))
+    }
 }

@@ -34,15 +34,40 @@ enum ChatInk: String {
     case file = "File", location = "Location", link = "Link", edit = "Edit"
     case heart = "Heart", visibility = "Visibility", attachment = "Attachment", space = "Space"
 
+    case thread = "Thread", reply = "Reply", forward = "Forward", copy = "Copy"
+    case archive = "Archive", mute = "Mute", pin = "Pin", trash = "Trash"
+    case flag = "Flag", share = "Share", star = "Star", info = "Info"
+    case chevronDown = "ChevronDown", calendar = "Calendar", verified = "Verified", at = "At"
+    case incomingCall = "IncomingCall", outgoingCall = "OutgoingCall", grid = "Grid", repost = "Repost"
+
     var asset: String { "ChatInk" + rawValue }
 
-    func glyph(_ side: CGFloat) -> some View {
-        Image(asset).renderingMode(.template).resizable().aspectRatio(contentMode: .fit)
-            .frame(width: side, height: side).accessibilityHidden(true)
+    /// Navigation and reading actions follow the layout. Leave cameras, checks,
+    /// phones, and the lower-left sticker fold unchanged in RTL.
+    fileprivate var followsReadingDirection: Bool {
+        switch self {
+        case .back, .chevronRight, .reply, .forward, .send: return true
+        default: return false
+        }
     }
+
+    func glyph(_ side: CGFloat) -> some View { ChatInkGlyph(mark: self, side: side) }
 
     func medallion(ink side: CGFloat = 18, diameter: CGFloat = 38, strong: Bool = false) -> some View {
         ChatInkControl(mark: self, side: side, diameter: diameter, strong: strong)
+    }
+}
+
+private struct ChatInkGlyph: View {
+    let mark: ChatInk
+    let side: CGFloat
+    @Environment(\.layoutDirection) private var direction
+
+    var body: some View {
+        Image(mark.asset).renderingMode(.template).resizable().aspectRatio(contentMode: .fit)
+            .frame(width: side, height: side)
+            .scaleEffect(x: mark.followsReadingDirection && direction == .rightToLeft ? -1 : 1, y: 1)
+            .accessibilityHidden(true)
     }
 }
 

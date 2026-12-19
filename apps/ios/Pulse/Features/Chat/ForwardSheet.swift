@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Owned multi-target forwarding. Local acceptance means queued, not delivered;
 /// the durable outbox sends the complete content/media/payload envelope.
+@MainActor
 struct ForwardSheet: View {
     let source: WireChatMessage
     @ObservedObject var session: PulseSession
@@ -12,6 +13,7 @@ struct ForwardSheet: View {
     @State private var conversations: [WireConversationSummary] = []
     @State private var selected: Set<String> = []
     @State private var query = ""
+    @FocusState private var searchFocused: Bool
     @State private var phase: Phase = .loading
     @State private var sending = false
     @State private var errorText: String?
@@ -25,9 +27,12 @@ struct ForwardSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
-    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
-    private var accent: Color { seasonal ? PulseTheme.readingSeasonAction : PulseTheme.accent }
-    private var fieldFill: Color { seasonal ? PulseTheme.readingSeasonField : Color(.secondarySystemBackground) }
+    private var seasonal: Bool { botanicalTheme.usesSeasonalChatChrome }
+    private var accent: Color { seasonal ? PulseTheme.readingSeasonAction : PulseSoftSurface.accent }
+    private var fieldFill: Color { seasonal ? PulseTheme.readingSeasonField : PulseSoftSurface.panel }
+    private var ink: Color { seasonal ? PulseTheme.titleOnPanel : PulseSoftSurface.ink }
+    private var quiet: Color { seasonal ? PulseTheme.textSecondary : PulseSoftSurface.quiet }
+    private var mayQueue: Bool { !selected.isEmpty && !sending && source.mask == nil && reviewed != nil && reviewed == currentScope() }
 
     @MainActor private func currentScope() -> ForwardScope? {
         guard session.ready, session.isForeground, let store = session.store,
@@ -40,35 +45,26 @@ struct ForwardSheet: View {
         NavigationStack {
             VStack(spacing: 0) {
                 if source.mask != nil {
-                    Text("Masked messages stay in their original conversation.")
-                        .font(.footnote).foregroundStyle(.secondary).padding(14)
+                    Label {
+                        Text("Masked messages stay in their original conversation.")
+                    } icon: { ChatInk.lock.glyph(18) }
+                    .font(.footnote).foregroundStyle(quiet).padding(ChatMeasure.gutter)
                 } else {
                     searchField
-                    if let errorText { Text(errorText).font(.caption).foregroundStyle(.red).padding(.horizontal, 14) }
                     content
                 }
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if source.mask == nil, phase == .loaded || errorText != nil { forwardFooter }
             }
             .seasonalSubpage(adaptiveInk: true)
             .navigationTitle("Forward")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(PulseTheme.readingSeasonMaterial(.ultraThinMaterial), for: .navigationBar)
+            .toolbarBackground(fieldFill, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        send()
-                        PulseHaptics.tap()
-                    } label: {
-                        if sending {
-                            ProgressView().controlSize(.small)
-                        } else {
-                            Text(selected.isEmpty ? "Send" : "Send (\(selected.count))")
-                                .font(.subheadline.weight(.semibold))
-                        }
-                    }
-                    .disabled(selected.isEmpty || sending || source.mask != nil || reviewed == nil || reviewed != currentScope())
                 }
             }
         }
@@ -86,30 +82,64 @@ struct ForwardSheet: View {
 
     // content
 
+    private var forwardFooter: some View {
+        ChatSheetFooter {
+            VStack(alignment: .leading, spacing: 5) {
+                if let errorText {
+                    Text(errorText).font(.footnote).foregroundStyle(quiet)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("native-forward-notice")
+                }
+                if case .loaded = phase {
+                    ChatSheetActionRail {
+                        Text(selected.isEmpty ? "Choose destination chats" : "\(selected.count) selected")
+                            .font(.footnote.weight(.medium)).foregroundStyle(quiet)
+                            .accessibilityIdentifier("native-forward-selection")
+                        Button {
+                            searchFocused = false
+                            send()
+                            PulseHaptics.tap()
+                        } label: {
+                            ChatSheetActionLabel(title: sending ? "Queuing…" : "Queue forward", mark: .forward, emphasis: .primary)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(!mayQueue)
+                        .accessibilityIdentifier("native-forward-send")
+                    }
+                }
+            }
+        }
+    }
+
     private var searchField: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass")
-                .font(.footnote)
-                .foregroundStyle(PulseTheme.textSecondary)
+        HStack(spacing: 6) {
+            ChatInk.search.glyph(16).foregroundStyle(quiet)
             TextField("Search chats", text: $query)
                 .font(.subheadline)
+                .foregroundStyle(ink)
                 .autocorrectionDisabled()
+                .focused($searchFocused)
+                .accessibilityIdentifier("native-forward-search")
             if !query.isEmpty {
-                Button {
-                    query = ""
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(PulseTheme.textSecondary)
+                Button { query = "" } label: {
+                    ChatInk.close.glyph(14).foregroundStyle(quiet)
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
                 .accessibilityLabel("Clear search")
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 9)
-        .background(Capsule().fill(fieldFill))
-        .overlay(Capsule().strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
-        .padding(.horizontal, 14)
-        .padding(.vertical, 8)
+        .padding(.leading, 12)
+        .padding(.trailing, query.isEmpty ? 12 : 0)
+        .frame(minHeight: 46)
+        .background(fieldFill, in: RoundedRectangle(cornerRadius: 14))
+        .overlay {
+            RoundedRectangle(cornerRadius: 14)
+                .strokeBorder(searchFocused ? PulseSoftSurface.strongStroke : PulseSoftSurface.stroke)
+                .allowsHitTesting(false)
+        }
+        .padding(.horizontal, ChatMeasure.gutter)
+        .padding(.vertical, 7)
     }
 
     @ViewBuilder
@@ -126,8 +156,9 @@ struct ForwardSheet: View {
                 Text(message)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                Button("Retry") { reloadToken = UUID() }
-                    .font(.footnote.weight(.semibold))
+                Button { reloadToken = UUID() } label: {
+                    ChatSheetActionLabel(title: "Retry", mark: .retry)
+                }.buttonStyle(.plain)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .loaded:
@@ -138,17 +169,16 @@ struct ForwardSheet: View {
                     }
                     if filtered.isEmpty {
                         VStack(spacing: 6) {
-                            Image(systemName: "magnifyingglass")
-                                .font(.system(size: 24, weight: .light))
-                                .foregroundStyle(accent)
-                            Text("No chats match")
-                                .font(.footnote)
-                                .foregroundStyle(PulseTheme.textSecondary)
+                            ChatInk.search.glyph(22).foregroundStyle(accent)
+                            Text(query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                                 ? "No destination chats available" : "No chats match")
+                                .font(.footnote).foregroundStyle(quiet)
                         }
-                        .padding(.top, 32)
+                        .frame(maxWidth: .infinity).padding(.top, 26)
                     }
-                }
+                }.padding(.horizontal, ChatMeasure.gutter)
             }
+            .scrollDismissesKeyboard(.interactively)
         }
     }
 
@@ -172,31 +202,35 @@ struct ForwardSheet: View {
                 )
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title(conversation))
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(PulseTheme.titleOnPanel)
-                        .lineLimit(1)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(ink)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(subtitle(conversation))
-                        .font(.system(size: 12))
-                        .foregroundStyle(PulseTheme.textSecondary)
-                        .lineLimit(1)
+                        .font(.footnote)
+                        .foregroundStyle(quiet)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 8)
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 20))
-                    .foregroundStyle(isSelected ? accent : PulseTheme.textSecondary)
+                ZStack {
+                    Circle().strokeBorder(isSelected ? accent : quiet, lineWidth: 1)
+                    if isSelected { ChatInk.sent.glyph(14).foregroundStyle(accent) }
+                }
+                .frame(width: 22, height: 22)
+                .accessibilityHidden(true)
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
             .background {
-                if isSelected && seasonal {
-                    RoundedRectangle(cornerRadius: 12).fill(accent.opacity(0.12))
+                if isSelected {
+                    RoundedRectangle(cornerRadius: 13).fill(seasonal ? accent.opacity(0.12) : PulseSoftSurface.selected)
                 }
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(PulseButtonStyle())
+        .buttonStyle(.plain)
         .disabled(sending)
         .accessibilityLabel(title(conversation))
+        .accessibilityHint(Text(subtitle(conversation)))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 

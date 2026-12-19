@@ -7,11 +7,32 @@ import CryptoKit
 /// Native owner profile with signed identity, account shortcuts, and personal art.
 struct ProfileView: View {
     @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.colorScheme) private var scheme
     @Environment(\.pulseRaisedContrast) private var raised
     @Environment(\.colorSchemeContrast) private var systemContrast
     @Environment(\.dynamicTypeSize) private var textSize
     private var soft: Bool { theme == .glass }
     private var stronger: Bool { raised || systemContrast == .increased }
+    private var profileInk: Color { soft ? PulseSoftSurface.ink : PulseTheme.textPrimary }
+    private var profileQuiet: Color { soft ? PulseSoftSurface.quiet : PulseTheme.textSecondary }
+    private var profileAccent: Color {
+        if soft { return PulseSoftSurface.accent }
+        return theme.seasonalAppearance != nil ? PulseTheme.readingSeasonAction : Color.primary
+    }
+    private var profileOnAction: Color {
+        if soft { return PulseSoftSurface.onAction }
+        if theme.seasonalAppearance != nil { return PulseTheme.readingSeasonOnAction }
+        return scheme == .dark ? .black : .white
+    }
+    private var profileSurface: Color { soft ? PulseSoftSurface.panel : PulseTheme.readingSeasonField }
+    private var profileControlFill: Color { soft ? PulseSoftSurface.control : PulseTheme.glassFill }
+    private var profileFailure: Color { soft ? PulseSoftSurface.failure : (scheme == .dark ? PulseTheme.emberRed : Color(red: 0.62, green: 0.12, blue: 0.20)) }
+    private var profileRim: Color { stronger ? (soft ? PulseSoftSurface.strongStroke : profileQuiet) : (soft ? PulseSoftSurface.stroke : PulseTheme.hairlineSoft) }
+
+    private var profileStackLayout: AnyLayout {
+        textSize >= .xxLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 5))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: 8))
+    }
     @ObservedObject var session: PulseSession
     @ObservedObject var prefs: PulsePrefs
     // R39 - the user ask: Hub and Settings live in the profile corner menu
@@ -77,9 +98,9 @@ struct ProfileView: View {
             ZStack(alignment: .top) {
                 Group {
                     if soft { PulseChatCanvas(.shell) }
-                    else { PulseSeasonalBackdrop() }
+                    else if theme.seasonalAppearance != nil { PulseSeasonalBackdrop(dark: scheme == .dark) }
+                    else { PulseTheme.pageWash }
                 }
-                .environment(\.colorScheme, .dark)
                 .ignoresSafeArea()
 
                 ScrollView {
@@ -117,7 +138,8 @@ struct ProfileView: View {
                     .padding(.bottom, 28)
                     .frame(maxWidth: .infinity)
                 }
-                .environment(\.colorScheme, .dark)
+                .foregroundStyle(profileInk)
+                .tint(profileAccent)
             }
             .toolbar(.hidden, for: .navigationBar)
         }
@@ -196,7 +218,7 @@ struct ProfileView: View {
         HStack(spacing: 8) {
             Text("Profile")
                 .font(.largeTitle.weight(.semibold))
-                .foregroundStyle(soft ? PulseSoftSurface.ink : .white)
+                .foregroundStyle(profileInk)
                 .accessibilityAddTraits(.isHeader)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button {
@@ -247,12 +269,12 @@ struct ProfileView: View {
 
     private func profileControl(_ glyph: ChatInk) -> some View {
         glyph.glyph(19)
-            .foregroundStyle(soft ? PulseSoftSurface.accent : .white)
+            .foregroundStyle(profileAccent)
             .frame(width: 44, height: 44)
-            .background(soft ? PulseSoftSurface.control : Color.white.opacity(0.10), in: Circle())
+            .background(profileControlFill, in: Circle())
             .overlay {
                 if stronger {
-                    Circle().strokeBorder(soft ? PulseSoftSurface.strongStroke : Color.white.opacity(0.7))
+                    Circle().strokeBorder(profileRim)
                         .allowsHitTesting(false)
                 }
             }
@@ -272,7 +294,7 @@ struct ProfileView: View {
                 .modifier(ProfileCoverDepth(layout: coverStyle?.layout, mood: coverStyle?.mood))
                 .clipShape(RoundedRectangle(cornerRadius: 20))
                 .accessibilityLabel("Profile cover photo")
-            HStack(spacing: 8) {
+            profileStackLayout {
                 Button(action: beginChoosingCover) {
                     profileActionLabel(coverBusy ? "Changing cover…" : "Change cover", icon: "photo", primary: false)
                 }
@@ -286,9 +308,9 @@ struct ProfileView: View {
                 } label: {
                     Image(systemName: "trash")
                         .font(.body.weight(.medium))
-                        .foregroundStyle(soft ? PulseSoftSurface.failure : .white)
+                        .foregroundStyle(profileFailure)
                         .frame(width: 44, height: 44)
-                        .background(soft ? PulseSoftSurface.control : Color.white.opacity(0.10), in: Circle())
+                        .background(profileControlFill, in: Circle())
                         .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
@@ -300,6 +322,7 @@ struct ProfileView: View {
                 AnuxeveProfileScene(theme: worldScene, interactive: coverStyle?.layout == "immersive", atmosphere: worldAtmosphere)
                     .frame(height: coverHeight)
                     .modifier(ProfileCoverDepth(layout: coverStyle?.layout, mood: coverStyle?.mood))
+                    .environment(\.colorScheme, .dark)
                     .clipShape(RoundedRectangle(cornerRadius: 20))
                 Button(action: beginChoosingCover) {
                     HStack(spacing: 8) {
@@ -308,10 +331,10 @@ struct ProfileView: View {
                         Spacer(minLength: 6)
                         ChatInk.chevronRight.glyph(14)
                     }
-                    .foregroundStyle(soft ? PulseSoftSurface.quiet : .white.opacity(0.8))
+                    .foregroundStyle(profileQuiet)
                     .padding(.horizontal, 14)
                     .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-                    .background(soft ? PulseSoftSurface.panel : PulseTheme.glassFill,
+                    .background(profileSurface,
                                 in: RoundedRectangle(cornerRadius: 16))
                     .contentShape(Rectangle())
                 }
@@ -423,7 +446,7 @@ struct ProfileView: View {
             HStack(spacing: 6) {
                 Text(prefs.viewer?.name ?? "No identity")
                     .font(.title2.weight(.semibold))
-                    .foregroundStyle(soft ? PulseSoftSurface.ink : .white)
+                    .foregroundStyle(profileInk)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
@@ -456,7 +479,7 @@ struct ProfileView: View {
                     Circle()
                         .fill(presence.online ? PulseTheme.emberOnline : PulseTheme.presenceOffline)
                         .frame(width: 18, height: 18)
-                        .overlay(Circle().strokeBorder(PulseTheme.emberDotRing, lineWidth: 3))
+                        .overlay(Circle().strokeBorder(soft ? PulseSoftSurface.floor : PulseTheme.readingSeasonField, lineWidth: 3))
                         .offset(x: 2, y: 2)
                         .accessibilityHidden(true)
                 }
@@ -472,10 +495,10 @@ struct ProfileView: View {
             let handle = prefs.viewer?.username ?? ""
             PremiumProfileHandle(text: handleCopied ? "Copied" : (handle.isEmpty ? "Set your handle" : "@" + handle),
                 enabled: coverStyle?.nameMotion == true && !handle.isEmpty && !handleCopied,
-                tint: soft ? PulseSoftSurface.quiet : Color.white.opacity(0.75))
+                tint: profileQuiet)
                 .font(.subheadline.weight(.medium))
                 .fixedSize(horizontal: false, vertical: true)
-                .foregroundStyle(soft ? PulseSoftSurface.quiet : Color.white.opacity(0.75))
+                .foregroundStyle(profileQuiet)
                 .padding(.horizontal, 12)
                 .frame(minWidth: 44, minHeight: 44)
                 .contentShape(Rectangle())
@@ -494,30 +517,30 @@ struct ProfileView: View {
                         HStack(spacing: 6) {
                             Image(systemName: (PulseStatusIconId.normalize(emoji) ?? PulseStatusIconId.fallback).symbolName)
                                 .font(.system(size: 13, weight: .semibold))
-                                .foregroundStyle(PulseTheme.emberGlowTop)
+                                .foregroundStyle(profileAccent)
                                 .accessibilityLabel((PulseStatusIconId.normalize(emoji) ?? PulseStatusIconId.fallback).label)
                             if let text = prefs.viewerStatusText, !text.isEmpty {
                                 Text(text)
                                     .font(.subheadline.weight(.medium))
-                                    .foregroundStyle(Color.white.opacity(0.85))
+                                    .foregroundStyle(profileQuiet)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
                         }
                     } else if let text = prefs.viewerStatusText, !text.isEmpty {
                         Text(text)
                             .font(.subheadline.weight(.medium))
-                            .foregroundStyle(Color.white.opacity(0.85))
+                            .foregroundStyle(profileQuiet)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                .modifier(ProfileStatusMotion(effect: coverStyle?.statusMotion, tint: PulseTheme.emberGlowTop,
+                .modifier(ProfileStatusMotion(effect: coverStyle?.statusMotion, tint: profileAccent,
                                               glyph: prefs.viewerStatusEmoji, text: prefs.viewerStatusText))
                 .id(session.sessionGeneration)
             }
             let bio = prefs.viewerAbout?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             ProfileBioText(text: bio.isEmpty ? "No bio yet" : bio,
                 style: bio.isEmpty ? nil : coverStyle?.bioStyle,
-                accent: PulseTheme.emberGlowTop, foreground: bio.isEmpty ? .white.opacity(0.40) : .white.opacity(0.72),
+                accent: profileAccent, foreground: profileQuiet,
                 typeface: bio.isEmpty ? nil : coverStyle?.bioFont,
                 useGradient: bio.isEmpty ? nil : coverStyle?.bioGradient, animate: bio.isEmpty ? nil : coverStyle?.bioAnimated)
                 .multilineTextAlignment(.center)
@@ -541,11 +564,11 @@ struct ProfileView: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(soft ? PulseSoftSurface.panel : Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 18))
+        .background(profileSurface, in: RoundedRectangle(cornerRadius: 18))
         .overlay {
             if stronger {
                 RoundedRectangle(cornerRadius: 18)
-                    .strokeBorder(soft ? PulseSoftSurface.strongStroke : Color.white.opacity(0.7))
+                    .strokeBorder(profileRim)
                     .allowsHitTesting(false)
             }
         }
@@ -561,12 +584,12 @@ struct ProfileView: View {
         VStack(alignment: .leading, spacing: 3) {
             Text(label)
                 .font(.footnote)
-                .foregroundStyle(soft ? PulseSoftSurface.quiet : Color.white.opacity(0.65))
+                .foregroundStyle(profileQuiet)
                 .fixedSize(horizontal: false, vertical: true)
             Text(value)
                 .font(.body.weight(.semibold))
                 .monospacedDigit()
-                .foregroundStyle(soft ? PulseSoftSurface.ink : .white)
+                .foregroundStyle(profileInk)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .ignore)
@@ -592,12 +615,11 @@ struct ProfileView: View {
         }
     }
 
-    /// Quick actions - one signal, one ghost. Share rides the existing
-    /// ShareLink deep-link message; no handle → honest inert ghost.
+    /// Share only appears when the account already has a handle.
     private var actionCapsules: some View {
         ViewThatFits(in:.horizontal){
-            HStack(spacing:10){profileActions}
-            VStack(spacing:8){profileActions}
+            HStack(spacing: 10) { profileActions }.fixedSize(horizontal: true, vertical: false)
+            VStack(alignment: .leading, spacing: 8) { profileActions }
         }
     }
 
@@ -622,14 +644,12 @@ struct ProfileView: View {
         let shape = RoundedRectangle(cornerRadius: 14)
         return Label(title, systemImage: icon)
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(soft ? (primary ? PulseSoftSurface.onAction : PulseSoftSurface.ink) : .white)
+            .foregroundStyle(primary ? profileOnAction : profileInk)
             .padding(.horizontal, 14)
             .padding(.vertical, 6)
             .frame(minHeight: 44)
             .background {
-                if soft { shape.fill(primary ? PulseSoftSurface.accent : PulseSoftSurface.control) }
-                else if primary { shape.fill(PulseTheme.emberSignalGradient) }
-                else { shape.fill(Color.white.opacity(0.10)) }
+                shape.fill(primary ? profileAccent : profileControlFill)
             }
             .contentShape(shape)
     }
@@ -713,12 +733,12 @@ struct ProfileView: View {
             savedOpen = true
         } label: {
             HStack(spacing: 12) {
-                ChatInk.bookmark.glyph(20).foregroundStyle(soft ? PulseSoftSurface.accent : .white)
+                ChatInk.bookmark.glyph(20).foregroundStyle(profileAccent)
                 Text("Saved messages")
                     .font(.body.weight(.medium))
-                    .foregroundStyle(soft ? PulseSoftSurface.ink : .white)
+                    .foregroundStyle(profileInk)
                 Spacer()
-                ChatInk.chevronRight.glyph(14).foregroundStyle(soft ? PulseSoftSurface.quiet : Color.white.opacity(0.55))
+                ChatInk.chevronRight.glyph(14).foregroundStyle(profileQuiet)
             }
             .padding(.horizontal, 14)
             .frame(minHeight: 52)
@@ -726,18 +746,17 @@ struct ProfileView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Saved messages")
-        .background(soft ? PulseSoftSurface.panel : Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 18))
+        .background(profileSurface, in: RoundedRectangle(cornerRadius: 18))
         .overlay {
             if stronger {
                 RoundedRectangle(cornerRadius: 18)
-                    .strokeBorder(soft ? PulseSoftSurface.strongStroke : Color.white.opacity(0.7))
+                    .strokeBorder(profileRim)
                     .allowsHitTesting(false)
             }
         }
     }
 
-    /// Copy account ID / Switch identity / Sign out - 52pt rows, white 80%
-    /// symbols, existing actions byte-preserved.
+    /// Account actions keep independent VoiceOver labels and a full-width tap target.
     private var accountCard: some View {
         VStack(spacing: 0) {
             Button {
@@ -747,18 +766,18 @@ struct ProfileView: View {
                     emberRowIcon("touchid")
                     VStack(alignment: .leading, spacing: 1) {
                         Text(idCopied ? "Account ID copied" : "Copy account ID")
-                            .font(.system(size: 14, weight: .medium))
-                            .foregroundStyle(.white)
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(profileInk)
                         Text(prefs.viewer?.id ?? "")
-                            .font(.system(size: 11, weight: .medium, design: .monospaced))
-                            .foregroundStyle(Color.white.opacity(0.40))
-                            .lineLimit(1)
+                            .font(.footnote.monospaced())
+                            .foregroundStyle(profileQuiet)
+                            .lineLimit(textSize >= .xxxLarge ? nil : 1)
                             .truncationMode(.middle)
                     }
                     Spacer()
                     Image(systemName: idCopied ? "checkmark" : "doc.on.doc")
                         .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(idCopied ? PulseTheme.emberGlowTop : Color.white.opacity(0.30))
+                        .foregroundStyle(idCopied ? profileAccent : profileQuiet)
                 }
                 .padding(.horizontal, 14)
                 .frame(minHeight: 52)
@@ -775,12 +794,12 @@ struct ProfileView: View {
                 HStack(spacing: 12) {
                     emberRowIcon("person.2")
                     Text("Switch identity")
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundStyle(.white)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(profileInk)
                     Spacer()
                     Image(systemName: "chevron.right")
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(Color.white.opacity(0.30))
+                        .foregroundStyle(profileQuiet)
                 }
                 .padding(.horizontal, 14)
                 .frame(minHeight: 52)
@@ -797,15 +816,15 @@ struct ProfileView: View {
                 HStack(spacing: 12) {
                     Image(systemName: "rectangle.portrait.and.arrow.right")
                         .font(.system(size: 20, weight: .medium))
-                        .foregroundStyle(PulseTheme.emberRed)
+                        .foregroundStyle(profileFailure)
                         .frame(width: 24)
                     VStack(alignment: .leading, spacing: 1) {
                         Text("Sign out")
-                            .font(.system(size: 14, weight: .medium))
-                            .foregroundStyle(PulseTheme.emberRed)
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(profileFailure)
                         Text("Return to the welcome screen. Nothing is deleted.")
-                            .font(.system(size: 11.5))
-                            .foregroundStyle(Color.white.opacity(0.40))
+                            .font(.footnote)
+                            .foregroundStyle(profileQuiet)
                     }
                     Spacer()
                 }
@@ -816,7 +835,7 @@ struct ProfileView: View {
             .buttonStyle(.plain)
             .accessibilityLabel("Sign out")
         }
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.white.opacity(0.05)))
+        .background(profileCardMaterial)
         .confirmationDialog(
             "Sign out?",
             isPresented: $signOutArmed,
@@ -841,38 +860,36 @@ struct ProfileView: View {
                 walletPhase = .loading
                 Task { await loadWallet(expectedOwner: owner) }
             } label: {
-                HStack(spacing: 12) {
+                HStack(alignment: .top, spacing: 10) {
                     emberRowIcon("bitcoinsign.circle")
-                    Text("Coin balance")
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundStyle(.white)
-                    Spacer()
-                    switch walletPhase {
-                    case .loading:
-                        ProgressView().controlSize(.small).tint(.white)
-                    case .failed:
-                        Text("-")
-                            .font(.system(size: 13, weight: .semibold).monospacedDigit())
-                            .foregroundStyle(Color.white.opacity(0.40))
-                    case .loaded:
-                        Text("\(walletCoins)")
-                            .font(.system(size: 14, weight: .bold, design: .monospaced))
-                            .foregroundStyle(.white)
+                    profileStackLayout {
+                        Text("Coin balance").font(.subheadline.weight(.medium)).foregroundStyle(profileInk)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        switch walletPhase {
+                        case .loading:
+                            ProgressView().controlSize(.small).tint(profileAccent)
+                        case .failed:
+                            Text("Retry").font(.footnote.weight(.semibold)).foregroundStyle(profileAccent)
+                        case .loaded:
+                            Text(walletCoins.formatted()).font(.subheadline.monospacedDigit().weight(.semibold))
+                                .foregroundStyle(profileInk)
+                        }
                     }
                 }
+                .frame(minHeight: 44)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(walletPhase == .loaded
-                ? "Coin balance \(walletCoins)"
-                : "Coin balance loading")
+            .disabled(walletPhase != .failed)
+            .accessibilityLabel(walletPhase == .loaded ? "Coin balance \(walletCoins.formatted())"
+                : walletPhase == .failed ? "Coin balance unavailable. Retry" : "Loading coin balance")
             Text("Earn coins from check-ins and tasks, spend them in the Hub.")
-                .font(.system(size: 11.5))
-                .foregroundStyle(Color.white.opacity(0.40))
+                .font(.footnote)
+                .foregroundStyle(profileQuiet)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .emberCard()
+        .background(profileCardMaterial)
     }
 
     /// F-CP-09 - the viewer's status emoji + text, live from prefs.
@@ -884,26 +901,26 @@ struct ProfileView: View {
                 HStack(spacing: 8) {
                     Image(systemName: (PulseStatusIconId.normalize(emoji) ?? PulseStatusIconId.fallback).symbolName)
                         .font(.system(size: 17, weight: .semibold))
-                        .foregroundStyle(PulseTheme.emberGlowTop)
+                        .foregroundStyle(profileAccent)
                         .accessibilityLabel((PulseStatusIconId.normalize(emoji) ?? PulseStatusIconId.fallback).label)
                     Text(prefs.viewerStatusText ?? "")
-                        .font(.system(size: 13))
-                        .foregroundStyle(Color.white.opacity(0.55))
-                        .lineLimit(1)
+                        .font(.subheadline)
+                        .foregroundStyle(profileQuiet)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             } else if let text = prefs.viewerStatusText, !text.isEmpty {
                 Text(text)
-                    .font(.system(size: 13))
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .font(.subheadline)
+                    .foregroundStyle(profileQuiet)
             } else {
                 Text("No status set")
-                    .font(.system(size: 13))
-                    .foregroundStyle(Color.white.opacity(0.40))
+                    .font(.subheadline)
+                    .foregroundStyle(profileQuiet)
             }
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .emberCard()
+        .background(profileCardMaterial)
     }
 
     /// Appearance - mode picker + the ambient FX strip (unchanged behavior;
@@ -915,14 +932,14 @@ struct ProfileView: View {
                 PulseHaptics.tap()
                 onOpenSettings()
             } label: {
-                HStack {
-                    Label("App theme", systemImage: "paintbrush")
-                        .foregroundStyle(PulseTheme.emberGlowTop)
-                    Spacer()
-                    Text(prefs.uiTheme.appearanceTitle)
-                        .foregroundStyle(PulseTheme.emberText)
-                    Image(systemName: "chevron.right")
-                        .foregroundStyle(PulseTheme.emberDim)
+                HStack(spacing: 8) {
+                    profileStackLayout {
+                        Label("App theme", systemImage: "paintbrush")
+                            .foregroundStyle(profileAccent)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Text(prefs.uiTheme.appearanceTitle).foregroundStyle(profileQuiet)
+                    }
+                    ChatInk.chevronRight.glyph(14).foregroundStyle(profileQuiet)
                 }
                 .font(.subheadline)
                 .frame(minHeight: 44)
@@ -930,23 +947,19 @@ struct ProfileView: View {
             }
             .buttonStyle(.plain)
             .accessibilityHint("Opens Settings, where you can change the app theme.")
-            Picker("Mode", selection: Binding(
-                get: { prefs.appearance },
-                set: { prefs.setAppearance($0) },
-            )) {
-                Text("Auto").tag("system")
-                Text("Light").tag("light")
-                Text("Dark").tag("dark")
+            if textSize >= .xxxLarge {
+                colorModePicker.pickerStyle(.menu).frame(minHeight: 44)
+            } else {
+                colorModePicker.pickerStyle(.segmented)
             }
-            .pickerStyle(.segmented)
 
             VStack(alignment: .leading, spacing: 10) {
                 Text("Ambient field")
                     .font(.system(size: 13.5, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(profileInk)
                 Text("The web's WebGL modes, rebuilt with Metal + Canvas - same palette, same physics.")
-                    .font(.system(size: 11.5))
-                    .foregroundStyle(Color.white.opacity(0.40))
+                    .font(.footnote)
+                    .foregroundStyle(profileQuiet)
                     .fixedSize(horizontal: false, vertical: true)
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
@@ -960,7 +973,15 @@ struct ProfileView: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .emberCard()
+        .background(profileCardMaterial)
+    }
+
+    private var colorModePicker: some View {
+        Picker("Color mode", selection: Binding(get: { prefs.appearance }, set: { prefs.setAppearance($0) })) {
+            Text("System").tag("system")
+            Text("Light").tag("light")
+            Text("Dark").tag("dark")
+        }
     }
 
     private func ambientCard(_ mode: AmbientMode) -> some View {
@@ -974,14 +995,15 @@ struct ProfileView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .overlay(
                         RoundedRectangle(cornerRadius: 12)
-                            .strokeBorder(selected ? PulseTheme.emberGlowTop : Color.white.opacity(0.10), lineWidth: selected ? 2.5 : 1),
+                            .strokeBorder(selected ? profileAccent : profileRim, lineWidth: selected ? 2.5 : 1),
                     )
                 Text(mode.label)
                     .font(.caption.weight(selected ? .bold : .medium))
-                    .foregroundStyle(selected ? PulseTheme.emberGlowTop : Color.white.opacity(0.40))
+                    .foregroundStyle(selected ? profileAccent : profileQuiet)
             }
         }
         .buttonStyle(PulseButtonStyle())
+        .accessibilityAddTraits(selected ? [.isSelected] : [])
     }
 
     /// Motion note (unchanged copy - Reduce Motion is honored system-wide).
@@ -990,15 +1012,15 @@ struct ProfileView: View {
             emberCardHeader("Motion")
             Label("Respects system Reduce Motion", systemImage: "figure.mind.and.body")
                 .font(.system(size: 12.5))
-                .foregroundStyle(Color.white.opacity(0.55))
+                .foregroundStyle(profileQuiet)
             Text("Particles, springs and the ambient loop all render a single static frame when Reduce Motion is on.")
-                .font(.system(size: 11.5))
-                .foregroundStyle(Color.white.opacity(0.40))
+                .font(.footnote)
+                .foregroundStyle(profileQuiet)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .emberCard()
+        .background(profileCardMaterial)
     }
 
     private var aboutCard: some View {
@@ -1007,24 +1029,20 @@ struct ProfileView: View {
             aboutLine(label: "Version", value: "1.0.0-native")
             aboutLine(label: "Stack", value: "SwiftUI · GRDB · Socket.IO")
             Text("Rebuilt natively against the same live gateway as the web app - chats, rooms, reactions, typing and presence are real.")
-                .font(.system(size: 11.5))
-                .foregroundStyle(Color.white.opacity(0.40))
+                .font(.footnote)
+                .foregroundStyle(profileQuiet)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .emberCard()
+        .background(profileCardMaterial)
     }
 
     private func aboutLine(label: String, value: String) -> some View {
-        HStack {
-            Text(label)
-                .font(.system(size: 13, weight: .medium))
-                .foregroundStyle(Color.white.opacity(0.80))
-            Spacer()
-            Text(value)
-                .font(.system(size: 13))
-                .foregroundStyle(Color.white.opacity(0.55))
+        profileStackLayout {
+            Text(label).font(.subheadline.weight(.medium)).foregroundStyle(profileInk)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Text(value).font(.subheadline).foregroundStyle(profileQuiet)
         }
     }
 
@@ -1032,23 +1050,27 @@ struct ProfileView: View {
 
     /// Small uppercase card header (web ProfileSection title).
     private func emberCardHeader(_ title: String) -> some View {
-        Text(title.uppercased())
-            .font(.system(size: 11.5, weight: .bold))
-            .foregroundStyle(Color.white.opacity(0.45))
-            .tracking(0.8)
+        Text(title).font(.headline).foregroundStyle(profileInk).accessibilityAddTraits(.isHeader)
     }
 
     /// Quiet row glyph - white at 80%, no accent tile (ember language).
     private func emberRowIcon(_ name: String) -> some View {
         Image(systemName: name)
             .font(.system(size: 20, weight: .medium))
-            .foregroundStyle(Color.white.opacity(0.80))
+            .foregroundStyle(profileQuiet)
             .frame(width: 24)
+    }
+
+    private var profileCardMaterial: some View {
+        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        return shape.fill(profileSurface).overlay {
+            if stronger { shape.strokeBorder(profileRim, lineWidth: 1.5).allowsHitTesting(false) }
+        }
     }
 
     private var cardSeparator: some View {
         Rectangle()
-            .fill(Color.white.opacity(0.08))
+            .fill(profileRim)
             .frame(height: 1)
             .padding(.leading, 50)
     }
