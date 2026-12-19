@@ -71,6 +71,20 @@ def empty(c,n,root=None,loc=(0.,0.,0.)):
     return q
 
 def obj(c,n,verts,faces,root,mats,regions=None):
+    # Mesh.validate does not detect a closed but inward-facing shell. Audit
+    # manifold winding, then orient every independent native feather/mesh
+    # consistently so normal-dependent plumage and shadows read correctly.
+    winding=Counter()
+    for f in faces:
+        for a,b in zip(f,f[1:]+f[:1]):
+            winding[(a,b)]+=1
+    need(all(n==1 and winding.get((b,a))==1 for (a,b),n in winding.items()),
+         "authored bird surface has an open seam or inconsistent polygon winding")
+    p=np.asarray(verts,dtype=np.float64)
+    signed=sum(float(np.dot(p[f[0]],np.cross(p[f[j]],p[f[j+1]])))
+               for f in faces for j in range(1,len(f)-1))/6.
+    need(abs(signed)>1.e-16, "authored bird surface has no physical volume")
+    if signed<0:faces=[tuple(reversed(f)) for f in faces]
     mesh=bpy.data.meshes.new(BNS+" · "+n)
     mesh.from_pydata(verts,[],faces)
     for m in mats:mesh.materials.append(m)
