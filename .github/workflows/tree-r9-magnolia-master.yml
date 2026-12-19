@@ -21,7 +21,7 @@ jobs:
       - name: Checkout the exact approved source checkpoint
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          ref: '1f7dd33fc78b8e0fb0e5dd56422f3641580b46bf'
+          ref: '7405f4ba6de2fbad67e533fb0eb25a9da0ae6f68'
           fetch-depth: 1
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -42,13 +42,13 @@ jobs:
           set -euo pipefail
           base="$RUNNER_TEMP/magnolia-r9-native"
           mkdir -p "$base/input" "$base/out" "$base/docker"
-          test "$(git rev-parse HEAD)" = '1f7dd33fc78b8e0fb0e5dd56422f3641580b46bf'
+          test "$(git rev-parse HEAD)" = '7405f4ba6de2fbad67e533fb0eb25a9da0ae6f68'
           pin() {
             test "$(git hash-object "$2")" = "$1"
             printf '%s\t%s\n' "$1" "$2" >>"$base/pins"
           }
           pin 11bae36ac21b0b6a9a81cc740f9ebc3ff3a81f3b 'assets/tree-birds/tree/reconstruction/r9/magnolia/crown_field.py'
-          pin a2a62ac705e1218ed05c1560c252945bc2300e6d 'assets/tree-birds/tree/reconstruction/r9/magnolia/open_dome.py'
+          pin 359b03d0c405fbaa0d110605f46efd9fbc7c63b2 'assets/tree-birds/tree/reconstruction/r9/magnolia/open_dome.py'
           pin e54fd50bd24e931d869269e355a98347c0f6cf6f 'assets/tree-birds/tree/reconstruction/r9/magnolia/perch_fit.py'
           pin ccc6b0eda6f718f1866d07c8d5ea134a94023ac3 'assets/tree-birds/tree/reconstruction/r9/magnolia/perch_motion.py'
           pin 8ecc9619721143d7a9899f111acc7baeebcfb0c9 'assets/tree-birds/tree/reconstruction/r9/magnolia/verify_perched_master.py'
@@ -107,7 +107,7 @@ jobs:
                  (.bird.shown_at_fitted_samples | length) == 8 and .bird.authored_idle_evaluates == true)' \
             "$base/out/reopened.json" >/dev/null
           jq -n --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            --arg sources '1f7dd33fc78b8e0fb0e5dd56422f3641580b46bf' --arg workflow "$GITHUB_SHA" --arg bank '4fa568674d48026db591533bd174a4aedf2792d30285f54015fe82fe54059f08' --arg digest "$digest" --argjson bytes "$bytes" --argjson size "$native_size" \
+            --arg sources '7405f4ba6de2fbad67e533fb0eb25a9da0ae6f68' --arg workflow "$GITHUB_SHA" --arg bank '4fa568674d48026db591533bd174a4aedf2792d30285f54015fe82fe54059f08' --arg digest "$digest" --argjson bytes "$bytes" --argjson size "$native_size" \
             --slurpfile source "$base/out/author.json" --slurpfile tree "$base/out/crown.json" --slurpfile poses "$base/out/crown-poses.jsonl" \
             --slurpfile reopened "$base/out/reopened.json" --slurpfile codec "$base/out/codec.json" \
             '{source_checkpoint:$sources, workflow_commit:$workflow, run:$run, original_r9:false, master_sha256:$digest, master_bytes:$bytes,
