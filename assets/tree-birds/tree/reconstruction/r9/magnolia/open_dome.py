@@ -30,6 +30,8 @@ SHARED = ("Spur wood", "Side flowers", "Spur casings", "Soft terminal leaves", "
           "Circlet • stipule rings and leaf scars", "Healing • early wood")
 SCOPES = (("01", "", "Field / ", "orchard"), ("04", "P / ", "Profile / ", "profile"))
 FRAMES = (1222, 3770, 5200, 9564, 9614, 9772, 9893)
+CONTACT_ROLE = "R9 Magnolia | inherited pre-overlay contact"
+MATURE = 9564
 
 
 def xyz(rows):
@@ -49,9 +51,46 @@ def enroll(scene, lead, field_prefix):
     for o in targets:
         if o.type != "MESH" or set(o.users_scene) != {scene} or o.modifiers.get(field.MODIFIER):
             raise ValueError(f"{scene.name}: unexpected modifier target {o.name}")
-        if not np.array_equal(np.asarray(o.matrix_world), np.eye(4)):
-            raise ValueError(f"{scene.name}: unverified local-space basis on {o.name}")
     return targets
+
+
+def isolate_inherited_contacts(scene, targets):
+    """Axil queries live bough geometry. Keep that original input pre-overlay."""
+    trunk, = [o for o in targets if o.get("V67 ID") == "trunk"]
+    axil = trunk.modifiers["Axil • bearing the weight"]
+    old = axil.node_group
+    copy = old.copy()
+    copy.name = old.name + " | original-side contact inputs"
+    if old.animation_data and copy.animation_data.action != old.animation_data.action:
+        raise ValueError("existing per-season joint action changed")
+    collection = bpy.data.collections.new("R9 | inherited fork input (hidden)")
+    scene.collection.children.link(collection)
+    count = 0
+    for n in copy.nodes:
+        if n.bl_idname != "GeometryNodeObjectInfo" or not n.name.endswith(" / after pressure"):
+            continue
+        arm = n.inputs["Object"].default_value
+        if arm not in targets or arm.get("support") != "trunk":
+            raise ValueError(f"unexpected live joint target: {n.name}")
+        proxy = arm.copy()
+        proxy.name = "R9 input | " + arm.name
+        proxy[CONTACT_ROLE] = arm.name
+        if proxy.get("V67 ID"):
+            del proxy["V67 ID"]
+        proxy.hide_render = proxy.hide_viewport = True
+        proxy.display_type = "WIRE"
+        overlay = proxy.modifiers.get(field.MODIFIER)
+        if overlay is not None:
+            proxy.modifiers.remove(overlay)
+        collection.objects.link(proxy)
+        n.inputs["Object"].default_value = proxy
+        if proxy.data != arm.data:
+            raise ValueError("linked pre-overlay contact must not rewrite R8 cages")
+        count += 1
+    if count != 10:
+        raise ValueError(f"expected ten preserved native support arms, got {count}")
+    axil.node_group = copy
+    return count
 
 
 def native_source_signature(scene):
@@ -59,7 +98,7 @@ def native_source_signature(scene):
     # coordinates, including all underlying 398 tapered twig mesh/key edits.
     h = hashlib.sha256()
     for o in sorted(scene.objects, key=lambda o: o.name):
-        if o.type != "MESH":
+        if o.type != "MESH" or o.get(CONTACT_ROLE):
             continue
         m = o.data
         h.update(o.name.encode() + b"\0" + m.name.encode() + b"\0")
@@ -79,10 +118,12 @@ def snapshot(scene, targets, f):
     wanted = {o.name for o in targets}
     for o in targets:
         e = o.evaluated_get(deps)
-        if not np.array_equal(np.asarray(e.matrix_world), np.eye(4)):
-            raise ValueError(f"{scene.name} f{f}: moving local basis on {o.name}")
-        coords = xyz(e.data.vertices)
-        rows[o.name] = (coords, bool(e.hide_render),
+        mat = np.asarray(e.matrix_world, dtype=np.float64)
+        if not np.isfinite(mat).all() or abs(np.linalg.det(mat[:3,:3])) < 1.e-9:
+            raise ValueError(f"{scene.name} f{f}: unverified local/world transform on {o.name}")
+        raw = xyz(e.data.vertices)
+        coords = raw @ mat[:3,:3].T + mat[:3,3]
+        rows[o.name] = (coords, bool(e.hide_render), mat.tobytes(),
                         (len(e.data.edges), len(e.data.polygons), len(e.data.loops)))
         if o.get("V67 ID") and len(coords) and not e.hide_render:
             registered_axes.append(coords)
@@ -116,10 +157,19 @@ def snapshot(scene, targets, f):
     return rows, held, instances, extent
 
 
-def compare(scene, targets, parameters, f):
+def compare(scene, targets, parameters, f, original=None):
     for o in targets:
         o.modifiers[field.MODIFIER].show_viewport = False
     base, held, instances, extent = snapshot(scene, targets, f)
+    if original is not None:
+        baseline, held0, instances0, _ = original
+        if held != held0 or instances.keys() != instances0.keys() or base.keys() != baseline.keys():
+            raise ValueError(f"{scene.name}: hidden references changed the inherited topology")
+        if not all(np.array_equal(instances[k], instances0[k]) for k in instances):
+            raise ValueError(f"{scene.name}: hidden references changed inherited organ instances")
+        for k in base:
+            if base[k][1:] != baseline[k][1:] or not np.array_equal(base[k][0], baseline[k][0]):
+                raise ValueError(f"{scene.name}: hidden references changed inherited mesh {k}")
     for o in targets:
         o.modifiers[field.MODIFIER].show_viewport = True
     changed, held2, instances2, extent2 = snapshot(scene, targets, f)
@@ -129,11 +179,19 @@ def compare(scene, targets, parameters, f):
     max_organ_error = 0.
     moved_vertices = 0
     moved_organs = 0
-    for name, (points, hide, topology) in base.items():
-        new, hide2, topology2 = changed[name]
-        if points.shape != new.shape or hide != hide2 or topology != topology2:
+    for name, (points, hide, transform, topology) in base.items():
+        new, hide2, transform2, topology2 = changed[name]
+        if points.shape != new.shape or hide != hide2 or transform != transform2 or topology != topology2:
             raise ValueError(f"{scene.name} f{f}: inherited topology/visibility changed at {name}")
         if not len(points):
+            continue
+        # Blender can expose the underlying loose carrier mesh when a seasonal
+        # "Tepals in flight" rig has no mesh surface, even though its real
+        # renderable output is only instances. Verify carrier identity and
+        # compare all actual incoming organ instances separately below.
+        if topology == (0, 0, 0) and name.endswith(("Falling tepals • spring", "First fallen tepals", "Outermost tepals")):
+            if not np.array_equal(points, new):
+                raise ValueError(f"{scene.name} f{f}: invisible native carrier cage changed: {name}")
             continue
         expected = points + field.displacement(points, f, parameters)
         # Parent-object fields should not be evaluated twice through old object-reference nodes.
@@ -186,22 +244,27 @@ def main():
             targets = enroll(scene, lead, field_prefix)
             base = native_source_signature(scene)
             parameters = field.PROFILES[form]
+            original = snapshot(scene, targets, MATURE) if args.audit else None
+            joints = isolate_inherited_contacts(scene, targets)
             group = field.build(form, parameters)
             for o in targets:
                 o.modifiers.new(field.MODIFIER, "NODES").node_group = group
             poses = []
             if args.audit:
                 for f in FRAMES:
-                    row = compare(scene, targets, parameters, f)
+                    row = compare(scene, targets, parameters, f, original if f == MATURE else None)
                     poses.append(row)
                     print("MAGNOLIA POSE " + json.dumps({"form": form, **row}, sort_keys=True), flush=True)
             if base != native_source_signature(scene):
                 raise ValueError(f"{form}: committed R8 mesh/shape-key geometry was altered")
             o = scene.objects[lead + "trunk-lateSkirtLeft"]
             landmark = xyz(o.data.shape_keys.key_blocks[-1].data)[:16].astype(float).mean(axis=0)
+            mat = np.asarray(o.matrix_world, dtype=np.float64)
+            landmark = mat[:3,:3] @ landmark + mat[:3,3]
             mapped = landmark + field.displacement(landmark, 9564, parameters)
             report[form] = {"source_geometry_sha256": base,
                 "overlay_targets": len(targets), "native_frames": poses,
+                "linked_pre_overlay_bearing_arms": joints,
                 "major_fork_mature_cage_center_z_before_after_m": [float(landmark[2]), float(mapped[2])]}
         finally:
             scene.frame_set(frame, subframe=subframe)
