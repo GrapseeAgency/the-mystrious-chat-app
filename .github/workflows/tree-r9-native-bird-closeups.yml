@@ -179,7 +179,9 @@ jobs:
           if name=="maple": assert len(bird)==90
           if name in ("yoshino","magnolia"):
               rig,=[o for o in descend(mount) if o.type=="ARMATURE"]
-              assert len(rig.data.bones)==11 and any(o.find_armature()==rig for o in bird)
+              assert len(rig.data.bones)==11
+              bird=[o for o in bird if o.data.shape_keys is not None and o.find_armature()==rig]
+              assert bird,"exact imported rendered skin not available"
           def vertices(o):
               e=o.evaluated_get(deps)
               mesh=e.to_mesh()
