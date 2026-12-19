@@ -326,6 +326,17 @@ final class PulseReferenceUITests: XCTestCase {
         require(control(app, "native-chat-photo-reference-album-message-7"),
                 "Expanding reveals a decoded individual photo message.")
         XCTAssertFalse(stack.exists, "The fan should give way to the regular photo timeline.")
+        let collapse = app.buttons["native-chat-album-collapse"]
+        // Expansion changes content height. Reach the start of this album
+        // through the actual native timeline rather than a synthetic route.
+        let timeline = app.scrollViews["native-chat-room-river"]
+        if !collapse.isHittable { timeline.swipeDown() }
+        requireHittable(collapse)
+        XCTAssertEqual(collapse.label, "Collapse 3 photos")
+        collapse.tap()
+        requireHittable(stack)
+        XCTAssertTrue(stack.label.hasPrefix("3 shared photos"))
+
 
         let addOnRail = app.buttons["New topic"].firstMatch
         XCTAssertFalse(addOnRail.exists, "An empty group must not reserve a General-only topic strip.")

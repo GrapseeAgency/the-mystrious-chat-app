@@ -374,6 +374,7 @@ fun ReviewedChatPhoto(
     label: String,
     contentScale: ContentScale,
     modifier: Modifier = Modifier,
+    onThumbnailDrawn: ((Boolean) -> Unit)? = null,
 ) {
     val repo = LocalChatPhotoRepository.current
     val epoch = app.pulse.ui.media.LocalChatPhotoSession.current
@@ -468,9 +469,18 @@ fun ReviewedChatPhoto(
                 .diskCachePolicy(coil.request.CachePolicy.DISABLED).crossfade(false).build()
         }
     }
+    val publishDrawn by androidx.compose.runtime.rememberUpdatedState(onThumbnailDrawn)
     if (resumed && request != null && owned()) {
+        // Report display success, not merely the presence of a request. A
+        // remounted request or a retired image must release its old indicator.
+        androidx.compose.runtime.DisposableEffect(request) { onDispose { publishDrawn?.invoke(false) } }
         coil.compose.AsyncImage(model = request, contentDescription = label, contentScale = contentScale,
-            modifier = modifier, onError = { if (owned()) report() })
+            modifier = modifier, onSuccess = {
+                if (owned() && android.os.SystemClock.elapsedRealtime() < until) publishDrawn?.invoke(true)
+            }, onError = {
+                publishDrawn?.invoke(false)
+                if (owned()) report()
+            })
     } else Box(modifier)
 }
 

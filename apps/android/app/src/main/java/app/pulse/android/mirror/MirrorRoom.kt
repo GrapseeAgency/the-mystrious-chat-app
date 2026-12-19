@@ -5327,7 +5327,8 @@ private fun MirrorExpandedAlbumControl(count: Int, mine: Boolean, isGroup: Boole
         Row(Modifier.widthIn(max = 240.dp).heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp))
             .background(BotanicalChrome.groupSurface)
             .clickable(role = Role.Button, onClickLabel = "Collapse $count photos", onClick = onCollapse)
-            .semantics { stateDescription = "Expanded" }.padding(horizontal = 10.dp, vertical = 7.dp),
+            .semantics { contentDescription = "Collapse $count photos"; stateDescription = "Expanded" }
+            .padding(horizontal = 10.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             MirrorLucideIcon("LImage", tint = BotanicalChrome.accent, modifier = Modifier.size(17.dp))
             Text("$count photos", color = BotanicalChrome.text, fontSize = 13.sp, lineHeight = 17.sp)
@@ -5343,6 +5344,9 @@ private fun MirrorRoomPhotoStack(
     receipt: MirrorReceipt?, onExpand: () -> Unit,
 ) {
     val first = photos.first()
+    val drawn = remember(first.conversationId, photos.take(3).map { it.id to it.imagePath }) {
+        androidx.compose.runtime.mutableStateMapOf<String, Boolean>()
+    }
     val reactions = photos.flatMap { photo -> groupReactions(photo, "") }
         .groupingBy { it.emoji }.fold(0) { count, chip -> count + chip.count }
     val policy = app.pulse.ui.media.LocalChatPhotoDownload.current
@@ -5371,23 +5375,32 @@ private fun MirrorRoomPhotoStack(
             }
             BoxWithConstraints(
                 Modifier.padding(start = if (!referenceRail && !mine && showSender) 30.dp else 0.dp)
-                    .widthIn(max = ReferenceMeasure.albumWidth).fillMaxWidth().height(ReferenceMeasure.albumHeight)
+                    .widthIn(max = if (photos.size == 2) 212.dp else ReferenceMeasure.albumWidth).fillMaxWidth()
+                    .aspectRatio(if (photos.size == 2) 212f / 160f else ReferenceMeasure.albumWidth / ReferenceMeasure.albumHeight)
                     .roomDeliveryInk(deliveryCue)
                     .clickable(role = Role.Button, onClickLabel = "Expand ${photos.size} photos", onClick = onExpand)
-                    .semantics { contentDescription = "Album of ${photos.size} photos" },
+                    .semantics {
+                        val count = reactions.values.sum()
+                        contentDescription = "Album of ${photos.size} photos, ${drawn.size} thumbnails loaded" +
+                            if (count > 0) ", $count reactions" else ""
+                        stateDescription = "Collapsed"
+                    },
             ) {
-                val photoWidth = maxWidth * .445f
+                val paired = photos.size == 2
+                val photoWidth = maxWidth * if (paired) .53f else .445f
                 val coverHeight = minOf(151.dp, maxWidth * .68f)
                 val corner = RoundedCornerShape(13.dp)
                 for (index in (0 until minOf(3, photos.size)).reversed()) {
                     val message = photos[index]
                     val alignment = when (index) {
-                        0 -> Alignment.TopCenter
+                        0 -> if (paired) Alignment.TopEnd else Alignment.TopCenter
                         1 -> Alignment.CenterStart
                         else -> Alignment.CenterEnd
                     }
                     Box(
-                        Modifier.align(alignment).width(photoWidth).height(if (index == 0) coverHeight else coverHeight * .86f)
+                        Modifier.align(alignment).offset(x = if (!paired) 0.dp else maxWidth * (if (index == 0) -.11f else .08f))
+                            .width(photoWidth).height(if (index == 0) coverHeight else coverHeight * .86f)
+                            .clearAndSetSemantics {} // the whole fan is a single Expand button
                             .graphicsLayer { rotationZ = if (index == 1) -6f else if (index == 2) 6f else 0f }
                             .clip(corner).background(BotanicalChrome.panel).border(1.dp, BotanicalChrome.border, corner),
                         contentAlignment = Alignment.Center,
@@ -5398,11 +5411,14 @@ private fun MirrorRoomPhotoStack(
                                 app.pulse.feature.chat.ReviewedChatPhoto(
                                     message, policy == "unmetered", {}, "Shared photo ${index + 1} of ${photos.size}",
                                     ContentScale.Crop, Modifier.fillMaxSize(),
+                                    onThumbnailDrawn = { visible ->
+                                        if (visible) drawn[message.id] = true else drawn.remove(message.id)
+                                    },
                                 )
                             }
                         }
                         if (index == 0) {
-                            Text("${photos.size} photos", color = Color.White, fontSize = 11.sp, lineHeight = 14.sp,
+                            Text(if (paired) "+1 photo" else "+${photos.size - 1} photos", color = Color.White, fontSize = 11.sp, lineHeight = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp)
                                     .background(Color(0xB0191513), CircleShape).padding(horizontal = 7.dp, vertical = 4.dp))
@@ -5411,7 +5427,7 @@ private fun MirrorRoomPhotoStack(
                 }
                 if (reactions.isNotEmpty()) {
                     Row(
-                        Modifier.align(Alignment.BottomEnd).padding(end=4.dp),
+                        Modifier.align(Alignment.BottomEnd).padding(end=4.dp).clearAndSetSemantics {},
                         horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.End),
                     ) {
                         reactions.entries.take(3).forEach { (reaction, count) ->

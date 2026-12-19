@@ -232,7 +232,7 @@ def home_scene():
 
 def album_scene():
     tap('Open group Field Notes Crew')
-    snap('02-album','Field Notes Crew','+2 photos','Album of 3 photos','Shared photo 1 of 3','Shared photo 2 of 3','Shared photo 3 of 3','Open message tools','Camera','Record voice message')
+    snap('02-album','Field Notes Crew','Album of 3 photos','3 thumbnails loaded','Open message tools','Camera','Record voice message')
     if a.expect_isolated_room:
         r=ET.parse(a.output/'02-album.xml').getroot()
         hidden=[t for t in ('Search chats and messages','Create photo update','Open group Field Notes Crew',
@@ -240,7 +240,7 @@ def album_scene():
         if hidden:raise AssertionError('Covered inbox actions exposed through the room: '+str(hidden))
         if find(r,'Open group information for Field Notes Crew') is None or find(r,'Back to chats') is None:
             raise AssertionError('The actual room header or Back target was obscured')
-        checks.append('Visible group room owns traversal; covered inbox actions absent and all three decoded photo labels present.')
+        checks.append('Visible group room owns traversal; covered inbox actions absent and the album reports three decoded thumbnail successes.')
     if a.expect_tail_avatar:
         root=require('Album of 3 photos','Mira Sen profile photo','We can use my dad’s van.')
         def rect(n):return tuple(map(int,re.findall(r'-?\d+',n.get('bounds',''))))
@@ -252,9 +252,22 @@ def album_scene():
             if axx<=x and 0<=yy-ayy<=(yy-y)*.13 and ayy-ay>0:anchored=True
         if not anchored:raise AssertionError('Expected the actual incoming author avatar at the lower left of the album')
         checks.append('One same-author text→album rail; verified sender avatar bounds at end of fan.')
-    tap('+2 photos')
+    tap('Album of 3 photos')
     r=require('Shared photo')
-    if find(r,'+2 photos') is not None:raise AssertionError('Group album did not expand')
+    if find(r,'Album of 3 photos') is not None:raise AssertionError('Group album did not expand')
+    # Native row keys stay intact; scroll the real river to the first member
+    # if expanding three photos moved its Collapse control out of the viewport.
+    for _ in range(3):
+        current=screen()
+        if find(current,'Collapse 3 photos') is not None:break
+        panes=[n for n in current.iter('node') if n.get('scrollable')=='true' and n.get('package')==PKG]
+        if not panes:break
+        def bounds(n): return tuple(map(int,re.findall(r'-?\d+',n.get('bounds',''))))
+        viewport=max((bounds(n) for n in panes),key=lambda r:(r[2]-r[0])*(r[3]-r[1]))
+        x,y,xx,yy=viewport; mid=str((x+xx)//2)
+        adb('shell','input','swipe',mid,str(y+(yy-y)//3),mid,str(y+(yy-y)*4//5),'380')
+    tap('Collapse 3 photos')
+    require('Album of 3 photos','3 thumbnails loaded')
 
 def contact_scene():
     tap('Open chat with Mira Sen');require('Open message tools');tap('Open contact profile for Mira Sen')

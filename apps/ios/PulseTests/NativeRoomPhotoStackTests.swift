@@ -48,6 +48,18 @@ final class NativeRoomPhotoStackTests: XCTestCase {
         XCTAssertNil(stacks["row4"])
     }
 
+    func testMiddleJumpDoesNotLeavePartialStacksAndCanRefoldAfterJump() throws {
+        let rows = try (0..<7).map { try photo("photo\($0)") }
+        XCTAssertTrue(roomPhotoStacks(rows, excluded: ["photo3"], unreadRow: nil) { _ in 0 }.isEmpty)
+        let stacks = roomPhotoStacks(rows, excluded: [], unreadRow: nil) { _ in 0 }
+        let jump = RoomPhotoStackPlan(stacks: stacks, expanded: [], targets: ["photo3"])
+        XCTAssertTrue(jump.folded.isEmpty && jump.openHeads.isEmpty)
+        let open = RoomPhotoStackPlan(stacks: stacks, expanded: ["photo3"], targets: [])
+        XCTAssertTrue(open.folded.isEmpty); XCTAssertEqual(open.openHeads["photo0"]?.count, 7)
+        let closed = RoomPhotoStackPlan(stacks: stacks, expanded: [], targets: [])
+        XCTAssertEqual(closed.folded["photo3"]?.count, 7); XCTAssertTrue(closed.openHeads.isEmpty)
+    }
+
     func testUnrelatedRowsAndRepliesNeverMerge() throws {
         let differentRoom = try photo("foreign", changes: ["conversationId": "other"])
         let differentSender = try photo("different", changes: ["senderId": "another"])

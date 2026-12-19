@@ -178,14 +178,14 @@ func roomPhotoStacks(
     var stacks: [String: [WireChatMessage]] = [:]
     var run: [WireChatMessage] = []
     func flush() {
-        if run.count > 1 {
+        if run.count > 1 && !run.contains(where: { excluded.contains($0.id) }) {
             for photo in run { stacks[photo.id] = run }
         }
         run.removeAll(keepingCapacity: true)
     }
     for (index, message) in messages.enumerated() {
         if index == unreadRow { flush() }
-        guard !excluded.contains(message.id), message.kind == "image",
+        guard message.kind == "image",
               let path = message.imagePath, !path.isEmpty, AnuxeveGIF.uploadPath(path) == nil,
               !message.id.hasPrefix("local_"), message.viewOnce != true, message.deletedAt == nil,
               message.anon != true, message.mask == nil, message.allowsDetachedInteractionBody,
@@ -209,6 +209,22 @@ func roomPhotoStacks(
     return stacks
 }
 
+/// Folding is a property of a complete photo run. A jump or expansion must
+/// never leave a smaller, misleading partial album on either side of a photo.
+struct RoomPhotoStackPlan {
+    var folded: [String: [WireChatMessage]] = [:]
+    var openHeads: [String: [WireChatMessage]] = [:]
+
+    init(stacks: [String: [WireChatMessage]], expanded: Set<String>, targets: Set<String>) {
+        for (head, photos) in stacks where photos.first?.id == head {
+            let ids = Set(photos.map(\.id))
+            if !targets.isDisjoint(with: ids) { continue } // keep the active jump independently addressable
+            if !expanded.isDisjoint(with: ids) { openHeads[head] = photos }
+            else { for id in ids { folded[id] = photos } }
+        }
+    }
+}
+
 private struct RoomPhotoStack: View {
     let photos: [WireChatMessage]
     let mine: Bool
@@ -226,8 +242,9 @@ private struct RoomPhotoStack: View {
                     let w = geometry.size.width
                     ZStack {
                         ForEach(Array(photos.prefix(3).enumerated().reversed()), id: \.element.id) { index, photo in
-                            card(photo, index: index, width: w * 0.45)
-                                .position(x: w * (index == 0 ? 0.50 : index == 1 ? 0.25 : 0.75),
+                            card(photo, index: index, width: w * (photos.count == 2 ? 0.53 : 0.45))
+                                .position(x: w * (photos.count == 2 ? (index == 0 ? 0.62 : 0.34)
+                                                  : (index == 0 ? 0.50 : index == 1 ? 0.25 : 0.75)),
                                           y: geometry.size.height * (index == 0 ? 0.44 : 0.57))
                         }
                     }
@@ -334,6 +351,8 @@ private struct RoomMessageRow: View {
     let clusterTighten: CGFloat
     let clusterLead: CGFloat
     let viewportWidth: CGFloat
+    let collapseAlbumCount: Int?
+    let onCollapseAlbum: () -> Void
     let deliveryCue:RoomMotionCue?
     let onDelete:(WireChatMessage)->Void
     let onOpenImage: (WireChatMessage) -> Void
@@ -361,6 +380,15 @@ private struct RoomMessageRow: View {
             if index == 0 || PulseFormat.dayLabel(previous?.createdAt) != PulseFormat.dayLabel(message.createdAt) {
                 CapsuleLabel(PulseFormat.dayLabel(message.createdAt))
                     .padding(.vertical, 4)
+            }
+            if let count = collapseAlbumCount {
+                Button(action: onCollapseAlbum) {
+                    ChatSheetActionLabel(title: "Collapse \(count) photos", mark: .photo)
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Returns these photos to one album")
+                .accessibilityIdentifier("native-chat-album-collapse")
+                .frame(maxWidth: .infinity, alignment: message.senderId == session.viewer?.id ? .trailing : .leading)
             }
             bubble
             .modifier(RoomDeliveryInk(cue:deliveryCue))
@@ -2310,10 +2338,12 @@ private struct RoomContent: View {
         // rekeying, merging or reordering transport rows.
         let unreadRow = unreadDividerIndex
         let clusterFlags = PulseSoftTimeline.clusters(viewModel.messages, unreadAt: unreadRow)
-        let excluded = expandedPhotoIds.union([viewModel.jumpTargetId, viewModel.flashMessageId].compactMap { $0 })
-        let photoStacks = roomPhotoStacks(viewModel.messages, excluded: excluded, unreadRow: unreadRow) {
+        let targets = Set([viewModel.jumpTargetId, viewModel.flashMessageId].compactMap { $0 })
+        let allStacks = roomPhotoStacks(viewModel.messages, excluded: [], unreadRow: unreadRow) {
             viewModel.signedReplyCounts[$0.id] ?? viewModel.replyCount(for: $0)
         }
+        let albums = RoomPhotoStackPlan(stacks: allStacks, expanded: expandedPhotoIds, targets: targets)
+        let photoStacks = albums.folded
         return ScrollViewReader { proxy in
             GeometryReader { viewport in
                 let river = ScrollView {
@@ -2351,6 +2381,11 @@ private struct RoomContent: View {
                                     clusterTighten: prefs.density == .cozy ? 5 : 3,
                                     clusterLead: index == 0 || index == unreadRow ? 0 : (prefs.density == .cozy ? 4 : 3),
                                     viewportWidth: viewport.size.width,
+                                    collapseAlbumCount: albums.openHeads[message.id]?.count,
+                                    onCollapseAlbum: {
+                                        guard let members = albums.openHeads[message.id] else { return }
+                                        expandedPhotoIds.subtract(members.map(\.id))
+                                    },
                                     deliveryCue:message.allowsOrdinaryRoomMotion ? deliveryMotion.cue(for:message.id,scope:motionScope) : nil,
                                     onDelete: reviewMessageDeletion,
                                     onOpenImage: { openLightbox($0) },
