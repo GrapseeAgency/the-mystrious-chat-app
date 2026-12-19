@@ -50,7 +50,7 @@ jobs:
           pin 5eadd39fbd3ec7c3734faf7a2b93910cf81cc303 'assets/tree-birds/tree/reconstruction/r9/maple/Source/air_between_the_boughs.py'
           pin c7865e4f0e2b9ed383f1cad8d243103a91603d80 'assets/tree-birds/tree/reconstruction/r9/maple/Source/perched_white_eyes.py'
           pin 944c7346d608c6736d87dc1f11077e400e6ea9bb 'assets/tree-birds/tree/reconstruction/r9/maple/Source/rebuild_maple_r9.py'
-          pin ed9ea356eadf253542f87ddf41029fecc325b3d4 'assets/tree-birds/tree/reconstruction/r9/maple/Source/validate_native_crown.py'
+          pin 44ad19107bbc4aa5f11b82d7dcb5875b385101db 'assets/tree-birds/tree/reconstruction/r9/maple/Source/validate_native_crown.py'
           pin e1c2d13117874c830aa6ca0f9b25c3bdaad59d92 'assets/tree-birds/tree/reconstruction/r9/maple/Source/integrated-native-dry-receipt.json'
           pin 62b86ae2ffd75a5a45ab9f92f39540457413ce9c 'assets/tree-birds/tree/reconstruction/r9/maple/Source/verify_evaluated_archive.py'
           pin bfbbe7112dce66cc88cd17d49e7014fdc4c028ae 'assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/archive_wide.py'
@@ -205,7 +205,7 @@ jobs:
           test "$decoded" = "$(jq -r '.native_uncompressed_sha256' "$base/out/codec.json")"
           test "$(jq -r .saved_sha256 "$base/out/author.json")" = "$(jq -r .input_sha256 "$base/out/codec.json")"
           jq -n --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            --arg sources '3c1ae9e9291e2998f54725c4bfa9010427a400fa' --arg crown_source '1cb483d2e8eb5757bcddcc41f0edb32966998e0c' --arg workflow "$GITHUB_SHA" \
+            --arg sources '3c1ae9e9291e2998f54725c4bfa9010427a400fa' --arg crown_source '571bb4bd3ad01cbdd04aa5b83e8311cdd7ab6297' --arg workflow "$GITHUB_SHA" \
             --arg digest "$digest" --argjson bytes "$bytes" --argjson native_size "$native_size" \
             --slurpfile authored "$base/out/author.json" --slurpfile crown "$base/out/native-crown.json" \
             --slurpfile reopened "$base/out/reopened.json" --slurpfile birds "$base/out/reopened.bird.json" \
