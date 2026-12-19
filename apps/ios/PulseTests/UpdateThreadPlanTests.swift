@@ -21,4 +21,10 @@ final class UpdateThreadPlanTests:XCTestCase {
         for _ in 0..<18 {p.add()};XCTAssertEqual(p.total,8)
         _=p.confirmed("real");XCTAssertFalse(p.canAppend);XCTAssertEqual(p.total,8)
     }
+    func testEmojiPublicationLimitCountsScalarsWithoutTruncation(){
+        XCTAssertEqual(appendUpdateEmoji("Hi","👩🏽‍💻"),"Hi👩🏽‍💻")
+        XCTAssertNotNil(appendUpdateEmoji(String(repeating:"😀",count:4998),"❤️"))
+        XCTAssertNil(appendUpdateEmoji(String(repeating:"😀",count:4999),"❤️"))
+        XCTAssertNil(appendUpdateEmoji("kept",""));XCTAssertNil(appendUpdateEmoji("kept","\0"))
+    }
 }

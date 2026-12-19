@@ -1251,6 +1251,8 @@ private fun readUpdateSelection(context:android.content.Context,uri:Uri):Pair<By
         else->error("Choose JPEG, PNG or MP4.")
     };return b to mime
 }
+private data class ReaderEmojiVisit(val account:String,val draft:String,val part:String?)
+
 @Composable
 private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground:Boolean,onClose:()->Unit,onPosted:(String?)->Unit) {
     val scope=rememberCoroutineScope();var body by remember{mutableStateOf("")};var audience by remember{mutableStateOf("connections")}
@@ -1272,6 +1274,12 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
     var savedEditor by remember{mutableStateOf<UpdateDraftData?>(null)}
     var plan by remember { mutableStateOf(UpdateThreadPlan()) }
     var showDrafts by remember { mutableStateOf(false) }
+
+    var emojiVisit by remember(reader,target){mutableStateOf<ReaderEmojiVisit?>(null)}
+    fun openEmoji(part:String?) {
+        val epoch=reader.attachmentSessionKey() ?: return
+        if(foreground && !working && !frozen && queue.isEmpty())emojiVisit=ReaderEmojiVisit(epoch,client,part)
+    }
     val actualTarget=plan.root?.let{UpdateTarget(UpdatePublicationKind.Reply,it)} ?: target
     val editor=UpdateDraftData(body,audience,draftLanguage,media,draftTopics)
     val dirty=plan.active || queue.isNotEmpty() || editor!=(savedEditor ?: UpdateDraftData("","connections",null,emptyList(),emptyList()))
@@ -1283,7 +1291,7 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
     var confirmCancelSend by remember{mutableStateOf(false)}
     var receiptNote by remember{mutableStateOf<String?>(null)}
     LaunchedEffect(reader,foreground,probe){
-        if(!foreground){reviewingSaved=false;return@LaunchedEffect}
+        if(!foreground){reviewingSaved=false;emojiVisit=null;return@LaunchedEffect}
         journalReady=false
         val saved=reader.pendingUpdatePublication()
         if(reader.attachmentSessionKey()==null)return@LaunchedEffect
@@ -1406,6 +1414,21 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
         }
     }
     if(!foreground)return
+    emojiVisit?.let{visit->
+        UpdateEmojiSheet(close={emojiVisit=null},pick={symbol->
+            emojiVisit=null
+            if(reader.attachmentSessionKey()==visit.account && visit.draft==client && !working && !frozen && queue.isEmpty()) {
+                val before=if(visit.part==null)body else plan.waiting.firstOrNull{it.id==visit.part}?.text
+                if(before!=null) {
+                    val changed=appendUpdateEmoji(before,symbol)
+                    if(changed==null)error="This emoji won’t fit. Each part can contain 5,000 characters."
+                    else if(visit.part==null)body=changed
+                    else plan=plan.copy(waiting=plan.waiting.map{if(it.id==visit.part)it.copy(text=changed)else it})
+                }
+            }
+        })
+        return
+    }
     if(reviewingSaved){
         UpdatesSavedCopyReview(reader,onClose={reviewingSaved=false},onAbsent={confirmed->
             reviewingSaved=false;draftRevision=null;savedEditor=null
@@ -1461,6 +1484,8 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
                 FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
                     ReaderControl("Add photos or video",!working && !frozen && queue.isEmpty() && media.size<8,
                         {picker.launch(arrayOf("image/jpeg","image/png","video/mp4"))}){MirrorLucideIcon("LImage",readerAccent(),Modifier.size(21.dp))}
+                    ReaderControl("Append emoji",!working&&!frozen&&queue.isEmpty(),{openEmoji(null)}){
+                        MirrorLucideIcon("LSmile",readerAccent(),Modifier.size(21.dp))}
                     ReaderControl("Add language or topics",!working&&!frozen&&queue.isEmpty(),{editingLabels=true}){
                         MirrorLucideIcon("LSettings",readerAccent(),Modifier.size(21.dp))}
                     if(target.kind==UpdatePublicationKind.Post && plan.total<8)TextButton(enabled=!working&&!frozen&&queue.isEmpty(),onClick={plan=plan.add()}){
@@ -1473,6 +1498,8 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
                             val label="Part "+(plan.current+index+1)
                             Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
                                 Text(label,Modifier.weight(1f),fontWeight=FontWeight.SemiBold)
+                                ReaderControl("Append emoji to "+label,!working&&!frozen&&queue.isEmpty(),{openEmoji(part.id)}){
+                                    MirrorLucideIcon("LSmile",readerAccent(),Modifier.size(19.dp))}
                                 TextButton(enabled=!working&&!frozen,onClick={plan=plan.copy(waiting=plan.waiting.filterNot{it.id==part.id})}){Text("Remove")}
                             }
                             OutlinedTextField(part.text,{value->plan=plan.copy(waiting=plan.waiting.map{if(it.id==part.id)it.copy(text=value)else it})},

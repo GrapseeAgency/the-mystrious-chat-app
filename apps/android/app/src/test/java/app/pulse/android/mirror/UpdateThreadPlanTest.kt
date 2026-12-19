@@ -33,4 +33,10 @@ class UpdateThreadPlanTest {
         val second=p.confirmed("signed") as UpdateThreadPlan.Step.Next
         assertEquals(second.plan,second.plan.add())
     }
+    @Test fun appendEmojiNeverSplitsMultiScalarSequencesOrConfusesUtf16Length() {
+        assertEquals("Hi👩🏽‍💻",appendUpdateEmoji("Hi","👩🏽‍💻"))
+        assertNotNull(appendUpdateEmoji("😀".repeat(4998),"❤️"))
+        assertNull(appendUpdateEmoji("😀".repeat(4999),"❤️"))
+        assertNull(appendUpdateEmoji("kept",""));assertNull(appendUpdateEmoji("kept","\u0000"))
+    }
 }

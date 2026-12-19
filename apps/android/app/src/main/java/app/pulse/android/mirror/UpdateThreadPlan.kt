@@ -24,3 +24,9 @@ internal data class UpdateThreadPlan(
         return Step.Next(copy(root=authorizedParent,sent=sent+1,waiting=waiting.drop(1)),waiting.first().text)
     }
 }
+
+/** Count Unicode scalar values, not UTF-16 units; never truncate a composed emoji. */
+internal fun appendUpdateEmoji(text:String,symbol:String):String? {
+    if(symbol.isBlank() || '\u0000' in symbol || text.codePointCount(0,text.length)+symbol.codePointCount(0,symbol.length)>5000) return null
+    return text+symbol
+}

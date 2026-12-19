@@ -23,3 +23,10 @@ struct UpdateThreadPlan {
         return .next(waiting.removeFirst().text)
     }
 }
+
+/// Use the same Unicode-scalar publication limit as the editor, preserving the whole emoji.
+func appendUpdateEmoji(_ text:String,_ symbol:String)->String? {
+    guard !symbol.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty, !symbol.utf8.contains(0),
+          text.unicodeScalars.count+symbol.unicodeScalars.count<=5000 else{return nil}
+    return text+symbol
+}

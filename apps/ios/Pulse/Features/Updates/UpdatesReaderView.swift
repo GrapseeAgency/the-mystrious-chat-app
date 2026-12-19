@@ -793,6 +793,8 @@ private struct UpdateTextComposer: View {
     let onPosted:(String?)->Void
     @Environment(\.dismiss) var dismiss
     @State private var bodyText=""
+    private struct EmojiVisit:Identifiable {let id=UUID();let account:UUID;let draft:String;let part:UUID?}
+    @State private var emojiVisit:EmojiVisit?
     @State private var plan=UpdateThreadPlan()
     @State private var showDrafts=false
     private var actualTarget:UpdateTarget {plan.root.map{UpdateTarget(kind:.reply,post:$0)} ?? target}
@@ -885,6 +887,18 @@ private struct UpdateTextComposer: View {
                     .background(canSend ? PulseSoftSurface.accent : PulseSoftSurface.control,in:Capsule())
             }.buttonStyle(.plain).accessibilityIdentifier("updates-confirm-part").disabled(!canSend)}
         }}.disabled(busy).interactiveDismissDisabled(busy || dirty).privacySensitive()
+        .sheet(item:$emojiVisit){visit in
+            UpdateEmojiSheet { symbol in
+                guard phase == .active, session.ownsForegroundSignIn(session.api,epoch:visit.account),
+                      visit.draft==key, !busy, !frozen, queue.isEmpty else{return}
+                if let part=visit.part {
+                    guard let index=plan.waiting.firstIndex(where:{$0.id==part}) else{return}
+                    if let value=appendUpdateEmoji(plan.waiting[index].text,symbol){plan.waiting[index].text=value}
+                    else{problem="This emoji won’t fit. Each part can contain 5,000 characters."}
+                }else if let value=appendUpdateEmoji(bodyText,symbol){bodyText=value}
+                else{problem="This emoji won’t fit. Each part can contain 5,000 characters."}
+            }
+        }
         .sheet(isPresented:$editingLabels){UpdatesPostLabelsView(session:session,language:draftLanguage,topics:draftTopics){lang,topics in
             draftLanguage=lang;draftTopics=topics
         }}
@@ -894,7 +908,7 @@ private struct UpdateTextComposer: View {
                 savedCopyVisit=nil;draftRevision=nil;savedEditor=nil
                 problem=confirmed ? "The reviewed saved copy is gone. Your current editor is unchanged." : "No saved draft. Your current editor is unchanged."
             })
-        }.onChange(of:phase){_,state in if state != .active{savedCopyVisit=nil}}
+        }.onChange(of:phase){_,state in if state != .active{savedCopyVisit=nil;emojiVisit=nil}}
         .confirmationDialog("Leave the editor?",isPresented:$confirmClose,titleVisibility:.visible){
             Button("Discard unsaved changes",role:.destructive){dismiss()};Button("Keep editing",role:.cancel){}
         }message:{Text("Unsaved text, labels and attachment changes will be discarded. Closing does not cancel a send already submitted.")}
@@ -950,16 +964,28 @@ private struct UpdateTextComposer: View {
             ForEach($plan.waiting) { $part in
                 VStack(alignment:.leading,spacing:6){
                     let number=(plan.waiting.firstIndex(where:{$0.id==part.id}) ?? 0)+plan.current+1
-                    HStack {Text("Part "+String(number)).font(.headline);Spacer();Button("Remove"){plan.waiting.removeAll{$0.id==part.id}}.disabled(frozen)}
+                    HStack {Text("Part "+String(number)).font(.headline);Spacer()
+                        emojiButton(part:part.id,label:"Append emoji to part "+String(number))
+                        Button("Remove"){plan.waiting.removeAll{$0.id==part.id}}.disabled(frozen)}
                     TextField("Continue the thought…",text:$part.text,axis:.vertical).lineLimit(2...8).disabled(frozen)
                         .accessibilityLabel("Thread part "+String(number)).accessibilityIdentifier("updates-thread-draft-"+String(number))
                 }.padding(14).background(PulseSoftSurface.control,in:RoundedRectangle(cornerRadius:16))
             }
         }
     }
+    private func emojiButton(part:UUID?,label:String)->some View {
+        Button {
+            guard phase == .active,!busy,!frozen,queue.isEmpty,
+                  session.ownsForegroundSignIn(session.api,epoch:session.sessionGeneration) else{return}
+            emojiVisit=EmojiVisit(account:session.sessionGeneration,draft:key,part:part)
+        } label:{Image(systemName:"face.smiling").font(.system(size:21,weight:.regular)).frame(width:44,height:44)}
+        .disabled(busy || frozen || !queue.isEmpty).accessibilityLabel(label)
+        .accessibilityHint("Adds a character at the end of this part without publishing.")
+    }
     @ViewBuilder private var composerTools:some View {
         Button{selecting=true}label:{ChatInk.photo.glyph(21).frame(width:44,height:44)}.disabled(frozen || attachments.count>=8 || !queue.isEmpty)
             .accessibilityLabel("Add photos or video")
+        emojiButton(part:nil,label:"Append emoji")
         Button{editingLabels=true}label:{ChatInk.features.glyph(21).frame(width:44,height:44)}.disabled(frozen || !queue.isEmpty)
             .accessibilityLabel("Add language or topics")
         if target.kind == .post && plan.canAppend {

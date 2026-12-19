@@ -87,6 +87,24 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         close.tap()
         XCTAssertTrue(app.buttons["Add a story"].waitForExistence(timeout:10))
     }
+    @MainActor func testNativeEmojiPickerAppendsOnlyToChosenPart()throws {
+        let app=try openFeed();app.buttons["updates-feed-write"].tap()
+        let draft=app.descendants(matching:.any)["updates-draft-body"]
+        XCTAssertTrue(draft.waitForExistence(timeout:8));draft.tap();draft.typeText("First.")
+        let add=app.buttons["updates-add-part"];if !add.isHittable{app.swipeUp()};add.tap()
+        let second=app.descendants(matching:.any)["updates-thread-draft-2"]
+        XCTAssertTrue(second.waitForExistence(timeout:8));second.tap();second.typeText("Second.")
+        let picker=app.buttons["Append emoji to part 2"]
+        XCTAssertTrue(picker.waitForExistence(timeout:8));if !picker.isHittable{app.swipeDown()};picker.tap()
+        let search=app.textFields["Search emoji"];XCTAssertTrue(search.waitForExistence(timeout:6))
+        search.tap();search.typeText("sparkles")
+        let option=app.buttons["Sparkles"];XCTAssertTrue(option.waitForExistence(timeout:8));option.tap()
+        XCTAssertEqual(second.value as? String,"Second.✨");XCTAssertEqual(draft.value as? String,"First.")
+        let send=app.buttons["updates-confirm-part"];XCTAssertTrue(send.isEnabled);send.tap()
+        let next=app.buttons.matching(NSPredicate(format:"label == %@","Post part 2")).firstMatch
+        XCTAssertTrue(next.waitForExistence(timeout:12));next.tap()
+        XCTAssertTrue(app.staticTexts["Second.✨"].waitForExistence(timeout:12))
+    }
     @MainActor func testExplicitTwoPartPublication()throws{
         let app=try openFeed();app.buttons["updates-feed-write"].tap()
         let body=app.descendants(matching:.any)["updates-draft-body"]
