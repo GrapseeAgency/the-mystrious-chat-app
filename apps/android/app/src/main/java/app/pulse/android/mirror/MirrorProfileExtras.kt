@@ -10,11 +10,14 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -55,6 +58,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -482,6 +486,7 @@ internal data class MirrorProfileDraft(val name: String, val about: String, val 
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun MirrorEditProfilePage(
     repository: PulseRepository,
@@ -645,57 +650,21 @@ internal fun MirrorEditProfilePage(
             .statusBarsPadding()
             .imePadding(),
     ) {
-        // sub-header: back pill + title + Save (when dirty)
         Row(
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 10.dp, vertical = 8.dp),
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                Modifier
-                    .clip(CircleShape)
-                    .background(BotanicalChrome.control(SubPageInk.GlassPill, 0xDC211824, 0xDC172425))
-                    .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), CircleShape)
-                    .clickable(onClick = onDismiss)
-                    .padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            Box(
+                Modifier.size(48.dp).clip(CircleShape).background(BotanicalChrome.field)
+                    .clickable(role = Role.Button, onClick = onDismiss)
+                    .semantics { contentDescription = "Close profile editor" },
+                contentAlignment = Alignment.Center,
             ) {
-                MirrorLucideIcon("LChevronLeft", tint = SubPageInk.Zinc300, modifier = Modifier.size(16.dp))
-                Text("Profile", color = SubPageInk.Zinc300, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.accent, modifier = Modifier.size(20.dp))
             }
-            Text(
-                "Edit profile",
-                color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1),
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.weight(1f),
-            )
-            if (dirty) {
-                Row(
-                    Modifier
-                        .clip(CircleShape)
-                        .background(if (canSave) BotanicalChrome.control(MirrorArt.Accent, 0xFFF2AAC8, 0xFFB7D6C6) else MirrorArt.Chip)
-                        .clickable(enabled = canSave) { save() }
-                        .padding(horizontal = 14.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    MirrorLucideIcon(
-                        if (saving) "LLoaderCircle" else "LCheck",
-                        tint = if (canSave) Color(0xFF241304) else SubPageInk.Zinc500,
-                        modifier = Modifier.size(14.dp),
-                    )
-                    Text(
-                        "Save",
-                        color = if (canSave) Color(0xFF241304) else SubPageInk.Zinc500,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
-                }
-            }
+            Text("Edit profile", color = BotanicalChrome.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.weight(1f).semantics { heading() })
         }
 
         Column(
@@ -752,7 +721,8 @@ internal fun MirrorEditProfilePage(
                             .size(48.dp)
                             .clip(CircleShape)
                             .semantics { contentDescription = "Change profile photo" }
-                            .clickable(enabled = !reviewConflict && !saving && !photoBusy && !handleOpen) {
+                            .clickable(enabled = !reviewConflict && !saving && !photoBusy && !handleOpen,
+                                role = Role.Button) {
                                 gate.beginWrite()?.let { ticket ->
                                     pendingPhoto = ticket; photoBusy = true
                                     try { pickAvatar.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
@@ -768,8 +738,8 @@ internal fun MirrorEditProfilePage(
                 }
                 Text(
                     if (photoBusy) "Updating profile photo…" else "Tap the camera to change your profile photo",
-                    color = SubPageInk.Zinc600,
-                    fontSize = 11.sp,
+                    color = BotanicalChrome.muted,
+                    fontSize = 13.sp,
                     modifier = Modifier.padding(top = 8.dp),
                 )
             }
@@ -782,13 +752,14 @@ internal fun MirrorEditProfilePage(
 
             EditGroup("Identity") {
                 EditFieldLabel("Display name")
-                EditInput(value = name, max = EDIT_NAME_MAX, singleLine = true) {
+                EditInput(value = name, fieldLabel = "Display name", max = EDIT_NAME_MAX, singleLine = true) {
                     name = it
                 }
                 Spacer(Modifier.height(12.dp))
                 EditFieldLabel("Bio")
                 EditInput(
                     value = about,
+                    fieldLabel = "Bio",
                     max = EDIT_ABOUT_MAX,
                     singleLine = false,
                     placeholder = "Hey there! I'm using Pulse.",
@@ -798,32 +769,23 @@ internal fun MirrorEditProfilePage(
             }
 
             EditGroup("Status") {
-                // 11 glyph choices in the web's 6 + 5 wrap (radiogroup parity).
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        for (choice in STATUS_CHOICES.take(6)) {
-                            StatusChip(
-                                choice = choice,
-                                selected = statusGlyph == choice.first,
-                                modifier = Modifier.weight(1f),
-                                onToggle = { statusGlyph = if (statusGlyph == choice.first) "" else choice.first },
-                            )
-                        }
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        for (choice in STATUS_CHOICES.drop(6)) {
-                            StatusChip(
-                                choice = choice,
-                                selected = statusGlyph == choice.first,
-                                modifier = Modifier.weight(1f),
-                                onToggle = { statusGlyph = if (statusGlyph == choice.first) "" else choice.first },
-                            )
-                        }
+                FlowRow(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    for (choice in STATUS_CHOICES) {
+                        StatusChip(
+                            choice = choice,
+                            selected = statusGlyph == choice.first,
+                            onToggle = { statusGlyph = if (statusGlyph == choice.first) "" else choice.first },
+                        )
                     }
                 }
                 Spacer(Modifier.height(8.dp))
                 EditInput(
                     value = statusText,
+                    fieldLabel = "Status text",
                     max = EDIT_STATUS_MAX,
                     singleLine = true,
                     placeholder = "What's happening? (optional)",
@@ -882,7 +844,9 @@ internal fun MirrorEditProfilePage(
                     Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
-                        .clickable(enabled = !saving && !photoBusy) { handleOpen = true }
+                        .heightIn(min = 48.dp)
+                        .clickable(enabled = !saving && !photoBusy, role = Role.Button,
+                            onClickLabel = "Edit handle") { handleOpen = true }
                         .padding(horizontal = 4.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -911,24 +875,24 @@ internal fun MirrorEditProfilePage(
             Box(
                 Modifier
                     .fillMaxWidth()
-                    .height(48.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(if (canSave) BotanicalChrome.control(MirrorArt.Accent, 0xFFF2AAC8, 0xFFB7D6C6) else MirrorArt.Chip)
-                    .clickable(enabled = canSave) { save() }
-                    .padding(top = 8.dp),
+                    .heightIn(min = 48.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(if (canSave) BotanicalChrome.accent else BotanicalChrome.field)
+                    .clickable(enabled = canSave, role = Role.Button) { save() }
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    "Save changes",
-                    color = if (canSave) Color(0xFF241304) else SubPageInk.Zinc500,
+                    if (saving) "Saving changes…" else "Save changes",
+                    color = if (canSave) BotanicalChrome.selectedInk else BotanicalChrome.muted,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                 )
             }
             Text(
                 "Confirmed changes appear in your profile, chats and mentions.",
-                color = SubPageInk.Zinc600,
-                fontSize = 11.sp,
+                color = BotanicalChrome.muted,
+                fontSize = 13.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -963,28 +927,23 @@ internal fun MirrorEditProfilePage(
 private fun StatusChip(
     choice: Triple<String, String, String>,
     selected: Boolean,
-    modifier: Modifier = Modifier,
     onToggle: () -> Unit,
 ) {
+    val shape = RoundedCornerShape(13.dp)
+    val raised = app.pulse.ui.LocalPulseHighContrast.current
     Box(
-        modifier
-            .heightIn(min = 44.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(if (selected) Color(0x29FF7A3D) else MirrorArt.Chip)
-            .border(
-                1.dp,
-                if (selected) MirrorArt.Accent else MirrorArt.Hairline,
-                RoundedCornerShape(14.dp),
-            )
-            .clickable(onClick = onToggle)
-            .padding(vertical = 10.dp),
+        Modifier.size(48.dp).clip(shape)
+            .background(if (selected) BotanicalChrome.selectionLow else BotanicalChrome.field)
+            .then(if (selected || raised)
+                Modifier.border(1.5.dp, if (selected) BotanicalChrome.accent else BotanicalChrome.border, shape)
+                else Modifier)
+            .toggleable(value = selected, role = Role.Checkbox, onValueChange = { onToggle() })
+            .semantics { contentDescription = choice.second },
         contentAlignment = Alignment.Center,
     ) {
-        MirrorLucideIcon(
-            choice.third,
-            tint = if (selected) MirrorArt.Accent2 else MirrorArt.Dim,
-            modifier = Modifier.size(18.dp),
-        )
+        MirrorLucideIcon(choice.third,
+            tint = if (selected) BotanicalChrome.accent else BotanicalChrome.text,
+            modifier = Modifier.size(19.dp))
     }
 }
 
@@ -992,19 +951,16 @@ private fun StatusChip(
 private fun EditGroup(title: String, content: @Composable () -> Unit) {
     Column(Modifier.padding(bottom = 16.dp)) {
         Text(
-            title.uppercase(),
-            color = BotanicalChrome.control(SubPageInk.Zinc500, 0xFFB9A7B6, 0xFFA1B7B2),
-            fontSize = 10.5.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 1.4.sp,
-            modifier = Modifier.padding(start = 6.dp, bottom = 6.dp),
+            title,
+            color = BotanicalChrome.text,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(start = 6.dp, bottom = 6.dp).semantics { heading() },
         )
         Column(
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
-                .background(BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
-                .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), RoundedCornerShape(20.dp))
+                .profileSeasonalPanel()
                 .padding(12.dp),
         ) {
             content()
@@ -1016,8 +972,8 @@ private fun EditGroup(title: String, content: @Composable () -> Unit) {
 private fun EditFieldLabel(text: String) {
     Text(
         text,
-        color = SubPageInk.Zinc400,
-        fontSize = 12.sp,
+        color = BotanicalChrome.muted,
+        fontSize = 13.sp,
         fontWeight = FontWeight.Medium,
         modifier = Modifier.padding(bottom = 5.dp),
     )
@@ -1026,6 +982,7 @@ private fun EditFieldLabel(text: String) {
 @Composable
 private fun EditInput(
     value: String,
+    fieldLabel: String,
     max: Int,
     singleLine: Boolean,
     placeholder: String = "",
@@ -1040,6 +997,8 @@ private fun EditInput(
         cursorBrush = SolidColor(BotanicalChrome.control(MirrorArt.Accent, 0xFFF2AAC8, 0xFFB7D6C6)),
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .semantics { contentDescription = fieldLabel }
             .clip(RoundedCornerShape(12.dp))
             .background(BotanicalChrome.control(Color(0x14FFFFFF), 0xF236293B, 0xF22B3B3C))
             .border(1.dp, BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE), RoundedCornerShape(12.dp))

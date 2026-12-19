@@ -68,6 +68,7 @@ struct ProfileEditView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var editorTextSize
+    @Environment(\.colorScheme) private var editorScheme
 
     // field limits - the exact server contract (users/[id] route.ts)
     static let nameMax = 32
@@ -125,9 +126,27 @@ struct ProfileEditView: View {
     @State private var profileDrafts = PulseProfileDraftJournal(defaults: .standard)
 
     private var viewer: PulseViewer? { prefs.viewer }
-    private var seasonal: Bool { prefs.uiTheme.seasonalAppearance != nil }
-    private var formRowMaterial: AnyView? {
-        seasonal ? AnyView(PulseTheme.emberChrome.opacity(0.88)) : nil
+    private var soft: Bool { prefs.uiTheme == .glass }
+    private var seasonal: Bool { !soft && prefs.uiTheme.seasonalAppearance != nil }
+    private var formRowMaterial: Color? {
+        if soft { return PulseSoftSurface.panel }
+        return seasonal ? PulseTheme.readingSeasonField : nil
+    }
+    private var editorAccent: Color {
+        if soft { return PulseSoftSurface.accent }
+        return seasonal ? PulseTheme.readingSeasonAction : .primary
+    }
+    private var editorOnAccent: Color {
+        if soft { return PulseSoftSurface.onAction }
+        return seasonal ? PulseTheme.readingSeasonOnAction : (editorScheme == .dark ? .black : .white)
+    }
+    private var editorQuiet: Color { soft ? PulseSoftSurface.quiet : .secondary }
+    private var editorFailure: Color { soft ? PulseSoftSurface.failure : (editorScheme == .dark ? Color(red: 1, green: 0.69, blue: 0.73) : Color(red: 0.55, green: 0.13, blue: 0.22)) }
+    private var editorField: Color { soft ? PulseSoftSurface.control : PulseTheme.glassFill }
+    private var editorSelection: Color { soft ? PulseSoftSurface.selected : editorAccent.opacity(0.13) }
+    private var mediaLayout: AnyLayout {
+        editorTextSize >= .xxLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: 10))
     }
 
     var body: some View {
@@ -166,13 +185,15 @@ struct ProfileEditView: View {
                     .listRowBackground(formRowMaterial)
                 }
             }
-            .scrollContentBackground(seasonal ? .hidden : .automatic)
-            .seasonalSubpage()
+            .scrollContentBackground(soft || seasonal ? .hidden : .automatic)
+            .seasonalSubpage(adaptiveInk: true)
+            .tint(editorAccent)
             .navigationTitle("Edit profile")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Cancel") { discardDraft(); dismiss() }
+                        .accessibilityLabel("Cancel profile editing")
                 }
             }
             .onAppear(perform: seedFromViewer)
@@ -214,68 +235,55 @@ struct ProfileEditView: View {
     // ── sections ─────────────────────────────────────────────
 
     private var identitySection: some View {
-        let controls=editorTextSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment:.leading,spacing:8)) : AnyLayout(HStackLayout(spacing:14))
-        return Section("Identity") {
-            controls {
-                if let avatarPreview {
-                    Image(uiImage: avatarPreview)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: 64, height: 64)
-                        .clipShape(Circle())
-                } else {
-                    PulseAvatar(
-                        name: viewer?.name ?? "You",
-                        color: PulseTheme.color(named: color),
-                        photoPath: viewer?.avatar,
-                        size: 64, subject: viewer?.id,
-                    )
-                }
-                PhotosPicker(selection: $photoItem, matching: .images) {
-                    if avatarUploading {
-                        ProgressView()
+        Section("Identity") {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 10) {
+                    if let avatarPreview {
+                        Image(uiImage: avatarPreview)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 60, height: 60)
+                            .clipShape(Circle())
+                            .accessibilityHidden(true)
                     } else {
-                        Text("Change photo")
-                            .font(.subheadline.weight(.semibold)).frame(minHeight:44)
+                        PulseAvatar(name: viewer?.name ?? "You", color: PulseTheme.color(named: color),
+                                   photoPath: viewer?.avatar, size: 60, subject: viewer?.id)
+                            .accessibilityHidden(true)
                     }
+                    Text("Profile photo").font(.subheadline.weight(.semibold))
                 }
-                .tint(PulseTheme.accent)
-                .disabled(operationTask != nil)
-                // R14 5-b - the remove branch (web avatar-editor.tsx
-                // runRemovePhoto): shown only while a photo exists, PATCHes
-                // { avatar: "" } - the server nulls the column.
-                if viewer?.avatar != nil {
-                    if operationTask != nil {
-                        EmptyView()
-                    } else {
-                        Button(role: .destructive) {
-                            reviewRemoval(cover:false)
-                        } label: {
-                            Text("Remove photo")
-                                .font(.subheadline.weight(.semibold)).frame(minHeight:44)
+                mediaLayout {
+                    PhotosPicker(selection: $photoItem, matching: .images) {
+                        mediaLabel(avatarUploading ? "Updating photo…" : "Change photo", busy: avatarUploading)
+                    }
+                    .buttonStyle(.borderless)
+                    .tint(editorAccent)
+                    .disabled(operationTask != nil)
+                    if viewer?.avatar != nil {
+                        Button(role: .destructive) { reviewRemoval(cover: false) } label: {
+                            mediaLabel("Remove photo")
                         }
+                        .buttonStyle(.borderless)
+                        .tint(editorFailure)
+                        .disabled(operationTask != nil)
                     }
                 }
-            }
-            // R50-b - the profile cover: upload then PATCH cover (the same
-            // wire contract web cover-editor.tsx uses).
-            controls {
-                PhotosPicker(selection: $coverItem, matching: .images) {
-                    if coverUploading {
-                        ProgressView()
-                    } else {
-                        Text(viewer?.coverImage == nil ? "Add cover photo" : "Change cover")
-                            .font(.subheadline.weight(.semibold)).frame(minHeight:44)
+                Divider()
+                mediaLayout {
+                    PhotosPicker(selection: $coverItem, matching: .images) {
+                        mediaLabel(coverUploading ? "Updating cover…" :
+                            (viewer?.coverImage == nil ? "Add cover photo" : "Change cover"), busy: coverUploading)
                     }
-                }
-                .tint(PulseTheme.accent)
-                .disabled(operationTask != nil)
-                if viewer?.coverImage != nil, operationTask == nil {
-                    Button(role: .destructive) {
-                        reviewRemoval(cover:true)
-                    } label: {
-                        Text("Remove cover")
-                            .font(.subheadline.weight(.semibold)).frame(minHeight:44)
+                    .buttonStyle(.borderless)
+                    .tint(editorAccent)
+                    .disabled(operationTask != nil)
+                    if viewer?.coverImage != nil {
+                        Button(role: .destructive) { reviewRemoval(cover: true) } label: {
+                            mediaLabel("Remove cover")
+                        }
+                        .buttonStyle(.borderless)
+                        .tint(editorFailure)
+                        .disabled(operationTask != nil)
                     }
                 }
             }
@@ -292,16 +300,26 @@ struct ProfileEditView: View {
         }
     }
 
+    private func mediaLabel(_ title: String, busy: Bool = false) -> some View {
+        HStack(spacing: 6) {
+            if busy { ProgressView().controlSize(.small).accessibilityHidden(true) }
+            Text(title).font(.subheadline.weight(.medium))
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, 3)
+        .frame(minWidth: 44, minHeight: 44, alignment: .leading)
+        .contentShape(Rectangle())
+    }
+
     private var statusSection: some View {
         Section("Status") {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(Self.statusGlyphs, id: \.self) { glyph in
-                        glyphButton(glyph)
-                    }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 48), spacing: 7)], spacing: 7) {
+                ForEach(Self.statusGlyphs, id: \.self) { glyph in
+                    glyphButton(glyph)
                 }
-                .padding(.vertical, 2)
             }
+            .padding(.vertical, 2)
             TextField(
                 "Status text",
                 text: $statusText,
@@ -322,16 +340,17 @@ struct ProfileEditView: View {
         } label: {
             Image(systemName: id.symbolName)
                 .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(selected ? PulseTheme.emberGlowTop : PulseTheme.textSecondary)
+                .foregroundStyle(selected ? editorAccent : editorQuiet)
                 .frame(width: 44, height: 44)
-                .background(RoundedRectangle(cornerRadius: 12).fill(selected ? PulseTheme.emberGlowTop.opacity(0.16) : PulseTheme.chipFill))
+                .background(RoundedRectangle(cornerRadius: 12).fill(selected ? editorSelection : editorField))
                 .overlay(
                     RoundedRectangle(cornerRadius: 12)
-                        .strokeBorder(selected ? PulseTheme.emberGlowTop : Color.clear, lineWidth: 2),
+                        .strokeBorder(selected ? editorAccent : Color.clear, lineWidth: 2),
                 )
         }
         .buttonStyle(PulseButtonStyle())
-        .accessibilityLabel("\(id.label)\(selected ? ", selected" : "")")
+        .accessibilityLabel(id.label)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private var colorSection: some View {
@@ -432,7 +451,7 @@ struct ProfileEditView: View {
         case .free, .current:
             Label(HandleCheckState.message(for: verdict), systemImage: "checkmark")
                 .font(.footnote.weight(.medium))
-                .foregroundStyle(PulseTheme.accent)
+                .foregroundStyle(editorAccent)
         case .empty, .invalid:
             Text(HandleCheckState.message(for: verdict))
                 .font(.footnote)
@@ -441,7 +460,7 @@ struct ProfileEditView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Label(HandleCheckState.message(for: verdict), systemImage: "xmark")
                     .font(.footnote.weight(.medium))
-                    .foregroundStyle(PulseTheme.amber600)
+                    .foregroundStyle(editorFailure)
                 if let suggestion, !suggestion.isEmpty {
                     Button {
                         PulseHaptics.tap()
@@ -452,11 +471,12 @@ struct ProfileEditView: View {
                         Text("Use @\(suggestion)")
                             .font(.caption.weight(.bold))
                             .padding(.horizontal, 10)
-                            .padding(.vertical, 4)
-                            .background(Capsule().fill(PulseTheme.amber500.opacity(0.15)))
+                            .frame(minWidth: 44, minHeight: 44)
+                            .background(editorField, in: RoundedRectangle(cornerRadius: 12))
+                            .contentShape(Rectangle())
                     }
-                    .tint(PulseTheme.amber600)
-                    .accessibilityLabel("Use @\(suggestion)")
+                    .buttonStyle(.borderless)
+                    .tint(editorAccent)
                 }
             }
         }
@@ -464,26 +484,28 @@ struct ProfileEditView: View {
 
     private var saveSection: some View {
         Section {
+            let ready = canSave && operationTask == nil
             Button {
                 launchOperation { await save() }
             } label: {
-                Group {
-                    if saving {
-                        ProgressView().tint(canSave && seasonal ? PulseTheme.emberChrome : .white)
-                    } else {
-                        Label("Save changes", systemImage: "checkmark")
-                            .font(.system(size: 15, weight: .bold))
-                    }
+                HStack(spacing: 7) {
+                    if saving { ProgressView().controlSize(.small).tint(editorQuiet).accessibilityHidden(true) }
+                    else { Image(systemName: "checkmark").accessibilityHidden(true) }
+                    Text(saving ? "Saving changes…" : "Save changes").font(.subheadline.weight(.semibold))
                 }
-                .frame(maxWidth: .infinity, minHeight: 44)
+                .foregroundStyle(ready ? editorOnAccent : editorQuiet)
+                .padding(.horizontal, 10)
+                .frame(maxWidth: .infinity, minHeight: 48)
+                .background(ready ? editorAccent : editorField, in: RoundedRectangle(cornerRadius: 13))
+                .contentShape(Rectangle())
             }
-            .listRowBackground(canSave ? (seasonal ? PulseTheme.emberGlowTop : PulseTheme.emerald) : PulseTheme.zinc(300))
-            .foregroundStyle(canSave && seasonal ? PulseTheme.emberChrome : .white)
-            .disabled(!canSave || operationTask != nil)
+            .buttonStyle(.plain)
+            .listRowBackground(formRowMaterial)
+            .disabled(!ready)
             if let notice {
                 Text(notice)
                     .font(.footnote)
-                    .foregroundStyle(PulseTheme.amber600)
+                    .foregroundStyle(editorFailure)
             }
             if reviewConflict {
                 Button("Review current profile", action: reviewCurrentProfile)

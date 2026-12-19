@@ -111,8 +111,8 @@ fun GroupCallOverlay(vm: GroupCallViewModel) {
             .semantics { contentDescription = "Group call" },
     ) {
         val auxiliaryHeight = (maxHeight * .40f).coerceIn(68.dp, 205.dp)
+        val compact = maxWidth < 330.dp || LocalDensity.current.fontScale >= 1.3f
         Column(Modifier.fillMaxSize()) {
-            val compact = maxWidth < 330.dp || LocalDensity.current.fontScale >= 1.3f
             val headerCopy: @Composable (Modifier) -> Unit = { modifier ->
                 Column(modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(snapshot.title.ifBlank { "Group call" }, color = Color.White,
@@ -477,7 +477,9 @@ private fun BannerRow(
         .border(if (raised) 2.dp else 1.dp, scheme.outline, shape), shape = shape, color = scheme.surface) {
         BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)) {
             val fontScale = LocalDensity.current.fontScale
-            val stack = maxWidth < 355.dp || fontScale > 1.15f
+            val availableWidth = maxWidth
+            val stack = availableWidth < 355.dp || fontScale > 1.15f
+            val stackActions = availableWidth < 240.dp || fontScale >= 1.6f
             val copy: @Composable (Modifier) -> Unit = { layout ->
                 Row(layout, verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -500,7 +502,7 @@ private fun BannerRow(
             if (stack) {
                 Column(Modifier.fillMaxWidth()) {
                     copy(Modifier.fillMaxWidth().padding(top = 7.dp))
-                    if (maxWidth < 240.dp || fontScale >= 1.6f) {
+                    if (stackActions) {
                         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) { ignore(); join() }
                     } else {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,

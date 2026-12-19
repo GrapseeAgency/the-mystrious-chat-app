@@ -367,6 +367,8 @@ struct RoomInfoSheet: View {
                 profileRow("Notifications", icon: detail.isMutedNow ? .bellOff : .bell,
                     value: detail.isMutedNow ? "Muted" : nil)
             }
+            .accessibilityLabel("Notifications")
+            .accessibilityValue(detail.isMutedNow ? "Muted" : "Not muted")
             Menu {
                 Picker("Auto-load photos for all chats on this device", selection: Binding(
                     get: { prefs.chatPhotoPolicy },
@@ -379,6 +381,8 @@ struct RoomInfoSheet: View {
             } label: {
                 profileRow("Photo downloads", icon: .photo, value: photoDownloadValue)
             }
+            .accessibilityLabel("Photo downloads")
+            .accessibilityValue(photoDownloadValue)
             .accessibilityHint("Changes automatic photo downloads for all chats on this device")
             if onOpenBookmark != nil {
                 Button { bookmarkOpen = true } label: { profileRow("Bookmarks", icon: .bookmark) }
@@ -399,12 +403,17 @@ struct RoomInfoSheet: View {
                 Section("Screen privacy") {
                     ScreenPrivacySyncNotice(prefs: prefs, room: conversation.id)
                     if detail.isSelf != true {
-                        Toggle(isOn: Binding(get: { detail.screenPrivacy ?? false }, set: { next in
-                            if let reviewed = detail.screenPrivacy { setRoomScreenPrivacy(next, reviewed: reviewed) }
-                        })) {
-                            Label("Screen security for everyone", systemImage: "shield.lefthalf.filled")
+                        if let reviewed = detail.screenPrivacy {
+                            Toggle(isOn: Binding(get: { reviewed }, set: { setRoomScreenPrivacy($0, reviewed: reviewed) })) {
+                                ChatMetadataRow(title: "Screen security for everyone", glyph: .shield, chevron: false)
+                            }
+                            .disabled(mutationGate.isBusy)
+                            .accessibilityLabel("Screen security for everyone")
+                        } else {
+                            ChatMetadataRow(title: "Screen security for everyone", glyph: .shield,
+                                detail: "Status unavailable", chevron: false)
+                                .accessibilityElement(children: .combine)
                         }
-                        .disabled(detail.screenPrivacy == nil || mutationGate.isBusy)
                     }
                 }
                 if detail.isSelf != true {
@@ -416,6 +425,8 @@ struct RoomInfoSheet: View {
                     AnuxeveDmDeletionSection(session: session, room: conversation.id)
                 }
             }
+            .scrollContentBackground(.hidden)
+            .seasonalSubpage(adaptiveInk: true)
             .navigationTitle("Chat privacy")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { privacySettingsOpen = false } } }
@@ -423,25 +434,7 @@ struct RoomInfoSheet: View {
     }
 
     private func profileRow(_ title: String, icon: ChatInk, value: String? = nil, chevron: Bool = true) -> some View {
-        HStack(spacing: 11) {
-            icon.glyph(17).foregroundStyle(contactAccent)
-                .frame(width: 31, height: 31)
-                .background(seasonal ? Color.white.opacity(0.09) : PulseSoftSurface.control,
-                    in: RoundedRectangle(cornerRadius: 10))
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.subheadline.weight(.medium))
-                if let value { Text(value).font(.caption).foregroundStyle(contactQuiet) }
-            }
-            Spacer(minLength: 4)
-            if chevron {
-                ChatInk.chevronRight.glyph(12).foregroundStyle(contactQuiet)
-            }
-        }
-        .foregroundStyle(contactInk)
-        .padding(.vertical, 3)
-        .frame(minHeight: 52)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
+        ChatMetadataRow(title: title, glyph: icon, detail: value, chevron: chevron)
     }
 
     private func mutePresetRow(_ label: String, preset: String) -> some View {
@@ -697,7 +690,13 @@ struct RoomSharedPhotoSection: View {
     var referenceLayout = false
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.pulseBotanicalTheme) private var season
-    private var soft: Bool { referenceLayout && !season.usesSeasonalChatChrome }
+    private var soft: Bool { !season.usesSeasonalChatChrome }
+    private var permitsAutomaticPreview: Bool {
+        photoSettings.session != nil &&
+            (photoSettings.policy == .any || (photoSettings.policy == .unmetered && photoSettings.path.eligible))
+    }
+    private var galleryTitle: String { referenceLayout ? "Media and photos" : "Shared photos" }
+    private var tileHeight: CGFloat { referenceLayout ? 106 : 80 }
     var sharedGroups: (() -> Int?)? = nil
 
     @Environment(\.scenePhase) private var phase
@@ -747,48 +746,38 @@ struct RoomSharedPhotoSection: View {
                         }
                     }
                     VStack(alignment: .leading, spacing: 5) {
-                        if photos.count > 4 {
-                            Button {
-                                photosExpanded.toggle()
-                            } label: {
-                                HStack {
-                                    Text(referenceLayout ? "Media and photos" : "Shared photos")
-                                    Spacer()
-                                    Image(systemName: photosExpanded ? "chevron.down" : "chevron.right")
-                                        .font(.caption.weight(.medium)).foregroundStyle(.secondary)
-                                }
-                                .contentShape(Rectangle())
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityHint(photosExpanded ? "Collapses the gallery" : "Shows all loaded photos")
-                        } else {
-                            Text(referenceLayout ? "Media and photos" : "Shared photos")
-                        }
+                        galleryHeader(photoCount: photos.count)
                         if !visible {
-                            Text("Photos are hidden while this screen is captured or inactive.")
+                            Text("Photos are hidden while the app is inactive or detects recording or mirroring.")
                                 .font(.caption).foregroundStyle(.secondary)
                         } else if !hasMediaVisit {
                             Text("Shared photos aren’t available in this view.").font(.caption).foregroundStyle(.secondary)
                         } else if photos.isEmpty {
                             Text("No photos in loaded history").font(.caption).foregroundStyle(.secondary)
-                        } else if photosExpanded && photos.count > 4 {
-                            ScrollView(.horizontal, showsIndicators: false) {
-                                LazyHStack(spacing: 4) {
-                                    ForEach(photos) { photo in thumbnail(photo, width: 80) }
-                                }
-                            }
-                            .frame(height: referenceLayout ? 106 : 80)
                         } else {
-                            GeometryReader { proxy in
-                                let width = max(1, (proxy.size.width - 9) / 4)
-                                HStack(spacing: 3) {
+                            if !permitsAutomaticPreview {
+                                Text("Photo previews aren’t set to load here. Open a photo to load it.")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                            if photosExpanded && photos.count > 4 {
+                                ScrollView(.horizontal, showsIndicators: false) {
+                                    LazyHStack(spacing: 4) {
+                                        ForEach(Array(photos.enumerated()), id: \.element.id) { index, photo in
+                                            thumbnail(photo, width: 80, position: index + 1, total: photos.count)
+                                        }
+                                    }
+                                }
+                                .frame(height: tileHeight)
+                            } else {
+                                let columns = Array(repeating: GridItem(.flexible(minimum: 44), spacing: 4),
+                                    count: typeSize.isAccessibilitySize ? 2 : 4)
+                                LazyVGrid(columns: columns, spacing: 4) {
                                     ForEach(Array(photos.prefix(4).enumerated()), id: \.element.id) { index, photo in
-                                        thumbnail(photo, width: width,
+                                        thumbnail(photo, width: nil, position: index + 1, total: photos.count,
                                             remaining: index == 3 && photos.count > 4 ? photos.count - 4 : 0)
                                     }
                                 }
                             }
-                            .frame(height: referenceLayout ? 106 : 80)
                         }
                     }
                     .font(.subheadline.weight(.semibold))
@@ -796,7 +785,8 @@ struct RoomSharedPhotoSection: View {
                     .background(soft ? PulseSoftSurface.panel : Color.white.opacity(referenceLayout ? 0.083 : 0.055),
                                 in: RoundedRectangle(cornerRadius: referenceLayout ? 19 : 14, style: .continuous))
                     .accessibilityElement(children: .contain)
-                    .accessibilityValue("\(drawnCount) of \(presentedPhotos.count) shared photos loaded")
+                    .accessibilityValue(visible && hasMediaVisit && !presentedPhotos.isEmpty
+                        ? "\(drawnCount) of \(presentedPhotos.count) shared photos loaded" : "")
                     .accessibilityIdentifier("native-chat-contact-media")
                 }
             }
@@ -824,6 +814,31 @@ struct RoomSharedPhotoSection: View {
         .onChange(of: model.messages) { _, _ in dismissUnavailablePhoto() }
     }
 
+    @ViewBuilder private func galleryHeader(photoCount: Int) -> some View {
+        if photoCount > 4 {
+            Button {
+                photosExpanded.toggle()
+            } label: {
+                HStack {
+                    Text(galleryTitle)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 6)
+                    (photosExpanded ? ChatInk.chevronDown : ChatInk.chevronRight)
+                        .glyph(13).foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity, minHeight: ChatMeasure.action, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(galleryTitle)
+            .accessibilityValue(photosExpanded ? "Expanded" : "Collapsed")
+            .accessibilityHint(photosExpanded ? "Collapses the gallery" : "Shows all loaded photos")
+            .accessibilityIdentifier("native-chat-gallery-disclosure")
+        } else {
+            Text(galleryTitle).accessibilityAddTraits(.isHeader)
+        }
+    }
+
     private func dismissUnavailablePhoto() {
         if let selected, !readable.contains(where: { $0.id == selected.id && $0.imagePath == selected.imagePath }) {
             self.selected = nil
@@ -837,9 +852,9 @@ struct RoomSharedPhotoSection: View {
             stat("Mutual groups", value: sharedGroups?(), context: "in common in your inbox")
             stat("Spaces", value: nil, context: "Shared space membership is not available")
         } else {
-            stat("Loaded photos", value: photos.count)
-            stat("Loaded links", value: messages.filter { $0.linkUrl != nil || $0.linkPreview != nil }.count)
-            stat("Loaded pins", value: messages.filter { $0.pinnedAt != nil }.count)
+            stat("Loaded photos", value: hasMediaVisit ? photos.count : nil)
+            stat("Loaded links", value: hasMediaVisit ? messages.filter { $0.linkUrl != nil || $0.linkPreview != nil }.count : nil)
+            stat("Loaded pins", value: hasMediaVisit ? messages.filter { $0.pinnedAt != nil }.count : nil)
         }
     }
 
@@ -863,45 +878,46 @@ struct RoomSharedPhotoSection: View {
         .accessibilityHint(Text(context ?? ""))
     }
 
-    private func thumbnail(_ photo: WireChatMessage, width: CGFloat, remaining: Int = 0) -> some View {
-        let height: CGFloat = referenceLayout ? 106 : 80
-        return Button {
+    private func thumbnail(_ photo: WireChatMessage, width: CGFloat?, position: Int, total: Int, remaining: Int = 0) -> some View {
+        Button {
             if remaining > 0 { photosExpanded = true }
             else { selected = photo }
         } label: {
-            let restricted = photoSettings.policy == .unmetered
-            ZStack {
-                ChatInk.photo.glyph(17).foregroundStyle(.secondary)
-                if photoSettings.session != nil &&
-                    (photoSettings.policy == .any || (restricted && photoSettings.path.eligible)) {
-                    ReviewedChatPhoto(session: session, message: photo,
-                        load: ChatPhotoLoad(requireUnmetered: restricted, onFailure: {})) { image in
-                        Image(uiImage: image).resizable().scaledToFill()
-                            .frame(width: width, height: height)
-                            .clipped()
-                            .accessibilityHidden(true)
-                            .onAppear { drawnPhotoIDs.insert(photo.id) }
-                            .onDisappear { drawnPhotoIDs.remove(photo.id) }
-                    } placeholder: {
-                        Color.clear
+            GeometryReader { geometry in
+                ZStack {
+                    ChatInk.photo.glyph(17).foregroundStyle(.secondary)
+                    if permitsAutomaticPreview {
+                        let restricted = photoSettings.policy == .unmetered
+                        ReviewedChatPhoto(session: session, message: photo,
+                            load: ChatPhotoLoad(requireUnmetered: restricted, onFailure: {})) { image in
+                            Image(uiImage: image).resizable().scaledToFill()
+                                .frame(width: geometry.size.width, height: geometry.size.height)
+                                .clipped()
+                                .accessibilityHidden(true)
+                                .onAppear { drawnPhotoIDs.insert(photo.id) }
+                                .onDisappear { drawnPhotoIDs.remove(photo.id) }
+                        } placeholder: { Color.clear }
+                        .id(restricted ? photoSettings.path.revision : nil)
                     }
-                    .id(restricted ? photoSettings.path.revision : nil)
                 }
+                .frame(width: geometry.size.width, height: geometry.size.height)
             }
-            .frame(width: width, height: height)
+            .frame(width: width, height: tileHeight)
             .overlay {
                 if remaining > 0 {
                     Rectangle().fill(.black.opacity(0.62))
                         .overlay { Text("+\(remaining)").font(.headline).foregroundStyle(.white) }
+                        .accessibilityHidden(true)
                 }
             }
-            .background(soft ? PulseSoftSurface.control : Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
+            .background(soft ? PulseSoftSurface.control : Color.white.opacity(0.08),
+                in: RoundedRectangle(cornerRadius: 10))
             .clipShape(RoundedRectangle(cornerRadius: 10))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(remaining > 0 ? "Show \(remaining) more photos" : "Open shared photo")
-        .accessibilityValue(drawnPhotoIDs.contains(photo.id) ? "Photo loaded" : "Photo not loaded")
+        .accessibilityLabel(remaining > 0 ? "Show \(remaining) more photos" : "Open shared photo \(position) of \(total)")
+        .accessibilityValue(remaining > 0 ? "" : (drawnPhotoIDs.contains(photo.id) ? "Photo loaded" : "Photo not loaded"))
         .accessibilityIdentifier("native-chat-preview-" + photo.id)
     }
 }

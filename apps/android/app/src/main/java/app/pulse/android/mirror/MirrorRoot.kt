@@ -1605,18 +1605,22 @@ private fun MirrorRoomScaffold(
         val readTicket = ++settingsReadTicket
         val epoch = repository.attachmentSessionKey() ?: return
         if (repository.viewerId != viewerId) return
+        fun currentRead() = visible && settingsRevision == revision && settingsReadTicket == readTicket &&
+            !settingsBusy && repository.viewerId == viewerId && repository.attachmentSessionKey() == epoch
         try {
             val meta = withContext(Dispatchers.IO) { repository.groupMeta(convo.id).getOrThrow() }
             currentCoroutineContext().ensureActive()
-            if (visible && settingsRevision == revision && settingsReadTicket == readTicket && !settingsBusy &&
-                repository.viewerId == viewerId && repository.attachmentSessionKey() == epoch) {
+            if (currentRead()) {
                 timerReview = meta.roomTimerReview
                 screenPrivacy = meta.screenPrivacy
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            // Retain last known truth; unknown is not Off.
+            currentCoroutineContext().ensureActive()
+            // A fresh owned failure makes only the privacy verdict unknown.
+            // An older off response must not disable protection while we cannot confirm.
+            if (currentRead()) screenPrivacy = null
         }
     }
 
@@ -1730,7 +1734,12 @@ private fun MirrorRoomScaffold(
         // Section 13 item 11 - the room's screen-privacy state is ALSO handed to
         // the room's content-bearing dialogs (the view-once lightbox owns a
         // separate Compose window the activity-window lease never covers).
-        val roomPrivacyOn = screenPrivacy != false || personalPrivacy.on != false
+        val roomPrivacyOn = mirrorGalleryProtectionRequired(
+            confirmedEveryone = screenPrivacy,
+            confirmedPersonal = personalPrivacy.on,
+            writeBusy = personalPrivacy.pending,
+            unconfirmed = personalPrivacy.unreadable,
+        )
         MirrorRoomSecurity(enabled = roomPrivacyOn) {
             MirrorRoom(
                 onOpenLiveRoom = { kind -> if (!convo.isSelf) onOpenLiveRoom(convo.id, kind) },

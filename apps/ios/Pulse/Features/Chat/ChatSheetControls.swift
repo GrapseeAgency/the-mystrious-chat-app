@@ -85,3 +85,40 @@ struct ChatSheetFooter<Content: View>: View {
             }
     }
 }
+
+/// Visual content for metadata actions. The owning Button, Menu, or Toggle
+/// supplies the accessibility role and value; do not create a second focus
+/// item inside its label.
+struct ChatMetadataRow: View {
+    let title: String
+    let glyph: ChatInk
+    var detail: String? = nil
+    var chevron = true
+    @Environment(\.pulseBotanicalTheme) private var theme
+
+    var body: some View {
+        let seasonal = theme.usesSeasonalChatChrome
+        let quiet = seasonal ? PulseTheme.emberText.opacity(0.77) : PulseSoftSurface.quiet
+        HStack(spacing: 10) {
+            glyph.glyph(17)
+                .foregroundStyle(seasonal ? PulseTheme.emberGlowTop : PulseSoftSurface.accent)
+                .frame(width: 31, height: 31)
+                .background(seasonal ? Color.white.opacity(0.09) : PulseSoftSurface.control,
+                    in: RoundedRectangle(cornerRadius: 10))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.subheadline.weight(.medium))
+                    .fixedSize(horizontal: false, vertical: true)
+                if let detail {
+                    Text(detail).font(.caption).foregroundStyle(quiet)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Spacer(minLength: 4)
+            if chevron { ChatInk.chevronRight.glyph(12).foregroundStyle(quiet) }
+        }
+        .foregroundStyle(seasonal ? PulseTheme.emberText : PulseSoftSurface.ink)
+        .padding(.vertical, 3)
+        .frame(minHeight: 48)
+        .contentShape(Rectangle())
+    }
+}

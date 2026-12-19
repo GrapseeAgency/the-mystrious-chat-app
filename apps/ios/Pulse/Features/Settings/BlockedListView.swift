@@ -13,7 +13,8 @@ struct BlockedListView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var actionAccent: Color {
-        botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.readingSeasonAction
+        if botanicalTheme == .glass { return PulseSoftSurface.accent }
+        return botanicalTheme.seasonalAppearance == nil ? .primary : PulseTheme.readingSeasonAction
     }
 
     @State private var blocks: [WireBlockedAccount] = []
@@ -149,7 +150,7 @@ struct BlockedListView: View {
     }
 
     private var seasonalPanel: AnyShapeStyle {
-        PulseTheme.readingSeasonMaterial(.ultraThinMaterial)
+        botanicalTheme == .glass ? AnyShapeStyle(PulseSoftSurface.panel) : PulseTheme.readingSeasonMaterial(.ultraThinMaterial)
     }
 
     private var emptyCard: some View {
@@ -172,54 +173,58 @@ struct BlockedListView: View {
     }
 
     private func row(_ account: WireBlockedAccount) -> some View {
-        let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
-            : AnyLayout(HStackLayout(spacing: 12))
-        return layout {
-            RowAvatar(
-                name: account.name ?? "Account",
-                colorName: account.color,
-                photoPath: account.avatar,
-                size: 42,
-            )
-            VStack(alignment: .leading, spacing: 2) {
-                Text(account.name ?? "Account")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(PulseTheme.titleOnPanel)
-                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
-                HStack(spacing: 6) {
-                    if let username = account.username, !username.isEmpty {
-                        Text("@\(username)")
-                            .font(.system(size: 11, design: .monospaced))
-                            .foregroundStyle(PulseTheme.textTertiary)
-                    }
-                    if let stamp = blockedStamp(account.blockedAt) {
-                        Text(stamp)
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(PulseTheme.textTertiary)
+        let expanded = dynamicTypeSize >= .xxLarge
+        let rowLayout = expanded ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+            : AnyLayout(HStackLayout(spacing: 10))
+        let metadata = expanded ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+            : AnyLayout(HStackLayout(spacing: 6))
+        return rowLayout {
+            HStack(alignment: .top, spacing: 9) {
+                RowAvatar(
+                    name: account.name ?? "Account",
+                    colorName: account.color,
+                    photoPath: account.avatar,
+                    size: 42,
+                )
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(account.name ?? "Account")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(PulseTheme.titleOnPanel)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                    metadata {
+                        if let username = account.username, !username.isEmpty {
+                            Text("@\(username)")
+                                .font(.footnote.monospaced())
+                                .foregroundStyle(PulseTheme.textTertiary)
+                        }
+                        if let stamp = blockedStamp(account.blockedAt) {
+                            Text(stamp)
+                                .font(.footnote)
+                                .foregroundStyle(PulseTheme.textTertiary)
+                        }
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            if !dynamicTypeSize.isAccessibilitySize { Spacer() }
+            .frame(maxWidth: .infinity, alignment: .leading)
             Button {
                 guard let owner = reviewedScope, owns(owner), account.blockedAt != nil,
                       Self.matches(account, term: Self.filterTerm(filterText)) else { return }
                 reviewedUnblock = account
                 confirmationOpen = true
             } label: {
-                if busyId == account.id {
-                    ProgressView().tint(actionAccent).controlSize(.small)
-                        .accessibilityLabel("Unblocking account")
-                } else {
-                    Text("Unblock")
-                        .font(.footnote.weight(.bold))
-                        .frame(minHeight: 32)
+                HStack(spacing: 6) {
+                    if busyId == account.id { ProgressView().tint(actionAccent).controlSize(.small).accessibilityHidden(true) }
+                    Text(busyId == account.id ? "Unblocking…" : "Unblock")
+                        .font(.footnote.weight(.semibold))
                 }
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
             }
             .buttonStyle(.bordered)
             .tint(actionAccent)
             .disabled(busyId != nil || loading || account.blockedAt == nil)
-            .accessibilityLabel(busyId == account.id ? "Unblocking account" : "Unblock \(account.name ?? "account")")
+            .accessibilityLabel(busyId == account.id ? "Unblocking \(account.name ?? "account")" : "Unblock \(account.name ?? "account")")
         }
         .padding(12)
         .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(seasonalPanel))
