@@ -6938,6 +6938,12 @@ class PulseRepositoryImpl constructor(
     }
 
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    override fun observeRoomQueue(conversationId: String): Flow<List<app.pulse.domain.model.RoomQueueStamp>> =
+        queueOwner.flatMapLatest { owner ->
+            if (owner == null) kotlinx.coroutines.flow.flowOf(emptyList()) else outboxDao.observeRoomQueue(owner, conversationId)
+        }
+
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     override fun observeOutbox(): Flow<List<OutboxEntry>> = queueOwner.flatMapLatest { owner ->
         if (owner == null) kotlinx.coroutines.flow.flowOf(emptyList())
         else outboxDao.observeOwned(owner).map { rows -> rows.map { it.toEntry() } }

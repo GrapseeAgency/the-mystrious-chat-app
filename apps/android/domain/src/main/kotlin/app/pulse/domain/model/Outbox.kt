@@ -26,6 +26,10 @@ data class OutboxEntry(
     val uploadKey: String? = null,
 )
 
+/** Room-level delivery presentation deliberately has no body, reason, account-wide
+ * draft, file name, payload or upload key. IDs stay internal to receipt lookup. */
+data class RoomQueueStamp(val clientId: String, val kind: String, val createdAt: String, val rejected: Boolean)
+
 /** Optimistic queued-bubble id convention: `local_<clientId>` (web `temp-` parity). */
 const val TEMP_MESSAGE_PREFIX = "local_"
 

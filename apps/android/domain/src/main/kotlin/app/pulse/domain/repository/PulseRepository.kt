@@ -852,6 +852,12 @@ interface PulseRepository {
     /** Live outbox rows (oldest first) - pending-bubble state + worker triggering. */
     fun observeOutbox(): Flow<List<OutboxEntry>>
 
+    /** Implementations exposing saved sends must scope the query to the room
+     * and the current owner. No fallback ever reads the whole account's queue. */
+    fun observeRoomQueue(conversationId: String): Flow<List<app.pulse.domain.model.RoomQueueStamp>> =
+        kotlinx.coroutines.flow.flow { throw UnsupportedOperationException("Room outbox unavailable") }
+
+
     /** Reserve no work: snapshot the current composer revision before launching Send. */
     fun captureDraftToken(conversationId: String): app.pulse.domain.model.ComposerDraftToken? = null
 

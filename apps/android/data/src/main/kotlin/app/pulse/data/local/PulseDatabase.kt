@@ -1087,6 +1087,13 @@ interface OutboxDao {
         "WHERE m.authorId = :owner AND m.conversationId = o.conversationId ORDER BY o.id ASC")
     fun observeOwned(owner: String): Flow<List<OutboxEntity>>
 
+    @Query("""SELECT o.clientId, o.kind, o.createdAt, o.failureReason IS NOT NULL AS rejected
+        FROM outbox o JOIN messages m ON m.id='local_' || o.clientId
+        WHERE o.conversationId=:room AND m.conversationId=:room AND m.authorId=:owner
+        ORDER BY rejected DESC, o.id ASC""")
+    fun observeRoomQueue(owner: String, room: String): Flow<List<app.pulse.domain.model.RoomQueueStamp>>
+
+
     @Query("SELECT o.id, o.conversationId, o.clientId, o.content, o.kind, o.createdAt, o.attempts, o.failureReason, o.wirePayload, NULL AS uploadKey FROM outbox o JOIN messages m ON m.id = 'local_' || o.clientId " +
         "WHERE m.authorId = :owner AND m.conversationId = o.conversationId ORDER BY o.id ASC")
     suspend fun allOwned(owner: String): List<OutboxEntity>

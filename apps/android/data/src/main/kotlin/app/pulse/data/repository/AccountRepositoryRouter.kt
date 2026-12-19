@@ -78,7 +78,7 @@ internal class AccountRepositoryRouter(
                                 "observeThreadReplyCounts", "observeDrafts", "getConvThemes" -> emit(emptyMap<String, Any>())
                                 "getPulsePrefs" -> emit(PulseWave8Logic.PRIVATE_DEFAULTS)
                                 "observeConversations", "observeMessages", "observeThreadMessages",
-                                "observeOutbox", "observeFailedThreadReplies", "observeRiverMessages",
+                                "observeOutbox", "observeRoomQueue", "observeFailedThreadReplies", "observeRiverMessages",
                                 "observeThreadWindow", "observeSavedPage", "observeSavedLibrary",
                                 "observeTopics", "observeCallLog" -> emit(emptyList<Any>())
                                 // Do not emit a fabricated list for an unknown Flow type.

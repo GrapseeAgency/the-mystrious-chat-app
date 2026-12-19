@@ -615,13 +615,18 @@ internal fun MirrorRoom(
     var slowModeSecondsLeft by remember { mutableStateOf(0) }
     var sendError by remember { mutableStateOf<String?>(null) }
     // R73 - offline outbox pill (web pulse-outbox: queued sends count)
-    val outboxRows by repository.observeOutbox().collectAsStateWithLifecycle(initialValue = emptyList())
-    val roomOutbox = remember(outboxRows, groupId) {
-        outboxRows.filter { it.conversationId == groupId }
-            .associateBy { app.pulse.domain.model.TEMP_MESSAGE_PREFIX + it.clientId }
+    var queueReadAttempt by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(0) }
+    val queueFlow = remember(repository, groupId, viewerId, mediaSession, queueReadAttempt) {
+        repository.observeRoomQueue(groupId).map { rows -> Result.success(rows) }
+            .catch { problem -> emit(Result.failure(problem)) }
     }
-    val pendingOutbox = roomOutbox.values.count { it.failureReason == null }
-    val rejectedOutbox = roomOutbox.values.count { it.failureReason != null }
+    val queueSnapshot by androidx.compose.runtime.key(repository, groupId, viewerId, mediaSession, queueReadAttempt) {
+        queueFlow.collectAsStateWithLifecycle(initialValue = null)
+    }
+    val roomStamps = queueSnapshot?.getOrNull().orEmpty()
+    val roomOutbox = remember(roomStamps) { roomStamps.associateBy { app.pulse.domain.model.TEMP_MESSAGE_PREFIX + it.clientId } }
+    val rejectedOutbox = roomStamps.count { it.rejected }
+    val pendingOutbox = roomStamps.size - rejectedOutbox
     var outboxReviewOpen by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
     // R73 - scheduled sends chip above the composer (web scheduled chip)
     var scheduledCount by remember(repository, viewerId, groupId) { mutableStateOf(0) }
@@ -3140,7 +3145,7 @@ internal fun MirrorRoom(
                                     mirrorReceiptFor(
                                         hasLocalId = entry.message.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX),
                                         localEntry = roomOutbox[entry.message.id] != null,
-                                        rejected = roomOutbox[entry.message.id]?.failureReason != null,
+                                        rejected = roomOutbox[entry.message.id]?.rejected == true,
                                         hasServerId = entry.message.id.isNotBlank() && !demoRoom && !isNotebook,
                                         exactSeen = readers.isNotEmpty(),
                                     )
@@ -4176,6 +4181,13 @@ internal fun MirrorRoom(
                         menuOpen = false
                         roomSearchOpen = true
                     }
+                    MirrorRoomMenuItem("LClock", "Outbox for this chat") {
+                        menuOpen = false
+                        if (mediaSession != null && readingEnabled && roomActionsLive.get() &&
+                            repository.attachmentSessionKey() == mediaSession && repository.viewerId == viewerId) {
+                            outboxReviewOpen = true
+                        }
+                    }
                     // relocated header bell - upcoming count rides along
                     MirrorRoomMenuItem(
                         "LBell",
@@ -4449,7 +4461,7 @@ internal fun MirrorRoom(
 
     // R73 - the message-level surfaces (web chat-room.tsx mounts)
     if (outboxReviewOpen && mediaSession != null) {
-        MirrorRoomOutboxReview(repository, viewerId, groupId, mediaSession, onManage = {
+        MirrorRoomOutboxReview(repository, viewerId, mediaSession, queueSnapshot, onRefresh = { queueReadAttempt++ }, onManage = {
             if (readingEnabled && roomActionsLive.get() && repository.viewerId == viewerId &&
                 repository.attachmentSessionKey() == mediaSession) {
                 outboxReviewOpen = false

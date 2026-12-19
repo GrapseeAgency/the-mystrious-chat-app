@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -93,6 +94,11 @@ class AccountDatabaseIsolationTest {
                 val original = repo.observeOutbox().first().single { it.conversationId == "thread-room" && it.content == "reply once" }
                 repo.dropOutboxEntry(original.clientId, "rejected")
                 assertEquals(listOf(original.clientId), repo.observeFailedThreadReplies("thread-room", "root-a").first().map { it.clientId })
+                val roomReview = repo.observeRoomQueue("thread-room").first()
+                assertEquals(original.clientId, roomReview.first().clientId)
+                assertTrue(roomReview.first().rejected)
+                assertFalse(repo.observeRoomQueue("handoff").first().any { it.clientId == original.clientId })
+
                 assertTrue(repo.retryThreadReply("thread-room", "root-a", original.clientId).isFailure) // missing root
                 val recoveryKey = AccountStorageKey.namespace(AccountStorageKey.origin(PulseEndpoints.gatewayHttpUrl), "account-a-$suffix")
                 val recoveryDb = Room.databaseBuilder(context, PulseDatabase::class.java, "pulse-account-$recoveryKey.db").build()

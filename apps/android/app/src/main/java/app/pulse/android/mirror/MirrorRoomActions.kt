@@ -596,16 +596,15 @@ internal fun MirrorForwardSheet(
     }
 }
 
-private data class MirrorRoomQueueStamp(val key: String, val kind: String, val createdAt: String, val rejected: Boolean)
-
 /** Read-only entry to the real, owner-scoped outbox. No unrelated drafts,
  * original message text, queue reason, or mutation crosses into this sheet. */
 @Composable
 internal fun MirrorRoomOutboxReview(
     repository: PulseRepository,
     owner: String,
-    roomId: String,
     expectedEpoch: String,
+    snapshot: Result<List<app.pulse.domain.model.RoomQueueStamp>>?,
+    onRefresh: () -> Unit,
     onManage: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -614,15 +613,7 @@ internal fun MirrorRoomOutboxReview(
     val phase by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
     val current = target.viewerId == owner && target.attachmentSessionKey() == expectedEpoch &&
         repository.viewerId == owner && repository.attachmentSessionKey() == expectedEpoch
-    val stampsFlow = remember(target, owner, roomId, expectedEpoch, current) {
-        if (!current) kotlinx.coroutines.flow.flowOf(emptyList<MirrorRoomQueueStamp>())
-        else target.observeOutbox().map { rows ->
-            rows.asSequence().filter { it.conversationId == roomId }
-                .map { MirrorRoomQueueStamp(it.clientId, it.kind, it.createdAt, it.failureReason != null) }
-                .sortedByDescending { it.rejected }.toList()
-        }
-    }
-    val stamps by stampsFlow.collectAsStateWithLifecycle(initialValue = null)
+    val stamps = snapshot?.getOrNull()
     MirrorSheet(title = "Outbox for this chat", onDismiss = onDismiss) {
         if (!current || phase != androidx.lifecycle.Lifecycle.State.RESUMED) return@MirrorSheet
         TextButton(onClick = {
@@ -633,11 +624,14 @@ internal fun MirrorRoomOutboxReview(
             Text("Manage drafts and outbox for all chats", color = BotanicalChrome.accent, fontSize = 14.sp)
         }
         LazyColumn(Modifier.fillMaxWidth().heightIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (stamps.isNullOrEmpty()) item(key = "outbox-empty") {
+            if (snapshot?.isFailure == true) item(key = "outbox-unavailable") {
+                Text("Couldn’t check this chat’s saved sends.", color = BotanicalChrome.text, fontSize = 14.sp)
+                TextButton(onClick = onRefresh, modifier = Modifier.heightIn(min = 48.dp)) { Text("Check again") }
+            } else if (stamps.isNullOrEmpty()) item(key = "outbox-empty") {
                 Text(if (stamps == null) "Checking saved sends…" else "No sends waiting in this chat.",
                     color = BotanicalChrome.text, fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.padding(8.dp))
             }
-            items(stamps.orEmpty(), key = { it.key }) { row ->
+            items(stamps.orEmpty(), key = { it.clientId }) { row ->
                 val kind = when (row.kind) {
                     "image" -> "Photo"
                     "audio", "voice" -> "Voice message"
