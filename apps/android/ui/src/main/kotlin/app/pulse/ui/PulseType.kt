@@ -7,6 +7,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.googlefonts.Font as GoogleFontFont
 import androidx.compose.ui.text.googlefonts.GoogleFont
+import androidx.compose.ui.unit.sp
 
 /**
  * R35 Neo type system - the native mirror of the web's next/font setup
@@ -54,29 +55,27 @@ val PulseMonoFamily: FontFamily = FontFamily(
     Font(DeviceFontFamilyName("monospace"), FontWeight.Bold),
 )
 
-/**
- * The Material typography with every style riding [PulseDisplayFamily].
- * MaterialTheme seeds LocalTextStyle from bodyLarge, so plain Text calls
- * that only set fontSize/color inherit the Neo face app-wide without each
- * screen having to pass a fontFamily.
- */
+/** Native UI typography. Platform sans uses Android's language fallbacks and
+ * remains available immediately offline; opt-in display and mono faces remain
+ * available for product treatments that request them explicitly. */
 fun pulseTypography(): Typography {
     val base = Typography()
+    val family = FontFamily.SansSerif
     return base.copy(
-        displayLarge = base.displayLarge.copy(fontFamily = PulseDisplayFamily),
-        displayMedium = base.displayMedium.copy(fontFamily = PulseDisplayFamily),
-        displaySmall = base.displaySmall.copy(fontFamily = PulseDisplayFamily),
-        headlineLarge = base.headlineLarge.copy(fontFamily = PulseDisplayFamily),
-        headlineMedium = base.headlineMedium.copy(fontFamily = PulseDisplayFamily),
-        headlineSmall = base.headlineSmall.copy(fontFamily = PulseDisplayFamily),
-        titleLarge = base.titleLarge.copy(fontFamily = PulseDisplayFamily),
-        titleMedium = base.titleMedium.copy(fontFamily = PulseDisplayFamily),
-        titleSmall = base.titleSmall.copy(fontFamily = PulseDisplayFamily),
-        bodyLarge = base.bodyLarge.copy(fontFamily = PulseDisplayFamily),
-        bodyMedium = base.bodyMedium.copy(fontFamily = PulseDisplayFamily),
-        bodySmall = base.bodySmall.copy(fontFamily = PulseDisplayFamily),
-        labelLarge = base.labelLarge.copy(fontFamily = PulseDisplayFamily),
-        labelMedium = base.labelMedium.copy(fontFamily = PulseDisplayFamily),
-        labelSmall = base.labelSmall.copy(fontFamily = PulseDisplayFamily),
+        displayLarge = base.displayLarge.copy(fontFamily = family, fontWeight = FontWeight.Medium),
+        displayMedium = base.displayMedium.copy(fontFamily = family, fontWeight = FontWeight.Medium),
+        displaySmall = base.displaySmall.copy(fontFamily = family, fontWeight = FontWeight.Medium),
+        headlineLarge = base.headlineLarge.copy(fontFamily = family, fontWeight = FontWeight.SemiBold),
+        headlineMedium = base.headlineMedium.copy(fontFamily = family, fontWeight = FontWeight.SemiBold),
+        headlineSmall = base.headlineSmall.copy(fontFamily = family, fontWeight = FontWeight.SemiBold),
+        titleLarge = base.titleLarge.copy(fontFamily = family, fontWeight = FontWeight.SemiBold),
+        titleMedium = base.titleMedium.copy(fontFamily = family, letterSpacing = 0.sp),
+        titleSmall = base.titleSmall.copy(fontFamily = family, letterSpacing = 0.sp),
+        bodyLarge = base.bodyLarge.copy(fontFamily = family, letterSpacing = 0.sp, lineHeight = 23.sp),
+        bodyMedium = base.bodyMedium.copy(fontFamily = family, letterSpacing = 0.sp, lineHeight = 20.sp),
+        bodySmall = base.bodySmall.copy(fontFamily = family, letterSpacing = 0.sp, lineHeight = 17.sp),
+        labelLarge = base.labelLarge.copy(fontFamily = family, letterSpacing = 0.sp),
+        labelMedium = base.labelMedium.copy(fontFamily = family, letterSpacing = 0.sp),
+        labelSmall = base.labelSmall.copy(fontFamily = family, letterSpacing = 0.sp),
     )
 }

@@ -2934,7 +2934,7 @@ public final class PulseSession: ObservableObject {
             outboxEvents.send(.delivered(message: message, conversationId: conversationId, clientId: clientId))
         case .dropped(let clientId, let conversationId, let reason):
             outboxEvents.send(.dropped(clientId: clientId, conversationId: conversationId))
-            toasts.show(reason.isEmpty ? "A queued message could not be delivered" : "Message not sent - \(reason)")
+            toasts.showDeliveryFailure(reason.isEmpty ? "A queued message could not be delivered" : "Message not sent - \(reason)")
         }
     }
 

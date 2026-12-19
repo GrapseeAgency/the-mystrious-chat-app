@@ -66,7 +66,12 @@ struct SettingsView: View {
     @Environment(\.chatPhotoEnvironment) private var effectivePhotoSettings
 
     private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
-    private var settingsAccent: Color { seasonal ? PulseTheme.emberGlowTop : .white }
+    private var softSettings: Bool { botanicalTheme == .glass }
+    // Settings retains its existing dark control surface, including the deeply
+    // nested native security and preference controls with dark-only materials.
+    private var settingsAccent: Color {
+        softSettings ? Color(red: 0.95, green: 0.74, blue: 0.66) : seasonal ? PulseTheme.emberGlowTop : .white
+    }
 
 
     @State private var probing = false
@@ -150,15 +155,25 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             ZStack(alignment: .top) {
-                // PULSE EMBER (EMB-I): the sunset ground under the whole
-                // sheet; the content subtree pins dark so every adaptive
-                // token resolves onto the ember surface.
-                PulseSeasonalBackdrop()
-                    .ignoresSafeArea()
+                Group {
+                    if softSettings {
+                        PulseSoftSurface.floor
+                    } else {
+                        PulseSeasonalBackdrop()
+                    }
+                }
+                .environment(\.colorScheme, .dark)
+                .ignoresSafeArea()
 
                 ScrollViewReader { proxy in
                     ScrollView {
-                        VStack(spacing: 14) {
+                        VStack(spacing: 18) {
+                            Text("Settings")
+                                .font(.largeTitle.weight(.semibold))
+                                .foregroundStyle(softSettings ? PulseSoftSurface.ink : .white)
+                                .accessibilityAddTraits(.isHeader)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.horizontal, 4)
                             settingsSyncNotice
                             accountCard
                             appearanceCard
@@ -172,9 +187,11 @@ struct SettingsView: View {
                             supportCard
                             aboutCard
                         }
-                        .padding(.horizontal, 16)
-                        .padding(.top, 8)
+                        .frame(maxWidth: 560)
+                        .padding(.horizontal, 18)
+                        .padding(.top, 12)
                         .padding(.bottom, 28)
+                        .frame(maxWidth: .infinity)
                     }
                     .onChange(of: settingsJump) { _, jump in
                         guard let jump, settingsPhase == .active else { return }
@@ -204,7 +221,7 @@ struct SettingsView: View {
                     audienceSettingsPresentation = nil
                 }
             }
-            .tint(settingsAccent)
+            .tint(systemScheme == .dark ? settingsAccent : (softSettings ? PulseSoftSurface.accent : Color.primary))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -222,9 +239,6 @@ struct SettingsView: View {
                             .labelStyle(.iconOnly)
                     }
                     .accessibilityLabel("Jump to settings section")
-                }
-                ToolbarItem(placement: .principal) {
-                    Text("Settings").font(.headline)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
@@ -1683,18 +1697,14 @@ struct SettingsView: View {
 
     private func settingsCard<Content: View>(
         title: String,
-        icon: String,
+        icon _: String,
         @ViewBuilder content: () -> Content,
     ) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            // R17 Neo - accent-tinted section tile (web IconTile: accent 12%
-            // rounded square + accent glyph) beside the section label.
+        VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
-                emberTileIcon(icon)
                 Text(title)
-                    .font(.footnote.weight(.bold))
-                    .foregroundStyle(settingsCaptionInk)
-                    .textCase(.uppercase)
+                    .font(.headline)
+                    .foregroundStyle(softSettings ? PulseSoftSurface.ink : .white)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 6)
@@ -1706,13 +1716,15 @@ struct SettingsView: View {
                         .accessibilityHidden(true)
                 }
             }
-            VStack(alignment: .leading, spacing: 4) {
+            .padding(.horizontal, 6)
+            VStack(alignment: .leading, spacing: 8) {
                 content()
             }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(cardPanel)
         }
-        .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(cardPanel)
         .accessibilityElement(children: .contain)
         .id(title)
     }
@@ -1748,30 +1760,38 @@ struct SettingsView: View {
 
     /// App settings share one glyph role across all nested sections.
     private func emberTileIcon(_ name: String) -> some View {
-        let shape = RoundedRectangle(cornerRadius: 9, style: .continuous)
-        let facet = seasonal ? settingsAccent : Color.white.opacity(0.80)
+        let shape = RoundedRectangle(cornerRadius: 11, style: .continuous)
+        let facet = softSettings ? PulseSoftSurface.accent : seasonal ? settingsAccent : Color.white.opacity(0.80)
         return Image(systemName: name)
-            .font(.system(size: 13, weight: .medium))
+            .font(.system(size: 15, weight: .medium))
             .foregroundStyle(facet)
-            .frame(width: 29, height: 29)
-            .background(shape.fill(LinearGradient(colors: [facet.opacity(0.18), facet.opacity(0.04)],
-                                                  startPoint: .topLeading, endPoint: .bottomTrailing)))
-            .overlay(shape.strokeBorder(facet.opacity(0.27), lineWidth: 1))
+            .frame(width: 34, height: 34)
+            .background(softSettings ? PulseSoftSurface.control : facet.opacity(0.12), in: shape)
+            .overlay {
+                if settingsRaisedContrast || systemContrast == .increased {
+                    shape.strokeBorder(softSettings ? PulseSoftSurface.strongStroke : facet.opacity(0.75))
+                }
+            }
             .accessibilityHidden(true)
     }
 
     private var settingsCaptionInk: Color {
-        settingsRaisedContrast ? Color.white.opacity(0.90) : PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55))
+        if softSettings {
+            return settingsRaisedContrast ? PulseSoftSurface.ink : PulseSoftSurface.quiet
+        }
+        return settingsRaisedContrast ? Color.white.opacity(0.90) : PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55))
     }
 
     private var cardPanel: some View {
-        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
-        let fill = settingsRaisedContrast
+        let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+        let stronger = settingsRaisedContrast || systemContrast == .increased
+        let fill = softSettings ? PulseSoftSurface.panel : stronger
             ? (seasonal ? PulseContrast.material(PulseTheme.emberChrome) : Color(red: 0.12, green: 0.12, blue: 0.14))
             : (seasonal ? PulseTheme.emberChrome.opacity(0.88) : Color.white.opacity(0.05))
-        let border = settingsRaisedContrast ? Color.white.opacity(0.58) : (seasonal ? PulseTheme.hairlinePanel : .clear)
+        let border = softSettings ? (stronger ? PulseSoftSurface.strongStroke : .clear)
+            : stronger ? Color.white.opacity(0.58) : (seasonal ? PulseTheme.hairlinePanel : .clear)
         return shape.fill(fill)
-            .overlay(shape.strokeBorder(border, lineWidth: settingsRaisedContrast ? 1.5 : 1).allowsHitTesting(false))
+            .overlay(shape.strokeBorder(border, lineWidth: stronger ? 1.5 : 1).allowsHitTesting(false))
     }
 
     private func settingsChoices<Value: Hashable>(

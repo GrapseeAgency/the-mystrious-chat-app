@@ -23,39 +23,32 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import kotlin.math.abs
 
-/**
- * R73 - the mirror motion tokens. The web drives every interaction through
- * src/lib/motion.ts spring presets; the mirror carries the SAME numbers so
- * press states, sheet entrances and dock motion feel identical.
- */
+/** Native interaction tokens: one settle, no decorative overshoot. */
 internal object MirrorMotion {
     /** web pressSpring (motion.ts) - the whileTap response. */
     fun <T> press(): androidx.compose.animation.core.SpringSpec<T> = spring(
-        dampingRatio = Spring.DampingRatioMediumBouncy,
-        stiffness = Spring.StiffnessMediumLow,
+        dampingRatio = Spring.DampingRatioNoBouncy,
+        stiffness = Spring.StiffnessMedium,
     )
 
     /** web spring.snappy (500/34) - entrances that must feel immediate. */
     fun <T> snappy(): androidx.compose.animation.core.SpringSpec<T> = spring(
-        dampingRatio = Spring.DampingRatioLowBouncy,
+        dampingRatio = Spring.DampingRatioNoBouncy,
         stiffness = Spring.StiffnessMediumLow,
     )
 
     /** web spring.soft (300/28) - larger surfaces, room/sheet slides. */
     fun <T> soft(): androidx.compose.animation.core.SpringSpec<T> = spring(
-        dampingRatio = Spring.DampingRatioMediumBouncy,
+        dampingRatio = Spring.DampingRatioNoBouncy,
         stiffness = Spring.StiffnessLow,
     )
 
     /** web pressTap scale (motion.ts pressTap { scale: 0.94 }). */
-    const val PRESS_SCALE = 0.94f
+    const val PRESS_SCALE = 0.98f
 }
 
 /**
- * R73 - web whileTap press physics, drop-in for `.clickable {}`: the surface
- * squashes to the pressTap scale with the pressSpring spring and springs back
- * on release (motion.ts pressTap). Fires the web press haptic (8ms pattern)
- * on press-down. Ripple-free like the web (indication = null).
+ * Native press feedback. Reduced motion keeps the button available without scale.
  */
 internal fun Modifier.mirrorPressClick(
     onClick: () -> Unit,
@@ -72,7 +65,7 @@ internal fun Modifier.mirrorPressClick(
     )
     val haptics = LocalHapticFeedback.current
     androidx.compose.runtime.LaunchedEffect(pressed) {
-        if (pressed) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        if (pressed && enabled) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
     }
     this
         .graphicsLayer {
@@ -88,35 +81,31 @@ internal fun Modifier.mirrorPressClick(
 }
 
 /**
- * R59 - the artboard palette, lifted verbatim from the web's globals.css
- * (R54 ARTBOARD EMBER block) plus the avatar gradient pairs from
- * pulse-utils.ts. The mirror shares the EXACT numbers the browser renders.
+ * A warm neutral role scale; identity, destructive states, and user art are
+ * independent. Outgoing warmth stays distinct without lighting up the canvas.
  */
 internal object MirrorArt {
 
     // globals.css art tokens
-    val Bg = Color(0xFF0D0906)
-    val Text = Color(0xFFF5EFE8)
-    val TextSoft = Color(0xFFCBC0B4)
-    val Dim = Color(0xFF9B8C7B)
-    val Faint = Color(0xFFAA9684)
+    val Bg = Color(0xFF181619)
+    val Text = Color(0xFFF6F0ED)
+    val TextSoft = Color(0xFFD7C8C4)
+    val Dim = Color(0xFFBFAFAA)
+    val Faint = Color(0xFFC9B8B3)
     val Hairline = Color(0x14FFFFFF) // rgba(255,255,255,0.08)
     val Chip = Color(0x0FFFFFFF) // rgba(255,255,255,0.06)
     val ChipActive = Color(0x29FFFFFF) // rgba(255,255,255,0.16)
     val White10 = Color(0x1AFFFFFF) // white/10 - the idle chip count bubble
     val White20 = Color(0x33FFFFFF) // white/20 - active folder count bubble
     val White7 = Color(0x12FFFFFF) // white/[0.07] - folder idle count, search pill
-    val Panel = Color(0xA818120D) // rgba(24,18,13,0.66)
-    val BubbleOut = Color(0xFFF2EBDF) // --art-bubble-out bone cream
-    val OnBubbleOut = Color(0xFF20150C) // --art-ink
-    val Ink = Color(0xFF20150C) // --art-ink (alias used by room metas/quotes)
-    val InkSoft = Color(0xA820150C) // --art-ink-soft rgba(32,21,12,.66)
-    val InkFaint = Color(0x7A20150C) // --art-ink-faint rgba(32,21,12,.48)
-    val BubbleIn = Color(0xFF291F16) // --art-bubble-in rgba(41,31,22,.94)
-    val Accent = Color(0xFFFF7A3D)
-    val Accent2 = Color(0xFFFFB86B)
+    val Panel = Color(0xFF282226) // rgba(24,18,13,0.66)
+    val BubbleOut = Color(0xFF543B37)
+    val BubbleOutLow = Color(0xFF46312F)
+    val BubbleIn = Color(0xFF342A2B)
+    val Accent = Color(0xFFF1AD95)
+    val Accent2 = Color(0xFFF5BDA9)
     val Red = Color(0xFFFF453A)
-    val SceneTop = Color(0xFF2B1C10)
+    val SceneTop = Color(0xFF31272B)
     val PresenceOnline = Color(0xFF10B981) // emerald-500 (web presence truth)
     val PresenceOffline = Color(0xFF52525B) // zinc-600 dot truth
     val PresenceRing = Color(0xFF18181B) // zinc-900 - the dark ring around the dot
@@ -177,7 +166,13 @@ internal fun botanicalAppearance(theme: app.pulse.ui.PulseUiTheme) = app.pulse.u
 @Composable
 internal fun botanicalSurface(theme: app.pulse.ui.PulseUiTheme, autumn: Modifier,
                              dark: Boolean = true, preview: Boolean = false): Modifier =
-    app.pulse.ui.pulseSeasonSurface(theme, autumn, dark, preview)
+    when {
+        !dark -> autumn
+        app.pulse.ui.LocalPulseHighContrast.current ->
+            Modifier.background(theme.pageBase(dark = true))
+        theme == app.pulse.ui.PulseUiTheme.GLASS -> Modifier.referenceScene(ReferenceScene.Shell)
+        else -> Modifier.mirrorGround(theme.pageBaseDarkTop ?: theme.pageBaseDark, theme.pageBaseDark)
+    }
 
 /** Colors sampled from the selected app theme, not from a room wallpaper.
  * The legacy palette is the fallback so a theme switch never rewrites room preferences. */
@@ -210,17 +205,23 @@ internal object BotanicalChrome {
         @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.Panel, 0xDC211824, 0xDC172425)
             .let{if(app.pulse.ui.LocalPulseHighContrast.current)it.copy(alpha=1f) else it}
     val roomHeader: Color
-        @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, Color(0xB30D0906), 0xD9211824, 0xD9172425)
+        @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, Color(0xF2251F24), 0xD9211824, 0xD9172425)
     val incoming: Color
         @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.BubbleIn, 0xFF322438, 0xFF243535)
     val outgoing: Color
-        @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.BubbleOut, 0xFFF6E8F1, 0xFFE4F1EA)
+        @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.BubbleOut, 0xFF543E55, 0xFF36544C)
+    val outgoingLow: Color
+        @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.BubbleOutLow, 0xFF473346, 0xFF2E4640)
+    val outgoingInk: Color
+        @Composable get() = if (app.pulse.ui.LocalPulseHighContrast.current) Color.White else Color(0xFFFBF2EC)
+    val outgoingQuiet: Color
+        @Composable get() = if (app.pulse.ui.LocalPulseHighContrast.current) Color.White else Color(0xFFD7C2BD)
     val faint: Color
         @Composable get() = control(MirrorArt.Faint, 0xFFAA96A6, 0xFF8DA8A1)
     val sheet: Color
-        @Composable get() = control(Color(0xF21C1610), 0xF2211824, 0xF2172425)
+        @Composable get() = control(Color(0xFF30282E), 0xF2211824, 0xF2172425)
     val field: Color
-        @Composable get() = if(app.pulse.ui.LocalPulseHighContrast.current)control(Color(0xFF30241D),0xFF36293B,0xFF2B3B3C)
+        @Composable get() = if(app.pulse.ui.LocalPulseHighContrast.current)control(Color(0xFF342D34),0xFF36293B,0xFF2B3B3C)
             else control(MirrorArt.White7,0xF236293B,0xF22B3B3C)
     val border: Color
         @Composable get() = if(app.pulse.ui.LocalPulseHighContrast.current)Color(0xFF9F968D) else control(MirrorArt.Hairline,0x3EC9A6BF,0x43AAC8BE)
@@ -245,20 +246,31 @@ internal object BotanicalChrome {
     // their independent black/white contrast and never use these colors.
     val composerField: Color
         @Composable get() = when (app.pulse.ui.LocalPulseUiTheme.current) {
-            app.pulse.ui.PulseUiTheme.GLASS -> Color(0xE62A2019)
+            app.pulse.ui.PulseUiTheme.GLASS -> Color(0xFF3C3239)
             else -> this.field
         }
     val composerFocus: Color
-        @Composable get() = control(Color(0x73FFB86B), 0x89F2AAC8, 0x89B7D6C6)
+        @Composable get() = control(Color(0xA1F5BDA9), 0x89F2AAC8, 0x89B7D6C6)
     val composerRim: Color
         @Composable get() = when (app.pulse.ui.LocalPulseUiTheme.current) {
-            app.pulse.ui.PulseUiTheme.GLASS -> Color(0x4D957C6C)
+            app.pulse.ui.PulseUiTheme.GLASS -> Color(0x3AACA0A6)
             else -> border
         }
     val selectionLow: Color
-        @Composable get() = control(Color(0x26FFB86B), 0x2CF2AAC8, 0x2CB7D6C6)
+        @Composable get() = control(Color(0x22F5BDA9), 0x2CF2AAC8, 0x2CB7D6C6)
     val selectionRing: Color
-        @Composable get() = control(Color(0x73FFB86B), 0x73F2AAC8, 0x73B7D6C6)
+        @Composable get() = control(Color(0xA1F5BDA9), 0x73F2AAC8, 0x73B7D6C6)
+
+    /** Elevated group and quiet icon shelves share one neutral, without a rim per item. */
+    val groupSurface: Color
+        @Composable get() = if (app.pulse.ui.LocalPulseHighContrast.current) field
+            else control(Color(0xFF292329), 0xFF322736, 0xFF263235)
+
+    val pressedSurface: Color
+        @Composable get() = control(Color(0xFF372E34), 0xFF433245, 0xFF344244)
+
+    val selectedInk: Color
+        @Composable get() = app.pulse.ui.pulseInkOnAccent(accent)
 
     val fab: Brush
         @Composable get() {
@@ -268,7 +280,7 @@ internal object BotanicalChrome {
                     app.pulse.ui.PulseUiTheme.SAKURA -> listOf(Color(0xFFA74877), Color(0xFF773660))
                     app.pulse.ui.PulseUiTheme.BIRCH -> listOf(Color(0xFF4B7668), Color(0xFF35576A))
                     app.pulse.ui.PulseUiTheme.WINTER -> listOf(Color(0xFF426C89), Color(0xFF344B67))
-                    else -> listOf(Color(0xFFF0A35C), Color(0xFFD95F22))
+                    else -> listOf(Color(0xFFF5C4B0), Color(0xFFE5A990))
                 },
             )
         }
@@ -279,5 +291,6 @@ internal object BotanicalChrome {
 @Composable
 internal fun Modifier.profileSeasonalPanel(): Modifier {
     val shape = RoundedCornerShape(18.dp)
-    return clip(shape).background(BotanicalChrome.panel).border(1.dp, BotanicalChrome.border, shape)
+    return clip(shape).background(BotanicalChrome.groupSurface)
+        .then(if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier)
 }

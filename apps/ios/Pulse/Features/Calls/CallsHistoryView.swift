@@ -17,6 +17,10 @@ import SwiftUI
 struct CallsHistoryView: View {
     @ObservedObject var session: PulseSession
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.pulseRaisedContrast) private var stronger
+    @Environment(\.colorSchemeContrast) private var contrast
+    private var soft: Bool { theme == .glass }
     /// R2-D - web calls-page.tsx `onOpenConversation(item.conversationId)`
     /// parity: the consumer closes the sheet and routes into the chat.
     var onOpenConversation: ((String) -> Void)? = nil
@@ -31,48 +35,42 @@ struct CallsHistoryView: View {
 
     var body: some View {
         NavigationStack {
-            Group {
-                if ownerEpoch != session.sessionGeneration {
-                    ProgressView("Loading calls…").tint(PulseTheme.emberGlowTop)
-                } else {
-                    List {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    if embedded {
+                        Text("Calls")
+                            .font(.largeTitle.weight(.semibold))
+                            .foregroundStyle(soft ? PulseSoftSurface.ink : Color.primary)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                    if ownerEpoch != session.sessionGeneration {
+                        ProgressView("Loading calls…")
+                    } else {
+                        directHistory
                         if session.usesGoRealtime {
                             GroupCallHistorySection(session: session, onOpenRoom: onOpenConversation)
                                 .id(session.sessionGeneration)
                         }
-                        if let loadError {
-                            Text(loadError).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
-                            Button("Retry direct calls") { Task { await refresh() } }
-                        } else if rows.isEmpty {
-                            if loading {
-                                ProgressView("Loading direct calls…")
-                            } else {
-                                Text("No direct calls yet").foregroundStyle(PulseTheme.textSecondary)
-                            }
-                        }
-                        ForEach(rows) { row in
-                            CallHistoryRow(
-                                row: row,
-                                redialBusy: redialBusyId == row.id,
-                                onOpen: {
-                                    guard ownerEpoch == session.sessionGeneration else { return }
-                                    PulseHaptics.tap()
-                                    onOpenConversation?(row.conversationId)
-                                },
-                                onRedial: { redial(row) },
-                            )
-                            .listRowBackground(PulseTheme.emberChrome.opacity(0.78))
-                            .listRowSeparatorTint(PulseTheme.hairlinePanel)
-                        }
                     }
-                    .listStyle(.insetGrouped)
+                }
+                .frame(maxWidth: 560, alignment: .leading)
+                .padding(.horizontal, 20)
+                .padding(.top, embedded ? 16 : 12)
+                .padding(.bottom, 28)
+                .frame(maxWidth: .infinity, alignment: .top)
+            }
+            .foregroundStyle(soft ? PulseSoftSurface.ink : Color.primary)
+            .tint(soft ? PulseSoftSurface.accent : PulseTheme.emberGlowTop)
+            .background {
+                if soft {
+                    PulseSoftSurface.floor.ignoresSafeArea()
+                } else {
+                    Color.clear.seasonalSubpage(adaptiveInk: true)
                 }
             }
-            .scrollContentBackground(.hidden)
-            .seasonalSubpage()
-            .tint(PulseTheme.emberGlowTop)
-            .navigationTitle("Calls")
+            .navigationTitle(embedded ? "" : "Calls")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar(embedded ? .hidden : .visible, for: .navigationBar)
             .toolbar {
                 if !embedded {
                     ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
@@ -80,6 +78,66 @@ struct CallsHistoryView: View {
             }
             .refreshable { await refresh() }
             .task(id: session.sessionGeneration) { await refresh() }
+        }
+    }
+
+    private var directHistory: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Direct calls")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: 0) {
+                if let loadError {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(loadError).font(.subheadline)
+                            .foregroundStyle(soft ? PulseSoftSurface.quiet : Color.secondary)
+                        Button("Retry direct calls") { Task { await refresh() } }
+                            .frame(minHeight: 44)
+                    }
+                    .padding(12)
+                } else if rows.isEmpty {
+                    Group {
+                        if loading {
+                            ProgressView("Loading direct calls…")
+                        } else {
+                            HStack(spacing: 9) {
+                                ChatInk.call.glyph(18)
+                                Text("No direct calls yet")
+                            }
+                            .foregroundStyle(soft ? PulseSoftSurface.quiet : Color.secondary)
+                        }
+                    }
+                    .font(.subheadline)
+                    .padding(16)
+                }
+                LazyVStack(spacing: 0) {
+                    ForEach(rows) { row in
+                        if row.id != rows.first?.id {
+                            Divider().overlay(soft ? PulseSoftSurface.stroke : Color.clear)
+                                .padding(.leading, 62)
+                        }
+                        CallHistoryRow(
+                            row: row,
+                            redialBusy: redialBusyId == row.id,
+                            onOpen: {
+                                guard ownerEpoch == session.sessionGeneration else { return }
+                                PulseHaptics.tap()
+                                onOpenConversation?(row.conversationId)
+                            },
+                            onRedial: { redial(row) }
+                        )
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(soft ? PulseSoftSurface.panel : PulseTheme.emberChrome.opacity(0.78), in: RoundedRectangle(cornerRadius: 20))
+            .overlay {
+                if stronger || contrast == .increased {
+                    RoundedRectangle(cornerRadius: 20)
+                        .strokeBorder(soft ? PulseSoftSurface.strongStroke : Color.primary.opacity(0.65))
+                        .allowsHitTesting(false)
+                }
+            }
         }
     }
 
@@ -161,14 +219,16 @@ private struct GroupCallHistorySection: View {
         let request = Request(epoch: session.sessionGeneration, active: expanded && scenePhase == .active,
             before: path.last ?? nil, retry: retry)
         let available = request.active && page?.ownerId == session.viewer?.id ? page : nil
-        Section("Group calls") {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Group calls").font(.headline).accessibilityAddTraits(.isHeader)
             Button(expanded ? "Hide group call history" : "Show group call history") {
                 expanded.toggle()
                 page = nil
                 error = nil
                 selected = nil
                 path = [nil]
-            }
+            }.frame(minHeight: 44)
+              .accessibilityValue(expanded ? "Expanded" : "Collapsed")
             if request.active {
                 if let error {
                     Text(error).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
@@ -191,17 +251,11 @@ private struct GroupCallHistorySection: View {
                         }
                         .disabled(selected != nil || onOpenRoom == nil)
                     }
-                    HStack {
-                        if path.count > 1 {
-                            Button("Newer") { page = nil; path.removeLast() }.buttonStyle(.borderless)
-                        }
-                        if let next = available.nextCursor {
-                            Button("Older") { page = nil; path.append(next) }.buttonStyle(.borderless)
-                        }
-                        Spacer()
-                        Button("Refresh") { restart() }.buttonStyle(.borderless)
+                    let actions = ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 16) { pagination(available.nextCursor) }
+                        VStack(alignment: .leading) { pagination(available.nextCursor) }
                     }
-                    .disabled(selected != nil)
+                    actions.disabled(selected != nil)
                 } else {
                     ProgressView("Loading group calls…")
                 }
@@ -215,6 +269,16 @@ private struct GroupCallHistorySection: View {
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { page = nil; error = nil; selected = nil }
         }
+    }
+
+    @ViewBuilder private func pagination(_ next: String?) -> some View {
+        if path.count > 1 {
+            Button("Newer") { page = nil; path.removeLast() }.frame(minHeight: 44)
+        }
+        if let next {
+            Button("Older") { page = nil; path.append(next) }.frame(minHeight: 44)
+        }
+        Button("Refresh") { restart() }.frame(minHeight: 44)
     }
 
     @MainActor private func restart() {
@@ -257,6 +321,9 @@ private struct GroupCallHistorySection: View {
 }
 
 private struct CallHistoryRow: View {
+    @Environment(\.pulseBotanicalTheme) private var theme
+    private var soft: Bool { theme == .glass }
+    private var accent: Color { soft ? PulseSoftSurface.accent : PulseTheme.emberGlowTop }
     let row: CallLogEntry
     var redialBusy: Bool = false
     /// R2-D - reopen the chat (web calls-page row tap parity).
@@ -270,19 +337,19 @@ private struct CallHistoryRow: View {
                 HStack(spacing: 12) {
                     ZStack {
                         Circle()
-                            .fill(PulseTheme.emberGlowTop.opacity(0.14))
+                            .fill(soft ? PulseSoftSurface.control : accent.opacity(0.14))
                             .frame(width: 40, height: 40)
                         Text(initials)
                             .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(PulseTheme.emberGlowTop)
+                            .foregroundStyle(accent)
                     }
                     .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(row.peerName)
-                            .font(.system(size: 15, weight: .medium))
-                            .lineLimit(1)
+                            .font(.body.weight(.medium))
+                            .fixedSize(horizontal: false, vertical: true)
                         Label(label, systemImage: directionIcon)
-                            .font(.system(size: 12))
+                            .font(.footnote)
                             .foregroundStyle(tint)
                     }
                     Spacer(minLength: 0)
@@ -294,30 +361,26 @@ private struct CallHistoryRow: View {
             .accessibilityLabel("\(row.peerName), \(label)")
 
             if row.peerId.isEmpty {
-                Image(systemName: "phone")
-                    .font(.system(size: 13))
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
+                ChatInk.call.glyph(16).foregroundStyle(.secondary)
             } else {
                 Button(action: onRedial) {
                     Group {
                         if redialBusy {
-                            ProgressView().tint(PulseTheme.emberGlowTop).controlSize(.small)
+                            ProgressView().tint(accent).controlSize(.small)
                         } else {
-                            Image(systemName: "phone.arrow.up.right.fill")
-                                .font(.system(size: 13, weight: .semibold))
-                                .foregroundStyle(PulseTheme.emberGlowTop)
+                            (row.kind == "video" ? ChatInk.video : ChatInk.call).glyph(18).foregroundStyle(accent)
                         }
                     }
                     .frame(width: 44, height: 44)
-                    .background(Circle().fill(PulseTheme.emberGlowTop.opacity(0.12)))
+                    .background(Circle().fill(soft ? PulseSoftSurface.control : accent.opacity(0.12)))
                 }
                 .buttonStyle(.borderless)
                 .disabled(redialBusy)
                 .accessibilityLabel(redialBusy ? "Starting call" : "Redial \(row.peerName)")
             }
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, 8)
+        .padding(.horizontal, 12)
         .accessibilityElement(children: .contain)
     }
 
@@ -358,8 +421,8 @@ private struct CallHistoryRow: View {
 
     private var tint: Color {
         switch row.status {
-        case "completed": return PulseTheme.emberOnline
-        default: return Color(red: 0.88, green: 0.11, blue: 0.28)
+        case "completed": return soft ? PulseSoftSurface.quiet : PulseTheme.emberOnline
+        default: return soft ? PulseSoftSurface.failure : Color(red: 0.88, green: 0.11, blue: 0.28)
         }
     }
 }

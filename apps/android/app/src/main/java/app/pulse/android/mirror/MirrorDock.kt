@@ -1,9 +1,6 @@
 package app.pulse.android.mirror
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -20,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,11 +25,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -52,17 +50,20 @@ internal fun MirrorDock(
 ) {
     val inCapsule = !callsSelected && !updatesSelected
     val onProfile = inCapsule && activeTab == MirrorTab.Profile
-    val reference = referenceMaterialActive()
-    val surface = if (reference) Color(0xF524211F) else BotanicalChrome.panel
+    val surface = BotanicalChrome.sheet
+    val dockShape = RoundedCornerShape(20.dp)
+    val highContrast = app.pulse.ui.LocalPulseHighContrast.current
+    val compact = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 312
     Row(
-        modifier.navigationBarsPadding().padding(horizontal = 12.dp, vertical = 6.dp)
-            .widthIn(max = 348.dp).fillMaxWidth(),
+        modifier.navigationBarsPadding().padding(horizontal = if (compact) 6.dp else 12.dp, vertical = 6.dp)
+            .widthIn(max = 406.dp).fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(ReferenceMeasure.dockGap),
+        horizontalArrangement = Arrangement.spacedBy(if (compact) 5.dp else ReferenceMeasure.dockGap),
     ) {
         Row(
-            Modifier.weight(1f).clip(CircleShape).background(surface)
-                .border(1.dp, BotanicalChrome.border, CircleShape).padding(horizontal = 3.dp, vertical = 2.dp),
+            Modifier.weight(1f).clip(dockShape).background(surface)
+                .then(if (highContrast) Modifier.border(1.dp, BotanicalChrome.border, dockShape) else Modifier)
+                .padding(3.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MirrorDockItem(MirrorTab.Chats, "Instant Chat", inCapsule && activeTab == MirrorTab.Chats, unread,
@@ -75,14 +76,15 @@ internal fun MirrorDock(
                 onTab, Modifier.weight(1f), DockIconStyle.CLASSIC, glyph = "LCompass")
         }
         Box(
-            Modifier.size(ReferenceMeasure.dockHeight).clip(CircleShape)
-                .background(if (onProfile) BotanicalChrome.selectionLow else surface)
-                .border(1.dp, if (onProfile) BotanicalChrome.text else BotanicalChrome.border, CircleShape)
+            Modifier.size(if (compact) 48.dp else 55.dp).clip(RoundedCornerShape(18.dp))
+                .background(if (onProfile) BotanicalChrome.accent else surface)
+                .then(if (highContrast) Modifier.border(1.dp, BotanicalChrome.border, RoundedCornerShape(18.dp)) else Modifier)
                 .semantics { role = Role.Tab; contentDescription = "Profile"; selected = onProfile }
                 .mirrorPressClick(onClick = { onTab(MirrorTab.Profile) }),
             contentAlignment = Alignment.Center,
         ) {
-            MirrorLucideIcon("LPlus", tint = BotanicalChrome.text, modifier = Modifier.size(21.dp), strokeWidth = 1.7f)
+            MirrorLucideIcon("LPlus", tint = if (onProfile) BotanicalChrome.selectedInk else BotanicalChrome.text,
+                modifier = Modifier.size(24.dp))
         }
     }
 }
@@ -113,70 +115,44 @@ private fun MirrorDockItem(
     iconStyle: DockIconStyle,
     glyph: String? = null,
 ) {
+    val still = app.pulse.ui.LocalPulseReducedMotion.current
     val tint by animateColorAsState(
-        // R94 - web DockTab truth (nav-router.tsx:426/429): active =
-        // var(--art-text) #f5efe8 (the warm ember cream the web glows -
-        // NOT pure white and NOT the orange accent), inactive = var(--art-dim)
-        // #9b8c7b. R88's accent reading misquoted the web; this is the
-        // byte-matched value.
-        targetValue = if (active) BotanicalChrome.text else if (referenceMaterialActive()) Color(0xFFC5BFBA) else BotanicalChrome.muted,
-        animationSpec = spring(
-            dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy,
-            stiffness = androidx.compose.animation.core.Spring.StiffnessMedium,
-        ),
+        targetValue = if (active) BotanicalChrome.accent else BotanicalChrome.muted,
+        animationSpec = if (still) androidx.compose.animation.core.snap() else androidx.compose.animation.core.tween(140),
         label = "dockTint",
-    )
-    // web nav-router.tsx: active icon scale 1.08 / y -1 with the bouncy spring
-    val iconScale by animateFloatAsState(
-        targetValue = if (active) 1.08f else 1f,
-        animationSpec = MirrorMotion.press(),
-        label = "dockIconScale",
-    )
-    val iconLift by animateDpAsState(
-        targetValue = if (active) (-1).dp else 0.dp,
-        animationSpec = MirrorMotion.press(),
-        label = "dockIconLift",
     )
     Box(
         modifier
-            .heightIn(min = ReferenceMeasure.dockHeight - 4.dp)
-            .clip(CircleShape)
+            .heightIn(min = 52.dp)
+            .clip(RoundedCornerShape(15.dp))
             .background(if (active) BotanicalChrome.selectionLow else Color.Transparent)
             .semantics {
                 selected = active
                 role = Role.Tab
+                contentDescription = label
                 if (badge > 0) stateDescription = if (tab == MirrorTab.Hub) (if (badge == 1) "1 pending connection request" else "$badge pending connection requests") else "$badge unread chats"
             }
-            .mirrorPressClick(onClick = { onTab(tab) }),
+            .mirrorPressClick(onClick = { onTab(tab) })
+            .padding(horizontal = 2.dp, vertical = 5.dp),
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box {
-                val art = Modifier.offset(y = iconLift).size(20.dp)
-                    .graphicsLayer { scaleX = iconScale; scaleY = iconScale }
+                val art = Modifier.size(21.dp)
                 when (glyph) {
-                    "LInstantChat" -> MirrorLucideIcon(glyph, tint=tint, modifier=art, strokeWidth=1.6f, filled=active)
+                    "LInstantChat" -> MirrorLucideIcon(glyph, tint = tint, modifier = art, strokeWidth = 1.6f, filled = active)
                     "LPhone", "LUpdateHalo", "LCompass" -> MirrorLucideIcon(glyph, tint=tint, modifier=art, strokeWidth=1.6f)
                     else -> MirrorCapsuleNavigationGlyph(tab, iconStyle, tint, art)
                 }
-                // web badge pop: scale 0.4 -> 1 (bouncy) on appear, swap on change
-                androidx.compose.animation.AnimatedVisibility(
-                    visible = badge > 0,
-                    enter = androidx.compose.animation.scaleIn(
-                        initialScale = 0.4f,
-                        animationSpec = MirrorMotion.press(),
-                    ),
-                    exit = androidx.compose.animation.scaleOut(targetScale = 0.4f),
-                    modifier = Modifier.align(Alignment.TopEnd),
-                ) {
-                    // Quiet visible signal; TalkBack announces the exact unread count above.
-                    Box(Modifier.offset(x=2.dp, y=(-1).dp).size(8.dp).clip(CircleShape)
-                        .background(Color(0xFFE94E52)).border(1.dp, BotanicalChrome.panel, CircleShape))
+                if (badge > 0) {
+                    Box(Modifier.align(Alignment.TopEnd).offset(x = 2.dp, y = (-1).dp)
+                        .size(7.dp).clip(CircleShape).background(BotanicalChrome.accent))
                 }
             }
             Spacer(Modifier.height(2.dp))
-            Text(label, color = tint, fontSize = 10.sp, lineHeight = 11.sp, fontWeight = FontWeight.Medium,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2)
+            Text(label, color = tint, fontSize = 10.sp, lineHeight = 12.sp, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics {})
         }
     }
 }

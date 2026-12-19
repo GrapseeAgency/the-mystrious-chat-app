@@ -6,6 +6,8 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -301,6 +303,18 @@ internal fun MirrorProfile(
                         Text("Couldn’t refresh profile · Retry",color=BotanicalChrome.accent)
                     }
                 }
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("Profile", color = BotanicalChrome.text, fontSize = 28.sp, fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.weight(1f).semantics { heading() })
+                    Box(Modifier.size(48.dp).clip(CircleShape).background(BotanicalChrome.field)
+                        .clickable(role = Role.Button, onClick = onOpenSettings)
+                        .semantics { contentDescription = "Settings" }, contentAlignment = Alignment.Center) {
+                        MirrorLucideIcon("LSettings", tint = BotanicalChrome.accent, modifier = Modifier.size(20.dp))
+                    }
+                }
                 MirrorCoverHeader(
                     hasCover = profile?.coverImage != null,
                     coverBusy = coverBusy,
@@ -341,14 +355,12 @@ internal fun MirrorProfile(
                     bioAnimated = coverStyle?.bioAnimated,
                     details = {
                         Spacer(Modifier.height(10.dp))
-                        // @handle chip - tap to copy (web copyHandle)
+                        // Quiet signed handle. Keep its independent tap target for copy/edit.
                         Row(
                             Modifier
-                                .height(32.dp)
-                                .clip(CircleShape)
-                                .background(MirrorArt.Chip)
-                                .border(1.dp, MirrorArt.Hairline, CircleShape)
-                                .clickable {
+                                .heightIn(min = 48.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .clickable(role = Role.Button) {
                                     val handle = profile?.handle
                                     if (!handle.isNullOrBlank()) {
                                         mirrorCopyText(context, "@$handle", "Handle copied")
@@ -356,14 +368,13 @@ internal fun MirrorProfile(
                                         onEditProfile()
                                     }
                                 }
-                                .padding(horizontal = 12.dp),
+                                .padding(end = 12.dp, top = 6.dp, bottom = 6.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
-                            MirrorPhosphorIcon("PAt", tint = MirrorArt.Accent2, modifier = Modifier.size(13.dp))
                             PremiumProfileHandle(
                                 text=profile?.handle?.takeIf{it.isNotBlank()}?.let{"@$it"} ?: "Set your handle",
-                                color=MirrorArt.Accent2,size=13.sp,weight=FontWeight.SemiBold,
+                                color=BotanicalChrome.muted,size=15.sp,weight=FontWeight.SemiBold,
                                 enabled=coverStyle?.nameMotion==true && !profile?.handle.isNullOrBlank(),
                             )
                         }
@@ -428,6 +439,21 @@ internal fun MirrorProfile(
                     },
                 )
 
+                MirrorSectionLabel("Saved")
+                Column(Modifier.padding(horizontal = 12.dp)) {
+                    MirrorAccountCard {
+                        MirrorAccountRow(
+                            phosphor = "PStar",
+                            iconTint = BotanicalChrome.accent,
+                            circleTint = BotanicalChrome.field,
+                            title = "Saved messages",
+                            subtitle = "Long-press any message in a chat, then Save",
+                            titleTint = BotanicalChrome.text,
+                            onClick = onOpenSaved,
+                        )
+                    }
+                }
+
                 AnuxeveMembershipPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp))
                 AnuxeveTrophyShelf(repository, viewerId, Modifier.padding(horizontal = 20.dp))
                 NativeVoiceBioPanel(repository, viewerId, viewerId, Modifier.padding(horizontal = 20.dp))
@@ -439,22 +465,7 @@ internal fun MirrorProfile(
                 NativeActivityPresencePanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp))
                 AnuxeveExpressionPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp)){coverStyle=it}
                 AnuxeveSocialPanel(repository, viewerId, Modifier.padding(horizontal = 20.dp))
-                MirrorSectionLabel("SAVED")
-                Column(Modifier.padding(horizontal = 12.dp)) {
-                    MirrorAccountCard {
-                        MirrorAccountRow(
-                            phosphor = "PStar",
-                            iconTint = Color(0xFFE5A33C),
-                            circleTint = Color(0x14E5A33C),
-                            title = "Saved messages",
-                            subtitle = "Long-press any message in a chat, then Save",
-                            titleTint = MirrorArt.Text,
-                            onClick = onOpenSaved,
-                        )
-                    }
-                }
-
-                MirrorSectionLabel("ACCOUNT")
+                MirrorSectionLabel("Account")
                 Column(Modifier.padding(horizontal = 12.dp)) {
                     MirrorAccountCard {
                         MirrorAccountRow(
@@ -604,10 +615,8 @@ internal fun MirrorProfileIdentity(
                 Text(
                     name,
                     color = BotanicalChrome.text,
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f, fill = false),
                 )
                 if (nameMark != null) {
@@ -637,46 +646,31 @@ internal fun MirrorProfileActions(
 ) {
     if (onEditProfile == null && onShare == null) return
     Spacer(Modifier.height(14.dp))
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp,Alignment.CenterHorizontally),
-        verticalArrangement=Arrangement.spacedBy(8.dp)) {
-        if (onEditProfile != null) {
-            // Edit profile - ember pill, dark ink text (artboard truth)
-            Row(
-                Modifier
-                    .heightIn(min=48.dp)
-                    .clip(CircleShape)
-                    .background(
-                        BotanicalChrome.control(Color.Transparent, 0xFFA74877, 0xFF4B7668).let { themed ->
-                            if (themed == Color.Transparent) MirrorArt.FabGradient
-                            else androidx.compose.ui.graphics.SolidColor(themed)
-                        },
-                    )
-                    .clickable(onClick = onEditProfile)
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                MirrorPhosphorIcon("PEdit", tint = Color(0xFF241304), modifier = Modifier.size(16.dp))
-                Text("Edit profile", color = Color(0xFF241304), fontSize = 13.sp, fontWeight = FontWeight.Bold)
-            }
-        }
-        if (onShare != null) {
-            // Share - glass pill, OS share sheet + clipboard fallback
-            Row(
-                Modifier
-                    .heightIn(min=48.dp)
-                    .clip(CircleShape)
-                    .background(MirrorArt.Chip)
-                    .border(1.dp, MirrorArt.Hairline, CircleShape)
-                    .clickable(onClick = onShare)
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                MirrorPhosphorIcon("PShare", tint = MirrorArt.Text, modifier = Modifier.size(16.dp))
-                Text("Share", color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-            }
-        }
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(7.dp),
+    ) {
+        onEditProfile?.let { ProfileAction("PEdit", "Edit profile", true, it) }
+        onShare?.let { ProfileAction("PShare", "Share profile", false, it) }
+    }
+}
+
+@Composable
+private fun ProfileAction(icon: String, label: String, primary: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    val ink = if (primary) BotanicalChrome.selectedInk else BotanicalChrome.text
+    Row(
+        Modifier.heightIn(min = 48.dp).clip(shape)
+            .background(if (primary) BotanicalChrome.accent else BotanicalChrome.groupSurface)
+            .then(if (app.pulse.ui.LocalPulseHighContrast.current)
+                Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 13.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        MirrorPhosphorIcon(icon, tint = ink, modifier = Modifier.size(17.dp))
+        Text(label, color = ink, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 
@@ -813,48 +807,29 @@ internal fun MirrorCoverHeader(
     }
 }
 
-/** 4 column stats: MESSAGES / ROOMS / COINS / SINCE (coins in ember). */
+/** Existing account stats use a two-column rhythm that also admits longer numbers. */
 @Composable
 private fun MirrorStatsCard(messages: Long?, rooms: Long?, coins: Long?, since: String) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
-            .background(MirrorArt.Panel)
-            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(24.dp))
-            .padding(vertical = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
+    Column(
+        Modifier.fillMaxWidth().profileSeasonalPanel().padding(horizontal = 14.dp, vertical = 11.dp),
+        verticalArrangement = Arrangement.spacedBy(11.dp),
     ) {
-        MirrorStatCell(messages?.toString() ?: "—", "MESSAGES", MirrorArt.Text, Modifier.weight(1f))
-        MirrorStatCell(rooms?.toString() ?: "—", "ROOMS", MirrorArt.Text, Modifier.weight(1f))
-        MirrorStatCell(coins?.toString() ?: "—", "COINS", MirrorArt.Accent, Modifier.weight(1f))
-        MirrorStatCell(since, "SINCE", MirrorArt.Text, Modifier.weight(1.2f), small = true)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            ProfileStat(messages?.toString() ?: "—", "Messages", Modifier.weight(1f))
+            ProfileStat(rooms?.toString() ?: "—", "Chats", Modifier.weight(1f))
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            ProfileStat(coins?.toString() ?: "—", "Coins", Modifier.weight(1f))
+            ProfileStat(since.ifBlank { "—" }, "Joined", Modifier.weight(1f))
+        }
     }
 }
 
 @Composable
-private fun RowScope.MirrorStatCell(
-    value: String,
-    label: String,
-    tint: Color,
-    weight: Modifier,
-    small: Boolean = false,
-) {
-    Column(
-        weight
-            .fillMaxWidth()
-            .padding(horizontal = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            value,
-            color = tint,
-            fontSize = if (small) 15.sp else 17.sp,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-        )
-        Spacer(Modifier.height(3.dp))
-        Text(label, color = MirrorArt.Dim, fontSize = 10.sp, fontWeight = FontWeight.Medium)
+private fun ProfileStat(value: String, label: String, modifier: Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(label, color = BotanicalChrome.muted, fontSize = 13.sp, lineHeight = 17.sp)
+        Text(value, color = BotanicalChrome.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 
@@ -862,12 +837,13 @@ private fun RowScope.MirrorStatCell(
 internal fun MirrorSectionLabel(text: String) {
     Text(
         text,
-        color = MirrorArt.Faint,
-        fontSize = 11.sp,
-        fontWeight = FontWeight.Bold,
+        color = BotanicalChrome.text,
+        fontSize = 16.sp,
+        fontWeight = FontWeight.SemiBold,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 24.dp, top = 18.dp, bottom = 8.dp),
+            .padding(start = 24.dp, top = 18.dp, bottom = 8.dp)
+            .semantics { heading() },
     )
 }
 
@@ -876,9 +852,7 @@ internal fun MirrorAccountCard(content: @Composable androidx.compose.foundation.
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(MirrorArt.Panel)
-            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(20.dp)),
+            .profileSeasonalPanel(),
     ) {
         content()
     }
@@ -897,13 +871,14 @@ internal fun MirrorAccountRow(
     Row(
         Modifier
             .fillMaxWidth()
-            .clickable(enabled = onClick != null) { onClick?.invoke() }
+            .heightIn(min = 56.dp)
+            .clickable(enabled = onClick != null, role = Role.Button) { onClick?.invoke() }
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             Modifier
-                .size(44.dp)
+                .size(36.dp)
                 .clip(CircleShape)
                 .background(circleTint),
             contentAlignment = Alignment.Center,
@@ -916,10 +891,9 @@ internal fun MirrorAccountRow(
             Spacer(Modifier.height(2.dp))
             Text(
                 subtitle,
-                color = MirrorArt.Dim,
-                fontSize = 12.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                color = BotanicalChrome.muted,
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
             )
         }
         MirrorLucideIcon("LChevronRight", tint = MirrorArt.Faint, modifier = Modifier.size(18.dp))

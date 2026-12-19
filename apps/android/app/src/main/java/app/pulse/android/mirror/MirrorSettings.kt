@@ -405,43 +405,34 @@ internal fun MirrorSettingsScreen(
             .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(app.pulse.ui.seasonalModalBase(Color(0xFF09090B))))),
     ) {
         if (section == null) {
-            // ROOT: PULSE eyebrow + Settings title + close, grouped section list.
-            Column(Modifier.fillMaxSize().statusBarsPadding()) {
+            Column(Modifier.fillMaxSize().statusBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    Modifier.widthIn(max = 560.dp).fillMaxWidth()
+                        .padding(horizontal = 18.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Column(Modifier.weight(1f).padding(start = 4.dp)) {
-                        Text(
-                            "PULSE",
-                            color = settingsSecondaryInk,
-                            fontSize = 10.5.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.4.sp,
-                        )
-                        Text(
-                            "Settings",
-                            color = settingsTitleInk,
-                            modifier = Modifier.semantics { heading() },
-                            fontSize = 17.sp,
-                            fontWeight = FontWeight.Bold,
-                        )
-                    }
+                    Text(
+                        "Settings",
+                        color = settingsTitleInk,
+                        modifier = Modifier.weight(1f).semantics { heading() },
+                        fontSize = 28.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
                     Box(
                         Modifier
                             .size(48.dp)
                             .clip(CircleShape)
+                            .background(BotanicalChrome.field)
                             .clickable(role = Role.Button, onClick = onClose)
                             .semantics { contentDescription = "Close settings" },
                         contentAlignment = Alignment.Center,
                     ) {
-                        MirrorLucideIcon("LX", tint = SubPageInk.Zinc400, modifier = Modifier.size(18.dp))
+                        MirrorLucideIcon("LX", tint = BotanicalChrome.accent, modifier = Modifier.size(20.dp))
                     }
                 }
                 Column(
                     Modifier
+                        .widthIn(max = 560.dp)
                         .fillMaxSize()
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = 16.dp)
@@ -480,12 +471,13 @@ internal fun MirrorSettingsScreen(
             }
         } else {
             val def = section!!
-            Column(Modifier.fillMaxSize().statusBarsPadding()) {
-                // glass sub-header: back pill + section glyph tile + title
+            Column(Modifier.fillMaxSize().statusBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+                // Open heading; the back action stays independently reachable.
                 Row(
                     Modifier
+                        .widthIn(max = 560.dp)
                         .fillMaxWidth()
-                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
@@ -493,22 +485,21 @@ internal fun MirrorSettingsScreen(
                         Modifier
                             .size(48.dp)
                             .clip(CircleShape)
-                            .background(if(app.pulse.ui.LocalPulseHighContrast.current) BotanicalChrome.field
-                                else BotanicalChrome.control(SubPageInk.GlassPill, 0xDC211824, 0xDC172425))
-                            .border(1.dp, settingsOutline, CircleShape)
+                            .background(BotanicalChrome.field)
+                            .then(if (app.pulse.ui.LocalPulseHighContrast.current)
+                                Modifier.border(1.dp, settingsOutline, CircleShape) else Modifier)
                             .clickable(role = Role.Button) { section = null }
                             .semantics { contentDescription = "Back to settings" },
                         contentAlignment = Alignment.Center,
                     ) {
-                        MirrorLucideIcon("LChevronLeft", tint = SubPageInk.Zinc300, modifier = Modifier.size(18.dp))
+                        MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.accent, modifier = Modifier.size(20.dp))
                     }
-                    SettingsIconTile(def.glyph, phosphor = true)
                     Text(
                         def.label,
                         modifier = Modifier.weight(1f).semantics { heading() },
                         color = settingsTitleInk,
-                        fontSize = 15.5.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontSize = 23.sp,
+                        fontWeight = FontWeight.SemiBold,
                     )
                     if (androidx.compose.ui.platform.LocalDensity.current.fontScale < 1.3f) {
                         SettingsSectionTrace(sectionCue, sectionMotion, BotanicalChrome.accent)
@@ -516,6 +507,7 @@ internal fun MirrorSettingsScreen(
                 }
                 Column(
                     Modifier
+                        .widthIn(max = 560.dp)
                         .fillMaxSize()
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = 16.dp)
@@ -652,38 +644,25 @@ private fun SettingsSectionTrace(cue: androidx.compose.animation.core.Animatable
 // root + shared building blocks
 
 private val settingsSecondaryInk: Color
-    @Composable get() = if (app.pulse.ui.LocalPulseHighContrast.current) BotanicalChrome.muted
-        else BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
+    @Composable get() = BotanicalChrome.muted
 
 private val settingsTitleInk: Color
     @Composable get() = BotanicalChrome.text
 
 private val settingsOutline: Color
-    @Composable get() = if (app.pulse.ui.LocalPulseHighContrast.current) BotanicalChrome.border
-        else BotanicalChrome.control(SubPageInk.PanelBorder, 0x3EC9A6BF, 0x43AAC8BE)
+    @Composable get() = BotanicalChrome.border
 
 @Composable
 private fun SettingsGroup(label: String, content: @Composable () -> Unit) {
-    val stronger=app.pulse.ui.LocalPulseHighContrast.current
-    Column(Modifier.padding(bottom = 18.dp)) {
+    Column(Modifier.fillMaxWidth().padding(bottom = 18.dp)) {
         Text(
-            label.uppercase(),
-            color = settingsSecondaryInk,
-            fontSize = 10.5.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 1.4.sp,
-            modifier = Modifier.padding(start = 6.dp, bottom = 6.dp).semantics { heading() },
+            label,
+            color = settingsTitleInk,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(start = 6.dp, bottom = 7.dp).semantics { heading() },
         )
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(24.dp))
-                .background(if(stronger) BotanicalChrome.panel else BotanicalChrome.control(SubPageInk.Panel, 0xD9211824, 0xD9172425))
-                .border(if(stronger) 1.5.dp else 1.dp, settingsOutline, RoundedCornerShape(24.dp))
-                .padding(6.dp),
-        ) {
-            content()
-        }
+        Column(Modifier.fillMaxWidth().profileSeasonalPanel().padding(4.dp)) { content() }
     }
 }
 
@@ -694,45 +673,43 @@ private fun settingsRootRow(def: SettingsSection, hints: Map<SettingsSection, St
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(if (pressed) Color.White.copy(alpha = 0.07f) else Color.Transparent)
+            .heightIn(min = 56.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(if (pressed) BotanicalChrome.pressedSurface else Color.Transparent)
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onOpen)
-            .padding(horizontal = 10.dp, vertical = 10.dp),
+            .padding(horizontal = 10.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(11.dp),
     ) {
         SettingsIconTile(def.glyph, phosphor = true)
-        Column(Modifier.weight(1f)) {
-            Text(def.label, color = settingsTitleInk, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-            Text(
-                hints[def] ?: "",
-                color = settingsSecondaryInk,
-                fontSize = 12.sp,
-            )
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(def.label, color = settingsTitleInk, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+            hints[def]?.takeIf(String::isNotBlank)?.let {
+                Text(it, color = settingsSecondaryInk, fontSize = 13.sp, lineHeight = 18.sp)
+            }
         }
-        MirrorLucideIcon("LChevronRight", tint = BotanicalChrome.control(SubPageInk.Zinc600, 0xFFAA96A6, 0xFF8DA8A1), modifier = Modifier.size(16.dp))
+        MirrorLucideIcon("LChevronRight", tint = settingsSecondaryInk, modifier = Modifier.size(16.dp))
     }
 }
 
 @Composable
 private fun SettingsIconTile(glyph: String, phosphor: Boolean = false, connectionSignal: String? = null) {
-    val facet = BotanicalChrome.control(SubPageInk.Amber400, 0xFFF2AAC8, 0xFFB7D6C6)
+    val facet = BotanicalChrome.accent
     val shell = RoundedCornerShape(12.dp)
     Box(
         Modifier
             .size(36.dp)
             .clip(shell)
-            .background(androidx.compose.ui.graphics.Brush.linearGradient(
-                listOf(facet.copy(alpha = 0.18f), facet.copy(alpha = 0.04f)),))
-            .border(1.dp, facet.copy(alpha = 0.28f), shell),
+            .background(BotanicalChrome.field)
+            .then(if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.border(1.dp, settingsOutline, shell) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
         if (connectionSignal != null) {
             ConnectionSignalMark(connectionSignal, null, facet, Modifier.size(19.dp))
         } else if (phosphor) {
-            MirrorPhosphorIcon(glyph, tint = facet, modifier = Modifier.size(18.dp))
+            MirrorPhosphorIcon(glyph, tint = facet, modifier = Modifier.size(19.dp))
         } else {
-            MirrorLucideIcon(glyph, tint = facet, modifier = Modifier.size(18.dp))
+            MirrorLucideIcon(glyph, tint = facet, modifier = Modifier.size(19.dp))
         }
     }
 }
@@ -771,9 +748,9 @@ private fun SettingsStaticRow(
     ) {
         SettingsIconTile(glyph)
         Column(Modifier.weight(1f)) {
-            Text(title, color = settingsTitleInk, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text(title, color = settingsTitleInk, fontSize = 15.sp, fontWeight = FontWeight.Medium)
             if (caption.isNotBlank()) {
-                Text(caption, color = settingsSecondaryInk, fontSize = 12.sp, lineHeight = 16.sp)
+                Text(caption, color = settingsSecondaryInk, fontSize = 13.sp, lineHeight = 18.sp)
             }
         }
         trailing?.invoke()
@@ -796,7 +773,7 @@ private fun SettingsToggleRow(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(if (pressed) BotanicalChrome.accent.copy(alpha = 0.09f) else Color.Transparent)
+            .background(if (pressed) BotanicalChrome.pressedSurface else Color.Transparent)
             .toggleable(
                 value = checked,
                 interactionSource = interaction,
@@ -811,8 +788,8 @@ private fun SettingsToggleRow(
     ) {
         SettingsIconTile(glyph, connectionSignal = connectionSignal)
         Column(Modifier.weight(1f)) {
-            Text(title, color = settingsTitleInk, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-            Text(description, color = settingsSecondaryInk, fontSize = 12.sp, lineHeight = 16.sp)
+            Text(title, color = settingsTitleInk, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+            Text(description, color = settingsSecondaryInk, fontSize = 13.sp, lineHeight = 18.sp)
         }
         SettingsSwitch(checked = checked, enabled = enabled)
     }
@@ -852,7 +829,7 @@ private fun SettingsPickerRow(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(if (pressed) BotanicalChrome.accent.copy(alpha = 0.09f) else Color.Transparent)
+            .background(if (pressed) BotanicalChrome.pressedSurface else Color.Transparent)
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -860,7 +837,7 @@ private fun SettingsPickerRow(
     ) {
         SettingsIconTile(glyph)
         Column(Modifier.weight(1f)) {
-            Text(title, color = settingsTitleInk, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text(title, color = settingsTitleInk, fontSize = 15.sp, fontWeight = FontWeight.Medium)
             if (caption.isNotBlank()) {
                 Text(
                     caption,

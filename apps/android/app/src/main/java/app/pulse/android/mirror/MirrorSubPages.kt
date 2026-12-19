@@ -10,6 +10,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -24,6 +25,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -39,6 +41,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -306,7 +311,7 @@ private fun callDurationLabel(durationSec: Long): String = when {
     else -> ""
 }
 
-/** CallsPage: live call log in Today/Yesterday/Earlier glass groups; rows reopen the chat. */
+/** Calls uses the same local log and authenticated refresh as the native call history. */
 @Composable
 internal fun MirrorCallsPage(
     repository: PulseRepository,
@@ -317,19 +322,23 @@ internal fun MirrorCallsPage(
     // flight (skeleton), errorText + null = honest failure card, data +
     // errorText = inline banner over stale rows. A network failure must
     // never masquerade as the "No calls yet" empty state.
-    var log by remember { mutableStateOf<List<CallLogEntry>?>(null) }
-    var errorText by remember { mutableStateOf<String?>(null) }
+    val epoch = repository.attachmentSessionKey()
+    var log by remember(repository, epoch) { mutableStateOf<List<CallLogEntry>?>(null) }
+    var errorText by remember(repository, epoch) { mutableStateOf<String?>(null) }
     var tick by remember { mutableStateOf(0) }
 
     suspend fun load() {
-        repository.refreshCallLog().fold(
+        val result = repository.refreshCallLog()
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (repository.attachmentSessionKey() != epoch) return
+        result.fold(
             onSuccess = { log = it; errorText = null },
             onFailure = { errorText = it.message ?: "Could not load the call log." },
         )
     }
     // web parity: immediate load + refetchInterval 20s; a refresh tap
     // restarts the cycle with an instant reload (the old code waited 20s).
-    LaunchedEffect(tick) {
+    LaunchedEffect(repository, epoch, tick) {
         load()
         kotlinx.coroutines.delay(20_000)
         load()
@@ -342,42 +351,89 @@ internal fun MirrorCallsPage(
         CallBucket.Earlier to entries.filter { callBucketOf(it.startedAt) == CallBucket.Earlier },
     ).filter { it.second.isNotEmpty() }
 
-    MirrorSubPageScaffold(
-        title = "Calls",
-        subtitle = "Voice and video history - tap a row to reopen the chat",
-        countChip = entries.size,
-        onClose = onClose,
-        onRefresh = { tick++ },
+    Column(
+        Modifier.fillMaxSize().then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier))
+            .statusBarsPadding(),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        LazyColumn(
-            Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 24.dp),
+        Row(
+            Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            item(key = "group-call-history") {
-                app.pulse.feature.calls.GroupCallHistorySection(repository, onOpenConversation)
+            CallPageAction("LChevronLeft", "Close calls", onClose)
+            Text(
+                "Calls", modifier = Modifier.weight(1f).semantics { heading() },
+                color = BotanicalChrome.text, fontSize = 28.sp, fontWeight = FontWeight.SemiBold,
+            )
+            CallPageAction("LRefreshCw", "Refresh calls") { tick++ }
+        }
+        val highContrast = app.pulse.ui.LocalPulseHighContrast.current
+        LazyColumn(
+            Modifier.widthIn(max = 560.dp).fillMaxSize(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 110.dp),
+        ) {
+            if (log == null && errorText == null) item(key = "loading-direct") {
+                Text("Loading direct calls…", color = BotanicalChrome.muted, fontSize = 14.sp,
+                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 18.dp))
             }
-            if (log == null && errorText == null) item(key = "loading-direct") { SubPageSkeletonRows(rows = 4) }
             if (log != null && entries.isEmpty() && errorText == null) item(key = "empty-direct") {
-                MirrorSubPageEmpty(icon = "LPhone", title = "No direct calls yet",
-                    copy = "Calls you make and take in direct chats will appear here.")
+                Column(
+                    Modifier.fillMaxWidth().profileSeasonalPanel().padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    Text("No direct calls yet", color = BotanicalChrome.text, fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold)
+                    Text("Calls you make and take in direct chats will appear here.",
+                        color = BotanicalChrome.muted, fontSize = 14.sp, lineHeight = 20.sp)
+                }
             }
-            if (errorText != null) item(key = "err") {
-                Text(
-                    errorText.orEmpty(),
-                    color = SubPageInk.Rose400,
-                    fontSize = 12.sp,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                )
+            errorText?.let { error ->
+                item(key = "err") {
+                    Column(
+                        Modifier.fillMaxWidth().profileSeasonalPanel().padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Text(error, color = BotanicalChrome.text, fontSize = 14.sp)
+                        TextButton(onClick = { tick++ }, modifier = Modifier.heightIn(min = 48.dp)) {
+                            Text("Retry direct calls", color = BotanicalChrome.accent)
+                        }
+                    }
+                }
             }
             for ((bucket, rows) in sections) {
                 item(key = "sec-" + bucket.name) {
-                    Column {
-                        MirrorSectionLabel(bucket.name + " · " + rows.size)
-                        MirrorGlassGroup {
-                            for (entry in rows) {
-                                MirrorCallLogRow(entry = entry, onPress = { onOpenConversation(entry.conversationId) })
-                            }
+                    Text(bucket.name, color = BotanicalChrome.text, fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(start = 6.dp, top = 16.dp, bottom = 6.dp).semantics { heading() })
+                }
+                items(rows, key = { "call-" + it.id }) { entry ->
+                    val first = entry.id == rows.first().id
+                    val last = entry.id == rows.last().id
+                    val shape = RoundedCornerShape(
+                        topStart = if (first) 18.dp else 0.dp,
+                        topEnd = if (first) 18.dp else 0.dp,
+                        bottomStart = if (last) 18.dp else 0.dp,
+                        bottomEnd = if (last) 18.dp else 0.dp,
+                    )
+                    Column(
+                        Modifier.fillMaxWidth().clip(shape).background(BotanicalChrome.groupSurface)
+                            .then(if (highContrast) Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier),
+                    ) {
+                        if (!first && !highContrast) {
+                            Spacer(Modifier.padding(start = 66.dp).fillMaxWidth().height(1.dp)
+                                .background(BotanicalChrome.border))
                         }
+                        MirrorCallLogRow(entry = entry, onPress = { onOpenConversation(entry.conversationId) })
+                    }
+                }
+            }
+            item(key = "group-call-history") {
+                Column(Modifier.fillMaxWidth().padding(top = 18.dp).profileSeasonalPanel().padding(6.dp)) {
+                    androidx.compose.runtime.CompositionLocalProvider(
+                        androidx.compose.material3.LocalContentColor provides BotanicalChrome.text,
+                    ) {
+                        app.pulse.feature.calls.GroupCallHistorySection(repository, onOpenConversation)
                     }
                 }
             }
@@ -385,95 +441,67 @@ internal fun MirrorCallsPage(
     }
 }
 
-/** CallRow: 44dp circle avatar, direction chip, verb + kind, right time/duration. */
+@Composable
+private fun CallPageAction(icon: String, label: String, onClick: () -> Unit) {
+    Box(
+        Modifier.size(48.dp).clip(CircleShape).background(BotanicalChrome.field)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        MirrorLucideIcon(icon, tint = BotanicalChrome.accent, modifier = Modifier.size(20.dp))
+    }
+}
+
 @Composable
 private fun MirrorCallLogRow(entry: CallLogEntry, onPress: () -> Unit) {
-    val missed = entry.status == app.pulse.domain.model.CallStatus.MISSED ||
-        entry.status == app.pulse.domain.model.CallStatus.DECLINED
+    val declined = entry.status == app.pulse.domain.model.CallStatus.DECLINED
+    val missed = entry.status == app.pulse.domain.model.CallStatus.MISSED
     val peerName = entry.peer?.name?.trim()?.takeIf { it.isNotEmpty() } ?: "Unknown"
     val verb = when {
-        missed && entry.status == app.pulse.domain.model.CallStatus.DECLINED -> "Declined"
+        declined -> "Declined"
+        missed && entry.outgoing -> "No answer"
         missed -> "Missed"
         entry.outgoing -> "Outgoing"
         else -> "Incoming"
     }
-    val kindNoun = if (entry.kind == app.pulse.domain.model.CallKind.VIDEO) "video call" else "voice call"
-    val accentTint = if (missed) SubPageInk.Rose400 else BotanicalChrome.accent
-    val secondary = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
-    val chipBg = accentTint.copy(alpha = 0.14f)
-
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onPress)
-            .padding(horizontal = 10.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    val kind = if (entry.kind == app.pulse.domain.model.CallKind.VIDEO) "video" else "voice"
+    val secondary = BotanicalChrome.muted
+    val duration = entry.durationSec.takeIf { !missed && !declined && it > 0 }?.let(::callDurationLabel)
+    val stamp = callStamp(entry.startedAt)
+    BoxWithConstraints(
+        Modifier.fillMaxWidth().heightIn(min = 64.dp)
+            .clickable(role = Role.Button, onClickLabel = "Open chat", onClick = onPress)
+            .padding(horizontal = 12.dp, vertical = 9.dp),
     ) {
-        MirrorAvatar(
-            name = peerName,
-            color = entry.peer?.color,
-            isGroup = false,
-            groupId = "",
-            online = false,
-            showPresence = false,
-            sizeDp = 44,
-            cornerDp = 22,
-        )
-        Column(Modifier.weight(1f)) {
-            Text(
-                peerName,
-                color = SubPageInk.Zinc50,
-                fontSize = 14.5.sp,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+        val stack = maxWidth < 260.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.30f
+        val detail = listOfNotNull(stamp.takeIf { it.isNotBlank() }, duration).joinToString(" · ")
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            MirrorAvatar(
+                name = peerName, color = entry.peer?.color, isGroup = false, groupId = "",
+                online = false, showPresence = false, sizeDp = 42, cornerDp = 21,
             )
-            Spacer(Modifier.height(2.dp))
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                Box(
-                    Modifier
-                        .size(20.dp)
-                        .clip(CircleShape)
-                        .background(chipBg),
-                    contentAlignment = Alignment.Center,
-                ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(peerName, color = BotanicalChrome.text, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+                    val statusInk = if (missed || declined) Color(0xFFFFB6BD) else secondary
                     MirrorLucideIcon(
                         if (entry.outgoing) "LPhoneOutgoing" else "LPhoneIncoming",
-                        tint = accentTint,
-                        modifier = Modifier.size(12.dp),
+                        tint = statusInk, modifier = Modifier.size(15.dp),
                     )
+                    Text("$verb · $kind", color = statusInk, fontSize = 13.sp, lineHeight = 18.sp)
                 }
-                Text(
-                    "$verb $kindNoun",
-                    color = if (missed) SubPageInk.Rose400 else secondary,
-                    fontSize = 12.sp,
-                    fontWeight = if (missed) FontWeight.Medium else FontWeight.Normal,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                if (entry.kind == app.pulse.domain.model.CallKind.VIDEO) {
-                    MirrorLucideIcon("LVideo", tint = secondary, modifier = Modifier.size(14.dp))
-                }
+                if (stack && detail.isNotEmpty()) Text(detail, color = secondary, fontSize = 12.sp)
             }
-        }
-        Column(horizontalAlignment = Alignment.End) {
-            Text(
-                callStamp(entry.startedAt),
-                color = secondary,
-                fontSize = 11.sp,
-            )
-            if (!missed && entry.durationSec > 0) {
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    callDurationLabel(entry.durationSec),
-                    color = secondary,
-                    fontSize = 10.5.sp,
-                    fontWeight = FontWeight.Medium,
-                )
+            if (!stack && detail.isNotEmpty()) {
+                Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(stamp, color = secondary, fontSize = 12.sp)
+                    duration?.let { Text(it, color = secondary, fontSize = 12.sp) }
+                }
             }
         }
     }

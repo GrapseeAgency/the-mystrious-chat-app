@@ -42,10 +42,28 @@ enum ChatInk: String {
     }
 
     func medallion(ink side: CGFloat = 18, diameter: CGFloat = 38, strong: Bool = false) -> some View {
-        glyph(side).foregroundStyle(.white)
+        ChatInkControl(mark: self, side: side, diameter: diameter, strong: strong)
+    }
+}
+
+private struct ChatInkControl: View {
+    let mark: ChatInk
+    let side: CGFloat
+    let diameter: CGFloat
+    let strong: Bool
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.pulseRaisedContrast) private var raised
+
+    var body: some View {
+        let seasonal = theme.usesSeasonalChatChrome
+        let shape = RoundedRectangle(cornerRadius: 13, style: .continuous)
+        mark.glyph(side).foregroundStyle(seasonal ? Color.white : PulseSoftSurface.ink)
             .frame(width: diameter, height: diameter)
-            .background(Color.white.opacity(strong ? 0.17 : 0.095), in: Circle())
-            .overlay { if strong { Circle().strokeBorder(Color.white.opacity(0.38), lineWidth: 1) } }
+            .background(seasonal ? Color.white.opacity(strong ? 0.16 : 0.08)
+                                 : (strong ? PulseSoftSurface.selected : PulseSoftSurface.control), in: shape)
+            .overlay { if strong || raised {
+                shape.strokeBorder(raised ? PulseSoftSurface.strongStroke : PulseSoftSurface.stroke).allowsHitTesting(false)
+            } }
             .frame(minWidth: ChatMeasure.action, minHeight: ChatMeasure.action).contentShape(Rectangle())
     }
 }

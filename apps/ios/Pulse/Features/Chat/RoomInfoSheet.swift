@@ -37,6 +37,12 @@ struct RoomInfoSheet: View {
     var onOpenBookmark: ((String) -> Void)? = nil
 
     @Environment(\.pulseBotanicalTheme) private var season
+    @Environment(\.colorScheme) private var scheme
+    private var seasonal: Bool { season.usesSeasonalChatChrome }
+    private var contactInk: Color { seasonal ? .white : PulseSoftSurface.ink }
+    private var contactQuiet: Color { seasonal ? .white.opacity(0.77) : PulseSoftSurface.quiet }
+    private var contactAccent: Color { seasonal ? PulseTheme.emberGlowTop : PulseSoftSurface.accent }
+    private var contactMaterial: Color { seasonal ? PulseTheme.emberChrome : PulseSoftSurface.panel }
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
 
@@ -95,10 +101,10 @@ struct RoomInfoSheet: View {
                     switch phase {
                     case .loading:
                         HStack(spacing: 9) {
-                            if season.seasonalAppearance != nil {
+                            if seasonal {
                                 PulseSeasonImprint(theme: season, dark: true).frame(width: 24, height: 24)
                             } else {
-                                Image(systemName: "clock").accessibilityHidden(true)
+                                ChatInk.pending.glyph(20)
                             }
                             Text("Loading chat info…").font(.body)
                         }
@@ -116,9 +122,9 @@ struct RoomInfoSheet: View {
             }
             .background { PulseChatCanvas(.contact).ignoresSafeArea() }
             .fontDesign(.default)
-            .foregroundStyle(.white)
-            .tint(.white)
-            .environment(\.colorScheme, .dark)
+            .foregroundStyle(contactInk)
+            .tint(contactAccent)
+            .environment(\.colorScheme, seasonal ? .dark : scheme)
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $bookmarkOpen, onDismiss: {
                 let target = pendingBookmark
@@ -288,13 +294,13 @@ struct RoomInfoSheet: View {
                 primarySettings(detail)
                 contactPanel {
                     Button { privacySettingsOpen = true } label: {
-                        profileRow("Privacy and chat settings", icon: "shield.lefthalf.filled")
+                        profileRow("Privacy and chat settings", icon: .shield)
                     }
                     Button {
                         PulseHaptics.tap()
                         if let onOpenRoomTheme { onOpenRoomTheme() } else { themeOpen = true }
-                    } label: { profileRow("Chat theme", icon: "paintpalette") }
-                    Button { safetyOpen = true } label: { profileRow("Safety number", icon: "key") }
+                    } label: { profileRow("Chat theme", icon: .settings) }
+                    Button { safetyOpen = true } label: { profileRow("Safety number", icon: .shield) }
                 }
             }
             .padding(.horizontal, ChatMeasure.gutter)
@@ -319,13 +325,14 @@ struct RoomInfoSheet: View {
                 .accessibilityHidden(true)
                 .padding(.bottom, 4)
             Text(detail.isSelf == true ? displayName : person.name)
-                .font(.headline.weight(.semibold)).multilineTextAlignment(.center)
+                .font(.title3.weight(.semibold)).multilineTextAlignment(.center)
             if partner.id == viewerId { Text("You").font(.subheadline).foregroundStyle(.secondary) }
             else if let handle = person.username, !handle.isEmpty {
-                Text("@\(handle)").font(.subheadline).foregroundStyle(.white.opacity(0.71))
+                Text("@\(handle)").font(.subheadline).foregroundStyle(contactQuiet)
             }
         }
         .frame(maxWidth: .infinity)
+        .padding(.vertical, 10)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("native-chat-contact-identity")
     }
@@ -335,7 +342,7 @@ struct RoomInfoSheet: View {
             .buttonStyle(.plain)
             .padding(.horizontal, 12)
             .padding(.vertical, 2)
-            .background(Color(white: 0.064), in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+            .background(contactMaterial, in: RoundedRectangle(cornerRadius: 19, style: .continuous))
     }
 
     private var photoDownloadValue: String {
@@ -357,7 +364,7 @@ struct RoomInfoSheet: View {
                     mutePresetRow("Mute always", preset: "always")
                 }
             } label: {
-                profileRow("Notifications", icon: detail.isMutedNow ? "bell.slash" : "bell",
+                profileRow("Notifications", icon: detail.isMutedNow ? .bellOff : .bell,
                     value: detail.isMutedNow ? "Muted" : nil)
             }
             Menu {
@@ -370,17 +377,17 @@ struct RoomInfoSheet: View {
                     Text("Manually").tag(ChatPhotoPolicy.manual)
                 }
             } label: {
-                profileRow("Photo downloads", icon: "photo", value: photoDownloadValue)
+                profileRow("Photo downloads", icon: .photo, value: photoDownloadValue)
             }
             .accessibilityHint("Changes automatic photo downloads for all chats on this device")
             if onOpenBookmark != nil {
-                Button { bookmarkOpen = true } label: { profileRow("Bookmarks", icon: "bookmark") }
+                Button { bookmarkOpen = true } label: { profileRow("Bookmarks", icon: .bookmark) }
                     .accessibilityLabel("Bookmarked messages")
             }
             Toggle(isOn: Binding(get: { prefs.screenPrivacy[conversation.id] ?? true }, set: { setMyScreenPrivacy($0) })) {
-                profileRow("Screen privacy", icon: "lock", chevron: false)
+                profileRow("Screen privacy", icon: .lock, chevron: false)
             }
-            .tint(PulseTheme.emberGlowBottom)
+            .tint(contactAccent)
             .accessibilityLabel("Screen security for you")
             .accessibilityHint("Hides chat content when inactive, recording or mirroring. This is not a biometric chat lock.")
         }
@@ -415,20 +422,24 @@ struct RoomInfoSheet: View {
         }
     }
 
-    private func profileRow(_ title: String, icon: String, value: String? = nil, chevron: Bool = true) -> some View {
-        HStack(spacing: 10) {
-            Image(systemName: icon).font(.system(size: 16, weight: .regular)).frame(width: 21)
-                .accessibilityHidden(true)
-            Text(title).font(.subheadline)
+    private func profileRow(_ title: String, icon: ChatInk, value: String? = nil, chevron: Bool = true) -> some View {
+        HStack(spacing: 11) {
+            icon.glyph(17).foregroundStyle(contactAccent)
+                .frame(width: 31, height: 31)
+                .background(seasonal ? Color.white.opacity(0.09) : PulseSoftSurface.control,
+                    in: RoundedRectangle(cornerRadius: 10))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.subheadline.weight(.medium))
+                if let value { Text(value).font(.caption).foregroundStyle(contactQuiet) }
+            }
             Spacer(minLength: 4)
-            if let value { Text(value).font(.caption).foregroundStyle(.secondary) }
             if chevron {
-                Image(systemName: "chevron.right").font(.caption2.weight(.medium))
-                    .foregroundStyle(.white.opacity(0.45)).accessibilityHidden(true)
+                ChatInk.chevronRight.glyph(12).foregroundStyle(contactQuiet)
             }
         }
-        .foregroundStyle(.white)
-        .frame(minHeight: 53)
+        .foregroundStyle(contactInk)
+        .padding(.vertical, 3)
+        .frame(minHeight: 52)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
@@ -684,6 +695,9 @@ struct RoomSharedPhotoSection: View {
     @ObservedObject var prefs: PulsePrefs
     let conversationId: String
     var referenceLayout = false
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.pulseBotanicalTheme) private var season
+    private var soft: Bool { referenceLayout && !season.usesSeasonalChatChrome }
     var sharedGroups: (() -> Int?)? = nil
 
     @Environment(\.scenePhase) private var phase
@@ -726,17 +740,10 @@ struct RoomSharedPhotoSection: View {
                 let drawnCount = presentedPhotos.lazy.filter { drawnPhotoIDs.contains($0.id) }.count
                 VStack(alignment: .leading, spacing: 12) {
                     if visible {
-                        HStack(spacing: 5) {
-                            if referenceLayout {
-                                stat("Loaded messages", value: hasMediaVisit ? messages.filter { $0.kind != "system" }.count : nil,
-                                    context: "in loaded history")
-                                stat("Mutual groups", value: sharedGroups?(), context: "in common in your inbox")
-                                stat("Spaces", value: nil, context: "Shared space membership is not available")
-                            } else {
-                                stat("Loaded photos", value: photos.count)
-                                stat("Loaded links", value: messages.filter { $0.linkUrl != nil || $0.linkPreview != nil }.count)
-                                stat("Loaded pins", value: messages.filter { $0.pinnedAt != nil }.count)
-                            }
+                        if typeSize.isAccessibilitySize {
+                            VStack(spacing: 5) { stats(messages: messages, photos: photos) }
+                        } else {
+                            HStack(spacing: 5) { stats(messages: messages, photos: photos) }
                         }
                     }
                     VStack(alignment: .leading, spacing: 5) {
@@ -786,8 +793,8 @@ struct RoomSharedPhotoSection: View {
                     }
                     .font(.subheadline.weight(.semibold))
                     .padding(referenceLayout ? 8 : 7)
-                    .background(Color.white.opacity(referenceLayout ? 0.083 : 0.055),
-                                in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .background(soft ? PulseSoftSurface.panel : Color.white.opacity(referenceLayout ? 0.083 : 0.055),
+                                in: RoundedRectangle(cornerRadius: referenceLayout ? 19 : 14, style: .continuous))
                     .accessibilityElement(children: .contain)
                     .accessibilityValue("\(drawnCount) of \(presentedPhotos.count) shared photos loaded")
                     .accessibilityIdentifier("native-chat-contact-media")
@@ -823,6 +830,19 @@ struct RoomSharedPhotoSection: View {
         }
     }
 
+    @ViewBuilder private func stats(messages: [WireChatMessage], photos: [WireChatMessage]) -> some View {
+        if referenceLayout {
+            stat("Loaded messages", value: hasMediaVisit ? messages.filter { $0.kind != "system" }.count : nil,
+                context: "in loaded history")
+            stat("Mutual groups", value: sharedGroups?(), context: "in common in your inbox")
+            stat("Spaces", value: nil, context: "Shared space membership is not available")
+        } else {
+            stat("Loaded photos", value: photos.count)
+            stat("Loaded links", value: messages.filter { $0.linkUrl != nil || $0.linkPreview != nil }.count)
+            stat("Loaded pins", value: messages.filter { $0.pinnedAt != nil }.count)
+        }
+    }
+
     private func stat(_ title: String, value: Int?, context: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(title).font(.caption2).foregroundStyle(.secondary)
@@ -837,7 +857,8 @@ struct RoomSharedPhotoSection: View {
         .padding(.horizontal, 8)
         .padding(.vertical, 7)
         .frame(minHeight: referenceLayout ? 56 : nil, alignment: .leading)
-        .background(Color.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 10))
+        .background(soft ? PulseSoftSurface.panel : Color.white.opacity(0.09),
+            in: RoundedRectangle(cornerRadius: referenceLayout ? 15 : 10))
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text(context ?? ""))
     }
@@ -850,7 +871,7 @@ struct RoomSharedPhotoSection: View {
         } label: {
             let restricted = photoSettings.policy == .unmetered
             ZStack {
-                Image(systemName: "photo").font(.subheadline).foregroundStyle(.secondary)
+                ChatInk.photo.glyph(17).foregroundStyle(.secondary)
                 if photoSettings.session != nil &&
                     (photoSettings.policy == .any || (restricted && photoSettings.path.eligible)) {
                     ReviewedChatPhoto(session: session, message: photo,
@@ -874,8 +895,8 @@ struct RoomSharedPhotoSection: View {
                         .overlay { Text("+\(remaining)").font(.headline).foregroundStyle(.white) }
                 }
             }
-            .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
-            .clipShape(RoundedRectangle(cornerRadius: 8))
+            .background(soft ? PulseSoftSurface.control : Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
+            .clipShape(RoundedRectangle(cornerRadius: 10))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

@@ -15,7 +15,6 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.platform.LocalDensity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.delay
@@ -81,37 +80,31 @@ fun rememberRoomDeliveryMotion(
     return RoomMotionCues(sent.takeIf{enabled},incoming.takeIf{enabled})
 }
 
+/** An exact fresh receipt or a continuous incoming tail receives one short
+ * ease-out settle. Motion never changes sizing, alignment, or touch bounds. */
 @Composable
-fun Modifier.roomDeliveryInk(cue:RoomMotionCue?):Modifier{
-    val progress=remember{Animatable(1f)}
-    val density=LocalDensity.current
-    val gentle=LocalPulseGentleMotion.current
-    LaunchedEffect(cue){
-        if(cue?.claim()==true){
+fun Modifier.roomDeliveryInk(cue: RoomMotionCue?): Modifier {
+    val progress = remember { Animatable(1f) }
+    val gentle = LocalPulseGentleMotion.current
+    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+    LaunchedEffect(cue) {
+        if (cue?.claim() == true) {
             progress.snapTo(0f)
-            progress.animateTo(.64f,tween(160,easing=FastOutSlowInEasing))
-            progress.animateTo(1f,tween(260,easing=FastOutSlowInEasing))
+            progress.animateTo(1f, tween(if (gentle) 150 else 230, easing = FastOutSlowInEasing))
         } else progress.snapTo(1f)
     }
-    return graphicsLayer{
-        if(cue==null)return@graphicsLayer
-        val amplitude=if(gentle) .35f else 1f
-        val t=progress.value
-        val settle=(1f-t)*(1f-t)*amplitude
-        val rebound=if(t<.64f) (t/.64f)*(t/.64f) else (1f-t)/.36f
-        val lift=rebound.coerceIn(0f,1f)*amplitude
-        when(cue.direction){
-            RoomMotionDirection.SENT -> {
-                scaleX=1f-.038f*settle+.01f*lift
-                scaleY=1f-.055f*settle+.014f*lift
-            }
-            RoomMotionDirection.RECEIVED -> {
-                scaleX=1f-.026f*settle
-                scaleY=1f-.026f*settle
-                alpha=1f-.27f*settle
-                translationY=with(density){8.dp.toPx()}*settle
-            }
-        }
+    return graphicsLayer {
+        if (cue == null) return@graphicsLayer
+        val amount = (1f - progress.value) * if (gentle) .38f else 1f
+        val outgoing = cue.direction == RoomMotionDirection.SENT
+        transformOrigin = androidx.compose.ui.graphics.TransformOrigin(
+            pivotFractionX = if (outgoing != rtl) 1f else 0f,
+            pivotFractionY = 1f,
+        )
+        scaleX = 1f - .024f * amount
+        scaleY = 1f - .024f * amount
+        alpha = if (outgoing) 1f else 1f - .17f * amount
+        translationY = ((if (outgoing) 2 else 5).dp).toPx() * amount
     }
 }
 

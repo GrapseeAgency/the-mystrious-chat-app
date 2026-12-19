@@ -116,35 +116,23 @@ struct RoomDeliveryInk: ViewModifier {
         phase == .active && !systemReduced && !appReduced && intensity != .still
     }
 
-    private struct Frame { let x: CGFloat; let y: CGFloat; let alpha: Double; let offset: CGFloat }
-
-    private func frame(live: Bool) -> Frame {
-        let isSent = cue?.direction == .sent
-        let amplitude: Double = live ? (intensity == .gentle ? 0.35 : 1) : 0
-        let settle: Double = (1 - progress) * (1 - progress) * amplitude
-        let rebound: Double = progress < 0.64 ? pow(progress / 0.64, 2) : (1 - progress) / 0.36
-        let lift: Double = min(1, max(0, rebound)) * amplitude
-        let x: Double = isSent ? 1 - 0.038 * settle + 0.01 * lift : 1 - 0.026 * settle
-        let y: Double = isSent ? 1 - 0.055 * settle + 0.014 * lift : 1 - 0.026 * settle
-        return Frame(x: CGFloat(x), y: CGFloat(y), alpha: isSent ? 1 : 1 - 0.27 * settle,
-                     offset: CGFloat(isSent ? 0 : 8 * settle))
-    }
-
     private func animate(live: Bool) async {
         guard live, cue?.claim() == true else { progress = 1; return }
         progress = 0
         do { try await Task.sleep(for: .milliseconds(16)) } catch { return }
-        withAnimation(.timingCurve(0.2, 0.72, 0.22, 1, duration: 0.16)) { progress = 0.64 }
-        do { try await Task.sleep(for: .milliseconds(160)) } catch { return }
-        withAnimation(.easeOut(duration: 0.26)) { progress = 1 }
+        withAnimation(.timingCurve(0.21, 0.74, 0.28, 1, duration: 0.19)) { progress = 1 }
     }
 
     func body(content: Content) -> some View {
         let live = enabled && cue != nil
-        let values = frame(live: live)
-        return content.scaleEffect(x: values.x, y: values.y)
-            .opacity(values.alpha)
-            .offset(y: values.offset)
+        let rest = live ? (1 - progress) * (intensity == .gentle ? 0.42 : 1) : 0
+        let outgoing = cue?.direction == .sent
+        return content
+            // Acked echoes settle by 1pt, new incoming rows by 4pt. Nothing
+            // flies from a guessed composer point; corrections and rewinds
+            // never scale, bounce, or replay out of the viewport.
+            .opacity(outgoing ? 1 - 0.06 * rest : 1 - 0.18 * rest)
+            .offset(y: CGFloat((outgoing ? 1 : 4) * rest))
             .task(id: Presentation(cue: cue, enabled: enabled)) { await animate(live: live) }
     }
 }

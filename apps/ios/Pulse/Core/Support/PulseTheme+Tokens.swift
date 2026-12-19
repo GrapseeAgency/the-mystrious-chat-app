@@ -1163,53 +1163,51 @@ struct PulseSeasonalBackdrop: View {
 }
 
 
-/// Low-frequency, two-axis sunset light: ink near the bottom of the inbox; the
-/// contact card drops to black much earlier; conversation holds a copper horizon.
-/// No bitmap wallpaper or mockup pixels. Private per-room wallpaper still layers on top.
+/// Static tonal light on native first-party routes. No bitmap artwork,
+/// motion, blur sampling, or hit target. Personal room wallpaper layers over it.
 struct PulseChatCanvas: View {
-    enum Surface { case inbox, room, contact }
+    enum Surface { case inbox, room, contact, shell }
     let surface: Surface
     @Environment(\.pulseBotanicalTheme) private var theme
     @Environment(\.pulseRaisedContrast) private var raised
     @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.colorScheme) private var scheme
     init(room: Bool) { surface = room ? .room : .inbox }
     init(_ surface: Surface) { self.surface = surface }
 
-    private func ink(_ hex: String) -> Color { PulseUiThemeColor(hex: hex).color }
-    private func wash(_ keys: [(String, CGFloat)]) -> LinearGradient {
-        LinearGradient(stops: keys.map { .init(color: ink($0.0), location: $0.1) },
-                       startPoint: .top, endPoint: .bottom)
-    }
     var body: some View {
-        if theme.usesSeasonalChatChrome || (theme != .glass && (raised || contrast == .increased)) {
-            PulseSeasonalBackdrop()
-        } else {
-            ZStack {
-                switch surface {
-                case .room:
-                    wash([("#423936",0),("#5C4E4B",0.13),("#8B7673",0.20),("#624D43",0.35),
-                          ("#7C5340",0.44),("#583428",0.55),("#28191D",0.65),("#3A292A",0.80),("#251B1B",1)])
-                    wash([("#393132",0),("#675754",0.16),("#8D7874",0.22),("#88756D",0.35),
-                          ("#986E5A",0.45),("#84543F",0.55),("#493029",0.65),("#38292B",0.80),("#211B1D",1)])
-                        .mask(LinearGradient(colors: [.clear,.white], startPoint: .leading, endPoint: .trailing))
-                case .inbox:
-                    wash([("#806360",0),("#705854",0.13),("#48352F",0.28),("#291A15",0.42),
-                          ("#100A07",0.59),("#100908",0.87),("#030202",1)])
-                case .contact:
-                    wash([("#7F5F59",0),("#604B48",0.14),("#45342F",0.25),("#1F1816",0.37),
-                          ("#050303",0.49),("#000000",0.59)])
+        Group {
+            if theme.usesSeasonalChatChrome {
+                PulseSeasonalBackdrop(dark: scheme == .dark)
+            } else if raised || contrast == .increased {
+                PulseSoftSurface.floor
+            } else {
+                ZStack {
+                    PulseSoftSurface.floor
+                    LinearGradient(stops: canvasStops, startPoint: .topLeading, endPoint: .bottomTrailing)
                 }
-                // Keep the warm canvas and quiet it for increased contrast.
-                if raised || contrast == .increased { Color.black.opacity(0.30) }
             }
-            .accessibilityHidden(true)
-            .allowsHitTesting(false)
+        }
+        .accessibilityHidden(true)
+        .allowsHitTesting(false)
+    }
+
+    private var canvasStops: [Gradient.Stop] {
+        switch surface {
+        case .room:
+            return [.init(color: PulseSoftSurface.roomTop, location: 0),
+                    .init(color: PulseSoftSurface.horizon.opacity(scheme == .dark ? 0.44 : 0.43), location: 0.48),
+                    .init(color: PulseSoftSurface.floor, location: 1)]
+        case .inbox, .contact, .shell:
+            return [.init(color: PulseSoftSurface.shellTop, location: 0),
+                    .init(color: PulseSoftSurface.floor, location: surface == .contact ? 0.62 : 0.78)]
         }
     }
 }
 
-/// Authored subpages share the seasonal backdrop and a readable dark
-/// foreground. Non-seasonal appearances retain the previous page wash.
+
+/// Authored sheets share the quiet native plane by default. Explicit
+/// seasonal art and legacy scheme behavior stay available.
 private struct SeasonalSubpageModifier: ViewModifier {
     let adaptiveInk: Bool
     @Environment(\.pulseBotanicalTheme) private var theme
@@ -1220,7 +1218,8 @@ private struct SeasonalSubpageModifier: ViewModifier {
         let scheme: ColorScheme = seasonal && !adaptiveInk ? .dark : currentScheme
         content
             .background {
-                if seasonal { PulseSeasonalBackdrop(dark: scheme == .dark).ignoresSafeArea() }
+                if theme == .glass { PulseChatCanvas(.shell).ignoresSafeArea() }
+                else if seasonal { PulseSeasonalBackdrop(dark: scheme == .dark).ignoresSafeArea() }
                 else { PulseTheme.pageWash.ignoresSafeArea() }
             }
             .environment(\.colorScheme, scheme)

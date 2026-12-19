@@ -42,7 +42,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -58,12 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -784,22 +778,8 @@ internal fun MirrorRoot(
         if (comparison == null && themeComparison === requestedComparison) themeComparison = null
     }
 
-    // art-scene ::before breathe: opacity 1 -> 0.86 -> 1 over 7s (globals.css)
-    val breatheAlpha = if (app.pulse.ui.LocalPulseReducedMotion.current) {
-        1f
-    } else {
-        val sceneBreathe = rememberInfiniteTransition(label = "sceneBreathe")
-        val alpha by sceneBreathe.animateFloat(
-            initialValue = 1f,
-            targetValue = 0.86f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 3_500, easing = FastOutSlowInEasing),
-                repeatMode = RepeatMode.Reverse,
-            ),
-            label = "sceneBreatheAlpha",
-        )
-        alpha
-    }
+    val stillNavigation = app.pulse.ui.LocalPulseReducedMotion.current
+    val gentleNavigation = app.pulse.ui.LocalPulseGentleMotion.current
     MirrorRoomThemeComparisonHost(
         active = comparison != null,
         fraction = themeReveal,
@@ -839,7 +819,7 @@ internal fun MirrorRoot(
             .fillMaxSize()
             .then(botanicalSurface(
                 app.pulse.ui.LocalPulseUiTheme.current,
-                Modifier.background(MirrorArt.Bg).drawBehind { MirrorScene(this, breatheAlpha) },
+                Modifier.referenceScene(ReferenceScene.Shell),
             )),
     ) {
         // A room and its base tab stay composed for Back, privacy ownership, and
@@ -931,14 +911,14 @@ internal fun MirrorRoot(
                 } else AnimatedContent(
                     targetState = tab,
                     transitionSpec = {
-                        val dir = if (targetState.ordinal > initialState.ordinal) 1 else -1
-                        (
-                            slideInHorizontally(MirrorMotion.snappy()) { dir * it / 12 } +
-                                fadeIn(tween(160))
-                            ) togetherWith (
-                            slideOutHorizontally(tween(190, easing = FastOutLinearInEasing)) { -dir * it / 12 } +
-                                fadeOut(tween(140))
-                            )
+                        if (stillNavigation) {
+                            androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
+                        } else {
+                            val dir = if (targetState.ordinal > initialState.ordinal) 1 else -1
+                            val span = if (gentleNavigation) 70 else 34
+                            (slideInHorizontally(tween(170)) { dir * it / span } + fadeIn(tween(145))) togetherWith
+                                (slideOutHorizontally(tween(145)) { -dir * it / span } + fadeOut(tween(115)))
+                        }
                     },
                     label = "mirrorTabSlide",
                 ) { current ->
@@ -1271,18 +1251,18 @@ internal fun MirrorRoot(
 
         } // Base tab / story shell, still composed under the room.
 
-        // R73 - the room slides over the shell with the web's signature
-        // full-screen entrance (chat-room.tsx:3895 slide-up spring 320/34,
-        // exit slides back down). roomShown keeps the convo composed through
-        // the exit so the slide-down is visible.
+        // Keep the room composed for the short exit and preserve tab scroll.
+        // The visible layer is opaque; do not expose both routes to TalkBack.
         LaunchedEffect(openRoom, retiredRoom) {
             openRoom?.takeUnless { it.id == retiredRoom }?.let { roomShown = it }
         }
         AnimatedVisibility(
             modifier = coveredRouteSemantics,
             visible = roomCoversShell,
-            enter = slideInVertically(MirrorMotion.soft()) { it } + fadeIn(tween(90)),
-            exit = slideOutVertically(tween(210, easing = FastOutSlowInEasing)) { it } + fadeOut(tween(150)),
+            enter = if (stillNavigation) androidx.compose.animation.EnterTransition.None
+                else slideInVertically(tween(185, easing = FastOutSlowInEasing)) { it / if (gentleNavigation) 100 else 45 } + fadeIn(tween(150)),
+            exit = if (stillNavigation) androidx.compose.animation.ExitTransition.None
+                else slideOutVertically(tween(145)) { it / if (gentleNavigation) 100 else 45 } + fadeOut(tween(115)),
         ) {
             roomShown?.takeUnless { it.id == retiredRoom }?.let { shown ->
                 val convo = conversations.firstOrNull { it.id == shown.id } ?: shown
@@ -1524,54 +1504,6 @@ internal fun MirrorRoot(
         }
     }
     }
-}
-
-/**
- * art-scene (globals.css .art-scene, verbatim): the linear wash + TWO
- * elliptical horizon glows + the ::before breathing glow. The R62 port drew
- * the glows through a pivot scale that flung their centers far off-screen,
- * so the phone showed a flat wash while the web bloomed - fixed here by
- * translating to the glow center first, then scaling the unit circle.
- */
-private fun MirrorScene(scope: DrawScope, breatheAlpha: Float) {
-    // linear-gradient(180deg, #2b1c10 0%, #241609 30%, #170e07 58%, #0d0906 92%)
-    scope.drawRect(
-        Brush.verticalGradient(
-            0f to Color(0xFF2B1C10),
-            0.30f to Color(0xFF241609),
-            0.58f to Color(0xFF170E07),
-            0.92f to Color(0xFF0D0906),
-            1f to Color(0xFF0D0906),
-        ),
-    )
-    // radial-gradient(135% 44% at 50% 63%, glow1 0%, transparent 62%)
-    scope.sceneGlow(
-        core = Color(0x70BE6826),
-        cx = scope.size.width / 2f,
-        cy = scope.size.height * 0.63f,
-        rx = scope.size.width * 1.35f,
-        ry = scope.size.height * 0.44f,
-        fadeStop = 0.62f,
-    )
-    // radial-gradient(170% 64% at 50% 70%, glow2 0%, transparent 72%)
-    scope.sceneGlow(
-        core = Color(0x458A481C),
-        cx = scope.size.width / 2f,
-        cy = scope.size.height * 0.70f,
-        rx = scope.size.width * 1.70f,
-        ry = scope.size.height * 0.64f,
-        fadeStop = 0.72f,
-    )
-    // .art-scene::before: radial-gradient(100% 34% at 50% 63%, glow1 0%, transparent 58%)
-    scope.sceneGlow(
-        core = Color(0x70BE6826),
-        cx = scope.size.width / 2f,
-        cy = scope.size.height * 0.63f,
-        rx = scope.size.width,
-        ry = scope.size.height * 0.34f,
-        fadeStop = 0.58f,
-        alpha = breatheAlpha,
-    )
 }
 
 /**

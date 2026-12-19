@@ -34,6 +34,7 @@ struct ContactsView: View {
     @State private var activeLetter: String?
     @State private var railDragging = false
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.colorScheme) private var scheme
     @Environment(\.exploreProfileShellAllowsNavigation) private var shellAllowsExplore
 
     @MainActor private func canPresentExploreProfile() -> Bool {
@@ -41,7 +42,7 @@ struct ContactsView: View {
     }
 
     private var contactAccent: Color {
-        botanicalTheme.seasonalAppearance == nil ? .white : PulseTheme.emberGlowTop
+        botanicalTheme.usesSeasonalChatChrome ? PulseTheme.emberGlowTop : PulseSoftSurface.accent
     }
 
     var body: some View {
@@ -50,13 +51,10 @@ struct ContactsView: View {
             path = next
         })) {
             list
-            .background(
-                // PULSE EMBER (EMB-I): sunset ground, subtree pinned dark.
-                PulseSeasonalBackdrop().ignoresSafeArea()
-            )
-            .environment(\.colorScheme, .dark)
+            .background { PulseChatCanvas(.shell).ignoresSafeArea() }
+            .environment(\.colorScheme, botanicalTheme.usesSeasonalChatChrome ? .dark : scheme)
             .tint(contactAccent)
-            .navigationTitle("Contacts")
+            .navigationTitle("Explore")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -66,7 +64,7 @@ struct ContactsView: View {
                             viewModel.cancelOpening()
                             addContactOpen = true
                         } label: {
-                            Image(systemName: "person.badge.plus")
+                            ChatInk.account.glyph(20)
                         }
                         .accessibilityLabel("Add contact")
                         Button {
@@ -74,7 +72,7 @@ struct ContactsView: View {
                             viewModel.cancelOpening()
                             callsHistoryOpen = true
                         } label: {
-                            Image(systemName: "phone.badge.clock")
+                            ChatInk.call.glyph(20)
                         }
                         .accessibilityLabel("Call history")
                     }
@@ -185,6 +183,7 @@ struct ContactsView: View {
                         path.append(UserRoute(userId: person.id, name: person.name))
                     }).id(session.sessionGeneration)
                 }
+                .listRowBackground(PulseSoftSurface.panel)
                 if viewModel.loading && viewModel.users.isEmpty {
                     Section { ProgressView("Loading contacts…").tint(contactAccent) }
                 } else if let error = viewModel.errorText, viewModel.users.isEmpty {
@@ -224,7 +223,7 @@ struct ContactsView: View {
                     }
                 }
             }
-            .listStyle(.plain)
+            .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
             .overlay(alignment: .trailing) {
                 indexRail(proxy)
@@ -277,13 +276,13 @@ struct ContactsView: View {
                     Text(letter)
                         .font(.system(size: 9, weight: .bold, design: .rounded))
                         .monospacedDigit()
-                        .foregroundStyle(activeLetter == letter ? PulseTheme.emberGlowTop : Color.secondary)
+                        .foregroundStyle(activeLetter == letter ? contactAccent : PulseSoftSurface.quiet)
                         .frame(width: 20, height: 17)
                         .background {
                             // The active letter's selection (web
                             // layoutId="contacts-rail-bubble" analog).
                             if activeLetter == letter {
-                                Capsule().fill(PulseTheme.emberGlowTop.opacity(0.18))
+                                RoundedRectangle(cornerRadius: 7).fill(PulseSoftSurface.selected)
                             }
                         }
                         .contentShape(Rectangle())
@@ -291,7 +290,7 @@ struct ContactsView: View {
                 }
             }
             .padding(.vertical, 6)
-            .background(Capsule().fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
+            .background(PulseSoftSurface.panel, in: RoundedRectangle(cornerRadius: 11))
             // Gesture scope = the capsule strip ONLY - the full-width
             // frames below are pure layout and must stay swipe/tap
             // transparent to the rows beneath.
@@ -412,7 +411,7 @@ private struct ContactRow: View {
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
     private var contactAccent: Color {
-        botanicalTheme.seasonalAppearance == nil ? .white : PulseTheme.emberGlowTop
+        botanicalTheme.usesSeasonalChatChrome ? PulseTheme.emberGlowTop : PulseSoftSurface.accent
     }
 
     var body: some View {
@@ -463,8 +462,11 @@ private struct ContactRow: View {
                 if opening {
                     ProgressView().controlSize(.small).tint(contactAccent)
                 } else {
-                    Label("Chat", systemImage: "bubble.left.fill")
-                        .font(.footnote.weight(.semibold))
+                    Label {
+                        Text("Chat").font(.footnote.weight(.semibold))
+                    } icon: {
+                        ChatInk.message.glyph(15)
+                    }
                 }
             }
             .tint(contactAccent)
@@ -634,6 +636,12 @@ struct AnuxeveExplorePanel: View {
     @Environment(\.exploreProfileShellAllowsNavigation) private var shellAllowsProfile
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var contrast
+    private var soft: Bool { theme == .glass }
+    private var exploreInk: Color { soft ? PulseSoftSurface.ink : .primary }
+    private var exploreQuiet: Color { soft ? PulseSoftSurface.quiet : .secondary }
     private struct ExploreQuery:Hashable{
         let epoch:UUID
         let scope:String, text:String, after:String
@@ -764,12 +772,43 @@ struct AnuxeveExplorePanel: View {
             : AnyLayout(HStackLayout(spacing:8))
         VStack(alignment:.leading,spacing:12){
             if session.viewer != nil{
-                Button(opened ? "Close Explore":"Explore · discover people") {
+                Button {
                     if opened { resetExplore(); opened = false }
                     else if exploreScope != nil { opened = true }
+                } label: {
+                    HStack(spacing: 11) {
+                        ChatInk.explore.glyph(20)
+                            .foregroundStyle(soft ? PulseSoftSurface.accent : .accentColor)
+                            .frame(width: 36, height: 36)
+                            .background(soft ? PulseSoftSurface.control : Color.secondary.opacity(0.10),
+                                        in: RoundedRectangle(cornerRadius: 11))
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("Discover people")
+                                .font(.subheadline.weight(.semibold)).foregroundStyle(exploreInk)
+                            Text(opened ? "Discovery settings and results" : "Find people by name or username")
+                                .font(.footnote).foregroundStyle(exploreQuiet)
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 4)
+                        (opened ? ChatInk.close : ChatInk.chevronRight).glyph(14).foregroundStyle(exploreQuiet)
+                    }
+                    .padding(10)
+                    .frame(maxWidth: .infinity, minHeight: 54, alignment: .leading)
+                    .background(soft ? PulseSoftSurface.panel : Color.secondary.opacity(0.06),
+                                in: RoundedRectangle(cornerRadius: 16))
+                    .overlay {
+                        if raised || contrast == .increased {
+                            RoundedRectangle(cornerRadius: 16)
+                                .strokeBorder(soft ? PulseSoftSurface.strongStroke : Color.primary.opacity(0.7))
+                                .allowsHitTesting(false)
+                        }
+                    }
+                    .contentShape(Rectangle())
                 }
-                .buttonStyle(.borderless)
+                .buttonStyle(.plain)
                 .disabled(exploreScope == nil)
+                .accessibilityLabel(opened ? "Close Explore" : "Explore · discover people")
+                .accessibilityValue(opened ? "Expanded" : "Collapsed")
                 if opened{
                     if currentSettings, let saveError { Text(saveError).font(.caption).foregroundStyle(.secondary) }
                     if currentSettings,let error{Text(error).font(.caption);Button("Retry settings"){retry+=1}}
@@ -897,10 +936,10 @@ struct AnuxeveExplorePanel: View {
                                 let featured = people(onSpotlight: true, in: page, at: displayNow)
                                 if !featured.isEmpty {
                                     Text("Worldwide spotlights").font(.subheadline.weight(.semibold))
-                                    ForEach(featured){p in
-                                        Button(p.name+(p.username.map{" · @"+$0} ?? "")){
-                                            if let request { reviewProfile(p.id, in: request, spotlight: true) }
-                                        }.buttonStyle(.borderless).disabled(profileTap != nil)
+                                        .foregroundStyle(exploreInk)
+                                        .accessibilityAddTraits(.isHeader)
+                                    ForEach(featured) { person in
+                                        exploreResult(person, request: request, spotlight: true)
                                     }
                                 }
                                 if page.proof?.relevanceRanks?.contains(where: { $0 == 1 || $0 == 2 }) == true {
@@ -911,22 +950,8 @@ struct AnuxeveExplorePanel: View {
                                     Text(!after.isEmpty ? "No more people on this page." :
                                         (!query.isEmpty || regionQuery != nil ? "No people match these filters." : "No people are available in this view yet.")).font(.caption)
                                 }
-                                ForEach(people(onSpotlight: false, in: page, at: displayNow)){p in
-                                    Button{
-                                        if let request { reviewProfile(p.id, in: request, spotlight: false) }
-                                    }label:{
-                                        HStack{
-                                            PulseAvatar(name: p.name, color: PulseTheme.color(named: p.color), photoPath: p.avatar,
-                                                size: 36, subject: p.id)
-                                            VStack(alignment:.leading){Text(p.name);if let username=p.username{Text("@"+username).font(.caption).foregroundStyle(.secondary)}}
-                                            Spacer()
-                                            ExploreProfileIndexMark(checking: profileTap.map {
-                                                $0.query == request && $0.peer == p.id && !$0.spotlight
-                                            } ?? false)
-                                        }
-                                        .frame(minHeight:44)
-                                        .contentShape(Rectangle())
-                                    }.buttonStyle(.plain).disabled(profileTap != nil)
+                                ForEach(people(onSpotlight: false, in: page, at: displayNow)) { person in
+                                    exploreResult(person, request: request, spotlight: false)
                                 }
                             }else if browseKey != nil {
                                 ProgressView(reviewedPage == nil ? "Finding people…" : "Refreshing people…")
@@ -989,6 +1014,37 @@ struct AnuxeveExplorePanel: View {
             opened = false
         }
     }
+    private func exploreResult(_ person: AnuxeveDiscoveryPerson, request: ExploreQuery?, spotlight: Bool) -> some View {
+        let checking = profileTap.map {
+            $0.query == request && $0.peer == person.id && $0.spotlight == spotlight
+        } ?? false
+        return Button {
+            if let request { reviewProfile(person.id, in: request, spotlight: spotlight) }
+        } label: {
+            HStack(spacing: 11) {
+                PulseAvatar(name: person.name, color: PulseTheme.color(named: person.color), photoPath: person.avatar,
+                    size: 40, subject: person.id)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(person.name).font(.body.weight(.medium)).foregroundStyle(exploreInk)
+                    if let username = person.username, !username.isEmpty {
+                        Text("@" + username).font(.footnote).foregroundStyle(exploreQuiet)
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
+                if checking { ExploreProfileIndexMark(checking: true).accessibilityLabel("Confirming profile") }
+                else { ChatInk.chevronRight.glyph(14).foregroundStyle(exploreQuiet) }
+            }
+            .padding(.horizontal, 7)
+            .padding(.vertical, 5)
+            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(profileTap != nil)
+    }
+
     @ViewBuilder private func pageActions(_ q: ExploreQuery, _ shown: AnuxeveDiscoveryPage?,
                                           _ now: ContinuousClock.Instant) -> some View {
         if !q.after.isEmpty {

@@ -85,6 +85,7 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     private var quietDecorations:Bool{reduceMotion || prefs.reducedMotion || prefs.animationIntensity != .standard}
+    private var stillRoutes: Bool { reduceMotion || prefs.reducedMotion || prefs.animationIntensity == .still }
 
     private var chatDock: some View {
         PulseNativeChatDock(tab: tab, updatesOpen: updatesOpen, unread: session.dockUnreadCount,
@@ -126,12 +127,12 @@ struct RootView: View {
 
     private var rootLayers: some View {
         ZStack {
-            if prefs.uiTheme.seasonalAppearance != nil {
-                PulseSeasonalBackdrop().ignoresSafeArea()
-            }
+            PulseChatCanvas(.shell).ignoresSafeArea()
+            // A quiet native shell is the default. Explicit personal
+            // ambient modes remain available, underneath opaque content.
             AmbientFieldView(mode: prefs.ambientMode, dark: isDark, prefersStatic: quietDecorations)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .opacity(prefs.uiTheme.seasonalAppearance == nil ? 1 : 0.20)
+                .opacity(prefs.uiTheme.seasonalAppearance == nil ? 0.24 : 0.10)
 
             authenticatedShell
 
@@ -428,13 +429,12 @@ struct RootView: View {
 
     // ── R12 body decomposition ──────────────────────────────
 
-    /// Tab panels - exactly one mounted at a time (web §1): 220ms crossfade
-    /// with a ±24pt horizontal slide whose sign follows the travel direction;
-    /// reduced motion → fade only.
+    /// One native panel at a time; keep route motion short and reserved for
+    /// intentional destination switches, not signed content hydration.
     private var tabPanels: some View {
         ZStack {
             if updatesOpen {
-                UpdatesReaderView(session: session).id(session.sessionGeneration)
+                UpdatesReaderView(session: session).id(session.sessionGeneration).transition(.opacity)
             } else {
                 switch tab {
                 case .chats:
@@ -490,7 +490,8 @@ struct RootView: View {
         // carousels and the room's swipe-reply in control of their own
         // gestures; rooms opt out entirely inside the gesture.
         .simultaneousGesture(edgeSwipeGesture)
-        .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: tab)
+        .animation(stillRoutes ? nil : .easeOut(duration: 0.18), value: tab)
+        .animation(stillRoutes ? nil : .easeOut(duration: 0.16), value: updatesOpen)
     }
 
     /// R14 5-b - the swipe verdict: vertical-cancel (±45pt) + a real
@@ -1009,8 +1010,8 @@ struct RootView: View {
     }
 
     private var panelTransition: AnyTransition {
-        guard !reduceMotion else { return .opacity }
-        let slide = 24.0 * CGFloat(navDirection)
+        guard !stillRoutes else { return .identity }
+        let slide = (prefs.animationIntensity == .gentle ? 3.0 : 8.0) * CGFloat(navDirection)
         return .asymmetric(
             insertion: .opacity.combined(with: .offset(x: slide)),
             removal: .opacity.combined(with: .offset(x: -slide)),
@@ -1019,12 +1020,8 @@ struct RootView: View {
 }
 
 // ─────────────────────────────────────────────────────────────
-// The floating capsule dock - PULSE EMBER chrome (EMB-I): a 64pt dark
-// warm pill (white 8% ring) with the four registry tabs + More, and the
-// 56pt plus FAB floating to its right (compose). Active tab = the warm
-// ember cream (R94: web --art-text truth) icon + label with a 4pt red dot
-// under the icon; inactive = the ember dim (web --art-dim).
-// Routing, badges, the More menu, haptics and the wobble are unchanged.
+// Primary native destinations share a quiet tray. Profile remains the
+// detached plus action, exactly as in this product's navigation contract.
 // ─────────────────────────────────────────────────────────────
 private struct PulseNativeChatDock: View {
     let tab: PulseTab
@@ -1036,10 +1033,13 @@ private struct PulseNativeChatDock: View {
     @Environment(\.pulseRaisedContrast) private var raised
     @Environment(\.colorSchemeContrast) private var contrast
 
-    private var panel: Color {
-        if theme.seasonalAppearance != nil { return PulseTheme.emberChrome }
-        return Color(red: 0.16, green: 0.15, blue: 0.145)
-    }
+    @Environment(\.dynamicTypeSize) private var textSize
+    private var seasonal: Bool { theme.usesSeasonalChatChrome }
+    private var panel: Color { seasonal ? PulseTheme.emberChrome : PulseSoftSurface.panel }
+    private var dockInk: Color { seasonal ? .white : PulseSoftSurface.ink }
+    private var dockQuiet: Color { seasonal ? .white.opacity(0.77) : PulseSoftSurface.quiet }
+    private var selectedPlane: Color { seasonal ? PulseTheme.emberGlowTop.opacity(0.16) : PulseSoftSurface.selected }
+    private let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
 
     private var stronger: Bool { raised || contrast == .increased }
 
@@ -1053,18 +1053,18 @@ private struct PulseNativeChatDock: View {
             }
             .padding(.horizontal, 4)
             .frame(minHeight: ChatMeasure.dock)
-            .background(panel, in: Capsule())
-            .overlay { Capsule().strokeBorder(.white.opacity(stronger ? 0.40 : 0.08), lineWidth: 0.75) }
+            .background(panel, in: shape)
+            .overlay { shape.strokeBorder(stronger ? PulseSoftSurface.strongStroke : PulseSoftSurface.stroke, lineWidth: 1) }
 
             Button {
                 PulseHaptics.tap()
                 onTab(.profile)
             } label: {
-                ChatInk.plus.glyph(22).foregroundStyle(.white)
+                ChatInk.plus.glyph(23).foregroundStyle(dockInk)
                     .frame(width: ChatMeasure.dock, height: ChatMeasure.dock)
-                    .background(panel, in: Circle())
-                    .overlay { Circle().strokeBorder(.white.opacity(!updatesOpen && tab == .profile ? 0.65 : 0.08), lineWidth: 1) }
-                    .contentShape(Circle())
+                    .background(!updatesOpen && tab == .profile ? selectedPlane : panel, in: shape)
+                    .overlay { shape.strokeBorder(stronger ? PulseSoftSurface.strongStroke : PulseSoftSurface.stroke, lineWidth: 1) }
+                    .contentShape(shape)
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Profile")
@@ -1072,10 +1072,10 @@ private struct PulseNativeChatDock: View {
             .accessibilityAddTraits(!updatesOpen && tab == .profile ? .isSelected : [])
         }
         .fontDesign(.default)
-        .frame(maxWidth: 342)
+        .frame(maxWidth: 358)
         .padding(.horizontal, ChatMeasure.gutter)
         .padding(.bottom, 4)
-        .shadow(color: .black.opacity(0.36), radius: 8, y: 3)
+        .shadow(color: .black.opacity(0.10), radius: 7, y: 2)
     }
 
     private func destination(_ title: String, _ mark: ChatInk, selected: Bool, badge: Int = 0,
@@ -1092,10 +1092,15 @@ private struct PulseNativeChatDock: View {
                         Circle().fill(PulseTheme.emberRed).frame(width: 7, height: 7).offset(x: 1, y: 0)
                     }
                 }
-                Text(title).font(.caption2.weight(selected ? .semibold : .regular))
-                    .lineLimit(1).minimumScaleFactor(0.75)
+                .frame(width: 38, height: 26)
+                .background(selected ? selectedPlane : .clear,
+                    in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                if !textSize.isAccessibilitySize {
+                    Text(title).font(.caption2.weight(selected ? .semibold : .medium))
+                        .lineLimit(1).minimumScaleFactor(0.80)
+                }
             }
-            .foregroundStyle(.white.opacity(selected || stronger ? 1 : 0.70))
+            .foregroundStyle(selected || stronger ? dockInk : dockQuiet)
             .frame(maxWidth: .infinity, minHeight: 48)
             .contentShape(Rectangle())
         }

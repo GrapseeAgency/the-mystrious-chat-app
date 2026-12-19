@@ -1566,6 +1566,9 @@ struct MirrorProfileView: View {
     @State private var sharePresented = false
     @State private var shareBody = ""
     @Environment(\.exploreProfileShellAllowsNavigation) private var shellAllowsExploreProfile
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.pulseRaisedContrast) private var raised
+    private var soft: Bool { theme == .glass }
 
     @MainActor private func canPresentExploreProfile() -> Bool {
         shellAllowsExploreProfile() && !coverKebabOpen && !sharePresented
@@ -1575,6 +1578,26 @@ struct MirrorProfileView: View {
         ZStack(alignment: .topTrailing) {
             ScrollView {
                 VStack(spacing: 0) {
+                    HStack(spacing: 8) {
+                        Text("Profile").font(.largeTitle.weight(.semibold))
+                            .foregroundStyle(soft ? PulseSoftSurface.ink : MirrorArt.text)
+                            .accessibilityAddTraits(.isHeader)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Button(action: onSettings) {
+                            ChatInk.settings.glyph(19)
+                                .foregroundStyle(soft ? PulseSoftSurface.accent : MirrorArt.text)
+                                .frame(width: 44, height: 44)
+                                .background(soft ? PulseSoftSurface.control : MirrorArt.chip, in: Circle())
+                                .overlay {
+                                    if raised { Circle().strokeBorder(PulseSoftSurface.strongStroke).allowsHitTesting(false) }
+                                }
+                                .contentShape(Circle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Settings")
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 10)
                     MirrorProfileCover(session: session, subject: model.profile?.id, coverPath: model.profile?.coverImage,
                         scene: profileScene, atmosphere: profileAtmosphere, style: profileStyle,
                         onKebab: { coverKebabOpen = true })
@@ -1588,6 +1611,7 @@ struct MirrorProfileView: View {
                         }
                 }
                 .frame(maxWidth: 560)
+                .padding(.bottom, 20)
                 .frame(maxWidth: .infinity)
             }
             if coverKebabOpen {
@@ -1614,6 +1638,10 @@ struct MirrorProfileView: View {
                 )
             }
         }
+        .background {
+            if soft { PulseChatCanvas(.shell).environment(\.colorScheme, .dark) }
+        }
+        .environment(\.colorScheme, .dark)
         .sheet(isPresented: $sharePresented) {
             ActivityShareSheet(items: [shareBody])
         }
@@ -1672,9 +1700,10 @@ private struct MirrorProfileCover: View {
             .modifier(ProfileCoverDepth(layout: style?.layout, mood: style?.mood))
             .clipped()
             Button(action: onKebab) {
-                Image(systemName: "ellipsis")
-                    .font(.system(size: 18)).foregroundColor(MirrorArt.text)
-                    .frame(width: 40, height: 40).background(MirrorArt.chip).clipShape(Circle())
+                ChatInk.more.glyph(19).foregroundStyle(.white)
+                    .frame(width: 44, height: 44)
+                    .background(Color.black.opacity(0.55), in: Circle())
+                    .contentShape(Circle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Profile menu")
@@ -1715,7 +1744,9 @@ private struct MirrorProfileIdentity: View {
 
             HStack(spacing: 6) {
                 Text(model.profile?.name ?? session.viewer?.name ?? "")
-                    .font(.system(size: 22, weight: .bold)).foregroundColor(MirrorArt.text)
+                    .font(.title2.weight(.semibold)).foregroundStyle(MirrorArt.text)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
                 ProfileVerifiedNameMark(badge: verifiedProfile)
             }
             .padding(.top, 8)
@@ -1724,10 +1755,9 @@ private struct MirrorProfileIdentity: View {
             let handle = MirrorHandleText(model: model, session: session)
             PremiumProfileHandle(text: handle.isEmpty ? "No handle yet" : "@" + handle,
                 enabled: !handle.isEmpty && profileStyle?.nameMotion == true, tint: MirrorArt.accent2)
-                .font(.system(size: 13, weight: .semibold)).foregroundColor(MirrorArt.accent2)
-                .padding(.horizontal, 12).padding(.vertical, 6)
-                .background(MirrorArt.chip).clipShape(Capsule())
-                .padding(.top, 10)
+                .font(.subheadline.weight(.medium)).foregroundStyle(MirrorArt.textSoft)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 4)
 
             if let owner=session.viewer?.id {
                 ProfileHeaderAudioBar(audio:headerAudio,scope:
@@ -1745,6 +1775,14 @@ private struct MirrorProfileIdentity: View {
                 userId: session.viewer?.id,
                 onEdit: { editOpen = true })
 
+            MirrorSectionLabel(text: "Saved")
+            MirrorCard {
+                Button(action: onSaved) {
+                    MirrorAccountRow(icon: "bookmark", iconTint: MirrorArt.starAmber, title: "Saved messages",
+                        subtitle: "Open your saved messages", titleTint: MirrorArt.text)
+                }.buttonStyle(.plain)
+            }
+
             MirrorStatsCardView(model: model)
             if let owner = session.viewer?.id {
                 AnuxeveMembershipPanel(session: session, subject: owner).id(session.sessionGeneration)
@@ -1760,15 +1798,7 @@ private struct MirrorProfileIdentity: View {
                 onExploreProfile(person.id)
             }).id(session.sessionGeneration)
 
-            MirrorSectionLabel(text: "SAVED")
-            MirrorCard {
-                Button(action: onSaved) {
-                    MirrorAccountRow(icon: "star", iconTint: MirrorArt.starAmber, title: "Saved messages",
-                        subtitle: "Open your saved messages", titleTint: MirrorArt.text)
-                }.buttonStyle(.plain)
-            }
-
-            MirrorSectionLabel(text: "SETTINGS")
+            MirrorSectionLabel(text: "Settings")
             MirrorCard {
                 Button(action: onSettings) {
                     MirrorAccountRow(icon: "gearshape", iconTint: MirrorArt.accent, title: "Settings",
@@ -1786,7 +1816,7 @@ private struct MirrorProfileIdentity: View {
                 .accessibilityHint("Turns off the preview and returns to the full app shell")
             }
 
-            MirrorSectionLabel(text: "ACCOUNT")
+            MirrorSectionLabel(text: "Account")
             MirrorCard {
                 // R106 - Copy account ID is LIVE: real UIPasteboard copy with
                 // an honest toast (web parity: title="Copy account ID").
@@ -1895,61 +1925,73 @@ private struct MirrorProfilePills: View {
     let onEdit: () -> Void
 
     var body: some View {
-        ViewThatFits(in:.horizontal){
-            HStack(spacing:10){pills}
-            VStack(spacing:8){pills}
-        }.padding(.top,14)
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) { actions }.fixedSize(horizontal: true, vertical: false)
+            VStack(alignment: .leading, spacing: 7) { actions }
+        }
+        .padding(.top, 12)
     }
 
-    @ViewBuilder private var pills:some View {
-            Button(action: onEdit) {
-                HStack(spacing: 8) {
-                    Image(systemName: "pencil").font(.subheadline.weight(.semibold)).foregroundColor(MirrorArt.pillInk)
-                    Text("Edit profile").font(.subheadline.weight(.semibold)).foregroundColor(MirrorArt.pillInk)
-                }
-                .padding(.horizontal, 16).padding(.vertical,7).frame(minHeight:44)
-                .background(MirrorArt.fabGradient).clipShape(Capsule())
+    @ViewBuilder private var actions: some View {
+        Button(action: onEdit) { action("Edit profile", icon: "pencil", primary: true) }
+            .buttonStyle(.plain)
+        if !handle.isEmpty, userId != nil {
+            ShareLink(item: ProfileView.shareMessage(handle: handle, userId: userId)) {
+                action("Share profile", icon: "square.and.arrow.up", primary: false)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Edit profile")
-            .accessibilityHint("Opens the profile editor")
-            if !handle.isEmpty,userId != nil{
-                ShareLink(item: ProfileView.shareMessage(handle: handle, userId: userId)) {
-                    HStack(spacing: 8) {
-                        Image(systemName: "dot.radioworld.left.and.right").font(.system(size: 13)).foregroundColor(MirrorArt.text)
-                        Text("Share").font(.subheadline.weight(.semibold)).foregroundColor(MirrorArt.text)
-                    }
-                    .padding(.horizontal, 16).padding(.vertical,7).frame(minHeight:44)
-                    .background(MirrorArt.chip).clipShape(Capsule())
-                }
-                .accessibilityLabel("Share profile, find me on Pulse at \(handle)")
-            }else{
-                Button(action:onEdit){
-                    Label("Add a handle to share",systemImage:"square.and.arrow.up")
-                        .font(.subheadline.weight(.semibold))
-                        .padding(.horizontal,14).frame(minHeight:44)
-                        .background(MirrorArt.chip).clipShape(Capsule())
-                }.buttonStyle(.plain)
-            }
+            .accessibilityLabel("Share profile, find me on Pulse at \(handle)")
+        }
+    }
+
+    private func action(_ title: String, icon: String, primary: Bool) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 14)
+        return Label(title, systemImage: icon)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(primary ? MirrorArt.pillInk : MirrorArt.text)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 6)
+            .frame(minHeight: 44)
+            .background(primary ? MirrorArt.accent2 : MirrorArt.chip, in: shape)
+            .contentShape(shape)
     }
 }
 
-/// 4 column stats card (messages / rooms / coins / since).
 private struct MirrorStatsCardView: View {
     @ObservedObject var model: MirrorViewModel
+    @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.pulseRaisedContrast) private var raised
 
     var body: some View {
-        HStack(spacing: 0) {
-            MirrorStatCell(value: model.stats?.messages.map { String($0) } ?? "—", label: "MESSAGES", tint: MirrorArt.text)
-            MirrorStatCell(value: model.stats?.chats.map { String($0) } ?? "—", label: "ROOMS", tint: MirrorArt.text)
-            MirrorStatCell(value: model.coins.map { String($0) } ?? "—", label: "COINS", tint: MirrorArt.accent)
-            MirrorStatCell(value: MirrorSince.short(model.stats?.joinedAt), label: "SINCE", tint: MirrorArt.text, small: true)
+        let soft = theme == .glass
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), alignment: .leading), count: textSize >= .xxxLarge ? 1 : 2),
+                  alignment: .leading, spacing: 12) {
+            stat("Messages", model.stats?.messages.map { String($0) })
+            stat("Chats", model.stats?.chats.map { String($0) })
+            stat("Coins", model.coins.map { String($0) })
+            stat("Joined", MirrorSince.short(model.stats?.joinedAt))
         }
-        .padding(.vertical, 16)
-        .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(MirrorArt.hairline))
-        .background(MirrorArt.panel)
-        .clipShape(RoundedRectangle(cornerRadius: 24))
-        .padding(.top, 16)
+        .padding(14)
+        .background(soft ? PulseSoftSurface.panel : MirrorArt.panel, in: RoundedRectangle(cornerRadius: 18))
+        .overlay {
+            if raised {
+                RoundedRectangle(cornerRadius: 18).strokeBorder(soft ? PulseSoftSurface.strongStroke : Color.white.opacity(0.7))
+                    .allowsHitTesting(false)
+            }
+        }
+        .padding(.top, 14)
+    }
+
+    private func stat(_ label: String, _ value: String?) -> some View {
+        let display = value.flatMap { $0.isEmpty ? nil : $0 }
+        return VStack(alignment: .leading, spacing: 3) {
+            Text(label).font(.footnote).foregroundStyle(MirrorArt.textSoft)
+            Text(display ?? "—").font(.body.weight(.semibold)).foregroundStyle(MirrorArt.text)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityValue(display ?? "Unavailable")
     }
 }
 
@@ -2018,11 +2060,11 @@ struct MirrorAccountRow: View {
             Image(systemName: icon).font(.system(size: 17)).foregroundColor(iconTint)
                 .frame(width: 44, height: 44).background(MirrorArt.chip).clipShape(Circle())
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 15, weight: .semibold)).foregroundColor(titleTint)
-                Text(subtitle).font(.system(size: 12)).foregroundColor(MirrorArt.dim).lineLimit(1)
+                Text(title).font(.body.weight(.medium)).foregroundColor(titleTint)
+                Text(subtitle).font(.footnote).foregroundColor(MirrorArt.dim).fixedSize(horizontal: false, vertical: true)
             }
-            Spacer()
-            Image(systemName: "chevron.right").font(.system(size: 13)).foregroundColor(MirrorArt.faint)
+            Spacer(minLength: 4)
+            ChatInk.chevronRight.glyph(14).foregroundStyle(MirrorArt.faint)
         }
         .padding(.horizontal, 14).padding(.vertical, 12)
     }

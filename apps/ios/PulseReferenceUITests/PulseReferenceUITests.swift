@@ -314,7 +314,7 @@ final class PulseReferenceUITests: XCTestCase {
             case "updates":
                 require(app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "For You")).firstMatch)
             case "explore":
-                require(app.navigationBars["Contacts"])
+                require(app.navigationBars["Explore"])
             case "profile":
                 require(app.staticTexts["Sam Rivera"])
             default: XCTFail("Unrecognized dock destination")

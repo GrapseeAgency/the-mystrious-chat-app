@@ -268,18 +268,21 @@ public struct UnreadBadge: View {
 /// Ember: 11pt white 40% on a white 8% glass capsule.
 public struct CapsuleLabel: View {
     public let text: String
+    @Environment(\.pulseBotanicalTheme) private var theme
 
     public init(_ text: String) {
         self.text = text
     }
 
     public var body: some View {
+        let soft = !theme.usesSeasonalChatChrome
         Text(text)
-            .font(.system(size: 11, weight: .medium))
-            .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.40)))
+            .font(.caption2.weight(.medium))
+            .foregroundStyle(soft ? PulseSoftSurface.quiet : PulseTheme.emberText.opacity(0.84))
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
-            .background(Capsule().fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.08))))
+            .background(soft ? PulseSoftSurface.panel : PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.08)),
+                in: RoundedRectangle(cornerRadius: 7))
     }
 }
 
@@ -624,13 +627,15 @@ struct StoryRingCell: View {
 
     var compact = false
     var storyCount = 0
+    @Environment(\.pulseBotanicalTheme) private var theme
+    private var soft: Bool { compact && !theme.usesSeasonalChatChrome }
 
     enum Ring { case unseen, seen, none }
 
     private var cardSize: CGSize {
         compact ? ChatMeasure.story : CGSize(width: 64, height: 88)
     }
-    private var corner: CGFloat { compact ? 8 : 14 }
+    private var corner: CGFloat { compact ? 13 : 14 }
 
     var body: some View {
         Button(action: onPress) {
@@ -641,8 +646,8 @@ struct StoryRingCell: View {
                     storyCard
                 }
                 Text(label)
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(Color.white.opacity(0.90))
+                    .font(.caption2.weight(.medium))
+                    .foregroundStyle(soft ? PulseSoftSurface.ink : .white.opacity(0.90))
                     .lineLimit(1)
                     .frame(width: compact ? ChatMeasure.story.width : 68)
             }
@@ -655,14 +660,13 @@ struct StoryRingCell: View {
     private var youTile: some View {
         ZStack {
             RoundedRectangle(cornerRadius: compact ? corner : 28)
-                .fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(compact ? 0.025 : 0.08)))
+                .fill(soft ? PulseSoftSurface.panel : PulseTheme.emberQuietFill(fallback: Color.white.opacity(compact ? 0.025 : 0.08)))
             RoundedRectangle(cornerRadius: compact ? corner : 28)
-                .strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(compact ? 0.045 : 0.12)), lineWidth: 1)
-            Image(systemName: "plus")
-                .font(.system(size: compact ? 11 : 20, weight: .medium))
-                .foregroundStyle(PulseTheme.emberGlassIcon)
-                .padding(compact ? 6 : 0)
-                .background(compact ? Color.white.opacity(0.12) : .clear, in: Circle())
+                .strokeBorder(soft ? PulseSoftSurface.stroke : PulseTheme.emberQuietRim(fallback: Color.white.opacity(compact ? 0.045 : 0.12)), lineWidth: 1)
+            ChatInk.plus.glyph(compact ? 15 : 20)
+                .foregroundStyle(soft ? PulseSoftSurface.accent : PulseTheme.emberGlassIcon)
+                .padding(compact ? 7 : 0)
+                .background(compact ? (soft ? PulseSoftSurface.control : .white.opacity(0.12)) : .clear, in: Circle())
         }
         .frame(width: compact ? cardSize.width : 56, height: compact ? cardSize.height : 56)
     }
@@ -674,7 +678,7 @@ struct StoryRingCell: View {
             .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: corner, style: .continuous)
-                    .strokeBorder(compact ? AnyShapeStyle(Color.white.opacity(ring == .unseen ? 0.64 : 0.25)) :
+                    .strokeBorder(compact ? AnyShapeStyle(soft && ring == .unseen ? PulseSoftSurface.accent : Color.white.opacity(ring == .unseen ? 0.64 : 0.25)) :
                         (ring == .unseen ? AnyShapeStyle(PulseTheme.emberSignalGradient) : AnyShapeStyle(Color.white.opacity(0.22))), lineWidth: compact ? 1 : 2),
             )
             .overlay(alignment: .topTrailing) {

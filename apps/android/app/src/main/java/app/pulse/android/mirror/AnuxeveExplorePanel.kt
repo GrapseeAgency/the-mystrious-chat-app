@@ -2,6 +2,16 @@ package app.pulse.android.mirror
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.platform.LocalFocusManager
@@ -66,13 +76,11 @@ internal fun AnuxeveExplorePanel(
     var signed by remember(repository, owner, epoch) { mutableStateOf<PulseRepository?>(null) }
     val bound = signed
     if (bound == null) {
-        TextButton(enabled = epoch != null && canPresentProfile(), onClick = {
+        DiscoveryEntry(expanded = false, enabled = epoch != null && canPresentProfile(), onClick = {
             if (epoch != null && repository.attachmentSessionKey() == epoch && canPresentProfile()) {
                 signed = repository.boundExplore()
             }
-        }) {
-            Text("Explore · discover people")
-        }
+        })
         return
     }
     key(bound) {
@@ -347,8 +355,11 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
     }
     val visibleError=pageError.takeIf{browse!=null&&pageIdentity==browse}
     if(!current())return
-    Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-        TextButton(onClick = ::closeExplore) { Text("Close Explore") }
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        DiscoveryEntry(expanded = true, enabled = true, contained = true, onClick = ::closeExplore)
         saveError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
         if(error!=null){
             Text(error.orEmpty());TextButton(onClick={retry++}){Text("Retry settings")};return@Column
@@ -363,12 +374,26 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
             return@Column
         }
         val pref=draft?:saved
-        Text(confirmedDiscoveryLabel(saved, supportsRegionFilter), style = MaterialTheme.typography.titleSmall)
-        Text("Choose who can discover you. These saved settings do not use device location.",style=MaterialTheme.typography.bodySmall)
-        FlowRow(horizontalArrangement=Arrangement.spacedBy(4.dp)){
-            listOf("off" to "Hidden","region" to "Nearby","global" to "Worldwide").forEach{(mode,label)->
-                FilterChip(selected=pref.visibility==mode,onClick={retireDirectory();draft=pref.copy(visibility=mode,region=if(mode=="region")pref.region?:"" else null,
-                    worldwideRegion=pref.worldwideRegion.takeIf { mode=="global" })},label={Text(label)},enabled=!busy)
+        Text("Discovery privacy", color = BotanicalChrome.text,
+            style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+        Text(confirmedDiscoveryLabel(saved, supportsRegionFilter), color = BotanicalChrome.text,
+            style = MaterialTheme.typography.bodyMedium)
+        Text("Choose who can discover you. These saved settings do not use device location.",
+            color = BotanicalChrome.muted, style = MaterialTheme.typography.bodySmall)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            listOf("off" to "Hidden", "region" to "Nearby", "global" to "Worldwide").forEach { (mode, label) ->
+                FilterChip(
+                    selected = pref.visibility == mode,
+                    onClick = {
+                        retireDirectory()
+                        draft = pref.copy(visibility = mode, region = if (mode == "region") pref.region ?: "" else null,
+                            worldwideRegion = pref.worldwideRegion.takeIf { mode == "global" })
+                    },
+                    label = { Text(label) },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    enabled = !busy,
+                )
             }
         }
         if(pref.visibility=="region")OutlinedTextField(value=pref.region.orEmpty(),onValueChange={retireDirectory();draft=pref.copy(region=it.take(64))},label={Text("Province or state")},singleLine=true,enabled=!busy,modifier=Modifier.fillMaxWidth())
@@ -437,13 +462,17 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                     }) { after = ""; browseRetry++ }
                 }
             }
+            Text("Find people", color = BotanicalChrome.text,
+                style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             val searchKeys = KeyboardOptions(imeAction = ImeAction.Search)
             val searchActions = KeyboardActions(onSearch = { submitSearch() })
             OutlinedTextField(input, { text ->
                 input = text
                 if (!fieldsMatch()) retireDirectory()
             }, label = { Text("Name or @username") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                isError = issue != null, keyboardOptions = searchKeys, keyboardActions = searchActions)
+                isError = issue != null, shape = RoundedCornerShape(16.dp),
+                leadingIcon = { MirrorLucideIcon("LSearch", BotanicalChrome.muted, Modifier.size(18.dp)) },
+                keyboardOptions = searchKeys, keyboardActions = searchActions)
             if (hasRegionQuery()) {
                 OutlinedTextField(regionInput, {
                     regionInput = it.take(64)
@@ -478,13 +507,12 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
             else visiblePage?.let { result ->
                 val currentSpotlights = result.peopleOnSurface(spotlight = true, now = displayNow)
                 if(currentSpotlights.isNotEmpty()){
-                    Text("Worldwide spotlights",style=MaterialTheme.typography.titleSmall)
-                    currentSpotlights.forEach{p->
-                        TextButton(onClick={
-                            if (page === result) reviewProfile(p.id, spotlight = true)
-                        },
-                            enabled = profileTap == null, modifier=Modifier.fillMaxWidth()){
-                            Text(p.name+(p.username?.let{" · @$it"}?:""))
+                    Text("Worldwide spotlights", style = MaterialTheme.typography.titleSmall,
+                        color = BotanicalChrome.text, modifier = Modifier.semantics { heading() })
+                    currentSpotlights.forEach { person ->
+                        DiscoverPersonRow(person, enabled = profileTap == null,
+                            checking = profileTap?.let { it.query == browse && it.peer == person.id && it.spotlight } == true) {
+                            if (page === result) reviewProfile(person.id, spotlight = true)
                         }
                     }
                 }
@@ -497,18 +525,10 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                         else if(query.isNotEmpty()||regionQuery!=null) "No people match these filters."
                         else "No people are available in this view yet.")
                 }
-                result.peopleOnSurface(spotlight = false, now = displayNow).forEach{p->
-                    TextButton(onClick={ if (page === result) reviewProfile(p.id, spotlight = false) },
-                        enabled = profileTap == null, modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
-                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp),
-                            verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
-                            MirrorAvatar(p.name,p.color,false,"",false,false,36,18,photo=p.avatar)
-                            Column(Modifier.weight(1f)){
-                                Text(p.name)
-                                p.username?.takeIf{it.isNotBlank()}?.let{Text("@"+it,style=MaterialTheme.typography.bodySmall)}
-                            }
-                            ExploreProfileIndexMark(profileTap?.let { it.query == browse && it.peer == p.id && !it.spotlight } == true)
-                        }
+                result.peopleOnSurface(spotlight = false, now = displayNow).forEach { person ->
+                    DiscoverPersonRow(person, enabled = profileTap == null,
+                        checking = profileTap?.let { it.query == browse && it.peer == person.id && !it.spotlight } == true) {
+                        if (page === result) reviewProfile(person.id, spotlight = false)
                     }
                 }
             }
@@ -525,6 +545,57 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun DiscoveryEntry(expanded: Boolean, enabled: Boolean, contained: Boolean = false, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().then(if (contained) Modifier else Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+            .profileSeasonalPanel().clickable(role = Role.Button, enabled = enabled, onClick = onClick)
+            .semantics { stateDescription = if (expanded) "Expanded" else "Collapsed" }
+            .heightIn(min = 58.dp).padding(horizontal = 10.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(Modifier.size(36.dp).clip(RoundedCornerShape(11.dp)).background(BotanicalChrome.field),
+            contentAlignment = Alignment.Center) {
+            MirrorLucideIcon("LCompass", BotanicalChrome.accent, Modifier.size(20.dp))
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text("Discover people", color = BotanicalChrome.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(if (expanded) "Discovery settings and results" else "Find people by name or username",
+                color = BotanicalChrome.muted, fontSize = 13.sp, lineHeight = 18.sp)
+        }
+        MirrorLucideIcon(if (expanded) "LX" else "LChevronRight", BotanicalChrome.muted, Modifier.size(16.dp))
+    }
+}
+
+@Composable
+private fun DiscoverPersonRow(
+    person: app.pulse.protocol.AnuxeveDiscoveryPerson,
+    enabled: Boolean,
+    checking: Boolean,
+    onOpen: () -> Unit,
+) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(13.dp))
+            .clickable(role = Role.Button, onClickLabel = "Open profile", enabled = enabled, onClick = onOpen)
+            .semantics { if (checking) stateDescription = "Confirming profile" }
+            .padding(horizontal = 6.dp, vertical = 5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        MirrorAvatar(person.name, person.color, false, "", false, false, 40, 20, photo = person.avatar)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(person.name, color = BotanicalChrome.text, style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Medium)
+            person.username?.takeIf { it.isNotBlank() }?.let {
+                Text("@$it", color = BotanicalChrome.muted, style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        if (checking) ExploreProfileIndexMark(true)
+        else MirrorLucideIcon("LChevronRight", BotanicalChrome.muted, Modifier.size(16.dp))
     }
 }
 

@@ -146,20 +146,23 @@ struct ChatRoomView: View {
 /// R30-c - the unread divider (web chat-room.tsx:4418-4434 parity):
 /// emerald hairlines around a tracking-widest UNREAD capsule.
 struct UnreadDividerRow: View {
+    @Environment(\.pulseBotanicalTheme) private var theme
+    private var accent: Color { theme.usesSeasonalChatChrome ? PulseTheme.emberGlowTop : PulseSoftSurface.accent }
+
     var body: some View {
         HStack(spacing: 8) {
             Rectangle()
-                .fill(PulseTheme.emberGlowTop.opacity(0.4))
+                .fill(accent.opacity(0.33))
                 .frame(height: 1)
             Text("UNREAD")
-                .font(.system(size: 10, weight: .bold))
+                .font(.caption2.weight(.semibold))
                 .kerning(1.6)
-                .foregroundStyle(PulseTheme.emberGlowTop)
+                .foregroundStyle(accent)
                 .padding(.horizontal, 8)
                 .padding(.vertical, 2)
-                .background(Capsule().fill(PulseTheme.emberGlowTop.opacity(0.10)))
+                .background(PulseSoftSurface.control, in: RoundedRectangle(cornerRadius: 6))
             Rectangle()
-                .fill(PulseTheme.emberGlowTop.opacity(0.4))
+                .fill(accent.opacity(0.33))
                 .frame(height: 1)
         }
         .accessibilityElement(children: .ignore)
@@ -213,6 +216,7 @@ private struct RoomPhotoStack: View {
     let onExpand: () -> Void
     @State private var drawn: Set<String> = []
     @Environment(\.chatPhotoEnvironment) private var settings
+    @Environment(\.pulseBotanicalTheme) private var theme
 
     var body: some View {
         let reactions = reactionCounts
@@ -234,9 +238,10 @@ private struct RoomPhotoStack: View {
                     HStack(spacing: 3) {
                         ForEach(Array(reactions.prefix(3)), id: \.reaction) { item in
                             Label("\(item.count)", systemImage: item.reaction.symbolName)
-                                .foregroundStyle(PulseTheme.emberGlowTop)
+                                .foregroundStyle(theme.usesSeasonalChatChrome ? PulseTheme.emberGlowTop : PulseSoftSurface.accent)
                                 .padding(.horizontal, 6).padding(.vertical, 3)
-                                .background(PulseTheme.emberChrome, in: Capsule())
+                                .background(theme.usesSeasonalChatChrome ? PulseTheme.emberChrome : PulseSoftSurface.panel,
+                                    in: RoundedRectangle(cornerRadius: 7))
                         }
                         let remaining = reactions.dropFirst(3).reduce(0) { $0 + $1.count }
                         if remaining > 0 { Text("+\(remaining)") }
@@ -275,10 +280,10 @@ private struct RoomPhotoStack: View {
     private func card(_ photo: WireChatMessage, index: Int, width: CGFloat) -> some View {
         let restricted = settings.policy == .unmetered
         let height: CGFloat = width * (index == 0 ? 1.36 : 1.26)
-        let shape = RoundedRectangle(cornerRadius: 8)
+        let shape = RoundedRectangle(cornerRadius: 11, style: .continuous)
         return ZStack(alignment: .bottom) {
-            shape.fill(PulseTheme.emberChrome)
-                .overlay { Image(systemName: "photo").foregroundStyle(.secondary) }
+            shape.fill(theme.usesSeasonalChatChrome ? PulseTheme.emberChrome : PulseSoftSurface.panel)
+                .overlay { ChatInk.photo.glyph(18).foregroundStyle(.secondary) }
             if settings.session != nil && (settings.policy == .any || (restricted && settings.path.eligible)) {
                 ReviewedChatPhoto(session: session, message: photo,
                     load: ChatPhotoLoad(requireUnmetered: restricted, onFailure: {})) { image in
@@ -303,7 +308,7 @@ private struct RoomPhotoStack: View {
         .clipShape(shape)
         .overlay { shape.strokeBorder(.white.opacity(0.16), lineWidth: 1) }
         .rotationEffect(.degrees(index == 1 ? -8 : index == 2 ? 8 : 0))
-        .shadow(color: .black.opacity(0.23), radius: index == 0 ? 3 : 1, y: 2)
+        .shadow(color: .black.opacity(0.15), radius: index == 0 ? 3 : 1, y: 2)
         .accessibilityHidden(true)
     }
 }
@@ -323,11 +328,12 @@ private struct RoomMessageRow: View {
     let bubbleRadius: PulseBubbleRadius
     /// R30-c - the tap-time unread divider sits right above this row.
     let showUnreadDivider: Bool
-    // R7 - web buildItems cluster verdict for THIS row: head rows carry the
-    // sender name (web MessageRow `head` gate), non-head rows tighten the
-    // stack gap by `clusterTighten` (web mt-px/mt-0.5 parity).
+    // Geometry is decided before row creation. Row identity remains the
+    // server/optimistic ID used by scroll and signed read visibility.
     let cluster: PulseCluster.Flags
     let clusterTighten: CGFloat
+    let clusterLead: CGFloat
+    let viewportWidth: CGFloat
     let deliveryCue:RoomMotionCue?
     let onDelete:(WireChatMessage)->Void
     let onOpenImage: (WireChatMessage) -> Void
@@ -358,12 +364,9 @@ private struct RoomMessageRow: View {
             }
             bubble
             .modifier(RoomDeliveryInk(cue:deliveryCue))
-            // R7 - non-head clustered rows pull the bubble up (negative top
-            // padding inside the LazyVStack gap): cozy 6→2, compact 2→1 - the
-            // web's mt-px/mt-0.5 clustered rhythm vs the mt-2.5 head gap.
-            // Attached to the bubble only (a Group modifier would also hit the
-            // optional divider/day-chip children).
-            .padding(.top, cluster.head ? 0 : -clusterTighten)
+            // Tight internal gap, a breath between authors. Day and unread
+            // separators are siblings, so they never absorb this adjustment.
+            .padding(.top, cluster.head ? clusterLead : -clusterTighten)
             .contextMenu { contextMenu } preview: {
                 Group {
                     // A UIKit preview is not the recipient's original note surface.
@@ -406,6 +409,7 @@ private struct RoomMessageRow: View {
         replyCount: message.deletedAt != nil ? (viewModel.signedReplyCounts[message.id] ?? 0) : viewModel.replyCount(for: message),
         bubbleRadius: bubbleRadius,
         warmRoomChrome: true,
+        roomMediaWidth: max(96, viewportWidth - (ChatMeasure.gutter * 2 + 52 + 26)),
         onOpenImage: onOpenImage,
         onOpenThread: onOpenThread,
         viewerId: session.viewer?.id,
@@ -730,7 +734,7 @@ private struct RoomContent: View {
         let messageSurface = threadRoot != nil || retainedThreadRoot != nil || forwardSource != nil || infoTarget != nil ||
             lightbox != nil || reactionTarget != nil || whoReactedOpen
         let roomSurface = pinsOpen || searchOpen || showFileImporter || showPhotoPicker || showCamera || pollBuilderOpen ||
-            safetyOpen || dmInfoOpen || groupInfoOpen || departureEpoch != nil || scheduleOpen || scheduledManagerOpen ||
+            safetyOpen || dmInfoOpen || groupInfoOpen || departureEpoch != nil || scheduleOpen || scheduledManagerOpen || roomOutboxOpen ||
             stickerOpen || emojiPickerOpen || emojiTryout != nil || locationOpen || phrasesOpen || leaderboardOpen ||
             viewModel.roomPhotoBatchProgress != nil || viewModel.roomPhotoBatch != nil
         let collaboration = wave7.redPacketCreateOpen || wave7.redPacketDetailId != nil || wave7.gameCreateOpen || wave7.tournamentCreateOpen ||
@@ -864,11 +868,9 @@ private struct RoomContent: View {
             chatBodyPart20
             chatBodyPart21
         }
-        // The dark room chrome carries app controls; the conversation's
-        // independent wallpaper and tint remain in the backdrop layer.
-        .environment(\.colorScheme, .dark)
+        .environment(\.colorScheme, botanicalTheme.usesSeasonalChatChrome ? .dark : colorScheme)
         .fontDesign(.default)
-        .tint(botanicalTheme.usesSeasonalChatChrome ? PulseTheme.emberGlowTop : .white)
+        .tint(botanicalTheme.usesSeasonalChatChrome ? PulseTheme.emberGlowTop : PulseSoftSurface.accent)
     }
 
     @ViewBuilder
@@ -1066,6 +1068,7 @@ private struct RoomContent: View {
             .background {
                 ZStack {
                     PulseChatCanvas(room: true)
+                        .environment(\.colorScheme, botanicalTheme.usesSeasonalChatChrome ? .dark : colorScheme)
                     PersonalRoomWallpaper(room: conversation.id, visit: readVisitID,
                         session: session, prefs: prefs, dark: colorScheme == .dark, underChatChrome: false,
                         look: roomThemeVisible ? roomThemeReview?.lookInRoom(conversation.id, readVisitID, session: session) : nil)
@@ -1075,6 +1078,12 @@ private struct RoomContent: View {
             .modifier(RoomThemeLookHost(review: $roomThemeReview, session: session, room: conversation.id,
                 visit: readVisitID, dark: colorScheme == .dark, underChatChrome: false, visible: roomThemeVisible))
     }
+
+    private var softRoom: Bool { !botanicalTheme.usesSeasonalChatChrome }
+    private var roomInk: Color { softRoom ? PulseSoftSurface.ink : PulseTheme.emberText }
+    private var roomQuietInk: Color { softRoom ? PulseSoftSurface.quiet : PulseTheme.emberDim }
+    private var roomAccent: Color { softRoom ? PulseSoftSurface.accent : PulseTheme.emberGlowTop }
+    private var composerPlane: Color { softRoom ? PulseSoftSurface.panel : PulseTheme.emberChrome }
 
     private var referenceRoomHeader: some View {
         HStack(spacing: 0) {
@@ -1094,17 +1103,11 @@ private struct RoomContent: View {
                 roomOptions
             }
         }
-        .foregroundStyle(PulseTheme.emberText)
-        .padding(.trailing, 2)
-        .frame(minHeight: 52)
+        .foregroundStyle(roomInk)
+        .padding(.trailing, 3)
+        .frame(minHeight: 56)
         .background {
-            (botanicalTheme.usesSeasonalChatChrome
-                ? PulseTheme.emberChrome.opacity(0.92)
-                : Color(red: 0.22, green: 0.18, blue: 0.17).opacity(0.80))
-                .ignoresSafeArea(edges: .top)
-        }
-        .overlay(alignment: .bottom) {
-            Rectangle().fill(.white.opacity(0.07)).frame(height: 1).allowsHitTesting(false)
+            composerPlane.opacity(0.98).ignoresSafeArea(edges: .top)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("native-chat-room-header")
@@ -1143,7 +1146,7 @@ private struct RoomContent: View {
                     }
                 }
             }
-            .foregroundStyle(PulseTheme.emberText)
+            .foregroundStyle(roomInk)
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
         }
@@ -1191,6 +1194,12 @@ private struct RoomContent: View {
                 if !searchOpen { searchQuery = ""; viewModel.cancelRoomSearch() }
             }
             Button("Chat theme", systemImage: "paintpalette") { beginRoomTheme() }
+            Button {
+                composerFocused = false
+                roomOutboxOpen = true
+            } label: {
+                Label { Text("Drafts & outbox") } icon: { ChatInk.pending.glyph(16) }
+            }
             Button("Recap with AI", systemImage: "sparkles") { viewModel.requestRecap(session: session) }
             let upcoming = viewModel.upcomingReminderCount
             Button(upcoming > 0 ? "Reminders (\(upcoming))" : "Reminders", systemImage: "bell") {
@@ -1442,6 +1451,9 @@ private struct RoomContent: View {
 
     private var chatBodyStyled5: some View {
         chatBodyStyled4
+        .sheet(isPresented: $roomOutboxOpen) {
+            DraftsOutboxManagerView(session: session).id(session.sessionGeneration)
+        }
         .sheet(isPresented: $scheduledManagerOpen) {
             ScheduledManagerSheet(conversationId: conversation.id, session: session)
                 .onDisappear { viewModel.loadScheduled(session: session) }
@@ -2244,17 +2256,10 @@ private struct RoomContent: View {
     }
 
     private var messagesList: some View {
-        // R7 - cluster verdicts computed ONCE per river build (web buildItems
-        // parity, chat-room.tsx:1367-1424): sender name renders on head rows
-        // only and clustered rows tighten. Pure kernel → no memo cache needed;
-        // the map pass is O(n) like the row build itself.
-        let clusterFlags = PulseCluster.clusterFlags(
-            createdAtMs: viewModel.messages.map { (PulseFormat.date($0.createdAt)?.timeIntervalSince1970 ?? 0) * 1000 },
-            senderIds: viewModel.messages.map(\.senderId),
-            anon: viewModel.messages.map { $0.anon ?? false },
-            anonAliases: viewModel.messages.map(\.anonAlias),
-        )
+        // O(n) visual clusters, computed once per river pass without
+        // rekeying, merging or reordering transport rows.
         let unreadRow = unreadDividerIndex
+        let clusterFlags = PulseSoftTimeline.clusters(viewModel.messages, unreadAt: unreadRow)
         let excluded = expandedPhotoIds.union([viewModel.jumpTargetId, viewModel.flashMessageId].compactMap { $0 })
         let photoStacks = roomPhotoStacks(viewModel.messages, excluded: excluded, unreadRow: unreadRow) {
             viewModel.signedReplyCounts[$0.id] ?? viewModel.replyCount(for: $0)
@@ -2264,7 +2269,7 @@ private struct RoomContent: View {
                 let river = ScrollView {
                     // Wave 8 - prefs density: cozy keeps the Wave-0 rhythm,
                     // compact tightens the river (web chat-room density parity).
-                    LazyVStack(spacing: prefs.density.rowSpacing) {
+                    LazyVStack(spacing: prefs.density == .cozy ? 8 : 5) {
                         if viewModel.hasMore {
                             historyPageControl
                         }
@@ -2291,11 +2296,11 @@ private struct RoomContent: View {
                                     colorOf: colorOf,
                                     bubbleRadius: prefs.bubbleRadius,
                                     showUnreadDivider: (unreadDividerIndex ?? -1) == index,
-                                    // R7 - this row's web buildItems cluster verdict
-                                    // + the density-scaled gap tighten for non-head
-                                    // rows (web mt-0.5/mt-px parity).
+                                    // Shorter inner gap, with the viewer's density preference.
                                     cluster: clusterFlags[index],
-                                    clusterTighten: prefs.density == .cozy ? 4 : 1,
+                                    clusterTighten: prefs.density == .cozy ? 5 : 3,
+                                    clusterLead: index == 0 || index == unreadRow ? 0 : (prefs.density == .cozy ? 4 : 3),
+                                    viewportWidth: viewport.size.width,
                                     deliveryCue:message.allowsOrdinaryRoomMotion ? deliveryMotion.cue(for:message.id,scope:motionScope) : nil,
                                     onDelete: { target in
                                         let present = ownDeletion.begin(id:target.id,foreground:scenePhase == .active && session.isForeground)
@@ -2360,7 +2365,7 @@ private struct RoomContent: View {
                                 TypingDotsView()
                                 Text(typersText)
                                     .font(.footnote)
-                                    .foregroundStyle(PulseTheme.emberGlowTop)
+                                    .foregroundStyle(roomAccent)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.horizontal, 16)
@@ -2375,8 +2380,9 @@ private struct RoomContent: View {
                     // ThreadView contract) - rows already carry stable ids via
                     // ForEach(id: \.element.id).
                     .scrollTargetLayout()
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 10)
+                    .padding(.horizontal, ChatMeasure.gutter)
+                    .padding(.top, 12)
+                    .padding(.bottom, 7)
                 }
                 .scrollPosition(id: $riverScrollPosition)
                 .coordinateSpace(name: "room-viewport")
@@ -2394,7 +2400,7 @@ private struct RoomContent: View {
                     // reading history is never yanked to the tail).
                     viewModel.noteRiverChanged()
                     if (entryRiverPositioned || viewModel.entryHasExactNavigationIntent) && viewModel.isTailVisible {
-                        withAnimation(.pulse(.pulseSoft, reduceMotion: reduceMotion)) {
+                        withAnimation(reduceMotion || prefs.reducedMotion || prefs.animationIntensity == .still ? nil : .easeOut(duration: 0.22)) {
                             proxy.scrollTo("tail", anchor: .bottom)
                         }
                     }
@@ -2449,7 +2455,10 @@ private struct RoomContent: View {
             }
             if clusterHead {
                 Text(PulseFormat.clockTime(first.createdAt))
-                    .font(.caption2).foregroundStyle(.secondary)
+                    .font(.caption2.monospacedDigit())
+                    .foregroundStyle(roomQuietInk)
+                    .padding(.leading, conversation.isGroup && !mine ? 34 : 3)
+                    .padding(.trailing, 3)
             }
             HStack(alignment: .bottom, spacing: 6) {
                 if conversation.isGroup, !mine, let sender = first.sender {
@@ -2460,10 +2469,15 @@ private struct RoomContent: View {
                 }
                 VStack(alignment: mine ? .trailing : .leading, spacing: 3) {
                     if conversation.isGroup, !mine, clusterHead, let sender = first.sender {
-                        Text(sender.name).font(.caption.weight(.medium)).foregroundStyle(.white.opacity(0.80))
+                        Text(sender.name).font(.caption.weight(.medium)).foregroundStyle(softRoom ? PulseSoftSurface.quiet : .white.opacity(0.82))
                     }
                     RoomPhotoStack(photos: photos, mine: mine, session: session) {
                         expandedPhotoIds.formUnion(photos.map(\.id))
+                    }
+                    if mine {
+                        // The folded album contains multiple server rows; one
+                        // per-message read proof cannot stand for all photos.
+                        RoomDeliveryStatus(pending: false, seen: false, label: "", sentLabel: "Photos sent")
                     }
                 }
             }
@@ -3138,27 +3152,29 @@ private struct RoomContent: View {
                     .opacity(viewModel.isSlowModeLocked ? 0.45 : 1)
                     .allowsHitTesting(!viewModel.isSlowModeLocked)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 5)
+            .padding(.horizontal, ChatMeasure.gutter)
+            .padding(.top, 5)
+            .padding(.bottom, 7)
             .background(alignment: .bottom) {
-                LinearGradient(colors: [.clear, .black.opacity(0.28)],
+                LinearGradient(colors: [.clear, composerPlane.opacity(0.99)],
                     startPoint: .top, endPoint: .bottom)
                     .ignoresSafeArea(edges: .bottom)
+                    .allowsHitTesting(false)
             }
     }
 
     /// The sticker-shaped glyph opens the existing feature menu;
     /// Camera and the recorder retain their independent actions.
     private var emberComposerCapsule: some View {
-        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
         return PulseAdaptiveComposerRow {
             attachMenu
         } editor: {
             PulseComposerInput(text: $viewModel.draft,
                 focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
                 placeholder: viewModel.editingTarget != nil ? "Edit message" : "Type here", session: session,
-                textColor: UIColor(PulseTheme.emberText), placeholderColor: UIColor(PulseTheme.emberDim),
-                darkSurface: true, caret: composerCaret,
+                textColor: UIColor(roomInk), placeholderColor: UIColor(roomQuietInk),
+                darkSurface: !softRoom || colorScheme == .dark, caret: composerCaret,
                 accessibilityID: "native-chat-composer-editor", minimumTouchHeight: ChatMeasure.action)
             .onChange(of: viewModel.draft) { _, _ in viewModel.draftChanged(session: session) }
             .disabled(viewModel.staged != nil)
@@ -3170,7 +3186,7 @@ private struct RoomContent: View {
                 if viewModel.isSlowModeLocked {
                     Image(systemName: "lock.fill")
                         .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(Color.white.opacity(0.40))
+                        .foregroundStyle(roomQuietInk)
                         .padding(.leading, 16)
                         .transition(.opacity)
                 }
@@ -3180,7 +3196,7 @@ private struct RoomContent: View {
                 requestCamera()
             } label: {
                 ChatInk.camera.glyph(20)
-                    .foregroundStyle(Color.white.opacity(0.80))
+                    .foregroundStyle(roomInk)
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
@@ -3188,13 +3204,11 @@ private struct RoomContent: View {
             .accessibilityLabel("Camera")
             .accessibilityIdentifier("native-chat-composer-camera")
         }
-        .padding(.horizontal, 1)
-        .frame(minHeight: 44)
-        .background(shape.fill(botanicalTheme.usesSeasonalChatChrome
-            ? PulseTheme.emberChrome.opacity(0.92) : Color.white.opacity(0.115)))
-        .overlay(shape.strokeBorder(botanicalTheme.usesSeasonalChatChrome
-            ? PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.08)) : Color.white.opacity(0.08), lineWidth: 1)
-            .allowsHitTesting(false))
+        .padding(.horizontal, 2)
+        .padding(.vertical, 2)
+        .frame(minHeight: ChatMeasure.action)
+        .background(shape.fill(softRoom ? PulseSoftSurface.panel : PulseTheme.emberChrome))
+        .overlay(shape.strokeBorder(PulseSoftSurface.stroke, lineWidth: 1).allowsHitTesting(false))
     }
 
     /// D31 - the ALWAYS-MOUNTED trailing composer slot. EMB-I visuals: the
@@ -3204,17 +3218,18 @@ private struct RoomContent: View {
     private var voiceSendSlot: some View {
         let idleMic = viewModel.canStartVoiceRecording && !viewModel.isRecording
         let seasonal = botanicalTheme.usesSeasonalChatChrome
-        let ink: Color = seasonal ? (idleMic ? PulseTheme.emberGlowTop : PulseTheme.emberChrome) : .white
+        let ink: Color = seasonal ? (idleMic ? PulseTheme.emberGlowTop : PulseTheme.emberChrome)
+            : (idleMic ? PulseSoftSurface.ink : PulseSoftSurface.onAction)
         return ZStack {
             (viewModel.isRecording || !viewModel.canStartVoiceRecording ? ChatInk.send : ChatInk.voice).glyph(20)
                 .foregroundStyle(ink)
                 .frame(width: 44, height: 44)
                 .background {
-                    Circle().fill(idleMic
-                        ? AnyShapeStyle(seasonal ? PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.13)) : Color.white.opacity(0.13))
-                        : AnyShapeStyle(seasonal ? PulseTheme.emberGlowBottom : Color(red: 0.31, green: 0.23, blue: 0.20)))
+                    RoundedRectangle(cornerRadius: 17, style: .continuous)
+                        .fill(idleMic ? (seasonal ? PulseTheme.emberQuietFill(fallback: .white.opacity(0.13)) : PulseSoftSurface.control)
+                                      : (seasonal ? PulseTheme.emberGlowBottom : PulseSoftSurface.accent))
                 }
-                .overlay(Circle().strokeBorder(Color.white.opacity(0.10), lineWidth: 1))
+                .padding(.bottom, 2)
                 .gesture(holdGesture)
             if viewModel.sendingVoice && !viewModel.isRecording {
                 ProgressView().tint(ink)
@@ -3373,8 +3388,9 @@ private struct RoomContent: View {
     }
 
     @State private var attachmentMenuReadID = UUID()
+    @State private var roomOutboxOpen = false
     private var attachMenu: some View {
-        PulseAttentionMenu(symbol: "face.smiling", title: "Chat features",
+        PulseAttentionMenu(symbol: "square", title: "Chat features",
             enabled: viewModel.editingTarget == nil, makeMenu: { attachmentActions },
             visibilityChanged: { session.setTransientReadObscured(attachmentMenuReadID, $0) },
             integrated: true, templateAsset: ChatInk.features.asset)
@@ -3586,7 +3602,13 @@ private struct RoomContent: View {
     private var attachmentActions: UIMenu {
         let epoch = session.sessionGeneration
         func item(_ title: String, _ symbol: String, _ action: @escaping () -> Void) -> UIAction {
-            UIAction(title: title, image: UIImage(systemName: symbol)) { _ in
+            menuItem(title, UIImage(systemName: symbol), action)
+        }
+        func nativeItem(_ title: String, _ mark: ChatInk, _ action: @escaping () -> Void) -> UIAction {
+            menuItem(title, UIImage(named: mark.asset)?.withRenderingMode(.alwaysTemplate), action)
+        }
+        func menuItem(_ title: String, _ image: UIImage?, _ action: @escaping () -> Void) -> UIAction {
+            UIAction(title: title, image: image) { _ in
                 guard session.sessionGeneration == epoch, session.activeRoomId == conversation.id,
                       viewModel.acceptsAttachmentSession(session, conversationId: conversation.id) else { return }
                 action()
@@ -3594,7 +3616,7 @@ private struct RoomContent: View {
         }
         var express: [UIMenuElement] = [
             item("Emoji", "smiley") { emojiPickerOpen = true },
-            item("Stickers", "face.smiling") { stickerOpen = true },
+            nativeItem("Stickers", .features) { stickerOpen = true },
             item("Explosive emoji", "sparkles") {
                 guard !viewModel.maskTransmissionHeld, !broadcastLocked, scenePhase == .active,
                       let scope = ReviewedRoomMediaScope(session: session, room: conversation.id, visit: readVisitID,
@@ -3653,17 +3675,17 @@ private struct RoomContent: View {
             })
         }
         return UIMenu(children: [
-            item("Photo Library", "photo") {
+            nativeItem("Photo Library", .photo) {
                 if !showFileImporter, !showCamera, let scope = viewModel.captureRoomAttachment(session) {
                     photoPickerReview = scope; showPhotoPicker = true
                 }
             },
-            item("Camera", "camera") { requestCamera() },
-            item("Document", "folder") { openRoomFile(.document) },
+            nativeItem("Camera", .camera) { requestCamera() },
+            nativeItem("Document", .file) { openRoomFile(.document) },
             item("Audio file", "waveform") { openRoomFile(.audio) },
-            item("Location", "location.fill") { beginLocationReview() },
+            nativeItem("Location", .location) { beginLocationReview() },
             item("Schedule send", "calendar.badge.clock") { scheduleOpen = true },
-            item("Scheduled sends", "clock.arrow.circlepath") { scheduledManagerOpen = true },
+            nativeItem("Scheduled sends", .pending) { scheduledManagerOpen = true },
             item("New Poll", "chart.bar") { pollBuilderOpen = true },
             item("Whiteboard", "pencil.and.outline") { wave7.whiteboardOpen = true },
             item("Red packet", "gift.fill") { wave7.redPacketCreateOpen = true },
@@ -4161,6 +4183,40 @@ private extension View {
 /// One message bubble - the web outcome with an iOS accent: asymmetric
 /// corner radius, gradient fill for the viewer, quote block, reaction chips,
 /// voice/image/file/system renderings, "Seen" under the viewer's tail.
+/// A short status slot never changes size while a local echo becomes a
+/// confirmed row, or while a later signed read watermark lands. It sits
+/// outside the message bubble and does not own any transport state.
+private struct RoomDeliveryStatus: View {
+    let pending: Bool
+    let seen: Bool
+    let label: String
+    var sentLabel = "Sent"
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    @Environment(\.scenePhase) private var scene
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appStill = false
+
+    var body: some View {
+        let status = PulseSoftTimeline.Delivery(pending: pending, confirmedRead: seen)
+        let glyph: ChatInk = switch status { case .queued: .pending; case .sent: .sent; case .read: .read }
+        let title: String = switch status { case .queued: "Queued in outbox"; case .sent: sentLabel; case .read: label }
+        let seasonal = theme.usesSeasonalChatChrome
+        let color: Color = status == .read ? (seasonal ? PulseTheme.emberGlowTop : PulseSoftSurface.accent)
+            : (seasonal ? Color.white.opacity(0.84) : PulseSoftSurface.quiet)
+        ZStack {
+            glyph.glyph(13).foregroundStyle(color).id(glyph).transition(.opacity)
+        }
+        .animation(reduced || appStill || intensity == .still || scene != .active
+            ? nil : .easeOut(duration: 0.16), value: status)
+        .frame(width: 20, height: 15, alignment: .trailing)
+        .padding(.trailing, 5)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(title))
+        .accessibilityIdentifier("native-chat-delivery-status")
+    }
+}
+
 struct BubbleView: View {
     @Environment(\.pulseRaisedContrast) private var raisedContrast
     @Environment(\.paidChatLook) private var paidChatLook
@@ -4171,8 +4227,19 @@ struct BubbleView: View {
               PulseRemediationLogic.effectOfPayload(message.payload) == nil else { return nil }
         return paidChatLook
     }
+    private var softBubble: Bool {
+        warmRoomChrome && !botanicalTheme.usesSeasonalChatChrome && outgoingLook == nil
+    }
+    private var timelineInk: Color {
+        botanicalTheme.usesSeasonalChatChrome ? .white.opacity(0.84) : PulseSoftSurface.quiet
+    }
+    private var bubbleTextInk: Color { softBubble ? PulseSoftSurface.ink : (outgoingLook?.ink ?? .white) }
+    private var roomActionInk: Color {
+        warmRoomChrome && !botanicalTheme.usesSeasonalChatChrome ? PulseSoftSurface.accent : PulseTheme.emberGlowTop
+    }
     private func bubbleSecondaryInk(_ opacity: Double) -> Color {
-        raisedContrast ? Color.white : Color.white.opacity(opacity)
+        if softBubble { return raisedContrast ? PulseSoftSurface.ink : PulseSoftSurface.quiet }
+        return raisedContrast ? Color.white : Color.white.opacity(opacity)
     }
 
     let message: WireChatMessage
@@ -4190,6 +4257,7 @@ struct BubbleView: View {
     /// radii; the tail corner stays 6). Defaults to the web's 'lg'.
     var bubbleRadius: PulseBubbleRadius = .lg
     var warmRoomChrome = false
+    var roomMediaWidth: CGFloat = 216
     var onOpenImage: ((WireChatMessage) -> Void)? = nil
     var onOpenThread: ((WireChatMessage) -> Void)? = nil
     // Wave 2 - voice playback/transcribe, poll voting/close, view-once reveal.
@@ -4299,21 +4367,16 @@ struct BubbleView: View {
         message.viewOnce == true && !mine && message.viewedAt != nil
     }
 
-    /// Wave 8 - the corner token drives every radius. EMB-I moves the
-    /// asymmetric 6 to the TOP corner of a cluster head (incoming = top
-    /// leading, outgoing = top trailing); non-head rows stay fully rounded.
     private var bubbleShape: UnevenRoundedRectangle {
         let r = bubbleRadius.cornerRadius
-        if warmRoomChrome, message.kind == "text", !isDeleted, message.replyTo == nil,
-           message.linkPreview == nil, message.poll == nil, message.translations?.isEmpty != false,
-           WireChatMessage.receiptBoundEffect(message.payload) == nil {
-            return UnevenRoundedRectangle(topLeadingRadius: max(16, r), bottomLeadingRadius: max(16, r),
-                bottomTrailingRadius: max(16, r), topTrailingRadius: max(16, r))
+        if warmRoomChrome, PulseSoftTimeline.canJoin(message) {
+            let edge = PulseSoftTimeline.radius(r, mine: mine, head: isClusterHead, tail: isClusterTail)
+            return UnevenRoundedRectangle(topLeadingRadius: edge.tl, bottomLeadingRadius: edge.bl,
+                bottomTrailingRadius: edge.br, topTrailingRadius: edge.tr, style: .continuous)
         }
-        let head = isClusterHead
         return mine
-            ? UnevenRoundedRectangle(topLeadingRadius: r, bottomLeadingRadius: r, bottomTrailingRadius: r, topTrailingRadius: head ? 6 : r)
-            : UnevenRoundedRectangle(topLeadingRadius: head ? 6 : r, bottomLeadingRadius: r, bottomTrailingRadius: r, topTrailingRadius: r)
+            ? UnevenRoundedRectangle(topLeadingRadius: r, bottomLeadingRadius: r, bottomTrailingRadius: r, topTrailingRadius: isClusterHead ? 6 : r)
+            : UnevenRoundedRectangle(topLeadingRadius: isClusterHead ? 6 : r, bottomLeadingRadius: r, bottomTrailingRadius: r, topTrailingRadius: r)
     }
 
     // Masked, anonymous or deleted rows keep their dedicated avatar/alias logic.
@@ -4338,8 +4401,10 @@ struct BubbleView: View {
                 if warmRoomChrome && isClusterHead && !isDeleted {
                     Text(PulseFormat.clockTime(message.createdAt))
                         .font(.caption2.monospacedDigit())
-                        .foregroundStyle(bubbleSecondaryInk(0.82))
-                        .padding(.horizontal, 3)
+                        .foregroundStyle(timelineInk)
+                        .padding(.leading, ordinaryGroupRow ? 37 : 3)
+                        .padding(.trailing, 3)
+                        .padding(.bottom, 2)
                 }
                 if groupChat && !mine && !isDeleted && message.mask != nil, let gifSession {
                     MaskReportControl(session: gifSession, message: message)
@@ -4366,7 +4431,7 @@ struct BubbleView: View {
                         // never the raw account name.
                         Text(maskAuthorName ?? (message.hasUnrevealedMask || message.anon == true ? message.displayAuthorName : sender.name))
                             .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(PulseTheme.emberGlowTop)
+                            .foregroundStyle(roomActionInk)
                         if !message.hasUnrevealedMask && message.anon != true && message.deletedAt == nil {
                             PulseVerifiedMark(badge: sender.verificationBadge)
                         }
@@ -4374,8 +4439,8 @@ struct BubbleView: View {
                     .padding(.horizontal, 4)
                 }
 
-                HStack(alignment: .bottom, spacing: 4) {
-                    if mine && !roomLetterStage { Spacer(minLength: 44) }
+                HStack(alignment: .bottom, spacing: 8) {
+                    if mine && !roomLetterStage { Spacer(minLength: warmRoomChrome ? 52 : 44) }
                     if ordinaryGroupRow, let sender = message.sender {
                         if isClusterTail {
                             RowAvatar(name: sender.name, colorName: sender.color, photoPath: sender.avatar,
@@ -4391,7 +4456,7 @@ struct BubbleView: View {
                         .offset(x: reservesArtworkSwipe ? 0 : swipeX)
                         .heartDoubleTapGesture(roomLetterStage ? nil : heartDoubleTapAction)
                         .swipeReplyDrag(swipeReplyGesture, active: onSwipeReply != nil && !reservesArtworkSwipe)
-                    if !mine && !roomLetterStage { Spacer(minLength: 44) }
+                    if !mine && !roomLetterStage { Spacer(minLength: warmRoomChrome ? 52 : 44) }
                 }
                 .overlay(alignment: mine ? .trailing : .leading) {
                     // R7 - reply-arrow hint while dragging (web hintOpacity =
@@ -4400,9 +4465,9 @@ struct BubbleView: View {
                     if swipeX != 0 && !reservesArtworkSwipe {
                         Image(systemName: mine ? "arrowshape.turn.up.right.fill" : "arrowshape.turn.up.left.fill")
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(PulseTheme.emberGlowTop)
+                            .foregroundStyle(roomActionInk)
                             .padding(7)
-                            .background(Circle().fill(PulseTheme.emberGlowTop.opacity(0.12)))
+                            .background(Circle().fill(roomActionInk.opacity(0.12)))
                             .opacity(min(CGFloat(1), max(CGFloat(0), (swipeToward - 4) / 24)))
                             .allowsHitTesting(false)
                     }
@@ -4416,16 +4481,19 @@ struct BubbleView: View {
                         Label(isDeleted ? "View previous replies" : (replyCount < 0 ? "View replies" : "\(replyCount) \(replyCount == 1 ? "reply" : "replies")"),
                               systemImage: "arrow.turn.down.right")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(PulseTheme.emberGlowTop)
+                            .foregroundStyle(roomActionInk)
                     }
                     .buttonStyle(PulseButtonStyle())
                     .padding(.trailing, 6)
                 }
 
-                if mine && !isDeleted && !isPending {
+                if warmRoomChrome && mine && !isDeleted && isClusterTail
+                    && (isPending || PulseSoftTimeline.canJoin(message) || standaloneSticker || message.allowsOrdinaryRoomMotion) {
+                    RoomDeliveryStatus(pending: isPending, seen: seen, label: seenLabel)
+                } else if mine && !isDeleted && !isPending && (!warmRoomChrome || seen) {
                     Group {
                         if seen {
-                            Text(seenLabel).foregroundStyle(PulseTheme.emberGlowTop)
+                            Text(seenLabel).foregroundStyle(roomActionInk)
                         } else if onLongPressActions {
                             Text("Sent").foregroundStyle(bubbleSecondaryInk(0.40))
                         }
@@ -4438,6 +4506,9 @@ struct BubbleView: View {
         }
     }
 
+    private var imageWidth: CGFloat { min(200, roomMediaWidth) }
+    private var mapWidth: CGFloat { min(216, roomMediaWidth) }
+
     private var standaloneSticker: Bool {
         message.kind == "sticker" && !isDeleted && !isPending && message.replyTo == nil
     }
@@ -4446,7 +4517,7 @@ struct BubbleView: View {
         VStack(alignment: .leading, spacing: 3) {
             if ordinaryGroupRow && isClusterHead, let sender = message.sender {
                 HStack(spacing: 3) {
-                    Text(sender.name).font(.caption.weight(.medium)).foregroundStyle(.white.opacity(0.82))
+                    Text(sender.name).font(.caption.weight(.semibold)).foregroundStyle(softBubble ? PulseSoftSurface.accent : .white.opacity(0.86))
                     PulseVerifiedMark(badge: sender.verificationBadge)
                 }
             }
@@ -4460,7 +4531,7 @@ struct BubbleView: View {
                     .foregroundStyle(bubbleSecondaryInk(0.50))
             } else {
                 if let origin = message.integrationLabel {
-                    Text(origin).font(.caption2.weight(.semibold)).foregroundStyle(PulseTheme.emberGlowTop)
+                    Text(origin).font(.caption2.weight(.semibold)).foregroundStyle(roomActionInk)
                 }
                 if let label = PulseAttachmentDelivery.pendingLabel(message) {
                     Label(label, systemImage: "arrow.up.doc").font(.subheadline)
@@ -4479,7 +4550,7 @@ struct BubbleView: View {
                 }
             }
 
-            if !warmRoomChrome || isPending || message.pinnedAt != nil {
+            if !warmRoomChrome || message.pinnedAt != nil {
                 HStack(spacing: 5) {
                 if !warmRoomChrome {
                     Text(PulseFormat.clockTime(message.createdAt))
@@ -4487,7 +4558,7 @@ struct BubbleView: View {
                         .monospacedDigit()
                         .foregroundStyle(bubbleSecondaryInk(0.40))
                 }
-                if isPending {
+                if isPending && !warmRoomChrome {
                     // Queued offline - still in the outbox, clock = not sent yet.
                     Image(systemName: "clock")
                         .font(.system(size: 10, weight: .semibold))
@@ -4501,8 +4572,9 @@ struct BubbleView: View {
                 }
             }
         }
+        .foregroundStyle(bubbleTextInk)
         .padding(.horizontal, standaloneSticker ? 1 : 13)
-        .padding(.vertical, standaloneSticker ? 1 : 8)
+        .padding(.vertical, standaloneSticker ? 1 : (warmRoomChrome ? 9 : 8))
         .background {
             if !standaloneSticker { bubbleShape.fill(bubbleFill) }
         }
@@ -4513,7 +4585,7 @@ struct BubbleView: View {
             RoundedRectangle(cornerRadius: bubbleRadius.cornerRadius, style: .continuous)
                 .stroke(PulseTheme.amber, lineWidth: 2.5)
                 .opacity(flashing ? 1 : 0)
-                .animation(.easeInOut(duration: 0.45).repeatForever(autoreverses: true), value: flashing)
+                .animation(reduceMotion || artAppStill || artIntensity == .still ? nil : .easeOut(duration: 0.18), value: flashing)
                 .allowsHitTesting(false),
         )
     }
@@ -4587,8 +4659,9 @@ struct BubbleView: View {
                         cacheKey: message.id,
                         memberNames: memberNames,
                         mine: mine,
+                        softNative: softBubble,
                     )
-                    .font(warmRoomChrome ? .subheadline : .body)
+                    .font(warmRoomChrome ? .callout : .body)
                     if let look = outgoingLook {
                         formatted.foregroundStyle(look.ink)
                     } else {
@@ -4722,7 +4795,7 @@ struct BubbleView: View {
                 ReviewedChatPhoto(session: gifSession, message: message, load: load) { image in
                     if warmRoomChrome {
                         Image(uiImage: image).resizable().scaledToFill()
-                            .frame(width: 200, height: 140)
+                            .frame(width: imageWidth, height: imageWidth * 0.70)
                             .clipShape(RoundedRectangle(cornerRadius: 11))
                             .accessibilityElement(children: .ignore)
                             .accessibilityLabel("Open photo")
@@ -4735,7 +4808,7 @@ struct BubbleView: View {
                 } placeholder: {
                     RoundedRectangle(cornerRadius: warmRoomChrome ? 11 : 20, style: .continuous)
                         .fill(Color.white.opacity(0.08))
-                        .frame(width: 200, height: 140)
+                        .frame(width: imageWidth, height: imageWidth * 0.70)
                         .overlay(ProgressView())
                 }
                 .heartDoubleTapGesture(heartDoubleTapAction)
@@ -4759,7 +4832,7 @@ struct BubbleView: View {
                 // Do not fetch even a blurred preview before consumption.
                 RoundedRectangle(cornerRadius: 20)
                     .fill(Color.white.opacity(0.08))
-                    .frame(width: 200, height: 200)
+                    .frame(width: imageWidth, height: imageWidth)
                 VStack(spacing: 6) {
                     Image(systemName: "eye.slash.fill")
                         .font(.title3)
@@ -4773,7 +4846,7 @@ struct BubbleView: View {
                 .padding(12)
                 .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.black.opacity(0.45)))
             }
-            .frame(width: 200, height: 200)
+            .frame(width: imageWidth, height: imageWidth)
             .contentShape(Rectangle())
             .onTapGesture { onViewOnceOpen?(message) }
             .accessibilityHint("Opens once, then disappears forever")
@@ -4852,15 +4925,15 @@ struct BubbleView: View {
         HStack(alignment: .top, spacing: 5) {
             Image(systemName: "globe")
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(mine ? Color.white.opacity(0.85) : PulseTheme.emberGlowTop)
+                .foregroundStyle(softBubble ? PulseSoftSurface.accent : (mine ? Color.white.opacity(0.85) : PulseTheme.emberGlowTop))
             VStack(alignment: .leading, spacing: 1) {
                 Text(translation.text)
                     .font(.footnote.italic())
-                    .foregroundStyle(mine ? Color.white.opacity(0.88) : Color.primary.opacity(0.7))
+                    .foregroundStyle(softBubble ? PulseSoftSurface.ink : (mine ? Color.white.opacity(0.88) : Color.primary.opacity(0.7)))
                     .textSelection(.enabled)
                 Text(translation.lang.uppercased())
                     .font(.system(size: 9, weight: .bold))
-                    .foregroundStyle(mine ? Color.white.opacity(0.6) : PulseTheme.textTertiary)
+                    .foregroundStyle(softBubble ? PulseSoftSurface.quiet : (mine ? Color.white.opacity(0.6) : PulseTheme.textTertiary))
             }
         }
         .padding(.horizontal, 9)
@@ -4908,15 +4981,15 @@ struct BubbleView: View {
                                 .foregroundStyle(mine ? Color.white : PulseTheme.emberGlowTop)
                         }
                     }
-                    .frame(width: 216, height: 116)
+                    .frame(width: mapWidth, height: 116)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(loc.label.isEmpty ? "Location" : loc.label)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(mine ? Color.white : PulseTheme.titleOnPanel)
+                            .foregroundStyle(softBubble ? PulseSoftSurface.ink : (mine ? Color.white : PulseTheme.titleOnPanel))
                             .lineLimit(1)
                         Text(PulseRemediationLogic.coordinateText(lat: loc.lat, lng: loc.lng))
                             .font(.caption2)
-                            .foregroundStyle(mine ? Color.white.opacity(0.8) : PulseTheme.textSecondary)
+                            .foregroundStyle(softBubble ? PulseSoftSurface.quiet : (mine ? Color.white.opacity(0.8) : PulseTheme.textSecondary))
                     }
                 }
             }
@@ -4932,10 +5005,7 @@ struct BubbleView: View {
 
     private var bubbleFill: some ShapeStyle {
         if let look = outgoingLook { return AnyShapeStyle(look.gradient) }
-        if warmRoomChrome && !botanicalTheme.usesSeasonalChatChrome && !raisedContrast {
-            return AnyShapeStyle(mine ? Color(red: 0.025, green: 0.019, blue: 0.017)
-                : Color(red: 0.10, green: 0.049, blue: 0.046).opacity(0.77))
-        }
+        if softBubble { return PulseSoftSurface.bubble(mine: mine, highContrast: raisedContrast) }
         if mine {
             return AnyShapeStyle(PulseTheme.emberBubbleOutgoing)
         }
@@ -4951,7 +5021,7 @@ struct BubbleView: View {
                     ? maskQuoteAuthorName ?? visible.senderName : visible.senderName
                 Text(quoteAuthor)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle((raisedContrast || mine) ? Color.white : PulseTheme.emberGlowTop)
+                    .foregroundStyle(softBubble ? PulseSoftSurface.accent : ((raisedContrast || mine) ? Color.white : PulseTheme.emberGlowTop))
                 Text(visible.content)
                     .font(.caption)
                     .foregroundStyle(bubbleSecondaryInk(0.70))
@@ -5035,12 +5105,14 @@ struct PulseBubbleBody: View {
     let cacheKey: String
     let memberNames: [String]
     let mine: Bool
+    var softNative = false
 
     @State private var revealedSpoilers: Set<Int> = []
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
     private var inlineAccent: Color {
-        botanicalTheme.seasonalAppearance == nil ? (mine ? .white : PulseTheme.accent) : PulseTheme.emberGlowTop
+        if softNative { return PulseSoftSurface.accent }
+        return botanicalTheme.seasonalAppearance == nil ? (mine ? .white : PulseTheme.accent) : PulseTheme.emberGlowTop
     }
 
     var body: some View {
@@ -7822,8 +7894,8 @@ final class RoomViewModel: ObservableObject {
 
     func isSeen(_ message: WireChatMessage) -> Bool {
         guard session?.mayShareOutgoingReadReceipt == true,
-              !message.hasUnrevealedMask, message.senderId == session?.viewer?.id,
-              let last = messages.last(where: { $0.senderId == session?.viewer?.id }) else { return false }
+              !message.hasUnrevealedMask, !message.id.hasPrefix("local_"), message.senderId == session?.viewer?.id,
+              let last = messages.last(where: { $0.senderId == session?.viewer?.id && !$0.id.hasPrefix("local_") }) else { return false }
         guard last.id == message.id else { return false }
         return PulseRoomParityLogic.peerReadCount(watermarks: memberWatermarks,
             viewerId: session?.viewer?.id, createdAtIso: message.createdAt, memberships: readerMemberships, readByMembershipIds: message.readByMembershipIds ?? []) > 0

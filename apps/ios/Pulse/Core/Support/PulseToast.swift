@@ -7,21 +7,23 @@ import SwiftUI
 @MainActor
 public final class ToastCenter: ObservableObject {
     @Published public private(set) var message: String?
+    private(set) var isDeliveryFailure = false
     private var hideTask: Task<Void, Never>?
 
     public init() {}
 
-    public func show(_ text: String) {
+    public func show(_ text: String) { present(text, deliveryFailure: false) }
+
+    func showDeliveryFailure(_ text: String) { present(text, deliveryFailure: true) }
+
+    private func present(_ text: String, deliveryFailure: Bool) {
         hideTask?.cancel()
-        withAnimation(.pulse(.pulseSnappy, reduceMotion: PulseMotion.reduceMotion)) {
-            message = text
-        }
+        isDeliveryFailure = deliveryFailure
+        withAnimation(PulseMotion.reduceMotion ? nil : .easeOut(duration: 0.16)) { message = text }
         hideTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 2_600_000_000)
             guard !Task.isCancelled, let self else { return }
-            withAnimation(.pulse(.pulseSnappy, reduceMotion: PulseMotion.reduceMotion)) {
-                self.message = nil
-            }
+            withAnimation(PulseMotion.reduceMotion ? nil : .easeOut(duration: 0.16)) { self.message = nil }
         }
     }
 }
@@ -46,19 +48,26 @@ struct ToastHostView: View {
                 Label {
                     Text(message)
                         .font(.footnote.weight(.medium))
-                        .foregroundStyle(PulseTheme.titleOnPanel)
+                        .foregroundStyle(theme.usesSeasonalChatChrome ? PulseTheme.titleOnPanel : PulseSoftSurface.ink)
                         .multilineTextAlignment(.center)
                 } icon: {
-                    Image(systemName: "info.circle.fill")
-                        .foregroundStyle(PulseSeasonControl.color(.detail,for:theme) ?? PulseTheme.accent)
-                        .accessibilityHidden(true)
+                    if center.isDeliveryFailure {
+                        ChatInk.failed.glyph(16).foregroundStyle(PulseSoftSurface.failure)
+                    } else {
+                        Image(systemName: "info.circle")
+                            .foregroundStyle(theme.usesSeasonalChatChrome ? PulseTheme.emberGlowTop : PulseSoftSurface.accent)
+                            .accessibilityHidden(true)
+                    }
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 11)
                 .frame(maxWidth: 340)
                 .background {
-                    let plate=RoundedRectangle(cornerRadius:typeSize.isAccessibilitySize ? 16 : 24,style:.continuous)
-                    if raised || contrast == .increased || opaque {
+                    let plate=RoundedRectangle(cornerRadius:typeSize.isAccessibilitySize ? 14 : 17,style:.continuous)
+                    if !theme.usesSeasonalChatChrome {
+                        plate.fill(PulseSoftSurface.panel)
+                        plate.strokeBorder(raised || contrast == .increased ? PulseSoftSurface.strongStroke : PulseSoftSurface.stroke)
+                    } else if raised || contrast == .increased || opaque {
                         plate.fill(theme.seasonalAppearance == nil ? Color(.secondarySystemBackground) : PulseUiTheme.tokens(for:theme,dark:scheme == .dark).pageBg.color)
                         plate.strokeBorder(PulseContrast.outline(PulseTheme.hairlineStrong),lineWidth:1.5)
                     } else {
@@ -67,12 +76,12 @@ struct ToastHostView: View {
                     }
                 }
                 .accessibilityElement(children:.combine)
-                .shadow(color: .black.opacity(0.16), radius: 14, y: 6)
+                .shadow(color: .black.opacity(0.11), radius: 7, y: 2)
                 .padding(.bottom, 110)
-                .transition(systemStill || intensity != .standard || PulseMotion.reduceMotion ? .opacity : .move(edge:.bottom).combined(with:.opacity))
+                .transition(.opacity)
             }
         }
         .allowsHitTesting(false)
-        .animation(.pulse(.pulseSnappy, reduceMotion: PulseMotion.reduceMotion), value: center.message)
+        .animation(systemStill || intensity == .still || PulseMotion.reduceMotion ? nil : .easeOut(duration: 0.16), value: center.message)
     }
 }

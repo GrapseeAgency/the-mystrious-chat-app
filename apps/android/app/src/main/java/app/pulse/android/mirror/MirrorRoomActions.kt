@@ -1232,11 +1232,11 @@ private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: St
             .mirrorBubbleShape(mine = mine, deleted = message.isDeleted)
             .mirrorBubbleBackground(mine = mine, deleted = message.isDeleted)
             .padding(horizontal = 12.dp, vertical = 8.dp)) {
-            Text(threadAuthorLabel(message), color = if (mine) MirrorArt.Ink else MirrorArt.TextSoft,
+            Text(threadAuthorLabel(message), color = if (mine) BotanicalChrome.outgoingInk else MirrorArt.TextSoft,
                 fontSize = 11.sp, fontWeight = FontWeight.Bold)
             val canOpen = message.viewOnce && !mine && !message.isDeleted && message.viewedAt == null && message.imagePath != null &&
                 (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } != false)
-            val ink = if (mine) MirrorArt.Ink else MirrorArt.Text
+            val ink = if (mine) BotanicalChrome.outgoingInk else MirrorArt.Text
             val effect = interactiveMessageEffect(message)
             val poll = message.poll
             val unavailableArt = message.queuedInteractionLabel(viewerId) ?: message.unavailableInteraction()
@@ -1640,7 +1640,7 @@ internal fun MirrorPollBubble(
     Column {
         Text(
             poll.question,
-            color = if (mine) MirrorArt.Ink else MirrorArt.Text,
+            color = if (mine) BotanicalChrome.outgoingInk else MirrorArt.Text,
             fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
         )
@@ -1655,8 +1655,8 @@ internal fun MirrorPollBubble(
                         .clip(RoundedCornerShape(8.dp))
                         .background(
                             when {
-                                picked -> if (mine) Color(0x26000000) else Color(0x26FF7A3D)
-                                else -> if (mine) Color(0x0D000000) else Color(0x0FFFFFFF)
+                                picked -> BotanicalChrome.accent.copy(alpha = .15f)
+                                else -> Color.White.copy(alpha = .055f)
                             },
                         )
                         .mirrorPressClick(enabled = !poll.closed && ownPick == null && onVote != null, onClick = { onVote?.invoke(option.id) })
@@ -1665,13 +1665,13 @@ internal fun MirrorPollBubble(
                 ) {
                     Text(
                         option.text,
-                        color = if (mine) MirrorArt.Ink else MirrorArt.Text,
+                        color = if (mine) BotanicalChrome.outgoingInk else MirrorArt.Text,
                         fontSize = 12.sp,
                         modifier = Modifier.weight(1f),
                     )
                     Text(
                         "${option.voteCount}",
-                        color = if (mine) MirrorArt.InkSoft else MirrorArt.Dim,
+                        color = if (mine) BotanicalChrome.outgoingQuiet else MirrorArt.Dim,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -1688,7 +1688,7 @@ internal fun MirrorPollBubble(
         }
         Text(
             if (poll.closed) "Voting closed · $sum votes" else "$sum votes",
-            color = if (mine) MirrorArt.InkSoft else MirrorArt.Faint,
+            color = if (mine) BotanicalChrome.outgoingQuiet else MirrorArt.Faint,
             fontSize = 10.sp,
             modifier = Modifier.padding(top = 2.dp),
         )

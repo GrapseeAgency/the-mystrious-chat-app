@@ -46,8 +46,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -88,6 +86,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.Role
@@ -235,18 +234,19 @@ private fun infoTintLabel(token: String): String = when (token) {
 
 // Shared private chrome =======================================================
 
-/** Glass card: 0x14FFFFFF fill + hairline border, rounded [cornerRadius]. */
+/** A single resting surface groups related contact controls. */
 @Composable
 private fun InfoGlassCard(
     modifier: Modifier = Modifier,
-    cornerRadius: Dp = 24.dp,
+    cornerRadius: Dp = 18.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
         modifier
             .clip(RoundedCornerShape(cornerRadius))
-            .background(BotanicalChrome.control(InfoInk.Glass, 0x9E322438, 0x9E243535))
-            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(cornerRadius)),
+            .background(BotanicalChrome.groupSurface)
+            .then(if (app.pulse.ui.LocalPulseHighContrast.current)
+                Modifier.border(1.dp, BotanicalChrome.border, RoundedCornerShape(cornerRadius)) else Modifier),
         content = content,
     )
 }
@@ -264,14 +264,14 @@ private fun InfoSectionLabel(text: String, modifier: Modifier = Modifier) {
     )
 }
 
-/** Actual pending state, not artificial rows that can be mistaken for members or content.
- * The four seasons keep their distinct imprints even when animation is disabled. */
+/** Actual pending state, not artificial rows mistaken for members or content. */
 @Composable
-private fun InfoPendingNotice(label: String) {
-    val theme = app.pulse.ui.LocalPulseUiTheme.current
-    Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = 6.dp, vertical = 4.dp),
+private fun InfoPendingNotice(label: String, unavailable: Boolean = false) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 6.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (theme.isSeasonal) app.pulse.ui.PulseSeasonImprint(theme, Modifier.size(22.dp), dark = true)
+        if (unavailable)
+            MirrorLucideIcon("LTriangleAlert", tint = BotanicalChrome.muted, modifier = Modifier.size(17.dp))
+        else InfoSpinner(BotanicalChrome.accent, Modifier.size(17.dp))
         Text(label, color = BotanicalChrome.muted, fontSize = 13.sp)
     }
 }
@@ -1269,11 +1269,9 @@ internal fun MirrorRoomInfoPage(
         (globalWallpaper ?: "none") == "none" && infoConfig.screenWidthDp in 360..600 &&
         infoConfig.screenHeightDp >= 620 && infoConfig.screenHeightDp > infoConfig.screenWidthDp &&
         androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.15f
-    val contactBreathing = if (roomyContact)
-        (44.dp - WindowInsets.statusBars.asPaddingValues().calculateTopPadding()).coerceAtLeast(0.dp) else 0.dp
     val detailsGround = if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.background(MirrorArt.Bg)
         else if (useContactMaterial) Modifier.referenceScene(ReferenceScene.Contact)
-        else Modifier.background(Brush.verticalGradient(0f to Color(0xFF654E45), .26f to Color(0xFF211917), .48f to MirrorArt.Bg))
+        else botanicalSurface(appearance, Modifier.background(MirrorArt.Bg))
     val galleryProtected = (everyonePrivacyLocal ?: meta?.screenPrivacy) != false ||
         (myPrivacyLocal ?: personalPrivacy.on ?: meta?.myScreenPrivacy) != false
     app.pulse.ui.security.SecureWindowProtection(galleryProtected && sharedHistory?.photos?.isNotEmpty() == true)
@@ -1284,8 +1282,8 @@ internal fun MirrorRoomInfoPage(
         Column(
             Modifier
                 .fillMaxSize()
-                .then(if (useContactMaterial) detailsGround else botanicalSurface(appearance, detailsGround))
-                .statusBarsPadding().padding(top = contactBreathing)
+                .then(detailsGround)
+                .statusBarsPadding()
                 .navigationBarsPadding(),
         ) {
             // header: back glass pill + title
@@ -1301,22 +1299,22 @@ internal fun MirrorRoomInfoPage(
                 val backPressed by backInteraction.collectIsPressedAsState()
                 Box(
                     Modifier
-                        .size(44.dp)
-                        .clip(CircleShape)
-                        .background(if (backPressed) MirrorArt.White7 else MirrorArt.Chip)
-                        .border(1.dp, MirrorArt.Hairline, CircleShape)
-                        .clickable(interactionSource = backInteraction, indication = null, onClick = onDismiss),
+                        .size(48.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(if (backPressed) BotanicalChrome.pressedSurface else Color.Transparent)
+                        .clickable(interactionSource = backInteraction, indication = null, role = Role.Button, onClick = onDismiss),
                     contentAlignment = Alignment.Center,
                 ) {
                     MirrorLucideIcon("LChevronLeft", tint = MirrorArt.TextSoft, modifier = Modifier.size(19.dp), description = "Back to conversation")
                 }
                 if (isGroup) {
-                    Text("Group info", color = MirrorArt.Text, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Text("Group info", color = BotanicalChrome.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.semantics { heading() })
                 } else if (peerId != null && peerId != viewerId) {
                     Spacer(Modifier.weight(1f))
                     Box {
-                        Box(Modifier.size(44.dp).clip(CircleShape).background(MirrorArt.White10)
-                            .clickable(role = Role.Button, onClickLabel = "Contact options") { moreContact = true },
+                        Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
+                            .clickable(role = Role.Button) { moreContact = true },
                             contentAlignment = Alignment.Center) {
                             MirrorLucideIcon("LKebab", tint = BotanicalChrome.text, modifier = Modifier.size(18.dp), description = "Contact options")
                         }
@@ -1422,15 +1420,20 @@ internal fun MirrorRoomInfoPage(
                     }
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         if (meta == null && conversation == null) {
-                            InfoPendingNotice(if (metaFailed || statsEpoch == null) "Conversation details unavailable" else "Loading conversation details…")
+                            InfoPendingNotice(
+                                if (metaFailed || statsEpoch == null) "Conversation details unavailable" else "Loading conversation details…",
+                                unavailable = metaFailed || statsEpoch == null,
+                            )
                         } else {
                             Text(
                                 title,
-                                color = MirrorArt.Text,
-                                fontSize = if (isGroup) 17.sp else 19.sp,
+                                color = BotanicalChrome.text,
+                                fontSize = if (isGroup) 23.sp else 26.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                maxLines = 1,
+                                maxLines = 3,
                                 overflow = TextOverflow.Ellipsis,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.semantics { heading() },
                             )
                             if (isGroup) {
                                 val memberWord = when {
@@ -1448,9 +1451,10 @@ internal fun MirrorRoomInfoPage(
                             } else {
                                 Text(
                                     peerHandle?.let { "@$it" } ?: "Direct chat",
-                                    color = MirrorArt.Faint,
-                                    fontSize = 12.sp,
+                                    color = BotanicalChrome.muted,
+                                    fontSize = 14.sp,
                                     fontWeight = FontWeight.Medium,
+                                    textAlign = TextAlign.Center,
                                 )
                             }
                             val description = meta?.description
@@ -1514,21 +1518,34 @@ internal fun MirrorRoomInfoPage(
 
                 Spacer(Modifier.height(if (roomyContact) 6.dp else 10.dp))
 
-                // These are counts from locally readable history, not a fetch of the full conversation.
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (isGroup) {
-                        InfoStatTile("Loaded photos", sharedHistory?.photos?.size, Modifier.weight(1f))
-                        InfoStatTile("Loaded links", sharedHistory?.linkedMessages, Modifier.weight(1f))
-                        InfoStatTile("Pinned", pinnedCount, Modifier.weight(1f))
-                    } else {
-                        InfoStatTile("Messages", sharedHistory?.visibleMessages?.takeIf { canShowDmStats }, Modifier.weight(1f))
-                        InfoStatTile("Groups", sharedRooms?.count { it.kind == Conversation.Kind.GROUP && !it.isChannel }, Modifier.weight(1f))
-                        InfoStatTile("Spaces", sharedRooms?.count { it.kind == Conversation.Kind.SPACE }, Modifier.weight(1f))
+                // These are counts from locally readable history, not the full conversation.
+                val stats = if (isGroup) listOf(
+                    "Loaded photos" to sharedHistory?.photos?.size,
+                    "Loaded links" to sharedHistory?.linkedMessages,
+                    "Pinned" to pinnedCount,
+                ) else listOf(
+                    "Messages" to sharedHistory?.visibleMessages?.takeIf { canShowDmStats },
+                    "Groups" to sharedRooms?.count { it.kind == Conversation.Kind.GROUP && !it.isChannel },
+                    "Spaces" to sharedRooms?.count { it.kind == Conversation.Kind.SPACE },
+                )
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val scale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+                    val stackStats = maxWidth < (270 * scale).dp
+                    InfoGlassCard(Modifier.fillMaxWidth()) {
+                        if (stackStats) {
+                            Column(Modifier.padding(vertical = 4.dp)) {
+                                stats.forEach { (label, value) -> InfoStatTile(label, value, Modifier.fillMaxWidth(), horizontal = true) }
+                            }
+                        } else {
+                            Row(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+                                stats.forEach { (label, value) -> InfoStatTile(label, value, Modifier.weight(1f)) }
+                            }
+                        }
                     }
                 }
                 if (!isGroup) Text("Loaded messages · shared rooms in your chat list",
-                    color=BotanicalChrome.muted, fontSize=10.sp, lineHeight=13.sp,
-                    modifier=Modifier.padding(top=if (roomyContact) 2.dp else 3.dp))
+                    color = BotanicalChrome.muted, fontSize = 11.sp, lineHeight = 15.sp,
+                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 5.dp))
                 if (pinReadFailed && isGroup) {
                     app.pulse.ui.PulseRecoveryNotice(message = "The pinned count is unavailable.",
                         actionLabel = "Retry pinned count", onAction = { scope.launch { refreshPinned() } }, pinnedDark = true)
@@ -1541,6 +1558,8 @@ internal fun MirrorRoomInfoPage(
                 // Personal quick actions remain available even when the server-only
                 // group controls cannot be fetched. Do not present a counterfeit chat lock.
                 if (!isGroup) {
+                    Text("Chat settings", color = BotanicalChrome.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(start = 3.dp, top = 3.dp, bottom = 9.dp).semantics { heading() })
                     InfoGlassCard(Modifier.fillMaxWidth(), cornerRadius = ReferenceMeasure.contactRadius) {
                         InfoReferenceAction("LBell", "Notifications", if (isMuted) "Muted" else "Conversation alerts") {
                             showContactMute = !showContactMute
@@ -1548,7 +1567,8 @@ internal fun MirrorRoomInfoPage(
                         if (showContactMute) {
                             if (meta == null) Text("Connect to change notification settings.", color = BotanicalChrome.muted,
                                 fontSize = 12.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
-                            else Row(Modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                            else Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
+                                horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                                 if (isMuted) InfoGlassChip("Unmute", amber = true, enabled = !mutePending) { doMute(null) }
                                 else for (preset in listOf("8h","1w","always")) InfoGlassChip(if (preset=="always") "Always" else preset,
                                     enabled = !mutePending) { doMute(preset) }
@@ -1574,14 +1594,19 @@ internal fun MirrorRoomInfoPage(
                         // It is not a PIN or a per-chat biometric lock.
                         meta?.let { details ->
                             val shielded = myPrivacyLocal ?: personalPrivacy.on ?: details.myScreenPrivacy
-                            Row(Modifier.fillMaxWidth().heightIn(min=51.dp).padding(horizontal=12.dp),
-                                verticalAlignment=Alignment.CenterVertically) {
-                                MirrorLucideIcon("LShieldCheck", tint=BotanicalChrome.text, modifier=Modifier.size(17.dp), strokeWidth=1.65f)
-                                Spacer(Modifier.width(12.dp))
-                                Text("Screen privacy", color=BotanicalChrome.text, fontSize=14.sp, fontWeight=FontWeight.Medium,
-                                    modifier=Modifier.weight(1f))
-                                InfoSwitch(checked=shielded, enabled=myPrivacyLocal==null,
-                                    onCheckedChange=::setMyScreenPrivacy)
+                            Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 13.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                Box(Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(BotanicalChrome.pressedSurface),
+                                    contentAlignment = Alignment.Center) {
+                                    MirrorLucideIcon("LShieldCheck", tint = BotanicalChrome.accent, modifier = Modifier.size(18.dp))
+                                }
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Text("Screen privacy", color = BotanicalChrome.text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                    Text("Screenshots and recent apps", color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp)
+                                }
+                                InfoSwitch(checked = shielded, enabled = myPrivacyLocal == null,
+                                    onCheckedChange = ::setMyScreenPrivacy)
                             }
                         }
                     }
@@ -2173,7 +2198,10 @@ internal fun MirrorRoomInfoPage(
                 InfoGlassCard(Modifier.fillMaxWidth().padding(6.dp)) {
                     if (conversation == null) {
                         Column(Modifier.fillMaxWidth().padding(6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            InfoPendingNotice(if (metaFailed || statsEpoch == null) "Room members unavailable" else "Loading room members…")
+                            InfoPendingNotice(
+                                if (metaFailed || statsEpoch == null) "Room members unavailable" else "Loading room members…",
+                                unavailable = metaFailed || statsEpoch == null,
+                            )
                         }
                     } else {
                         Column(Modifier.fillMaxWidth().padding(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -2292,12 +2320,18 @@ internal fun MirrorRoomInfoPage(
 @Composable
 private fun InfoReferenceAction(icon: String, title: String, subtitle: String, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick)
-        .semantics { stateDescription = subtitle }.heightIn(min = 51.dp).padding(horizontal = 12.dp, vertical = 7.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        MirrorLucideIcon(icon, tint = BotanicalChrome.text, modifier = Modifier.size(17.dp), strokeWidth = 1.65f)
-        Spacer(Modifier.width(12.dp))
-        Text(title, color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-        MirrorLucideIcon("LChevronRight", tint = BotanicalChrome.muted, modifier = Modifier.size(14.dp), strokeWidth = 1.5f)
+        .heightIn(min = 52.dp).padding(horizontal = 13.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Box(Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(BotanicalChrome.pressedSurface),
+            contentAlignment = Alignment.Center) {
+            MirrorLucideIcon(icon, tint = BotanicalChrome.accent, modifier = Modifier.size(18.dp))
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, color = BotanicalChrome.text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+            Text(subtitle, color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp)
+        }
+        MirrorLucideIcon("LChevronRight", tint = BotanicalChrome.muted, modifier = Modifier.size(14.dp))
     }
 }
 
@@ -2307,19 +2341,19 @@ private fun InfoSharedPhotos(photos: List<Message>?, contact: Boolean, roomyCont
     val canExpand = (photos?.size ?: 0) > 4
     // Only compact a static title; an expandable gallery still has a full hit row.
     val compactTitle = roomyContact && !canExpand
-    InfoGlassCard(Modifier.fillMaxWidth(), cornerRadius = 14.dp) {
+    InfoGlassCard(Modifier.fillMaxWidth(), cornerRadius = ReferenceMeasure.contactRadius) {
         Row(
             Modifier.fillMaxWidth().then(
                 if (canExpand) Modifier.clickable(role = Role.Button, onClickLabel = if (expanded) "Collapse photos" else "Show all photos") {
                     expanded = !expanded
                 } else Modifier,
-            ).then(if (roomyContact && canExpand) Modifier.heightIn(min = 48.dp) else Modifier)
-                .padding(horizontal = 10.dp, vertical = if (compactTitle) 5.dp else 8.dp),
+            ).then(if (canExpand) Modifier.heightIn(min = 48.dp) else Modifier)
+                .padding(horizontal = 13.dp, vertical = if (compactTitle) 9.dp else 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(if (contact) "Media and photos" else "Shared photos", color = BotanicalChrome.text, fontSize = 13.sp,
-                lineHeight = if (compactTitle) 18.sp else androidx.compose.ui.unit.TextUnit.Unspecified,
-                fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            Text(if (contact) "Media and photos" else "Shared photos", color = BotanicalChrome.text, fontSize = 15.sp,
+                lineHeight = 20.sp,
+                fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).semantics { heading() })
             if (canExpand) {
                 MirrorLucideIcon(if (expanded) "LChevronDown" else "LChevronRight",
                     tint = BotanicalChrome.muted, modifier = Modifier.size(15.dp))
@@ -2330,8 +2364,8 @@ private fun InfoSharedPhotos(photos: List<Message>?, contact: Boolean, roomyCont
                 color = BotanicalChrome.muted, fontSize = 12.sp,
                 modifier = Modifier.padding(start = 10.dp, end = 10.dp, bottom = 12.dp))
         } else if (!expanded || !canExpand) {
-            Row(Modifier.fillMaxWidth().padding(start = 7.dp, end = 7.dp, bottom = 7.dp),
-                horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            Row(Modifier.fillMaxWidth().padding(start = 9.dp, end = 9.dp, bottom = 9.dp),
+                horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 photos.take(4).forEachIndexed { index, photo ->
                     val remaining = if (index == 3 && canExpand) photos.size - index else 0
                     InfoPhotoTile(photo, Modifier.weight(1f).height(if (contact) 110.dp else 80.dp), remaining) {
@@ -2360,7 +2394,7 @@ private fun InfoPhotoTile(message: Message, modifier: Modifier, remaining: Int =
     val network = app.pulse.ui.media.LocalChatUnmetered.current
     val label = if (remaining > 0) "Show $remaining more photos" else "Open shared photo"
     Box(
-        modifier.clip(RoundedCornerShape(7.dp)).background(BotanicalChrome.field)
+        modifier.clip(RoundedCornerShape(10.dp)).background(BotanicalChrome.field)
             .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
@@ -2383,18 +2417,22 @@ private fun InfoPhotoTile(message: Message, modifier: Modifier, remaining: Int =
 }
 
 @Composable
-private fun InfoStatTile(label: String, value: Int?, modifier: Modifier = Modifier) {
-    Column(
-        modifier.clearAndSetSemantics { contentDescription = "$label: ${value?.toString() ?: "not available"}" }
-            .clip(RoundedCornerShape(11.dp))
-            .background(InfoInk.Glass)
-            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(11.dp))
-            .padding(horizontal = 9.dp, vertical = 7.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        Text(label, color = BotanicalChrome.muted, fontSize = 11.sp)
-        Text(value?.toString() ?: "—", color = BotanicalChrome.text, fontSize = 15.sp,
-            fontWeight = FontWeight.SemiBold)
+private fun InfoStatTile(label: String, value: Int?, modifier: Modifier = Modifier, horizontal: Boolean = false) {
+    val ink = BotanicalChrome.text
+    val secondary = BotanicalChrome.muted
+    val number = value?.toString() ?: "—"
+    val bounds = modifier.clearAndSetSemantics { contentDescription = "$label: ${value?.toString() ?: "not available"}" }
+        .padding(horizontal = 13.dp, vertical = 7.dp)
+    if (horizontal) {
+        Row(bounds, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(label, color = secondary, fontSize = 13.sp, modifier = Modifier.weight(1f))
+            Text(number, color = ink, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+        }
+    } else {
+        Column(bounds, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(number, color = ink, fontSize = 19.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold)
+            Text(label, color = secondary, fontSize = 12.sp, lineHeight = 15.sp)
+        }
     }
 }
 

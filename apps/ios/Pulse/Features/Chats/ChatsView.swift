@@ -128,16 +128,11 @@ struct ChatsView: View {
             persistPathSnapshot(next)
         })) {
             ZStack(alignment: .top) {
-                // PULSE EMBER (EMB-I): the warm sunset ground sits under the
-                // whole tab. The scheme pins dark on the CONTENT subtree
-                // only, so the sheets mounted on the stack keep their own
-                // environment while every list row resolves onto ember.
-                PulseChatCanvas(room: false).ignoresSafeArea()
-
+                PulseChatCanvas(.inbox).ignoresSafeArea()
                 content
-                    .environment(\.colorScheme, .dark)
             }
             .safeAreaInset(edge: .top, spacing: 0) { topChrome }
+            .environment(\.colorScheme, prefs.uiTheme.usesSeasonalChatChrome ? .dark : colorScheme)
             .fontDesign(.default)
             .navigationBarHidden(true)
             .navigationDestination(for: RoomRoute.self) { route in
@@ -914,9 +909,9 @@ private struct ChatsHeaderBar: View {
             HStack(spacing: 4) {
                 Text("Chats")
                     .accessibilityAddTraits(.isHeader)
-                    .font(.system(size: titleSize, weight: .medium))
-                    .tracking(-0.55)
-                    .foregroundStyle(.white)
+                    .font(.system(size: titleSize, weight: .semibold))
+                    .tracking(-0.75)
+                    .foregroundStyle(PulseSoftSurface.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                 Button(action: onStartSearch) { ChatInk.search.medallion() }
@@ -1052,9 +1047,7 @@ private struct SearchHeaderBar: View {
     var body: some View {
         HStack(spacing: 8) {
             HStack(spacing: 10) {
-                Image(systemName: "magnifyingglass")
-                    .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.40)))
+                ChatInk.search.glyph(16).foregroundStyle(PulseSoftSurface.quiet)
                 TextField(
                     "Search chats and messages",
                     text: Binding(
@@ -1063,7 +1056,7 @@ private struct SearchHeaderBar: View {
                     ),
                 )
                 .font(.system(size: 14))
-                .foregroundStyle(.white)
+                .foregroundStyle(PulseSoftSurface.ink)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
                 .focused($keyFocus)
@@ -1075,11 +1068,8 @@ private struct SearchHeaderBar: View {
                     Button {
                         onQueryChange("")
                     } label: {
-                        Image(systemName: "xmark")
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundStyle(.white)
-                            .frame(width: 24, height: 24)
-                            .background(Circle().fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.14))))
+                        ChatInk.close.glyph(13).foregroundStyle(PulseSoftSurface.quiet)
+                            .frame(width: 44, height: 44).contentShape(Rectangle())
                     }
                     .buttonStyle(PulseButtonStyle())
                     .accessibilityLabel("Clear search")
@@ -1088,26 +1078,16 @@ private struct SearchHeaderBar: View {
             }
             .padding(.leading, 16)
             .padding(.trailing, 10)
-            .frame(height: 40)
+            .frame(minHeight: 44)
             .frame(maxWidth: .infinity)
-            .background(Capsule().fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.08))))
-            .overlay(Capsule().strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.12)), lineWidth: 1))
-            .overlay {
-                if hot {
-                    Capsule()
-                        .strokeBorder(PulseTheme.emberGlowBottom.opacity(0.6), lineWidth: 2)
-                        .shadow(color: PulseTheme.emberGlowBottom.opacity(0.30), radius: 10)
-                }
-            }
+            .background(PulseSoftSurface.panel, in: RoundedRectangle(cornerRadius: 16))
+            .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(
+                hot ? PulseSoftSurface.strongStroke : PulseSoftSurface.stroke).allowsHitTesting(false) }
             .animation(.pulse(.pulseSoft, reduceMotion: reduceMotion), value: hot)
             .animation(.pulse(.pulseBouncy, reduceMotion: reduceMotion), value: query.isEmpty)
 
             Button(action: onClose) {
-                Image(systemName: "xmark")
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundStyle(hot ? PulseTheme.emberGlowTop : Color.white.opacity(0.60))
-                    .frame(width: 40, height: 40)
-                    .contentShape(Circle())
+                ChatInk.close.medallion()
             }
             .buttonStyle(PulseButtonStyle())
             .accessibilityLabel("Close search")
@@ -1122,11 +1102,11 @@ private struct SearchHeaderBar: View {
 // ─────────────────────────────────────────────────────────────
 
 private enum ChatRailInk {
-    static var seasonal: Bool { PulseTheme.activeUiTheme.seasonalAppearance != nil }
-    static var selectedInk: Color { seasonal ? PulseTheme.emberChrome : .white }
-    static var selectionFill: Color { seasonal ? PulseTheme.emberGlowTop : Color.white.opacity(0.23) }
-    static var quietInk: Color { seasonal ? PulseTheme.emberText.opacity(0.82) : Color.white.opacity(0.65) }
-    static var quietFill: Color { PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.045)) }
+    static var seasonal: Bool { PulseTheme.activeUiTheme.usesSeasonalChatChrome }
+    static var selectedInk: Color { seasonal ? PulseTheme.emberChrome : PulseSoftSurface.accent }
+    static var selectionFill: Color { seasonal ? PulseTheme.emberGlowTop : PulseSoftSurface.selected }
+    static var quietInk: Color { seasonal ? PulseTheme.emberText.opacity(0.86) : PulseSoftSurface.quiet }
+    static var quietFill: Color { .clear }
 }
 
 private struct InboxFilterRail: View {
@@ -1154,13 +1134,7 @@ private struct InboxFilterRail: View {
                     )
                 }
                 Button(action: onManage) {
-                    Image(systemName: "folder.badge.plus")
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundStyle(.white)
-                        .frame(width: 36, height: 36)
-                        .background(Circle().fill(Color.white.opacity(0.08)))
-                        .overlay(Circle().strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
-                        .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                    ChatInk.settings.medallion(ink: 16, diameter: 32)
                 }
                 .buttonStyle(PulseButtonStyle())
                 .accessibilityLabel("Manage chat folders")
@@ -1194,10 +1168,7 @@ private struct InboxFilterRail: View {
             .frame(minHeight: 31)
             .contentShape(Capsule())
             .background(
-                Capsule().fill(active ? ChatRailInk.selectionFill : ChatRailInk.quietFill),
-            )
-            .overlay(
-                Capsule().strokeBorder(active ? Color.clear : PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.10)), lineWidth: 1),
+                RoundedRectangle(cornerRadius: 11).fill(active ? ChatRailInk.selectionFill : ChatRailInk.quietFill),
             )
             .frame(minHeight: 44).contentShape(Rectangle())
         }
@@ -1236,9 +1207,8 @@ private struct InboxFilterRail: View {
             .padding(.horizontal, 11)
             .frame(minHeight: 31)
             .background(
-                Capsule().fill(active ? ChatRailInk.selectionFill : ChatRailInk.quietFill),
+                RoundedRectangle(cornerRadius: 11).fill(active ? ChatRailInk.selectionFill : ChatRailInk.quietFill),
             )
-            .overlay(Capsule().strokeBorder(active ? Color.clear : PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.10)), lineWidth: 1))
             .frame(minHeight: 44).contentShape(Rectangle())
         }
         .buttonStyle(PulseButtonStyle())
@@ -1583,10 +1553,15 @@ private struct ConversationRow: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(.vertical, 6)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 7)
             .frame(minHeight: ChatMeasure.rowPitch)
-            // EMB-I - rows sit straight on the ember ground: no card fill,
-            // no rim. The press overlay stays for tactile feedback.
+            // One plane, with a section rhythm rather than a stack of cards.
+            .background(alignment: .bottom) {
+                Rectangle().fill(PulseSoftSurface.stroke.opacity(0.54)).frame(height: 1)
+                    .padding(.leading, ChatMeasure.avatar + 18)
+                    .allowsHitTesting(false)
+            }
             .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(RowPressStyle(selectMode: selectMode))
@@ -1641,14 +1616,14 @@ private struct ConversationRow: View {
             Text(row.name)
                 .font(.subheadline.weight(row.hasUnread ? .semibold : .medium))
                 .tracking(-0.2)
-                .foregroundStyle(.white)
+                .foregroundStyle(PulseSoftSurface.ink)
                 .lineLimit(1)
             Spacer(minLength: 8)
             streakChip
             Text(row.time)
                 .font(.caption.weight(row.hasUnread ? .semibold : .regular))
                 .monospacedDigit()
-                .foregroundStyle(Color.white.opacity(row.hasUnread ? 0.87 : 0.58))
+                .foregroundStyle(row.hasUnread ? PulseSoftSurface.ink : PulseSoftSurface.quiet)
         }
     }
 
@@ -1672,7 +1647,7 @@ private struct ConversationRow: View {
             if row.isPinned {
                 Image(systemName: "pin.fill")
                     .font(.system(size: 11))
-                    .foregroundStyle(Color.white.opacity(0.35))
+                    .foregroundStyle(PulseSoftSurface.quiet)
             }
             trailingStatus
         }
@@ -1685,25 +1660,25 @@ private struct ConversationRow: View {
                 RowTypingDots()
                 Text("typing…")
                     .font(.system(size: 14, weight: .medium).italic())
-                    .foregroundStyle(PulseTheme.emberGlowTop)
+                    .foregroundStyle(PulseSoftSurface.accent)
             }
             .lineLimit(1)
         } else if let draft = row.draft, !draft.isEmpty {
             HStack(spacing: 4) {
                 Image(systemName: "pencil")
                     .font(.system(size: 11))
-                    .foregroundStyle(PulseTheme.emberGlowTop)
+                    .foregroundStyle(PulseSoftSurface.accent)
                 Text("Draft:")
                     .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(PulseTheme.emberGlowTop)
+                    .foregroundStyle(PulseSoftSurface.accent)
                 Text(draft)
                     .font(.system(size: 14).italic())
-                    .foregroundStyle(Color.white.opacity(0.55))
+                    .foregroundStyle(PulseSoftSurface.quiet)
                     .lineLimit(1)
             }
         } else {
-            (Text(row.previewPrefix).foregroundColor(Color.white.opacity(0.45))
-                + Text(row.previewText).foregroundColor(Color.white.opacity(0.55)).italic(row.previewDeleted))
+            (Text(row.previewPrefix).foregroundColor(PulseSoftSurface.quiet)
+                + Text(row.previewText).foregroundColor(PulseSoftSurface.quiet).italic(row.previewDeleted))
                 .font(.footnote.weight(row.hasUnread ? .medium : .regular))
                 .lineLimit(1)
         }

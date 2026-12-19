@@ -4,18 +4,14 @@ import PhotosUI
 import AVFoundation
 import CryptoKit
 
-/// Profile - PULSE EMBER (EMB-I) mirror of the reference profile screen:
-/// the sunset ground with glass chrome, a centered 96pt avatar with the
-/// amber presence dot, one row of three stat cards (existing stats +
-/// wallet loaders only), and a quiet account card (Saved / Copy ID /
-/// Switch identity / Sign out). Everything below the account card is the
-/// iOS-native appearance/motion/about surface, restyled onto the same
-/// ember card language. All settings persist via PulsePrefs; all data
-/// stays real (GET /api/hub/wallet, GET /api/users/{id}/stats). Every
-/// action, sheet and endpoint from the previous build is byte-preserved.
+/// Native owner profile with signed identity, account shortcuts, and personal art.
 struct ProfileView: View {
-    @ScaledMetric(relativeTo:.title2) private var profileNameSize:CGFloat=20.0
-    @ScaledMetric(relativeTo:.caption) private var handleSize:CGFloat=13.0
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var systemContrast
+    @Environment(\.dynamicTypeSize) private var textSize
+    private var soft: Bool { theme == .glass }
+    private var stronger: Bool { raised || systemContrast == .increased }
     @ObservedObject var session: PulseSession
     @ObservedObject var prefs: PulsePrefs
     // R39 - the user ask: Hub and Settings live in the profile corner menu
@@ -79,18 +75,22 @@ struct ProfileView: View {
     var body: some View {
         NavigationStack {
             ZStack(alignment: .top) {
-                // PULSE EMBER (EMB-I): sunset ground; the content subtree
-                // pins dark so adaptive tokens resolve onto it.
-                PulseSeasonalBackdrop()
-                    .ignoresSafeArea()
+                Group {
+                    if soft { PulseChatCanvas(.shell) }
+                    else { PulseSeasonalBackdrop() }
+                }
+                .environment(\.colorScheme, .dark)
+                .ignoresSafeArea()
 
                 ScrollView {
-                    VStack(spacing: 14) {
+                    VStack(spacing: 16) {
                         profileTopChrome
-                        coverBanner
                         identityBlock
                         statusBioBlock
+                        actionCapsules
+                        savedCard
                         statsRow
+                        coverBanner
                         if let owner=session.viewer?.id{
                             AnuxeveMembershipPanel(session:session,subject:owner).id(session.sessionGeneration)
                             AnuxeveTrophyShelf(session: session, subject: owner).id(session.sessionGeneration)
@@ -104,8 +104,6 @@ struct ProfileView: View {
                         if let owner=session.viewer?.id{NativeActivityPresencePanel(session:session,subject:owner).id(session.sessionGeneration)}
                         if let owner=session.viewer?.id{AnuxeveExpressionPanel(session:session,subject:owner,onStyle:{coverStyle=$0}).id(session.sessionGeneration)}
                         AnuxeveSocialPanel(session: session).id(session.sessionGeneration)
-                        actionCapsules
-                        savedCard
                         accountCard
                         walletCard
                         statusCard
@@ -113,9 +111,11 @@ struct ProfileView: View {
                         motionCard
                         aboutCard
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.top, 8)
+                    .frame(maxWidth: 560)
+                    .padding(.horizontal, 18)
+                    .padding(.top, 12)
                     .padding(.bottom, 28)
+                    .frame(maxWidth: .infinity)
                 }
                 .environment(\.colorScheme, .dark)
             }
@@ -193,8 +193,20 @@ struct ProfileView: View {
     /// pushed-page affordance; this tab is a root with no back stack, so
     /// only the honest controls render.
     private var profileTopChrome: some View {
-        HStack(spacing: 10) {
-            Spacer()
+        HStack(spacing: 8) {
+            Text("Profile")
+                .font(.largeTitle.weight(.semibold))
+                .foregroundStyle(soft ? PulseSoftSurface.ink : .white)
+                .accessibilityAddTraits(.isHeader)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Button {
+                PulseHaptics.tap()
+                onOpenSettings()
+            } label: {
+                profileControl(.settings)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Settings")
             Menu {
                 Button {
                     PulseHaptics.tap()
@@ -227,101 +239,84 @@ struct ProfileView: View {
                     Label("Switch identity", systemImage: "person.2")
                 }
             } label: {
-                EmberGlassCircleIcon(systemImage: "ellipsis")
+                profileControl(.more)
             }
             .accessibilityLabel("More options")
         }
     }
 
+    private func profileControl(_ glyph: ChatInk) -> some View {
+        glyph.glyph(19)
+            .foregroundStyle(soft ? PulseSoftSurface.accent : .white)
+            .frame(width: 44, height: 44)
+            .background(soft ? PulseSoftSurface.control : Color.white.opacity(0.10), in: Circle())
+            .overlay {
+                if stronger {
+                    Circle().strokeBorder(soft ? PulseSoftSurface.strongStroke : Color.white.opacity(0.7))
+                        .allowsHitTesting(false)
+                }
+            }
+            .contentShape(Circle())
+    }
+
     // ── identity (web reference profile: centered column) ────
 
-    /// R39 - the profile cover picture. No cover set: a quiet glass "Add
-    /// cover" row keeps the reference look at rest. Cover set: a 2:1 banner
-    /// with Change / Remove glass chips (web hero parity).
+    /// Personal art appears once below the identity and shortcuts.
     @ViewBuilder
     private var coverBanner: some View {
-        if let viewer = prefs.viewer, viewer.id == session.viewer?.id, let cover = viewer.coverImage, !cover.isEmpty {
-            ZStack(alignment: .bottomTrailing) {
-                ProtectedProfileCover(session: session, subject: viewer.id, path: cover)
+        if let viewer = prefs.viewer, viewer.id == session.viewer?.id,
+           let cover = viewer.coverImage, !cover.isEmpty {
+            ProtectedProfileCover(session: session, subject: viewer.id, path: cover)
                 .frame(height: coverHeight)
                 .frame(maxWidth: .infinity)
                 .modifier(ProfileCoverDepth(layout: coverStyle?.layout, mood: coverStyle?.mood))
-                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .strokeBorder(PulseTheme.hairlineSoft, lineWidth: 1)
-                )
-                .overlay(alignment: .bottom) {
-                    LinearGradient(
-                        colors: [.clear, .black.opacity(0.28)],
-                        startPoint: .top,
-                        endPoint: .bottom,
-                    )
-                    .allowsHitTesting(false)
+                .clipShape(RoundedRectangle(cornerRadius: 20))
+                .accessibilityLabel("Profile cover photo")
+            HStack(spacing: 8) {
+                Button(action: beginChoosingCover) {
+                    profileActionLabel(coverBusy ? "Changing cover…" : "Change cover", icon: "photo", primary: false)
                 }
-                HStack(spacing: 8) {
-                    Button(action: beginChoosingCover) {
-                        HStack(spacing: 5) {
-                            if coverBusy {
-                                ProgressView().tint(.white)
-                            } else {
-                                Image(systemName: "photo")
-                            }
-                            Text("Change").font(.system(size: 11, weight: .semibold))
-                        }
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .background(Capsule().fill(.black.opacity(0.35)))
-                        .overlay(Capsule().strokeBorder(.white.opacity(0.25), lineWidth: 1))
-                    }
-                    .disabled(coverBusy)
-                    Button {
-                        PulseHaptics.tap()
-                        guard let owner=currentCoverOwner,let path=prefs.viewer?.coverImage,!path.isEmpty else{return}
-                        coverRemoval=CoverRemovalReview(owner:owner,path:path)
-                        confirmCoverRemoval=true
-                    } label: {
-                        Image(systemName: "trash")
-                            .font(.system(size: 11, weight: .semibold))
-                            .foregroundStyle(.white.opacity(0.9))
-                            .padding(7)
-                            .background(Capsule().fill(.black.opacity(0.35)))
-                            .overlay(Capsule().strokeBorder(.white.opacity(0.25), lineWidth: 1))
-                            .frame(minWidth:44,minHeight:44)
-                            .contentShape(Rectangle())
-                    }
-                    .accessibilityLabel("Remove cover photo")
-                    .disabled(coverBusy)
+                .buttonStyle(.plain)
+                .disabled(coverBusy)
+                Button(role: .destructive) {
+                    PulseHaptics.tap()
+                    guard let owner = currentCoverOwner, let path = prefs.viewer?.coverImage, !path.isEmpty else { return }
+                    coverRemoval = CoverRemovalReview(owner: owner, path: path)
+                    confirmCoverRemoval = true
+                } label: {
+                    Image(systemName: "trash")
+                        .font(.body.weight(.medium))
+                        .foregroundStyle(soft ? PulseSoftSurface.failure : .white)
+                        .frame(width: 44, height: 44)
+                        .background(soft ? PulseSoftSurface.control : Color.white.opacity(0.10), in: Circle())
+                        .contentShape(Circle())
                 }
-                .padding(10)
+                .buttonStyle(.plain)
+                .accessibilityLabel("Remove cover photo")
+                .disabled(coverBusy)
             }
         } else {
             VStack(spacing: 8) {
                 AnuxeveProfileScene(theme: worldScene, interactive: coverStyle?.layout == "immersive", atmosphere: worldAtmosphere)
                     .frame(height: coverHeight)
                     .modifier(ProfileCoverDepth(layout: coverStyle?.layout, mood: coverStyle?.mood))
-                    .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-            Button(action: beginChoosingCover) {
-                HStack(spacing: 6) {
-                    Image(systemName: "photo")
-                        .font(.system(size: 12, weight: .semibold))
-                    Text("Add cover picture")
-                        .font(.system(size: 12, weight: .medium))
+                    .clipShape(RoundedRectangle(cornerRadius: 20))
+                Button(action: beginChoosingCover) {
+                    HStack(spacing: 8) {
+                        ChatInk.photo.glyph(18)
+                        Text(coverBusy ? "Adding cover…" : "Add cover picture").font(.subheadline.weight(.medium))
+                        Spacer(minLength: 6)
+                        ChatInk.chevronRight.glyph(14)
+                    }
+                    .foregroundStyle(soft ? PulseSoftSurface.quiet : .white.opacity(0.8))
+                    .padding(.horizontal, 14)
+                    .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                    .background(soft ? PulseSoftSurface.panel : PulseTheme.glassFill,
+                                in: RoundedRectangle(cornerRadius: 16))
+                    .contentShape(Rectangle())
                 }
-                .foregroundStyle(.white.opacity(0.65))
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 9)
-                .background(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(PulseTheme.glassFill),
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .strokeBorder(PulseTheme.hairlineSoft, lineWidth: 1),
-                )
-            }
-            .disabled(coverBusy)
+                .buttonStyle(.plain)
+                .disabled(coverBusy)
             }
         }
     }
@@ -424,13 +419,14 @@ struct ProfileView: View {
     /// the handle line at 13pt white 55%.
     private var identityBlock: some View {
         VStack(spacing: 8) {
-            coverBand
             avatarBadge.overlay { ProfileVerificationRim(badge: verifiedProfile) }
             HStack(spacing: 6) {
                 Text(prefs.viewer?.name ?? "No identity")
-                    .font(.system(size: profileNameSize, weight: .bold))
-                    .foregroundStyle(.white)
-                    .lineLimit(1)
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(soft ? PulseSoftSurface.ink : .white)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
                 ProfileVerifiedNameMark(badge: verifiedProfile)
             }
             handleLine
@@ -442,24 +438,6 @@ struct ProfileView: View {
         .modifier(ProfileVerificationFeed(session: session, subject: session.viewer?.id, update: { verifiedProfile = $0 }))
         .frame(maxWidth: .infinity)
         .padding(.top, 4)
-    }
-
-    /// R50-b - the profile cover: a real uploaded background photo when set
-    /// (mirrors the web hero), absent cleanly when not. Rounded 20pt band,
-    /// scaledToFill so any capture crops like the web object-cover.
-    @ViewBuilder
-    private var coverBand: some View {
-        if let viewer = prefs.viewer, viewer.id == session.viewer?.id, let cover = viewer.coverImage, !cover.isEmpty {
-            ProtectedProfileCover(session: session, subject: viewer.id, path: cover)
-            .frame(maxWidth: .infinity)
-            .frame(height: 132)
-            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .strokeBorder(Color.white.opacity(0.08), lineWidth: 1)
-            )
-            .accessibilityLabel("Profile cover photo")
-        }
     }
 
     /// 96pt avatar; online renders the #FF9F0A dot ringed in the ground.
@@ -490,26 +468,20 @@ struct ProfileView: View {
     /// @handle when it exists (tap to copy - the chip behavior moved into
     /// the label itself), otherwise the honest placeholder.
     private var handleLine: some View {
-        Button {
-            copyHandle()
-        } label: {
-            HStack(spacing: 5) {
-                Image(systemName: handleCopied ? "checkmark" : "at")
-                    .font(.system(size: 11, weight: .bold))
-                PremiumProfileHandle(text:handleCopied ? "Copied" : (prefs.viewer?.username.map { "@\($0)" } ?? "Set your handle"),
-                    enabled:coverStyle?.nameMotion==true && prefs.viewer?.username != nil && !handleCopied,
-                    tint:Color.white.opacity(0.55))
-                    .font(.system(size: handleSize, weight: .medium, design: .monospaced))
-                    .lineLimit(1)
-            }
-            .foregroundStyle(Color.white.opacity(0.55))
-            .padding(.horizontal, 12)
-            .padding(.vertical, 5)
-            .background(Capsule().fill(Color.white.opacity(0.06)))
-            .overlay(Capsule().strokeBorder(Color.white.opacity(0.10), lineWidth: 1))
+        Button(action: copyHandle) {
+            let handle = prefs.viewer?.username ?? ""
+            PremiumProfileHandle(text: handleCopied ? "Copied" : (handle.isEmpty ? "Set your handle" : "@" + handle),
+                enabled: coverStyle?.nameMotion == true && !handle.isEmpty && !handleCopied,
+                tint: soft ? PulseSoftSurface.quiet : Color.white.opacity(0.75))
+                .font(.subheadline.weight(.medium))
+                .fixedSize(horizontal: false, vertical: true)
+                .foregroundStyle(soft ? PulseSoftSurface.quiet : Color.white.opacity(0.75))
+                .padding(.horizontal, 12)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(handleCopied ? "Handle copied" : "Copy handle")
+        .accessibilityLabel(handleCopied ? "Handle copied" : (prefs.viewer?.username?.isEmpty != false ? "Set your handle" : "Copy handle"))
     }
 
     /// Status + bio at 13pt (existing prefs values verbatim).
@@ -526,16 +498,16 @@ struct ProfileView: View {
                                 .accessibilityLabel((PulseStatusIconId.normalize(emoji) ?? PulseStatusIconId.fallback).label)
                             if let text = prefs.viewerStatusText, !text.isEmpty {
                                 Text(text)
-                                    .font(.system(size: 13, weight: .medium))
+                                    .font(.subheadline.weight(.medium))
                                     .foregroundStyle(Color.white.opacity(0.85))
-                                    .lineLimit(1)
+                                    .fixedSize(horizontal: false, vertical: true)
                             }
                         }
                     } else if let text = prefs.viewerStatusText, !text.isEmpty {
                         Text(text)
-                            .font(.system(size: 13, weight: .medium))
+                            .font(.subheadline.weight(.medium))
                             .foregroundStyle(Color.white.opacity(0.85))
-                            .lineLimit(1)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .modifier(ProfileStatusMotion(effect: coverStyle?.statusMotion, tint: PulseTheme.emberGlowTop,
@@ -560,32 +532,46 @@ struct ProfileView: View {
     /// before (GET /api/users/{id}/stats + GET /api/hub/wallet); failures
     /// render the honest dash, loads render the quiet interpunct.
     private var statsRow: some View {
-        HStack(spacing: 10) {
-            statCard(label: "Messages", value: statsValueText)
-            statCard(label: "Chats", value: roomsValueText)
-            statCard(label: "Coins", value: coinsValueText)
+        Group {
+            if textSize >= .xxxLarge {
+                VStack(alignment: .leading, spacing: 10) { profileStats }
+            } else {
+                HStack(alignment: .top, spacing: 12) { profileStats }
+            }
         }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(soft ? PulseSoftSurface.panel : Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 18))
+        .overlay {
+            if stronger {
+                RoundedRectangle(cornerRadius: 18)
+                    .strokeBorder(soft ? PulseSoftSurface.strongStroke : Color.white.opacity(0.7))
+                    .allowsHitTesting(false)
+            }
+        }
+    }
+
+    @ViewBuilder private var profileStats: some View {
+        statCard(label: "Messages", value: statsValueText)
+        statCard(label: "Chats", value: roomsValueText)
+        statCard(label: "Coins", value: coinsValueText)
     }
 
     private func statCard(label: String, value: String) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(label)
-                .font(.system(size: 11, weight: .medium))
-                .foregroundStyle(Color.white.opacity(0.50))
-                .lineLimit(1)
+                .font(.footnote)
+                .foregroundStyle(soft ? PulseSoftSurface.quiet : Color.white.opacity(0.65))
+                .fixedSize(horizontal: false, vertical: true)
             Text(value)
-                .font(.system(size: 16, weight: .bold))
+                .font(.body.weight(.semibold))
                 .monospacedDigit()
-                .foregroundStyle(.white)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .foregroundStyle(soft ? PulseSoftSurface.ink : .white)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 10)
-        .frame(maxWidth: .infinity, minHeight: 64, alignment: .topLeading)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.white.opacity(0.05)))
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(label): \(value)")
+        .accessibilityLabel(label)
+        .accessibilityValue(value == "·" ? "Loading" : (value == "—" || value == "-" ? "Unavailable" : value))
     }
 
     private var statsValueText: String {
@@ -615,40 +601,37 @@ struct ProfileView: View {
         }
     }
 
-    @ViewBuilder private var profileActions:some View {
+    @ViewBuilder private var profileActions: some View {
         Button {
             editProfileOpen = true
         } label: {
-            Label("Edit profile", systemImage: "pencil")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.white)
-                .padding(.horizontal, 16)
-                .padding(.vertical,7).frame(minHeight:44)
-                .background(Capsule().fill(PulseTheme.emberSignalGradient))
+            profileActionLabel("Edit profile", icon: "pencil", primary: true)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Edit profile")
 
         if let handle = prefs.viewer?.username, !handle.isEmpty {
             ShareLink(item: Self.shareMessage(handle: handle, userId: prefs.viewer?.id)) {
-                Label("Share", systemImage: "square.and.arrow.up")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical,7).frame(minHeight:44)
-                    .background(Capsule().fill(Color.white.opacity(0.08)))
-                    .overlay(Capsule().strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
+                profileActionLabel("Share profile", icon: "square.and.arrow.up", primary: false)
             }
+            .buttonStyle(.plain)
             .accessibilityLabel("Share profile, find me on Pulse at \(handle)")
-        } else {
-            Label("Claim a @handle to share", systemImage: "square.and.arrow.up")
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(Color.white.opacity(0.40))
-                .padding(.horizontal, 16)
-                .padding(.vertical,7).frame(minHeight:44)
-                .background(Capsule().fill(Color.white.opacity(0.08)))
-                .overlay(Capsule().strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
         }
+    }
+
+    private func profileActionLabel(_ title: String, icon: String, primary: Bool) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 14)
+        return Label(title, systemImage: icon)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(soft ? (primary ? PulseSoftSurface.onAction : PulseSoftSurface.ink) : .white)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 6)
+            .frame(minHeight: 44)
+            .background {
+                if soft { shape.fill(primary ? PulseSoftSurface.accent : PulseSoftSurface.control) }
+                else if primary { shape.fill(PulseTheme.emberSignalGradient) }
+                else { shape.fill(Color.white.opacity(0.10)) }
+            }
+            .contentShape(shape)
     }
 
     /// The @handle tap → clipboard + haptic (web copyHandle). No handle →
@@ -730,14 +713,12 @@ struct ProfileView: View {
             savedOpen = true
         } label: {
             HStack(spacing: 12) {
-                emberRowIcon("star.fill")
+                ChatInk.bookmark.glyph(20).foregroundStyle(soft ? PulseSoftSurface.accent : .white)
                 Text("Saved messages")
-                    .font(.system(size: 14, weight: .medium))
-                    .foregroundStyle(.white)
+                    .font(.body.weight(.medium))
+                    .foregroundStyle(soft ? PulseSoftSurface.ink : .white)
                 Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(Color.white.opacity(0.30))
+                ChatInk.chevronRight.glyph(14).foregroundStyle(soft ? PulseSoftSurface.quiet : Color.white.opacity(0.55))
             }
             .padding(.horizontal, 14)
             .frame(minHeight: 52)
@@ -745,7 +726,14 @@ struct ProfileView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Saved messages")
-        .emberCard()
+        .background(soft ? PulseSoftSurface.panel : Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 18))
+        .overlay {
+            if stronger {
+                RoundedRectangle(cornerRadius: 18)
+                    .strokeBorder(soft ? PulseSoftSurface.strongStroke : Color.white.opacity(0.7))
+                    .allowsHitTesting(false)
+            }
+        }
     }
 
     /// Copy account ID / Switch identity / Sign out - 52pt rows, white 80%
