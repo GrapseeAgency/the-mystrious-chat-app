@@ -23,7 +23,10 @@ internal fun mirrorReceiptFor(
 
 internal data class MirrorAnchorCorners(val top: Int, val bottom: Int)
 internal fun mirrorBubbleCorners(head: Boolean, tail: Boolean): MirrorAnchorCorners =
-    MirrorAnchorCorners(top = if (head) 20 else 6, bottom = if (tail) 12 else 6)
+    MirrorAnchorCorners(
+        top = if (head) 20 else 8,
+        bottom = when { !tail -> 8; head -> 16; else -> 15 },
+    )
 
 internal fun mirrorCanJoinTime(earlierMs: Long, laterMs: Long): Boolean =
     earlierMs > 0 && laterMs >= earlierMs && laterMs - earlierMs <= 5 * 60 * 1000L
@@ -52,3 +55,10 @@ internal fun mirrorBalancedColumns(
  * A collapsed album never swallows a jump target or just some of its siblings. */
 internal fun mirrorAlbumCollapsed(ids: List<String>, expandedIds: Set<String>): Boolean =
     ids.none { it in expandedIds }
+
+/** Modifier.offset resolves a logical offset; gesture detector deltas are physical. */
+internal fun mirrorLogicalDrag(physicalPx: Float, rtl: Boolean): Float = if (rtl) -physicalPx else physicalPx
+
+/** The packed-emoji overlay must never hide the live scrolling text field. */
+internal fun mirrorDraftArtFits(measuredHeightPx: Int, maxLinesHeightPx: Int, availableHeightPx: Int?): Boolean =
+    measuredHeightPx <= maxLinesHeightPx && (availableHeightPx == null || measuredHeightPx <= availableHeightPx)

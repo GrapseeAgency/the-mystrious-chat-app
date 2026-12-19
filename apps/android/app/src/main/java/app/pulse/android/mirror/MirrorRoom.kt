@@ -622,6 +622,7 @@ internal fun MirrorRoom(
     }
     val pendingOutbox = roomOutbox.values.count { it.failureReason == null }
     val rejectedOutbox = roomOutbox.values.count { it.failureReason != null }
+    var outboxReviewOpen by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
     // R73 - scheduled sends chip above the composer (web scheduled chip)
     var scheduledCount by remember(repository, viewerId, groupId) { mutableStateOf(0) }
     var scheduledRefresh by remember { mutableStateOf(0) }
@@ -875,7 +876,7 @@ internal fun MirrorRoom(
 
     val nativeReadMenus = app.pulse.ui.rememberNativeReadMenus()
     val nativeMenuRevision = nativeReadMenus.value.revision
-    val roomCovered = nativeReadMenus.value.obscured || roomPanelOpen || actionFor != null || forwardFor != null || threadFor != null || retainedThreadFor != null || infoFor != null ||
+    val roomCovered = nativeReadMenus.value.obscured || roomPanelOpen || outboxReviewOpen || actionFor != null || forwardFor != null || threadFor != null || retainedThreadFor != null || infoFor != null ||
         menuOpen || trayOpen || roomSearchOpen || pinnedOpen || phraseManagerOpen || pollOpen || stickerOpen || emojiPickerOpen ||
         locationOpen || captionFor != null || remindersOpen || scheduledOpen || recapOpen || eventsOpen ||
         kanbanOpen || whiteboardOpen || tournamentOpen || redPacketOpen || trayEffectsOpen || slashHelpOpen ||
@@ -1887,10 +1888,10 @@ internal fun MirrorRoom(
                     } else {
                         sendError = when {
                             effectTarget == MirrorMessageEffect.WHISPERLINE && api?.kind in setOf("VALIDATION", "FORBIDDEN", "NOT_FOUND") ->
-                                "Whisperline was not sent. Review the saved note in Settings → Chat → Drafts & outbox."
+                                "Whisperline was not sent. Check Settings → Data & Storage → Drafts & outbox."
                             api?.kind in setOf("VALIDATION", "FORBIDDEN", "NOT_FOUND") ->
-                                "Not sent. Original message kept in Settings → Chat → Outbox."
-                            else -> "Message failed to send"
+                                "Not sent. Check Settings → Data & Storage → Drafts & outbox."
+                            else -> "Couldn't confirm the send. Check your draft and outbox."
                         }
                     }
                 }
@@ -2864,14 +2865,15 @@ internal fun MirrorRoom(
                 // without this base the shell tab content and the dock bleed
                 // through every surface of the room.
                 .then(if (warmCanvas) backdrop else botanicalSurface(appearance, backdrop))
-                .then(if (actionFor != null || forwardFor != null) Modifier.clearAndSetSemantics {} else Modifier)
+                .then(if (actionFor != null || forwardFor != null || outboxReviewOpen) Modifier.clearAndSetSemantics {} else Modifier)
                 .statusBarsPadding()
                 .navigationBarsPadding()
                 .imePadding()
                 .onSizeChanged { roomContentHeightPx = it.height },
         ) {
             // Header: min-h-14, bg #0d0906/70, hairline bottom, px-1.5, gap-0.5
-            Column(Modifier.background(BotanicalChrome.roomHeader)) {
+            val strongHeader = app.pulse.ui.LocalPulseHighContrast.current
+            Column(Modifier.background(if (strongHeader) BotanicalChrome.panel else BotanicalChrome.roomHeader)) {
                 MirrorChatHeaderLayout(
                     Modifier
                         .fillMaxWidth()
@@ -3314,8 +3316,14 @@ internal fun MirrorRoom(
                         MirrorComposerBar(
                             glyph = "LTriangleAlert",
                             tint = BotanicalChrome.accent,
-                            text = if (rejectedOutbox == 1) "1 message not sent · kept in Settings → Chat → Outbox"
-                                else "$rejectedOutbox messages not sent · kept in Settings → Chat → Outbox",
+                            title = if (rejectedOutbox == 1) "1 message not sent" else "$rejectedOutbox messages not sent",
+                            text = "Review this chat's outbox",
+                            onClick = {
+                                if (mediaSession != null && readingEnabled && roomActionsLive.get() &&
+                                    repository.attachmentSessionKey() == mediaSession && repository.viewerId == viewerId) {
+                                    outboxReviewOpen = true
+                                }
+                            },
                             expandedText = true,
                         )
                     }
@@ -4008,12 +4016,13 @@ internal fun MirrorRoom(
                             val draftMeasurer = rememberTextMeasurer()
                             val density = androidx.compose.ui.platform.LocalDensity.current
                             val draftWidthPx = with(density) { maxWidth.roundToPx() }
-                            val draftLimitPx = with(density) { 5 * 21.sp.toPx() }
-                            val draftFits = remember(draftValue.text, draftWidthPx, draftLimitPx) {
+                            val draftLimitPx = with(density) { (5 * 21.sp.toPx()).roundToInt() }
+                            val editorHeightPx = constraints.maxHeight.takeIf { constraints.hasBoundedHeight }
+                            val draftFits = remember(draftValue.text, draftWidthPx, draftLimitPx, editorHeightPx, draftTextStyle) {
                                 draftWidthPx > 0 && runCatching {
-                                    draftMeasurer.measure(AnnotatedString(draftValue.text), draftTextStyle,
-                                        constraints = androidx.compose.ui.unit.Constraints(maxWidth = draftWidthPx))
-                                        .size.height <= draftLimitPx + 1
+                                    val laidOutHeight = draftMeasurer.measure(AnnotatedString(draftValue.text), draftTextStyle,
+                                        constraints = androidx.compose.ui.unit.Constraints(maxWidth = draftWidthPx)).size.height
+                                    mirrorDraftArtFits(laidOutHeight, draftLimitPx, editorHeightPx)
                                 }.getOrDefault(false)
                             }
                             val draftEmojiText = remember(draftValue.text, draftFits) { if (draftFits) mirrorEmojiAnnotated(draftValue.text) else AnnotatedString("") }
@@ -4429,6 +4438,10 @@ internal fun MirrorRoom(
     }
 
     // R73 - the message-level surfaces (web chat-room.tsx mounts)
+    if (outboxReviewOpen && mediaSession != null) {
+        MirrorRoomOutboxReview(repository, viewerId, groupId, mediaSession) { outboxReviewOpen = false }
+    }
+
     actionFor?.let { target ->
         MirrorMessageActionPanel(
             message = target,
@@ -5680,6 +5693,7 @@ private fun MirrorBubbleRow(
     val tombstoneInk = app.pulse.ui.rememberRoomConfirmationMotion(message.id, !mine && message.deletedAt != null, confirmationScope)
     val seenInk = app.pulse.ui.rememberRoomConfirmationMotion(message.id, receipt == MirrorReceipt.Seen, confirmationScope)
     val reduced = app.pulse.ui.LocalPulseReducedMotion.current
+    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     // R74 - effect origin registration (web data-mid querySelector): report
     // this row's live geometry so a payload effect can burst from the bubble.
     BoxWithConstraints(
@@ -5825,7 +5839,7 @@ private fun MirrorBubbleRow(
                         .pointerInput(
                             replyGestureScope, message.id, message.createdAt, message.editedAt,
                             message.authorId, message.topicId, message.deletedAt, message.expiresAtEpochMs,
-                            message.kind, message.viewOnce, mine, magicSwipeReserved,
+                            message.kind, message.viewOnce, mine, rtl, magicSwipeReserved,
                         ) {
                             if (magicSwipeReserved || message.isDeleted) return@pointerInput
                             fun resetReplyDrag() {
@@ -5845,7 +5859,8 @@ private fun MirrorBubbleRow(
                                 ) { change, dragAmount ->
                                     change.consume()
                                     swipeDragging = true
-                                    swipeDragPx = (swipeDragPx + dragAmount).coerceIn(-swipeClamp, swipeClamp)
+                                    swipeDragPx = (swipeDragPx + mirrorLogicalDrag(dragAmount, rtl))
+                                        .coerceIn(-swipeClamp, swipeClamp)
                                 }
                             } finally {
                                 // Modifier replacement cancels the whole pointer coroutine;

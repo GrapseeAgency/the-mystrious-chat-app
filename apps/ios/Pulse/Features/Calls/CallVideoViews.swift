@@ -66,23 +66,26 @@ struct RemoteVideoLayer: View {
 /// is off (web cameraEnabled parity) or when no camera is attached.
 struct LocalVideoPipLayer: View {
     @ObservedObject var engine: PulseCallEngine
+    var inline = false
 
-    var body: some View {
-        Group {
-            if engine.cameraEnabled, let track = engine.localVideoTrack {
-                VideoTrackView(track: track, mirrored: true)
-                    .frame(width: 96, height: 144)
-                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .strokeBorder(Color.white.opacity(0.15), lineWidth: 1)
-                    )
-                    .shadow(color: .black.opacity(0.4), radius: 10, y: 5)
-            }
+    @ViewBuilder var body: some View {
+        if inline {
+            picture.frame(maxWidth: .infinity, alignment: .trailing)
+                .allowsHitTesting(false)
+        } else {
+            picture.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                .padding(.trailing, 16)
+                .padding(.bottom, 168)
+                .allowsHitTesting(false)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-        .padding(.trailing, 16)
-        .padding(.bottom, 168)
-        .allowsHitTesting(false)
+    }
+
+    @ViewBuilder private var picture: some View {
+        if engine.cameraEnabled, let track = engine.localVideoTrack {
+            VideoTrackView(track: track, mirrored: true)
+                .frame(width: 96, height: 144)
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Color.white.opacity(0.20)))
+        }
     }
 }

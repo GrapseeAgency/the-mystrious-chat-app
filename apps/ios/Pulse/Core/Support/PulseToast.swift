@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Honest-toast center - one visible message at a time, auto-dismiss.
 /// The home page and the dock surface every not-yet-built feature through
@@ -14,14 +15,23 @@ public final class ToastCenter: ObservableObject {
 
     public func show(_ text: String) { present(text, deliveryFailure: false) }
 
-    func showDeliveryFailure(_ text: String) { present(text, deliveryFailure: true) }
+    /// The transport supplies the real reason. Some refused forwards are
+    /// intentionally discarded, so this UI must not invent a retry or a draft.
+    func showDeliveryFailure(_ reason: String) {
+        present(reason.isEmpty ? "The message could not be sent." : reason, deliveryFailure: true)
+        if UIApplication.shared.applicationState == .active && UIAccessibility.isVoiceOverRunning {
+            // Generic foreground announcement: do not speak private server detail.
+            UIAccessibility.post(notification: .announcement, argument: "Message not sent.")
+        }
+    }
 
     private func present(_ text: String, deliveryFailure: Bool) {
         hideTask?.cancel()
         isDeliveryFailure = deliveryFailure
         withAnimation(PulseMotion.reduceMotion ? nil : .easeOut(duration: 0.16)) { message = text }
+        let visibility: UInt64 = deliveryFailure ? 7_000_000_000 : 2_600_000_000
         hideTask = Task { [weak self] in
-            try? await Task.sleep(nanoseconds: 2_600_000_000)
+            try? await Task.sleep(nanoseconds: visibility)
             guard !Task.isCancelled, let self else { return }
             withAnimation(PulseMotion.reduceMotion ? nil : .easeOut(duration: 0.16)) { self.message = nil }
         }
@@ -45,19 +55,23 @@ struct ToastHostView: View {
         VStack(spacing: 0) {
             Spacer(minLength: 0)
             if let message = center.message {
-                Label {
-                    Text(message)
-                        .font(.footnote.weight(.medium))
-                        .foregroundStyle(theme.usesSeasonalChatChrome ? PulseTheme.titleOnPanel : PulseSoftSurface.ink)
-                        .multilineTextAlignment(.center)
-                } icon: {
+                HStack(alignment: center.isDeliveryFailure ? .top : .center, spacing: 8) {
                     if center.isDeliveryFailure {
-                        ChatInk.failed.glyph(16).foregroundStyle(PulseSoftSurface.failure)
+                        ChatInk.failed.glyph(17)
+                            .foregroundStyle(theme.usesSeasonalChatChrome ? PulseTheme.rose500 : PulseSoftSurface.failure)
                     } else {
-                        Image(systemName: "info.circle")
+                        ChatInk.info.glyph(16)
                             .foregroundStyle(theme.usesSeasonalChatChrome ? PulseTheme.emberGlowTop : PulseSoftSurface.accent)
-                            .accessibilityHidden(true)
                     }
+                    VStack(alignment: .leading, spacing: 3) {
+                        if center.isDeliveryFailure {
+                            Text("Message not sent").font(.subheadline.weight(.semibold))
+                        }
+                        Text(message)
+                            .font(.subheadline)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .foregroundStyle(theme.usesSeasonalChatChrome ? PulseTheme.titleOnPanel : PulseSoftSurface.ink)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 11)
@@ -77,6 +91,7 @@ struct ToastHostView: View {
                 }
                 .accessibilityElement(children:.combine)
                 .shadow(color: .black.opacity(0.11), radius: 7, y: 2)
+                .padding(.horizontal, 12)
                 .padding(.bottom, 110)
                 .transition(.opacity)
             }

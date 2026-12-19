@@ -4218,6 +4218,7 @@ struct BubbleView: View {
     @Environment(\.pulseRaisedContrast) private var raisedContrast
     @Environment(\.paidChatLook) private var paidChatLook
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.layoutDirection) private var bubbleDirection
     private var outgoingLook: PaidChatLook? {
         guard mine, !raisedContrast, message.kind == "text", message.deletedAt == nil,
               message.mask == nil, message.anon != true, message.poll == nil, message.viewOnce != true,
@@ -4321,28 +4322,26 @@ struct BubbleView: View {
         return { onDoubleTapHeart?() }
     }
 
-    // R7 - the swipe signal along the NATURAL reply direction (web towardX:
-    // mine ? -x : x) - dragging "the wrong way" keeps the hint at opacity 0.
-    private var swipeToward: CGFloat { mine ? -swipeX : swipeX }
+    private func towardReply(_ translation: CGSize) -> CGFloat {
+        guard abs(translation.width) > abs(translation.height) else { return 0 }
+        return PulseSoftTimeline.replyDisplacement(translation.width, mine: mine, rightToLeft: bubbleDirection == .rightToLeft)
+    }
 
-    /// R7 - the horizontal reply drag (web chat-room.tsx:7248-7263):
-    /// minimumDistance 14 keeps vertical scrolling AND the long-press
-    /// contextMenu recognizing (the drag only claims predominantly horizontal
-    /// moves); the count-2 double-tap still wins - it needs no 14pt travel.
-    /// Clamp ±64 (web dragConstraints), toward > 28 → haptic + the wired
-    /// reply path, then the bubble spring-snaps home (web dragSnapToOrigin).
+    private var swipeToward: CGFloat { towardReply(CGSize(width: swipeX, height: 0)) }
+
+    /// A reply drag travels from either message edge toward the conversation.
+    /// Vertical drags and drags away from the center cannot trigger the action.
     private var swipeReplyGesture: some Gesture {
         DragGesture(minimumDistance: 14)
             .onChanged { value in
-                swipeX = max(-64, min(64, value.translation.width))
+                swipeX = towardReply(value.translation) > 0 ? max(-64, min(64, value.translation.width)) : 0
             }
             .onEnded { value in
-                let toward = mine ? -value.translation.width : value.translation.width
-                if toward > 28 {
+                if towardReply(value.translation) > 28 {
                     PulseHaptics.tap()
                     onSwipeReply?()
                 }
-                withAnimation(.pulse(.pulseSoft, reduceMotion: reduceMotion)) {
+                withAnimation(reduceMotion || artAppStill || artIntensity == .still ? nil : .easeOut(duration: 0.16)) {
                     swipeX = 0
                 }
             }
@@ -4381,7 +4380,8 @@ struct BubbleView: View {
     // For an ordinary group cluster, the name belongs inside its first bubble and the
     // real participant portrait sits at the baseline of its final bubble (never on every row).
     private var ordinaryGroupRow: Bool {
-        warmRoomChrome && groupChat && !mine && message.kind == "text" && !isDeleted &&
+        warmRoomChrome && groupChat && !mine && (message.kind == "text" ||
+            PulseSoftTimeline.isLooseSticker(message, parentID: threadRootID)) && !isDeleted &&
             message.integrationLabel == nil && message.anon != true && message.mask == nil &&
             !message.hasUnrevealedMask && message.sender != nil && !roomLetterStage
     }
@@ -4461,8 +4461,7 @@ struct BubbleView: View {
                     // clamp((toward-4)/24, 0…1); both sides share one signal,
                     // so dragging "the wrong way" keeps the hint invisible).
                     if swipeX != 0 && !reservesArtworkSwipe {
-                        Image(systemName: mine ? "arrowshape.turn.up.right.fill" : "arrowshape.turn.up.left.fill")
-                            .font(.footnote.weight(.semibold))
+                        ChatInk.reply.glyph(16)
                             .foregroundStyle(roomActionInk)
                             .padding(7)
                             .background(Circle().fill(roomActionInk.opacity(0.12)))
@@ -4485,8 +4484,9 @@ struct BubbleView: View {
                     .padding(.trailing, 6)
                 }
 
-                if warmRoomChrome && mine && !isDeleted && isClusterTail
-                    && (isPending || PulseSoftTimeline.canJoin(message, parentID: threadRootID) || standaloneSticker || message.allowsOrdinaryRoomMotion) {
+                if warmRoomChrome && mine && !isDeleted
+                    && (isPending || (isClusterTail && (PulseSoftTimeline.canJoin(message, parentID: threadRootID)
+                        || standaloneSticker || message.allowsOrdinaryRoomMotion))) {
                     RoomDeliveryStatus(pending: isPending, seen: seen, label: seenLabel)
                 } else if mine && !isDeleted && !isPending && (!warmRoomChrome || seen) {
                     Group {
@@ -4508,7 +4508,8 @@ struct BubbleView: View {
     private var mapWidth: CGFloat { min(216, roomMediaWidth) }
 
     private var standaloneSticker: Bool {
-        message.kind == "sticker" && !isDeleted && !isPending && message.replyTo == nil
+        message.kind == "sticker" && !isDeleted && message.replyTo == nil && message.viewOnce != true &&
+            !message.hasUnrevealedMask && WireChatMessage.declaredInteraction(kind: message.kind, payload: message.payload) == nil
     }
 
     private var bubble: some View {

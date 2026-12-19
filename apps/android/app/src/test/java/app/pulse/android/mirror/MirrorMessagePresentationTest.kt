@@ -20,10 +20,10 @@ class MirrorMessagePresentationTest {
     }
 
     @Test fun anchoredCornersVaryAcrossOrdinaryRun() {
-        assertEquals(MirrorAnchorCorners(20, 12), mirrorBubbleCorners(true, true))
-        assertEquals(MirrorAnchorCorners(20, 6), mirrorBubbleCorners(true, false))
-        assertEquals(MirrorAnchorCorners(6, 6), mirrorBubbleCorners(false, false))
-        assertEquals(MirrorAnchorCorners(6, 12), mirrorBubbleCorners(false, true))
+        assertEquals(MirrorAnchorCorners(20, 16), mirrorBubbleCorners(true, true))
+        assertEquals(MirrorAnchorCorners(20, 8), mirrorBubbleCorners(true, false))
+        assertEquals(MirrorAnchorCorners(8, 8), mirrorBubbleCorners(false, false))
+        assertEquals(MirrorAnchorCorners(8, 15), mirrorBubbleCorners(false, true))
     }
 
     @Test fun runWindowHasAnExactInclusiveFiveMinuteBoundary() {
@@ -58,5 +58,19 @@ class MirrorMessagePresentationTest {
         assertTrue(mirrorAlbumCollapsed(run, setOf("outside")))
         assertFalse(mirrorAlbumCollapsed(run, setOf("b")))
         assertTrue(mirrorAlbumCollapsed(run, (setOf("a", "b", "c", "other") - run.toSet())))
+    }
+
+    @Test fun horizontalReplyDeltasFollowTheVisuallyAnchoredEdge() {
+        assertEquals(-36f, mirrorLogicalDrag(-36f, rtl = false), 0f)
+        assertEquals(+36f, mirrorLogicalDrag(+36f, rtl = false), 0f)
+        assertEquals(-36f, mirrorLogicalDrag(+36f, rtl = true), 0f)
+        assertEquals(+36f, mirrorLogicalDrag(-36f, rtl = true), 0f)
+    }
+
+    @Test fun emojiArtworkDoesNotCoverTextWhenTheImeConstrainsTheEditor() {
+        assertTrue(mirrorDraftArtFits(80, 210, 80))
+        assertFalse(mirrorDraftArtFits(81, 210, 80))
+        assertFalse(mirrorDraftArtFits(211, 210, null))
+        assertTrue(mirrorDraftArtFits(210, 210, null))
     }
 }

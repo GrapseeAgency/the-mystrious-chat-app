@@ -542,6 +542,61 @@ internal fun MirrorForwardSheet(
     }
 }
 
+private data class MirrorRejectedSendStamp(val key: String, val kind: String, val createdAt: String)
+
+/** Read-only entry to the real, owner-scoped outbox. No unrelated drafts,
+ * original message text, queue reason, or mutation crosses into this sheet. */
+@Composable
+internal fun MirrorRoomOutboxReview(
+    repository: PulseRepository,
+    owner: String,
+    roomId: String,
+    expectedEpoch: String,
+    onDismiss: () -> Unit,
+) {
+    val target = remember(repository, owner, expectedEpoch) { repository.boundToCurrentAccount() }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val current = target.viewerId == owner && target.attachmentSessionKey() == expectedEpoch &&
+        repository.viewerId == owner && repository.attachmentSessionKey() == expectedEpoch
+    val stampsFlow = remember(target, owner, roomId, expectedEpoch, current) {
+        if (!current) kotlinx.coroutines.flow.flowOf(emptyList<MirrorRejectedSendStamp>())
+        else target.observeOutbox().map { rows ->
+            rows.asSequence().filter { it.conversationId == roomId && it.failureReason != null }
+                .map { MirrorRejectedSendStamp(it.clientId, it.kind, it.createdAt) }.toList()
+        }
+    }
+    val stamps by stampsFlow.collectAsStateWithLifecycle(initialValue = null)
+    MirrorSheet(title = "Outbox for this chat", onDismiss = onDismiss) {
+        if (!current || phase != androidx.lifecycle.Lifecycle.State.RESUMED) return@MirrorSheet
+        Text("To recover a send, open Settings → Data & Storage → Drafts & outbox.",
+            color = BotanicalChrome.muted, fontSize = 13.sp, lineHeight = 19.sp,
+            modifier = Modifier.padding(bottom = 10.dp))
+        LazyColumn(Modifier.fillMaxWidth().heightIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (stamps.isNullOrEmpty()) item(key = "outbox-empty") {
+                Text(if (stamps == null) "Checking saved sends…" else "No rejected sends are kept for this chat.",
+                    color = BotanicalChrome.text, fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.padding(8.dp))
+            }
+            items(stamps.orEmpty(), key = { it.key }) { row ->
+                val kind = when (row.kind) {
+                    "image" -> "Photo"
+                    "audio", "voice" -> "Voice message"
+                    "file" -> "Document"
+                    "sticker" -> "Stamp"
+                    else -> "Message"
+                }
+                val time = MirrorRoomTimeLabel(row.createdAt)
+                Column(Modifier.fillMaxWidth().background(BotanicalChrome.groupSurface, RoundedCornerShape(14.dp))
+                    .padding(horizontal = 12.dp, vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(if (time.isBlank()) kind else "$kind · $time", color = BotanicalChrome.text,
+                        fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Not sent · kept for recovery", color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp)
+                }
+            }
+        }
+    }
+}
+
 private enum class ThreadReplyEffect(val wire: String, val title: String) {
     MAGIC("magic", "Magic Gesture"),
     LETTERS("explosive", "Explosive Letters"),

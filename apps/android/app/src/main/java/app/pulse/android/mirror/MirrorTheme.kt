@@ -263,7 +263,7 @@ internal object BotanicalChrome {
 
     /** Elevated group and quiet icon shelves share one neutral, without a rim per item. */
     val groupSurface: Color
-        @Composable get() = if (app.pulse.ui.LocalPulseHighContrast.current) field
+        @Composable get() = if (app.pulse.ui.LocalPulseHighContrast.current) this.field
             else control(Color(0xFF292329), 0xFF322736, 0xFF263235)
 
     val pressedSurface: Color
