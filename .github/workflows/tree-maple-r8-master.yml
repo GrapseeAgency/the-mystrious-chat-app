@@ -1,0 +1,223 @@
+name: Publish editable Maple R8 reconstruction
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-maple-r8-master.yml']
+permissions: {}
+jobs:
+  maple:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    permissions:
+      contents: write
+    env:
+      MASTER_REPO_PATH: assets/tree-birds/tree/reconstruction/r8/maple/Master/Maple-Five-and-Seven-R8-Rebuilt.blend
+      RECEIPT_REPO_PATH: assets/tree-birds/tree/reconstruction/r8/maple/Master/Maple-Five-and-Seven-R8-Rebuilt.receipt.json
+    steps:
+      - name: Checkout only exact authoring inputs
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: 745e0bca4fd94f71af640f990aad8f29f11d1172
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Maple-Where-Years-Settle.blend
+            /assets/tree-birds/tree/reconstruction/r8/maple/Source/five_and_seven.py
+            /assets/tree-birds/tree/reconstruction/r8/maple/Source/morph-v1.json
+      - name: Create and reopen the native Maple master without repository credentials
+        shell: bash
+        env:
+          R7_MASTER: assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Maple-Where-Years-Settle.blend
+          MAPLE_SOURCE: assets/tree-birds/tree/reconstruction/r8/maple/Source
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r8-native"
+          mkdir -p "$base/input" "$base/out"
+          test "$(git rev-parse HEAD)" = '745e0bca4fd94f71af640f990aad8f29f11d1172'
+          printf '%s  %s\n' '864fbca97fff8195c9feb0525d9ecb1609c163a883996b75b4ff254d051f7fdb' "$R7_MASTER" | sha256sum --check --strict
+          test "$(git hash-object "$MAPLE_SOURCE/five_and_seven.py")" = 'ecfc3f1f8bf92f1621c3607aabeb1bd4f5badb91'
+          test "$(git hash-object "$MAPLE_SOURCE/morph-v1.json")" = '7ee1e48e70b84e156196b94d3be6abeca8b23148'
+          cp "$R7_MASTER" "$base/input/r7.blend"
+          cp "$MAPLE_SOURCE/five_and_seven.py" "$MAPLE_SOURCE/morph-v1.json" "$base/input/"
+          cat >"$base/input/verify_reopen.py" <<'PY'
+          import json
+          import math
+          from pathlib import Path
+          import sys
+          import numpy as np
+          from five_and_seven import (bpy, coords, guide, topology, LIVE, DRY, MARK, SUBSET,
+                                      verify_actor_routes, pair)
+          
+          r7, master, known, actual, prepared = map(Path, sys.argv[sys.argv.index("--") + 1:])
+          expected = json.loads(known.read_text())
+          details = json.loads(actual.read_text())
+          
+          def same(a, b):
+              if type(a) is not type(b):
+                  return False
+              if isinstance(a, dict):
+                  return a.keys() == b.keys() and all(same(a[k], b[k]) for k in a)
+              if isinstance(a, list):
+                  return len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
+              if isinstance(a, float):
+                  return math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-11)
+              return a == b
+          
+          assert bpy.app.version[:3] == (4, 3, 2), bpy.app.version_string
+          assert Path(bpy.data.filepath) == r7
+          assert same(expected, {k: v for k, v in details.items() if k != "saved_sha256"})
+          assert expected["five_lobed_indices"] == list(SUBSET)
+          
+          def snapshot():
+              result = {}
+              for cname, template in ((LIVE, "Leaf · seven lobes · {:02d}"), (DRY, "Windrow · {:02d}")):
+                  coll = bpy.data.collections[cname]
+                  names = tuple(o.name for o in coll.objects)
+                  values = []
+                  for i in range(19):
+                      o = coll.objects[template.format(i)]
+                      mesh = o.data
+                      keys = tuple(k.name for k in mesh.shape_keys.key_blocks) if mesh.shape_keys else ()
+                      assert len(mesh.vertices) == 694
+                      layers = {"mesh": coords(mesh.vertices)}
+                      layers.update({k: coords(mesh.shape_keys.key_blocks[k].data) for k in keys})
+                      values.append((o.name, mesh.name, tuple(m.name if m else None for m in mesh.materials),
+                                     o.get("from_lamina"), o.get("variant_id"), topology(mesh), guide(mesh), layers))
+                  result[cname] = (names, values)
+              return result
+          
+          def check_metadata(a, b):
+              assert a[:6] == b[:6]
+              assert np.array_equal(a[6], b[6]) and a[7].keys() == b[7].keys()
+          
+          base = snapshot()
+          base_routes = verify_actor_routes()
+          assert {str(k): v for k, v in base_routes.items()} == expected["original_carrier_variant_point_counts"]
+          for i in SUBSET:
+              pair(bpy.data.collections[LIVE].objects[f"Leaf · seven lobes · {i:02d}"],
+                   bpy.data.collections[DRY].objects[f"Windrow · {i:02d}"])
+          target = snapshot()
+          assert "FINISHED" in bpy.ops.wm.open_mainfile(filepath=str(master), use_scripts=False, load_ui=False)
+          assert Path(bpy.data.filepath) == master
+          assert verify_actor_routes() == base_routes
+          assert same(json.loads(bpy.data.texts[MARK].as_string()), expected)
+          saved = snapshot()
+          changed = 0
+          for cname, (names, expected_objects) in target.items():
+              assert base[cname][0] == names == saved[cname][0]
+              for i, obj in enumerate(expected_objects):
+                  old, new = base[cname][1][i], saved[cname][1][i]
+                  check_metadata(old, new)
+                  check_metadata(obj, new)
+                  for layer, co in obj[7].items():
+                      assert np.array_equal(co, new[7][layer]), (new[0], layer, "reopened coordinates")
+                      assert np.array_equal(old[7][layer][526:582], co[526:582]), (new[0], layer, "seat changed")
+                      count = int(np.count_nonzero(np.any(old[7][layer] != co, axis=1)))
+                      expected_count = expected["edit"][str(i)]["stored_coordinates_changed"][new[0]][layer] if i in SUBSET else 0
+                      assert count == expected_count, (new[0], layer, count, expected_count)
+                      changed += count
+          
+          details["editable_readback"] = {"blender": bpy.app.version_string, "distribution": "Debian trixie 4.3.2+dfsg-2",
+                                         "paired_palettes": 2, "original_variant_identities": 19,
+                                         "preserved_carrier_points": sum(base_routes.values()),
+                                         "matched_stored_coordinates": changed, "reopened": True}
+          details["saved_bytes"] = master.stat().st_size
+          details["recovered_original_r8"] = False
+          with prepared.open("x", encoding="utf-8") as f:
+              f.write(json.dumps(details, indent=2, ensure_ascii=False) + "\n")
+          print("MAPLE REOPEN", json.dumps(details["editable_readback"], sort_keys=True), flush=True)
+          PY
+          image=docker.io/library/debian@sha256:110eb7328fd5fe79e6ffe98b9049db1d444f645f6978f5b3575aefdf998d4dea
+          docker run --rm --platform linux/amd64 \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/out,dst=/out" \
+            "$image" sh -eu -c '
+              export DEBIAN_FRONTEND=noninteractive
+              apt-get update -qq
+              apt-get install -y --no-install-recommends blender=4.3.2+dfsg-2 blender-data=4.3.2+dfsg-2
+              dpkg-query -W blender blender-data
+              blender --background --factory-startup --disable-autoexec /input/r7.blend -t 2 \
+                --python-exit-code 17 --python /input/five_and_seven.py -- /out/author.json /out/maple.blend
+              blender --background --factory-startup --disable-autoexec /input/r7.blend -t 2 \
+                --python-exit-code 17 --python-expr "import sys; sys.path.insert(0, \"/input\")" \
+                --python /input/verify_reopen.py -- /input/r7.blend /out/maple.blend \
+                /input/morph-v1.json /out/author.json /out/receipt.json
+            '
+          bytes="$(stat -c %s "$base/out/maple.blend")"
+          digest="$(sha256sum "$base/out/maple.blend" | cut -d" " -f1)"
+          printf 'Reopened Maple master: %s bytes SHA-256 %s\n' "$bytes" "$digest"
+          printf 'Reopen receipt: %s\n' "$(jq -c '.editable_readback' "$base/out/receipt.json")"
+          test "$(jq -r .saved_sha256 "$base/out/receipt.json")" = "$digest"
+          test "$(jq -r .saved_bytes "$base/out/receipt.json")" = "$bytes"
+          if [ "$bytes" -gt 104857600 ]; then
+            echo 'Ordinary Git size cap exceeded. Not published; no Git LFS or billing action taken.'
+            exit 1
+          fi
+          jq --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --arg sources '745e0bca4fd94f71af640f990aad8f29f11d1172' \
+            '. + {github_actions_run: $run, reconstruction_source_checkout: $sources}' \
+            "$base/out/receipt.json" >"$base/out/final-receipt.json"
+      - name: Publish only the native master and receipt by nonforce Git push
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r8-native"
+          pub="$base/publish"
+          remote="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git init -q "$pub"
+          cd "$pub"
+          git remote add origin "$remote"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone "/$MASTER_REPO_PATH" "/$RECEIPT_REPO_PATH" '/.gitattributes' '/assets/**/.gitattributes'
+          git -c protocol.version=2 fetch --no-tags --depth=1 --filter=blob:none origin refs/heads/main
+          git switch -q --detach FETCH_HEAD
+          # Do not overwrite or publish against a moving branch.
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e "$MASTER_REPO_PATH"
+          test ! -e "$RECEIPT_REPO_PATH"
+          test -z "$(git ls-tree --name-only HEAD "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH")"
+          mkdir -p "$(dirname "$MASTER_REPO_PATH")"
+          cp "$base/out/maple.blend" "$MASTER_REPO_PATH"
+          cp "$base/out/final-receipt.json" "$RECEIPT_REPO_PATH"
+          git add --sparse -- "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH"
+          expected="$(printf '%s\n' "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH" | LC_ALL=C sort)"
+          test "$(git diff --cached --name-only | LC_ALL=C sort)" = "$expected"
+          test "$(git cat-file -s ":$MASTER_REPO_PATH")" = "$(stat -c %s "$MASTER_REPO_PATH")"
+          test "$(git rev-parse ":$MASTER_REPO_PATH")" = "$(git hash-object --no-filters "$MASTER_REPO_PATH")"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Preserve rebuilt Maple R8 editable master and verification receipt'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+          git rev-parse HEAD >"$base/published-commit"
+          printf 'Published Maple commit %s\n' "$(cat "$base/published-commit")"
+      - name: Fetch actual GitHub objects into a clean independent repository and verify bytes
+        shell: bash
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r8-native"
+          commit="$(cat "$base/published-commit")"
+          remote="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          test "$(git ls-remote "$remote" refs/heads/main | cut -f1)" = "$commit"
+          git init -q "$base/independent-readback"
+          cd "$base/independent-readback"
+          git remote add origin "$remote"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c protocol.version=2 fetch --no-tags --depth=1 --filter=blob:none origin "$commit"
+          test "$(git rev-parse FETCH_HEAD)" = "$commit"
+          git cat-file blob "$commit:$MASTER_REPO_PATH" >"$base/remote-maple.blend"
+          git cat-file blob "$commit:$RECEIPT_REPO_PATH" >"$base/remote-receipt.json"
+          cmp "$base/out/maple.blend" "$base/remote-maple.blend"
+          cmp "$base/out/final-receipt.json" "$base/remote-receipt.json"
+          printf 'Independent GitHub readback of %s: %s bytes; SHA-256 ' "$commit" "$(stat -c %s "$base/remote-maple.blend")"
+          sha256sum "$base/remote-maple.blend"
