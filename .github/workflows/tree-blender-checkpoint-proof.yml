@@ -19,14 +19,11 @@ jobs:
           dir="$RUNNER_TEMP/tree-proof"
           mkdir -p "$dir"
           cd "$dir"
-          archive=blender-4.3.2-linux-x64.tar.xz
-          curl --fail --show-error --silent --location --retry 2 --max-time 300 \
-            --proto '=https' --proto-redir '=https' \
-            -o "$archive" "https://download.blender.org/release/Blender4.3/$archive"
-          printf '%s  %s\n' '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6' "$archive" |
-            sha256sum --check --strict
-          tar -xJf "$archive"
-          blender="$dir/blender-4.3.2-linux-x64/blender"
+          # Signed Ubuntu Noble package; transport proof only, not R7/R8's 4.3.2 runtime.
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends 'blender=4.0.2+dfsg-1ubuntu8'
+          blender="$(command -v blender)"
+          "$blender" --version | sed -n '1p'
           export TREE_PROOF_BLEND="$dir/blender-checkpoint-proof.blend"
           "$blender" --background --factory-startup --disable-autoexec --python-exit-code 1 --python-expr '
           import bpy, os
