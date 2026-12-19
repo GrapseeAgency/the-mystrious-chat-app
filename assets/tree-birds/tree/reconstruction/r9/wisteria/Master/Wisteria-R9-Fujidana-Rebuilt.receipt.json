@@ -1,0 +1,165 @@
+{
+  "source_checkpoint": "5c3ce8c57e2715c3835ac352950f6b3c8430653b",
+  "workflow_commit": "d3193a2debb5434a4f8b8f9d151c5db6d0623968",
+  "run": "https://github.com/GrapseeAgency/the-mystrious-chat-app/actions/runs/50455511550",
+  "original_r9": false,
+  "master_sha256": "b46a87e60edb7032f768e84161f7a4c26959bd7b4a16fbe096b873d0ff2401e7",
+  "master_bytes": 104721496,
+  "native_seekable_zstd": {
+    "input_sha256": "9e5e8e3b2311fc9fffa2fa5d7e50be4883649a61c786b379df46780d6092be12",
+    "archive_sha256": "b46a87e60edb7032f768e84161f7a4c26959bd7b4a16fbe096b873d0ff2401e7",
+    "native_uncompressed_sha256": "ab18eb7eb846a53143a7a9d1b6e9fa528447b62631595a632ac13c354e8f5f7c",
+    "bytes": 104721496,
+    "compression_level": 22,
+    "frames": 1,
+    "native_frame_bytes": 506695169,
+    "settings": {
+      "window_log": 27,
+      "chain_log": 25,
+      "enable_ldm": 1,
+      "ldm_hash_log": 24
+    },
+    "decoded_byte_equality": true,
+    "native_uncompressed_bytes": 506695169
+  },
+  "author_audit": {
+    "arbor_start": 320,
+    "bird_visit": {
+      "frames": {
+        "arrival": [
+          708,
+          720
+        ],
+        "departure": [
+          749,
+          762
+        ],
+        "landed": [
+          720,
+          749
+        ]
+      },
+      "grip": {
+        "max_toe_fit_mm": 1.496,
+        "native_toe_points": 88,
+        "toe_surface_offset_mm": 0.68
+      },
+      "native_twig": "A · arm2.side0",
+      "perch_center_world_m": [
+        -1.7467886209487915,
+        -0.40764978528022766,
+        5.040861129760742
+      ],
+      "radius_m": 0.004637109526596404,
+      "source_original_bird": false,
+      "species": "Zosterops japonicus"
+    },
+    "first_preview_scale_is_distinct": true,
+    "input_sha256": "c8d0c69a80b5bd3d94cf721d0a25a82ddcd3d4b5d38ed09ac2417d9f7b8aee06",
+    "mature_support_seats": [
+      {
+        "arm": "A · arm0",
+        "batten_gap_m": 0.033553952591590885,
+        "native_shoulder": "Shoulder 0 · support pivot",
+        "site_m": [
+          -1.6564260721206665,
+          0.45375001430511475,
+          4.9042558670043945
+        ]
+      },
+      {
+        "arm": "A · arm0",
+        "batten_gap_m": 0.11789894074420637,
+        "native_shoulder": "Shoulder 0 · support pivot",
+        "site_m": [
+          -1.2142375707626343,
+          0.3477843999862671,
+          4.8349809646606445
+        ]
+      },
+      {
+        "arm": "A · arm3",
+        "batten_gap_m": 0.03094911820250168,
+        "native_shoulder": "Shoulder 3 · support pivot",
+        "site_m": [
+          -0.8690771460533142,
+          -0.4871208667755127,
+          4.53019380569458
+        ]
+      },
+      {
+        "arm": "A · arm4",
+        "batten_gap_m": 0.019000000000000128,
+        "native_shoulder": "Shoulder 4 · support pivot",
+        "site_m": [
+          -0.3757937252521515,
+          0.10999147593975067,
+          4.293323516845703
+        ]
+      }
+    ],
+    "original_objects_retained": 12631,
+    "original_r9": false,
+    "support_objects_added": 64,
+    "survey_frames": [
+      94,
+      155,
+      217,
+      320,
+      420,
+      527,
+      622,
+      726,
+      810,
+      978,
+      1016
+    ],
+    "train_stake_frames": [
+      94,
+      319
+    ]
+  },
+  "native_reopen": {
+    "master_bytes": 104721496,
+    "master_sha256": "b46a87e60edb7032f768e84161f7a4c26959bd7b4a16fbe096b873d0ff2401e7",
+    "native_bird_twig": "A · arm2.side0",
+    "native_dates": [
+      1,
+      29,
+      94,
+      129,
+      137,
+      143,
+      151,
+      153,
+      155,
+      157,
+      159,
+      169,
+      171,
+      173,
+      175,
+      176,
+      217,
+      253,
+      254,
+      320,
+      420,
+      527,
+      622,
+      708,
+      720,
+      726,
+      749,
+      762,
+      810,
+      978,
+      1016
+    ],
+    "native_support_seats": 4,
+    "original_r9": false,
+    "parent_sha256": "c8d0c69a80b5bd3d94cf721d0a25a82ddcd3d4b5d38ed09ac2417d9f7b8aee06",
+    "protected_count": 20
+  },
+  "scope": "Rebuilt editable Wisteria; measured support and one branch-mounted animated bird; not the original R9, a photorealistic art claim, or app integration."
+}
