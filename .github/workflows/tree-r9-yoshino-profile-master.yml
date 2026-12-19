@@ -1,0 +1,204 @@
+name: Publish and reopen the rebuilt Yoshino Profile R9 master
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r9-yoshino-profile-master.yml']
+permissions: {}
+concurrency:
+  group: tree-r9-actual-main-publication
+  cancel-in-progress: false
+jobs:
+  yoshino_profile:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 34
+    permissions:
+      contents: write
+    env:
+      MASTER_REPO_PATH: assets/tree-birds/tree/reconstruction/r9/blossom/Master/Yoshino-R9-Profile-Rebuilt.blend
+      RECEIPT_REPO_PATH: assets/tree-birds/tree/reconstruction/r9/blossom/Master/Yoshino-R9-Profile-Rebuilt.receipt.json
+    steps:
+      - name: Checkout the exact approved source checkpoint
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: '3e2c1487086c4c2b80e5fe7fc4a1792f060f5ca0'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/r9/blossom/Audit/Profile-live-bird.json
+            /assets/tree-birds/tree/reconstruction/r9/blossom/Audit/Profile-live-crown.json
+            /assets/tree-birds/tree/reconstruction/r9/blossom/Audit/Profile-live-habitat.json
+            /assets/tree-birds/tree/reconstruction/r9/blossom/Audit/Profile-live-perch.json
+            /assets/tree-birds/tree/reconstruction/r9/blossom/Source/build_crown.py
+            /assets/tree-birds/tree/reconstruction/r9/blossom/Source/grow_habitat.py
+            /assets/tree-birds/tree/reconstruction/r9/blossom/Source/mount_bird.py
+            /assets/tree-birds/tree/reconstruction/r9/blossom/Source/survey_perch.py
+            /assets/tree-birds/tree/reconstruction/r9/blossom/Source/verify_reopened.py
+            /assets/tree-birds/avifauna/art/ordinary/art.json
+            /assets/tree-birds/avifauna/art/ordinary/canopy.glb
+            /assets/tree-birds/avifauna/art/ordinary/contacts.json
+            /assets/tree-birds/tree/reconstruction/r8/blossom/Master/Yoshino-R8-Profile-Rebuilt.blend
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/archive_wide.py
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py
+      - name: Verify exact Profile lineage, signed Blender runtime, and the pinned bird bank
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/yoshino-r9-profile-native"
+          mkdir -p "$base/input/art" "$base/out" "$base/docker"
+          test "$(git rev-parse HEAD)" = '3e2c1487086c4c2b80e5fe7fc4a1792f060f5ca0'
+          pin() {
+            test "$(git hash-object "$2")" = "$1"
+            printf '%s\t%s\n' "$1" "$2" >>"$base/pins"
+          }
+          pin 3872c39bb9c23862922dc7304943e1e589659c96 'assets/tree-birds/tree/reconstruction/r9/blossom/Source/build_crown.py'
+          pin c17d8163bbd37f75963179a467a795134855a456 'assets/tree-birds/tree/reconstruction/r9/blossom/Source/grow_habitat.py'
+          pin 8d835c5e46e8a410807b8e5f15dc0537ce7efc4a 'assets/tree-birds/tree/reconstruction/r9/blossom/Source/mount_bird.py'
+          pin 6baf306af2dc27118f5b7e82c33fea7c31ded7f8 'assets/tree-birds/tree/reconstruction/r9/blossom/Source/survey_perch.py'
+          pin 945a4f6d842d0aea998a9bec67a1db218046e15e 'assets/tree-birds/tree/reconstruction/r9/blossom/Source/verify_reopened.py'
+          pin 4470bee8c873dada49aa2aff93afae198d48ebe9 'assets/tree-birds/avifauna/art/ordinary/art.json'
+          pin 3058e0f06ee04394c108af1554ae8d2aebc6b552 'assets/tree-birds/avifauna/art/ordinary/canopy.glb'
+          pin 85664bc83ea5fee8692d3e0887105c07a4e33c62 'assets/tree-birds/avifauna/art/ordinary/contacts.json'
+          pin 12829bb79f1588a781355c795bed7d655a7697f7 'assets/tree-birds/tree/reconstruction/r8/blossom/Master/Yoshino-R8-Profile-Rebuilt.blend'
+          pin 0a8099dcdebbd979d68df66c19e1918063b63dbf 'assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile'
+          pin bfbbe7112dce66cc88cd17d49e7014fdc4c028ae 'assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/archive_wide.py'
+          pin 87e064c42d4aaac72ea1999bc412949a013d32c6 'assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py'
+          pin cfc034107ae87e1380d6398c6587c66abd110bcd 'assets/tree-birds/tree/reconstruction/r9/blossom/Audit/Profile-live-bird.json'
+          pin c9c46515717e22a1073f0fdb6d57e1e89b8333b6 'assets/tree-birds/tree/reconstruction/r9/blossom/Audit/Profile-live-crown.json'
+          pin 79b7f724e1b46a496c1de52596d95a3d06c4df1c 'assets/tree-birds/tree/reconstruction/r9/blossom/Audit/Profile-live-habitat.json'
+          pin c8b32d744d8d9b3eecf34651eaab37ece79c2e98 'assets/tree-birds/tree/reconstruction/r9/blossom/Audit/Profile-live-perch.json'
+          {
+            printf '%s  %s\n' '128d29313a067451a4b779ed9c8ecbf298f10c5a92f23a092a31bb3d7281627c' 'assets/tree-birds/tree/reconstruction/r8/blossom/Master/Yoshino-R8-Profile-Rebuilt.blend'
+            printf '%s  %s\n' '4fa568674d48026db591533bd174a4aedf2792d30285f54015fe82fe54059f08' 'assets/tree-birds/avifauna/art/ordinary/canopy.glb'
+          } | sha256sum --check --strict
+          cp 'assets/tree-birds/tree/reconstruction/r9/blossom/Source/build_crown.py' 'assets/tree-birds/tree/reconstruction/r9/blossom/Source/grow_habitat.py' 'assets/tree-birds/tree/reconstruction/r9/blossom/Source/mount_bird.py' 'assets/tree-birds/tree/reconstruction/r9/blossom/Source/survey_perch.py' 'assets/tree-birds/tree/reconstruction/r9/blossom/Source/verify_reopened.py' 'assets/tree-birds/tree/reconstruction/r8/blossom/Master/Yoshino-R8-Profile-Rebuilt.blend' 'assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/archive_wide.py' 'assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py' "$base/input/"
+          cp 'assets/tree-birds/avifauna/art/ordinary/art.json' 'assets/tree-birds/avifauna/art/ordinary/canopy.glb' 'assets/tree-birds/avifauna/art/ordinary/contacts.json' "$base/input/art/"
+          cp 'assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile' "$base/docker/Dockerfile"
+          docker build --tag yoshino-r9-profile:trixie "$base/docker"
+      - name: Author the exact Profile crown, habitat and native mounted bird; reopen after lossless packing
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/yoshino-r9-profile-native"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --tmpfs /tmp:rw,size=512m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/out,dst=/out" yoshino-r9-profile:trixie bash -euo pipefail -c '
+              b=(blender --background --factory-startup --disable-autoexec -t 2)
+              "${b[@]}" /input/Yoshino-R8-Profile-Rebuilt.blend --python-exit-code 17 --python /input/build_crown.py -- --report /out/crown.json --write /out/crown.blend
+              "${b[@]}" /out/crown.blend --python-exit-code 17 --python /input/grow_habitat.py -- --crown-receipt /out/crown.json --report /out/habitat.json --write /out/habitat.blend
+              "${b[@]}" /out/habitat.blend --python-exit-code 17 --python /input/survey_perch.py -- --crown-receipt /out/crown.json --habitat-receipt /out/habitat.json --art-dir /input/art --report /out/perch.json
+              "${b[@]}" /out/habitat.blend --python-exit-code 17 --python /input/mount_bird.py -- --perch-receipt /out/perch.json --art /input/art/art.json --asset /input/art/canopy.glb --report /out/bird.json --write /out/author.blend
+              test -s /out/author.blend
+              python3 /input/archive_wide.py /out/author.blend /out/master.blend /out/codec.json 17 40
+              bytes="$(stat -c %s /out/master.blend)"; printf "Yoshino Profile R9 packed bytes: %s\n" "$bytes"
+              test "$bytes" -lt 104857600
+              python3 /input/validate_portable.py /out/master.blend /out/codec.json
+              zstd --long=27 --quiet --decompress --stdout -- /out/author.blend >/out/author.native
+              zstd --long=27 --quiet --decompress --stdout -- /out/master.blend >/out/packed.native
+              cmp /out/author.native /out/packed.native
+              digest="$(sha256sum /out/master.blend | cut -d" " -f1)"
+              "${b[@]}" /out/master.blend --python-exit-code 17 --python /input/verify_reopened.py -- \
+                --expected-sha256 "$digest" --crown-receipt /out/crown.json --habitat-receipt /out/habitat.json \
+                --perch-fit /out/perch.json --bird-receipt /out/bird.json --report /out/reopened.json
+            '
+          bytes="$(stat -c %s "$base/out/master.blend")"
+          digest="$(sha256sum "$base/out/master.blend" | cut -d" " -f1)"
+          decoded="$(sha256sum "$base/out/packed.native" | cut -d" " -f1)"
+          native_size="$(stat -c %s "$base/out/packed.native")"
+          test "$digest" = "$(jq -r .archive_sha256 "$base/out/codec.json")"
+          test "$decoded" = "$(jq -r .native_uncompressed_sha256 "$base/out/codec.json")"
+          jq -e --arg d "$digest" --arg s '128d29313a067451a4b779ed9c8ecbf298f10c5a92f23a092a31bb3d7281627c' --arg art '4fa568674d48026db591533bd174a4aedf2792d30285f54015fe82fe54059f08' \
+            '.exact_master_sha256==$d and .original_r8_parent_sha256==$s and .reopened and .actual_bird.native_real_bird and
+              .actual_bird.exact_art==$art and .original_r9_recovered==false and (.architecture_samples|length)==9 and (.actual_habitat | length)==9 and ([.actual_habitat[] | select(.visible)] | length)==7 and (.actual_bird.independent_pose_checks | length)==3' "$base/out/reopened.json" >/dev/null
+          jq -e '.certified_rig_frames==24 and .maximum_actual_foot_to_seat_offset_m<0.003' "$base/out/bird.json" >/dev/null
+          jq -n --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --arg sources '3e2c1487086c4c2b80e5fe7fc4a1792f060f5ca0' --arg workflow "$GITHUB_SHA" --arg digest "$digest" --argjson bytes "$bytes" --argjson size "$native_size" \
+            --slurpfile crown "$base/out/crown.json" --slurpfile habitat "$base/out/habitat.json" --slurpfile perch "$base/out/perch.json" \
+            --slurpfile bird "$base/out/bird.json" --slurpfile reopened "$base/out/reopened.json" --slurpfile codec "$base/out/codec.json" \
+            '{source_checkpoint:$sources, workflow_commit:$workflow, run:$run, original_r9:false, master_sha256:$digest, master_bytes:$bytes,
+              native_seekable_zstd:($codec[0]+{decoded_byte_equality:true,native_uncompressed_bytes:$size}),
+              crown:$crown[0], habitat:$habitat[0], perch:$perch[0], bird:$bird[0], native_reopen:$reopened[0],
+              scope:"Rebuilt editable Yoshino Profile, native growing twig and one sampled live branch-mounted bird. Not Studio, original R9, photorealism, full flight, or app integration."}' >"$base/out/receipt.json"
+      - name: Guard and publish only Yoshino Profile R9 native master and receipt
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/yoshino-r9-profile-native"
+          git init -q "$base/publish"
+          cd "$base/publish"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone "/$MASTER_REPO_PATH" "/$RECEIPT_REPO_PATH" '/.gitattributes' '/assets/**/.gitattributes'
+          git -c protocol.version=2 fetch --no-tags --depth=24 --filter=blob:none origin refs/heads/main
+          git switch -q --detach FETCH_HEAD
+          git merge-base --is-ancestor "$GITHUB_SHA" HEAD
+          workflow='.github/workflows/tree-r9-yoshino-profile-master.yml'
+          test "$(git rev-parse "HEAD:$workflow")" = "$(git rev-parse "$GITHUB_SHA:$workflow")"
+          while IFS="$(printf '\t')" read -r oid path; do
+            test "$(git rev-parse "HEAD:$path")" = "$oid"
+          done <"$base/pins"
+          test -z "$(git ls-tree --name-only HEAD "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH")"
+          test ! -e "$MASTER_REPO_PATH"
+          test ! -e "$RECEIPT_REPO_PATH"
+          mkdir -p "$(dirname "$MASTER_REPO_PATH")"
+          cp "$base/out/master.blend" "$MASTER_REPO_PATH"
+          cp "$base/out/receipt.json" "$RECEIPT_REPO_PATH"
+          git add --sparse -- "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH"
+          expected="$(printf '%s\n' "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH" | LC_ALL=C sort)"
+          test "$(git diff --cached --name-only | LC_ALL=C sort)" = "$expected"
+          test "$(git cat-file -s ":$MASTER_REPO_PATH")" = "$(stat -c %s "$MASTER_REPO_PATH")"
+          test "$(git rev-parse ":$MASTER_REPO_PATH")" = "$(git hash-object --no-filters "$MASTER_REPO_PATH")"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Preserve the rebuilt Yoshino Profile R9 editable master and native proof'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+          git rev-parse HEAD >"$base/published"
+          printf 'PUBLISHED YOSHINO PROFILE R9 %s\n' "$(cat "$base/published")"
+      - name: Fetch actual GitHub bytes independently and repeat all native semantic gates
+        shell: bash
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/yoshino-r9-profile-native"
+          commit="$(cat "$base/published")"
+          git init -q "$base/remote"
+          cd "$base/remote"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c protocol.version=2 fetch --no-tags --depth=24 --filter=blob:none origin refs/heads/main
+          git merge-base --is-ancestor "$commit" FETCH_HEAD
+          test "$(git rev-parse "$commit:$MASTER_REPO_PATH")" = "$(git rev-parse "FETCH_HEAD:$MASTER_REPO_PATH")"
+          test "$(git rev-parse "$commit:$RECEIPT_REPO_PATH")" = "$(git rev-parse "FETCH_HEAD:$RECEIPT_REPO_PATH")"
+          mkdir "$base/fresh" "$base/verify"
+          git cat-file blob "$commit:$MASTER_REPO_PATH" >"$base/fresh/master.blend"
+          git cat-file blob "$commit:$RECEIPT_REPO_PATH" >"$base/fresh/receipt.json"
+          cmp "$base/out/master.blend" "$base/fresh/master.blend"
+          cmp "$base/out/receipt.json" "$base/fresh/receipt.json"
+          for k in crown habitat perch bird; do jq ".$k" "$base/fresh/receipt.json" >"$base/fresh/$k.json"; done
+          jq '.native_seekable_zstd' "$base/fresh/receipt.json" >"$base/fresh/codec.json"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --tmpfs /tmp:rw,size=512m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/fresh,dst=/fresh,readonly" \
+            --mount "type=bind,src=$base/verify,dst=/verify" yoshino-r9-profile:trixie bash -euo pipefail -c '
+              python3 /input/validate_portable.py /fresh/master.blend /fresh/codec.json
+              digest="$(sha256sum /fresh/master.blend | cut -d" " -f1)"
+              blender --background --factory-startup --disable-autoexec -t 2 /fresh/master.blend \
+                --python-exit-code 17 --python /input/verify_reopened.py -- --expected-sha256 "$digest" \
+                --crown-receipt /fresh/crown.json --habitat-receipt /fresh/habitat.json --perch-fit /fresh/perch.json \
+                --bird-receipt /fresh/bird.json --report /verify/reopened.json
+            '
+          cmp "$base/out/reopened.json" "$base/verify/reopened.json"
+          printf 'VERIFIED YOSHINO PROFILE R9 %s %s bytes ' "$commit" "$(stat -c %s "$base/fresh/master.blend")"
+          sha256sum "$base/fresh/master.blend"
