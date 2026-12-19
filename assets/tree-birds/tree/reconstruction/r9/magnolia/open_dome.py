@@ -77,6 +77,19 @@ def isolate_inherited_contacts(scene, targets):
         proxy[CONTACT_ROLE] = arm.name
         if proxy.get("V67 ID"):
             del proxy["V67 ID"]
+        # The inherited object action only gates drawing of the original
+        # bough. Copying it would animate both flags back to false and expose
+        # a duplicate crown, including immediately after saving and reopening.
+        # Keep the editable shared Mesh/Key geometry and its growth animation;
+        # discard only the copied object's proven visibility-only action.
+        animation = proxy.animation_data
+        if (animation is None or animation.action is None or animation.drivers
+                or animation.nla_tracks or
+                {(f.data_path, f.array_index) for f in animation.action.fcurves}
+                != {("hide_render", 0), ("hide_viewport", 0)}
+                or len(animation.action.fcurves) != 2):
+            raise ValueError(f"unexpected source contact animation: {arm.name}")
+        proxy.animation_data_clear()
         proxy.hide_render = proxy.hide_viewport = True
         proxy.display_type = "WIRE"
         overlay = proxy.modifiers.get(field.MODIFIER)
