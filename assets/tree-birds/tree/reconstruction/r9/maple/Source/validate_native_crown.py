@@ -30,11 +30,17 @@ def main(out):
         require(file_digest(f,"sha256").hexdigest()==MASTER,"wrong native R8 master")
     require(not out.exists(),"will not overwrite an audit")
     native=d.scenes[SCENE]
+    # Rank the inherited upper wood in the active mature summer pose, not
+    # in the saved startup scene or at an unevaluated early frame.
+    bpy.context.window.scene=native
+    native.frame_set(2897)
+    bpy.context.view_layer.update()
     root=native.objects["Wood "+native["tree_root_id"]]
     wood=[o for o in native.objects if o.type=="MESH" and o.name.startswith("Wood ")]
     by_id={str(o["source_organ_id"]):o for o in wood}
     branches=sorted((o for o in wood if o.get("source_parent_id") in by_id and
                      o.matrix_world.translation.z>2.35),key=lambda o:(-float(o.get("supported_leaf_area_proxy",0)),o.name))
+    print("MAPLE NATIVE SOURCE CROWN",native.name,native.frame_current,len(branches),"original upper branches",flush=True)
     require(len(branches)>=12,"not enough original upper branches")
     # Wide seed of actual native branches in all four quadrants, not cherry-picked
     # by a result. Include their actual stored parent and the rooted low control.
