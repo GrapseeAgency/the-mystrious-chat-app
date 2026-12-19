@@ -1,0 +1,66 @@
+{
+  "schema": "anuxeve.native-refinement-receipt.v1",
+  "status": "native_in_memory_verified_no_saved_refinement_master",
+  "scope": "Magnolia R9 Open Dome / staggered bough growth",
+  "native_engine": "Blender 4.3.2",
+  "threads": 1,
+  "parent": {
+    "commit": "c40d957c9cfbd275f5827b1330305f1de623fd3d",
+    "asset": "assets/tree-birds/tree/reconstruction/r9/magnolia/Master/Magnolia-R9-Open-Dome-Rebuilt.blend",
+    "sha256": "61e0f1f45b70030829708edb10c8402cfbeed3c1d295446fa70cff6ce155529b",
+    "bytes": 90972298,
+    "verified_before_load": true
+  },
+  "refinement": {
+    "commit": "57e2d3f2c809462d0beef6056d19f35e034b4465",
+    "source": "staggered_growth.py",
+    "git_blob": "82528a8112f025d4b001f8d2cacc2a552430b46f"
+  },
+  "preserved_source": {
+    "raw_mesh_and_shape_key_signatures": true,
+    "original_linked_joint_proxies_per_form": 10,
+    "cameras_and_protected_ground": true
+  },
+  "unchanged_native_pose_frames": [
+    1258,
+    9564
+  ],
+  "unchanged_bird_matrix_pose_and_visibility_frames": [
+    1258,
+    9552,
+    9564,
+    9580,
+    9581
+  ],
+  "mid_growth_frame": 6250,
+  "forms": {
+    "orchard": {
+      "editable_geometry_targets": 1034,
+      "changed_world_vertices": 182631,
+      "exact_collar_samples": 7778,
+      "native_organ_instances": {
+        "1258": 18,
+        "6250": 12478,
+        "9564": 6679
+      },
+      "same_organ_instance_keys_and_orientation": true,
+      "max_native_field_error_m": 3.540559418979683e-7,
+      "max_native_organ_center_error_m": 3.451285892630551e-7
+    },
+    "profile": {
+      "editable_geometry_targets": 1033,
+      "changed_world_vertices": 128275,
+      "exact_collar_samples": 6315,
+      "native_organ_instances": {
+        "1258": 18,
+        "6250": 5262,
+        "9564": 3365
+      },
+      "same_organ_instance_keys_and_orientation": true,
+      "max_native_field_error_m": 6.276703210517098e-7,
+      "max_native_organ_center_error_m": 3.5195582581692975e-7
+    }
+  },
+  "verification_explanation": "A fresh process opened the exact published parent. Native baseline and edited poses were compared within that process. The mid-growth graph output was measured against a separate Python prediction from the unchanged native geometry with the prior overlay disabled. In the unchanged age endpoints, actual evaluated mesh coordinates and organ transforms were compared exactly. The checkout and published Blender master were never modified. This is not a saved editable refinement asset, remote binary readback, or visual/mobile approval.",
+  "process_exit_code": 0
+}
