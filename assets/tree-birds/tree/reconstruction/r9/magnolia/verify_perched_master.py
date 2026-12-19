@@ -29,7 +29,7 @@ def load(name):
 
 tree = load("open_dome")
 bird = load("perch_motion")
-FRAMES = (1222,3770,9564,9614,9772,9893)
+FRAMES = (1222,1258,3770,9564,9614,9772,9893)
 HIDDEN = (1222,3770,bird.FRAMES[0]-1,bird.FRAMES[-1]+1,9614,9772,9893)
 BONES = {"Mount","Torso","Head","Tail","TailTip","Wing.L","Wrist.L","Foot.L",
          "Wing.R","Wrist.R","Foot.R"}
