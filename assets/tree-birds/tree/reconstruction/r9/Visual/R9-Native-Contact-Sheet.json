@@ -1,0 +1,280 @@
+{
+  "input_commit": "9d850395d209222565a50f28d8a59d6e0c8d6e0d",
+  "original_r9_recovered": false,
+  "render": {
+    "denoised": false,
+    "device": "CPU",
+    "engine": "CYCLES",
+    "max_bounces": 4,
+    "samples": 24
+  },
+  "scope": "Four selected native stills from verified R9 Blender masters, not gameplay, motion coverage, or a photorealism claim. Yoshino shown is Studio, Magnolia Orchard; camera optics and native art unaltered. Neutral background/padding only; no synthetic overlays, no camera or native master saves. Original render pixels verified, low-resolution CPU Cycles samples.",
+  "sheet_bytes": 235233,
+  "sheet_dimensions": [
+    1036,
+    1036
+  ],
+  "sheet_sha256": "ac9ceac06dd56cbe56ed6886c84f11fa956c04cea747ed42faed38ac58a21cd5",
+  "stills": [
+    {
+      "blender": "4.3.2",
+      "camera": "Yoshino | at the garden wall",
+      "camera_type": "ORTHO",
+      "frame": 1374,
+      "luma_stddev": 30.489925032024747,
+      "native_camera_optics": {
+        "clip_end": 1000.0,
+        "clip_start": 0.10000000149011612,
+        "lens_mm": 50.0,
+        "ortho_scale": 9.919892311096191,
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "native_camera_world": [
+        [
+          0.7547094821929932,
+          -0.06815101951360703,
+          0.6525097489356995,
+          11.655860900878906
+        ],
+        [
+          0.6560591459274292,
+          0.07839865237474442,
+          -0.7506264448165894,
+          -13.7179536819458
+        ],
+        [
+          7.211107089233337e-08,
+          0.9945899248123169,
+          0.10387930274009705,
+          5.899953842163086
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "native_render_dimensions": [
+        384,
+        480
+      ],
+      "native_render_png_bytes": 404393,
+      "native_render_png_sha256": "e8c4f9b26378dae6591051198e4676ec1b403bb0d2fa92806191c17e29b14bd2",
+      "native_timeline_cameras": [],
+      "opaque_coverage": 1.0,
+      "pixels_requested": [
+        384,
+        480
+      ],
+      "scene": "Fork / Yoshino",
+      "sheet_tile_origin": [
+        70,
+        22
+      ],
+      "source": "assets/tree-birds/tree/reconstruction/r9/blossom/Master/Yoshino-R9-Studio-Rebuilt.blend",
+      "source_git_blob": "4eee475c0fdb6c73e3013441775d63553ecda6d1",
+      "source_sha256": "b8ee1d0b313a1464782108d3d0900dc16a09b67219842f8ba9ce43c6b0b6e25f",
+      "species": "yoshino",
+      "view_layer": "ViewLayer"
+    },
+    {
+      "blender": "4.3.2",
+      "camera": "First Wood • orchard",
+      "camera_type": "PERSP",
+      "frame": 9564,
+      "luma_stddev": 43.20535561801984,
+      "native_camera_optics": {
+        "clip_end": 1000.0,
+        "clip_start": 0.003000000026077032,
+        "lens_mm": 68.0,
+        "ortho_scale": 6.0,
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "native_camera_world": [
+        [
+          0.9888817071914673,
+          -0.019749196246266365,
+          -0.14738719165325165,
+          -3.473844051361084
+        ],
+        [
+          -0.14870445430278778,
+          -0.13133172690868378,
+          -0.980121910572052,
+          -25.581464767456055
+        ],
+        [
+          6.0051350558865124e-09,
+          0.9911417365074158,
+          -0.13280834257602692,
+          1.3715280294418335
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "native_render_dimensions": [
+        480,
+        457
+      ],
+      "native_render_png_bytes": 371640,
+      "native_render_png_sha256": "d3984dfddd01f9f86671f8b15844f82ffdc44338de3b6f55c6a28645276d9163",
+      "native_timeline_cameras": [],
+      "opaque_coverage": 1.0,
+      "pixels_requested": [
+        480,
+        457
+      ],
+      "scene": "01 • Magnolia | Orchard",
+      "sheet_tile_origin": [
+        534,
+        33
+      ],
+      "source": "assets/tree-birds/tree/reconstruction/r9/magnolia/Master/Magnolia-R9-Open-Dome-Rebuilt.blend",
+      "source_git_blob": "6039d9d217fa8980a83d19e8d843daada536487b",
+      "source_sha256": "61e0f1f45b70030829708edb10c8402cfbeed3c1d295446fa70cff6ce155529b",
+      "species": "magnolia",
+      "view_layer": "ViewLayer"
+    },
+    {
+      "blender": "4.3.2",
+      "camera": "F · From the first fork",
+      "camera_type": "PERSP",
+      "frame": 2897,
+      "luma_stddev": 21.471226936304205,
+      "native_camera_optics": {
+        "clip_end": 140.0,
+        "clip_start": 0.009999999776482582,
+        "lens_mm": 86.0,
+        "ortho_scale": 6.0,
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "native_camera_world": [
+        [
+          0.9783263206481934,
+          -0.040427304804325104,
+          0.2030842900276184,
+          3.762381076812744
+        ],
+        [
+          0.2070690542459488,
+          0.19100421667099,
+          -0.9594997763633728,
+          -17.959402084350586
+        ],
+        [
+          3.450899654922068e-08,
+          0.9807563424110413,
+          0.1952356994152069,
+          5.833348274230957
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "native_render_dimensions": [
+        480,
+        361
+      ],
+      "native_render_png_bytes": 451652,
+      "native_render_png_sha256": "0018ba1cc406e076e2463437f07ce4ce6648c65bb048c603293f27e9742aeb53",
+      "native_timeline_cameras": [],
+      "opaque_coverage": 1.0,
+      "pixels_requested": [
+        480,
+        361
+      ],
+      "scene": "Maple | Between the Lobes",
+      "sheet_tile_origin": [
+        22,
+        593
+      ],
+      "source": "assets/tree-birds/tree/reconstruction/r9/maple/Master/Maple-Air-Between-the-Boughs-R9-Rebuilt.blend",
+      "source_git_blob": "058d811f2f2736240a5573d22a05579856f2b556",
+      "source_sha256": "858adeffb63c18721584be1f9569d7d6adbe0cea0ec96d7b89852c14d6d71406",
+      "species": "maple",
+      "view_layer": "Maple portrait · first fork to crown"
+    },
+    {
+      "blender": "4.3.2",
+      "camera": "20 · Wisteria | full specimen",
+      "camera_type": "ORTHO",
+      "frame": 729,
+      "luma_stddev": 37.377841227973136,
+      "native_camera_optics": {
+        "clip_end": 200.0,
+        "clip_start": 0.10000000149011612,
+        "lens_mm": 50.0,
+        "ortho_scale": 6.3379998207092285,
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "native_camera_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.1239999532699585
+        ],
+        [
+          0.0,
+          0.13917310535907745,
+          -0.9902680516242981,
+          -14.473104476928711
+        ],
+        [
+          0.0,
+          0.9902680516242981,
+          0.13917310535907745,
+          4.79796028137207
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "native_render_dimensions": [
+        270,
+        480
+      ],
+      "native_render_png_bytes": 210551,
+      "native_render_png_sha256": "465fa6e818e963f3085ee405d4614e5dfcbc367101012a3b972e9750e86020ff",
+      "native_timeline_cameras": [],
+      "opaque_coverage": 1.0,
+      "pixels_requested": [
+        270,
+        480
+      ],
+      "scene": "Ochiba • Japanese wisteria",
+      "sheet_tile_origin": [
+        639,
+        534
+      ],
+      "source": "assets/tree-birds/tree/reconstruction/r9/wisteria/Master/Wisteria-R9-Fujidana-Rebuilt.blend",
+      "source_git_blob": "d770835a83038f4f67ca26807d6bfaf4213f4019",
+      "source_sha256": "b46a87e60edb7032f768e84161f7a4c26959bd7b4a16fbe096b873d0ff2401e7",
+      "species": "wisteria",
+      "view_layer": "ViewLayer"
+    }
+  ]
+}
