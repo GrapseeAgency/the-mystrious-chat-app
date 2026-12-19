@@ -4003,8 +4003,8 @@ internal fun MirrorRoom(
                             MirrorLucideIcon("LMessageTools", tint = if (trayOpen) BotanicalChrome.accent else BotanicalChrome.text,
                                 modifier = Modifier.size(22.dp), description = if (trayOpen) "Close message tools" else "Open message tools")
                         }
-                        Box(Modifier.fillMaxWidth().padding(horizontal = 3.dp, vertical = 8.dp)) {
-                            if (draftValue.text.isBlank()) {
+                        Box(Modifier.fillMaxWidth().padding(horizontal = 3.dp), contentAlignment = Alignment.CenterStart) {
+                            if (draftValue.text.isEmpty()) {
                                 Text("Message", color = BotanicalChrome.muted, fontSize = 15.sp, lineHeight = 21.sp,
                                     modifier = Modifier.clearAndSetSemantics {})
                             }
@@ -4012,7 +4012,7 @@ internal fun MirrorRoom(
                             // the artwork sits under the field, whose own text is made invisible.
                             // Only while the draft fits in its lines - a scrolling draft must not
                             // drift out of step with the copy, so it shows the field's own text.
-                            androidx.compose.foundation.layout.BoxWithConstraints(androidx.compose.ui.Modifier.fillMaxWidth()) {
+                            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
                             val draftEmojiInline = rememberMirrorEmojiInline(15.sp)
                             val draftTextStyle = androidx.compose.material3.MaterialTheme.typography.bodyMedium.copy(
                                 color = BotanicalChrome.text, fontSize = 15.sp, lineHeight = 21.sp,
@@ -4022,8 +4022,13 @@ internal fun MirrorRoom(
                             val draftWidthPx = with(density) { maxWidth.roundToPx() }
                             val draftLimitPx = with(density) { (5 * 21.sp.toPx()).roundToInt() }
                             val editorHeightPx = constraints.maxHeight.takeIf { constraints.hasBoundedHeight }
-                            val draftFits = remember(draftValue.text, draftWidthPx, draftLimitPx, editorHeightPx, draftTextStyle) {
-                                draftWidthPx > 0 && runCatching {
+                                ?.let { (it - with(density) { 16.dp.roundToPx() }).coerceAtLeast(0) }
+                            // Android owns the focused IME composition, selection and cursor.
+                            // A decorative text copy cannot reproduce Bangla marked text or bidi selection.
+                            val allowPack = mirrorCanPreviewIdleDraft(composerFocused, draftValue.composition != null,
+                                draftValue.selection.collapsed, draftValue.text.isNotEmpty())
+                            val draftFits = remember(allowPack, draftValue.text, draftWidthPx, draftLimitPx, editorHeightPx, draftTextStyle) {
+                                allowPack && draftWidthPx > 0 && runCatching {
                                     val laidOutHeight = draftMeasurer.measure(AnnotatedString(draftValue.text), draftTextStyle,
                                         constraints = androidx.compose.ui.unit.Constraints(maxWidth = draftWidthPx)).size.height
                                     mirrorDraftArtFits(laidOutHeight, draftLimitPx, editorHeightPx)
@@ -4060,6 +4065,11 @@ internal fun MirrorRoom(
                                         if (!it.isFocused) stopTyping()
                                         else if (trayOpen) { trayOpen = false; trayEffectsOpen = false }
                                     },
+                                // Decoration participates in the *editable* node's hit test.
+                                decorationBox = { field ->
+                                    Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(vertical = 8.dp),
+                                        contentAlignment = Alignment.CenterStart) { field() }
+                                },
                                 maxLines = 5,
                             )
                             }
@@ -4077,7 +4087,9 @@ internal fun MirrorRoom(
                     // The action stays in one slot; label and color follow the real draft and work.
                     val hasText = draftValue.text.isNotBlank()
                     val actionBusy = sending || voiceBusy || uploadingImage || preparingAttachment
+                    val cooling = slowModeSecondsLeft > 0 && editing == null
                     val actionLabel = when {
+                        cooling -> "Slow mode, wait to send"
                         sending && editing != null -> "Saving edit"
                         sending -> "Sending message"
                         uploadingImage -> "Uploading attachment"
@@ -4088,7 +4100,7 @@ internal fun MirrorRoom(
                         else -> "Record voice message"
                     }
                     val actionFill by androidx.compose.animation.animateColorAsState(
-                        if (hasText && !actionBusy) BotanicalChrome.accent else BotanicalChrome.composerField,
+                        if (hasText && !actionBusy && !cooling) BotanicalChrome.accent else BotanicalChrome.composerField,
                         animationSpec = if (stillRoom) androidx.compose.animation.core.snap() else androidx.compose.animation.core.tween(140),
                         label = "roomComposerAction",
                     )
@@ -4107,10 +4119,10 @@ internal fun MirrorRoom(
                                 } else {
                                     requestVoiceNote()
                                 }
-                            }, enabled = !actionBusy && (hasText || (!maskHoldsComposer() && editing == null))),
+                            }, enabled = !actionBusy && !cooling && (hasText || (!maskHoldsComposer() && editing == null))),
                         contentAlignment = Alignment.Center,
                     ) {
-                        val glyph = if (actionBusy) "LClock" else if (hasText && editing != null) "LCheck"
+                        val glyph = if (actionBusy || cooling) "LClock" else if (hasText && editing != null) "LCheck"
                             else if (hasText) "LSendHorizontal" else "LMic"
                         MirrorLucideIcon(glyph, tint = actionTint, modifier = Modifier.size(21.dp))
                     }

@@ -1045,7 +1045,11 @@ private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(Re
                         if(note.media.isNotEmpty())ReaderMedia(reader,note.media)
                         var options by remember(note.id){mutableStateOf(false)}
                         TextButton(onClick={options=!options}){Text(if(options)"Hide reply actions" else "Reply actions")}
-                        if(options){ReplyLibraryControl(reader,UpdateSavedReplyTarget(root,note.id),note.saved){status->saveNotice=status;refresh++}
+                        if(options){
+                        Text("Replies go to the original post. Replies to individual replies aren’t supported.",
+                            style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                        TextButton(onClick=onReply){MirrorLucideIcon("LReply",readerAccent(),Modifier.size(17.dp));Spacer(Modifier.width(6.dp));Text("Reply to original post")}
+                        ReplyLibraryControl(reader,UpdateSavedReplyTarget(root,note.id),note.saved){status->saveNotice=status;refresh++}
                         if(note.author.id==reader.viewerId)TextButton(onClick={onManage(note)}){Text("Manage your reply")}
                         else TextButton(onClick={onReport(note.id)}){Text("Report reply")}}
                         HorizontalDivider()

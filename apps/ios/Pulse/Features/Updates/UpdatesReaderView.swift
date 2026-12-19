@@ -1187,6 +1187,11 @@ private struct UpdateDiscussionSheet:View{
                 if !note.body.isEmpty{Text(note.body)}
                 if !note.media.isEmpty{UpdateImages(session:session,items:note.media)}
                 DisclosureGroup("Reply actions") {VStack(alignment:.leading,spacing:6){
+                Text("Replies go to the original post. Replies to individual replies aren’t supported.")
+                    .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
+                Button { open(.write) } label: {
+                    HStack(spacing:6){ChatInk.reply.glyph(16);Text("Reply to original post")}.frame(minHeight:44)
+                }.accessibilityIdentifier("updates-reply-original")
                 ReplyLibraryControl(session:session,target:UpdateSavedReplyTarget(root:root,reply:note.id),epoch:session.sessionGeneration,saved:note.saved){status in
                     saveNotice=status;clear();refresh=UUID()
                 }

@@ -73,4 +73,12 @@ class MirrorMessagePresentationTest {
         assertFalse(mirrorDraftArtFits(211, 210, null))
         assertTrue(mirrorDraftArtFits(210, 210, null))
     }
+
+    @Test fun draftArtworkIsOnlyEligibleWhenTheRealEditorIsIdle() {
+        assertTrue(mirrorCanPreviewIdleDraft(false, false, true, true))
+        assertFalse(mirrorCanPreviewIdleDraft(true, false, true, true))
+        assertFalse(mirrorCanPreviewIdleDraft(false, true, true, true))
+        assertFalse(mirrorCanPreviewIdleDraft(false, false, false, true))
+        assertFalse(mirrorCanPreviewIdleDraft(false, false, true, false))
+    }
 }

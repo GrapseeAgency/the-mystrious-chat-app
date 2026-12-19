@@ -67,7 +67,7 @@ enum PulseUpdatesFixture {
             if verb=="GET",path==["media",picture],let image {return PulseReferenceFixture.Response(headers:["Content-Type":"image/jpeg","Cache-Control":"no-store","Content-Length":String(image.count),"X-Anuxeve-Update-Media":picture,"X-Anuxeve-Update-Viewer":owner,"X-Anuxeve-Update-Variant":"original"],data:image)}
             if verb=="GET",path.count==2,path[0]=="publication-receipts" {return json(["viewerId":owner,"clientId":path[1],"state":store.receipts[path[1]]==nil ? "notObserved":"committed"])}
             if verb=="GET",path.count==2,path[0]=="posts",let result=row(path[1]){return json(result)}
-            if verb=="GET",path.count==3,path[0]=="posts",path[2]=="discussion",let parent=row(path[1]),let text=parent["body"] as? String {
+            if verb=="GET",path.count==3,path[0]=="posts",path[2]=="discussion",let parent=row(path[1]),let kind=parent["kind"] as? String,["post","quote"].contains(kind),let text=parent["body"] as? String {
                 var header=parent;header["body"]=String(text.unicodeScalars.prefix(360));header["hasMore"]=text.unicodeScalars.count>360
                 return json(["viewerId":owner,"rootId":path[1],"order":query["order"] ?? "latest","requestedCursor":"","parent":header,
                     "items":store.replies[path[1],default:[]].reversed().compactMap(row)])
@@ -81,7 +81,7 @@ enum PulseUpdatesFixture {
             if verb=="POST",(posting || replying),let b=body(request),let client=b["clientId"] as? String,UUID(uuidString:client) != nil,
                let value=b["body"] as? String,!value.isEmpty,let audience=b["audience"] as? String,["connections","public"].contains(audience) {
                 let target=replying ? path[1]:nil
-                guard (b["parentId"] as? String)==target,(b["kind"] as? String)==(replying ? "reply":"post"),target.map({store.rows[$0]?["kind"] as? String=="post"}) ?? true else{return missing}
+                guard (b["parentId"] as? String)==target,(b["kind"] as? String)==(replying ? "reply":"post"),target.map({["post","quote"].contains(store.rows[$0]?["kind"] as? String ?? "")}) ?? true else{return missing}
                 if var confirmed=store.receipts[client]{confirmed["replayed"]=true;return json(confirmed)}
                 let id="published-"+client
                 var n=note(id,value,author:owner,name:"Sam Rivera",kind:replying ? "reply":"post",parent:target);n["audience"]=audience;store.rows[id]=n

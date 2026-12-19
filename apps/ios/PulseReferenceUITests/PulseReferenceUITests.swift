@@ -213,6 +213,15 @@ final class PulseReferenceUITests: XCTestCase {
         editor.typeText(draft)
         XCTAssertEqual(editor.value as? String, draft)
         expectLabel("Send message", on: voiceSend)
+        let sendButton = app.buttons["native-chat-composer-voice-send"]
+        requireHittable(sendButton, "Text mode uses the native cancellable button.")
+        // Moving away from Send is not consent to enqueue. The synthetic
+        // draft must be left exactly as entered; this test never opens the mic.
+        let press = sendButton.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        let away = press.withOffset(CGVector(dx: -120, dy: -90))
+        press.press(forDuration: 0.15, thenDragTo: away)
+        XCTAssertEqual(editor.value as? String, draft, "Cancelling a press must preserve the full draft.")
+        expectLabel("Send message", on: voiceSend)
         XCTAssertGreaterThan(editor.frame.height, emptyHeight + 4, "The native editor grows for the second line.")
         assertSeparateComposerTargets(editor: editor, actions: [tools, camera, voiceSend])
 

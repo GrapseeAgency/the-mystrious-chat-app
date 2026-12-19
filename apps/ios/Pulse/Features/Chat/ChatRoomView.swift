@@ -3253,50 +3253,62 @@ private struct RoomContent: View {
         .overlay(shape.strokeBorder(PulseSoftSurface.stroke, lineWidth: 1).allowsHitTesting(false))
     }
 
-    /// D31 - the ALWAYS-MOUNTED trailing composer slot. EMB-I visuals: the
-    /// send state is the 48pt ember-gradient circle with a white paperplane
-    /// (or arrow while recording); the voice-idle state is a dark circle
-    /// with a white mic. State machine + gesture are untouched.
+    /// Plain text, edits and attachments use a real Button: moving a finger
+    /// off the control cancels the press; VoiceOver and hardware activation
+    /// use the very same action. Only the mic owns a continuous gesture.
     private var voiceSendSlot: some View {
-        let idleMic = viewModel.canStartVoiceRecording && !viewModel.isRecording
+        let mic = viewModel.canStartVoiceRecording && !viewModel.isRecording
+        let busy = viewModel.sendingVoice || viewModel.uploading
+        let label = busy ? "Preparing attachment" : viewModel.isRecording ? "Send voice note" :
+            mic ? "Record voice note" : viewModel.editingTarget != nil ? "Save edit" :
+            viewModel.staged != nil ? "Send attachment" : viewModel.armedInteraction.map { "Send as \($0.title)" } ?? "Send message"
         let seasonal = botanicalTheme.usesSeasonalChatChrome
-        let ink: Color = seasonal ? (idleMic ? PulseTheme.emberGlowTop : PulseTheme.emberChrome)
-            : (idleMic ? PulseSoftSurface.ink : PulseSoftSurface.onAction)
-        return ZStack {
-            (viewModel.isRecording || !viewModel.canStartVoiceRecording ? ChatInk.send : ChatInk.voice).glyph(20)
-                .foregroundStyle(ink)
-                .frame(width: 44, height: 44)
-                .background {
-                    RoundedRectangle(cornerRadius: 17, style: .continuous)
-                        .fill(idleMic ? (seasonal ? PulseTheme.emberQuietFill(fallback: .white.opacity(0.13)) : PulseSoftSurface.control)
-                                      : (seasonal ? PulseTheme.emberGlowBottom : PulseSoftSurface.accent))
-                }
-                .padding(.bottom, 2)
-                .gesture(holdGesture)
-            if viewModel.sendingVoice && !viewModel.isRecording {
-                ProgressView().tint(ink)
-            }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(
-            viewModel.isRecording ? "Send voice note"
-                : (viewModel.canStartVoiceRecording ? "Record voice note" : viewModel.armedInteraction.map { "Send as \($0.title)" } ?? "Send message"),
-        )
-        .accessibilityAddTraits(.isButton)
-        .accessibilityIdentifier("native-chat-composer-voice-send")
-        .accessibilityAction {
-            guard !holdStarted, session.isForeground else { return }
-            if viewModel.canStartVoiceRecording && !viewModel.isRecording {
-                viewModel.startVoiceRecording(session: session)
+        let color = mic ? (seasonal ? PulseTheme.emberGlowTop : PulseSoftSurface.ink)
+                        : (seasonal ? PulseTheme.emberChrome : PulseSoftSurface.onAction)
+        let fill = mic ? (seasonal ? PulseTheme.emberQuietFill(fallback: .white.opacity(0.13)) : PulseSoftSurface.control)
+                       : (seasonal ? PulseTheme.emberGlowBottom : PulseSoftSurface.accent)
+        let artwork = ZStack {
+            if busy {
+                ProgressView().tint(color)
             } else {
-                sendSlotTap()
+                (mic ? ChatInk.voice : viewModel.editingTarget != nil ? ChatInk.sent : ChatInk.send)
+                    .glyph(20).foregroundStyle(color)
             }
         }
-        .accessibilityActions {
-            if viewModel.isRecording {
-                Button("Cancel voice note") { viewModel.cancelVoiceRecording() }
+        .frame(width: 44, height: 44)
+        .background(fill, in: RoundedRectangle(cornerRadius: 17, style: .continuous))
+        .contentShape(Rectangle())
+
+        return Group {
+            if mic || holdStarted {
+                // Keep this recognizer mounted when permission resolves and
+                // isRecording flips during the original finger-down gesture.
+                artwork.gesture(holdGesture)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityAction {
+                        guard !holdStarted, composerActionCurrent, viewModel.canStartVoiceRecording else { return }
+                        viewModel.startVoiceRecording(session: session)
+                    }
+            } else {
+                Button(action: sendSlotTap) { artwork }.buttonStyle(.plain)
+                    .accessibilityActions {
+                        if viewModel.isRecording {
+                            Button("Cancel voice note") { viewModel.cancelVoiceRecording() }
+                        }
+                    }
             }
         }
+        .padding(.bottom, 2)
+        .accessibilityLabel(Text(label))
+        .accessibilityIdentifier("native-chat-composer-voice-send")
+        .disabled(viewModel.isSlowModeLocked || busy)
+    }
+
+    private var composerActionCurrent: Bool {
+        scenePhase == .active && session.isForeground && !viewModel.isSlowModeLocked &&
+            !viewModel.uploading && !viewModel.sendingVoice &&
+            session.ownsRoomReadVisit(conversationId: conversation.id, entryID: readVisitID)
     }
 
     /// D31 press-and-hold recorder gesture - minimumDistance 0 so a plain
@@ -3305,7 +3317,7 @@ private struct RoomContent: View {
         DragGesture(minimumDistance: 0)
             .onChanged { value in
                 if !holdStarted {
-                    guard viewModel.canStartVoiceRecording else { return }
+                    guard composerActionCurrent, viewModel.canStartVoiceRecording else { return }
                     holdStarted = true
                     holdCancelArmed = false
                     PulseHaptics.tap()
@@ -3319,22 +3331,18 @@ private struct RoomContent: View {
                 }
             }
             .onEnded { _ in
-                if !holdStarted {
-                    // Text-mode tap (drag with zero distance) - plain send.
-                    sendSlotTap()
-                    return
-                }
+                guard holdStarted else { return }
                 holdStarted = false
                 let cancelled = holdCancelArmed
                 holdCancelArmed = false
-                viewModel.endVoiceHold(cancelled: cancelled, session: session)
+                viewModel.endVoiceHold(cancelled: cancelled || !composerActionCurrent, session: session)
             }
     }
 
     /// Slot tap - sends while recording (release already processed, e.g. the
     /// TCC prompt case) or the plain send/edit/staged dispatch when text mode.
     private func sendSlotTap() {
-        if holdStarted { return }
+        guard !holdStarted, composerActionCurrent else { return }
         if viewModel.maskTransmissionHeld {
             viewModel.send(session: session, maskPermitted: conversation.broadcastMode != true)
             return
@@ -5991,7 +5999,7 @@ final class RoomViewModel: ObservableObject {
     /// Mic replaces the send arrow exactly when the web mic shows:
     /// empty draft, nothing staged, not editing, not already recording.
     var canStartVoiceRecording: Bool {
-        draft.trimmingCharacters(in: .whitespaces).isEmpty
+        draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             && editingTarget == nil
             && staged == nil
             && !isRecording

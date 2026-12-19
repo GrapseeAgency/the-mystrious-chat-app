@@ -49,6 +49,24 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         let stories=app.buttons["updates-live-stories"];XCTAssertTrue(stories.waitForExistence(timeout:8));stories.tap()
         XCTAssertTrue(app.buttons["Add a story"].waitForExistence(timeout:12));capture(app,"updates-native-live-stories")
     }
+    @MainActor func testReplyRowOffersOnlyTheExplicitOriginalPostRoute()throws {
+        let app=try openFeed()
+        let detail=app.buttons.matching(identifier:"updates-open-detail").firstMatch
+        XCTAssertTrue(detail.waitForExistence(timeout:12));if !detail.isHittable{app.swipeUp()};detail.tap()
+        let actions=app.buttons["Reply actions"].firstMatch
+        XCTAssertTrue(actions.waitForExistence(timeout:12));if !actions.isHittable{app.swipeUp()};actions.tap()
+        let original=app.buttons["updates-reply-original"]
+        XCTAssertTrue(original.waitForExistence(timeout:8))
+        XCTAssertTrue(app.staticTexts["Replies go to the original post. Replies to individual replies aren’t supported."].exists)
+        if !original.isHittable{app.swipeUp()};original.tap()
+        let draft=app.descendants(matching:.any)["updates-draft-body"]
+        XCTAssertTrue(draft.waitForExistence(timeout:8));draft.tap();draft.typeText("Joining the original discussion.")
+        let send=app.buttons["updates-confirm-part"];XCTAssertTrue(send.isEnabled);send.tap()
+        // This synthetic service accepts post/quote roots only. A write to the
+        // reply ID would fail and could never appear in the root's verified page.
+        XCTAssertTrue(app.staticTexts["Joining the original discussion."].waitForExistence(timeout:12))
+        XCTAssertTrue(app.navigationBars["Post"].exists)
+    }
     @MainActor func testSignedHistoryAndStoryViewerFromUpdates()throws {
         let app=try openFeed()
         app.buttons["updates-live-stories"].tap()
