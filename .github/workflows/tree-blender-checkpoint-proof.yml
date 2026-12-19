@@ -1,0 +1,70 @@
+name: Blender GitHub checkpoint proof
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-blender-checkpoint-proof.yml']
+permissions: {}
+jobs:
+  checkpoint:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - name: Generate and reopen an editable Blender fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/tree-proof"
+          mkdir -p "$dir"
+          cd "$dir"
+          archive=blender-4.3.2-linux-x64.tar.xz
+          curl --fail --show-error --silent --location --retry 2 --max-time 300 \
+            --proto '=https' --proto-redir '=https' \
+            -o "$archive" "https://download.blender.org/release/Blender4.3/$archive"
+          printf '%s  %s\n' '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6' "$archive" |
+            sha256sum --check --strict
+          tar -xJf "$archive"
+          blender="$dir/blender-4.3.2-linux-x64/blender"
+          export TREE_PROOF_BLEND="$dir/blender-checkpoint-proof.blend"
+          "$blender" --background --factory-startup --disable-autoexec --python-exit-code 1 --python-expr '
+          import bpy, os
+          bpy.ops.wm.read_factory_settings(use_empty=True)
+          bpy.ops.mesh.primitive_cube_add()
+          bpy.context.object.name = "GitHub checkpoint proof fixture"
+          bpy.context.scene["purpose"] = "Persistence check only; not production tree artwork."
+          bpy.ops.wm.save_as_mainfile(filepath=os.environ["TREE_PROOF_BLEND"], compress=True)
+          '
+          "$blender" --background --disable-autoexec "$TREE_PROOF_BLEND" --python-exit-code 1 --python-expr '
+          import bpy
+          obj = bpy.data.objects["GitHub checkpoint proof fixture"]
+          assert obj.type == "MESH" and len(obj.data.vertices) == 8
+          assert bpy.context.scene["purpose"].startswith("Persistence check")
+          '
+          [ "$(stat -c %s "$TREE_PROOF_BLEND")" -lt 1000000 ]
+          sha256sum "$TREE_PROOF_BLEND"
+      - name: Commit only the fixture and verify GitHub readback
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/tree-proof"
+          cd "$dir"
+          fixture=blender-checkpoint-proof.blend
+          path="docs/native-blender-persistence-proof/$fixture"
+          endpoint="repos/$GITHUB_REPOSITORY/contents/$path"
+          # This is a create-only API write. An existing file cannot be replaced.
+          jq -n --rawfile content <(base64 -w0 "$fixture") \
+            '{message: "Save editable Blender checkpoint proof [skip ci]", branch: "main", $content}' >payload.json
+          saved_commit="$(gh api --method PUT "$endpoint" --input payload.json --jq .commit.sha)"
+          [[ "$saved_commit" =~ ^[a-f0-9]{40}$ ]]
+          gh api --method GET "$endpoint" -f ref="$saved_commit" --jq .content |
+            base64 --decode > restored.blend
+          cmp "$fixture" restored.blend
+          gh api --method GET "$endpoint" -f ref=main --jq .content |
+            base64 --decode > main.blend
+          cmp "$fixture" main.blend
+          printf 'Verified main and commit %s: ' "$saved_commit"
+          sha256sum "$fixture"
