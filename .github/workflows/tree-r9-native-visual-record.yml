@@ -1,0 +1,323 @@
+name: Render four native R9 checkout stills
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r9-native-visual-record.yml']
+permissions: {}
+concurrency:
+  group: tree-r9-actual-main-publication
+  cancel-in-progress: false
+jobs:
+  record:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    env:
+      SHEET: assets/tree-birds/tree/reconstruction/r9/Visual/R9-Native-Contact-Sheet.jpg
+      MANIFEST: assets/tree-birds/tree/reconstruction/r9/Visual/R9-Native-Contact-Sheet.json
+    steps:
+      - name: Checkout only the four proven R9 masters and pinned signed runtime
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: '9d850395d209222565a50f28d8a59d6e0c8d6e0d'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/r9/blossom/Master/Yoshino-R9-Studio-Rebuilt.blend
+            /assets/tree-birds/tree/reconstruction/r9/magnolia/Master/Magnolia-R9-Open-Dome-Rebuilt.blend
+            /assets/tree-birds/tree/reconstruction/r9/maple/Master/Maple-Air-Between-the-Boughs-R9-Rebuilt.blend
+            /assets/tree-birds/tree/reconstruction/r9/wisteria/Master/Wisteria-R9-Fujidana-Rebuilt.blend
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+      - name: Authenticate exact source bytes and prepare bounded native render tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/r9-native-visual"
+          mkdir -p "$base/input" "$base/out" "$base/docker"
+          test "$(git rev-parse HEAD)" = '9d850395d209222565a50f28d8a59d6e0c8d6e0d'
+          pin() {
+            test "$(git hash-object "$2")" = "$1"
+            printf '%s\t%s\n' "$1" "$2" >>"$base/pins"
+          }
+          pin 0a8099dcdebbd979d68df66c19e1918063b63dbf 'assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile'
+          pin 4eee475c0fdb6c73e3013441775d63553ecda6d1 'assets/tree-birds/tree/reconstruction/r9/blossom/Master/Yoshino-R9-Studio-Rebuilt.blend'
+          pin 6039d9d217fa8980a83d19e8d843daada536487b 'assets/tree-birds/tree/reconstruction/r9/magnolia/Master/Magnolia-R9-Open-Dome-Rebuilt.blend'
+          pin 058d811f2f2736240a5573d22a05579856f2b556 'assets/tree-birds/tree/reconstruction/r9/maple/Master/Maple-Air-Between-the-Boughs-R9-Rebuilt.blend'
+          pin d770835a83038f4f67ca26807d6bfaf4213f4019 'assets/tree-birds/tree/reconstruction/r9/wisteria/Master/Wisteria-R9-Fujidana-Rebuilt.blend'
+          {
+            printf '%s  %s\n' 'b8ee1d0b313a1464782108d3d0900dc16a09b67219842f8ba9ce43c6b0b6e25f' 'assets/tree-birds/tree/reconstruction/r9/blossom/Master/Yoshino-R9-Studio-Rebuilt.blend'
+            printf '%s  %s\n' '61e0f1f45b70030829708edb10c8402cfbeed3c1d295446fa70cff6ce155529b' 'assets/tree-birds/tree/reconstruction/r9/magnolia/Master/Magnolia-R9-Open-Dome-Rebuilt.blend'
+            printf '%s  %s\n' '858adeffb63c18721584be1f9569d7d6adbe0cea0ec96d7b89852c14d6d71406' 'assets/tree-birds/tree/reconstruction/r9/maple/Master/Maple-Air-Between-the-Boughs-R9-Rebuilt.blend'
+            printf '%s  %s\n' 'b46a87e60edb7032f768e84161f7a4c26959bd7b4a16fbe096b873d0ff2401e7' 'assets/tree-birds/tree/reconstruction/r9/wisteria/Master/Wisteria-R9-Fujidana-Rebuilt.blend'
+          } | sha256sum --check --strict
+          cp 'assets/tree-birds/tree/reconstruction/r9/blossom/Master/Yoshino-R9-Studio-Rebuilt.blend' "$base/input/yoshino.blend"
+          cp 'assets/tree-birds/tree/reconstruction/r9/magnolia/Master/Magnolia-R9-Open-Dome-Rebuilt.blend' "$base/input/magnolia.blend"
+          cp 'assets/tree-birds/tree/reconstruction/r9/maple/Master/Maple-Air-Between-the-Boughs-R9-Rebuilt.blend' "$base/input/maple.blend"
+          cp 'assets/tree-birds/tree/reconstruction/r9/wisteria/Master/Wisteria-R9-Fujidana-Rebuilt.blend' "$base/input/wisteria.blend"
+          cp 'assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile' "$base/docker/Dockerfile"
+          printf '%s\n' 'RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-pil=11.1.0-5+deb13u4' >>"$base/docker/Dockerfile"
+          docker build --tag r9-visual:trixie "$base/docker"
+          cat >"$base/input/shots.json" <<'SHOT_INPUT'
+          {
+            "yoshino": {
+              "path": "assets/tree-birds/tree/reconstruction/r9/blossom/Master/Yoshino-R9-Studio-Rebuilt.blend",
+              "git": "4eee475c0fdb6c73e3013441775d63553ecda6d1",
+              "sha": "b8ee1d0b313a1464782108d3d0900dc16a09b67219842f8ba9ce43c6b0b6e25f",
+              "frame": 1374,
+              "scene": "",
+              "camera": "Yoshino | at the garden wall",
+              "layer": "",
+              "size": [
+                384,
+                480
+              ]
+            },
+            "magnolia": {
+              "path": "assets/tree-birds/tree/reconstruction/r9/magnolia/Master/Magnolia-R9-Open-Dome-Rebuilt.blend",
+              "git": "6039d9d217fa8980a83d19e8d843daada536487b",
+              "sha": "61e0f1f45b70030829708edb10c8402cfbeed3c1d295446fa70cff6ce155529b",
+              "frame": 9564,
+              "scene": "01 • Magnolia | Orchard",
+              "camera": "",
+              "layer": "",
+              "size": null
+            },
+            "maple": {
+              "path": "assets/tree-birds/tree/reconstruction/r9/maple/Master/Maple-Air-Between-the-Boughs-R9-Rebuilt.blend",
+              "git": "058d811f2f2736240a5573d22a05579856f2b556",
+              "sha": "858adeffb63c18721584be1f9569d7d6adbe0cea0ec96d7b89852c14d6d71406",
+              "frame": 2897,
+              "scene": "Maple | Between the Lobes",
+              "camera": "F · From the first fork",
+              "layer": "Maple portrait · first fork to crown",
+              "size": [
+                480,
+                361
+              ]
+            },
+            "wisteria": {
+              "path": "assets/tree-birds/tree/reconstruction/r9/wisteria/Master/Wisteria-R9-Fujidana-Rebuilt.blend",
+              "git": "d770835a83038f4f67ca26807d6bfaf4213f4019",
+              "sha": "b46a87e60edb7032f768e84161f7a4c26959bd7b4a16fbe096b873d0ff2401e7",
+              "frame": 729,
+              "scene": "Ochiba •",
+              "camera": "",
+              "layer": "",
+              "size": null
+            }
+          }
+          SHOT_INPUT
+          cat >"$base/input/render.py" <<'NATIVE_RENDER'
+          """One low-sample native still; never saves/changes the source master."""
+          import bpy
+          import hashlib
+          import json
+          from pathlib import Path
+          import sys
+          
+          phase, name = sys.argv[sys.argv.index("--")+1:]
+          spec = json.loads(Path("/input/shots.json").read_text(encoding="utf-8"))[name]
+          src = Path(bpy.data.filepath)
+          with src.open("rb") as f:
+              assert hashlib.file_digest(f,"sha256").hexdigest()==spec["sha"], src.name
+          assert bpy.app.version == (4,3,2) and phase in ("inspect","render")
+          scene = bpy.context.scene
+          if spec["scene"]:
+              if spec["scene"] in bpy.data.scenes:
+                  scene = bpy.data.scenes[spec["scene"]]
+              else:
+                  [scene] = [s for s in bpy.data.scenes if s.name.startswith(spec["scene"])]
+          bpy.context.window.scene = scene
+          assert scene.frame_start <= spec["frame"] <= scene.frame_end
+          scene.frame_set(spec["frame"])
+          if spec["camera"]:
+              scene.camera = scene.objects[spec["camera"]]
+          assert scene.camera is not None and scene.camera.type=="CAMERA" and scene.camera.name in scene.objects
+          if spec["layer"]:
+              bpy.context.window.view_layer=scene.view_layers[spec["layer"]]
+          layer = bpy.context.window.view_layer
+          assert layer.name in scene.view_layers
+          for v in scene.view_layers:
+              v.use=(v==layer)
+          bpy.context.view_layer.update()
+          deps=bpy.context.evaluated_depsgraph_get()
+          cam=scene.camera.evaluated_get(deps)
+          assert cam.data.type in ("PERSP","ORTHO")
+          if spec["size"]:
+              dimensions = spec["size"]
+          else:
+              x,y=scene.render.resolution_x,scene.render.resolution_y
+              if cam.get("Width") and cam.get("Height"):
+                  x,y=int(cam["Width"]),int(cam["Height"])
+              assert min(x,y)>=100 and 0.4 <= x/y <= 2.3, (x,y)
+              r=480/max(x,y)
+              dimensions=[max(2,round(x*r)),max(2,round(y*r))]
+          look={"species":name,"source":spec["path"],"source_sha256":spec["sha"],"source_git_blob":spec["git"],
+                "scene":scene.name,"frame":scene.frame_current,"camera":cam.name,
+                "camera_type":cam.data.type,"view_layer":layer.name,"pixels_requested":dimensions,
+                "native_camera_world":[list(v) for v in cam.matrix_world],
+                "native_camera_optics":{"lens_mm":cam.data.lens,"ortho_scale":cam.data.ortho_scale,
+                   "clip_start":cam.data.clip_start,"clip_end":cam.data.clip_end,"shift":[cam.data.shift_x,cam.data.shift_y]},
+                "native_timeline_cameras":[[m.frame,m.camera.name] for m in scene.timeline_markers if m.camera],
+                "blender":bpy.app.version_string}
+          print("R9 NATIVE CAMERA",json.dumps(look,sort_keys=True),flush=True)
+          meta=Path("/out")/(name+".camera.json")
+          if phase=="inspect":
+              with meta.open("x",encoding="utf-8") as f:
+                  json.dump(look,f,sort_keys=True,indent=2)
+          else:
+              assert json.loads(meta.read_text(encoding="utf-8"))==look, f"{name} camera metadata changed"
+              if scene.use_nodes and scene.node_tree:
+                  assert not any(n.bl_idname=="CompositorNodeOutputFile" and not n.mute for n in scene.node_tree.nodes), "cannot isolate native compositor file-output nodes"
+              r=scene.render
+              r.engine="CYCLES";r.resolution_x,r.resolution_y=dimensions;r.resolution_percentage=100
+              r.use_stamp=False;r.use_persistent_data=False;r.threads_mode="FIXED";r.threads=4
+              r.image_settings.file_format="PNG";r.image_settings.color_mode="RGBA";r.image_settings.color_depth="8"
+              r.filepath="/out/"+name+".png"
+              assert not Path(r.filepath).exists()
+              c=scene.cycles;c.device="CPU";c.samples=8;c.seed=29;c.use_animated_seed=False
+              c.use_denoising=True;c.max_bounces=4
+              assert bpy.ops.render.render(write_still=True,layer=layer.name)=={"FINISHED"}
+              assert Path(r.filepath).is_file()
+              print("R9 NATIVE STILL",name,Path(r.filepath).stat().st_size,flush=True)
+          NATIVE_RENDER
+          cat >"$base/input/sheet.py" <<'SHEET_RENDER'
+          """Validate four finished native PNGs, then make a neutral unretouched 2×2 sheet."""
+          from hashlib import file_digest
+          import json
+          from pathlib import Path
+          from PIL import Image,ImageStat
+          
+          out=Path("/out")
+          dimensions=(500,500)
+          gutter=12
+          paper=(240,237,229)
+          names=("yoshino","magnolia","maple","wisteria")
+          board=Image.new("RGB",(dimensions[0]*2+gutter*3,dimensions[1]*2+gutter*3),paper)
+          images=[]
+          def sha(p):
+              with p.open("rb") as f:
+                  return file_digest(f,"sha256").hexdigest()
+          for i,name in enumerate(names):
+              p=out/(name+".png")
+              assert p.is_file() and 2000<p.stat().st_size<3_000_000
+              native=Image.open(p)
+              assert native.format=="PNG"
+              native.verify()
+              native=Image.open(p).convert("RGBA")
+              assert min(native.size)>=140 and max(native.size)<=480
+              pixels=list(native.getchannel("A").resize((96,96)).getdata())
+              active=sum(x>10 for x in pixels)/len(pixels)
+              assert active>.02,(name,"empty render alpha")
+              rgb=Image.new("RGB",native.size,paper)
+              rgb.paste(native,mask=native.getchannel("A"))
+              luma=rgb.convert("L").resize((96,96))
+              stat=ImageStat.Stat(luma)
+              assert stat.stddev[0]>7 and len(luma.getcolors(maxcolors=256))>36,(name,"insufficient visible render detail",stat.stddev)
+              x=gutter+(i%2)*(dimensions[0]+gutter)+(dimensions[0]-rgb.width)//2
+              y=gutter+(i//2)*(dimensions[1]+gutter)+(dimensions[1]-rgb.height)//2
+              board.paste(rgb,(x,y))
+              row=json.loads((out/(name+".camera.json")).read_text(encoding="utf-8"))
+              row.update(native_render_png_sha256=sha(p),native_render_png_bytes=p.stat().st_size,
+                         native_render_dimensions=list(rgb.size),opaque_coverage=active,luma_stddev=stat.stddev[0],
+                         sheet_tile_origin=[x,y])
+              images.append(row)
+          assert len({m["native_render_png_sha256"] for m in images})==4
+          dest=out/"R9-Native-Contact-Sheet.jpg"
+          board.save(dest,"JPEG",quality=87,subsampling=0,optimize=True)
+          check=Image.open(dest);check.verify()
+          assert 8000<dest.stat().st_size<500_000
+          receipt={"input_commit":"9d850395d209222565a50f28d8a59d6e0c8d6e0d","sheet_sha256":sha(dest),"sheet_bytes":dest.stat().st_size,
+              "sheet_dimensions":list(board.size),"original_r9_recovered":False,
+              "scope":"Four selected native stills from verified R9 Blender masters, not gameplay, motion coverage, or a photorealism claim. Yoshino shown is Studio, Magnolia Orchard; camera optics and native art unaltered. Neutral background/padding only; no synthetic overlays, no camera or native master saves. Original render pixels verified, low-resolution CPU Cycles samples.",
+              "render":{"engine":"CYCLES","device":"CPU","samples":8,"max_bounces":4},"stills":images}
+          manifest=out/"R9-Native-Contact-Sheet.json"
+          with manifest.open("x",encoding="utf-8") as f:
+              json.dump(receipt,f,ensure_ascii=False,sort_keys=True,indent=2);f.write("\n")
+          print("R9 NATIVE SHEET",receipt["sheet_bytes"],receipt["sheet_sha256"],flush=True)
+          SHEET_RENDER
+      - name: Inspect original optics then render exactly four bounded source-native stills
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/r9-native-visual"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --tmpfs /tmp:rw,size=512m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/out,dst=/out" r9-visual:trixie bash -euo pipefail -c '
+              for n in yoshino magnolia maple wisteria; do
+                timeout --kill-after=10s 60s blender --background --factory-startup --disable-autoexec -t 4 \
+                  "/input/$n.blend" --python-exit-code 17 --python /input/render.py -- inspect "$n"
+              done
+              for n in yoshino magnolia maple wisteria; do
+                timeout --kill-after=15s 170s blender --background --factory-startup --disable-autoexec -t 4 \
+                  "/input/$n.blend" --python-exit-code 17 --python /input/render.py -- render "$n"
+              done
+              python3 /input/sheet.py
+            '
+          test -s "$base/out/R9-Native-Contact-Sheet.jpg"
+          test -s "$base/out/R9-Native-Contact-Sheet.json"
+          jq -e '(.stills|length)==4 and .original_r9_recovered==false' "$base/out/R9-Native-Contact-Sheet.json" >/dev/null
+          test "$(sha256sum "$base/out/R9-Native-Contact-Sheet.jpg" | cut -d" " -f1)" = \
+               "$(jq -r .sheet_sha256 "$base/out/R9-Native-Contact-Sheet.json")"
+      - name: Publish only the derived contact sheet and exact source receipt
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/r9-native-visual"
+          git init -q "$base/publish"
+          cd "$base/publish"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone "/$SHEET" "/$MANIFEST" '/.gitattributes' '/assets/**/.gitattributes'
+          git -c protocol.version=2 fetch --no-tags --depth=24 --filter=blob:none origin refs/heads/main
+          git switch -q --detach FETCH_HEAD
+          git merge-base --is-ancestor "$GITHUB_SHA" HEAD
+          workflow='.github/workflows/tree-r9-native-visual-record.yml'
+          test "$(git rev-parse "HEAD:$workflow")" = "$(git rev-parse "$GITHUB_SHA:$workflow")"
+          while IFS="$(printf '\t')" read -r oid src; do
+            test "$(git rev-parse "HEAD:$src")" = "$oid"
+          done <"$base/pins"
+          test -z "$(git ls-tree --name-only HEAD "$SHEET" "$MANIFEST")"
+          mkdir -p "$(dirname "$SHEET")"
+          cp "$base/out/R9-Native-Contact-Sheet.jpg" "$SHEET"
+          cp "$base/out/R9-Native-Contact-Sheet.json" "$MANIFEST"
+          git add --sparse -- "$SHEET" "$MANIFEST"
+          test "$(git diff --cached --name-only | LC_ALL=C sort)" = "$(printf '%s\n' "$SHEET" "$MANIFEST" | LC_ALL=C sort)"
+          test "$(git rev-parse ":$SHEET")" = "$(git hash-object --no-filters "$SHEET")"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Preserve four checksum-linked actual R9 native camera stills'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+          git rev-parse HEAD >"$base/published"
+      - name: Fetch and compare both actual public GitHub files independently
+        shell: bash
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/r9-native-visual"
+          commit="$(cat "$base/published")"
+          git init -q "$base/fresh"
+          cd "$base/fresh"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c protocol.version=2 fetch --no-tags --depth=24 --filter=blob:none origin refs/heads/main
+          git merge-base --is-ancestor "$commit" FETCH_HEAD
+          test "$(git rev-parse "$commit:$SHEET")" = "$(git rev-parse "FETCH_HEAD:$SHEET")"
+          test "$(git rev-parse "$commit:$MANIFEST")" = "$(git rev-parse "FETCH_HEAD:$MANIFEST")"
+          git cat-file blob "$commit:$SHEET" >retrieved.jpg
+          git cat-file blob "$commit:$MANIFEST" >retrieved.json
+          cmp "$base/out/R9-Native-Contact-Sheet.jpg" retrieved.jpg
+          cmp "$base/out/R9-Native-Contact-Sheet.json" retrieved.json
+          printf 'VERIFIED R9 NATIVE VISUAL RECORD %s ' "$commit"
+          sha256sum retrieved.jpg
