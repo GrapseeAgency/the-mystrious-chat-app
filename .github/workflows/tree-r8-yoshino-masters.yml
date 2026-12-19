@@ -1,0 +1,93 @@
+name: Publish separate Yoshino R8 Studio and Profile masters
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r8-yoshino-masters.yml']
+permissions: {}
+concurrency:
+  group: tree-r8-real-master-main-publication
+  cancel-in-progress: false
+jobs:
+  trees:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 34
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout only R7 masters and the reviewed tree pipeline
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+            /assets/tree-birds/tree/reconstruction/r8/persistence/inside.sh
+            /assets/tree-birds/tree/reconstruction/r8/persistence/receipt.py
+            /assets/tree-birds/tree/reconstruction/r8/persistence/run.sh
+            /assets/tree-birds/tree/reconstruction/r8/persistence/verify_yoshino.py
+            /assets/tree-birds/tree/reconstruction/r8/yoshino_r8_rebuild.py
+            /assets/tree-birds/tree/archive/2026-12-18/42-before-the-cups-open/Blossom/Yoshino-Before-the-Cups-Open-Studio.blend
+            /assets/tree-birds/tree/archive/2026-12-18/42-before-the-cups-open/Blossom/Yoshino-Before-the-Cups-Open-Profile.blend
+            /assets/tree-birds/tree/archive/2026-12-18/42-before-the-cups-open/Blossom/Source/aperture.py
+            /assets/tree-birds/tree/archive/2026-12-18/42-before-the-cups-open/Blossom/Source/geometry.py
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/archive_wide.py
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py
+      - name: Prepare the pinned signed Blender runtime
+        shell: bash
+        run: bash assets/tree-birds/tree/reconstruction/r8/persistence/run.sh setup
+      - name: Create, validate and reopen Yoshino Studio
+        id: ys_build
+        continue-on-error: true
+        shell: bash
+        run: bash assets/tree-birds/tree/reconstruction/r8/persistence/run.sh build yoshino-studio
+      - name: Push only Yoshino Studio master and native receipt
+        id: ys_pub
+        if: steps.ys_build.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash assets/tree-birds/tree/reconstruction/r8/persistence/run.sh publish yoshino-studio
+      - name: Fresh GitHub bytes and saved geometry for Yoshino Studio
+        id: ys_proof
+        if: steps.ys_pub.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: bash assets/tree-birds/tree/reconstruction/r8/persistence/run.sh readback yoshino-studio
+      - name: Create, validate and reopen Yoshino Profile
+        id: yp_build
+        continue-on-error: true
+        shell: bash
+        run: bash assets/tree-birds/tree/reconstruction/r8/persistence/run.sh build yoshino-profile
+      - name: Push only Yoshino Profile master and native receipt
+        id: yp_pub
+        if: steps.yp_build.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash assets/tree-birds/tree/reconstruction/r8/persistence/run.sh publish yoshino-profile
+      - name: Fresh GitHub bytes and saved geometry for Yoshino Profile
+        id: yp_proof
+        if: steps.yp_pub.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: bash assets/tree-birds/tree/reconstruction/r8/persistence/run.sh readback yoshino-profile
+      - name: Report each real editable independently
+        if: always()
+        shell: bash
+        run: |
+          set -eu
+          failed=0
+          for slot in yoshino-studio yoshino-profile; do
+            d="$RUNNER_TEMP/tree-r8-remaining/$slot"
+            if [ -f "$d/readback.ok" ]; then
+              printf '%s: ordinary Git, actual bytes verified and Blender reopened (%s)\n' "$slot" "$(cat "$d/published-commit")"
+            else
+              printf '%s: not verified as a completed editable publication; see exact step outcome\n' "$slot"
+              failed=1
+            fi
+          done
+          exit "$failed"
