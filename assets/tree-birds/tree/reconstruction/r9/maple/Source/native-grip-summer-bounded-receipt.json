@@ -1,0 +1,76 @@
+{
+  "schema": "maple-r9-grip-bounded-native-receipt-v1",
+  "scope": "No-save single-worker sample on the exact independently reopened published Maple R9 master. It is not a complete grip verification or a new published Blender file.",
+  "inputs": {
+    "master_main_commit": "85df5b96c36e0072167e2ac1609f196f45cdef91",
+    "master_bytes": 102746883,
+    "master_archive_sha256": "858adeffb63c18721584be1f9569d7d6adbe0cea0ec96d7b89852c14d6d71406",
+    "grip_source_main_commit": "9fba465b6d8e267e04595a1768ffabfaa06f926d",
+    "grip_source_git_blob": "4fe8b82a1d05a73c005fd5a5c6dc105a0c36a816",
+    "blender": "4.3.2",
+    "threads": 1
+  },
+  "status": {
+    "process_exit": 124,
+    "hard_cap_seconds": 360,
+    "saved_blend": false,
+    "published_master_changed": false
+  },
+  "summer": {
+    "supporting_wood": "Wood art9b-015233958e506790e2cb",
+    "seat_vertex_parent": [
+      130,
+      162,
+      158
+    ],
+    "structurally_resolved_original_meshes": 16,
+    "frames": [
+      2897,
+      2897.5,
+      2898
+    ],
+    "per_frame_evaluated_native_plantar_contacts": [
+      80,
+      80,
+      80
+    ],
+    "total_evaluated_native_plantar_contacts": 240,
+    "scope": "All measured toe/claw plantar contacts and checked cross-section vertices passed the unchanged gate under the actual evaluated native bark triangles, with preserved actor matrices, source lineage, original toe visibility/action tracks and materials at these sampled stages. No continuous, whole-year, animation render or no-slip claim.",
+    "asserted_maximum_limits_not_measured_extrema": {
+      "max_barycentric_surface_location_residual_m": 3e-7,
+      "plantar_signed_clearance_range_m": [
+        -0.00024,
+        0.00038
+      ],
+      "deepest_checked_section_m": -0.00024,
+      "evaluated_grip_mesh_residual_m": 0.000003,
+      "original_actor_matrix_entry_delta": 1e-7
+    }
+  },
+  "autumn": {
+    "supporting_wood": "Wood art9b-4b1b4b3089e0e819418f",
+    "seat_vertex_parent": [
+      60,
+      92,
+      72
+    ],
+    "structurally_resolved_original_meshes": 16,
+    "authored_against_real_bark_in_memory_frames": [
+      2972,
+      2973
+    ],
+    "native_post_author_contact_frames_passed": [],
+    "scope": "The process reached its hard cap after authoring both real source frames; independent contact, midpoint shape and original-pose comparison after authoring did not complete."
+  },
+  "observed_probe_output": [
+    "STRUCTURALLY RESOLVED Maple R9 | Warbling White-eye · Summer, olive in the light Wood art9b-015233958e506790e2cb 16",
+    "AUTHORED LIVE 2897",
+    "AUTHORED LIVE 2898",
+    "PROVEN LIVE BARYCENTRIC 2897 80",
+    "PROVEN LIVE BARYCENTRIC 2897.5 160",
+    "PROVEN LIVE BARYCENTRIC 2898 240",
+    "STRUCTURALLY RESOLVED Maple R9 | Warbling White-eye · Autumn, the copper bough Wood art9b-4b1b4b3089e0e819418f 16",
+    "AUTHORED LIVE 2972",
+    "AUTHORED LIVE 2973"
+  ]
+}
