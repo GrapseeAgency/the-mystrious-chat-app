@@ -19,14 +19,14 @@ import androidx.compose.ui.unit.dp
 internal object MirrorIcons {
     private fun nativeVector(name: String, tint: Color, selected: Boolean = false): ImageVector? {
         val mark = PulseInkPaths.find(name, selected) ?: return null
-        return ImageVector.Builder("Pulse.Ink.$name", 24.dp, 24.dp, 24f, 24f)
+        return ImageVector.Builder("Pulse.Ink.$name", 24.dp, 24.dp, 24f, 24f, autoMirror = mark.followsDirection)
             .addPath(
                 pathData = addPathNodes(mark.d),
                 stroke = SolidColor(tint),
                 strokeLineWidth = mark.width,
                 strokeLineCap = StrokeCap.Round,
                 strokeLineJoin = StrokeJoin.Round,
-                fill = if (mark.filled || (selected && name != "LInstantChat")) SolidColor(tint) else null,
+                fill = if (mark.filled) SolidColor(tint) else null,
             )
             .build()
     }

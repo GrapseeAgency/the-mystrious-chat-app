@@ -191,6 +191,13 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
     }
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.pulseAnimationIntensity) private var motionIntensity
+    @Environment(\.colorScheme) private var scheme
+    @State private var toolVisit = UUID()
+    private var softThread: Bool { !threadTheme.usesSeasonalChatChrome }
+    private var threadInk: Color { softThread ? PulseSoftSurface.ink : PulseTheme.emberText }
+    private var threadQuiet: Color { softThread ? PulseSoftSurface.quiet : PulseTheme.emberText.opacity(0.77) }
+    private var threadAccent: Color { softThread ? PulseSoftSurface.accent : PulseTheme.emberGlowTop }
 
     private var viewerId: String { session.viewer?.id ?? "" }
     private var threadMaskHoldMessage: String? { namedActionState(maskOwner).holdMessage }
@@ -373,10 +380,10 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
         }
     }
 
-    private func threadScroll(proxy: ScrollViewProxy, viewportHeight: CGFloat) -> some View {
+    private func threadScroll(proxy: ScrollViewProxy, viewport: CGSize) -> some View {
         ScrollView {
             LazyVStack(spacing: 6) {
-                threadBody
+                threadBody(viewportWidth: viewport.width)
                     .environment(\.pulseCompactExplosiveThread, true)
                     .environment(\.pulsePreciseMagicThread, true)
                     .environment(\.pulseThreadMagicReader, threadMagicReader)
@@ -388,18 +395,20 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
                     })
             }
             .scrollTargetLayout()
-            .padding(.horizontal, 12)
+            .padding(.horizontal, ChatMeasure.gutter)
             .padding(.vertical, 10)
         }
+        .scrollDismissesKeyboard(.interactively)
+        .accessibilityIdentifier("native-thread-timeline")
         .scrollPosition(id: $scrollPosition)
         .coordinateSpace(name: "thread-viewport")
         .onPreferenceChange(PulseRoomViewportKey.self) { layout in
-            visibleReadIDs = PulseReadViewport.visibleIDs(layout.messages, height: viewportHeight)
+            visibleReadIDs = PulseReadViewport.visibleIDs(layout.messages, height: viewport.height)
             updateReadBoundary()
         }
         .defaultScrollAnchor(.bottom)
         .onPreferenceChange(ThreadTailPositionKey.self) { tailY in
-            nearTail = tailY >= 0 && tailY <= viewportHeight + 80
+            nearTail = tailY >= 0 && tailY <= viewport.height + 80
         }
         .task(id: anchorCandidate?.id) {
             guard let id = anchorCandidate?.id else { return }
@@ -412,7 +421,8 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
         .onChange(of: replies.last?.id) { _, _ in
             guard threadWindow?.hasNewer != true, PulseThreadNavigation.shouldFollowTail(nearTail: nearTail,
                 pendingTarget: initialJumpMessageId != nil && !initialJumpResolved) else { return }
-            withAnimation(.pulse(.pulseSoft, reduceMotion: reduceMotion)) {
+            let still = reduceMotion || session.prefs?.reducedMotion == true || motionIntensity == .still
+            withAnimation(still ? nil : .easeOut(duration: 0.17)) {
                 proxy.scrollTo("thread-tail", anchor: .bottom)
             }
         }
@@ -428,7 +438,7 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
     private var threadTimeline: some View {
         ScrollViewReader { proxy in
             GeometryReader { viewport in
-                threadScroll(proxy: proxy, viewportHeight: viewport.size.height)
+                threadScroll(proxy: proxy, viewport: viewport.size)
             }
         }
     }
@@ -454,13 +464,16 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
     private var threadNavigation: some View {
         NavigationStack {
             threadStack
-            .seasonalSubpage()
+            .background { PulseChatCanvas(.room).ignoresSafeArea() }
+            .environment(\.colorScheme, softThread ? scheme : .dark)
+            .tint(threadAccent)
             .navigationTitle(scopeUnread.map { $0 > 0 ? "Thread · \($0) unread" : "Thread" } ?? "Thread")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(.ultraThinMaterial, for: .navigationBar)
+            .toolbarBackground(softThread ? PulseSoftSurface.panel : PulseTheme.emberChrome, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }
+                    Button("Done") { dismiss() }.accessibilityIdentifier("native-thread-done")
                 }
             }
         }
@@ -652,6 +665,7 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
             }
         } message: { Text("No one will be able to vote after it closes.") }
         .onDisappear {
+            session.setTransientReadObscured(toolVisit, false)
             if threadRecorder != nil || voicePermissionPending { cancelVoiceCapture() }
             if !cameraPicker && !photoPicker && !documentPicker {
                 clearAttachment()
@@ -702,7 +716,7 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
     // content
 
     @ViewBuilder
-    private var threadBody: some View {
+    private func threadBody(viewportWidth: CGFloat) -> some View {
         switch phase {
         case .loading:
             if replies.isEmpty {
@@ -724,43 +738,34 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
             .padding(.top, 40)
             .frame(maxWidth: .infinity)
         case .loaded:
-            // The parent card - plain bubble, no thread chip, no menus.
+            // The origin gets a visual section label, not another copy of
+            // any signed or protected content.
             let parentMessage = parent ?? root
             if !rootUnavailable {
-                BubbleView(
-                    message: parentMessage,
-                    mine: parentMessage.senderId == viewerId,
-                    groupChat: conversation.isGroup,
-                    privateConversationID: (conversation.isGroup || conversation.isSelf == true) ? nil : conversation.id,
-                    viewerColor: { colorOf(senderId: parentMessage.senderId) },
-                    // Wave 8 - thread bubbles honor the prefs corner token too.
-                    bubbleRadius: session.prefs?.bubbleRadius ?? .lg,
-                    onOpenImage: { openThreadPhoto($0) },
-                    viewerId: viewerId,
-                    onPollVote: canUpdatePoll(parentMessage) ? { updatePoll(parentMessage, option: $0) } : nil,
-                    onPollClose: canUpdatePoll(parentMessage) && parentMessage.senderId == viewerId ? { closePollCandidate = parentMessage } : nil,
-                    onViewOnceOpen: { message in revealViewOnce(message) },
-                    // R3-A item 7 - thread bubbles format + mention-chip too.
-                    memberNames: conversation.members.map(\.name),
-                    gifSession: session
-                )
-                .environment(\.roomConfirmationScope,confirmationScope)
-                .environment(\.soundWordPlaybackScope, threadSoundWord)
-                .padding(.bottom, 4)
-                .background(GeometryReader { geometry in
-                    Color.clear.preference(key: PulseRoomViewportKey.self,
-                        value: PulseRoomViewport(messages: [parentMessage.id: geometry.frame(in: .named("thread-viewport"))]))
-                })
+                threadSectionTitle("Original message")
+                threadBubble(parentMessage, viewportWidth: viewportWidth)
+                    .padding(.bottom, 4)
             }
             if !rootUnavailable {
+                threadSectionTitle("Replies")
+                    .padding(.top, 5)
+                if replies.isEmpty && !windowLoading && !hasEarlierCachedReplies && !hasLaterCachedReplies &&
+                    threadWindow?.hasOlder != true && threadWindow?.hasNewer != true {
+                    Text("No replies in the loaded history.")
+                        .font(.footnote).foregroundStyle(threadQuiet)
+                        .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 8)
+                }
                 if let window = threadWindow, !showingCachedHistory {
-                    HStack {
-                        Button("Earlier replies") { windowRefresh.request { await load(direction: -1) } }
-                            .disabled(windowLoading || !window.hasOlder)
-                        Spacer()
-                        Button("Later replies") { windowRefresh.request { await load(direction: 1) } }
-                            .disabled(windowLoading || !window.hasNewer)
-                    }.font(.footnote.weight(.semibold)).padding(.vertical, 8)
+                    ChatSheetActionRail {
+                        Button { windowRefresh.request { await load(direction: -1) } } label: {
+                            ChatSheetActionLabel(title: "Earlier replies")
+                        }
+                        .disabled(windowLoading || !window.hasOlder)
+                        Button { windowRefresh.request { await load(direction: 1) } } label: {
+                            ChatSheetActionLabel(title: "Later replies")
+                        }
+                        .disabled(windowLoading || !window.hasNewer)
+                    }.buttonStyle(.plain).padding(.vertical, 3)
                 }
                 if showingCachedHistory && hasLaterCachedReplies {
                     Button("Load later saved replies") { loadLaterCachedReplies() }
@@ -774,6 +779,8 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
                     .disabled(loadingCachedReplies)
                     .padding(.vertical, 8)
                 }
+                let unreadAt = firstUnreadMessageId.flatMap { id in replies.firstIndex { $0.id == id } }
+                let clusters = PulseSoftTimeline.clusters(replies, unreadAt: unreadAt, parentID: root.id)
                 ForEach(Array(replies.enumerated()), id: \.element.id) { index, reply in
                     if reply.id == firstUnreadMessageId { UnreadDividerRow() }
                     // Day chip when the calendar day changes between rows - the
@@ -783,35 +790,52 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
                         CapsuleLabel(PulseFormat.dayLabel(reply.createdAt))
                             .padding(.vertical, 4)
                     }
-                    BubbleView(
-                        message: reply,
-                        mine: reply.senderId == viewerId,
-                        groupChat: conversation.isGroup,
-                        privateConversationID: (conversation.isGroup || conversation.isSelf == true) ? nil : conversation.id,
-                        viewerColor: { colorOf(senderId: reply.senderId) },
-                        // Wave 8 - prefs corner token (session handoff).
-                        bubbleRadius: session.prefs?.bubbleRadius ?? .lg,
-                        onOpenImage: { openThreadPhoto($0) },
-                        viewerId: viewerId,
-                        onPollVote: canUpdatePoll(reply) ? { updatePoll(reply, option: $0) } : nil,
-                        onPollClose: canUpdatePoll(reply) && reply.senderId == viewerId ? { closePollCandidate = reply } : nil,
-                        onViewOnceOpen: { message in revealViewOnce(message) },
-                        // R3-A item 7 - thread bubbles format + mention-chip too.
-                        memberNames: conversation.members.map(\.name),
-                        gifSession: session
-                    )
-                    .environment(\.roomConfirmationScope,confirmationScope)
-                    .environment(\.soundWordPlaybackScope, threadSoundWord)
+                    threadBubble(reply, viewportWidth: viewportWidth, cluster: clusters[index])
                     .id(reply.id)
-                    .background(GeometryReader { geometry in
-                        Color.clear.preference(key: PulseRoomViewportKey.self,
-                            value: PulseRoomViewport(messages: [reply.id: geometry.frame(in: .named("thread-viewport"))]))
-                    })
+                    .padding(.top, clusters[index].head ? 3 : -3)
                     .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(
                         highlightedReplyId == reply.id ? PulseTheme.color(named: "orange") : Color.clear, lineWidth: 2))
                 }
             }
         }
+    }
+
+    private func threadBubble(_ message: WireChatMessage, viewportWidth: CGFloat,
+                              cluster: PulseCluster.Flags? = nil) -> some View {
+        let groupGutter: CGFloat = conversation.isGroup && cluster != nil ? 36 : 0
+        let mediaWidth = max(96, viewportWidth - (ChatMeasure.gutter * 2 + 52 + 26 + groupGutter))
+        return BubbleView(
+            message: message,
+            mine: message.senderId == viewerId,
+            groupChat: conversation.isGroup,
+            privateConversationID: (conversation.isGroup || conversation.isSelf == true) ? nil : conversation.id,
+            viewerColor: { colorOf(senderId: message.senderId) },
+            bubbleRadius: session.prefs?.bubbleRadius ?? .lg,
+            warmRoomChrome: true,
+            roomMediaWidth: mediaWidth,
+            threadRootID: cluster == nil ? nil : root.id,
+            onOpenImage: { openThreadPhoto($0) },
+            viewerId: viewerId,
+            onPollVote: canUpdatePoll(message) ? { updatePoll(message, option: $0) } : nil,
+            onPollClose: canUpdatePoll(message) && message.senderId == viewerId ? { closePollCandidate = message } : nil,
+            onViewOnceOpen: { revealViewOnce($0) },
+            memberNames: conversation.members.map(\.name),
+            isClusterHead: cluster?.head ?? true,
+            isClusterTail: cluster?.tail ?? true,
+            gifSession: session
+        )
+        .environment(\.roomConfirmationScope, confirmationScope)
+        .environment(\.soundWordPlaybackScope, threadSoundWord)
+        .background(GeometryReader { geometry in
+            Color.clear.preference(key: PulseRoomViewportKey.self,
+                value: PulseRoomViewport(messages: [message.id: geometry.frame(in: .named("thread-viewport"))]))
+        })
+    }
+
+    private func threadSectionTitle(_ title: String) -> some View {
+        Text(title).font(.caption.weight(.semibold)).foregroundStyle(threadQuiet)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
     }
 
     private func visiblePoll(_ message: WireChatMessage) -> WireChatMessage? {
@@ -1152,27 +1176,37 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
 
     @ViewBuilder private var failedReplyRecovery: some View {
         if !failedReplies.isEmpty {
-            Text("NOT SENT · SAVED ON THIS DEVICE").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+            threadSectionTitle("Not sent · saved on this device")
+                .padding(.top, 6)
             ForEach(failedReplies, id: \.clientId) { row in
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(row.content.isEmpty ? "Saved attachment" : row.content).font(.footnote).lineLimit(3)
-                    Text(row.failureReason ?? "Delivery wasn't confirmed").font(.caption).foregroundStyle(.secondary)
-                    HStack {
-                        Button("Retry original") {
+                    Label {
+                        Text(row.content.isEmpty ? "Saved attachment" : row.content).font(.callout).lineLimit(3)
+                    } icon: { ChatInk.failed.glyph(16).foregroundStyle(PulseSoftSurface.failure) }
+                    .foregroundStyle(threadInk)
+                    Text(row.failureReason ?? "Delivery wasn't confirmed")
+                        .font(.caption).foregroundStyle(threadQuiet).fixedSize(horizontal: false, vertical: true)
+                    ChatSheetActionRail {
+                        Button {
                             guard retryAllowed else { return }
                             if session.retryOutbox(clientId: row.clientId, conversationId: conversation.id, threadRootId: root.id) {
                                 if let echo = try? session.store?.message(id: PulseOutboxEngine.tempMessageId(clientId: row.clientId)) { appendReply(echo) }
                             } else { errorText = "Couldn't retry this saved reply. It has not been discarded." }
-                        }.disabled(!retryAllowed)
-                        Button("Copy text") {
+                        } label: { ChatSheetActionLabel(title: "Retry original", mark: .retry, emphasis: .primary) }
+                        .disabled(!retryAllowed)
+                        Button {
                             guard draftSession == session.sessionGeneration else { return }
                             PulseClipboard.copyText(row.content)
-                        }.disabled(row.content.isEmpty)
-                        Button("Discard", role: .destructive) { discardReply = row }
-                    }.font(.caption.weight(.semibold))
+                        } label: { ChatSheetActionLabel(title: "Copy text", mark: .copy) }
+                        .disabled(row.content.isEmpty)
+                        Button(role: .destructive) { discardReply = row } label: {
+                            ChatSheetActionLabel(title: "Discard", mark: .trash, emphasis: .destructive)
+                        }
+                    }.buttonStyle(.plain)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading).padding(10)
-                .background(RoundedRectangle(cornerRadius: 12).fill(.regularMaterial))
+                .frame(maxWidth: .infinity, alignment: .leading).padding(11)
+                .background(softThread ? PulseSoftSurface.panel : PulseTheme.emberChrome,
+                    in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .id("failed-" + row.clientId)
             }
         }
@@ -1381,13 +1415,24 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
 
     private var threadVoiceControls: some View {
         let seconds = Int(voiceElapsed)
-        return HStack(spacing: 10) {
-            Label(String(format: "%d:%02d", seconds / 60, seconds % 60), systemImage: "mic.fill")
+        return ChatSheetFooter {
+            VStack(alignment: .leading, spacing: 5) {
+                Label {
+                    Text(String(format: "%d:%02d", seconds / 60, seconds % 60))
+                        .font(.subheadline.monospacedDigit())
+                } icon: { ChatInk.voice.glyph(17) }
+                .foregroundStyle(threadInk)
                 .accessibilityLabel("Recording thread reply")
-            Spacer()
-            Button("Discard", role: .destructive, action: cancelVoiceCapture)
-            Button("Stop and review", action: stopVoiceCapture).buttonStyle(.borderedProminent)
-        }.padding(14)
+                ChatSheetActionRail {
+                    Button(role: .destructive, action: cancelVoiceCapture) {
+                        ChatSheetActionLabel(title: "Discard", emphasis: .destructive)
+                    }
+                    Button(action: stopVoiceCapture) {
+                        ChatSheetActionLabel(title: "Stop and review", emphasis: .primary)
+                    }
+                }.buttonStyle(.plain)
+            }
+        }
     }
 
     private func finishCameraPicker() {
@@ -1530,51 +1575,98 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
     }
 
     private func attachmentConfirmation(_ reviewed: AttachmentReview) -> some View {
-        NavigationStack {
-            Form {
-                Section("Only this thread") {
-                    if readScenePhase == .active && session.isForeground && ownsAttachment(reviewed.intent) {
-                        if let image = reviewed.preview {
-                            Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 230).accessibilityLabel("Selected photo")
-                        } else {
-                            let fallback = reviewed.intent.kind.photoMedia ? "The saved photo is unavailable." : "Selected audio file"
-                            Label(reviewed.name ?? fallback, systemImage: reviewed.intent.kind == .audio ? "waveform" : "doc")
-                            if let duration = reviewed.durationMs {
-                                let seconds = Int((duration / 1000).rounded(.up))
-                                Text(String(format: "%d:%02d", seconds / 60, seconds % 60)).font(.caption).foregroundStyle(.secondary)
-                            }
-                            if reviewed.byteCount > 0 {
-                                Text(ByteCountFormatter.string(fromByteCount: Int64(reviewed.byteCount), countStyle: .file))
-                                    .font(.caption).foregroundStyle(.secondary)
-                            }
-                        }
+        let canReview = readScenePhase == .active && session.isForeground && ownsAttachment(reviewed.intent)
+        let canSend = canReview && !attachmentCaptionConflict &&
+            (!reviewed.intent.kind.photoMedia || reviewed.preview != nil)
+        return NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    threadSectionTitle("Only this thread")
+                    if canReview {
+                        reviewedAttachmentCard(reviewed)
                         TextField("Caption (optional)", text: Binding(get: { attachmentCaption }, set: {
                             editAttachmentCaption($0, in: reviewed)
-                        }), axis: .vertical).lineLimit(1...4).disabled(attachmentCaptionConflict)
-                        if let errorText { Text(errorText).font(.caption).foregroundStyle(.secondary) }
+                        }), axis: .vertical)
+                        .lineLimit(1...4)
+                        .padding(.horizontal, 11)
+                        .padding(.vertical, 9)
+                        .frame(minHeight: 44)
+                        .foregroundStyle(threadInk)
+                        .background(softThread ? PulseSoftSurface.panel : PulseTheme.emberChrome,
+                            in: RoundedRectangle(cornerRadius: 14))
+                        .accessibilityIdentifier("native-thread-attachment-caption")
+                        .disabled(attachmentCaptionConflict)
+                        if let errorText {
+                            Text(errorText).font(.footnote).foregroundStyle(PulseSoftSurface.failure)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     } else {
                         Text(threadMaskHoldMessage ?? "Return to this thread to review the attachment.")
+                            .font(.footnote).foregroundStyle(threadQuiet)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(ChatMeasure.gutter)
             }
+            .scrollDismissesKeyboard(.interactively)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                ChatSheetFooter {
+                    ChatSheetActionRail {
+                        Button { sendAttachment(reviewed) } label: {
+                            ChatSheetActionLabel(title: "Send attachment", mark: .send, emphasis: .primary)
+                        }
+                        .accessibilityIdentifier("native-thread-attachment-send")
+                        .disabled(!canSend)
+                        Button(role: .destructive) { discardAttachment(reviewed) } label: {
+                            ChatSheetActionLabel(title: "Discard", mark: .trash, emphasis: .destructive)
+                        }
+                        .disabled(!canReview || attachmentCaptionConflict)
+                    }.buttonStyle(.plain)
+                }
+            }
+            .seasonalSubpage(adaptiveInk: softThread)
             .privacySensitive()
             .navigationTitle("Review attachment")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Discard", role: .destructive) { discardAttachment(reviewed) }
-                        .disabled(!ownsAttachment(reviewed.intent) || attachmentCaptionConflict)
-                }
-                ToolbarItem(placement: .bottomBar) { Button("Keep draft") { attachmentParked = true; clearAttachment() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Send") { sendAttachment(reviewed) }
-                        .disabled(!ownsAttachment(reviewed.intent) || !session.isForeground || readScenePhase != .active ||
-                            attachmentCaptionConflict || (reviewed.intent.kind.photoMedia && reviewed.preview == nil))
+                    Button("Keep draft") { attachmentParked = true; clearAttachment() }
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.large])
         .interactiveDismissDisabled()
+    }
+
+    private func reviewedAttachmentCard(_ reviewed: AttachmentReview) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if let image = reviewed.preview {
+                Image(uiImage: image).resizable().scaledToFit()
+                    .frame(maxWidth: .infinity, maxHeight: 230)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .accessibilityLabel("Selected photo")
+            } else {
+                let audio = reviewed.intent.kind == .audio || reviewed.intent.kind == .voiceNote
+                let fallback = reviewed.intent.kind.photoMedia ? "The saved photo is unavailable."
+                    : (audio ? "Selected audio file" : "Selected document")
+                Label { Text(reviewed.name ?? fallback).font(.callout.weight(.medium)) } icon: {
+                    (audio ? ChatInk.voice : ChatInk.file).glyph(18)
+                }.foregroundStyle(threadInk)
+                if let duration = reviewed.durationMs {
+                    let seconds = Int((duration / 1000).rounded(.up))
+                    Text(String(format: "%d:%02d", seconds / 60, seconds % 60)).font(.caption).foregroundStyle(threadQuiet)
+                }
+            }
+            if reviewed.byteCount > 0 {
+                Text(ByteCountFormatter.string(fromByteCount: Int64(reviewed.byteCount), countStyle: .file))
+                    .font(.caption).foregroundStyle(threadQuiet)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(10)
+        .background(softThread ? PulseSoftSurface.panel : PulseTheme.emberChrome,
+            in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
     private func editAttachmentCaption(_ caption: String, in reviewed: AttachmentReview) {
@@ -1642,82 +1734,95 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
                 [0x202d, 0x202e, 0x2066, 0x2067, 0x2068, 0x2069].contains(Int($0.value)) }
     }
 
-    private var attachmentMenu: some View {
-        Menu {
-            Button { beginAttachment(.photo) } label: { Label("Photo", systemImage: "photo") }
-            Button { beginAttachment(.camera) } label: { Label("Camera", systemImage: "camera") }
-            Button { beginAttachment(.document) } label: { Label("Document", systemImage: "doc") }
-            Button { beginAttachment(.audio) } label: { Label("Audio file", systemImage: "waveform") }
-            Button { beginAttachment(.voiceNote) } label: { Label("Record voice note", systemImage: "mic") }
-        } label: {
-            if attachmentTask != nil {
-                ProgressView().frame(minWidth: 44, minHeight: 44)
-            } else {
-                Image(systemName: "paperclip").frame(minWidth: 44, minHeight: 44)
-            }
+    private var canPickAttachment: Bool {
+        confirmationScope != nil && attachmentRecoveryChecked && !attachmentParked && attachmentTask == nil &&
+            attachmentReview == nil && !cameraRequestPending && !voicePermissionPending
+    }
+
+    private var threadToolsMenu: UIMenu {
+        let account = session.sessionGeneration, visit = readOwner?.id
+        func action(_ title: String, _ mark: ChatInk, enabled: Bool, run: @escaping () -> Void) -> UIAction {
+            UIAction(title: title, image: UIImage(named: mark.asset)?.withRenderingMode(.alwaysTemplate),
+                attributes: enabled ? [] : .disabled) { _ in
+                    guard session.sessionGeneration == account, readOwner?.id == visit, visit != nil, scopeVisible else { return }
+                    run()
+                }
         }
-        .accessibilityLabel("Attach to thread")
-        .disabled(confirmationScope == nil || !attachmentRecoveryChecked || attachmentTask != nil ||
-            attachmentReview != nil || cameraRequestPending || voicePermissionPending)
+        var attachmentActions: [UIAction] = [
+            action("Photo library", .photo, enabled: canPickAttachment) { if canPickAttachment { beginAttachment(.photo) } },
+            action("Camera", .camera, enabled: canPickAttachment) { if canPickAttachment { beginAttachment(.camera) } },
+            action("Document", .file, enabled: canPickAttachment) { if canPickAttachment { beginAttachment(.document) } },
+            action("Audio file", .attachment, enabled: canPickAttachment) { if canPickAttachment { beginAttachment(.audio) } },
+            action("Record voice note", .voice, enabled: canPickAttachment) { if canPickAttachment { beginAttachment(.voiceNote) } },
+        ]
+        if attachmentParked {
+            attachmentActions.insert(action("Review saved thread attachment", .attachment, enabled: true) {
+                guard attachmentParked else { return }
+                attachmentParked = false
+                attachmentRecoveryChecked = false
+                Task { await recoverAttachment() }
+            }, at: 0)
+        }
+        return UIMenu(children: [
+            UIMenu(title: "Attachments", options: .displayInline, children: attachmentActions),
+            UIMenu(title: "Thread actions", options: .displayInline, children: [
+                action("New poll in this thread", .thread, enabled: confirmationScope != nil, run: presentThreadPoll),
+                action("Send with an effect in this thread", .features, enabled: threadExpressionScope != nil,
+                       run: beginThreadExpressionReview),
+            ]),
+        ])
+    }
+
+    private func presentThreadPoll() {
+        guard confirmationScope != nil,
+              let scope = PulseProfileSignedScope(session.sessionGeneration, session.api,
+                  viewer: session.viewer?.id, subject: conversation.id) else { return }
+        composerFocused = false
+        pollComposerScope = scope
+        showPollComposer = true
+    }
+
+    private var threadTools: some View {
+        let mark: ChatInk = attachmentParked ? .attachment : .features
+        return PulseAttentionMenu(symbol: "square", title: "Thread tools", enabled: !rootUnavailable && readOwner != nil,
+            makeMenu: { threadToolsMenu }, visibilityChanged: { shown in
+                session.setTransientReadObscured(toolVisit, shown)
+            }, integrated: true, templateAsset: mark.asset)
+            .frame(width: 44, height: 44)
+            .accessibilityIdentifier("native-thread-tools")
+            .accessibilityHint(attachmentParked ? "Includes a saved attachment" : "Attachments, polls and effects")
     }
 
     private var composer: some View {
-        let action = PulseSeasonControl.color(.action, for: threadTheme)
-        return PulseAdaptiveComposerRow {
-            HStack(spacing: 4) {
-                if attachmentParked {
-                    Button {
-                        attachmentParked = false
-                        attachmentRecoveryChecked = false
-                        Task { await recoverAttachment() }
-                    } label: {
-                        Image(systemName: "paperclip").frame(minWidth: 44, minHeight: 44)
-                    }.accessibilityLabel("Review saved thread attachment")
-                } else { attachmentMenu }
-                Button {
-                    guard confirmationScope != nil,
-                          let scope = PulseProfileSignedScope(session.sessionGeneration, session.api,
-                              viewer: session.viewer?.id, subject: conversation.id) else { return }
-                    composerFocused = false
-                    pollComposerScope = scope
-                    showPollComposer = true
-                } label: {
-                    Image(systemName: "chart.bar.xaxis").frame(minWidth: 44, minHeight: 44)
+        ChatSheetFooter {
+            PulseAdaptiveComposerRow {
+                threadTools
+            } editor: {
+                PulseComposerInput(text: Binding(get: { draft }, set: editDraft),
+                    focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
+                    placeholder: "Reply in thread", session: session, textColor: UIColor(threadInk),
+                    placeholderColor: UIColor(threadQuiet), accessibilityInputName: "Reply",
+                    darkSurface: !softThread || scheme == .dark, accessibilityID: "native-thread-editor",
+                    minimumTouchHeight: ChatMeasure.action)
+                    .padding(.horizontal, 10)
+                    .background(softThread ? PulseSoftSurface.control : PulseTheme.neoCard,
+                        in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .disabled(draftJournal == nil || draftSession != session.sessionGeneration)
+            } trailing: {
+                Button(action: sendReply) {
+                    ChatInk.send.glyph(20)
+                        .foregroundStyle(canSend ? (softThread ? PulseSoftSurface.onAction : PulseTheme.emberChrome) : threadQuiet)
+                        .frame(width: 44, height: 44)
+                        .background(canSend ? threadAccent : (softThread ? PulseSoftSurface.control : PulseTheme.neoCard),
+                            in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+                        .contentShape(Rectangle())
                 }
-                .accessibilityLabel("New poll in this thread")
-                .disabled(confirmationScope == nil)
-                Button(action: beginThreadExpressionReview) {
-                    Image(systemName: "sparkles").frame(minWidth: 44, minHeight: 44)
-                }
-                .accessibilityLabel("Send with an effect in this thread")
-                .disabled(threadExpressionScope == nil)
+                .buttonStyle(.plain)
+                .accessibilityLabel("Send reply")
+                .accessibilityIdentifier("native-thread-send")
+                .disabled(!canSend)
             }
-        } editor: {
-            PulseComposerInput(text: Binding(get: { draft }, set: editDraft),
-                focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
-                placeholder: "Reply in thread", session: session, accessibilityInputName: "Reply")
-                .padding(.horizontal, 14)
-                .padding(.vertical, 9)
-                .background(RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .fill(threadTheme.seasonalAppearance == nil ? Color(.secondarySystemBackground) : PulseTheme.neoCard))
-                .disabled(draftJournal == nil || draftSession != session.sessionGeneration)
-        } trailing: {
-            Button {
-                sendReply()
-            } label: {
-                Image(systemName: "arrow.up.circle.fill")
-                    .font(.system(size: 32))
-                    .frame(width: 44, height: 44).contentShape(Rectangle())
-                    .foregroundStyle(canSend ? (action.map { AnyShapeStyle($0) } ?? AnyShapeStyle(PulseTheme.gradient(named: "emerald")))
-                                             : AnyShapeStyle(Color.secondary.opacity(0.4)))
-            }
-            .buttonStyle(PulseButtonStyle())
-            .accessibilityLabel("Send reply")
-            .disabled(!canSend)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 8)
-        .background(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial))
     }
 
     private func beginThreadExpressionReview() {

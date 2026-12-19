@@ -43,6 +43,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -57,8 +58,11 @@ import androidx.compose.foundation.layout.size
 
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -72,10 +76,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -189,188 +201,196 @@ internal fun MirrorMessageActionPanel(
         }
     }
 
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(Color(0x33000000))
-            .clickable(onClick = onDismiss),
+    androidx.activity.compose.BackHandler(onBack = onDismiss)
+    BoxWithConstraints(
+        Modifier.fillMaxSize().background(Color(0x66000000))
+            .statusBarsPadding().navigationBarsPadding().imePadding(),
         contentAlignment = Alignment.Center,
     ) {
+        Box(Modifier.matchParentSize().clickable(onClick = onDismiss).clearAndSetSemantics {})
+        val compactHeight = maxHeight < 440.dp
+        val shape = RoundedCornerShape(22.dp)
         Column(
-            Modifier
-                .widthIn(max = 260.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(BotanicalChrome.sheet)
-                .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(16.dp))
-                .clickable(enabled = false) {}
-                .padding(vertical = 6.dp)
-                .verticalScroll(rememberScrollState())
-                .heightIn(max = 420.dp),
+            Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                .widthIn(max = 412.dp).fillMaxWidth()
+                .heightIn(max = if (compactHeight) maxHeight else 544.dp)
+                .clip(shape).background(BotanicalChrome.sheet)
+                .then(if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier)
+                .semantics { paneTitle = "Message actions" }
+                .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } },
         ) {
-            // reaction strip (web GlassMenuStrip of REACTION_IDS, whileTap 0.82)
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 10.dp, vertical = 4.dp)
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                for (def in MirrorReactions.ALL) {
-                    val active = message.reactions.any { app.pulse.protocol.reactionId(it.emoji) == def.id && it.userId == viewerId }
-                    Box(
-                        Modifier
-                            .size(36.dp)
-                            .clip(CircleShape)
-                            .background(if (active) BotanicalChrome.selectionLow else Color.Transparent)
-                            .border(
-                                1.dp,
-                                if (active) BotanicalChrome.selectionRing else Color.Transparent,
-                                CircleShape,
-                            )
-                            .mirrorPressClick(onClick = {
-                                onDismiss()
-                                onReaction(def.id)
-                            }),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        if (def.glyph.startsWith("P")) {
-                            MirrorPhosphorIcon(def.glyph, tint = MirrorArt.Accent2, modifier = Modifier.size(20.dp))
+            Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 6.dp, top = 4.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Text("Message actions", color = BotanicalChrome.text, fontSize = 20.sp, lineHeight = 24.sp,
+                    fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).semantics { heading() })
+                Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
+                    .clickable(role = Role.Button, onClick = onDismiss), contentAlignment = Alignment.Center) {
+                    MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(20.dp),
+                        description = "Close message actions")
+                }
+            }
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
+                if (!deleted) {
+                    MirrorActionHeading("React")
+                    MirrorReactionShelf(message, viewerId) { emoji -> onDismiss(); onReaction(emoji) }
+                }
+                if (deleted) {
+                    Text(
+                        "This message was deleted.",
+                        color = MirrorArt.Dim,
+                        fontSize = 12.sp,
+                        fontStyle = FontStyle.Italic,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                    )
+                }
+                MirrorActionHeading("Respond")
+                MirrorActionRow(glyph = "LCornerDownRight", label = "Reply", enabled = !deleted) { onDismiss(); onReply() }
+                if (message.threadRootId == null && !deleted) {
+                    MirrorActionRow(glyph = "LMessagesSquare", label = "Reply in thread") { onDismiss(); onThread() }
+                }
+                MirrorActionHeading("Message tools")
+                MirrorActionRow(glyph = "LCopy", label = "Copy text", enabled = !deleted && message.allowsDetachedInteractionBody && (!message.viewOnce || mine)) {
+                    op("copy") {
+                        val live = repository.observeMessage(conversationId, message.id).first()
+                        requireActionOwner()
+                        if (live == null || !live.mayCopyReviewedBody(message, viewerId)) {
+                            "The original message is no longer available to copy."
                         } else {
-                            MirrorLucideIcon(def.glyph, tint = MirrorArt.Accent2, modifier = Modifier.size(20.dp))
+                            app.pulse.ui.text.SensitiveClipboard.copy(clipboardContext, "message", live.body)
+                            onDismiss()
+                            null
                         }
                     }
                 }
-            }
-            if (deleted) {
-                Text(
-                    "This message was deleted.",
-                    color = MirrorArt.Dim,
-                    fontSize = 12.sp,
-                    fontStyle = FontStyle.Italic,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
-                )
-            }
-            MirrorActionSeparator()
-            MirrorActionRow(glyph = "LCornerDownRight", label = "Reply", enabled = !deleted) { onDismiss(); onReply() }
-            if (message.threadRootId == null && !deleted) {
-                MirrorActionRow(glyph = "LMessagesSquare", label = "Reply in thread") { onDismiss(); onThread() }
-            }
-            MirrorActionSeparator()
-            MirrorActionRow(glyph = "LCopy", label = "Copy text", enabled = !deleted && message.allowsDetachedInteractionBody && (!message.viewOnce || mine)) {
-                op("copy") {
-                    val live = repository.observeMessage(conversationId, message.id).first()
-                    requireActionOwner()
-                    if (live == null || !live.mayCopyReviewedBody(message, viewerId)) {
-                        "The original message is no longer available to copy."
-                    } else {
-                        app.pulse.ui.text.SensitiveClipboard.copy(clipboardContext, "message", live.body)
-                        onDismiss()
-                        null
+                if (message.mayPrepareForward()) MirrorActionRow(glyph = "LExternalLink", label = "Forward to chat",
+                    enabled = !deleted && !message.viewOnce && !message.hasUnrevealedMask) { onDismiss(); onForward() }
+                if (!deleted && (savedLocal || message.canUseSavedLibrary)) {
+                    MirrorActionRow(
+                        glyph = "LStar",
+                        label = if (savedLocal) "Unsave" else "Save message",
+                        active = savedLocal,
+                        enabled = pendingOp == null,
+                    ) {
+                        op("save") {
+                            val next = repository.setMessageSaved(message.id, !savedLocal).getOrThrow()
+                            requireActionOwner()
+                            savedLocal = next
+                            null
+                        }
                     }
                 }
-            }
-            if (message.mayPrepareForward()) MirrorActionRow(glyph = "LExternalLink", label = "Forward to chat",
-                enabled = !deleted && !message.viewOnce && !message.hasUnrevealedMask) { onDismiss(); onForward() }
-            if (!deleted && (savedLocal || message.canUseSavedLibrary)) {
+                if (message.threadRootId == null && !deleted && isTextKind) {
+                    MirrorActionRow(
+                        glyph = "LListTodo",
+                        label = "Convert to task",
+                        enabled = pendingOp == null,
+                    ) {
+                        op("task") {
+                            repository.createKanbanCard(
+                                conversationId = conversationId,
+                                title = if (message.allowsDetachedInteractionBody) message.body.take(80) else "Follow up on message",
+                                column = null,
+                                assigneeId = null,
+                                messageId = message.id,
+                            ).getOrThrow()
+                            requireActionOwner()
+                            onTaskCreated("Task added to the board")
+                            null
+                        }
+                    }
+                }
+                if (!deleted) {
+                    MirrorActionRow(glyph = "LBell", label = "Remind me") { onDismiss(); onRemind() }
+                }
+                if (!deleted) {
+                    MirrorActionRow(
+                        glyph = if (pinnedLocal) "LPinOff" else "LPin",
+                        label = if (pinnedLocal) "Unpin" else "Pin",
+                        enabled = pendingOp == null && namedActionsAllowed,
+                    ) {
+                        op("pin") {
+                            val reviewed = reviewedPinAt
+                            val next = if (reviewed != null) {
+                                repository.unpinReviewedMessage(message.copy(pinnedAt = reviewed)).getOrThrow()
+                                repository.observeMessage(conversationId, message.id).first().let { it?.pinnedAt }
+                            } else repository.pinMessage(message.id).getOrThrow().pinnedAt
+                            requireActionOwner()
+                            reviewedPinAt = next
+                            null
+                        }
+                    }
+                }
+                if (mine && !deleted) {
+                    MirrorActionRow(glyph = "LInfo", label = "Message info") { onDismiss(); onInfo() }
+                }
+                if (mine && !deleted && message.audioPath == null && message.filePath == null) {
+                    MirrorActionRow(glyph = "LPencilLine", label = "Edit message") { onDismiss(); onEdit() }
+                }
+                MirrorActionHeading("Manage")
+                // canDelete = sender only (web DELETE /api/messages/{id} requesterId gate)
                 MirrorActionRow(
-                    glyph = "LStar",
-                    label = if (savedLocal) "Unsave" else "Save message",
-                    active = savedLocal,
-                    enabled = pendingOp == null,
+                    glyph = "LTrash2",
+                    label = "Delete for everyone",
+                    destructive = true,
+                    enabled = mine && !deleted && pendingOp == null,
                 ) {
-                    op("save") {
-                        val next = repository.setMessageSaved(message.id, !savedLocal).getOrThrow()
+                    val present=beginDeletePresentation(message.id)
+                    op("delete") {
+                        val fresh=repository.deleteMessageForPresentation(message.id,conversationId,message.topicId).getOrThrow()
                         requireActionOwner()
-                        savedLocal = next
+                        if(fresh)present()
+                        onDeleted()
                         null
                     }
                 }
-            }
-            if (message.threadRootId == null && !deleted && isTextKind) {
-                MirrorActionRow(
-                    glyph = "LListTodo",
-                    label = "Convert to task",
-                    enabled = pendingOp == null,
-                ) {
-                    op("task") {
-                        repository.createKanbanCard(
-                            conversationId = conversationId,
-                            title = if (message.allowsDetachedInteractionBody) message.body.take(80) else "Follow up on message",
-                            column = null,
-                            assigneeId = null,
-                            messageId = message.id,
-                        ).getOrThrow()
-                        requireActionOwner()
-                        onTaskCreated("Task added to the board")
-                        null
-                    }
+                note?.let {
+                    Text(
+                        it,
+                        color = MirrorArt.TextSoft,
+                        fontSize = 11.sp,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
+                    )
                 }
-            }
-            if (!deleted) {
-                MirrorActionRow(glyph = "LBell", label = "Remind me") { onDismiss(); onRemind() }
-            }
-            if (!deleted) {
-                MirrorActionRow(
-                    glyph = if (pinnedLocal) "LPinOff" else "LPin",
-                    label = if (pinnedLocal) "Unpin" else "Pin",
-                    enabled = pendingOp == null && namedActionsAllowed,
-                ) {
-                    op("pin") {
-                        val reviewed = reviewedPinAt
-                        val next = if (reviewed != null) {
-                            repository.unpinReviewedMessage(message.copy(pinnedAt = reviewed)).getOrThrow()
-                            repository.observeMessage(conversationId, message.id).first().let { it?.pinnedAt }
-                        } else repository.pinMessage(message.id).getOrThrow().pinnedAt
-                        requireActionOwner()
-                        reviewedPinAt = next
-                        null
-                    }
-                }
-            }
-            if (mine && !deleted) {
-                MirrorActionRow(glyph = "LInfo", label = "Message info") { onDismiss(); onInfo() }
-            }
-            if (mine && !deleted && message.audioPath == null && message.filePath == null) {
-                MirrorActionRow(glyph = "LPencilLine", label = "Edit message") { onDismiss(); onEdit() }
-            }
-            MirrorActionSeparator()
-            // canDelete = sender only (web DELETE /api/messages/{id} requesterId gate)
-            MirrorActionRow(
-                glyph = "LTrash2",
-                label = "Delete for everyone",
-                destructive = true,
-                enabled = mine && !deleted && pendingOp == null,
-            ) {
-                val present=beginDeletePresentation(message.id)
-                op("delete") {
-                    val fresh=repository.deleteMessageForPresentation(message.id,conversationId,message.topicId).getOrThrow()
-                    requireActionOwner()
-                    if(fresh)present()
-                    onDeleted()
-                    null
-                }
-            }
-            note?.let {
-                Text(
-                    it,
-                    color = MirrorArt.TextSoft,
-                    fontSize = 11.sp,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
-                )
-            }
+            } // scrollable actions, with stable header
         }
     }
 }
 
 @Composable
-private fun MirrorActionSeparator() {
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 10.dp, vertical = 3.dp)
-            .height(1.dp)
-            .background(MirrorArt.Hairline),
-    )
+private fun MirrorActionHeading(label: String) {
+    Text(label, color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.fillMaxWidth().padding(start = 15.dp, top = 9.dp, end = 12.dp, bottom = 3.dp).semantics { heading() })
+}
+
+@Composable
+private fun MirrorReactionShelf(message: Message, viewerId: String, onReaction: (String) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp)) {
+        val cols = mirrorBalancedColumns(maxWidth.value, itemCount = MirrorReactions.ALL.size, minimumWidthDp = 48f, gapDp = 4f)
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            MirrorReactions.ALL.chunked(cols).forEach { group ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    group.forEach { item ->
+                        val active = message.reactions.any {
+                            it.userId == viewerId && app.pulse.protocol.reactionId(it.emoji) == item.id
+                        }
+                        val shape = RoundedCornerShape(13.dp)
+                        Box(
+                            Modifier.weight(1f).height(48.dp).clip(shape)
+                                .background(if (active) BotanicalChrome.selectionLow else BotanicalChrome.groupSurface)
+                                .selectable(selected = active, role = Role.Button, onClick = { onReaction(item.id) })
+                                .semantics { contentDescription = if (active) "Remove ${item.label} reaction" else "React with ${item.label}" },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            val ink = if (active) BotanicalChrome.accent else BotanicalChrome.text
+                            if (item.glyph.startsWith("P")) MirrorPhosphorIcon(item.glyph, ink, Modifier.size(21.dp))
+                            else MirrorLucideIcon(item.glyph, ink, Modifier.size(21.dp))
+                        }
+                    }
+                    repeat(cols - group.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -383,23 +403,28 @@ private fun MirrorActionRow(
     onClick: () -> Unit,
 ) {
     val tint = when {
-        destructive -> MirrorArt.Red
-        active -> MirrorArt.Accent2
-        else -> MirrorArt.TextSoft
+        destructive -> Color(0xFFF9ACA9)
+        active -> BotanicalChrome.accent
+        else -> BotanicalChrome.text
     }
     Row(
         Modifier
-            .fillMaxWidth()
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 9.dp),
+            .fillMaxWidth().padding(horizontal = 6.dp)
+            .heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 9.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(11.dp),
     ) {
-        MirrorLucideIcon(glyph, tint = tint, modifier = Modifier.size(16.dp))
+        Box(Modifier.size(30.dp).clip(RoundedCornerShape(10.dp))
+            .background(if (active && enabled) BotanicalChrome.selectionLow else BotanicalChrome.groupSurface),
+            contentAlignment = Alignment.Center) {
+            MirrorLucideIcon(glyph, tint = if (enabled) tint else BotanicalChrome.muted, modifier = Modifier.size(18.dp))
+        }
         Text(
             label,
-            color = if (enabled) tint else MirrorArt.Faint,
-            fontSize = 13.sp,
+            color = if (enabled) tint else BotanicalChrome.muted,
+            fontSize = 15.sp, lineHeight = 19.sp,
             fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
         )
     }
@@ -418,11 +443,11 @@ internal fun MirrorForwardSheet(
     val epoch = remember(bound) { bound?.attachmentSessionKey() }
     val actionScope = rememberCoroutineScope()
     val destinations = remember(bound) { bound?.observeConversations() ?: kotlinx.coroutines.flow.flowOf(emptyList()) }
-    val conversations by destinations.collectAsStateWithLifecycle(initialValue = emptyList())
+    val conversations by destinations.collectAsStateWithLifecycle(initialValue = null)
     var query by remember { mutableStateOf("") }
     var busyId by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
-    MirrorSheet(title = "Forward to", onDismiss = onDismiss) {
+    MirrorSheet(title = "Forward message", onDismiss = onDismiss) {
         if (source.hasUnrevealedMask) {
             Text("Masked messages stay in their original conversation.", color = BotanicalChrome.muted, fontSize = 13.sp)
             return@MirrorSheet
@@ -433,15 +458,29 @@ internal fun MirrorForwardSheet(
         }
         MirrorSheetSearchField(query = query, onQuery = { query = it })
         Spacer(Modifier.height(8.dp))
-        val targets = conversations.filter { it.title.contains(query, ignoreCase = true) }
-        MirrorSheetScroll {
-            for (convo in targets) {
+        val targets = conversations.orEmpty().filter { it.title.contains(query.trim(), ignoreCase = true) }
+        error?.let { message ->
+            Text(message, color = Color(0xFFF9ACA9), fontSize = 13.sp, lineHeight = 18.sp,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp)
+                    .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
+        }
+        LazyColumn(Modifier.fillMaxWidth().heightIn(max = 380.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            if (targets.isEmpty()) item(key = "forward-empty") {
+                val label = if (conversations == null) "Loading chats…" else if (query.isBlank()) "No chats available to forward to"
+                    else "No chats match your search"
+                Text(label, color = BotanicalChrome.muted, fontSize = 14.sp, lineHeight = 19.sp,
+                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 10.dp))
+            }
+            items(targets, key = { it.id }) { convo ->
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (busyId == convo.id) BotanicalChrome.field else Color.Transparent)
-                        .clickable(enabled = busyId == null, onClickLabel = "Forward to ${convo.title}") {
+                        .heightIn(min = 58.dp)
+                        .clip(RoundedCornerShape(15.dp))
+                        .background(if (busyId == convo.id) BotanicalChrome.pressedSurface else Color.Transparent)
+                        .semantics { if (busyId == convo.id) stateDescription = "Queuing forward" }
+                        .clickable(enabled = busyId == null, role = Role.Button, onClickLabel = "Forward to ${convo.title}") {
                             busyId = convo.id
                             error = null
                             actionScope.launch {
@@ -460,7 +499,7 @@ internal fun MirrorForwardSheet(
                                 } finally { busyId = null }
                             }
                         }
-                        .padding(horizontal = 4.dp, vertical = 6.dp),
+                        .padding(horizontal = 8.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
@@ -471,17 +510,23 @@ internal fun MirrorForwardSheet(
                         groupId = convo.id,
                         online = false,
                         showPresence = false,
-                        sizeDp = 34,
-                        cornerDp = 17,
+                        sizeDp = 40,
+                        cornerDp = 20,
                     )
                     Column(Modifier.weight(1f)) {
-                        Text(convo.title, color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(convo.title, color = BotanicalChrome.text, fontSize = 15.sp, lineHeight = 19.sp,
+                            fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         Text(
-                            convo.lastMessagePreview.orEmpty().ifBlank { "Conversation" },
-                            color = BotanicalChrome.muted,
-                            fontSize = 11.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+                            when {
+                                convo.isSelf -> "Saved messages"
+                                convo.isChannel || convo.kind == app.pulse.domain.model.Conversation.Kind.CHANNEL -> "Channel"
+                                convo.kind == app.pulse.domain.model.Conversation.Kind.SPACE -> "Space"
+                                convo.kind == app.pulse.domain.model.Conversation.Kind.VOICE -> "Voice room"
+                                convo.kind == app.pulse.domain.model.Conversation.Kind.STAGE -> "Stage"
+                                convo.isGroupish -> "Group"
+                                else -> "Direct chat"
+                            },
+                            color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp,
                         )
                     }
                     if (busyId == convo.id) {
@@ -493,8 +538,60 @@ internal fun MirrorForwardSheet(
                     }
                 }
             }
-            error?.let {
-                Text(it, color = MirrorArt.Red, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
+        }
+    }
+}
+
+private data class MirrorRejectedSendStamp(val key: String, val kind: String, val createdAt: String)
+
+/** Read-only entry to the real, owner-scoped outbox. No unrelated drafts,
+ * original message text, queue reason, or mutation crosses into this sheet. */
+@Composable
+internal fun MirrorRoomOutboxReview(
+    repository: PulseRepository,
+    owner: String,
+    roomId: String,
+    expectedEpoch: String,
+    onDismiss: () -> Unit,
+) {
+    val target = remember(repository, owner, expectedEpoch) { repository.boundToCurrentAccount() }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val current = target.viewerId == owner && target.attachmentSessionKey() == expectedEpoch &&
+        repository.viewerId == owner && repository.attachmentSessionKey() == expectedEpoch
+    val stampsFlow = remember(target, owner, roomId, expectedEpoch, current) {
+        if (!current) kotlinx.coroutines.flow.flowOf(emptyList<MirrorRejectedSendStamp>())
+        else target.observeOutbox().map { rows ->
+            rows.asSequence().filter { it.conversationId == roomId && it.failureReason != null }
+                .map { MirrorRejectedSendStamp(it.clientId, it.kind, it.createdAt) }.toList()
+        }
+    }
+    val stamps by stampsFlow.collectAsStateWithLifecycle(initialValue = null)
+    MirrorSheet(title = "Outbox for this chat", onDismiss = onDismiss) {
+        if (!current || phase != androidx.lifecycle.Lifecycle.State.RESUMED) return@MirrorSheet
+        Text("To recover a send, open Settings → Data & Storage → Drafts & outbox.",
+            color = BotanicalChrome.muted, fontSize = 13.sp, lineHeight = 19.sp,
+            modifier = Modifier.padding(bottom = 10.dp))
+        LazyColumn(Modifier.fillMaxWidth().heightIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (stamps.isNullOrEmpty()) item(key = "outbox-empty") {
+                Text(if (stamps == null) "Checking saved sends…" else "No rejected sends are kept for this chat.",
+                    color = BotanicalChrome.text, fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.padding(8.dp))
+            }
+            items(stamps.orEmpty(), key = { it.key }) { row ->
+                val kind = when (row.kind) {
+                    "image" -> "Photo"
+                    "audio", "voice" -> "Voice message"
+                    "file" -> "Document"
+                    "sticker" -> "Stamp"
+                    else -> "Message"
+                }
+                val time = MirrorRoomTimeLabel(row.createdAt)
+                Column(Modifier.fillMaxWidth().background(BotanicalChrome.groupSurface, RoundedCornerShape(14.dp))
+                    .padding(horizontal = 12.dp, vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(if (time.isBlank()) kind else "$kind · $time", color = BotanicalChrome.text,
+                        fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Not sent · kept for recovery", color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp)
+                }
             }
         }
     }
@@ -1410,58 +1507,44 @@ internal fun MirrorStickerSheet(
         "Nature" to listOf("leaf", "moon", "drop", "planet", "coffee", "paw"),
         "Marks" to listOf("smile", "pin", "sun", "shield", "key", "thumbsup", "thumbsdown"),
     )
-    val glyphs = mapOf(
-        "bolt" to "LZap", "flame" to "LFlame", "sparkles" to "LSparkles", "rocket" to "LRocket",
-        "target" to "LTarget", "star" to "LStar", "trophy" to "LTrophy", "crown" to "LCrown",
-        "gift" to "LGift", "cake" to "LCake", "music" to "LMusic", "heart" to "LHeart",
-        "palette" to "LPalette", "camera" to "LCamera", "mic" to "LMic", "gamepad" to "LGamepad",
-        "brain" to "LBrain", "drama" to "LSticker", "leaf" to "LLeaf", "moon" to "LMoon",
-        "drop" to "LDroplet", "planet" to "LPlanet", "coffee" to "LCoffee", "paw" to "LPaw",
-        "smile" to "LSmile", "pin" to "LPin", "sun" to "LSun", "shield" to "LShieldCheck",
-        "key" to "LKey", "thumbsup" to "LThumbsUp", "thumbsdown" to "LThumbsDown",
-    )
     var pack by remember { mutableStateOf(packs.first().first) }
     MirrorSheet(title = "Stamps", onDismiss = onDismiss) {
         val accent = BotanicalChrome.accent
-        val onAccent = app.pulse.ui.pulseInkOnAccent(accent)
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
+        Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 for ((name, _) in packs) {
-                    Box(
-                        Modifier
-                            .clip(CircleShape)
-                            .background(if (pack == name) accent else BotanicalChrome.field)
-                            .border(1.dp, if (pack == name) BotanicalChrome.border else Color.Transparent, CircleShape)
-                            .selectable(selected = pack == name, role = androidx.compose.ui.semantics.Role.Tab, onClick = { pack = name })
-                            .padding(horizontal = 12.dp, vertical = 6.dp),
-                    ) {
-                        Text(name, color = if (pack == name) onAccent else BotanicalChrome.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Box(Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(13.dp))
+                        .background(if (pack == name) BotanicalChrome.selectionLow else Color.Transparent)
+                        .selectable(selected = pack == name, role = Role.Tab, onClick = { pack = name })
+                        .padding(horizontal = 11.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
+                        Text(name, color = if (pack == name) accent else BotanicalChrome.muted,
+                            fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
+            Text("Tap a stamp to send it", color = BotanicalChrome.muted, fontSize = 13.sp,
+                modifier = Modifier.padding(horizontal = 3.dp))
             val items = packs.first { it.first == pack }.second
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (row in items.chunked(4)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        for (item in row) {
-                            Box(
-                                Modifier
-                                    .size(58.dp)
-                                    .clip(RoundedCornerShape(14.dp))
-                                    .background(BotanicalChrome.field)
-                                    .border(1.dp, BotanicalChrome.border, RoundedCornerShape(14.dp))
-                                    .mirrorPressClick(onClick = { onPick(item, pack) })
-                                    .semantics { contentDescription = "Send $item stamp from $pack" },
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                if (item == "paw") ReferencePawStamp(Modifier.size(46.dp))
-                                else MirrorLucideIcon(glyphs[item] ?: "LStar", tint = accent, modifier = Modifier.size(26.dp))
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val columns = mirrorBalancedColumns(maxWidth.value, items.size, minimumWidthDp = 52f,
+                    gapDp = 7f, columnCap = 4)
+                Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    for (row in items.chunked(columns)) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                            for (item in row) {
+                                Box(
+                                    Modifier.weight(1f).height(58.dp).clip(RoundedCornerShape(14.dp))
+                                        .background(BotanicalChrome.groupSurface)
+                                        .clickable(role = Role.Button) { onPick(item, pack) }
+                                        .semantics { contentDescription = "Send $item stamp from $pack" },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    if (item == "paw") ReferencePawStamp(Modifier.size(43.dp))
+                                    else MirrorLucideIcon(MirrorStickerGlyphs[item] ?: "LStar", tint = accent, modifier = Modifier.size(26.dp))
+                                }
                             }
+                            repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                         }
                     }
                 }
@@ -1698,29 +1781,39 @@ internal fun MirrorPollBubble(
 
 @Composable
 internal fun MirrorSheetSearchField(query: String, onQuery: (String) -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .height(40.dp)
-            .clip(CircleShape)
-            .background(BotanicalChrome.field)
-            .border(1.dp, BotanicalChrome.border, CircleShape)
-            .padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        MirrorLucideIcon("LSearch", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
-        Box(Modifier.weight(1f)) {
-            if (query.isBlank()) {
-                Text("Search chats", color = BotanicalChrome.muted, fontSize = 13.sp)
+    val shape = RoundedCornerShape(16.dp)
+    val ink = BotanicalChrome.text
+    val cursor = BotanicalChrome.accent
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
+    var focused by remember { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(shape)
+        .background(BotanicalChrome.composerField)
+        .then(if (focused || app.pulse.ui.LocalPulseHighContrast.current)
+            Modifier.border(1.dp, BotanicalChrome.composerFocus, shape) else Modifier)
+        .padding(start = 12.dp, end = 2.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MirrorLucideIcon("LSearch", tint = BotanicalChrome.muted, modifier = Modifier.size(18.dp))
+        androidx.compose.foundation.text.BasicTextField(
+            value = query, onValueChange = onQuery, singleLine = true,
+            textStyle = androidx.compose.material3.MaterialTheme.typography.bodyMedium.copy(color = ink),
+            cursorBrush = androidx.compose.ui.graphics.SolidColor(cursor),
+            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
+            keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { focus.clearFocus() }),
+            modifier = Modifier.weight(1f).onFocusChanged { focused = it.isFocused }
+                .semantics { contentDescription = "Search chats" },
+            decorationBox = { inner ->
+                Box(Modifier.fillMaxWidth().padding(vertical = 9.dp)) {
+                    if (query.isBlank()) Text("Search chats", color = BotanicalChrome.muted, fontSize = 14.sp,
+                        modifier = Modifier.clearAndSetSemantics {})
+                    inner()
+                }
+            },
+        )
+        if (query.isNotEmpty()) {
+            Box(Modifier.size(48.dp).clip(RoundedCornerShape(13.dp))
+                .clickable(role = Role.Button, onClick = { onQuery("") }), contentAlignment = Alignment.Center) {
+                MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(17.dp), description = "Clear chat search")
             }
-            androidx.compose.foundation.text.BasicTextField(
-                value = query,
-                onValueChange = onQuery,
-                singleLine = true,
-                textStyle = androidx.compose.ui.text.TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
-                cursorBrush = androidx.compose.ui.graphics.SolidColor(BotanicalChrome.control(MirrorArt.Accent, 0xFFF2AAC8, 0xFFB7D6C6)),
-            )
         }
     }
 }

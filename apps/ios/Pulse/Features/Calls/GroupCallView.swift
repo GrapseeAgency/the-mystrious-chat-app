@@ -47,91 +47,80 @@ struct GroupCallView: View {
     @ObservedObject var engine: PulseGroupCallEngine
     let viewer: PulseViewer?
     @Environment(\.pulseBotanicalTheme) private var season
-    @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
-        ZStack {
-            if PulseTheme.activeUiTheme.seasonalAppearance != nil {
-                PulseSeasonalBackdrop().ignoresSafeArea()
-            } else {
-                LinearGradient(
-                    colors: [Color.black, PulseTheme.zinc(925), Color.black],
-                    startPoint: .top,
-                    endPoint: .bottom,
-                )
-                .overlay(
-                    RadialGradient(
-                        colors: [PulseTheme.emerald.opacity(0.28), .clear],
-                        center: .top,
-                        startRadius: 40,
-                        endRadius: 520,
-                    )
-                    .allowsHitTesting(false)
-                )
-                .ignoresSafeArea()
-            }
-
-            VStack(spacing: 0) {
-                header
-                if let error = engine.errorText {
-                    errorCard(error)
-                } else if engine.uiState == .ended, let summary = engine.summary {
-                    endedCard(summary)
-                } else {
-                    participantGrid
-                }
-                if engine.uiState != .ended, engine.errorText == nil {
-                    VStack(spacing:12) {
-                        CallRouteButton(route:engine.audioRoute,size:44) { engine.toggleSpeaker() }
-                        controls
-                    }.padding(.bottom,26)
-                } else {
-                    Color.clear.frame(height: 26)
+        GeometryReader { frame in
+            ZStack {
+                CallBackdrop()
+                VStack(spacing: 0) {
+                    if let error = engine.errorText {
+                        ScrollView { header; errorCard(error).frame(maxWidth: .infinity) }
+                    } else if engine.uiState == .ended, let summary = engine.summary {
+                        ScrollView { header; endedCard(summary).frame(maxWidth: .infinity) }
+                    } else {
+                        participantGrid
+                    }
+                    if engine.uiState != .ended, engine.errorText == nil {
+                        VStack(spacing: 4) {
+                            // In a short viewport, utility controls can scroll.
+                            // The separate Leave button never shares that scroll region.
+                            ViewThatFits(in: .vertical) {
+                                utilityControls
+                                ScrollView { utilityControls }
+                            }
+                            .frame(maxHeight: max(70, min(210, frame.size.height * 0.42)))
+                            CallActionButton(label: "Leave call", spokenLabel: "Leave group call",
+                                icon: "phone.down.fill", tone: .danger, size: 60) { engine.leaveCall() }
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.top, 4)
+                        .padding(.bottom, 12)
+                    }
                 }
             }
         }
-        .environment(\.colorScheme, season.seasonalAppearance != nil ? .dark : scheme)
+        .environment(\.colorScheme, .dark)
     }
 
-    private var callCardMaterial: AnyShapeStyle {
-        if PulseTheme.activeUiTheme.seasonalAppearance != nil {
-            return AnyShapeStyle(PulseTheme.emberChrome.opacity(0.94))
-        }
-        return AnyShapeStyle(Material.ultraThinMaterial)
+    private var callCardMaterial: Color {
+        season == .glass ? PulseSoftSurface.panel : PulseTheme.emberChrome
     }
-
-    // header (title · status · member count)
 
     private var header: some View {
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(engine.displayTitle)
-                    .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.white)
-                    .lineLimit(1)
-                Text(statusLine)
-                    .font(.footnote.weight(.medium))
-                    .foregroundStyle(Color(white: 0.72))
-                    .monospacedDigit()
-                    .lineLimit(1)
-            }
-            Spacer(minLength: 8)
-            HStack(spacing: 5) {
-                Image(systemName: "person.2.fill")
-                    .font(.system(size: 11, weight: .semibold))
-                Text("\(engine.members.count)")
-                    .font(.system(size: 12, weight: .semibold))
-                    .monospacedDigit()
-            }
-            .foregroundStyle(.white.opacity(0.85))
-            .padding(.horizontal, 11)
-            .padding(.vertical, 7)
-            .background(Capsule().fill(Color.white.opacity(0.10)))
-            .accessibilityLabel("Members in call")
+        let title = VStack(alignment: .leading, spacing: 4) {
+            Text(engine.displayTitle)
+                .font(.headline)
+                .foregroundStyle(.white)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            Text(statusLine)
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(Color(white: 0.82))
+                .monospacedDigit()
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 14)
-        .padding(.bottom, 12)
+        let members = HStack(spacing: 6) {
+            ChatInk.group.glyph(15)
+            Text(engine.members.count.formatted())
+                .font(.footnote.weight(.semibold))
+                .monospacedDigit()
+        }
+        .foregroundStyle(.white)
+        .padding(.horizontal, 9)
+        .padding(.vertical, 5)
+        .background(Color.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 10))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Members in call")
+        .accessibilityValue(engine.members.count.formatted())
+        return ViewThatFits(in: .horizontal) {
+            HStack(alignment: .top, spacing: 12) { title; Spacer(minLength: 5); members }
+                .fixedSize(horizontal: true, vertical: false)
+            VStack(alignment: .leading, spacing: 7) { title; members }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 16)
+        .padding(.top, 12)
+        .padding(.bottom, 10)
     }
 
     private var statusLine: String {
@@ -151,7 +140,7 @@ struct GroupCallView: View {
 
     private var gridColumns: [GridItem] {
         // Web gridCols: 1 tile → single column; else two (mobile width).
-        engine.members.count <= 1
+        engine.members.count <= 1 || textSize.isAccessibilitySize
             ? [GridItem(.flexible(), spacing: 12)]
             : [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
     }
@@ -162,6 +151,7 @@ struct GroupCallView: View {
 
     private var participantGrid: some View {
         ScrollView {
+            header
             LazyVGrid(columns: gridColumns, spacing: 12) {
                 selfTile
                 ForEach(remoteMembers, id: \.id) { member in
@@ -364,30 +354,24 @@ struct GroupCallView: View {
         .padding(.top, 22)
     }
 
-    // controls (mic · leave · camera)
-
-    private var controls: some View {
-        HStack(spacing: 26) {
+    private var utilityControls: some View {
+        AdaptiveCallBar {
             CallActionButton(
                 label: engine.micEnabled ? "Mute" : "Unmute",
+                spokenLabel: engine.micEnabled ? "Mute microphone" : "Unmute microphone",
                 icon: engine.micEnabled ? "mic.fill" : "mic.slash.fill",
                 tone: engine.micEnabled ? .neutral : .dangerSoft,
-                size: 60,
-            ) {
-                engine.toggleMic()
-            }
-            CallActionButton(label: "Leave", icon: "phone.down.fill", tone: .danger, size: 72) {
-                engine.leaveCall()
-            }
+                size: 56,
+            ) { engine.toggleMic() }
+            CallRouteButton(route: engine.audioRoute, size: 56) { engine.toggleSpeaker() }
             if engine.kind == .video {
                 CallActionButton(
-                    label: engine.cameraEnabled ? "Camera" : "Camera off",
+                    label: engine.cameraEnabled ? "Camera off" : "Camera on",
+                    spokenLabel: engine.cameraEnabled ? "Turn camera off" : "Turn camera on",
                     icon: engine.cameraEnabled ? "video.fill" : "video.slash.fill",
                     tone: engine.cameraEnabled ? .neutral : .dangerSoft,
-                    size: 60,
-                ) {
-                    engine.toggleCamera()
-                }
+                    size: 56,
+                ) { engine.toggleCamera() }
             }
         }
     }
@@ -484,11 +468,13 @@ struct GroupCallBannerHostView: View {
                 if !detail.isEmpty { Text(detail).font(.footnote).foregroundStyle(Color.secondary) }
             }.fixedSize(horizontal: false, vertical: true)
         }.accessibilityElement(children: .combine)
-        let actions = HStack(spacing: 6) {
-            bannerButton("Ignore", prominent: false, action: ignore)
-                .accessibilityLabel(ring ? "Ignore incoming group call" : "Ignore ongoing group call")
-            bannerButton("Join", prominent: true, action: join)
-                .accessibilityLabel(ring ? "Join incoming group call" : "Join ongoing group call")
+        let ignoreButton = bannerButton("Ignore", prominent: false, action: ignore)
+            .accessibilityLabel(ring ? "Ignore incoming group call" : "Ignore ongoing group call")
+        let joinButton = bannerButton("Join", prominent: true, action: join)
+            .accessibilityLabel(ring ? "Join incoming group call" : "Join ongoing group call")
+        let actions = ViewThatFits(in: .horizontal) {
+            HStack(spacing: 6) { ignoreButton; joinButton }.fixedSize(horizontal: true, vertical: false)
+            VStack(alignment: .trailing, spacing: 4) { ignoreButton; joinButton }
         }
 
         return ViewThatFits(in: .horizontal) {

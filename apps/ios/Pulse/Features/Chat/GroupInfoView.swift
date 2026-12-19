@@ -1,6 +1,25 @@
 import SwiftUI
 import PhotosUI
 
+/// Presentation parity with the existing review flow. This never grants
+/// authority or replaces the server/visit checks used by the mutation.
+enum GroupInfoMemberControls {
+    enum RoleReview: Equatable { case promote, demote }
+    struct Availability: Equatable {
+        var role: RoleReview? = nil
+        var remove = false
+    }
+
+    static func availability(viewer: String, viewerIsAdmin: Bool, member: String, role: String?,
+                             requiresVerifiedRole: Bool, canReview: Bool) -> Availability {
+        guard viewerIsAdmin, canReview, !viewer.isEmpty, !member.isEmpty, viewer != member else {
+            return Availability()
+        }
+        guard !requiresVerifiedRole || role == "admin" || role == "member" else { return Availability() }
+        return Availability(role: role == "admin" ? .demote : .promote, remove: role != "admin")
+    }
+}
+
 /// REM-B P1 - group admin surface (web group-info-sheet.tsx +
 /// room-info-page.tsx + room-member-add.tsx parity, native sheet):
 ///   • member roster with role chips (F-GR-02)
@@ -24,10 +43,11 @@ struct GroupInfoView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
-
-    private var controlAccent: Color {
-        botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
-    }
+    @Environment(\.colorScheme) private var scheme
+    private var seasonal: Bool { botanicalTheme.usesSeasonalChatChrome }
+    private var controlAccent: Color { seasonal ? PulseTheme.emberGlowTop : PulseSoftSurface.accent }
+    private var quiet: Color { seasonal ? PulseTheme.emberText.opacity(0.77) : PulseSoftSurface.quiet }
+    private var plate: Color { seasonal ? PulseTheme.emberChrome : PulseSoftSurface.panel }
 
     enum Phase: Equatable { case loading, loaded, failed(String) }
     @State private var phase: Phase = .loading
@@ -104,33 +124,28 @@ struct GroupInfoView: View {
                 case .loading:
                     ProgressView("Loading group info…").tint(controlAccent).frame(maxWidth: .infinity, maxHeight: .infinity)
                 case .failed(let message):
-                    VStack(spacing: 10) {
-                        Image(systemName: "wifi.exclamationmark")
-                            .font(.system(size: 26, weight: .light))
-                            .foregroundStyle(.secondary)
-                        Text(message).font(.footnote).foregroundStyle(.secondary)
-                        Button("Retry") { reloadDetail() }
-                            .font(.footnote.weight(.semibold))
-                    }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    PulseRecoveryNotice(message: message, actionLabel: "Retry group info", onAction: reloadDetail)
+                        .padding().frame(maxWidth: .infinity, maxHeight: .infinity)
                 case .loaded:
                     if let detail {
                         content(detail)
                     }
                 }
             }
-            .background { PulseChatCanvas(room: false).ignoresSafeArea() }
-            .environment(\.colorScheme, .dark)
-            .toolbarBackground(PulseTheme.emberChrome.opacity(0.84), for: .navigationBar)
+            .background { PulseChatCanvas(.contact).ignoresSafeArea() }
+            .environment(\.colorScheme, seasonal ? .dark : scheme)
+            .toolbarBackground(plate, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
+            .toolbarColorScheme(seasonal ? .dark : scheme, for: .navigationBar)
             .tint(controlAccent)
             .navigationTitle("Group info")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Back", systemImage: "chevron.left") { dismiss() }
-                        .labelStyle(.iconOnly)
+                    Button { dismiss() } label: { ChatInk.back.medallion(ink: 17, diameter: 34) }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Back to chat")
+                        .accessibilityIdentifier("native-chat-group-back")
                 }
             }
         }
@@ -219,45 +234,29 @@ struct GroupInfoView: View {
     private func groupContentPart0(_ detail: WireConversationSummary) -> some View {
             Section {
                 VStack(spacing: 7) {
-                    RowAvatar(
-                        name: detail.name ?? "Group",
-                        colorName: "violet",
-                        photoPath: detail.photo,
-                        size: 64,
-                        groupID: detail.id,
-                    )
-                    .overlay(alignment: .bottomTrailing) {
-                        // R33-b - "Edit photo" overlay for admins of ANY group
-                        // (channels and plain groups alike; the PATCH route has
-                        // always accepted photo for every group) - opens the
-                        // real upload chain (pick → /api/uploads → PATCH photo).
-                        if isAdmin {
-                            Button {
-                                beginGroupPhotoSelection(detail)
-                            } label: {
-                                Image(systemName: photoBusy ? "hourglass" : "pencil")
-                                    .font(.system(size: 10, weight: .bold))
-                                    .foregroundStyle(.white)
-                                    .frame(width: 22, height: 22)
-                                    .background(Circle().fill(PulseTheme.emerald))
-                                    .overlay(Circle().strokeBorder(Color.white, lineWidth: 1.5))
-                            }
-                            .disabled(photoBusy)
-                            .accessibilityLabel(detail.photo == nil ? "Add group photo" : "Edit group photo")
-                        }
+                    RowAvatar(name: detail.name ?? "Group", colorName: "violet",
+                        photoPath: detail.photo, size: ChatMeasure.portrait, groupID: detail.id)
+                        .accessibilityHidden(true)
+                    Text(detail.name ?? "Group")
+                        .font(.title3.weight(.semibold))
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("\(detail.members.count) members")
+                        .font(.subheadline).foregroundStyle(quiet)
+                    if detail.broadcastMode == true {
+                        Label("Announcement mode", systemImage: "megaphone")
+                            .font(.caption.weight(.semibold)).foregroundStyle(controlAccent)
                     }
-                    VStack(spacing: 3) {
-                        Text(detail.name ?? "Group")
-                            .font(.headline)
-                            .lineLimit(1)
-                        Text("\(detail.members.count) members")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                        if detail.broadcastMode == true {
-                            Label("Announcement mode", systemImage: "megaphone.fill")
-                                .font(.caption2.weight(.semibold))
-                                .foregroundStyle(PulseTheme.amber)
+                    if isAdmin {
+                        Button { beginGroupPhotoSelection(detail) } label: {
+                            ChatSheetActionLabel(title: photoBusy ? "Updating photo…" :
+                                (detail.photo == nil ? "Add group photo" : "Edit group photo"),
+                                mark: photoBusy ? .pending : .photo)
                         }
+                        .buttonStyle(.plain)
+                        .disabled(photoBusy || groupMetadataScope == nil || surfaceEpoch != session.sessionGeneration)
+                        .accessibilityIdentifier("native-chat-group-photo-edit")
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -282,33 +281,28 @@ struct GroupInfoView: View {
                         renameDraft = detail.name ?? ""
                         renameOpen = true
                     } label: {
-                        Label("Rename group", systemImage: "pencil")
+                        ChatMetadataRow(title: "Rename group", glyph: .edit)
                     }
+                    .disabled(conversation.id.hasPrefix("g_") && (groupMetadataScope == nil || detail.name == nil))
                     Button {
                         reviewedAnnouncement = detail.broadcastMode
                         metadataScope = groupMetadataScope
                         broadcastOpen = true
                     } label: {
-                        Label(
-                            detail.broadcastMode == true ? "Turn off announcement mode" : "Turn on announcement mode",
-                            systemImage: "megaphone",
-                        )
+                        ChatMetadataRow(title: "Announcement mode", glyph: .bell,
+                            detail: detail.broadcastMode.map { $0 ? "On" : "Off" } ?? "Status unavailable")
                     }
+                    .disabled(conversation.id.hasPrefix("g_") && (groupMetadataScope == nil || detail.broadcastMode == nil))
                     Button {
                         guard let previous = detail.slowModeSeconds, let scope = groupMetadataScope else { return }
                         slowModeReview = (previous, scope)
                         slowModeOpen = true
                     } label: {
-                        HStack {
-                            Label("Slow mode", systemImage: "tortoise")
-                            Spacer()
-                            Text(Self.slowModeLabel(detail.slowModeSeconds ?? 0))
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
+                        ChatMetadataRow(title: "Slow mode", glyph: .pending,
+                            detail: detail.slowModeSeconds.map { Self.slowModeLabel($0) } ?? "Status unavailable")
                     }
-                    .disabled(detail.slowModeSeconds == nil || busy)
-                }
+                    .disabled(detail.slowModeSeconds == nil || groupMetadataScope == nil || busy)
+                }.listRowBackground(plate)
             }
             // Participants use the same signed timer review as Chat Settings.
             Section {
@@ -319,10 +313,11 @@ struct GroupInfoView: View {
                         }
                     }
                 } label: {
-                    Label("Disappearing messages", systemImage: "timer")
+                    ChatMetadataRow(title: "Disappearing messages", glyph: .pending, chevron: false)
                 }
                 .disabled(busy)
             }
+            .listRowBackground(plate)
 
     }
 
@@ -353,33 +348,27 @@ struct GroupInfoView: View {
                     get: { prefs.screenPrivacy[conversation.id] ?? true },
                     set: { setMyScreenPrivacy($0) },
                 )) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Label("Screen security", systemImage: "eye.slash")
-                            .font(.subheadline.weight(.medium))
-                        Text("Hide this chat when the app is inactive or detects recording or mirroring")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
+                    ChatMetadataRow(title: "Screen security for you", glyph: .lock,
+                        detail: "Hides this chat when inactive or when recording or mirroring is detected.", chevron: false)
                 }
                 .accessibilityLabel("Screen security for you")
+                .accessibilityHint("Hides this chat when the app is inactive or detects recording or mirroring.")
                 ScreenPrivacySyncNotice(prefs: prefs, room: conversation.id)
-                Toggle(isOn: Binding(
-                    get: { detail.screenPrivacy ?? false },
-                    set: { next in
-                        if let reviewed = detail.screenPrivacy { setRoomScreenPrivacy(next, reviewed: reviewed) }
-                    },
-                )) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Label("Screen security for everyone", systemImage: "shield.lefthalf.filled")
-                            .font(.subheadline.weight(.medium))
-                        Text("Applies to every member of this chat")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                if let reviewed = detail.screenPrivacy {
+                    Toggle(isOn: Binding(get: { reviewed }, set: { setRoomScreenPrivacy($0, reviewed: reviewed) })) {
+                        ChatMetadataRow(title: "Screen security for everyone", glyph: .shield,
+                            detail: "Applies to every member of this chat.", chevron: false)
                     }
+                    .disabled(busy)
+                    .accessibilityLabel("Screen security for everyone")
+                    .accessibilityHint("Applies to every member of this chat.")
+                } else {
+                    ChatMetadataRow(title: "Screen security for everyone", glyph: .shield,
+                        detail: "Status unavailable", chevron: false)
+                        .accessibilityElement(children: .combine)
                 }
-                .disabled(detail.screenPrivacy == nil || busy)
-                .accessibilityLabel("Screen security for everyone")
             }
+            .listRowBackground(plate)
 
     }
 
@@ -462,11 +451,10 @@ struct GroupInfoView: View {
                 // room-info-page.tsx:1425-1459, "Search members" placeholder).
                 if detail.members.count > 8 {
                     HStack(spacing: 8) {
-                        Image(systemName: "magnifyingglass")
-                            .font(.system(size: 13))
-                            .foregroundStyle(.secondary)
+                        ChatInk.search.glyph(16).foregroundStyle(quiet)
                         TextField("Search members", text: $memberQuery)
-                            .font(.system(size: 13))
+                            .font(.subheadline)
+                            .frame(minHeight: ChatMeasure.action)
                             .autocorrectionDisabled()
                             .textInputAutocapitalization(.never)
                             .accessibilityLabel("Search members")
@@ -474,18 +462,17 @@ struct GroupInfoView: View {
                             Button {
                                 memberQuery = ""
                             } label: {
-                                Image(systemName: "xmark.circle.fill")
-                                    .font(.system(size: 14))
-                                    .foregroundStyle(.secondary)
+                                ChatInk.close.glyph(14).foregroundStyle(quiet)
+                                    .frame(width: ChatMeasure.action, height: ChatMeasure.action).contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel("Clear member search")
                         }
                     }
-                    .padding(.vertical, 2)
+                    .listRowBackground(plate)
                 }
                 ForEach(visibleMembers(detail), id: \.id) { member in
-                    memberRow(member, detail: detail)
+                    memberRow(member).listRowBackground(plate)
                 }
                 // R2-D ITEM 9 - the honest empty state (web :1604-1609 copy).
                 if detail.members.count > 8, visibleMembers(detail).isEmpty {
@@ -502,7 +489,7 @@ struct GroupInfoView: View {
                 Text("Members")
             } footer: {
                 if isAdmin {
-                    Text("Tap a member for admin actions - promote, demote or remove.")
+                    Text("Eligible members have separate role and removal actions.")
                 }
             }
 
@@ -515,9 +502,9 @@ struct GroupInfoView: View {
                     Button {
                         addMembersOpen = true
                     } label: {
-                        Label("Add members", systemImage: "person.badge.plus")
+                        ChatMetadataRow(title: "Add members", glyph: .group)
                     }
-                }
+                }.listRowBackground(plate)
             }
 
     }
@@ -620,7 +607,7 @@ struct GroupInfoView: View {
             Button("Save") { rename() }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("1–48 characters.")
+            Text(conversation.id.hasPrefix("g_") ? "1–60 characters." : "1–48 characters.")
         }
         .confirmationDialog(
             "Announcement mode",
@@ -701,68 +688,70 @@ struct GroupInfoView: View {
     }
 
 
-    private func memberRow(_ member: WireConversationMember, detail: WireConversationSummary) -> some View {
-        let seasonal = prefs.uiTheme.seasonalAppearance != nil
-        let adminFill = seasonal ? PulseTheme.emberGlowTop : PulseTheme.emerald
-        let adminInk = seasonal ? PulseTheme.emberGlowTop : PulseTheme.emeraldDeep
-        return Button {
-            guard isAdmin, member.id != viewerId else { return }
-            PulseHaptics.tap()
-            if member.role == "admin" {
-                reviewMember(member, kind: .demote)
+    private func memberRow(_ member: WireConversationMember) -> some View {
+        let native = conversation.id.hasPrefix("g_")
+        let current = surfaceEpoch == session.sessionGeneration &&
+            session.ownsSignedRoomRead(session.api, generation: session.sessionGeneration, store: session.store)
+        let actions = GroupInfoMemberControls.availability(
+            viewer: viewerId, viewerIsAdmin: isAdmin, member: member.id, role: member.role,
+            requiresVerifiedRole: native, canReview: current && (!native || groupMetadataScope != nil))
+        return HStack(spacing: 8) {
+            if let role = actions.role {
+                Button {
+                    PulseHaptics.tap()
+                    reviewMember(member, kind: role == .demote ? .demote : .promote)
+                } label: {
+                    memberIdentity(member, actionable: true)
+                }
+                .accessibilityHint(role == .demote ? "Review demoting to member" : "Review promoting to admin")
             } else {
-                reviewMember(member, kind: .promote)
+                memberIdentity(member, actionable: false)
+                    .accessibilityElement(children: .combine)
             }
-        } label: {
-            HStack(spacing: 12) {
-                RowAvatar(
-                    name: member.name,
-                    colorName: member.color,
-                    photoPath: member.avatar,
-                    size: 40,
-                )
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: 5) {
-                        Text(member.name)
-                            .font(.system(size: 14.5, weight: .semibold))
-                            .foregroundStyle(PulseTheme.titleOnPanel)
-                            .lineLimit(1)
-                        PulseVerifiedMark(badge: member.verificationBadge)
-                    }
-                    if member.id == viewerId {
-                        Text("You")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                    }
+            if actions.remove {
+                Button(role: .destructive) {
+                    reviewMember(member, kind: .kick)
+                } label: {
+                    ChatInk.trash.glyph(18)
+                        .foregroundStyle(seasonal ? PulseTheme.emberRed : PulseSoftSurface.failure)
+                        .frame(width: ChatMeasure.action, height: ChatMeasure.action)
+                        .background(seasonal ? Color.white.opacity(0.08) : PulseSoftSurface.control,
+                            in: RoundedRectangle(cornerRadius: 12))
+                        .contentShape(Rectangle())
                 }
-                Spacer()
-                // role chip (F-GR-02)
-                Text(member.role == "admin" ? "Admin" : "Member")
-                    .font(.caption2.weight(.bold))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .background(Capsule().fill(member.role == "admin" ? adminFill.opacity(0.15) : Color.secondary.opacity(0.10)))
-                    .foregroundStyle(member.role == "admin" ? adminInk : PulseTheme.textSecondary)
-                // kick affordance - admins can remove NON-admin members
-                // (kicking admins is rejected server-side; web hides it too)
-                if isAdmin, member.role != "admin", member.id != viewerId {
-                    Button {
-                        reviewMember(member, kind: .kick)
-                    } label: {
-                        Image(systemName: "minus.circle.fill")
-                            .font(.system(size: 20))
-                            .foregroundStyle(Color.red.opacity(0.75))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Remove \(member.name)")
-                }
+                .accessibilityLabel("Remove \(member.name)")
+                .accessibilityHint("Opens a confirmation")
             }
-            .padding(.vertical, 2)
-            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(busy)
-        .accessibilityElement(children: .combine)
+    }
+
+    private func memberIdentity(_ member: WireConversationMember, actionable: Bool) -> some View {
+        let role = switch member.role ?? "" {
+        case "admin": "Admin"
+        case "member": "Member"
+        default: conversation.id.hasPrefix("g_") ? "Role unavailable" : "Member"
+        }
+        return HStack(spacing: 10) {
+            RowAvatar(name: member.name, colorName: member.color, photoPath: member.avatar, size: 40)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 5) {
+                    Text(member.name).font(.subheadline.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                    PulseVerifiedMark(badge: member.verificationBadge)
+                }
+                Text(member.id == viewerId ? "You · \(role)" : role)
+                    .font(.caption).foregroundStyle(quiet)
+            }
+            Spacer(minLength: 4)
+            if actionable { ChatInk.chevronRight.glyph(13).foregroundStyle(quiet) }
+        }
+        .foregroundStyle(seasonal ? PulseTheme.emberText : PulseSoftSurface.ink)
+        .padding(.vertical, 3)
+        .frame(maxWidth: .infinity, minHeight: ChatMeasure.action, alignment: .leading)
+        .contentShape(Rectangle())
     }
 
     // actions
@@ -1141,8 +1130,8 @@ struct GroupMemberAddSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @Environment(\.colorScheme) private var systemScheme
-    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
-    private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
+    private var seasonal: Bool { botanicalTheme.usesSeasonalChatChrome }
+    private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseSoftSurface.accent }
     @State private var users: [WireUser] = []
     @State private var picked: Set<String> = []
     @State private var query = ""
@@ -1182,7 +1171,7 @@ struct GroupMemberAddSheet: View {
                 case .ready:
                     if candidates.isEmpty {
                         if query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                            ContentUnavailableCompat(title: "No one to add", systemImage: "person.2", note: "Everyone on this Pulse is already in the group.")
+                            ContentUnavailableCompat(title: "No one to add", systemImage: "person.2", note: "No other contacts are available to add.")
                         } else {
                             ContentUnavailableCompat(title: "No matching contacts", systemImage: "magnifyingglass", note: "Try another name or handle.")
                         }
@@ -1199,6 +1188,7 @@ struct GroupMemberAddSheet: View {
                             } label: {
                                 HStack(spacing: 12) {
                                     RowAvatar(name: user.name, colorName: user.color, photoPath: user.avatar, size: 38)
+                                        .accessibilityHidden(true)
                                     VStack(alignment: .leading, spacing: 1) {
                                         Text(user.name).font(.subheadline.weight(.semibold))
                                         if let handle = user.username {
@@ -1206,26 +1196,29 @@ struct GroupMemberAddSheet: View {
                                         }
                                     }
                                     Spacer()
-                                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                                        .font(.system(size: 20))
-                                        .foregroundStyle(isSelected ? accent : Color.secondary)
-                                        .accessibilityHidden(true)
+                                    ZStack {
+                                        Circle().strokeBorder(isSelected ? accent : .secondary, lineWidth: 1)
+                                        if isSelected { ChatInk.sent.glyph(14).foregroundStyle(accent) }
+                                    }
+                                    .frame(width: 22, height: 22)
+                                    .accessibilityHidden(true)
                                 }
+                                .frame(minHeight: ChatMeasure.action)
+                                .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
                             .accessibilityAddTraits(isSelected ? .isSelected : [])
                             .listRowBackground(seasonal
                                 ? (isSelected ? accent.opacity(0.11) : PulseTheme.emberChrome)
-                                : nil)
+                                : (isSelected ? PulseSoftSurface.selected : PulseSoftSurface.panel))
                         }
-                        .listStyle(.plain)
-                        .scrollContentBackground(seasonal ? .hidden : .automatic)
+                        .listStyle(.insetGrouped)
+                        .scrollContentBackground(.hidden)
+                        .scrollDismissesKeyboard(.interactively)
                     }
                 }
             }
-            .background {
-                if seasonal { PulseSeasonalBackdrop().ignoresSafeArea() }
-            }
+            .background { PulseChatCanvas(.shell).ignoresSafeArea() }
             .disabled(adding)
             .navigationTitle("Add members")
             .navigationBarTitleDisplayMode(.inline)

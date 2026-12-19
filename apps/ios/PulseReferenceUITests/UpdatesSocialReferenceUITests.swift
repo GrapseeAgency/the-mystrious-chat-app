@@ -1,0 +1,67 @@
+import Foundation
+import UIKit
+import XCTest
+
+/// Simulator-only synthetic HTTP responses exercise production SwiftUI views;
+/// screenshots from this suite do not claim production service integration.
+final class UpdatesSocialReferenceUITests:XCTestCase {
+    @MainActor private func openFeed()throws->XCUIApplication {
+        continueAfterFailure=false
+        let app=XCUIApplication();app.launchArguments += ["--pulse-reference-evidence","-AppleLanguages","(en)","-AppleLocale","en_US"]
+        app.launchEnvironment["PULSE_REFERENCE_EVIDENCE"]="1";app.launchEnvironment["PULSE_UPDATES_QA"]="1"
+        for i in [1,5,6] {app.launchEnvironment["PULSE_REFERENCE_IMAGE_"+String(i)]=try XCTUnwrap(ReferenceSamplePhotos.jpeg(i)).base64EncodedString()}
+        XCUIDevice.shared.orientation = .portrait;app.launch()
+        let tab=app.descendants(matching:.any)["native-chat-dock-updates"]
+        XCTAssertTrue(tab.waitForExistence(timeout:18));tab.tap()
+        XCTAssertTrue(app.buttons["updates-feed-write"].waitForExistence(timeout:12))
+        return app
+    }
+    @MainActor private func capture(_ app:XCUIApplication,_ name:String) {
+        let evidence=XCTAttachment(screenshot:app.screenshot());evidence.name=name;evidence.lifetime = .keepAlways;add(evidence)
+    }
+    @MainActor func testFeedPresentationAndPrivateToggle()throws{
+        let app=try openFeed()
+        let body=app.staticTexts["The last blue patch before evening."]
+        XCTAssertTrue(body.waitForExistence(timeout:14))
+        let photo=app.descendants(matching:.any).matching(NSPredicate(format:"label == %@", "Sunlit coastal path")).firstMatch
+        XCTAssertTrue(photo.waitForExistence(timeout:15),"Media must traverse the signed viewer/variant path and decode.")
+        capture(app,"updates-native-feed")
+        photo.tap()
+        XCTAssertTrue(app.navigationBars["Photo"].waitForExistence(timeout:8))
+        XCTAssertTrue(app.images["Sunlit coastal path"].firstMatch.waitForExistence(timeout:12))
+        capture(app,"updates-native-reviewed-photo")
+        app.buttons["Close"].firstMatch.tap()
+        let button=app.buttons.matching(identifier:"updates-private-like").firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout:6));if !button.isHittable{app.swipeUp()}
+        XCTAssertEqual(button.label,"Like privately");button.tap()
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"label == %@", "Remove private like"),object:button)],timeout:6),.completed)
+        button.tap()
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"label == %@", "Like privately"),object:button)],timeout:6),.completed)
+    }
+    @MainActor func testVerifiedPostAndLiveStories()throws{
+        let app=try openFeed()
+        let detail=app.buttons.matching(identifier:"updates-open-detail").firstMatch
+        XCTAssertTrue(detail.waitForExistence(timeout:12));if !detail.isHittable{app.swipeUp()};detail.tap()
+        XCTAssertTrue(app.staticTexts["That light was worth waiting for."].waitForExistence(timeout:12))
+        XCTAssertTrue(app.descendants(matching:.any).matching(NSPredicate(format:"label == %@", "Sunlit coastal path")).firstMatch.waitForExistence(timeout:12))
+        capture(app,"updates-native-post-and-replies")
+        app.buttons["Close"].firstMatch.tap()
+        let stories=app.buttons["updates-live-stories"];XCTAssertTrue(stories.waitForExistence(timeout:8));stories.tap()
+        XCTAssertTrue(app.buttons["Add a story"].waitForExistence(timeout:12));capture(app,"updates-native-live-stories")
+    }
+    @MainActor func testExplicitTwoPartPublication()throws{
+        let app=try openFeed();app.buttons["updates-feed-write"].tap()
+        let body=app.descendants(matching:.any)["updates-draft-body"]
+        XCTAssertTrue(body.waitForExistence(timeout:8));body.tap();body.typeText("A thought, in two parts.")
+        let addPart=app.buttons["updates-add-part"];XCTAssertTrue(addPart.waitForExistence(timeout:7));addPart.tap()
+        let second=app.descendants(matching:.any)["updates-thread-draft-2"];XCTAssertTrue(second.waitForExistence(timeout:8))
+        second.tap();second.typeText("And the second part.")
+        let send=app.buttons["updates-confirm-part"];XCTAssertTrue(send.isEnabled);capture(app,"updates-native-thread-editor")
+        send.tap()
+        let next=app.buttons.matching(NSPredicate(format:"label == %@", "Post part 2")).firstMatch
+        XCTAssertTrue(next.waitForExistence(timeout:12));XCTAssertTrue(next.isEnabled);next.tap()
+        XCTAssertTrue(app.staticTexts["A thought, in two parts."].waitForExistence(timeout:12))
+        XCTAssertTrue(app.staticTexts["And the second part."].waitForExistence(timeout:12))
+        capture(app,"updates-native-published-thread")
+    }
+}

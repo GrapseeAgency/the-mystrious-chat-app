@@ -29,6 +29,7 @@ struct PulseComposerInput: UIViewRepresentable {
     @Environment(\.colorSchemeContrast) private var systemContrast
     @Environment(\.pulseRaisedContrast) private var raised
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.isEnabled) private var enabled
 
     init(text: Binding<String>, focused: Binding<Bool>, placeholder: String, session: PulseSession,
@@ -97,6 +98,9 @@ struct PulseComposerInput: UIViewRepresentable {
             ?? UIColor(PulseTheme.emberGlowTop)
         if view.tintColor != insertionInk { view.tintColor = insertionInk }
         if view.textColor != textColor { view.textColor = textColor }
+        // An empty composer follows the app layout, even if the prompt
+        // falls back to English. Actual draft text still uses natural BiDi.
+        view.placeholder.textAlignment = layoutDirection == .rightToLeft ? .right : .left
         view.placeholder.text = placeholder
         view.placeholder.font = font
         view.placeholder.textColor = placeholderColor

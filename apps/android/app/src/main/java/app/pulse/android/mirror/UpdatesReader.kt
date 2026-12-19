@@ -395,7 +395,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                     color = ink,
                 )
                 if (lane != UpdateLane.Saved) ReaderControl("Stories", true, openStories) {
-                    MirrorLucideIcon("LRadio", accent, Modifier.size(20.dp))
+                    MirrorLucideIcon("LUpdateHalo", accent, Modifier.size(20.dp))
                 }
                 if (lane != UpdateLane.Saved) ReaderControl("Feed preferences", !busy && !mutating, { interests = true }) {
                     Canvas(Modifier.size(19.dp)) {
@@ -544,6 +544,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
         if(at.focusFollowed && followed!=null)UpdatesFocusedReplyView(reader,UpdateSavedReplyTarget(followed.root,followed.reply),done,{goToThread(at.first())},followed)
         else if(at.focusSaved && anchor!=null)UpdatesFocusedReplyView(reader,UpdateSavedReplyTarget(at.root,anchor),done,{goToThread(at.first())})
         else ReaderDiscussion(reader,at,move=goToThread,onClose=done,onReply={compose(UpdateTarget(UpdatePublicationKind.Reply,at.root))},
+            onShare={kind->compose(UpdateTarget(kind,at.root))},onPrivateLike={id,liked->rows=rows.map{if(it.id==id)it.copy(nodded=liked) else it}},
             onManage={item->manage=OwnerTarget(item.id,item.kind,item.audience=="public")},onReport={id->report=ReaderReportTarget(id,at.root)})
     }
     manage?.let { target->
@@ -617,11 +618,28 @@ private fun ReaderControl(label: String, enabled: Boolean, onClick: () -> Unit, 
 }
 
 @Composable
+private fun ReaderPrivateLike(liked:Boolean,enabled:Boolean,change:()->Unit) {
+    val scheme=MaterialTheme.colorScheme
+    val soft=app.pulse.ui.LocalPulseUiTheme.current==app.pulse.ui.PulseUiTheme.GLASS && !app.pulse.ui.LocalPulseHighContrast.current
+    val primary=readerAccent()
+    val fill=if(liked)primary else if(soft){if(scheme.surface.luminance()<.35f)Color(0xFF533C38) else Color(0xFFEBD5CB)}else scheme.secondaryContainer
+    val tint=if(liked)app.pulse.ui.pulseInkOnAccent(primary) else if(soft)primary else scheme.onSecondaryContainer
+    Box(Modifier.heightIn(min=48.dp).clip(CircleShape).clickable(enabled=enabled,role=Role.Button,
+        onClickLabel=if(liked)"Remove private like" else "Like privately",onClick=change)
+        .semantics { stateDescription=if(liked)"Liked privately" else "Not liked" },contentAlignment=Alignment.Center) {
+        Row(Modifier.background(fill,CircleShape)
+            .then(if(app.pulse.ui.LocalPulseHighContrast.current)Modifier.border(1.dp,scheme.outline,CircleShape)else Modifier)
+            .padding(horizontal=13.dp,vertical=7.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)){
+            MirrorLucideIcon("LHeart",tint,Modifier.size(17.dp));Text(if(liked)"Liked" else "Like",style=MaterialTheme.typography.labelLarge,color=tint)
+        }
+    }
+}
+@Composable
 private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaInset:Dp,lane:UpdateLane,snapshot:String?,canAct:Boolean,accented:Boolean,mark:()->Unit,act:(UpdateSignal,Boolean)->Unit,reply:(String)->Unit,savedContext:(UpdateSavedReplyTarget)->Unit,followedContext:(UpdateFollowedReplyTarget)->Unit,quote:(UpdateQuoteTarget)->Unit,compose:(UpdateTarget)->Unit,report:(String)->Unit,authorAction:(AuthorControl)->Unit,follow:(UpdateFollowTarget)->Unit,manage:(OwnerTarget)->Unit) {
     val library=lane==UpdateLane.Saved
     var more by remember(n.id) { mutableStateOf(false) }
     var menu by remember(n.id) { mutableStateOf(false) }
-    val primary=readerAccent(); val quiet=MaterialTheme.colorScheme.onSurfaceVariant
+    val quiet=MaterialTheme.colorScheme.onSurfaceVariant
     HorizontalDivider(modifier=Modifier.padding(horizontal=textInset),color=MaterialTheme.colorScheme.outlineVariant.copy(alpha=.55f))
     Column(Modifier.fillMaxWidth().padding(top=10.dp,bottom=8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Column(Modifier.fillMaxWidth().padding(horizontal=textInset)) {
@@ -697,20 +715,7 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
             }
         }
         }
-        val like: @Composable () -> Unit = {
-            val fill=if(n.nodded) primary else MaterialTheme.colorScheme.secondaryContainer
-            val tint=if(n.nodded) app.pulse.ui.pulseInkOnAccent(primary) else MaterialTheme.colorScheme.onSecondaryContainer
-            Box(Modifier.heightIn(min=48.dp).clip(CircleShape).clickable(enabled=canAct,role=Role.Button,
-                onClickLabel=if(n.nodded)"Remove private like" else "Like privately"){act(UpdateSignal.Nod,!n.nodded)}
-                .semantics { stateDescription=if(n.nodded)"Liked privately" else "Not liked" },
-                contentAlignment=Alignment.Center) {
-                Row(Modifier.background(fill,CircleShape).padding(horizontal=13.dp,vertical=7.dp),
-                    verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)){
-                    MirrorLucideIcon("LHeart",tint,Modifier.size(17.dp))
-                    Text(if(n.nodded)"Liked" else "Like",style=MaterialTheme.typography.labelLarge,color=tint)
-                }
-            }
-        }
+        val like:@Composable ()->Unit = {ReaderPrivateLike(n.nodded,canAct){act(UpdateSignal.Nod,!n.nodded)}}
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             if(maxWidth<285.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale>1.35f) {
                 FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){actions();like()}
@@ -745,24 +750,19 @@ internal fun ReaderMedia(reader:PulseRepository,items:List<UpdateAttachment>) {
         value=null
         if(poster && !media.hasPoster){failed=true;return@produceState}
         val bytes=reader.updatePicture(media.id,media.mime,poster).getOrNull()
-        val image=bytes?.let { withContext(Dispatchers.Default) {
-            val opt=BitmapFactory.Options().apply{inJustDecodeBounds=true}
-            BitmapFactory.decodeByteArray(it,0,it.size,opt)
-            if(opt.outWidth !in 1..6000 || opt.outHeight !in 1..6000 || opt.outWidth.toLong()*opt.outHeight>16_000_000L) null
-            else { var sample=1;while(maxOf(opt.outWidth,opt.outHeight)/sample>1500) sample*=2
-                BitmapFactory.decodeByteArray(it,0,it.size,BitmapFactory.Options().apply{inSampleSize=sample})?.asImageBitmap() }
-        } }
+        val image=bytes?.let { withContext(Dispatchers.Default){ readUpdateBitmap(it,1500) } }
         if(reader.attachmentSessionKey()!=null){value=image?.let { media.id to it };failed=image==null}
     }
     val bitmap=picture?.takeIf{it.first==media.id}?.second
     bitmap?.let { img -> Image(img,contentDescription=media.description.ifBlank{if(poster)"Video preview" else "Photo"},
-        modifier=Modifier.fillMaxWidth().aspectRatio(img.width.toFloat()/img.height).clip(RoundedCornerShape(16.dp)),contentScale=ContentScale.Fit) }
-    if(bitmap==null) { if(failed) TextButton(onClick={attempt++}){Text("Picture unavailable · Retry")} else LinearProgressIndicator(Modifier.fillMaxWidth()) }
+        modifier=Modifier.fillMaxWidth().heightIn(max=480.dp).aspectRatio(img.width.toFloat()/img.height).clip(RoundedCornerShape(16.dp))
+            .clickable(role=Role.Button,onClickLabel=if(poster)"Play video" else "Open photo"){viewing=true},contentScale=ContentScale.Fit) }
+    if(bitmap==null) { if(poster && !media.hasPoster)Text("No video preview",style=MaterialTheme.typography.labelSmall) else if(failed) TextButton(onClick={attempt++}){Text("Picture unavailable · Retry")} else LinearProgressIndicator(Modifier.fillMaxWidth()) }
     if(poster) {
         TextButton(onClick={viewing=true}){Text("Play video")}
         if(viewing) UpdateMovieDialog(reader,media.id,onClose={viewing=false})
-    }
-    if(items.size>1) Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.End) {
+    } else if(viewing) ReaderPhotoDialog(reader,items.filter{it.mime=="image/jpeg" || it.mime=="image/png"},media.id){viewing=false}
+    if(items.size>1) FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End) {
         TextButton(enabled=index>0,onClick={items.getOrNull(index-1)?.let{selectedID=it.id}}){Text("Previous",style=MaterialTheme.typography.labelSmall)}
         Text("%02d / %02d".format(index+1,items.size),Modifier.clip(RoundedCornerShape(5.dp))
             .background(readerAccent().copy(alpha=.16f)).padding(horizontal=7.dp,vertical=3.dp),style=MaterialTheme.typography.labelSmall)
@@ -770,6 +770,59 @@ internal fun ReaderMedia(reader:PulseRepository,items:List<UpdateAttachment>) {
     }
 }
 
+private fun readUpdateBitmap(bytes:ByteArray,maxSide:Int):androidx.compose.ui.graphics.ImageBitmap? {
+    val bounds=BitmapFactory.Options().apply{inJustDecodeBounds=true}
+    BitmapFactory.decodeByteArray(bytes,0,bytes.size,bounds)
+    if(bounds.outWidth !in 1..6000 || bounds.outHeight !in 1..6000 || bounds.outWidth.toLong()*bounds.outHeight>16_000_000L)return null
+    var step=1
+    while(maxOf(bounds.outWidth,bounds.outHeight)/step>maxSide)step*=2
+    return BitmapFactory.decodeByteArray(bytes,0,bytes.size,BitmapFactory.Options().apply{inSampleSize=step})?.asImageBitmap()
+}
+@Composable
+private fun ReaderPhotoDialog(reader:PulseRepository,photos:List<UpdateAttachment>,initial:String,close:()->Unit) {
+    var selected by remember(reader,initial){mutableStateOf(initial)}
+    var attempt by remember(reader){mutableIntStateOf(0)}
+    val life by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+    val active=life.isAtLeast(Lifecycle.State.RESUMED)
+    val index=photos.indexOfFirst{it.id==selected}
+    val asset=photos.getOrNull(index)
+    val signedKey=reader.attachmentSessionKey()
+    // Image state is a child of the current account, photo and foreground. A
+    // previously decoded bitmap can never cover the next selection or an expiry.
+    key(reader,signedKey,selected,active,attempt){
+        var bitmap by remember{mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null)}
+        var problem by remember{mutableStateOf<String?>(null)}
+        LaunchedEffect(Unit) {
+            if(!active || asset==null || signedKey==null || asset.mime !in setOf("image/jpeg","image/png"))return@LaunchedEffect
+            val data=reader.updatePicture(asset.id,asset.mime,false).getOrNull()
+            val image=data?.let{withContext(Dispatchers.Default){readUpdateBitmap(it,2000)}}
+            if(reader.attachmentSessionKey()!=signedKey)return@LaunchedEffect
+            bitmap=image
+            if(image==null){problem="This photo is unavailable.";return@LaunchedEffect}
+            delay(60_000);bitmap=null;problem="Photo preview expired."
+        }
+        if(active)ReaderSocialPage(onDismissRequest=close,title={Text("Photo")},dismissButton={TextButton(onClick=close){Text("Close")}},
+            confirmButton={},text={
+                Column(Modifier.fillMaxSize().padding(horizontal=12.dp,vertical=8.dp)){
+                    Box(Modifier.fillMaxWidth().weight(1f),contentAlignment=Alignment.Center){
+                        val image=bitmap
+                        if(asset==null || signedKey==null)Text("This photo is no longer available.")
+                        else if(image!=null)Image(image,contentDescription=asset.description.ifBlank{"Photo"},modifier=Modifier.fillMaxSize(),contentScale=ContentScale.Fit)
+                        else if(problem!=null)Column(horizontalAlignment=Alignment.CenterHorizontally){
+                            Text(problem.orEmpty());TextButton(onClick={attempt++}){Text("Check photo again")}
+                        }else CircularProgressIndicator(Modifier.semantics{contentDescription="Opening photo"})
+                    }
+                    if(asset!=null && bitmap!=null && asset.description.isNotBlank())Text(asset.description,modifier=Modifier.fillMaxWidth().heightIn(max=84.dp)
+                        .verticalScroll(rememberScrollState()).clearAndSetSemantics{},style=MaterialTheme.typography.bodyMedium)
+                    if(photos.size>1)FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
+                        TextButton(enabled=index>0,onClick={photos.getOrNull(index-1)?.let{selected=it.id}}){Text("Previous")}
+                        Text((index+1).toString()+" of "+photos.size,Modifier.padding(top=12.dp))
+                        TextButton(enabled=index>=0 && index+1<photos.size,onClick={photos.getOrNull(index+1)?.let{selected=it.id}}){Text("Next")}
+                    }
+                }
+            })
+    }
+}
 /** App-private playback files survive only an abnormal exit. Sweep prior processes on the
  * next reader entry; don't disturb another reader or movie open in this process. */
 private object UpdateMovieFiles {
@@ -839,7 +892,8 @@ private fun ReaderAvatar(reader:PulseRepository,a:UpdateAuthor) {
 }
 
 @Composable
-private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(ReaderReplyPlace)->Unit,onClose:()->Unit,onReply:()->Unit,onManage:(UpdateNote)->Unit,onReport:(String)->Unit){
+private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(ReaderReplyPlace)->Unit,onClose:()->Unit,onReply:()->Unit,
+    onShare:(UpdatePublicationKind)->Unit,onPrivateLike:(String,Boolean)->Unit,onManage:(UpdateNote)->Unit,onReport:(String)->Unit){
     val root=at.root;val order=at.order;val cursor=at.cursor
     var refresh by remember(root){mutableIntStateOf(0)}
     var saveNotice by remember(reader,root,order,cursor){mutableStateOf<String?>(null)}
@@ -847,6 +901,25 @@ private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(Re
     key(reader,root,order,cursor,refresh){
         var page by remember{mutableStateOf<UpdateThreadPage?>(null)}
         var full by remember{mutableStateOf<UpdateNote?>(null)}
+        var liking by remember{mutableStateOf(false)}
+        val actions=rememberCoroutineScope()
+        fun like(){
+            val old=full ?: return
+            if(liking || page?.parent?.confirms(old)!=true)return
+            val sessionKey=reader.attachmentSessionKey() ?: return
+            val after = !old.nodded
+            liking=true
+            actions.launch{
+                try {
+                    reader.markUpdate(old.id,UpdateSignal.Nod,after).getOrThrow()
+                    if(reader.attachmentSessionKey()==sessionKey && full?.id==old.id && page?.parent?.confirms(old)==true){
+                        full=old.copy(nodded=after);onPrivateLike(old.id,after)
+                    }
+                }catch(cancel:kotlinx.coroutines.CancellationException){throw cancel}
+                catch(e:Exception){if(reader.attachmentSessionKey()==sessionKey)saveNotice="Your like wasn’t confirmed. Refresh to check the current state."}
+                finally{liking=false}
+            }
+        }
         var busy by remember{mutableStateOf(true)}
         var problem by remember{mutableStateOf<String?>(null)}
         LaunchedEffect(Unit){
@@ -886,6 +959,18 @@ private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(Re
                             if(verified.body.isNotEmpty())Text(verified.body,style=MaterialTheme.typography.bodyLarge)
                             if(verified.media.isNotEmpty())ReaderMedia(reader,verified.media)
                             if(verified.kind=="quote")Text(verified.original?.let{it.author.name+": "+it.body+(if(it.truncated)"…" else "")} ?: "Original unavailable",style=MaterialTheme.typography.bodyMedium)
+                            var shareMenu by remember(verified.id){mutableStateOf(false)}
+                            FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                                TextButton(onClick=onReply){MirrorLucideIcon("LMessageCircle",readerAccent(),Modifier.size(18.dp));Spacer(Modifier.width(4.dp));Text("Reply")}
+                                if(verified.kind=="post") Box{
+                                    TextButton(onClick={shareMenu=true}){MirrorLucideIcon("LRepeat",readerAccent(),Modifier.size(18.dp));Spacer(Modifier.width(4.dp));Text("Repost")}
+                                    DropdownMenu(shareMenu,onDismissRequest={shareMenu=false}){
+                                        DropdownMenuItem(text={Text("Repost")},onClick={shareMenu=false;onShare(UpdatePublicationKind.Repost)})
+                                        DropdownMenuItem(text={Text("Quote")},onClick={shareMenu=false;onShare(UpdatePublicationKind.Quote)})
+                                    }
+                                }
+                                ReaderPrivateLike(verified.nodded,!liking){like()}
+                            }
                         } else {
                             if(p.parent.body.isNotEmpty())Text(p.parent.body+if(p.parent.hasMore)"…" else "")
                             Text("Full post unavailable. Showing the verified preview.",style=MaterialTheme.typography.bodySmall)

@@ -1,29 +1,36 @@
 package app.pulse.feature.calls
 
 import app.pulse.ui.PulseIcons
+import app.pulse.ui.LocalPulseUiTheme
+import app.pulse.ui.PulseUiTheme
 import app.pulse.ui.seasonalModalBase
 import app.pulse.ui.pulseInkOnAccent
 import app.pulse.ui.seasonalCallSelection
 import app.pulse.ui.seasonalControlSurface
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,6 +39,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
@@ -39,7 +51,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.pulse.domain.call.CallSnapshot
 import app.pulse.domain.model.CallDirection
@@ -57,6 +68,11 @@ import app.pulse.ui.initialsOf
  * camera rides a mirrored PiP tile, and video/flip controls appear only when
  * a camera is truly attached (audio-only fallback keeps the voice UI).
  */
+@Composable
+internal fun callSurface(): Color =
+    if (LocalPulseUiTheme.current == PulseUiTheme.GLASS) Color(0xFF181619)
+    else seasonalModalBase(Color(0xFF181619))
+
 @Composable
 fun CallOverlay(vm: CallViewModel) {
     val snapshot by vm.snapshot.collectAsStateWithLifecycle()
@@ -88,78 +104,81 @@ fun CallOverlay(vm: CallViewModel) {
     ) { grants -> finishPermission(grants[android.Manifest.permission.RECORD_AUDIO] == true) }
 
     Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(seasonalModalBase(Color(0xE6121212)))
+        modifier = Modifier.fillMaxSize()
+            .background(callSurface())
             .semantics { contentDescription = "Call screen" },
     ) {
-        // Remote video - full-bleed behind everything (web object-cover parity);
-        // renders only when the peer's video track actually arrives.
         if (isVideoCall &&
             (snapshot.state == CallState.CONNECTING || snapshot.state == CallState.CONNECTED)
         ) {
             RemoteVideoSurface(vm.engine, Modifier.fillMaxSize())
         }
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Spacer(Modifier.height(96.dp))
-            PeerAvatar(snapshot.peer?.name)
-            Spacer(Modifier.height(20.dp))
-            Text(
-                text = snapshot.peer?.name ?: "Unknown",
-                color = Color.White,
-                style = MaterialTheme.typography.headlineSmall,
-                textAlign = TextAlign.Center,
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = statusLine(snapshot, micMuted),
-                color = Color(0xFFB9B9C0),
-                style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Center,
-            )
-            // Honest one-shot notice when a wanted video call degraded to
-            // voice (web toast 'Camera unavailable - starting a voice call').
-            if (videoNotice != null && snapshot.state != CallState.ENDED) {
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    text = videoNotice.orEmpty(),
-                    color = Color(0xFFFBBF24),
-                    style = MaterialTheme.typography.bodySmall,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .background(Color(0x33FBBF24), RoundedCornerShape(12.dp))
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
-                )
-            }
-            Spacer(Modifier.weight(1f))
-
-            when (snapshot.state) {
-                CallState.INCOMING_RINGING -> {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 72.dp),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically,
+        BoxWithConstraints(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+            val compact = maxHeight < 480.dp || LocalDensity.current.fontScale >= 1.6f
+            Column(
+                Modifier.align(Alignment.Center).widthIn(max = 560.dp).fillMaxSize()
+                    .padding(horizontal = 12.dp, vertical = if (compact) 7.dp else 12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Column(
+                    Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+                        .padding(horizontal = 5.dp, vertical = if (compact) 5.dp else 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(7.dp),
+                ) {
+                    PeerAvatar(snapshot.peer?.name, compact = compact)
+                    Column(
+                        Modifier.background(Color(0xD9000000), RoundedCornerShape(15.dp))
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        // Decline
-                        CallButton(
-                            icon = PulseIcons.PhoneDown,
-                            description = "Decline call",
-                            container = Color(0xFFE11D48),
-                        ) { vm.decline() }
-                        // Accept - the mic permission must be live to answer;
-                        // video offers prompt the camera too (single prompt).
-                        CallButton(
-                            icon = PulseIcons.Phone,
-                            description = "Accept call",
-                            container = Color(0xFFFF9F0A), // EMB-B ember accept
-                        ) {
+                        Text(snapshot.peer?.name ?: "Unknown", color = Color.White,
+                            style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center,
+                            modifier = Modifier.semantics { heading() })
+                        Text(statusLine(snapshot, micMuted), color = Color(0xFFE0D9D8),
+                            style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                    }
+                    if (videoNotice != null && snapshot.state != CallState.ENDED) {
+                        Text(videoNotice.orEmpty(), color = Color(0xFFFFDFAC), textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.background(Color(0xE62E2019), RoundedCornerShape(12.dp))
+                                .padding(horizontal = 12.dp, vertical = 6.dp))
+                    }
+                    if (isVideoCall && videoCaptureActive &&
+                        (snapshot.state == CallState.CONNECTING || snapshot.state == CallState.CONNECTED)
+                    ) {
+                        LocalVideoPip(vm.engine, Modifier.align(Alignment.End).padding(end = 6.dp))
+                    }
+                    if (snapshot.state != CallState.INCOMING_RINGING && snapshot.state != CallState.ENDED) {
+                        if (videoCaptureActive) CallControlRows {
+                            CallButton(
+                                icon = if (cameraEnabled) PulseIcons.Video else PulseIcons.VideoSlash,
+                                label = if (cameraEnabled) "Camera off" else "Camera on",
+                                description = if (cameraEnabled) "Turn camera off" else "Turn camera on",
+                                selected = !cameraEnabled,
+                            ) { vm.toggleVideo() }
+                            CallButton(PulseIcons.FlipCamera, "Switch camera") { vm.switchCamera() }
+                        }
+                        CallControlRows {
+                            CallButton(
+                                icon = if (micMuted) PulseIcons.MicOff else PulseIcons.Mic,
+                                label = if (micMuted) "Unmute" else "Mute",
+                                description = if (micMuted) "Unmute microphone" else "Mute microphone",
+                                selected = micMuted,
+                            ) { vm.toggleMute() }
+                            CallButton(
+                                PulseIcons.VolumeUp, audioRoute.output.title, audioRoute.description,
+                                selected = audioRoute.output == CallOutput.SPEAKER,
+                                enabled = audioRoute.canToggleSpeaker,
+                            ) { vm.toggleSpeaker() }
+                        }
+                    }
+                }
+                // Accept/Decline, Cancel and End are separate from the scroll above.
+                when (snapshot.state) {
+                    CallState.INCOMING_RINGING -> CallControlRows {
+                        CallButton(PulseIcons.PhoneDown, "Decline", "Decline call", CallTone.Danger) { vm.decline() }
+                        CallButton(PulseIcons.Phone, "Accept", "Accept call", CallTone.Accept) {
                             if (permissionCallId != null) return@CallButton
                             permissionCallId = snapshot.callId
                             if (isVideoCall) {
@@ -174,65 +193,16 @@ fun CallOverlay(vm: CallViewModel) {
                             }
                         }
                     }
-                }
-
-                CallState.ENDED -> {
-                    CallButton(
-                        icon = PulseIcons.PhoneDown,
-                        description = "Dismiss",
-                        container = Color(0xFF3F3F46),
-                    ) { vm.dismiss() }
-                    Spacer(Modifier.height(72.dp))
-                }
-
-                else -> {
-                    // Video controls (only when a camera is REALLY attached):
-                    // camera toggle + flip - web toggleCamera parity + native flip.
-                    if (videoCaptureActive) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(bottom = 18.dp),
-                            horizontalArrangement = Arrangement.SpaceEvenly,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            CallButton(
-                                icon = if (cameraEnabled) PulseIcons.Video else PulseIcons.VideoSlash,
-                                description = if (cameraEnabled) "Turn camera off" else "Turn camera on",
-                                container = Color(0xFF3F3F46),
-                                selected = !cameraEnabled,
-                            ) { vm.toggleVideo() }
-                            CallButton(
-                                icon = PulseIcons.FlipCamera,
-                                description = "Switch camera",
-                                container = Color(0xFF3F3F46),
-                            ) { vm.switchCamera() }
-                        }
+                    CallState.ENDED -> {
+                        CallButton(PulseIcons.PhoneDown, "Dismiss", "Dismiss call summary") { vm.dismiss() }
                     }
-                    Text(
-                        text = audioRoute.output.title,
-                        color = Color.White.copy(alpha=0.82f),
-                        fontSize = 13.sp,
-                        modifier = Modifier.padding(bottom=8.dp),
-                    )
-                    // Active call controls: mute, hangup, and the observed audio route.
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 72.dp),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
+                    else -> {
+                        val outgoing = snapshot.direction == CallDirection.OUTGOING &&
+                            snapshot.state == CallState.OUTGOING_RINGING
                         CallButton(
-                            icon = if (micMuted) PulseIcons.MicOff else PulseIcons.Mic,
-                            description = if (micMuted) "Unmute microphone" else "Mute microphone",
-                            container = Color(0xFF3F3F46),
-                                selected = micMuted,
-                        ) { vm.toggleMute() }
-                        CallButton(
-                            icon = PulseIcons.PhoneDown,
-                            description = "End call",
-                            container = Color(0xFFE11D48),
+                            PulseIcons.PhoneDown,
+                            if (outgoing) "Cancel call" else "End call",
+                            tone = CallTone.Danger,
                         ) {
                             if (snapshot.direction == CallDirection.OUTGOING &&
                                 (snapshot.state == CallState.OUTGOING_RINGING)
@@ -242,29 +212,8 @@ fun CallOverlay(vm: CallViewModel) {
                                 vm.hangup()
                             }
                         }
-                        CallButton(
-                            icon = PulseIcons.VolumeUp,
-                            description = audioRoute.description,
-                            container = Color(0xFF3F3F46),
-                            selected = audioRoute.output==CallOutput.SPEAKER,
-                            enabled = audioRoute.canToggleSpeaker,
-                        ) { vm.toggleSpeaker() }
                     }
                 }
-            }
-        }
-
-        // Local camera PiP - mirrored self-view tile above the controls
-        // (web bottom-28 end-4 parity). Hidden when the camera toggle is off.
-        if (isVideoCall && videoCaptureActive &&
-            (snapshot.state == CallState.CONNECTING || snapshot.state == CallState.CONNECTED)
-        ) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(end = 16.dp, bottom = 210.dp),
-            ) {
-                LocalVideoPip(vm.engine)
             }
         }
     }
@@ -296,11 +245,11 @@ internal fun formatDuration(totalSec: Long): String {
 }
 
 @Composable
-private fun PeerAvatar(name: String?) {
+private fun PeerAvatar(name: String?, compact: Boolean) {
     Box(
         modifier = Modifier
-            .size(112.dp)
-            .background(seasonalControlSurface(Color(0xFF2A2A30)), CircleShape),
+            .size(if (compact) 66.dp else 92.dp)
+            .background(seasonalControlSurface(Color(0xFF30282E)), CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -311,34 +260,65 @@ private fun PeerAvatar(name: String?) {
     }
 }
 
+internal enum class CallTone { Neutral, Danger, Accept }
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CallButton(
+internal fun CallControlRows(content: @Composable () -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            maxItemsInEachRow = callControlsPerRow(maxWidth.value, LocalDensity.current.fontScale),
+            horizontalArrangement = Arrangement.spacedBy(9.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) { content() }
+    }
+}
+
+@Composable
+internal fun CallButton(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
-    description: String,
-    container: Color,
+    label: String,
+    description: String = label,
+    tone: CallTone = CallTone.Neutral,
     selected: Boolean = false,
-    tint: Color = Color.White,
-    enabled:Boolean=true,
+    enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
-    val neutral = container == Color(0xFF3F3F46)
     val surface = when {
-        selected -> seasonalCallSelection(Color.White)
-        neutral -> seasonalControlSurface(container)
-        else -> container
+        tone == CallTone.Danger -> Color(0xFF9E263B)
+        tone == CallTone.Accept -> Color(0xFF99D7B1)
+        selected -> seasonalCallSelection(Color(0xFFF1BDA8))
+        else -> seasonalControlSurface(Color(0xFF3B3339))
     }
-    val iconInk = if (selected || container == Color(0xFFFF9F0A)) pulseInkOnAccent(surface) else tint
-    IconButton(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = Modifier
-            .size(72.dp)
-            .background(surface, CircleShape)
-            .semantics {
+    val ink = if (selected || tone == CallTone.Accept) pulseInkOnAccent(surface) else Color.White
+    val shape = RoundedCornerShape(16.dp)
+    val raised = app.pulse.ui.LocalPulseHighContrast.current
+    Column(
+        Modifier.widthIn(min = 76.dp, max = 142.dp).heightIn(min = 48.dp).clip(shape)
+            .clickable(role = Role.Button, enabled = enabled, onClick = onClick)
+            .semantics(mergeDescendants = true) {
                 contentDescription = description
                 if (selected) this.selected = true
-            },
+            }
+            .padding(horizontal = 4.dp, vertical = 3.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Icon(icon, contentDescription = null, tint = iconInk)
+        Box(
+            Modifier.size(if (tone == CallTone.Neutral) 52.dp else 60.dp)
+                .background(surface, CircleShape)
+                .then(if (raised) Modifier.border(1.5.dp, ink.copy(alpha = 0.72f), CircleShape) else Modifier),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, contentDescription = null, tint = if (enabled) ink else ink.copy(alpha = 0.68f),
+                modifier = Modifier.size(22.dp))
+        }
+        Text(
+            label, style = MaterialTheme.typography.labelMedium,
+            color = Color.White.copy(alpha = if (enabled) 1f else 0.76f), textAlign = TextAlign.Center,
+            modifier = Modifier.background(Color(0xD9000000), RoundedCornerShape(7.dp))
+                .padding(horizontal = 5.dp, vertical = 3.dp).clearAndSetSemantics {},
+        )
     }
 }

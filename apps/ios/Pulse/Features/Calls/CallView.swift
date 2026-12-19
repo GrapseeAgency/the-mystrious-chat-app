@@ -47,74 +47,63 @@ struct CallOverlayHostView: View {
 struct CallView: View {
     @ObservedObject var engine: PulseCallEngine
     @Environment(\.pulseBotanicalTheme) private var season
-    @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
-        ZStack {
-            // Ambient emerald wash - web overlay gradient parity.
-            if PulseTheme.activeUiTheme.seasonalAppearance != nil {
-                PulseSeasonalBackdrop().ignoresSafeArea()
-            } else {
-                LinearGradient(
-                    colors: [Color.black, PulseTheme.zinc(925), Color.black],
-                    startPoint: .top,
-                    endPoint: .bottom,
-                )
-                .overlay(
-                    RadialGradient(
-                        colors: [PulseTheme.emerald.opacity(0.28), .clear],
-                        center: .top,
-                        startRadius: 40,
-                        endRadius: 520,
-                    )
-                    .allowsHitTesting(false)
-                )
-                .ignoresSafeArea()
-            }
+        GeometryReader { frame in
+            ZStack {
+                CallBackdrop()
 
-            // Wave R1-W2D - REAL remote video full-bleed behind the UI
-            // (renders only when the peer's m=video track actually arrives).
-            if engine.state == .connecting || engine.state == .connected {
-                RemoteVideoLayer(engine: engine)
-            }
-
-            if let peer = engine.activePeer {
-                VStack(spacing: 0) {
-                    Spacer(minLength: 0)
-                    identityBlock(peer)
-                    if let error = engine.errorText {
-                        errorCard(error)
-                    } else if let summary = engine.summary {
-                        summaryChip(summary)
-                    }
-                    Spacer(minLength: 0)
-                    controls
+                // Keep the same independently mounted remote video surface.
+                if engine.state == .connecting || engine.state == .connected {
+                    RemoteVideoLayer(engine: engine)
                 }
-                .padding(.horizontal, 24)
-                .padding(.bottom, 26)
-            } else {
-                // No peer (defensive - engine always has one when not idle).
-                ProgressView().tint(.white)
-            }
 
-            // Wave R1-W2D - local camera PiP (web bottom-28 trailing parity).
-            if engine.state == .connecting || engine.state == .connected {
-                LocalVideoPipLayer(engine: engine)
+                if let peer = engine.activePeer {
+                    ScrollView {
+                        VStack(spacing: 13) {
+                            Spacer(minLength: frame.size.height < 500 ? 12 : 26)
+                            identityBlock(peer, size: frame.size.height < 500 || textSize.isAccessibilitySize ? 72 : 98)
+                            if let error = engine.errorText {
+                                errorCard(error)
+                            } else if let summary = engine.summary {
+                                summaryChip(summary)
+                            }
+                            Spacer(minLength: 10)
+                            if engine.state == .connecting || engine.state == .connected {
+                                // PiP has a measured slot above the controls, never their hit area.
+                                LocalVideoPipLayer(engine: engine, inline: true)
+                            }
+                            connectedControls
+                        }
+                        .frame(maxWidth: 560)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 14)
+                        .frame(maxWidth: .infinity)
+                    }
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        if engine.errorText == nil && engine.state != .idle {
+                            terminalControls
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 8)
+                                .frame(maxWidth: .infinity)
+                        }
+                    }
+                } else {
+                    ProgressView().tint(.white)
+                }
             }
         }
-        .environment(\.colorScheme, season.seasonalAppearance != nil ? .dark : scheme)
+        .environment(\.colorScheme, .dark)
     }
 
-    private var callCardMaterial: AnyShapeStyle {
-        if PulseTheme.activeUiTheme.seasonalAppearance != nil {
-            return AnyShapeStyle(PulseTheme.emberChrome.opacity(0.94))
-        }
-        return AnyShapeStyle(Material.ultraThinMaterial)
+    private var callCardMaterial: Color {
+        season == .glass ? PulseSoftSurface.panel : PulseTheme.emberChrome
     }
 
     // identity + status
 
-    private func identityBlock(_ peer: CallPeer) -> some View {
+    private func identityBlock(_ peer: CallPeer, size: CGFloat) -> some View {
         VStack(spacing: 14) {
             AvatarHalo(ring: engine.state == .outgoingRinging || engine.state == .incomingRinging) {
                 PulseAvatar(
@@ -122,19 +111,23 @@ struct CallView: View {
                     color: PulseTheme.color(named: peer.color),
                     photoPath: peer.avatar,
                     online: false,
-                    size: 112, subject: peer.id,
+                    size: size, subject: peer.id,
                 )
             }
             Text(peer.name)
-                .font(.system(size: 26, weight: .bold, design: .rounded))
+                .font(.title2.weight(.semibold))
                 .foregroundStyle(.white)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
             Text(statusLine)
                 .font(.footnote.weight(.medium))
-                .foregroundStyle(engine.state == .incomingRinging ? PulseTheme.emerald500 : Color(white: 0.72))
+                .foregroundStyle(Color.white.opacity(0.86))
+                .multilineTextAlignment(.center)
                 .monospacedDigit()
         }
+        .padding(9)
+        .background(Color.black.opacity(0.64), in: RoundedRectangle(cornerRadius: 20))
     }
 
     private var statusLine: String {
@@ -178,9 +171,9 @@ struct CallView: View {
             } label: {
                 Text("Close")
                     .font(.footnote.weight(.bold))
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, minHeight: 40)
-                    .background(Capsule().fill(PulseTheme.emerald))
+                    .foregroundStyle(CallActionButton.Tone.accept.ink)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .background(CallActionButton.Tone.accept.solidFill, in: RoundedRectangle(cornerRadius: 14))
             }
             .buttonStyle(CallPressStyle())
         }
@@ -202,7 +195,7 @@ struct CallView: View {
             Text(text)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.white.opacity(0.92))
-                .lineLimit(1)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
@@ -213,93 +206,107 @@ struct CallView: View {
         .padding(.top, 22)
     }
 
-    // controls
-
-    @ViewBuilder
-    private var controls: some View {
-        if engine.errorText != nil {
+    // Terminal actions are outside the scrolling identity/media/utility layer.
+    @ViewBuilder private var terminalControls: some View {
+        switch engine.state {
+        case .incomingRinging:
+            AdaptiveCallBar {
+                CallActionButton(label: "Decline", spokenLabel: "Decline call",
+                                 icon: "phone.down.fill", tone: .danger, size: 64) {
+                    engine.declineIncoming()
+                }
+                CallActionButton(label: "Accept", spokenLabel: "Accept call",
+                                 icon: "phone.fill", tone: .accept, size: 64) {
+                    engine.acceptIncoming()
+                }
+            }
+        case .outgoingRinging:
+            CallActionButton(label: "Cancel call", icon: "phone.down.fill", tone: .danger, size: 64) {
+                engine.endCall()
+            }
+        case .connecting, .connected:
+            CallActionButton(label: "End call", icon: "phone.down.fill", tone: .danger, size: 64) {
+                engine.endCall()
+            }
+        case .ended, .idle:
             EmptyView()
-        } else {
-            switch engine.state {
-            case .incomingRinging:
-                HStack(spacing: 56) {
+        }
+    }
+
+    @ViewBuilder private var connectedControls: some View {
+        if engine.errorText == nil {
+            if engine.state == .connecting {
+                ProgressView().tint(.white)
+            } else if engine.state == .connected {
+                AdaptiveCallBar {
                     CallActionButton(
-                        label: "Decline",
-                        icon: "phone.down.fill",
-                        tone: .danger,
-                        size: 72,
-                    ) {
-                        engine.declineIncoming()
-                    }
-                    CallActionButton(
-                        label: "Accept",
-                        icon: "phone.fill",
-                        tone: .accept,
-                        size: 72,
-                    ) {
-                        engine.acceptIncoming()
-                    }
-                }
-            case .outgoingRinging:
-                CallActionButton(label: "Cancel", icon: "phone.down.fill", tone: .danger, size: 72) {
-                    engine.endCall()
-                }
-            case .connecting:
-                VStack(spacing: 14) {
-                    ProgressView().tint(.white)
-                    CallActionButton(label: "End", icon: "phone.down.fill", tone: .danger, size: 64) {
-                        engine.endCall()
-                    }
-                }
-            case .connected:
-                VStack(spacing: 14) {
-                    // Wave R1-W2D - video controls ONLY when a camera is
-                    // REALLY attached (audio-only fallback keeps the voice UI).
+                        label: engine.micEnabled ? "Mute" : "Unmute",
+                        spokenLabel: engine.micEnabled ? "Mute microphone" : "Unmute microphone",
+                        icon: engine.micEnabled ? "mic.fill" : "mic.slash.fill",
+                        tone: engine.micEnabled ? .neutral : .dangerSoft,
+                        size: 56
+                    ) { engine.toggleMute() }
+                    CallRouteButton(route: engine.audioRoute) { engine.toggleSpeaker() }
                     if engine.videoCaptureActive {
-                        HStack(spacing: 26) {
-                            CallActionButton(
-                                label: engine.cameraEnabled ? "Camera" : "Camera off",
-                                icon: engine.cameraEnabled ? "video.fill" : "video.slash.fill",
-                                tone: engine.cameraEnabled ? .neutral : .dangerSoft,
-                                size: 60,
-                            ) {
-                                engine.toggleCamera()
-                            }
-                            CallActionButton(
-                                label: "Flip",
-                                icon: "arrow.triangle.2.circlepath.camera.fill",
-                                tone: .neutral,
-                                size: 60,
-                            ) {
-                                engine.flipCamera()
-                            }
-                        }
-                    }
-                    HStack(spacing: 26) {
                         CallActionButton(
-                            label: engine.micEnabled ? "Mute" : "Unmute",
-                            icon: engine.micEnabled ? "mic.fill" : "mic.slash.fill",
-                            tone: engine.micEnabled ? .neutral : .dangerSoft,
-                            size: 60,
-                        ) {
-                            engine.toggleMute()
-                        }
-                        CallRouteButton(route:engine.audioRoute) { engine.toggleSpeaker() }
-                        CallActionButton(label: "End", icon: "phone.down.fill", tone: .danger, size: 72) {
-                            engine.endCall()
+                            label: engine.cameraEnabled ? "Camera off" : "Camera on",
+                            spokenLabel: engine.cameraEnabled ? "Turn camera off" : "Turn camera on",
+                            icon: engine.cameraEnabled ? "video.fill" : "video.slash.fill",
+                            tone: engine.cameraEnabled ? .neutral : .dangerSoft,
+                            size: 56
+                        ) { engine.toggleCamera() }
+                        CallActionButton(label: "Switch camera", icon: "arrow.triangle.2.circlepath.camera.fill",
+                                         tone: .neutral, size: 56) {
+                            engine.flipCamera()
                         }
                     }
                 }
-            case .ended:
-                EmptyView()
-            case .idle:
-                EmptyView()
             }
         }
     }
 }
 
-// primitives
+// Visual-only primitives; call state, signaling and permission handlers stay in their owners.
+
+struct CallBackdrop: View {
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    var body: some View {
+        Group {
+            if theme.seasonalAppearance != nil && theme != .glass {
+                PulseSeasonalBackdrop(dark: true)
+            } else if raised || contrast == .increased {
+                PulseSoftSurface.floor
+            } else {
+                LinearGradient(colors: [PulseSoftSurface.shellTop, PulseSoftSurface.floor],
+                               startPoint: .top, endPoint: .bottom)
+            }
+        }
+        .background(Color.black)
+        .ignoresSafeArea()
+        .accessibilityHidden(true)
+    }
+}
+
+struct AdaptiveCallBar<Content: View>: View {
+    @Environment(\.dynamicTypeSize) private var textSize
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .top, spacing: 12) { content }
+                .fixedSize(horizontal: true, vertical: false)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: textSize.isAccessibilitySize ? 112 : 78), spacing: 8)],
+                      alignment: .center, spacing: 8) { content }
+        }
+        .padding(.horizontal, 8)
+        .frame(maxWidth: .infinity)
+    }
+}
+
+
 
 /// Lifecycle and both motion preferences apply to chrome only, never to ringing, audio or CallKit.
 struct CallMotionPreferences: DynamicProperty {
@@ -368,101 +375,104 @@ private struct AvatarHalo<Content: View>: View {
 /// Round glass action button (web CallButton parity). Internal since 3-d -
 /// the GroupCallView footer reuses the exact same control grammar.
 struct CallRouteButton: View {
-    let route:PulseCallRoute
-    var size:CGFloat=60
-    let onToggle:()->Void
-    var body:some View{
-        CallActionButton(label:route.output.rawValue,icon:route.output.icon,
-            tone:route.output == .speaker ? .selected : .neutral,size:size,action:onToggle)
+    let route: PulseCallRoute
+    var size: CGFloat = 56
+    let onToggle: () -> Void
+
+    var body: some View {
+        CallActionButton(label: route.output.rawValue, spokenLabel: route.accessibilityLabel,
+                         icon: route.output.icon, tone: route.output == .speaker ? .selected : .neutral,
+                         size: size, action: onToggle)
             .disabled(!route.canToggleSpeaker)
-            .accessibilityLabel(route.accessibilityLabel)
     }
 }
 
 struct CallActionButton: View {
     enum Tone {
-        case neutral
-        case selected
-        case danger
-        case dangerSoft
-        case accept
+        case neutral, selected, danger, dangerSoft, accept
+
+        var solidFill: Color {
+            switch self {
+            case .neutral: return Color(red: 0.23, green: 0.20, blue: 0.23)
+            case .selected: return Color(red: 0.94, green: 0.75, blue: 0.66)
+            case .danger: return Color(red: 0.62, green: 0.15, blue: 0.23)
+            case .dangerSoft: return Color(red: 0.36, green: 0.23, blue: 0.29)
+            case .accept: return Color(red: 0.60, green: 0.84, blue: 0.70)
+            }
+        }
+
+        var ink: Color {
+            switch self {
+            case .selected: return Color(red: 0.16, green: 0.09, blue: 0.09)
+            case .accept: return Color(red: 0.07, green: 0.19, blue: 0.13)
+            default: return .white
+            }
+        }
     }
 
     let label: String
+    var spokenLabel: String? = nil
     let icon: String
     let tone: Tone
     let size: CGFloat
     let action: () -> Void
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
-
-    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
-    private var accent: Color { PulseSeasonControl.color(.action, for: botanicalTheme) ?? .white }
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.isEnabled) private var enabled
 
     var body: some View {
-        VStack(spacing: 8) {
-            Button {
-                PulseHaptics.tap()
-                action()
-            } label: {
-                Image(systemName: icon)
-                    .font(.system(size: size * 0.38, weight: .semibold))
-                    .foregroundStyle(foreground)
-                    .frame(width: size, height: size)
-                    .background(Circle().fill(fill))
-                    .overlay(Circle().strokeBorder(border, lineWidth: 1))
-                    .shadow(color: shadowColor, radius: 12, y: 6)
+        let diameter = min(max(size, 48), 64)
+        let themed = botanicalTheme != .glass && botanicalTheme.seasonalAppearance != nil
+        let fill: Color = {
+            if themed && tone == .neutral { return PulseTheme.emberChrome }
+            if themed && tone == .selected {
+                return PulseUiTheme.tokens(for: botanicalTheme, dark: true).accent.color
             }
-            .buttonStyle(CallPressStyle())
-            .accessibilityLabel(label)
-            .accessibilityAddTraits(tone == .selected ? .isSelected : [])
-            Text(label)
-                .font(.caption2.weight(.medium))
-                .foregroundStyle(Color(white: 0.65))
+            return tone.solidFill
+        }()
+        Button {
+            PulseHaptics.tap()
+            action()
+        } label: {
+            VStack(spacing: 4) {
+                Image(systemName: icon)
+                    .font(.system(size: diameter * 0.36, weight: .medium))
+                    .foregroundStyle(tone.ink)
+                    .frame(width: diameter, height: diameter)
+                    .background(fill, in: Circle())
+                    .overlay {
+                        if raised || contrast == .increased {
+                            Circle().strokeBorder(tone.ink.opacity(0.72), lineWidth: 1.5)
+                                .allowsHitTesting(false)
+                        }
+                    }
+                    .accessibilityHidden(true)
+                Text(label)
+                    .font(.caption.weight(tone == .danger || tone == .accept ? .semibold : .medium))
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .foregroundStyle(Color.white.opacity(enabled ? 1 : 0.72))
+                    .padding(.horizontal, 5)
+                    .padding(.vertical, 3)
+                    .background(Color.black.opacity(0.70), in: RoundedRectangle(cornerRadius: 8))
+            }
+            .frame(minWidth: 48, minHeight: 48)
+            .contentShape(Rectangle())
         }
-    }
-
-    private var foreground: Color {
-        tone == .selected ? Color(red: 0.15, green: 0.10, blue: 0.08) : .white
-    }
-
-    private var fill: Color {
-        switch tone {
-        case .neutral: return seasonal ? PulseTheme.emberChrome.opacity(0.86) : Color.white.opacity(0.14)
-        case .selected: return accent
-        case .danger: return PulseTheme.rose500.opacity(0.92)
-        case .dangerSoft: return PulseTheme.rose500.opacity(0.30)
-        case .accept: return PulseTheme.emerald.opacity(0.92)
-        }
-    }
-
-    private var border: Color {
-        switch tone {
-        case .neutral: return seasonal ? accent.opacity(0.26) : Color.white.opacity(0.16)
-        case .selected: return accent.opacity(0.58)
-        case .danger: return PulseTheme.rose500.opacity(0.4)
-        case .dangerSoft: return PulseTheme.rose500.opacity(0.4)
-        case .accept: return PulseTheme.emerald500.opacity(0.4)
-        }
-    }
-
-    private var shadowColor: Color {
-        switch tone {
-        case .danger: return PulseTheme.rose500.opacity(0.45)
-        case .accept: return PulseTheme.emerald500.opacity(0.5)
-        default: return .black.opacity(0.3)
-        }
+        .buttonStyle(CallPressStyle())
+        .accessibilityLabel(spokenLabel ?? label)
+        .accessibilityAddTraits(tone == .selected ? [.isSelected] : [])
     }
 }
 
-/// Call-button press feedback (scale 0.9 spring, web whileTap parity).
+/// A change in opacity provides press feedback without moving any hit targets.
 struct CallPressStyle: ButtonStyle {
     private var motion = CallMotionPreferences()
     init() {}
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(!motion.quiet && configuration.isPressed ? 0.9 : 1)
-            .opacity(motion.quiet && configuration.isPressed ? 0.82 : 1)
-            // Section 15 reduced-motion: press state still applies, the bounce does not.
-            .animation(motion.quiet ? nil : .spring(response: 0.25, dampingFraction: 0.6), value: configuration.isPressed)
+            .opacity(configuration.isPressed ? 0.83 : 1)
+            .animation(motion.quiet ? nil : .easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }

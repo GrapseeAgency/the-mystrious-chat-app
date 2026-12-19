@@ -71,7 +71,9 @@ struct UpdatesReaderView: View {
             case .compose(let target): UpdateTextComposer(target:target,session:session,onPosted:{ completedRoot in
                 if let completedRoot {sheet = .discussion(completedRoot)} else if target.kind == .reply,let root=target.post {sheet = .discussion(root)}else{sheet=nil;change=UpdateReaderChange(kind:"published")}
             })
-            case .discussion(let root): UpdateDiscussionSheet(session:session,root:root,onEdited:{
+            case .discussion(let root): UpdateDiscussionSheet(session:session,root:root,onPrivateLike:{ id,value in
+                change=UpdateReaderChange(kind:"privateLike",anchor:id,enabled:value)
+            },onEdited:{
                 places[lane]=nil;returns[lane]=nil;change=UpdateReaderChange(kind:"owner")
             })
             case .owner(let target): UpdateOwnerSheet(session:session,target:target,onClose:{refresh in
@@ -92,7 +94,7 @@ struct UpdatesReaderView: View {
         if refresh {places[.forYou]=nil;places[.following]=nil;returns[.forYou]=nil;returns[.following]=nil;savedReturn=savedReturn.map{UpdateWindow(lane:$0.lane)};change=UpdateReaderChange(kind:"follow")}
     }
 }
-private struct UpdateReaderChange:Equatable {let kind:String;var anchor:String?=nil;let nonce=UUID()}
+private struct UpdateReaderChange:Equatable {let kind:String;var anchor:String?=nil;var enabled:Bool?=nil;let nonce=UUID()}
 private struct UpdateFeedback {let id:String;var signal:UpdateSignal?=nil;var restoreEnabled:Bool=false}
 private struct UpdateAuthorAction: Identifiable {
     let author:UpdateAuthor; let block:Bool
@@ -185,7 +187,7 @@ private struct UpdatesLaneView: View {
                 Button { sheet = .stories } label: {
                     ChatInk.updates.glyph(20).frame(width:44,height:44)
                         .foregroundStyle(accent).background(soft ? PulseSoftSurface.control : Color(uiColor:.secondarySystemBackground),in:Circle())
-                }.accessibilityLabel("Stories").accessibilityHint("View or share a 24-hour story.")
+                }.accessibilityLabel("Stories").accessibilityIdentifier("updates-live-stories").accessibilityHint("View or share a 24-hour story.")
                 Button {
                     let shown = rows.contains { $0.id == topVisible }
                     openPreferences(shown && (lane != .forYou || snapshot != nil)
@@ -314,7 +316,7 @@ private struct UpdatesLaneView: View {
                                 Spacer(minLength:6)
                                 ChatInk.photo.glyph(18).foregroundStyle(quiet)
                             }.padding(.horizontal,textInset).padding(.vertical,12).contentShape(Rectangle())
-                        }.buttonStyle(.plain).accessibilityLabel("Write an update").accessibilityHint("Opens the editor for text, photos, or video.")
+                        }.buttonStyle(.plain).accessibilityIdentifier("updates-feed-write").accessibilityLabel("Write an update").accessibilityHint("Opens the editor for text, photos, or video.")
                     }
                     ForEach(rows) { note in
                         laneArticle(note, textInset: textInset, mediaInset: mediaInset)
@@ -351,6 +353,10 @@ private struct UpdatesLaneView: View {
 
     private func applyReaderChange(_ fresh: UpdateReaderChange?) {
         guard let fresh else{return}
+        if fresh.kind=="privateLike",let id=fresh.anchor,let enabled=fresh.enabled {
+            if let index=rows.firstIndex(where:{$0.id==id}){rows[index].nodded=enabled}
+            return
+        }
         let rankChoices = fresh.kind=="controls" || fresh.kind=="interests"
         if (fresh.kind=="quoteReturn" || fresh.kind=="followedReplyReturn" || (fresh.kind=="savedReplyReturn" && lane == .saved)),let id=fresh.anchor {
             let anchor: [UpdateWindow] = (lane != .forYou || snapshot != nil) ? [UpdateWindow(lane:lane,snapshot:snapshot,anchor:id)] : []
@@ -650,23 +656,33 @@ private struct UpdateArticle: View {
                 if let root,note.kind != "reply" {
                     Button{open(.discussion(root))}label:{
                         HStack(spacing:5){ChatInk.message.glyph(18);Text("Reply")}.fixedSize(horizontal:true,vertical:false).padding(.horizontal,4).frame(minHeight:44)
-                    }.disabled(!enabled).accessibilityLabel("Open post and replies")
+                    }.disabled(!enabled).accessibilityIdentifier("updates-open-detail").accessibilityLabel("Open post and replies")
                     if note.kind != "quote" {Menu{
                         Button("Repost"){open(.compose(UpdateTarget(kind:.repost,post:root)))}
                         Button("Quote"){open(.compose(UpdateTarget(kind:.quote,post:root)))}
-                    }label:{HStack(spacing:5){Image(systemName:"arrow.2.squarepath").accessibilityHidden(true);Text("Repost")}.fixedSize(horizontal:true,vertical:false)
+                    }label:{HStack(spacing:5){ChatInk.repost.glyph(18);Text("Repost")}.fixedSize(horizontal:true,vertical:false)
                         .padding(.horizontal,4).frame(minHeight:44)}.disabled(!enabled)}
                 }
     }
     private var privateLike: some View {
-                Button {act(.nod,!note.nodded)} label:{
-                    HStack(spacing:5){ChatInk.heart.glyph(17);Text(note.nodded ? "Liked" : "Like")}.fixedSize(horizontal:true,vertical:false)
-                        .font(.subheadline.weight(.semibold)).padding(.horizontal,13).padding(.vertical,7)
-                        .foregroundStyle(note.nodded ? PulseSoftSurface.onAction : PulseSoftSurface.accent)
-                        .background(note.nodded ? PulseSoftSurface.accent : PulseSoftSurface.selected,in:Capsule())
-                        .frame(minHeight:44)
-                }.disabled(!enabled).accessibilityLabel(note.nodded ? "Remove private like" : "Like privately")
-                .accessibilityValue(note.nodded ? "Liked privately" : "Not liked")
+        UpdateLikeControl(liked:note.nodded,enabled:enabled){act(.nod,!note.nodded)}
+    }
+}
+private struct UpdateLikeControl:View {
+    let liked:Bool,enabled:Bool,onChange:()->Void
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.pulseRaisedContrast) private var highContrast
+    var body:some View {
+        let soft=theme == .glass && !highContrast
+        Button(action:onChange){
+            HStack(spacing:5){ChatInk.heart.glyph(17);Text(liked ? "Liked" : "Like")}.fixedSize(horizontal:true,vertical:false)
+                .font(.subheadline.weight(.semibold)).padding(.horizontal,13).padding(.vertical,7)
+                .foregroundStyle(soft ? (liked ? PulseSoftSurface.onAction : PulseSoftSurface.accent) : (liked ? Color(uiColor:.systemBackground) : Color.primary))
+                .background(soft ? (liked ? PulseSoftSurface.accent : PulseSoftSurface.selected) : (liked ? Color.primary : Color(uiColor:.secondarySystemBackground)),in:Capsule())
+                .overlay{if highContrast{Capsule().strokeBorder(.primary,lineWidth:1)}}
+                .frame(minHeight:44)
+        }.buttonStyle(.plain).disabled(!enabled).accessibilityIdentifier("updates-private-like")
+        .accessibilityLabel(liked ? "Remove private like" : "Like privately").accessibilityValue(liked ? "Liked privately" : "Not liked")
     }
 }
 struct UpdateImages: View {
@@ -684,18 +700,24 @@ struct UpdateImages: View {
         let m=items[index]
         VStack(alignment:.leading,spacing:4){
             if imageID==session.sessionGeneration.uuidString+":"+m.id, let image{
-                Image(uiImage:image).resizable().scaledToFit()
-                    .frame(maxWidth:.infinity).clipShape(RoundedRectangle(cornerRadius:16,style:.continuous)).accessibilityLabel(m.description.isEmpty ? "Update media" : m.description)
+                Button{playing=m}label:{
+                    Image(uiImage:image).resizable().scaledToFit()
+                        .frame(maxWidth:.infinity).clipShape(RoundedRectangle(cornerRadius:16,style:.continuous))
+                }.buttonStyle(.plain).accessibilityLabel(m.description.isEmpty ? (m.mime=="video/mp4" ? "Video preview":"Photo") : m.description)
+                .accessibilityHint(m.mime=="video/mp4" ? "Plays the video" : "Opens the photo")
             }
-            else if failed {Button("Picture unavailable · Retry"){retry+=1}}
+            else if m.mime=="video/mp4" && !m.hasPoster {Text("No video preview").font(.caption).foregroundStyle(.secondary)}
+            else if failed {Button("Picture unavailable · Retry"){retry+=1}.frame(minHeight:44)}
             else{ProgressView().accessibilityLabel("Loading picture")}
             if m.mime=="video/mp4"{Button("Play video",systemImage:"play.fill"){playing=m}.font(.subheadline)}
             if items.count>1 {HStack(spacing:9){Spacer();Button("Previous"){if items.indices.contains(index-1){selectedID=items[index-1].id}}.disabled(index==0)
                 Text(String(format:"%02d / %02d",index+1,items.count)).monospacedDigit().padding(.horizontal,7).padding(.vertical,3)
                     .background(.secondary.opacity(0.15),in:RoundedRectangle(cornerRadius:5))
                 Button("Next"){if items.indices.contains(index+1){selectedID=items[index+1].id}}.disabled(index+1>=items.count)}.font(.caption).frame(minHeight:44)}
-        }.sheet(item:$playing){chosen in
-            if items.contains(where:{$0.id==chosen.id && $0.mime=="video/mp4"}){
+        }.fullScreenCover(item:$playing){chosen in
+            if items.contains(where:{$0.id==chosen.id && ["image/jpeg","image/png"].contains($0.mime)}) {
+                UpdatePhotoLightbox(session:session,photos:items.filter{["image/jpeg","image/png"].contains($0.mime)},initial:chosen.id).id(session.sessionGeneration)
+            } else if items.contains(where:{$0.id==chosen.id && $0.mime=="video/mp4"}){
                 UpdateMovieSheet(session:session,id:chosen.id).id(session.sessionGeneration.uuidString+":"+chosen.id)
             }
         }.onChange(of:items.map(\.id)){_,ids in if let p=playing,!ids.contains(p.id){playing=nil} }
@@ -861,7 +883,7 @@ private struct UpdateTextComposer: View {
                 Text(postLabel).font(.subheadline.weight(.semibold)).padding(.horizontal,14).padding(.vertical,7)
                     .foregroundStyle(canSend ? PulseSoftSurface.onAction : PulseSoftSurface.quiet)
                     .background(canSend ? PulseSoftSurface.accent : PulseSoftSurface.control,in:Capsule())
-            }.buttonStyle(.plain).disabled(!canSend)}
+            }.buttonStyle(.plain).accessibilityIdentifier("updates-confirm-part").disabled(!canSend)}
         }}.disabled(busy).interactiveDismissDisabled(busy || dirty).privacySensitive()
         .sheet(isPresented:$editingLabels){UpdatesPostLabelsView(session:session,language:draftLanguage,topics:draftTopics){lang,topics in
             draftLanguage=lang;draftTopics=topics
@@ -914,7 +936,7 @@ private struct UpdateTextComposer: View {
                 Text(session.viewer?.id==session.api.userId ? (session.viewer?.name ?? "You") : "You").font(.headline)
                 if target.kind == .repost {Text("Share the original post with your audience.").foregroundStyle(.secondary)}
                 else {TextField(actualTarget.kind == .reply ? "Write your reply…" : (target.kind == .quote ? "Add your thoughts…" : "What’s happening?"),
-                    text:$bodyText,axis:.vertical).font(.title3).lineLimit(3...10).disabled(frozen)
+                    text:$bodyText,axis:.vertical).font(.title3).lineLimit(3...10).disabled(frozen).accessibilityIdentifier("updates-draft-body")
                     if bodyText.unicodeScalars.count>=4500 {Text(String(bodyText.unicodeScalars.count)+" / 5000").font(.caption).monospacedDigit()}
                 }
             }.frame(maxWidth:.infinity,alignment:.leading)
@@ -930,7 +952,7 @@ private struct UpdateTextComposer: View {
                     let number=(plan.waiting.firstIndex(where:{$0.id==part.id}) ?? 0)+plan.current+1
                     HStack {Text("Part "+String(number)).font(.headline);Spacer();Button("Remove"){plan.waiting.removeAll{$0.id==part.id}}.disabled(frozen)}
                     TextField("Continue the thought…",text:$part.text,axis:.vertical).lineLimit(2...8).disabled(frozen)
-                        .accessibilityLabel("Thread part "+String(number))
+                        .accessibilityLabel("Thread part "+String(number)).accessibilityIdentifier("updates-thread-draft-"+String(number))
                 }.padding(14).background(PulseSoftSurface.control,in:RoundedRectangle(cornerRadius:16))
             }
         }
@@ -942,7 +964,7 @@ private struct UpdateTextComposer: View {
             .accessibilityLabel("Add language or topics")
         if target.kind == .post && plan.canAppend {
             Button{plan.add()}label:{HStack(spacing:5){ChatInk.plus.glyph(17);Text("Add part")}.frame(minHeight:44)}
-                .disabled(frozen || !queue.isEmpty).accessibilityLabel("Add another thread part")
+                .disabled(frozen || !queue.isEmpty).accessibilityIdentifier("updates-add-part").accessibilityLabel("Add another thread part")
         }
     }
     private func acceptConfirmed(_ publishedID:String?) {
@@ -1084,12 +1106,12 @@ private struct UpdateAvatar: View {
     }
 }
 private enum UpdateReplyTool:Identifiable{
-    case write,manage(UpdateOwnerTarget),report(String,UUID)
-    var id:String{switch self{case .write:return "write";case .manage(let target):return "owner:"+target.id;case .report(let id,let epoch):return "report:"+id+":"+epoch.uuidString}}
+    case write,share(UpdatePublicationKind),manage(UpdateOwnerTarget),report(String,UUID)
+    var id:String{switch self{case .write:return "write";case .share(let kind):return "share:"+kind.rawValue;case .manage(let target):return "owner:"+target.id;case .report(let id,let epoch):return "report:"+id+":"+epoch.uuidString}}
 }
 private struct UpdateDiscussionSheet:View{
     @ObservedObject var session:PulseSession
-    let root:String,onEdited:()->Void
+    let root:String,onPrivateLike:(String,Bool)->Void,onEdited:()->Void
     @Environment(\.scenePhase) private var phase
     @State private var tool:UpdateReplyTool?
     @State private var headAfterSend=false
@@ -1102,6 +1124,8 @@ private struct UpdateDiscussionSheet:View{
     @State private var refresh=UUID()
     @State private var result:UpdateThreadPage?
     @State private var fullPost:UpdateNote?
+    @State private var likeJob:Task<Void,Never>?
+    @State private var liking=false
     @State private var message:String?
     @State private var busy=true
     private var cursor:String{history.last ?? ""}
@@ -1112,7 +1136,22 @@ private struct UpdateDiscussionSheet:View{
               session.ownsForegroundSignIn(session.api,epoch:session.sessionGeneration) else{return nil}
         return p
     }
-    private func clear(){fullPost=nil;result=nil;message=nil;busy=true}
+    private func clear(){likeJob?.cancel();likeJob=nil;liking=false;fullPost=nil;result=nil;message=nil;busy=true}
+    private func toggleLike(){
+        guard !liking,let p=verifiedPage,let current=fullPost,p.parent.confirms(current) else{return}
+        let client=session.api,epoch=session.sessionGeneration,scope=key,after = !current.nodded
+        liking=true
+        likeJob=Task{@MainActor in
+            do {try await client.markUpdate(root,signal:.nod,enabled:after)
+                guard !Task.isCancelled,key==scope,verifiedPage != nil,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
+                fullPost?.nodded=after;onPrivateLike(root,after)
+            } catch {
+                guard !Task.isCancelled,key==scope,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
+                saveNotice="Your like wasn’t confirmed. Refresh to check the current state."
+            }
+            liking=false
+        }
+    }
     private func first(afterSend:Bool=false){clear();clipped=false;headAfterSend=afterSend;reportReceived=false;history=[];refresh=UUID()}
     private func open(_ child:UpdateReplyTool){guard verifiedPage != nil else{return};clear();reportReceived=false;tool=child}
     var body:some View{NavigationStack{List{
@@ -1132,6 +1171,10 @@ private struct UpdateDiscussionSheet:View{
                     if !full.body.isEmpty {Text(full.body).font(.body)}
                     if !full.media.isEmpty {UpdateImages(session:session,items:full.media)}
                     if full.kind=="quote" {Text(full.original.map{$0.author.name+": "+$0.body+($0.truncated==true ? "…" : "")} ?? "Original unavailable").font(.subheadline).foregroundStyle(.secondary)}
+                    ViewThatFits(in:.horizontal){
+                        HStack(spacing:8){postTools(full);Spacer(minLength:4);UpdateLikeControl(liked:full.nodded,enabled:!liking,onChange:toggleLike)}
+                        VStack(alignment:.leading,spacing:4){postTools(full);UpdateLikeControl(liked:full.nodded,enabled:!liking,onChange:toggleLike)}
+                    }
                 } else {
                     if !page.parent.body.isEmpty{Text(page.parent.body+(page.parent.hasMore ? "…" : "")).font(.body)}
                     Text("Full post unavailable. Showing the verified preview.").font(.caption).foregroundStyle(.secondary)
@@ -1169,12 +1212,15 @@ private struct UpdateDiscussionSheet:View{
         case .write:UpdateTextComposer(target:UpdateTarget(kind:.reply,post:root),session:session,onPosted:{ _ in
             first(afterSend:true);tool=nil
         })
+        case .share(let kind):UpdateTextComposer(target:UpdateTarget(kind:kind,post:root),session:session,onPosted:{_ in
+            saveNotice=kind == .quote ? "Quote published." : "Repost published.";tool=nil;refresh=UUID()
+        })
         case .report(let id,let epoch):UpdateReportSheet(session:session,post:id,epoch:epoch,replyRoot:root,onSent:{reportReceived=true;tool=nil})
         case .manage(let target):UpdateOwnerSheet(session:session,target:target,onClose:{changed in
             if changed{onEdited()};tool=nil
         })
         }
-    }.onChange(of:phase){_,p in
+    }.onDisappear{likeJob?.cancel();likeJob=nil;liking=false}.onChange(of:phase){_,p in
         if p != .active {clear();switch tool{case .manage?,.report?:tool=nil;default:break}}
     }.task(id:key){
         let client=session.api,epoch=session.sessionGeneration,expected=key
@@ -1199,6 +1245,12 @@ private struct UpdateDiscussionSheet:View{
             }
         }
     }}
+    @ViewBuilder private func postTools(_ post:UpdateNote)->some View {
+        Button{open(.write)}label:{HStack(spacing:5){ChatInk.message.glyph(17);Text("Reply")}.fixedSize().frame(minHeight:44)}.buttonStyle(.plain)
+        if post.kind == "post" {
+            Menu {Button("Repost"){open(.share(.repost))};Button("Quote"){open(.share(.quote))}} label:{HStack(spacing:5){ChatInk.repost.glyph(17);Text("Repost")}.fixedSize().frame(minHeight:44)}
+        }
+    }
 }
 private enum UpdateOwnerConfirm {case reload,restrict,delete,discard}
 private struct UpdateOwnerSheet:View{

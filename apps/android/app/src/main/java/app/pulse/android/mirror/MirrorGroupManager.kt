@@ -30,9 +30,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -49,6 +51,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -66,11 +69,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -237,12 +250,6 @@ internal fun MirrorGroupManagerSheet(
             note = ""
         }
     }
-    LaunchedEffect(actionError) {
-        if (actionError.isNotEmpty()) {
-            delay(3_500)
-            actionError = ""
-        }
-    }
 
     fun <T> act(onSuccess: (T) -> Unit, refreshAfterSuccess: Boolean = true, work: suspend () -> Result<T>) {
         if (actionPending) return
@@ -279,16 +286,25 @@ internal fun MirrorGroupManagerSheet(
         otherNameOf(members, viewerId) ?: "Chat"
     }
 
+    val reviewedModalVisible = meta != null && isGroup && modal != MgrModal.None
+    LaunchedEffect(meta, isGroup, actionPending) {
+        if (!actionPending && (meta == null || !isGroup)) {
+            modal = MgrModal.None
+            memberAction = null
+        }
+    }
+    val coveredByManagerOverlay = reviewedModalVisible || memberAction != null || leaderboardsOpen || tournamentOpen
     Box(
         Modifier
             .fillMaxSize()
-            .background(MirrorArt.Bg)
+            .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(MirrorArt.Bg)))
             .statusBarsPadding()
             .navigationBarsPadding()
             .imePadding(),
     ) {
-        Column(Modifier.fillMaxSize()) {
-            // header - web GroupInfoSheet header
+        Column(Modifier.fillMaxSize().then(if (coveredByManagerOverlay) Modifier.clearAndSetSemantics {} else Modifier)
+            .semantics { paneTitle = if (isGroup) "Group manager" else "Chat info" }) {
+            // Header remains visible through directory failures and long rosters.
             Row(
                 Modifier
                     .fillMaxWidth()
@@ -302,13 +318,14 @@ internal fun MirrorGroupManagerSheet(
                 Text(
                     if (isGroup) "Group info" else "Chat info",
                     color = MirrorArt.Text,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.semantics { heading() },
                 )
             }
 
             if (actionPending) {
-                Text("Updating group…", color = MirrorArt.TextSoft, fontSize = 12.sp, modifier = Modifier.padding(16.dp))
+                Text("Updating group…", color = BotanicalChrome.muted, fontSize = 13.sp,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp).semantics { liveRegion = LiveRegionMode.Polite })
             }
             if (meta == null && !loadError) {
                 MgrSkeleton()
@@ -328,14 +345,15 @@ internal fun MirrorGroupManagerSheet(
                         memberCount = members.size,
                         adminCount = members.count { it.role == "admin" },
                         isChannel = isChannel,
-                        gradientId = conversationId,
+                        groupId = conversationId,
+                        photo = (meta?.photo ?: liveConvo?.avatar).takeIf { conversationId.startsWith("g_") },
                     )
                     Spacer(Modifier.height(12.dp))
                     MgrActionTiles(
-                        isAdmin = isAdmin,
-                        onAdd = { if (!actionPending) modal = MgrModal.Add },
-                        onRename = { if (!actionPending) modal = MgrModal.Rename },
-                        onLeave = { if (!actionPending) modal = MgrModal.Leave },
+                        isAdmin = isAdmin, enabled = !actionPending && ownsRoster(), channel = isChannel,
+                        onAdd = { if (!actionPending) { actionError = ""; modal = MgrModal.Add } },
+                        onRename = { if (!actionPending) { actionError = ""; modal = MgrModal.Rename } },
+                        onLeave = { if (!actionPending) { actionError = ""; modal = MgrModal.Leave } },
                     )
                     Spacer(Modifier.height(12.dp))
                     MgrWebhooksSection(
@@ -365,7 +383,8 @@ internal fun MirrorGroupManagerSheet(
                         presence = presence,
                         viewerId = viewerId,
                         isAdmin = isAdmin,
-                        onManage = { if (!actionPending) memberAction = it },
+                        canManage = !actionPending && ownsRoster(),
+                        onManage = { if (!actionPending && ownsRoster()) { actionError = ""; memberAction = it } },
                         onOpenUser = onOpenUser,
                     )
                     Spacer(Modifier.height(24.dp))
@@ -389,7 +408,7 @@ internal fun MirrorGroupManagerSheet(
                     val reviewedName = remember(conversationId, membershipEpoch) { title }
                     MgrRenameModal(
                     currentName = reviewedName,
-                    pending = actionPending,
+                    pending = actionPending, error = actionError,
                     onClose = { modal = MgrModal.None },
                     onConfirm = { name ->
                         act(onSuccess = { note = "Group renamed" }) {
@@ -426,7 +445,7 @@ internal fun MirrorGroupManagerSheet(
                         "You'll stop receiving messages. If you're the last admin, the longest-standing member is promoted automatically.",
                     confirmLabel = if (isChannel) "Leave channel" else "Leave group",
                     destructive = true,
-                    pending = actionPending,
+                    pending = actionPending, error = actionError,
                     onClose = { modal = MgrModal.None },
                     onConfirm = {
                         act(onSuccess = { _: app.pulse.domain.model.GroupLeave -> onLeft() }, refreshAfterSuccess = false) {
@@ -442,7 +461,7 @@ internal fun MirrorGroupManagerSheet(
                         body = "Admins can rename the group, add and remove members, and toggle announcement mode.",
                         confirmLabel = "Promote",
                         destructive = false,
-                        pending = actionPending,
+                        pending = actionPending, error = actionError,
                         onClose = { modal = MgrModal.None },
                         onConfirm = {
                             act(onSuccess = { note = "Member promoted" }) {
@@ -461,7 +480,7 @@ internal fun MirrorGroupManagerSheet(
                         body = "They lose admin powers. A group always keeps at least one admin.",
                         confirmLabel = "Demote",
                         destructive = false,
-                        pending = actionPending,
+                        pending = actionPending, error = actionError,
                         onClose = { modal = MgrModal.None },
                         onConfirm = {
                             act(onSuccess = { note = "Member demoted" }) {
@@ -480,7 +499,7 @@ internal fun MirrorGroupManagerSheet(
                         body = if (conversationId.startsWith("g_")) "They lose access and cannot rejoin with a link." else "They lose access to this chat.",
                         confirmLabel = "Remove",
                         destructive = true,
-                        pending = actionPending,
+                        pending = actionPending, error = actionError,
                         onClose = { modal = MgrModal.None },
                         onConfirm = {
                             act(onSuccess = { note = "Removed from the group" }) {
@@ -495,14 +514,14 @@ internal fun MirrorGroupManagerSheet(
                 MgrModal.None -> Unit
             }
         }
-        if (actionError.isNotEmpty()) {
+        if (actionError.isNotEmpty() && !reviewedModalVisible) {
             Text(
                 actionError,
                 color = MgrInk.Rose,
                 fontSize = 12.sp,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(16.dp),
+                    .padding(16.dp).semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
 
@@ -567,167 +586,75 @@ private fun MgrHero(
     memberCount: Int,
     adminCount: Int,
     isChannel: Boolean,
-    gradientId: String,
+    groupId: String,
+    photo: String?,
 ) {
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
-            .background(Brush.verticalGradient(MirrorArt.groupGradient(gradientId)))
-            .padding(20.dp),
-    ) {
-        // decorative blur circles (web -right-10 -top-12 / -bottom-14 -left-8)
-        Box(
-            Modifier
-                .align(Alignment.TopEnd)
-                .size(120.dp)
-                .clip(CircleShape)
-                .background(MgrInk.White15),
-        )
-        Box(
-            Modifier
-                .align(Alignment.BottomStart)
-                .size(110.dp)
-                .clip(CircleShape)
-                .background(MgrInk.Black10),
-        )
-        Row(
-            Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(
-                Modifier
-                    .size(72.dp)
-                    .clip(RoundedCornerShape(22.dp))
-                    .border(2.dp, MgrInk.White40, RoundedCornerShape(22.dp))
-                    .background(MgrInk.Black10),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    MirrorArt.initials(name),
-                    color = Color.White,
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Black,
-                )
-            }
-            Spacer(Modifier.width(16.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    name,
-                    color = Color.White,
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    "$memberCount ${if (memberCount == 1) "member" else "members"} · $adminCount ${if (adminCount == 1) "admin" else "admins"}",
-                    color = MgrInk.White85,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium,
-                )
-                if (isChannel) {
-                    Spacer(Modifier.height(6.dp))
-                    Row(
-                        Modifier
-                            .clip(CircleShape)
-                            .border(1.dp, MgrInk.White25, CircleShape)
-                            .background(MgrInk.Black25)
-                            .padding(horizontal = 8.dp, vertical = 3.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        MirrorLucideIcon("LMegaphone", tint = Color.White, modifier = Modifier.size(10.dp))
-                        Text(
-                            "Announcements only",
-                            color = Color.White,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            letterSpacing = 0.6.sp,
-                        )
-                    }
-                }
+    val shape = RoundedCornerShape(20.dp)
+    Column(Modifier.fillMaxWidth().clip(shape).background(BotanicalChrome.groupSurface)
+        .padding(14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(13.dp)) {
+            MirrorAvatar(name = name, color = null, isGroup = true, groupId = groupId, online = false,
+                showPresence = false, sizeDp = 62, cornerDp = 20, photo = photo,
+                modifier = Modifier.clearAndSetSemantics {})
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(name, color = BotanicalChrome.text, fontSize = 21.sp, lineHeight = 26.sp,
+                    fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.semantics { heading() })
+                Text("$memberCount ${if (memberCount == 1) "member" else "members"} · $adminCount ${if (adminCount == 1) "admin" else "admins"}",
+                    color = BotanicalChrome.muted, fontSize = 13.sp, lineHeight = 18.sp)
             }
         }
         if (isChannel) {
-            Spacer(Modifier.height(12.dp))
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                MirrorLucideIcon("LMegaphone", tint = MgrInk.White75, modifier = Modifier.size(13.dp))
-                Text(
-                    "Only admins can send messages while announcement mode is on.",
-                    color = MgrInk.White75,
-                    fontSize = 11.sp,
-                    lineHeight = 15.sp,
-                )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MirrorLucideIcon("LMegaphone", tint = BotanicalChrome.accent, modifier = Modifier.size(17.dp))
+                Text("Announcements only · only admins can send messages", color = BotanicalChrome.muted,
+                    fontSize = 13.sp, lineHeight = 18.sp)
             }
         }
     }
 }
 
-// action tiles =============================================================
-
 @Composable
 private fun MgrActionTiles(
-    isAdmin: Boolean,
-    onAdd: () -> Unit,
-    onRename: () -> Unit,
-    onLeave: () -> Unit,
+    isAdmin: Boolean, enabled: Boolean, channel: Boolean,
+    onAdd: () -> Unit, onRename: () -> Unit, onLeave: () -> Unit,
 ) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (isAdmin) {
-            MgrTile(label = "Add member", onClick = onAdd, destructive = false) {
-                MirrorLucideIcon("LUserRoundPlus", tint = MirrorArt.TextSoft, modifier = Modifier.size(20.dp))
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val stacked = maxWidth < (310f * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)).dp
+        val leave = if (channel) "Leave channel" else "Leave group"
+        if (stacked && isAdmin) Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            MgrTile("Add member", "LUserRoundPlus", onAdd, enabled, Modifier.fillMaxWidth())
+            MgrTile("Rename", "LPencilLine", onRename, enabled, Modifier.fillMaxWidth())
+            MgrTile(leave, "LLogOut", onLeave, enabled, Modifier.fillMaxWidth(), destructive = true)
+        } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            if (isAdmin) {
+                MgrTile("Add member", "LUserRoundPlus", onAdd, enabled, Modifier.weight(1f))
+                MgrTile("Rename", "LPencilLine", onRename, enabled, Modifier.weight(1f))
             }
-            MgrTile(label = "Rename", onClick = onRename, destructive = false) {
-                MirrorLucideIcon("LPencilLine", tint = MirrorArt.TextSoft, modifier = Modifier.size(20.dp))
-            }
-        }
-        MgrTile(label = "Leave group", onClick = onLeave, destructive = true, wide = !isAdmin) {
-            MirrorLucideIcon("LLogOut", tint = MgrInk.RoseStrong, modifier = Modifier.size(20.dp))
+            MgrTile(leave, "LLogOut", onLeave, enabled, Modifier.weight(1f), destructive = true)
         }
     }
 }
 
 @Composable
-private fun RowScope.MgrTile(
-    label: String,
-    onClick: () -> Unit,
-    destructive: Boolean,
-    wide: Boolean = false,
-    icon: @Composable () -> Unit,
+private fun MgrTile(
+    label: String, icon: String, onClick: () -> Unit, enabled: Boolean, modifier: Modifier,
+    destructive: Boolean = false,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-    Column(
-        Modifier
-            .weight(if (wide) 1.4f else 1f)
-            .heightIn(min = 72.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(
-                when {
-                    destructive -> MgrInk.Rose10
-                    pressed -> MgrInk.Press
-                    else -> MgrInk.GlassTile
-                },
-            )
-            .border(1.dp, if (destructive) Color(0x40F43F5E) else MirrorArt.Hairline, RoundedCornerShape(16.dp))
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
-            .padding(8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        icon()
-        Spacer(Modifier.height(6.dp))
-        Text(
-            label,
-            color = if (destructive) MgrInk.RoseStrong else MirrorArt.TextSoft,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center,
-        )
+    val focused by interaction.collectIsFocusedAsState()
+    val shape = RoundedCornerShape(14.dp)
+    val ink = if (!enabled) BotanicalChrome.muted else if (destructive) Color(0xFFF9B3AE) else BotanicalChrome.text
+    Row(modifier.heightIn(min = 52.dp).clip(shape)
+        .background(if (pressed || focused) BotanicalChrome.pressedSurface else BotanicalChrome.groupSurface)
+        .then(if (focused) Modifier.border(1.dp, BotanicalChrome.accent, shape) else Modifier)
+        .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+        .padding(horizontal = 9.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally)) {
+        MirrorLucideIcon(icon, tint = ink, modifier = Modifier.size(17.dp))
+        Text(label, color = ink, fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium)
     }
 }
 
@@ -985,7 +912,7 @@ private fun MgrCreateWebhookModal(
     var name by remember { mutableStateOf("") }
     val trimmed = name.trim()
     val valid = trimmed.isNotEmpty() && trimmed.length <= WEBHOOK_NAME_MAX
-    MgrModalShell(onClose = onClose) {
+    MgrModalShell(title = "Create webhook", onClose = onClose, dismissEnabled = !pending) {
         Text("Create webhook", color = MirrorArt.Text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(4.dp))
         Text(
@@ -1510,6 +1437,7 @@ private fun MgrMembersCard(
     presence: Set<String>,
     viewerId: String,
     isAdmin: Boolean,
+    canManage: Boolean,
     onManage: (app.pulse.domain.model.ConversationMember) -> Unit,
     onOpenUser: (String) -> Unit,
 ) {
@@ -1568,6 +1496,7 @@ private fun MgrMembersCard(
                     isMe = isMe,
                     online = presence.contains(member.id),
                     isAdmin = isAdmin,
+                    canManage = canManage,
                     isTargetAdmin = member.role == "admin",
                     onOpenUser = { onOpenUser(member.id) },
                     onManage = { onManage(member) },
@@ -1585,84 +1514,44 @@ private fun MgrMemberRow(
     isMe: Boolean,
     online: Boolean,
     isAdmin: Boolean,
+    canManage: Boolean,
     isTargetAdmin: Boolean,
     onOpenUser: () -> Unit,
     onManage: () -> Unit,
 ) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 60.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .clickable(onClick = onOpenUser)
-            .padding(horizontal = 8.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        MirrorAvatar(
-            name = member.name,
-            color = member.color,
-            isGroup = false,
-            groupId = "",
-            online = online,
-            showPresence = true,
-            sizeDp = 44,
-            cornerDp = 22,
-        )
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(
-                    member.name,
-                    color = MirrorArt.Text,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+
+    val profile = remember(member.id) { MutableInteractionSource() }
+    val focused by profile.collectIsFocusedAsState()
+    val shape = RoundedCornerShape(14.dp)
+    Row(Modifier.fillMaxWidth().heightIn(min = 58.dp).padding(horizontal = 3.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        Row(Modifier.weight(1f).heightIn(min = 52.dp).clip(shape)
+            .then(if (focused) Modifier.border(1.dp, BotanicalChrome.accent, shape) else Modifier)
+            .clickable(interactionSource = profile, indication = null, role = Role.Button,
+                onClickLabel = "Open member profile", onClick = onOpenUser).padding(horizontal = 6.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+            MirrorAvatar(name = member.name, color = member.color, isGroup = false, groupId = "",
+                online = online, showPresence = true, sizeDp = 40, cornerDp = 20, modifier = Modifier.clearAndSetSemantics {})
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text(if (isMe) "${member.name} (you)" else member.name,
+                        color = BotanicalChrome.text, fontSize = 15.sp, lineHeight = 19.sp,
+                        fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false))
+                    MirrorVerifiedMark(member.verificationBadge)
+                }
+                val details = listOfNotNull(
+                    "Admin".takeIf { isTargetAdmin },
+                    handle?.trim()?.takeIf { it.isNotEmpty() }?.let { "@${it.trimStart('@')}" },
+                    if (lastSeenIso.isNullOrBlank()) "Last seen hidden" else "Active ${mgrStamp(lastSeenIso)}",
                 )
-                MirrorVerifiedMark(member.verificationBadge)
-                if (isMe) {
-                    Text("you", color = MirrorArt.Accent2, fontSize = 11.sp, fontWeight = FontWeight.Medium)
-                }
-                if (isTargetAdmin) {
-                    Row(
-                        Modifier
-                            .clip(CircleShape)
-                            .background(MgrInk.AmberSoft)
-                            .padding(horizontal = 6.dp, vertical = 2.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(2.dp),
-                    ) {
-                        MirrorLucideIcon("LCrown", tint = MirrorArt.Accent2, modifier = Modifier.size(10.dp))
-                        Text(
-                            "Admin",
-                            color = MirrorArt.Accent2,
-                            fontSize = 9.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 0.5.sp,
-                        )
-                    }
-                }
-            }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (!handle.isNullOrBlank()) {
-                    MirrorLucideIcon("LAtSign", tint = MirrorArt.Faint, modifier = Modifier.size(11.dp))
-                    Text(handle, color = MirrorArt.Faint, fontSize = 11.sp)
-                    Text("·", color = Color(0x33FFFFFF), fontSize = 11.sp)
-                }
-                Text(
-                    if (lastSeenIso.isNullOrBlank()) {
-                        "Last seen hidden"
-                    } else {
-                        "active ${mgrStamp(lastSeenIso)}"
-                    },
-                    color = MirrorArt.Faint,
-                    fontSize = 11.sp,
-                )
+                Text(details.joinToString(" · "), color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp,
+                    maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
         if (isAdmin && !isMe) {
-            MgrIconButton("Manage ${member.name}", onClick = onManage) {
-                MirrorLucideIcon("LKebab", tint = MirrorArt.Dim, modifier = Modifier.size(18.dp))
+            MgrIconButton("Manage ${member.name}", onClick = onManage.takeIf { canManage }) {
+                MirrorLucideIcon("LKebab", tint = BotanicalChrome.muted, modifier = Modifier.size(18.dp))
             }
         }
     }
@@ -1795,20 +1684,15 @@ private fun MgrIconButton(
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-    Box(
-        Modifier
-            .size(40.dp)
-            .clip(CircleShape)
-            .background(if (pressed) MgrInk.Press else Color.Transparent)
-            .clickable(
-                interactionSource = interaction,
-                indication = null,
-                enabled = onClick != null,
-                onClick = { onClick?.invoke() },
-            ),
-        contentAlignment = Alignment.Center,
-    ) {
-        content()
+    val focused by interaction.collectIsFocusedAsState()
+    val shape = RoundedCornerShape(14.dp)
+    Box(Modifier.size(48.dp).clip(shape)
+        .background(if (pressed || focused) BotanicalChrome.pressedSurface else Color.Transparent)
+        .then(if (focused) Modifier.border(1.dp, BotanicalChrome.accent, shape) else Modifier)
+        .clickable(interactionSource = interaction, indication = null, enabled = onClick != null,
+            role = Role.Button, onClick = { onClick?.invoke() }).semantics { contentDescription = label },
+        contentAlignment = Alignment.Center) {
+        Box(Modifier.clearAndSetSemantics {}) { content() }
     }
 }
 
@@ -1874,55 +1758,47 @@ private fun MgrPillButton(label: String, amber: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun MgrTextField(value: String, onValue: (String) -> Unit, placeholder: String, enabled: Boolean = true) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 44.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(MgrInk.GlassTile)
-            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(12.dp))
-            .padding(horizontal = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(Modifier.weight(1f)) {
-            if (value.isEmpty()) {
-                Text(placeholder, color = MirrorArt.Faint, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+private fun MgrTextField(
+    value: String, onValue: (String) -> Unit, placeholder: String,
+    enabled: Boolean = true, label: String = placeholder,
+) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(14.dp)
+    BasicTextField(
+        value = value, onValueChange = onValue, enabled = enabled, singleLine = true,
+        textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 14.sp, lineHeight = 19.sp),
+        cursorBrush = SolidColor(BotanicalChrome.accent),
+        modifier = Modifier.fillMaxWidth().onFocusChanged { focused = it.hasFocus }
+            .semantics { contentDescription = label.trimEnd('…', '.') },
+        decorationBox = { inner ->
+            Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(shape).background(BotanicalChrome.field)
+                .border(1.dp, if (focused) BotanicalChrome.accent else BotanicalChrome.border, shape)
+                .padding(horizontal = 12.dp, vertical = 8.dp), contentAlignment = Alignment.CenterStart) {
+                if (value.isEmpty()) Text(placeholder, color = BotanicalChrome.muted, fontSize = 14.sp,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics {})
+                inner()
             }
-            BasicTextField(
-                value = value,
-                onValueChange = onValue,
-                enabled = enabled,
-                singleLine = true,
-                textStyle = TextStyle(color = MirrorArt.Text, fontSize = 14.sp),
-                cursorBrush = SolidColor(MirrorArt.Accent),
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-    }
+        },
+    )
 }
 
 @Composable
-private fun MgrModalShell(onClose: () -> Unit, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(MgrInk.Scrim)
-            .clickable(onClick = onClose),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .widthIn(max = 340.dp)
-                .clip(RoundedCornerShape(20.dp))
-                .background(BotanicalChrome.control(MgrInk.Panel, 0xFF211824, 0xFF172425))
-                .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(20.dp))
-                .clickable(enabled = false) {}
-                .padding(20.dp),
-            content = content,
-        )
+private fun MgrModalShell(
+    title: String, onClose: () -> Unit, dismissEnabled: Boolean = true,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
+) {
+    androidx.activity.compose.BackHandler { if (dismissEnabled) onClose() }
+    BoxWithConstraints(Modifier.fillMaxSize().background(MgrInk.Scrim)
+        .statusBarsPadding().navigationBarsPadding().imePadding(), contentAlignment = Alignment.Center) {
+        Box(Modifier.matchParentSize().clickable(enabled = dismissEnabled, onClick = onClose).clearAndSetSemantics {})
+        val shape = RoundedCornerShape(21.dp)
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+            .widthIn(max = 420.dp).fillMaxWidth().heightIn(max = maxHeight)
+            .clip(shape).background(BotanicalChrome.sheet)
+            .then(if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier)
+            .semantics { paneTitle = title }
+            .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
+            .verticalScroll(rememberScrollState()).padding(15.dp), content = content)
     }
 }
 
@@ -1935,14 +1811,18 @@ private fun MgrConfirmModal(
     pending: Boolean,
     onClose: () -> Unit,
     onConfirm: () -> Unit,
+    error: String = "",
 ) {
-    MgrModalShell(onClose = onClose) {
-        Text(title, color = MirrorArt.Text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+    MgrModalShell(title = title, onClose = onClose, dismissEnabled = !pending) {
+        Text(title, color = BotanicalChrome.text, fontSize = 18.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.semantics { heading() })
         Spacer(Modifier.height(6.dp))
-        Text(body, color = MirrorArt.Faint, fontSize = 13.sp, lineHeight = 18.sp)
+        Text(body, color = BotanicalChrome.muted, fontSize = 14.sp, lineHeight = 20.sp)
+        if (error.isNotBlank()) Text(error, color = Color(0xFFF9B3AE), fontSize = 13.sp, lineHeight = 18.sp,
+            modifier = Modifier.padding(top = 6.dp).semantics { liveRegion = LiveRegionMode.Polite })
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MgrModalButton(label = "Cancel", destructive = false, enabled = true, pending = false, onClick = onClose, modifier = Modifier.weight(1f))
+            MgrModalButton(label = "Cancel", destructive = false, enabled = !pending, pending = false, onClick = onClose, modifier = Modifier.weight(1f))
             MgrModalButton(label = confirmLabel, destructive = destructive, enabled = !pending, pending = pending, onClick = onConfirm, modifier = Modifier.weight(1f))
         }
     }
@@ -1957,22 +1837,25 @@ private fun MgrModalButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val still = app.pulse.ui.LocalPulseReducedMotion.current
     val bg by animateColorAsState(
         targetValue = when {
-            !enabled -> Color(0x0FFFFFFF)
-            destructive -> MgrInk.RoseStrong
-            else -> MirrorArt.Accent
+            !enabled -> BotanicalChrome.groupSurface
+            destructive -> Color(0xFFF9B3AE)
+            else -> BotanicalChrome.accent
         },
+        animationSpec = if (still) androidx.compose.animation.core.snap() else androidx.compose.animation.core.tween(130),
         label = "mgrModalBtn",
     )
-    val ink = if (destructive) Color.White else Color(0xFF20150C)
+    val ink = if (enabled) app.pulse.ui.pulseInkOnAccent(bg) else BotanicalChrome.muted
     Row(
         modifier
-            .heightIn(min = 40.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(14.dp))
             .background(bg)
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 16.dp),
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .then(if (pending) Modifier.semantics { contentDescription = "$label, in progress" } else Modifier)
+            .padding(horizontal = 10.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {
@@ -1981,9 +1864,10 @@ private fun MgrModalButton(
         } else {
             Text(
                 label,
-                color = if (enabled) ink else MirrorArt.Faint,
+                color = ink,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
             )
         }
     }
@@ -2014,8 +1898,9 @@ private fun MgrAddModal(
         }
     }
 
-    MgrModalShell(onClose = onClose) {
-        Text("Add members", color = MirrorArt.Text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+    MgrModalShell(title = "Add members", onClose = onClose, dismissEnabled = !pending) {
+        Text("Add members", color = BotanicalChrome.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.semantics { heading() })
         Spacer(Modifier.height(4.dp))
         Text(
             "Pick people already on this Pulse. They start with no unread backlog.",
@@ -2069,8 +1954,8 @@ private fun MgrAddModal(
                             .fillMaxWidth()
                             .heightIn(min = 52.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .clickable(enabled = !pending) {
-                                selected = if (checked) selected - user.id else selected + user.id
+                            .toggleable(value = checked, enabled = !pending, role = Role.Checkbox) { selectedNow ->
+                                selected = if (selectedNow) selected + user.id else selected - user.id
                             }
                             .padding(horizontal = 8.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -2121,7 +2006,7 @@ private fun MgrAddModal(
         }
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MgrModalButton(label = "Cancel", destructive = false, enabled = true, pending = false, onClick = onClose, modifier = Modifier.weight(1f))
+            MgrModalButton(label = "Cancel", destructive = false, enabled = !pending, pending = false, onClick = onClose, modifier = Modifier.weight(1f))
             MgrModalButton(
                 label = if (selected.isEmpty()) "Add" else "Add ${selected.size}",
                 destructive = false,
@@ -2140,12 +2025,14 @@ private fun MgrRenameModal(
     pending: Boolean,
     onClose: () -> Unit,
     onConfirm: (String) -> Unit,
+    error: String = "",
 ) {
-    var name by remember { mutableStateOf(currentName) }
+    var name by remember(currentName) { mutableStateOf(currentName) }
     val trimmed = name.trim()
     val valid = trimmed.isNotEmpty() && trimmed.length <= GROUP_NAME_MAX && trimmed != currentName
-    MgrModalShell(onClose = onClose) {
-        Text("Rename group", color = MirrorArt.Text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+    MgrModalShell(title = "Rename group", onClose = onClose, dismissEnabled = !pending) {
+        Text("Rename group", color = BotanicalChrome.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.semantics { heading() })
         Spacer(Modifier.height(4.dp))
         Text(
             "Visible to every member. 1-$GROUP_NAME_MAX characters.",
@@ -2163,9 +2050,11 @@ private fun MgrRenameModal(
                 .padding(top = 4.dp),
             textAlign = TextAlign.End,
         )
+        if (error.isNotBlank()) Text(error, color = Color(0xFFF9B3AE), fontSize = 13.sp, lineHeight = 18.sp,
+            modifier = Modifier.padding(top = 6.dp).semantics { liveRegion = LiveRegionMode.Polite })
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MgrModalButton(label = "Cancel", destructive = false, enabled = true, pending = false, onClick = onClose, modifier = Modifier.weight(1f))
+            MgrModalButton(label = "Cancel", destructive = false, enabled = !pending, pending = false, onClick = onClose, modifier = Modifier.weight(1f))
             MgrModalButton(
                 label = "Save name",
                 destructive = false,

@@ -39,6 +39,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -61,6 +62,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.heading
@@ -274,6 +279,12 @@ internal fun MirrorHome(
     val actionRepository = repository?.boundToCurrentAccount()
     val actionScope = rememberCoroutineScope()
     val actionContext = androidx.compose.ui.platform.LocalContext.current
+    // Cache the one-time request outside the lazy header: scrolling back to
+    // it must not steal the keyboard after the user moves focus elsewhere.
+    val searchFocus = remember { FocusRequester() }
+    var requestSearchOnEntry by remember(searching) { mutableStateOf(searching) }
+    var editorFocused by remember(searching) { mutableStateOf(false) }
+    val largeSearchType = LocalDensity.current.fontScale >= 1.45f
     var pendingRows by remember { mutableStateOf(emptySet<String>()) }
     fun changeRow(id: String, work: suspend (PulseRepository) -> Result<Unit>) {
         val api = actionRepository ?: return
@@ -327,58 +338,65 @@ internal fun MirrorHome(
         item {
             Column(Modifier.widthIn(max = maxW)) {
                 if (searching) {
-                    // Search pill - web: h-10 rounded-full bg-white/[0.07] ring-hairline px-4
+                    LaunchedEffect(searching) {
+                        if (requestSearchOnEntry) {
+                            requestSearchOnEntry = false
+                            searchFocus.requestFocus()
+                        }
+                    }
                     Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 8.dp),
+                        Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
+                        val fieldShape = RoundedCornerShape(17.dp)
                         Row(
-                            Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp)
-                                .clip(RoundedCornerShape(17.dp))
-                                .background(BotanicalChrome.composerField)
-                                .padding(start = 14.dp, end = 4.dp),
+                            Modifier.weight(1f).heightIn(min = 48.dp)
+                                .clip(fieldShape).background(BotanicalChrome.composerField)
+                                .then(if (editorFocused) Modifier.border(1.dp, BotanicalChrome.composerFocus, fieldShape) else Modifier)
+                                .padding(start = if (largeSearchType) 10.dp else 14.dp, end = 4.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(if (largeSearchType) 2.dp else 8.dp),
                         ) {
-                            MirrorLucideIcon("LSearch", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
-                            Box(Modifier.weight(1f)) {
-                                if (searchQuery.isBlank()) {
-                                    Text("Search chats and messages…", color = MirrorArt.Faint, fontSize = 14.sp)
-                                }
-                                BasicTextField(
-                                    value = searchQuery,
-                                    onValueChange = onSearchQuery,
-                                    singleLine = true,
-                                    textStyle = TextStyle(color = MirrorArt.Text, fontSize = 14.sp),
-                                    cursorBrush = SolidColor(MirrorArt.Accent),
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-                            }
-                            if (searchQuery.isNotEmpty()) {
-                                Box(
-                                    Modifier
-                                        .size(48.dp)
-                                        .clip(RoundedCornerShape(14.dp))
-                                        .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = "Clear search") { onSearchQuery("") },
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    MirrorLucideIcon("LX", tint = MirrorArt.Dim, modifier = Modifier.size(14.dp))
-                                }
-                            }
+                            if (!largeSearchType) MirrorLucideIcon("LSearch", tint = BotanicalChrome.muted, modifier = Modifier.size(16.dp))
+                            BasicTextField(
+                                value = searchQuery,
+                                onValueChange = onSearchQuery,
+                                singleLine = true,
+                                textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 15.sp),
+                                cursorBrush = SolidColor(BotanicalChrome.accent),
+                                modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                                    .focusRequester(searchFocus).onFocusChanged { editorFocused = it.isFocused }
+                                    .semantics { contentDescription = "Search chats and messages" },
+                                decorationBox = { input ->
+                                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
+                                        if (searchQuery.isEmpty()) Text("Search chats and messages…",
+                                            color = BotanicalChrome.muted, fontSize = 15.sp, maxLines = 1,
+                                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                            modifier = Modifier.clearAndSetSemantics {})
+                                        input()
+                                    }
+                                },
+                            )
+                            if (searchQuery.isNotEmpty()) Box(
+                                Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
+                                    .semantics { contentDescription = "Clear search" }
+                                    .clickable(role = androidx.compose.ui.semantics.Role.Button) {
+                                        onSearchQuery(""); searchFocus.requestFocus()
+                                    },
+                                contentAlignment = Alignment.Center,
+                            ) { MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(14.dp)) }
                         }
                         Box(
-                            Modifier
-                                .size(48.dp)
+                            Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                                 .clip(RoundedCornerShape(14.dp))
-                                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = "Close search", onClick = onCloseSearch),
+                                .semantics { contentDescription = "Cancel search" }
+                                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onCloseSearch),
                             contentAlignment = Alignment.Center,
                         ) {
-                            MirrorLucideIcon("LX", tint = MirrorArt.Dim, modifier = Modifier.size(20.dp))
+                            if (largeSearchType) MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.accent, modifier = Modifier.size(18.dp))
+                            else Text("Cancel", color = BotanicalChrome.accent, fontSize = 14.sp,
+                                fontWeight = FontWeight.Medium, modifier = Modifier.clearAndSetSemantics {})
                         }
                     }
                 } else {

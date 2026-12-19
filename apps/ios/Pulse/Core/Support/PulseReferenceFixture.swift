@@ -217,6 +217,8 @@ enum PulseReferenceFixture {
         guard request.value(forHTTPHeaderField: "Authorization") == "Bearer " + token else {
             return json(["error": "Synthetic credential required"], status: 401)
         }
+        if PulseUpdatesFixture.enabled,segments.starts(with:["api","v2","updates"]),
+           let updates=PulseUpdatesFixture.response(request,segments,query:query,owner:owner,image:media[asset(1)]){return updates}
         if request.httpMethod == "GET" {
             switch path {
             case "/api/conversations":

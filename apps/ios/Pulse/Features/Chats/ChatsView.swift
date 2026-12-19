@@ -916,6 +916,7 @@ private struct ChatsHeaderBar: View {
 
                 Button(action: onStartSearch) { ChatInk.search.medallion() }
                     .buttonStyle(.plain).accessibilityLabel("Start searching")
+                    .accessibilityIdentifier("native-inbox-search-open")
                 Button(action: onCamera) { ChatInk.camera.medallion() }
                     .buttonStyle(.plain).accessibilityLabel("Create a story")
 
@@ -1028,8 +1029,8 @@ private extension PulseTheme {
     }
 }
 
-/// Search mode - glass pill with a live text field, springing clear button,
-/// emerald focus halo, ghost close. Web §3b.
+/// One native editor throughout a search. Clear edits the draft; Cancel exits.
+/// The field keeps its authored seasonal material and expands with Dynamic Type.
 private struct SearchHeaderBar: View {
     @Binding var query: String
     @Binding var focused: Bool
@@ -1042,12 +1043,23 @@ private struct SearchHeaderBar: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private var hot: Bool { focused && !query.isEmpty }
+    @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var systemContrast
+    private var seasonal: Bool { theme.usesSeasonalChatChrome }
+    private var ink: Color { seasonal ? PulseTheme.emberText : PulseSoftSurface.ink }
+    private var quietInk: Color { seasonal ? PulseTheme.emberDim : PulseSoftSurface.quiet }
+    private var actionInk: Color { seasonal ? PulseTheme.emberGlowTop : PulseSoftSurface.accent }
+    private var strong: Bool { raised || systemContrast == .increased }
+    private var still: Bool { reduceMotion || PulseMotion.reduceMotion }
 
     var body: some View {
         HStack(spacing: 8) {
             HStack(spacing: 10) {
-                ChatInk.search.glyph(16).foregroundStyle(PulseSoftSurface.quiet)
+                if !textSize.isAccessibilitySize {
+                    ChatInk.search.glyph(16).foregroundStyle(quietInk)
+                }
                 TextField(
                     "Search chats and messages",
                     text: Binding(
@@ -1055,42 +1067,62 @@ private struct SearchHeaderBar: View {
                         set: { onQueryChange($0) },
                     ),
                 )
-                .font(.system(size: 14))
-                .foregroundStyle(PulseSoftSurface.ink)
+                .font(.subheadline)
+                .foregroundStyle(ink)
+                .tint(actionInk)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
                 .focused($keyFocus)
+                .onAppear { if focused { keyFocus = true } }
                 .onChange(of: keyFocus) { focused = $0 }
                 .onChange(of: focused) { keyFocus = $0 }
-                .accessibilityLabel("Search conversations")
+                .accessibilityLabel("Search chats and messages")
+                .accessibilityIdentifier("native-inbox-search-editor")
 
                 if !query.isEmpty {
                     Button {
                         onQueryChange("")
+                        keyFocus = true
                     } label: {
-                        ChatInk.close.glyph(13).foregroundStyle(PulseSoftSurface.quiet)
+                        ChatInk.close.glyph(13).foregroundStyle(quietInk)
                             .frame(width: 44, height: 44).contentShape(Rectangle())
                     }
                     .buttonStyle(PulseButtonStyle())
                     .accessibilityLabel("Clear search")
-                    .transition(.scale(scale: 0.4).combined(with: .opacity))
+                    .accessibilityIdentifier("native-inbox-search-clear")
+                    .transition(still ? .identity : .opacity)
                 }
             }
             .padding(.leading, 16)
             .padding(.trailing, 10)
             .frame(minHeight: 44)
             .frame(maxWidth: .infinity)
-            .background(PulseSoftSurface.panel, in: RoundedRectangle(cornerRadius: 16))
-            .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(
-                hot ? PulseSoftSurface.strongStroke : PulseSoftSurface.stroke).allowsHitTesting(false) }
-            .animation(.pulse(.pulseSoft, reduceMotion: reduceMotion), value: hot)
-            .animation(.pulse(.pulseBouncy, reduceMotion: reduceMotion), value: query.isEmpty)
+            .background {
+                let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+                if seasonal { shape.fill(PulseTheme.seasonalSurfaceMaterial()) }
+                else { shape.fill(PulseSoftSurface.panel) }
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(focused || strong ? actionInk.opacity(strong ? 0.85 : 0.58)
+                                    : (seasonal ? PulseTheme.hairlineStrong : PulseSoftSurface.stroke))
+                    .allowsHitTesting(false)
+            }
+            .animation(still ? nil : .easeOut(duration: 0.13), value: focused)
+            .animation(still ? nil : .easeOut(duration: 0.13), value: query.isEmpty)
 
             Button(action: onClose) {
-                ChatInk.close.medallion()
+                Group {
+                    if textSize.isAccessibilitySize { ChatInk.back.glyph(17) }
+                    else { Text("Cancel").font(.subheadline.weight(.medium)) }
+                }
+                .foregroundStyle(actionInk)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
             }
-            .buttonStyle(PulseButtonStyle())
-            .accessibilityLabel("Close search")
+            .buttonStyle(.plain)
+            .accessibilityLabel("Cancel search")
+            .accessibilityIdentifier("native-inbox-search-cancel")
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)

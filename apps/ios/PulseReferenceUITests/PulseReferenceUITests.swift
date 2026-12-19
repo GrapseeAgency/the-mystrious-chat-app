@@ -106,6 +106,41 @@ final class PulseReferenceUITests: XCTestCase {
     }
 
     @MainActor
+    func testInboxSearchClearIsDistinctFromCancel() throws {
+        let app = try launch()
+        let open = control(app, "native-inbox-search-open")
+        require(open)
+        open.tap()
+        let editor = control(app, "native-inbox-search-editor")
+        let clear = control(app, "native-inbox-search-clear")
+        let cancel = control(app, "native-inbox-search-cancel")
+        require(editor)
+        require(cancel)
+        XCTAssertTrue(editor.isHittable)
+        editor.tap()
+        editor.typeText("ivy")
+        require(clear)
+        XCTAssertTrue(clear.isHittable && cancel.isHittable)
+        XCTAssertNotEqual(clear.label, cancel.label)
+        for action in [clear, cancel] {
+            XCTAssertGreaterThanOrEqual(action.frame.width, 44)
+            XCTAssertGreaterThanOrEqual(action.frame.height, 44)
+        }
+        XCTAssertLessThanOrEqual(clear.frame.intersection(cancel.frame).width, 1)
+
+        clear.tap()
+        let cleared = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: clear)
+        XCTAssertEqual(XCTWaiter.wait(for: [cleared], timeout: 6), .completed)
+        XCTAssertTrue(editor.isHittable)
+        // Clearing edits the query in place; it never dismisses the native editor.
+        editor.typeText("ivy")
+        require(clear)
+        cancel.tap()
+        require(open)
+        XCTAssertTrue(open.isHittable)
+    }
+
+    @MainActor
     func testReference01Inbox() throws {
         let app = try launch()
         require(control(app, "native-chat-row-reference-album"), "The seeded group must be in the real inbox.")

@@ -28,6 +28,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -82,11 +83,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.Role
@@ -257,10 +263,11 @@ private fun InfoSectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
         color = BotanicalChrome.faint,
-        fontSize = 10.sp,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 1.4.sp,
-        modifier = modifier,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+        fontWeight = FontWeight.SemiBold,
+        letterSpacing = .45.sp,
+        modifier = modifier.semantics { heading() },
     )
 }
 
@@ -313,15 +320,17 @@ private fun InfoGlassChip(
     text: String,
     enabled: Boolean = true,
     amber: Boolean = false,
+    selectedOption: Boolean? = null,
     onClick: () -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
+    val focused by interaction.collectIsFocusedAsState()
+    val shape = RoundedCornerShape(13.dp)
     Box(
         Modifier
-            .alpha(if (enabled) 1f else 0.5f)
-            .heightIn(min = 44.dp)
-            .clip(CircleShape)
+            .heightIn(min = 48.dp)
+            .clip(shape)
             .background(
                 when {
                     !enabled -> BotanicalChrome.field
@@ -330,15 +339,18 @@ private fun InfoGlassChip(
                     else -> BotanicalChrome.field
                 },
             )
-            .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 10.dp),
+            .then(if (focused) Modifier.border(1.dp, BotanicalChrome.accent, shape) else Modifier)
+            .then(if (selectedOption != null) Modifier.selectable(selected = selectedOption, interactionSource = interaction,
+                indication = null, role = Role.RadioButton, enabled = enabled, onClick = onClick)
+            else Modifier.clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick))
+            .padding(horizontal = 12.dp, vertical = 7.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text,
-            color = if (amber || pressed) BotanicalChrome.accent else BotanicalChrome.glyph(MirrorArt.TextSoft),
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
+            color = if (!enabled) BotanicalChrome.muted else if (amber || pressed) BotanicalChrome.accent else BotanicalChrome.text,
+            fontSize = 13.sp, lineHeight = 17.sp,
+            fontWeight = FontWeight.Medium,
         )
     }
 }
@@ -358,7 +370,7 @@ private fun InfoPressableRow(
             .clip(RoundedCornerShape(16.dp))
             .then(
                 if (onClick != null) {
-                    Modifier.clickable(interactionSource = interaction, indication = null, onClick = onClick)
+                    Modifier.clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
                 } else {
                     Modifier
                 },
@@ -373,48 +385,44 @@ private fun InfoPressableRow(
 
 /** Glass bottom-sheet chrome (scrim + panel + grab rail), MirrorSheet-consistent. */
 @Composable
-private fun InfoSheetPanel(onDismiss: () -> Unit, scrollContent: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(Color(0x66000000))
-            .clickable(onClick = onDismiss),
-    ) {
+private fun InfoSheetPanel(
+    title: String,
+    onDismiss: () -> Unit,
+    canDismiss: Boolean = true,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    // Keep this on the existing room window; do not create an independent
+    // preview window or release the gallery's secure-window lease.
+    androidx.activity.compose.BackHandler { if (canDismiss) onDismiss() }
+    BoxWithConstraints(Modifier.fillMaxSize().background(Color(0x66000000))
+        .statusBarsPadding().navigationBarsPadding().imePadding()) {
+        Box(Modifier.matchParentSize().clickable(enabled = canDismiss, onClick = onDismiss).clearAndSetSemantics {})
+        val shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
         Column(
-            Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                .background(BotanicalChrome.sheet)
-                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                .clickable(enabled = false) {}
-                .imePadding()
-                .padding(horizontal = 16.dp)
-                .navigationBarsPadding(),
+            Modifier.align(Alignment.BottomCenter).widthIn(max = 560.dp).fillMaxWidth()
+                .heightIn(max = maxHeight).clip(shape).background(BotanicalChrome.sheet)
+                .then(if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier)
+                .semantics { paneTitle = title }
+                .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
+                .padding(start = 14.dp, end = 10.dp, top = 5.dp),
         ) {
-            Spacer(Modifier.height(10.dp))
-            Box(
-                Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .width(40.dp)
-                    .height(4.dp)
-                    .clip(CircleShape)
-                    .background(Color(0x33FFFFFF)),
-            )
-            Spacer(Modifier.height(12.dp))
-            if (scrollContent) {
-                Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), content = content)
-            } else {
-                content()
+            Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(title, color = BotanicalChrome.text, fontSize = 19.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f).semantics { heading() })
+                Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
+                    .clickable(enabled = canDismiss, role = Role.Button, onClick = onDismiss), contentAlignment = Alignment.Center) {
+                    MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(19.dp), description = "Close $title")
+                }
             }
-            Spacer(Modifier.height(14.dp))
+            Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState())
+                .padding(top = 4.dp, bottom = 14.dp), content = content)
         }
     }
 }
 
 /** Icon-tile sheet header (automation create/edit sheets). */
 @Composable
-private fun InfoSheetHeader(icon: String, title: String, subtitle: String) {
+private fun InfoSheetHeader(icon: String, subtitle: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Box(
             Modifier
@@ -426,8 +434,7 @@ private fun InfoSheetHeader(icon: String, title: String, subtitle: String) {
             MirrorLucideIcon(icon, tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
         }
         Column(Modifier.weight(1f)) {
-            Text(title, color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            Text(subtitle, color = BotanicalChrome.muted, fontSize = 11.sp)
+            Text(subtitle, color = BotanicalChrome.muted, fontSize = 13.sp, lineHeight = 18.sp)
         }
     }
 }
@@ -462,12 +469,16 @@ private fun InfoInputField(
     placeholder: String,
     invalid: Boolean,
     singleLine: Boolean,
+    label: String = placeholder,
+    enabled: Boolean = true,
 ) {
+    var focused by remember { mutableStateOf(false) }
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
         singleLine = singleLine,
-        textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp, fontWeight = FontWeight.Medium),
+        enabled = enabled,
+        textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.Medium),
         cursorBrush = SolidColor(BotanicalChrome.accent),
         decorationBox = { inner ->
             Box(
@@ -477,7 +488,7 @@ private fun InfoInputField(
                     .background(BotanicalChrome.field)
                     .border(
                         1.dp,
-                        if (invalid) InfoInk.RoseStrong else BotanicalChrome.border,
+                        if (invalid) InfoInk.RoseStrong else if (focused) BotanicalChrome.accent else BotanicalChrome.border,
                         RoundedCornerShape(16.dp),
                     )
                     .heightIn(min = if (singleLine) 48.dp else 72.dp)
@@ -485,12 +496,13 @@ private fun InfoInputField(
                 contentAlignment = if (singleLine) Alignment.CenterStart else Alignment.TopStart,
             ) {
                 if (value.isEmpty()) {
-                    Text(placeholder, color = BotanicalChrome.muted, fontSize = 13.sp)
+                    Text(placeholder, color = BotanicalChrome.muted, fontSize = 14.sp, modifier = Modifier.clearAndSetSemantics {})
                 }
                 Box(Modifier.fillMaxWidth()) { inner() }
             }
         },
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().onFocusChanged { focused = it.hasFocus }
+            .semantics { contentDescription = label },
     )
 }
 
@@ -516,40 +528,45 @@ private fun InfoRetryPill(onRetry: () -> Unit) {
 /** Member search pill (only surfaced past 8 members, web parity). */
 @Composable
 private fun InfoSearchField(query: String, placeholder: String, onQuery: (String) -> Unit, onClear: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
     Row(
         Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .clip(CircleShape)
+            .clip(RoundedCornerShape(14.dp))
             .background(BotanicalChrome.field)
-            .border(1.dp, BotanicalChrome.border, CircleShape)
-            .padding(horizontal = 14.dp),
+            .border(1.dp, if (focused) BotanicalChrome.accent else BotanicalChrome.border, RoundedCornerShape(14.dp))
+            .padding(start = 12.dp, end = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         MirrorLucideIcon("LSearch", tint = BotanicalChrome.accent, modifier = Modifier.size(14.dp))
-        Box(Modifier.weight(1f)) {
-            if (query.isEmpty()) {
-                Text(placeholder, color = BotanicalChrome.muted, fontSize = 13.sp)
-            }
-            BasicTextField(
-                value = query,
-                onValueChange = { if (it.length <= 40) onQuery(it) },
-                singleLine = true,
-                textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
-                cursorBrush = SolidColor(BotanicalChrome.accent),
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
+        BasicTextField(
+            value = query,
+            onValueChange = { if (it.length <= 40) onQuery(it) },
+            singleLine = true,
+            textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 14.sp, lineHeight = 19.sp),
+            cursorBrush = SolidColor(BotanicalChrome.accent),
+            modifier = Modifier.weight(1f).onFocusChanged { focused = it.hasFocus }
+                .semantics { contentDescription = placeholder.trimEnd('…', '.') },
+            decorationBox = { inner ->
+                Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(vertical = 8.dp),
+                    contentAlignment = Alignment.CenterStart) {
+                    if (query.isEmpty()) Text(placeholder, color = BotanicalChrome.muted, fontSize = 14.sp,
+                        modifier = Modifier.clearAndSetSemantics {}, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    inner()
+                }
+            },
+        )
         if (query.isNotEmpty()) {
             Box(
                 Modifier
-                    .size(44.dp)
+                    .size(48.dp)
                     .clip(CircleShape)
-                    .clickable(role = Role.Button, onClickLabel = "Clear search", onClick = onClear),
+                    .clickable(role = Role.Button, onClick = onClear),
                 contentAlignment = Alignment.Center,
             ) {
-                MirrorLucideIcon("LSearchX", tint = BotanicalChrome.accent, modifier = Modifier.size(14.dp))
+                MirrorLucideIcon("LSearchX", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp), description = "Clear search")
             }
         }
     }
@@ -614,7 +631,7 @@ internal fun MirrorRoomInfoPage(
                     message.conversationId == conversationId && !message.isDeleted && !message.viewOnce &&
                         !message.hasUnrevealedMask && message.allowsDetachedInteractionBody &&
                         !message.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX) &&
-                        (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
+                        (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: (message.expiresAtRaw == null))
                 }
                 InfoSharedHistory(
                     photos = readable.filter { message ->
@@ -686,12 +703,14 @@ internal fun MirrorRoomInfoPage(
     androidx.compose.runtime.DisposableEffect(photoGate) {
         onDispose { photoGate.invalidate(); photoJob?.cancel() }
     }
-    val privacyGate = remember(repository, conversationId, viewerId) {
+    val privacyGate = remember(repository, conversationId, viewerId, statsEpoch) {
         RoomControlGate { repository.attachmentSessionKey().takeIf { repository.viewerId == viewerId } }
     }
     androidx.compose.runtime.DisposableEffect(privacyGate) { onDispose { privacyGate.invalidate() } }
     var myPrivacyLocal by remember(privacyGate) { mutableStateOf<Boolean?>(null) }
     var everyonePrivacyLocal by remember(privacyGate) { mutableStateOf<Boolean?>(null) }
+    var privacyUnconfirmed by remember(privacyGate) { mutableStateOf(false) }
+    val privacyBusy = myPrivacyLocal != null || everyonePrivacyLocal != null
     var armedId by remember { mutableStateOf<String?>(null) }
     var armedKind by remember { mutableStateOf("") }
     var rolePendingId by remember { mutableStateOf<String?>(null) }
@@ -925,9 +944,12 @@ internal fun MirrorRoomInfoPage(
                 if (!privacyGate.isCurrent(ticket)) return@launch
                 metaTicket++
                 res.onSuccess {
-                    if (personal) meta = meta?.copy(myScreenPrivacy = on)
+                    privacyUnconfirmed = false
                     showNote(if (personal) "Screen security updated for you" else "Room screen security updated", false)
-                }.onFailure { showNote(it.message ?: "Could not confirm screen security", true) }
+                }.onFailure {
+                    privacyUnconfirmed = true
+                    showNote(it.message ?: "Could not confirm screen security", true)
+                }
                 refreshMeta()
                 if (privacyGate.isCurrent(ticket)) onChanged()
             } finally {
@@ -1272,8 +1294,14 @@ internal fun MirrorRoomInfoPage(
     val detailsGround = if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.background(MirrorArt.Bg)
         else if (useContactMaterial) Modifier.referenceScene(ReferenceScene.Contact)
         else botanicalSurface(appearance, Modifier.background(MirrorArt.Bg))
-    val galleryProtected = (everyonePrivacyLocal ?: meta?.screenPrivacy) != false ||
-        (myPrivacyLocal ?: personalPrivacy.on ?: meta?.myScreenPrivacy) != false
+    val galleryProtected = mirrorGalleryProtectionRequired(
+        confirmedEveryone = meta?.screenPrivacy,
+        // GroupMeta's legacy personal default is not a per-device confirmation.
+        confirmedPersonal = personalPrivacy.on,
+        writeBusy = privacyBusy,
+        unconfirmed = privacyUnconfirmed || personalPrivacy.pending || personalPrivacy.unreadable ||
+            statsEpoch == null || repository.viewerId != viewerId,
+    )
     app.pulse.ui.security.SecureWindowProtection(galleryProtected && sharedHistory?.photos?.isNotEmpty() == true)
     selectedPhoto?.let { photo ->
         app.pulse.feature.chat.ImageLightbox(message = photo, secure = galleryProtected, onDismiss = { selectedPhotoId = null })
@@ -1283,6 +1311,7 @@ internal fun MirrorRoomInfoPage(
             Modifier
                 .fillMaxSize()
                 .then(detailsGround)
+                .then(if (addOpen || safetyOpen || createOpen || editTarget != null) Modifier.clearAndSetSemantics {} else Modifier)
                 .statusBarsPadding()
                 .navigationBarsPadding(),
         ) {
@@ -1297,11 +1326,13 @@ internal fun MirrorRoomInfoPage(
             ) {
                 val backInteraction = remember { MutableInteractionSource() }
                 val backPressed by backInteraction.collectIsPressedAsState()
+                val backFocused by backInteraction.collectIsFocusedAsState()
                 Box(
                     Modifier
                         .size(48.dp)
                         .clip(RoundedCornerShape(14.dp))
-                        .background(if (backPressed) BotanicalChrome.pressedSurface else Color.Transparent)
+                        .background(if (backPressed || backFocused) BotanicalChrome.pressedSurface else Color.Transparent)
+                        .then(if (backFocused) Modifier.border(1.dp, BotanicalChrome.accent, RoundedCornerShape(14.dp)) else Modifier)
                         .clickable(interactionSource = backInteraction, indication = null, role = Role.Button, onClick = onDismiss),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -1339,9 +1370,7 @@ internal fun MirrorRoomInfoPage(
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 2.dp),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+                        .padding(horizontal = 14.dp, vertical = 2.dp).semantics { liveRegion = LiveRegionMode.Polite },
                 )
             }
 
@@ -1581,10 +1610,10 @@ internal fun MirrorRoomInfoPage(
                             Text("Applies to chat photos on this device, not just this conversation.",
                                 color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp,
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
-                            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp),
+                            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup().padding(horizontal = 8.dp),
                                 horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                                 listOf("any" to "Any network", "unmetered" to "Unmetered", "manual" to "Manual").forEach { (value, label) ->
-                                    InfoGlassChip(label, amber = photoPolicy == value) { onPhotoPolicy(value) }
+                                    InfoGlassChip(label, amber = photoPolicy == value, selectedOption = photoPolicy == value) { onPhotoPolicy(value) }
                                 }
                             }
                             if (photoPolicyFailed) Text("Couldn’t save the photo setting.", color = InfoInk.Rose, fontSize = 12.sp)
@@ -1592,22 +1621,14 @@ internal fun MirrorRoomInfoPage(
                         InfoReferenceAction("LBookmark", "Bookmarked", "Saved messages from this chat", onOpenBookmarks)
                         // This is the room's actual OS capture/recents protection.
                         // It is not a PIN or a per-chat biometric lock.
-                        meta?.let { details ->
-                            val shielded = myPrivacyLocal ?: personalPrivacy.on ?: details.myScreenPrivacy
-                            Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 13.dp, vertical = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                Box(Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(BotanicalChrome.pressedSurface),
-                                    contentAlignment = Alignment.Center) {
-                                    MirrorLucideIcon("LShieldCheck", tint = BotanicalChrome.accent, modifier = Modifier.size(18.dp))
-                                }
-                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    Text("Screen privacy", color = BotanicalChrome.text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                                    Text("Screenshots and recent apps", color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp)
-                                }
-                                InfoSwitch(checked = shielded, enabled = myPrivacyLocal == null,
-                                    onCheckedChange = ::setMyScreenPrivacy)
-                            }
+                        meta?.let {
+                            val shielded = myPrivacyLocal ?: personalPrivacy.on ?: true
+                            InfoToggleRow(
+                                icon = "LShieldCheck", title = "Screen privacy",
+                                description = if (privacyBusy || privacyUnconfirmed || personalPrivacy.pending || personalPrivacy.on == null)
+                                    "Protection stays on until the setting is confirmed" else "Blocks screenshots and hides previews in recent apps on this device",
+                                checked = shielded, enabled = !privacyBusy, onCheckedChange = ::setMyScreenPrivacy,
+                            )
                         }
                     }
                     Spacer(Modifier.height(10.dp))
@@ -1710,10 +1731,10 @@ internal fun MirrorRoomInfoPage(
                                     val ttlInteraction = remember { MutableInteractionSource() }
                                     Box(
                                         Modifier
-                                            .size(32.dp)
-                                            .clip(CircleShape)
-                                            .background(MirrorArt.White7)
-                                            .clickable(interactionSource = ttlInteraction, indication = null) { ttlOpen = !ttlOpen },
+                                            .size(48.dp)
+                                            .clip(RoundedCornerShape(14.dp))
+                                            .background(BotanicalChrome.field)
+                                            .clickable(interactionSource = ttlInteraction, indication = null, role = Role.Button) { ttlOpen = !ttlOpen },
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         MirrorLucideIcon(
@@ -1722,6 +1743,7 @@ internal fun MirrorRoomInfoPage(
                                             modifier = Modifier
                                                 .size(16.dp)
                                                 .graphicsLayerRotation(if (ttlOpen) 180f else 0f),
+                                            description = if (ttlOpen) "Hide disappearing-message options" else "Show disappearing-message options",
                                         )
                                     }
                                 }
@@ -1734,35 +1756,13 @@ internal fun MirrorRoomInfoPage(
                                 }
                             }
 
-                            // Group rooms keep the expanded explanation; DMs expose this above.
-                            if (isGroup) InfoPressableRow {
-                                if (myPrivacyLocal ?: personalPrivacy.on ?: m.myScreenPrivacy) {
-                                    MirrorLucideIcon("LShieldCheck", tint = MirrorArt.Accent2, modifier = Modifier.size(16.dp))
-                                } else {
-                                    MirrorLucideIcon("LEyeOff", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
-                                }
-                                Spacer(Modifier.width(12.dp))
-                                Column(Modifier.weight(1f)) {
-                                    Text(
-                                        "Screen security",
-                                        color = MirrorArt.Text,
-                                        fontSize = 14.sp,
-                                        fontWeight = FontWeight.Medium,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                    Text(
-                                        "Blur messages when Pulse loses focus - just for you",
-                                        color = MirrorArt.Faint,
-                                        fontSize = 11.sp,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                }
-                                InfoSwitch(
-                                    checked = myPrivacyLocal ?: personalPrivacy.on ?: m.myScreenPrivacy,
-                                    onCheckedChange = ::setMyScreenPrivacy,
-                                    enabled = myPrivacyLocal == null,
+                            if (isGroup) {
+                                InfoToggleRow(
+                                    icon = "LShieldCheck", title = "Screen privacy",
+                                    description = if (privacyBusy || privacyUnconfirmed || personalPrivacy.pending || personalPrivacy.on == null)
+                                        "Protection stays on until the setting is confirmed" else "Blocks screenshots and hides previews in recent apps on this device",
+                                    checked = myPrivacyLocal ?: personalPrivacy.on ?: true,
+                                    enabled = !privacyBusy, onCheckedChange = ::setMyScreenPrivacy,
                                 )
                             }
 
@@ -1782,44 +1782,19 @@ internal fun MirrorRoomInfoPage(
                             if (personalPrivacy.pending) {
                                 InfoGlassChip(
                                     text = "Retry screen-security sync",
-                                    enabled = myPrivacyLocal == null && everyonePrivacyLocal == null,
+                                    enabled = !privacyBusy,
                                     amber = true,
                                     onClick = { changeScreenPrivacy(personalPrivacy.on ?: true, personal = true, retry = true) },
                                 )
                             }
 
                             if (conversation?.isSelf != true && !conversationId.startsWith("s_")) {
-                                // d. SCREEN SECURITY FOR EVERYONE - the room-wide flag
-                                InfoPressableRow {
-                                    if (everyonePrivacyLocal ?: m.screenPrivacy) {
-                                        MirrorLucideIcon("LShieldCheck", tint = MirrorArt.Accent2, modifier = Modifier.size(16.dp))
-                                    } else {
-                                        MirrorLucideIcon("LEyeOff", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
-                                    }
-                                    Spacer(Modifier.width(12.dp))
-                                    Column(Modifier.weight(1f)) {
-                                        Text(
-                                            "Screen security for everyone",
-                                            color = MirrorArt.Text,
-                                            fontSize = 14.sp,
-                                            fontWeight = FontWeight.Medium,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                        Text(
-                                            "Applies to every member of this chat",
-                                            color = MirrorArt.Faint,
-                                            fontSize = 11.sp,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                    }
-                                    InfoSwitch(
-                                        checked = everyonePrivacyLocal ?: m.screenPrivacy,
-                                        onCheckedChange = { setEveryoneScreenPrivacy(it, m.screenPrivacy) },
-                                        enabled = everyonePrivacyLocal == null,
-                                    )
-                                }
+                                InfoToggleRow(
+                                    icon = "LShieldCheck", title = "Screen security for everyone",
+                                    description = "Applies screen protection to every member of this chat",
+                                    checked = everyonePrivacyLocal ?: m.screenPrivacy, enabled = !privacyBusy,
+                                    onCheckedChange = { setEveryoneScreenPrivacy(it, m.screenPrivacy) },
+                                )
                             }
 
                             // e. SLOW MODE (groups only)
@@ -1862,10 +1837,10 @@ internal fun MirrorRoomInfoPage(
                                             val slowInteraction = remember { MutableInteractionSource() }
                                             Box(
                                                 Modifier
-                                                    .size(32.dp)
-                                                    .clip(CircleShape)
-                                                    .background(MirrorArt.White7)
-                                                    .clickable(interactionSource = slowInteraction, indication = null) { slowOpen = !slowOpen },
+                                                    .size(48.dp)
+                                                    .clip(RoundedCornerShape(14.dp))
+                                                    .background(BotanicalChrome.field)
+                                                    .clickable(interactionSource = slowInteraction, indication = null, role = Role.Button) { slowOpen = !slowOpen },
                                                 contentAlignment = Alignment.Center,
                                             ) {
                                                 MirrorLucideIcon(
@@ -1874,6 +1849,7 @@ internal fun MirrorRoomInfoPage(
                                                     modifier = Modifier
                                                         .size(16.dp)
                                                         .graphicsLayerRotation(if (slowOpen) 180f else 0f),
+                                                    description = if (slowOpen) "Hide slow-mode options" else "Show slow-mode options",
                                                 )
                                             }
                                         }
@@ -2113,7 +2089,7 @@ internal fun MirrorRoomInfoPage(
                 // AUTOMATIONS section (R39) - rows + honest management
                 Spacer(Modifier.height(16.dp))
                 InfoSectionLabel(
-                    if (automationsLoading && automations.isEmpty()) "AUTOMATIONS" else "AUTOMATIONS · ${automations.size}",
+                    if (!automationsLoaded || automationsError) "AUTOMATIONS" else "AUTOMATIONS · ${automations.size}",
                     Modifier.padding(start = 8.dp, end = 8.dp, bottom = 6.dp),
                 )
                 InfoAutomationsSection(
@@ -2368,7 +2344,7 @@ private fun InfoSharedPhotos(photos: List<Message>?, contact: Boolean, roomyCont
                 horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 photos.take(4).forEachIndexed { index, photo ->
                     val remaining = if (index == 3 && canExpand) photos.size - index else 0
-                    InfoPhotoTile(photo, Modifier.weight(1f).height(if (contact) 110.dp else 80.dp), remaining) {
+                    InfoPhotoTile(photo, Modifier.weight(1f).height(if (contact) 110.dp else 80.dp), index, photos.size, remaining) {
                         if (remaining > 0) expanded = true else onOpen(photo)
                     }
                 }
@@ -2381,7 +2357,7 @@ private fun InfoSharedPhotos(photos: List<Message>?, contact: Boolean, roomyCont
             ) {
                 items(photos.size, key = { photos[it].id }) { index ->
                     val photo = photos[index]
-                    InfoPhotoTile(photo, Modifier.size(80.dp)) { onOpen(photo) }
+                    InfoPhotoTile(photo, Modifier.size(80.dp), index, photos.size) { onOpen(photo) }
                 }
             }
         }
@@ -2389,14 +2365,17 @@ private fun InfoSharedPhotos(photos: List<Message>?, contact: Boolean, roomyCont
 }
 
 @Composable
-private fun InfoPhotoTile(message: Message, modifier: Modifier, remaining: Int = 0, onClick: () -> Unit) {
+private fun InfoPhotoTile(message: Message, modifier: Modifier, index: Int, total: Int, remaining: Int = 0, onClick: () -> Unit) {
     val photoPolicy = app.pulse.ui.media.LocalChatPhotoDownload.current
     val network = app.pulse.ui.media.LocalChatUnmetered.current
     val label = if (remaining > 0) "Show $remaining more photos" else "Open shared photo"
     Box(
         modifier.clip(RoundedCornerShape(10.dp)).background(BotanicalChrome.field)
-            .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
-            .semantics { contentDescription = label },
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics {
+                contentDescription = label
+                if (remaining == 0) stateDescription = "Photo ${index + 1} of $total"
+            },
         contentAlignment = Alignment.Center,
     ) {
         MirrorLucideIcon("LImage", tint = BotanicalChrome.muted, modifier = Modifier.size(17.dp))
@@ -2404,13 +2383,14 @@ private fun InfoPhotoTile(message: Message, modifier: Modifier, remaining: Int =
             key(message.id, network.revision.takeIf { photoPolicy == "unmetered" }) {
                 app.pulse.feature.chat.ReviewedChatPhoto(
                     message, photoPolicy == "unmetered", {}, "Shared photo",
-                    androidx.compose.ui.layout.ContentScale.Crop, Modifier.fillMaxSize(),
+                    androidx.compose.ui.layout.ContentScale.Crop, Modifier.fillMaxSize().clearAndSetSemantics {},
                 )
             }
         }
         if (remaining > 0) {
             Box(Modifier.fillMaxSize().background(Color(0x9E15100E)), contentAlignment = Alignment.Center) {
-                Text("+$remaining", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                Text("+$remaining", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.clearAndSetSemantics {})
             }
         }
     }
@@ -2640,7 +2620,7 @@ private fun InfoThemePicker(
         val previewPaint = illustratedRoomWash(effectiveWallpaper, override?.tint, accent)
         Column(Modifier.fillMaxWidth().clip(previewShape)
             .background(if (theme.isSeasonal) theme.pageBase(true) else MirrorArt.Bg)
-            .drawBehind { drawMirrorRoomWash(previewPaint) }
+            .drawBehind { drawMirrorRoomWash(previewPaint, showGrid = effectiveWallpaper != "none") }
             .border(1.dp, BotanicalChrome.border, previewShape)
             .padding(horizontal = 14.dp, vertical = 13.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Column(Modifier.background(MirrorArt.Bg.copy(alpha = 0.84f), RoundedCornerShape(10.dp)).padding(8.dp),
@@ -2665,7 +2645,7 @@ private fun InfoThemePicker(
                     verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Box(Modifier.fillMaxWidth().height(94.dp).clip(shape)
                         .background(if (theme.isSeasonal) theme.pageBase(true) else MirrorArt.Bg)
-                        .drawBehind { drawMirrorRoomWash(paint) }
+                        .drawBehind { drawMirrorRoomWash(paint, showGrid = paint.paper != "none") }
                         .border(if (selected || stronger) 2.dp else 1.dp,
                             if (selected) accent else BotanicalChrome.border, shape),
                         contentAlignment = Alignment.Center) {
@@ -2697,7 +2677,7 @@ private fun InfoThemePicker(
                     verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Box(Modifier.fillMaxWidth().height(42.dp).clip(shape)
                         .background(if (theme.isSeasonal) theme.pageBase(true) else MirrorArt.Bg)
-                        .drawBehind { drawMirrorRoomWash(paint) }
+                        .drawBehind { drawMirrorRoomWash(paint, showGrid = paint.paper != "none") }
                         .border(if (chosen || stronger) 2.dp else 1.dp,
                             if (chosen) accent else BotanicalChrome.border, shape),
                         contentAlignment = Alignment.Center) {
@@ -2948,7 +2928,8 @@ private fun InfoAutomationsSection(
     }
 }
 
-/** One automation rule row (web AutomationsSection li). */
+/** Keep editable controls independent of the trigger title and readable
+ * at large type; no icon's tap overlaps an adjacent rule action. */
 @Composable
 private fun InfoAutomationRow(
     row: Automation,
@@ -2959,109 +2940,47 @@ private fun InfoAutomationRow(
     onDelete: () -> Unit,
     onEdit: () -> Unit,
 ) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .alpha(if (row.enabled) 1f else 0.7f)
-            .clip(RoundedCornerShape(16.dp))
-            .padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(
-            Modifier
-                .size(32.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .background(if (row.enabled) InfoInk.AmberSoft else MirrorArt.White7),
-            contentAlignment = Alignment.Center,
-        ) {
-            MirrorLucideIcon(
-                "LZap",
-                tint = if (row.enabled) MirrorArt.Accent2 else MirrorArt.Faint,
-                modifier = Modifier.size(14.dp),
-            )
-        }
-        Spacer(Modifier.width(10.dp))
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    row.trigger,
-                    color = MirrorArt.Text,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
-                if (isAdmin) {
-                    Box(
-                        Modifier
-                            .size(24.dp)
-                            .clip(CircleShape)
-                            .clickable(enabled = !busy, onClick = onEdit),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        MirrorLucideIcon("LPencilLine", tint = MirrorArt.Faint, modifier = Modifier.size(12.dp))
-                    }
-                }
+    Column(Modifier.fillMaxWidth().padding(horizontal = 9.dp, vertical = 7.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+            Box(Modifier.size(34.dp).clip(RoundedCornerShape(11.dp)).background(BotanicalChrome.field),
+                contentAlignment = Alignment.Center) {
+                MirrorLucideIcon("LZap", tint = if (row.enabled) BotanicalChrome.accent else BotanicalChrome.muted,
+                    modifier = Modifier.size(17.dp))
             }
-            Text(
-                row.reply,
-                color = MirrorArt.Faint,
-                fontSize = 11.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Row(
-                Modifier.padding(top = 2.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                MirrorLucideIcon("LZap", tint = MirrorArt.Faint, modifier = Modifier.size(10.dp))
-                Text(
-                    buildString {
-                        append(row.hits.toString())
-                        append(if (row.hits == 1L) " hit" else " hits")
-                        row.lastFiredAtIso?.let {
-                            append(" · last ")
-                            append(infoListStamp(it))
-                        }
-                        row.createdByName?.let {
-                            append(" · by ")
-                            append(it)
-                        }
-                    },
-                    color = MirrorArt.Faint,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Medium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(row.trigger, color = BotanicalChrome.text, fontSize = 15.sp, lineHeight = 19.sp,
+                    fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(row.reply, color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp,
+                    maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
+            if (!isAdmin) InfoStatePill(if (row.enabled) "On" else "Off", row.enabled)
         }
+        Text(buildString {
+            append(row.hits); append(if (row.hits == 1L) " hit" else " hits")
+            row.lastFiredAtIso?.let { append(" · last "); append(infoListStamp(it)) }
+            row.createdByName?.let { append(" · by "); append(it) }
+        }, color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp)
         if (isAdmin) {
-            Spacer(Modifier.width(8.dp))
-            InfoSwitch(
-                checked = row.enabled,
-                onCheckedChange = onToggle,
-                enabled = !busy,
-            )
-            Spacer(Modifier.width(4.dp))
-            Box(
-                Modifier
-                    .size(32.dp)
-                    .clip(CircleShape)
-                    .clickable(enabled = !busy, onClick = onDelete),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (deletePending) {
-                    InfoSpinner(MirrorArt.Faint, Modifier.size(14.dp))
-                } else {
-                    MirrorLucideIcon("LTrash2", tint = MirrorArt.Faint, modifier = Modifier.size(14.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                InfoSwitch(checked = row.enabled, label = "Enable automation ${row.trigger}", onCheckedChange = onToggle, enabled = !busy)
+                Spacer(Modifier.weight(1f))
+                Box(Modifier.size(48.dp).clip(RoundedCornerShape(13.dp))
+                    .clickable(enabled = !busy, role = Role.Button, onClick = onEdit), contentAlignment = Alignment.Center) {
+                    MirrorLucideIcon("LPencilLine", tint = BotanicalChrome.muted, modifier = Modifier.size(18.dp),
+                        description = "Edit automation ${row.trigger}")
+                }
+                Box(Modifier.size(48.dp).clip(RoundedCornerShape(13.dp))
+                    .clickable(enabled = !busy, role = Role.Button, onClick = onDelete), contentAlignment = Alignment.Center) {
+                    if (deletePending) {
+                        Box(Modifier.semantics { contentDescription = "Deleting automation ${row.trigger}" }) {
+                            InfoSpinner(BotanicalChrome.muted, Modifier.size(15.dp))
+                        }
+                    } else MirrorLucideIcon("LTrash2", tint = BotanicalChrome.muted, modifier = Modifier.size(18.dp),
+                        description = "Delete automation ${row.trigger}")
                 }
             }
-        } else {
-            Spacer(Modifier.width(8.dp))
-            InfoStatePill(if (row.enabled) "On" else "Off", row.enabled)
         }
     }
 }
@@ -3100,10 +3019,9 @@ private fun InfoAutomationCreateSheet(
         }
     }
 
-    InfoSheetPanel(onDismiss = { if (!pending) onDismiss() }) {
+    InfoSheetPanel(title = "New automation", onDismiss = onDismiss, canDismiss = !pending) {
         InfoSheetHeader(
             icon = "LBot",
-            title = "New automation",
             subtitle = "Fires once per matching message - as a reply from you",
         )
         Spacer(Modifier.height(12.dp))
@@ -3112,6 +3030,7 @@ private fun InfoAutomationCreateSheet(
             value = trigger,
             onValueChange = { if (!pending && it.length <= 40) trigger = it },
             placeholder = "e.g. pricing",
+            label = "Trigger keyword", enabled = !pending,
             invalid = trigger.isNotEmpty() && triggerInvalid,
             singleLine = true,
         )
@@ -3134,6 +3053,7 @@ private fun InfoAutomationCreateSheet(
             value = reply,
             onValueChange = { if (!pending && it.length <= 500) reply = it },
             placeholder = "Sent as a normal message when the keyword appears",
+            label = "Automation reply", enabled = !pending,
             invalid = reply.isNotEmpty() && replyInvalid,
             singleLine = false,
         )
@@ -3236,10 +3156,9 @@ private fun InfoAutomationEditSheet(
         }
     }
 
-    InfoSheetPanel(onDismiss = { if (!pending) onDismiss() }) {
+    InfoSheetPanel(title = "Edit trigger", onDismiss = onDismiss, canDismiss = !pending) {
         InfoSheetHeader(
             icon = "LPencilLine",
-            title = "Edit trigger",
             subtitle = "Only the keyword moves - the reply stays unchanged",
         )
         Spacer(Modifier.height(12.dp))
@@ -3274,6 +3193,7 @@ private fun InfoAutomationEditSheet(
             value = trigger,
             onValueChange = { if (!pending && it.length <= 40) trigger = it },
             placeholder = "e.g. pricing",
+            label = "Trigger keyword", enabled = !pending,
             invalid = trigger.isNotEmpty() && triggerInvalid,
             singleLine = true,
         )
@@ -3382,7 +3302,7 @@ private fun InfoSafetySheet(
     }
 
     val groups = state?.takeIf { it.peerId == peerId }?.let { app.pulse.protocol.SafetyGrid.groups(it.safetyNumber) }.orEmpty()
-    InfoSheetPanel(onDismiss = onDismiss, scrollContent = true) {
+    InfoSheetPanel(title = "Safety number", onDismiss = onDismiss, canDismiss = !pending) {
         // peer identity row (web sheet header)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             MirrorAvatar(
@@ -3473,10 +3393,10 @@ private fun InfoSafetySheet(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 36.dp)
-                        .clip(CircleShape)
-                        .background(MirrorArt.White7)
-                        .clickable(enabled = !pending) { act(verify = false) }
+                        .heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(BotanicalChrome.field)
+                        .clickable(enabled = !pending, role = Role.Button) { act(verify = false) }
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
@@ -3561,11 +3481,13 @@ private fun InfoAddMembersOverlay(
         }
     }
 
+    androidx.activity.compose.BackHandler { if (!pending) onClose() }
     Box(
         Modifier
             .fillMaxSize()
             .background(actionSurface)
-            .statusBarsPadding(),
+            .semantics { paneTitle = "Add members" }
+            .statusBarsPadding().imePadding(),
     ) {
         Column(Modifier.fillMaxSize()) {
             // header: back + title + selection count
@@ -3581,17 +3503,18 @@ private fun InfoAddMembersOverlay(
                 val backPressed by backInteraction.collectIsPressedAsState()
                 Box(
                     Modifier
-                        .size(40.dp)
-                        .clip(CircleShape)
+                        .size(48.dp)
+                        .clip(RoundedCornerShape(14.dp))
                         .background(if (backPressed) BotanicalChrome.field else BotanicalChrome.panel)
                         .border(1.dp, BotanicalChrome.border, CircleShape)
-                        .clickable(interactionSource = backInteraction, indication = null, onClick = onClose),
+                        .clickable(interactionSource = backInteraction, indication = null, enabled = !pending, role = Role.Button, onClick = onClose),
                     contentAlignment = Alignment.Center,
                 ) {
-                    MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.text, modifier = Modifier.size(20.dp))
+                    MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.text, modifier = Modifier.size(20.dp), description = "Close add members")
                 }
                 Column(Modifier.weight(1f)) {
-                    Text("Add members", color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Text("Add members", color = BotanicalChrome.text, fontSize = 18.sp, lineHeight = 23.sp,
+                        fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() })
                     Text("People already on this Pulse", color = BotanicalChrome.muted, fontSize = 11.sp)
                 }
                 Box(
@@ -3879,8 +3802,10 @@ private fun InfoAddMembersOverlay(
     }
 }
 
-/** One member row: avatar + presence, name/crown/(you), directory subtitle, role actions. */
+/** Profile and membership actions are siblings, so TalkBack and touch never
+ * route a role change through the separately focusable profile control. */
 @Composable
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 private fun InfoMemberRow(
     member: ConversationMember,
     isMe: Boolean,
@@ -3897,190 +3822,122 @@ private fun InfoMemberRow(
     onDemote: () -> Unit,
     onRemove: () -> Unit,
 ) {
-    val accent = BotanicalChrome.accent
-    val accentWash = accent.copy(alpha = 0.09f)
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .clickable(onClick = onOpenUser)
-            .padding(horizontal = 8.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        MirrorAvatar(
-            name = member.name,
-            color = member.color,
-            isGroup = false,
-            groupId = "",
-            online = online,
-            showPresence = true,
-            sizeDp = 38,
-            cornerDp = 19,
-        )
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(
-                    member.name,
-                    color = BotanicalChrome.text,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
-                if (member.role == "admin") {
-                    MirrorLucideIcon("LCrown", tint = accent, modifier = Modifier.size(12.dp))
-                }
-                if (isMe) {
-                    Text("(you)", color = BotanicalChrome.muted, fontSize = 11.sp, fontWeight = FontWeight.Medium)
-                }
-            }
-            val subtitle = buildString {
-                if (member.role == "admin") append("Admin · ")
+    val profileInteraction = remember(member.id) { MutableInteractionSource() }
+    val focused by profileInteraction.collectIsFocusedAsState()
+    val shape = RoundedCornerShape(14.dp)
+    val isAdmin = member.role == "admin"
+    Column(Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 3.dp)) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 54.dp).clip(shape)
+            .then(if (focused) Modifier.border(1.dp, BotanicalChrome.accent, shape) else Modifier)
+            .clickable(interactionSource = profileInteraction, indication = null, role = Role.Button,
+                onClickLabel = "Open member profile", onClick = onOpenUser)
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.dp)) {
+            MirrorAvatar(name = member.name, color = member.color, isGroup = false, groupId = "", online = online,
+                showPresence = true, sizeDp = 40, cornerDp = 20)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(if (isMe) "${member.name} (you)" else member.name, color = BotanicalChrome.text,
+                    fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold,
+                    maxLines = 2, overflow = TextOverflow.Ellipsis)
                 val handle = dirUser?.handle?.takeIf { it.isNotBlank() }
-                val about = dirUser?.bio?.takeIf { it.isNotBlank() }
-                append(handle?.let { "@$it" } ?: about ?: "Member")
-            }
-            Text(
-                subtitle,
-                color = BotanicalChrome.muted,
-                fontSize = 11.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        // role actions (web guards mirrored: no dead UI)
-        if (isAdminViewer && !isMe) {
-            if (member.role != "admin") {
-                val promoteInteraction = remember(member.id) { MutableInteractionSource() }
-                val promotePressed by promoteInteraction.collectIsPressedAsState()
-                Row(
-                    Modifier
-                        .heightIn(min = 28.dp)
-                        .clip(CircleShape)
-                        .background(if (promotePressed) accent.copy(alpha = 0.16f) else BotanicalChrome.field)
-                        .clickable(
-                            interactionSource = promoteInteraction,
-                            indication = null,
-                            enabled = !rolePending,
-                            onClick = onPromote,
-                        )
-                        .padding(horizontal = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    if (rolePendingHere) {
-                        InfoSpinner(BotanicalChrome.muted, Modifier.size(12.dp))
-                    } else {
-                        MirrorLucideIcon("LCrown", tint = BotanicalChrome.muted, modifier = Modifier.size(12.dp))
-                    }
-                    Text(
-                        "Make admin",
-                        color = BotanicalChrome.text,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
-                }
-            } else if (adminCount > 1) {
-                val demoteInteraction = remember(member.id) { MutableInteractionSource() }
-                Box(
-                    Modifier
-                        .heightIn(min = 28.dp)
-                        .clip(CircleShape)
-                        .background(if (demoteArmed) InfoInk.Rose15 else accentWash)
-                        .clickable(
-                            interactionSource = demoteInteraction,
-                            indication = null,
-                            enabled = !rolePending,
-                            onClick = onDemote,
-                        )
-                        .padding(horizontal = 10.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        if (rolePendingHere) {
-                            InfoSpinner(BotanicalChrome.muted, Modifier.size(12.dp))
-                        } else {
-                            MirrorLucideIcon("LCrown", tint = if (demoteArmed) InfoInk.Rose else accent, modifier = Modifier.size(12.dp))
-                        }
-                        Text(
-                            if (demoteArmed) "Dismiss?" else "Admin",
-                            color = if (demoteArmed) InfoInk.Rose else accent,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                        )
-                    }
-                }
-            } else {
-                // the last admin cannot be dismissed - honest static chip
-                Row(
-                    Modifier
-                        .heightIn(min = 28.dp)
-                        .clip(CircleShape)
-                        .background(accentWash)
-                        .padding(horizontal = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    MirrorLucideIcon("LCrown", tint = accent, modifier = Modifier.size(12.dp))
-                    Text("Admin", color = accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                }
+                val subtitle = handle?.let { "@$it" } ?: dirUser?.bio?.takeIf { it.isNotBlank() }
+                val role = if (isAdmin) "Admin" else "Member"
+                Text(if (subtitle == null) role else "$role · $subtitle", color = BotanicalChrome.muted,
+                    fontSize = 12.sp, lineHeight = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
-        // remove (viewer admin + other member, web API guards mirrored)
-        if (isAdminViewer && !isMe && member.role != "admin") {
-            if (removeArmed) {
-                val confirmInteraction = remember(member.id) { MutableInteractionSource() }
-                Box(
-                    Modifier
-                        .clip(CircleShape)
-                        .background(InfoInk.Rose15)
-                        .clickable(interactionSource = confirmInteraction, indication = null, enabled = !rolePending, onClick = onRemove)
-                        .padding(horizontal = 10.dp, vertical = 5.dp),
-                ) {
-                    Text("Remove?", color = InfoInk.Rose, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                }
-            } else {
-                val removeInteraction = remember(member.id) { MutableInteractionSource() }
-                val removePressed by removeInteraction.collectIsPressedAsState()
-                Box(
-                    Modifier
-                        .size(32.dp)
-                        .clip(CircleShape)
-                        .background(if (removePressed) InfoInk.Rose10 else Color.Transparent)
-                        .clickable(
-                            interactionSource = removeInteraction,
-                            indication = null,
-                            enabled = !rolePending,
-                            onClick = onRemove,
-                        ),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    MirrorLucideIcon("LUserRoundMinus", tint = BotanicalChrome.muted, modifier = Modifier.size(16.dp))
+        if (isAdminViewer && !isMe && (!isAdmin || adminCount > 1)) {
+            androidx.compose.foundation.layout.FlowRow(
+                Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                if (!isAdmin) {
+                    InfoMemberAction("LCrown", "Make admin", "Make ${member.name} an admin",
+                        enabled = !rolePending, onClick = onPromote)
+                    InfoMemberAction("LUserRoundMinus", if (removeArmed) "Confirm removal" else "Remove",
+                        if (removeArmed) "Confirm removing ${member.name}" else "Review removing ${member.name}",
+                        enabled = !rolePending, destructive = removeArmed, onClick = onRemove)
+                } else {
+                    InfoMemberAction("LUsersRound", if (demoteArmed) "Confirm demotion" else "Demote",
+                        if (demoteArmed) "Confirm demoting ${member.name}" else "Review demoting ${member.name}",
+                        enabled = !rolePending, destructive = demoteArmed, onClick = onDemote)
                 }
             }
+            if (rolePendingHere) Text("Updating membership…", color = BotanicalChrome.muted, fontSize = 12.sp,
+                modifier = Modifier.padding(start = 8.dp, top = 4.dp).semantics { liveRegion = LiveRegionMode.Polite })
         }
     }
 }
 
-/** Material3 Switch with the mirror's amber checked track. */
+@Composable
+private fun InfoMemberAction(
+    icon: String, label: String, spokenLabel: String,
+    enabled: Boolean, destructive: Boolean = false, onClick: () -> Unit,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    val shape = RoundedCornerShape(13.dp)
+    val ink = if (!enabled) BotanicalChrome.muted else if (destructive) Color(0xFFF9B3AE) else BotanicalChrome.text
+    Row(Modifier.heightIn(min = 48.dp).clip(shape)
+        .background(if (destructive) InfoInk.Rose15 else BotanicalChrome.field)
+        .then(if (focused) Modifier.border(1.dp, BotanicalChrome.accent, shape) else Modifier)
+        .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+        .semantics { contentDescription = spokenLabel }.padding(horizontal = 10.dp, vertical = 5.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        MirrorLucideIcon(icon, tint = ink, modifier = Modifier.size(17.dp))
+        Text(label, color = ink, fontSize = 13.sp, lineHeight = 16.sp, modifier = Modifier.clearAndSetSemantics {})
+    }
+}
+
+/** The whole row is the one logical and touch target. The visual thumb
+ * never creates a second unlabeled accessibility focus stop. */
+@Composable
+private fun InfoToggleRow(
+    icon: String,
+    title: String,
+    description: String,
+    checked: Boolean,
+    enabled: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    val shape = RoundedCornerShape(13.dp)
+    Row(Modifier.fillMaxWidth().padding(horizontal = 3.dp).heightIn(min = 52.dp).clip(shape)
+        .then(if (focused) Modifier.border(1.dp, BotanicalChrome.accent, shape) else Modifier)
+        .toggleable(checked, interactionSource = interaction, indication = null, enabled = enabled,
+            role = Role.Switch, onValueChange = onCheckedChange)
+        .padding(horizontal = 10.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+        MirrorLucideIcon(icon, tint = if (checked) BotanicalChrome.accent else BotanicalChrome.muted, modifier = Modifier.size(19.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, color = BotanicalChrome.text, fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.Medium)
+            Text(description, color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp)
+        }
+        Switch(checked = checked, onCheckedChange = null, enabled = enabled,
+            colors = infoSwitchColors(), modifier = Modifier.clearAndSetSemantics {})
+    }
+}
+
+@Composable
+private fun infoSwitchColors() = SwitchDefaults.colors(
+    checkedThumbColor = BotanicalChrome.selectedInk,
+    checkedTrackColor = BotanicalChrome.accent,
+    uncheckedThumbColor = BotanicalChrome.muted,
+    uncheckedTrackColor = BotanicalChrome.field,
+    uncheckedBorderColor = BotanicalChrome.border,
+)
+
 @Composable
 private fun InfoSwitch(
     checked: Boolean,
+    label: String,
     onCheckedChange: (Boolean) -> Unit,
     enabled: Boolean = true,
 ) {
     Switch(
-        checked = checked,
-        onCheckedChange = onCheckedChange,
-        enabled = enabled,
-        colors = SwitchDefaults.colors(
-            checkedThumbColor = Color.White,
-            checkedTrackColor = MirrorArt.Accent,
-            uncheckedThumbColor = MirrorArt.Dim,
-            uncheckedTrackColor = MirrorArt.White7,
-            uncheckedBorderColor = MirrorArt.Hairline,
-        ),
+        checked = checked, onCheckedChange = onCheckedChange, enabled = enabled,
+        colors = infoSwitchColors(), modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = label },
     )
 }

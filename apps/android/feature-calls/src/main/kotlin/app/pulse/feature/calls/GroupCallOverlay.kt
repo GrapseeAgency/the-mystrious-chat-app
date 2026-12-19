@@ -1,13 +1,16 @@
 package app.pulse.feature.calls
 
 import app.pulse.ui.PulseIcons
-import app.pulse.ui.seasonalModalBase
 import app.pulse.ui.pulseInkOnAccent
 import app.pulse.ui.seasonalCallSelection
 import app.pulse.ui.seasonalControlSurface
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -29,7 +32,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Surface
@@ -52,8 +54,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -100,135 +104,111 @@ fun GroupCallOverlay(vm: GroupCallViewModel) {
     // Idle with no cards → nothing to render (web :755).
     if (snapshot.phase == GroupCallEngine.UiPhase.IDLE && snapshot.error == null && snapshot.summary == null) return
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(seasonalModalBase(Color(0xD9000000)))
+    BoxWithConstraints(
+        Modifier.fillMaxSize()
+            .background(callSurface())
+            .statusBarsPadding().navigationBarsPadding()
             .semantics { contentDescription = "Group call" },
     ) {
+        val auxiliaryHeight = (maxHeight * .40f).coerceIn(68.dp, 205.dp)
+        val compact = maxWidth < 330.dp || LocalDensity.current.fontScale >= 1.3f
         Column(Modifier.fillMaxSize()) {
-            // header (web :775-790)
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 20.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = snapshot.title.ifBlank { "Group call" },
-                        color = Color.White,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = groupStatusLine(snapshot),
-                        color = Color(0x99FFFFFF),
-                        fontSize = 12.sp,
-                    )
+            val headerCopy: @Composable (Modifier) -> Unit = { modifier ->
+                Column(modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(snapshot.title.ifBlank { "Group call" }, color = Color.White,
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.semantics { heading() })
+                    Text(groupStatusLine(snapshot), color = Color(0xFFE0D9D8),
+                        style = MaterialTheme.typography.bodySmall)
                 }
-                // Member-count chip (web :786-789).
+            }
+            val memberCount: @Composable () -> Unit = {
+                val count = snapshot.members.size
                 Row(
-                    Modifier
-                        .clip(RoundedCornerShape(999.dp))
-                        .background(Color(0x1AFFFFFF))
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                    Modifier.clip(RoundedCornerShape(10.dp)).background(Color(0x1AFFFFFF))
+                        .padding(horizontal = 9.dp, vertical = 5.dp)
+                        .semantics { contentDescription = if (count > 0) "Participants: $count" else "Loading participants" },
                     verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
                 ) {
-                    Icon(
-                        PulseIcons.Users,
-                        contentDescription = null,
-                        tint = Color(0xCCFFFFFF),
-                        modifier = Modifier.size(14.dp),
-                    )
-                    Spacer(Modifier.width(5.dp))
-                    Text(
-                        text = if (snapshot.members.isEmpty()) "…" else "${snapshot.members.size}",
-                        color = Color(0xCCFFFFFF),
-                        fontSize = 12.sp,
-                    )
+                    Icon(PulseIcons.Users, contentDescription = null, tint = Color.White,
+                        modifier = Modifier.size(15.dp))
+                    Text(if (count > 0) count.toString() else "…", color = Color.White,
+                        style = MaterialTheme.typography.labelMedium,
+                        modifier = Modifier.clearAndSetSemantics {})
                 }
             }
 
-            // body: error card / ended card / the participant grid
-            Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp)) {
-                val error = snapshot.error
-                val summary = snapshot.summary
-                when {
-                    error != null -> HonestCard(text = error, actionLabel = "Close") { vm.dismissError() }
-                    snapshot.phase == GroupCallEngine.UiPhase.ENDED && summary != null ->
-                        HonestCard(text = summary, actionLabel = "Done") { vm.dismissSummary() }
-                    else -> ParticipantGrid(
-                        snapshot = snapshot,
-                        localVideo = localVideo,
-                        remoteVideos = remoteVideos,
-                        eglContext = vm.engine.eglBaseContext,
-                    )
+            Column(Modifier.weight(1f)) {
+                // Header and the grid retain real participant media; the grid independently scrolls.
+                if (compact) {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        headerCopy(Modifier.fillMaxWidth())
+                        memberCount()
+                    }
+                } else {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        headerCopy(Modifier.weight(1f))
+                        memberCount()
+                    }
+                }
+                Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 14.dp)) {
+                    val error = snapshot.error
+                    val summary = snapshot.summary
+                    when {
+                        error != null -> HonestCard(text = error, actionLabel = "Close") { vm.dismissError() }
+                        snapshot.phase == GroupCallEngine.UiPhase.ENDED && summary != null ->
+                            HonestCard(text = summary, actionLabel = "Done") { vm.dismissSummary() }
+                        else -> ParticipantGrid(
+                            snapshot = snapshot,
+                            localVideo = localVideo,
+                            remoteVideos = remoteVideos,
+                            eglContext = vm.engine.eglBaseContext,
+                        )
+                    }
                 }
             }
-
-            // controls (web :860-891): mic · leave · camera
             if (snapshot.phase != GroupCallEngine.UiPhase.ENDED && snapshot.error == null) {
-                androidx.compose.material3.TextButton(
-                    enabled=audioRoute.canToggleSpeaker,
-                    onClick={vm.toggleSpeaker()},
-                    modifier=Modifier.align(Alignment.CenterHorizontally)
-                        .semantics{contentDescription=audioRoute.description},
-                ){
-                    Icon(PulseIcons.VolumeUp,contentDescription=null,tint=Color.White.copy(alpha=0.72f))
-                    Spacer(Modifier.width(8.dp))
-                    Text(audioRoute.output.title,color=Color.White.copy(alpha=0.84f))
-                }
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp, vertical = 28.dp),
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically,
+                Column(
+                    Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    GroupCallButton(
-                        icon = if (snapshot.micEnabled) PulseIcons.Mic else PulseIcons.MicOff,
-                        description = if (snapshot.micEnabled) "Mute mic" else "Unmute mic",
-                        container = seasonalControlSurface(Color(0x26FFFFFF)),
-                        selected = !snapshot.micEnabled,
-                    ) { vm.toggleMic() }
-                    Spacer(Modifier.width(18.dp))
-                    GroupCallButton(
-                        icon = PulseIcons.PhoneDown,
-                        description = "Leave call",
-                        container = Color(0xFFEF4444),
-                        size = 64.dp,
-                    ) { vm.leaveCall() }
-                    Spacer(Modifier.width(18.dp))
-                    GroupCallButton(
-                        icon = if (snapshot.cameraEnabled) PulseIcons.Video else PulseIcons.VideoSlash,
-                        description = if (snapshot.cameraEnabled) "Turn camera off" else "Turn camera on",
-                        container = seasonalControlSurface(Color(0x26FFFFFF)),
-                        selected = !snapshot.cameraEnabled,
-                        enabled = snapshot.kind == CallKind.VIDEO,
-                    ) { vm.toggleCamera() }
+                    Column(Modifier.fillMaxWidth().heightIn(max = auxiliaryHeight)
+                        .verticalScroll(rememberScrollState())) {
+                        CallControlRows {
+                            CallButton(
+                                icon = if (snapshot.micEnabled) PulseIcons.Mic else PulseIcons.MicOff,
+                                label = if (snapshot.micEnabled) "Mute" else "Unmute",
+                                description = if (snapshot.micEnabled) "Mute microphone" else "Unmute microphone",
+                                selected = !snapshot.micEnabled,
+                            ) { vm.toggleMic() }
+                            CallButton(
+                                PulseIcons.VolumeUp, audioRoute.output.title, audioRoute.description,
+                                selected = audioRoute.output == CallOutput.SPEAKER,
+                                enabled = audioRoute.canToggleSpeaker,
+                            ) { vm.toggleSpeaker() }
+                            if (snapshot.kind == CallKind.VIDEO) {
+                                CallButton(
+                                    icon = if (snapshot.cameraEnabled) PulseIcons.Video else PulseIcons.VideoSlash,
+                                    label = if (snapshot.cameraEnabled) "Camera off" else "Camera on",
+                                    description = if (snapshot.cameraEnabled) "Turn camera off" else "Turn camera on",
+                                    selected = !snapshot.cameraEnabled,
+                                ) { vm.toggleCamera() }
+                            }
+                            if (localVideo != null && snapshot.cameraEnabled &&
+                                snapshot.phase == GroupCallEngine.UiPhase.ACTIVE
+                            ) {
+                                CallButton(PulseIcons.FlipCamera, "Switch camera") { vm.switchCamera() }
+                            }
+                        }
+                    }
+                    // Leave stays out of the auxiliary scroll region.
+                    CallButton(PulseIcons.PhoneDown, "Leave call", "Leave group call", CallTone.Danger) { vm.leaveCall() }
                 }
-            } else {
-                Spacer(Modifier.height(84.dp))
-            }
-        }
-
-        // Front ⇄ back flip (native bonus, web has no equivalent).
-        if (localVideo != null && snapshot.cameraEnabled &&
-            snapshot.phase == GroupCallEngine.UiPhase.ACTIVE
-        ) {
-            IconButton(
-                onClick = { vm.switchCamera() },
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(top = 64.dp, end = 16.dp)
-                    .size(40.dp)
-                    .background(Color(0x26FFFFFF), CircleShape)
-                    .semantics { contentDescription = "Switch camera" },
-            ) {
-                Icon(PulseIcons.FlipCamera, contentDescription = null, tint = Color.White)
             }
         }
     }
@@ -366,59 +346,31 @@ private fun HonestCard(text: String, actionLabel: String, onAction: () -> Unit) 
     Column(
         Modifier
             .fillMaxWidth()
-            .padding(top = 32.dp)
-            .clip(RoundedCornerShape(24.dp))
-            .border(1.dp, Color(0x26FFFFFF), RoundedCornerShape(24.dp))
-            .background(seasonalControlSurface(Color(0x1AFFFFFF)))
-            .padding(24.dp),
+            .verticalScroll(rememberScrollState())
+            .padding(top = 12.dp, bottom = 12.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .background(seasonalControlSurface(Color(0xFF292329)))
+            .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
             text = text,
             color = Color.White,
-            fontSize = 14.sp,
+            style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(20.dp))
         Box(
             Modifier
                 .heightIn(min = 48.dp)
-                .clip(RoundedCornerShape(999.dp))
+                .clip(RoundedCornerShape(14.dp))
                 .background(actionFill)
-                .clickable(onClick = onAction)
-                .padding(horizontal = 20.dp, vertical = 10.dp)
-                .semantics { contentDescription = actionLabel },
+                .clickable(role = Role.Button, onClick = onAction)
+                .padding(horizontal = 20.dp, vertical = 10.dp),
             contentAlignment = Alignment.Center,
         ) {
             Text(actionLabel, color = actionInk, fontSize = 14.sp, fontWeight = FontWeight.Medium)
         }
-    }
-}
-
-@Composable
-private fun GroupCallButton(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    description: String,
-    container: Color,
-    selected: Boolean = false,
-    tint: Color = Color.White,
-    size: androidx.compose.ui.unit.Dp = 56.dp,
-    enabled: Boolean = true,
-    onClick: () -> Unit,
-) {
-    val fill = if (selected) seasonalCallSelection(Color.White) else container
-    IconButton(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = Modifier
-            .size(size)
-            .background(if (enabled) fill else fill.copy(alpha = 0.3f), CircleShape)
-            .semantics {
-                contentDescription = description
-                if (selected) this.selected = true
-            },
-    ) {
-        Icon(icon, contentDescription = null, tint = if (selected && enabled) pulseInkOnAccent(fill) else tint)
     }
 }
 
@@ -525,7 +477,9 @@ private fun BannerRow(
         .border(if (raised) 2.dp else 1.dp, scheme.outline, shape), shape = shape, color = scheme.surface) {
         BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)) {
             val fontScale = LocalDensity.current.fontScale
-            val stack = maxWidth < 355.dp || fontScale > 1.15f
+            val availableWidth = maxWidth
+            val stack = availableWidth < 355.dp || fontScale > 1.15f
+            val stackActions = availableWidth < 240.dp || fontScale >= 1.6f
             val copy: @Composable (Modifier) -> Unit = { layout ->
                 Row(layout, verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -548,8 +502,12 @@ private fun BannerRow(
             if (stack) {
                 Column(Modifier.fillMaxWidth()) {
                     copy(Modifier.fillMaxWidth().padding(top = 7.dp))
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.End) { ignore(); join() }
+                    if (stackActions) {
+                        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) { ignore(); join() }
+                    } else {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.End) { ignore(); join() }
+                    }
                 }
             } else {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
