@@ -38,6 +38,10 @@ internal fun mirrorStampOutcome(accepted: Boolean, submitted: MirrorStampDestina
         else -> MirrorStampOutcome.CloseOnly
     }
 
+/** Decode through the protocol's tolerant reader: additive metadata must not erase a stored sticker. */
+internal fun mirrorStampFromMessage(payload: String?, body: String?): String =
+    mirrorStampIdentity(app.pulse.protocol.PulseWave7Logic.stickerPayload(payload)?.emoji, body)
+
 internal fun mirrorStampIdentity(payloadStamp: String?, body: String?): String =
     app.pulse.protocol.stampId(payloadStamp?.takeIf { it.isNotBlank() } ?: body)
 

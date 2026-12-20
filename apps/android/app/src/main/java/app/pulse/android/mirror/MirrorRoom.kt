@@ -6071,14 +6071,9 @@ private fun MirrorBubbleRow(
                                 )
                             }
                             message.kind == Message.Kind.STICKER -> {
-                                val stamp = message.payload?.let { raw ->
-                                    runCatching {
-                                        Json.decodeFromString(StickerPayload.serializer(), raw)
-                                    }.getOrNull()
-                                }
-                                val label = mirrorStampIdentity(stamp?.emoji, message.body)
+                                val label = mirrorStampFromMessage(message.payload, message.body)
                                 val glyph = MirrorStickerGlyphs[label]
-                                Box(Modifier.size(width = 84.dp, height = 98.dp).semantics { contentDescription = "Sticker: $label" },
+                                Box(Modifier.size(width = 84.dp, height = 98.dp).semantics { contentDescription = "Sticker: ${app.pulse.ui.pulseStampLabel(label)}" },
                                     contentAlignment = Alignment.Center) {
                                     when {
                                         label == "paw" -> ReferencePawStamp(Modifier.fillMaxSize())
@@ -7186,10 +7181,6 @@ private fun MirrorOwnedScheduleComposerSheet(
 }
 
 // R73 - composer-level helpers ==================================================
-
-/** Serializable sticker payload blob (web { emoji, pack }, chat-room L3227). */
-@kotlinx.serialization.Serializable
-internal data class StickerPayload(val emoji: String, val pack: String = "")
 
 /** stamp item name -> the lucide glyph the MirrorStickerSheet tile used. */
 internal val MirrorStickerGlyphs = mapOf(

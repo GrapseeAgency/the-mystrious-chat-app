@@ -4785,7 +4785,7 @@ struct BubbleView: View {
             case "image":
                 imageContent
             case "sticker":
-                let stamp = PulseRemediationLogic.stampOfPayload(message.payload)?.stamp ?? PulseStampId.normalize(message.content)
+                let stamp = PulseStampId.fromMessage(payload: message.payload, body: message.content)
                 ChatStampArtwork(stamp: stamp, size: 96)
                     .shadow(color: .black.opacity(0.22), radius: 2, y: 1)
                     .accessibilityElement(children: .ignore)

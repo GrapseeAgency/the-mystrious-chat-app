@@ -357,3 +357,19 @@ public enum PulseStampId: String, CaseIterable, Equatable, Hashable {
         }
     }
 }
+
+extension PulseStampId {
+    /// Additive pack metadata is not part of a stamp's visual identity.
+    static func payloadParts(_ payload: String?) -> (stamp: PulseStampId, pack: String)? {
+        guard let payload, !payload.isEmpty,
+              let data = payload.data(using: .utf8),
+              let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let raw = object["emoji"] as? String, !raw.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        let pack = object["pack"] as? String ?? "Signal"
+        return (stamp: PulseStampId.normalize(raw), pack: pack)
+    }
+
+    static func fromMessage(payload: String?, body: String?) -> PulseStampId {
+        payloadParts(payload)?.stamp ?? normalize(body)
+    }
+}

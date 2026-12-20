@@ -7,6 +7,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MirrorMessagePresentationTest {
+    @Test fun additiveWireDataKeepsTheStickerAndOnlyAbsentOrMalformedIdentityFallsBackToBody() {
+        assertEquals("paw", mirrorStampFromMessage("""{"emoji":"paw","variant":"soft","pack":"Expressions"}""", ""))
+        assertEquals("heart", mirrorStampFromMessage("""{"emoji":"heart","variant":{"step":1}}""", "rocket"))
+        assertEquals("rocket", mirrorStampFromMessage("""{"emoji":"  "}""", "🚀"))
+        assertEquals("gift", mirrorStampFromMessage("{broken", "gift"))
+        assertEquals("sparkles", mirrorStampFromMessage("""{"emoji":"future-id"}""", "rocket"))
+    }
+
     @Test fun clearingAnEditKeepsSaveWithoutExposingRecording() {
         val empty = mirrorComposerSlot(false, true, true)
         assertEquals(MirrorComposerIntent.Save, empty.intent)

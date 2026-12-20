@@ -436,11 +436,6 @@ public enum PulseRemediationLogic {
     /// Legacy emoji values normalize through the registry; a corrupt or
     /// missing payload yields nil (the bubble degrades to plain text).
     public static func stampOfPayload(_ payload: String?) -> (stamp: PulseStampId, pack: String)? {
-        guard let payload, !payload.isEmpty,
-              let data = payload.data(using: .utf8),
-              let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let raw = object["emoji"] as? String, !raw.isEmpty else { return nil }
-        let pack = object["pack"] as? String ?? "Signal"
-        return (stamp: PulseStampId.normalize(raw), pack: pack)
+        PulseStampId.payloadParts(payload)
     }
 }
