@@ -1,0 +1,118 @@
+{
+  "actual_morphology": "five-lobed; legacy seven-lobes object name",
+  "actual_source_owners": {
+    "Acer | Opposite pairs \u00b7 pendant bough": 4,
+    "Acer | cohort stations 2": 121,
+    "Acer | cohort stations 3": 520,
+    "Acer | cohort stations 4": 892,
+    "After the Rain | Three pairs on new wood": 173,
+    "Kaede | fine paired mounts": 17
+  },
+  "library_bytes": 321598,
+  "library_sha256": "c0f4dc716f2cac0df36198e26a4b2515151ff91528359094704d3cfb955b4a3a",
+  "master_archive_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "master_commit": "5593abf167cb595431aa0c5a9ca3071004fd7b8c",
+  "material_definitions": {
+    "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle": {
+      "action": null,
+      "clock_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "fields": [
+        "bl_fibre",
+        "seat_local_annual"
+      ],
+      "graph_sha256": "4e81951179cd98977278db9cf09a879068d5af89c5c1b9772eaebf2a94c8b7a7",
+      "links": 36,
+      "nodes": 28
+    },
+    "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan": {
+      "action": "Shader NodetreeAction",
+      "clock_keys_sha256": "e61623a277fe1750e4c0e790c7ed575048a468c5559859158011148b7db067cd",
+      "fields": [
+        "bladeRestFan",
+        "fg_after_break",
+        "maple_autumn_optical_shelter",
+        "palmate_ray",
+        "sv_bands",
+        "sv_path"
+      ],
+      "graph_sha256": "7bacc794a1889d8f7e5eb7b6ea666440cbb13bd2f4c71cd48a16028ce933b497",
+      "links": 252,
+      "nodes": 189
+    },
+    "Petiole \u2022 brick green": {
+      "action": null,
+      "clock_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "fields": [],
+      "graph_sha256": "54e14f5cd5afe2593388c5fb21febcf2350529594347b9d7b786dbf416b5c614",
+      "links": 1,
+      "nodes": 3
+    },
+    "Side Veins | short tawny hairs": {
+      "action": null,
+      "clock_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "fields": [],
+      "graph_sha256": "7bd779b639d79891786d1d7e1fc6a825bc9f762f2aacea12cc3fdd932869db24",
+      "links": 1,
+      "nodes": 2
+    }
+  },
+  "named_point_fields": {
+    "bl_fibre": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "bl_mix": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "bl_remaining": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "bl_source": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "palmate_ray": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "seat_local_annual": [
+      "POINT",
+      "FLOAT"
+    ],
+    "sv_bands": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "sv_curve": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "sv_path": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "sv_relief": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "sv_slot": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "sv_surface": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ]
+  },
+  "object_name": "Maple R11 | exact detached summer 01 reference",
+  "positions_sha256": "e7ea12f20296e9017e4eca33b5bde54c84969486133f32b5892c0846afcb4fa3",
+  "prototype_variant": 1,
+  "raw_triangles": 7006,
+  "source_view_scene": "Maple | Between the Lobes",
+  "summer_frame": 2897,
+  "topology_material_index_sha256": "23d28c9b6bc004eef11cf63903c57e36f6c9ca39ec43c1fce310929fd19ff400",
+  "triangles_sha256": "a0d75ebf8c157c7b68bbde8cd3f5cac44a4762d2a43c5511ca7b12ebdaac02f4",
+  "vertices": 3965
+}

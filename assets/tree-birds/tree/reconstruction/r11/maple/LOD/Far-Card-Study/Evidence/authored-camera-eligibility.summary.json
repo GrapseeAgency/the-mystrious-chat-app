@@ -1,0 +1,157 @@
+{
+  "alpha_receipt_sha256": "81426379356e9bef6bf07b19aa4bfab2357c50808700fb522331b36fab0c1fc5",
+  "assumed_px": [
+    223.37950138504155,
+    168.0
+  ],
+  "authored_frame": 2897,
+  "camera": "F \u00b7 From the first fork",
+  "camera_projection": [
+    [
+      4.777777671813965,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      6.352724075317383,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0001428127288818,
+      -0.020001428201794624
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ],
+  "camera_reference_commit": "66a577a631251c0efa3a5a03683466bd7cc5d82f",
+  "camera_type": "PERSP",
+  "camera_world": [
+    [
+      0.9783263206481934,
+      -0.040427304804325104,
+      0.2030842900276184,
+      3.762381076812744
+    ],
+    [
+      0.2070690542459488,
+      0.19100421667099,
+      -0.9594997763633728,
+      -17.959402084350586
+    ],
+    [
+      3.450899654922068e-08,
+      0.9807563424110413,
+      0.1952356994152069,
+      5.833348274230957
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "composition": "Preserves exact 480x361 native photo aspect at 168px assumed panel height; not live Profile dimensions",
+  "conclusion": "Remain on mesh. Authored reference has negligible provisional geometric coverage, no occurrence in matched prior testing footprint. Actual Profile camera is unimplemented; do not deploy an art card from this evidence.",
+  "count_in_prior_tested_2_to_8px_domain_and_angle_gate": 0,
+  "exact_scratch_full_native_census_sha256": "03af63092df0113f55cfa1b2fbe510cc93e8a22911026fe462292e0abd0c1aff",
+  "exact_scratch_full_scoring_sha256": "3aaa575c4cae49656e8eb22cbadadf75af9c7c82201fc1a9bad4b375a03a00ce",
+  "exact_scratch_native_matrices_sha256": "e014510d5e76ab9406cb438becdf2d0fdb03b17bea44e919d48df0e51487767d",
+  "facing_angle_degrees_distribution": {
+    "max": 152.2235037450678,
+    "median": 81.50437428969165,
+    "min": 8.296417647690927,
+    "p10": 50.904455202604055,
+    "p90": 112.5480124734371
+  },
+  "full_frustum": 1727,
+  "immutable_master_commit": "5593abf167cb595431aa0c5a9ca3071004fd7b8c",
+  "limitations": "Per-instance facing at centroid, using deformed prototype transform and camera. Full mesh projected diameter from convex hull, no perspective occlusion or screen overlap, alpha, material, alpha-to-coverage, actual touchscreen density, moving camera/sun/wind, culling or app draw cost. Eligibility is an upper bound on use under these geometry rules, not permission to use card or a forecast of savings.",
+  "master_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "max_common_instance_matrix_delta": 0.0,
+  "maximum_independent_native_ndc_error": 7.684037794941645e-08,
+  "native_instance_rows": 1727,
+  "outside_frustum": 0,
+  "partial_frustum": 0,
+  "per_scale_all_tested_up_to_angle": {
+    "2": 50,
+    "4": 50,
+    "8": 30
+  },
+  "provisional_geometric_pass": [
+    {
+      "angle": 14.929953506627754,
+      "frustum": "full_frustum",
+      "nominal_face_on_px": 0.44053812434453893,
+      "owner": "Acer | cohort stations 2",
+      "screen_diameter_px": 0.4493462225333767
+    },
+    {
+      "angle": 8.296417647690927,
+      "frustum": "full_frustum",
+      "nominal_face_on_px": 1.2365949354339456,
+      "owner": "Acer | cohort stations 2",
+      "screen_diameter_px": 1.2868545077440767
+    },
+    {
+      "angle": 16.689999841481143,
+      "frustum": "full_frustum",
+      "nominal_face_on_px": 0.8112648132635375,
+      "owner": "Acer | cohort stations 3",
+      "screen_diameter_px": 0.8123566413408071
+    },
+    {
+      "angle": 18.762018568551216,
+      "frustum": "full_frustum",
+      "nominal_face_on_px": 1.0423517668879347,
+      "owner": "Acer | cohort stations 3",
+      "screen_diameter_px": 1.0414075081528482
+    },
+    {
+      "angle": 14.738625464980016,
+      "frustum": "full_frustum",
+      "nominal_face_on_px": 1.1960738715568784,
+      "owner": "Acer | cohort stations 3",
+      "screen_diameter_px": 1.2416577220100518
+    },
+    {
+      "angle": 16.837506789414185,
+      "frustum": "full_frustum",
+      "nominal_face_on_px": 0.5286073043975381,
+      "owner": "Acer | cohort stations 3",
+      "screen_diameter_px": 0.5515164749360336
+    },
+    {
+      "angle": 13.912448701342495,
+      "frustum": "full_frustum",
+      "nominal_face_on_px": 1.338335845526495,
+      "owner": "Acer | cohort stations 4",
+      "screen_diameter_px": 1.3667312741185464
+    },
+    {
+      "angle": 15.423913895916588,
+      "frustum": "full_frustum",
+      "nominal_face_on_px": 0.7508953307540467,
+      "owner": "Acer | cohort stations 4",
+      "screen_diameter_px": 0.7808140423930134
+    }
+  ],
+  "provisional_pass_count": 8,
+  "schema": "maple-r11-far-card-authored-camera-eligibility-summary/1",
+  "screen_diameter_px_distribution": {
+    "max": 3.889816364490379,
+    "median": 1.208275534421059,
+    "min": 0.3514585014961287,
+    "p10": 0.548423655270588,
+    "p90": 2.2547808527042403
+  }
+}
