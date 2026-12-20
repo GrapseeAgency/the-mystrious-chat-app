@@ -84,7 +84,7 @@ jobs:
               return p,w,p@np.linalg.inv(w)
 
           s.frame_set(S);p,w,anchor=camera(bpy.context.evaluated_depsgraph_get())
-          assert abs(float(s.camera.data.ortho_scale)-15.159452438354492)<3e-6
+          assert abs(float(s.camera.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.ortho_scale)-15.159452438354492)<3e-6
           lights=sorted((x.name for x in s.objects if x.type=="LIGHT"))
           assert lights==["Fill","Key","Raking daylight"]
           roots=sorted((x for x in s.objects if x.name.startswith("P / Root flare ")),key=lambda x:x.name)
