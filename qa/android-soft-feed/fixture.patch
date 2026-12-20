@@ -1,0 +1,26 @@
+--- a/apps/android/app/src/offlineDemo/java/app/pulse/android/ReferenceReview.kt
++++ b/apps/android/app/src/offlineDemo/java/app/pulse/android/ReferenceReview.kt
+@@ -176,1 +176,23 @@
++        // Disposable, network-disabled screenshot seed. No production repository implements these values.
++        override fun boundUpdateReader():PulseRepository?=takeIf { owned() }
++        override suspend fun readUpdates(window:app.pulse.protocol.UpdateWindow):Result<app.pulse.protocol.UpdatePage> = runCatching {
++            check(owned()); window.query()
++            val lane=window.lane
++            val author=app.pulse.protocol.UpdateAuthor(peer(0),names[0],avatar=avatars[peer(0)]?.let(::leaf))
++            val second=app.pulse.protocol.UpdateAuthor(peer(1),names[1],avatar=avatars[peer(1)]?.let(::leaf))
++            fun at(m:Long)=Instant.now().minusSeconds(m*60).toString()
++            val note=app.pulse.protocol.UpdateNote("qa_feed_album","post","public",
++                "The last light found the valley before we did.",at(24),author,
++                media=listOf(app.pulse.protocol.UpdateAttachment("qa_feed_valley","image/jpeg","Valley after dusk"),
++                    app.pulse.protocol.UpdateAttachment("qa_feed_street","image/jpeg","Street at dawn")),nodded=false,saved=false)
++            val pair=listOf(note,app.pulse.protocol.UpdateNote("qa_feed_note","post","connections",
++                "A quieter corner of the studio today.",at(51),second,nodded=false,saved=false))
++            val items=when(lane){app.pulse.protocol.UpdateLane.ForYou->pair;app.pulse.protocol.UpdateLane.Following->pair.drop(1);else->emptyList()}
++            app.pulse.protocol.UpdatePage(OWNER,lane.wire,items,
++                snapshot="qa_only_soft_feed".takeIf{lane==app.pulse.protocol.UpdateLane.ForYou}).checked(OWNER,window)
++        }
++        override suspend fun updatePicture(id:String,mime:String,poster:Boolean):Result<ByteArray> = runCatching {
++            check(owned() && mime=="image/jpeg" && !poster)
++            bytes(when(id){"qa_feed_valley"->"valley";"qa_feed_street"->"street";else->error("Unknown fixture image")})
++        }
+         override fun boundChatPhoto():PulseRepository?=takeIf { owned() }
