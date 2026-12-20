@@ -1,0 +1,397 @@
+name: Publish and reopen the Yoshino Studio R10 nursery cork master
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r10-yoshino-nursery-master.yml']
+permissions: {}
+concurrency:
+  group: tree-r9-actual-main-publication
+  cancel-in-progress: false
+jobs:
+  studio_nursery:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    permissions:
+      contents: write
+    env:
+      AUTHOR_COMMIT: 8bf9abf28342632657ed28d0048d78eb86bd27f4
+      R9: assets/tree-birds/tree/reconstruction/r9/blossom/Master/Yoshino-R9-Studio-Rebuilt.blend
+      DOCKERFILE: assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+      AUTHOR: assets/tree-birds/tree/reconstruction/r10/blossom/Source/author_nursery_lenticels.py
+      NATIVE_AUDIT: assets/tree-birds/tree/reconstruction/r10/blossom/Audit/nursery-native-no-save.json
+      MASTER_REPO_PATH: assets/tree-birds/tree/reconstruction/r10/blossom/Master/Yoshino-R10-Nursery-Cork-Studio.blend
+      RECEIPT_REPO_PATH: assets/tree-birds/tree/reconstruction/r10/blossom/Master/Yoshino-R10-Nursery-Cork-Studio.receipt.json
+      GIT_TERMINAL_PROMPT: '0'
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - name: Checkout the exact approved original Studio and nursery source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: '8bf9abf28342632657ed28d0048d78eb86bd27f4'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/r9/blossom/Master/Yoshino-R9-Studio-Rebuilt.blend
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+            /assets/tree-birds/tree/reconstruction/r10/blossom/Source/author_nursery_lenticels.py
+            /assets/tree-birds/tree/reconstruction/r10/blossom/Audit/nursery-native-no-save.json
+      - name: Verify inputs and author and cold-reopen with signed Blender 4.3.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/yoshino-r10-nursery"
+          mkdir -p "$base/input" "$base/out" "$base/docker"
+          test "$(git rev-parse HEAD)" = "$AUTHOR_COMMIT"
+          pin() {
+            test "$(git hash-object --no-filters "$2")" = "$1"
+            printf '%s\t%s\n' "$1" "$2" >>"$base/pins"
+          }
+          pin 4eee475c0fdb6c73e3013441775d63553ecda6d1 "$R9"
+          pin 0a8099dcdebbd979d68df66c19e1918063b63dbf "$DOCKERFILE"
+          pin e2312d0e67fb4044b93f7fdeef12c42cd5f33639 "$AUTHOR"
+          pin 623d0a78ba796febee8cb6d6ee13dacdab5e9fb5 "$NATIVE_AUDIT"
+          test "$(stat -c %s "$R9")" = 65931865
+          {
+            printf '%s  %s\n' 'b8ee1d0b313a1464782108d3d0900dc16a09b67219842f8ba9ce43c6b0b6e25f' "$R9"
+            printf '%s  %s\n' '15de103b6c7e7081e1384b143991a94d98c9a0d0fe97a7a75e37954345f65750' "$AUTHOR"
+            printf '%s  %s\n' 'ece7ed3c1674992fdc8ca80b848c55c77e75c12e9bb6dc4f5b60ba79dbed77f7' "$NATIVE_AUDIT"
+          } | sha256sum --check --strict
+          cp "$R9" "$base/input/R9-Studio.blend"
+          cp "$AUTHOR" "$base/input/author_nursery_lenticels.py"
+          cp "$NATIVE_AUDIT" "$base/input/published-native-no-save.json"
+          cp "$DOCKERFILE" "$base/docker/Dockerfile"
+          cat >"$base/input/baseline_nursery_dna.py" <<'BASELINE'
+          """Bounded Blender 4.3.2 file facts, not evaluated animation or dependencies."""
+          import json, re, struct, subprocess, sys
+          
+          def unpack(fmt,data,offset=0): return struct.unpack_from("<"+fmt,data,offset)
+          def exact(f,n): 
+              d=f.read(n)
+              if len(d)!=n: raise ValueError((len(d),n))
+              return d
+          def align4(n): return (n+3)&~3
+          def blocks(file):
+              with subprocess.Popen(["zstd","--long=27","-dc","--",file],stdout=subprocess.PIPE) as proc:
+                  f=proc.stdout
+                  hdr=exact(f,12)
+                  assert hdr==b"BLENDER-v403",hdr
+                  while (h:=f.read(24)):
+                      code,n,addr,sdna,count=unpack("4sIQII",h)
+                      d=exact(f,n)
+                      yield code.rstrip(bytes(1)),addr,sdna,count,d
+                  assert proc.wait()==0
+          def dna(data):
+              assert data[:8]==b"SDNANAME"
+              def strings(p):
+                  n,=unpack("I",data,p); p+=4; out=[]
+                  for _ in range(n):
+                      i=data.index(0,p); out.append(data[p:i].decode()); p=i+1
+                  return out,align4(p)
+              names,p=strings(8); assert data[p:p+4]==b"TYPE"
+              types,p=strings(p+4); assert data[p:p+4]==b"TLEN"; p+=4
+              sizes=unpack(str(len(types))+"H",data,p); p=align4(p+2*len(types))
+              assert data[p:p+4]==b"STRC"; count,=unpack("I",data,p+4); p+=8
+              result={}; order=[]
+              for i in range(count):
+                  t,k=unpack("HH",data,p); p+=4; fields={}; nt=0
+                  for _ in range(k):
+                      typ,nam=unpack("HH",data,p); p+=4
+                      s=names[nam]; arr=1
+                      for q in re.findall(r"\[(\d+)\]",s): arr*=int(q)
+                      isptr="*" in s
+                      label=re.search(r"\w+",s).group(0)
+                      size=8 if isptr else sizes[typ]
+                      fields[label]=(nt,types[typ],isptr,arr,size)
+                      nt+=size*arr
+                  order.append(types[t]); result[types[t]]=(fields,nt,sizes[t])
+              return result,order
+          
+          desired={b"ME",b'SC',b'CA',b'OB',b'LA',b'WO',b'DNA1'}
+          ds=[(c,a,s,n,d) for c,a,s,n,d in blocks(sys.argv[1]) if c in desired]
+          ddl,order=dna(next(d for c,a,s,n,d in ds if c==b'DNA1'))
+          def get(kind,d,path):
+              off=0
+              for key in path.split("."):
+                  fields,total,length=ddl[kind]
+                  assert total==length,(kind,total,length)
+                  f,k,ptr,arr,z=fields[key]
+                  off+=f; kind=k
+              if ptr: return unpack("Q",d,off)[0]
+              if kind=="char" and arr>1:return d[off:off+z*arr].split(bytes(1),1)[0].decode(errors="replace")
+              fmt={"char":"b","uchar":"B","short":"h","ushort":"H","int":"i","uint":"I","float":"f","double":"d","int8_t":"b","uint8_t":"B","int16_t":"h","uint16_t":"H","int32_t":"i","uint32_t":"I","bool":"?"}.get(kind)
+              if fmt:
+                  out=unpack(str(arr)+fmt,d,off)
+                  return out[0] if arr==1 else out
+              return str((kind,z,arr))
+          def safe(kind,d,k):
+              try:return get(kind,d,k)
+              except KeyError:return None
+          def extract(k,d,key):return {v:safe(k,d,v) for v in key.split()}
+          from hashlib import sha256, file_digest
+          path=sys.argv[1]
+          with open(path,'rb') as f: baseline_sha=file_digest(f,"sha256").hexdigest()
+          assert baseline_sha=="b8ee1d0b313a1464782108d3d0900dc16a09b67219842f8ba9ce43c6b0b6e25f"
+          idx={i for i,t in enumerate(order) if t=="CustomDataLayer"}
+          layers={a:(order[i],n,d) for c,a,i,n,d in blocks(path) if i in idx and c!=b'DNA1'}
+          meshes={a:(order[i],d) for c,a,i,n,d in ds if c==b'ME'}
+          objects={a:get(order[i],d,"id.name")[2:] for c,a,i,n,d in ds if c==b'OB'}
+          work={}; scenes={}
+          for c,a,i,n,d in ds:
+           k=order[i]
+           if c==b'SC':
+            scenes[get(k,d,"id.name")[2:]]={"camera":objects.get(get(k,d,"camera"),""),
+              "frame":get(k,d,"r.cfra"),"subframe":get(k,d,"r.subframe")}
+           if c!=b'OB':continue
+           ob=objects[a]
+           if not re.fullmatch(r'Spur \d\d',ob):continue
+           m=get(k,d,'data'); kk,md=meshes[m]
+           props={'poly_offset_indices':get(kk,md,'poly_offset_indices')}
+           for ch in ('vdata','ldata','edata','pdata'):
+            addr=get(kk,md,ch+".layers")
+            kind,num,rows=layers[addr];size=ddl[kind][2]
+            for i in range(num):
+             row=rows[i*size:(i+1)*size]
+             nae=get(kind,row,'name')
+             if nae in ('position','.corner_vert','.edge_verts','material_index'):
+              props[nae]=get(kind,row,'data')
+           assert set(props)>={"poly_offset_indices","position",".corner_vert",".edge_verts"},(ob,props)
+           work[ob]={"vertices":get(kk,md,'totvert'),"edges":get(kk,md,'totedge'),"faces":get(kk,md,'totpoly'),
+            "loops":get(kk,md,'totloop'),"loc":get(k,d,'loc'),"rot":get(k,d,'rot'),"scale":get(k,d,'size'),"attributes":props}
+          need={p for d in work.values() for p in d["attributes"].values()}
+          raw={a:d for c,a,i,n,d in blocks(path) if a in need}
+          assert len(work)==28 and len(scenes)>0
+          for n,m in work.items():
+           values=m.pop("attributes")
+           sizes={"poly_offset_indices":4*(m["faces"]+1),"position":12*m["vertices"],
+                 ".corner_vert":4*m["loops"],".edge_verts":8*m["edges"],"material_index":4*m["faces"]}
+           assert all(len(raw[addr])>=sizes[k] for k,addr in values.items()),n
+           m["hashes"]={k:sha256(raw[addr][:sizes[k]]).hexdigest() for k,addr in values.items()}
+           if "material_index" not in values:m["hashes"]["material_index"]=sha256(bytes(sizes["material_index"])).hexdigest()
+          print(json.dumps({"exact_R9_sha256":baseline_sha, "source_scenes":scenes, "actual_templates":work},sort_keys=True,indent=2))
+          BASELINE
+          cat >"$base/input/cold_reopen_nursery.py" <<'REOPEN'
+          """Independently reopen a saved Studio derivative and recover the exact nursery charts.
+          The baseline topology and scene-witness hashes were extracted by streaming SDNA
+          from the untouched R9 file before the candidate was authored in a separate process.
+          """
+          from array import array
+          from hashlib import sha256,file_digest
+          import json
+          from pathlib import Path
+          from struct import pack
+          import sys
+          import bpy
+          
+          (path_raw, author_raw, receipt_raw, output_raw)=sys.argv[sys.argv.index("--")+1:]
+          baseline,author,receipt,output=map(Path,(path_raw,author_raw,receipt_raw,output_raw))
+          p=Path(bpy.data.filepath)
+          base=json.loads(baseline.read_text())
+          saved=json.loads(receipt.read_text())
+          
+          def digest(f):
+              with f.open("rb") as h:return file_digest(h,"sha256").hexdigest()
+          assert bpy.app.version==(4,3,2) and bpy.app.background
+          assert digest(author)=="15de103b6c7e7081e1384b143991a94d98c9a0d0fe97a7a75e37954345f65750"
+          assert (p.stat().st_size,digest(p))==(saved["output_bytes"],saved["output_sha256"])
+          assert p.stat().st_size<100*1024**2
+          assert saved["master_saved"] and saved["source_sha256"]==base["exact_R9_sha256"]
+          assert "Yoshino R10 | On the Living Lateral" not in bpy.data.objects
+          assert "Yoshino R10 | Supplementary field studies" not in bpy.data.collections
+          ss={s.name:{"camera":s.camera.name if s.camera else "",
+                      "frame":s.frame_current,"subframe":s.frame_subframe} for s in bpy.data.scenes}
+          assert ss==base["source_scenes"],(ss,base["source_scenes"])
+          assert ss["Fork / Yoshino"]=={"camera":"Yoshino | from a single bud","frame":203,"subframe":0.}
+          assert len(bpy.data.collections["01 Woody organs"].objects)==1503
+          assert len(bpy.data.collections["Yoshino R9 | Verified mature woodland perch"].objects)==5
+          from importlib.util import spec_from_file_location,module_from_spec
+          spec=spec_from_file_location("author_nursery_lenticels",author)
+          mod=module_from_spec(spec);spec.loader.exec_module(mod)
+          new=bpy.data.materials[mod.MATERIAL]
+          old=bpy.data.materials[mod.BASE_MATERIAL]
+          nodes=new.node_tree.nodes
+          group=bpy.data.node_groups["Yoshino • 01 • Flowering spurs"]
+          bank=bpy.data.collections[mod.COLLECTION]
+          assert set(o.name for o in bank.objects)==set(base["actual_templates"])
+          ref,=[n for n in group.nodes if n.bl_idname=="GeometryNodeCollectionInfo" and n.label=="Native editable geometry"]
+          assert ref.inputs["Collection"].default_value==bank and not ref.inputs["Collection"].is_linked
+          
+          def shader_link(dst,socket,label):
+              n,=[n for n in nodes if n.label==dst or n.name==dst]
+              l,=n.inputs[socket].links
+              assert l.from_node.label==label,(dst,socket,l.from_node.label)
+          bsdf,=[n for n in nodes if n.bl_idname=="ShaderNodeBsdfPrincipled"]
+          shader_link(bsdf.name,"Base Color","Cinnamon kept behind the slit")
+          shader_link(bsdf.name,"Normal","Shallow, no geometric offsets")
+          shader_link("Cinnamon kept behind the slit",1,"Sun and sheltered twig surfaces")
+          shader_link("Shallow, no geometric offsets","Normal","Thin cork")
+          uv,=[n for n in nodes if n.bl_idname=="ShaderNodeUVMap"]
+          assert uv.uv_map==mod.TISSUE
+          out,=[n for n in nodes if n.bl_idname=="ShaderNodeOutputMaterial"]
+          assert not out.inputs["Displacement"].is_linked
+          assert out.inputs["Surface"].links[0].from_node==bsdf
+          # The material used by other original nearby branches is literally unchanged.
+          for name in saved["protected_base_material_users"]:
+              o=bpy.data.objects[name]
+              assert any(k.material==old for k in o.material_slots),name
+          old_links={(l.from_node.label,l.to_node.bl_idname,l.to_socket.name) for l in old.node_tree.links}
+          assert ("Sun and sheltered twig surfaces","ShaderNodeBsdfPrincipled","Base Color") in old_links
+          assert ("Thin cork","ShaderNodeBsdfPrincipled","Normal") in old_links
+          assert len(old.node_tree.nodes)==6
+          measure=[]
+          for o in bank.objects:
+              b=base["actual_templates"][o.name];m=o.data
+              assert tuple(o.location)==tuple(b["loc"]) and tuple(o.rotation_euler)==tuple(b["rot"]) and tuple(o.scale)==tuple(b["scale"]),o.name
+              assert (len(m.vertices),len(m.edges),len(m.polygons),len(m.loops))==tuple(b[k] for k in ("vertices","edges","faces","loops"))
+              offsets=[f.loop_start for f in m.polygons]+[len(m.loops)]
+              packed={"position":b"".join(pack("<3f",*v.co) for v in m.vertices),
+                 ".edge_verts":b"".join(pack("<2i",*e.vertices) for e in m.edges),
+                 ".corner_vert":b"".join(pack("<i",l.vertex_index) for l in m.loops),
+                 "poly_offset_indices":b"".join(pack("<i",i) for i in offsets),
+                 "material_index":b"".join(pack("<i",f.material_index) for f in m.polygons)}
+              assert {k:sha256(d).hexdigest() for k,d in packed.items()}==b["hashes"],o.name
+              assert len(m.uv_layers)==1 and o.material_slots[0].material==new
+              layer=m.uv_layers[mod.TISSUE]
+              authored,wit=mod.tissue_chart(o)
+              readback=array("f",[0.]*(2*len(m.loops)))
+              layer.uv.foreach_get("vector",readback)
+              assert readback==authored,o.name
+              measure.append({"name":o.name,"uv_sha256":sha256(readback.tobytes()).hexdigest(),
+                              "seam_faces":wit["wrapped_faces"]})
+          assert len(measure)==28 and sum(x["seam_faces"] for x in measure)==224
+          with output.open("x",encoding="utf8") as f:
+              json.dump({"input_r9_sha256":saved["source_sha256"],"output_saved_cold_reopened_sha256":saved["output_sha256"],
+                "output_saved_cold_reopened_bytes":saved["output_bytes"],"scene_cameras_playheads":ss,
+                "exact_geometry_against_independent_static_r9":True,"sampled_nursery_templates":sorted(measure,key=lambda x:x["name"]),
+                "protected_material_users":saved["protected_base_material_users"],"rejected_hero_camera_excluded":True,
+                "master_saved_in_scratch":True,"rendered_beauty":False,"app_verified":False},f,sort_keys=True,indent=2)
+          print("YOSHINO_NURSERY_COLD_REOPEN_OK",saved["output_sha256"],saved["output_bytes"],len(measure),flush=True)
+          REOPEN
+          {
+            printf '%s  %s\n' '082be70660c7a9183749bec913b9dbf173bd7052484f9ab7cbcfd4eef6df72b4' "$base/input/baseline_nursery_dna.py"
+            printf '%s  %s\n' 'd6cb8b8e5f88ccf35900aff7f9bc5edf5717cff66b02de8a1ca41e8d47dda7f4' "$base/input/cold_reopen_nursery.py"
+          } | sha256sum --check --strict
+          docker build --tag yoshino-r10-nursery:trixie "$base/docker"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --tmpfs /tmp:rw,size=768m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/out,dst=/out" yoshino-r10-nursery:trixie bash -euo pipefail -c '
+              b=(blender --background --factory-startup --disable-autoexec -t 2 --python-exit-code 17)
+              python3 /input/baseline_nursery_dna.py /input/R9-Studio.blend >/out/original.json
+              printf "%s  %s\n" fa9265d2525e51cf9f9e0d6ca51ff12b4af71af7699a86218bc8ac3ae2de2fa9 /out/original.json | sha256sum --check --strict
+              "${b[@]}" /input/R9-Studio.blend --python /input/author_nursery_lenticels.py -- \
+                --master /out/master.blend --receipt /out/author.json
+              bytes="$(stat -c %s /out/master.blend)"
+              test "$bytes" -gt 0 && test "$bytes" -lt 104857600
+              "${b[@]}" /out/master.blend --python /input/cold_reopen_nursery.py -- \
+                /out/original.json /input/author_nursery_lenticels.py /out/author.json /out/cold.json
+            '
+          v="$base/out"
+          digest="$(sha256sum "$v/master.blend" | cut -d' ' -f1)"
+          bytes="$(stat -c %s "$v/master.blend")"
+          jq -e --arg digest "$digest" --argjson bytes "$bytes" \
+            '.source_sha256 == "b8ee1d0b313a1464782108d3d0900dc16a09b67219842f8ba9ce43c6b0b6e25f" and
+             .form=="Studio" and .master_saved and .output_sha256==$digest and .output_bytes==$bytes and
+             .templates==28 and .uv_wrap_faces==224 and (.protected_base_material_users|length)==13 and
+             .geometry_coordinate_topology_transform_native_equality and .protected_cameras_and_frames and
+             (.native_beauty_evaluated|not) and (.displacement|not)' "$v/author.json" >/dev/null
+          jq -e --slurpfile audit "$base/input/published-native-no-save.json" \
+            '([.actual_native_templates[].object]==[$audit[0].actual_native_templates[].object]) and
+             .protected_base_material_users==$audit[0].protected_base_material_users and
+             .unchanged_source_collection_info==$audit[0].unchanged_source_collection_info and
+             .common_original_material==$audit[0].common_original_material and
+             .new_separate_material==$audit[0].new_separate_material' "$v/author.json" >/dev/null
+          jq -e --arg digest "$digest" --argjson bytes "$bytes" \
+            '.output_saved_cold_reopened_sha256==$digest and .output_saved_cold_reopened_bytes==$bytes and
+             .exact_geometry_against_independent_static_r9 and .rejected_hero_camera_excluded and
+             (.sampled_nursery_templates|length)==28 and
+             .scene_cameras_playheads["Fork / Yoshino"]=={camera:"Yoshino | from a single bud",frame:203,subframe:0} and
+             (.rendered_beauty|not) and (.app_verified|not)' "$v/cold.json" >/dev/null
+          jq -n --arg source "$AUTHOR_COMMIT" --arg trigger "$GITHUB_SHA" --arg digest "$digest" --argjson bytes "$bytes" \
+            --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --slurpfile author "$v/author.json" --slurpfile cold "$v/cold.json" \
+            '{scope:"Studio only: source-backed nursery cork shader and unchanged physical mesh, not Profile, R10 hero camera, beauty, app or seasonal visual acceptance",
+              source_commit:$source,workflow_commit:$trigger,run:$run,master_sha256:$digest,master_bytes:$bytes,
+              hosted_serialization:"Master hash and size identify this hosted serialization only, not the separate cloud-scratch export.",
+              original_static_geometry_sha256:"fa9265d2525e51cf9f9e0d6ca51ff12b4af71af7699a86218bc8ac3ae2de2fa9",
+              native_author:$author[0],native_cold_reopen:$cold[0]}' >"$v/receipt.json"
+      - name: Publish only the Studio nursery editable master and its receipt
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/yoshino-r10-nursery"
+          git init -q "$base/publish"
+          cd "$base/publish"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone "/$MASTER_REPO_PATH" "/$RECEIPT_REPO_PATH" '/.gitattributes' '/assets/**/.gitattributes'
+          git -c protocol.version=2 fetch --no-tags --depth=32 --filter=blob:none origin refs/heads/main
+          git switch -q --detach FETCH_HEAD
+          git merge-base --is-ancestor "$GITHUB_SHA" HEAD
+          wf='.github/workflows/tree-r10-yoshino-nursery-master.yml'
+          test "$(git rev-parse "HEAD:$wf")" = "$(git rev-parse "$GITHUB_SHA:$wf")"
+          while IFS="$(printf '\t')" read -r oid path; do
+            test "$(git rev-parse "HEAD:$path")" = "$oid"
+          done <"$base/pins"
+          test -z "$(git ls-tree --name-only HEAD "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH")"
+          test ! -e "$MASTER_REPO_PATH" && test ! -e "$RECEIPT_REPO_PATH"
+          test -z "$(git status --porcelain)"
+          mkdir -p "$(dirname "$MASTER_REPO_PATH")"
+          cp "$base/out/master.blend" "$MASTER_REPO_PATH"
+          cp "$base/out/receipt.json" "$RECEIPT_REPO_PATH"
+          git add --sparse -- "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH"
+          expected="$(printf '%s\n' "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH" | LC_ALL=C sort)"
+          test "$(git diff --cached --name-only | LC_ALL=C sort)" = "$expected"
+          for path in "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH"; do
+            test "$(git cat-file -s ":$path")" = "$(stat -c %s "$path")"
+            test "$(git rev-parse ":$path")" = "$(git hash-object --no-filters "$path")"
+          done
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Preserve the editable Yoshino Studio R10 nursery cork master'
+          test "$(git diff-tree --no-commit-id --name-only -r HEAD | LC_ALL=C sort)" = "$expected"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+          git rev-parse HEAD >"$base/published"
+      - name: Fresh public Git read of both actual blobs, byte compare, and second independent Blender reopen
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/yoshino-r10-nursery"
+          commit="$(cat "$base/published")"
+          git init -q "$base/fresh-repo"
+          cd "$base/fresh-repo"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c protocol.version=2 fetch --no-tags --depth=32 --filter=blob:none origin refs/heads/main
+          git merge-base --is-ancestor "$commit" FETCH_HEAD
+          mkdir -p "$base/fresh" "$base/verify"
+          for path in "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH"; do
+            test "$(git rev-parse "$commit:$path")" = "$(git rev-parse "FETCH_HEAD:$path")"
+          done
+          git cat-file blob "$commit:$MASTER_REPO_PATH" >"$base/fresh/master.blend"
+          git cat-file blob "$commit:$RECEIPT_REPO_PATH" >"$base/fresh/receipt.json"
+          cmp "$base/out/master.blend" "$base/fresh/master.blend"
+          cmp "$base/out/receipt.json" "$base/fresh/receipt.json"
+          jq '.native_author' "$base/fresh/receipt.json" >"$base/fresh/author.json"
+          sha256sum "$base/fresh/master.blend" "$base/fresh/receipt.json"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --tmpfs /tmp:rw,size=768m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/fresh,dst=/fresh,readonly" \
+            --mount "type=bind,src=$base/verify,dst=/verify" yoshino-r10-nursery:trixie bash -euo pipefail -c '
+              python3 /input/baseline_nursery_dna.py /input/R9-Studio.blend >/verify/original.json
+              printf "%s  %s\n" fa9265d2525e51cf9f9e0d6ca51ff12b4af71af7699a86218bc8ac3ae2de2fa9 /verify/original.json | sha256sum --check --strict
+              blender --background --factory-startup --disable-autoexec -t 2 /fresh/master.blend \
+                --python-exit-code 17 --python /input/cold_reopen_nursery.py -- \
+                /verify/original.json /input/author_nursery_lenticels.py /fresh/author.json /verify/cold.json
+            '
+          cmp "$base/out/cold.json" "$base/verify/cold.json"
+          jq -S '.native_cold_reopen' "$base/fresh/receipt.json" >"$base/verify/receipt-cold.json"
+          jq -S . "$base/verify/cold.json" >"$base/verify/fresh-cold.json"
+          cmp "$base/verify/receipt-cold.json" "$base/verify/fresh-cold.json"
+          printf 'VERIFIED YOSHINO STUDIO NURSERY %s %s bytes\n' "$commit" "$(stat -c %s "$base/fresh/master.blend")"
