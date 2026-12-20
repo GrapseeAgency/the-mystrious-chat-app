@@ -1,0 +1,180 @@
+{
+  "field_schema": {
+    "bl_fibre": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "bl_mix": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "bl_remaining": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "bl_source": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "palmate_ray": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "seat_local_annual": [
+      "POINT",
+      "FLOAT"
+    ],
+    "sv_bands": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "sv_curve": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "sv_path": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "sv_relief": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "sv_slot": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "sv_surface": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ]
+  },
+  "geometry_npz_sha256": "47c3e228b847d59ea81c023106ca06526befce3bb485290564546a3d2f54f8b6",
+  "geometry_sha256": {
+    "field_bl_fibre": "cb3ceec77e314654c877f9db866feb0e80850a6ba41ec2c669bae2a249bb1752",
+    "field_bl_mix": "c9d350250cfa1afb93b92ddce8a08aa1d49846d9d2e94a1d98745ada9aaa822a",
+    "field_bl_remaining": "00c4f1de3b6e3b6e3d24ef36d899a187f86c6ee88d017f8c62091ce58563e696",
+    "field_bl_source": "4d1a5715f6b9da474edaf438d06f706a4b728578686a67862c03f7ce9f17eeb2",
+    "field_palmate_ray": "ebce31af4bbe8911f0244dcf1249fff38d59e19ce0ff398b72e8540f1aa59b63",
+    "field_seat_local_annual": "91da40c8a00ffa80c8123244bc189e30667507da13a29f815e79ca1725731601",
+    "field_sv_bands": "3a92489191a49a0ade06a768a8659a24578dbd9c69ceb2170d74030ec027fd7f",
+    "field_sv_curve": "bb515a628731803bb9a9d8423234c9054962f58f65c96f89a424578bbac82fed",
+    "field_sv_path": "676bde97c2c2b07d9006bf7264d5dd9a828578a58d11521b982327445b2f470d",
+    "field_sv_relief": "d16fbbc61ed11501d55ba2c5ae5cb77837c7e20b5fb5450d3a85b98dcc49bfa7",
+    "field_sv_slot": "dbf52c546fed51186113cb6416b9d2f317555bd66b40bfafcc796a4773f67e5b",
+    "field_sv_surface": "4850f7fd43788ef814e6443f54c9a40899ac1bcdfef4b1a27ea622a5dc1d422a",
+    "mat": "23d28c9b6bc004eef11cf63903c57e36f6c9ca39ec43c1fce310929fd19ff400",
+    "smooth": "2f4f25dfc041742ebc100dd4dadddbcad46585fee097870160a79bff7427d41f",
+    "tri": "e818ecd4fa435cf40642c18a458ea1e57fc92cc6cf4bc700c8ae55c83b89aa13",
+    "xyz": "233c576455002991db2775b69d31a9f8e4354a87d23d64a3e4f6ae10cd218d44"
+  },
+  "isolated_graph_inventory": {
+    "actual_linked_essential_supports": [
+      "Between the Lobes | Living petiole loft",
+      "Side Veins | stencil on the branch"
+    ],
+    "mesh_vertices": 5417,
+    "meshes": 5,
+    "nodes": 148,
+    "objects": 4,
+    "peak_rss_kib": 433180,
+    "scenes": 1,
+    "unlinked_transitive_objects": []
+  },
+  "lobes": 7,
+  "material_names": [
+    "Maple | At the Leaf Seat · Herbaceous stalk cuticle",
+    "Maple | At the Leaf Seat · Lamina at the vascular fan",
+    "Petiole • brick green",
+    "Side Veins | short tawny hairs"
+  ],
+  "object_basis_world": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "prototype_name": "Leaf · seven lobes · 08",
+  "slot": 8,
+  "slot08_prior_native_source_geometry_equal": true,
+  "source_frozen_frame": 2897,
+  "source_git_blob": "dfd0836dffa50cb7ebb8ff1be839072fd83966c5",
+  "source_material_definitions": {
+    "Maple | At the Leaf Seat · Herbaceous stalk cuticle": {
+      "action": null,
+      "clock_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "fields": [
+        "bl_fibre",
+        "seat_local_annual"
+      ],
+      "graph_sha256": "4e81951179cd98977278db9cf09a879068d5af89c5c1b9772eaebf2a94c8b7a7",
+      "links": 36,
+      "nodes": 28
+    },
+    "Maple | At the Leaf Seat · Lamina at the vascular fan": {
+      "action": "Shader NodetreeAction",
+      "clock_keys_sha256": "e61623a277fe1750e4c0e790c7ed575048a468c5559859158011148b7db067cd",
+      "fields": [
+        "bladeRestFan",
+        "fg_after_break",
+        "maple_autumn_optical_shelter",
+        "palmate_ray",
+        "sv_bands",
+        "sv_path"
+      ],
+      "graph_sha256": "7bacc794a1889d8f7e5eb7b6ea666440cbb13bd2f4c71cd48a16028ce933b497",
+      "links": 252,
+      "nodes": 189
+    },
+    "Petiole • brick green": {
+      "action": null,
+      "clock_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "fields": [],
+      "graph_sha256": "54e14f5cd5afe2593388c5fb21febcf2350529594347b9d7b786dbf416b5c614",
+      "links": 1,
+      "nodes": 3
+    },
+    "Side Veins | short tawny hairs": {
+      "action": null,
+      "clock_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "fields": [],
+      "graph_sha256": "7bd779b639d79891786d1d7e1fc6a825bc9f762f2aacea12cc3fdd932869db24",
+      "links": 1,
+      "nodes": 2
+    }
+  },
+  "source_material_params_and_clock_digest": {
+    "Maple | At the Leaf Seat · Herbaceous stalk cuticle": "19cf84fd8733af120b6148cf7d3bb5f4e720239991a22021bae1ac65fbcd8029",
+    "Maple | At the Leaf Seat · Lamina at the vascular fan": "b227cc476ed12b002b4831f22448e3428386252a02a9d874769245b608fe1311",
+    "Petiole • brick green": "e0ce3e142d4e20f58b0560fed632660947f8d1d3dd06214de580a01818b58c39",
+    "Side Veins | short tawny hairs": "b6a3259a32d5142f6baca4d2c2ec6d2565c0a7e28a2197b31322c303ff745456"
+  },
+  "source_mesh_name": "Editable prototype 8 area64.001",
+  "source_object_semantic_keys": {
+    "inherited_from": "cd1fc09101ea82b6d40ebfca"
+  },
+  "source_open_boundary_edges": 876,
+  "source_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "source_triangles": 7006,
+  "source_vertices": 3965
+}

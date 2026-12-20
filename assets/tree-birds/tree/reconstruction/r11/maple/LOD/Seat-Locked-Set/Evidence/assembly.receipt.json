@@ -1,0 +1,1117 @@
+{
+  "bytes": 381375,
+  "bytes_sha256": "f66fb2b75fa9a27525f35b638ba8d850838ebc0ccdd9ded705c6ef2c73824e33",
+  "objects": [
+    {
+      "accepted_geometry": {
+        "candidate_sha256": "3cd816487ee97de924a385cd623666ea5e204e3402f2e0977a19e788e6a249ff",
+        "exact_hair_triangles": 88,
+        "exact_locked_source_faces": 1408,
+        "exact_protected_lamina_triangles": 1026,
+        "exact_stalk_triangles": 294,
+        "gates": {
+          "every_mask_iou": true,
+          "every_outline_max_px": true,
+          "lamina_area_change": true,
+          "two_way_surface_samples_at_12px": true,
+          "useful_face_reduction": true
+        },
+        "matched_views": [
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9996338188623972,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -8.138517569024802e-05,
+            "view_degrees": [
+              0,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9998816379252672,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 8.749401695325247e-05,
+            "view_degrees": [
+              0,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9996247157773902,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 6.624125063481198e-05,
+            "view_degrees": [
+              25,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9997818926128705,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 9.508734051895314e-05,
+            "view_degrees": [
+              25,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9996819121623157,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -0.00013633574950578292,
+            "view_degrees": [
+              -25,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9999136983700498,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 7.480077102333208e-05,
+            "view_degrees": [
+              -25,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9996791860491762,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 0.00022921585256836362,
+            "view_degrees": [
+              0,
+              25
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9997853591753152,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 0.0001566588724042495,
+            "view_degrees": [
+              0,
+              25
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9996933388824393,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -8.762705923589205e-05,
+            "view_degrees": [
+              0,
+              -25
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9998392354258598,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 0.00011643186241080488,
+            "view_degrees": [
+              0,
+              -25
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9987655029857602,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -0.00014362450808605982,
+            "view_degrees": [
+              40,
+              30
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9997157683001486,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 0.0001530813080433293,
+            "view_degrees": [
+              40,
+              30
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9994538503549972,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -0.00014375251566902422,
+            "view_degrees": [
+              -40,
+              -30
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.999759385777512,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 9.480331957469773e-05,
+            "view_degrees": [
+              -40,
+              -30
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9992304074564966,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 8.554685829162924e-05,
+            "view_degrees": [
+              65,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9993682880606444,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -2.178981544026322e-05,
+            "view_degrees": [
+              65,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9972637446161642,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -0.002331356748264153,
+            "view_degrees": [
+              0,
+              65
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9985263048071155,
+            "max_boundary_displacement_assumed_pixels": 0.02209708691207961,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -0.0005088660116647747,
+            "view_degrees": [
+              0,
+              65
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9974141646315184,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -0.0012937540429813843,
+            "view_degrees": [
+              78,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9983831554191853,
+            "max_boundary_displacement_assumed_pixels": 0.03125,
+            "p95_boundary_displacement_assumed_pixels": 0.03125,
+            "relative_area_change": -0.000183864087666397,
+            "view_degrees": [
+              78,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": -1,
+            "iou": 0.9996338188623972,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -8.138517569024802e-05,
+            "view_degrees": [
+              0,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": -1,
+            "iou": 0.9998816379252672,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 8.749401695325247e-05,
+            "view_degrees": [
+              0,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": -1,
+            "iou": 0.9991208975217682,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 0.0002094240837696335,
+            "view_degrees": [
+              60,
+              28
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": -1,
+            "iou": 0.9993073906742819,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 0.00011725828802899477,
+            "view_degrees": [
+              60,
+              28
+            ]
+          }
+        ],
+        "material_assignments_and_locked_winding_equal": true,
+        "max_outline_px": 0.03125,
+        "open_boundary_exact_edges": 876,
+        "relative_area_by_native_material": [
+          0.0,
+          -0.011962706959194103,
+          null,
+          0.0
+        ],
+        "seat_guard": {
+          "guard_core_lamina_vertex_count": 147,
+          "native_local_max_axis_span": 1.3950218558311462,
+          "seat_proximity_guard_radius_local": 0.013950218558311463,
+          "source_shell_nearest_vertex_separation_local": 0.0004518198672255834
+        },
+        "source_endpoint_coordinates_equal": true,
+        "triangles": 4062,
+        "two_way_sampled_surface_max_px_at_12": 0.04776664920912119,
+        "vertices": 2493,
+        "worst_iou": 0.9972637446161642
+      },
+      "asset_object": "Maple R11 | summer leaf 04 · 5 lobes · seat-locked LOD",
+      "basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "boundary_edges": 876,
+      "coordinates_triangles_material_smooth": {
+        "mat": "a94746315329e2724651c363e60a2b34725edf3af23b299ea3fafa11345e2f3c",
+        "smooth": "93cfc76ce37dab0716f819da4dac9b3f911d68bea23367b75a069de0e593ff8f",
+        "tri": "67579d28f65ab36c1eb073512521f9b7ae66e23504fcbf2be7af59cd516327de",
+        "xyz": "282aab09a209a3d3b1d63f75891e61366ab4662b5e14bda8223d2b8f08d99f57"
+      },
+      "fields": {
+        "bl_fibre": "322da70b5a83686987747c8e6b939e068b30bd95d47edd5c578e29ebe5104d5c",
+        "bl_mix": "c228253cffc04be3ff484dc517fe7656fb6f618e527461500b97850a8c3c4717",
+        "bl_remaining": "ea029d7413f00b54d58775f299b9be8be592d933a92b34c2635e511fff7a929c",
+        "bl_source": "975c6c2353aeaacc269e6ac61e6dde4a23026349be505467c3ba71b3c2b570f4",
+        "palmate_ray": "1d7afeff36d0d9546acff2f7468f31bf8a2d821d6593f0b95287e96797eb8150",
+        "seat_local_annual": "3ed4339176011e1d90da40c6f215e75781c9d4594587b6b1f58008a54a6c8c7b",
+        "sv_bands": "cc9f89eaef22b8953c9570180a45d2fe2d567786d6e5d3bd5db2b08d110e9500",
+        "sv_curve": "375ee8cbff9d60893bc1e368715233cf6cd081103a3c792268e69600142e287b",
+        "sv_path": "3b457881a7219a61e0d37f6a44f1c4bcfdf00843e56589184c031b0b5e380ad8",
+        "sv_relief": "1a2a9dc89703de0319b2cf81c57ee9bfe4b2db180f58c512514cd2a6a98013ec",
+        "sv_slot": "3874e00bf9e2ba7f120431286fbfc85fc12e7b66f2555bfbc342d1747f379d1c",
+        "sv_surface": "c279e30be74f131ef23d61db78d17dfe36d355f51a3528f48bff619a780ad6f6"
+      },
+      "slot": 4,
+      "source_record": {
+        "field_schema": {
+          "bl_fibre": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "bl_mix": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "bl_remaining": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "bl_source": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "palmate_ray": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "seat_local_annual": [
+            "POINT",
+            "FLOAT"
+          ],
+          "sv_bands": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "sv_curve": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "sv_path": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "sv_relief": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "sv_slot": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "sv_surface": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ]
+        },
+        "geometry_sha256": {
+          "field_bl_fibre": "cb3ceec77e314654c877f9db866feb0e80850a6ba41ec2c669bae2a249bb1752",
+          "field_bl_mix": "c9d350250cfa1afb93b92ddce8a08aa1d49846d9d2e94a1d98745ada9aaa822a",
+          "field_bl_remaining": "00c4f1de3b6e3b6e3d24ef36d899a187f86c6ee88d017f8c62091ce58563e696",
+          "field_bl_source": "4d1a5715f6b9da474edaf438d06f706a4b728578686a67862c03f7ce9f17eeb2",
+          "field_palmate_ray": "fe3dd0d0c47fbf8055cf98c6bec9f93c63d61d566a5f4d3754a64bc02fd0010c",
+          "field_seat_local_annual": "91da40c8a00ffa80c8123244bc189e30667507da13a29f815e79ca1725731601",
+          "field_sv_bands": "3a92489191a49a0ade06a768a8659a24578dbd9c69ceb2170d74030ec027fd7f",
+          "field_sv_curve": "bb515a628731803bb9a9d8423234c9054962f58f65c96f89a424578bbac82fed",
+          "field_sv_path": "676bde97c2c2b07d9006bf7264d5dd9a828578a58d11521b982327445b2f470d",
+          "field_sv_relief": "d16fbbc61ed11501d55ba2c5ae5cb77837c7e20b5fb5450d3a85b98dcc49bfa7",
+          "field_sv_slot": "dbf52c546fed51186113cb6416b9d2f317555bd66b40bfafcc796a4773f67e5b",
+          "field_sv_surface": "4850f7fd43788ef814e6443f54c9a40899ac1bcdfef4b1a27ea622a5dc1d422a",
+          "mat": "23d28c9b6bc004eef11cf63903c57e36f6c9ca39ec43c1fce310929fd19ff400",
+          "smooth": "2f4f25dfc041742ebc100dd4dadddbcad46585fee097870160a79bff7427d41f",
+          "tri": "eecfb2ed1328a74864657a75d1b4a110c3b040db8731e7dd87ec15ffeea62e56",
+          "xyz": "d6d0aadb668c1dc948c48d636757ecbeb0a9c8403ec63a349cb15e3e38382fbe"
+        },
+        "isolated_graph_inventory": {
+          "actual_linked_essential_supports": [
+            "Between the Lobes | Living petiole loft",
+            "Side Veins | stencil on the branch"
+          ],
+          "mesh_vertices": 5417,
+          "meshes": 5,
+          "nodes": 148,
+          "objects": 4,
+          "peak_rss_kib": 434640,
+          "scenes": 1,
+          "unlinked_transitive_objects": []
+        },
+        "lobes": 5,
+        "material_names": [
+          "Maple | At the Leaf Seat · Herbaceous stalk cuticle",
+          "Maple | At the Leaf Seat · Lamina at the vascular fan",
+          "Petiole • brick green",
+          "Side Veins | short tawny hairs"
+        ],
+        "object_basis_world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "prototype_name": "Leaf · seven lobes · 04",
+        "slot": 4,
+        "slot08_prior_native_source_geometry_equal": null,
+        "source_frozen_frame": 2897,
+        "source_git_blob": "dfd0836dffa50cb7ebb8ff1be839072fd83966c5",
+        "source_material_definitions": {
+          "Maple | At the Leaf Seat · Herbaceous stalk cuticle": {
+            "action": null,
+            "clock_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "fields": [
+              "bl_fibre",
+              "seat_local_annual"
+            ],
+            "graph_sha256": "4e81951179cd98977278db9cf09a879068d5af89c5c1b9772eaebf2a94c8b7a7",
+            "links": 36,
+            "nodes": 28
+          },
+          "Maple | At the Leaf Seat · Lamina at the vascular fan": {
+            "action": "Shader NodetreeAction",
+            "clock_keys_sha256": "e61623a277fe1750e4c0e790c7ed575048a468c5559859158011148b7db067cd",
+            "fields": [
+              "bladeRestFan",
+              "fg_after_break",
+              "maple_autumn_optical_shelter",
+              "palmate_ray",
+              "sv_bands",
+              "sv_path"
+            ],
+            "graph_sha256": "7bacc794a1889d8f7e5eb7b6ea666440cbb13bd2f4c71cd48a16028ce933b497",
+            "links": 252,
+            "nodes": 189
+          },
+          "Petiole • brick green": {
+            "action": null,
+            "clock_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "fields": [],
+            "graph_sha256": "54e14f5cd5afe2593388c5fb21febcf2350529594347b9d7b786dbf416b5c614",
+            "links": 1,
+            "nodes": 3
+          },
+          "Side Veins | short tawny hairs": {
+            "action": null,
+            "clock_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "fields": [],
+            "graph_sha256": "7bd779b639d79891786d1d7e1fc6a825bc9f762f2aacea12cc3fdd932869db24",
+            "links": 1,
+            "nodes": 2
+          }
+        },
+        "source_material_params_and_clock_digest": {
+          "Maple | At the Leaf Seat · Herbaceous stalk cuticle": "19cf84fd8733af120b6148cf7d3bb5f4e720239991a22021bae1ac65fbcd8029",
+          "Maple | At the Leaf Seat · Lamina at the vascular fan": "b227cc476ed12b002b4831f22448e3428386252a02a9d874769245b608fe1311",
+          "Petiole • brick green": "e0ce3e142d4e20f58b0560fed632660947f8d1d3dd06214de580a01818b58c39",
+          "Side Veins | short tawny hairs": "b6a3259a32d5142f6baca4d2c2ec6d2565c0a7e28a2197b31322c303ff745456"
+        },
+        "source_mesh_name": "Editable prototype 4 area64.001",
+        "source_object_semantic_keys": {
+          "inherited_from": "4b211bfd25d10df47d208c3a"
+        },
+        "source_open_boundary_edges": 876,
+        "source_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+        "source_triangles": 7006,
+        "source_vertices": 3965
+      }
+    },
+    {
+      "accepted_geometry": {
+        "candidate_sha256": "bf8dde559707b62082ab88a34b3bbbb823bab445b59df445fcc4238445c9375e",
+        "exact_hair_triangles": 88,
+        "exact_locked_source_faces": 1352,
+        "exact_protected_lamina_triangles": 970,
+        "exact_stalk_triangles": 294,
+        "gates": {
+          "every_mask_iou": true,
+          "every_outline_max_px": true,
+          "lamina_area_change": true,
+          "two_way_surface_samples_at_12px": true,
+          "useful_face_reduction": true
+        },
+        "matched_views": [
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9998308596557994,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 4.228955659399911e-05,
+            "view_degrees": [
+              0,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9999304053619992,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 5.353634314654503e-06,
+            "view_degrees": [
+              0,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9995821920987884,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 0.00018574845016136897,
+            "view_degrees": [
+              25,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9996352662262409,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 1.1767820893765997e-05,
+            "view_degrees": [
+              25,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9997898620093861,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 7.005581112953319e-05,
+            "view_degrees": [
+              -25,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9999231578574046,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 2.9556242573994053e-05,
+            "view_degrees": [
+              -25,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9995403144249333,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 0.0001839334161033706,
+            "view_degrees": [
+              0,
+              25
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9997898988012559,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 0.000128416911339797,
+            "view_degrees": [
+              0,
+              25
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9995065441642973,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 7.051357386296863e-05,
+            "view_degrees": [
+              0,
+              -25
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9997315900604817,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -1.7896237614312218e-05,
+            "view_degrees": [
+              0,
+              -25
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9992984302376567,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 0.0,
+            "view_degrees": [
+              40,
+              30
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9997101212287887,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 0.00020073453972313502,
+            "view_degrees": [
+              40,
+              30
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9996052591625422,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -9.110787172011662e-05,
+            "view_degrees": [
+              -40,
+              -30
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9997219476025705,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 0.0,
+            "view_degrees": [
+              -40,
+              -30
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9987005151529216,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -0.0009283758065264819,
+            "view_degrees": [
+              65,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9984461182610759,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -0.0004628585670373491,
+            "view_degrees": [
+              65,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9986620283649986,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -0.00035696756057293293,
+            "view_degrees": [
+              0,
+              65
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9987707576913009,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -9.110683415139678e-05,
+            "view_degrees": [
+              0,
+              65
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": 1,
+            "iou": 0.9978928600372802,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 0.0003245699448231094,
+            "view_degrees": [
+              78,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": 1,
+            "iou": 0.9979356937320155,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -0.001022260238249223,
+            "view_degrees": [
+              78,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": -1,
+            "iou": 0.9998308596557994,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 4.228955659399911e-05,
+            "view_degrees": [
+              0,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": -1,
+            "iou": 0.9999304053619992,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 5.353634314654503e-06,
+            "view_degrees": [
+              0,
+              0
+            ]
+          },
+          {
+            "assumed_chord_px": 6.0,
+            "front_or_back": -1,
+            "iou": 0.9993520798237657,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": -0.00012961762799740766,
+            "view_degrees": [
+              60,
+              28
+            ]
+          },
+          {
+            "assumed_chord_px": 12.0,
+            "front_or_back": -1,
+            "iou": 0.999515637212272,
+            "max_boundary_displacement_assumed_pixels": 0.015625,
+            "p95_boundary_displacement_assumed_pixels": 0.015625,
+            "relative_area_change": 0.00022024248697816295,
+            "view_degrees": [
+              60,
+              28
+            ]
+          }
+        ],
+        "material_assignments_and_locked_winding_equal": true,
+        "max_outline_px": 0.015625,
+        "open_boundary_exact_edges": 876,
+        "relative_area_by_native_material": [
+          0.0,
+          -0.011992357666541387,
+          null,
+          0.0
+        ],
+        "seat_guard": {
+          "guard_core_lamina_vertex_count": 120,
+          "native_local_max_axis_span": 1.4612107276916504,
+          "seat_proximity_guard_radius_local": 0.014612107276916505,
+          "source_shell_nearest_vertex_separation_local": 0.0004518198672255834
+        },
+        "source_endpoint_coordinates_equal": true,
+        "triangles": 4062,
+        "two_way_sampled_surface_max_px_at_12": 0.05561298743016609,
+        "vertices": 2493,
+        "worst_iou": 0.9978928600372802
+      },
+      "asset_object": "Maple R11 | summer leaf 08 · 7 lobes · seat-locked LOD",
+      "basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "boundary_edges": 876,
+      "coordinates_triangles_material_smooth": {
+        "mat": "a94746315329e2724651c363e60a2b34725edf3af23b299ea3fafa11345e2f3c",
+        "smooth": "93cfc76ce37dab0716f819da4dac9b3f911d68bea23367b75a069de0e593ff8f",
+        "tri": "6ef2e4c7c1868b4309e85e6a32abd17630349fdfe4c413532ffa4a6891558a9a",
+        "xyz": "5a4b8a82c3998cfcac8d3a259954131bd34e645b49849719bb7d12d499447674"
+      },
+      "fields": {
+        "bl_fibre": "322da70b5a83686987747c8e6b939e068b30bd95d47edd5c578e29ebe5104d5c",
+        "bl_mix": "c228253cffc04be3ff484dc517fe7656fb6f618e527461500b97850a8c3c4717",
+        "bl_remaining": "ea029d7413f00b54d58775f299b9be8be592d933a92b34c2635e511fff7a929c",
+        "bl_source": "975c6c2353aeaacc269e6ac61e6dde4a23026349be505467c3ba71b3c2b570f4",
+        "palmate_ray": "86259fd63e9188688411cb322e2cd126dc9c3fb44552d075b776da37b7efb8c7",
+        "seat_local_annual": "3ed4339176011e1d90da40c6f215e75781c9d4594587b6b1f58008a54a6c8c7b",
+        "sv_bands": "575bb10d637cb6121c08c4f488683c71300525054da0289ae9e88d48ed29fe65",
+        "sv_curve": "5dc55a1d6d568714f52a40b59316e2c60a99e280160fa8e30c55da450f2410b9",
+        "sv_path": "b71f315dc475e10fd98c80bd4ad7bba645cacc253aba49f56d400337f2a33e6e",
+        "sv_relief": "7fb8832871c6d152c91cd3930e53183cbdd6774e1952c261bdb09ef191a8cfa9",
+        "sv_slot": "96f24edbe9dcaae8ddf217efa22ea6e56ec9da87b6bab3fc22ccf6a22a67e4fe",
+        "sv_surface": "30d92c5e28232b9a6224a078bb8495b868440ebe3245a35095911dead9ececa9"
+      },
+      "slot": 8,
+      "source_record": {
+        "field_schema": {
+          "bl_fibre": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "bl_mix": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "bl_remaining": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "bl_source": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "palmate_ray": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "seat_local_annual": [
+            "POINT",
+            "FLOAT"
+          ],
+          "sv_bands": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "sv_curve": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "sv_path": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "sv_relief": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "sv_slot": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ],
+          "sv_surface": [
+            "POINT",
+            "FLOAT_VECTOR"
+          ]
+        },
+        "geometry_sha256": {
+          "field_bl_fibre": "cb3ceec77e314654c877f9db866feb0e80850a6ba41ec2c669bae2a249bb1752",
+          "field_bl_mix": "c9d350250cfa1afb93b92ddce8a08aa1d49846d9d2e94a1d98745ada9aaa822a",
+          "field_bl_remaining": "00c4f1de3b6e3b6e3d24ef36d899a187f86c6ee88d017f8c62091ce58563e696",
+          "field_bl_source": "4d1a5715f6b9da474edaf438d06f706a4b728578686a67862c03f7ce9f17eeb2",
+          "field_palmate_ray": "ebce31af4bbe8911f0244dcf1249fff38d59e19ce0ff398b72e8540f1aa59b63",
+          "field_seat_local_annual": "91da40c8a00ffa80c8123244bc189e30667507da13a29f815e79ca1725731601",
+          "field_sv_bands": "3a92489191a49a0ade06a768a8659a24578dbd9c69ceb2170d74030ec027fd7f",
+          "field_sv_curve": "bb515a628731803bb9a9d8423234c9054962f58f65c96f89a424578bbac82fed",
+          "field_sv_path": "676bde97c2c2b07d9006bf7264d5dd9a828578a58d11521b982327445b2f470d",
+          "field_sv_relief": "d16fbbc61ed11501d55ba2c5ae5cb77837c7e20b5fb5450d3a85b98dcc49bfa7",
+          "field_sv_slot": "dbf52c546fed51186113cb6416b9d2f317555bd66b40bfafcc796a4773f67e5b",
+          "field_sv_surface": "4850f7fd43788ef814e6443f54c9a40899ac1bcdfef4b1a27ea622a5dc1d422a",
+          "mat": "23d28c9b6bc004eef11cf63903c57e36f6c9ca39ec43c1fce310929fd19ff400",
+          "smooth": "2f4f25dfc041742ebc100dd4dadddbcad46585fee097870160a79bff7427d41f",
+          "tri": "e818ecd4fa435cf40642c18a458ea1e57fc92cc6cf4bc700c8ae55c83b89aa13",
+          "xyz": "233c576455002991db2775b69d31a9f8e4354a87d23d64a3e4f6ae10cd218d44"
+        },
+        "isolated_graph_inventory": {
+          "actual_linked_essential_supports": [
+            "Between the Lobes | Living petiole loft",
+            "Side Veins | stencil on the branch"
+          ],
+          "mesh_vertices": 5417,
+          "meshes": 5,
+          "nodes": 148,
+          "objects": 4,
+          "peak_rss_kib": 434640,
+          "scenes": 1,
+          "unlinked_transitive_objects": []
+        },
+        "lobes": 7,
+        "material_names": [
+          "Maple | At the Leaf Seat · Herbaceous stalk cuticle",
+          "Maple | At the Leaf Seat · Lamina at the vascular fan",
+          "Petiole • brick green",
+          "Side Veins | short tawny hairs"
+        ],
+        "object_basis_world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "prototype_name": "Leaf · seven lobes · 08",
+        "slot": 8,
+        "slot08_prior_native_source_geometry_equal": true,
+        "source_frozen_frame": 2897,
+        "source_git_blob": "dfd0836dffa50cb7ebb8ff1be839072fd83966c5",
+        "source_material_definitions": {
+          "Maple | At the Leaf Seat · Herbaceous stalk cuticle": {
+            "action": null,
+            "clock_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "fields": [
+              "bl_fibre",
+              "seat_local_annual"
+            ],
+            "graph_sha256": "4e81951179cd98977278db9cf09a879068d5af89c5c1b9772eaebf2a94c8b7a7",
+            "links": 36,
+            "nodes": 28
+          },
+          "Maple | At the Leaf Seat · Lamina at the vascular fan": {
+            "action": "Shader NodetreeAction",
+            "clock_keys_sha256": "e61623a277fe1750e4c0e790c7ed575048a468c5559859158011148b7db067cd",
+            "fields": [
+              "bladeRestFan",
+              "fg_after_break",
+              "maple_autumn_optical_shelter",
+              "palmate_ray",
+              "sv_bands",
+              "sv_path"
+            ],
+            "graph_sha256": "7bacc794a1889d8f7e5eb7b6ea666440cbb13bd2f4c71cd48a16028ce933b497",
+            "links": 252,
+            "nodes": 189
+          },
+          "Petiole • brick green": {
+            "action": null,
+            "clock_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "fields": [],
+            "graph_sha256": "54e14f5cd5afe2593388c5fb21febcf2350529594347b9d7b786dbf416b5c614",
+            "links": 1,
+            "nodes": 3
+          },
+          "Side Veins | short tawny hairs": {
+            "action": null,
+            "clock_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "fields": [],
+            "graph_sha256": "7bd779b639d79891786d1d7e1fc6a825bc9f762f2aacea12cc3fdd932869db24",
+            "links": 1,
+            "nodes": 2
+          }
+        },
+        "source_material_params_and_clock_digest": {
+          "Maple | At the Leaf Seat · Herbaceous stalk cuticle": "19cf84fd8733af120b6148cf7d3bb5f4e720239991a22021bae1ac65fbcd8029",
+          "Maple | At the Leaf Seat · Lamina at the vascular fan": "b227cc476ed12b002b4831f22448e3428386252a02a9d874769245b608fe1311",
+          "Petiole • brick green": "e0ce3e142d4e20f58b0560fed632660947f8d1d3dd06214de580a01818b58c39",
+          "Side Veins | short tawny hairs": "b6a3259a32d5142f6baca4d2c2ec6d2565c0a7e28a2197b31322c303ff745456"
+        },
+        "source_mesh_name": "Editable prototype 8 area64.001",
+        "source_object_semantic_keys": {
+          "inherited_from": "cd1fc09101ea82b6d40ebfca"
+        },
+        "source_open_boundary_edges": 876,
+        "source_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+        "source_triangles": 7006,
+        "source_vertices": 3965
+      }
+    }
+  ],
+  "schema": "maple-r11-seat-locked-detached-assembly/1",
+  "scope": "Fixed summer two-prototype editable Blender append library only, no actual branch world attachment or Profile/mobile performance.",
+  "source_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1"
+}

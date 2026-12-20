@@ -1,0 +1,32 @@
+{
+  "assembly_receipt_sha256": "dc8ccf8351f2985ad030ce1d2fa4e3f9201ba230f4a8dc7176e408a85d518400",
+  "bytes": 381375,
+  "bytes_sha256": "f66fb2b75fa9a27525f35b638ba8d850838ebc0ccdd9ded705c6ef2c73824e33",
+  "objects": [
+    {
+      "editable": true,
+      "exact_stalk_hair_guard_faces": 1408,
+      "lobes": 5,
+      "name": "Maple R11 | summer leaf 04 · 5 lobes · seat-locked LOD",
+      "native_material_graph_parameters_actions_exact": true,
+      "open_boundary_edges": 876,
+      "point_fields": 12,
+      "slot": 4,
+      "triangles": 4062
+    },
+    {
+      "editable": true,
+      "exact_stalk_hair_guard_faces": 1352,
+      "lobes": 7,
+      "name": "Maple R11 | summer leaf 08 · 7 lobes · seat-locked LOD",
+      "native_material_graph_parameters_actions_exact": true,
+      "open_boundary_edges": 876,
+      "point_fields": 12,
+      "slot": 8,
+      "triangles": 4062
+    }
+  ],
+  "runtime": "4.3.2",
+  "schema": "maple-r11-seat-locked-detached-cold/1",
+  "signed_runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4"
+}

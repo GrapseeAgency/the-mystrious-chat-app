@@ -1,0 +1,1634 @@
+{
+  "assumed_chords_px": [
+    6.0,
+    12.0
+  ],
+  "assumed_panel_px": 168,
+  "mask_supersampling": 64,
+  "schema": "maple-r11-seat-locked-leaf-comparison/1",
+  "scope": "Unlit isolated angular silhouettes, prototype-matched PCA photography and sampled triangulated surface. Not native rendered foliage, field test, or mobile camera performance.",
+  "selected": "target-058",
+  "selected_record": {
+    "candidate_sha256": "bf8dde559707b62082ab88a34b3bbbb823bab445b59df445fcc4238445c9375e",
+    "exact_hair_triangles": 88,
+    "exact_locked_source_faces": 1352,
+    "exact_protected_lamina_triangles": 970,
+    "exact_stalk_triangles": 294,
+    "gates": {
+      "every_mask_iou": true,
+      "every_outline_max_px": true,
+      "lamina_area_change": true,
+      "two_way_surface_samples_at_12px": true,
+      "useful_face_reduction": true
+    },
+    "matched_views": [
+      {
+        "assumed_chord_px": 6.0,
+        "front_or_back": 1,
+        "iou": 0.9998308596557994,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": 4.228955659399911e-05,
+        "view_degrees": [
+          0,
+          0
+        ]
+      },
+      {
+        "assumed_chord_px": 12.0,
+        "front_or_back": 1,
+        "iou": 0.9999304053619992,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": 5.353634314654503e-06,
+        "view_degrees": [
+          0,
+          0
+        ]
+      },
+      {
+        "assumed_chord_px": 6.0,
+        "front_or_back": 1,
+        "iou": 0.9995821920987884,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": 0.00018574845016136897,
+        "view_degrees": [
+          25,
+          0
+        ]
+      },
+      {
+        "assumed_chord_px": 12.0,
+        "front_or_back": 1,
+        "iou": 0.9996352662262409,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": 1.1767820893765997e-05,
+        "view_degrees": [
+          25,
+          0
+        ]
+      },
+      {
+        "assumed_chord_px": 6.0,
+        "front_or_back": 1,
+        "iou": 0.9997898620093861,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": 7.005581112953319e-05,
+        "view_degrees": [
+          -25,
+          0
+        ]
+      },
+      {
+        "assumed_chord_px": 12.0,
+        "front_or_back": 1,
+        "iou": 0.9999231578574046,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": 2.9556242573994053e-05,
+        "view_degrees": [
+          -25,
+          0
+        ]
+      },
+      {
+        "assumed_chord_px": 6.0,
+        "front_or_back": 1,
+        "iou": 0.9995403144249333,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": 0.0001839334161033706,
+        "view_degrees": [
+          0,
+          25
+        ]
+      },
+      {
+        "assumed_chord_px": 12.0,
+        "front_or_back": 1,
+        "iou": 0.9997898988012559,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": 0.000128416911339797,
+        "view_degrees": [
+          0,
+          25
+        ]
+      },
+      {
+        "assumed_chord_px": 6.0,
+        "front_or_back": 1,
+        "iou": 0.9995065441642973,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": 7.051357386296863e-05,
+        "view_degrees": [
+          0,
+          -25
+        ]
+      },
+      {
+        "assumed_chord_px": 12.0,
+        "front_or_back": 1,
+        "iou": 0.9997315900604817,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": -1.7896237614312218e-05,
+        "view_degrees": [
+          0,
+          -25
+        ]
+      },
+      {
+        "assumed_chord_px": 6.0,
+        "front_or_back": 1,
+        "iou": 0.9992984302376567,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": 0.0,
+        "view_degrees": [
+          40,
+          30
+        ]
+      },
+      {
+        "assumed_chord_px": 12.0,
+        "front_or_back": 1,
+        "iou": 0.9997101212287887,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": 0.00020073453972313502,
+        "view_degrees": [
+          40,
+          30
+        ]
+      },
+      {
+        "assumed_chord_px": 6.0,
+        "front_or_back": 1,
+        "iou": 0.9996052591625422,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": -9.110787172011662e-05,
+        "view_degrees": [
+          -40,
+          -30
+        ]
+      },
+      {
+        "assumed_chord_px": 12.0,
+        "front_or_back": 1,
+        "iou": 0.9997219476025705,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": 0.0,
+        "view_degrees": [
+          -40,
+          -30
+        ]
+      },
+      {
+        "assumed_chord_px": 6.0,
+        "front_or_back": 1,
+        "iou": 0.9987005151529216,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": -0.0009283758065264819,
+        "view_degrees": [
+          65,
+          0
+        ]
+      },
+      {
+        "assumed_chord_px": 12.0,
+        "front_or_back": 1,
+        "iou": 0.9984461182610759,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": -0.0004628585670373491,
+        "view_degrees": [
+          65,
+          0
+        ]
+      },
+      {
+        "assumed_chord_px": 6.0,
+        "front_or_back": 1,
+        "iou": 0.9986620283649986,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": -0.00035696756057293293,
+        "view_degrees": [
+          0,
+          65
+        ]
+      },
+      {
+        "assumed_chord_px": 12.0,
+        "front_or_back": 1,
+        "iou": 0.9987707576913009,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": -9.110683415139678e-05,
+        "view_degrees": [
+          0,
+          65
+        ]
+      },
+      {
+        "assumed_chord_px": 6.0,
+        "front_or_back": 1,
+        "iou": 0.9978928600372802,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": 0.0003245699448231094,
+        "view_degrees": [
+          78,
+          0
+        ]
+      },
+      {
+        "assumed_chord_px": 12.0,
+        "front_or_back": 1,
+        "iou": 0.9979356937320155,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": -0.001022260238249223,
+        "view_degrees": [
+          78,
+          0
+        ]
+      },
+      {
+        "assumed_chord_px": 6.0,
+        "front_or_back": -1,
+        "iou": 0.9998308596557994,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": 4.228955659399911e-05,
+        "view_degrees": [
+          0,
+          0
+        ]
+      },
+      {
+        "assumed_chord_px": 12.0,
+        "front_or_back": -1,
+        "iou": 0.9999304053619992,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": 5.353634314654503e-06,
+        "view_degrees": [
+          0,
+          0
+        ]
+      },
+      {
+        "assumed_chord_px": 6.0,
+        "front_or_back": -1,
+        "iou": 0.9993520798237657,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": -0.00012961762799740766,
+        "view_degrees": [
+          60,
+          28
+        ]
+      },
+      {
+        "assumed_chord_px": 12.0,
+        "front_or_back": -1,
+        "iou": 0.999515637212272,
+        "max_boundary_displacement_assumed_pixels": 0.015625,
+        "p95_boundary_displacement_assumed_pixels": 0.015625,
+        "relative_area_change": 0.00022024248697816295,
+        "view_degrees": [
+          60,
+          28
+        ]
+      }
+    ],
+    "material_assignments_and_locked_winding_equal": true,
+    "max_outline_px": 0.015625,
+    "open_boundary_exact_edges": 876,
+    "relative_area_by_native_material": [
+      0.0,
+      -0.011992357666541387,
+      null,
+      0.0
+    ],
+    "seat_guard": {
+      "guard_core_lamina_vertex_count": 120,
+      "native_local_max_axis_span": 1.4612107276916504,
+      "seat_proximity_guard_radius_local": 0.014612107276916505,
+      "source_shell_nearest_vertex_separation_local": 0.0004518198672255834
+    },
+    "source_endpoint_coordinates_equal": true,
+    "triangles": 4062,
+    "two_way_sampled_surface_max_px_at_12": 0.05561298743016609,
+    "vertices": 2493,
+    "worst_iou": 0.9978928600372802
+  },
+  "source_npz_sha256": "47c3e228b847d59ea81c023106ca06526befce3bb485290564546a3d2f54f8b6",
+  "stages": {
+    "target-049": {
+      "candidate_sha256": "51922c2ae3772c76912afabe66f8c3f388539a779439e8f26f1eafe0ed7a8cac",
+      "exact_hair_triangles": 88,
+      "exact_locked_source_faces": 1352,
+      "exact_protected_lamina_triangles": 970,
+      "exact_stalk_triangles": 294,
+      "gates": {
+        "every_mask_iou": false,
+        "every_outline_max_px": true,
+        "lamina_area_change": true,
+        "two_way_surface_samples_at_12px": true,
+        "useful_face_reduction": true
+      },
+      "matched_views": [
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9993870217712957,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.00010572389148499778,
+          "view_degrees": [
+            0,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9997698306917391,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 9.101178334912656e-05,
+          "view_degrees": [
+            0,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9987239867294619,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.00030184123151222455,
+          "view_degrees": [
+            25,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9991767756654887,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0004471771939631079,
+          "view_degrees": [
+            25,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9994631311127191,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0003035751815613105,
+          "view_degrees": [
+            -25,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9997813212922139,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.00012413621881077503,
+          "view_degrees": [
+            -25,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9990581208362049,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.000712741987400561,
+          "view_degrees": [
+            0,
+            25
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9995507007900664,
+          "max_boundary_displacement_assumed_pixels": 0.02209708691207961,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0002626709550132211,
+          "view_degrees": [
+            0,
+            25
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9989429175475687,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0001175226231049477,
+          "view_degrees": [
+            0,
+            -25
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9994871152618993,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 3.5792475228624436e-05,
+          "view_degrees": [
+            0,
+            -25
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.998335037242588,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0005556042927742199,
+          "view_degrees": [
+            40,
+            30
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9988487819370172,
+          "max_boundary_displacement_assumed_pixels": 0.02209708691207961,
+          "p95_boundary_displacement_assumed_pixels": 0.02209708691207961,
+          "relative_area_change": 0.0008401112218042318,
+          "view_degrees": [
+            40,
+            30
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9992411134383632,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.00015184645286686103,
+          "view_degrees": [
+            -40,
+            -30
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9993282631355441,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0002703663077232067,
+          "view_degrees": [
+            -40,
+            -30
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9968487881736874,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.00018567516130529638,
+          "view_degrees": [
+            65,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9963637655754015,
+          "max_boundary_displacement_assumed_pixels": 0.03125,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0003679132199527647,
+          "view_degrees": [
+            65,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9955898075552387,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -0.0011155236267904154,
+          "view_degrees": [
+            0,
+            65
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9974071757548189,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.00027332050245419036,
+          "view_degrees": [
+            0,
+            65
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9945880452342488,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0036514118792599806,
+          "view_degrees": [
+            78,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9958812639111352,
+          "max_boundary_displacement_assumed_pixels": 0.02209708691207961,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0017107212150293117,
+          "view_degrees": [
+            78,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": -1,
+          "iou": 0.9993870217712957,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.00010572389148499778,
+          "view_degrees": [
+            0,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": -1,
+          "iou": 0.9997698306917391,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 9.101178334912656e-05,
+          "view_degrees": [
+            0,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": -1,
+          "iou": 0.9984456629679203,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -0.00017282350399654354,
+          "view_degrees": [
+            60,
+            28
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": -1,
+          "iou": 0.9984375171928126,
+          "max_boundary_displacement_assumed_pixels": 0.02209708691207961,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 2.2024248697816296e-05,
+          "view_degrees": [
+            60,
+            28
+          ]
+        }
+      ],
+      "material_assignments_and_locked_winding_equal": true,
+      "max_outline_px": 0.03125,
+      "open_boundary_exact_edges": 876,
+      "relative_area_by_native_material": [
+        0.0,
+        -0.011681796050082571,
+        null,
+        0.0
+      ],
+      "seat_guard": {
+        "guard_core_lamina_vertex_count": 120,
+        "native_local_max_axis_span": 1.4612107276916504,
+        "seat_proximity_guard_radius_local": 0.014612107276916505,
+        "source_shell_nearest_vertex_separation_local": 0.0004518198672255834
+      },
+      "source_endpoint_coordinates_equal": true,
+      "triangles": 3432,
+      "two_way_sampled_surface_max_px_at_12": 0.062448760052960774,
+      "vertices": 2178,
+      "worst_iou": 0.9945880452342488
+    },
+    "target-058": {
+      "candidate_sha256": "bf8dde559707b62082ab88a34b3bbbb823bab445b59df445fcc4238445c9375e",
+      "exact_hair_triangles": 88,
+      "exact_locked_source_faces": 1352,
+      "exact_protected_lamina_triangles": 970,
+      "exact_stalk_triangles": 294,
+      "gates": {
+        "every_mask_iou": true,
+        "every_outline_max_px": true,
+        "lamina_area_change": true,
+        "two_way_surface_samples_at_12px": true,
+        "useful_face_reduction": true
+      },
+      "matched_views": [
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9998308596557994,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 4.228955659399911e-05,
+          "view_degrees": [
+            0,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9999304053619992,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 5.353634314654503e-06,
+          "view_degrees": [
+            0,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9995821920987884,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.00018574845016136897,
+          "view_degrees": [
+            25,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9996352662262409,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 1.1767820893765997e-05,
+          "view_degrees": [
+            25,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9997898620093861,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 7.005581112953319e-05,
+          "view_degrees": [
+            -25,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9999231578574046,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 2.9556242573994053e-05,
+          "view_degrees": [
+            -25,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9995403144249333,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0001839334161033706,
+          "view_degrees": [
+            0,
+            25
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9997898988012559,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.000128416911339797,
+          "view_degrees": [
+            0,
+            25
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9995065441642973,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 7.051357386296863e-05,
+          "view_degrees": [
+            0,
+            -25
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9997315900604817,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -1.7896237614312218e-05,
+          "view_degrees": [
+            0,
+            -25
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9992984302376567,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0,
+          "view_degrees": [
+            40,
+            30
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9997101212287887,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.00020073453972313502,
+          "view_degrees": [
+            40,
+            30
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9996052591625422,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -9.110787172011662e-05,
+          "view_degrees": [
+            -40,
+            -30
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9997219476025705,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0,
+          "view_degrees": [
+            -40,
+            -30
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9987005151529216,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -0.0009283758065264819,
+          "view_degrees": [
+            65,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9984461182610759,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -0.0004628585670373491,
+          "view_degrees": [
+            65,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9986620283649986,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -0.00035696756057293293,
+          "view_degrees": [
+            0,
+            65
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9987707576913009,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -9.110683415139678e-05,
+          "view_degrees": [
+            0,
+            65
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9978928600372802,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0003245699448231094,
+          "view_degrees": [
+            78,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9979356937320155,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -0.001022260238249223,
+          "view_degrees": [
+            78,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": -1,
+          "iou": 0.9998308596557994,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 4.228955659399911e-05,
+          "view_degrees": [
+            0,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": -1,
+          "iou": 0.9999304053619992,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 5.353634314654503e-06,
+          "view_degrees": [
+            0,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": -1,
+          "iou": 0.9993520798237657,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -0.00012961762799740766,
+          "view_degrees": [
+            60,
+            28
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": -1,
+          "iou": 0.999515637212272,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.00022024248697816295,
+          "view_degrees": [
+            60,
+            28
+          ]
+        }
+      ],
+      "material_assignments_and_locked_winding_equal": true,
+      "max_outline_px": 0.015625,
+      "open_boundary_exact_edges": 876,
+      "relative_area_by_native_material": [
+        0.0,
+        -0.011992357666541387,
+        null,
+        0.0
+      ],
+      "seat_guard": {
+        "guard_core_lamina_vertex_count": 120,
+        "native_local_max_axis_span": 1.4612107276916504,
+        "seat_proximity_guard_radius_local": 0.014612107276916505,
+        "source_shell_nearest_vertex_separation_local": 0.0004518198672255834
+      },
+      "source_endpoint_coordinates_equal": true,
+      "triangles": 4062,
+      "two_way_sampled_surface_max_px_at_12": 0.05561298743016609,
+      "vertices": 2493,
+      "worst_iou": 0.9978928600372802
+    },
+    "target-072": {
+      "candidate_sha256": "9106532de84b84271ef843174f43ca44d7b8a95f41657823d74dc455a67bd732",
+      "exact_hair_triangles": 88,
+      "exact_locked_source_faces": 1352,
+      "exact_protected_lamina_triangles": 970,
+      "exact_stalk_triangles": 294,
+      "gates": {
+        "every_mask_iou": true,
+        "every_outline_max_px": true,
+        "lamina_area_change": true,
+        "two_way_surface_samples_at_12px": true,
+        "useful_face_reduction": true
+      },
+      "matched_views": [
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9999577113375904,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0,
+          "view_degrees": [
+            0,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9999839392690226,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 5.353634314654503e-06,
+          "view_degrees": [
+            0,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9998839153046062,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 2.321855627017112e-05,
+          "view_degrees": [
+            25,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9999293951518005,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -1.1767820893765997e-05,
+          "view_degrees": [
+            25,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9999532961259137,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -4.6703874086355464e-05,
+          "view_degrees": [
+            -25,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9999704442815596,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 5.91124851479881e-06,
+          "view_degrees": [
+            -25,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9998390730608304,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 2.2991677012921324e-05,
+          "view_degrees": [
+            0,
+            25
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9999124486365334,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 4.085992633538995e-05,
+          "view_degrees": [
+            0,
+            25
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9996709830556274,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -4.700904924197908e-05,
+          "view_degrees": [
+            0,
+            -25
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9998806931726668,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -9.544660060966516e-05,
+          "view_degrees": [
+            0,
+            -25
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9997953216374269,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -2.9242331198643156e-05,
+          "view_degrees": [
+            40,
+            30
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9999628277661717,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 7.434612582338335e-06,
+          "view_degrees": [
+            40,
+            30
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9996963163169242,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -0.00024295432458697764,
+          "view_degrees": [
+            -40,
+            -30
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9998377852276414,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -0.0001004217714400482,
+          "view_degrees": [
+            -40,
+            -30
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9995822502784998,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -0.0003249315322842687,
+          "view_degrees": [
+            65,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.99921673807009,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -0.0006883537663632371,
+          "view_degrees": [
+            65,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9994199535962877,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -0.0004908303957877828,
+          "view_degrees": [
+            0,
+            65
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9994875824138284,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -0.0002847088567231149,
+          "view_degrees": [
+            0,
+            65
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9994321868916288,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 8.114248620577734e-05,
+          "view_degrees": [
+            78,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9991029893401756,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -0.0007301858844637306,
+          "view_degrees": [
+            78,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": -1,
+          "iou": 0.9999577113375904,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0,
+          "view_degrees": [
+            0,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": -1,
+          "iou": 0.9999839392690226,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 5.353634314654503e-06,
+          "view_degrees": [
+            0,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": -1,
+          "iou": 0.9996975980646277,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -4.3205875999135884e-05,
+          "view_degrees": [
+            60,
+            28
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": -1,
+          "iou": 0.9998017970401691,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": -4.404849739563259e-05,
+          "view_degrees": [
+            60,
+            28
+          ]
+        }
+      ],
+      "material_assignments_and_locked_winding_equal": true,
+      "max_outline_px": 0.015625,
+      "open_boundary_exact_edges": 876,
+      "relative_area_by_native_material": [
+        0.0,
+        -0.011997951057758138,
+        null,
+        0.0
+      ],
+      "seat_guard": {
+        "guard_core_lamina_vertex_count": 120,
+        "native_local_max_axis_span": 1.4612107276916504,
+        "seat_proximity_guard_radius_local": 0.014612107276916505,
+        "source_shell_nearest_vertex_separation_local": 0.0004518198672255834
+      },
+      "source_endpoint_coordinates_equal": true,
+      "triangles": 5044,
+      "two_way_sampled_surface_max_px_at_12": 0.037111668236568286,
+      "vertices": 2984,
+      "worst_iou": 0.9991029893401756
+    },
+    "terminal": {
+      "candidate_sha256": "edb798e5ce8f6b621997416315798858908077fd4ff2978002ff1abe5395979f",
+      "exact_hair_triangles": 88,
+      "exact_locked_source_faces": 1352,
+      "exact_protected_lamina_triangles": 970,
+      "exact_stalk_triangles": 294,
+      "gates": {
+        "every_mask_iou": false,
+        "every_outline_max_px": false,
+        "lamina_area_change": true,
+        "two_way_surface_samples_at_12px": false,
+        "useful_face_reduction": true
+      },
+      "matched_views": [
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9982892263501384,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.000570909014018988,
+          "view_degrees": [
+            0,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9991546914623838,
+          "max_boundary_displacement_assumed_pixels": 0.02209708691207961,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0004925343569482142,
+          "view_degrees": [
+            0,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9966636546882602,
+          "max_boundary_displacement_assumed_pixels": 0.03125,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0009287422508068448,
+          "view_degrees": [
+            25,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9980497662069128,
+          "max_boundary_displacement_assumed_pixels": 0.03125,
+          "p95_boundary_displacement_assumed_pixels": 0.03125,
+          "relative_area_change": 0.0013532994027830897,
+          "view_degrees": [
+            25,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9983675753830368,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0010741891039861757,
+          "view_degrees": [
+            -25,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9990314026352936,
+          "max_boundary_displacement_assumed_pixels": 0.03125,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.000780284803953443,
+          "view_degrees": [
+            -25,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.997246443322625,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0011955672046719088,
+          "view_degrees": [
+            0,
+            25
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9984435933756536,
+          "max_boundary_displacement_assumed_pixels": 0.034938562148434216,
+          "p95_boundary_displacement_assumed_pixels": 0.02209708691207961,
+          "relative_area_change": 0.0011499150697245456,
+          "view_degrees": [
+            0,
+            25
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9981921487603306,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0003995769185568222,
+          "view_degrees": [
+            0,
+            -25
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9986945247533605,
+          "max_boundary_displacement_assumed_pixels": 0.03125,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.00014913531345260182,
+          "view_degrees": [
+            0,
+            -25
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9957436884146696,
+          "max_boundary_displacement_assumed_pixels": 0.02209708691207961,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.001871509196713162,
+          "view_degrees": [
+            40,
+            30
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9959545966451308,
+          "max_boundary_displacement_assumed_pixels": 0.0625,
+          "p95_boundary_displacement_assumed_pixels": 0.03125,
+          "relative_area_change": 0.0028102835561238902,
+          "view_degrees": [
+            40,
+            30
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9977254806817493,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0005162779397473275,
+          "view_degrees": [
+            -40,
+            -30
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9981558499679781,
+          "max_boundary_displacement_assumed_pixels": 0.034938562148434216,
+          "p95_boundary_displacement_assumed_pixels": 0.02209708691207961,
+          "relative_area_change": 0.00039396233411095833,
+          "view_degrees": [
+            -40,
+            -30
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9908418131359852,
+          "max_boundary_displacement_assumed_pixels": 0.03125,
+          "p95_boundary_displacement_assumed_pixels": 0.02209708691207961,
+          "relative_area_change": -0.00204242677435826,
+          "view_degrees": [
+            65,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9906388511317298,
+          "max_boundary_displacement_assumed_pixels": 0.04941058844013093,
+          "p95_boundary_displacement_assumed_pixels": 0.03125,
+          "relative_area_change": -0.0011868168385573055,
+          "view_degrees": [
+            65,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9891251276132984,
+          "max_boundary_displacement_assumed_pixels": 0.03125,
+          "p95_boundary_displacement_assumed_pixels": 0.03125,
+          "relative_area_change": -0.00040158850564454954,
+          "view_degrees": [
+            0,
+            65
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9912713257382532,
+          "max_boundary_displacement_assumed_pixels": 0.046875,
+          "p95_boundary_displacement_assumed_pixels": 0.034938562148434216,
+          "relative_area_change": 0.0004783108792948331,
+          "view_degrees": [
+            0,
+            65
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": 1,
+          "iou": 0.9794773128106461,
+          "max_boundary_displacement_assumed_pixels": 0.02209708691207961,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0035702693930542034,
+          "view_degrees": [
+            78,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": 1,
+          "iou": 0.9774775703825925,
+          "max_boundary_displacement_assumed_pixels": 0.05633673867912483,
+          "p95_boundary_displacement_assumed_pixels": 0.034938562148434216,
+          "relative_area_change": 0.0002503494461018505,
+          "view_degrees": [
+            78,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": -1,
+          "iou": 0.9982892263501384,
+          "max_boundary_displacement_assumed_pixels": 0.015625,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.000570909014018988,
+          "view_degrees": [
+            0,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": -1,
+          "iou": 0.9991546914623838,
+          "max_boundary_displacement_assumed_pixels": 0.02209708691207961,
+          "p95_boundary_displacement_assumed_pixels": 0.015625,
+          "relative_area_change": 0.0004925343569482142,
+          "view_degrees": [
+            0,
+            0
+          ]
+        },
+        {
+          "assumed_chord_px": 6.0,
+          "front_or_back": -1,
+          "iou": 0.9897519807096108,
+          "max_boundary_displacement_assumed_pixels": 0.05633673867912483,
+          "p95_boundary_displacement_assumed_pixels": 0.04419417382415922,
+          "relative_area_change": -0.0034564700799308706,
+          "view_degrees": [
+            60,
+            28
+          ]
+        },
+        {
+          "assumed_chord_px": 12.0,
+          "front_or_back": -1,
+          "iou": 0.9899568639072739,
+          "max_boundary_displacement_assumed_pixels": 0.11048543456039805,
+          "p95_boundary_displacement_assumed_pixels": 0.08414320011147662,
+          "relative_area_change": -0.0035128676673016994,
+          "view_degrees": [
+            60,
+            28
+          ]
+        }
+      ],
+      "material_assignments_and_locked_winding_equal": true,
+      "max_outline_px": 0.11048543456039805,
+      "open_boundary_exact_edges": 876,
+      "relative_area_by_native_material": [
+        0.0,
+        0.0013335528816600384,
+        null,
+        0.0
+      ],
+      "seat_guard": {
+        "guard_core_lamina_vertex_count": 120,
+        "native_local_max_axis_span": 1.4612107276916504,
+        "seat_proximity_guard_radius_local": 0.014612107276916505,
+        "source_shell_nearest_vertex_separation_local": 0.0004518198672255834
+      },
+      "source_endpoint_coordinates_equal": true,
+      "triangles": 2892,
+      "two_way_sampled_surface_max_px_at_12": 0.2850352628436647,
+      "vertices": 1908,
+      "worst_iou": 0.9774775703825925
+    }
+  }
+}
