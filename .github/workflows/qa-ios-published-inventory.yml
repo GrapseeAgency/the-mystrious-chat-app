@@ -1,7 +1,7 @@
-name: Repair verified navigation and capture current Updates on isolated iPhone 16
+name: Verify the published native iPhone Photos and Files presentation
 on:
   push:
-    branches: ['qa/ios-published-native-inventory-reentry-20261220']
+    branches: ['qa/ios-published-system-picker-presentation-c38786b-20261221']
     paths: ['.github/workflows/qa-ios-published-inventory.yml']
 permissions:
   contents: read
@@ -11,11 +11,11 @@ concurrency:
 jobs:
   iphone:
     runs-on: macos-15-intel
-    timeout-minutes: 80
+    timeout-minutes: 65
     strategy:
       fail-fast: false
       matrix:
-        shard: [writer, stories, photo]
+        shard: [stock-photos, stock-files]
     env:
       DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
     steps:
@@ -85,9 +85,8 @@ jobs:
         run: |
           set -euo pipefail
           case "$SHARD" in
-            writer) methods=(test01FeedAndFollowing test04InlineAndMediaEntry test21EditorPartAndEmoji);;
-            stories) methods=(test06StoriesAndOpenedAuthor test08ViewedAndSecondReplay);;
-            photo) methods=(test11DetailAndLightbox test13MultipleActualPhotos test18RepostDraft);;
+            stock-photos) methods=(test24StockPhotos);;
+            stock-files) methods=(test25StockFiles);;
           esac
           out="$GITHUB_WORKSPACE/iphone-evidence"
           a=()
