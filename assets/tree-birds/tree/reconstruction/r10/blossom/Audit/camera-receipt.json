@@ -1,0 +1,56 @@
+{
+  "authoring": "single added camera and collection; no loaded source objects modified",
+  "blender_version": "4.3.2",
+  "camera_rotation_euler": [
+    1.431700348854065,
+    -4.6001638054349314e-09,
+    1.6231794357299805
+  ],
+  "camera_world_location": [
+    0.5194909572601318,
+    1.7964720726013184,
+    5.705641746520996
+  ],
+  "candidate_distance_m": 0.54,
+  "candidate_pitch_gradient": 0.14,
+  "candidate_visual_ray_counts": [
+    [
+      18,
+      11
+    ]
+  ],
+  "candidate_yaw_offset_deg": -14,
+  "new_camera": "Yoshino R10 | On the Living Lateral",
+  "output_bytes": 79575852,
+  "output_sha256": "72f12820deeb419a19a73a161a8be65b1ca0a4d706589682e083c8edb1d56d5f",
+  "preserved_default_camera": "Yoshino | from a single bud",
+  "preserved_playhead": [
+    203,
+    0.0
+  ],
+  "samples": [
+    {
+      "frame": 1385,
+      "native_skin_rays": 32,
+      "near_foot_bark_rays": 18,
+      "sampled_bird_uv_extents": [
+        0.4183485209941864,
+        0.4215710461139679,
+        0.5776994824409485,
+        0.6245518922805786
+      ],
+      "seat_uv": [
+        0.5043902397155762,
+        0.4400240182876587,
+        0.5528027415275574
+      ],
+      "visible_native_skin_surface_rays": 29,
+      "visible_near_foot_bark_rays": 17
+    }
+  ],
+  "source_scene": "Fork / Yoshino",
+  "source_sha256": "b8ee1d0b313a1464782108d3d0900dc16a09b67219842f8ba9ce43c6b0b6e25f",
+  "survey_frames": [
+    1385
+  ]
+}
