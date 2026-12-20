@@ -1,0 +1,406 @@
+{
+  "app_integration": false,
+  "author_before_after_identical_shape_pose_and_visibility_poses": 12,
+  "author_receipt_sha256": "2e88a9142fab9165d60a246be33ba9029ae48f0815d01d77b9d7dcb7d5286f26",
+  "baseline_commit": "c18a4c6a02b887535bb15e695cc252eaa9f68a58",
+  "baseline_sha256": "6f0cb704f9a9e36c4ec14cfac36fa57bee022b578bcfd5ada8077f1d9c0304c3",
+  "cold_reopen_receipt_sha256": "6807bda0178a91fc82ce9c588fc651e73cc7c74efd2ac6844d4ac0b740a16661",
+  "exact_native_topology": [
+    [
+      12,
+      8,
+      []
+    ]
+  ],
+  "exact_r10_helper_git_blob": "9369a1440d7557cee7c247f83bd813a1f8c87582",
+  "field_range_native": {
+    "bark_birth": [
+      430.03753662109375,
+      1736.7244873046875
+    ],
+    "bark_light": [
+      0.5192806124687195,
+      0.671174168586731
+    ]
+  },
+  "independent_cold_real_poses": 12,
+  "local_only_candidate": {
+    "published_to_github": false,
+    "raw_native_bytes": 119280485,
+    "raw_native_sha256": "d79774aefb810935fe52b6fc109fe8945912392e64e2c3022af05e55d7d6b96d"
+  },
+  "native_laterals": 492,
+  "native_visual_acceptance": false,
+  "native_witnesses": [
+    {
+      "frames": [
+        {
+          "evaluated_sha": "b98a51bb67440d5dfdbf25c132815757fc3545e255c0fdbbcc55c6a6ff492ced",
+          "evaluated_visible": true,
+          "fields": {
+            "bark_birth": [
+              430.03753662109375,
+              443.70904541015625
+            ],
+            "bark_light": [
+              0.583718478679657,
+              0.583718478679657
+            ]
+          },
+          "frame": 345.7090379904073,
+          "true_lateral_age_frame_offset": [
+            -443.70904541015625,
+            -430.03753662109375
+          ],
+          "vertices": 96
+        },
+        {
+          "evaluated_sha": "c04a1771d4f90331d7b93f76677ef4884dea86d6b77677fd16917881991a530a",
+          "evaluated_visible": true,
+          "fields": {
+            "bark_birth": [
+              430.03753662109375,
+              443.70904541015625
+            ],
+            "bark_light": [
+              0.583718478679657,
+              0.583718478679657
+            ]
+          },
+          "frame": 387.2090379904073,
+          "true_lateral_age_frame_offset": [
+            -443.70904541015625,
+            -430.03753662109375
+          ],
+          "vertices": 96
+        }
+      ],
+      "lateral": "Lateral | 0002 \u00b7 b947e25426db16a330472a17"
+    },
+    {
+      "frames": [
+        {
+          "evaluated_sha": "92c065027ab3b249fd17eef51bfebff9fbb1369ffb4fe114049840a5a0cd3b0a",
+          "evaluated_visible": true,
+          "fields": {
+            "bark_birth": [
+              1197.8341064453125,
+              1217.6480712890625
+            ],
+            "bark_light": [
+              0.5428243279457092,
+              0.5428243279457092
+            ]
+          },
+          "frame": 1119.6480801312612,
+          "true_lateral_age_frame_offset": [
+            -1217.6480712890625,
+            -1197.8341064453125
+          ],
+          "vertices": 96
+        },
+        {
+          "evaluated_sha": "316b5f77ff1999e2b96c63ea2ab74b16123ccb675754a95b2a5602bb4faa55c3",
+          "evaluated_visible": true,
+          "fields": {
+            "bark_birth": [
+              1197.8341064453125,
+              1217.6480712890625
+            ],
+            "bark_light": [
+              0.5428243279457092,
+              0.5428243279457092
+            ]
+          },
+          "frame": 1161.1480801312612,
+          "true_lateral_age_frame_offset": [
+            -1217.6480712890625,
+            -1197.8341064453125
+          ],
+          "vertices": 96
+        }
+      ],
+      "lateral": "Lateral | 0106 \u00b7 77c61fc6d765cf821373d295"
+    },
+    {
+      "frames": [
+        {
+          "evaluated_sha": "481631887f6425b38cebb46792cb1289ff662bea429391e1272fa0a4eb594cea",
+          "evaluated_visible": true,
+          "fields": {
+            "bark_birth": [
+              1498.813720703125,
+              1517.8829345703125
+            ],
+            "bark_light": [
+              0.5768818855285645,
+              0.5768818855285645
+            ]
+          },
+          "frame": 1419.8829912793678,
+          "true_lateral_age_frame_offset": [
+            -1517.8829345703125,
+            -1498.813720703125
+          ],
+          "vertices": 96
+        },
+        {
+          "evaluated_sha": "f5a5901a93c9913fb015f89854c8c3e5ac4982c36d9c7a1da90a67da65549dac",
+          "evaluated_visible": true,
+          "fields": {
+            "bark_birth": [
+              1498.813720703125,
+              1517.8829345703125
+            ],
+            "bark_light": [
+              0.5768818855285645,
+              0.5768818855285645
+            ]
+          },
+          "frame": 1461.3829912793678,
+          "true_lateral_age_frame_offset": [
+            -1517.8829345703125,
+            -1498.813720703125
+          ],
+          "vertices": 96
+        }
+      ],
+      "lateral": "Lateral | 0250 \u00b7 2cb4d0901400cd4220022f72"
+    },
+    {
+      "frames": [
+        {
+          "evaluated_sha": "f0394fa0a890cf8d48125087c2436675533ee3d2bbb9f5555b0e65bd96611469",
+          "evaluated_visible": true,
+          "fields": {
+            "bark_birth": [
+              1527.1148681640625,
+              1544.708251953125
+            ],
+            "bark_light": [
+              0.5537790656089783,
+              0.5537790656089783
+            ]
+          },
+          "frame": 1446.7082121457356,
+          "true_lateral_age_frame_offset": [
+            -1544.708251953125,
+            -1527.1148681640625
+          ],
+          "vertices": 96
+        },
+        {
+          "evaluated_sha": "f2423833f2ef2d87806a47c08d99ce54162157a3d15d764a37b8b0f105cd45b1",
+          "evaluated_visible": true,
+          "fields": {
+            "bark_birth": [
+              1527.1148681640625,
+              1544.708251953125
+            ],
+            "bark_light": [
+              0.5537790656089783,
+              0.5537790656089783
+            ]
+          },
+          "frame": 1488.2082121457356,
+          "true_lateral_age_frame_offset": [
+            -1544.708251953125,
+            -1527.1148681640625
+          ],
+          "vertices": 96
+        }
+      ],
+      "lateral": "Lateral | 0160 \u00b7 4c1476420ede8f0e32d4575e"
+    },
+    {
+      "frames": [
+        {
+          "evaluated_sha": "363ab8a9e44dcb835efa99d6f7679d97eb7f996bc89d74daf57516a71130c5ba",
+          "evaluated_visible": true,
+          "fields": {
+            "bark_birth": [
+              1691.62158203125,
+              1710.4041748046875
+            ],
+            "bark_light": [
+              0.5283212065696716,
+              0.5283212065696716
+            ]
+          },
+          "frame": 1612.404182939306,
+          "true_lateral_age_frame_offset": [
+            -1710.4041748046875,
+            -1691.62158203125
+          ],
+          "vertices": 96
+        },
+        {
+          "evaluated_sha": "402a078ce73d9a1efbb11327fd2667d828bbdae202f53d973a179431c2868dc8",
+          "evaluated_visible": true,
+          "fields": {
+            "bark_birth": [
+              1691.62158203125,
+              1710.4041748046875
+            ],
+            "bark_light": [
+              0.5283212065696716,
+              0.5283212065696716
+            ]
+          },
+          "frame": 1653.904182939306,
+          "true_lateral_age_frame_offset": [
+            -1710.4041748046875,
+            -1691.62158203125
+          ],
+          "vertices": 96
+        }
+      ],
+      "lateral": "Lateral | 0404 \u00b7 art9b-697e0a0271f3a4bdd3db"
+    },
+    {
+      "frames": [
+        {
+          "evaluated_sha": "fd89d8d1cddd51de98918420dac50daf77b5af16408cf7903553fb22f541ee8b",
+          "evaluated_visible": true,
+          "fields": {
+            "bark_birth": [
+              1716.1103515625,
+              1736.7244873046875
+            ],
+            "bark_light": [
+              0.6299291849136353,
+              0.6299291849136353
+            ]
+          },
+          "frame": 1638.7244805387184,
+          "true_lateral_age_frame_offset": [
+            -1736.7244873046875,
+            -1716.1103515625
+          ],
+          "vertices": 96
+        },
+        {
+          "evaluated_sha": "5733c50e7d42ef5743c59f7410b979b4720ee2a89b975d1389c42be77413ac69",
+          "evaluated_visible": true,
+          "fields": {
+            "bark_birth": [
+              1716.1103515625,
+              1736.7244873046875
+            ],
+            "bark_light": [
+              0.6299291849136353,
+              0.6299291849136353
+            ]
+          },
+          "frame": 1680.2244805387184,
+          "true_lateral_age_frame_offset": [
+            -1736.7244873046875,
+            -1716.1103515625
+          ],
+          "vertices": 96
+        }
+      ],
+      "lateral": "Lateral | 0301 \u00b7 a07c18ab5afbd20d9c97fddf"
+    }
+  ],
+  "original_Cortex_material": {
+    "absent_geometry_attribute_default": 0.0,
+    "age_offset_is_negative_birth": true,
+    "birth_consumer": "Time since extension",
+    "birth_consumer_inputs": [
+      [
+        0,
+        "Calendar of the shoot",
+        "Value"
+      ],
+      [
+        1,
+        "bark_birth",
+        "Fac"
+      ]
+    ],
+    "graph_sha256": "ef4fb53803aac2bdf4abcdcbe0c2355eeccc68413745ad23bc1070120aeede5b",
+    "inherited_clock": {
+      "action_probes": [
+        [
+          1,
+          101.0
+        ],
+        [
+          760,
+          860.0
+        ],
+        [
+          1490,
+          1590.0
+        ],
+        [
+          2897,
+          2997.0
+        ],
+        [
+          3004,
+          3040.0
+        ]
+      ],
+      "driver": null,
+      "node": "Calendar of the shoot",
+      "node_type": "ShaderNodeValue",
+      "socket": "Value",
+      "source_action": "Shader NodetreeAction.001"
+    },
+    "light_consumer": "Wine on the sunny side",
+    "links": 209,
+    "name": "Cortex | fine juvenile grain; no mature fissures",
+    "nodes": 157
+  },
+  "original_axes_revalidated": 2889,
+  "original_axis_field_sha256": "8735c7825ac00d6f9d188cbf5c5ecdc0dbfc07a730e12c7937abae8f6c111111",
+  "original_parents": 305,
+  "parent_calibration": {
+    "birth_range": [
+      54.0,
+      1745.718017578125
+    ],
+    "encoded_frame_offset": 100.0,
+    "interpolation": "Each lateral samples the actual normalized parent profile at its mesh rings.",
+    "light_range": [
+      0.19095377624034882,
+      0.9990209341049194
+    ],
+    "matched_encoded_base": 2889,
+    "matched_encoded_object_tip": 2889,
+    "matched_encoded_tip": 2889,
+    "max_base_error": 6.098442645452451e-05,
+    "max_object_tip_error": 6.101610961195547e-05,
+    "max_tip_error": 6.101610961195547e-05,
+    "maximum_normalized_donor_departure_from_linear_by_ring": 6.758278891638714e-05,
+    "native_source_count": 2889
+  },
+  "point_fields": 984,
+  "point_values_validated": 94464,
+  "pure_codec_tests": {
+    "ordered_ring_fixture_matrix": 360,
+    "test_cases": 4
+  },
+  "real_profile_contract_note_sha256": "c158f7ce12f1aac9cb5f61d0e4dcb390e14fb1d208754b975ba46b99457bcd3b",
+  "schema": "maple-r11-native-lateral-cortex-local-provenance-v1",
+  "scope": "Separate local native artist master; cold material-field proof only. No GitHub R11 binary, full render, app, account, or device acceptance.",
+  "source_file_sha256": {
+    "BARK-DESIGN-REFERENCES.md": "5732d0b9586b00ef93fa09eb0f954d0a5beb75f254246a5b304e89de1d4d3d83",
+    "PROFILE-REAL-CONTRACT.md": "c158f7ce12f1aac9cb5f61d0e4dcb390e14fb1d208754b975ba46b99457bcd3b",
+    "README.md": "17e6a833b0332b01a7456c986407a3307f95c0ce17635081858beb77b2ea0afe",
+    "maple_r11_lateral_cortex.py": "23ca31c443b35b885944eea7849895e07b37d8d9fb846d9747be7b0fec9e5ff3",
+    "maple_r11_ring_codec.py": "7b55b74de6c5e2bc5cb2dbfdab9fb75110b3434cc3a1f4077d711851452d811b",
+    "reopen_maple_r11_lateral_cortex.py": "70873b41052610e804465d64298804e48d865a49e1cb3455f81a6515f9d85821",
+    "test_maple_r11_ring_codec.py": "53373f2a5be1f63fce9785120435424181031a8d2196b9688822ed2e3c152a8c"
+  },
+  "unaffected": {
+    "camera_and_scene_bounds": true,
+    "changed_app_code": false,
+    "existing_geometry_nodes_and_Cortex": true,
+    "geometry_and_existing_action_tracks": true,
+    "original_wood_fields": true,
+    "seed_and_leaf_assets": true
+  }
+}
