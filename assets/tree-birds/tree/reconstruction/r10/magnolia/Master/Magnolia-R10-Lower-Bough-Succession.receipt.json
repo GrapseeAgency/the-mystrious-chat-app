@@ -1,0 +1,240 @@
+{
+  "schema": "magnolia-r10-hosted-native-master-v1",
+  "source_commit": "b975823ddc5fa62780b525db7983449d7e7ec34a",
+  "original_r9_commit": "c40d957c9cfbd275f5827b1330305f1de623fd3d",
+  "workflow_commit": "9c118306f50e7eedbc4ee3cb6eb986a1a7450fcb",
+  "run": "https://github.com/GrapseeAgency/the-mystrious-chat-app/actions/runs/50637962780",
+  "master_sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+  "master_bytes": 103964138,
+  "native_packing": {
+    "mode": "native-copy",
+    "decoded_exact": true
+  },
+  "native_author": {
+    "engine": "4.3.2",
+    "f6250": {
+      "exact_collar_samples": 6315,
+      "matched_band_native_unwarped_z_range_m": [
+        4.5,
+        6.7
+      ],
+      "matched_lower_wood_span_before_after_m": [
+        0.5309538802554129,
+        0.5618522414079583
+      ],
+      "max_baseline_geometry_error_m": 5.62822398464391E-7,
+      "max_candidate_geometry_error_m": 0.0000010519934487973615,
+      "max_native_organ_error_m": 0.0000011105788146892337,
+      "native_organ_instances": 5262,
+      "origins_same_roster_and_orientation": true,
+      "profile_camera_settings_unchanged": "Grove • full profile",
+      "visible_lower_direct_scaffold_witness": {
+        "before_after_first_ring_center_native_camera_px": [
+          [
+            546.3609539857933,
+            811.137666908002
+          ],
+          [
+            546.8629293318131,
+            880.8318862480158
+          ]
+        ],
+        "before_after_first_ring_center_world_m": [
+          [
+            0.05360920346742597,
+            -0.1324170976576697,
+            4.705506503582001
+          ],
+          [
+            0.05773675506112482,
+            -0.13919509628813834,
+            4.111286789178848
+          ]
+        ],
+        "id": "trunk-lateSkirtLeft",
+        "name": "P / trunk-lateSkirtLeft",
+        "native_unwarped_first_ring_center_world_m": [
+          0.049082092954877615,
+          -0.12500182156701564,
+          6.147102504968643
+        ]
+      },
+      "whole_wood_span_before_after_m": [
+        [
+          6.7392828213173805,
+          5.643134161441047,
+          9.965083412826061
+        ],
+        [
+          6.629660462309012,
+          5.583085099835208,
+          10.616776756942272
+        ]
+      ],
+      "world_vertices_changed": 128275
+    },
+    "numerics": {
+      "f6250_weights_lower_upper": {
+        "Settle": [
+          0.6414101845057294,
+          0.24682951907038345
+        ],
+        "Spread": [
+          0.8694224091028165,
+          0.29312486552260264
+        ]
+      },
+      "frame_height_samples": 2319683,
+      "min_vertical_local_scale": 0.34999999999989484
+    },
+    "parent_bytes": 90972298,
+    "parent_sha256": "61e0f1f45b70030829708edb10c8402cfbeed3c1d295446fa70cff6ce155529b",
+    "profile_objects": 1033,
+    "saved_candidate_bytes": 103964138,
+    "saved_candidate_sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+    "schema": "anuxeve.magnolia-r10-profile-succession.v1",
+    "unchanged_exact_profile_frames": [
+      1258,
+      9564
+    ],
+    "unchanged_orchard_graph_camera_timeline_and_1034_source_roster": true
+  },
+  "candidate_cold_reopen": {
+    "candidate_bytes": 103964138,
+    "candidate_sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+    "cold_organ_centers_follow_same_field_samples": 79,
+    "continuous_native_samples": [
+      {
+        "frame": 4201,
+        "max_world_error_m": 1.1364992502649329E-7,
+        "native_donors_with_equal_roster_and_orientation": 2264,
+        "sampled_points": 190,
+        "scaffold_vertical_delta_m": 4.76837158203125E-7
+      },
+      {
+        "frame": 4909,
+        "max_world_error_m": 4.825668673547057E-7,
+        "native_donors_with_equal_roster_and_orientation": 4948,
+        "sampled_points": 190,
+        "scaffold_vertical_delta_m": 0.029061585664749146
+      },
+      {
+        "frame": 4911,
+        "max_world_error_m": 6.271995438567046E-7,
+        "native_donors_with_equal_roster_and_orientation": 4972,
+        "sampled_points": 190,
+        "scaffold_vertical_delta_m": 0.02860960364341736
+      },
+      {
+        "frame": 5500,
+        "max_world_error_m": 7.132046935254266E-7,
+        "native_donors_with_equal_roster_and_orientation": 3956,
+        "sampled_points": 190,
+        "scaffold_vertical_delta_m": -0.20071706175804138
+      },
+      {
+        "frame": 6249,
+        "max_world_error_m": 8.829216469052881E-7,
+        "native_donors_with_equal_roster_and_orientation": 5275,
+        "sampled_points": 190,
+        "scaffold_vertical_delta_m": -0.5937632620334625
+      },
+      {
+        "frame": 6250,
+        "max_world_error_m": 0.000001181259469795748,
+        "native_donors_with_equal_roster_and_orientation": 5262,
+        "sampled_points": 190,
+        "scaffold_vertical_delta_m": -0.5942197144031525
+      },
+      {
+        "frame": 6251,
+        "max_world_error_m": 7.300568203305602E-7,
+        "native_donors_with_equal_roster_and_orientation": 5259,
+        "sampled_points": 190,
+        "scaffold_vertical_delta_m": -0.5946828722953796
+      },
+      {
+        "frame": 7000,
+        "max_world_error_m": 0.0000014722063275129926,
+        "native_donors_with_equal_roster_and_orientation": 10031,
+        "sampled_points": 190,
+        "scaffold_vertical_delta_m": -0.7520112097263336
+      },
+      {
+        "frame": 7800,
+        "max_world_error_m": 0.0000011195245814832333,
+        "native_donors_with_equal_roster_and_orientation": 29305,
+        "sampled_points": 190,
+        "scaffold_vertical_delta_m": -0.3120003789663315
+      },
+      {
+        "frame": 8649,
+        "max_world_error_m": 5.080415466096611E-7,
+        "native_donors_with_equal_roster_and_orientation": 33712,
+        "sampled_points": 190,
+        "scaffold_vertical_delta_m": -4.76837158203125E-7
+      }
+    ],
+    "exact_samples": [
+      [
+        "04 • Anuxeve | Light-trained form",
+        1258
+      ],
+      [
+        "04 • Anuxeve | Light-trained form",
+        4199
+      ],
+      [
+        "04 • Anuxeve | Light-trained form",
+        4200
+      ],
+      [
+        "04 • Anuxeve | Light-trained form",
+        8650
+      ],
+      [
+        "04 • Anuxeve | Light-trained form",
+        8651
+      ],
+      [
+        "04 • Anuxeve | Light-trained form",
+        9564
+      ],
+      [
+        "01 • Magnolia | Orchard",
+        1258
+      ],
+      [
+        "01 • Magnolia | Orchard",
+        9552
+      ]
+    ],
+    "exact_stationary_floor_donors_samples": 9,
+    "max_adjacent_f6250_scaffold_residual_jump_m": 0.00046315789222717285,
+    "max_cold_organ_position_prediction_error_m": 0.0000014162207708778851,
+    "max_native_reopen_prediction_error_m": 0.0000014722063275129926,
+    "parent_sha256": "61e0f1f45b70030829708edb10c8402cfbeed3c1d295446fa70cff6ce155529b",
+    "schema": "anuxeve.magnolia-r10-cold-reopen.v1",
+    "scope": "Cold native samples, not all frames. No beauty render, APK/iOS builds, app change, or physical deployment.",
+    "source_matches_original_raw_cages_rig_material_and_scene_inventory": {
+      "01 • Magnolia | Orchard": {
+        "objects": 1173,
+        "sha256": "905c98551d3f9aaa83596f94bfdfba27e16de00a1b80abfee073b1190402a39e"
+      },
+      "02 • Earlier spring | Original": {
+        "objects": 611,
+        "sha256": "169d78eb5e0bbf4af76e99a7a18a24e9c182ff82c5b28d19e0207d1ddcdc01a0"
+      },
+      "03 • Editable organ library": {
+        "objects": 223,
+        "sha256": "80b521d421dc6568e77fe47cb4411940c3e98c076548d1c5e300577dd4b0e9b0"
+      },
+      "04 • Anuxeve | Light-trained form": {
+        "objects": 1095,
+        "sha256": "8d5cebfb726e1e3a83f6b1e1ea8f33052d61ec2498c12d354fad9a8c3b608c24"
+      }
+    },
+    "worst_error_frame": 7000
+  },
+  "scope": "Separate editable native Profile lower-bough derivative. Exact sampled Orchard, camera, bird and old settings; no beauty, app integration or release."
+}
