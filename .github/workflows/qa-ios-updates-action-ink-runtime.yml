@@ -101,12 +101,31 @@ jobs:
           methods=(test01FeedAndFollowing test04InlineAndMediaEntry test20SignedReaction)
           out="$GITHUB_WORKSPACE/iphone-evidence"
           a=()
-          for m in "${methods[@]}"; do a+=("-only-testing:PulseReferenceUITests/PublishedShellInventoryTests/$m"); done
+          for m in "${methods[@]}"; do a+=("-only-testing:PulseReferenceUITests/PublishedUpdatesInventoryTests/$m"); done
           xcodebuild -project Pulse.xcodeproj -scheme PulseReferenceEvidence -configuration Debug \
             -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath "$RUNNER_TEMP/Derived" \
             -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 420 \
             -maximum-test-execution-time-allowance 480 -resultBundlePath "$out/scenes.xcresult" "${a[@]}" \
             CODE_SIGNING_ALLOWED=NO test-without-building > "$out/tests.log" 2>&1 || { tail -110 "$out/tests.log"; exit 1; }
+          xcrun xcresulttool get test-results summary --path "$out/scenes.xcresult" > "$out/strict-summary.json"
+          xcrun xcresulttool get test-results tests --path "$out/scenes.xcresult" > "$out/executed-tests.json"
+          python3 - "$out/strict-summary.json" "$out/executed-tests.json" <<'PY'
+          import json,re,sys
+          p=json.load(open(sys.argv[1]))
+          assert p['totalTestCount']==3 and p['passedTests']+p['failedTests']==3 and p['skippedTests']==0, "Expected all three genuine Updates selectors to execute"
+          assert len(p['devicesAndConfigurations'])==1, "No genuine native iPhone XCTest device receipt"
+          ran=json.load(open(sys.argv[2]))
+          expected={'test01FeedAndFollowing','test04InlineAndMediaEntry','test20SignedReaction'}
+          def values(obj):
+            if isinstance(obj,str): yield obj
+            elif isinstance(obj,list):
+              for element in obj: yield from values(element)
+            elif isinstance(obj,dict):
+              for field in obj.values(): yield from values(field)
+          names=list(values(ran))
+          detected={p for p in expected if any(re.search(r'\b'+p+r'\b', x) for x in names)}
+          assert any('PublishedUpdatesInventoryTests' in x for x in names) and detected==expected, (detected, expected)
+          PY
       - name: Export surviving original captures and generate exact-source receipt
         if: always()
         env:
