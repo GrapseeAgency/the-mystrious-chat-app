@@ -181,8 +181,13 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         let app=try openFeed(),caption="Written before the picker."
         let body=try handOffInlineCaptionToMedia(app,caption)
         let files=app.buttons["Browse Files"];XCTAssertTrue(files.waitForExistence(timeout:8));files.tap()
-        let cancel=app.buttons["Cancel"].firstMatch;XCTAssertTrue(cancel.waitForExistence(timeout:12));cancel.tap()
-        XCTAssertTrue(body.waitForExistence(timeout:12));XCTAssertEqual(body.value as? String,caption)
+        let candidates=app.descendants(matching:.any).matching(NSPredicate(format:"label == %@","Cancel"))
+        XCTAssertTrue(candidates.firstMatch.waitForExistence(timeout:45))
+        let cancel=try XCTUnwrap(candidates.allElementsBoundByAccessibilityElement.first(where:{$0.exists && $0.isHittable}))
+        cancel.tap()
+        let closed=XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:candidates.firstMatch)
+        XCTAssertEqual(XCTWaiter.wait(for:[closed],timeout:18),.completed)
+        XCTAssertTrue(body.waitForExistence(timeout:18));XCTAssertEqual(body.value as? String,caption)
         XCTAssertFalse(app.textFields["Description for attachment 1"].exists)
         XCTAssertTrue(app.buttons["updates-confirm-part"].isEnabled)
         app.buttons["Close"].firstMatch.tap()
@@ -192,8 +197,8 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
     }
     // Match the visible thumbnail, never an arbitrary first or latest asset.
     // Using pixel probes also works if Photos displays built-in simulator samples.
-    private func visibleStripes(_ image:UIImage)->Bool {
-        guard let photo=image.cgImage,let space=CGColorSpace(name:CGColorSpace.sRGB) else{return false}
+    private func visibleStripes(_ photo:CGImage)->Bool {
+        guard let space=CGColorSpace(name:CGColorSpace.sRGB) else{return false}
         var bytes=[UInt8](repeating:0,count:32*32*4)
         return bytes.withUnsafeMutableBytes{raw in
             guard let ctx=CGContext(data:raw.baseAddress,width:32,height:32,bitsPerComponent:8,bytesPerRow:128,space:space,
@@ -208,19 +213,22 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         }
     }
     @MainActor private func soleSwatch(_ app:XCUIApplication)->XCUIElement? {
-        // Remote Photos picker accessibility differs by OS: cells, buttons or images.
-        for type in [XCUIElement.ElementType.cell,.image,.button] {
-            let elements=app.descendants(matching:type).allElementsBoundByIndex
-            guard elements.count<=60 else{return nil}
-            let hits=elements.filter{element in
-                let f=element.frame
-                return (42...212).contains(f.width) && (42...212).contains(f.height) &&
-                    f.width/f.height>0.7 && f.width/f.height<1.6 && element.isHittable &&
-                    visibleStripes(element.screenshot().image)
-            }
-            if !hits.isEmpty{return hits.count==1 ? hits[0] : nil}
+        // The pinned 18.5 Photos service emits its real grid cells with this
+        // identifier; ignore background/transition images outside that grid.
+        let grid=app.images.matching(NSPredicate(format:"identifier == %@ AND label BEGINSWITH %@","PXGGridLayout-Info","Photo, "))
+        let assets=grid.allElementsBoundByAccessibilityElement
+        guard !assets.isEmpty,assets.count<=12,let screen=XCUIScreen.main.screenshot().image.cgImage else{return nil}
+        let viewport=app.frame
+        guard !viewport.isEmpty else{return nil}
+        let sx=CGFloat(screen.width)/viewport.width,sy=CGFloat(screen.height)/viewport.height
+        let hits=assets.filter{asset in
+            guard asset.exists,asset.isHittable else{return false}
+            let f=asset.frame
+            guard (42...212).contains(f.width),(42...212).contains(f.height),viewport.contains(f) else{return false}
+            let pixels=CGRect(x:(f.minX-viewport.minX)*sx,y:(f.minY-viewport.minY)*sy,width:f.width*sx,height:f.height*sy).integral
+            return screen.cropping(to:pixels).map(visibleStripes) ?? false
         }
-        return nil
+        return hits.count==1 ? hits[0] : nil
     }
     @MainActor func testDisposablePhotosPickStagesAndPublishesDecodedSwatch()throws {
         let env=ProcessInfo.processInfo.environment
@@ -237,12 +245,18 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         let app=try openFeed(pickedSwatch:true),caption="Selected one generated photo."
         let body=try handOffInlineCaptionToMedia(app,caption)
         let photos=app.buttons["Choose from Photos"];XCTAssertTrue(photos.waitForExistence(timeout:8));photos.tap()
-        let add=app.buttons.matching(NSPredicate(format:"label == %@ OR label BEGINSWITH %@","Add","Add (")).firstMatch
-        XCTAssertTrue(add.waitForExistence(timeout:15))
+        let add=app.navigationBars["Photos"].buttons.matching(NSPredicate(format:"label == %@ OR label BEGINSWITH %@","Add","Add (")).firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout:35))
         let end=Date().addingTimeInterval(12);var thumbnail:XCUIElement?
         repeat{thumbnail=soleSwatch(app);if thumbnail==nil {RunLoop.current.run(until:Date().addingTimeInterval(0.3))}}while thumbnail==nil && Date()<end
         let chosen=try XCTUnwrap(thumbnail,"The visible generated red/green/blue image must be unique.")
-        chosen.tap();XCTAssertTrue(add.isEnabled);add.tap()
+        // Re-resolve the unique verified item's identity instead of retaining
+        // a positional snapshot of a transitioning, remote photo library.
+        let label=chosen.label
+        let exact=app.images.matching(NSPredicate(format:"identifier == %@ AND label == %@","PXGGridLayout-Info",label))
+        XCTAssertEqual(exact.count,1);XCTAssertTrue(exact.firstMatch.isHittable);exact.firstMatch.tap()
+        let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"enabled == true"),object:add)
+        XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:15),.completed);add.tap()
         // This control appears only after bytes passed the fixture's type,
         // dimensions and swatch check and the real client's scoped upload receipt.
         let description=app.textFields["Description for attachment 1"]
