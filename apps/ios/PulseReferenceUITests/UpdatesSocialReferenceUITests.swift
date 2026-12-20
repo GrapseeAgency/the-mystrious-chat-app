@@ -5,10 +5,11 @@ import XCTest
 /// Simulator-only synthetic HTTP responses exercise production SwiftUI views;
 /// screenshots from this suite do not claim production service integration.
 final class UpdatesSocialReferenceUITests:XCTestCase {
-    @MainActor private func openFeed(ownStory:Bool=false)throws->XCUIApplication {
+    @MainActor private func openFeed(ownStory:Bool=false,pickedSwatch:Bool=false)throws->XCUIApplication {
         continueAfterFailure=false
         let app=XCUIApplication();app.launchArguments += ["--pulse-reference-evidence","-AppleLanguages","(en)","-AppleLocale","en_US"]
         app.launchEnvironment["PULSE_REFERENCE_EVIDENCE"]="1";app.launchEnvironment["PULSE_UPDATES_QA"]="1"
+        if pickedSwatch {app.launchEnvironment["PULSE_UPDATES_MEDIA_QA"]="1"}
         if ownStory {app.launchEnvironment["PULSE_HISTORY_OWN"]="1"}
         for i in [1,5,6,7,8,9,10] {app.launchEnvironment["PULSE_REFERENCE_IMAGE_"+String(i)]=try XCTUnwrap(ReferenceSamplePhotos.jpeg(i)).base64EncodedString()}
         XCUIDevice.shared.orientation = .portrait;app.launch()
@@ -167,6 +168,94 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         let discard=app.buttons["Discard unsaved changes"];XCTAssertTrue(discard.waitForExistence(timeout:8));discard.tap()
         XCTAssertTrue(app.buttons["updates-feed-write"].waitForExistence(timeout:8))
         XCTAssertFalse(app.staticTexts["Keep my caption."].exists)
+    }
+    @MainActor private func handOffInlineCaptionToMedia(_ app:XCUIApplication,_ caption:String) throws -> XCUIElement {
+        let inline=app.descendants(matching:.any)["updates-feed-inline-body"]
+        XCTAssertTrue(inline.waitForExistence(timeout:10));inline.tap();inline.typeText(caption)
+        let media=app.buttons["updates-feed-media"];XCTAssertTrue(media.waitForExistence(timeout:8));media.tap()
+        let body=app.descendants(matching:.any)["updates-draft-body"]
+        XCTAssertTrue(body.waitForExistence(timeout:10));XCTAssertEqual(body.value as? String,caption)
+        return body
+    }
+    @MainActor func testInlineCaptionSurvivesPhotoEntryAndSystemFilesCancellation()throws {
+        let app=try openFeed(),caption="Written before the picker."
+        let body=try handOffInlineCaptionToMedia(app,caption)
+        let files=app.buttons["Browse Files"];XCTAssertTrue(files.waitForExistence(timeout:8));files.tap()
+        let cancel=app.buttons["Cancel"].firstMatch;XCTAssertTrue(cancel.waitForExistence(timeout:12));cancel.tap()
+        XCTAssertTrue(body.waitForExistence(timeout:12));XCTAssertEqual(body.value as? String,caption)
+        XCTAssertFalse(app.textFields["Description for attachment 1"].exists)
+        XCTAssertTrue(app.buttons["updates-confirm-part"].isEnabled)
+        app.buttons["Close"].firstMatch.tap()
+        let discard=app.buttons["Discard unsaved changes"];XCTAssertTrue(discard.waitForExistence(timeout:8));discard.tap()
+        XCTAssertTrue(app.buttons["updates-feed-write"].waitForExistence(timeout:8))
+        XCTAssertFalse(app.buttons["updates-feed-review"].exists)
+    }
+    // Match the visible thumbnail, never an arbitrary first or latest asset.
+    // Using pixel probes also works if Photos displays built-in simulator samples.
+    private func visibleStripes(_ image:UIImage)->Bool {
+        guard let photo=image.cgImage,let space=CGColorSpace(name:CGColorSpace.sRGB) else{return false}
+        var bytes=[UInt8](repeating:0,count:32*32*4)
+        return bytes.withUnsafeMutableBytes{raw in
+            guard let ctx=CGContext(data:raw.baseAddress,width:32,height:32,bitsPerComponent:8,bytesPerRow:128,space:space,
+                bitmapInfo:CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.noneSkipLast.rawValue) else{return false}
+            ctx.draw(photo,in:CGRect(x:0,y:0,width:32,height:32))
+            for (i,x) in [4,16,27].enumerated() {
+                for y in [11,18] {let start=4*(y*32+x)
+                    for c in 0..<3 {let value=raw[start+c];if c==i ? value<165 : value>95{return false}}
+                }
+            }
+            return true
+        }
+    }
+    @MainActor private func soleSwatch(_ app:XCUIApplication)->XCUIElement? {
+        // Remote Photos picker accessibility differs by OS: cells, buttons or images.
+        for type in [XCUIElement.ElementType.cell,.image,.button] {
+            let elements=app.descendants(matching:type).allElementsBoundByIndex
+            guard elements.count<=60 else{return nil}
+            let hits=elements.filter{element in
+                let f=element.frame
+                return (42...212).contains(f.width) && (42...212).contains(f.height) &&
+                    f.width/f.height>0.7 && f.width/f.height<1.6 && element.isHittable &&
+                    visibleStripes(element.screenshot().image)
+            }
+            if !hits.isEmpty{return hits.count==1 ? hits[0] : nil}
+        }
+        return nil
+    }
+    @MainActor func testDisposablePhotosPickStagesAndPublishesDecodedSwatch()throws {
+        let env=ProcessInfo.processInfo.environment
+        let name=env["SIMULATOR_DEVICE_NAME"] ?? ""
+        let requested=env["PULSE_UPDATES_PHOTO_FIXTURE_UDID"]
+        if !name.hasPrefix("PulseUpdatesPhotoQA-") && requested==nil {
+            throw XCTSkip("Opt-in only: prepare a disposable seeded simulator, without Xcode cloning.")
+        }
+        guard let target=env["SIMULATOR_UDID"],UUID(uuidString:target) != nil,
+              name=="PulseUpdatesPhotoQA-"+target.uppercased(),
+              requested.map({$0.lowercased()==target.lowercased()}) ?? true else {
+            XCTFail("Refusing to open Photos outside the specifically prepared simulator.");return
+        }
+        let app=try openFeed(pickedSwatch:true),caption="Selected one generated photo."
+        let body=try handOffInlineCaptionToMedia(app,caption)
+        let photos=app.buttons["Choose from Photos"];XCTAssertTrue(photos.waitForExistence(timeout:8));photos.tap()
+        let add=app.buttons.matching(NSPredicate(format:"label == %@ OR label BEGINSWITH %@","Add","Add (")).firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout:15))
+        let end=Date().addingTimeInterval(12);var thumbnail:XCUIElement?
+        repeat{thumbnail=soleSwatch(app);if thumbnail==nil {RunLoop.current.run(until:Date().addingTimeInterval(0.3))}}while thumbnail==nil && Date()<end
+        let chosen=try XCTUnwrap(thumbnail,"The visible generated red/green/blue image must be unique.")
+        chosen.tap();XCTAssertTrue(add.isEnabled);add.tap()
+        // This control appears only after bytes passed the fixture's type,
+        // dimensions and swatch check and the real client's scoped upload receipt.
+        let description=app.textFields["Description for attachment 1"]
+        XCTAssertTrue(description.waitForExistence(timeout:20));XCTAssertEqual(body.value as? String,caption)
+        if !description.isHittable {app.swipeUp()};description.tap();description.typeText("Three-color sample")
+        let send=app.buttons["updates-confirm-part"];XCTAssertTrue(send.isEnabled);send.tap()
+        XCTAssertTrue(app.navigationBars["Post"].waitForExistence(timeout:15))
+        XCTAssertTrue(app.staticTexts[caption].waitForExistence(timeout:12))
+        let media=app.buttons["Three-color sample"].firstMatch
+        XCTAssertTrue(media.waitForExistence(timeout:15));media.tap()
+        XCTAssertTrue(app.navigationBars["Photo"].waitForExistence(timeout:8))
+        let decoded=app.images["Three-color sample"].firstMatch;XCTAssertTrue(decoded.waitForExistence(timeout:10))
+        capture(app,"updates-native-decoded-system-picked-photo")
     }
     @MainActor func testNativeEmojiPickerAppendsOnlyToChosenPart()throws {
         let app=try openFeed();app.buttons["updates-feed-write"].tap()
