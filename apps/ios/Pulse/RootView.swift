@@ -18,6 +18,26 @@ enum PulseTab: Int, CaseIterable {
     case chats, calls, hub, contacts, profile
 }
 
+/// The visual dock order differs from PulseTab's legacy raw values: Hub is
+/// not Updates. A 12pt physical edge stays outside the 14pt inbox row gutter.
+enum PulseDockEdge: Equatable {
+    case tab(PulseTab), updates
+
+    static let order: [Self] = [.tab(.chats), .tab(.calls), .updates, .tab(.contacts), .tab(.profile)]
+
+    static func next(from source: Self, width: CGFloat, startX: CGFloat, dx: CGFloat, dy: CGFloat, rtl: Bool) -> Self? {
+        guard width.isFinite, width > 24, startX.isFinite, startX >= 0, startX <= width,
+              dx.isFinite, dy.isFinite, abs(dy) < 45,
+              let index = order.firstIndex(of: source) else { return nil }
+        let step: Int
+        if startX <= 12, dx > 60 { step = -1 }
+        else if startX >= width - 12, dx < -60 { step = 1 }
+        else { return nil }
+        let target = index + (rtl ? -step : step)
+        return order.indices.contains(target) ? order[target] : nil
+    }
+}
+
 /// Root shell - session + prefs live here (single ownership), the ambient
 /// field renders behind the tab chrome, the particle overlay above it, and
 /// the onboarding (name → live @handle picker, web design parity) IS the app
@@ -39,6 +59,8 @@ struct RootView: View {
     @ObservedObject private var appLock = PulseAppLock.shared
     @State private var didBootstrap = false
     @State private var tab: PulseTab = .chats
+    @State private var shellWidth: CGFloat = 0
+    @Environment(\.layoutDirection) private var shellDirection
     @State private var navDirection = 0
     // R4-A item 3 - the mirrored navigation style. prefs owns the persisted
     // value; RootView mirrors it on attach + onChange (the uiTheme pattern)
@@ -89,11 +111,13 @@ struct RootView: View {
 
     private var chatDock: some View {
         PulseNativeChatDock(tab: tab, updatesOpen: updatesOpen, unread: session.dockUnreadCount,
-            onTab: switchTab, onUpdates: {
-                session.noteRoomNavigationIntent()
-                cancelLinkedRoom()
-                updatesOpen = true
-            })
+            onTab: switchTab, onUpdates: openUpdatesTab)
+    }
+
+    private func openUpdatesTab() {
+        session.noteRoomNavigationIntent()
+        cancelLinkedRoom()
+        updatesOpen = true
     }
 
     private var shellObscuresReading: Bool {
@@ -484,34 +508,29 @@ struct RootView: View {
                 }
             }
         }
-        // R14 5-b - edge-swipe tab switching (web main-shell.tsx :337-377):
-        // horizontal drags move one tab in the drag direction. The
-        // simultaneous attachment (never highPriority) keeps scrollables,
-        // carousels and the room's swipe-reply in control of their own
-        // gestures; rooms opt out entirely inside the gesture.
+        // The list owns its 56pt swipe, and the shell owns only an inward drag
+        // from its outer gutter. Measure this window, not the physical display.
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { shellWidth = $0 }
         .simultaneousGesture(edgeSwipeGesture)
         .animation(stillRoutes ? nil : .easeOut(duration: 0.18), value: tab)
         .animation(stillRoutes ? nil : .easeOut(duration: 0.16), value: updatesOpen)
     }
 
-    /// R14 5-b - the swipe verdict: vertical-cancel (±45pt) + a real
-    /// horizontal travel (>60pt - a notch above the web's 56 so scroll-
-    /// flicks stay list-owned) → prev/next, clamped at the registry edges
-    /// (web main-shell.tsx :337-372 parity; the 24pt edge anchor becomes a
-    /// whole-shell gesture here - simultaneous, never hijacking). Rooms and
-    /// the app-lock cover never participate.
     private var edgeSwipeGesture: some Gesture {
         DragGesture(minimumDistance: 50)
             .onEnded { value in
-                guard !reduceMotion, !updatesOpen, !session.roomVisible, !appLock.needsLock else { return }
-                guard abs(value.translation.height) < 45,
-                      abs(value.translation.width) > 60 else { return }
-                let order:[PulseTab] = [.chats,.calls,.contacts,.profile]
-                guard let index = order.firstIndex(of: tab) else { return }
-                let next = value.translation.width < 0 ? index + 1 : index - 1
-                guard order.indices.contains(next) else { return }
+                guard !reduceMotion, !session.roomVisible, !shellObscuresReading,
+                      // The Updates reader owns its content gestures, including
+                      // its own nested post/story routes; the visible dock remains available.
+                      !updatesOpen,
+                      let destination = PulseDockEdge.next(from: .tab(tab), width: shellWidth,
+                          startX: value.startLocation.x, dx: value.translation.width,
+                          dy: value.translation.height, rtl: shellDirection == .rightToLeft) else { return }
                 PulseHaptics.tap()
-                switchTab(order[next])
+                switch destination {
+                case .tab(let panel): switchTab(panel)
+                case .updates: openUpdatesTab()
+                }
             }
     }
 

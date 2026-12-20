@@ -109,6 +109,9 @@ struct ChatRoomView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .navigationBar)
         .onAppear {
+            #if DEBUG && targetEnvironment(simulator)
+            PulseReferenceFixture.traceRoom(.destinationAppear)
+            #endif
             session.showRoomReadVisit(conversationId: conversation.id, entryID: readVisitID)
             if viewModel == nil {
                 viewModel = RoomViewModel(conversation: conversation, session: session,
@@ -123,6 +126,9 @@ struct ChatRoomView: View {
             session.groupCallEngine?.setActiveConversation(conversation.isGroup ? conversation.id : nil)
         }
         .onDisappear {
+            #if DEBUG && targetEnvironment(simulator)
+            PulseReferenceFixture.traceRoom(.destinationDisappear)
+            #endif
             // The destination keeps its measured viewport while temporarily
             // covered. Only its owned session visibility is suspended.
             guard session.hideRoomReadVisit(conversationId: conversation.id, entryID: readVisitID) else { return }

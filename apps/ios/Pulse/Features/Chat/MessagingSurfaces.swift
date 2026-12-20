@@ -485,7 +485,7 @@ struct StickerPickerSheet: View {
             }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
-                ForEach(Array(PulseRemediationLogic.stampPacks.enumerated()), id: \.offset) { index, pack in
+                    ForEach(Array(PulseRemediationLogic.stampPacks.enumerated()), id: \.offset) { index, pack in
                     Button {
                         PulseHaptics.tap()
                         packIndex = index

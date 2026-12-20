@@ -124,6 +124,9 @@ struct ChatsView: View {
         NavigationStack(path: Binding(get: { path }, set: { next in
             if next.count != path.count { session.noteRoomNavigationIntent() }
             path = next
+            #if DEBUG && targetEnvironment(simulator)
+            PulseReferenceFixture.traceRoom(.stackWrite, depth: path.count)
+            #endif
             // Section 14 item 1 - the back-stack persists as IDs only.
             persistPathSnapshot(next)
         })) {
@@ -141,6 +144,9 @@ struct ChatsView: View {
                         // A completed departure isn't a new navigation intent:
                         // don't invalidate another destination still resolving.
                         path = RoomRoute.retiring(route, from: path)
+                        #if DEBUG && targetEnvironment(simulator)
+                        PulseReferenceFixture.traceRoom(.retired, depth: path.count)
+                        #endif
                     })
             }
             .sheet(item: $viewModel.sheet) { target in
@@ -328,6 +334,9 @@ struct ChatsView: View {
         // (web pushRecent on chat/message activation parity).
         viewModel.noteQueryUsed()
         path.append(RoomRoute(conversation: conv, jumpMessageId: jumpMessageId))
+        #if DEBUG && targetEnvironment(simulator)
+        PulseReferenceFixture.traceRoom(.pathAppend, depth: path.count)
+        #endif
     }
 
     /// R77 - PEOPLE row action (web spotlight People parity): start/open the
@@ -558,13 +567,21 @@ struct ChatsView: View {
             selectMode: viewModel.selectMode,
             selected: viewModel.selection.contains(row.id),
             onPress: {
+                #if DEBUG && targetEnvironment(simulator)
+                PulseReferenceFixture.traceRoom(viewModel.selectMode ? .buttonSelect : .buttonOpen, depth: path.count)
+                #endif
                 if viewModel.selectMode {
                     viewModel.toggleSelect(row.id)
                 } else {
                     openRoom(row.conv)
                 }
             },
-            onLongPress: { viewModel.enterSelect(row.id) },
+            onLongPress: {
+                #if DEBUG && targetEnvironment(simulator)
+                PulseReferenceFixture.traceRoom(.longPress, depth: path.count)
+                #endif
+                viewModel.enterSelect(row.id)
+            },
             onPin: { viewModel.togglePin(row.conv, session: session) },
             onArchive: { viewModel.setArchived(row.conv, !row.isArchived, session: session) },
         )
@@ -1583,6 +1600,7 @@ private struct ConversationRow: View {
                     onArchive()
                 },
             )
+            .accessibilityIdentifier("native-chat-swipe-archive-" + row.id)
         }
         .opacity(swipeOffset < -4 && !selectMode ? 1 : 0)
         .allowsHitTesting(swipeOffset < -8 && !selectMode)

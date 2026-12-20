@@ -9,6 +9,16 @@ import Foundation
 enum PulseReferenceFixture {
     static let enabled = ProcessInfo.processInfo.arguments.contains("--pulse-reference-evidence")
         && ProcessInfo.processInfo.environment["PULSE_REFERENCE_EVIDENCE"] == "1"
+    // Trace the real controls, not fabricated test nodes. No label, row ID,
+    // owner, message or network data enters the log, even in a fixture run.
+    enum RoomRouteEvent: String {
+        case buttonOpen, buttonSelect, longPress, pathAppend, stackWrite, destinationAppear, destinationDisappear, retired
+    }
+    static func traceRoom(_ event: RoomRouteEvent, depth: Int = -1) {
+        guard enabled, ProcessInfo.processInfo.arguments.contains("--pulse-reference-route-trace") else { return }
+        NSLog("PulseFixtureRoomRoute %@ depth=%ld", event.rawValue, depth)
+    }
+
     static let origin = URL(string: "https://pulse-reference.invalid")!
     static let token = "pulse-reference-simulator-only"
     static let viewer = PulseViewer(id: "reference-owner", name: "Sam Rivera", username: "sam",

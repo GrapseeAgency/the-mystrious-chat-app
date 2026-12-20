@@ -424,7 +424,7 @@ final class PulseReferenceUITests: XCTestCase {
 
     @MainActor
     func testReference04StickerAndComposer() throws {
-        let app = try launch()
+        let app = try launch(launchOverrides: ["--pulse-reference-route-trace"])
         _ = openRoom(app, row: "reference-sticker", name: "Nora Reed")
         let sticker = control(app, "native-chat-sticker")
         let hasSticker = sticker.waitForExistence(timeout: 12)
@@ -477,6 +477,54 @@ final class PulseReferenceUITests: XCTestCase {
         composerOptions.tap()
         require(app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Photo Library")).firstMatch,
                 "The left composer glyph must open the real attachment menu.")
+    }
+
+    /// The row remains a real button; a hidden swipe-action button must not
+    /// be discoverable until its tray is actually revealed.
+    @MainActor
+    func testInboxSwipeActionRequiresAnOpenTray() throws {
+        let app = try launch(launchOverrides: ["--pulse-reference-route-trace"])
+        let row = control(app, "native-chat-row-reference-sticker")
+        let archive = control(app, "native-chat-swipe-archive-reference-sticker")
+        requireHittable(row)
+        XCTAssertFalse(archive.exists)
+        row.swipeLeft()
+        requireHittable(archive)
+        row.swipeRight()
+        let closed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: archive)
+        XCTAssertEqual(XCTWaiter.wait(for: [closed], timeout: 8), .completed)
+        XCTAssertTrue(row.isHittable)
+    }
+
+    /// An ordinary menu tap must preserve typed text and place the *chosen*
+    /// non-paw stamp in the real message river. Never wait for a server ACK
+    /// from the fixture: success here is the local durable queue/echo.
+    @MainActor
+    func testReviewedStampQueuesWithoutConsumingTypedText() throws {
+        let app = try launch(launchOverrides: ["--pulse-reference-route-trace"])
+        _ = openRoom(app, row: "reference-sticker", name: "Nora Reed")
+        let editor = app.textViews["native-chat-composer-editor"]
+        requireHittable(editor)
+        editor.tap()
+        let draft = "A separate typed draft"
+        editor.typeText(draft)
+        XCTAssertEqual(editor.value as? String, draft)
+        let menu = control(app, "native-chat-composer-features")
+        requireHittable(menu)
+        menu.tap()
+        let stickers = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Stickers")).firstMatch
+        require(stickers)
+        stickers.tap()
+        let destination = app.staticTexts["Send a stamp to Nora Reed"]
+        require(destination)
+        let rocket = app.buttons["Send the Rocket stamp from Signal"].firstMatch
+        requireHittable(rocket)
+        rocket.tap()
+        let queued = app.descendants(matching: .any).matching(NSPredicate(format:
+            "identifier == %@ AND label == %@", "native-chat-sticker", "Rocket sticker")).firstMatch
+        require(queued, "The real queue must yield a Rocket sticker rather than a generic fallback.")
+        XCTAssertFalse(destination.exists)
+        XCTAssertEqual(editor.value as? String, draft)
     }
 
     @MainActor
