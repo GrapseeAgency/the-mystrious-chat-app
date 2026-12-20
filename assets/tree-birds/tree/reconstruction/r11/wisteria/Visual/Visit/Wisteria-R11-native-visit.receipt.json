@@ -1,0 +1,2566 @@
+{
+  "schema": "anuxeve-wisteria-r11-native-visit-readonly-v1",
+  "source_commit": "132e22928a3ee7e3981af66b7e35f8f9a3cb076b",
+  "source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "approved_two_view_geometry_sha256": "253dfc6b8a23b028e7797f7b75817da4963f3c69638c9a668d177a434aafe28c",
+  "six_signed_native_inputs_commit": "c1a8ff2a796891ac935bbf5608fd905031a9df07",
+  "six_signed_native_witness_sha256": "dcf6f3518ffc5ba1713e593848e0a85b45cd038a613dbad26af0051ba4f4649c",
+  "exact_published_frames_reused": [
+    714,
+    726,
+    736,
+    737,
+    751,
+    759
+  ],
+  "fresh_native_frame_count": 49,
+  "full_native_frame_range": [
+    708,
+    762
+  ],
+  "native_frame_count": 55,
+  "encoded_clip_bytes": 2844308,
+  "encoded_clip_sha256": "e90871535de7951ddba31e547eb0be5d3d420ff815532a534440f2c472e1018f",
+  "decoded_cadence_and_order": {
+    "stream": {
+      "codec_name": "h264",
+      "width": 576,
+      "height": 324,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "time_base": "1/30000",
+      "start_pts": 0,
+      "duration_ts": 55000,
+      "nb_frames": "55",
+      "nb_read_frames": "55",
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "vendor_id": "[0][0][0][0]",
+        "encoder": "Lavc61.19.101 libx264"
+      }
+    },
+    "native_30fps_indices": [
+      708,
+      709,
+      710,
+      711,
+      712,
+      713,
+      714,
+      715,
+      716,
+      717,
+      718,
+      719,
+      720,
+      721,
+      722,
+      723,
+      724,
+      725,
+      726,
+      727,
+      728,
+      729,
+      730,
+      731,
+      732,
+      733,
+      734,
+      735,
+      736,
+      737,
+      738,
+      739,
+      740,
+      741,
+      742,
+      743,
+      744,
+      745,
+      746,
+      747,
+      748,
+      749,
+      750,
+      751,
+      752,
+      753,
+      754,
+      755,
+      756,
+      757,
+      758,
+      759,
+      760,
+      761,
+      762
+    ],
+    "expected_pts_1_over_30000": [
+      0,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      10000,
+      11000,
+      12000,
+      13000,
+      14000,
+      15000,
+      16000,
+      17000,
+      18000,
+      19000,
+      20000,
+      21000,
+      22000,
+      23000,
+      24000,
+      25000,
+      26000,
+      27000,
+      28000,
+      29000,
+      30000,
+      31000,
+      32000,
+      33000,
+      34000,
+      35000,
+      36000,
+      37000,
+      38000,
+      39000,
+      40000,
+      41000,
+      42000,
+      43000,
+      44000,
+      45000,
+      46000,
+      47000,
+      48000,
+      49000,
+      50000,
+      51000,
+      52000,
+      53000,
+      54000
+    ],
+    "duration_exact_fraction_seconds": "11/6",
+    "native_cut_frame": 737,
+    "cut_presentation_ticks": 29000,
+    "cut_image_difference": {
+      "native_rgb_mae": 51.2187714334705,
+      "decoded_rgb_mae": 50.4743959333562
+    },
+    "native_distinct_rgb_hashes": 55,
+    "decoded_distinct_rgb_hashes": 55,
+    "verified_holds_or_near_identical_encoding_groups": [],
+    "maximum_decode_mean_abs_rgb_error": 5.129926125971651
+  },
+  "measured_frame_timings_sha256": "2eeb03a469573afcdc9606284941b82a315e5f6f868b591a4622e89840ccbc82",
+  "scoped_original_bark_witnesses": [
+    726,
+    736,
+    737
+  ],
+  "human_visibility_review": "Watch at original 576x324, then at typical 390px phone width. Check f714/726 wide approach/perch, f736/f737 adjacent fixed views, f751 lift-off, f759 departure. Match frame IDs against the bird/twig masks; limbs and leaves can naturally obscure the small bird. Do not interpret a zero mask or brief obstruction as removed foliage. The MP4 is a short real proof, not polished hero footage.",
+  "scope": "Native frames only, unchanged foliage/lighting/master and original 30 fps with f737 cut; no interpolated frames, retiming, camera moves or pan on stills; no app change.",
+  "frames": [
+    {
+      "native_frame": 708,
+      "shot": "A",
+      "native_source_time_numerator": 0,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "396c4915449556d16c98a80f4a4100eeb24690e8f21bff320e32f722363b3478",
+      "png_sha256": "d6fd033619ea0dfbe8b6d008dc67a91965d9f3680973b4722698d8168c71c885",
+      "normalized_rgb_pixel_sha256": "c2ef1ff4242f5cf461177864f46ac5b0a3871b94ff1ccceb96de6710f90ae7e8",
+      "native_png_bytes": 345280,
+      "object_index_png_hashes": {
+        "bird-mask-0708.png": "e0b57edfa3c24d7c81fc83bc2b3f01b7b6dd23a550f2d27657f63c47d6168dbb",
+        "twig-mask-0708.png": "eb35bcaaeb292d4595a9e5cff132c47fa12b5d018c48e41f1b1b6bb1b460bbcd"
+      },
+      "whole_luma_mean": 171.13041195130316,
+      "whole_luma_deviation": 45.79698252387627,
+      "visible_bird_object_index_pixels": 82,
+      "bird_object_index_box": [
+        504,
+        166,
+        522,
+        178
+      ],
+      "bird_mask_mean_luma_if_visible": 173.3048780487805,
+      "body_rays": [
+        8,
+        12
+      ],
+      "bird_surface_rays": [
+        9,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm0.side2__n3__leaf__9": 10,
+        "A · arm2.side1.shoot1__n2__leaf__9": 4,
+        "A · arm0.side2.shoot0__n1__leaf__9": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "c47508595ef882442fa1ea7365bd8308092dff152c7d0005d893a0bb73e0e70c",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.3619362997256514,
+      "decoded_media_pts_ticks_1_over_30000": 0
+    },
+    {
+      "native_frame": 709,
+      "shot": "A",
+      "native_source_time_numerator": 1,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "4b0dfc325847088af173123604febb4c320581bb32ae74cd25d2c0139def2e6d",
+      "png_sha256": "967647ae06c850bb45747ee3b0ebc8db6816c831e3beec82cefb0168d1365ad5",
+      "normalized_rgb_pixel_sha256": "1e8d8256b49a9fd0631409abe3584376178fa94e1a5caf8f58adf7c6b9da23f3",
+      "native_png_bytes": 346981,
+      "object_index_png_hashes": {
+        "bird-mask-0709.png": "54bd6cd6181dde68c2958cc2dd7e6d24223c0cad7f67d9b2c795bbc24b927b1b",
+        "twig-mask-0709.png": "39a65de5643f02076c8ef798d4395dd78c6cada73d2d7601585a6d1eec76b8a2"
+      },
+      "whole_luma_mean": 170.4533446930727,
+      "whole_luma_deviation": 46.31965659322209,
+      "visible_bird_object_index_pixels": 34,
+      "bird_object_index_box": [
+        499,
+        165,
+        515,
+        174
+      ],
+      "bird_mask_mean_luma_if_visible": 159.41176470588235,
+      "body_rays": [
+        0,
+        12
+      ],
+      "bird_surface_rays": [
+        7,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "Renewal · arm2.side1.shoot1 · 00": 5,
+        "A · arm0.side2.shoot0__n1__leaf__9": 2,
+        "Whip · arm2.side1.shoot1": 1,
+        "A · arm2.side1.shoot1__n2__leaf__9": 5,
+        "Renewal · arm0.side2.shoot0 · 03": 3,
+        "Renewal · arm0.side1.shoot0 · 00": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "0a2daec2eb663a730d730e301fe2ada392e14ebc46cab2acc38330b4f6206430",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.697425482967535,
+      "decoded_media_pts_ticks_1_over_30000": 1000
+    },
+    {
+      "native_frame": 710,
+      "shot": "A",
+      "native_source_time_numerator": 2,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "1b56fdb751e52f6099275f616c1cfc5e19dbd869be6f5fefe9bdf6a20efdb0de",
+      "png_sha256": "a54e22d40fbccb6314999f88e035d0c07c7821150e6716168893ecf1bf510a61",
+      "normalized_rgb_pixel_sha256": "955426d188382b236b44e13af1c9ec70f8a83113cdca8e7cd429a2f8b354a9a5",
+      "native_png_bytes": 348717,
+      "object_index_png_hashes": {
+        "bird-mask-0710.png": "d3fcee892a8cbaf00d1a502eb131153567e38918863e90eac6db3d81eff9366e",
+        "twig-mask-0710.png": "a328eb496305e276e39a0e36d4fdec6edb31cc18473ad8627896ea0da9108cc0"
+      },
+      "whole_luma_mean": 169.75773212448559,
+      "whole_luma_deviation": 46.86679119610122,
+      "visible_bird_object_index_pixels": 20,
+      "bird_object_index_box": [
+        474,
+        150,
+        489,
+        159
+      ],
+      "bird_mask_mean_luma_if_visible": 156.3,
+      "body_rays": [
+        1,
+        12
+      ],
+      "bird_surface_rays": [
+        3,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm0.side2__n5__leaf__9": 9,
+        "Renewal · arm0.side2.shoot0 · 01": 1,
+        "Renewal · arm2.side1.shoot1 · 03": 8,
+        "Terminal leaf · 26 / 07": 1,
+        "A · arm0.side2.shoot1__n2__leaf__9": 1,
+        "Renewal · arm0.side2.shoot0 · 00": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "c9edb1519359990fdbd2d04557f1f4b34c425a70d20bea22245250b0109e9746",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.590454603909465,
+      "decoded_media_pts_ticks_1_over_30000": 2000
+    },
+    {
+      "native_frame": 711,
+      "shot": "A",
+      "native_source_time_numerator": 3,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "10cb3023fb55c0429866bcb7dc8092b9e8d75294d5fff2d790a3e7c4bfaad24c",
+      "png_sha256": "f1311eb2d2dc370c2281bad9ae6e67af6d50afecc69c60b3b171ee52d2540f35",
+      "normalized_rgb_pixel_sha256": "7db97a29926a95cb05af697c40ee8c2b8fe97409f01cd8dee405a6b522313ddf",
+      "native_png_bytes": 351084,
+      "object_index_png_hashes": {
+        "bird-mask-0711.png": "40517cc2263c21e0f6ca79bad01b17acf8479dbe451176e61ac458d9c12fec1e",
+        "twig-mask-0711.png": "5775a65d1c6705abf1aba3167576dd59d29c2bc7dbc9aeba2b1caeddda968900"
+      },
+      "whole_luma_mean": 168.92557763203018,
+      "whole_luma_deviation": 47.52204616556517,
+      "visible_bird_object_index_pixels": 102,
+      "bird_object_index_box": [
+        442,
+        135,
+        463,
+        147
+      ],
+      "bird_mask_mean_luma_if_visible": 159.13725490196077,
+      "body_rays": [
+        11,
+        12
+      ],
+      "bird_surface_rays": [
+        22,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {},
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "42b92ce63df04b93041818762a089222ced4304328208bca24e7ce0ea39599cc",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.776823988340192,
+      "decoded_media_pts_ticks_1_over_30000": 3000
+    },
+    {
+      "native_frame": 712,
+      "shot": "A",
+      "native_source_time_numerator": 4,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "74168ff1f4709620482f8aee3c48c8c881c72cc5656e7dc53082eccfc79d97cc",
+      "png_sha256": "219643ab346d5cd3b0385da4eadcaacf6b848b0debc1338913c72bcf80fba194",
+      "normalized_rgb_pixel_sha256": "4d8f60574caf5642ad4d33591b4269df1a9b335bea5fe87df10c679cf496b89b",
+      "native_png_bytes": 352852,
+      "object_index_png_hashes": {
+        "bird-mask-0712.png": "a82729d65f0f4998066d184d3360a9fd2faac7ef9ee5fb5e99b96e04f4922e9c",
+        "twig-mask-0712.png": "d62875523d924b9cc6590d5fec1aa55361008a2457ed19629329b2356478be26"
+      },
+      "whole_luma_mean": 168.21182698902606,
+      "whole_luma_deviation": 48.04459729609423,
+      "visible_bird_object_index_pixels": 84,
+      "bird_object_index_box": [
+        410,
+        126,
+        427,
+        136
+      ],
+      "bird_mask_mean_luma_if_visible": 164.53571428571428,
+      "body_rays": [
+        10,
+        12
+      ],
+      "bird_surface_rays": [
+        12,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "Unfurling pinna • 00.03": 2,
+        "A · arm5.side1": 4,
+        "A · arm5.side1__n5__raceme__9__fl0": 6
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "6b2d99eb69bacc9268915682ed8c111307fbb7b4af032d3753c553a53b28c110",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.515630358367627,
+      "decoded_media_pts_ticks_1_over_30000": 4000
+    },
+    {
+      "native_frame": 713,
+      "shot": "A",
+      "native_source_time_numerator": 5,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "09c7c327b7696b981b7733c47dfcd001f80fd7bd1ae2c53731ae9971f7df4576",
+      "png_sha256": "135b67135f532de366a95c6e14f10d4d7a75355e462c758da1ca74d2c695736e",
+      "normalized_rgb_pixel_sha256": "425451c28a7416089f4c920ae8a08de9163e4bdfe0c1a958c58a83f6b2bfe161",
+      "native_png_bytes": 354204,
+      "object_index_png_hashes": {
+        "bird-mask-0713.png": "2d504aa20463cf99ddf94f09bd6c3206493574bb62e30538ef99f08ed12d6d75",
+        "twig-mask-0713.png": "51d4571819ba612eacf3ebe04d802d8d11bd6b5d87b2e44ab699da09247f5353"
+      },
+      "whole_luma_mean": 167.5188775291495,
+      "whole_luma_deviation": 48.4924836437777,
+      "visible_bird_object_index_pixels": 112,
+      "bird_object_index_box": [
+        380,
+        125,
+        402,
+        135
+      ],
+      "bird_mask_mean_luma_if_visible": 167.41071428571428,
+      "body_rays": [
+        11,
+        12
+      ],
+      "bird_surface_rays": [
+        12,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.side1.shoot0__n1__leaf__9": 11
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "b0b7eb892bf1a94c668c9f2cc0626e0f219fd8dd1fcd2e0c5a2e03421f4f6284",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.844614483310472,
+      "decoded_media_pts_ticks_1_over_30000": 5000
+    },
+    {
+      "native_frame": 714,
+      "shot": "A",
+      "native_source_time_numerator": 6,
+      "native_source_time_denominator": 30,
+      "provenance": "published_signed_native_exact_reuse",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "15b9a947007263f56125d698b01d9568a295dbf4ae4fd0ce83ef4e2fb0c73c9a",
+      "png_sha256": "ed1237a3c46464ebb0e05b85eacdb7728a21dc25d3ff2e73ebb1648a31ce338d",
+      "normalized_rgb_pixel_sha256": "c0d5feb441763241671c322cc1572560e7947e79c5d6a6e591f76839f610597a",
+      "native_png_bytes": 356057,
+      "object_index_png_hashes": {
+        "bird-mask-0714.png": "8eacd8c9ce628709e41a73acf3b5857ef1742054b449752b8735105f7ae77eb4",
+        "twig-mask-0714.png": "6c5f4ded33d8430f32c45175a3130ff538880c102ad804385dca4fb74ccf68d4"
+      },
+      "whole_luma_mean": 166.74255186899862,
+      "whole_luma_deviation": 49.05496257440109,
+      "visible_bird_object_index_pixels": 80,
+      "bird_object_index_box": [
+        359,
+        131,
+        378,
+        142
+      ],
+      "bird_mask_mean_luma_if_visible": 158.05,
+      "body_rays": [
+        8,
+        12
+      ],
+      "bird_surface_rays": [
+        14,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n3__leaf__9": 7,
+        "A · arm2.side1.shoot0__n1__leaf__9": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "7657d5534eae99de5be0219b33bc1ca4125124671afc4a6972ee0779ddf16f5a",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.7378597250800185,
+      "decoded_media_pts_ticks_1_over_30000": 6000
+    },
+    {
+      "native_frame": 715,
+      "shot": "A",
+      "native_source_time_numerator": 7,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "affc23d6a11600dd0d0c459e072c04f9caea97478a4668f8836d6fc55eb0838c",
+      "png_sha256": "d22feb65214e0bad5493b4af5cb774b14c65a2a7eed215dd2be3506289120562",
+      "normalized_rgb_pixel_sha256": "fd3c1a78a5f00c76775082bf6eb21832fc97b60326b350371b27977b770413fe",
+      "native_png_bytes": 357420,
+      "object_index_png_hashes": {
+        "bird-mask-0715.png": "0b379e77032b92bd13e03f940f5184a563f3987670b2d377221a072515582062",
+        "twig-mask-0715.png": "b0edfab06cb7cb6413acb08eb55b58f0d16d73408c7119f3c95f22a012235068"
+      },
+      "whole_luma_mean": 166.0543659979424,
+      "whole_luma_deviation": 49.530633802285436,
+      "visible_bird_object_index_pixels": 21,
+      "bird_object_index_box": [
+        342,
+        136,
+        359,
+        143
+      ],
+      "bird_mask_mean_luma_if_visible": 138.71428571428572,
+      "body_rays": [
+        2,
+        12
+      ],
+      "bird_surface_rays": [
+        4,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm5__n3__leaf__9": 9,
+        "Renewal · arm0.side0.shoot0 · 02": 4,
+        "A · arm2.bridge__n3__leaf__9": 7
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "e45d961960f49b96cf947644c63e7f5be9401dcf08bd4b51be2f51c6e7cd7fa0",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.894424082647462,
+      "decoded_media_pts_ticks_1_over_30000": 7000
+    },
+    {
+      "native_frame": 716,
+      "shot": "A",
+      "native_source_time_numerator": 8,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "9ac1bb2c62be72cb103a9c2b96458e618b13803dbe698f015ce65c9b28b3454d",
+      "png_sha256": "067b3812c2a71d72769240da68ea5ff89041cd40e05b4baaeee86e93ca1bd11e",
+      "normalized_rgb_pixel_sha256": "dcad3d8c593b97c1e0e89e74cf3449bdcc82b62f4a539b84fef7fdad306d00e5",
+      "native_png_bytes": 359287,
+      "object_index_png_hashes": {
+        "bird-mask-0716.png": "fea7a40b3efa6bf0e195ffa868a80f7103c26bfb11384d07016b44608a6e0342",
+        "twig-mask-0716.png": "eba43cf1a29ae15b26e6c9f4e728f316fd09312a1f58c5d514514fbc1891eb79"
+      },
+      "whole_luma_mean": 165.3354230967078,
+      "whole_luma_deviation": 50.11738563211281,
+      "visible_bird_object_index_pixels": 42,
+      "bird_object_index_box": [
+        328,
+        141,
+        347,
+        153
+      ],
+      "bird_mask_mean_luma_if_visible": 121.64285714285714,
+      "body_rays": [
+        4,
+        12
+      ],
+      "bird_surface_rays": [
+        14,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm5__n3__leaf__9": 9
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "6036c9b7ae6b1b2e7ffd0bde641d05b8862c2d5a180f4401962509a9fb996c1c",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.584471093392775,
+      "decoded_media_pts_ticks_1_over_30000": 8000
+    },
+    {
+      "native_frame": 717,
+      "shot": "A",
+      "native_source_time_numerator": 9,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "6ef56544b57334843ff8dc2b94de2beb45e4be68521e4dda75650c218d3e7e38",
+      "png_sha256": "27e6a38abb2e39ea3d44218550c7fc691b7ba18cbd239b4b411370f4110f7109",
+      "normalized_rgb_pixel_sha256": "f5e7d82c5c97c986380906563939eeba626f61f3fffe7eccfaa34e1ff78fd03c",
+      "native_png_bytes": 360334,
+      "object_index_png_hashes": {
+        "bird-mask-0717.png": "3a47d315a5a31a5e148be48cd5c5891eff45d131f9375e690b820955c8c3a47e",
+        "twig-mask-0717.png": "a520d9876dcc9d55d579e7a994cac3c8480c0d6064354ec089f0b97f05bdba2a"
+      },
+      "whole_luma_mean": 164.68330439814815,
+      "whole_luma_deviation": 50.62341365170263,
+      "visible_bird_object_index_pixels": 89,
+      "bird_object_index_box": [
+        317,
+        149,
+        337,
+        160
+      ],
+      "bird_mask_mean_luma_if_visible": 113.24719101123596,
+      "body_rays": [
+        6,
+        12
+      ],
+      "bird_surface_rays": [
+        17,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm5__n3__leaf__9": 2,
+        "A · arm2.side1__n2__leaf__9": 4
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "975dc70be385c44f54a8cc608dd785ce73075a2d77663a67395d56be8d856388",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.924713148719707,
+      "decoded_media_pts_ticks_1_over_30000": 9000
+    },
+    {
+      "native_frame": 718,
+      "shot": "A",
+      "native_source_time_numerator": 10,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "97186f303a86aabfcc50bddf77963af6cdf7aec2c636ae5327a57c2cfc35cb15",
+      "png_sha256": "dabb2fe6621fa290d3aba0c8e24636468ad9b1bdfc9f858632507b39478bfffb",
+      "normalized_rgb_pixel_sha256": "47da4f36b42a0dc10508f322e488cf661e9b54074ff19399fd87a21606cd5974",
+      "native_png_bytes": 361688,
+      "object_index_png_hashes": {
+        "bird-mask-0718.png": "60317f59b1fc25dc16b9a3f8dfe84b12f68733ae83da3183f642df3fc92918de",
+        "twig-mask-0718.png": "a3f3ec3d0bde9589488e213781f4b7e10ff7ddbb0ce59e1da90501a2a002a02c"
+      },
+      "whole_luma_mean": 164.12145811899862,
+      "whole_luma_deviation": 50.98498973404638,
+      "visible_bird_object_index_pixels": 86,
+      "bird_object_index_box": [
+        304,
+        158,
+        322,
+        168
+      ],
+      "bird_mask_mean_luma_if_visible": 148.6860465116279,
+      "body_rays": [
+        11,
+        12
+      ],
+      "bird_surface_rays": [
+        8,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm5__n2__leaf__9": 8,
+        "A · arm2.bridge__n1__leaf__9": 3,
+        "A · arm2.side0__n1__leaf__9": 5
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "dddec003d8d1d28c8b9ce3dee01b80976cd7b9c405a847bf45befebf6189bab0",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.811933799154093,
+      "decoded_media_pts_ticks_1_over_30000": 10000
+    },
+    {
+      "native_frame": 719,
+      "shot": "A",
+      "native_source_time_numerator": 11,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "0268eebe8fd171aab8a5d67af9a2b02510879d79a921783af3673b33957999f9",
+      "png_sha256": "1b014e2339298d5bfc96f7f62c1a813f8dffe41d52003d4e9f38623ffd5f3536",
+      "normalized_rgb_pixel_sha256": "4fa4df8d31089eee62ae9964e292bb71c42153d740f19ba46293977ba45aa2b9",
+      "native_png_bytes": 363269,
+      "object_index_png_hashes": {
+        "bird-mask-0719.png": "ab9aaa2eab8bd70580f2c46af5ccedf60e7ca9a690c596a680258a41e1f59c35",
+        "twig-mask-0719.png": "4422b794261ef2e53d413ac8548f3d0ab85187fdc226471b2b8321f42e4eeb84"
+      },
+      "whole_luma_mean": 163.5268454218107,
+      "whole_luma_deviation": 51.48878519835765,
+      "visible_bird_object_index_pixels": 84,
+      "bird_object_index_box": [
+        295,
+        165,
+        309,
+        179
+      ],
+      "bird_mask_mean_luma_if_visible": 121.58333333333333,
+      "body_rays": [
+        9,
+        12
+      ],
+      "bird_surface_rays": [
+        18,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.side0__n1__leaf__9": 3,
+        "A · arm2.side0__n0__leaf__9": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "fc74f948813bd9af50a4c540b69033fad6e974f5462fc8c07b2848447fbf6ab1",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.934785093735711,
+      "decoded_media_pts_ticks_1_over_30000": 11000
+    },
+    {
+      "native_frame": 720,
+      "shot": "A",
+      "native_source_time_numerator": 12,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "10b692b1bbea7bdda92f65eb578f76429d6e82d5986a11b2380a25074808d87f",
+      "png_sha256": "66e764905b2539b4df84008e42315444c218e5ea78f11cd76344cfa45f0d8e3d",
+      "normalized_rgb_pixel_sha256": "cc1853e709ca5aaf8b4e004980b197a7b4118942f397dd3567adc350fe3d2161",
+      "native_png_bytes": 363995,
+      "object_index_png_hashes": {
+        "bird-mask-0720.png": "a37ed5db7297ad6c527da602811187a63ec8cf859444291e8b73ca6d05bfd7e7",
+        "twig-mask-0720.png": "7e8b9d2b85c6ea180166726be57b09b94dad3963f3b495813ea9fc11b1affc97"
+      },
+      "whole_luma_mean": 162.97897912379972,
+      "whole_luma_deviation": 51.87068009963784,
+      "visible_bird_object_index_pixels": 81,
+      "bird_object_index_box": [
+        290,
+        169,
+        309,
+        182
+      ],
+      "bird_mask_mean_luma_if_visible": 113.65432098765432,
+      "body_rays": [
+        7,
+        12
+      ],
+      "bird_surface_rays": [
+        15,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 2,
+        "A · arm2.side0__n1__leaf__9": 3,
+        "A · arm2.side0": 3
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "50e80451394499e362b60ea2c2b02a9464434b03320e75e4878f53d8a1f6563a",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.637708261888432,
+      "decoded_media_pts_ticks_1_over_30000": 12000
+    },
+    {
+      "native_frame": 721,
+      "shot": "A",
+      "native_source_time_numerator": 13,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "f3de376d5550770291ea66c7781cbfa9121abf6a5a5aec4dfe66729e22b2641b",
+      "png_sha256": "ed166ca4e6f61353a1f9ffb81e5624a50585eff1a5ceb61d6d45e8519cf7f1cb",
+      "normalized_rgb_pixel_sha256": "ae03155bd531497c8b21561482712128d14d3d03f114027bc8683c7b7ad9edb8",
+      "native_png_bytes": 364633,
+      "object_index_png_hashes": {
+        "bird-mask-0721.png": "e1aa18d25ac94ab0e482fcb278b44a1eef444f10ddfa863c9a98eaf3d7afec05",
+        "twig-mask-0721.png": "e8abfa647a4a0cf994f871b45b142127cad7effc33bd08a04b01c3c1005a9296"
+      },
+      "whole_luma_mean": 162.38899605624144,
+      "whole_luma_deviation": 52.292914358603475,
+      "visible_bird_object_index_pixels": 76,
+      "bird_object_index_box": [
+        290,
+        169,
+        309,
+        182
+      ],
+      "bird_mask_mean_luma_if_visible": 114.5657894736842,
+      "body_rays": [
+        6,
+        12
+      ],
+      "bird_surface_rays": [
+        17,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 2,
+        "A · arm2.side0__n1__leaf__9": 3,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "800faa6ea50d978bd261d76be8a1af9d878e42cebbb5b5274b12d20e59f2f1f7",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.959397862368541,
+      "decoded_media_pts_ticks_1_over_30000": 13000
+    },
+    {
+      "native_frame": 722,
+      "shot": "A",
+      "native_source_time_numerator": 14,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "10a319db697829cafbdb2ab975204f5b5f6d6399b06a680c2620c482242f1551",
+      "png_sha256": "9633b43e3f9336d7d9de4a6dc633dce808bc1111487e6d50fbbe6dff30c782e0",
+      "normalized_rgb_pixel_sha256": "8380c22fad12c219fd81cdb7e257331ebe570223baba07510c155d69477e304d",
+      "native_png_bytes": 365497,
+      "object_index_png_hashes": {
+        "bird-mask-0722.png": "d8b00bccdd500b25c599a985517e6ce2f040176a0c9971da7502006aad62e96a",
+        "twig-mask-0722.png": "eb732e74ce7c485e568cf966ac473044ee765a6edf61618b6296b1c9e3306f44"
+      },
+      "whole_luma_mean": 161.9809295696159,
+      "whole_luma_deviation": 52.593584995300006,
+      "visible_bird_object_index_pixels": 76,
+      "bird_object_index_box": [
+        289,
+        169,
+        309,
+        178
+      ],
+      "bird_mask_mean_luma_if_visible": 109.30263157894737,
+      "body_rays": [
+        5,
+        12
+      ],
+      "bird_surface_rays": [
+        16,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 2,
+        "A · arm2.side0__n1__leaf__9": 3,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "3fcf8bd4c5610007ef69c569a7895a81898e3f1780bd9d18e15b9f215c13dc2c",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.8318865740740735,
+      "decoded_media_pts_ticks_1_over_30000": 14000
+    },
+    {
+      "native_frame": 723,
+      "shot": "A",
+      "native_source_time_numerator": 15,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "d2d0d2ed71c0d1603e236e991847bded5cbe466ab4a88261dc161e1248a53f4f",
+      "png_sha256": "0a2e7b71964d6adc5602ab0e5dbc6a30367838750d02b16f33ab9bf09bfd1ecd",
+      "normalized_rgb_pixel_sha256": "22a2c634d40c0c83f7977215689434c5ef0bddf4e1638fd74c36adb3b69df662",
+      "native_png_bytes": 366189,
+      "object_index_png_hashes": {
+        "bird-mask-0723.png": "7ceae3d99a53fabc49cee610e64f67a29bef1951283ccbd0855ffa9c2781b318",
+        "twig-mask-0723.png": "261fd93092e8319f4861cd3d9fafbe78d47fcdac253dabeee354f237307909e7"
+      },
+      "whole_luma_mean": 161.49793167009602,
+      "whole_luma_deviation": 52.933913337766114,
+      "visible_bird_object_index_pixels": 76,
+      "bird_object_index_box": [
+        289,
+        169,
+        309,
+        176
+      ],
+      "bird_mask_mean_luma_if_visible": 110.8157894736842,
+      "body_rays": [
+        8,
+        12
+      ],
+      "bird_surface_rays": [
+        16,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 2,
+        "A · arm2.side0__n1__leaf__9": 3,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "f6fe0bd870c81660fc427e1fb4bd3be1c057eec096ded2e6d104660da14cf99d",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.9698734710791035,
+      "decoded_media_pts_ticks_1_over_30000": 15000
+    },
+    {
+      "native_frame": 724,
+      "shot": "A",
+      "native_source_time_numerator": 16,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "fd5b848634104f3db55b593fde5fe3c27e04ed26e8044a96c907e33f71eda138",
+      "png_sha256": "6833a04827c52549af796057df2aa558bd75ab35d513e18a61552b87180ddbae",
+      "normalized_rgb_pixel_sha256": "a80d5b627ddbbb44b38384327e74ba27c8b42fdfcc02e11fcfb89cf2bdad52dd",
+      "native_png_bytes": 366497,
+      "object_index_png_hashes": {
+        "bird-mask-0724.png": "f194edbabc05a165251aa99eac69e7619675ca3710c0f18231cb007c4958402e",
+        "twig-mask-0724.png": "7ae12af89aa6063acee9d8d37b70597ae6a258510b37a84d29c77356320cabfa"
+      },
+      "whole_luma_mean": 161.13132823216736,
+      "whole_luma_deviation": 53.24491138436844,
+      "visible_bird_object_index_pixels": 77,
+      "bird_object_index_box": [
+        289,
+        169,
+        309,
+        182
+      ],
+      "bird_mask_mean_luma_if_visible": 114.24675324675324,
+      "body_rays": [
+        7,
+        12
+      ],
+      "bird_surface_rays": [
+        14,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 2,
+        "A · arm2.side0__n1__leaf__9": 3,
+        "A · arm2.side0": 3
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "0a130cc89240bdf3577d21444f9b9a32933901e48508df27921bf8f5938f4d17",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.647508716278007,
+      "decoded_media_pts_ticks_1_over_30000": 16000
+    },
+    {
+      "native_frame": 725,
+      "shot": "A",
+      "native_source_time_numerator": 17,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "b3e74fe358a91fa50db4952439ffe34a7f47cbcd9fce24b11a3338143d121eeb",
+      "png_sha256": "14d38369cc8ba411162116452d9065c8394ea122cb66945d817952f48b969634",
+      "normalized_rgb_pixel_sha256": "d4ac81d752db6448e58cce232a2de4e1ea254a45f053b456e6036aada7b59374",
+      "native_png_bytes": 366598,
+      "object_index_png_hashes": {
+        "bird-mask-0725.png": "ee1883324d7b08a632a7206d177f5497c89d816f2c86dd2226c064f764ac4383",
+        "twig-mask-0725.png": "c4f59de6a42a14b4e07841bfc5aed35e1d17343e18188330582b64692f31af9b"
+      },
+      "whole_luma_mean": 160.70210155178327,
+      "whole_luma_deviation": 53.631495463793776,
+      "visible_bird_object_index_pixels": 76,
+      "bird_object_index_box": [
+        289,
+        169,
+        306,
+        182
+      ],
+      "bird_mask_mean_luma_if_visible": 113.96052631578948,
+      "body_rays": [
+        10,
+        12
+      ],
+      "bird_surface_rays": [
+        15,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 3,
+        "A · arm2.side0__n1__leaf__9": 3,
+        "A · arm2.side1__n0__leaf__9": 1,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "d051bc90d7d031f0fbbb7df8f631f96880d6b081775c08446ae58b280e582d5f",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.9580814900548695,
+      "decoded_media_pts_ticks_1_over_30000": 17000
+    },
+    {
+      "native_frame": 726,
+      "shot": "A",
+      "native_source_time_numerator": 18,
+      "native_source_time_denominator": 30,
+      "provenance": "published_signed_native_exact_reuse",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "54ec621a8b7f47d84c9bfc2b4efa0458d482b0740e929da37ccf2e758bd18942",
+      "png_sha256": "504cb68355f50343b27caf1e173f1880515b1347e4740006c2d13d730f968506",
+      "normalized_rgb_pixel_sha256": "016fd1d1d3aaab94f653fc51536cc3fb4432b6fe82c017a2d1d114f239440054",
+      "native_png_bytes": 367239,
+      "object_index_png_hashes": {
+        "bird-mask-0726.png": "24f432cbea95c5134b5420df46037dbdca6d1bb7ab7669470405902c06853cac",
+        "twig-mask-0726.png": "5e90920e1ef69d42e122ff42e94b54982f937be297e600bd636e40a354903d4a"
+      },
+      "whole_luma_mean": 160.4080396947874,
+      "whole_luma_deviation": 53.88586213266892,
+      "visible_bird_object_index_pixels": 77,
+      "bird_object_index_box": [
+        289,
+        169,
+        306,
+        182
+      ],
+      "bird_mask_mean_luma_if_visible": 111.97402597402598,
+      "body_rays": [
+        7,
+        12
+      ],
+      "bird_surface_rays": [
+        14,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 3,
+        "A · arm2.side0__n1__leaf__9": 3,
+        "A · arm2.side1__n0__leaf__9": 1,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": 71,
+      "decoded_rgb_sha256": "465d67eee54d82ead2b35b40fe5bd61b1e1ac5a7a622c379e4a6c1d99ad8c762",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.820773319615912,
+      "decoded_media_pts_ticks_1_over_30000": 18000
+    },
+    {
+      "native_frame": 727,
+      "shot": "A",
+      "native_source_time_numerator": 19,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "a6ff7d7cb15df399559241bb051871721226bfbab282b9b7d5306acddc9c8c5a",
+      "png_sha256": "6758a8a34566bf5b244fc143b8affb361fccb06612ced310fb45529d09734f9a",
+      "normalized_rgb_pixel_sha256": "e220f58ac3f7a4128ab73972f0c80628ab60b3636802fcb15b2766346f95d521",
+      "native_png_bytes": 367841,
+      "object_index_png_hashes": {
+        "bird-mask-0727.png": "e745dc22a06d69dbe9f3cc1cd49531d96a13214325d9315ab12a91f653ebf5f5",
+        "twig-mask-0727.png": "7e94ee9b2b1962f63e51b17392421b6376f1882fd58e1d001d2f4da48f5b6efb"
+      },
+      "whole_luma_mean": 160.05335862482852,
+      "whole_luma_deviation": 54.206194259841,
+      "visible_bird_object_index_pixels": 72,
+      "bird_object_index_box": [
+        289,
+        169,
+        306,
+        181
+      ],
+      "bird_mask_mean_luma_if_visible": 110.44444444444444,
+      "body_rays": [
+        10,
+        12
+      ],
+      "bird_surface_rays": [
+        12,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 3,
+        "A · arm2.side0__n1__leaf__9": 3,
+        "A · arm2.side0": 2,
+        "A · arm2.side1__n0__leaf__9": 3
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "233c077b389ffa2ffac231bd3048995f3743b51c0d46847e49ec08d43d45083f",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.96373814014632,
+      "decoded_media_pts_ticks_1_over_30000": 19000
+    },
+    {
+      "native_frame": 728,
+      "shot": "A",
+      "native_source_time_numerator": 20,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "b27c91f2f89b567bd288a78d03ca6bf22bbb5c14a275aad9aecd03fefd67cc57",
+      "png_sha256": "08d5f448eff3adaff5c32104f2dc3301ba2f3ecfc96fecd2c2d4558709d5a5a8",
+      "normalized_rgb_pixel_sha256": "6fbf199b22e6d92ef3262f086721298bdbe27b95dc8bf9182c519252cfcb0630",
+      "native_png_bytes": 367365,
+      "object_index_png_hashes": {
+        "bird-mask-0728.png": "5ba1264862d014c0293f1b870ce1cf1426ddbd3f7f82d941fd3ffd9dbfa0fcc6",
+        "twig-mask-0728.png": "50c1a62da820f92ad28f316ac86b26a33af70abf59712c11a61c520516ccc0e8"
+      },
+      "whole_luma_mean": 159.80721129115227,
+      "whole_luma_deviation": 54.40880976366657,
+      "visible_bird_object_index_pixels": 70,
+      "bird_object_index_box": [
+        289,
+        169,
+        306,
+        180
+      ],
+      "bird_mask_mean_luma_if_visible": 105.61428571428571,
+      "body_rays": [
+        8,
+        12
+      ],
+      "bird_surface_rays": [
+        14,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 3,
+        "A · arm2.side1__n0__leaf__9": 3,
+        "A · arm2.side0__n1__leaf__9": 2,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "1a2b9f05f582df27838e65e94b377eec0127402b9ff72f61af6aa02a2317b9aa",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.620702589163238,
+      "decoded_media_pts_ticks_1_over_30000": 20000
+    },
+    {
+      "native_frame": 729,
+      "shot": "A",
+      "native_source_time_numerator": 21,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "40ef38badfe3707fc809781e0b8c95c440fa8e023c6f050c84ddb39a8159fffa",
+      "png_sha256": "a3cd779a2157ab192661978c3294636097bc32025bd5413def54c3419c9fbe41",
+      "normalized_rgb_pixel_sha256": "cf63eeb6d2a2b06a6fef20b547e3f0034b53c4e07425ea86d6ea0b6874286165",
+      "native_png_bytes": 367895,
+      "object_index_png_hashes": {
+        "bird-mask-0729.png": "836af8869803b86786d56ddd4e6caf1dcf9632c29696d40812f5614447922d72",
+        "twig-mask-0729.png": "bc0f2a14c009db102fade7ca5deac3939023a62a5897894b13c54608f8c6bb31"
+      },
+      "whole_luma_mean": 159.60781035665295,
+      "whole_luma_deviation": 54.57904873822107,
+      "visible_bird_object_index_pixels": 69,
+      "bird_object_index_box": [
+        289,
+        169,
+        305,
+        182
+      ],
+      "bird_mask_mean_luma_if_visible": 103.18840579710145,
+      "body_rays": [
+        8,
+        12
+      ],
+      "bird_surface_rays": [
+        16,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 3,
+        "A · arm2.side1__n0__leaf__9": 1,
+        "A · arm2.side0__n1__leaf__9": 2,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "43ca1f82caf8a2024c7675ac97d93482dff41c0722df1e086038cf839635d99c",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.943533521947874,
+      "decoded_media_pts_ticks_1_over_30000": 21000
+    },
+    {
+      "native_frame": 730,
+      "shot": "A",
+      "native_source_time_numerator": 22,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "23ce08c867f7597d718f76b87d1ff8fe8cb7a3ed5a75d7cb1926709d7b67f416",
+      "png_sha256": "701a3ea28ce17b7847efd2ecb82b2d993e8f11647f8e380d5db475cea3ff59c4",
+      "normalized_rgb_pixel_sha256": "d8fe052381be923a8548e1360c1d9685fb2a5d0e463e879870e5f802f82b70d8",
+      "native_png_bytes": 367778,
+      "object_index_png_hashes": {
+        "bird-mask-0730.png": "0b5f7a10450c979d770f1aecf156ca082e9ff46f566f4f514c1607c0e58e3424",
+        "twig-mask-0730.png": "57046ac0bb65351ab3e8950d8e67444af3cf2e8c61e9bbb823100aa11eca5b0c"
+      },
+      "whole_luma_mean": 159.43614969135803,
+      "whole_luma_deviation": 54.7091287897397,
+      "visible_bird_object_index_pixels": 70,
+      "bird_object_index_box": [
+        289,
+        169,
+        305,
+        182
+      ],
+      "bird_mask_mean_luma_if_visible": 102.24285714285715,
+      "body_rays": [
+        7,
+        12
+      ],
+      "bird_surface_rays": [
+        15,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 3,
+        "A · arm2.side1__n0__leaf__9": 1,
+        "A · arm2.side0__n1__leaf__9": 2,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "153c20e2cd47ca6d61e723511f821b0c9222728c7b9d4115b752b1c337af29f2",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.803983767718336,
+      "decoded_media_pts_ticks_1_over_30000": 22000
+    },
+    {
+      "native_frame": 731,
+      "shot": "A",
+      "native_source_time_numerator": 23,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "f636e04f7272dfeb218e09d7eea7bef4e2b91a98cb2b524aa9aa8fe816053ebb",
+      "png_sha256": "9a0f7b7f29de57b775a3d69f40b8369a5842309405c44ba275275ab883915659",
+      "normalized_rgb_pixel_sha256": "b055f24658d9176bf58e830d7b2fed9bff6af17d29fad128b3682fd671abd533",
+      "native_png_bytes": 367386,
+      "object_index_png_hashes": {
+        "bird-mask-0731.png": "edb3cfcd40ec23071861c416537765724306322bf1859b53f707b1e0cde645b0",
+        "twig-mask-0731.png": "451f00fd966eec1adbfa3787e9f15a1a75745bfb394125a0c5ad23c3be426df6"
+      },
+      "whole_luma_mean": 159.22090942215362,
+      "whole_luma_deviation": 54.899026960971085,
+      "visible_bird_object_index_pixels": 71,
+      "bird_object_index_box": [
+        289,
+        169,
+        305,
+        182
+      ],
+      "bird_mask_mean_luma_if_visible": 103.1830985915493,
+      "body_rays": [
+        8,
+        12
+      ],
+      "bird_surface_rays": [
+        16,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 3,
+        "A · arm2.side1__n0__leaf__9": 1,
+        "A · arm2.side0__n1__leaf__9": 2,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "1719a2402b86d144f59e6f2d2bedd70c6ceeec2daccc85cb1aa26c3f53be9407",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.925765174897119,
+      "decoded_media_pts_ticks_1_over_30000": 23000
+    },
+    {
+      "native_frame": 732,
+      "shot": "A",
+      "native_source_time_numerator": 24,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "b141908144ca00cdf07514f8022edf15897bf3be1cadc3f7f15ab7a31bd5b94b",
+      "png_sha256": "c1737d83183b70c115869e07f8a08375c24346ab80de94e4f63f129ca36ab50d",
+      "normalized_rgb_pixel_sha256": "7224f5d9a3b2e51f56aa1c1822b6dfd72f33b309667c6543022c5c219018b39a",
+      "native_png_bytes": 367785,
+      "object_index_png_hashes": {
+        "bird-mask-0732.png": "fe5627f19d762822726fbde5d35b3a935346f7b26ec220858cc3c376ea756457",
+        "twig-mask-0732.png": "fec7f94a27c825c513af6136a69ac20c98c53a52dd45c69f286e51fe8727437f"
+      },
+      "whole_luma_mean": 159.07976466049382,
+      "whole_luma_deviation": 55.02512143266188,
+      "visible_bird_object_index_pixels": 72,
+      "bird_object_index_box": [
+        289,
+        169,
+        305,
+        182
+      ],
+      "bird_mask_mean_luma_if_visible": 108.375,
+      "body_rays": [
+        7,
+        12
+      ],
+      "bird_surface_rays": [
+        16,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 2,
+        "A · arm2.side1__n0__leaf__9": 1,
+        "A · arm2.side0__n1__leaf__9": 2,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "b16dd0fd1f730b666521544eed8872db18c449f9daf8c7912bb596cacf4ba1d9",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.64929305269776,
+      "decoded_media_pts_ticks_1_over_30000": 24000
+    },
+    {
+      "native_frame": 733,
+      "shot": "A",
+      "native_source_time_numerator": 25,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "135f0350a0769e1b0732a6aa317e55e97b2992207a195a98c1af0e3b2bed68e1",
+      "png_sha256": "927acd407d883991ff4fc8cd90f8a8ae5a4fadcf6869611ff3bba1563dac88a3",
+      "normalized_rgb_pixel_sha256": "c03e4a0e3a41e98d4c034596b4777c997d094f8f60c8d3313a9d0352b54f2232",
+      "native_png_bytes": 367851,
+      "object_index_png_hashes": {
+        "bird-mask-0733.png": "0c22b712756e2bca97e61fbff1481652e2c572ae3bd93c8fcfdc94516b93e945",
+        "twig-mask-0733.png": "4ddaf5235da4bab4ce802c6f5ce793132ea32f3eba6b517aaf4892fb27bd0129"
+      },
+      "whole_luma_mean": 158.9515282064472,
+      "whole_luma_deviation": 55.11540472330547,
+      "visible_bird_object_index_pixels": 70,
+      "bird_object_index_box": [
+        289,
+        169,
+        308,
+        182
+      ],
+      "bird_mask_mean_luma_if_visible": 99.61428571428571,
+      "body_rays": [
+        7,
+        12
+      ],
+      "bird_surface_rays": [
+        15,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 2,
+        "A · arm2.side1__n0__leaf__9": 1,
+        "A · arm2.side0__n1__leaf__9": 2,
+        "A · arm2.side0": 3
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "6e673ff502bf3448ae94e5618d4fdafc26b0cdb3bd9fa090ca8695bbd6f054a6",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.930580561271148,
+      "decoded_media_pts_ticks_1_over_30000": 25000
+    },
+    {
+      "native_frame": 734,
+      "shot": "A",
+      "native_source_time_numerator": 26,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "d694aee3a108778c5cfc9eb24c833ee5ebd79e221982245bdd20d2f90314251b",
+      "png_sha256": "c6c1c310a8eef16f356cfe86609f1f6e60e6681269b6396d4695acf3d3bb42db",
+      "normalized_rgb_pixel_sha256": "8b35ce4bc8c4561d45d41ce6d0add96f632bcc35d1220de14f94b3d9a509bc04",
+      "native_png_bytes": 367970,
+      "object_index_png_hashes": {
+        "bird-mask-0734.png": "e366dbf19262e37c9b5e154f81c5d25f657147ede752087df06de83b5f458f4d",
+        "twig-mask-0734.png": "d9b4265e1c507c5cb6f2b322fd03ebd1e4d6986b68d9dd6a4da8006cd78d492d"
+      },
+      "whole_luma_mean": 158.88507908950618,
+      "whole_luma_deviation": 55.178392392183504,
+      "visible_bird_object_index_pixels": 64,
+      "bird_object_index_box": [
+        289,
+        169,
+        305,
+        182
+      ],
+      "bird_mask_mean_luma_if_visible": 100.0,
+      "body_rays": [
+        6,
+        12
+      ],
+      "bird_surface_rays": [
+        14,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 3,
+        "A · arm2.side1__n0__leaf__9": 1,
+        "A · arm2.side0__n1__leaf__9": 2,
+        "A · arm2.side0": 3
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "5058981668e87bc93c4088eb2b0cb24183a4331de2ffd44dc5cfdbf032f22ab1",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.813937828646548,
+      "decoded_media_pts_ticks_1_over_30000": 26000
+    },
+    {
+      "native_frame": 735,
+      "shot": "A",
+      "native_source_time_numerator": 27,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "bb70113a74ca173aa6b72afd7b23168dae374410119e530d60208aaee7652bc5",
+      "png_sha256": "458aeb904c54e1614672b26869cbbba3f14c885e0ab979bdad0a7fdb19d37929",
+      "normalized_rgb_pixel_sha256": "9c65ca043f5fe3bf6e46aff209f9f16b9543b6a60c89a27d6683857ca05f4e5d",
+      "native_png_bytes": 367498,
+      "object_index_png_hashes": {
+        "bird-mask-0735.png": "3db4da1947db36950ce10df4449cef8eaddc5dcbaf9a188238d405b4a9de0c58",
+        "twig-mask-0735.png": "6d443b804c4df50c53b145d17d95af59621763eab168fa053a9e992f5773fea6"
+      },
+      "whole_luma_mean": 158.78113211591221,
+      "whole_luma_deviation": 55.26699675223164,
+      "visible_bird_object_index_pixels": 61,
+      "bird_object_index_box": [
+        289,
+        169,
+        305,
+        180
+      ],
+      "bird_mask_mean_luma_if_visible": 102.73770491803279,
+      "body_rays": [
+        4,
+        12
+      ],
+      "bird_surface_rays": [
+        16,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 3,
+        "A · arm2.side1__n0__leaf__9": 1,
+        "A · arm2.side0__n1__leaf__9": 2,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "e23332adda6ef6a23459e32640679f5668a9ad3bd639b24f1d10c2113e2ee787",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.982369184385003,
+      "decoded_media_pts_ticks_1_over_30000": 27000
+    },
+    {
+      "native_frame": 736,
+      "shot": "A",
+      "native_source_time_numerator": 28,
+      "native_source_time_denominator": 30,
+      "provenance": "published_signed_native_exact_reuse",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "e872358657c73cdd13755645e1ede3c08ce2ef6a8b8b67cff5c4e44bf6d726f5",
+      "png_sha256": "3a202ccb6a3a85be3d8436ba8fb4339b30f7839940e519b95a9124fcb720f070",
+      "normalized_rgb_pixel_sha256": "0562788affa684153ed8be43315db61c76b718acbea5dffd40afe92750515e08",
+      "native_png_bytes": 367608,
+      "object_index_png_hashes": {
+        "bird-mask-0736.png": "ddcce9cd69d16f434cbb48ffa473478c6f459c7a82782cfc4c8833fc9956372a",
+        "twig-mask-0736.png": "9ea41947bae956b91431cf3467998d5e38f46aafbdb110fef26ae8b4ba2549b4"
+      },
+      "whole_luma_mean": 158.76208847736626,
+      "whole_luma_deviation": 55.23780120120291,
+      "visible_bird_object_index_pixels": 61,
+      "bird_object_index_box": [
+        289,
+        169,
+        305,
+        177
+      ],
+      "bird_mask_mean_luma_if_visible": 96.72131147540983,
+      "body_rays": [
+        5,
+        12
+      ],
+      "bird_surface_rays": [
+        14,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 3,
+        "A · arm2.side1__n0__leaf__9": 3,
+        "A · arm2.side0__n1__leaf__9": 2,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": 68,
+      "decoded_rgb_sha256": "ad582002d85b25b27b0e592cba258e96ee0f038e48030e4b299971e4e15ecd36",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.960539194673069,
+      "decoded_media_pts_ticks_1_over_30000": 28000
+    },
+    {
+      "native_frame": 737,
+      "shot": "B",
+      "native_source_time_numerator": 29,
+      "native_source_time_denominator": 30,
+      "provenance": "published_signed_native_exact_reuse",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "ee54ff021be68a3e4b36a20f1a71d563ef4a2ac5171d24a14690466f447b234d",
+      "png_sha256": "f5f5cb9dad4e04271fdcc39ea094bc4ff4cb0a632763acae7f413771c317637e",
+      "normalized_rgb_pixel_sha256": "0535047c2d958bf7f1438e150946ea60b7ec5efb9a0fd1ff3b7400f96e94b53c",
+      "native_png_bytes": 382176,
+      "object_index_png_hashes": {
+        "bird-mask-0737.png": "2d8dfdded10ae07de340e93b78f099fa156bebaf577a45da255f6f432c394fcf",
+        "twig-mask-0737.png": "99108df9bd7dd2f7823a358c821f6d5ace7ca6fc7e310f710e5cc6c7c3fb71fb"
+      },
+      "whole_luma_mean": 155.81772976680384,
+      "whole_luma_deviation": 54.20358566421953,
+      "visible_bird_object_index_pixels": 212,
+      "bird_object_index_box": [
+        469,
+        176,
+        503,
+        199
+      ],
+      "bird_mask_mean_luma_if_visible": 94.96698113207547,
+      "body_rays": [
+        10,
+        12
+      ],
+      "bird_surface_rays": [
+        17,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side1__n0__leaf__9": 3,
+        "A · arm2.side0__n0__leaf__9": 1,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": 106,
+      "decoded_rgb_sha256": "42203f1c211e311b3e39268b0664b05c6d88a42bc81a4ff0fd3b0b76f36c3c08",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.606206418609968,
+      "decoded_media_pts_ticks_1_over_30000": 29000
+    },
+    {
+      "native_frame": 738,
+      "shot": "B",
+      "native_source_time_numerator": 30,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "7d0f37d7516e5a1e151ee11b33249df0f278d77ab6955045ed32139ec29909f3",
+      "png_sha256": "f536b1b7f1cb173eb5f4f129462fee5560941f59d4070b11f32912f474814dad",
+      "normalized_rgb_pixel_sha256": "2d1b587a648e72d47639ef409f4443420ec81a735fd5344dd5a8cb52baa01d3d",
+      "native_png_bytes": 381577,
+      "object_index_png_hashes": {
+        "bird-mask-0738.png": "f64f25cfa67a8ab87f65a85eb83f7508d51d5a12582ef0420fc4128efc138cc0",
+        "twig-mask-0738.png": "d3adbc60862b2fd7809bedfb00044909f0e376f3704dedf2a2365ddea71a74bc"
+      },
+      "whole_luma_mean": 155.78533307613168,
+      "whole_luma_deviation": 54.235010007519804,
+      "visible_bird_object_index_pixels": 211,
+      "bird_object_index_box": [
+        469,
+        175,
+        503,
+        198
+      ],
+      "bird_mask_mean_luma_if_visible": 96.19905213270142,
+      "body_rays": [
+        9,
+        12
+      ],
+      "bird_surface_rays": [
+        17,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side1__n0__leaf__9": 3,
+        "A · arm2.side0__n0__leaf__9": 1,
+        "A · arm2.side0": 2
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "ef351173e2226aab076496b17244ee51abe03999f7e9a1444a69d5c6beb881d9",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 5.1000425097165065,
+      "decoded_media_pts_ticks_1_over_30000": 30000
+    },
+    {
+      "native_frame": 739,
+      "shot": "B",
+      "native_source_time_numerator": 31,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "177d55f1175062ab40336c2e004ebdf9627759ce16403c2102fcd8759c9e6e71",
+      "png_sha256": "096776bd5f690656b645f50e8d654d4e6a33269d8ecd6ff48b8cf557bd10db69",
+      "normalized_rgb_pixel_sha256": "2938efe1378b4cda0afe6081d1f6d98081c16b3ee065075ba2aca0eecd111316",
+      "native_png_bytes": 380932,
+      "object_index_png_hashes": {
+        "bird-mask-0739.png": "094eda584ac4bd066a662db0960a322faa10cd3a2910737e4806bf4300181dcf",
+        "twig-mask-0739.png": "08495f2ddff52952f6ecd8ce8c3b9c0b227ea060d0996267a5bebb439abc6a68"
+      },
+      "whole_luma_mean": 155.72581768689986,
+      "whole_luma_deviation": 54.314649735298566,
+      "visible_bird_object_index_pixels": 214,
+      "bird_object_index_box": [
+        469,
+        175,
+        503,
+        200
+      ],
+      "bird_mask_mean_luma_if_visible": 96.70560747663552,
+      "body_rays": [
+        10,
+        12
+      ],
+      "bird_surface_rays": [
+        14,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side1__n0__leaf__9": 6,
+        "A · arm2.side0__n0__leaf__9": 1,
+        "A · arm2.side0": 2
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "dee664e72ab3f495500a653ef9a754bebb0ea649618157bb2789d4fb1a8b268c",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.980261559785093,
+      "decoded_media_pts_ticks_1_over_30000": 31000
+    },
+    {
+      "native_frame": 740,
+      "shot": "B",
+      "native_source_time_numerator": 32,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "d95ebd65a8ff968f391efda596b08ccb79badf3609df69ad560e870c0adbba2a",
+      "png_sha256": "4e37c42ef4a9da686cbbcc02641cf70b450efd124e61c286a5b559c4eccebdbf",
+      "normalized_rgb_pixel_sha256": "111ed2687a3c16bd41788d2c4b971f53340b53cdba1357897ebcd3e4bce36aa5",
+      "native_png_bytes": 380378,
+      "object_index_png_hashes": {
+        "bird-mask-0740.png": "d33416476366e2a4cbc93d2c3ab76644649d0b6ae81ae4d0a65e008b205e5eaf",
+        "twig-mask-0740.png": "e8e302a1d522822f8fd80ec0cf01d8abd2a85522eb6eb802c30134c9eae04042"
+      },
+      "whole_luma_mean": 155.84045460390948,
+      "whole_luma_deviation": 54.30586964994692,
+      "visible_bird_object_index_pixels": 205,
+      "bird_object_index_box": [
+        468,
+        175,
+        503,
+        200
+      ],
+      "bird_mask_mean_luma_if_visible": 100.14634146341463,
+      "body_rays": [
+        8,
+        12
+      ],
+      "bird_surface_rays": [
+        12,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 1,
+        "A · arm2.side1__n0__leaf__9": 6,
+        "A · arm2.side0": 2
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "1a3f5cbe1546524fb3ee7015b5d88481abb9ff1558e4cdde530b005f5f266d71",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 5.129926125971651,
+      "decoded_media_pts_ticks_1_over_30000": 32000
+    },
+    {
+      "native_frame": 741,
+      "shot": "B",
+      "native_source_time_numerator": 33,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "3edd1b72892f3d5f9caa93557bd9b6bf1fd482e4e4fbace6e9970978fe7dbfd7",
+      "png_sha256": "b3ba7fcba05897bdfa175e65542133ca9b85acde4ff89b84d5a649beb2234b1f",
+      "normalized_rgb_pixel_sha256": "1ae3f79cf497d790bd1a050b1f61a05371ca0dae0b2564f6f93c99b92963a421",
+      "native_png_bytes": 379766,
+      "object_index_png_hashes": {
+        "bird-mask-0741.png": "646960895ab1f9db25b9e5b7717cd061d30f1ee4ed4efd361f33a9f53be4c709",
+        "twig-mask-0741.png": "504f3c41de648702f77761ba14c1f50b99402a5c733924ff72cc55927efc2b5f"
+      },
+      "whole_luma_mean": 155.84825102880657,
+      "whole_luma_deviation": 54.292020908427,
+      "visible_bird_object_index_pixels": 210,
+      "bird_object_index_box": [
+        468,
+        175,
+        503,
+        200
+      ],
+      "bird_mask_mean_luma_if_visible": 101.53809523809524,
+      "body_rays": [
+        10,
+        12
+      ],
+      "bird_surface_rays": [
+        15,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side1__n0__leaf__9": 4,
+        "A · arm2.side0__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 1,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "11f2752d427528b5630669491929779531e849ab0d8ad0c2ef3567f79b83db6d",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.774455589849109,
+      "decoded_media_pts_ticks_1_over_30000": 33000
+    },
+    {
+      "native_frame": 742,
+      "shot": "B",
+      "native_source_time_numerator": 34,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "e4548ca71fa489f3230791308b4c5baef3ef5cab9479594a121d75ef2719c2b0",
+      "png_sha256": "7ffd1285d1c5ccb3572c1961c61b9641e081f2653715064264c762c3e4fc3fb4",
+      "normalized_rgb_pixel_sha256": "870fe07ed6ebd35d00427a378d22aec974cf950743821bd3b40419705e818a13",
+      "native_png_bytes": 379376,
+      "object_index_png_hashes": {
+        "bird-mask-0742.png": "74391e7a2c97210230fa278abb11e718b00ce798101b9b6150b735b73dec2765",
+        "twig-mask-0742.png": "75c7754d85b535e28a807d866d8cd591f0c05bb1a68787970ba86b5c1449320b"
+      },
+      "whole_luma_mean": 155.93803047839506,
+      "whole_luma_deviation": 54.25748136162165,
+      "visible_bird_object_index_pixels": 206,
+      "bird_object_index_box": [
+        469,
+        177,
+        503,
+        200
+      ],
+      "bird_mask_mean_luma_if_visible": 102.24757281553399,
+      "body_rays": [
+        10,
+        12
+      ],
+      "bird_surface_rays": [
+        16,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side1__n0__leaf__9": 4,
+        "A · arm2.side0__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 1,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "25b0c1d45fa5ed5171e4efff2d7eac2929f668ba9604fa267b61e74f66cbc736",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 5.1248446073388205,
+      "decoded_media_pts_ticks_1_over_30000": 34000
+    },
+    {
+      "native_frame": 743,
+      "shot": "B",
+      "native_source_time_numerator": 35,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "5384f4f072e1f6cc62fbf82da428cc9615a27f1ef9e6c6e6703ef4d813e508a1",
+      "png_sha256": "f475f8cca2b8eec9b590568f2649ba7f51ddbbf00c8aa8a2bd2a3a4f566ac32a",
+      "normalized_rgb_pixel_sha256": "e8ca33736c1b9f14adaff698975675825088c45cdcfbd9ae0fc7b1be0ce78395",
+      "native_png_bytes": 378873,
+      "object_index_png_hashes": {
+        "bird-mask-0743.png": "32a3fe836cbc833d543a0b370abbe2aafc540ad54553c04e90962548391384f6",
+        "twig-mask-0743.png": "5996678d91bcd12398e4d17fea631db56a2b69cc37756a2e8d68ecd0daa4c5e1"
+      },
+      "whole_luma_mean": 156.05784357853224,
+      "whole_luma_deviation": 54.244225623323146,
+      "visible_bird_object_index_pixels": 199,
+      "bird_object_index_box": [
+        469,
+        177,
+        496,
+        200
+      ],
+      "bird_mask_mean_luma_if_visible": 101.21608040201005,
+      "body_rays": [
+        8,
+        12
+      ],
+      "bird_surface_rays": [
+        13,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side1__n0__leaf__9": 5,
+        "A · arm2.side0__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 1,
+        "A · arm2.side0": 2
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "780deef90e9a5cb95f72180be811617e48f9886b00ce5d7cd307975d1a8991d1",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.979291695244627,
+      "decoded_media_pts_ticks_1_over_30000": 35000
+    },
+    {
+      "native_frame": 744,
+      "shot": "B",
+      "native_source_time_numerator": 36,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "ac6c5a5317d3ab13a7775fae794113302cde6b98eed0aa9c119a7722426d7783",
+      "png_sha256": "562f5b6d998f4ce06ac201437974f02ac93462c383263101a32979b39e5942cc",
+      "normalized_rgb_pixel_sha256": "c1ca81d786b1a75215831dd17893c24dd061524da29f1b7e214eab8d1be773c5",
+      "native_png_bytes": 378038,
+      "object_index_png_hashes": {
+        "bird-mask-0744.png": "36f987b12bc6b2c007967d3da1171a1aa2fb670e920f94f5a3feecf93a36d999",
+        "twig-mask-0744.png": "d0265e23b48d3849cc70baa1c4767989ae3130c986aec6dd765dd2248c629890"
+      },
+      "whole_luma_mean": 156.35400591563786,
+      "whole_luma_deviation": 54.04823900080463,
+      "visible_bird_object_index_pixels": 196,
+      "bird_object_index_box": [
+        468,
+        177,
+        497,
+        201
+      ],
+      "bird_mask_mean_luma_if_visible": 102.74489795918367,
+      "body_rays": [
+        8,
+        12
+      ],
+      "bird_surface_rays": [
+        13,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.side1__n0__leaf__9": 7,
+        "A · arm2.side0__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 1,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "34b617ca4ef6d028d49c2e0b2effe83be096b2cac3f1537d86bf488de1ad54e9",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 5.117871584933699,
+      "decoded_media_pts_ticks_1_over_30000": 36000
+    },
+    {
+      "native_frame": 745,
+      "shot": "B",
+      "native_source_time_numerator": 37,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "27a37ab9a148ef62bfc6f98705e7e087225746b261765ba8da4a9336658b99ff",
+      "png_sha256": "b92e35b787413c32861490cf4440fd544f2b13d798a0966fae30363f5972510a",
+      "normalized_rgb_pixel_sha256": "29b921e3bceff7037887f4e60ebb1541c8f5c2ec29aae6172a50e62b4b142ca2",
+      "native_png_bytes": 377318,
+      "object_index_png_hashes": {
+        "bird-mask-0745.png": "04219a3d9b2ff75571371b6e5b22999e56a966c142a09251be888013786939f4",
+        "twig-mask-0745.png": "479e9320149af7adfd25d679fcf50de032aabccc500a32c046eccbfd7fb50acf"
+      },
+      "whole_luma_mean": 156.54563185871055,
+      "whole_luma_deviation": 53.91698207561554,
+      "visible_bird_object_index_pixels": 196,
+      "bird_object_index_box": [
+        468,
+        178,
+        498,
+        201
+      ],
+      "bird_mask_mean_luma_if_visible": 99.64285714285714,
+      "body_rays": [
+        9,
+        12
+      ],
+      "bird_surface_rays": [
+        16,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.side1__n0__leaf__9": 5,
+        "A · arm2.side0__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "fb7893a47265a5bf490f21707396fc7780fa4d1a21f78845bc0e0d0b2fdae3b7",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.75894132944673,
+      "decoded_media_pts_ticks_1_over_30000": 37000
+    },
+    {
+      "native_frame": 746,
+      "shot": "B",
+      "native_source_time_numerator": 38,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "60c86794b187b3126895ccc8df0ad3b3b19ac2b9f667268afeb7910da87496c4",
+      "png_sha256": "afec960f448b692aedf2ff3d9bc87e84b525644c9b60863ad5354a598b29add9",
+      "normalized_rgb_pixel_sha256": "b15a158a9e19b94bfa8800802f447ebc833bdd31d009fccd501e0454edd254a9",
+      "native_png_bytes": 376779,
+      "object_index_png_hashes": {
+        "bird-mask-0746.png": "7ead3d21804a6c60433f95edd3ab862d794ca1fa5b5ea687e66ea6f96f330fd8",
+        "twig-mask-0746.png": "10be1a96817190580e00cc214ae5fc01f72a4d6ca8936de5feb757e36e0d936c"
+      },
+      "whole_luma_mean": 156.64076967592592,
+      "whole_luma_deviation": 53.857858246400994,
+      "visible_bird_object_index_pixels": 203,
+      "bird_object_index_box": [
+        469,
+        177,
+        501,
+        201
+      ],
+      "bird_mask_mean_luma_if_visible": 96.54187192118226,
+      "body_rays": [
+        8,
+        12
+      ],
+      "bird_surface_rays": [
+        17,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 1,
+        "A · arm2.side1__n0__leaf__9": 3
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "f78c7c1dac2ed5c059f68ba5d4e1b6fc31124b16c29deb79d38385646570ec2c",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 5.080947073616827,
+      "decoded_media_pts_ticks_1_over_30000": 38000
+    },
+    {
+      "native_frame": 747,
+      "shot": "B",
+      "native_source_time_numerator": 39,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "4d8b706021475b4668cf26704efeb5379d11dc61c5ed5588f679987b81b0c204",
+      "png_sha256": "949870ce3777792781d6243bb70089e5e1d1ff2d1a19d49be86c11e9f695e2d7",
+      "normalized_rgb_pixel_sha256": "d36989f4045f507cbc8e5d354d27a1397849b73f60d1002287dcebd25ca69c22",
+      "native_png_bytes": 375945,
+      "object_index_png_hashes": {
+        "bird-mask-0747.png": "ab15a895cafaa8ad1788d61d6d8aff2f7c2f80bb77eabc4612bc1aab5db0f668",
+        "twig-mask-0747.png": "af2a7ba38d8e6040bc61b2950b7acea98786e4f9a353af8d217452581d8a4da6"
+      },
+      "whole_luma_mean": 156.94943308470508,
+      "whole_luma_deviation": 53.66541557974573,
+      "visible_bird_object_index_pixels": 201,
+      "bird_object_index_box": [
+        468,
+        178,
+        497,
+        202
+      ],
+      "bird_mask_mean_luma_if_visible": 93.33333333333333,
+      "body_rays": [
+        7,
+        12
+      ],
+      "bird_surface_rays": [
+        14,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 1,
+        "A · arm2.side1__n0__leaf__9": 6,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "afec9ce431be38ad4290c793a2d4bcf1148873355ec3a6c40ed9dae65860be32",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.9125139317558295,
+      "decoded_media_pts_ticks_1_over_30000": 39000
+    },
+    {
+      "native_frame": 748,
+      "shot": "B",
+      "native_source_time_numerator": 40,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "5ad88e8cca9f180aeadbd862d71b9329096994761c17a50ad6d092b18a143e4c",
+      "png_sha256": "d0c27fa535a123d52e4f39292683aa5a7ea59c8ffa747bbff6e4faf855a24071",
+      "normalized_rgb_pixel_sha256": "1a9035a9e3dce178509bd0095d492aca1dc08d98f514f1df1e04072203ae0d20",
+      "native_png_bytes": 375615,
+      "object_index_png_hashes": {
+        "bird-mask-0748.png": "6dbb371e1b49157d56ec192238d5492b1981349caa188dc2dedd968f7a5a7e1e",
+        "twig-mask-0748.png": "489c031e3bd6ee33926d5c589099a6f7cc69ce9ecd9e5ff3fe86e58f0447ee8a"
+      },
+      "whole_luma_mean": 157.06822809499315,
+      "whole_luma_deviation": 53.57198807224203,
+      "visible_bird_object_index_pixels": 202,
+      "bird_object_index_box": [
+        468,
+        178,
+        503,
+        202
+      ],
+      "bird_mask_mean_luma_if_visible": 94.3019801980198,
+      "body_rays": [
+        8,
+        12
+      ],
+      "bird_surface_rays": [
+        12,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 1,
+        "A · arm2.side1__n0__leaf__9": 6,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "8b520c75dfd28422aab8442a70529ac8c990e36aeac21760be6df5547f1cb43e",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 5.0640146319158665,
+      "decoded_media_pts_ticks_1_over_30000": 40000
+    },
+    {
+      "native_frame": 749,
+      "shot": "B",
+      "native_source_time_numerator": 41,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "bf466726469c7d6f87edf519f1aee82bc39a0f1a83754847e9eaf80c30330313",
+      "png_sha256": "bda69b5a8576ae4872d4111b9b9ded2d4fc5ea95d582780ff027cfcd03b5cbcf",
+      "normalized_rgb_pixel_sha256": "e1f98ec8323147cc6592621ced725c7f3e33b6cc32839417aa51fd6abd1ce8a5",
+      "native_png_bytes": 374832,
+      "object_index_png_hashes": {
+        "bird-mask-0749.png": "4c239bf5e7962d16328a8d67f3d80a12838b6fd7b902e48678a8a35ef4456325",
+        "twig-mask-0749.png": "b1cef0ee3866fb4d65c80028f510c935848d6540d51c9b573093d34f6df75d89"
+      },
+      "whole_luma_mean": 157.20827439128945,
+      "whole_luma_deviation": 53.44327938361876,
+      "visible_bird_object_index_pixels": 199,
+      "bird_object_index_box": [
+        468,
+        178,
+        503,
+        203
+      ],
+      "bird_mask_mean_luma_if_visible": 89.76381909547739,
+      "body_rays": [
+        8,
+        12
+      ],
+      "bird_surface_rays": [
+        12,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.side0__n0__leaf__9": 2,
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n1__leaf__9": 1,
+        "A · arm2.side1__n0__leaf__9": 6,
+        "A · arm2.side0": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "3bf7826a4117fdad3e4d96307c0fa77abca0230c78770477610af4f318550b6e",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.693496013374485,
+      "decoded_media_pts_ticks_1_over_30000": 41000
+    },
+    {
+      "native_frame": 750,
+      "shot": "B",
+      "native_source_time_numerator": 42,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "0f35a8dfd23f5989cd2d17f0d484e9801151b9ca91c37ca76393cb92ace0d8f0",
+      "png_sha256": "4ded36c165fd8145eebc409809f87203a778318b7085b618af6c0410aa2f3fb2",
+      "normalized_rgb_pixel_sha256": "9f885c21d5ef4c752e73ad29c6d2acb0dfe75334303725108b53f0eef9c9c561",
+      "native_png_bytes": 374215,
+      "object_index_png_hashes": {
+        "bird-mask-0750.png": "dc0e31a2147353eb30cc24afd6c0da79bc8c4bd32063c3e3cd78d0c24acc418f",
+        "twig-mask-0750.png": "298efe8f0f309a4b44ab703e89400204f95696b920104ed5ac6f14fce95e3d9b"
+      },
+      "whole_luma_mean": 157.485050154321,
+      "whole_luma_deviation": 53.3107305806043,
+      "visible_bird_object_index_pixels": 169,
+      "bird_object_index_box": [
+        473,
+        168,
+        501,
+        193
+      ],
+      "bird_mask_mean_luma_if_visible": 97.60355029585799,
+      "body_rays": [
+        3,
+        12
+      ],
+      "bird_surface_rays": [
+        17,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "A · arm2.side0__n0__leaf__9": 6,
+        "A · arm2.bridge__n1__leaf__9": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "9aac3322c3eb0c79b750e5caf95e179344b8a6844fe557d63b6743cea1687a7f",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 5.036102894947416,
+      "decoded_media_pts_ticks_1_over_30000": 42000
+    },
+    {
+      "native_frame": 751,
+      "shot": "B",
+      "native_source_time_numerator": 43,
+      "native_source_time_denominator": 30,
+      "provenance": "published_signed_native_exact_reuse",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "dc86190caf5260f7720f7de062dc0a20b8e6eff52a64a1357e935497052bc22f",
+      "png_sha256": "c9ca97d0f355629f7166a71b67c4f9d9dfb67a984c8441665e6b9380f0b74416",
+      "normalized_rgb_pixel_sha256": "d8b30fc4c51d3e809d6b2117af210757cc7bd3ef05009bf3b80b7e181da3789e",
+      "native_png_bytes": 373892,
+      "object_index_png_hashes": {
+        "bird-mask-0751.png": "0e855a754e1d04ba649e14a787bd6f8de3fa1ef31c04773cd0e98365adb44da9",
+        "twig-mask-0751.png": "e1319b39c41054445e28132a44feb60ea2b9384eb68d5a833f9f382ad704ea5d"
+      },
+      "whole_luma_mean": 157.56125150034293,
+      "whole_luma_deviation": 53.24160254103735,
+      "visible_bird_object_index_pixels": 254,
+      "bird_object_index_box": [
+        462,
+        148,
+        494,
+        171
+      ],
+      "bird_mask_mean_luma_if_visible": 99.23228346456693,
+      "body_rays": [
+        12,
+        12
+      ],
+      "bird_surface_rays": [
+        20,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "Renewal · arm2.side0.shoot1 · 01": 1,
+        "A · arm2.side0__n0__leaf__9": 2
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "97ebb279a602daaba70763c5aee7b053e358f432cee573adb5c5d67006afef66",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.799089791952446,
+      "decoded_media_pts_ticks_1_over_30000": 43000
+    },
+    {
+      "native_frame": 752,
+      "shot": "B",
+      "native_source_time_numerator": 44,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "af9759cd833b616e4df99f1062bdf34538ef13254c8ea8ebf190f1a0044319ec",
+      "png_sha256": "8320af702d47e113e949cc79682985d53c184065734fff7353f50ca893d331d4",
+      "normalized_rgb_pixel_sha256": "19e93ac6f5a4075bab3803b731f645c43f6be94c23a41a5c9e32796615b8513d",
+      "native_png_bytes": 373708,
+      "object_index_png_hashes": {
+        "bird-mask-0752.png": "02e0ebc30d962a47e37d80a13b8d9ad9d8559168af5ebf04e46cf5420b1f7614",
+        "twig-mask-0752.png": "61b86ac1c1a51350e50f66e4c4423466b9499ae7f8e6ea0687e9a86b1578c66e"
+      },
+      "whole_luma_mean": 157.86028592249656,
+      "whole_luma_deviation": 53.07754078650994,
+      "visible_bird_object_index_pixels": 262,
+      "bird_object_index_box": [
+        452,
+        123,
+        477,
+        146
+      ],
+      "bird_mask_mean_luma_if_visible": 166.9885496183206,
+      "body_rays": [
+        10,
+        12
+      ],
+      "bird_surface_rays": [
+        21,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {
+        "Renewal · arm2.side0.shoot1 · 01": 2,
+        "A · arm2.side0.shoot1__n4__leaf__9": 1
+      },
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "fd3f747885470d860e7663946ab1f93d1a431a476cdf829cbf9d199730203539",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.988084776520347,
+      "decoded_media_pts_ticks_1_over_30000": 44000
+    },
+    {
+      "native_frame": 753,
+      "shot": "B",
+      "native_source_time_numerator": 45,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "f79a5355ed22c5989ec740c2218f8c846a29977037c0fc4ce10c3c4fd34f98ae",
+      "png_sha256": "69cbb79de7d15bf02f12e80d2010622febdbdd6606cb6db0e5ae6d6e45b2129b",
+      "normalized_rgb_pixel_sha256": "a03dce7b34dd1a958bdb995741e49235cf5749f30e196160d8d3d44d0f204034",
+      "native_png_bytes": 373881,
+      "object_index_png_hashes": {
+        "bird-mask-0753.png": "22fda316ef1d6224318c50297433b0821cc58e38c3c83b61a5617734cda6110a",
+        "twig-mask-0753.png": "c144ca5965424463472d0d9be50575bf3c521bea9e6ef9f82c03d8bad4b2788e"
+      },
+      "whole_luma_mean": 158.15715556412894,
+      "whole_luma_deviation": 52.835896047472275,
+      "visible_bird_object_index_pixels": 293,
+      "bird_object_index_box": [
+        432,
+        108,
+        463,
+        132
+      ],
+      "bird_mask_mean_luma_if_visible": 164.93174061433447,
+      "body_rays": [
+        12,
+        12
+      ],
+      "bird_surface_rays": [
+        21,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {},
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "e8c6fa4abe524e1a6aec35858b1fe13231a9e15af7fca4cf3676eae8d5bd6b5c",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.627084405006859,
+      "decoded_media_pts_ticks_1_over_30000": 45000
+    },
+    {
+      "native_frame": 754,
+      "shot": "B",
+      "native_source_time_numerator": 46,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "f36df7d2885a8dd73530baa39b9a7dc0c69d323f8386125aa2edabfb12cf843e",
+      "png_sha256": "14da331c1e46d11481a1be485805495ab6f358662be57e1d6fa2814ada410a78",
+      "normalized_rgb_pixel_sha256": "cb40b28a725138aafd80c3288d0c180760fa044394a0126fc32f863650179fa3",
+      "native_png_bytes": 373436,
+      "object_index_png_hashes": {
+        "bird-mask-0754.png": "172ce32a93ce4bd8887c28c8ea0d89375de71ee5cf01a4ece6dcaceed5f48315",
+        "twig-mask-0754.png": "7afad8fded449c093fd389ba967f3018d8539bde4a796681016a13d46b57ac51"
+      },
+      "whole_luma_mean": 158.45937821502056,
+      "whole_luma_deviation": 52.687425302967426,
+      "visible_bird_object_index_pixels": 298,
+      "bird_object_index_box": [
+        406,
+        100,
+        436,
+        125
+      ],
+      "bird_mask_mean_luma_if_visible": 159.49664429530202,
+      "body_rays": [
+        10,
+        12
+      ],
+      "bird_surface_rays": [
+        21,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {},
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "d205107249aebed83833d0f7abe04b199ce105813853e2bb9a47e19d1488296a",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.999098008116141,
+      "decoded_media_pts_ticks_1_over_30000": 46000
+    },
+    {
+      "native_frame": 755,
+      "shot": "B",
+      "native_source_time_numerator": 47,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "2e0406bef104068f44f03373b2320c0d654dd9436090b2a70a007068a7f0fa87",
+      "png_sha256": "8fbf21f1dc0a112f4e2262570d417b4f8cd59e3a815aa2db3babfa418c40404a",
+      "normalized_rgb_pixel_sha256": "646ac3b498f7d70095b7687af81e289f2fcab4f4bc13240f3b998a64ba2df901",
+      "native_png_bytes": 372855,
+      "object_index_png_hashes": {
+        "bird-mask-0755.png": "ecfae630aaa5d8bc345e45913b15f2ef30ee21c773130129fb84322732cefb34",
+        "twig-mask-0755.png": "394d78c3416a25fd168b39bbf85c6575580058b10d437cfcc468ba684dda2b3c"
+      },
+      "whole_luma_mean": 158.7196073388203,
+      "whole_luma_deviation": 52.45757344981689,
+      "visible_bird_object_index_pixels": 295,
+      "bird_object_index_box": [
+        372,
+        98,
+        401,
+        122
+      ],
+      "bird_mask_mean_luma_if_visible": 160.9728813559322,
+      "body_rays": [
+        10,
+        12
+      ],
+      "bird_surface_rays": [
+        22,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {},
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "d4da8d52ccd08abc79308eb46e2302883b146fce38ff3f1563ae2d578b06fc4a",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.802837077046182,
+      "decoded_media_pts_ticks_1_over_30000": 47000
+    },
+    {
+      "native_frame": 756,
+      "shot": "B",
+      "native_source_time_numerator": 48,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "9c5d5129d861c0ce8376093ecf59cf36bac2813e67ee6521713a0bb8009410dd",
+      "png_sha256": "80bdf3f5243e665fbb14514c3d839e7edc6cba596aff087230fc5f4eff1fd00e",
+      "normalized_rgb_pixel_sha256": "68578d27a0ed4c815209771062b4feeff335fe9ae50e108da04b3ae600ae9f05",
+      "native_png_bytes": 372567,
+      "object_index_png_hashes": {
+        "bird-mask-0756.png": "d92ecfbaad97d75eeb441e8cd14d9dd4699d368c60b6855d632d0a68936f8ed0",
+        "twig-mask-0756.png": "647c9e75e31475324fedb6b4abdd358ba1d80f4c44ebd97e5c6b699fe67b851d"
+      },
+      "whole_luma_mean": 158.87809713648835,
+      "whole_luma_deviation": 52.380753609613826,
+      "visible_bird_object_index_pixels": 299,
+      "bird_object_index_box": [
+        327,
+        99,
+        357,
+        122
+      ],
+      "bird_mask_mean_luma_if_visible": 168.58528428093646,
+      "body_rays": [
+        11,
+        12
+      ],
+      "bird_surface_rays": [
+        22,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {},
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "22b8c14bb956020c7a54835fd244eda0e196832695663209077d7845238b2279",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.943731781550069,
+      "decoded_media_pts_ticks_1_over_30000": 48000
+    },
+    {
+      "native_frame": 757,
+      "shot": "B",
+      "native_source_time_numerator": 49,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "b756eb4c1c22cf5b4306ebb59215dd38f3bfa118a6194870d6533c1e0c7a0953",
+      "png_sha256": "c1c0a74bae34f64cf02a96dff98eec375ed15de97f524232fd6b629f5eca9782",
+      "normalized_rgb_pixel_sha256": "a935e7db1550880406bcafdbf7f1c95b4950b7f8bfbb40507b8ba904879a97e5",
+      "native_png_bytes": 372371,
+      "object_index_png_hashes": {
+        "bird-mask-0757.png": "89d13113fbd24f5b2b86acbe13e53c315c3965689236cf20b8fb33d07e36a0f6",
+        "twig-mask-0757.png": "8f90409e6042e006b83e5eec6d9dbaf8e0e7ca5899d3d732a36c64058e70c928"
+      },
+      "whole_luma_mean": 158.88993377057614,
+      "whole_luma_deviation": 52.357082038798985,
+      "visible_bird_object_index_pixels": 286,
+      "bird_object_index_box": [
+        273,
+        101,
+        303,
+        124
+      ],
+      "bird_mask_mean_luma_if_visible": 167.3986013986014,
+      "body_rays": [
+        10,
+        12
+      ],
+      "bird_surface_rays": [
+        22,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {},
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "0d41aa3787b7dfbf3a3ed6a27298661b4f192c0d01604c4ca51f1c782b44e896",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.589270404663924,
+      "decoded_media_pts_ticks_1_over_30000": 49000
+    },
+    {
+      "native_frame": 758,
+      "shot": "B",
+      "native_source_time_numerator": 50,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "cdc30e83abeb288eaf3fdc107a1bb471f5d06cfbfaba5fb6b6fbfb4664c97631",
+      "png_sha256": "a76f54109a51a3c5d18260c014459c8252f56c76a5994df542ad2eb97a86258b",
+      "normalized_rgb_pixel_sha256": "7e5f7e865c33ce520c4463ad89eeff74073b8773c0b2fb82abfd553182ad9216",
+      "native_png_bytes": 373280,
+      "object_index_png_hashes": {
+        "bird-mask-0758.png": "538159653c7f302114d85d400194046e9a8df9ef4fcd1355845a8fbecfd6ff56",
+        "twig-mask-0758.png": "04f062c204803fbef959553fdf0878b1b7701957932a8b1b49b10a14ff379105"
+      },
+      "whole_luma_mean": 158.80265667866942,
+      "whole_luma_deviation": 52.406595633334874,
+      "visible_bird_object_index_pixels": 287,
+      "bird_object_index_box": [
+        214,
+        103,
+        245,
+        125
+      ],
+      "bird_mask_mean_luma_if_visible": 173.20905923344947,
+      "body_rays": [
+        10,
+        12
+      ],
+      "bird_surface_rays": [
+        22,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {},
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "b9418998838b5208fa27ebd83b1346170eed52e43173dd64274527befeb644fd",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.955037937242799,
+      "decoded_media_pts_ticks_1_over_30000": 50000
+    },
+    {
+      "native_frame": 759,
+      "shot": "B",
+      "native_source_time_numerator": 51,
+      "native_source_time_denominator": 30,
+      "provenance": "published_signed_native_exact_reuse",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "7067ada2c29888aa73d64e704227d6eaf026238ed4733c33d582ff9c66ea80b2",
+      "png_sha256": "1df586316f06b6713fd5e3903a004ec343379f85772f57c4eb10f76d7fff63f7",
+      "normalized_rgb_pixel_sha256": "2d4c4db0c6f5329a38bdbb46256e87623d8b2767191f7a7602316387da3e1c76",
+      "native_png_bytes": 373950,
+      "object_index_png_hashes": {
+        "bird-mask-0759.png": "26ea7e9c9f16cfca422bfa1549b7c9354f745e0d5241c95529a0b533eca302e6",
+        "twig-mask-0759.png": "58230bc67a70116a16c248aae7a1a7d205666d87138252e7e453ba8d32113bbf"
+      },
+      "whole_luma_mean": 158.7809927983539,
+      "whole_luma_deviation": 52.43157645241341,
+      "visible_bird_object_index_pixels": 284,
+      "bird_object_index_box": [
+        157,
+        105,
+        189,
+        126
+      ],
+      "bird_mask_mean_luma_if_visible": 170.61267605633802,
+      "body_rays": [
+        10,
+        12
+      ],
+      "bird_surface_rays": [
+        22,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {},
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "f6e46e73fcd5639df5e56fd26609dd981b61728b6724b7df4c50820e8c63e258",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.830316572359396,
+      "decoded_media_pts_ticks_1_over_30000": 51000
+    },
+    {
+      "native_frame": 760,
+      "shot": "B",
+      "native_source_time_numerator": 52,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "80e14b982186da43b4fe01a60f2cb74870e7e5cad6c35c888e90746893b93060",
+      "png_sha256": "822ba4f072e579bac69edd44d9074f881dd72abdbd0f194572d36ca6e9406903",
+      "normalized_rgb_pixel_sha256": "7186a311028f4d6da2835990d603e40a1208c214e4564af9c68e84ae31de571f",
+      "native_png_bytes": 372944,
+      "object_index_png_hashes": {
+        "bird-mask-0760.png": "b4d17c9c2c53ddde8eff8216dc6c053fc9f4eb39d6ca210fffff5925c2611d08",
+        "twig-mask-0760.png": "d69e9598c3edf1879fcbf9071b14669a00417518b6ea9888f254924cfed41896"
+      },
+      "whole_luma_mean": 158.8546864283265,
+      "whole_luma_deviation": 52.45539791654268,
+      "visible_bird_object_index_pixels": 285,
+      "bird_object_index_box": [
+        109,
+        107,
+        140,
+        129
+      ],
+      "bird_mask_mean_luma_if_visible": 175.2877192982456,
+      "body_rays": [
+        12,
+        12
+      ],
+      "bird_surface_rays": [
+        22,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {},
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "92ceccbfa74e317fbd40857990a6568f8063f795b2922c4a8916381f0af1ceb5",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 5.007080189757659,
+      "decoded_media_pts_ticks_1_over_30000": 52000
+    },
+    {
+      "native_frame": 761,
+      "shot": "B",
+      "native_source_time_numerator": 53,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "35d8c607d4225c8f2f5c0300e473b8d793eecbce4e8827277ced419699d87c62",
+      "png_sha256": "76a6a7da6399ad140f2b0ea2b61001d1c1c4d3972ec8165f0eecdd7366918e9c",
+      "normalized_rgb_pixel_sha256": "60a329c69f5bc1d5885c908b60906ee890b06163eecbbeb689a663f1bc9f2fa7",
+      "native_png_bytes": 373284,
+      "object_index_png_hashes": {
+        "bird-mask-0761.png": "b53e0ef59d5ffbc643710c0f0803b6a338a1c99a8b3388f468594440b4f36bc2",
+        "twig-mask-0761.png": "9c035bf3635ea380bb3be250b1304285e85874fd20c543eee8863a745da6f6d1"
+      },
+      "whole_luma_mean": 158.73558599108367,
+      "whole_luma_deviation": 52.60661472252185,
+      "visible_bird_object_index_pixels": 297,
+      "bird_object_index_box": [
+        75,
+        108,
+        106,
+        129
+      ],
+      "bird_mask_mean_luma_if_visible": 176.91919191919192,
+      "body_rays": [
+        11,
+        12
+      ],
+      "bird_surface_rays": [
+        22,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {},
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "83ed497fb2cc7948fae12c747b458ef8b90e57df6d33214c1c4c1c00cf70899c",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 4.816049025491541,
+      "decoded_media_pts_ticks_1_over_30000": 53000
+    },
+    {
+      "native_frame": 762,
+      "shot": "B",
+      "native_source_time_numerator": 54,
+      "native_source_time_denominator": 30,
+      "provenance": "fresh_exact_r10_native_render",
+      "native_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "native_frame_receipt_sha256": "d58d4ac996fd90beaa9f251fbb6691774c9b8d8a9460f54e716679aa4f4f4748",
+      "png_sha256": "ec86ab06a123889b3708e525d78cb8c072bcc06ff1c3f697acac60f24294d42a",
+      "normalized_rgb_pixel_sha256": "34c48a27beabb9c3674cb29aeec70c8f7bbc8bf75ee495d7a2e7490521f971f9",
+      "native_png_bytes": 372723,
+      "object_index_png_hashes": {
+        "bird-mask-0762.png": "2d67b89d4a5edbbd72dd558cc48435fdddbf541467f0be075e2a8e5f6ae8d1dd",
+        "twig-mask-0762.png": "6fbc68ea77938a9e865380d051563f0a8de872e4df853b33b2b28bd1219d2708"
+      },
+      "whole_luma_mean": 158.72045396090536,
+      "whole_luma_deviation": 52.65064417276346,
+      "visible_bird_object_index_pixels": 307,
+      "bird_object_index_box": [
+        62,
+        108,
+        93,
+        130
+      ],
+      "bird_mask_mean_luma_if_visible": 178.06840390879478,
+      "body_rays": [
+        10,
+        12
+      ],
+      "bird_surface_rays": [
+        22,
+        24
+      ],
+      "native_leaf_or_other_bird_occluder_counts": {},
+      "true_mask_twig_pixels_near_perch_if_sampled": null,
+      "decoded_rgb_sha256": "d69391075fd1928c993990c1e155f335836e3d223c00f950e62b0bb74bfc3906",
+      "rgb_lossy_encode_mean_abs_error_per_channel": 5.021224494170096,
+      "decoded_media_pts_ticks_1_over_30000": 54000
+    }
+  ]
+}
