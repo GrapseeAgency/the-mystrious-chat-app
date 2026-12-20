@@ -5,6 +5,8 @@ package app.pulse.android.mirror
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -1374,6 +1376,52 @@ private class ReaderMediaOpenIssue(cause:Exception):Exception(cause)
 private data class ReaderPickedMedia(val review:UpdateMediaPickReview,val uri:Uri,val key:String=UUID.randomUUID().toString())
 private data class ReaderEmojiVisit(val account:String,val draft:String,val part:String?)
 
+/** Make the destination of a reply or quote clear without retaining the original post,
+ * borrowing another user's identity, or granting new access to the source. */
+@Composable
+private fun ReaderCompositionContext(kind: UpdatePublicationKind) {
+    val description = when (kind) {
+        UpdatePublicationKind.Reply -> "In the original post’s discussion"
+        UpdatePublicationKind.Quote -> "A separate update quoting the original"
+        else -> return
+    }
+    Text(description, style = MaterialTheme.typography.bodySmall,
+        color = if (app.pulse.ui.LocalPulseHighContrast.current) MaterialTheme.colorScheme.onSurface
+            else MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun ReaderAudienceOptions(kind: UpdatePublicationKind, audience: String, enabled: Boolean, choose: (String) -> Unit) {
+    val color = MaterialTheme.colorScheme
+    val label = when (kind) {
+        UpdatePublicationKind.Reply -> "Reply audience"
+        UpdatePublicationKind.Repost -> "Repost audience"
+        UpdatePublicationKind.Quote -> "Quote audience"
+        UpdatePublicationKind.Post -> "Post audience"
+    }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(label, style = MaterialTheme.typography.labelLarge, color = color.onSurface,
+            modifier = Modifier.semantics { heading() })
+        FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            listOf("connections" to "Connections", "public" to "Public").forEach { (value, title) ->
+                val chosen = value == audience
+                Row(Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp))
+                    .background(if (chosen) color.surfaceContainerHigh else Color.Transparent)
+                    .selectable(selected = chosen, enabled = enabled, role = Role.RadioButton, onClick = { choose(value) })
+                    .padding(horizontal = 12.dp, vertical = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    RadioButton(selected = chosen, onClick = null, enabled = enabled,
+                        colors = RadioButtonDefaults.colors(selectedColor = readerAccent(),
+                            unselectedColor = color.onSurfaceVariant))
+                    Text(title, style = MaterialTheme.typography.bodyMedium, color = color.onSurface,
+                        fontWeight = if (chosen) FontWeight.SemiBold else FontWeight.Normal)
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground:Boolean,mediaEntryEpoch:String?,buffer:ReaderPostBuffer,onClose:()->Unit,onPosted:(String?)->Unit) {
     val scope=rememberCoroutineScope();var body by buffer::body;var audience by remember{mutableStateOf("connections")}
@@ -1657,16 +1705,17 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
                 }
                 Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(6.dp)){
                     Text("You",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold)
+                    ReaderCompositionContext(actualTarget.kind)
                     if(target.kind==UpdatePublicationKind.Repost)Text("Share the original post with your audience.") else {
                         val prompt=when(actualTarget.kind){UpdatePublicationKind.Reply->"Write your reply…";UpdatePublicationKind.Quote->"Add your thoughts…";else->"What’s happening?"}
                         val fieldClient=client;val fieldOwner=reader.attachmentSessionKey();val fieldLease=buffer.state.field
                         androidx.compose.foundation.text.BasicTextField(value=body,onValueChange={
                             if(fieldOwner!=null && reader.attachmentSessionKey()==fieldOwner && client==fieldClient && buffer.state.field==fieldLease && !working && !frozen)body=it
                         },minLines=3,maxLines=10,enabled=!frozen&&!working,
-                            textStyle=MaterialTheme.typography.titleLarge.copy(color=MaterialTheme.colorScheme.onSurface),
+                            textStyle=MaterialTheme.typography.bodyLarge.copy(color=MaterialTheme.colorScheme.onSurface),
                             cursorBrush=androidx.compose.ui.graphics.SolidColor(readerAccent()),
                             modifier=Modifier.fillMaxWidth().semantics{contentDescription=prompt},decorationBox={input->
-                                Box{if(body.isEmpty())Text(prompt,style=MaterialTheme.typography.titleLarge,color=MaterialTheme.colorScheme.onSurfaceVariant);input()}
+                                Box{if(body.isEmpty())Text(prompt,style=MaterialTheme.typography.bodyLarge,color=if(app.pulse.ui.LocalPulseHighContrast.current) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant);input()}
                             })
                         val len=body.codePointCount(0,body.length)
                         if(len>=4500)Text("$len / 5000",style=MaterialTheme.typography.labelSmall)
@@ -1744,7 +1793,7 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
                         TextButton(onClick={queue=queue.drop(1);stageFailed=false;error=null}){Text("Remove attachment")}} }
             }
             if(draftLanguage!=null || draftTopics.isNotEmpty())Text("Labels: "+(listOfNotNull(draftLanguage)+draftTopics).joinToString(),style=MaterialTheme.typography.bodySmall)
-            FlowRow{listOf("connections","public").forEach{a->TextButton(enabled=!frozen&&!working&&plan.root==null,onClick={audience=a},modifier=Modifier.semantics{selected=a==audience}){Text((if(a==audience)"✓ " else "")+if(a=="public")"Public" else "Connections")}}}
+            ReaderAudienceOptions(actualTarget.kind, audience, enabled=!frozen&&!working&&plan.root==null) { audience=it }
             error?.let{Text(it)}
         }
     },dismissButton={TextButton(onClick={closeEditor()},enabled=!working){Text("Close")}},confirmButton={
