@@ -1,0 +1,163 @@
+{
+  "geometry": {
+    "actual_floor_faces_and_materials": [
+      [
+        0,
+        0,
+        "Meadow • ground"
+      ]
+    ],
+    "basal_vertices": 953,
+    "checks": {
+      "base_and_leader_in_native_crop": true,
+      "live_leaf_donor_fits": true,
+      "positive_and_negative_grade_on_connected_stem_edges": true,
+      "real_floor_and_stem_both_first_hit_in_original_camera": true,
+      "real_floor_first_hit_at_base_from_above": true
+    },
+    "downward_ray_first_hit_owners": {
+      "Hummocks • 01 only": 4,
+      "Orchard floor • 01 only": 4,
+      "trunk": 1
+    },
+    "leader_height_m": 0.3380095176398754,
+    "matched_floor_vertices": 953,
+    "max_same_ray_loop_point_delta_m": 4.0482440171323776e-07,
+    "native_nursery_flush_donor_parts_inside_frustum": 16,
+    "nearest_sample_signed_m": -0.004475941648706794,
+    "original_ray_first_hit_owners": {
+      "01 · Afterlight / settled blade 4": 1,
+      "01 · Afterlight / settled blade 7": 2,
+      "Hummocks • 01 only": 13,
+      "Orchard floor • 01 only": 7,
+      "trunk": 2
+    },
+    "same_ray_comparison_limit_m": 2e-05,
+    "sample_edge_endpoints_straddling_actual_floor_count": 112,
+    "signed_vertical_min_max_m": [
+      -0.03187446319498122,
+      0.04486007220111787
+    ],
+    "stem_floor_center_in_original_camera_ndc_xyz": [
+      0.03131309401749687,
+      -0.6034941447976279,
+      0.9962129376469964
+    ]
+  },
+  "image_outcome": {
+    "limits": "No photographic approval, mature root visibility, biological uptake/attachment, runtime app, customer APK or device result.",
+    "native_image_retained": false,
+    "observed_exit": "Blender received SIGKILL after completed geometry admission when proceeding to render. No definitive OOM attribution; no PNG/EXR produced or retained.",
+    "private_image_review": false
+  },
+  "input": {
+    "bytes": 103964138,
+    "commit": "e61e1e44f10e8cec011ff05e6fff7f66e6aea969",
+    "git_blob": "fe4bbe439e58b1a793a4e696d2ec31e64f81e1a4",
+    "path": "assets/tree-birds/tree/reconstruction/r10/magnolia/Master/Magnolia-R10-Lower-Bough-Succession.blend",
+    "repository": "GrapseeAgency/the-mystrious-chat-app",
+    "sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+    "source_reverified_byte_identical_after_run": true
+  },
+  "pose": {
+    "authored_raster_px": [
+      1240,
+      1180
+    ],
+    "evaluated_camera_projection": [
+      [
+        3.777777671813965,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        3.9698679447174072,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0000059604644775,
+        -0.006000017747282982
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "evaluated_camera_transform_world": [
+      [
+        0.9902673363685608,
+        0.011388910003006458,
+        -0.1387113481760025,
+        -0.22798816859722137
+      ],
+      [
+        -0.1391780972480774,
+        0.08103327453136444,
+        -0.9869463443756104,
+        -1.535743236541748
+      ],
+      [
+        -8.385303118529919e-09,
+        0.9966463446617126,
+        0.08182969689369202,
+        0.36710813641548157
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "evaluated_lens_mm": 68.0,
+    "frame": 1258,
+    "full_frame_ray_sample_spacing_reference_px": [
+      471,
+      448
+    ],
+    "original_camera_name": "First Wood • orchard",
+    "original_camera_type": "PERSP",
+    "original_color_view": [
+      "AgX",
+      "AgX - Medium High Contrast",
+      0.11999999731779099,
+      1.0
+    ],
+    "original_world": "Meadow • cool skylight",
+    "scene": "01 • Magnolia | Orchard",
+    "view_layer": "ViewLayer"
+  },
+  "runtime": {
+    "executable_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "pinned_executable_note": "Exact observed executable SHA-256 pinned before launch; not a new upstream build/signature attestation.",
+    "reported_build_hash": "Unknown",
+    "software": "Blender 4.3.2",
+    "threads": 2
+  },
+  "schema": "anuxeve.magnolia-r11.orchard-f1258.native-geometry-receipt.v1",
+  "soil": {
+    "authored_collection": "03   /   Light & cameras",
+    "authored_mesh_id": "Plane.001",
+    "exclusive_scene_owner": "01 • Magnolia | Orchard",
+    "name": "Orchard floor • 01 only"
+  },
+  "verdict": "Authenticated evaluated stem/soil crossing and camera-ray witnesses; no render pixels",
+  "verification_method": {
+    "crossings": "After signed endpoint tests, each counted native living stem mesh edge hits the evaluated Orchard floor when traced along that edge. Counts represent mesh edges, not distinct biological roots.",
+    "executed_combined_script_sha256": "1403f2f7bca5896d00882968ab95ff3b16821095a79cce7a5ad5b2d5a57ab99f",
+    "executed_geometry_payload_sha256": "bf994db787310eee735f959170dbeaaf9d8a254f13ab80b229792ad846d4889a",
+    "portable_read_only_reproducer": "verify_orchard_f1258_native_geometry.py",
+    "reproducer_bytes": 14023,
+    "reproducer_sha256": "4330329d1b3157c032f79320a01c01d80a941c709341db511b82c933c28ec3b1",
+    "signed_clearance": "Vertex z minus intersected authored evaluated upward-facing floor z at the same world XY. Using actual loop triangles and exact object transform, never a replacement world-z plane.",
+    "validation_note": "Portable no-render extraction statically checked against the exact executed geometry core; that extraction itself was not separately rerun.",
+    "visibility": "Uncropped, evaluated perspective camera first-hit sample beside the contact zone. Camera rays and frustum-fit are geometric witnesses, not rendered visibility or art acceptance."
+  }
+}
