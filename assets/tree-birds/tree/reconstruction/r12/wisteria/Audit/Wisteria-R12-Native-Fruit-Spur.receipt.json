@@ -1,0 +1,534 @@
+{
+  "schema": "anuxeve-wisteria-r12-native-one-fruit-spur-observation-v1",
+  "status": "native read-only evidence; not a new editable master",
+  "plant": "Wisteria floribunda",
+  "botanical_context": "The Japanese wisteria fruit is a hanging velvety pod that ripens in autumn and may persist into winter; not every pod is expected to persist.",
+  "species_reference": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=368417",
+  "source_master": {
+    "commit": "132e22928a3ee7e3981af66b7e35f8f9a3cb076b",
+    "path": "assets/tree-birds/tree/reconstruction/r10/wisteria/Master/Wisteria-R10-Living-Bark.blend",
+    "bytes": 104719949,
+    "sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+    "runtime": "Blender 4.3.2",
+    "scene": "Ochiba • Japanese wisteria",
+    "clock": "Original compressed art timeline, not elapsed real seasons."
+  },
+  "native_metadata": {
+    "attached_canopy_pod_actors_with_visibility_tracks": 68,
+    "unparented_noncanopy_name_matches": 72,
+    "unparented_unkeyed_name_matches": 68,
+    "unparented_keyed_raised_seams": 4,
+    "name_matches_not_visible_yield": 140,
+    "metadata_output_sha256": "9d6e35b61b430a01c363cb6376bf4b12951a14ee859182b540b676980d051004",
+    "measurement_wall_seconds": 26.648
+  },
+  "native_five_pose": {
+    "full_output_sha256": "7f16f085d20f5d3e3b2f0dcbd0ec750e387d31ebbb19d5f835e7c87bbb544e3f",
+    "measurement_wall_seconds": 44.509,
+    "scene_cameras_unchanged": 76,
+    "pod": "A · arm0.side0.shoot0__n2__pod__9",
+    "pod_mesh": "arm0.side0.shoot0__n2__pod__9.001",
+    "same_shoot": "A · arm0.side0.shoot0",
+    "matching_floral_axis": "A · arm0.side0.shoot0__n2__raceme__9",
+    "pod_phase_author_tags": {
+      "Grain · floral axis": "A · arm0.side0.shoot0__n2__raceme__9",
+      "Grain · variation id": 2,
+      "Grain · open": 975,
+      "Grain · speed": 1.0162086819008265,
+      "Grain · transfer": 993,
+      "Grain · ripe": 850.0949759107573
+    }
+  },
+  "source_sha256": {
+    "inspect_native_fruit_inventory.py": "0a0e0262b8a336e8b47a7edad1630756e76c4ac2cf41c016b1a52d1eb2b81bd5",
+    "verify_native_same_fruit_spur.py": "eedbdeb92d87a05ea811fee08be09114efa8bc322ae0936cda20dc9220bab77d"
+  },
+  "material_node_attributes_inventory_only": [
+    [
+      "Grain · Dry rim",
+      "Grain · rest"
+    ],
+    [
+      "Grain · Dry rim",
+      "Grain · season"
+    ],
+    [
+      "Grain · Outer velvet",
+      "Grain · rest"
+    ],
+    [
+      "Grain · Outer velvet",
+      "Grain · season"
+    ],
+    [
+      "Grain · Papery lining",
+      "Grain · rest"
+    ],
+    [
+      "Grain · Papery lining",
+      "Grain · season"
+    ],
+    [
+      "Grain · Short pile",
+      "Grain · rest"
+    ],
+    [
+      "Grain · Short pile",
+      "Grain · season"
+    ]
+  ],
+  "conclusions": [
+    "One original evaluated canopy pod lengthens from 125.78 mm to 153.83 mm and still measures 153.61 mm after all seven local leaf objects are absent; its first and fifth nearest mesh vertices stay within 0.038 mm and 0.139 mm of the exact same indexed shoot. Distances are geometric proximity, not a force or penetration measure.",
+    "Measured color values are original evaluated Object RGBA inputs, not rendered material appearance or a colorimetric ripeness claim. Native ripe/open/transfer timing labels are original actor metadata.",
+    "At f994 the attached pod is still in the graph but contributes zero direct vertices and no measured mesh instances. The separate authored spent shell is evaluated. All three identical seed geometries move from 4.93–5.00 m at f978 to object z=0.02063–0.02078 m by f1005. Actual ground contact and continuous seed dynamics were not tested.",
+    "At f1005 the same spur carries an evaluated stalk remnant and the original floral axis with 19 evaluated child floret meshes. This is not a claim of full petal opening.",
+    "No reproducible gap requiring a pod edit was established. These five poses do not establish continuous timing, total crop, rendered appearance, media, mobile performance, or app behavior."
+  ],
+  "scope_markers": {
+    "authoring": false,
+    "master_save": false,
+    "render": false,
+    "camera_change": false
+  },
+  "initial_probe_rejection": "The first diagnostic assumed that flag-visible related actors always have direct vertices; it exited before complete evaluation. The retained successful probe separates original empty geometry from graph/flags and checks native mesh instances without editing the source.",
+  "frames": [
+    {
+      "frame": 810,
+      "primary_pod": {
+        "actual_evaluated_visible": true,
+        "direct_visible_flags": true,
+        "graph_present": true,
+        "hide_render": false,
+        "hide_viewport": false,
+        "native_instance_mesh_count": 0,
+        "native_geometry_vertices": 7272,
+        "faces": 6297,
+        "object_rgba": [
+          0.10900464653968811,
+          0.1644001454114914,
+          0.027138950303196907,
+          1.0
+        ],
+        "local_geometry_coordinate_sha256": "447cff77cef42c49c142852b5bed5fd69aece466e489976bb023a86911e8ffe5",
+        "world_geometry_coordinate_sha256": "73b958fd9004b7f6bf807a379b63b9d64b5a244355295bdcf3141aa69306cded",
+        "same_shoot_exact_bark_clearance_mm": {
+          "minimum_mm": 0.001524367689853534,
+          "fifth_smallest_mm": 0.019083938241237774,
+          "median_mm": 65.13205170631409
+        },
+        "native_pca_major_axis_extent_mm": 125.77797617177566
+      },
+      "native_same_shoot_world_vertices_sha256": "2077dfe64cf25143adeacd2ebd64e0811e4c143c3940ca2c3efacf8faf473682",
+      "native_same_shoot_leaf_presence_and_flags": [
+        "A · arm0.side0.shoot0__n0__leaf__9",
+        "A · arm0.side0.shoot0__n1__leaf__9",
+        "A · arm0.side0.shoot0__n2__leaf__9",
+        "A · arm0.side0.shoot0__n3__leaf__9",
+        "A · arm0.side0.shoot0__n4__leaf__9",
+        "A · arm0.side0.shoot0__n5__leaf__9",
+        "A · arm0.side0.shoot0__n6__leaf__9"
+      ],
+      "original_observed_native_camera": "20 · Wisteria | full specimen",
+      "native_flower_axis": {
+        "actual_evaluated_visible": false
+      },
+      "same_axis_evaluated_floret_count": 0,
+      "seed_shell_remnant_actors": {
+        "Grain · 02 / 1": {
+          "actual_evaluated_visible": false
+        },
+        "Grain · 02 / 2": {
+          "actual_evaluated_visible": false
+        },
+        "Grain · 02 / 3": {
+          "actual_evaluated_visible": false
+        },
+        "Grain · spent shell 02": {
+          "actual_evaluated_visible": false
+        },
+        "Nodo · stalk remnant 02": {
+          "actual_evaluated_visible": false
+        }
+      }
+    },
+    {
+      "frame": 904,
+      "primary_pod": {
+        "actual_evaluated_visible": true,
+        "direct_visible_flags": true,
+        "graph_present": true,
+        "hide_render": false,
+        "hide_viewport": false,
+        "native_instance_mesh_count": 0,
+        "native_geometry_vertices": 7272,
+        "faces": 6297,
+        "object_rgba": [
+          0.1758442372083664,
+          0.07019968330860138,
+          0.036127664148807526,
+          1.0
+        ],
+        "local_geometry_coordinate_sha256": "a6f944b7fc793ce37aa44f2eef3edd9fa30e7b7317533961375771bc802a94d6",
+        "world_geometry_coordinate_sha256": "4e1b0521ae8db2074455fc9de72ae2189328f15fd20a73a73db4c1f3a31d9795",
+        "same_shoot_exact_bark_clearance_mm": {
+          "minimum_mm": 0.03679795190691948,
+          "fifth_smallest_mm": 0.13346399646252394,
+          "median_mm": 79.7850638628006
+        },
+        "native_pca_major_axis_extent_mm": 153.83389185444685
+      },
+      "native_same_shoot_world_vertices_sha256": "1cb40bcde89e42afd5d64ef89ccf705251d0c2493fd322c1ee60b30f0317cda9",
+      "native_same_shoot_leaf_presence_and_flags": [
+        "A · arm0.side0.shoot0__n0__leaf__9",
+        "A · arm0.side0.shoot0__n1__leaf__9",
+        "A · arm0.side0.shoot0__n2__leaf__9",
+        "A · arm0.side0.shoot0__n4__leaf__9",
+        "A · arm0.side0.shoot0__n5__leaf__9",
+        "A · arm0.side0.shoot0__n6__leaf__9"
+      ],
+      "original_observed_native_camera": "20 · Wisteria | full specimen",
+      "native_flower_axis": {
+        "actual_evaluated_visible": false
+      },
+      "same_axis_evaluated_floret_count": 0,
+      "seed_shell_remnant_actors": {
+        "Grain · 02 / 1": {
+          "actual_evaluated_visible": true,
+          "local_geometry_coordinate_sha256": "a55ef7e635fa7e8f6444fdb037bd8b187be3cf3006f5030c1fb7611353e0b2ac",
+          "world_origin": [
+            -1.8148012161254883,
+            0.14635038375854492,
+            5.003708362579346
+          ],
+          "native_geometry_vertices": 410,
+          "same_shoot_exact_bark_clearance_mm": {
+            "minimum_mm": 42.955514043569565,
+            "fifth_smallest_mm": 43.17821189761162,
+            "median_mm": 48.737090080976486
+          }
+        },
+        "Grain · 02 / 2": {
+          "actual_evaluated_visible": true,
+          "local_geometry_coordinate_sha256": "fcc7efb223a54be052939b9e37f331f1afaf3738de63418bd77714a8bd5c9b9f",
+          "world_origin": [
+            -1.8215956687927246,
+            0.14550620317459106,
+            4.968687534332275
+          ],
+          "native_geometry_vertices": 410,
+          "same_shoot_exact_bark_clearance_mm": {
+            "minimum_mm": 77.3039385676384,
+            "fifth_smallest_mm": 77.54247635602951,
+            "median_mm": 82.98667520284653
+          }
+        },
+        "Grain · 02 / 3": {
+          "actual_evaluated_visible": true,
+          "local_geometry_coordinate_sha256": "8357de616418d77010baa68778cb9bf951d05e341a90cb50c04b4e869d1525bc",
+          "world_origin": [
+            -1.8158538341522217,
+            0.14835870265960693,
+            4.933551788330078
+          ],
+          "native_geometry_vertices": 410,
+          "same_shoot_exact_bark_clearance_mm": {
+            "minimum_mm": 111.03104054927826,
+            "fifth_smallest_mm": 111.22827976942062,
+            "median_mm": 117.25238710641861
+          }
+        },
+        "Grain · spent shell 02": {
+          "actual_evaluated_visible": false
+        },
+        "Nodo · stalk remnant 02": {
+          "actual_evaluated_visible": false
+        }
+      }
+    },
+    {
+      "frame": 978,
+      "primary_pod": {
+        "actual_evaluated_visible": true,
+        "direct_visible_flags": true,
+        "graph_present": true,
+        "hide_render": false,
+        "hide_viewport": false,
+        "native_instance_mesh_count": 0,
+        "native_geometry_vertices": 7272,
+        "faces": 6297,
+        "object_rgba": [
+          0.08748799562454224,
+          0.031103244051337242,
+          0.01113801822066307,
+          1.0
+        ],
+        "local_geometry_coordinate_sha256": "32fb51db63ce6aa3f3ed81c4037d3872b0303f7b5e1baa19dbcbfbb0c90a786a",
+        "world_geometry_coordinate_sha256": "64474adf47ff6e78626a367c55717eba4fa7234bec85bed1dd459b300cb54f96",
+        "same_shoot_exact_bark_clearance_mm": {
+          "minimum_mm": 0.03710613236762583,
+          "fifth_smallest_mm": 0.13846345245838165,
+          "median_mm": 80.01788705587387
+        },
+        "native_pca_major_axis_extent_mm": 153.61329686675163
+      },
+      "native_same_shoot_world_vertices_sha256": "74d6f4a059c3393dd011a111f3911050f1d5de43fcab3e7ac3afcb5778c93813",
+      "native_same_shoot_leaf_presence_and_flags": [],
+      "original_observed_native_camera": "20 · Wisteria | full specimen",
+      "native_flower_axis": {
+        "actual_evaluated_visible": false
+      },
+      "same_axis_evaluated_floret_count": 0,
+      "seed_shell_remnant_actors": {
+        "Grain · 02 / 1": {
+          "actual_evaluated_visible": true,
+          "local_geometry_coordinate_sha256": "a55ef7e635fa7e8f6444fdb037bd8b187be3cf3006f5030c1fb7611353e0b2ac",
+          "world_origin": [
+            -1.81851065158844,
+            0.16903531551361084,
+            4.999752521514893
+          ],
+          "native_geometry_vertices": 410,
+          "same_shoot_exact_bark_clearance_mm": {
+            "minimum_mm": 42.42372140288353,
+            "fifth_smallest_mm": 42.64610633254051,
+            "median_mm": 48.15659672021866
+          }
+        },
+        "Grain · 02 / 2": {
+          "actual_evaluated_visible": true,
+          "local_geometry_coordinate_sha256": "fcc7efb223a54be052939b9e37f331f1afaf3738de63418bd77714a8bd5c9b9f",
+          "world_origin": [
+            -1.8271790742874146,
+            0.16821451485157013,
+            4.965452194213867
+          ],
+          "native_geometry_vertices": 410,
+          "same_shoot_exact_bark_clearance_mm": {
+            "minimum_mm": 76.17644220590591,
+            "fifth_smallest_mm": 76.41049474477768,
+            "median_mm": 81.73799514770508
+          }
+        },
+        "Grain · 02 / 3": {
+          "actual_evaluated_visible": true,
+          "local_geometry_coordinate_sha256": "8357de616418d77010baa68778cb9bf951d05e341a90cb50c04b4e869d1525bc",
+          "world_origin": [
+            -1.8228057622909546,
+            0.17077013850212097,
+            4.930237293243408
+          ],
+          "native_geometry_vertices": 410,
+          "same_shoot_exact_bark_clearance_mm": {
+            "minimum_mm": 109.63564366102219,
+            "fifth_smallest_mm": 109.82441157102585,
+            "median_mm": 115.80337584018707
+          }
+        },
+        "Grain · spent shell 02": {
+          "actual_evaluated_visible": false
+        },
+        "Nodo · stalk remnant 02": {
+          "actual_evaluated_visible": false
+        }
+      }
+    },
+    {
+      "frame": 994,
+      "primary_pod": {
+        "actual_evaluated_visible": false,
+        "direct_visible_flags": true,
+        "graph_present": true,
+        "hide_render": false,
+        "hide_viewport": false,
+        "native_instance_mesh_count": 0,
+        "visible_flags_but_empty_direct_geometry": true,
+        "native_geometry_vertices": 0,
+        "object_rgba": [
+          0.08699999749660492,
+          0.03099999949336052,
+          0.010999999940395355,
+          1.0
+        ]
+      },
+      "native_same_shoot_world_vertices_sha256": "48bf0c11a155a3f703102782dbc4ff4526db8bd6d746fcd7ce2f20ebd9917fc3",
+      "native_same_shoot_leaf_presence_and_flags": [],
+      "original_observed_native_camera": "20 · Wisteria | full specimen",
+      "native_flower_axis": {
+        "actual_evaluated_visible": false
+      },
+      "same_axis_evaluated_floret_count": 0,
+      "seed_shell_remnant_actors": {
+        "Grain · 02 / 1": {
+          "actual_evaluated_visible": true,
+          "local_geometry_coordinate_sha256": "a55ef7e635fa7e8f6444fdb037bd8b187be3cf3006f5030c1fb7611353e0b2ac",
+          "world_origin": [
+            -1.8153997659683228,
+            0.30675503611564636,
+            2.4792428016662598
+          ],
+          "native_geometry_vertices": 410,
+          "same_shoot_exact_bark_clearance_mm": {
+            "minimum_mm": 2464.7727012634277,
+            "fifth_smallest_mm": 2464.8351669311523,
+            "median_mm": 2466.5493965148926
+          }
+        },
+        "Grain · 02 / 2": {
+          "actual_evaluated_visible": true,
+          "local_geometry_coordinate_sha256": "fcc7efb223a54be052939b9e37f331f1afaf3738de63418bd77714a8bd5c9b9f",
+          "world_origin": [
+            -1.8246667385101318,
+            -0.03393784165382385,
+            2.326692581176758
+          ],
+          "native_geometry_vertices": 410,
+          "same_shoot_exact_bark_clearance_mm": {
+            "minimum_mm": 2587.4812602996826,
+            "fifth_smallest_mm": 2587.622880935669,
+            "median_mm": 2594.8898792266846
+          }
+        },
+        "Grain · 02 / 3": {
+          "actual_evaluated_visible": true,
+          "local_geometry_coordinate_sha256": "8357de616418d77010baa68778cb9bf951d05e341a90cb50c04b4e869d1525bc",
+          "world_origin": [
+            -1.825214147567749,
+            0.4253409504890442,
+            2.154184579849243
+          ],
+          "native_geometry_vertices": 410,
+          "same_shoot_exact_bark_clearance_mm": {
+            "minimum_mm": 2802.7713298797607,
+            "fifth_smallest_mm": 2802.88028717041,
+            "median_mm": 2805.7267665863037
+          }
+        },
+        "Grain · spent shell 02": {
+          "actual_evaluated_visible": true,
+          "local_geometry_coordinate_sha256": "25cbb2f2142396db7371fdfa51efcdf9ea4d56266f56a8f197ef7cbe4f2a27a6",
+          "world_origin": [
+            -1.7979249954223633,
+            0.17966020107269287,
+            4.980318069458008
+          ],
+          "native_geometry_vertices": 7272,
+          "same_shoot_exact_bark_clearance_mm": {
+            "minimum_mm": 57.940397411584854,
+            "fifth_smallest_mm": 58.430265635252,
+            "median_mm": 121.86142057180405
+          }
+        },
+        "Nodo · stalk remnant 02": {
+          "actual_evaluated_visible": false
+        }
+      }
+    },
+    {
+      "frame": 1005,
+      "primary_pod": {
+        "actual_evaluated_visible": false,
+        "direct_visible_flags": false,
+        "graph_present": false,
+        "hide_render": true,
+        "hide_viewport": true,
+        "native_instance_mesh_count": 0,
+        "object_rgba": [
+          0.08699999749660492,
+          0.03099999949336052,
+          0.010999999940395355,
+          1.0
+        ]
+      },
+      "native_same_shoot_world_vertices_sha256": "9d15c3118f949878468d83fc573920774fc202179349f16d753ac29f9ea8639a",
+      "native_same_shoot_leaf_presence_and_flags": [],
+      "original_observed_native_camera": "20 · Wisteria | full specimen",
+      "native_flower_axis": {
+        "actual_evaluated_visible": true,
+        "native_geometry_vertices": 65,
+        "same_shoot_exact_bark_clearance_mm": {
+          "minimum_mm": 0.03912049942300655,
+          "fifth_smallest_mm": 0.06381122511811554,
+          "median_mm": 1.3538372004404664
+        }
+      },
+      "same_axis_evaluated_floret_count": 19,
+      "seed_shell_remnant_actors": {
+        "Grain · 02 / 1": {
+          "actual_evaluated_visible": true,
+          "local_geometry_coordinate_sha256": "a55ef7e635fa7e8f6444fdb037bd8b187be3cf3006f5030c1fb7611353e0b2ac",
+          "world_origin": [
+            -1.8145174980163574,
+            0.38410788774490356,
+            0.020663611590862274
+          ],
+          "native_geometry_vertices": 410,
+          "same_shoot_exact_bark_clearance_mm": {
+            "minimum_mm": 4918.637752532959,
+            "fifth_smallest_mm": 4918.709754943848,
+            "median_mm": 4920.3009605407715
+          }
+        },
+        "Grain · 02 / 2": {
+          "actual_evaluated_visible": true,
+          "local_geometry_coordinate_sha256": "fcc7efb223a54be052939b9e37f331f1afaf3738de63418bd77714a8bd5c9b9f",
+          "world_origin": [
+            -1.825277328491211,
+            -0.13156306743621826,
+            0.02063053846359253
+          ],
+          "native_geometry_vertices": 410,
+          "same_shoot_exact_bark_clearance_mm": {
+            "minimum_mm": 4899.777412414551,
+            "fifth_smallest_mm": 4899.847030639648,
+            "median_mm": 4901.113986968994
+          }
+        },
+        "Grain · 02 / 3": {
+          "actual_evaluated_visible": true,
+          "local_geometry_coordinate_sha256": "8357de616418d77010baa68778cb9bf951d05e341a90cb50c04b4e869d1525bc",
+          "world_origin": [
+            -1.8286782503128052,
+            0.5359616279602051,
+            0.020775001496076584
+          ],
+          "native_geometry_vertices": 410,
+          "same_shoot_exact_bark_clearance_mm": {
+            "minimum_mm": 4933.9189529418945,
+            "fifth_smallest_mm": 4933.987140655518,
+            "median_mm": 4935.513496398926
+          }
+        },
+        "Grain · spent shell 02": {
+          "actual_evaluated_visible": true,
+          "local_geometry_coordinate_sha256": "25cbb2f2142396db7371fdfa51efcdf9ea4d56266f56a8f197ef7cbe4f2a27a6",
+          "world_origin": [
+            -1.8267407417297363,
+            0.09056691080331802,
+            3.175082206726074
+          ],
+          "native_geometry_vertices": 7272,
+          "same_shoot_exact_bark_clearance_mm": {
+            "minimum_mm": 1685.9614849090576,
+            "fifth_smallest_mm": 1686.1530542373657,
+            "median_mm": 1737.4573945999146
+          }
+        },
+        "Nodo · stalk remnant 02": {
+          "actual_evaluated_visible": true,
+          "local_geometry_coordinate_sha256": "38c98ea9c69cd52bb143b88313d5d92054c08cab498447ad98734d16722348c9",
+          "world_origin": [
+            -1.7951610088348389,
+            0.1695319563150406,
+            5.040521144866943
+          ],
+          "native_geometry_vertices": 119,
+          "same_shoot_exact_bark_clearance_mm": {
+            "minimum_mm": 0.011058077689085621,
+            "fifth_smallest_mm": 0.09634985326556489,
+            "median_mm": 0.4764195764437318
+          }
+        }
+      }
+    }
+  ]
+}
