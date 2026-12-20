@@ -1,0 +1,57 @@
+{
+  "binary_buffer_bytes": 1129608,
+  "decoder": "pygltflib 1.16.5",
+  "glb_bytes": 1142604,
+  "glb_sha256": "4448759196907f93a52a1ad3a3f99e1d9cb39c7aa2b3e01915cf074e6fdda382",
+  "limitation": "Exact prototype data decode only; no actual tree, site/chord scale, mobile rendering, material appearance, motion or original seat.",
+  "provenance_bytes": 54404,
+  "provenance_sha256": "4eeb8e382e19606d7150d89a97da96e113d47f0364609be6c36dc72e969e1088",
+  "schema": "maple-r11-detached-glb-independent-decode/1",
+  "slots": [
+    {
+      "anchor_is_detached_local_zero": true,
+      "decoded_payload_bytes": {
+        "authored_point_fields": 339048,
+        "indices": 24372,
+        "positions": 29916
+      },
+      "neutral_material_mapping_and_winding_exact": true,
+      "open_edges": 876,
+      "original_world_seat_verified": false,
+      "slot": 4,
+      "source_fields": 12,
+      "triangle_rows": 4062,
+      "vertex_rows": 2493
+    },
+    {
+      "anchor_is_detached_local_zero": true,
+      "decoded_payload_bytes": {
+        "authored_point_fields": 339048,
+        "indices": 24372,
+        "positions": 29916
+      },
+      "neutral_material_mapping_and_winding_exact": true,
+      "open_edges": 876,
+      "original_world_seat_verified": false,
+      "slot": 8,
+      "source_fields": 12,
+      "triangle_rows": 4062,
+      "vertex_rows": 2493
+    },
+    {
+      "anchor_is_detached_local_zero": true,
+      "decoded_payload_bytes": {
+        "authored_point_fields": 296208,
+        "indices": 20592,
+        "positions": 26136
+      },
+      "neutral_material_mapping_and_winding_exact": true,
+      "open_edges": 876,
+      "original_world_seat_verified": false,
+      "slot": 15,
+      "source_fields": 12,
+      "triangle_rows": 3432,
+      "vertex_rows": 2178
+    }
+  ]
+}
