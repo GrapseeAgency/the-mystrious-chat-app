@@ -1,0 +1,91 @@
+{
+  "actual_dry_occurrences": 346,
+  "actual_non_degenerate_centers_with_base_soil_hit": 329,
+  "actual_source_frame": 844,
+  "artifact_sha256": {
+    "authored_native_audit_source": "b4a0d16e84444ca5d0634fbbd00658ee641e9ac8843d54054ce6a9ef98be96fd",
+    "detached_ray_source_not_exercised": "5ff5b3106caa3536f4851fdd1aad8305a3d07cf04c364917ada0d4d2aad741f8",
+    "extraction_only_log": "91afbf8e856fefda0ad86832875476b4b9dde3407ecfce4a503879bc3441a363",
+    "extraction_only_source": "d6599ba2c8814165b4334993f2d9e092ec6659c21e0a55ec70efa3b8b629a30a",
+    "native_juvenile_witness": "9cce404281f1a7478906a6640b463e916c665ad8d947bea15f32fb5be9d0e1cb"
+  },
+  "center_clearance_mm_to_base_soil": {
+    "max": 88.64346259010875,
+    "median": 48.84648706678324,
+    "min": 7.784682353562656,
+    "p05": 22.443160104246587,
+    "p95": 74.1296203645078
+  },
+  "center_clearance_mm_to_highest_sampled_support": {
+    "max": 85.32668040971093,
+    "median": 43.79006401627353,
+    "min": -19.86569481585415,
+    "p05": 8.537809994103759,
+    "p95": 73.0847596876886
+  },
+  "exact_world_space_full_mesh_samples": 11,
+  "exact_world_space_vertices_traced": 43615,
+  "intake_limits": "Ray clearances against named material-bearing soil, moss and grass at one native date, not soil collision, motion, or view/occlusion. Other settled supports were not exhaustively represented. No confirmed floating or sinking defect; no correction or adult contact claim.",
+  "master_commit": "5593abf167cb595431aa0c5a9ca3071004fd7b8c",
+  "master_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "native_full_world_surface_names": [
+    "Unbroken soil, distant woodland blur",
+    "Garden | broken moss in the shade",
+    "Under the keys | moss hummocks",
+    "Acer | blades in the low light",
+    "Clearing | low grass between patches of moss",
+    "Under the keys | fine grass"
+  ],
+  "native_resting_gate": "Original Resting on the leaves Geometry Nodes selection of the exact dry palette, verified through 12 named actor routes",
+  "native_visible_named_airborne_evidence_rows_at_completed_date": 0,
+  "near_zero_excluded": 17,
+  "no_authoring_or_master_app_Git_changes": true,
+  "no_confirmed_clearance_defect": true,
+  "origin_scope_receipt_sha256": "fa197cf5421a1f86bf73453c22ac1667672a1078535e1cef029b09fe48c21eb3",
+  "reproducer_scope": "Source/measure_juvenile_ground.py is the witnessed method with only the requested frame list and scope text narrowed to 844; this packaged variant was parsed, not run.",
+  "schema": "maple-r11-juvenile-ground-scope/1",
+  "soil_and_moss": {
+    "all_vertices_above_3mm_in_mesh_count": 7,
+    "mesh_has_at_least_one_sample_below_minus_2mm": 3,
+    "sampled_vertex_gap_max_mm": 100.22825912876928,
+    "sampled_vertex_gap_min_mm": -26.928220557058797,
+    "vertex_rays": 43615
+  },
+  "soil_moss_and_grass": {
+    "all_vertices_above_3mm_in_mesh_count": 7,
+    "mesh_has_at_least_one_sample_below_minus_2mm": 4,
+    "sampled_vertex_gap_max_mm": 100.22825912876928,
+    "sampled_vertex_gap_min_mm": -26.928220557058797,
+    "vertex_rays": 43615
+  },
+  "solid_base_soil": {
+    "all_vertices_above_3mm_in_mesh_count": 11,
+    "mesh_has_at_least_one_sample_below_minus_2mm": 0,
+    "sampled_vertex_gap_max_mm": 100.22825912876928,
+    "sampled_vertex_gap_min_mm": 7.382646093377784,
+    "vertex_rays": 43615
+  },
+  "state": "juvenile dormant date; dry material clock sampled at 1.0",
+  "support_object_counts_by_kind": {
+    "grass": 3,
+    "moss": 2,
+    "soil": 1
+  },
+  "termination": {
+    "adult_cold_combined": {
+      "code": 137,
+      "first_frame": 3004,
+      "scope": "no result and no trustworthy failing substage"
+    },
+    "adult_extraction_only": {
+      "code": 137,
+      "first_frame": 3004,
+      "scope": "source file opened and exact digest checked; SIGKILL before adult FRAME_READY, with no mesh arrays or detached rays"
+    },
+    "first_process": {
+      "code": 137,
+      "failed_progress": "last successful juvenile frame 844; terminated while changing dates, no adult evidence",
+      "last_completed_frame": 844
+    }
+  }
+}

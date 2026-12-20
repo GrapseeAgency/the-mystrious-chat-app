@@ -1,0 +1,97 @@
+{
+  "actual_source_owners": {
+    "adult-summer": {
+      "Acer | cohort stations 3": {
+        "instance_triangles": 73959468,
+        "mesh_occurrences": 15068,
+        "triangles_if_expanded": 73959468
+      },
+      "Acer | cohort stations 4": {
+        "instance_triangles": 126042132,
+        "mesh_occurrences": 26518,
+        "triangles_if_expanded": 126042132
+      },
+      "Kaede | paired samaras": {
+        "direct_triangles": 7305,
+        "mesh_occurrences": 1,
+        "triangles_if_expanded": 7305
+      }
+    },
+    "adult-winter": {
+      "Acer | cohort stations 3": {
+        "instance_triangles": 36888860,
+        "mesh_occurrences": 10463,
+        "triangles_if_expanded": 36888860
+      },
+      "Acer | cohort stations 4": {
+        "instance_triangles": 62462508,
+        "mesh_occurrences": 18744,
+        "triangles_if_expanded": 62462508
+      },
+      "Kaede | paired samaras": {
+        "direct_triangles": 7305,
+        "mesh_occurrences": 1,
+        "triangles_if_expanded": 7305
+      }
+    }
+  },
+  "exact_native_sample_phases": {
+    "adult-summer": {
+      "active_instance_occurrences": 57375,
+      "frame": 2897,
+      "groups": {
+        "R7 landed dry Windrow palette": {
+          "distinct_source_names": 19,
+          "expanded_triangles": 12582776,
+          "native_occurrences": 1796
+        },
+        "R8 nineteen foliage palette legacy labels": {
+          "distinct_source_names": 19,
+          "expanded_triangles": 213675994,
+          "native_occurrences": 30499
+        },
+        "valve-named prototypes anatomy not inferred": {
+          "distinct_source_names": 6,
+          "expanded_triangles": 18359136,
+          "native_occurrences": 12592
+        }
+      }
+    },
+    "adult-winter": {
+      "active_instance_occurrences": 46295,
+      "frame": 3004,
+      "groups": {
+        "R7 landed dry Windrow palette": {
+          "distinct_source_names": 19,
+          "expanded_triangles": 112215102,
+          "native_occurrences": 16017
+        },
+        "R8 nineteen foliage palette legacy labels": {
+          "distinct_source_names": 0,
+          "expanded_triangles": 0,
+          "native_occurrences": 0
+        },
+        "valve-named prototypes anatomy not inferred": {
+          "distinct_source_names": 6,
+          "expanded_triangles": 18359136,
+          "native_occurrences": 12592
+        }
+      }
+    }
+  },
+  "native_master_commit": "5593abf167cb595431aa0c5a9ca3071004fd7b8c",
+  "native_master_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "origin_scope_receipt_sha256": "723189f7430f972cb4a211afe41fc58c54e5ca1278c8d688cf7715c51a26f231",
+  "proof": [
+    "Known native live-palette mesh identities: 30,499 in adult summer, zero measured in adult winter.",
+    "Native Windrow palette is routed only through original resting leaf gate: 1,796 summer residuals, 16,017 winter occurrences.",
+    "Paired samara-named object stayed present as a direct mesh at both sample dates (7,305 triangles each). This does not track individual seeds, actual attachment, visibility in a frame, seed flight or settlement.",
+    "Some persistent valve-named occurrences (12,592 at each adult sample) explain why total winter instance counts cannot identify canopy or biology.",
+    "The adult f2972 ground/clearance and recovery contact were not evaluated in the interrupted soil lane; no interpolation between these numerical seasons."
+  ],
+  "reproducer_scope": "Source/separate_native_season_roles.py computes the detailed source scope from the published R11 inventory with independently pinned checksum. This compact receipt removes redundant juvenile/names lists.",
+  "schema": "maple-r11-adult-native-inventory-roles/1",
+  "source_reopened_inventory_commit": "58f34da0265829d90e5ed556e319acd312a52c31",
+  "source_reopened_inventory_sha256": "617ec45af06e1e93a81509c28d704fc083da8d4e331d2f50f067a77079dccaee",
+  "verdict": "Season-specific native topology supports winter shedding rather than a broad statement the remaining native winter instances are green. No new defect established; no app, asset, wire, render or maturity claim."
+}
