@@ -1,0 +1,121 @@
+name: Check full native Wisteria R11 visit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r11-wisteria-native-visit-clip.yml']
+permissions:
+  contents: read
+concurrency:
+  group: tree-r9-actual-main-publication
+  cancel-in-progress: false
+jobs:
+  visit:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      MASTER: assets/tree-birds/tree/reconstruction/r10/wisteria/Master/Wisteria-R10-Living-Bark.blend
+      ROOT: assets/tree-birds/tree/reconstruction/r11/wisteria
+    steps:
+      - name: Read the pinned R10 source, fixed cameras and six published native witnesses
+        timeout-minutes: 3
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '${{ github.sha }}'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+            /assets/tree-birds/tree/reconstruction/r10/wisteria/Master/Wisteria-R10-Living-Bark.blend
+            /assets/tree-birds/tree/reconstruction/r11/wisteria/Audit/Wisteria-R11-Two-Fixed-Shots.geometry.json
+            /assets/tree-birds/tree/reconstruction/r11/wisteria/Audit/Wisteria-R11-Two-Fixed-Shots.early-cut.geometry.json
+            /assets/tree-birds/tree/reconstruction/r11/wisteria/Audit/Wisteria-R11-Two-Fixed-Shots.receipt.json
+            /assets/tree-birds/tree/reconstruction/r11/wisteria/Source/render_verified_two_view_native.py
+            /assets/tree-birds/tree/reconstruction/r11/wisteria/Source/review_verified_two_view_native.py
+            /assets/tree-birds/tree/reconstruction/r11/wisteria/Source/render_verified_visit_native.py
+            /assets/tree-birds/tree/reconstruction/r11/wisteria/Source/assemble_verify_native_visit.py
+            /assets/tree-birds/tree/reconstruction/r11/wisteria/Visual/*.png
+            /assets/tree-birds/tree/reconstruction/r11/wisteria/Visual/Wisteria-R11-Two-Fixed-Shots.native-witness.json
+      - name: Verify exact evidence and build signed Blender, Pillow and FFmpeg
+        timeout-minutes: 6
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/wisteria-r11-native-visit"
+          runtime=assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+          mkdir -p "$base/input/published" "$base/output" "$base/docker"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          pin() { test "$(git hash-object --no-filters "$2")" = "$1"; }
+          pin d76bfe212e2d30a52f38ba416b2b11771add8e8d "$MASTER"
+          pin 0a8099dcdebbd979d68df66c19e1918063b63dbf "$runtime"
+          pin b385334172b3d92d944667d8e9130b5988768d10 "$ROOT/Audit/Wisteria-R11-Two-Fixed-Shots.geometry.json"
+          pin 3839f5405a73aba3afe827410798d2351321a00c "$ROOT/Audit/Wisteria-R11-Two-Fixed-Shots.early-cut.geometry.json"
+          pin ff6342f16c625e45a7f8e638f1fdbc3b3831e901 "$ROOT/Audit/Wisteria-R11-Two-Fixed-Shots.receipt.json"
+          pin 683f2ebbe0c1461eda1ab5246707691d6102ad3f "$ROOT/Source/render_verified_two_view_native.py"
+          pin a1a2be7834bf0ce97385bc6a50f506b5f08e03eb "$ROOT/Source/review_verified_two_view_native.py"
+          pin abde8fdaad6af76c199df98c7566ccc65d9c6324 "$ROOT/Visual/Wisteria-R11-Two-Fixed-Shots.native-witness.json"
+          pin a2d0b133b1c8bda5b8304eb148ff12bafff9a4c3 "$ROOT/Source/render_verified_visit_native.py"
+          pin 837d499d23e342c59e5560f193020efc3549925b "$ROOT/Source/assemble_verify_native_visit.py"
+          test "$(stat -c %s "$MASTER")" = 104719949
+          printf '%s  %s\n' \
+            89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5 "$MASTER" \
+            253dfc6b8a23b028e7797f7b75817da4963f3c69638c9a668d177a434aafe28c "$ROOT/Audit/Wisteria-R11-Two-Fixed-Shots.early-cut.geometry.json" \
+            86e7be390620f20c48e87b5daa044ee6887f67235badc1a417ad996730ba2d47 "$ROOT/Audit/Wisteria-R11-Two-Fixed-Shots.geometry.json" \
+            dcf6f3518ffc5ba1713e593848e0a85b45cd038a613dbad26af0051ba4f4649c "$ROOT/Visual/Wisteria-R11-Two-Fixed-Shots.native-witness.json" \
+            | sha256sum --check --strict
+          cp "$MASTER" "$base/input/wisteria-r10.blend"
+          cp "$ROOT/Audit/Wisteria-R11-Two-Fixed-Shots.early-cut.geometry.json" "$base/input/geometry.json"
+          cp "$ROOT/Audit/Wisteria-R11-Two-Fixed-Shots.geometry.json" "$base/input/prior-geometry.json"
+          cp "$ROOT/Visual/"*.png "$ROOT/Visual/Wisteria-R11-Two-Fixed-Shots.native-witness.json" "$base/input/published/"
+          test "$(find "$base/input/published" -maxdepth 1 -name '*.png' | wc -l)" = 18
+          cp "$ROOT/Source/render_verified_visit_native.py" "$base/input/render.py"
+          cp "$ROOT/Source/assemble_verify_native_visit.py" "$base/input/assemble.py"
+          cp "$runtime" "$base/docker/Dockerfile"
+          printf '%s\n' 'RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-pil=11.1.0-5+deb13u4 ffmpeg=7:7.1.6-0+deb13u1 && dpkg-query -W blender python3-pil ffmpeg' >>"$base/docker/Dockerfile"
+          docker build --tag wisteria-r11-native-visit:trixie "$base/docker"
+      - name: Render 49 new poses in order, reuse six exact signed images, and verify the real 55-frame decode
+        timeout-minutes: 49
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/wisteria-r11-native-visit"
+          total="$(awk '$1=="MemTotal:" { print $2 }' /proc/meminfo)"
+          avail="$(awk '$1=="MemAvailable:" { print $2 }' /proc/meminfo)"
+          printf 'WISTERIA_R11_VISIT_HOST_MEMORY_KIB total=%s available=%s\n' "$total" "$avail"
+          test "$total" -ge 14680064
+          test "$avail" -ge 12582912
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --memory=11g --memory-swap=11g --cpus=2 --user "$(id -u):$(id -g)" \
+            --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --env OMP_NUM_THREADS=2 --env MALLOC_ARENA_MAX=2 \
+            --tmpfs /tmp:rw,size=512m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/output,dst=/output" \
+            wisteria-r11-native-visit:trixie bash -euo pipefail -c '
+              test "$(cat /sys/fs/cgroup/memory.max)" = 11811160064
+              test "$(cat /sys/fs/cgroup/memory.swap.max)" = 0
+              dpkg-query -W ffmpeg | grep -F "7:7.1.6-0+deb13u1"
+              test ! -e /output/admitted
+              trap "cat /sys/fs/cgroup/memory.events 2>/dev/null || true; printf \"WISTERIA_R11_VISIT_PEAK_BYTES \"; cat /sys/fs/cgroup/memory.peak 2>/dev/null || true" EXIT
+              timeout --kill-after=15s 2700s python3 /input/assemble.py render --input /input --work /output/work
+              timeout --kill-after=15s 180s python3 /input/assemble.py admit \
+                --input /input --work /output/work --verify /output/verify --admitted /output/admitted
+            '
+          d="$base/output/admitted"
+          test "$(find "$d/native" -maxdepth 1 -name '*.png' | wc -l)" = 55
+          test "$(find "$d/native-ids" -maxdepth 1 -name '*.png' | wc -l)" = 110
+          test "$(find "$d/native-release-evidence" -maxdepth 1 -name '*.json' | wc -l)" = 55
+          jq -e '.native_frame_count==55 and .fresh_native_frame_count==49 and .decoded_cadence_and_order.native_cut_frame==737 and .decoded_cadence_and_order.duration_exact_fraction_seconds=="11/6" and .exact_published_frames_reused==[714,726,736,737,751,759]' \
+            "$d/Wisteria-R11-native-visit.receipt.json" >/dev/null
+          test "$(sha256sum "$d/Wisteria-R11-native-visit.mp4" | cut -d" " -f1)" = "$(jq -er .encoded_clip_sha256 "$d/Wisteria-R11-native-visit.receipt.json")"
+          printf 'Verified 55 original frame numbers, native 30 fps, f737 cut and exact 11/6 seconds. Apply the at-scale visibility checklist before describing retained original occlusion. Not polished footage.\n' >>"$GITHUB_STEP_SUMMARY"
+      - name: Retain only the verified clip, exact source PNGs, object IDs and receipts
+        if: success()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Wisteria-R11-exact-native-visit-55f
+          path: '${{ runner.temp }}/wisteria-r11-native-visit/output/admitted/'
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
