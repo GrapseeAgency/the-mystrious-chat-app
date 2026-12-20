@@ -1,0 +1,304 @@
+name: Preserve and reopen the Magnolia R10 editable master
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r10-magnolia-master.yml']
+
+permissions: {}
+concurrency:
+  group: tree-r9-actual-main-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 42
+    permissions:
+      contents: write
+    env:
+      SOURCE_COMMIT: 'b975823ddc5fa62780b525db7983449d7e7ec34a'
+      R9_COMMIT: 'c40d957c9cfbd275f5827b1330305f1de623fd3d'
+      R9_SHA: '61e0f1f45b70030829708edb10c8402cfbeed3c1d295446fa70cff6ce155529b'
+      MASTER_PATH: assets/tree-birds/tree/reconstruction/r10/magnolia/Master/Magnolia-R10-Lower-Bough-Succession.blend
+      RECEIPT_PATH: assets/tree-birds/tree/reconstruction/r10/magnolia/Master/Magnolia-R10-Lower-Bough-Succession.receipt.json
+      IMAGE: magnolia-r10-signed-native:blender-4.3.2
+      GIT_TERMINAL_PROMPT: '0'
+      GIT_LFS_SKIP_SMUDGE: '1'
+
+    steps:
+      - name: Checkout only pinned Magnolia inputs and verification source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: '${{ github.sha }}'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/tree-r10-magnolia-master.yml
+            /assets/tree-birds/tree/reconstruction/r10/magnolia/profile_succession.py
+            /assets/tree-birds/tree/reconstruction/r10/magnolia/Native/probe_profile_master_timeline.py
+            /assets/tree-birds/tree/reconstruction/r10/magnolia/Native/compare_profile_master_with_organs.py
+            /assets/tree-birds/tree/reconstruction/r9/magnolia/Master/Magnolia-R9-Open-Dome-Rebuilt.blend
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/archive_wide.py
+
+      - name: Verify exact input pins and prepare signed Blender runtime
+        timeout-minutes: 7
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/magnolia-r10-native"
+          mkdir -p "$base/input" "$base/build" "$base/docker-context"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          r8=assets/tree-birds/tree/reconstruction/r8/persistence
+          r9=assets/tree-birds/tree/reconstruction/r9/magnolia
+          r10=assets/tree-birds/tree/reconstruction/r10/magnolia
+          archived=assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source
+          original="$r9/Master/Magnolia-R9-Open-Dome-Rebuilt.blend"
+          workflow=.github/workflows/tree-r10-magnolia-master.yml
+          pin() {
+            test "$(git hash-object --no-filters "$2")" = "$1"
+            test "$(git rev-parse "HEAD:$2")" = "$1"
+            printf '%s\t%s\n' "$1" "$2" >> "$base/pins"
+          }
+          pin 0a8099dcdebbd979d68df66c19e1918063b63dbf "$r8/Dockerfile"
+          pin 52f4c91b66e774de041c0f6a60175b0d30942cd4 "$r10/profile_succession.py"
+          pin 7a694ff275ed7bf31bfe8a6755220c8d48aa5dc9 "$r10/Native/probe_profile_master_timeline.py"
+          pin 1513e148fec8bf19e7fccd9b73fcba70b1a6d991 "$r10/Native/compare_profile_master_with_organs.py"
+          pin bfbbe7112dce66cc88cd17d49e7014fdc4c028ae "$archived/archive_wide.py"
+          pin 6039d9d217fa8980a83d19e8d843daada536487b "$original"
+          pin "$(git rev-parse "HEAD:$workflow")" "$workflow"
+          test "$(stat -c %s "$original")" = 90972298
+          printf '%s  %s\n' "$R9_SHA" "$original" | sha256sum --check --strict
+          cp "$original" "$base/input/r9.blend"
+          cp "$r10/profile_succession.py" "$r10/Native/probe_profile_master_timeline.py" \
+             "$r10/Native/compare_profile_master_with_organs.py" "$archived/archive_wide.py" "$base/input/"
+          cp "$r8/Dockerfile" "$base/docker-context/Dockerfile"
+          cat > "$base/input/native.sh" <<'NATIVE'
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 HOME=/tmp TMPDIR=/tmp
+          original_sha=61e0f1f45b70030829708edb10c8402cfbeed3c1d295446fa70cff6ce155529b
+          native() {
+            local asset="$1" script="$2"
+            shift 2
+            timeout 240 blender -b --disable-autoexec "$asset" \
+              -t 1 --python-exit-code 17 --python "/input/$script" -- "$@"
+          }
+          probe() {
+            local asset="$1" mode="$2" digest="$3" log="$4"
+            native "$asset" probe_profile_master_timeline.py --source /input/profile_succession.py \
+              --mode "$mode" --expected "$digest" > "$log" 2>&1 || { tail -c 12000 "$log" >&2; exit 1; }
+            test "$(grep -c '^MAGNOLIA TIMELINE ' "$log")" = 18
+            grep -Fxq 'MAGNOLIA COLD PROBE COMPLETE' "$log"
+          }
+          cold_compare() {
+            local candidate="$1" baseline="$2"
+            local digest
+            digest="$(sha256sum "$candidate" | cut -d' ' -f1)"
+            probe "$candidate" r10 "$digest" /out/candidate.log
+            python3 /input/compare_profile_master_with_organs.py \
+              --source /input/profile_succession.py --r9 "$baseline" --r10 /out/candidate.log \
+              > /out/cold.log
+            sed -n 's/^MAGNOLIA R10 COLD ACCEPT //p' /out/cold.log | python3 -m json.tool > /out/reopened.json
+          }
+          case "$1" in
+            build)
+              # Keep native relative asset paths in their original directory relation.
+              cp /input/r9.blend /out/r9.blend
+              native /out/r9.blend profile_succession.py --audit --save /out/author.blend \
+                > /out/author.log 2>&1 || { tail -c 12000 /out/author.log >&2; exit 1; }
+              sed -n 's/^MAGNOLIA R10 PROFILE //p' /out/author.log | python3 -m json.tool > /out/authored.json
+              if test "$(stat -c %s /out/author.blend)" -lt 104857600; then
+                cp /out/author.blend /out/master.blend
+                cmp /out/author.blend /out/master.blend
+                printf '%s\n' '{"mode":"native-copy","decoded_exact":true}' > /out/packing.json
+              else
+                python3 /input/archive_wide.py /out/author.blend /out/master.blend /out/codec.json 17 40
+                zstd --quiet --decompress --stdout -- /out/author.blend > /out/author.decoded
+                zstd --quiet --decompress --stdout -- /out/master.blend > /out/master.decoded
+                cmp /out/author.decoded /out/master.decoded
+                python3 -c 'import json; print(json.dumps(dict(json.load(open("/out/codec.json")),mode="lossless-seekable-zstd",decoded_exact=True)))' \
+                  > /out/packing.json
+                rm -- /out/author.decoded /out/master.decoded
+              fi
+              zstd --quiet --test -- /out/master.blend
+              test "$(stat -c %s /out/master.blend)" -lt 104857600
+              probe /input/r9.blend r9 "$original_sha" /out/baseline.log
+              cold_compare /out/master.blend /out/baseline.log
+              ;;
+            readback)
+              cold_compare /remote/master.blend /build/baseline.log
+              ;;
+            *) exit 2 ;;
+          esac
+          NATIVE
+          bash -n "$base/input/native.sh"
+          docker build --platform linux/amd64 -t "$IMAGE" "$base/docker-context"
+
+      - name: Regenerate and independently verify 18 native poses plus scene source
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/magnolia-r10-native"
+          docker run --rm --network none --platform linux/amd64 --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=128m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/build,dst=/out" \
+            "$IMAGE" bash /input/native.sh build
+          d="$base/build"
+          digest="$(sha256sum "$d/master.blend" | cut -d' ' -f1)"
+          authored_digest="$(sha256sum "$d/author.blend" | cut -d' ' -f1)"
+          bytes="$(stat -c %s "$d/master.blend")"
+          test "$bytes" -lt 104857600
+          jq -en \
+            --arg source "$SOURCE_COMMIT" --arg original "$R9_COMMIT" --arg origsha "$R9_SHA" \
+            --arg work "$GITHUB_SHA" --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --arg hash "$digest" --arg author_hash "$authored_digest" --argjson size "$bytes" \
+            --slurpfile author "$d/authored.json" --slurpfile reopen "$d/reopened.json" \
+            --slurpfile packing "$d/packing.json" '
+              $author[0] as $a | $reopen[0] as $r | $packing[0] as $p |
+              select(
+                $a.schema == "anuxeve.magnolia-r10-profile-succession.v1" and
+                $r.schema == "anuxeve.magnolia-r10-cold-reopen.v1" and
+                $a.engine == "4.3.2" and
+                $a.parent_sha256 == $origsha and $r.parent_sha256 == $origsha and
+                $a.saved_candidate_sha256 == $author_hash and $r.candidate_sha256 == $hash and
+                $a.unchanged_exact_profile_frames == [1258,9564] and
+                $a.unchanged_orchard_graph_camera_timeline_and_1034_source_roster == true and
+                $a.f6250.world_vertices_changed == 128275 and $a.f6250.native_organ_instances == 5262 and
+                $a.f6250.exact_collar_samples == 6315 and
+                $a.f6250.visible_lower_direct_scaffold_witness.id == "trunk-lateSkirtLeft" and
+                ($a.f6250.visible_lower_direct_scaffold_witness.before_after_first_ring_center_native_camera_px |
+                   (.[1][1] - .[0][1]) > 69.6 and (.[1][1] - .[0][1]) < 69.8) and
+                $r.candidate_bytes == $size and $size < 104857600 and
+                ([$r.continuous_native_samples[].frame] == [4201,4909,4911,5500,6249,6250,6251,7000,7800,8649]) and
+                ([$r.exact_samples[][1]] == [1258,4199,4200,8650,8651,9564,1258,9552]) and
+                ([$r.continuous_native_samples[].sampled_points] | add) == 1900 and
+                $r.cold_organ_centers_follow_same_field_samples == 79 and
+                $r.exact_stationary_floor_donors_samples == 9 and
+                ($r.source_matches_original_raw_cages_rig_material_and_scene_inventory | length) == 4 and
+                $r.max_native_reopen_prediction_error_m < 0.00001 and
+                $r.max_cold_organ_position_prediction_error_m < 0.00001 and
+                $r.max_adjacent_f6250_scaffold_residual_jump_m < 0.004 and
+                $p.decoded_exact == true and
+                (($p.mode == "native-copy" and $hash == $author_hash) or
+                 ($p.mode == "lossless-seekable-zstd" and $p.archive_sha256 == $hash and
+                  $p.input_sha256 == $author_hash and $p.bytes == $size))
+              ) |
+              {
+                schema:"magnolia-r10-hosted-native-master-v1",
+                source_commit:$source, original_r9_commit:$original, workflow_commit:$work, run:$run,
+                master_sha256:$hash, master_bytes:$size, native_packing:$p,
+                native_author:$a, candidate_cold_reopen:$r,
+                scope:"Separate editable native Profile lower-bough derivative. Exact sampled Orchard, camera, bird and old settings; no beauty, app integration or release."
+              }
+            ' > "$d/receipt.json"
+          test -s "$d/receipt.json"
+          printf 'MAGNOLIA_R10_NATIVE_PREPARED %s %s\n' "$bytes" "$digest"
+
+      - name: Prepare a guarded commit containing only the new master and receipt
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/magnolia-r10-native"
+          git init -q "$base/publish"
+          cd "$base/publish"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone "/$MASTER_PATH" "/$RECEIPT_PATH" '/.gitattributes' '/assets/**/.gitattributes'
+          git -c protocol.version=2 fetch --no-tags --depth=32 --filter=blob:none origin refs/heads/main
+          git switch -q --detach FETCH_HEAD
+          parent="$(git rev-parse HEAD)"
+          git merge-base --is-ancestor "$SOURCE_COMMIT" "$parent"
+          git merge-base --is-ancestor "$GITHUB_SHA" "$parent"
+          while IFS="$(printf '\t')" read -r blob path; do
+            test "$(git rev-parse "HEAD:$path")" = "$blob"
+          done < "$base/pins"
+          test -z "$(git ls-tree --name-only HEAD -- "$MASTER_PATH" "$RECEIPT_PATH")"
+          test ! -e "$MASTER_PATH"
+          test ! -e "$RECEIPT_PATH"
+          mkdir -p "$(dirname "$MASTER_PATH")"
+          cp "$base/build/master.blend" "$MASTER_PATH"
+          cp "$base/build/receipt.json" "$RECEIPT_PATH"
+          git add --sparse -- "$MASTER_PATH" "$RECEIPT_PATH"
+          test "$(git diff --cached --name-only --diff-filter=A | LC_ALL=C sort)" = \
+            "$(printf '%s\n' "$MASTER_PATH" "$RECEIPT_PATH" | LC_ALL=C sort)"
+          test "$(git diff --cached --name-only | wc -l)" -eq 2
+          for path in "$MASTER_PATH" "$RECEIPT_PATH"; do
+            test "$(git rev-parse ":$path")" = "$(git hash-object --no-filters "$path")"
+            test "$(git cat-file -s ":$path")" = "$(stat -c %s "$path")"
+          done
+          test "$(git cat-file -s ":$MASTER_PATH")" -lt 104857600
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Preserve the independently reopened Magnolia R10 Profile native master and proof'
+          test "$(git rev-parse HEAD^)" = "$parent"
+          printf '%s\n' "$parent" > "$base/expected-parent"
+          git rev-parse HEAD > "$base/prepared"
+
+      - name: Fast-forward main to the verified two-file commit
+        timeout-minutes: 3
+        shell: bash
+        env:
+          MAGNOLIA_PUSH_TOKEN: '${{ github.token }}'
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/magnolia-r10-native"
+          cd "$base/publish"
+          parent="$(cat "$base/expected-parent")"
+          prepared="$(cat "$base/prepared")"
+          # Keep the token out of all subprocess environments except the push.
+          token="$MAGNOLIA_PUSH_TOKEN"
+          unset MAGNOLIA_PUSH_TOKEN
+          test -n "$token"
+          test "$(git rev-parse HEAD)" = "$prepared"
+          test "$(git rev-parse HEAD^)" = "$parent"
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$parent"
+          GH_TOKEN="$token" git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
+            push origin HEAD:refs/heads/main
+          unset token
+          printf '%s\n' "$prepared" > "$base/published"
+          printf 'MAGNOLIA_R10_PUBLISHED_PENDING_READBACK %s\n' "$prepared"
+
+      - name: Independently fetch exact GitHub bytes and reopen the published master
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/magnolia-r10-native"
+          commit="$(cat "$base/published")"
+          git init -q "$base/remote"
+          cd "$base/remote"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c protocol.version=2 fetch --no-tags --depth=32 --filter=blob:none origin refs/heads/main
+          git merge-base --is-ancestor "$commit" FETCH_HEAD
+          for path in "$MASTER_PATH" "$RECEIPT_PATH"; do
+            test "$(git rev-parse "$commit:$path")" = "$(git rev-parse "FETCH_HEAD:$path")"
+          done
+          mkdir "$base/fresh" "$base/verify"
+          git cat-file blob "$commit:$MASTER_PATH" > "$base/fresh/master.blend"
+          git cat-file blob "$commit:$RECEIPT_PATH" > "$base/fresh/receipt.json"
+          cmp "$base/build/master.blend" "$base/fresh/master.blend"
+          cmp "$base/build/receipt.json" "$base/fresh/receipt.json"
+          docker run --rm --network none --platform linux/amd64 --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=128m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/build,dst=/build,readonly" \
+            --mount "type=bind,src=$base/fresh,dst=/remote,readonly" \
+            --mount "type=bind,src=$base/verify,dst=/out" \
+            "$IMAGE" bash /input/native.sh readback
+          cmp "$base/build/reopened.json" "$base/verify/reopened.json"
+          hash="$(sha256sum "$base/fresh/master.blend" | cut -d' ' -f1)"
+          bytes="$(stat -c %s "$base/fresh/master.blend")"
+          test "$hash" = "$(jq -er '.master_sha256' "$base/fresh/receipt.json")"
+          test "$bytes" = "$(jq -er '.master_bytes' "$base/fresh/receipt.json")"
+          printf 'MAGNOLIA_R10_VERIFIED %s %s %s\n' "$commit" "$bytes" "$hash"
