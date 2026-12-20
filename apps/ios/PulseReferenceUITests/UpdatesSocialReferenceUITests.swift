@@ -152,6 +152,19 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         XCTAssertTrue(next.waitForExistence(timeout:12));next.tap()
         XCTAssertTrue(app.staticTexts["Second.✨"].waitForExistence(timeout:12))
     }
+    @MainActor func testFocusedQueuedPartRemovalDoesNotRetargetAnotherDraft()throws {
+        let app=try openFeed();app.buttons["updates-feed-write"].tap()
+        let add=app.buttons["updates-add-part"];XCTAssertTrue(add.waitForExistence(timeout:8));add.tap();add.tap()
+        let third=app.descendants(matching:.any)["updates-thread-draft-3"]
+        XCTAssertTrue(third.waitForExistence(timeout:8));third.tap();third.typeText("Keep this draft.")
+        let second=app.descendants(matching:.any)["updates-thread-draft-2"]
+        second.tap();second.typeText("Remove me.")
+        let remove=app.buttons["updates-remove-part-2"];XCTAssertTrue(remove.waitForExistence(timeout:8));remove.tap()
+        XCTAssertTrue(second.waitForExistence(timeout:8));XCTAssertEqual(second.value as? String,"Keep this draft.")
+        XCTAssertFalse(third.exists)
+        let root=app.descendants(matching:.any)["updates-draft-body"]
+        XCTAssertTrue(root.exists);XCTAssertFalse(app.buttons["updates-confirm-part"].isEnabled)
+    }
     @MainActor func testExplicitTwoPartPublication()throws{
         let app=try openFeed();app.buttons["updates-feed-write"].tap()
         let body=app.descendants(matching:.any)["updates-draft-body"]
@@ -162,7 +175,11 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         let send=app.buttons["updates-confirm-part"];XCTAssertTrue(send.isEnabled);capture(app,"updates-native-thread-editor")
         send.tap()
         let next=app.buttons.matching(NSPredicate(format:"label == %@", "Post part 2")).firstMatch
-        XCTAssertTrue(next.waitForExistence(timeout:12));XCTAssertTrue(next.isEnabled);next.tap()
+        XCTAssertTrue(next.waitForExistence(timeout:12));XCTAssertTrue(next.isEnabled)
+        XCTAssertTrue(body.waitForExistence(timeout:8));XCTAssertEqual(body.value as? String,"And the second part.")
+        XCTAssertFalse(second.exists,"The old queued field must be retired before part 2 can be sent.")
+        capture(app,"updates-native-promoted-part-awaiting-confirmation")
+        next.tap()
         XCTAssertTrue(app.staticTexts["A thought, in two parts."].waitForExistence(timeout:12))
         XCTAssertTrue(app.staticTexts["And the second part."].waitForExistence(timeout:12))
         capture(app,"updates-native-published-thread")

@@ -826,6 +826,7 @@ private struct UpdateTextComposer: View {
     @State private var emojiVisit:EmojiVisit?
     @State private var plan=UpdateThreadPlan()
     @State private var showDrafts=false
+    @FocusState private var focusedDraft:UpdateDraftField?
     private var actualTarget:UpdateTarget {plan.root.map{UpdateTarget(kind:.reply,post:$0)} ?? target}
     private var canSend:Bool {
         !busy && journalReady && (receiptKey==nil || (receiptKey==key && receiptState != .committed && receiptState != .cancelled))
@@ -925,8 +926,8 @@ private struct UpdateTextComposer: View {
                 guard phase == .active, session.ownsForegroundSignIn(session.api,epoch:visit.account),
                       visit.draft==key, !busy, !frozen, queue.isEmpty else{return}
                 if let part=visit.part {
-                    guard let index=plan.waiting.firstIndex(where:{$0.id==part}) else{return}
-                    if let value=appendUpdateEmoji(plan.waiting[index].text,symbol){plan.waiting[index].text=value}
+                    guard let original=plan.queuedText(part) else{return}
+                    if let value=appendUpdateEmoji(original,symbol){plan.editQueued(part,text:value)}
                     else{problem="This emoji won’t fit. Each part can contain 5,000 characters."}
                 }else if let value=appendUpdateEmoji(bodyText,symbol){bodyText=value}
                 else{problem="This emoji won’t fit. Each part can contain 5,000 characters."}
@@ -1036,6 +1037,21 @@ private struct UpdateTextComposer: View {
         }
         queue=inputs.map{UpdateChosenFile(source:$0,review:scope)};stageFailed=false;problem=nil
     }
+    private func draftField(_ part:UUID?)->UpdateDraftField {
+        UpdateDraftField(epoch:session.sessionGeneration,editor:key,part:part)
+    }
+    private func textBinding(_ field:UpdateDraftField)->Binding<String> {
+        Binding(get:{field.text(epoch:session.sessionGeneration,editor:key,body:bodyText,plan:plan) ?? ""},
+                set:{value in
+            guard session.ownsForegroundSignIn(session.api,epoch:field.epoch) else{return}
+            switch field.edit(value,epoch:session.sessionGeneration,editor:key,
+                              editable:phase == .active && !frozen && !busy,plan:plan) {
+            case .body(let text):bodyText=text
+            case .queued(let id,let text):plan.editQueued(id,text:text)
+            case nil:break
+            }
+        })
+    }
     @ViewBuilder private var socialEditor:some View {
         if plan.active {Text("Part "+String(plan.current)+" of "+String(plan.total)).font(.caption.weight(.semibold)).foregroundStyle(.secondary)}
         HStack(alignment:.top,spacing:12) {
@@ -1045,8 +1061,11 @@ private struct UpdateTextComposer: View {
             VStack(alignment:.leading,spacing:8) {
                 Text(session.viewer?.id==session.api.userId ? (session.viewer?.name ?? "You") : "You").font(.headline)
                 if target.kind == .repost {Text("Share the original post with your audience.").foregroundStyle(.secondary)}
-                else {TextField(actualTarget.kind == .reply ? "Write your reply…" : (target.kind == .quote ? "Add your thoughts…" : "What’s happening?"),
-                    text:$bodyText,axis:.vertical).font(.title3).lineLimit(3...10).disabled(frozen).accessibilityIdentifier("updates-draft-body")
+                else {
+                    let field=draftField(nil)
+                    TextField(actualTarget.kind == .reply ? "Write your reply…" : (target.kind == .quote ? "Add your thoughts…" : "What’s happening?"),
+                    text:textBinding(field),axis:.vertical).font(.title3).lineLimit(3...10).disabled(frozen)
+                    .focused($focusedDraft,equals:field).accessibilityIdentifier("updates-draft-body").id(field)
                     if bodyText.unicodeScalars.count>=4500 {Text(String(bodyText.unicodeScalars.count)+" / 5000").font(.caption).monospacedDigit()}
                 }
             }.frame(maxWidth:.infinity,alignment:.leading)
@@ -1057,13 +1076,19 @@ private struct UpdateTextComposer: View {
         }
         if target.kind == .post && plan.active {
             Text("Each part is a separate reply to the first post. Review and send one at a time.").font(.footnote).foregroundStyle(.secondary)
-            ForEach($plan.waiting) { $part in
+            ForEach(Array(plan.waiting.enumerated()),id:\.element.id) { position,part in
+                let field=draftField(part.id)
                 VStack(alignment:.leading,spacing:6){
-                    let number=(plan.waiting.firstIndex(where:{$0.id==part.id}) ?? 0)+plan.current+1
+                    let number=position+plan.current+1
                     HStack {Text("Part "+String(number)).font(.headline);Spacer()
                         emojiButton(part:part.id,label:"Append emoji to part "+String(number))
-                        Button("Remove"){plan.waiting.removeAll{$0.id==part.id}}.disabled(frozen)}
-                    TextField("Continue the thought…",text:$part.text,axis:.vertical).lineLimit(2...8).disabled(frozen)
+                        Button("Remove"){
+                            guard !busy,!frozen,key==field.editor,session.ownsForegroundSignIn(session.api,epoch:field.epoch) else{return}
+                            if focusedDraft==field{focusedDraft=nil};plan.removeQueued(part.id)
+                        }.disabled(frozen).accessibilityLabel("Remove part "+String(number))
+                        .accessibilityIdentifier("updates-remove-part-"+String(number))}
+                    TextField("Continue the thought…",text:textBinding(field),axis:.vertical).lineLimit(2...8).disabled(frozen)
+                        .focused($focusedDraft,equals:field)
                         .accessibilityLabel("Thread part "+String(number)).accessibilityIdentifier("updates-thread-draft-"+String(number))
                 }.padding(14).background(PulseSoftSurface.control,in:RoundedRectangle(cornerRadius:16))
             }
@@ -1090,6 +1115,7 @@ private struct UpdateTextComposer: View {
         }
     }
     private func acceptConfirmed(_ publishedID:String?) {
+        focusedDraft=nil
         switch plan.confirmed(publishedID) {
         case .finished(let root):onPosted(root)
         case .needsRoot:problem="Your first part was published. Recover its link before sending another part."
@@ -1188,7 +1214,7 @@ private struct UpdateTextComposer: View {
     private func submit(recoverRoot:Bool=false){
         let client=session.api,epoch=session.sessionGeneration,sendTarget=actualTarget
         guard (recoverRoot ? (canRecoverRoot && !busy && journalReady) : canSend),session.ownsForegroundSignIn(client,epoch:epoch) else{return}
-        frozen=true;busy=true
+        frozen=true;busy=true;focusedDraft=nil
         submission=Task{@MainActor in defer{busy=false}
             do{let postID = try await client.publishTextUpdate(clientId:key,body:bodyText,audience:audience,target:sendTarget,media:attachments,draft:UpdateDraftSettings(revision:draftRevision,language:draftLanguage,topics:draftTopics),stillAuthorized:{session.ownsForegroundSignIn(client,epoch:epoch)})
                 guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return};acceptConfirmed(postID)

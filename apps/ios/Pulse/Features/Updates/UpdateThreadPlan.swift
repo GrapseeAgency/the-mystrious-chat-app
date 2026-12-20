@@ -16,6 +16,13 @@ struct UpdateThreadPlan {
     var canAppend:Bool {total<Self.limit}
     var valid:Bool {waiting.allSatisfy{!$0.text.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty && !$0.text.utf8.contains(0) && $0.text.unicodeScalars.count<=5000}}
     mutating func add(){if canAppend {waiting.append(Part())}}
+    func queuedText(_ id:UUID)->String? {waiting.first{$0.id==id}?.text}
+    @discardableResult mutating func editQueued(_ id:UUID,text:String)->Bool {
+        guard let index=waiting.firstIndex(where:{$0.id==id}) else{return false}
+        waiting[index].text=text;return true
+    }
+    mutating func removeQueued(_ id:UUID){waiting.removeAll{$0.id==id}}
+
     mutating func confirmed(_ publishedID:String?) -> Step {
         guard !waiting.isEmpty else{return .finished(root)}
         if root==nil {guard let publishedID,!publishedID.isEmpty else{return .needsRoot};root=publishedID}
@@ -29,4 +36,25 @@ func appendUpdateEmoji(_ text:String,_ symbol:String)->String? {
     guard !symbol.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty, !symbol.utf8.contains(0),
           text.unicodeScalars.count+symbol.unicodeScalars.count<=5000 else{return nil}
     return text+symbol
+}
+
+/// A native text field can outlive the array element that produced it (IME,
+/// accessibility and focus callbacks). Never retain an array-index Binding.
+/// The root field is scoped too: a callback from part 1 cannot edit part 2.
+struct UpdateDraftField:Hashable {
+    let epoch:UUID, editor:String, part:UUID?
+    private func owns(_ current:UUID,_ key:String)->Bool {epoch==current && !editor.isEmpty && editor==key}
+    func text(epoch current:UUID,editor key:String,body:String,plan:UpdateThreadPlan)->String? {
+        guard owns(current,key) else{return nil}
+        if let part{return plan.queuedText(part)};return body
+    }
+    enum Edit:Equatable {case body(String), queued(UUID,String)}
+    func edit(_ value:String,epoch current:UUID,editor key:String,editable:Bool,plan:UpdateThreadPlan)->Edit? {
+        guard owns(current,key),editable else{return nil}
+        if let part {
+            guard plan.queuedText(part) != nil else{return nil}
+            return .queued(part,value)
+        }
+        return .body(value)
+    }
 }

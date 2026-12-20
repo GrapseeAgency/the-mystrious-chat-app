@@ -27,4 +27,37 @@ final class UpdateThreadPlanTests:XCTestCase {
         XCTAssertNil(appendUpdateEmoji(String(repeating:"😀",count:4999),"❤️"))
         XCTAssertNil(appendUpdateEmoji("kept",""));XCTAssertNil(appendUpdateEmoji("kept","\0"))
     }
+
+    func testLateKeyboardCallbacksCannotAccessRemovedOrPromotedPart()throws {
+        let owner=UUID(),key="first";var plan=UpdateThreadPlan();plan.add();plan.add()
+        let removed=plan.waiting[0].id,other=plan.waiting[1].id
+        let field=UpdateDraftField(epoch:owner,editor:key,part:removed)
+        XCTAssertTrue(plan.editQueued(removed,text:"Promote exactly this"));XCTAssertTrue(plan.editQueued(other,text:"Keep this"))
+        XCTAssertEqual(field.text(epoch:owner,editor:key,body:"Root",plan:plan),"Promote exactly this")
+        XCTAssertEqual(plan.confirmed("signed-root"),.next("Promote exactly this"))
+        XCTAssertNil(field.text(epoch:owner,editor:key,body:"Promote exactly this",plan:plan))
+        XCTAssertNil(field.edit("late",epoch:owner,editor:key,editable:true,plan:plan))
+        XCTAssertFalse(plan.editQueued(removed,text:"late"));XCTAssertEqual(plan.queuedText(other),"Keep this")
+        // Removed while the keyboard still retains a native binding, then a
+        // visually identical new field appears in the same row.
+        plan.removeQueued(other);plan.add()
+        let departed=UpdateDraftField(epoch:owner,editor:key,part:other)
+        XCTAssertNil(departed.edit("stale",epoch:owner,editor:key,editable:true,plan:plan))
+        XCTAssertEqual(plan.waiting.first?.text,"")
+    }
+    func testPrimaryAndRemainingFieldsCannotWriteAcrossReceiptOrEditorTransitions() {
+        var plan=UpdateThreadPlan();plan.add()
+        let owner=UUID(),queued=plan.waiting[0].id
+        for id in [nil,Optional(queued)] {
+            let field=UpdateDraftField(epoch:owner,editor:"one",part:id)
+            XCTAssertNil(field.edit("x",epoch:owner,editor:"one",editable:false,plan:plan))
+            XCTAssertNil(field.edit("x",epoch:UUID(),editor:"one",editable:true,plan:plan))
+            XCTAssertNil(field.text(epoch:owner,editor:"next",body:"untouched",plan:plan))
+            XCTAssertNil(field.edit("x",epoch:owner,editor:"next",editable:true,plan:plan))
+        }
+        let live=UpdateDraftField(epoch:owner,editor:"next",part:queued)
+        XCTAssertEqual(live.edit("legitimate edit",epoch:owner,editor:"next",editable:true,plan:plan),.queued(queued,"legitimate edit"))
+        let root=UpdateDraftField(epoch:owner,editor:"next",part:nil)
+        XCTAssertEqual(root.edit("hello",epoch:owner,editor:"next",editable:true,plan:plan),.body("hello"))
+    }
 }
