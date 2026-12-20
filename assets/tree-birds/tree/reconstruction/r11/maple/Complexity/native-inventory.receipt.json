@@ -1,0 +1,5084 @@
+{
+  "archive_bytes": 104056687,
+  "archive_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "authored_frame_reference_commit": "85df5b96c36e0072167e2ac1609f196f45cdef91",
+  "authored_frame_reference_source": "assets/tree-birds/tree/reconstruction/r9/maple/Source/validate_native_crown.py",
+  "blender": "4.3.2",
+  "caveats": [
+    "Exact published scene, evaluated viewport dependency graph; no render graph, camera culling, export, GPU timing or app budget.",
+    "Triangles derived by exact n-gon triangulation face count (loop count minus twice polygon count); includes all eligible mesh occurrences, not GPU draw calls.",
+    "Only mesh surfaces counted; non-mesh surfaces are separately reported, not triangulated.",
+    "Unique mesh data IDs are potential reuse under the evaluated viewport graph, not a promise of byte-identical primitive layout or GPU instancing.",
+    "Per-occurrence triangles include repeated prototype geometry; direct means a depsgraph object, not proof a Geometry Nodes tree was never realized upstream.",
+    "Direct objects require original View Layer base membership/visibility and evaluated viewport and render flags. Instances use dependency graph show_self and the evaluated parent render flag. Counts include off-camera, visually occluded, material-transparent, and degenerate parts; reported degeneracy only checks near-zero world matrix axes, not per-node microscopic geometry or alpha. Render/viewport modifier queue differences are reported on original owners.",
+    "Authored frames 760/2897/3004 are independent existing juvenile/adult summer/winter samples, not a generic animation sample or sapling origin scene."
+  ],
+  "commit": "5593abf167cb595431aa0c5a9ca3071004fd7b8c",
+  "native_cortex_output_ancestry": {
+    "node_count": 157,
+    "output_surfaces": [
+      "Principled BSDF"
+    ],
+    "upstream_animated_nodes": [
+      "Calendar of the shoot",
+      "Cortex ages with the branch",
+      "Fine bark incision",
+      "From shoot cuticle to periderm",
+      "Raised pores",
+      "Wood | native frame"
+    ],
+    "upstream_attrs": [
+      "bark_birth",
+      "bark_light",
+      "grey_branch",
+      "old_arm",
+      "outer_grain",
+      "summer_age"
+    ],
+    "upstream_groups": [],
+    "upstream_images": [],
+    "upstream_types": {
+      "ATTRIBUTE": 6,
+      "BSDF_PRINCIPLED": 1,
+      "BUMP": 8,
+      "MAP_RANGE": 19,
+      "MATH": 35,
+      "MIX_RGB": 23,
+      "NEW_GEOMETRY": 4,
+      "OUTPUT_MATERIAL": 1,
+      "RGB": 2,
+      "SEPXYZ": 2,
+      "TEX_COORD": 1,
+      "TEX_NOISE": 19,
+      "TEX_VORONOI": 1,
+      "VALTORGB": 9,
+      "VALUE": 4,
+      "VECT_MATH": 14
+    },
+    "upstream_vertex_colors": []
+  },
+  "native_materials": {
+    "Acer | grass beneath the early stem 00": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Acer | grass beneath the early stem 01": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Acer | grass beneath the early stem 02": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Acer | grass beneath the early stem 03": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Acer | grass beneath the early stem 04": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Acer | grass beneath the early stem 05": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Acer | grass beneath the early stem 06": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Acer | nutlet turns umber": {
+      "node_count": 18,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Fruit | colour 0"
+      ],
+      "upstream_attrs": [
+        "wing_silk"
+      ],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 1,
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "MAP_RANGE": 1,
+        "MATH": 6,
+        "MIX_RGB": 2,
+        "OUTPUT_MATERIAL": 1,
+        "RGB": 1,
+        "SEPXYZ": 1,
+        "TEX_NOISE": 1,
+        "VALTORGB": 1,
+        "VECT_MATH": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Acer | pedicel": {
+      "node_count": 12,
+      "output_surfaces": [
+        "Light across the membrane"
+      ],
+      "upstream_animated_nodes": [
+        "Acer | pedicel | tender back",
+        "From blossom to fruit",
+        "Principled BSDF"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "BSDF_TRANSLUCENT": 1,
+        "BUMP": 1,
+        "MAP_RANGE": 1,
+        "MIX_RGB": 2,
+        "MIX_SHADER": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_COORD": 1,
+        "TEX_NOISE": 1,
+        "VALUE": 1,
+        "VECT_MATH": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Acer | raised wing rib": {
+      "node_count": 36,
+      "output_surfaces": [
+        "Light across the membrane"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [
+        "maple_rib_first_visible",
+        "wing_silk"
+      ],
+      "upstream_groups": [
+        "Maple | Threads Before the Wind \u00b7 Exact membrane samples"
+      ],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 2,
+        "BSDF_PRINCIPLED": 1,
+        "BSDF_TRANSLUCENT": 1,
+        "BUMP": 1,
+        "GROUP": 1,
+        "MAP_RANGE": 2,
+        "MATH": 12,
+        "MIX_RGB": 8,
+        "MIX_SHADER": 1,
+        "OUTPUT_MATERIAL": 1,
+        "RGB": 2,
+        "SEPXYZ": 1,
+        "TEX_NOISE": 1,
+        "VALTORGB": 1,
+        "VECT_MATH": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Acer | translucent wing": {
+      "node_count": 23,
+      "output_surfaces": [
+        "Light across the membrane"
+      ],
+      "upstream_animated_nodes": [
+        "Fruit | colour 0",
+        "Fruit | colour 1"
+      ],
+      "upstream_attrs": [
+        "wing_silk"
+      ],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 1,
+        "BSDF_PRINCIPLED": 1,
+        "BSDF_TRANSLUCENT": 1,
+        "BUMP": 1,
+        "MAP_RANGE": 1,
+        "MATH": 6,
+        "MIX_RGB": 4,
+        "MIX_SHADER": 1,
+        "OUTPUT_MATERIAL": 1,
+        "RGB": 2,
+        "SEPXYZ": 1,
+        "TEX_NOISE": 1,
+        "VALTORGB": 1,
+        "VECT_MATH": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "After the Rain | Dry cushion": {
+      "node_count": 18,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Emerald to brown"
+      ],
+      "upstream_attrs": [
+        "pb_grain",
+        "pb_join"
+      ],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 2,
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "MAP_RANGE": 1,
+        "MIX_RGB": 7,
+        "OUTPUT_MATERIAL": 1,
+        "SEPXYZ": 1,
+        "TEX_NOISE": 2,
+        "VALUE": 1,
+        "VECT_MATH": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "After the Rain | Tender bark": {
+      "node_count": 37,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Silver Wood | season in outer layers"
+      ],
+      "upstream_attrs": [
+        "fg_days",
+        "fg_rind",
+        "fg_ring"
+      ],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 4,
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "MAP_RANGE": 5,
+        "MATH": 2,
+        "MIX_RGB": 7,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_NOISE": 3,
+        "VALUE": 1,
+        "VECT_MATH": 3
+      },
+      "upstream_vertex_colors": []
+    },
+    "After the Rain | Traces": {
+      "node_count": 18,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Emerald to brown"
+      ],
+      "upstream_attrs": [
+        "pb_grain",
+        "pb_join"
+      ],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 2,
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "MAP_RANGE": 1,
+        "MIX_RGB": 7,
+        "OUTPUT_MATERIAL": 1,
+        "SEPXYZ": 1,
+        "TEX_NOISE": 2,
+        "VALUE": 1,
+        "VECT_MATH": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Bark | shoot flush 1": {
+      "node_count": 41,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Cortex ages with the branch",
+        "Fine bark incision",
+        "Raised pores"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 2,
+        "MATH": 1,
+        "MIX_RGB": 6,
+        "NEW_GEOMETRY": 4,
+        "OUTPUT_MATERIAL": 1,
+        "RGB": 2,
+        "SEPXYZ": 1,
+        "TEX_NOISE": 5,
+        "VALTORGB": 4,
+        "VALUE": 1,
+        "VECT_MATH": 5
+      },
+      "upstream_vertex_colors": []
+    },
+    "Bark | shoot flush 2": {
+      "node_count": 41,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Cortex ages with the branch",
+        "Fine bark incision",
+        "Raised pores"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 2,
+        "MATH": 1,
+        "MIX_RGB": 6,
+        "NEW_GEOMETRY": 4,
+        "OUTPUT_MATERIAL": 1,
+        "RGB": 2,
+        "SEPXYZ": 1,
+        "TEX_NOISE": 5,
+        "VALTORGB": 4,
+        "VALUE": 1,
+        "VECT_MATH": 5
+      },
+      "upstream_vertex_colors": []
+    },
+    "Bark | shoot flush 3": {
+      "node_count": 41,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Cortex ages with the branch",
+        "Fine bark incision",
+        "Raised pores"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 2,
+        "MATH": 1,
+        "MIX_RGB": 6,
+        "NEW_GEOMETRY": 4,
+        "OUTPUT_MATERIAL": 1,
+        "RGB": 2,
+        "SEPXYZ": 1,
+        "TEX_NOISE": 5,
+        "VALTORGB": 4,
+        "VALUE": 1,
+        "VECT_MATH": 5
+      },
+      "upstream_vertex_colors": []
+    },
+    "Bark | shoot flush 4": {
+      "node_count": 59,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Cortex ages with the branch",
+        "Fine bark incision",
+        "Raised pores",
+        "Time through the second summer"
+      ],
+      "upstream_attrs": [
+        "fg_prev"
+      ],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 1,
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 3,
+        "MAP_RANGE": 4,
+        "MATH": 2,
+        "MIX_RGB": 11,
+        "NEW_GEOMETRY": 4,
+        "OUTPUT_MATERIAL": 1,
+        "RGB": 2,
+        "SEPXYZ": 1,
+        "TEX_NOISE": 7,
+        "VALTORGB": 4,
+        "VALUE": 2,
+        "VECT_MATH": 8
+      },
+      "upstream_vertex_colors": []
+    },
+    "Between the Lobes | Dried petiole cuticle": {
+      "node_count": 13,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [
+        "bl_fibre"
+      ],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 1,
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "MAP_RANGE": 3,
+        "MATH": 1,
+        "MIX_RGB": 1,
+        "OUTPUT_MATERIAL": 1,
+        "SEPXYZ": 1,
+        "TEX_NOISE": 1,
+        "VECT_MATH": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Clearing | cool tips": {
+      "node_count": 3,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Spring light opens on the bank"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "MIX_RGB": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Clearing | distant moss": {
+      "node_count": 3,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Spring light opens on the bank"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "MIX_RGB": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Clearing | gilt sedge": {
+      "node_count": 3,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Spring light opens on the bank"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "MIX_RGB": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Clearing | grey moss": {
+      "node_count": 3,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Spring light opens on the bank"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "MIX_RGB": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Clearing | spent stalks": {
+      "node_count": 3,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Spring light opens on the bank"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "MIX_RGB": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Clearing | sun grass": {
+      "node_count": 3,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Spring light opens on the bank"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "MIX_RGB": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Cortex | fine juvenile grain; no mature fissures": {
+      "node_count": 157,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Calendar of the shoot",
+        "Cortex ages with the branch",
+        "Fine bark incision",
+        "From shoot cuticle to periderm",
+        "Raised pores",
+        "Wood | native frame"
+      ],
+      "upstream_attrs": [
+        "bark_birth",
+        "bark_light",
+        "grey_branch",
+        "old_arm",
+        "outer_grain",
+        "summer_age"
+      ],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 6,
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 8,
+        "MAP_RANGE": 19,
+        "MATH": 35,
+        "MIX_RGB": 23,
+        "NEW_GEOMETRY": 4,
+        "OUTPUT_MATERIAL": 1,
+        "RGB": 2,
+        "SEPXYZ": 2,
+        "TEX_COORD": 1,
+        "TEX_NOISE": 19,
+        "TEX_VORONOI": 1,
+        "VALTORGB": 9,
+        "VALUE": 4,
+        "VECT_MATH": 14
+      },
+      "upstream_vertex_colors": []
+    },
+    "Dormant scale | blush": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Dormant scale | carmine": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Dormant scale | ochre at the fold": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Dormant scale | plum": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Dormant scale | young heart": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "First green | bark over green wood": {
+      "node_count": 37,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Cool bark after first winter",
+        "Silver Wood | season in outer layers"
+      ],
+      "upstream_attrs": [
+        "fg_days",
+        "fg_rind",
+        "fg_ring"
+      ],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 6,
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "MAP_RANGE": 6,
+        "MATH": 3,
+        "MIX_RGB": 9,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_NOISE": 4,
+        "VALUE": 2,
+        "VECT_MATH": 4
+      },
+      "upstream_vertex_colors": []
+    },
+    "First green | cherry and olive scales": {
+      "node_count": 11,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [
+        "fg_blush"
+      ],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 1,
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "MAP_RANGE": 1,
+        "MIX_RGB": 3,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_COORD": 1,
+        "TEX_NOISE": 1,
+        "VECT_MATH": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "First green | the tawny fringe": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Grove gradient from soil | no horizon splice": {
+      "node_count": 26,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "A slower turn in the grove",
+        "Garden | first light",
+        "Spring light opens on the bank"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "COMBXYZ": 1,
+        "MAP_RANGE": 1,
+        "MIX_RGB": 6,
+        "NEW_GEOMETRY": 1,
+        "OUTPUT_MATERIAL": 1,
+        "RGB": 2,
+        "TEX_NOISE": 4,
+        "VALTORGB": 4,
+        "VECT_MATH": 4
+      },
+      "upstream_vertex_colors": []
+    },
+    "Kaede | nutlet": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Kaede | papery samara": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Kaede | wing margin": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Leaf scar | corky ochre": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple R9 | Warbling White-eye \u00b7 back \u00b7 olive feather": {
+      "node_count": 4,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_NOISE": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple R9 | Warbling White-eye \u00b7 belly \u00b7 soft grey cream": {
+      "node_count": 4,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_NOISE": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple R9 | Warbling White-eye \u00b7 bill \u00b7 slate": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple R9 | Warbling White-eye \u00b7 eye \u00b7 dark brown glass": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple R9 | Warbling White-eye \u00b7 flank \u00b7 pale warm grey": {
+      "node_count": 4,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_NOISE": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple R9 | Warbling White-eye \u00b7 flight feathers \u00b7 deep moss": {
+      "node_count": 4,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_NOISE": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple R9 | Warbling White-eye \u00b7 horn claw \u00b7 charcoal": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple R9 | Warbling White-eye \u00b7 iris \u00b7 warm umber": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple R9 | Warbling White-eye \u00b7 lores \u00b7 undershadow": {
+      "node_count": 4,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_NOISE": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple R9 | Warbling White-eye \u00b7 lower bill \u00b7 grey horn": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple R9 | Warbling White-eye \u00b7 mantle \u00b7 warm olive": {
+      "node_count": 4,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_NOISE": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple R9 | Warbling White-eye \u00b7 orbital feathers \u00b7 ivory": {
+      "node_count": 4,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_NOISE": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple R9 | Warbling White-eye \u00b7 secondary edges \u00b7 olive-grey": {
+      "node_count": 4,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_NOISE": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple R9 | Warbling White-eye \u00b7 throat \u00b7 muted citron": {
+      "node_count": 4,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_NOISE": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple R9 | Warbling White-eye \u00b7 toes \u00b7 slate grey": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle": {
+      "node_count": 28,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [
+        "bl_fibre",
+        "seat_local_annual"
+      ],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 2,
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "MAP_RANGE": 7,
+        "MATH": 7,
+        "MIX_RGB": 4,
+        "OUTPUT_MATERIAL": 1,
+        "SEPXYZ": 2,
+        "TEX_NOISE": 1,
+        "VECT_MATH": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan": {
+      "node_count": 189,
+      "output_surfaces": [
+        "Mix Shader"
+      ],
+      "upstream_animated_nodes": [
+        "Autumn \u00b7 pigment spread",
+        "Drying in winter",
+        "Young leaves"
+      ],
+      "upstream_attrs": [
+        "bladeRestFan",
+        "fg_after_break",
+        "maple_autumn_optical_shelter",
+        "palmate_ray",
+        "sv_bands",
+        "sv_path"
+      ],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 6,
+        "BSDF_PRINCIPLED": 1,
+        "BSDF_TRANSLUCENT": 1,
+        "BUMP": 5,
+        "MAP_RANGE": 33,
+        "MATH": 55,
+        "MIX_RGB": 30,
+        "MIX_SHADER": 1,
+        "NEW_GEOMETRY": 2,
+        "OBJECT_INFO": 1,
+        "OUTPUT_MATERIAL": 1,
+        "SEPXYZ": 7,
+        "TEX_COORD": 1,
+        "TEX_NOISE": 7,
+        "TEX_VORONOI": 1,
+        "VALTORGB": 1,
+        "VALUE": 3,
+        "VECT_MATH": 2
+      },
+      "upstream_vertex_colors": []
+    },
+    "Moss | between the shoots": {
+      "node_count": 9,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "MATH": 2,
+        "NEW_GEOMETRY": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_NOISE": 2,
+        "VALTORGB": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Natural bud | enclosed copper scales": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Opposite | wood folds around the leaf base": {
+      "node_count": 17,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Emerald to brown"
+      ],
+      "upstream_attrs": [
+        "pb_grain",
+        "pb_join"
+      ],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 2,
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "MAP_RANGE": 1,
+        "MIX_RGB": 6,
+        "OUTPUT_MATERIAL": 1,
+        "SEPXYZ": 1,
+        "TEX_NOISE": 2,
+        "VALUE": 1,
+        "VECT_MATH": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Opposite | young, then wine-coloured scales": {
+      "node_count": 17,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Pigment returns in late summer"
+      ],
+      "upstream_attrs": [
+        "pb_marks"
+      ],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 1,
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "MAP_RANGE": 3,
+        "MATH": 3,
+        "MIX_RGB": 3,
+        "OUTPUT_MATERIAL": 1,
+        "SEPXYZ": 1,
+        "TEX_NOISE": 1,
+        "VALUE": 1,
+        "VECT_MATH": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Side Veins | short tawny hairs": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Under Silver Wood | Recessed cork after the leaf": {
+      "node_count": 34,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Emerald to brown"
+      ],
+      "upstream_attrs": [
+        "pb_grain",
+        "pb_join",
+        "sw_trace_space"
+      ],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 3,
+        "BSDF_PRINCIPLED": 1,
+        "BUMP": 1,
+        "MAP_RANGE": 4,
+        "MATH": 2,
+        "MIX_RGB": 8,
+        "OUTPUT_MATERIAL": 1,
+        "SEPXYZ": 1,
+        "TEX_NOISE": 2,
+        "VALUE": 1,
+        "VECT_MATH": 10
+      },
+      "upstream_vertex_colors": []
+    },
+    "Under the keys | stem 00": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Under the keys | stem 01": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Under the keys | stem 02": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Under the keys | stem 03": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Under the keys | stem 04": {
+      "node_count": 2,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Understorey \u00b7 dry": {
+      "node_count": 3,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Spring light opens on the bank"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "MIX_RGB": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Understorey \u00b7 gilt": {
+      "node_count": 3,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Spring light opens on the bank"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "MIX_RGB": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Understorey \u00b7 grass": {
+      "node_count": 3,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Spring light opens on the bank"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "MIX_RGB": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Understorey \u00b7 leaf": {
+      "node_count": 3,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Spring light opens on the bank"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "MIX_RGB": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Understorey \u00b7 moss": {
+      "node_count": 3,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Spring light opens on the bank"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "MIX_RGB": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Understorey \u00b7 shade": {
+      "node_count": 3,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Spring light opens on the bank"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "MIX_RGB": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Understorey \u00b7 terra": {
+      "node_count": 3,
+      "output_surfaces": [
+        "Principled BSDF"
+      ],
+      "upstream_animated_nodes": [
+        "Spring light opens on the bank"
+      ],
+      "upstream_attrs": [],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "BSDF_PRINCIPLED": 1,
+        "MIX_RGB": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "upstream_vertex_colors": []
+    },
+    "Windrows | a winter on the lawn": {
+      "node_count": 190,
+      "output_surfaces": [
+        "Maple | Where Years Settle \u00b7 Existing blade or a small opening"
+      ],
+      "upstream_animated_nodes": [
+        "Drying in winter"
+      ],
+      "upstream_attrs": [
+        "bladeRestFan",
+        "palmate_ray",
+        "sv_bands",
+        "sv_path",
+        "windrow_days",
+        "wr_shelter"
+      ],
+      "upstream_groups": [],
+      "upstream_images": [],
+      "upstream_types": {
+        "ATTRIBUTE": 6,
+        "BSDF_PRINCIPLED": 1,
+        "BSDF_TRANSLUCENT": 1,
+        "BSDF_TRANSPARENT": 1,
+        "BUMP": 4,
+        "MAP_RANGE": 20,
+        "MATH": 44,
+        "MIX_RGB": 10,
+        "MIX_SHADER": 2,
+        "NEW_GEOMETRY": 1,
+        "OBJECT_INFO": 1,
+        "OUTPUT_MATERIAL": 1,
+        "SEPXYZ": 5,
+        "TEX_COORD": 1,
+        "TEX_NOISE": 3,
+        "VALUE": 1
+      },
+      "upstream_vertex_colors": []
+    }
+  },
+  "owner_motion": {
+    "flowers / samaras collection": {
+      "actions": 120,
+      "count": 121,
+      "differing_modifier_visibility": 0,
+      "drivers": 0,
+      "geometry_nodes": {
+        "Maple R9 | Air Between the Boughs": 121
+      },
+      "modifiers": {
+        "LATTICE": 1,
+        "NODES": 121,
+        "SUBSURF": 90
+      },
+      "nla_tracks": 0,
+      "shape_key_actions": 90
+    },
+    "leaf organs / banks": {
+      "actions": 3,
+      "count": 11,
+      "differing_modifier_visibility": 0,
+      "drivers": 0,
+      "geometry_nodes": {
+        "Acer | sockets travel on extending internodes": 2,
+        "After the Rain | Taking the light": 1,
+        "First green | the next internode": 1,
+        "Maple R9 | Air Between the Boughs": 11,
+        "Maple | Finding the Crown \u00b7 The leaves move on their own exist": 1,
+        "Maple | Staying with the Moss \u00b7 01 \u00b7 existing leaf event stac": 1,
+        "Maple | Staying with the Moss \u00b7 02 \u00b7 existing leaf event stac": 7,
+        "Maple | Staying with the Moss \u00b7 03 \u00b7 existing leaf event stac": 1,
+        "Maple | Staying with the Moss \u00b7 04 \u00b7 existing leaf event stac": 1,
+        "Maple | Staying with the Moss \u00b7 05 \u00b7 existing leaf event stac": 1,
+        "Maple | Wind at the Fork \u00b7 Read only the original local bend": 3,
+        "Maple | Wind at the Fork \u00b7 Read the wood before it bends": 3,
+        "Maple | Wind at the Fork \u00b7 Sample the same branch without chan": 3
+      },
+      "modifiers": {
+        "LATTICE": 13,
+        "NODES": 36
+      },
+      "nla_tracks": 0,
+      "shape_key_actions": 8
+    },
+    "permanent leaf scars": {
+      "actions": 10996,
+      "count": 10996,
+      "differing_modifier_visibility": 0,
+      "drivers": 0,
+      "geometry_nodes": {
+        "Maple R9 | Air Between the Boughs": 10996
+      },
+      "modifiers": {
+        "LATTICE": 10996,
+        "NODES": 10996
+      },
+      "nla_tracks": 0,
+      "shape_key_actions": 56
+    },
+    "recorded compact buds": {
+      "actions": 420,
+      "count": 420,
+      "differing_modifier_visibility": 0,
+      "drivers": 0,
+      "geometry_nodes": {
+        "Maple R9 | Air Between the Boughs": 420
+      },
+      "modifiers": {
+        "LATTICE": 420,
+        "NODES": 420
+      },
+      "nla_tracks": 0,
+      "shape_key_actions": 2
+    },
+    "unclassified native geometry": {
+      "actions": 113,
+      "count": 128,
+      "differing_modifier_visibility": 0,
+      "drivers": 0,
+      "geometry_nodes": {
+        "After the Rain | Moving eyes on paired wood": 1,
+        "After the Rain | Taking the light": 1,
+        "First green | the next internode": 1,
+        "Maple R9 | Air Between the Boughs": 119,
+        "Maple | The Same Fork \u00b7 Living waist on 2a5dfea.001": 1,
+        "Maple | The Same Fork \u00b7 Living waist on a6e2bf1.001": 1,
+        "Maple | The Same Fork \u00b7 Native cortex at 2a5dfea": 1,
+        "Maple | The Same Fork \u00b7 Native cortex at a6e2bf1": 1,
+        "Opposite | borne at the last leaf pairs": 1,
+        "Rootward | Acer  turf": 1,
+        "Rootward | Clearing  turf": 1,
+        "Rootward | Garden  turf": 1,
+        "Under Silver Wood | The most recent leaf cushions": 1,
+        "Under Silver Wood | Three frames at the same node": 1
+      },
+      "modifiers": {
+        "LATTICE": 100,
+        "NODES": 132
+      },
+      "nla_tracks": 0,
+      "shape_key_actions": 13
+    },
+    "white-eyes": {
+      "actions": 90,
+      "count": 90,
+      "differing_modifier_visibility": 0,
+      "drivers": 0,
+      "geometry_nodes": {},
+      "modifiers": {},
+      "nla_tracks": 0,
+      "shape_key_actions": 16
+    },
+    "wood / laterals": {
+      "actions": 3353,
+      "count": 3353,
+      "differing_modifier_visibility": 0,
+      "drivers": 0,
+      "geometry_nodes": {
+        "Maple R9 | Air Between the Boughs": 3353,
+        "Maple | Finding the Crown \u00b7 Native branch 0696e36": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 09afdd4": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 0e8426a": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 12b6b34": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 1d2b886": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 298f9dc": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 2dd9bbb": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 355b42d": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 3fcf0a6": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 477bd65": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 5605921": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 56e5344": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 5acd176": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 5db4baa": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 678f2a4": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 69fbcc1": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 7059d87": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 7856b09": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 855a3e9": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 85e50d3": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 8823140": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 93f1dc0": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 95250b2": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 9988634": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 9b4a649": 1,
+        "Maple | Finding the Crown \u00b7 Native branch 9f8fa2a": 1,
+        "Maple | Finding the Crown \u00b7 Native branch a60e142": 1,
+        "Maple | Finding the Crown \u00b7 Native branch ac6f6c8": 1,
+        "Maple | Finding the Crown \u00b7 Native branch b21d72b": 1,
+        "Maple | Finding the Crown \u00b7 Native branch b3690ae": 1,
+        "Maple | Finding the Crown \u00b7 Native branch b3a16ec": 1,
+        "Maple | Finding the Crown \u00b7 Native branch b4285e9": 1,
+        "Maple | Finding the Crown \u00b7 Native branch b4dd8dd": 1,
+        "Maple | Finding the Crown \u00b7 Native branch be08f82": 1,
+        "Maple | Finding the Crown \u00b7 Native branch c06b1ad": 1,
+        "Maple | Finding the Crown \u00b7 Native branch c39c28e": 1,
+        "Maple | Finding the Crown \u00b7 Native branch ca5bade": 1,
+        "Maple | Finding the Crown \u00b7 Native branch caf0dcc": 1,
+        "Maple | Finding the Crown \u00b7 Native branch d34834d": 1,
+        "Maple | Finding the Crown \u00b7 Native branch d815e9e": 1,
+        "Maple | Finding the Crown \u00b7 Native branch d81bb8f": 1,
+        "Maple | Finding the Crown \u00b7 Native branch d9a6b19": 1,
+        "Maple | Finding the Crown \u00b7 Native branch f5da849": 1,
+        "Maple | Finding the Crown \u00b7 Native branch f6520b9": 1,
+        "Maple | Through the Grain \u00b7 Follow both sides of 1c73bbb": 1,
+        "Maple | Through the Grain \u00b7 Follow both sides of 21eb964": 1,
+        "Maple | Through the Grain \u00b7 Follow both sides of 2e31c1c": 1,
+        "Maple | Through the Grain \u00b7 Follow both sides of 69992a4": 1,
+        "Maple | Through the Grain \u00b7 Follow both sides of 7928c74": 1
+      },
+      "modifiers": {
+        "LATTICE": 3353,
+        "NODES": 3402
+      },
+      "nla_tracks": 0,
+      "shape_key_actions": 3353
+    }
+  },
+  "samples": {
+    "adult-summer": {
+      "all_eval_buffers": {
+        "mesh_ids": 15068,
+        "native_vertices": 2041124,
+        "triangles": 2955719
+      },
+      "class_summary": {
+        "flowers / samaras collection": {
+          "direct_occurrences": 120,
+          "direct_triangles": 80709,
+          "material_partitions_if_separate_per_occurrence": 300,
+          "mesh_occurrences": 120,
+          "triangles_if_expanded": 80709,
+          "vertices_if_expanded": 42495
+        },
+        "leaf organs / banks": {
+          "instance_occurrences": 49015,
+          "instance_triangles": 244816050,
+          "material_partitions_if_separate_per_occurrence": 126197,
+          "mesh_occurrences": 49015,
+          "triangles_if_expanded": 244816050,
+          "vertices_if_expanded": 141391195
+        },
+        "permanent leaf scars": {
+          "direct_occurrences": 10996,
+          "direct_triangles": 65976,
+          "material_partitions_if_separate_per_occurrence": 10996,
+          "mesh_occurrences": 10996,
+          "triangles_if_expanded": 65976,
+          "vertices_if_expanded": 54980
+        },
+        "recorded compact buds": {
+          "direct_occurrences": 420,
+          "direct_triangles": 2520,
+          "material_partitions_if_separate_per_occurrence": 420,
+          "mesh_occurrences": 420,
+          "triangles_if_expanded": 2520,
+          "vertices_if_expanded": 2100
+        },
+        "unclassified native geometry": {
+          "direct_occurrences": 37,
+          "direct_triangles": 1414454,
+          "instance_occurrences": 8360,
+          "instance_triangles": 10518352,
+          "material_partitions_if_separate_per_occurrence": 16129,
+          "mesh_occurrences": 8397,
+          "triangles_if_expanded": 11932806,
+          "vertices_if_expanded": 8834353
+        },
+        "white-eyes": {
+          "direct_occurrences": 90,
+          "direct_triangles": 9224,
+          "material_partitions_if_separate_per_occurrence": 97,
+          "mesh_occurrences": 90,
+          "triangles_if_expanded": 9224,
+          "vertices_if_expanded": 4788
+        },
+        "wood / laterals": {
+          "direct_occurrences": 3353,
+          "direct_triangles": 1102028,
+          "material_partitions_if_separate_per_occurrence": 3353,
+          "mesh_occurrences": 3353,
+          "triangles_if_expanded": 1102028,
+          "vertices_if_expanded": 557776
+        }
+      },
+      "classification_totals": {
+        "direct_occurrences": 15016,
+        "direct_triangles": 2674911,
+        "instance_occurrences": 57375,
+        "instance_triangles": 255334402,
+        "material_partitions_if_separate_per_occurrence": 157492,
+        "mesh_occurrences": 72391,
+        "triangles_if_expanded": 258009313,
+        "vertices_if_expanded": 150887687
+      },
+      "depsgraph_object_count": 15849,
+      "direct_eval_buffers": {
+        "mesh_ids": 15016,
+        "native_vertices": 1880106,
+        "triangles": 2674911
+      },
+      "direct_visibility_diagnostics": {
+        "eligible original layer member candidates": 15571,
+        "evaluated hide_render": 538,
+        "evaluated hide_viewport": 0,
+        "original base visible before render/viewport flags": 15571
+      },
+      "elapsed_s": 11.576,
+      "frame": 2897,
+      "instance_eval_buffers": {
+        "mesh_ids": 52,
+        "native_vertices": 161018,
+        "triangles": 280808
+      },
+      "instance_prototypes": [
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 1 area64.001",
+          "occurrences": 1727,
+          "source": "Leaf \u00b7 seven lobes \u00b7 01",
+          "triangles": 12099362
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 8 area64.001",
+          "occurrences": 1727,
+          "source": "Leaf \u00b7 seven lobes \u00b7 08",
+          "triangles": 12099362
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 4 area64.001",
+          "occurrences": 1704,
+          "source": "Leaf \u00b7 seven lobes \u00b7 04",
+          "triangles": 11938224
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 15 area64.001",
+          "occurrences": 1692,
+          "source": "Leaf \u00b7 seven lobes \u00b7 15",
+          "triangles": 11854152
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 11 area64.001",
+          "occurrences": 1682,
+          "source": "Leaf \u00b7 seven lobes \u00b7 11",
+          "triangles": 11784092
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 0 area64.001",
+          "occurrences": 1680,
+          "source": "Leaf \u00b7 seven lobes \u00b7 00",
+          "triangles": 11770080
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 17 area64.001",
+          "occurrences": 1667,
+          "source": "Leaf \u00b7 seven lobes \u00b7 17",
+          "triangles": 11679002
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 18 area64.001",
+          "occurrences": 1666,
+          "source": "Leaf \u00b7 seven lobes \u00b7 18",
+          "triangles": 11671996
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 16 area64.001",
+          "occurrences": 1635,
+          "source": "Leaf \u00b7 seven lobes \u00b7 16",
+          "triangles": 11454810
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 3 area64.001",
+          "occurrences": 1621,
+          "source": "Leaf \u00b7 seven lobes \u00b7 03",
+          "triangles": 11356726
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 2 area64.001",
+          "occurrences": 1583,
+          "source": "Leaf \u00b7 seven lobes \u00b7 02",
+          "triangles": 11090498
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 7 area64.001",
+          "occurrences": 1579,
+          "source": "Leaf \u00b7 seven lobes \u00b7 07",
+          "triangles": 11062474
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 6 area64.001",
+          "occurrences": 1571,
+          "source": "Leaf \u00b7 seven lobes \u00b7 06",
+          "triangles": 11006426
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 12 area64.001",
+          "occurrences": 1556,
+          "source": "Leaf \u00b7 seven lobes \u00b7 12",
+          "triangles": 10901336
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 9 area64.001",
+          "occurrences": 1522,
+          "source": "Leaf \u00b7 seven lobes \u00b7 09",
+          "triangles": 10663132
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 5 area64.001",
+          "occurrences": 1511,
+          "source": "Leaf \u00b7 seven lobes \u00b7 05",
+          "triangles": 10586066
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 13 area64.001",
+          "occurrences": 1500,
+          "source": "Leaf \u00b7 seven lobes \u00b7 13",
+          "triangles": 10509000
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 10 area64.001",
+          "occurrences": 1486,
+          "source": "Leaf \u00b7 seven lobes \u00b7 10",
+          "triangles": 10410916
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 14 area64.001",
+          "occurrences": 1390,
+          "source": "Leaf \u00b7 seven lobes \u00b7 14",
+          "triangles": 9738340
+        },
+        {
+          "materials": [
+            "First green | the tawny fringe",
+            "Opposite | young, then wine-coloured scales"
+          ],
+          "mesh": "Opposite | Lateral scales",
+          "occurrences": 3105,
+          "source": "Opposite | Lateral scales",
+          "triangles": 5502060
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Lower 00",
+          "occurrences": 2351,
+          "source": "Valves | Lower 00",
+          "triangles": 3427758
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Outer 00",
+          "occurrences": 2351,
+          "source": "Valves | Outer 00",
+          "triangles": 3427758
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Lower 01",
+          "occurrences": 2000,
+          "source": "Valves | Lower 01",
+          "triangles": 2916000
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Outer 01",
+          "occurrences": 2000,
+          "source": "Valves | Outer 01",
+          "triangles": 2916000
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Lower 02",
+          "occurrences": 1945,
+          "source": "Valves | Lower 02",
+          "triangles": 2835810
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Outer 02",
+          "occurrences": 1945,
+          "source": "Valves | Outer 02",
+          "triangles": 2835810
+        },
+        {
+          "materials": [
+            "First green | the tawny fringe",
+            "Opposite | young, then wine-coloured scales"
+          ],
+          "mesh": "Opposite | Upper pair",
+          "occurrences": 1148,
+          "source": "Opposite | Upper pair",
+          "triangles": 2034256
+        },
+        {
+          "materials": [
+            "After the Rain | Dry cushion",
+            "After the Rain | Traces",
+            "Opposite | wood folds around the leaf base"
+          ],
+          "mesh": "After the Rain | Scar and three traces",
+          "occurrences": 1728,
+          "source": "After the Rain | Scar and three traces",
+          "triangles": 1313280
+        },
+        {
+          "materials": [
+            "Opposite | wood folds around the leaf base"
+          ],
+          "mesh": "Opposite | Haunches around a pair",
+          "occurrences": 1658,
+          "source": "Opposite | Haunches around a pair",
+          "triangles": 1187128
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 15",
+          "occurrences": 115,
+          "source": "Windrow \u00b7 15",
+          "triangles": 805690
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 06",
+          "occurrences": 110,
+          "source": "Windrow \u00b7 06",
+          "triangles": 770660
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 08",
+          "occurrences": 110,
+          "source": "Windrow \u00b7 08",
+          "triangles": 770660
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 01",
+          "occurrences": 109,
+          "source": "Windrow \u00b7 01",
+          "triangles": 763654
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 17",
+          "occurrences": 107,
+          "source": "Windrow \u00b7 17",
+          "triangles": 749642
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 18",
+          "occurrences": 101,
+          "source": "Windrow \u00b7 18",
+          "triangles": 707606
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 07",
+          "occurrences": 99,
+          "source": "Windrow \u00b7 07",
+          "triangles": 693594
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 10",
+          "occurrences": 97,
+          "source": "Windrow \u00b7 10",
+          "triangles": 679582
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 02",
+          "occurrences": 96,
+          "source": "Windrow \u00b7 02",
+          "triangles": 672576
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 03",
+          "occurrences": 96,
+          "source": "Windrow \u00b7 03",
+          "triangles": 672576
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 00",
+          "occurrences": 92,
+          "source": "Windrow \u00b7 00",
+          "triangles": 644552
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 05",
+          "occurrences": 92,
+          "source": "Windrow \u00b7 05",
+          "triangles": 644552
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 11",
+          "occurrences": 92,
+          "source": "Windrow \u00b7 11",
+          "triangles": 644552
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 12",
+          "occurrences": 89,
+          "source": "Windrow \u00b7 12",
+          "triangles": 623534
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 04",
+          "occurrences": 87,
+          "source": "Windrow \u00b7 04",
+          "triangles": 609522
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 13",
+          "occurrences": 86,
+          "source": "Windrow \u00b7 13",
+          "triangles": 602516
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 16",
+          "occurrences": 81,
+          "source": "Windrow \u00b7 16",
+          "triangles": 567486
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 14",
+          "occurrences": 70,
+          "source": "Windrow \u00b7 14",
+          "triangles": 490420
+        },
+        {
+          "materials": [
+            "Opposite | wood folds around the leaf base"
+          ],
+          "mesh": "Opposite | End of a shoot",
+          "occurrences": 721,
+          "source": "Opposite | End of a shoot",
+          "triangles": 481628
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 09",
+          "occurrences": 67,
+          "source": "Windrow \u00b7 09",
+          "triangles": 469402
+        },
+        {
+          "materials": [
+            "Natural bud | enclosed copper scales"
+          ],
+          "mesh": "Bud | axillary scale",
+          "occurrences": 2504,
+          "source": "Acer | cohort stations 4",
+          "triangles": 120192
+        },
+        {
+          "materials": [
+            "Natural bud | enclosed copper scales"
+          ],
+          "mesh": "Bud | axillary scale",
+          "occurrences": 1326,
+          "source": "Acer | cohort stations 3",
+          "triangles": 63648
+        },
+        {
+          "materials": [
+            "Natural bud | enclosed copper scales"
+          ],
+          "mesh": "Bud | axillary scale",
+          "occurrences": 298,
+          "source": "Acer | cohort stations 2",
+          "triangles": 14304
+        }
+      ],
+      "leaf_bank_owners": {
+        "Acer | Opposite pairs \u00b7 pendant bough": {
+          "instance_triangles": 490420,
+          "mesh_occurrences": 70,
+          "triangles_if_expanded": 490420
+        },
+        "Acer | cohort stations 1": {
+          "instance_triangles": 560480,
+          "mesh_occurrences": 80,
+          "triangles_if_expanded": 560480
+        },
+        "Acer | cohort stations 2": {
+          "instance_triangles": 18128596,
+          "mesh_occurrences": 3620,
+          "triangles_if_expanded": 18128596
+        },
+        "Acer | cohort stations 3": {
+          "instance_triangles": 73959468,
+          "mesh_occurrences": 15068,
+          "triangles_if_expanded": 73959468
+        },
+        "Acer | cohort stations 4": {
+          "instance_triangles": 126042132,
+          "mesh_occurrences": 26518,
+          "triangles_if_expanded": 126042132
+        },
+        "Acer | renewal on source sockets": {
+          "instance_triangles": 434372,
+          "mesh_occurrences": 62,
+          "triangles_if_expanded": 434372
+        },
+        "Acer | sheltered lateral fans": {
+          "instance_triangles": 1548326,
+          "mesh_occurrences": 221,
+          "triangles_if_expanded": 1548326
+        },
+        "After the Rain | Three pairs on new wood": {
+          "instance_triangles": 21228180,
+          "mesh_occurrences": 3030,
+          "triangles_if_expanded": 21228180
+        },
+        "Kaede | fine paired mounts": {
+          "instance_triangles": 2424076,
+          "mesh_occurrences": 346,
+          "triangles_if_expanded": 2424076
+        }
+      },
+      "near_zero_instance_or_direct_matrix_axes": {
+        "leaf organs / banks | occurrences": 8,
+        "leaf organs / banks | triangles": 56048
+      },
+      "nonmesh_surface_count": {},
+      "nonmesh_top_12": [],
+      "owner_count": 15033,
+      "reused_between_direct_and_instance": {
+        "mesh_ids": 0,
+        "native_vertices": 0,
+        "triangles": 0
+      },
+      "samples_of_instances": [
+        [
+          "Acer | renewal on source sockets",
+          "Windrow \u00b7 06",
+          "After release \u00b7 06",
+          7006
+        ],
+        [
+          "Acer | renewal on source sockets",
+          "Windrow \u00b7 10",
+          "After release \u00b7 10",
+          7006
+        ],
+        [
+          "Acer | renewal on source sockets",
+          "Windrow \u00b7 04",
+          "After release \u00b7 04",
+          7006
+        ],
+        [
+          "Acer | renewal on source sockets",
+          "Windrow \u00b7 01",
+          "After release \u00b7 01",
+          7006
+        ],
+        [
+          "Acer | renewal on source sockets",
+          "Windrow \u00b7 09",
+          "After release \u00b7 09",
+          7006
+        ],
+        [
+          "Acer | renewal on source sockets",
+          "Windrow \u00b7 12",
+          "After release \u00b7 12",
+          7006
+        ],
+        [
+          "Acer | renewal on source sockets",
+          "Windrow \u00b7 04",
+          "After release \u00b7 04",
+          7006
+        ],
+        [
+          "Acer | renewal on source sockets",
+          "Windrow \u00b7 13",
+          "After release \u00b7 13",
+          7006
+        ],
+        [
+          "Acer | renewal on source sockets",
+          "Windrow \u00b7 09",
+          "After release \u00b7 09",
+          7006
+        ],
+        [
+          "Acer | renewal on source sockets",
+          "Windrow \u00b7 17",
+          "After release \u00b7 17",
+          7006
+        ],
+        [
+          "Acer | renewal on source sockets",
+          "Windrow \u00b7 17",
+          "After release \u00b7 17",
+          7006
+        ],
+        [
+          "Acer | renewal on source sockets",
+          "Windrow \u00b7 14",
+          "After release \u00b7 14",
+          7006
+        ]
+      ],
+      "scene_object_count": 20919,
+      "skip": {
+        "direct not eligible by original layer base and evaluated hide flags": 538,
+        "mesh without surface polygons": 17
+      },
+      "top_30_owners": [
+        [
+          "Acer | cohort stations 4",
+          {
+            "instance_triangles": 126042132,
+            "mesh_occurrences": 26518,
+            "triangles_if_expanded": 126042132
+          }
+        ],
+        [
+          "Acer | cohort stations 3",
+          {
+            "instance_triangles": 73959468,
+            "mesh_occurrences": 15068,
+            "triangles_if_expanded": 73959468
+          }
+        ],
+        [
+          "After the Rain | Three pairs on new wood",
+          {
+            "instance_triangles": 21228180,
+            "mesh_occurrences": 3030,
+            "triangles_if_expanded": 21228180
+          }
+        ],
+        [
+          "Acer | cohort stations 2",
+          {
+            "instance_triangles": 18128596,
+            "mesh_occurrences": 3620,
+            "triangles_if_expanded": 18128596
+          }
+        ],
+        [
+          "After the Rain | New summer axils",
+          {
+            "instance_triangles": 6429660,
+            "mesh_occurrences": 4545,
+            "triangles_if_expanded": 6429660
+          }
+        ],
+        [
+          "Opposite | scales at the leaf bases",
+          {
+            "instance_triangles": 4088692,
+            "mesh_occurrences": 3815,
+            "triangles_if_expanded": 4088692
+          }
+        ],
+        [
+          "Kaede | fine paired mounts",
+          {
+            "instance_triangles": 2424076,
+            "mesh_occurrences": 346,
+            "triangles_if_expanded": 2424076
+          }
+        ],
+        [
+          "Acer | sheltered lateral fans",
+          {
+            "instance_triangles": 1548326,
+            "mesh_occurrences": 221,
+            "triangles_if_expanded": 1548326
+          }
+        ],
+        [
+          "Acer | cohort stations 1",
+          {
+            "instance_triangles": 560480,
+            "mesh_occurrences": 80,
+            "triangles_if_expanded": 560480
+          }
+        ],
+        [
+          "Acer | Opposite pairs \u00b7 pendant bough",
+          {
+            "instance_triangles": 490420,
+            "mesh_occurrences": 70,
+            "triangles_if_expanded": 490420
+          }
+        ],
+        [
+          "Acer | renewal on source sockets",
+          {
+            "instance_triangles": 434372,
+            "mesh_occurrences": 62,
+            "triangles_if_expanded": 434372
+          }
+        ],
+        [
+          "Acer | annual wood 4",
+          {
+            "direct_triangles": 425084,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 425084
+          }
+        ],
+        [
+          "Acer | annual wood 3",
+          {
+            "direct_triangles": 200616,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 200616
+          }
+        ],
+        [
+          "Clearing | low grass between patches of moss",
+          {
+            "direct_triangles": 159669,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 159669
+          }
+        ],
+        [
+          "Acer | blades in the low light",
+          {
+            "direct_triangles": 142060,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 142060
+          }
+        ],
+        [
+          "Acer | annual wood 2",
+          {
+            "direct_triangles": 96220,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 96220
+          }
+        ],
+        [
+          "After the Rain | Sixth-year internodes",
+          {
+            "direct_triangles": 94940,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 94940
+          }
+        ],
+        [
+          "Under the keys | fine grass",
+          {
+            "direct_triangles": 55296,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 55296
+          }
+        ],
+        [
+          "First green | extending wood",
+          {
+            "direct_triangles": 50976,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 50976
+          }
+        ],
+        [
+          "Acer | annual wood 1",
+          {
+            "direct_triangles": 43424,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 43424
+          }
+        ],
+        [
+          "Garden | broken moss in the shade",
+          {
+            "direct_triangles": 33783,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 33783
+          }
+        ],
+        [
+          "Under the keys | moss hummocks",
+          {
+            "direct_triangles": 32834,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 32834
+          }
+        ],
+        [
+          "Cambium | fluted collar \u00b7 occluded scars",
+          {
+            "direct_triangles": 28880,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 28880
+          }
+        ],
+        [
+          "Kaede | pendant terminal fans",
+          {
+            "direct_triangles": 13560,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 13560
+          }
+        ],
+        [
+          "Kaede | paired samaras",
+          {
+            "direct_triangles": 7305,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 7305
+          }
+        ],
+        [
+          "Acer | Pendant bough and low sprays",
+          {
+            "direct_triangles": 6513,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 6513
+          }
+        ],
+        [
+          "Silver branch | far elbow",
+          {
+            "direct_triangles": 5424,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 5424
+          }
+        ],
+        [
+          "Silver branch | lower left arm",
+          {
+            "direct_triangles": 4992,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 4992
+          }
+        ],
+        [
+          "Silver branch | inner leader",
+          {
+            "direct_triangles": 3024,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 3024
+          }
+        ],
+        [
+          "Acer | buttress roots \u00b7 8 buried tips",
+          {
+            "direct_triangles": 2464,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 2464
+          }
+        ]
+      ],
+      "top_scope_summary": {
+        "(no top-level collection assignment)": {
+          "direct_occurrences": 1,
+          "direct_triangles": 1474,
+          "material_partitions_if_separate_per_occurrence": 1,
+          "mesh_occurrences": 1,
+          "triangles_if_expanded": 1474,
+          "vertices_if_expanded": 816
+        },
+        "05 | Annual extensions \u00b7 four flushes": {
+          "direct_occurrences": 5,
+          "direct_triangles": 767808,
+          "material_partitions_if_separate_per_occurrence": 5,
+          "mesh_occurrences": 5,
+          "triangles_if_expanded": 767808,
+          "vertices_if_expanded": 401448
+        },
+        "06 | Leaf stations \u00b7 select by point": {
+          "instance_occurrences": 45348,
+          "instance_triangles": 219125048,
+          "material_partitions_if_separate_per_occurrence": 115196,
+          "mesh_occurrences": 45348,
+          "triangles_if_expanded": 219125048,
+          "vertices_if_expanded": 126851540
+        },
+        "10 | Bole and pendant bough": {
+          "direct_occurrences": 2,
+          "direct_triangles": 35393,
+          "instance_occurrences": 70,
+          "instance_triangles": 490420,
+          "material_partitions_if_separate_per_occurrence": 212,
+          "mesh_occurrences": 72,
+          "triangles_if_expanded": 525813,
+          "vertices_if_expanded": 295425
+        },
+        "12 | Garden \u00b7 the moss under the collar": {
+          "direct_occurrences": 2,
+          "direct_triangles": 175843,
+          "material_partitions_if_separate_per_occurrence": 14,
+          "mesh_occurrences": 2,
+          "triangles_if_expanded": 175843,
+          "vertices_if_expanded": 220457
+        },
+        "13 | Scaffold \u00b7 silver bark and sheltered forks": {
+          "direct_occurrences": 5,
+          "direct_triangles": 34305,
+          "instance_occurrences": 346,
+          "instance_triangles": 2424076,
+          "material_partitions_if_separate_per_occurrence": 1045,
+          "mesh_occurrences": 351,
+          "triangles_if_expanded": 2458381,
+          "vertices_if_expanded": 1389721
+        },
+        "14 | Clearing \u00b7 moss, sedge and distance": {
+          "direct_occurrences": 1,
+          "direct_triangles": 159669,
+          "material_partitions_if_separate_per_occurrence": 6,
+          "mesh_occurrences": 1,
+          "triangles_if_expanded": 159669,
+          "vertices_if_expanded": 372561
+        },
+        "17 | Laterals in the light": {
+          "direct_occurrences": 492,
+          "direct_triangles": 92496,
+          "instance_occurrences": 221,
+          "instance_triangles": 1548326,
+          "material_partitions_if_separate_per_occurrence": 1155,
+          "mesh_occurrences": 713,
+          "triangles_if_expanded": 1640822,
+          "vertices_if_expanded": 923497
+        },
+        "18 | Under the leaves \u00b7 bloom and flight": {
+          "direct_occurrences": 120,
+          "direct_triangles": 80709,
+          "material_partitions_if_separate_per_occurrence": 300,
+          "mesh_occurrences": 120,
+          "triangles_if_expanded": 80709,
+          "vertices_if_expanded": 42495
+        },
+        "19 | Rootward \u00b7 open garden": {
+          "direct_occurrences": 2,
+          "direct_triangles": 88130,
+          "material_partitions_if_separate_per_occurrence": 6,
+          "mesh_occurrences": 2,
+          "triangles_if_expanded": 88130,
+          "vertices_if_expanded": 109559
+        },
+        "22 | First green \u00b7 extension and return": {
+          "direct_occurrences": 1,
+          "direct_triangles": 50976,
+          "material_partitions_if_separate_per_occurrence": 1,
+          "mesh_occurrences": 1,
+          "triangles_if_expanded": 50976,
+          "vertices_if_expanded": 25920
+        },
+        "26 | Opposite \u00b7 where the twig thickens": {
+          "direct_occurrences": 15,
+          "direct_triangles": 5340,
+          "instance_occurrences": 3815,
+          "instance_triangles": 4088692,
+          "material_partitions_if_separate_per_occurrence": 8509,
+          "mesh_occurrences": 3830,
+          "triangles_if_expanded": 4094032,
+          "vertices_if_expanded": 2789266
+        },
+        "29 | After the Rain \u00b7 wood from last year\u2019s buds": {
+          "direct_occurrences": 1,
+          "direct_triangles": 94940,
+          "instance_occurrences": 7575,
+          "instance_triangles": 27657840,
+          "material_partitions_if_separate_per_occurrence": 16666,
+          "mesh_occurrences": 7576,
+          "triangles_if_expanded": 27752780,
+          "vertices_if_expanded": 16892250
+        },
+        "Maple R9 | Warbling White-eye": {
+          "direct_occurrences": 90,
+          "direct_triangles": 9224,
+          "material_partitions_if_separate_per_occurrence": 97,
+          "mesh_occurrences": 90,
+          "triangles_if_expanded": 9224,
+          "vertices_if_expanded": 4788
+        },
+        "Maple | The Same Fork \u00b7 The same two native shoulders in the e": {
+          "direct_occurrences": 2,
+          "direct_triangles": 576,
+          "material_partitions_if_separate_per_occurrence": 2,
+          "mesh_occurrences": 2,
+          "triangles_if_expanded": 576,
+          "vertices_if_expanded": 320
+        },
+        "Permanent leaf scars": {
+          "direct_occurrences": 10996,
+          "direct_triangles": 65976,
+          "material_partitions_if_separate_per_occurrence": 10996,
+          "mesh_occurrences": 10996,
+          "triangles_if_expanded": 65976,
+          "vertices_if_expanded": 54980
+        },
+        "Recorded compact buds": {
+          "direct_occurrences": 420,
+          "direct_triangles": 2520,
+          "material_partitions_if_separate_per_occurrence": 420,
+          "mesh_occurrences": 420,
+          "triangles_if_expanded": 2520,
+          "vertices_if_expanded": 2100
+        },
+        "Source woody axes": {
+          "direct_occurrences": 2861,
+          "direct_triangles": 1009532,
+          "material_partitions_if_separate_per_occurrence": 2861,
+          "mesh_occurrences": 2861,
+          "triangles_if_expanded": 1009532,
+          "vertices_if_expanded": 510544
+        }
+      },
+      "used_material_names": [
+        "Acer | grass beneath the early stem 00",
+        "Acer | grass beneath the early stem 01",
+        "Acer | grass beneath the early stem 02",
+        "Acer | grass beneath the early stem 03",
+        "Acer | grass beneath the early stem 04",
+        "Acer | grass beneath the early stem 05",
+        "Acer | grass beneath the early stem 06",
+        "Acer | nutlet turns umber",
+        "Acer | pedicel",
+        "Acer | raised wing rib",
+        "Acer | translucent wing",
+        "After the Rain | Dry cushion",
+        "After the Rain | Tender bark",
+        "After the Rain | Traces",
+        "Bark | shoot flush 1",
+        "Bark | shoot flush 2",
+        "Bark | shoot flush 3",
+        "Bark | shoot flush 4",
+        "Between the Lobes | Dried petiole cuticle",
+        "Clearing | cool tips",
+        "Clearing | distant moss",
+        "Clearing | gilt sedge",
+        "Clearing | grey moss",
+        "Clearing | spent stalks",
+        "Clearing | sun grass",
+        "Cortex | fine juvenile grain; no mature fissures",
+        "First green | bark over green wood",
+        "First green | cherry and olive scales",
+        "First green | the tawny fringe",
+        "Grove gradient from soil | no horizon splice",
+        "Kaede | nutlet",
+        "Kaede | papery samara",
+        "Kaede | wing margin",
+        "Leaf scar | corky ochre",
+        "Maple R9 | Warbling White-eye \u00b7 back \u00b7 olive feather",
+        "Maple R9 | Warbling White-eye \u00b7 belly \u00b7 soft grey cream",
+        "Maple R9 | Warbling White-eye \u00b7 bill \u00b7 slate",
+        "Maple R9 | Warbling White-eye \u00b7 eye \u00b7 dark brown glass",
+        "Maple R9 | Warbling White-eye \u00b7 flank \u00b7 pale warm grey",
+        "Maple R9 | Warbling White-eye \u00b7 flight feathers \u00b7 deep moss",
+        "Maple R9 | Warbling White-eye \u00b7 horn claw \u00b7 charcoal",
+        "Maple R9 | Warbling White-eye \u00b7 iris \u00b7 warm umber",
+        "Maple R9 | Warbling White-eye \u00b7 lores \u00b7 undershadow",
+        "Maple R9 | Warbling White-eye \u00b7 lower bill \u00b7 grey horn",
+        "Maple R9 | Warbling White-eye \u00b7 mantle \u00b7 warm olive",
+        "Maple R9 | Warbling White-eye \u00b7 orbital feathers \u00b7 ivory",
+        "Maple R9 | Warbling White-eye \u00b7 secondary edges \u00b7 olive-grey",
+        "Maple R9 | Warbling White-eye \u00b7 throat \u00b7 muted citron",
+        "Maple R9 | Warbling White-eye \u00b7 toes \u00b7 slate grey",
+        "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+        "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+        "Moss | between the shoots",
+        "Natural bud | enclosed copper scales",
+        "Opposite | wood folds around the leaf base",
+        "Opposite | young, then wine-coloured scales",
+        "Side Veins | short tawny hairs",
+        "Under the keys | stem 00",
+        "Under the keys | stem 01",
+        "Under the keys | stem 02",
+        "Under the keys | stem 03",
+        "Under the keys | stem 04",
+        "Understorey \u00b7 dry",
+        "Understorey \u00b7 gilt",
+        "Understorey \u00b7 grass",
+        "Understorey \u00b7 leaf",
+        "Understorey \u00b7 moss",
+        "Understorey \u00b7 shade",
+        "Understorey \u00b7 terra",
+        "Windrows | a winter on the lawn"
+      ]
+    },
+    "adult-winter": {
+      "all_eval_buffers": {
+        "mesh_ids": 14921,
+        "native_vertices": 1960634,
+        "triangles": 2807682
+      },
+      "class_summary": {
+        "flowers / samaras collection": {
+          "direct_occurrences": 90,
+          "direct_triangles": 69120,
+          "material_partitions_if_separate_per_occurrence": 270,
+          "mesh_occurrences": 90,
+          "triangles_if_expanded": 69120,
+          "vertices_if_expanded": 36000
+        },
+        "leaf organs / banks": {
+          "instance_occurrences": 34905,
+          "instance_triangles": 130876446,
+          "material_partitions_if_separate_per_occurrence": 79531,
+          "mesh_occurrences": 34905,
+          "triangles_if_expanded": 130876446,
+          "vertices_if_expanded": 76905293
+        },
+        "permanent leaf scars": {
+          "direct_occurrences": 10996,
+          "direct_triangles": 65976,
+          "material_partitions_if_separate_per_occurrence": 10996,
+          "mesh_occurrences": 10996,
+          "triangles_if_expanded": 65976,
+          "vertices_if_expanded": 54980
+        },
+        "recorded compact buds": {
+          "direct_occurrences": 420,
+          "direct_triangles": 2520,
+          "material_partitions_if_separate_per_occurrence": 420,
+          "mesh_occurrences": 420,
+          "triangles_if_expanded": 2520,
+          "vertices_if_expanded": 2100
+        },
+        "unclassified native geometry": {
+          "direct_occurrences": 22,
+          "direct_triangles": 1409114,
+          "instance_occurrences": 11390,
+          "instance_triangles": 12330292,
+          "material_partitions_if_separate_per_occurrence": 22174,
+          "mesh_occurrences": 11412,
+          "triangles_if_expanded": 13739406,
+          "vertices_if_expanded": 9801253
+        },
+        "wood / laterals": {
+          "direct_occurrences": 3353,
+          "direct_triangles": 1102028,
+          "material_partitions_if_separate_per_occurrence": 3353,
+          "mesh_occurrences": 3353,
+          "triangles_if_expanded": 1102028,
+          "vertices_if_expanded": 557776
+        }
+      },
+      "classification_totals": {
+        "direct_occurrences": 14881,
+        "direct_triangles": 2648758,
+        "instance_occurrences": 46295,
+        "instance_triangles": 143206738,
+        "material_partitions_if_separate_per_occurrence": 116744,
+        "mesh_occurrences": 61176,
+        "triangles_if_expanded": 145855496,
+        "vertices_if_expanded": 87357402
+      },
+      "depsgraph_object_count": 15714,
+      "direct_eval_buffers": {
+        "mesh_ids": 14881,
+        "native_vertices": 1866123,
+        "triangles": 2648758
+      },
+      "direct_visibility_diagnostics": {
+        "eligible original layer member candidates": 15436,
+        "evaluated hide_render": 538,
+        "evaluated hide_viewport": 0,
+        "original base visible before render/viewport flags": 15436
+      },
+      "elapsed_s": 10.486,
+      "frame": 3004,
+      "instance_eval_buffers": {
+        "mesh_ids": 40,
+        "native_vertices": 94511,
+        "triangles": 158924
+      },
+      "instance_prototypes": [
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 01",
+          "occurrences": 949,
+          "source": "Windrow \u00b7 01",
+          "triangles": 6648694
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 04",
+          "occurrences": 896,
+          "source": "Windrow \u00b7 04",
+          "triangles": 6277376
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 08",
+          "occurrences": 882,
+          "source": "Windrow \u00b7 08",
+          "triangles": 6179292
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 15",
+          "occurrences": 880,
+          "source": "Windrow \u00b7 15",
+          "triangles": 6165280
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 17",
+          "occurrences": 876,
+          "source": "Windrow \u00b7 17",
+          "triangles": 6137256
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 00",
+          "occurrences": 875,
+          "source": "Windrow \u00b7 00",
+          "triangles": 6130250
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 18",
+          "occurrences": 867,
+          "source": "Windrow \u00b7 18",
+          "triangles": 6074202
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 11",
+          "occurrences": 866,
+          "source": "Windrow \u00b7 11",
+          "triangles": 6067196
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 03",
+          "occurrences": 846,
+          "source": "Windrow \u00b7 03",
+          "triangles": 5927076
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 12",
+          "occurrences": 844,
+          "source": "Windrow \u00b7 12",
+          "triangles": 5913064
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 07",
+          "occurrences": 839,
+          "source": "Windrow \u00b7 07",
+          "triangles": 5878034
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 02",
+          "occurrences": 838,
+          "source": "Windrow \u00b7 02",
+          "triangles": 5871028
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 16",
+          "occurrences": 835,
+          "source": "Windrow \u00b7 16",
+          "triangles": 5850010
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 05",
+          "occurrences": 805,
+          "source": "Windrow \u00b7 05",
+          "triangles": 5639830
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 06",
+          "occurrences": 804,
+          "source": "Windrow \u00b7 06",
+          "triangles": 5632824
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 10",
+          "occurrences": 803,
+          "source": "Windrow \u00b7 10",
+          "triangles": 5625818
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 13",
+          "occurrences": 792,
+          "source": "Windrow \u00b7 13",
+          "triangles": 5548752
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 09",
+          "occurrences": 787,
+          "source": "Windrow \u00b7 09",
+          "triangles": 5513722
+        },
+        {
+          "materials": [
+            "First green | the tawny fringe",
+            "Opposite | young, then wine-coloured scales"
+          ],
+          "mesh": "Opposite | Lateral scales",
+          "occurrences": 2998,
+          "source": "Opposite | Lateral scales",
+          "triangles": 5312456
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 14",
+          "occurrences": 733,
+          "source": "Windrow \u00b7 14",
+          "triangles": 5135398
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Lower 00",
+          "occurrences": 2351,
+          "source": "Valves | Lower 00",
+          "triangles": 3427758
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Outer 00",
+          "occurrences": 2351,
+          "source": "Valves | Outer 00",
+          "triangles": 3427758
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Lower 01",
+          "occurrences": 2000,
+          "source": "Valves | Lower 01",
+          "triangles": 2916000
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Outer 01",
+          "occurrences": 2000,
+          "source": "Valves | Outer 01",
+          "triangles": 2916000
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Lower 02",
+          "occurrences": 1945,
+          "source": "Valves | Lower 02",
+          "triangles": 2835810
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Outer 02",
+          "occurrences": 1945,
+          "source": "Valves | Outer 02",
+          "triangles": 2835810
+        },
+        {
+          "materials": [
+            "Opposite | wood folds around the leaf base",
+            "Under Silver Wood | Recessed cork after the leaf"
+          ],
+          "mesh": "Under Silver Wood | Three shadows inside the abscission surface",
+          "occurrences": 3030,
+          "source": "Under Silver Wood | Three shadows inside the abscission surface",
+          "triangles": 1811940
+        },
+        {
+          "materials": [
+            "First green | the tawny fringe",
+            "Opposite | young, then wine-coloured scales"
+          ],
+          "mesh": "Opposite | Upper pair",
+          "occurrences": 867,
+          "source": "Opposite | Upper pair",
+          "triangles": 1536324
+        },
+        {
+          "materials": [
+            "After the Rain | Dry cushion",
+            "After the Rain | Traces",
+            "Opposite | wood folds around the leaf base"
+          ],
+          "mesh": "After the Rain | Scar and three traces",
+          "occurrences": 1728,
+          "source": "After the Rain | Scar and three traces",
+          "triangles": 1313280
+        },
+        {
+          "materials": [
+            "Opposite | wood folds around the leaf base"
+          ],
+          "mesh": "Opposite | Haunches around a pair",
+          "occurrences": 1658,
+          "source": "Opposite | Haunches around a pair",
+          "triangles": 1187128
+        },
+        {
+          "materials": [
+            "Opposite | wood folds around the leaf base"
+          ],
+          "mesh": "Opposite | End of a shoot",
+          "occurrences": 721,
+          "source": "Opposite | End of a shoot",
+          "triangles": 481628
+        },
+        {
+          "materials": [
+            "First green | the tawny fringe",
+            "Opposite | young, then wine-coloured scales"
+          ],
+          "mesh": "After the Rain | Terminal wave 30",
+          "occurrences": 188,
+          "source": "Under Silver Wood | At the tip 0",
+          "triangles": 333136
+        },
+        {
+          "materials": [
+            "Natural bud | enclosed copper scales"
+          ],
+          "mesh": "Bud | axillary scale",
+          "occurrences": 3814,
+          "source": "Acer | cohort stations 4",
+          "triangles": 183072
+        },
+        {
+          "materials": [
+            "First green | the tawny fringe",
+            "Opposite | young, then wine-coloured scales"
+          ],
+          "mesh": "After the Rain | Terminal wave 31",
+          "occurrences": 66,
+          "source": "Under Silver Wood | At the tip 1",
+          "triangles": 116952
+        },
+        {
+          "materials": [
+            "First green | the tawny fringe",
+            "Opposite | young, then wine-coloured scales"
+          ],
+          "mesh": "After the Rain | Lateral wave 30",
+          "occurrences": 61,
+          "source": "Under Silver Wood | An axil 0",
+          "triangles": 108092
+        },
+        {
+          "materials": [
+            "Natural bud | enclosed copper scales"
+          ],
+          "mesh": "Bud | axillary scale",
+          "occurrences": 2017,
+          "source": "Acer | cohort stations 3",
+          "triangles": 96816
+        },
+        {
+          "materials": [
+            "First green | the tawny fringe",
+            "Opposite | young, then wine-coloured scales"
+          ],
+          "mesh": "After the Rain | Lateral wave 31",
+          "occurrences": 41,
+          "source": "Under Silver Wood | An axil 1",
+          "triangles": 72652
+        },
+        {
+          "materials": [
+            "First green | the tawny fringe",
+            "Opposite | young, then wine-coloured scales"
+          ],
+          "mesh": "After the Rain | Terminal wave 32",
+          "occurrences": 27,
+          "source": "Under Silver Wood | At the tip 2",
+          "triangles": 47844
+        },
+        {
+          "materials": [
+            "Natural bud | enclosed copper scales"
+          ],
+          "mesh": "Bud | axillary scale",
+          "occurrences": 465,
+          "source": "Acer | cohort stations 2",
+          "triangles": 22320
+        },
+        {
+          "materials": [
+            "First green | the tawny fringe",
+            "Opposite | young, then wine-coloured scales"
+          ],
+          "mesh": "After the Rain | Lateral wave 32",
+          "occurrences": 5,
+          "source": "Under Silver Wood | An axil 2",
+          "triangles": 8860
+        }
+      ],
+      "leaf_bank_owners": {
+        "Acer | Opposite pairs \u00b7 pendant bough": {
+          "instance_triangles": 182156,
+          "mesh_occurrences": 26,
+          "triangles_if_expanded": 182156
+        },
+        "Acer | cohort stations 2": {
+          "instance_triangles": 9210968,
+          "mesh_occurrences": 2513,
+          "triangles_if_expanded": 9210968
+        },
+        "Acer | cohort stations 3": {
+          "instance_triangles": 36888860,
+          "mesh_occurrences": 10463,
+          "triangles_if_expanded": 36888860
+        },
+        "Acer | cohort stations 4": {
+          "instance_triangles": 62462508,
+          "mesh_occurrences": 18744,
+          "triangles_if_expanded": 62462508
+        },
+        "After the Rain | Three pairs on new wood": {
+          "instance_triangles": 21228180,
+          "mesh_occurrences": 3030,
+          "triangles_if_expanded": 21228180
+        },
+        "Kaede | fine paired mounts": {
+          "instance_triangles": 903774,
+          "mesh_occurrences": 129,
+          "triangles_if_expanded": 903774
+        }
+      },
+      "near_zero_instance_or_direct_matrix_axes": {
+        "leaf organs / banks | occurrences": 34,
+        "leaf organs / banks | triangles": 238204
+      },
+      "nonmesh_surface_count": {},
+      "nonmesh_top_12": [],
+      "owner_count": 14898,
+      "reused_between_direct_and_instance": {
+        "mesh_ids": 0,
+        "native_vertices": 0,
+        "triangles": 0
+      },
+      "samples_of_instances": [
+        [
+          "Acer | cohort stations 2",
+          "Valves | Lower 00",
+          "Valves | Lower 00",
+          1458
+        ],
+        [
+          "Acer | cohort stations 2",
+          "Valves | Lower 02",
+          "Valves | Lower 02",
+          1458
+        ],
+        [
+          "Acer | cohort stations 2",
+          "Valves | Lower 01",
+          "Valves | Lower 01",
+          1458
+        ],
+        [
+          "Acer | cohort stations 2",
+          "Valves | Lower 00",
+          "Valves | Lower 00",
+          1458
+        ],
+        [
+          "Acer | cohort stations 2",
+          "Valves | Lower 01",
+          "Valves | Lower 01",
+          1458
+        ],
+        [
+          "Acer | cohort stations 2",
+          "Valves | Lower 01",
+          "Valves | Lower 01",
+          1458
+        ],
+        [
+          "Acer | cohort stations 2",
+          "Valves | Lower 02",
+          "Valves | Lower 02",
+          1458
+        ],
+        [
+          "Acer | cohort stations 2",
+          "Valves | Lower 00",
+          "Valves | Lower 00",
+          1458
+        ],
+        [
+          "Acer | cohort stations 2",
+          "Valves | Lower 00",
+          "Valves | Lower 00",
+          1458
+        ],
+        [
+          "Acer | cohort stations 2",
+          "Valves | Lower 02",
+          "Valves | Lower 02",
+          1458
+        ],
+        [
+          "Acer | cohort stations 2",
+          "Valves | Lower 00",
+          "Valves | Lower 00",
+          1458
+        ],
+        [
+          "Acer | cohort stations 2",
+          "Valves | Lower 00",
+          "Valves | Lower 00",
+          1458
+        ]
+      ],
+      "scene_object_count": 20919,
+      "skip": {
+        "direct not eligible by original layer base and evaluated hide flags": 538,
+        "mesh without surface polygons": 17
+      },
+      "top_30_owners": [
+        [
+          "Acer | cohort stations 4",
+          {
+            "instance_triangles": 62462508,
+            "mesh_occurrences": 18744,
+            "triangles_if_expanded": 62462508
+          }
+        ],
+        [
+          "Acer | cohort stations 3",
+          {
+            "instance_triangles": 36888860,
+            "mesh_occurrences": 10463,
+            "triangles_if_expanded": 36888860
+          }
+        ],
+        [
+          "After the Rain | Three pairs on new wood",
+          {
+            "instance_triangles": 21228180,
+            "mesh_occurrences": 3030,
+            "triangles_if_expanded": 21228180
+          }
+        ],
+        [
+          "Acer | cohort stations 2",
+          {
+            "instance_triangles": 9210968,
+            "mesh_occurrences": 2513,
+            "triangles_if_expanded": 9210968
+          }
+        ],
+        [
+          "After the Rain | New summer axils",
+          {
+            "instance_triangles": 8241600,
+            "mesh_occurrences": 7575,
+            "triangles_if_expanded": 8241600
+          }
+        ],
+        [
+          "Opposite | scales at the leaf bases",
+          {
+            "instance_triangles": 4088692,
+            "mesh_occurrences": 3815,
+            "triangles_if_expanded": 4088692
+          }
+        ],
+        [
+          "Kaede | fine paired mounts",
+          {
+            "instance_triangles": 903774,
+            "mesh_occurrences": 129,
+            "triangles_if_expanded": 903774
+          }
+        ],
+        [
+          "Acer | annual wood 4",
+          {
+            "direct_triangles": 425084,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 425084
+          }
+        ],
+        [
+          "Acer | annual wood 3",
+          {
+            "direct_triangles": 200616,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 200616
+          }
+        ],
+        [
+          "Acer | Opposite pairs \u00b7 pendant bough",
+          {
+            "instance_triangles": 182156,
+            "mesh_occurrences": 26,
+            "triangles_if_expanded": 182156
+          }
+        ],
+        [
+          "Clearing | low grass between patches of moss",
+          {
+            "direct_triangles": 159669,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 159669
+          }
+        ],
+        [
+          "Acer | blades in the low light",
+          {
+            "direct_triangles": 142060,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 142060
+          }
+        ],
+        [
+          "Acer | annual wood 2",
+          {
+            "direct_triangles": 96220,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 96220
+          }
+        ],
+        [
+          "After the Rain | Sixth-year internodes",
+          {
+            "direct_triangles": 94940,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 94940
+          }
+        ],
+        [
+          "Under the keys | fine grass",
+          {
+            "direct_triangles": 55296,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 55296
+          }
+        ],
+        [
+          "First green | extending wood",
+          {
+            "direct_triangles": 50976,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 50976
+          }
+        ],
+        [
+          "Acer | annual wood 1",
+          {
+            "direct_triangles": 43424,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 43424
+          }
+        ],
+        [
+          "Garden | broken moss in the shade",
+          {
+            "direct_triangles": 33783,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 33783
+          }
+        ],
+        [
+          "Under the keys | moss hummocks",
+          {
+            "direct_triangles": 32834,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 32834
+          }
+        ],
+        [
+          "Cambium | fluted collar \u00b7 occluded scars",
+          {
+            "direct_triangles": 28880,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 28880
+          }
+        ],
+        [
+          "Kaede | pendant terminal fans",
+          {
+            "direct_triangles": 13560,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 13560
+          }
+        ],
+        [
+          "Kaede | paired samaras",
+          {
+            "direct_triangles": 7305,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 7305
+          }
+        ],
+        [
+          "Acer | Pendant bough and low sprays",
+          {
+            "direct_triangles": 6513,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 6513
+          }
+        ],
+        [
+          "Silver branch | far elbow",
+          {
+            "direct_triangles": 5424,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 5424
+          }
+        ],
+        [
+          "Silver branch | lower left arm",
+          {
+            "direct_triangles": 4992,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 4992
+          }
+        ],
+        [
+          "Silver branch | inner leader",
+          {
+            "direct_triangles": 3024,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 3024
+          }
+        ],
+        [
+          "Acer | buttress roots \u00b7 8 buried tips",
+          {
+            "direct_triangles": 2464,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 2464
+          }
+        ],
+        [
+          "Unbroken soil, distant woodland blur",
+          {
+            "direct_triangles": 1474,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 1474
+          }
+        ],
+        [
+          "Windborne | 00 / 00 / -1",
+          {
+            "direct_triangles": 768,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 768
+          }
+        ],
+        [
+          "Windborne | 00 / 00 / 1",
+          {
+            "direct_triangles": 768,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 768
+          }
+        ]
+      ],
+      "top_scope_summary": {
+        "(no top-level collection assignment)": {
+          "direct_occurrences": 1,
+          "direct_triangles": 1474,
+          "material_partitions_if_separate_per_occurrence": 1,
+          "mesh_occurrences": 1,
+          "triangles_if_expanded": 1474,
+          "vertices_if_expanded": 816
+        },
+        "05 | Annual extensions \u00b7 four flushes": {
+          "direct_occurrences": 5,
+          "direct_triangles": 767808,
+          "material_partitions_if_separate_per_occurrence": 5,
+          "mesh_occurrences": 5,
+          "triangles_if_expanded": 767808,
+          "vertices_if_expanded": 401448
+        },
+        "06 | Leaf stations \u00b7 select by point": {
+          "instance_occurrences": 31720,
+          "instance_triangles": 108562336,
+          "material_partitions_if_separate_per_occurrence": 69976,
+          "mesh_occurrences": 31720,
+          "triangles_if_expanded": 108562336,
+          "vertices_if_expanded": 64276768
+        },
+        "10 | Bole and pendant bough": {
+          "direct_occurrences": 2,
+          "direct_triangles": 35393,
+          "instance_occurrences": 26,
+          "instance_triangles": 182156,
+          "material_partitions_if_separate_per_occurrence": 80,
+          "mesh_occurrences": 28,
+          "triangles_if_expanded": 217549,
+          "vertices_if_expanded": 120965
+        },
+        "12 | Garden \u00b7 the moss under the collar": {
+          "direct_occurrences": 2,
+          "direct_triangles": 175843,
+          "material_partitions_if_separate_per_occurrence": 14,
+          "mesh_occurrences": 2,
+          "triangles_if_expanded": 175843,
+          "vertices_if_expanded": 220457
+        },
+        "13 | Scaffold \u00b7 silver bark and sheltered forks": {
+          "direct_occurrences": 5,
+          "direct_triangles": 34305,
+          "instance_occurrences": 129,
+          "instance_triangles": 903774,
+          "material_partitions_if_separate_per_occurrence": 394,
+          "mesh_occurrences": 134,
+          "triangles_if_expanded": 938079,
+          "vertices_if_expanded": 529316
+        },
+        "14 | Clearing \u00b7 moss, sedge and distance": {
+          "direct_occurrences": 1,
+          "direct_triangles": 159669,
+          "material_partitions_if_separate_per_occurrence": 6,
+          "mesh_occurrences": 1,
+          "triangles_if_expanded": 159669,
+          "vertices_if_expanded": 372561
+        },
+        "17 | Laterals in the light": {
+          "direct_occurrences": 492,
+          "direct_triangles": 92496,
+          "material_partitions_if_separate_per_occurrence": 492,
+          "mesh_occurrences": 492,
+          "triangles_if_expanded": 92496,
+          "vertices_if_expanded": 47232
+        },
+        "18 | Under the leaves \u00b7 bloom and flight": {
+          "direct_occurrences": 90,
+          "direct_triangles": 69120,
+          "material_partitions_if_separate_per_occurrence": 270,
+          "mesh_occurrences": 90,
+          "triangles_if_expanded": 69120,
+          "vertices_if_expanded": 36000
+        },
+        "19 | Rootward \u00b7 open garden": {
+          "direct_occurrences": 2,
+          "direct_triangles": 88130,
+          "material_partitions_if_separate_per_occurrence": 6,
+          "mesh_occurrences": 2,
+          "triangles_if_expanded": 88130,
+          "vertices_if_expanded": 109559
+        },
+        "22 | First green \u00b7 extension and return": {
+          "direct_occurrences": 1,
+          "direct_triangles": 50976,
+          "material_partitions_if_separate_per_occurrence": 1,
+          "mesh_occurrences": 1,
+          "triangles_if_expanded": 50976,
+          "vertices_if_expanded": 25920
+        },
+        "26 | Opposite \u00b7 where the twig thickens": {
+          "instance_occurrences": 3815,
+          "instance_triangles": 4088692,
+          "material_partitions_if_separate_per_occurrence": 8494,
+          "mesh_occurrences": 3815,
+          "triangles_if_expanded": 4088692,
+          "vertices_if_expanded": 2786566
+        },
+        "29 | After the Rain \u00b7 wood from last year\u2019s buds": {
+          "direct_occurrences": 1,
+          "direct_triangles": 94940,
+          "instance_occurrences": 10605,
+          "instance_triangles": 29469780,
+          "material_partitions_if_separate_per_occurrence": 22726,
+          "mesh_occurrences": 10606,
+          "triangles_if_expanded": 29564720,
+          "vertices_if_expanded": 17861850
+        },
+        "Maple | The Same Fork \u00b7 The same two native shoulders in the e": {
+          "direct_occurrences": 2,
+          "direct_triangles": 576,
+          "material_partitions_if_separate_per_occurrence": 2,
+          "mesh_occurrences": 2,
+          "triangles_if_expanded": 576,
+          "vertices_if_expanded": 320
+        },
+        "Permanent leaf scars": {
+          "direct_occurrences": 10996,
+          "direct_triangles": 65976,
+          "material_partitions_if_separate_per_occurrence": 10996,
+          "mesh_occurrences": 10996,
+          "triangles_if_expanded": 65976,
+          "vertices_if_expanded": 54980
+        },
+        "Recorded compact buds": {
+          "direct_occurrences": 420,
+          "direct_triangles": 2520,
+          "material_partitions_if_separate_per_occurrence": 420,
+          "mesh_occurrences": 420,
+          "triangles_if_expanded": 2520,
+          "vertices_if_expanded": 2100
+        },
+        "Source woody axes": {
+          "direct_occurrences": 2861,
+          "direct_triangles": 1009532,
+          "material_partitions_if_separate_per_occurrence": 2861,
+          "mesh_occurrences": 2861,
+          "triangles_if_expanded": 1009532,
+          "vertices_if_expanded": 510544
+        }
+      },
+      "used_material_names": [
+        "Acer | grass beneath the early stem 00",
+        "Acer | grass beneath the early stem 01",
+        "Acer | grass beneath the early stem 02",
+        "Acer | grass beneath the early stem 03",
+        "Acer | grass beneath the early stem 04",
+        "Acer | grass beneath the early stem 05",
+        "Acer | grass beneath the early stem 06",
+        "Acer | nutlet turns umber",
+        "Acer | raised wing rib",
+        "Acer | translucent wing",
+        "After the Rain | Dry cushion",
+        "After the Rain | Tender bark",
+        "After the Rain | Traces",
+        "Bark | shoot flush 1",
+        "Bark | shoot flush 2",
+        "Bark | shoot flush 3",
+        "Bark | shoot flush 4",
+        "Between the Lobes | Dried petiole cuticle",
+        "Clearing | cool tips",
+        "Clearing | distant moss",
+        "Clearing | gilt sedge",
+        "Clearing | grey moss",
+        "Clearing | spent stalks",
+        "Clearing | sun grass",
+        "Cortex | fine juvenile grain; no mature fissures",
+        "First green | bark over green wood",
+        "First green | cherry and olive scales",
+        "First green | the tawny fringe",
+        "Grove gradient from soil | no horizon splice",
+        "Kaede | nutlet",
+        "Kaede | papery samara",
+        "Kaede | wing margin",
+        "Leaf scar | corky ochre",
+        "Moss | between the shoots",
+        "Natural bud | enclosed copper scales",
+        "Opposite | wood folds around the leaf base",
+        "Opposite | young, then wine-coloured scales",
+        "Side Veins | short tawny hairs",
+        "Under Silver Wood | Recessed cork after the leaf",
+        "Under the keys | stem 00",
+        "Under the keys | stem 01",
+        "Under the keys | stem 02",
+        "Under the keys | stem 03",
+        "Under the keys | stem 04",
+        "Understorey \u00b7 dry",
+        "Understorey \u00b7 gilt",
+        "Understorey \u00b7 grass",
+        "Understorey \u00b7 leaf",
+        "Understorey \u00b7 moss",
+        "Understorey \u00b7 shade",
+        "Understorey \u00b7 terra",
+        "Windrows | a winter on the lawn"
+      ]
+    },
+    "juvenile": {
+      "all_eval_buffers": {
+        "mesh_ids": 888,
+        "native_vertices": 1433845,
+        "triangles": 1796612
+      },
+      "class_summary": {
+        "leaf organs / banks": {
+          "instance_occurrences": 1349,
+          "instance_triangles": 4637634,
+          "material_partitions_if_separate_per_occurrence": 2981,
+          "mesh_occurrences": 1349,
+          "triangles_if_expanded": 4637634,
+          "vertices_if_expanded": 2744935
+        },
+        "unclassified native geometry": {
+          "direct_occurrences": 102,
+          "direct_triangles": 1305008,
+          "material_partitions_if_separate_per_occurrence": 465,
+          "mesh_occurrences": 102,
+          "triangles_if_expanded": 1305008,
+          "vertices_if_expanded": 1169775
+        },
+        "wood / laterals": {
+          "direct_occurrences": 746,
+          "direct_triangles": 258568,
+          "material_partitions_if_separate_per_occurrence": 746,
+          "mesh_occurrences": 746,
+          "triangles_if_expanded": 258568,
+          "vertices_if_expanded": 130832
+        }
+      },
+      "classification_totals": {
+        "direct_occurrences": 848,
+        "direct_triangles": 1563576,
+        "instance_occurrences": 1349,
+        "instance_triangles": 4637634,
+        "material_partitions_if_separate_per_occurrence": 4192,
+        "mesh_occurrences": 2197,
+        "triangles_if_expanded": 6201210,
+        "vertices_if_expanded": 4045542
+      },
+      "depsgraph_object_count": 1676,
+      "direct_eval_buffers": {
+        "mesh_ids": 848,
+        "native_vertices": 1300607,
+        "triangles": 1563576
+      },
+      "direct_visibility_diagnostics": {
+        "eligible original layer member candidates": 1398,
+        "evaluated hide_render": 538,
+        "evaluated hide_viewport": 0,
+        "original base visible before render/viewport flags": 1398
+      },
+      "elapsed_s": 12.684,
+      "frame": 760,
+      "instance_eval_buffers": {
+        "mesh_ids": 40,
+        "native_vertices": 133238,
+        "triangles": 233036
+      },
+      "instance_prototypes": [
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 8 area64.001",
+          "occurrences": 37,
+          "source": "Leaf \u00b7 seven lobes \u00b7 08",
+          "triangles": 259222
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 5 area64.001",
+          "occurrences": 36,
+          "source": "Leaf \u00b7 seven lobes \u00b7 05",
+          "triangles": 252216
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 3 area64.001",
+          "occurrences": 30,
+          "source": "Leaf \u00b7 seven lobes \u00b7 03",
+          "triangles": 210180
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 4 area64.001",
+          "occurrences": 30,
+          "source": "Leaf \u00b7 seven lobes \u00b7 04",
+          "triangles": 210180
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 10 area64.001",
+          "occurrences": 30,
+          "source": "Leaf \u00b7 seven lobes \u00b7 10",
+          "triangles": 210180
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 9 area64.001",
+          "occurrences": 29,
+          "source": "Leaf \u00b7 seven lobes \u00b7 09",
+          "triangles": 203174
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 15 area64.001",
+          "occurrences": 29,
+          "source": "Leaf \u00b7 seven lobes \u00b7 15",
+          "triangles": 203174
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 17 area64.001",
+          "occurrences": 29,
+          "source": "Leaf \u00b7 seven lobes \u00b7 17",
+          "triangles": 203174
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 7 area64.001",
+          "occurrences": 28,
+          "source": "Leaf \u00b7 seven lobes \u00b7 07",
+          "triangles": 196168
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 14 area64.001",
+          "occurrences": 28,
+          "source": "Leaf \u00b7 seven lobes \u00b7 14",
+          "triangles": 196168
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 16 area64.001",
+          "occurrences": 28,
+          "source": "Leaf \u00b7 seven lobes \u00b7 16",
+          "triangles": 196168
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 18 area64.001",
+          "occurrences": 27,
+          "source": "Leaf \u00b7 seven lobes \u00b7 18",
+          "triangles": 189162
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 11 area64.001",
+          "occurrences": 26,
+          "source": "Leaf \u00b7 seven lobes \u00b7 11",
+          "triangles": 182156
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 13 area64.001",
+          "occurrences": 26,
+          "source": "Leaf \u00b7 seven lobes \u00b7 13",
+          "triangles": 182156
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 1 area64.001",
+          "occurrences": 25,
+          "source": "Leaf \u00b7 seven lobes \u00b7 01",
+          "triangles": 175150
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 0 area64.001",
+          "occurrences": 24,
+          "source": "Leaf \u00b7 seven lobes \u00b7 00",
+          "triangles": 168144
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 2 area64.001",
+          "occurrences": 24,
+          "source": "Leaf \u00b7 seven lobes \u00b7 02",
+          "triangles": 168144
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 6 area64.001",
+          "occurrences": 24,
+          "source": "Leaf \u00b7 seven lobes \u00b7 06",
+          "triangles": 168144
+        },
+        {
+          "materials": [
+            "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+            "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+            "Side Veins | short tawny hairs"
+          ],
+          "mesh": "Editable prototype 12 area64.001",
+          "occurrences": 22,
+          "source": "Leaf \u00b7 seven lobes \u00b7 12",
+          "triangles": 154132
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Lower 00",
+          "occurrences": 102,
+          "source": "Valves | Lower 00",
+          "triangles": 148716
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Outer 00",
+          "occurrences": 102,
+          "source": "Valves | Outer 00",
+          "triangles": 148716
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Lower 01",
+          "occurrences": 84,
+          "source": "Valves | Lower 01",
+          "triangles": 122472
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Outer 01",
+          "occurrences": 84,
+          "source": "Valves | Outer 01",
+          "triangles": 122472
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Lower 02",
+          "occurrences": 81,
+          "source": "Valves | Lower 02",
+          "triangles": 118098
+        },
+        {
+          "materials": [
+            "First green | cherry and olive scales",
+            "First green | the tawny fringe"
+          ],
+          "mesh": "Valves | Outer 02",
+          "occurrences": 81,
+          "source": "Valves | Outer 02",
+          "triangles": 118098
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 08",
+          "occurrences": 2,
+          "source": "Windrow \u00b7 08",
+          "triangles": 14012
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 09",
+          "occurrences": 2,
+          "source": "Windrow \u00b7 09",
+          "triangles": 14012
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 13",
+          "occurrences": 2,
+          "source": "Windrow \u00b7 13",
+          "triangles": 14012
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 18",
+          "occurrences": 2,
+          "source": "Windrow \u00b7 18",
+          "triangles": 14012
+        },
+        {
+          "materials": [
+            "Natural bud | enclosed copper scales"
+          ],
+          "mesh": "Bud | axillary scale",
+          "occurrences": 242,
+          "source": "Acer | young leaf pairs \u00b7 original node stations",
+          "triangles": 11616
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 00",
+          "occurrences": 1,
+          "source": "Windrow \u00b7 00",
+          "triangles": 7006
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 01",
+          "occurrences": 1,
+          "source": "Windrow \u00b7 01",
+          "triangles": 7006
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 02",
+          "occurrences": 1,
+          "source": "Windrow \u00b7 02",
+          "triangles": 7006
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 03",
+          "occurrences": 1,
+          "source": "Windrow \u00b7 03",
+          "triangles": 7006
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 04",
+          "occurrences": 1,
+          "source": "Windrow \u00b7 04",
+          "triangles": 7006
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 06",
+          "occurrences": 1,
+          "source": "Windrow \u00b7 06",
+          "triangles": 7006
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 07",
+          "occurrences": 1,
+          "source": "Windrow \u00b7 07",
+          "triangles": 7006
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 12",
+          "occurrences": 1,
+          "source": "Windrow \u00b7 12",
+          "triangles": 7006
+        },
+        {
+          "materials": [
+            "Between the Lobes | Dried petiole cuticle",
+            "Side Veins | short tawny hairs",
+            "Windrows | a winter on the lawn"
+          ],
+          "mesh": "After release \u00b7 14",
+          "occurrences": 1,
+          "source": "Windrow \u00b7 14",
+          "triangles": 7006
+        },
+        {
+          "materials": [
+            "Natural bud | enclosed copper scales"
+          ],
+          "mesh": "Bud | axillary scale",
+          "occurrences": 24,
+          "source": "Acer | sheltered lateral fans",
+          "triangles": 1152
+        }
+      ],
+      "leaf_bank_owners": {
+        "Acer | sheltered lateral fans": {
+          "instance_triangles": 424352,
+          "mesh_occurrences": 124,
+          "triangles_if_expanded": 424352
+        },
+        "Acer | young leaf pairs \u00b7 original node stations": {
+          "instance_triangles": 4213282,
+          "mesh_occurrences": 1225,
+          "triangles_if_expanded": 4213282
+        }
+      },
+      "near_zero_instance_or_direct_matrix_axes": {},
+      "nonmesh_surface_count": {},
+      "nonmesh_top_12": [],
+      "owner_count": 860,
+      "reused_between_direct_and_instance": {
+        "mesh_ids": 0,
+        "native_vertices": 0,
+        "triangles": 0
+      },
+      "samples_of_instances": [
+        [
+          "Acer | young leaf pairs \u00b7 original node stations",
+          "Valves | Lower 01",
+          "Valves | Lower 01",
+          1458
+        ],
+        [
+          "Acer | young leaf pairs \u00b7 original node stations",
+          "Valves | Lower 00",
+          "Valves | Lower 00",
+          1458
+        ],
+        [
+          "Acer | young leaf pairs \u00b7 original node stations",
+          "Valves | Lower 00",
+          "Valves | Lower 00",
+          1458
+        ],
+        [
+          "Acer | young leaf pairs \u00b7 original node stations",
+          "Valves | Lower 00",
+          "Valves | Lower 00",
+          1458
+        ],
+        [
+          "Acer | young leaf pairs \u00b7 original node stations",
+          "Valves | Lower 00",
+          "Valves | Lower 00",
+          1458
+        ],
+        [
+          "Acer | young leaf pairs \u00b7 original node stations",
+          "Valves | Lower 02",
+          "Valves | Lower 02",
+          1458
+        ],
+        [
+          "Acer | young leaf pairs \u00b7 original node stations",
+          "Valves | Lower 02",
+          "Valves | Lower 02",
+          1458
+        ],
+        [
+          "Acer | young leaf pairs \u00b7 original node stations",
+          "Valves | Lower 02",
+          "Valves | Lower 02",
+          1458
+        ],
+        [
+          "Acer | young leaf pairs \u00b7 original node stations",
+          "Valves | Lower 01",
+          "Valves | Lower 01",
+          1458
+        ],
+        [
+          "Acer | young leaf pairs \u00b7 original node stations",
+          "Valves | Lower 01",
+          "Valves | Lower 01",
+          1458
+        ],
+        [
+          "Acer | young leaf pairs \u00b7 original node stations",
+          "Valves | Lower 01",
+          "Valves | Lower 01",
+          1458
+        ],
+        [
+          "Acer | young leaf pairs \u00b7 original node stations",
+          "Valves | Lower 01",
+          "Valves | Lower 01",
+          1458
+        ]
+      ],
+      "scene_object_count": 20919,
+      "skip": {
+        "direct not eligible by original layer base and evaluated hide flags": 538,
+        "mesh without surface polygons": 12
+      },
+      "top_30_owners": [
+        [
+          "Acer | young leaf pairs \u00b7 original node stations",
+          {
+            "instance_triangles": 4213282,
+            "mesh_occurrences": 1225,
+            "triangles_if_expanded": 4213282
+          }
+        ],
+        [
+          "Acer | annual wood 4",
+          {
+            "direct_triangles": 425084,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 425084
+          }
+        ],
+        [
+          "Acer | sheltered lateral fans",
+          {
+            "instance_triangles": 424352,
+            "mesh_occurrences": 124,
+            "triangles_if_expanded": 424352
+          }
+        ],
+        [
+          "Acer | annual wood 3",
+          {
+            "direct_triangles": 200616,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 200616
+          }
+        ],
+        [
+          "Clearing | low grass between patches of moss",
+          {
+            "direct_triangles": 159669,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 159669
+          }
+        ],
+        [
+          "Acer | blades in the low light",
+          {
+            "direct_triangles": 142060,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 142060
+          }
+        ],
+        [
+          "Acer | annual wood 2",
+          {
+            "direct_triangles": 96220,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 96220
+          }
+        ],
+        [
+          "Under the keys | fine grass",
+          {
+            "direct_triangles": 55296,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 55296
+          }
+        ],
+        [
+          "Acer | annual wood 1",
+          {
+            "direct_triangles": 43424,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 43424
+          }
+        ],
+        [
+          "Garden | broken moss in the shade",
+          {
+            "direct_triangles": 33783,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 33783
+          }
+        ],
+        [
+          "Under the keys | moss hummocks",
+          {
+            "direct_triangles": 32834,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 32834
+          }
+        ],
+        [
+          "Cambium | fluted collar \u00b7 occluded scars",
+          {
+            "direct_triangles": 28880,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 28880
+          }
+        ],
+        [
+          "Kaede | pendant terminal fans",
+          {
+            "direct_triangles": 13560,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 13560
+          }
+        ],
+        [
+          "Kaede | paired samaras",
+          {
+            "direct_triangles": 7305,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 7305
+          }
+        ],
+        [
+          "Acer | Pendant bough and low sprays",
+          {
+            "direct_triangles": 6513,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 6513
+          }
+        ],
+        [
+          "Acer | buttress roots \u00b7 8 buried tips",
+          {
+            "direct_triangles": 2464,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 2464
+          }
+        ],
+        [
+          "Unbroken soil, distant woodland blur",
+          {
+            "direct_triangles": 1474,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 1474
+          }
+        ],
+        [
+          "Winter bud | 65546553fb215605e362565f",
+          {
+            "direct_triangles": 650,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 650
+          }
+        ],
+        [
+          "Winter bud | 39e170212f5253877fafb39e",
+          {
+            "direct_triangles": 650,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 650
+          }
+        ],
+        [
+          "Winter bud | 3597e68fd11486ea5151fc72",
+          {
+            "direct_triangles": 650,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 650
+          }
+        ],
+        [
+          "Winter bud | 3eb5a3ead00c6fae2a2b56f8",
+          {
+            "direct_triangles": 650,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 650
+          }
+        ],
+        [
+          "Winter bud | 3766f56e11d126b1d25537b6",
+          {
+            "direct_triangles": 650,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 650
+          }
+        ],
+        [
+          "Winter bud | ff244fa2b02df380c5986232",
+          {
+            "direct_triangles": 650,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 650
+          }
+        ],
+        [
+          "Winter bud | e48f8dc1765eaf3eb9ebcc34",
+          {
+            "direct_triangles": 650,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 650
+          }
+        ],
+        [
+          "Winter bud | 195742efe4bec641d19d0bab",
+          {
+            "direct_triangles": 650,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 650
+          }
+        ],
+        [
+          "Winter bud | 24f708e66ddab5907a28ca29",
+          {
+            "direct_triangles": 650,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 650
+          }
+        ],
+        [
+          "Winter bud | 7c5b35400315db2d9cb491c0",
+          {
+            "direct_triangles": 650,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 650
+          }
+        ],
+        [
+          "Winter bud | e10076719fc9862e1b3dbf51",
+          {
+            "direct_triangles": 650,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 650
+          }
+        ],
+        [
+          "Winter bud | 6510e8640b4271fb003fecec",
+          {
+            "direct_triangles": 650,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 650
+          }
+        ],
+        [
+          "Winter bud | 8febe792981e71098937f93e",
+          {
+            "direct_triangles": 650,
+            "mesh_occurrences": 1,
+            "triangles_if_expanded": 650
+          }
+        ]
+      ],
+      "top_scope_summary": {
+        "(no top-level collection assignment)": {
+          "direct_occurrences": 1,
+          "direct_triangles": 1474,
+          "material_partitions_if_separate_per_occurrence": 1,
+          "mesh_occurrences": 1,
+          "triangles_if_expanded": 1474,
+          "vertices_if_expanded": 816
+        },
+        "05 | Annual extensions \u00b7 four flushes": {
+          "direct_occurrences": 5,
+          "direct_triangles": 767808,
+          "material_partitions_if_separate_per_occurrence": 5,
+          "mesh_occurrences": 5,
+          "triangles_if_expanded": 767808,
+          "vertices_if_expanded": 401448
+        },
+        "10 | Bole and pendant bough": {
+          "direct_occurrences": 2,
+          "direct_triangles": 35393,
+          "material_partitions_if_separate_per_occurrence": 2,
+          "mesh_occurrences": 2,
+          "triangles_if_expanded": 35393,
+          "vertices_if_expanded": 17875
+        },
+        "12 | Garden \u00b7 the moss under the collar": {
+          "direct_occurrences": 2,
+          "direct_triangles": 175843,
+          "material_partitions_if_separate_per_occurrence": 14,
+          "mesh_occurrences": 2,
+          "triangles_if_expanded": 175843,
+          "vertices_if_expanded": 220457
+        },
+        "13 | Scaffold \u00b7 silver bark and sheltered forks": {
+          "direct_occurrences": 2,
+          "direct_triangles": 20865,
+          "material_partitions_if_separate_per_occurrence": 4,
+          "mesh_occurrences": 2,
+          "triangles_if_expanded": 20865,
+          "vertices_if_expanded": 11039
+        },
+        "14 | Clearing \u00b7 moss, sedge and distance": {
+          "direct_occurrences": 1,
+          "direct_triangles": 159669,
+          "material_partitions_if_separate_per_occurrence": 6,
+          "mesh_occurrences": 1,
+          "triangles_if_expanded": 159669,
+          "vertices_if_expanded": 372561
+        },
+        "15 | Nursery \u00b7 ten springs before the clearing": {
+          "instance_occurrences": 1225,
+          "instance_triangles": 4213282,
+          "material_partitions_if_separate_per_occurrence": 2707,
+          "mesh_occurrences": 1225,
+          "triangles_if_expanded": 4213282,
+          "vertices_if_expanded": 2493511
+        },
+        "16 | Leaf load, buds and close study": {
+          "direct_occurrences": 85,
+          "direct_triangles": 55250,
+          "material_partitions_if_separate_per_occurrence": 425,
+          "mesh_occurrences": 85,
+          "triangles_if_expanded": 55250,
+          "vertices_if_expanded": 35700
+        },
+        "17 | Laterals in the light": {
+          "direct_occurrences": 22,
+          "direct_triangles": 4136,
+          "instance_occurrences": 124,
+          "instance_triangles": 424352,
+          "material_partitions_if_separate_per_occurrence": 296,
+          "mesh_occurrences": 146,
+          "triangles_if_expanded": 428488,
+          "vertices_if_expanded": 253536
+        },
+        "19 | Rootward \u00b7 open garden": {
+          "direct_occurrences": 2,
+          "direct_triangles": 88130,
+          "material_partitions_if_separate_per_occurrence": 6,
+          "mesh_occurrences": 2,
+          "triangles_if_expanded": 88130,
+          "vertices_if_expanded": 109559
+        },
+        "Maple | The Same Fork \u00b7 The same two native shoulders in the e": {
+          "direct_occurrences": 2,
+          "direct_triangles": 576,
+          "material_partitions_if_separate_per_occurrence": 2,
+          "mesh_occurrences": 2,
+          "triangles_if_expanded": 576,
+          "vertices_if_expanded": 320
+        },
+        "Source woody axes": {
+          "direct_occurrences": 724,
+          "direct_triangles": 254432,
+          "material_partitions_if_separate_per_occurrence": 724,
+          "mesh_occurrences": 724,
+          "triangles_if_expanded": 254432,
+          "vertices_if_expanded": 128720
+        }
+      },
+      "used_material_names": [
+        "Acer | grass beneath the early stem 00",
+        "Acer | grass beneath the early stem 01",
+        "Acer | grass beneath the early stem 02",
+        "Acer | grass beneath the early stem 03",
+        "Acer | grass beneath the early stem 04",
+        "Acer | grass beneath the early stem 05",
+        "Acer | grass beneath the early stem 06",
+        "Bark | shoot flush 1",
+        "Bark | shoot flush 2",
+        "Bark | shoot flush 3",
+        "Bark | shoot flush 4",
+        "Between the Lobes | Dried petiole cuticle",
+        "Clearing | cool tips",
+        "Clearing | distant moss",
+        "Clearing | gilt sedge",
+        "Clearing | grey moss",
+        "Clearing | spent stalks",
+        "Clearing | sun grass",
+        "Cortex | fine juvenile grain; no mature fissures",
+        "Dormant scale | blush",
+        "Dormant scale | carmine",
+        "Dormant scale | ochre at the fold",
+        "Dormant scale | plum",
+        "Dormant scale | young heart",
+        "First green | cherry and olive scales",
+        "First green | the tawny fringe",
+        "Grove gradient from soil | no horizon splice",
+        "Kaede | nutlet",
+        "Kaede | papery samara",
+        "Kaede | wing margin",
+        "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+        "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+        "Moss | between the shoots",
+        "Natural bud | enclosed copper scales",
+        "Side Veins | short tawny hairs",
+        "Under the keys | stem 00",
+        "Under the keys | stem 01",
+        "Under the keys | stem 02",
+        "Under the keys | stem 03",
+        "Under the keys | stem 04",
+        "Understorey \u00b7 dry",
+        "Understorey \u00b7 gilt",
+        "Understorey \u00b7 grass",
+        "Understorey \u00b7 leaf",
+        "Understorey \u00b7 moss",
+        "Understorey \u00b7 shade",
+        "Understorey \u00b7 terra",
+        "Windrows | a winter on the lawn"
+      ]
+    }
+  },
+  "scene": "Maple | Between the Lobes",
+  "schema": "maple-r11-native-viewport-inventory/1",
+  "view_layer": "ViewLayer"
+}
