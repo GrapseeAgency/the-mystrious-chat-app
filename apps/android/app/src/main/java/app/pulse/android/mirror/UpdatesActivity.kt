@@ -3,10 +3,12 @@ package app.pulse.android.mirror
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -74,7 +76,16 @@ private fun ActivityWindow(reader:PulseRepository,unread:Boolean,before:String?,
     Column(Modifier.fillMaxSize().padding(16.dp)){
         Text("Activity on your updates",style=MaterialTheme.typography.titleLarge)
         Text("Replies, quotes and reposts from the last 30 days. Opening an event doesn’t mark it read.",style=MaterialTheme.typography.bodySmall)
-        Row(verticalAlignment=Alignment.CenterVertically){Checkbox(checked=unread,enabled=!busy,onCheckedChange=setFilter);Text("Unread only")}
+        Row(
+            Modifier.fillMaxWidth().heightIn(min=48.dp)
+                .toggleable(value=unread,enabled=!busy,role=Role.Checkbox,onValueChange=setFilter),
+            verticalAlignment=Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(48.dp),contentAlignment=Alignment.Center) {
+                Checkbox(checked=unread,enabled=!busy,onCheckedChange=null)
+            }
+            Text("Unread only",Modifier.weight(1f))
+        }
         if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
         message?.let{Text(it,style=MaterialTheme.typography.bodySmall)}
         if(loaded && rows.isEmpty())Text(if(unread)"No unread activity on this page." else "No activity on this page.")
