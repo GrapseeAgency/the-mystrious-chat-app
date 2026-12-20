@@ -1,0 +1,13 @@
+{
+  "assembly_receipt_sha256": "cf7c12d493b702e81605fbd4c635482c858f14ecb3cf590eec466b2399da60dc",
+  "blender": "4.3.2",
+  "boundary_edges": 876,
+  "editable": true,
+  "native_file_bytes": 250774,
+  "native_file_sha256": "cf8ea5f15208481b5346c2e9f3c9adfd85e8a09207d5a058c29389bc1e701d8f",
+  "native_shaders_and_action_definitions_match": true,
+  "point_fields": 12,
+  "schema": "maple-r11-detached-leaf-cold/1",
+  "triangles": 2802,
+  "vertices": 1863
+}

@@ -1,0 +1,57 @@
+{
+  "source_triangles": 7006,
+  "source_vertices": 3965,
+  "protected_boundary_edges": 876,
+  "protected_vertices": 876,
+  "accepted_contractions": 2102,
+  "rejection_counts": {
+    "area_or_normal_guard_rejected": 813,
+    "topology_link_rejected": 13
+  },
+  "candidates": {
+    "target-072": {
+      "triangles": 5044,
+      "vertices": 2984,
+      "open_boundary_exact": 876,
+      "relative_area": [
+        0.0,
+        -0.004899672155115109,
+        null,
+        0.0
+      ]
+    },
+    "target-058": {
+      "triangles": 4062,
+      "vertices": 2493,
+      "open_boundary_exact": 876,
+      "relative_area": [
+        0.0,
+        -0.011097036404724037,
+        null,
+        0.0
+      ]
+    },
+    "target-049": {
+      "triangles": 3432,
+      "vertices": 2178,
+      "open_boundary_exact": 876,
+      "relative_area": [
+        -0.011762083179982619,
+        -0.011956624395338178,
+        null,
+        0.0
+      ]
+    },
+    "target-040": {
+      "triangles": 2802,
+      "vertices": 1863,
+      "open_boundary_exact": 876,
+      "relative_area": [
+        -0.011762083179982619,
+        -0.011991906193347668,
+        null,
+        0.0
+      ]
+    }
+  }
+}

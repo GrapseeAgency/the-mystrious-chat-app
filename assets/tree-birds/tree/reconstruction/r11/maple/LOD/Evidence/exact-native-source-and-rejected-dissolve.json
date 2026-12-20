@@ -1,0 +1,336 @@
+{
+  "adult_summer_inventory_frame": 2897,
+  "baked_sample_limit": "Evaluated summer prototype only. Native geometry modifiers and shape keys are frozen, not portable animation. Native material datablocks retain their linked shader tree and clock action.",
+  "candidates": {
+    "angle-03": {
+      "directed_candidate_to_source": {
+        "max_m": 0.003191773546859622,
+        "mean_m": 3.905838381807788e-05,
+        "p95_m": 0.00013677783135790378,
+        "p99_m": 0.001227996652014548
+      },
+      "directed_source_to_candidate": {
+        "max_m": 0.0031837390270084143,
+        "mean_m": 4.10343149072661e-05,
+        "p95_m": 0.0002381450467510149,
+        "p99_m": 0.0008676901925355196
+      },
+      "format": "scratch evaluated mesh and named Blender material references; not entire native procedural animation",
+      "material_area_relative_delta": [
+        0.0009985871442216234,
+        0.039214914576106444,
+        null,
+        0.0
+      ],
+      "material_seam_edges": 0,
+      "max_retained_vertex_coordinate_delta_m": 0.0,
+      "open_boundary_edges": 867,
+      "retained_named_point_field_deltas": {
+        "bl_fibre": 0.0,
+        "bl_mix": 0.0,
+        "bl_remaining": 0.0,
+        "bl_source": 0.0,
+        "palmate_ray": 0.0,
+        "seat_local_annual": 0.0,
+        "sv_bands": 0.0,
+        "sv_curve": 0.0,
+        "sv_path": 0.0,
+        "sv_relief": 0.0,
+        "sv_slot": 0.0,
+        "sv_surface": 0.0
+      },
+      "triangles": 6161,
+      "vertices": 3538
+    },
+    "angle-07": {
+      "directed_candidate_to_source": {
+        "max_m": 0.015200038440525532,
+        "mean_m": 0.00020194120833655853,
+        "p95_m": 0.0012399254716001424,
+        "p99_m": 0.004003219478763576
+      },
+      "directed_source_to_candidate": {
+        "max_m": 0.0075717768631875515,
+        "mean_m": 0.0002543232507233176,
+        "p95_m": 0.0012704364489763973,
+        "p99_m": 0.003016980830579996
+      },
+      "format": "scratch evaluated mesh and named Blender material references; not entire native procedural animation",
+      "material_area_relative_delta": [
+        0.008107860220990736,
+        0.14992985622816968,
+        null,
+        -0.010539447105344732
+      ],
+      "material_seam_edges": 0,
+      "max_retained_vertex_coordinate_delta_m": 0.0,
+      "open_boundary_edges": 828,
+      "retained_named_point_field_deltas": {
+        "bl_fibre": 0.0,
+        "bl_mix": 0.0,
+        "bl_remaining": 0.0,
+        "bl_source": 0.0,
+        "palmate_ray": 0.0,
+        "seat_local_annual": 0.0,
+        "sv_bands": 0.0,
+        "sv_curve": 0.0,
+        "sv_path": 0.0,
+        "sv_relief": 0.0,
+        "sv_slot": 0.0,
+        "sv_surface": 0.0
+      },
+      "triangles": 4540,
+      "vertices": 2708
+    },
+    "angle-12": {
+      "directed_candidate_to_source": {
+        "max_m": 0.025764813646674156,
+        "mean_m": 0.00048483537548016484,
+        "p95_m": 0.00286276752594858,
+        "p99_m": 0.006963285645470034
+      },
+      "directed_source_to_candidate": {
+        "max_m": 0.01008836179971695,
+        "mean_m": 0.0006837985047629655,
+        "p95_m": 0.003094203770160675,
+        "p99_m": 0.006681335922330614
+      },
+      "format": "scratch evaluated mesh and named Blender material references; not entire native procedural animation",
+      "material_area_relative_delta": [
+        -0.007536398738178949,
+        0.21038012736533662,
+        null,
+        -0.025195615045143293
+      ],
+      "material_seam_edges": 0,
+      "max_retained_vertex_coordinate_delta_m": 0.0,
+      "open_boundary_edges": 748,
+      "retained_named_point_field_deltas": {
+        "bl_fibre": 0.0,
+        "bl_mix": 0.0,
+        "bl_remaining": 0.0,
+        "bl_source": 0.0,
+        "palmate_ray": 0.0,
+        "seat_local_annual": 0.0,
+        "sv_bands": 0.0,
+        "sv_curve": 0.0,
+        "sv_path": 0.0,
+        "sv_relief": 0.0,
+        "sv_slot": 0.0,
+        "sv_surface": 0.0
+      },
+      "triangles": 3002,
+      "vertices": 1899
+    },
+    "angle-20": {
+      "directed_candidate_to_source": {
+        "max_m": 0.029670005664229393,
+        "mean_m": 0.0008744859291297502,
+        "p95_m": 0.005243996623903513,
+        "p99_m": 0.010776705294847467
+      },
+      "directed_source_to_candidate": {
+        "max_m": 0.020034562796354294,
+        "mean_m": 0.0013708674592550064,
+        "p95_m": 0.005553426593542075,
+        "p99_m": 0.01039282310754059
+      },
+      "format": "scratch evaluated mesh and named Blender material references; not entire native procedural animation",
+      "material_area_relative_delta": [
+        -0.0674064687272056,
+        0.3359602177990932,
+        null,
+        -0.039581293519878616
+      ],
+      "material_seam_edges": 0,
+      "max_retained_vertex_coordinate_delta_m": 0.0,
+      "open_boundary_edges": 667,
+      "retained_named_point_field_deltas": {
+        "bl_fibre": 0.0,
+        "bl_mix": 0.0,
+        "bl_remaining": 0.0,
+        "bl_source": 0.0,
+        "palmate_ray": 0.0,
+        "seat_local_annual": 0.0,
+        "sv_bands": 0.0,
+        "sv_curve": 0.0,
+        "sv_path": 0.0,
+        "sv_relief": 0.0,
+        "sv_slot": 0.0,
+        "sv_surface": 0.0
+      },
+      "triangles": 1803,
+      "vertices": 1259
+    },
+    "angle-32": {
+      "directed_candidate_to_source": {
+        "max_m": 0.04328170791268349,
+        "mean_m": 0.0015661431638172333,
+        "p95_m": 0.008792581036686897,
+        "p99_m": 0.021358317993581268
+      },
+      "directed_source_to_candidate": {
+        "max_m": 0.04494187608361244,
+        "mean_m": 0.0032017672914048216,
+        "p95_m": 0.013719679787755013,
+        "p99_m": 0.02449556201696394
+      },
+      "format": "scratch evaluated mesh and named Blender material references; not entire native procedural animation",
+      "material_area_relative_delta": [
+        0.14634983618195332,
+        0.20837589164425133,
+        null,
+        -0.039581293519878616
+      ],
+      "material_seam_edges": 0,
+      "max_retained_vertex_coordinate_delta_m": 0.0,
+      "open_boundary_edges": 601,
+      "retained_named_point_field_deltas": {
+        "bl_fibre": 0.0,
+        "bl_mix": 0.0,
+        "bl_remaining": 0.0,
+        "bl_source": 0.0,
+        "palmate_ray": 0.0,
+        "seat_local_annual": 0.0,
+        "sv_bands": 0.0,
+        "sv_curve": 0.0,
+        "sv_path": 0.0,
+        "sv_relief": 0.0,
+        "sv_slot": 0.0,
+        "sv_surface": 0.0
+      },
+      "triangles": 1071,
+      "vertices": 860
+    }
+  },
+  "input_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "source_attributes": {
+    "bl_fibre": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "bl_mix": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "bl_remaining": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "bl_source": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "palmate_ray": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "seat_local_annual": [
+      "POINT",
+      "FLOAT"
+    ],
+    "sv_bands": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "sv_curve": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "sv_path": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "sv_relief": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "sv_slot": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ],
+    "sv_surface": [
+      "POINT",
+      "FLOAT_VECTOR"
+    ]
+  },
+  "source_longest_aabb_m": 1.3891156911849976,
+  "source_material_seam_edges": 0,
+  "source_materials": {
+    "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle": {
+      "action": null,
+      "clock_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "fields": [
+        "bl_fibre",
+        "seat_local_annual"
+      ],
+      "graph_sha256": "4e81951179cd98977278db9cf09a879068d5af89c5c1b9772eaebf2a94c8b7a7",
+      "links": 36,
+      "nodes": 28
+    },
+    "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan": {
+      "action": "Shader NodetreeAction",
+      "clock_keys_sha256": "e61623a277fe1750e4c0e790c7ed575048a468c5559859158011148b7db067cd",
+      "fields": [
+        "bladeRestFan",
+        "fg_after_break",
+        "maple_autumn_optical_shelter",
+        "palmate_ray",
+        "sv_bands",
+        "sv_path"
+      ],
+      "graph_sha256": "7bacc794a1889d8f7e5eb7b6ea666440cbb13bd2f4c71cd48a16028ce933b497",
+      "links": 252,
+      "nodes": 189
+    },
+    "Petiole \u2022 brick green": {
+      "action": null,
+      "clock_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "fields": [],
+      "graph_sha256": "54e14f5cd5afe2593388c5fb21febcf2350529594347b9d7b786dbf416b5c614",
+      "links": 1,
+      "nodes": 3
+    },
+    "Side Veins | short tawny hairs": {
+      "action": null,
+      "clock_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "fields": [],
+      "graph_sha256": "7bd779b639d79891786d1d7e1fc6a825bc9f762f2aacea12cc3fdd932869db24",
+      "links": 1,
+      "nodes": 2
+    }
+  },
+  "source_mesh": "Editable prototype 1 area64.004",
+  "source_motion_modifiers": [
+    [
+      "Side Veins | petiole to the last tooth",
+      "NODES",
+      "Side Veins | on the branch"
+    ],
+    [
+      "Between the Lobes | Follow the same stalk and blade",
+      "NODES",
+      "Maple | At the Leaf Seat \u00b7 One continuous petiole"
+    ]
+  ],
+  "source_open_boundary_edges": 876,
+  "source_prototype": "Leaf \u00b7 seven lobes \u00b7 01",
+  "source_scene": "Maple | Between the Lobes",
+  "source_shape_keys": true,
+  "source_triangle_area_by_material_m2": [
+    0.021852726738870842,
+    0.6941700065150087,
+    0.0,
+    4.1545830359979163e-05
+  ],
+  "source_triangles": 7006,
+  "source_vertices": 3965,
+  "summer_native_instance_owners": {
+    "Acer | Opposite pairs \u00b7 pendant bough": 4,
+    "Acer | cohort stations 2": 121,
+    "Acer | cohort stations 3": 520,
+    "Acer | cohort stations 4": 892,
+    "After the Rain | Three pairs on new wood": 173,
+    "Kaede | fine paired mounts": 17
+  }
+}
