@@ -1,0 +1,697 @@
+{
+  "schema": "anuxeve-wisteria-r10-living-bark-editable-master-v1",
+  "source_commit": "1d6ec07fa63097780f4f4f3a113599babf420b5d",
+  "workflow_run": "https://github.com/GrapseeAgency/the-mystrious-chat-app/actions/runs/50642632094",
+  "exact_r9_master_commit": "425dcac305c420878b69ab7f30610d3f0e37081a",
+  "local_reference_archive_sha256": "6a70f0c9c889f0fe2ed30fac80ada3302e26c40972211a1ed85ed14a576a0fab",
+  "local_reference_cold_sha256": "d065e8ba1cd81ec3f1983eb3a371feae6c7f1aad9563588f95021dd4490f5506",
+  "master_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "master_bytes": 104719949,
+  "native_seekable_zstd": {
+    "input_sha256": "71655d201a0d660fdc016ebb8633f5671098d6e7e1a039831b0b4227b9bb2c03",
+    "archive_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+    "native_uncompressed_sha256": "dec8e3fa03ba8aa1b2b6093822dba2b9c6556f2f2532708e8d69c2ab08793b51",
+    "bytes": 104719949,
+    "compression_level": 22,
+    "frames": 1,
+    "native_frame_bytes": 506751409,
+    "settings": {
+      "window_log": 27,
+      "chain_log": 25,
+      "enable_ldm": 1,
+      "ldm_hash_log": 24
+    },
+    "decoded_byte_equality": true,
+    "private_path_scan_passed": true
+  },
+  "candidate_author": {
+    "parent_master_commit": "425dcac305c420878b69ab7f30610d3f0e37081a",
+    "parent_sha256": "b46a87e60edb7032f768e84161f7a4c26959bd7b4a16fbe096b873d0ff2401e7",
+    "parent_bytes": 104721496,
+    "pinned_living_bark_author_blob": "db4818a43fccf2a18f162a2a3497554577e13e62",
+    "accepted_no_save_functional_sha256": "caa3b0acee470ea1d0873b56a94133b978921f650c58217eed738e7e79a8c627",
+    "functional_method_sha256": "9d741844957abfc79b1380b7c175a685606aa2683fa46bd6e998644fb3c82b57",
+    "author_archive_sha256": "71655d201a0d660fdc016ebb8633f5671098d6e7e1a039831b0b4227b9bb2c03",
+    "author_archive_bytes": 125601692,
+    "old_graph": {
+      "original_untargeted_objects": 12687,
+      "object_graph_sha256": "6a9887673c3452c1386a915e3877649f4491592b9bd451591e5a8a4288685b4d",
+      "original_scenes": 2,
+      "scene_clock_camera_inventory_sha256": "f17c09b277cf8a08729d78d5ba5c96a4e804744baf7370861c3d98a561fb347c",
+      "all_camera_objects": [
+        "01 · Full specimen",
+        "02 · Bloom detail",
+        "03 · Root and bark",
+        "04 · Canopy plan",
+        "05 · Fixed comparison",
+        "11 · Portrait 360 × 640",
+        "12 · Portrait 390 × 844",
+        "13 · Portrait 430 × 932",
+        "20 · Wisteria | full specimen",
+        "21 · Wisteria | Anuxeve profile",
+        "22 · Wisteria | small-size check",
+        "23 · Wisteria | liana",
+        "24 · Wisteria | flowering wood",
+        "25 · Juvenile pullback | not fixed scale",
+        "26 · Young wood | constant scale",
+        "27 · Blossom portrait",
+        "28 · Clockwise whip",
+        "29 · Under the lilac curtain",
+        "30 · At the throat",
+        "31 · Petiole and silk",
+        "32 · After the fall",
+        "33 · Searching lead",
+        "34 · Paired pinnae | F4",
+        "35 · Silky tip | F1",
+        "36 · Winter axil | F151",
+        "37 · Returning green | F186",
+        "38 · By the petal | F726",
+        "39 · Lilac rain | F712",
+        "40 · The last to open | F732",
+        "41 · Casting a standard | F752",
+        "42 · Branch 01 • then and now",
+        "43 · The bole thickens",
+        "44 · A handspan of braid",
+        "45 · Branch 00 • then and now",
+        "46 · Branch 03 • then and now",
+        "47 · A year of training",
+        "48 · Old and new",
+        "49 · Where wood meets earth",
+        "50 · Below the collar",
+        "51 · The rooted cutting",
+        "52 · The side branches of a root",
+        "53 · The shoulder settles",
+        "54 · At the soil line",
+        "55 · One shoot in daylight",
+        "56 · At a single joint",
+        "57 · Two metres up",
+        "58 · Inside the braid",
+        "59 · Uppermost runner",
+        "60 · One flower | high spring",
+        "61 · From the side",
+        "62 · After the first flowers fade",
+        "63 · Front of the second spray",
+        "64 · From a closed bud",
+        "65 · Two wings",
+        "66 · Into the foliage",
+        "67 · The spent flower",
+        "68 · Touchdown",
+        "69 · Taper in a breeze",
+        "70 · The vacant place",
+        "71 · Under the unfolding leaf",
+        "72 · Winter on the lower cane",
+        "73 · The new stalk",
+        "74 · Down before summer",
+        "75 · A returning leaflet",
+        "76 · From flower to fruit",
+        "77 · Through the seam",
+        "78 · One seed",
+        "79 · The testa",
+        "80 · The broad face",
+        "81 · One leaf loses its green",
+        "82 · A trace after the last pod",
+        "83 · The old fruit seat",
+        "84 · Where the spring flower starts",
+        "Fujidana · first cutting detail",
+        "Fujidana · matched front",
+        "Fujidana · matched opposing"
+      ]
+    },
+    "catalogue_start_frame": [
+      726,
+      0.0
+    ],
+    "expected_added_empties": [
+      "Fujidana · fixed rail tie gauge 1",
+      "Fujidana · fixed rail tie gauge 2",
+      "Fujidana · fixed rail tie gauge 3",
+      "Fujidana · fixed rail tie gauge 4",
+      "Fujidana · living bark seat 1",
+      "Fujidana · living bark seat 2",
+      "Fujidana · living bark seat 3",
+      "Fujidana · living bark seat 4"
+    ],
+    "expected_intentional_reassignments": [
+      "Fujidana · batten tether 1",
+      "Fujidana · batten tether 2",
+      "Fujidana · batten tether 3",
+      "Fujidana · batten tether 4",
+      "Fujidana · measured fibre seat 1",
+      "Fujidana · measured fibre seat 2",
+      "Fujidana · measured fibre seat 3",
+      "Fujidana · measured fibre seat 4"
+    ],
+    "seat_targets": {
+      "Fujidana · batten tether 1": {
+        "native_host": "A · arm0",
+        "triangle": [
+          245,
+          246,
+          254
+        ],
+        "reach_m": 0.09274339640267865
+      },
+      "Fujidana · batten tether 2": {
+        "native_host": "A · arm0",
+        "triangle": [
+          101,
+          102,
+          110
+        ],
+        "reach_m": 0.1822035354877634
+      },
+      "Fujidana · batten tether 3": {
+        "native_host": "A · arm3",
+        "triangle": [
+          277,
+          278,
+          286
+        ],
+        "reach_m": 0.1088481518762739
+      },
+      "Fujidana · batten tether 4": {
+        "native_host": "A · arm4",
+        "triangle": [
+          165,
+          166,
+          174
+        ],
+        "reach_m": 0.09812869782388567
+      }
+    },
+    "same_file_accepted_witness": {
+      "paired_active_contacts": 32,
+      "max_versus_accepted_delta_m": 0.0,
+      "exact_visible_native_probe_pairs": 98,
+      "exact_protected_raw_metadata_pairs": 210
+    },
+    "verified_pair_metrics": {
+      "withheld_baseline_visible_poses": [
+        {
+          "frame": 320,
+          "tie": "Fujidana · batten tether 3",
+          "reach_m": null,
+          "limit_m": null
+        },
+        {
+          "frame": 320,
+          "tie": "Fujidana · batten tether 4",
+          "reach_m": null,
+          "limit_m": null
+        }
+      ],
+      "common_pairs": {
+        "Fujidana · batten tether 1": [
+          [
+            420,
+            0.010726610198616982,
+            0.006711168214678764
+          ],
+          [
+            527,
+            0.005983089562505484,
+            0.005984524730592966
+          ],
+          [
+            622,
+            0.005984432529658079,
+            0.00598490796983242
+          ],
+          [
+            726,
+            0.005984717048704624,
+            0.005985192954540253
+          ],
+          [
+            810,
+            0.005984801333397627,
+            0.005984333343803883
+          ],
+          [
+            978,
+            0.005984354764223099,
+            0.005984354764223099
+          ],
+          [
+            1016,
+            0.005984178278595209,
+            0.005983694922178984
+          ],
+          [
+            1084,
+            0.005984524264931679,
+            0.005984526593238115
+          ]
+        ],
+        "Fujidana · batten tether 2": [
+          [
+            420,
+            0.01461783703416586,
+            0.007035260088741779
+          ],
+          [
+            527,
+            0.005638661794364452,
+            0.005639131646603346
+          ],
+          [
+            622,
+            0.0056393761187791824,
+            0.005639385897666216
+          ],
+          [
+            726,
+            0.005639237817376852,
+            0.00563872279599309
+          ],
+          [
+            810,
+            0.005639221984893084,
+            0.005639190785586834
+          ],
+          [
+            978,
+            0.005638826638460159,
+            0.005638777744024992
+          ],
+          [
+            1016,
+            0.00563959451392293,
+            0.005639097653329372
+          ],
+          [
+            1084,
+            0.005639784503728151,
+            0.005639268551021814
+          ]
+        ],
+        "Fujidana · batten tether 3": [
+          [
+            420,
+            0.008378730155527592,
+            0.006065347697585821
+          ],
+          [
+            527,
+            0.00585184246301651,
+            0.005851841066032648
+          ],
+          [
+            622,
+            0.005852476228028536,
+            0.00585198076441884
+          ],
+          [
+            726,
+            0.005851593799889088,
+            0.005851585417985916
+          ],
+          [
+            810,
+            0.005852062255144119,
+            0.00585206551477313
+          ],
+          [
+            978,
+            0.0058523681946098804,
+            0.0058518750593066216
+          ],
+          [
+            1016,
+            0.005852353759109974,
+            0.005852344911545515
+          ],
+          [
+            1084,
+            0.00585224898532033,
+            0.0058517539873719215
+          ]
+        ],
+        "Fujidana · batten tether 4": [
+          [
+            420,
+            0.009301573969423771,
+            0.006072246935218573
+          ],
+          [
+            527,
+            0.0058170827105641365,
+            0.00581708736717701
+          ],
+          [
+            622,
+            0.005816649179905653,
+            0.005816654302179813
+          ],
+          [
+            726,
+            0.005817257799208164,
+            0.0058167679235339165
+          ],
+          [
+            810,
+            0.005816912278532982,
+            0.00581688666716218
+          ],
+          [
+            978,
+            0.0058172778226435184,
+            0.005817281547933817
+          ],
+          [
+            1016,
+            0.005817512981593609,
+            0.0058175078593194485
+          ],
+          [
+            1084,
+            0.005818037316203117,
+            0.005817066412419081
+          ]
+        ]
+      },
+      "worst_common_pair_m": {
+        "before": 0.01461783703416586,
+        "after": 0.007035260088741779
+      }
+    },
+    "scope": "Additive living-bark tie attachments only. Original Wisteria R9 and no camera edits."
+  },
+  "signed_native_cold_reopen": {
+    "master_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+    "master_bytes": 104719949,
+    "cold_runtime": "4.3.2",
+    "parent_sha256_unchanged": "b46a87e60edb7032f768e84161f7a4c26959bd7b4a16fbe096b873d0ff2401e7",
+    "parent_master_commit": "425dcac305c420878b69ab7f30610d3f0e37081a",
+    "expected_added_vertex_parent_anchors_and_gauges": [
+      "Fujidana · fixed rail tie gauge 1",
+      "Fujidana · fixed rail tie gauge 2",
+      "Fujidana · fixed rail tie gauge 3",
+      "Fujidana · fixed rail tie gauge 4",
+      "Fujidana · living bark seat 1",
+      "Fujidana · living bark seat 2",
+      "Fujidana · living bark seat 3",
+      "Fujidana · living bark seat 4"
+    ],
+    "verified_scratch_author_manifest_sha256": "516b821a34ed3c8cf97fef13a9d13cc04b2e395f577801b3423560f4dcae4e39",
+    "functional_baseline_sha256": "caa3b0acee470ea1d0873b56a94133b978921f650c58217eed738e7e79a8c627",
+    "native_method_sha256": "9d741844957abfc79b1380b7c175a685606aa2683fa46bd6e998644fb3c82b57",
+    "author_source_git_blob": "db4818a43fccf2a18f162a2a3497554577e13e62",
+    "whole_original_graph": {
+      "original_untargeted_objects": 12687,
+      "object_graph_sha256": "6a9887673c3452c1386a915e3877649f4491592b9bd451591e5a8a4288685b4d",
+      "original_scenes": 2,
+      "scene_clock_camera_inventory_sha256": "f17c09b277cf8a08729d78d5ba5c96a4e804744baf7370861c3d98a561fb347c",
+      "all_camera_objects": [
+        "01 · Full specimen",
+        "02 · Bloom detail",
+        "03 · Root and bark",
+        "04 · Canopy plan",
+        "05 · Fixed comparison",
+        "11 · Portrait 360 × 640",
+        "12 · Portrait 390 × 844",
+        "13 · Portrait 430 × 932",
+        "20 · Wisteria | full specimen",
+        "21 · Wisteria | Anuxeve profile",
+        "22 · Wisteria | small-size check",
+        "23 · Wisteria | liana",
+        "24 · Wisteria | flowering wood",
+        "25 · Juvenile pullback | not fixed scale",
+        "26 · Young wood | constant scale",
+        "27 · Blossom portrait",
+        "28 · Clockwise whip",
+        "29 · Under the lilac curtain",
+        "30 · At the throat",
+        "31 · Petiole and silk",
+        "32 · After the fall",
+        "33 · Searching lead",
+        "34 · Paired pinnae | F4",
+        "35 · Silky tip | F1",
+        "36 · Winter axil | F151",
+        "37 · Returning green | F186",
+        "38 · By the petal | F726",
+        "39 · Lilac rain | F712",
+        "40 · The last to open | F732",
+        "41 · Casting a standard | F752",
+        "42 · Branch 01 • then and now",
+        "43 · The bole thickens",
+        "44 · A handspan of braid",
+        "45 · Branch 00 • then and now",
+        "46 · Branch 03 • then and now",
+        "47 · A year of training",
+        "48 · Old and new",
+        "49 · Where wood meets earth",
+        "50 · Below the collar",
+        "51 · The rooted cutting",
+        "52 · The side branches of a root",
+        "53 · The shoulder settles",
+        "54 · At the soil line",
+        "55 · One shoot in daylight",
+        "56 · At a single joint",
+        "57 · Two metres up",
+        "58 · Inside the braid",
+        "59 · Uppermost runner",
+        "60 · One flower | high spring",
+        "61 · From the side",
+        "62 · After the first flowers fade",
+        "63 · Front of the second spray",
+        "64 · From a closed bud",
+        "65 · Two wings",
+        "66 · Into the foliage",
+        "67 · The spent flower",
+        "68 · Touchdown",
+        "69 · Taper in a breeze",
+        "70 · The vacant place",
+        "71 · Under the unfolding leaf",
+        "72 · Winter on the lower cane",
+        "73 · The new stalk",
+        "74 · Down before summer",
+        "75 · A returning leaflet",
+        "76 · From flower to fruit",
+        "77 · Through the seam",
+        "78 · One seed",
+        "79 · The testa",
+        "80 · The broad face",
+        "81 · One leaf loses its green",
+        "82 · A trace after the last pod",
+        "83 · The old fruit seat",
+        "84 · Where the spring flower starts",
+        "Fujidana · first cutting detail",
+        "Fujidana · matched front",
+        "Fujidana · matched opposing"
+      ]
+    },
+    "frozen_frame_978": true,
+    "sample_frames": [
+      94,
+      320,
+      420,
+      527,
+      622,
+      726,
+      810,
+      978,
+      1016,
+      1084
+    ],
+    "scope": "Cold native reopen of additive tie-only master; no camera changes, not app integration or full unsampled motion QA.",
+    "native_parity": {
+      "paired_active_contacts": 32,
+      "max_versus_accepted_delta_m": 0.0,
+      "exact_visible_native_probe_pairs": 98,
+      "exact_protected_raw_metadata_pairs": 210
+    },
+    "reopened_pair_metrics": {
+      "withheld_baseline_visible_poses": [
+        {
+          "frame": 320,
+          "tie": "Fujidana · batten tether 3",
+          "reach_m": null,
+          "limit_m": null
+        },
+        {
+          "frame": 320,
+          "tie": "Fujidana · batten tether 4",
+          "reach_m": null,
+          "limit_m": null
+        }
+      ],
+      "common_pairs": {
+        "Fujidana · batten tether 1": [
+          [
+            420,
+            0.010726610198616982,
+            0.006711168214678764
+          ],
+          [
+            527,
+            0.005983089562505484,
+            0.005984524730592966
+          ],
+          [
+            622,
+            0.005984432529658079,
+            0.00598490796983242
+          ],
+          [
+            726,
+            0.005984717048704624,
+            0.005985192954540253
+          ],
+          [
+            810,
+            0.005984801333397627,
+            0.005984333343803883
+          ],
+          [
+            978,
+            0.005984354764223099,
+            0.005984354764223099
+          ],
+          [
+            1016,
+            0.005984178278595209,
+            0.005983694922178984
+          ],
+          [
+            1084,
+            0.005984524264931679,
+            0.005984526593238115
+          ]
+        ],
+        "Fujidana · batten tether 2": [
+          [
+            420,
+            0.01461783703416586,
+            0.007035260088741779
+          ],
+          [
+            527,
+            0.005638661794364452,
+            0.005639131646603346
+          ],
+          [
+            622,
+            0.0056393761187791824,
+            0.005639385897666216
+          ],
+          [
+            726,
+            0.005639237817376852,
+            0.00563872279599309
+          ],
+          [
+            810,
+            0.005639221984893084,
+            0.005639190785586834
+          ],
+          [
+            978,
+            0.005638826638460159,
+            0.005638777744024992
+          ],
+          [
+            1016,
+            0.00563959451392293,
+            0.005639097653329372
+          ],
+          [
+            1084,
+            0.005639784503728151,
+            0.005639268551021814
+          ]
+        ],
+        "Fujidana · batten tether 3": [
+          [
+            420,
+            0.008378730155527592,
+            0.006065347697585821
+          ],
+          [
+            527,
+            0.00585184246301651,
+            0.005851841066032648
+          ],
+          [
+            622,
+            0.005852476228028536,
+            0.00585198076441884
+          ],
+          [
+            726,
+            0.005851593799889088,
+            0.005851585417985916
+          ],
+          [
+            810,
+            0.005852062255144119,
+            0.00585206551477313
+          ],
+          [
+            978,
+            0.0058523681946098804,
+            0.0058518750593066216
+          ],
+          [
+            1016,
+            0.005852353759109974,
+            0.005852344911545515
+          ],
+          [
+            1084,
+            0.00585224898532033,
+            0.0058517539873719215
+          ]
+        ],
+        "Fujidana · batten tether 4": [
+          [
+            420,
+            0.009301573969423771,
+            0.006072246935218573
+          ],
+          [
+            527,
+            0.0058170827105641365,
+            0.00581708736717701
+          ],
+          [
+            622,
+            0.005816649179905653,
+            0.005816654302179813
+          ],
+          [
+            726,
+            0.005817257799208164,
+            0.0058167679235339165
+          ],
+          [
+            810,
+            0.005816912278532982,
+            0.00581688666716218
+          ],
+          [
+            978,
+            0.0058172778226435184,
+            0.005817281547933817
+          ],
+          [
+            1016,
+            0.005817512981593609,
+            0.0058175078593194485
+          ],
+          [
+            1084,
+            0.005818037316203117,
+            0.005817066412419081
+          ]
+        ]
+      },
+      "worst_common_pair_m": {
+        "before": 0.01461783703416586,
+        "after": 0.007035260088741779
+      }
+    },
+    "matches_blender_native_stream_sha256": "dec8e3fa03ba8aa1b2b6093822dba2b9c6556f2f2532708e8d69c2ab08793b51"
+  },
+  "scope": "Tie-only continuation of exact reconstructed Wisteria R9. Preserves original graph/cameras and tested native geometry. No camera scouting edits, video, unsampled motion, photoreal acceptance or app-release claim."
+}
