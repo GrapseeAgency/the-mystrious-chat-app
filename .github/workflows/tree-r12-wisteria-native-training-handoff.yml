@@ -1,0 +1,118 @@
+name: Compare original Wisteria nursery and arbor handoff
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r12-wisteria-native-training-handoff.yml']
+permissions:
+  contents: read
+concurrency:
+  group: tree-r9-actual-main-publication
+  cancel-in-progress: false
+jobs:
+  native-pair:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MASTER: assets/tree-birds/tree/reconstruction/r10/wisteria/Master/Wisteria-R10-Living-Bark.blend
+      ROOT: assets/tree-birds/tree/reconstruction/r12/wisteria
+    steps:
+      - name: Checkout exact source objects with no persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 3
+        with:
+          ref: '${{ github.sha }}'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+            /assets/tree-birds/tree/reconstruction/r9/wisteria/author-fujidana.py
+            /assets/tree-birds/tree/reconstruction/r9/wisteria/verify-fujidana.py
+            /assets/tree-birds/tree/reconstruction/r10/wisteria/Master/Wisteria-R10-Living-Bark.blend
+            /assets/tree-birds/tree/reconstruction/r10/wisteria/Master/Wisteria-R10-Living-Bark.receipt.json
+            /assets/tree-birds/tree/reconstruction/r12/wisteria/Source/render_native_training_handoff.py
+            /assets/tree-birds/tree/reconstruction/r12/wisteria/Source/review_native_training_handoff.py
+      - name: Verify byte identities and build the signed Debian Blender 4.3.2 runtime
+        timeout-minutes: 6
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/wisteria-r12-native-training"
+          source=assets/tree-birds/tree/reconstruction/r9/wisteria
+          runtime=assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+          mkdir -p "$base/input" "$base/output/work" "$base/docker"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          pin() { test "$(git hash-object --no-filters "$2")" = "$1"; }
+          pin d76bfe212e2d30a52f38ba416b2b11771add8e8d "$MASTER"
+          pin 24ea916157bac213db601e65d72a0ada9a69e74f "${MASTER%.blend}.receipt.json"
+          pin 0a8099dcdebbd979d68df66c19e1918063b63dbf "$runtime"
+          pin fa61e3f3f28e4fd987896bd7d81c5b2d66d5089f "$source/author-fujidana.py"
+          pin 3da478b148e5d62ebb28965b45031621cd3841c5 "$source/verify-fujidana.py"
+          pin b3c3fa5fc0222e6fb582ac6561b5fb5f22d0e3b2 "$ROOT/Source/render_native_training_handoff.py"
+          pin 59ab9b03cf2dfdf08108d5e359de31e7adba88a0 "$ROOT/Source/review_native_training_handoff.py"
+          test "$(stat -c %s "$MASTER")" = 104719949
+          printf '%s  %s\n' 89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5 "$MASTER" | sha256sum --check --strict
+          jq -e '.master_sha256=="89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5" and .master_bytes==104719949' "${MASTER%.blend}.receipt.json" >/dev/null
+          cp "$MASTER" "$base/input/wisteria-r10.blend"
+          cp "$ROOT/Source/render_native_training_handoff.py" "$base/input/render.py"
+          cp "$ROOT/Source/review_native_training_handoff.py" "$base/input/review.py"
+          cp "$runtime" "$base/docker/Dockerfile"
+          printf '%s\n' 'RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-pil=11.1.0-5+deb13u4 && dpkg-query -W blender python3-pil' >>"$base/docker/Dockerfile"
+          docker build --tag wisteria-r12-training:trixie "$base/docker"
+      - name: Render only the authored adjacent poses and classify actual phone-size evidence
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/wisteria-r12-native-training"
+          total="$(awk '$1=="MemTotal:" { print $2 }' /proc/meminfo)"
+          avail="$(awk '$1=="MemAvailable:" { print $2 }' /proc/meminfo)"
+          printf 'WISTERIA_HANDOFF_HOST_MEMORY_KIB total=%s available=%s\n' "$total" "$avail"
+          test "$total" -ge 14680064
+          test "$avail" -ge 12582912
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --memory=11g --memory-swap=11g --cpus=2 --user "$(id -u):$(id -g)" \
+            --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --env OMP_NUM_THREADS=2 --env MALLOC_ARENA_MAX=2 \
+            --tmpfs /tmp:rw,size=512m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/output,dst=/output" \
+            wisteria-r12-training:trixie bash -euo pipefail -c '
+              test ! -e /output/admitted
+              test "$(cat /sys/fs/cgroup/memory.max)" = 11811160064
+              test "$(cat /sys/fs/cgroup/memory.swap.max)" = 0
+              trap "cat /sys/fs/cgroup/memory.events 2>/dev/null || true; cat /sys/fs/cgroup/memory.peak 2>/dev/null || true" EXIT
+              # Identity checks are hard; do not reject authentic input on provisional coverage.
+              # New process per frame, sequential; no resident extra native master.
+              for f in 319 320; do
+                timeout --kill-after=12s 160s blender --background --factory-startup --disable-autoexec -t 2 \
+                  /input/wisteria-r10.blend --python-exit-code 17 --python /input/render.py -- /output/work "$f" || exit "$?"
+              done
+              timeout --kill-after=5s 40s python3 /input/review.py /output/work /output/admitted
+            '
+          out="$base/output/admitted"
+          receipt="$out/Wisteria-R12-Training-Handoff.native-witness.json"
+          jq -e '.native_frames==[319,320] and .native_stage_proven and .same_original_camera_world and (.geometry_master_or_camera_changed|not)' "$receipt" >/dev/null
+          verdict="$(jq -er .status "$receipt")"
+          case "$verdict" in
+            native_images_pass_machine_visibility_review_required)
+              test "$(find "$out" -type f -name '*.png' | wc -l)" = 14
+              test "$(find "$out" -type f -name '*.native.png' | wc -l)" = 2
+              printf '%s\n' 'Two machine-qualified original native stills (f319/f320) pending independent human inspection at 390px. Not a clip; no source/master change.' >>"$GITHUB_STEP_SUMMARY"
+              ;;
+            native_images_measured_incomplete_phone_visibility_no_media_retained)
+              test "$(find "$out" -type f -name '*.png' | wc -l)" = 0
+              printf '%s\n' 'Two original poses were evaluated; phone-size gate did not pass. Only the numeric receipt is retained; no candidate media was uploaded.' >>"$GITHUB_STEP_SUMMARY"
+              ;;
+            *) exit 17 ;;
+          esac
+      - name: Retain verified receipt and only machine-qualified native pixels
+        if: success()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Wisteria-R12-native-training-handoff-review
+          path: '${{ runner.temp }}/wisteria-r12-native-training/output/admitted/'
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
