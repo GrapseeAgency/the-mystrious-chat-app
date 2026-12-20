@@ -1,0 +1,39 @@
+name: Exact native Android source checks
+on:
+  push:
+    branches: ['qa/native-android-source-a0a47f8-9953a99']
+    paths: ['.github/workflows/native-android-reviewed-source.yml']
+permissions:
+  contents: read
+jobs:
+  android:
+    name: Android source ${{ matrix.track }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - track: app-wide
+            source: 'a0a47f845458887b84b60c662747c0fc63a87876'
+          - track: updates
+            source: '9953a99710617fad40eccbb9f97992225aa1b563'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ matrix.source }}
+          sparse-checkout: |
+            apps/android
+            apps/shared
+            services/anuxeve/emoji
+      - name: Verify exact native source
+        run: test "$(git rev-parse HEAD)" = '${{ matrix.source }}'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile native Kotlin without assembling an APK
+        working-directory: apps/android
+        run: ./gradlew :app:compileDebugKotlin -PpulseOfflineDemo=true --console=plain -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2
