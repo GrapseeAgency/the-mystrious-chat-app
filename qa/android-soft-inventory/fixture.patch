@@ -66,7 +66,7 @@
 +        override suspend fun searchPublicUpdates(request:app.pulse.protocol.UpdateSearchRequest)=runCatching {
 +            check(owned() && request.valid())
 +            val rows=feedNotes.filter{it.audience=="public" && it.body.contains(request.query,true) && (request.openId.isEmpty() || it.id==request.openId)}
-+            app.pulse.protocol.UpdateSearchPage(OWNER,request.requestId,request.cursor,rows,openId=request.openId).checked(OWNER,request)
++            app.pulse.protocol.UpdateSearchPage(viewerId=OWNER,requestId=request.requestId,requestedCursor=request.cursor,openId=request.openId,items=rows).checked(OWNER,request)
 +        }
 +        override suspend fun liveUpdatesStories()=stories()
          override fun boundChatPhoto():PulseRepository?=takeIf { owned() }

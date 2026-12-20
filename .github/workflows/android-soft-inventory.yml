@@ -2,7 +2,7 @@ name: Android native Updates screenshot inventory
 on:
   push:
     branches: ['qa/android-soft-inventory-20261220']
-    paths: ['.github/workflows/android-soft-inventory.yml']
+    paths: ['.github/workflows/android-soft-inventory.yml', 'qa/android-soft-inventory/fixture.patch', 'qa/android-soft-inventory/feed_device.py']
 permissions:
   contents: read
 jobs:
