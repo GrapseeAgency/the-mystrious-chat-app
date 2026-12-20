@@ -1,4 +1,5 @@
 name: Wisteria R10 fixed-flight proof
+run-name: Wisteria R10 fixed flight with branch-local perch check
 on:
   push:
     branches: [main]

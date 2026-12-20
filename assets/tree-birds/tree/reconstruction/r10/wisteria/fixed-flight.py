@@ -110,6 +110,7 @@ def fit_study(source, scene, root, branch, parts, out):
     camera = mk_camera(scene)
     summary = {}
     endpoints = {}
+    planted = {}
     bird_names = {o.name for o in parts}
     per_frame = {}
     twig = []
@@ -125,6 +126,11 @@ def fit_study(source, scene, root, branch, parts, out):
         summary[frame] = {"visible": live}
         if not live:
             continue
+        if 720 <= frame <= 749:
+            host = branch.evaluated_get(dg)
+            assert not (host.hide_render or host.hide_viewport), (frame, "planted host not visible")
+            world = e.matrix_world.translation.copy()
+            planted[frame] = (world, host.matrix_world.inverted() @ world)
         if frame in (708, 720, 726, 749, 762):
             endpoints[frame] = e.matrix_world.translation.copy()
         points = [geometry(o, dg) for o in parts]
@@ -145,7 +151,15 @@ def fit_study(source, scene, root, branch, parts, out):
     horizontal = Vector((travel.x, travel.y, 0))
     normal = UP.cross(horizontal).normalized()
     assert 2.3 < travel.length < 2.9
-    assert max((endpoints[f] - endpoints[726]).length for f in (720, 749)) <= .001
+    assert len(planted) == 30
+    max_world_sway = max((world - planted[726][0]).length for world, _ in planted.values())
+    max_bark_local_drift = max((local - planted[726][1]).length for _, local in planted.values())
+    print("Planted root, 30 native frames: world sway", max_world_sway,
+          "m; supporting-bark-local drift", max_bark_local_drift, "m", flush=True)
+    # A perched bird follows the live branch. World motion is not foot slide.
+    # Match the published R9 verifier's 0.2 mm branch-local gate, now on every
+    # native integer frame of the planted hold instead of its three samples.
+    assert max_bark_local_drift < .0002, ("bird slides relative to the supporting bark", max_bark_local_drift)
     points = twig + [p for _, bounds in per_frame.values() for p in bounds]
     candidates = []
     for sign in (1, -1):
@@ -217,6 +231,8 @@ def fit_study(source, scene, root, branch, parts, out):
         phone.append([(bb[0][1]-bb[0][0])*390, (bb[1][1]-bb[1][0])*390*HEIGHT/WIDTH])
         summary[frame].update({"uv_image_box": bb[:2], "conservative_edge_margin": margin,
                                "box_at_390px_width": phone[-1]})
+        if frame in planted:
+            summary[frame]["planted_root_in_supporting_branch"] = list(planted[frame][1])
     twig_uv = [world_to_camera_view(scene, camera, p) for p in twig]
     assert all(MARGIN-.001 <= p.x <= 1-MARGIN+.001 and MARGIN-.001 <= p.y <= 1-MARGIN+.001 for p in twig_uv)
     assert min(all_margins) >= MARGIN-.001
@@ -229,6 +245,9 @@ def fit_study(source, scene, root, branch, parts, out):
                "visible_frames": len(VISIBLE), "guard_frames": [707, 763],
                "size": [WIDTH, HEIGHT], "native_fps": scene.render.fps / scene.render.fps_base,
                "flight_endpoint_travel_m": travel.length, "camera": fit,
+               "planted_bark_local_proof": {"first_frame": 720, "last_frame": 749, "samples": len(planted),
+                    "max_world_root_displacement_m": max_world_sway,
+                    "max_branch_local_root_displacement_m": max_bark_local_drift},
                "min_conservative_margin": min(all_margins),
                "smallest_phone_box_px": [min(p[i] for p in phone) for i in (0, 1)],
                "ray_counts": counts, "frame_data": summary,
