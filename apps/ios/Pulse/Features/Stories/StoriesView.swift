@@ -30,8 +30,7 @@ struct StoriesView: View {
     }
 
     @State private var phase: Phase = .loading
-    @State private var viewerStartUser: String?
-    @State private var viewerPresent = false
+    @State private var viewerVisit: StoryListVisit?
     @State private var composerPresent = false
 
     private var model: StoriesSessionModel? { session.stories }
@@ -107,12 +106,14 @@ struct StoriesView: View {
             if model?.flags.loadedOnce != true { phase = .loading }
             await load()
         }
-        .fullScreenCover(isPresented: $viewerPresent) {
-            if let model {
-                StoryViewerView(session: session, stories: model, startUserId: viewerStartUser) {
-                    viewerPresent = false
-                    Task { await load() } // rings re-sync on close (web parity)
-                }
+        .fullScreenCover(item: $viewerVisit) { visit in
+            if let model,session.ownsForegroundSignIn(session.api,epoch:visit.epoch) {
+                StoryViewerView(session:session,stories:model,startUserId:nil,listVisit:visit) {
+                    viewerVisit=nil
+                    Task { await load() } // Refresh rings on return.
+                }.id(visit.id)
+            } else {
+                Button("Close stories") {viewerVisit=nil}
             }
         }
         .fullScreenCover(isPresented: $composerPresent) {
@@ -170,8 +171,12 @@ struct StoriesView: View {
             if isMine && !hasLive {
                 composerPresent = true // web parity: empty own cell = composer
             } else {
-                viewerStartUser = group.user?.id
-                viewerPresent = true
+                let epoch=session.sessionGeneration
+                guard let author=group.user?.id,!author.isEmpty,
+                      session.ownsForegroundSignIn(session.api,epoch:epoch) else{return}
+                // SwiftUI presents the value with the tap, not a second optional
+                // that the initial presentation closure could still see as nil.
+                viewerVisit=StoryListVisit(author:author,epoch:epoch)
             }
         } label: {
             HStack(spacing: 14) {

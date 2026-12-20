@@ -16,6 +16,7 @@ struct StoryViewerView: View {
     /// Shared, activity-scoped owner of the feed (publish/delete/seen land everywhere at once).
     @ObservedObject var stories: StoriesSessionModel
     let startUserId: String?
+    private let listVisit:StoryListVisit?
     private let historyTarget:StoryHistoryTarget?
     let onClose: () -> Void
 
@@ -55,6 +56,7 @@ struct StoryViewerView: View {
     private struct CaptionWindow { let target: StoryCaptionReadingTarget; let deadline: Date }
     @State private var captionWindow: CaptionWindow?
     @State private var textReadyID: String?
+    @State private var openedRequiredAuthor=false
     @State private var photoAttempt=UUID()
     @State private var displayedPhoto:PhotoKey?
     @State private var failedPhoto:PhotoKey?
@@ -93,13 +95,14 @@ struct StoryViewerView: View {
         current.story.kind != "video" && (current.isImage || current.story.kind=="image" || current.story.kind=="photo")
     }
 
-    init(session: PulseSession, stories: StoriesSessionModel, startUserId: String?, historyTarget:StoryHistoryTarget?=nil, onClose: @escaping () -> Void) {
+    init(session: PulseSession, stories: StoriesSessionModel, startUserId: String?, historyTarget:StoryHistoryTarget?=nil, listVisit:StoryListVisit?=nil, onClose: @escaping () -> Void) {
         self.session = session
         self.stories = stories
-        self.startUserId = startUserId
+        self.startUserId = listVisit?.author ?? startUserId
+        self.listVisit=listVisit
         self.historyTarget=historyTarget
         self.onClose = onClose
-        _machine = StateObject(wrappedValue: StoryViewerMachine(startUserId: startUserId))
+        _machine = StateObject(wrappedValue: StoryViewerMachine(startUserId:listVisit?.author ?? startUserId))
         _ownerEpoch = State(initialValue: session.sessionGeneration)
         _ownerAPI = State(initialValue: session.api)
     }
@@ -107,7 +110,19 @@ struct StoryViewerView: View {
     private func reconcileFeed(_ groups:[WireStoryGroup]) {
         let now=Date()
         let scoped=historyTarget.map{$0.reviewed(groups,currentViewer:session.api.userId,now:now)} ?? groups
-        machine.groupsUpdated(scoped,nowMs:Int64(now.timeIntervalSince1970*1000))
+        let nowMs=Int64(now.timeIntervalSince1970*1000)
+        if let listVisit,!openedRequiredAuthor {
+            // A selected author can expire while the sheet is being presented.
+            // Never substitute the first flattened group on this initial open.
+            let live=Set(scoped.compactMap{ group in
+                (group.stories ?? []).contains{storyEpochMs($0.expiresAt)>nowMs} ? group.user?.id : nil
+            })
+            guard listVisit.acceptsInitialRoster(live,epoch:session.sessionGeneration) else{
+                machine.groupsUpdated([],nowMs:nowMs);return
+            }
+            openedRequiredAuthor=true
+        }
+        machine.groupsUpdated(scoped,nowMs:nowMs)
     }
 
     private var ownsPresentation: Bool {
@@ -792,6 +807,7 @@ struct StoryViewerView: View {
                                 ZStack{Color.black;ProgressView().tint(.white)}
                             }
                             .accessibilityLabel(shownCaption != nil ? caption : "Story photo")
+                            .accessibilityIdentifier(photoReady ? "story-rendered-photo-"+current.id : "story-photo-loading")
                             .id(key)
                         }else{
                             VStack(spacing:12){
