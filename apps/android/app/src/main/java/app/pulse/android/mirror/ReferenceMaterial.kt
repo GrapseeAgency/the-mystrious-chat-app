@@ -19,6 +19,17 @@ internal object ReferenceMeasure {
     val contactRadius = 18.dp
 }
 
+/** Opt-in material for plain, default-theme rooms only. Authored wallpapers,
+ * paid bubble looks, protected placeholders and high contrast keep their own ink. */
+internal object ReferenceRoomInk {
+    val sent = Color(0xFF120F10)
+    val received = Color(0xD52A1D1D)
+    val caption = Color(0xFFE8DCD4)
+    val receipt = Color(0xFFFFDABE)
+    val entry = Color(0xFF423534)
+    val composerShelf = Color(0x58241C1C)
+}
+
 internal enum class ReferenceScene { Inbox, Room, Contact, Shell }
 
 /** Low-frequency depth only. Keeps dark text backgrounds away from photos,
@@ -28,8 +39,8 @@ internal fun Modifier.referenceScene(s: ReferenceScene, nativeRoom: Boolean = tr
         // One cached field, relative to the visible room. No bitmap, blur
         // sampler, motion, or paint over authored wallpaper and previews.
         val dusk = Brush.linearGradient(
-            0f to Color(0xFF302526), .27f to Color(0xFF43383C),
-            .48f to Color(0xFF533D3A), .71f to Color(0xFF322629), 1f to MirrorArt.Bg,
+            0f to Color(0xFF3A2F30), .26f to Color(0xFF69554F),
+            .47f to Color(0xFF71554B), .71f to Color(0xFF39292A), 1f to MirrorArt.Bg,
             start = androidx.compose.ui.geometry.Offset.Zero,
             end = androidx.compose.ui.geometry.Offset(size.width.coerceAtLeast(1f), size.height.coerceAtLeast(1f)),
         )
