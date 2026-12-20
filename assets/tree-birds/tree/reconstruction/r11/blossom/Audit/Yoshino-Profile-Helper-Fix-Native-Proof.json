@@ -1,0 +1,262 @@
+{
+  "adult_fixed_companion": {
+    "exact_raw_EXR_sha256": "9365393637d705f1aceaa55d975c5ecc5d9a2b9dd958a942c2a8f06e1a7d975c",
+    "native_render": {
+      "actual_skin_hide_render": false,
+      "bone_shape_refs": 11,
+      "border_xyxy_bottom_left_px": [
+        471,
+        516,
+        500,
+        547
+      ],
+      "camera_ortho_scale": 24.243667602539062,
+      "current_exact_camera": "Yoshino | Age-fit portrait companion",
+      "exr_sha256": "9365393637d705f1aceaa55d975c5ecc5d9a2b9dd958a942c2a8f06e1a7d975c",
+      "frame": 1385,
+      "helper_hide_render": true,
+      "id": {
+        "bark": 27779,
+        "helper": 27777,
+        "skin": 27778
+      },
+      "master_sha256": "bee1ce581c688b0384ab23dc3873f61d0cf19a229b4e766f8ccffa725d63fead",
+      "native_default_unchanged_from_input": "Profile | 390 \u00d7 844",
+      "no_file_saved_no_display_boost_no_material_edit": true,
+      "original_camera_axis_matches": true,
+      "projected_actual_skin_full_aperture_uvz": [
+        [
+          0.6196190714836121,
+          0.3128748834133148,
+          16.964357376098633
+        ],
+        [
+          0.6252025961875916,
+          0.31644174456596375,
+          17.08444595336914
+        ]
+      ],
+      "root_uv": [
+        0.5,
+        0.08574988692998886,
+        17.999998092651367
+      ],
+      "sample": "adult",
+      "size_px": [
+        780,
+        1688
+      ],
+      "view_layer": "ViewLayer"
+    },
+    "positive_ID_depth_RGB_control": {
+      "min_max_depth_m": [
+        16.9741153717041,
+        17.023571014404297
+      ],
+      "object_id_pixels": 4,
+      "positive_RGB_luma_pixels": 3
+    },
+    "region_pixels_scanned": 899,
+    "verified_helper_pixels": 0
+  },
+  "cold_native_digest_summary": {
+    "cold_render_helper_hidden": true,
+    "entire_native_cold_invariants_sha256": "1e875dfbe86ea941eb511fc9016b94963ecced2144cd0e159598be2d7ed09df1",
+    "optional_camera_signature": "65b44b1b66a54efba899bbe77e38eb218e9a78e40ce08dfccd6ac25f82448d91",
+    "original_scene_settings_sha256": "cc2cdcc28466e79d17cb7c0bbf84d1df3a8f01ff7fd6cd580e9449d13fe38134",
+    "preserved_helper_bone_refs": [
+      "Foot.L",
+      "Foot.R",
+      "Head",
+      "Mount",
+      "Tail",
+      "TailTip",
+      "Torso",
+      "Wing.L",
+      "Wing.R",
+      "Wrist.L",
+      "Wrist.R"
+    ],
+    "raw_material_graph_manifest_sha256": "850cff38850775b3d211b759b01ff4e1656dae1350cfb42c5c41996b71909d8d",
+    "raw_mesh_count": 1809,
+    "raw_mesh_manifest_sha256": "04869e9a72f2824bf1d5dede5e0bd84d33f6c86f94f38e8c1e2adc549e339c53",
+    "raw_original_collection_manifest_sha256": "8784493251858d1ab717b46ba8eb6f51efa1c8f28e26f869cc987c1deed0ce02",
+    "raw_original_object_count": 2254,
+    "raw_original_object_manifest_sha256": "efe502afce5c08cef9d3acd97f26adef634b7dc40677c8f72d61a377c7243924",
+    "raw_original_scene": "cc2cdcc28466e79d17cb7c0bbf84d1df3a8f01ff7fd6cd580e9449d13fe38134",
+    "raw_protected_meshes": {
+      "Articulated Common chaffinch": "0f1c5fb836211a1141047f19e38f43834a4e5b8926d0d8f877a7b42789176a35",
+      "B01": "b5d51536ebe906d4b1e42f99c31bed6ab199ebbf5008a609efb13245b099065e",
+      "B02": "57b5c3a0a8706ae5390f8014c257fe7e6b2fdc91d306420702b2da7962ab0055",
+      "B03": "04b25bbab4b204eba1432892cab6e87a0820945a27dc8c60c46d74c4f7ea256b",
+      "B04": "87bcb7a19dc136732707fff5c1f97d45af0e2e40b514257a88883f4a67117204",
+      "B05": "a2d89f90156795132383d68a8fc1680963c1f1ddacf90d1064469e656a2f5019",
+      "B06": "3f1ef8a2919e4e900bead3d4a489634ca23a7bbbd3a1b6609359f02375130482",
+      "B07": "55373d08109f850e5643d00ddd1de5d45471b961170b93633cc8a03b0a194701",
+      "B08": "22db9164fab863cad3e5eda446af5e136724fe13ef0638d410349bdb0e3a83e7",
+      "Icosphere": "a02e0ea2bc80ed9fbffa6e12b0a8f033030e51634f4a6321ab2e9f426108e562",
+      "TRUNK": "b9d0324b1707140344133c7648a27c3d110ee10a57b4b640ca3b91df9543e5e7",
+      "Yoshino R9 | Living outer lateral": "593b29890c333eb6b3be5d8360dc83ea115911e23562cfec2a5e59465112138b"
+    },
+    "raw_referenced_action_count": 1713,
+    "raw_referenced_action_manifest_sha256": "0bf11b516cd2226b61dbfbc8c672dd4a8f8f2b6066a6a07689e8f2d5d9b3a153",
+    "sampled_native_poses": [
+      {
+        "frame": 203,
+        "gizmo_world_sha256": "3d8e35dd1e661d4a2a64a0c9d810cebe6528ae579ba9f84caaca6fed03ee4182",
+        "helper_hide_render": true,
+        "mount_world_sha256": "3d8e35dd1e661d4a2a64a0c9d810cebe6528ae579ba9f84caaca6fed03ee4182",
+        "native_rig_bone_pose_sha256": "a2553142d1ca23fe756be95dd0269e06661bb5e1228e2a812d84da332a72738a",
+        "native_skin_geometry_sha256": "0f1c5fb836211a1141047f19e38f43834a4e5b8926d0d8f877a7b42789176a35",
+        "native_skin_world_sha256": "2163c9d76567ed72097e8c4d524c30a2163c6be4ef7565c48b3eb350242b07ae",
+        "protected_bark_world_sha256": "96814b92ca3379d762b2d1441eaae6fb4d3d8d3a892c4e88957d01d6d0961961",
+        "skin_render_visibility": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "skin_vertex_count": 3893,
+        "whole_pose_sha256": "ea1ead5b80c8d875fbd130d050ce68296077294b6f2504d306445045f247782d"
+      },
+      {
+        "frame": 1385,
+        "gizmo_world_sha256": "d3176cd9deb5c6addaf7814fba0b94b4115cefcbaab9768bfc5c35dc828004ce",
+        "helper_hide_render": true,
+        "mount_world_sha256": "d3176cd9deb5c6addaf7814fba0b94b4115cefcbaab9768bfc5c35dc828004ce",
+        "native_rig_bone_pose_sha256": "bd61b7244b6775f67c4ed7ad0229223d5ab16ce191ed431c62acc7bf3246b4e7",
+        "native_skin_geometry_sha256": "9370c9ffd32ce3edd03880f9b6cf5664d07810360987005db917bea215245eff",
+        "native_skin_world_sha256": "d3176cd9deb5c6addaf7814fba0b94b4115cefcbaab9768bfc5c35dc828004ce",
+        "protected_bark_world_sha256": "96814b92ca3379d762b2d1441eaae6fb4d3d8d3a892c4e88957d01d6d0961961",
+        "skin_render_visibility": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "skin_vertex_count": 3893,
+        "whole_pose_sha256": "6c572a6ba764aaa6f554ff34b6c6a3fcbd74a75927ebb3a15a50fb644a4056be"
+      },
+      {
+        "frame": 1498,
+        "gizmo_world_sha256": "0484a740fb5f0630b7c397f232e3082ad9027d7ad1995d742b86e67513e901e9",
+        "helper_hide_render": true,
+        "mount_world_sha256": "0484a740fb5f0630b7c397f232e3082ad9027d7ad1995d742b86e67513e901e9",
+        "native_rig_bone_pose_sha256": "185c591b5cdc640e5961988e958b1bf716233092a00f8cf909f61dfcd8fd61cb",
+        "native_skin_geometry_sha256": "9370c9ffd32ce3edd03880f9b6cf5664d07810360987005db917bea215245eff",
+        "native_skin_world_sha256": "d3176cd9deb5c6addaf7814fba0b94b4115cefcbaab9768bfc5c35dc828004ce",
+        "protected_bark_world_sha256": "96814b92ca3379d762b2d1441eaae6fb4d3d8d3a892c4e88957d01d6d0961961",
+        "skin_render_visibility": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "skin_vertex_count": 3893,
+        "whole_pose_sha256": "e9226a5ce06dd2d8b1df5e558d157c3f1d2ab9692071abe1616bc466ffcd42a5"
+      },
+      {
+        "frame": 1545,
+        "gizmo_world_sha256": "0484a740fb5f0630b7c397f232e3082ad9027d7ad1995d742b86e67513e901e9",
+        "helper_hide_render": true,
+        "mount_world_sha256": "0484a740fb5f0630b7c397f232e3082ad9027d7ad1995d742b86e67513e901e9",
+        "native_rig_bone_pose_sha256": "a2553142d1ca23fe756be95dd0269e06661bb5e1228e2a812d84da332a72738a",
+        "native_skin_geometry_sha256": "9370c9ffd32ce3edd03880f9b6cf5664d07810360987005db917bea215245eff",
+        "native_skin_world_sha256": "d3176cd9deb5c6addaf7814fba0b94b4115cefcbaab9768bfc5c35dc828004ce",
+        "protected_bark_world_sha256": "96814b92ca3379d762b2d1441eaae6fb4d3d8d3a892c4e88957d01d6d0961961",
+        "skin_render_visibility": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "skin_vertex_count": 3893,
+        "whole_pose_sha256": "5d67343edefeda714901873dce97eb48c12b22fcfb81f3a6a4657bfa8fbc211e"
+      }
+    ]
+  },
+  "cold_variant_native_sha256": "5fe3d11f33dd675f2ff613b1e6cddb4744cb4f5b00d9dee8803c1d0f2b16a486",
+  "cold_verified_packed_candidate_bytes": 89313804,
+  "cold_verified_packed_candidate_sha256": "bee1ce581c688b0384ab23dc3873f61d0cf19a229b4e766f8ccffa725d63fead",
+  "exact_published_profile_sha256": "8261639dea8499390d9a2de2b04109e5b2cb45891a07164632e462376375f203",
+  "hosted_reproduced_optional_input_sha256": "4d46fa2d8537222b9a74a671cbe23149d779501e3e3a986eb3e785b4e01b7884",
+  "no_asset_published_by_this_workflow": true,
+  "packed_archive": {
+    "archive_sha256": "bee1ce581c688b0384ab23dc3873f61d0cf19a229b4e766f8ccffa725d63fead",
+    "bytes": 89313804,
+    "chunk_target_mib": 40,
+    "compression_level": 17,
+    "decoded_stream_byte_equality": true,
+    "frames": 15,
+    "input_sha256": "ff64936c8f356829d35ef5a640e865eae7695a78d3ca75bf9ddb400e5d0665c6",
+    "native_uncompressed_sha256": "f794bfa4f461d63aabd8e2035e62b9982017b10f1c869710c00f2571eeda02ba"
+  },
+  "packed_variant_author_receipt_sha256": "5bfca071c6e0ebd997138fabcbecf946c0cbc8ede6fede0ac3678ad0dc555486",
+  "prior_defect_receipt_sha256": "c9af7500503c74e8d21c73b631a83a29ff804984873011b818b853a3ccf2897a",
+  "prior_f203_helper_pixels": {
+    "original": 119,
+    "unmodified_optional": 23526
+  },
+  "result": "both required native pixel controls passed; subject to later independent publication authorization",
+  "young_fixed_companion": {
+    "exact_raw_EXR_sha256": "fbeebd5483f64accd4beeb984d600c11ef8671cdc9535877af86e7944918e2ad",
+    "native_render": {
+      "actual_skin_hide_render": true,
+      "bone_shape_refs": 11,
+      "border_xyxy_bottom_left_px": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "camera_ortho_scale": 9.101727485656738,
+      "current_exact_camera": "Yoshino | Age-fit portrait companion",
+      "exr_sha256": "fbeebd5483f64accd4beeb984d600c11ef8671cdc9535877af86e7944918e2ad",
+      "frame": 203,
+      "helper_hide_render": true,
+      "id": {
+        "bark": 27779,
+        "helper": 27777,
+        "skin": 27778
+      },
+      "master_sha256": "bee1ce581c688b0384ab23dc3873f61d0cf19a229b4e766f8ccffa725d63fead",
+      "native_default_unchanged_from_input": "Profile | 390 \u00d7 844",
+      "no_file_saved_no_display_boost_no_material_edit": true,
+      "original_camera_axis_matches": true,
+      "projected_actual_skin_full_aperture_uvz": null,
+      "root_uv": [
+        0.5000002980232239,
+        0.0857495367527008,
+        17.999998092651367
+      ],
+      "sample": "young",
+      "size_px": [
+        390,
+        844
+      ],
+      "view_layer": "ViewLayer"
+    },
+    "positive_ID_depth_RGB_control": {
+      "min_max_depth_m": [
+        17.380844116210938,
+        17.985950469970703
+      ],
+      "object_id_pixels": 460,
+      "positive_RGB_luma_pixels": 460
+    },
+    "region_pixels_scanned": 329160,
+    "verified_helper_pixels": 0
+  }
+}
