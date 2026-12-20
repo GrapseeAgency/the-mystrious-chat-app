@@ -135,6 +135,7 @@ internal fun MirrorRoot(
     /** R76 - launcher shortcut actions (new_message / search). */
     shortcutAction: String? = null,
     onConsumeShortcutAction: () -> Unit = {},
+    onUpdatesStatusInk: ((Boolean?) -> Unit)? = null,
 ) {
     val viewerId by session.viewerId.collectAsStateWithLifecycle()
     val callAlertLifecycle=androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
@@ -920,7 +921,14 @@ internal fun MirrorRoot(
                 // R73 - web tab slide (main-shell.tsx:425-488): direction-aware
                 // ±24px slide + fade, 0.22s swift-out, AnimatePresence custom=dir.
                 if (updatesOpen) androidx.compose.runtime.key(viewerId, repository.attachmentSessionKey()) {
-                    UpdatesReader(repository, viewerId.orEmpty(), readStories = {
+                    // Retained feeds underneath a chat, account page, or transient overlay
+                    // must not choose the status ink for the visible surface.
+                    val feedOwnsStatus = readingEnabled && openRoom == null && roomShown == null && roomOpenRequest == null &&
+                        !callsOpen && !channelsOpen && !composerOpen && !kebabOpen && !newChatOpen && !groupOpen &&
+                        !joinOpen && !archivedOpen && !mentionsOpen && !foldersOpen && rowOptions == null &&
+                        roomInfoFor == null && managerFor == null && userPageFor == null && !settingsOpen &&
+                        !profileEditOpen && !profileSavedOpen && !spotlightOpen && themeComparison == null
+                    UpdatesReader(repository, viewerId.orEmpty(), onStatusInk = onUpdatesStatusInk.takeIf { feedOwnsStatus }, readStories = {
                         val bound = repository.boundToCurrentAccount()
                         val ticket = storyReads.beginRead()
                         val result = bound.liveUpdatesStories()

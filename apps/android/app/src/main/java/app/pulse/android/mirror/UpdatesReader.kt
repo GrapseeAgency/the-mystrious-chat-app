@@ -65,6 +65,7 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
     openStory: (StoryGroup) -> Unit, addStory: () -> Unit,
     openHistoryStory: ((StoryHistoryTarget) -> Boolean)? = null,
     returningHistory:StoryHistoryLane? = null, consumeHistoryReturn:()->Unit = {},
+    onStatusInk: ((Boolean?) -> Unit)? = null,
 ) {
     val viewLifecycle=LocalLifecycleOwner.current.lifecycle
     val lifecycle by viewLifecycle.currentStateFlow.collectAsState()
@@ -110,6 +111,14 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
         })}
     }
     if(!foreground)return
+    if (onStatusInk != null) {
+        // WCAG black/white contrast crossover; use the actual material, not the global theme preference.
+        val darkInk = readerFloor().luminance() > .179f
+        DisposableEffect(onStatusInk, darkInk) {
+            onStatusInk(darkInk)
+            onDispose { onStatusInk(null) }
+        }
+    }
     var initialHistory by remember(viewer,repository.attachmentSessionKey()){mutableStateOf(returningHistory)}
     var storiesOpen by remember(viewer,repository.attachmentSessionKey()) { mutableStateOf(initialHistory!=null) }
     LaunchedEffect(Unit){if(initialHistory!=null)consumeHistoryReturn()}
