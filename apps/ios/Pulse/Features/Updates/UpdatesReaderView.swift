@@ -1433,7 +1433,8 @@ private struct UpdateDiscussionSheet:View{
                 if !note.body.isEmpty{Text(note.body)}
                 if !note.media.isEmpty{UpdateImages(session:session,items:note.media)}
                 Button { open(.write) } label: {
-                    HStack(spacing:6){ChatInk.reply.glyph(16);Text("Reply to original post")}.frame(minHeight:44)
+                    HStack(spacing:6){ChatInk.reply.glyph(16);Text("Reply to original post")}
+                        .frame(maxWidth:.infinity,minHeight:44,alignment:.leading).contentShape(Rectangle())
                 }.buttonStyle(.borderless).accessibilityLabel("Reply to original post").accessibilityIdentifier("updates-reply-original-"+note.id)
                 .accessibilityHint("Replies go to the original post. Replies to individual replies aren’t supported.")
                 DisclosureGroup("Reply actions") {VStack(alignment:.leading,spacing:6){

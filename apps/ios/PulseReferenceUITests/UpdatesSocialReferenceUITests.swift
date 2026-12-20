@@ -54,11 +54,18 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         let app=try openFeed()
         let detail=app.buttons.matching(identifier:"updates-open-detail").firstMatch
         XCTAssertTrue(detail.waitForExistence(timeout:12));if !detail.isHittable{app.swipeUp()};detail.tap()
-        // The row exposes its real root target without a disclosure or an
-        // unscoped swipe that can move the button off-screen during a refresh.
+        // Wait until the signed root image really decodes: its height can push
+        // this row below the safe tap area on a 393-point iPhone.
+        XCTAssertTrue(app.buttons["Sunlit coastal path"].firstMatch.waitForExistence(timeout:20))
         let original=app.buttons["updates-reply-original-updates-qa-one"]
-        XCTAssertTrue(original.waitForExistence(timeout:12));XCTAssertEqual(original.label,"Reply to original post")
-        original.tap()
+        let interior=app.frame.insetBy(dx:0,dy:54)
+        func ready()->Bool {original.exists && original.isHittable && interior.contains(original.frame)}
+        for _ in 0..<3 {
+            if ready(){break}
+            app.swipeUp()
+        }
+        XCTAssertTrue(ready(),"Scroll the verified Reply to original post row fully above the system gesture area.")
+        XCTAssertEqual(original.label,"Reply to original post");original.tap()
         let draft=app.descendants(matching:.any)["updates-draft-body"]
         XCTAssertTrue(draft.waitForExistence(timeout:8));draft.tap();draft.typeText("Joining the original discussion.")
         let send=app.buttons["updates-confirm-part"];XCTAssertTrue(send.isEnabled);send.tap()
