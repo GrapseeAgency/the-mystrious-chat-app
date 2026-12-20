@@ -1,0 +1,334 @@
+{
+  "schema": "anuxeve-wisteria-r10-native-fixed-flight-receipt-v1",
+  "status": "geometry_verified_visual_witness_withheld",
+  "scope": {
+    "claim": "One temporary fixed camera fits the complete measured visible native flight; across the seated interval the bird mount moves with its original branch.",
+    "not_claimed": "No accepted visual witness, still, movie, full per-toe flight audit, new Blender master, photorealism signoff or app integration.",
+    "source_saved_or_edited": false
+  },
+  "native_master": {
+    "commit": "425dcac305c420878b69ab7f30610d3f0e37081a",
+    "path": "assets/tree-birds/tree/reconstruction/r9/wisteria/Master/Wisteria-R9-Fujidana-Rebuilt.blend",
+    "git_blob": "d770835a83038f4f67ca26807d6bfaf4213f4019",
+    "reconstructed_r9_not_recovered_original": true
+  },
+  "witness": {
+    "script_commit": "03eeaa3a7dad419d1b480ff3ce54daf9d32eba4d",
+    "runtime": "Blender 4.3.2, Debian trixie signed native package",
+    "run": "https://github.com/GrapseeAgency/the-mystrious-chat-app/actions/runs/50635656351",
+    "job_id": 156244185510,
+    "run_conclusion": "failure_after_geometry",
+    "artifact_id": 17369419871,
+    "artifact_zip_sha256": "871a2acedfea1f0e1a19ed5705c4d8df1e8f9328d07c8c76284331644672b586",
+    "geometry_json_bytes": 31310,
+    "geometry_json_sha256": "250dd1dd31f5a7dd9d95e72a9201a4214fe85b8e5677bd74ca837cafceb6a551",
+    "retention_expires_utc": "2026-12-27T14:15:11Z"
+  },
+  "gates": {
+    "native_bark_local_root_displacement_strict_upper_m": 0.0002,
+    "fixed_camera_candidates": 20,
+    "sampled_ray_frames": 12,
+    "required_body_rays_of_12_at_every_ray_frame": 3,
+    "required_twig_rays_of_12_at_frame_726": 3,
+    "blocker_frame": 751,
+    "blocker_phase": "take-off",
+    "observed_body_rays_of_12_at_frame_751": 2,
+    "observed_twig_rays_of_12_at_frame_726": 6,
+    "accepted_visual_frames": 0
+  },
+  "measured_geometry": {
+    "source_sha256": "b46a87e60edb7032f768e84161f7a4c26959bd7b4a16fbe096b873d0ff2401e7",
+    "source_bytes": 104721496,
+    "scene": "Ochiba • Japanese wisteria",
+    "branch": "A · arm2.side0",
+    "part_count": 8,
+    "visible_frames": 55,
+    "guard_frames": [
+      707,
+      763
+    ],
+    "size": [
+      960,
+      540
+    ],
+    "native_fps": 30,
+    "flight_endpoint_travel_m": 2.600689053326505,
+    "camera": {
+      "location": [
+        -0.12548375129699707,
+        1.0452721118927002,
+        5.755080223083496
+      ],
+      "euler": [
+        1.288539171218872,
+        5.871274311175512e-8,
+        2.3201260566711426
+      ],
+      "width_m": 2.4241469982193737,
+      "side": 1,
+      "yaw_deg_from_side": -42,
+      "pitch_rise": 0.29
+    },
+    "planted_bark_local_proof": {
+      "first_frame": 720,
+      "last_frame": 749,
+      "samples": 30,
+      "max_world_root_displacement_m": 0.012144871036734171,
+      "max_branch_local_root_displacement_m": 9.546051846770623e-7
+    },
+    "min_conservative_margin": 0.08999967575073242,
+    "smallest_phone_box_px": [
+      11.745724976062775,
+      7.6237355545163155
+    ],
+    "ray_counts": {
+      "708": {
+        "bird": [
+          9,
+          24
+        ],
+        "body": [
+          8,
+          12
+        ]
+      },
+      "711": {
+        "bird": [
+          22,
+          24
+        ],
+        "body": [
+          11,
+          12
+        ]
+      },
+      "714": {
+        "bird": [
+          14,
+          24
+        ],
+        "body": [
+          8,
+          12
+        ]
+      },
+      "716": {
+        "bird": [
+          14,
+          24
+        ],
+        "body": [
+          4,
+          12
+        ]
+      },
+      "719": {
+        "bird": [
+          18,
+          24
+        ],
+        "body": [
+          9,
+          12
+        ]
+      },
+      "726": {
+        "bird": [
+          14,
+          24
+        ],
+        "body": [
+          7,
+          12
+        ],
+        "twig": [
+          6,
+          12
+        ]
+      },
+      "748": {
+        "bird": [
+          10,
+          24
+        ],
+        "body": [
+          3,
+          12
+        ]
+      },
+      "751": {
+        "bird": [
+          20,
+          24
+        ],
+        "body": [
+          2,
+          12
+        ]
+      },
+      "754": {
+        "bird": [
+          21,
+          24
+        ],
+        "body": [
+          10,
+          12
+        ]
+      },
+      "756": {
+        "bird": [
+          23,
+          24
+        ],
+        "body": [
+          11,
+          12
+        ]
+      },
+      "759": {
+        "bird": [
+          20,
+          24
+        ],
+        "body": [
+          10,
+          12
+        ]
+      },
+      "762": {
+        "bird": [
+          22,
+          24
+        ],
+        "body": [
+          10,
+          12
+        ]
+      }
+    },
+    "meets_ray_gate": false,
+    "alternate_ray_rank": [
+      {
+        "camera": {
+          "location": [
+            -0.12548375129699707,
+            1.0452721118927002,
+            5.755080223083496
+          ],
+          "euler": [
+            1.288539171218872,
+            5.871274311175512e-8,
+            2.3201260566711426
+          ],
+          "width_m": 2.4241469982193737,
+          "side": 1,
+          "yaw_deg_from_side": -42,
+          "pitch_rise": 0.29
+        },
+        "score": [
+          2,
+          9,
+          312,
+          -2.4241469982193737
+        ]
+      },
+      {
+        "camera": {
+          "location": [
+            -0.3526674509048462,
+            -2.1412513256073,
+            5.347166061401367
+          ],
+          "euler": [
+            1.4711277484893799,
+            -5.030136662753648e-8,
+            0.6446097493171692
+          ],
+          "width_m": 2.4181118825586827,
+          "side": -1,
+          "yaw_deg_from_side": 42,
+          "pitch_rise": 0.1
+        },
+        "score": [
+          2,
+          2,
+          253,
+          -2.4181118825586827
+        ]
+      },
+      {
+        "camera": {
+          "location": [
+            -0.6769853234291077,
+            1.4749701023101807,
+            5.7483978271484375
+          ],
+          "euler": [
+            1.2885390520095825,
+            -5.0439521004363996e-8,
+            2.6517386436462402
+          ],
+          "width_m": 2.984924941528134,
+          "side": 1,
+          "yaw_deg_from_side": -23,
+          "pitch_rise": 0.29
+        },
+        "score": [
+          1,
+          4,
+          277,
+          -2.984924941528134
+        ]
+      },
+      {
+        "camera": {
+          "location": [
+            -2.6641170978546143,
+            -2.2518298625946045,
+            5.738792419433594
+          ],
+          "euler": [
+            1.288538932800293,
+            3.628192146720721e-8,
+            -0.4898540675640106
+          ],
+          "width_m": 2.9849251595939075,
+          "side": -1,
+          "yaw_deg_from_side": -23,
+          "pitch_rise": 0.29
+        },
+        "score": [
+          1,
+          1,
+          267,
+          -2.9849251595939075
+        ]
+      },
+      {
+        "camera": {
+          "location": [
+            -0.6401258707046509,
+            1.544097661972046,
+            5.346612453460693
+          ],
+          "euler": [
+            1.4711277484893799,
+            -2.405839616415051e-8,
+            2.6517386436462402
+          ],
+          "width_m": 2.984923415067719,
+          "side": 1,
+          "yaw_deg_from_side": -23,
+          "pitch_rise": 0.1
+        },
+        "score": [
+          1,
+          0,
+          250,
+          -2.984923415067719
+        ]
+      }
+    ]
+  }
+}
