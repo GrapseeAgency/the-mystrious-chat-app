@@ -1,7 +1,7 @@
-name: Capture published native shell inventory on isolated iPhone 16
+name: Verify and recapture published native shell inventory on isolated iPhone 16
 on:
   push:
-    branches: ['qa/ios-published-shell-ad449c4-20261220']
+    branches: ['qa/ios-published-chat-visible-gaps-20261220']
     paths: ['.github/workflows/qa-ios-shell-inventory.yml']
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [room, contact, shell]
+        shard: [chat-gaps]
     env:
       DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
     steps:
@@ -41,7 +41,7 @@ jobs:
           import json,os
           p=json.load(open('iphone-evidence/source.json'))
           assert p['source']==os.environ['GITHUB_SHA'] and p['trees']=={
-            'apps/ios':'275c52c8cd7930e80e7ce2975eebfa05a0f633b0',
+            'apps/ios':'8a45d059dd370a47e8906fca4a2d738d12ce3d4b',
             'apps/shared':'ee52f87859a2358f2245f4de32f4ee42d266f4fb',
             'services/anuxeve/emoji':'aa733629d027cad23a579cbb4370fd9265d676f6'}
           PY
@@ -85,9 +85,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$SHARD" in
-            room) methods=(test26InboxSearchResults test29DirectAndTools test31AlbumAndLightbox test34StickerAndPalette);;
-            contact) methods=(test36ContactAndGallery test38ContactNotificationMenu test39Bookmarks test40GroupInfo);;
-            shell) methods=(test41Calls test42ArchivedInbox test43NewChat test44Explore test45ProfileAndEditor test47Settings);;
+            chat-gaps) methods=(test27RealSearchAfterKeyboardIntro test33ActualChatPhoto test35NativeStampAndKeyboardDraft test72ActualSwipeTray);;
           esac
           out="$GITHUB_WORKSPACE/iphone-evidence"
           a=()

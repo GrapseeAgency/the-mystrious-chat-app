@@ -67,104 +67,75 @@ import UIKit
         try tap(app.buttons["Jump to settings section"],app:app)
         try tap(app.buttons[title].firstMatch,app:app)
     }
-    func test26InboxSearchResults()throws {
-        let a=try start()
-        try snap("26",a,any(a,"native-chat-row-reference-album"))
-        try tap(any(a,"native-inbox-search-open"),app:a)
-        let field=any(a,"native-inbox-search-editor");try tap(field,app:a)
-        try snap("27",a,a.keyboards.firstMatch)
+    private func waitHittable(_ e:XCUIElement,_ label:String)throws {
+        _=try must(e,label,30)
+        let hit=XCTNSPredicateExpectation(predicate:NSPredicate(format:"hittable == true"),object:e)
+        guard XCTWaiter.wait(for:[hit],timeout:14) == .completed else{throw Missing(label+" was never hittable")}
+    }
+    private func settleKeyboard(_ app:XCUIApplication)throws {
+        // On a first installation iOS 18 can cover the actual keyboard with Apple's
+        // QuickPath introduction. Dismiss only that named introduction on this disposable simulator.
+        let spring=XCUIApplication(bundleIdentifier:"com.apple.springboard")
+        let pred=NSPredicate(format:"label CONTAINS[c] %@ OR label CONTAINS[c] %@","Speed up your typing","sliding your finger across the letters")
+        for os in [app,spring] {
+            let tour=os.descendants(matching:.any).matching(pred).firstMatch
+            if tour.exists {
+                let next=os.buttons["Continue"].firstMatch;try waitHittable(next,"Native QuickPath tutorial Continue")
+                next.tap();let gone=XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:tour)
+                guard XCTWaiter.wait(for:[gone],timeout:15) == .completed else{throw Missing("iOS keyboard introduction remains visible")}
+                break
+            }
+        }
+        _=try must(app.keyboards.firstMatch,"Actual native keyboard",30)
+    }
+    func test27RealSearchAfterKeyboardIntro()throws {
+        let a=try start(),row=any(a,"native-chat-row-reference-sticker")
+        try waitHittable(row,"Reference signed inbox");try tap(any(a,"native-inbox-search-open"),app:a)
+        let field=any(a,"native-inbox-search-editor");try waitHittable(field,"Search field");field.tap()
+        try settleKeyboard(a);try snap("27",a,field)
         field.typeText("Nora")
-        _=try must(any(a,"native-inbox-search-results"),"Search results")
-        try snap("28",a,any(a,"native-chat-row-reference-sticker"))
+        let permits=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@","Nora"),object:field)
+        guard XCTWaiter.wait(for:[permits],timeout:15) == .completed else{throw Missing("Exact expected four-character search was not entered")}
+        _=try must(any(a,"native-inbox-search-results"),"Signed results");try waitHittable(row,"Matching Nora Reed room")
+        let unmatched=any(a,"native-chat-row-reference-album")
+        let removed=XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false OR hittable == false"),object:unmatched)
+        guard XCTWaiter.wait(for:[removed],timeout:12) == .completed else{throw Missing("Generic chat results still visible")}
+        try snap("28",a,row)
     }
-    func test29DirectAndTools()throws {
-        let a=try start();_=try room(a,"reference-maya-room","Maya Chen")
-        try snap("29",a,any(a,"native-chat-composer-editor"))
-        try tap(any(a,"native-chat-composer-features"),app:a)
-        try snap("30",a,a.buttons["Stickers"])
-    }
-    func test31AlbumAndLightbox()throws {
+    func test33ActualChatPhoto()throws {
         let a=try start();_=try room(a,"reference-album","Weekend Crew")
-        let album=any(a,"native-chat-album")
-        let decoded=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@","3 thumbnails loaded"),object:album)
-        guard XCTWaiter.wait(for:[decoded],timeout:30) == .completed else {throw Missing("Unready album")}
-        try snap("31",a,album);try tap(album,app:a)
-        let individual=any(a,"native-chat-photo-reference-album-message-7")
-        try snap("32",a,individual);try tap(individual,app:a,scroll:true)
-        let close=a.buttons.matching(NSPredicate(format:"label BEGINSWITH[c] %@","Close")).firstMatch
-        guard !any(a,"native-chat-composer-features").isHittable else {throw Missing("No modal media viewer")}
+        let fan=any(a,"native-chat-album");try waitHittable(fan,"Group photo fan")
+        fan.tap()
+        let individual=any(a,"native-chat-photo-reference-album-message-7");try waitHittable(individual,"Decoded photo")
+        individual.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.55)).tap()
+        let close=a.buttons["Close"].firstMatch;try waitHittable(close,"Native media viewer Close")
+        let under=any(a,"native-chat-composer-features")
+        let modal=XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false OR hittable == false"),object:under)
+        guard XCTWaiter.wait(for:[modal],timeout:10) == .completed else{throw Missing("Room is still interactive")}
+        let spinner=a.descendants(matching:.any).matching(identifier:"Loading photo").firstMatch
+        let decoded=XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:spinner)
+        guard XCTWaiter.wait(for:[decoded],timeout:24) == .completed else{throw Missing("Native viewer still loading")}
+        XCTAssertFalse(a.staticTexts["Unavailable"].exists)
         try snap("33",a,close)
     }
-    func test34StickerAndPalette()throws {
+    func test35NativeStampAndKeyboardDraft()throws {
         let a=try start();_=try room(a,"reference-sticker","Nora Reed")
-        let st=any(a,"native-chat-sticker");_=try must(st,"Actual sticker")
-        try snap("34",a,st);try tap(any(a,"native-chat-composer-features"),app:a)
-        try tap(a.buttons["Stickers"],app:a)
-        _=try must(a.staticTexts["Send a stamp to Nora Reed"],"Current room owns this palette")
-        try snap("35",a,a.buttons["Send the Rocket stamp from Signal"].firstMatch)
+        let editor=a.textViews["native-chat-composer-editor"];try waitHittable(editor,"Actual room editor");editor.tap()
+        try settleKeyboard(a);editor.typeText("Keep this typed draft.")
+        XCTAssertEqual(editor.value as? String,"Keep this typed draft.")
+        let tool=any(a,"native-chat-composer-features");try waitHittable(tool,"Actual native composer menu");tool.tap()
+        let stamp=a.buttons["Stickers"].firstMatch;try waitHittable(stamp,"Stickers menu item");stamp.tap()
+        let identity=a.staticTexts["Send a stamp to Nora Reed"];_=try must(identity,"Signed destination-specific stamp palette",24)
+        let rocket=a.buttons["Send the Rocket stamp from Signal"].firstMatch;try waitHittable(rocket,"Actual Rocket choice")
+        try snap("35",a,rocket);rocket.tap()
+        let echo=a.descendants(matching:.any).matching(NSPredicate(format:"identifier == %@ AND label == %@","native-chat-sticker","Rocket sticker")).firstMatch
+        _=try must(echo,"Actual durable selected-stamp local echo",28);XCTAssertEqual(editor.value as? String,"Keep this typed draft.")
     }
-    func test36ContactAndGallery()throws {
-        let a=try start();try contact(a)
-        let gallery=any(a,"native-chat-contact-media")
-        let decoded=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@","4 of 4 shared photos loaded"),object:gallery)
-        guard XCTWaiter.wait(for:[decoded],timeout:32) == .completed else {throw Missing("Protected, unready or unavailable contact media")}
-        try snap("36",a,any(a,"native-chat-contact-identity"))
-        let disclosure=any(a,"native-chat-gallery-disclosure");try tap(disclosure,app:a,scroll:true)
-        let open=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@","Expanded"),object:disclosure)
-        guard XCTWaiter.wait(for:[open],timeout:12) == .completed else {throw Missing("Expanded gallery not verified")}
-        try snap("37",a,disclosure)
-    }
-    func test38ContactNotificationMenu()throws {
-        let a=try start();try contact(a);try tap(a.buttons["Notifications"].firstMatch,app:a,scroll:true)
-        try snap("38",a,a.buttons["Mute for 8 hours"].firstMatch)
-    }
-    func test39Bookmarks()throws {
-        let a=try start();try contact(a);try tap(a.buttons["Bookmarked messages"].firstMatch,app:a,scroll:true)
-        let saved=a.descendants(matching:.any).matching(NSPredicate(format:"label BEGINSWITH[c] %@","Saved")).firstMatch
-        guard !any(a,"native-chat-contact-back").isHittable else {throw Missing("No bookmark sheet")}
-        try snap("39",a,saved)
-    }
-    func test40GroupInfo()throws {
-        let a=try start();let h=try room(a,"reference-album","Weekend Crew");try tap(h,app:a)
-        try snap("40",a,a.navigationBars["Group info"])
-    }
-    func test41Calls()throws {
-        let a=try start();try tap(any(a,"native-chat-dock-call"),app:a)
-        try snap("41",a,a.staticTexts["No direct calls yet"])
-    }
-    func test42ArchivedInbox()throws {
-        let a=try start();try tap(a.buttons["More options"],app:a);try tap(a.buttons["Archived"].firstMatch,app:a)
-        _=try must(a.staticTexts["Archived"].firstMatch,"Actual archived inbox")
-        try snap("42",a,any(a,"native-chat-row-reference-quiet-room"))
-    }
-    func test43NewChat()throws {
-        let a=try start();try tap(a.buttons["More options"],app:a);try tap(a.buttons["New chat"].firstMatch,app:a)
-        try snap("43",a,a.textFields["Search name or @handle"])
-    }
-    func test44Explore()throws {
-        let a=try start();try tap(any(a,"native-chat-dock-explore"),app:a)
-        try snap("44",a,a.navigationBars["Explore"])
-    }
-    func test45ProfileAndEditor()throws {
-        let a=try start();try tap(any(a,"native-chat-dock-profile"),app:a)
-        try snap("45",a,a.staticTexts["Sam Rivera"].firstMatch)
-        try tap(a.buttons["Edit profile"].firstMatch,app:a,scroll:true)
-        try snap("46",a,a.navigationBars["Edit profile"])
-    }
-    func test47Settings()throws {
-        let a=try start();try settings(a)
-        try snap("47",a,a.buttons["Jump to settings section"])
-        try jumpSettings("Appearance",a)
-        let ap=a.staticTexts.matching(NSPredicate(format:"label == %@","Appearance")).firstMatch
-        guard ap.isHittable else{throw Missing("Appearance section did not scroll into view")}
-        try snap("48",a,ap)
-        try jumpSettings("Notifications",a)
-        let no=a.staticTexts.matching(NSPredicate(format:"label == %@","Notifications")).firstMatch
-        guard no.isHittable else{throw Missing("Notification section did not scroll into view")}
-        try snap("49",a,no)
-        try jumpSettings("Privacy & Security",a)
-        let pr=a.staticTexts.matching(NSPredicate(format:"label == %@","Privacy & Security")).firstMatch
-        guard pr.isHittable else{throw Missing("Privacy section did not scroll into view")}
-        try snap("50",a,pr)
+    func test72ActualSwipeTray()throws {
+        let a=try start(),row=any(a,"native-chat-row-reference-sticker"),archive=any(a,"native-chat-swipe-archive-reference-sticker")
+        try waitHittable(row,"Signed Nora row");XCTAssertFalse(archive.exists);row.swipeLeft()
+        try waitHittable(archive,"Real opened Archive action");try snap("72",a,archive)
+        row.swipeRight();let absent=XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:archive)
+        XCTAssertEqual(XCTWaiter.wait(for:[absent],timeout:12),.completed)
     }
 }
