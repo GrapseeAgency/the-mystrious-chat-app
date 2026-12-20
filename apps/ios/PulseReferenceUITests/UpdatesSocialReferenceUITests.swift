@@ -134,6 +134,23 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         XCTAssertEqual(body.value as? String,"Still a draft.")
         XCTAssertTrue(app.buttons["updates-confirm-part"].isEnabled)
     }
+    @MainActor func testFeedMediaEntryUsesTheSameEditorAfterSystemFilesCancellation()throws {
+        let app=try openFeed()
+        let media=app.buttons["updates-feed-media"];XCTAssertTrue(media.waitForExistence(timeout:8));media.tap()
+        let body=app.descendants(matching:.any)["updates-draft-body"]
+        XCTAssertTrue(body.waitForExistence(timeout:8));body.tap();body.typeText("Keep my caption.")
+        let browse=app.buttons["Browse Files"];XCTAssertTrue(browse.waitForExistence(timeout:8));browse.tap()
+        // The feed entry itself never opens a provider or stages bytes. A
+        // second explicit choice opened the system's real document picker.
+        let cancel=app.buttons["Cancel"].firstMatch;XCTAssertTrue(cancel.waitForExistence(timeout:12));cancel.tap()
+        XCTAssertTrue(body.waitForExistence(timeout:12));XCTAssertEqual(body.value as? String,"Keep my caption.")
+        XCTAssertFalse(app.buttons["Browse Files"].exists)
+        XCTAssertTrue(app.buttons["updates-confirm-part"].isEnabled)
+        app.buttons["Close"].firstMatch.tap()
+        let discard=app.buttons["Discard unsaved changes"];XCTAssertTrue(discard.waitForExistence(timeout:8));discard.tap()
+        XCTAssertTrue(app.buttons["updates-feed-write"].waitForExistence(timeout:8))
+        XCTAssertFalse(app.staticTexts["Keep my caption."].exists)
+    }
     @MainActor func testNativeEmojiPickerAppendsOnlyToChosenPart()throws {
         let app=try openFeed();app.buttons["updates-feed-write"].tap()
         let draft=app.descendants(matching:.any)["updates-draft-body"]

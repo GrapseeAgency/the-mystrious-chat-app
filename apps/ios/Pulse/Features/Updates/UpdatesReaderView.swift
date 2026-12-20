@@ -70,7 +70,7 @@ struct UpdatesReaderView: View {
             case .interests: UpdateInterestsSheet(session:session,openSearch:{preferenceOrigin=nil;sheet = .search},openRelationships:{preferenceOrigin=nil;sheet = .managed},openActivity:{preferenceOrigin=nil;sheet = .activity},openCases:{preferenceOrigin=nil;sheet = .cases(session.sessionGeneration)},openReports:{preferenceOrigin=nil;sheet = .reportHistory(session.sessionGeneration)},openControls:{preferenceOrigin=nil;sheet = .controls},onSaved:{sheet=nil;preferenceOrigin=nil;places[.forYou]=nil;returns[.forYou]=nil;change=UpdateReaderChange(kind:"interests")},openSaved:{
                 savedReturn=preferenceOrigin ?? UpdateWindow(lane:lane);preferenceOrigin=nil;restoring=nil;sheet=nil;lane = .saved
             })
-            case .compose(let target): UpdateTextComposer(target:target,session:session,onPosted:{ completedRoot in
+            case .compose(let target,let mediaEpoch): UpdateTextComposer(target:target,session:session,mediaEntryEpoch:mediaEpoch,onPosted:{ completedRoot in
                 if let completedRoot {sheet = .discussion(completedRoot)} else if target.kind == .reply,let root=target.post {sheet = .discussion(root)}else{sheet=nil;change=UpdateReaderChange(kind:"published")}
             })
             case .discussion(let root): UpdateDiscussionSheet(session:session,root:root,onPrivateLike:{ id,value in
@@ -109,8 +109,8 @@ private struct UpdateOwnerTarget {
 private enum UpdateSheet: Identifiable {
     case followedReply(UpdateFollowedReplyTarget,UUID)
     case savedReply(UpdateSavedReplyTarget,UUID)
-    case stories, interests, controls, activity, cases(UUID), reportHistory(UUID), search, managed, follow(UpdateFollowTarget), compose(UpdateTarget), quote(UpdateQuoteTarget,UUID), discussion(String), report(String,UUID), owner(UpdateOwnerTarget)
-    var id:String {switch self {case .stories:return "stories";case .followedReply(let t,let e):return "followed-reply:"+t.carrier+":"+t.reply+":"+e.uuidString;case .savedReply(let t,let epoch):return "saved-reply:"+t.root+":"+t.reply+":"+epoch.uuidString;case .quote(let target,let epoch):return "quote:"+target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString;case .search:return "search";case .managed:return "managed";case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .reportHistory(let epoch):return "report-history:"+epoch.uuidString;case .cases(let epoch):return "cases:"+epoch.uuidString;case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p,let epoch):return "report:"+p+":"+epoch.uuidString;case .owner(let target):return "owner:"+target.id}}
+    case stories, interests, controls, activity, cases(UUID), reportHistory(UUID), search, managed, follow(UpdateFollowTarget), compose(UpdateTarget,mediaEpoch:UUID? = nil), quote(UpdateQuoteTarget,UUID), discussion(String), report(String,UUID), owner(UpdateOwnerTarget)
+    var id:String {switch self {case .stories:return "stories";case .followedReply(let t,let e):return "followed-reply:"+t.carrier+":"+t.reply+":"+e.uuidString;case .savedReply(let t,let epoch):return "saved-reply:"+t.root+":"+t.reply+":"+epoch.uuidString;case .quote(let target,let epoch):return "quote:"+target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString;case .search:return "search";case .managed:return "managed";case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .reportHistory(let epoch):return "report-history:"+epoch.uuidString;case .cases(let epoch):return "cases:"+epoch.uuidString;case .controls:return "controls";case .interests:return "interests";case .compose(let t,let mediaEpoch):return "compose:"+t.id+":"+(mediaEpoch?.uuidString ?? "write");case .discussion(let p):return "discussion:"+p;case .report(let p,let epoch):return "report:"+p+":"+epoch.uuidString;case .owner(let target):return "owner:"+target.id}}
 }
 
 private struct UpdatesLaneView: View {
@@ -310,15 +310,23 @@ private struct UpdatesLaneView: View {
             ScrollView {
                 LazyVStack(spacing:0) {
                     if lane != .saved {
-                        Button { sheet = .compose(UpdateTarget(kind:.post)) } label: {
-                            HStack(spacing:12) {
-                                ChatInk.edit.glyph(19).foregroundStyle(accent)
-                                    .frame(width:38,height:38).background(soft ? PulseSoftSurface.control : Color(uiColor:.secondarySystemBackground),in:Circle())
-                                Text("What’s happening?").font(.body).foregroundStyle(quiet)
-                                Spacer(minLength:6)
-                                ChatInk.photo.glyph(18).foregroundStyle(quiet)
-                            }.padding(.horizontal,textInset).padding(.vertical,12).contentShape(Rectangle())
-                        }.buttonStyle(.plain).accessibilityIdentifier("updates-feed-write").accessibilityLabel("Write an update").accessibilityHint("Opens the editor for text, photos, or video.")
+                        HStack(spacing:8) {
+                            Button {sheet = .compose(UpdateTarget(kind:.post))} label:{
+                                HStack(spacing:12){
+                                    ChatInk.edit.glyph(19).foregroundStyle(accent)
+                                        .frame(width:38,height:38).background(soft ? PulseSoftSurface.control : Color(uiColor:.secondarySystemBackground),in:Circle())
+                                    Text("What’s happening?").font(.body).foregroundStyle(quiet)
+                                    Spacer(minLength:0)
+                                }.frame(minHeight:44).contentShape(Rectangle())
+                            }.buttonStyle(.plain).accessibilityIdentifier("updates-feed-write").accessibilityLabel("Write an update")
+                            Button {
+                                let epoch=session.sessionGeneration
+                                guard session.ownsForegroundSignIn(session.api,epoch:epoch) else{return}
+                                sheet = .compose(UpdateTarget(kind:.post),mediaEpoch:epoch)
+                            } label:{ChatInk.photo.glyph(19).foregroundStyle(quiet).frame(width:44,height:44).contentShape(Rectangle())}
+                            .buttonStyle(.plain).accessibilityIdentifier("updates-feed-media")
+                            .accessibilityLabel("Add photos or video to an update").accessibilityHint("Choose Photos or Files in the editor. Nothing is published.")
+                        }.padding(.horizontal,textInset).padding(.vertical,8)
                     }
                     ForEach(rows) { note in
                         laneArticle(note, textInset: textInset, mediaInset: mediaInset)
@@ -819,6 +827,8 @@ private func readUpdateSelection(_ file:URL)throws->(Data,String) {
 private struct UpdateTextComposer: View {
     let target:UpdateTarget
     @ObservedObject var session:PulseSession
+    var mediaEntryEpoch:UUID?=nil
+    @State private var dismissedMediaEntry=false
     let onPosted:(String?)->Void
     @Environment(\.dismiss) var dismiss
     @State private var bodyText=""
@@ -881,6 +891,16 @@ private struct UpdateTextComposer: View {
                 if receiptKey != nil,receiptState == .notObserved {Button("Cancel pending send",role:.destructive){confirmCancelSend=true}}
             }}
             socialEditor
+            if showsFeedMediaEntry {
+                VStack(alignment:.leading,spacing:6){
+                    Text("Add media").font(.headline)
+                    Text("Choose JPEG, PNG or MP4. Selected files upload privately before you post.")
+                        .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
+                    ViewThatFits(in:.horizontal){HStack{feedMediaSources};VStack(alignment:.leading){feedMediaSources}}
+                    Button("Not now"){dismissedMediaEntry=true}.frame(minHeight:44)
+                }.frame(maxWidth:.infinity,alignment:.leading).padding(14)
+                    .background(PulseSoftSurface.control,in:RoundedRectangle(cornerRadius:16))
+            }
             if target.kind == .post && !plan.active {
                 DisclosureGroup("Saved draft",isExpanded:$showDrafts){
                     VStack(alignment:.leading,spacing:12){
@@ -1019,8 +1039,18 @@ private struct UpdateTextComposer: View {
         }}
     }
     private enum UpdateSelectionIssue:Error {case unreadable}
+    private var showsFeedMediaEntry:Bool {
+        mediaEntryEpoch != nil && mediaEntryEpoch==session.sessionGeneration && !dismissedMediaEntry && target.kind == .post && !plan.active
+    }
+    @ViewBuilder private var feedMediaSources:some View {
+        Button("Choose from Photos"){openPicker(photos:true)}.frame(minHeight:44)
+            .disabled(!journalReady || receiptKey != nil || busy || frozen || !queue.isEmpty || attachments.count>=8)
+        Button("Browse Files"){openPicker(photos:false)}.frame(minHeight:44)
+            .disabled(!journalReady || receiptKey != nil || busy || frozen || !queue.isEmpty || attachments.count>=8)
+    }
     private func openPicker(photos:Bool) {
         guard phase == .active,journalReady,receiptKey==nil,!busy,!frozen,queue.isEmpty,attachments.count<8,session.ownsForegroundSignIn(session.api,epoch:session.sessionGeneration) else{return}
+        dismissedMediaEntry=true
         pickerScope=UpdateMediaPickReview(epoch:session.sessionGeneration,draft:key,slots:8-attachments.count)
         if photos {photoLibrary=true}else{selecting=true}
     }
@@ -1104,8 +1134,8 @@ private struct UpdateTextComposer: View {
         .accessibilityHint("Adds a character at the end of this part without publishing.")
     }
     @ViewBuilder private var composerTools:some View {
-        Button{mediaChoices=true}label:{ChatInk.photo.glyph(21).frame(width:44,height:44)}.disabled(!journalReady || receiptKey != nil || frozen || attachments.count>=8 || !queue.isEmpty)
-            .accessibilityLabel("Add photos or video")
+        if !showsFeedMediaEntry {Button{mediaChoices=true}label:{ChatInk.photo.glyph(21).frame(width:44,height:44)}.disabled(!journalReady || receiptKey != nil || frozen || attachments.count>=8 || !queue.isEmpty)
+            .accessibilityLabel("Add photos or video")}
         emojiButton(part:nil,label:"Append emoji")
         Button{editingLabels=true}label:{ChatInk.features.glyph(21).frame(width:44,height:44)}.disabled(frozen || !queue.isEmpty)
             .accessibilityLabel("Add language or topics")

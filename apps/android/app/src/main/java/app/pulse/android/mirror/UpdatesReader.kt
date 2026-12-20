@@ -72,19 +72,20 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
     androidx.activity.compose.BackHandler(enabled=lane==UpdateLane.Saved && foreground){leaveSaved()}
     val places = remember(viewer, repository.attachmentSessionKey()) { mutableStateMapOf<UpdateLane, UpdateWindow>() }
     val returnWindows=remember(viewer,repository.attachmentSessionKey()){mutableStateMapOf<UpdateLane,List<UpdateWindow>>()}
-    var composeTarget by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateTarget?>(null)}
+    var composeEntry by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<ReaderComposeEntry?>(null)}
     var published by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateTarget?>(null)}
     // Preserve only the signed route while the composer or media picker covers a discussion.
     var thread by remember(viewer,repository.attachmentSessionKey(),lane){mutableStateOf<ReaderReplyPlace?>(null)}
     val appContext=androidx.compose.ui.platform.LocalContext.current.applicationContext
     LaunchedEffect(appContext){withContext(Dispatchers.IO){UpdateMovieFiles.prepare(appContext.cacheDir)}}
     val reader = remember(viewer, repository, repository.attachmentSessionKey()) { repository.boundUpdateReader() }
-    if(reader!=null) composeTarget?.let{ target->
-        key(viewer,reader,target){ReaderComposer(reader,target,foreground,onClose={composeTarget=null},onPosted={ completedRoot ->
+    if(reader!=null) composeEntry?.let{ entry->
+        val target=entry.target
+        key(viewer,reader,entry){ReaderComposer(reader,target,foreground,entry.mediaEpoch,onClose={composeEntry=null},onPosted={ completedRoot ->
             if(completedRoot!=null){thread=ReaderReplyPlace(completedRoot)} else if(target.kind==UpdatePublicationKind.Reply){
                 thread=thread?.takeIf{it.root==target.id}?.first(published=true)
             }else published=target
-            composeTarget=null
+            composeEntry=null
         })}
     }
     if(!foreground)return
@@ -112,7 +113,7 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
     val displayedLane=lane;val displayedKey=reader.attachmentSessionKey()
     key(reader, displayedLane) {
         ReaderLane(reader, lane, { lane = it }, places[lane], { p -> if (p == null) places.remove(lane) else places[lane] = p },
-            compose={composeTarget=it},editing=composeTarget!=null,discussion=thread,goToThread={thread=it},
+            compose={composeEntry=ReaderComposeEntry(it)},composeMedia={reader.attachmentSessionKey()?.let{composeEntry=ReaderComposeEntry(UpdateTarget(),it)}},editing=composeEntry!=null,discussion=thread,goToThread={thread=it},
             published=published,onConsumed={published=null},initial=restoring?.takeIf{it.lane==lane},
             entry=returnWindows[displayedLane].orEmpty(),keepEntry={
                 if(displayedKey!=null && lane==displayedLane && reader.attachmentSessionKey()==displayedKey){
@@ -294,7 +295,7 @@ private enum class OwnerConfirm { Reload,Restrict,Delete,Discard }
 private data class AuthorControl(val author:UpdateAuthor,val block:Boolean)
 @Composable
 private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (UpdateLane) -> Unit,
-                       place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit, compose:(UpdateTarget)->Unit,editing:Boolean,
+                       place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit, compose:(UpdateTarget)->Unit,composeMedia:()->Unit,editing:Boolean,
                        discussion:ReaderReplyPlace?,goToThread:(ReaderReplyPlace?)->Unit,published:UpdateTarget?,onConsumed:()->Unit,initial:UpdateWindow?,entry:List<UpdateWindow>,keepEntry:(List<UpdateWindow>)->Unit,didRestore:()->Unit,invalidateForYou:()->Unit,invalidateFollows:()->Unit,openSaved:(UpdateWindow)->Unit,leaveSaved:()->Unit,openStories:()->Unit) {
     val scope = rememberCoroutineScope()
     val list = rememberLazyListState()
@@ -577,14 +578,16 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
             )
             LazyColumn(state=list,contentPadding=PaddingValues(bottom=70.dp)) {
                 if (lane != UpdateLane.Saved) item(key = "pulse:write-an-update") {
-                    Row(Modifier.fillMaxWidth().clickable(role=Role.Button, onClickLabel="Write an update") { compose(UpdateTarget()) }
-                        .padding(horizontal=textInset,vertical=12.dp),verticalAlignment=Alignment.CenterVertically,
-                        horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                        Box(Modifier.size(38.dp).background(MaterialTheme.colorScheme.surfaceContainerHigh,CircleShape),contentAlignment=Alignment.Center) {
-                            MirrorPhosphorIcon("PPencilSimpleBold",accent,Modifier.size(19.dp))
+                    Row(Modifier.fillMaxWidth().padding(horizontal=textInset,vertical=8.dp),
+                        verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                        Row(Modifier.weight(1f).heightIn(min=48.dp).clickable(role=Role.Button,onClickLabel="Write an update"){compose(UpdateTarget())},
+                            verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
+                            Box(Modifier.size(38.dp).background(MaterialTheme.colorScheme.surfaceContainerHigh,CircleShape),contentAlignment=Alignment.Center) {
+                                MirrorPhosphorIcon("PPencilSimpleBold",accent,Modifier.size(19.dp))
+                            }
+                            Text("What’s happening?",style=MaterialTheme.typography.bodyLarge,color=quiet)
                         }
-                        Text("What’s happening?",Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge,color=quiet)
-                        MirrorLucideIcon("LImage",quiet,Modifier.size(18.dp))
+                        ReaderControl("Add photos or video to an update",true,composeMedia){MirrorLucideIcon("LImage",quiet,Modifier.size(19.dp))}
                     }
                 }
                 items(rows,key={it.id}) { note ->
@@ -1278,12 +1281,13 @@ private fun readUpdateSelection(context:android.content.Context,uri:Uri):Pair<By
         else->error("Choose JPEG, PNG or MP4.")
     };return b to mime
 }
+private data class ReaderComposeEntry(val target:UpdateTarget,val mediaEpoch:String?=null)
 private class ReaderMediaOpenIssue(cause:Exception):Exception(cause)
 private data class ReaderPickedMedia(val review:UpdateMediaPickReview,val uri:Uri,val key:String=UUID.randomUUID().toString())
 private data class ReaderEmojiVisit(val account:String,val draft:String,val part:String?)
 
 @Composable
-private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground:Boolean,onClose:()->Unit,onPosted:(String?)->Unit) {
+private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground:Boolean,mediaEntryEpoch:String?,onClose:()->Unit,onPosted:(String?)->Unit) {
     val scope=rememberCoroutineScope();var body by remember{mutableStateOf("")};var audience by remember{mutableStateOf("connections")}
     var frozen by remember{mutableStateOf(false)};var working by remember{mutableStateOf(false)}
     var client by remember{mutableStateOf(UUID.randomUUID().toString())};var error by remember{mutableStateOf<String?>(null)}
@@ -1429,10 +1433,11 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
     }
     var pickerScope by remember(reader,target){mutableStateOf<UpdateMediaPickReview?>(null)}
     var mediaChoices by remember(reader,target){mutableStateOf(false)}
+    var dismissedMediaEntry by remember(reader,target){mutableStateOf(false)}
     fun startPick():Boolean {
         val epoch=reader.attachmentSessionKey() ?: return false
         if(!activeNow || !journalReady || receiptKey!=null || working || frozen || queue.isNotEmpty() || media.size>=8)return false
-        pickerScope=UpdateMediaPickReview(epoch,client,8-media.size);return true
+        dismissedMediaEntry=true;pickerScope=UpdateMediaPickReview(epoch,client,8-media.size);return true
     }
     fun acceptSelection(selected:List<Uri>) {
         val scope=pickerScope ?: return;pickerScope=null
@@ -1450,7 +1455,14 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
     val singlePhoto=rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()){uri->acceptSelection(listOfNotNull(uri))}
     val multiPhotoContract=remember(media.size){ActivityResultContracts.PickMultipleVisualMedia((8-media.size).coerceIn(2,8))}
     val photos=rememberLauncherForActivityResult(multiPhotoContract,::acceptSelection)
+    fun choosePhotos() {
+        if(!startPick())return
+        val request=PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)
+        if(media.size==7)singlePhoto.launch(request) else photos.launch(request)
+    }
+    fun chooseFiles(){if(startPick())documents.launch(arrayOf("image/jpeg","image/png","video/mp4"))}
     val pickerEpoch=reader.attachmentSessionKey()
+    val showsFeedMediaEntry=mediaEntryEpoch!=null && mediaEntryEpoch==pickerEpoch && !dismissedMediaEntry && target.kind==UpdatePublicationKind.Post && !plan.active
     LaunchedEffect(reader,pickerEpoch,client,foreground,journalReady,receiptKey,working,frozen,queue.firstOrNull(),stageRetry){
         val picked=queue.firstOrNull() ?: return@LaunchedEffect
         fun decision()=picked.review.stage(reader.attachmentSessionKey(),client,activeNow,journalReady,
@@ -1558,7 +1570,7 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
             if(target.kind!=UpdatePublicationKind.Repost){
                 HorizontalDivider()
                 FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-                    Box {
+                    if(!showsFeedMediaEntry)Box {
                         ReaderControl("Add photos or video",journalReady && receiptKey==null && !working && !frozen && queue.isEmpty() && media.size<8,
                             {mediaChoices=true}){MirrorLucideIcon("LImage",readerAccent(),Modifier.size(21.dp))}
                         DropdownMenu(expanded=mediaChoices,onDismissRequest={mediaChoices=false}){
@@ -1566,13 +1578,10 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
                                 modifier=Modifier.widthIn(max=260.dp).padding(12.dp),style=MaterialTheme.typography.bodySmall)
                             DropdownMenuItem(text={Text("Choose from Photos")},onClick={
                                 mediaChoices=false
-                                if(startPick()){
-                                    val request=PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)
-                                    if(media.size==7)singlePhoto.launch(request) else photos.launch(request)
-                                }
+                                choosePhotos()
                             })
                             DropdownMenuItem(text={Text("Browse Files")},onClick={mediaChoices=false
-                                if(startPick())documents.launch(arrayOf("image/jpeg","image/png","video/mp4"))})
+                                chooseFiles()})
                         }
                     }
                     ReaderControl("Append emoji",!working&&!frozen&&queue.isEmpty(),{openEmoji(null)}){
@@ -1581,6 +1590,17 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
                         MirrorLucideIcon("LSettings",readerAccent(),Modifier.size(21.dp))}
                     if(target.kind==UpdatePublicationKind.Post && plan.total<8)TextButton(enabled=!working&&!frozen&&queue.isEmpty(),onClick={plan=plan.add()}){
                         MirrorLucideIcon("LPlus",readerAccent(),Modifier.size(18.dp));Spacer(Modifier.width(6.dp));Text("Add part")}
+                }
+                if(showsFeedMediaEntry){
+                    Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerHigh,RoundedCornerShape(16.dp)).padding(14.dp),
+                        verticalArrangement=Arrangement.spacedBy(6.dp)){
+                        Text("Add media",style=MaterialTheme.typography.titleMedium)
+                        Text("Choose JPEG, PNG or MP4. Selected files upload privately before you post.",style=MaterialTheme.typography.bodySmall)
+                        val selectable=journalReady && receiptKey==null && !working && !frozen && queue.isEmpty() && media.size<8
+                        FlowRow{TextButton(enabled=selectable,onClick=::choosePhotos){Text("Choose from Photos")}
+                            TextButton(enabled=selectable,onClick=::chooseFiles){Text("Browse Files")}
+                            TextButton(onClick={dismissedMediaEntry=true}){Text("Not now")}}
+                    }
                 }
                 if(target.kind==UpdatePublicationKind.Post && plan.active){
                     Text("Each part is a separate reply to the first post. Review and send one at a time.",style=MaterialTheme.typography.bodySmall)
