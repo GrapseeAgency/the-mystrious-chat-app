@@ -915,6 +915,24 @@ private struct UpdateTextComposer: View {
     @State private var confirmClose=false
     @State private var savedCopyVisit:UpdateSavedCopyVisit?
     @State private var savedEditor:UpdateDraftData?
+    @State private var durableVisit:UpdateDurableDraftVisit?
+    private func recordDurableCopy(_ revision:Int64,epoch:UUID){
+        guard let sharedDraft,sharedDraft.wrappedValue.owner==epoch else{return}
+        let draft=sharedDraft.wrappedValue
+        durableVisit=UpdateDurableDraftVisit(owner:epoch,key:draft.key,field:draft.field,revision:revision)
+    }
+    private func closeEditor(){
+        let epoch=session.sessionGeneration
+        guard !busy,phase == .active,session.ownsForegroundSignIn(session.api,epoch:epoch) else{return}
+        switch decideUpdateEditorExit(dirty:dirty,durable:durableVisit,draft:draft.wrappedValue,
+                                      epoch:epoch,revision:draftRevision,journalReady:journalReady,pending:receiptKey != nil){
+        case .confirmDiscard:confirmClose=true
+        case .reviewReceipt:problem=receiptKey==nil ? "Check the send receipt before closing this saved draft." :
+            "Review the pending send receipt before closing this saved draft."
+        case .retireInline:retireSharedDraft();dismiss()
+        case .leave:dismiss()
+        }
+    }
     private var editor:UpdateDraftData{UpdateDraftData(body:bodyText,audience:audience,language:draftLanguage,media:attachments,topics:draftTopics)}
     private var dirty:Bool{plan.active || !queue.isEmpty || editor != (savedEditor ?? UpdateDraftData(body:"",audience:"connections",media:[],topics:[]))}
     @State private var receiptKey:String?
@@ -978,13 +996,15 @@ private struct UpdateTextComposer: View {
             if let problem{Text(problem).font(.subheadline)}
         }.padding(20)}.background(PulseSoftSurface.floor).foregroundStyle(PulseSoftSurface.ink).tint(PulseSoftSurface.accent)
         .navigationTitle(plan.active ? "Write a thread" : target.title).navigationBarTitleDisplayMode(.inline).toolbar{
-            ToolbarItem(placement:.cancellationAction){Button("Close"){if dirty{confirmClose=true}else{dismiss()}}.disabled(busy)}
+            ToolbarItem(placement:.cancellationAction){Button("Close",action:closeEditor).disabled(busy)}
             ToolbarItem(placement:.confirmationAction){Button{submit()}label:{
                 Text(postLabel).font(.subheadline.weight(.semibold)).padding(.horizontal,14).padding(.vertical,7)
                     .foregroundStyle(canSend ? PulseSoftSurface.onAction : PulseSoftSurface.quiet)
                     .background(canSend ? PulseSoftSurface.accent : PulseSoftSurface.control,in:Capsule())
             }.buttonStyle(.plain).accessibilityIdentifier("updates-confirm-part").disabled(!canSend)}
-        }}.disabled(busy).interactiveDismissDisabled(busy || dirty).privacySensitive()
+        }}.disabled(busy).interactiveDismissDisabled(busy || dirty || durableVisit != nil).privacySensitive()
+        // A loaded/saved copy uses Close so its signed visit can be retired
+        // without taking the full snapshot (and its publication receipt) apart.
         .sheet(item:$emojiVisit){visit in
             UpdateEmojiSheet { symbol in
                 guard phase == .active, session.ownsForegroundSignIn(session.api,epoch:visit.account),
@@ -1003,7 +1023,7 @@ private struct UpdateTextComposer: View {
         .sheet(item:$savedCopyVisit){visit in
             UpdatesSavedCopyReviewView(session:session,visit:visit,onAbsent:{confirmed in
                 guard session.ownsForegroundSignIn(session.api,epoch:visit.epoch) else{return}
-                savedCopyVisit=nil;draftRevision=nil;savedEditor=nil
+                savedCopyVisit=nil;draftRevision=nil;savedEditor=nil;durableVisit=nil
                 problem=confirmed ? "The reviewed saved copy is gone. Your current editor is unchanged." : "No saved draft. Your current editor is unchanged."
             })
         }.onChange(of:phase){_,state in if state != .active{savedCopyVisit=nil;emojiVisit=nil;journalReady=false}}
@@ -1197,7 +1217,7 @@ private struct UpdateTextComposer: View {
             retireSharedDraft();onPosted(destination)
         case .needsRoot:problem="Your first part was published. Recover its link before sending another part."
         case .next(let next):
-            bodyText=next;attachments=[];missing=[];draftRevision=nil;draftLanguage=nil;draftTopics=[];savedEditor=nil
+            bodyText=next;attachments=[];missing=[];draftRevision=nil;draftLanguage=nil;draftTopics=[];savedEditor=nil;durableVisit=nil
             key=UUID().uuidString;frozen=false;receiptKey=nil;receiptState=nil;receiptNote=nil;journalReady=false
             problem="Part "+String(plan.sent)+" is published. Review and send the next part.";probe=UUID()
         }
@@ -1210,10 +1230,11 @@ private struct UpdateTextComposer: View {
             do{
                 let r=try await c.readUpdateDraft()
                 guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
-                guard let d=r.draft else{draftRevision=nil;savedEditor=nil;problem="No saved draft. Your editor is unchanged.";return}
+                guard let d=r.draft else{draftRevision=nil;savedEditor=nil;durableVisit=nil;problem="No saved draft. Your editor is unchanged.";return}
                 bodyText=d.body;audience=d.audience.isEmpty ? "connections" : d.audience;attachments=d.media ?? []
                 draftRevision=r.revision;draftLanguage=d.language?.isEmpty == false ? d.language:nil;draftTopics=d.topics ?? [];missing=Set(r.unavailableMediaIds)
                 savedEditor=UpdateDraftData(body:d.body,audience:d.audience.isEmpty ? "connections":d.audience,language:draftLanguage,media:d.media ?? [],topics:draftTopics)
+                recordDurableCopy(r.revision,epoch:e)
                 problem=missing.isEmpty ? "Saved draft restored." : "Remove or replace unavailable attachments before saving or publishing."
             }catch{if !Task.isCancelled{problem="Draft unavailable. Your editor is unchanged."}}
         }
@@ -1232,7 +1253,7 @@ private struct UpdateTextComposer: View {
                 }
                 let saved=try await c.writeUpdateDraft(expected:r.revision,data:v)
                 guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
-                draftRevision=saved.revision;savedEditor=v;missing=[];problem="Draft saved."
+                draftRevision=saved.revision;savedEditor=v;recordDurableCopy(saved.revision,epoch:e);missing=[];problem="Draft saved."
             }catch{if !Task.isCancelled{
                 let f=error as? PulseAPIClient.Failure
                 problem=f?.status==400 && f?.message?.contains("available interest categories")==true ?

@@ -1354,6 +1354,12 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
     var editingLabels by remember{mutableStateOf(false)}
     var confirmClose by remember{mutableStateOf(false)}
     var savedEditor by remember{mutableStateOf<UpdateDraftData?>(null)}
+    var durableVisit by remember{mutableStateOf<UpdateDurableDraftVisit?>(null)}
+    fun recordDurableCopy(revision:Long){
+        val draft=buffer.state
+        durableVisit=reader.attachmentSessionKey()?.takeIf{draft.owner==it && target.kind==UpdatePublicationKind.Post}
+            ?.let{UpdateDurableDraftVisit(it,draft.key,draft.field,revision)}
+    }
     var plan by remember { mutableStateOf(UpdateThreadPlan()) }
     var showDrafts by remember { mutableStateOf(false) }
 
@@ -1365,13 +1371,22 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
     val actualTarget=plan.root?.let{UpdateTarget(UpdatePublicationKind.Reply,it)} ?: target
     val editor=UpdateDraftData(body,audience,draftLanguage,media,draftTopics)
     val dirty=plan.active || queue.isNotEmpty() || editor!=(savedEditor ?: UpdateDraftData("","connections",null,emptyList(),emptyList()))
-    fun closeEditor(){if(!working){if(dirty)confirmClose=true else onClose()}}
     var receiptKey by remember{mutableStateOf<String?>(null)}
     var receiptState by remember{mutableStateOf<UpdateSendState?>(null)}
     var journalReady by remember{mutableStateOf(false)}
     var probe by remember{mutableIntStateOf(0)}
     var confirmCancelSend by remember{mutableStateOf(false)}
     var receiptNote by remember{mutableStateOf<String?>(null)}
+    fun closeEditor(){
+        if(working)return
+        when(decideUpdateEditorExit(dirty,durableVisit,buffer.state,reader.attachmentSessionKey(),draftRevision,journalReady,receiptKey!=null)){
+            UpdateEditorExit.ConfirmDiscard -> confirmClose=true
+            UpdateEditorExit.ReviewReceipt -> error=if(receiptKey==null)
+                "Check the send receipt before closing this saved draft." else "Review the pending send receipt before closing this saved draft."
+            UpdateEditorExit.RetireInline -> {buffer.reset();onClose()}
+            UpdateEditorExit.Leave -> onClose()
+        }
+    }
     LaunchedEffect(reader,foreground,probe){
         journalReady=false
         if(!foreground){reviewingSaved=false;emojiVisit=null;return@LaunchedEffect}
@@ -1401,7 +1416,7 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
             is UpdateThreadPlan.Step.Finished -> onPosted(confirmedUpdateDestination(step.root,id,target.kind==UpdatePublicationKind.Post))
             UpdateThreadPlan.Step.NeedsRoot -> error="Your first part was published. Recover its link before sending another part."
             is UpdateThreadPlan.Step.Next -> {
-                plan=step.plan;body=step.body;media=emptyList();missing=emptySet();draftRevision=null;draftLanguage=null;draftTopics=emptyList();savedEditor=null
+                plan=step.plan;body=step.body;media=emptyList();missing=emptySet();draftRevision=null;draftLanguage=null;draftTopics=emptyList();savedEditor=null;durableVisit=null
                 client=UUID.randomUUID().toString();frozen=false;receiptKey=null;receiptState=null;receiptNote=null;journalReady=false
                 error="Part "+plan.sent+" is published. Review and send the next part.";probe++
             }
@@ -1456,10 +1471,10 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
             val window=reader.readUpdateDraft().getOrThrow()
             if(reader.attachmentSessionKey()==null)return@launch
             val d=window.draft
-            if(d==null){draftRevision=null;savedEditor=null;error="No saved draft. Your current editor is unchanged."}
+            if(d==null){draftRevision=null;savedEditor=null;durableVisit=null;error="No saved draft. Your current editor is unchanged."}
             else{body=d.body;audience=d.audience.ifEmpty{"connections"};media=d.media.orEmpty()
                 draftRevision=window.revision;draftLanguage=d.language?.ifBlank{null};draftTopics=d.topics.orEmpty();missing=window.unavailableMediaIds.toSet()
-                savedEditor=UpdateDraftData(body,audience,draftLanguage,media,draftTopics)
+                savedEditor=UpdateDraftData(body,audience,draftLanguage,media,draftTopics);recordDurableCopy(window.revision)
                 error=if(missing.isEmpty())"Saved draft restored." else "Remove or replace the unavailable attachments before saving or publishing."}
         }catch(_:Exception){error="Draft unavailable. Your current editor is unchanged."}finally{working=false}}
     }
@@ -1474,7 +1489,7 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
                 error="Another saved draft exists or changed. Your editor wasn’t overwritten. Load its latest version to replace these edits.";return@launch
             }
             val saved=reader.writeUpdateDraft(latest.revision,value).getOrThrow()
-            if(reader.attachmentSessionKey()!=null){draftRevision=saved.revision;savedEditor=value;missing=emptySet();error="Draft saved."}
+            if(reader.attachmentSessionKey()!=null){draftRevision=saved.revision;savedEditor=value;recordDurableCopy(saved.revision);missing=emptySet();error="Draft saved."}
         }catch(e:Exception){error=if((e as? PulseApiException)?.status==400 && e.message?.contains("available interest categories")==true)
             "A post topic is no longer available. Remove or replace it in Post labels. Your saved draft is unchanged."
             else "Draft wasn’t confirmed. Your local edits are still here."}finally{working=false}}
@@ -1567,7 +1582,7 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
     }
     if(reviewingSaved){
         UpdatesSavedCopyReview(reader,onClose={reviewingSaved=false},onAbsent={confirmed->
-            reviewingSaved=false;draftRevision=null;savedEditor=null
+            reviewingSaved=false;draftRevision=null;savedEditor=null;durableVisit=null
             error=if(confirmed)"The reviewed saved copy is gone. Your current editor is unchanged." else "No saved draft. Your current editor is unchanged."
         });return
     }

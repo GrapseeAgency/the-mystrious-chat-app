@@ -66,6 +66,34 @@ class UpdateThreadPlanTest {
         assertEquals("Continue composing",returned.editInline("Continue composing",returned.owner,returned.key,returned.field,true)?.text)
     }
 
+    @Test fun onlyTheSameCleanConfirmedDurableDraftCanRetireItsInlineScratch() {
+        val draft=UpdatePostDraft("signed",key="draft-key",text="Saved with media")
+        val copy=UpdateDurableDraftVisit("signed",draft.key,draft.field,7)
+        fun exit(active:UpdatePostDraft=draft,epoch:String?="signed",revision:Long?=7,
+                 proof:UpdateDurableDraftVisit?=copy)=decideUpdateEditorExit(false,proof,active,epoch,revision,true,false)
+        assertEquals(UpdateEditorExit.RetireInline,exit())
+        assertEquals(UpdateEditorExit.Leave,exit(epoch="another-session"))
+        assertEquals(UpdateEditorExit.Leave,exit(epoch=null))
+        assertEquals(UpdateEditorExit.Leave,exit(active=draft.copy(owner="different-account")))
+        assertEquals(UpdateEditorExit.Leave,exit(active=draft.copy(key="other-publication")))
+        assertEquals(UpdateEditorExit.Leave,exit(active=draft.handOff()))
+        assertEquals(UpdateEditorExit.Leave,exit(revision=8))
+        assertEquals(UpdateEditorExit.Leave,exit(revision=null))
+        assertEquals(UpdateEditorExit.Leave,exit(revision=0,proof=copy.copy(revision=0)))
+        assertEquals(UpdateEditorExit.Leave,exit(proof=null))
+    }
+
+    @Test fun aChangedDraftOrUnresolvedReceiptCannotRetireTheScratch() {
+        val draft=UpdatePostDraft("signed",text="Saved caption")
+        val proof=UpdateDurableDraftVisit("signed",draft.key,draft.field,7)
+        val changed=draft.copy(text="Still editing this")
+        assertEquals(UpdateEditorExit.ConfirmDiscard,decideUpdateEditorExit(changed.text!=draft.text,proof,changed,"signed",7,true,false))
+        assertEquals(UpdateEditorExit.ConfirmDiscard,decideUpdateEditorExit(true,proof,changed,"signed",7,false,true))
+        assertEquals(UpdateEditorExit.ReviewReceipt,decideUpdateEditorExit(false,proof,draft,"signed",7,true,true))
+        assertEquals(UpdateEditorExit.ReviewReceipt,decideUpdateEditorExit(false,proof,draft,"signed",7,false,false))
+        assertEquals("Still editing this",changed.text);assertEquals("Saved caption",draft.text)
+    }
+
     @Test fun onlyGenuinePublicationIdsBecomePostDestinations() {
         assertEquals("post",confirmedUpdateDestination(null,"post",true))
         assertEquals("root",confirmedUpdateDestination("root","child",true))

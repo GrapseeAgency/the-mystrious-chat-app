@@ -47,3 +47,20 @@ internal data class UpdatePostDraft(val owner:String?,val key:String=UUID.random
 
 internal fun confirmedUpdateDestination(threadRoot:String?,signedId:String?,originalPost:Boolean):String? =
     threadRoot?.takeIf{it.isNotEmpty()} ?: signedId?.takeIf{originalPost && it.isNotEmpty()}
+
+internal enum class UpdateEditorExit { Leave, ConfirmDiscard, ReviewReceipt, RetireInline }
+
+/** Proof of the durable copy loaded or written in this particular expanded editor. */
+internal data class UpdateDurableDraftVisit(val owner:String,val key:String,val field:String,val revision:Long) {
+    fun matches(draft:UpdatePostDraft,epoch:String?,revision:Long?):Boolean =
+        this.revision>0 && revision==this.revision && epoch==owner && draft.owner==owner &&
+            draft.key==key && draft.field==field
+}
+
+internal fun decideUpdateEditorExit(dirty:Boolean,durable:UpdateDurableDraftVisit?,draft:UpdatePostDraft,
+    epoch:String?,revision:Long?,journalReady:Boolean,pending:Boolean):UpdateEditorExit = when {
+    dirty -> UpdateEditorExit.ConfirmDiscard
+    durable?.matches(draft,epoch,revision)!=true -> UpdateEditorExit.Leave
+    !journalReady || pending -> UpdateEditorExit.ReviewReceipt
+    else -> UpdateEditorExit.RetireInline
+}

@@ -80,3 +80,22 @@ func confirmedUpdateDestination(threadRoot:String?,signedID:String?,originalPost
     if let threadRoot,!threadRoot.isEmpty{return threadRoot}
     return originalPost ? signedID.flatMap{$0.isEmpty ? nil : $0} : nil
 }
+
+enum UpdateEditorExit:Equatable {case leave,confirmDiscard,reviewReceipt,retireInline}
+
+/// Identity of the signed durable copy loaded or written in this expanded editor.
+struct UpdateDurableDraftVisit {
+    let owner:UUID,key:String,field:UUID,revision:Int64
+    func matches(_ draft:UpdatePostDraft,epoch:UUID?,revision:Int64?)->Bool {
+        self.revision>0 && revision==self.revision && epoch==owner && draft.owner==owner &&
+            draft.key==key && draft.field==field
+    }
+}
+
+func decideUpdateEditorExit(dirty:Bool,durable:UpdateDurableDraftVisit?,draft:UpdatePostDraft,
+                            epoch:UUID?,revision:Int64?,journalReady:Bool,pending:Bool)->UpdateEditorExit {
+    guard !dirty else{return .confirmDiscard}
+    guard durable?.matches(draft,epoch:epoch,revision:revision)==true else{return .leave}
+    guard journalReady,!pending else{return .reviewReceipt}
+    return .retireInline
+}

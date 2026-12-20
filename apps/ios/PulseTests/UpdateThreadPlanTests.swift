@@ -80,4 +80,40 @@ final class UpdateThreadPlanTests:XCTestCase {
         XCTAssertNil(confirmedUpdateDestination(threadRoot:nil,signedID:"",originalPost:true))
         XCTAssertNil(confirmedUpdateDestination(threadRoot:nil,signedID:"reply-id",originalPost:false))
     }
+
+    func testOnlyTheSameCleanConfirmedDurableDraftCanRetireItsInlineScratch() {
+        let owner=UUID();var draft=UpdatePostDraft(owner:owner);draft.text="Saved with media"
+        let saved=UpdateDurableDraftVisit(owner:owner,key:draft.key,field:draft.field,revision:7)
+        func exit(_ active:UpdatePostDraft,epoch:UUID?,revision:Int64?,proof:UpdateDurableDraftVisit?)->UpdateEditorExit {
+            decideUpdateEditorExit(dirty:false,durable:proof,draft:active,epoch:epoch,revision:revision,journalReady:true,pending:false)
+        }
+        XCTAssertEqual(exit(draft,epoch:owner,revision:7,proof:saved),.retireInline)
+        XCTAssertEqual(exit(draft,epoch:UUID(),revision:7,proof:saved),.leave)
+        XCTAssertEqual(exit(draft,epoch:nil,revision:7,proof:saved),.leave)
+        var otherOwner=UpdatePostDraft(owner:UUID());otherOwner.key=draft.key
+        XCTAssertEqual(exit(otherOwner,epoch:owner,revision:7,proof:saved),.leave)
+        var otherKey=draft;otherKey.key="other-publication"
+        XCTAssertEqual(exit(otherKey,epoch:owner,revision:7,proof:saved),.leave)
+        var otherField=draft;otherField.handOff()
+        XCTAssertEqual(exit(otherField,epoch:owner,revision:7,proof:saved),.leave)
+        XCTAssertEqual(exit(draft,epoch:owner,revision:8,proof:saved),.leave)
+        XCTAssertEqual(exit(draft,epoch:owner,revision:nil,proof:saved),.leave)
+        XCTAssertEqual(exit(draft,epoch:owner,revision:7,proof:nil),.leave)
+    }
+
+    func testDirtyEditsAndUnresolvedPublicationCannotRetireTheScratch() {
+        let owner=UUID();var draft=UpdatePostDraft(owner:owner);draft.text="Saved caption"
+        let saved=UpdateDurableDraftVisit(owner:owner,key:draft.key,field:draft.field,revision:7)
+        var changed=draft;changed.text="Still editing this"
+        XCTAssertEqual(decideUpdateEditorExit(dirty:changed.text != draft.text,durable:saved,draft:changed,
+            epoch:owner,revision:7,journalReady:true,pending:false),.confirmDiscard)
+        XCTAssertEqual(decideUpdateEditorExit(dirty:true,durable:saved,draft:changed,
+            epoch:owner,revision:7,journalReady:false,pending:true),.confirmDiscard)
+        XCTAssertEqual(decideUpdateEditorExit(dirty:false,durable:saved,draft:draft,
+            epoch:owner,revision:7,journalReady:true,pending:true),.reviewReceipt)
+        XCTAssertEqual(decideUpdateEditorExit(dirty:false,durable:saved,draft:draft,
+            epoch:owner,revision:7,journalReady:false,pending:false),.reviewReceipt)
+        XCTAssertEqual(changed.text,"Still editing this")
+        XCTAssertEqual(draft.text,"Saved caption")
+    }
 }
