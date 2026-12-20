@@ -93,3 +93,23 @@ internal fun mirrorCanPreviewIdleDraft(focused: Boolean, composing: Boolean, col
 internal fun mirrorQueueStatusLabel(waiting: Int, rejected: Int): String =
     listOfNotNull(rejected.takeIf { it > 0 }?.let { "$it not sent" },
         waiting.takeIf { it > 0 }?.let { "$it waiting" }).joinToString(" · ")
+
+/** An empty edit or prepared effect still belongs to the text editor, not to the microphone. */
+internal enum class MirrorComposerIntent { Save, Send, Record }
+internal data class MirrorComposerSlot(val intent: MirrorComposerIntent, val enabled: Boolean) {
+    val glyph get() = when (intent) {
+        MirrorComposerIntent.Save -> "LCheck"
+        MirrorComposerIntent.Send -> "LSendHorizontal"
+        MirrorComposerIntent.Record -> "LMic"
+    }
+    fun label(effectTitle: String?) = when (intent) {
+        MirrorComposerIntent.Save -> "Save edit"
+        MirrorComposerIntent.Send -> effectTitle?.let { "Send as $it" } ?: "Send message"
+        MirrorComposerIntent.Record -> "Record voice message"
+    }
+}
+internal fun mirrorComposerSlot(hasText: Boolean, editing: Boolean, allowVoice: Boolean): MirrorComposerSlot = when {
+    editing -> MirrorComposerSlot(MirrorComposerIntent.Save, hasText)
+    hasText || !allowVoice -> MirrorComposerSlot(MirrorComposerIntent.Send, hasText)
+    else -> MirrorComposerSlot(MirrorComposerIntent.Record, true)
+}

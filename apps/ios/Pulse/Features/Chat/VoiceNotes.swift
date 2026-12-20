@@ -947,6 +947,8 @@ struct VoiceRecordingBar: View {
     var cancelArmed: Bool = false
     /// True while the take is uploading - the bar freezes with a spinner.
     var sending: Bool = false
+    var holding: Bool = true
+    var still: Bool = false
     let onCancel: () -> Void
 
     var body: some View {
@@ -957,20 +959,28 @@ struct VoiceRecordingBar: View {
                 Image(systemName: "xmark.circle.fill")
                     .font(.system(size: 26))
                     .foregroundStyle(.secondary)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(PulseButtonStyle())
             .disabled(sending)
             .accessibilityLabel("Discard recording")
 
-            PulsingRedDot()
+            PulsingRedDot(still: still)
+                .accessibilityHidden(true)
 
             Text(elapsedText)
                 .font(.callout.monospacedDigit().weight(.semibold))
                 .foregroundStyle(.primary)
                 .frame(minWidth: 44, alignment: .leading)
+                .accessibilityLabel(Text("Recording, \(elapsedText)"))
 
-            VoiceLiveWaveform(amplitudes: amplitudes)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            ViewThatFits(in: .horizontal) {
+                VoiceLiveWaveform(amplitudes: amplitudes).fixedSize()
+                Color.clear.frame(width: 0, height: 1)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityHidden(true)
 
             if sending {
                 ProgressView().controlSize(.small)
@@ -979,7 +989,7 @@ struct VoiceRecordingBar: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.red)
             } else {
-                Text("Release to send")
+                Text(holding ? "Release to send" : "Send or discard")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -1009,21 +1019,26 @@ struct VoiceLiveWaveform: View {
     }
 }
 
-/// Red pulsing dot on the recording bar (Reduce Motion respected by the
-/// plain opacity fallback - the dot is content signaling, like TypingDots).
+/// Do not construct a repeating animation when either motion preference is off.
 struct PulsingRedDot: View {
-    @State private var pulsing = false
-
+    @Environment(\.accessibilityReduceMotion) private var systemStill
+    var still = false
     var body: some View {
-        Circle()
-            .fill(Color.red)
-            .frame(width: 10, height: 10)
-            .opacity(pulsing ? 0.35 : 1)
-            .scaleEffect(pulsing ? 0.8 : 1)
+        if systemStill || still {
+            Circle().fill(.red).frame(width: 10, height: 10)
+        } else {
+            AnimatedRecordingDot()
+        }
+    }
+}
+
+private struct AnimatedRecordingDot: View {
+    @State private var pulsing = false
+    var body: some View {
+        Circle().fill(.red).frame(width: 10, height: 10)
+            .opacity(pulsing ? 0.35 : 1).scaleEffect(pulsing ? 0.8 : 1)
             .onAppear {
-                withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) {
-                    pulsing = true
-                }
+                withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) { pulsing = true }
             }
     }
 }

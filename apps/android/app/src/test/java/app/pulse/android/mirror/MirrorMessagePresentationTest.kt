@@ -7,6 +7,21 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MirrorMessagePresentationTest {
+    @Test fun clearingAnEditKeepsSaveWithoutExposingRecording() {
+        val empty = mirrorComposerSlot(false, true, true)
+        assertEquals(MirrorComposerIntent.Save, empty.intent)
+        assertEquals("Save edit", empty.label(null))
+        assertEquals("LCheck", empty.glyph); assertFalse(empty.enabled)
+        assertTrue(mirrorComposerSlot(true, true, false).enabled)
+    }
+    @Test fun emptyPreparedOrAnonymousDraftCannotStartMicrophone() {
+        val empty = mirrorComposerSlot(false, false, false)
+        assertEquals(MirrorComposerIntent.Send, empty.intent)
+        assertEquals("Send as Magic", empty.label("Magic")); assertFalse(empty.enabled)
+        assertEquals(MirrorComposerIntent.Record, mirrorComposerSlot(false, false, true).intent)
+        assertTrue(mirrorComposerSlot(true, false, false).enabled)
+    }
+
     @Test fun stampIdentityResolvesWireBeforeBodyForBothSenderForms() {
         assertEquals("paw", mirrorStampIdentity("paw", ""))
         assertEquals("heart", mirrorStampIdentity("heart", "rocket"))

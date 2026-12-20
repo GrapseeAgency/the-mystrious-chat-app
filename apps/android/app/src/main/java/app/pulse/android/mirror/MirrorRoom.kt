@@ -2199,6 +2199,8 @@ internal fun MirrorRoom(
     var voiceReview by remember(groupId) { mutableStateOf<MirrorMediaSelection?>(null) }
     var permissionReview by remember(groupId) { mutableStateOf<MirrorMediaSelection?>(null) }
     var voiceStartJob by remember(groupId) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    fun voiceDraftAllowed(): Boolean = editing == null && pendingEffect == null && !anonNext && !maskHoldsComposer() &&
+        treatmentLoaded && !treatmentBusy && !needsTreatmentReview
     fun ownsVoice(review: MirrorMediaSelection): Boolean =
         roomActionsLive.get() && review.draft.conversationId == groupId &&
             review.originalRepository?.attachmentSessionKey() == review.sessionKey && repository.attachmentSessionKey() == review.sessionKey
@@ -2207,8 +2209,9 @@ internal fun MirrorRoom(
         permissionReview = null
         val original = review?.originalRepository
         if (review == null || original == null || !ownsVoice(review)) return@rememberLauncherForActivityResult
-        if (!granted || anonNext || maskHoldsComposer()) {
-            sendError = "Microphone access or named chat mode is unavailable."
+        if (!granted) { sendError = "Microphone access is unavailable."; return@rememberLauncherForActivityResult }
+        if (!voiceDraftAllowed() || slowModeUntil > System.currentTimeMillis()) {
+            sendError = "The composer changed. Recording did not start."
             return@rememberLauncherForActivityResult
         }
         if (voiceStartJob?.isActive == true || voiceBusy || recordFileRef.value != null) return@rememberLauncherForActivityResult
@@ -2224,11 +2227,11 @@ internal fun MirrorRoom(
                     app.pulse.domain.model.RoomRecordingRoute(review.draft.topicId, review.draft.replyToId)).getOrThrow()
                 reserved = true
                 repeat(12) {
-                    if (!ownsVoice(review) || anonNext || maskHoldsComposer()) return@launch
+                    if (!ownsVoice(review) || !voiceDraftAllowed() || slowModeUntil > System.currentTimeMillis()) return@launch
                     if (!readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) delay(50)
                 }
                 ensureActive()
-                if (!ownsVoice(review) || anonNext || maskHoldsComposer() ||
+                if (!ownsVoice(review) || !voiceDraftAllowed() || slowModeUntil > System.currentTimeMillis() ||
                     !readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
                 if (!app.pulse.core.audio.AudioOwnership.shared.acquireExclusive(recorderAudioToken)) {
                     sendError = "Leave your call or live room before recording."
@@ -2609,7 +2612,7 @@ internal fun MirrorRoom(
             originalRepository = original, photoQuality = photoQuality, replySelectionToken = pickedReply?.token)
     }
     fun requestVoiceNote() {
-        if (permissionReview != null || sending || voiceBusy || maskHoldsComposer()) return
+        if (permissionReview != null || sending || voiceBusy || !voiceDraftAllowed() || slowModeUntil > System.currentTimeMillis()) return
         val review = newMediaSelection("audio", "Voice notes aren’t available in this offline preview.") ?: return
         trayOpen = false
         permissionReview = review
@@ -3738,7 +3741,8 @@ internal fun MirrorRoom(
                             add(MirrorTrayTileSpec("LImage", "GIF from device", "Choose an animated image", TrayToneSky,
                                 enabled = editing == null && !sending && !maskHoldsComposer()) { trayOpen = false; chooseGif() })
                             add(
-                                MirrorTrayTileSpec("LMic", "Voice note", "Hold-free recording with a live timer", TrayToneAmber) {
+                                MirrorTrayTileSpec("LMic", "Voice note", "Hold-free recording with a live timer", TrayToneAmber,
+                                    enabled = voiceDraftAllowed() && slowModeSecondsLeft == 0 && !sending && !voiceBusy) {
                                     requestVoiceNote()
                                 },
                             )
@@ -3903,20 +3907,22 @@ internal fun MirrorRoom(
                     ) {
                         Box(
                             Modifier
-                                .size(34.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
+                                .semantics { role = Role.Button; contentDescription = "Discard recording" }
                                 .mirrorPressClick(onClick = { cancelRecording() }),
                             contentAlignment = Alignment.Center,
                         ) {
-                            MirrorLucideIcon("LX", tint = MirrorArt.Dim, modifier = Modifier.size(18.dp), description = "Cancel recording")
+                            MirrorLucideIcon("LX", tint = BotanicalChrome.text, modifier = Modifier.size(18.dp))
                         }
-                        val radar = rememberInfiniteTransition(label = "radar")
-                        val radarAlpha by radar.animateFloat(
-                            initialValue = 0.25f,
-                            targetValue = 1f,
-                            animationSpec = infiniteRepeatable(tween(700, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-                            label = "radarAlpha",
-                        )
+                        val radarAlpha = if (stillRoom) 1f else {
+                            val radar = rememberInfiniteTransition(label = "radar")
+                            radar.animateFloat(
+                                initialValue = 0.35f, targetValue = 1f,
+                                animationSpec = infiniteRepeatable(tween(700, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+                                label = "radarAlpha",
+                            ).value
+                        }
                         Box(
                             Modifier
                                 .size(14.dp)
@@ -3925,22 +3931,23 @@ internal fun MirrorRoom(
                                 .background(MirrorArt.Red),
                         )
                         Text(
-                            "Recording voice note - %02d:%02d".format(recordSeconds / 60, recordSeconds % 60),
-                            color = MirrorArt.TextSoft,
+                            "Recording · %02d:%02d".format(recordSeconds / 60, recordSeconds % 60),
+                            color = BotanicalChrome.text,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
                     }
                     Box(
                         Modifier
-                            .size(44.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
                             .background(BotanicalChrome.composerField)
                             .border(1.dp, BotanicalChrome.composerRim, CircleShape)
+                            .semantics { role = Role.Button; contentDescription = "Send voice note" }
                             .mirrorPressClick(onClick = { sendRecording() }),
                         contentAlignment = Alignment.Center,
                     ) {
-                        MirrorLucideIcon("LSendHorizontal", tint = MirrorArt.Text, modifier = Modifier.size(20.dp), description = "Send voice note")
+                        MirrorLucideIcon("LSendHorizontal", tint = BotanicalChrome.text, modifier = Modifier.size(20.dp))
                     }
                 }
             } else
@@ -4023,7 +4030,7 @@ internal fun MirrorRoom(
                         }
                         Box(Modifier.fillMaxWidth().padding(horizontal = 3.dp), contentAlignment = Alignment.CenterStart) {
                             if (draftValue.text.isEmpty()) {
-                                Text("Message", color = BotanicalChrome.muted, fontSize = 15.sp, lineHeight = 21.sp,
+                                Text(if (editing == null) "Message" else "Edit message", color = BotanicalChrome.muted, fontSize = 15.sp, lineHeight = 21.sp,
                                     modifier = Modifier.clearAndSetSemantics {})
                             }
                             // The draft draws its emoji from the pack as well: a copy of the text with
@@ -4073,11 +4080,14 @@ internal fun MirrorRoom(
                                 },
                                 textStyle = if (draftFits) draftTextStyle.copy(color = Color.Transparent) else draftTextStyle,
                                 cursorBrush = androidx.compose.ui.graphics.SolidColor(BotanicalChrome.accent),
-                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-                                keyboardActions = KeyboardActions(onSend = { sendNow() }),
+                                keyboardOptions = KeyboardOptions(imeAction = if (editing == null) ImeAction.Send else ImeAction.Done),
+                                keyboardActions = KeyboardActions(
+                                    onSend = { if (!voiceBusy && !uploadingImage && !preparingAttachment) sendNow() },
+                                    onDone = { if (editing != null && !voiceBusy && !uploadingImage && !preparingAttachment) sendNow() },
+                                ),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .semantics { contentDescription = "Message" }
+                                    .semantics { contentDescription = if (editing == null) "Message" else "Edit message" }
                                     .onFocusChanged {
                                         composerFocused = it.isFocused
                                         if (!it.isFocused) stopTyping()
@@ -4104,6 +4114,7 @@ internal fun MirrorRoom(
                     }
                     // The action stays in one slot; label and color follow the real draft and work.
                     val hasText = draftValue.text.isNotBlank()
+                    val slot = mirrorComposerSlot(hasText, editing != null, voiceDraftAllowed())
                     val actionBusy = sending || voiceBusy || uploadingImage || preparingAttachment
                     val cooling = slowModeSecondsLeft > 0 && editing == null
                     val actionLabel = when {
@@ -4113,9 +4124,7 @@ internal fun MirrorRoom(
                         uploadingImage -> "Uploading attachment"
                         preparingAttachment -> "Preparing attachment"
                         voiceBusy -> "Working on voice note"
-                        hasText && editing != null -> "Save edit"
-                        hasText -> pendingEffect?.interactiveTitle?.let { "Send as $it" } ?: "Send message"
-                        else -> "Record voice message"
+                        else -> slot.label(pendingEffect?.interactiveTitle)
                     }
                     val actionFill by androidx.compose.animation.animateColorAsState(
                         if (hasText && !actionBusy && !cooling) BotanicalChrome.accent else BotanicalChrome.composerField,
@@ -4131,17 +4140,17 @@ internal fun MirrorRoom(
                             .background(actionFill)
                             .semantics { role = Role.Button; contentDescription = actionLabel }
                             .mirrorPressClick(onClick = {
-                                if (hasText) {
-                                    sendNow()
-                                    trayOpen = false
-                                } else {
-                                    requestVoiceNote()
+                                when (slot.intent) {
+                                    MirrorComposerIntent.Record -> requestVoiceNote()
+                                    MirrorComposerIntent.Save, MirrorComposerIntent.Send -> {
+                                        sendNow()
+                                        trayOpen = false
+                                    }
                                 }
-                            }, enabled = !actionBusy && !cooling && (hasText || (!maskHoldsComposer() && editing == null))),
+                            }, enabled = !actionBusy && !cooling && slot.enabled),
                         contentAlignment = Alignment.Center,
                     ) {
-                        val glyph = if (actionBusy || cooling) "LClock" else if (hasText && editing != null) "LCheck"
-                            else if (hasText) "LSendHorizontal" else "LMic"
+                        val glyph = if (actionBusy || cooling) "LClock" else slot.glyph
                         MirrorLucideIcon(glyph, tint = actionTint, modifier = Modifier.size(21.dp))
                     }
                 }

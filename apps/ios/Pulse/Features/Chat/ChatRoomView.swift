@@ -3257,6 +3257,8 @@ private struct RoomContent: View {
                         amplitudes: viewModel.recordingAmplitudes,
                         cancelArmed: holdCancelArmed,
                         sending: viewModel.sendingVoice,
+                        holding: holdStarted,
+                        still: reduceMotion || prefs.reducedMotion || prefs.animationIntensity == .still,
                         onCancel: {
                             PulseHaptics.tap()
                             viewModel.cancelVoiceRecording()
@@ -3294,6 +3296,7 @@ private struct RoomContent: View {
                 focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
                 placeholder: viewModel.editingTarget != nil ? "Edit message" : "Type here", session: session,
                 textColor: UIColor(roomInk), placeholderColor: UIColor(roomQuietInk),
+                accessibilityInputName: viewModel.editingTarget == nil ? "Message" : "Edit message",
                 darkSurface: !softRoom || colorScheme == .dark, caret: composerCaret,
                 accessibilityID: "native-chat-composer-editor", minimumTouchHeight: ChatMeasure.action)
             .onChange(of: viewModel.draft) { _, _ in viewModel.draftChanged(session: session) }
@@ -3335,11 +3338,9 @@ private struct RoomContent: View {
     /// off the control cancels the press; VoiceOver and hardware activation
     /// use the very same action. Only the mic owns a continuous gesture.
     private var voiceSendSlot: some View {
-        let mic = viewModel.canStartVoiceRecording && !viewModel.isRecording
-        let busy = viewModel.sendingVoice || viewModel.uploading
-        let label = busy ? "Preparing attachment" : viewModel.isRecording ? "Send voice note" :
-            mic ? "Record voice note" : viewModel.editingTarget != nil ? "Save edit" :
-            viewModel.staged != nil ? "Send attachment" : viewModel.armedInteraction.map { "Send as \($0.title)" } ?? "Send message"
+        let slot = currentComposerSlot
+        let mic = slot == .record
+        let busy: Bool = { if case .working = slot { return true }; return false }()
         let seasonal = botanicalTheme.usesSeasonalChatChrome
         let color = mic ? (seasonal ? PulseTheme.emberGlowTop : PulseSoftSurface.ink)
                         : (seasonal ? PulseTheme.emberChrome : PulseSoftSurface.onAction)
@@ -3378,9 +3379,16 @@ private struct RoomContent: View {
             }
         }
         .padding(.bottom, 2)
-        .accessibilityLabel(Text(label))
+        .accessibilityLabel(Text(slot.label))
         .accessibilityIdentifier("native-chat-composer-voice-send")
-        .disabled(viewModel.isSlowModeLocked || busy)
+        .disabled(!slot.enabled)
+    }
+
+    private var currentComposerSlot: PulseComposerSlot {
+        .resolve(draft: viewModel.draft, editing: viewModel.editingTarget != nil, staged: viewModel.staged != nil,
+                 canRecord: viewModel.canStartVoiceRecording, recording: viewModel.isRecording,
+                 savingEdit: viewModel.savingEdit, sendingVoice: viewModel.sendingVoice, preparingAttachment: viewModel.uploading,
+                 cooling: viewModel.isSlowModeLocked, effectTitle: viewModel.armedInteraction?.title)
     }
 
     private var composerActionCurrent: Bool {
@@ -3420,7 +3428,7 @@ private struct RoomContent: View {
     /// Slot tap - sends while recording (release already processed, e.g. the
     /// TCC prompt case) or the plain send/edit/staged dispatch when text mode.
     private func sendSlotTap() {
-        guard !holdStarted, composerActionCurrent else { return }
+        guard !holdStarted, composerActionCurrent, currentComposerSlot.enabled else { return }
         if viewModel.maskTransmissionHeld {
             viewModel.send(session: session, maskPermitted: conversation.broadcastMode != true)
             return
@@ -3939,7 +3947,11 @@ private struct RoomContent: View {
             } label: {
                 Image(systemName: "xmark.circle.fill")
                     .foregroundStyle(.secondary)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
+            .accessibilityLabel("Cancel edit")
+            .accessibilityIdentifier("native-chat-cancel-edit")
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 6)
@@ -5807,7 +5819,7 @@ final class RoomViewModel: ObservableObject {
     private var replyBeforeEdit: WireChatMessage?
     private var editSaveTask: Task<Void, Never>?
     private var editGeneration = UUID()
-    private var savingEdit = false
+    @Published private(set) var savingEdit = false
     @Published var replyTarget: WireChatMessage?
 
     // Wave 1 - pagination, threads, actions, search, jump, media.
@@ -6119,7 +6131,7 @@ final class RoomViewModel: ObservableObject {
             && editingTarget == nil
             && staged == nil
             && !isRecording
-            && !maskTransmissionHeld
+            && !anonOn && !dmBlocked && !maskTransmissionHeld
             && canSendReviewedDraft
             && armedInteraction == nil
     }
@@ -8139,7 +8151,7 @@ final class RoomViewModel: ObservableObject {
 
     func saveEdit(session: PulseSession) {
         guard let target = editingTarget, let viewer = session.viewer, !savingEdit else { return }
-        let body = draft.trimmingCharacters(in: .whitespaces)
+        let body = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !body.isEmpty else { return }
         let revision = draftEditRevision, ticket = editGeneration
         let epoch = session.sessionGeneration
@@ -8479,7 +8491,7 @@ final class RoomViewModel: ObservableObject {
     /// Mic TCC first; if the prompt swallows the finger lift the recording
     /// simply continues with the explicit bar (cancel X + slot tap to send).
     func startVoiceRecording(session: PulseSession) {
-        guard voiceRecorder == nil, voicePermissionTask == nil,
+        guard canStartVoiceRecording, !isSlowModeLocked, voiceRecorder == nil, voicePermissionTask == nil,
               let roomScope = captureRoomAttachment(session) else { return }
         voiceMediaScope = roomScope
         voiceSession = session
@@ -8497,7 +8509,10 @@ final class RoomViewModel: ObservableObject {
                 session.toasts.show("Microphone access is off - enable it in Settings to record voice notes")
                 return
             }
-            guard !isRecording, voiceRecorder == nil, staged == nil else { return }
+            guard canStartVoiceRecording, !isSlowModeLocked, !isRecording, voiceRecorder == nil, staged == nil else {
+                voiceMediaScope = nil; voiceSession = nil
+                return
+            }
             guard let store = roomScope.currentStore(session, requireVisible: true) else { return }
             let recorder = VoiceRecorder()
             do {

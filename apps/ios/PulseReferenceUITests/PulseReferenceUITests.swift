@@ -479,6 +479,57 @@ final class PulseReferenceUITests: XCTestCase {
                 "The left composer glyph must open the real attachment menu.")
     }
 
+    /// A real, own signed fixture message. Clear and cancel; no edit or message is sent.
+    @MainActor
+    func testClearingOwnedEditIsNotARecordingControl() throws {
+        let app = try launch()
+        _ = openRoom(app, row: "reference-sticker", name: "Nora Reed")
+        let original = "On my way now"
+        let ownMessage = app.staticTexts[original]
+        require(ownMessage)
+        ownMessage.press(forDuration: 0.8)
+        let edit = app.buttons["Edit"]
+        require(edit); edit.tap()
+        let editor = app.textViews["native-chat-composer-editor"]
+        let action = control(app, "native-chat-composer-voice-send")
+        expectLabel("Edit message", on: editor)
+        XCTAssertEqual(editor.value as? String, original)
+        expectLabel("Save edit", on: action)
+        XCTAssertTrue(action.isEnabled)
+        editor.tap()
+        editor.typeKey(.rightArrow, modifierFlags: .command)
+        editor.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: original.count))
+        expectLabel("Save edit", on: action)
+        XCTAssertFalse(action.isEnabled, "Clearing an edit must not expose a recording or a submit action.")
+        XCTAssertFalse((editor.value as? String)?.contains(original) ?? false)
+        let cancel = control(app, "native-chat-cancel-edit")
+        require(cancel)
+        XCTAssertGreaterThanOrEqual(cancel.frame.height, 44)
+        cancel.tap()
+        expectLabel("Message", on: editor)
+        expectLabel("Record voice note", on: action)
+        XCTAssertTrue(ownMessage.exists, "Cancel must leave the original message intact.")
+    }
+
+    /// Small, independent replay of the line-106 blocker. No geometry capture,
+    /// keyboard, post send or repeated tap. A disabled/retained row must fail.
+    @MainActor
+    func testSingleInboxTapEntersSignedStickerRoomAndReturns() throws {
+        let app = try launch(launchOverrides: ["--pulse-reference-route-trace"])
+        let row = control(app, "native-chat-row-reference-sticker")
+        requireHittable(row)
+        let header = openRoom(app, row: "reference-sticker", name: "Nora Reed")
+        XCTAssertTrue(header.isHittable)
+        let editor = app.textViews["native-chat-composer-editor"]
+        requireHittable(editor)
+        XCTAssertFalse(control(app, "native-inbox-search-open").exists)
+        let back = control(app, "native-chat-back")
+        requireHittable(back)
+        back.tap()
+        requireHittable(row)
+        XCTAssertFalse(header.exists)
+    }
+
     /// The row remains a real button; a hidden swipe-action button must not
     /// be discoverable until its tray is actually revealed.
     @MainActor
