@@ -1,0 +1,783 @@
+name: Publish and reopen the Yoshino Profile R10 nursery cork master
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r10-yoshino-profile-nursery-master.yml']
+permissions: {}
+concurrency:
+  group: tree-r9-actual-main-publication
+  cancel-in-progress: false
+jobs:
+  profile_nursery:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 33
+    permissions:
+      contents: write
+    env:
+      SOURCE_COMMIT: 5b2864667ed808160adacbb9248b748962b13026
+      R9: assets/tree-birds/tree/reconstruction/r9/blossom/Master/Yoshino-R9-Profile-Rebuilt.blend
+      DOCKERFILE: assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+      PACKER: assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/archive_wide.py
+      AUTHOR: assets/tree-birds/tree/reconstruction/r10/blossom/Source/author_nursery_lenticels.py
+      STUDIO_AUDIT: assets/tree-birds/tree/reconstruction/r10/blossom/Audit/nursery-native-no-save.json
+      PROFILE_AUTHOR: assets/tree-birds/tree/reconstruction/r10/blossom/Source/author_profile_nursery_parity.py
+      PROFILE_AUDIT: assets/tree-birds/tree/reconstruction/r10/blossom/Audit/profile-native-parity.json
+      MASTER_REPO_PATH: assets/tree-birds/tree/reconstruction/r10/blossom/Master/Yoshino-R10-Nursery-Cork-Profile.blend
+      RECEIPT_REPO_PATH: assets/tree-birds/tree/reconstruction/r10/blossom/Master/Yoshino-R10-Nursery-Cork-Profile.receipt.json
+      GIT_TERMINAL_PROMPT: '0'
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - name: Checkout the exact published Profile R9 and the Profile-only nursery proof
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: '5b2864667ed808160adacbb9248b748962b13026'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/r9/blossom/Master/Yoshino-R9-Profile-Rebuilt.blend
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/archive_wide.py
+            /assets/tree-birds/tree/reconstruction/r10/blossom/Source/author_nursery_lenticels.py
+            /assets/tree-birds/tree/reconstruction/r10/blossom/Audit/nursery-native-no-save.json
+            /assets/tree-birds/tree/reconstruction/r10/blossom/Source/author_profile_nursery_parity.py
+            /assets/tree-birds/tree/reconstruction/r10/blossom/Audit/profile-native-parity.json
+      - name: Pin Profile geometry/optics, reproduce the actual no-save proof, save losslessly and cold-reopen
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/yoshino-r10-profile-nursery"
+          mkdir -p "$base/input" "$base/out" "$base/docker"
+          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+          pin() {
+            test "$(git hash-object --no-filters "$2")" = "$1"
+            printf '%s\t%s\n' "$1" "$2" >>"$base/pins"
+          }
+          pin fef50d0ab203d9ecd991f8d041a1b92e1db96a09 "$R9"
+          pin 0a8099dcdebbd979d68df66c19e1918063b63dbf "$DOCKERFILE"
+          pin bfbbe7112dce66cc88cd17d49e7014fdc4c028ae "$PACKER"
+          pin e2312d0e67fb4044b93f7fdeef12c42cd5f33639 "$AUTHOR"
+          pin 623d0a78ba796febee8cb6d6ee13dacdab5e9fb5 "$STUDIO_AUDIT"
+          pin 0688145d72dc9e21bc3826fe0e47ebcf1427fa09 "$PROFILE_AUTHOR"
+          pin 4c7d3f6ff083d1ad5c3a219af2b17ae9a71ee8af "$PROFILE_AUDIT"
+          test "$(stat -c %s "$R9")" = 89270454
+          {
+            printf '%s  %s\n' '06986040c73eb12faf343091e0fcce57f008abdf895978daa0e774b5d416773e' "$R9"
+            printf '%s  %s\n' '15de103b6c7e7081e1384b143991a94d98c9a0d0fe97a7a75e37954345f65750' "$AUTHOR"
+            printf '%s  %s\n' 'ece7ed3c1674992fdc8ca80b848c55c77e75c12e9bb6dc4f5b60ba79dbed77f7' "$STUDIO_AUDIT"
+            printf '%s  %s\n' '0ccd8308c54521d720f7170189b303281db7b0067ae9ba03bb6b14919d8fc420' "$PROFILE_AUTHOR"
+            printf '%s  %s\n' '72df21b7e1a2022df4c76dd7cbaff3d686a619422658466c046ba12cf50c8c31' "$PROFILE_AUDIT"
+            printf '%s  %s\n' '64182f05e3eee81b9cbb6c354bdf108a152fee4db62d562183b15ad0fae0ca6a' "$PACKER"
+          } | sha256sum --check --strict
+          cp "$R9" "$base/input/R9-Profile.blend"
+          cp "$AUTHOR" "$STUDIO_AUDIT" "$PROFILE_AUTHOR" "$PROFILE_AUDIT" "$PACKER" "$base/input/"
+          cp "$DOCKERFILE" "$base/docker/Dockerfile"
+          cat >"$base/input/baseline_profile_dna.py" <<'PYPROFILE0'
+          """Bounded Blender 4.3.2 file facts, not evaluated animation or dependencies."""
+          import json, re, struct, subprocess, sys
+          
+          def unpack(fmt,data,offset=0): return struct.unpack_from("<"+fmt,data,offset)
+          def exact(f,n): 
+              d=f.read(n)
+              if len(d)!=n: raise ValueError((len(d),n))
+              return d
+          def align4(n): return (n+3)&~3
+          def blocks(file):
+              with subprocess.Popen(["zstd","--long=27","-dc","--",file],stdout=subprocess.PIPE) as proc:
+                  f=proc.stdout
+                  hdr=exact(f,12)
+                  assert hdr==b"BLENDER-v403",hdr
+                  while (h:=f.read(24)):
+                      code,n,addr,sdna,count=unpack("4sIQII",h)
+                      d=exact(f,n)
+                      yield code.rstrip(bytes(1)),addr,sdna,count,d
+                  assert proc.wait()==0
+          def dna(data):
+              assert data[:8]==b"SDNANAME"
+              def strings(p):
+                  n,=unpack("I",data,p); p+=4; out=[]
+                  for _ in range(n):
+                      i=data.index(0,p); out.append(data[p:i].decode()); p=i+1
+                  return out,align4(p)
+              names,p=strings(8); assert data[p:p+4]==b"TYPE"
+              types,p=strings(p+4); assert data[p:p+4]==b"TLEN"; p+=4
+              sizes=unpack(str(len(types))+"H",data,p); p=align4(p+2*len(types))
+              assert data[p:p+4]==b"STRC"; count,=unpack("I",data,p+4); p+=8
+              result={}; order=[]
+              for i in range(count):
+                  t,k=unpack("HH",data,p); p+=4; fields={}; nt=0
+                  for _ in range(k):
+                      typ,nam=unpack("HH",data,p); p+=4
+                      s=names[nam]; arr=1
+                      for q in re.findall(r"\[(\d+)\]",s): arr*=int(q)
+                      isptr="*" in s
+                      label=re.search(r"\w+",s).group(0)
+                      size=8 if isptr else sizes[typ]
+                      fields[label]=(nt,types[typ],isptr,arr,size)
+                      nt+=size*arr
+                  order.append(types[t]); result[types[t]]=(fields,nt,sizes[t])
+              return result,order
+          
+          desired={b"ME",b'SC',b'CA',b'OB',b'LA',b'WO',b'DNA1'}
+          ds=[(c,a,s,n,d) for c,a,s,n,d in blocks(sys.argv[1]) if c in desired]
+          ddl,order=dna(next(d for c,a,s,n,d in ds if c==b'DNA1'))
+          def get(kind,d,path):
+              off=0
+              for key in path.split("."):
+                  fields,total,length=ddl[kind]
+                  assert total==length,(kind,total,length)
+                  f,k,ptr,arr,z=fields[key]
+                  off+=f; kind=k
+              if ptr: return unpack("Q",d,off)[0]
+              if kind=="char" and arr>1:return d[off:off+z*arr].split(bytes(1),1)[0].decode(errors="replace")
+              fmt={"char":"b","uchar":"B","short":"h","ushort":"H","int":"i","uint":"I","float":"f","double":"d","int8_t":"b","uint8_t":"B","int16_t":"h","uint16_t":"H","int32_t":"i","uint32_t":"I","bool":"?"}.get(kind)
+              if fmt:
+                  out=unpack(str(arr)+fmt,d,off)
+                  return out[0] if arr==1 else out
+              return str((kind,z,arr))
+          def safe(kind,d,k):
+              try:return get(kind,d,k)
+              except KeyError:return None
+          def extract(k,d,key):return {v:safe(k,d,v) for v in key.split()}
+          from hashlib import sha256, file_digest
+          path=sys.argv[1]
+          with open(path,'rb') as f: baseline_sha=file_digest(f,"sha256").hexdigest()
+          assert baseline_sha=="06986040c73eb12faf343091e0fcce57f008abdf895978daa0e774b5d416773e"
+          idx={i for i,t in enumerate(order) if t=="CustomDataLayer"}
+          layers={a:(order[i],n,d) for c,a,i,n,d in blocks(path) if i in idx and c!=b'DNA1'}
+          meshes={a:(order[i],d) for c,a,i,n,d in ds if c==b'ME'}
+          objects={a:get(order[i],d,"id.name")[2:] for c,a,i,n,d in ds if c==b'OB'}
+          work={}; scenes={}
+          for c,a,i,n,d in ds:
+           k=order[i]
+           if c==b'SC':
+            scenes[get(k,d,"id.name")[2:]]={"camera":objects.get(get(k,d,"camera"),""),
+              "frame":get(k,d,"r.cfra"),"subframe":get(k,d,"r.subframe")}
+           if c!=b'OB':continue
+           ob=objects[a]
+           if not re.fullmatch(r'Spur \d\d',ob):continue
+           m=get(k,d,'data'); kk,md=meshes[m]
+           props={'poly_offset_indices':get(kk,md,'poly_offset_indices')}
+           for ch in ('vdata','ldata','edata','pdata'):
+            addr=get(kk,md,ch+".layers")
+            kind,num,rows=layers[addr];size=ddl[kind][2]
+            for i in range(num):
+             row=rows[i*size:(i+1)*size]
+             nae=get(kind,row,'name')
+             if nae in ('position','.corner_vert','.edge_verts','material_index'):
+              props[nae]=get(kind,row,'data')
+           assert set(props)>={"poly_offset_indices","position",".corner_vert",".edge_verts"},(ob,props)
+           work[ob]={"vertices":get(kk,md,'totvert'),"edges":get(kk,md,'totedge'),"faces":get(kk,md,'totpoly'),
+            "loops":get(kk,md,'totloop'),"loc":get(k,d,'loc'),"rot":get(k,d,'rot'),"scale":get(k,d,'size'),"attributes":props}
+          need={p for d in work.values() for p in d["attributes"].values()}
+          raw={a:d for c,a,i,n,d in blocks(path) if a in need}
+          assert len(scenes)>0
+          for n,m in work.items():
+           values=m.pop("attributes")
+           sizes={"poly_offset_indices":4*(m["faces"]+1),"position":12*m["vertices"],
+                 ".corner_vert":4*m["loops"],".edge_verts":8*m["edges"],"material_index":4*m["faces"]}
+           assert all(len(raw[addr])>=sizes[k] for k,addr in values.items()),n
+           m["hashes"]={k:sha256(raw[addr][:sizes[k]]).hexdigest() for k,addr in values.items()}
+           if "material_index" not in values:m["hashes"]["material_index"]=sha256(bytes(sizes["material_index"])).hexdigest()
+          print(json.dumps({"exact_R9_sha256":baseline_sha, "source_scenes":scenes, "actual_templates":work},sort_keys=True,indent=2))
+          PYPROFILE0
+          printf '%s  %s\n' '6368ed22d34674c14f9fd870432fea6d7b27ff8c197aba75e9c3c07ed92989e2' "$base/input/baseline_profile_dna.py" | sha256sum --check --strict
+          cat >"$base/input/profile_bank_static_material.py" <<'PYPROFILE1'
+          """Bounded Blender 4.3.2 file facts, not evaluated animation or dependencies."""
+          import json, re, struct, subprocess, sys
+          
+          def unpack(fmt,data,offset=0): return struct.unpack_from("<"+fmt,data,offset)
+          def exact(f,n): 
+              d=f.read(n)
+              if len(d)!=n: raise ValueError((len(d),n))
+              return d
+          def align4(n): return (n+3)&~3
+          def blocks(file):
+              with subprocess.Popen(["zstd","--long=27","-dc","--",file],stdout=subprocess.PIPE) as proc:
+                  f=proc.stdout
+                  hdr=exact(f,12)
+                  assert hdr==b"BLENDER-v403",hdr
+                  while (h:=f.read(24)):
+                      code,n,addr,sdna,count=unpack("4sIQII",h)
+                      d=exact(f,n)
+                      yield code.rstrip(bytes(1)),addr,sdna,count,d
+                  assert proc.wait()==0
+          def dna(data):
+              assert data[:8]==b"SDNANAME"
+              def strings(p):
+                  n,=unpack("I",data,p); p+=4; out=[]
+                  for _ in range(n):
+                      i=data.index(0,p); out.append(data[p:i].decode()); p=i+1
+                  return out,align4(p)
+              names,p=strings(8); assert data[p:p+4]==b"TYPE"
+              types,p=strings(p+4); assert data[p:p+4]==b"TLEN"; p+=4
+              sizes=unpack(str(len(types))+"H",data,p); p=align4(p+2*len(types))
+              assert data[p:p+4]==b"STRC"; count,=unpack("I",data,p+4); p+=8
+              result={}; order=[]
+              for i in range(count):
+                  t,k=unpack("HH",data,p); p+=4; fields={}; nt=0
+                  for _ in range(k):
+                      typ,nam=unpack("HH",data,p); p+=4
+                      s=names[nam]; arr=1
+                      for q in re.findall(r"\[(\d+)\]",s): arr*=int(q)
+                      isptr="*" in s
+                      label=re.search(r"\w+",s).group(0)
+                      size=8 if isptr else sizes[typ]
+                      fields[label]=(nt,types[typ],isptr,arr,size)
+                      nt+=size*arr
+                  order.append(types[t]); result[types[t]]=(fields,nt,sizes[t])
+              return result,order
+          
+          desired={b"MA",b"ME",b"GR",b"NT",b'SC',b'CA',b'OB',b'LA',b'WO',b'DNA1'}
+          ds=[(c,a,s,n,d) for c,a,s,n,d in blocks(sys.argv[1]) if c in desired]
+          ddl,order=dna(next(d for c,a,s,n,d in ds if c==b'DNA1'))
+          def get(kind,d,path):
+              off=0
+              for key in path.split("."):
+                  fields,total,length=ddl[kind]
+                  assert total==length,(kind,total,length)
+                  f,k,ptr,arr,z=fields[key]
+                  off+=f; kind=k
+              if ptr: return unpack("Q",d,off)[0]
+              if kind=="char" and arr>1:return d[off:off+z*arr].split(bytes(1),1)[0].decode(errors="replace")
+              fmt={"char":"b","uchar":"B","short":"h","ushort":"H","int":"i","uint":"I","float":"f","double":"d","int8_t":"b","uint8_t":"B","int16_t":"h","uint16_t":"H","int32_t":"i","uint32_t":"I","bool":"?"}.get(kind)
+              if fmt:
+                  out=unpack(str(arr)+fmt,d,off)
+                  return out[0] if arr==1 else out
+              return str((kind,z,arr))
+          def safe(kind,d,k):
+              try:return get(kind,d,k)
+              except KeyError:return None
+          def extract(k,d,key):return {v:safe(k,d,v) for v in key.split()}
+          watch={'bNodeTree','bNode','bNodeSocket','bNodeLink','bNodeSocketValueFloat','bNodeSocketValueRGBA','bNodeSocketValueVector','bNodeSocketValueCollection','CollectionObject','CustomDataLayer'}
+          idx={i for i,t in enumerate(order) if t in watch}
+          raw={a:(order[i],n,d) for c,a,i,n,d in blocks(sys.argv[1]) if i in idx and c!=b'DNA1'}
+          mat={a:(order[i],d) for c,a,i,n,d in ds if c==b'MA'}
+          mesh={a:(order[i],d) for c,a,i,n,d in ds if c==b'ME'}
+          obs={a:(order[i],d) for c,a,i,n,d in ds if c==b'OB'}
+          targets=[a for c,a,i,n,d in ds if c==b'GR' and get(order[i],d,'id.name')=="GRA | Flexing spur templates"]
+          assert len(targets)==1
+          target=targets[0]
+          def g(a,p):
+              t,n,d=raw[a];return get(t,d,p)
+          def walk(a):
+              for _ in range(30000):
+                  if not a:return
+                  yield a
+                  a=g(a,'next')
+              raise ValueError(a)
+          ck,cd=next((order[i],d) for c,a,i,n,d in ds if c==b'GR' and a==target)
+          references=[]
+          for c,a,i,n,d in ds:
+           if c!=b'NT':continue
+           for v in walk(g(a,'nodes.first')):
+            if g(v,'idname')!='GeometryNodeCollectionInfo':continue
+            for sock in walk(g(v,'inputs.first')):
+             default=g(sock,'default_value')
+             if default in raw and raw[default][0]=='bNodeSocketValueCollection' and g(default,'value')==target:
+              references.append([g(a,'id.name')[2:],g(v,'label') or g(v,'name')])
+          records={}; pointers=set()
+          for ca in walk(get(ck,cd,'gobject.first')):
+           ko,do=obs[g(ca,'ob')]; ob=get(ko,do,'id.name')[2:]
+           km,dm=mesh[get(ko,do,'data')]
+           attrs=[]
+           la=get(km,dm,'ldata.layers')
+           lt,ln,ld=raw[la]; z=ddl[lt][2]
+           for i in range(ln):
+            attr=ld[i*z:(i+1)*z]
+            attrs.append([get(lt,attr,'name'),get(lt,attr,'type')])
+           ma=get(km,dm,'mat'); bit=get(ko,do,'matbits')
+           assert ma and bit and get(km,dm,'totcol')==get(ko,do,'totcol')==1
+           pointers.update((ma,bit))
+           records[ob]=(ma,bit,attrs)
+          bl={a:d for c,a,i,n,d in blocks(sys.argv[1]) if a in pointers}
+          data={}
+          for name,(ma,bit,attrs) in sorted(records.items()):
+           assert ma in bl and bit in bl
+           mt=unpack('Q',bl[ma])[0]; k,d=mat[mt]; col=get(k,d,'id.name')[2:]
+           data[name]={"material":col, "slot_override_byte":bl[bit][0], "corner_attributes":attrs}
+          m=next((k,d) for k,d in mat.values() if get(k,d,'id.name')=="MAOne-year wood | cinnamon")
+          nt=get(*m,'nodetree')
+          nodelist=[];links=[]
+          for n in walk(g(nt,'nodes.first')):
+           vals=[]
+           for s in walk(g(n,'inputs.first')):
+            de=g(s,'default_value')
+            if de in raw:
+             value_type=raw[de][0]
+             name=g(s,'name')
+             if value_type=='bNodeSocketValueFloat': vals.append([name,g(de,'value')])
+             if value_type=='bNodeSocketValueRGBA': vals.append([name,g(de,'value')])
+           nodelist.append([g(n,'name'),g(n,'label'),g(n,'idname'),vals])
+          for l in walk(g(nt,'links.first')):
+           links.append([g(g(l,'fromnode'),'name'),g(g(l,'fromsock'),'name'),
+                         g(g(l,'tonode'),'name'),g(g(l,'tosock'),'name')])
+          out={"targets":data,"native_collection_references":references,
+               "cinnamon_original_nodes":nodelist,"cinnamon_original_links":links }
+          print(json.dumps(out,sort_keys=True,indent=2))
+          PYPROFILE1
+          printf '%s  %s\n' 'a32717e3f713c3ca3180d8f42d2bfd5ee9027ed9d0f85639c48503299a39a4cd' "$base/input/profile_bank_static_material.py" | sha256sum --check --strict
+          cat >"$base/input/profile_optics_perch_dna.py" <<'PYPROFILE2'
+          """Bounded Blender 4.3.2 file facts, not evaluated animation or dependencies."""
+          import json, re, struct, subprocess, sys
+          
+          def unpack(fmt,data,offset=0): return struct.unpack_from("<"+fmt,data,offset)
+          def exact(f,n): 
+              d=f.read(n)
+              if len(d)!=n: raise ValueError((len(d),n))
+              return d
+          def align4(n): return (n+3)&~3
+          def blocks(file):
+              with subprocess.Popen(["zstd","--long=27","-dc","--",file],stdout=subprocess.PIPE) as proc:
+                  f=proc.stdout
+                  hdr=exact(f,12)
+                  assert hdr==b"BLENDER-v403",hdr
+                  while (h:=f.read(24)):
+                      code,n,addr,sdna,count=unpack("4sIQII",h)
+                      d=exact(f,n)
+                      yield code.rstrip(bytes(1)),addr,sdna,count,d
+                  assert proc.wait()==0
+          def dna(data):
+              assert data[:8]==b"SDNANAME"
+              def strings(p):
+                  n,=unpack("I",data,p); p+=4; out=[]
+                  for _ in range(n):
+                      i=data.index(0,p); out.append(data[p:i].decode()); p=i+1
+                  return out,align4(p)
+              names,p=strings(8); assert data[p:p+4]==b"TYPE"
+              types,p=strings(p+4); assert data[p:p+4]==b"TLEN"; p+=4
+              sizes=unpack(str(len(types))+"H",data,p); p=align4(p+2*len(types))
+              assert data[p:p+4]==b"STRC"; count,=unpack("I",data,p+4); p+=8
+              result={}; order=[]
+              for i in range(count):
+                  t,k=unpack("HH",data,p); p+=4; fields={}; nt=0
+                  for _ in range(k):
+                      typ,nam=unpack("HH",data,p); p+=4
+                      s=names[nam]; arr=1
+                      for q in re.findall(r"\[(\d+)\]",s): arr*=int(q)
+                      isptr="*" in s
+                      label=re.search(r"\w+",s).group(0)
+                      size=8 if isptr else sizes[typ]
+                      fields[label]=(nt,types[typ],isptr,arr,size)
+                      nt+=size*arr
+                  order.append(types[t]); result[types[t]]=(fields,nt,sizes[t])
+              return result,order
+          
+          desired={b"CA",b"ME",b'SC',b'CA',b'OB',b'LA',b'WO',b'DNA1'}
+          ds=[(c,a,s,n,d) for c,a,s,n,d in blocks(sys.argv[1]) if c in desired]
+          ddl,order=dna(next(d for c,a,s,n,d in ds if c==b'DNA1'))
+          def get(kind,d,path):
+              off=0
+              for key in path.split("."):
+                  fields,total,length=ddl[kind]
+                  assert total==length,(kind,total,length)
+                  f,k,ptr,arr,z=fields[key]
+                  off+=f; kind=k
+              if ptr: return unpack("Q",d,off)[0]
+              if kind=="char" and arr>1:return d[off:off+z*arr].split(bytes(1),1)[0].decode(errors="replace")
+              fmt={"char":"b","uchar":"B","short":"h","ushort":"H","int":"i","uint":"I","float":"f","double":"d","int8_t":"b","uint8_t":"B","int16_t":"h","uint16_t":"H","int32_t":"i","uint32_t":"I","bool":"?"}.get(kind)
+              if fmt:
+                  out=unpack(str(arr)+fmt,d,off)
+                  return out[0] if arr==1 else out
+              return str((kind,z,arr))
+          def safe(kind,d,k):
+              try:return get(kind,d,k)
+              except KeyError:return None
+          def extract(k,d,key):return {v:safe(k,d,v) for v in key.split()}
+          from hashlib import file_digest,sha256
+          from pathlib import Path
+          path=Path(sys.argv[1])
+          expected=sys.argv[2]
+          assert len(expected)==64
+          with path.open('rb') as f: assert file_digest(f,'sha256').hexdigest()==expected
+          sc,=[(order[i],d) for c,a,i,n,d in ds if c==b'SC' and get(order[i],d,'id.name')=="SCFork / Portrait"]
+          objects={get(order[i],d,"id.name")[2:]:(a,order[i],d) for c,a,i,n,d in ds if c==b'OB'}
+          ca,ko,od=objects["Profile | 390 × 844"]
+          assert get(sc[0],sc[1],"camera")==ca
+          kk,d=next((order[i],d) for c,a,i,n,d in ds if c==b'CA' and a==get(ko,od,'data'))
+          camera=extract(kk,d,"id.name type lens clipsta clipend sensor_x sensor_y sensor_fit shiftx shifty ortho_scale dof.focus_distance dof.aperture_fstop dof.flag")
+          assert all(v is not None for v in camera.values()),camera
+          camera["object"]=extract(ko,od,"id.name loc rot rotmode size")
+          scene=extract(sc[0],sc[1],"id.name r.cfra r.subframe r.xsch r.ysch r.size r.xasp r.yasp")
+          assert scene["r.cfra"]==203 and [scene[k] for k in ("r.xsch","r.ysch","r.size")]==[780,1688,50],scene
+          meshes={a:(order[i],d) for c,a,i,n,d in ds if c==b'ME'}
+          idx={i for i,t in enumerate(order) if t=="CustomDataLayer"}
+          layers={a:(order[i],n,d) for c,a,i,n,d in blocks(str(path)) if i in idx and c!=b'DNA1'}
+          work={}
+          for ob in ("Yoshino R9 | Living outer lateral","Articulated Common chaffinch","B04"):
+              a,k,od=objects[ob]; mk,md=meshes[get(k,od,"data")]
+              p={"object":extract(k,od,"loc rot size restrictflag"),"mesh":get(mk,md,"id.name"),
+                 "vertices":get(mk,md,"totvert"),"edges":get(mk,md,"totedge"),"faces":get(mk,md,"totpoly"),"loops":get(mk,md,"totloop"),
+                 "shape_key_present":bool(get(mk,md,"key")),"animation_data_present":bool(get(k,od,"adt")),
+                 "attributes":{"poly_offset_indices":get(mk,md,"poly_offset_indices")}}
+              for ch in ("vdata","ldata","edata","pdata"):
+                  addr=get(mk,md,ch+".layers")
+                  if not addr:continue
+                  kind,n,rows=layers[addr]; ln=ddl[kind][2]
+                  for j in range(n):
+                      row=rows[j*ln:(j+1)*ln]
+                      label=get(kind,row,"name")
+                      if label in ("position",".corner_vert",".edge_verts","material_index","UVMap"):
+                          p["attributes"][label]=get(kind,row,"data")
+              assert {"position",".corner_vert",".edge_verts","poly_offset_indices"}<=p["attributes"].keys(),ob
+              work[ob]=p
+          want={ptr for p in work.values() for ptr in p["attributes"].values()}
+          data={a:d for c,a,i,n,d in blocks(str(path)) if a in want}
+          for ob,p in work.items():
+              a=p.pop("attributes")
+              lengths={"poly_offset_indices":4*(p["faces"]+1),"position":12*p["vertices"],".corner_vert":4*p["loops"],
+                       ".edge_verts":8*p["edges"],"material_index":4*p["faces"],"UVMap":8*p["loops"]}
+              assert all(len(data[ptr])>=lengths[k] for k,ptr in a.items()),ob
+              p["raw_arrays_sha256"]={k:sha256(data[ptr][:lengths[k]]).hexdigest() for k,ptr in a.items()}
+              if "material_index" not in a:
+                  p["raw_arrays_sha256"]["material_index"]=sha256(bytes(lengths["material_index"])).hexdigest()
+          assert work["Articulated Common chaffinch"]["shape_key_present"]
+          mount=objects["Ordinary chaffinch | verified Yoshino branch seat"]
+          assert "Yoshino R10 | On the Living Lateral" not in objects
+          print(json.dumps({"portrait_scene":scene,"portrait_camera":camera,"native_perch_mesh_fingerprints":work,
+                            "native_mount_transform":extract(mount[1],mount[2],"loc rot size restrictflag")},sort_keys=True,indent=2))
+          PYPROFILE2
+          printf '%s  %s\n' '00d8a65a2804ff260bf55b62193a2a4b360d3a2628449ce2b3cc844fb2e5bb21' "$base/input/profile_optics_perch_dna.py" | sha256sum --check --strict
+          cat >"$base/input/save_profile_nursery_staged.py" <<'PYPROFILE3'
+          """Save separate Profile continuation, after rechecking the published no-save evidence."""
+          import argparse
+          from hashlib import file_digest
+          from importlib.util import spec_from_file_location,module_from_spec
+          import json
+          from pathlib import Path
+          import sys
+          import bpy
+          
+          PROFILE="06986040c73eb12faf343091e0fcce57f008abdf895978daa0e774b5d416773e"
+          STUDIO_AUTHOR="15de103b6c7e7081e1384b143991a94d98c9a0d0fe97a7a75e37954345f65750"
+          PROFILE_WRAPPER="0ccd8308c54521d720f7170189b303281db7b0067ae9ba03bb6b14919d8fc420"
+          PROFILE_NO_SAVE="72df21b7e1a2022df4c76dd7cbaff3d686a619422658466c046ba12cf50c8c31"
+          PROFILE_AUTHOR_NO_SAVE="23819aeeee52575aed07ff7108f7809f97409e2462290efbb125251bd79c6738"
+          
+          def sha(p):
+              with p.open("rb") as f:return file_digest(f,"sha256").hexdigest()
+          
+          def load(name,p):
+              spec=spec_from_file_location(name,p); m=module_from_spec(spec);spec.loader.exec_module(m);return m
+          
+          def main(args):
+              source=Path(bpy.data.filepath)
+              assert bpy.app.version==(4,3,2) and bpy.app.background
+              assert sha(source)==PROFILE and source.stat().st_size==89270454
+              for p,h in ((args.author,STUDIO_AUTHOR),(args.profile_wrapper,PROFILE_WRAPPER),
+                          (args.no_save,PROFILE_NO_SAVE),(args.raw_no_save,PROFILE_AUTHOR_NO_SAVE)):
+                  assert sha(p)==h,p.name
+              assert not any(p.exists() for p in (args.master,args.raw_author_receipt,args.save_receipt))
+              assert args.master.suffix==".blend"
+              parity=json.loads(args.no_save.read_text())
+              earlier=json.loads(args.raw_no_save.read_text())
+              assert parity["source_profile_sha256"]==PROFILE and not parity["saved_blender_master"]
+              assert parity["activated_native_profile_author_receipt_sha256"]==PROFILE_AUTHOR_NO_SAVE
+              profile=load("profile_original_witness",args.profile_wrapper)
+              before=profile.scene_witness()
+              old_bird=profile.branch_witness()
+              assert before==parity["profile_original_staged_pose"] and old_bird==parity["profile_original_native_perch"]
+              assert "Yoshino R10 | On the Living Lateral" not in bpy.data.objects
+              author=load("published_studio_cork_author",args.author)
+              author.BASE_SHA={PROFILE:"Profile"}
+              old_argv=sys.argv
+              try:
+                  sys.argv=[old_argv[0],"--","--receipt",str(args.raw_author_receipt.resolve()),"--master",str(args.master.resolve())]
+                  author.main()
+              finally:
+                  sys.argv=old_argv
+              data=json.loads(args.raw_author_receipt.read_text())
+              assert data["form"]=="Profile" and data["master_saved"] and data["source_sha256"]==PROFILE
+              assert {k:v for k,v in data.items() if k not in {"master_saved","output_sha256","output_bytes"}}=={k:v for k,v in earlier.items() if k!="master_saved"}
+              assert args.master.stat().st_size==data["output_bytes"] and sha(args.master)==data["output_sha256"]
+              assert profile.scene_witness()==before and profile.branch_witness()==old_bird and sha(source)==PROFILE
+              with args.save_receipt.open("x",encoding="utf-8") as f:
+                  json.dump({"form":"Yoshino Profile only","exact_profile_r9_sha256":PROFILE,"published_profile_proof_commit":"5b2864667ed808160adacbb9248b748962b13026",
+                      "published_source_sha256":STUDIO_AUTHOR,"published_profile_no_save_sha256":PROFILE_NO_SAVE,
+                      "separate_scratch_master_bytes":data["output_bytes"],"separate_scratch_master_sha256":data["output_sha256"],
+                      "matched_previously_validated_native_author_receipt":True,"original_profile_camera_playhead":before,
+                      "original_profile_native_perch":old_bird,"original_profile_unchanged":True,
+                      "native_templates":28,"uv_seams":224,"rejected_hero_excluded":True,
+                      "rendered":False,"app_verified":False},f,sort_keys=True,indent=2)
+              print("YOSHINO_PROFILE_NURSERY_SCRATCH_SAVED",data["output_sha256"],data["output_bytes"],flush=True)
+          
+          if __name__=="__main__":
+              ap=argparse.ArgumentParser()
+              for name in ("author","profile-wrapper","no-save","raw-no-save","master","raw-author-receipt","save-receipt"):
+                  ap.add_argument("--"+name,type=Path,required=True)
+              main(ap.parse_args(sys.argv[sys.argv.index("--")+1:]))
+          PYPROFILE3
+          printf '%s  %s\n' 'a92bb912b43dfb5fe9dc54c9be7dad942a3559e50874ee1b7a81a1ba9bf1cb53' "$base/input/save_profile_nursery_staged.py" | sha256sum --check --strict
+          cat >"$base/input/cold_reopen_profile_nursery.py" <<'PYPROFILE4'
+          """Independently reopen a saved Profile derivative and recover the exact nursery charts.
+          The baseline topology and scene-witness hashes were extracted by streaming SDNA
+          from the untouched R9 file before the candidate was authored in a separate process.
+          """
+          from array import array
+          from hashlib import sha256,file_digest
+          import json
+          from pathlib import Path
+          from struct import pack
+          import sys
+          import bpy
+          
+          (path_raw, author_raw, receipt_raw, output_raw, orig_parity_raw, profile_wrapper_raw)=sys.argv[sys.argv.index("--")+1:]
+          baseline,author,receipt,output,orig_parity,profile_wrapper=map(Path,(path_raw,author_raw,receipt_raw,output_raw,orig_parity_raw,profile_wrapper_raw))
+          p=Path(bpy.data.filepath)
+          base=json.loads(baseline.read_text())
+          saved=json.loads(receipt.read_text())
+          
+          def digest(f):
+              with f.open("rb") as h:return file_digest(h,"sha256").hexdigest()
+          assert bpy.app.version==(4,3,2) and bpy.app.background
+          assert digest(author)=="15de103b6c7e7081e1384b143991a94d98c9a0d0fe97a7a75e37954345f65750"
+          assert (p.stat().st_size,digest(p))==(saved["output_bytes"],saved["output_sha256"])
+          assert saved["form"]=="Profile" and p.stat().st_size>0
+          assert saved["master_saved"] and saved["source_sha256"]==base["exact_R9_sha256"]
+          assert "Yoshino R10 | On the Living Lateral" not in bpy.data.objects
+          assert "Yoshino R10 | Supplementary field studies" not in bpy.data.collections
+          ss={s.name:{"camera":s.camera.name if s.camera else "",
+                      "frame":s.frame_current,"subframe":s.frame_subframe} for s in bpy.data.scenes}
+          assert ss==base["source_scenes"],(ss,base["source_scenes"])
+          assert ss["Fork / Portrait"]=={"camera":"Profile | 390 × 844","frame":203,"subframe":0.}
+          assert digest(orig_parity)=="72df21b7e1a2022df4c76dd7cbaff3d686a619422658466c046ba12cf50c8c31"
+          assert digest(profile_wrapper)=="0ccd8308c54521d720f7170189b303281db7b0067ae9ba03bb6b14919d8fc420"
+          profile_parity=json.loads(orig_parity.read_text())
+          assert len(bpy.data.collections["01 Woody organs"].objects)==1503
+          assert len(bpy.data.collections["Yoshino R9 | Verified mature woodland perch"].objects)==5
+          from importlib.util import spec_from_file_location,module_from_spec
+          spec=spec_from_file_location("author_nursery_lenticels",author)
+          mod=module_from_spec(spec);spec.loader.exec_module(mod)
+          ps=spec_from_file_location("profile_pose_and_perch",profile_wrapper)
+          profile=module_from_spec(ps);ps.loader.exec_module(profile)
+          assert profile.scene_witness()==profile_parity["profile_original_staged_pose"]
+          assert profile.branch_witness()==profile_parity["profile_original_native_perch"]
+          new=bpy.data.materials[mod.MATERIAL]
+          old=bpy.data.materials[mod.BASE_MATERIAL]
+          nodes=new.node_tree.nodes
+          group=bpy.data.node_groups["Yoshino • 01 • Flowering spurs"]
+          bank=bpy.data.collections[mod.COLLECTION]
+          assert set(o.name for o in bank.objects)==set(base["actual_templates"])
+          ref,=[n for n in group.nodes if n.bl_idname=="GeometryNodeCollectionInfo" and n.label=="Native editable geometry"]
+          assert ref.inputs["Collection"].default_value==bank and not ref.inputs["Collection"].is_linked
+          
+          def shader_link(dst,socket,label):
+              n,=[n for n in nodes if n.label==dst or n.name==dst]
+              l,=n.inputs[socket].links
+              assert l.from_node.label==label,(dst,socket,l.from_node.label)
+          bsdf,=[n for n in nodes if n.bl_idname=="ShaderNodeBsdfPrincipled"]
+          shader_link(bsdf.name,"Base Color","Cinnamon kept behind the slit")
+          shader_link(bsdf.name,"Normal","Shallow, no geometric offsets")
+          shader_link("Cinnamon kept behind the slit",1,"Sun and sheltered twig surfaces")
+          shader_link("Shallow, no geometric offsets","Normal","Thin cork")
+          uv,=[n for n in nodes if n.bl_idname=="ShaderNodeUVMap"]
+          assert uv.uv_map==mod.TISSUE
+          out,=[n for n in nodes if n.bl_idname=="ShaderNodeOutputMaterial"]
+          assert not out.inputs["Displacement"].is_linked
+          assert out.inputs["Surface"].links[0].from_node==bsdf
+          # The material used by other original nearby branches is literally unchanged.
+          for name in saved["protected_base_material_users"]:
+              o=bpy.data.objects[name]
+              assert any(k.material==old for k in o.material_slots),name
+          old_links={(l.from_node.label,l.to_node.bl_idname,l.to_socket.name) for l in old.node_tree.links}
+          assert ("Sun and sheltered twig surfaces","ShaderNodeBsdfPrincipled","Base Color") in old_links
+          assert ("Thin cork","ShaderNodeBsdfPrincipled","Normal") in old_links
+          assert len(old.node_tree.nodes)==6
+          measure=[]
+          for o in bank.objects:
+              b=base["actual_templates"][o.name];m=o.data
+              assert tuple(o.location)==tuple(b["loc"]) and tuple(o.rotation_euler)==tuple(b["rot"]) and tuple(o.scale)==tuple(b["scale"]),o.name
+              assert (len(m.vertices),len(m.edges),len(m.polygons),len(m.loops))==tuple(b[k] for k in ("vertices","edges","faces","loops"))
+              offsets=[f.loop_start for f in m.polygons]+[len(m.loops)]
+              packed={"position":b"".join(pack("<3f",*v.co) for v in m.vertices),
+                 ".edge_verts":b"".join(pack("<2i",*e.vertices) for e in m.edges),
+                 ".corner_vert":b"".join(pack("<i",l.vertex_index) for l in m.loops),
+                 "poly_offset_indices":b"".join(pack("<i",i) for i in offsets),
+                 "material_index":b"".join(pack("<i",f.material_index) for f in m.polygons)}
+              assert {k:sha256(d).hexdigest() for k,d in packed.items()}==b["hashes"],o.name
+              assert len(m.uv_layers)==1 and o.material_slots[0].material==new
+              layer=m.uv_layers[mod.TISSUE]
+              authored,wit=mod.tissue_chart(o)
+              readback=array("f",[0.]*(2*len(m.loops)))
+              layer.uv.foreach_get("vector",readback)
+              assert readback==authored,o.name
+              measure.append({"name":o.name,"uv_sha256":sha256(readback.tobytes()).hexdigest(),
+                              "seam_faces":wit["wrapped_faces"]})
+          assert len(measure)==28 and sum(x["seam_faces"] for x in measure)==224
+          with output.open("x",encoding="utf8") as f:
+              json.dump({"input_r9_sha256":saved["source_sha256"],"output_saved_cold_reopened_sha256":saved["output_sha256"],
+                "output_saved_cold_reopened_bytes":saved["output_bytes"],"scene_cameras_playheads":ss,
+                "exact_geometry_against_independent_static_r9":True,"sampled_nursery_templates":sorted(measure,key=lambda x:x["name"]),
+                "protected_material_users":saved["protected_base_material_users"],"rejected_hero_camera_excluded":True,
+                "form":"Yoshino Profile only","profile_original_mobile_camera_and_perch_equal":True,
+                "under_ordinary_git_private_cutoff":p.stat().st_size<100*1024**2,
+                "master_saved_in_scratch":True,"rendered_beauty":False,"app_verified":False},f,sort_keys=True,indent=2)
+          print("YOSHINO_PROFILE_NURSERY_COLD_REOPEN_OK",saved["output_sha256"],saved["output_bytes"],len(measure),flush=True)
+          PYPROFILE4
+          printf '%s  %s\n' 'e0e7556fa5810e076a696bbec6441c97c056138367b1526a6839e6e994b01679' "$base/input/cold_reopen_profile_nursery.py" | sha256sum --check --strict
+          docker build --tag yoshino-r10-profile-nursery:trixie "$base/docker"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --tmpfs /tmp:rw,size=768m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/out,dst=/out" yoshino-r10-profile-nursery:trixie bash -euo pipefail -c '
+              b=(blender --background --factory-startup --disable-autoexec -t 2 --python-exit-code 17)
+              python3 /input/baseline_profile_dna.py /input/R9-Profile.blend >/out/original.json
+              python3 /input/profile_bank_static_material.py /input/R9-Profile.blend >/out/original-material.json
+              python3 /input/profile_optics_perch_dna.py /input/R9-Profile.blend 06986040c73eb12faf343091e0fcce57f008abdf895978daa0e774b5d416773e >/out/original-optics-perch.json
+              {
+                printf "%s  %s\n" 8253a2b3eae4cd6159f592bc0f2b3b04bef7bc2c7cad773c612d3abc4ac4ce7c /out/original.json
+                printf "%s  %s\n" 55f0eb8d52b067424bf7a323ac2ad8b6c9a891b843d230e21071745870ad3eaf /out/original-material.json
+                printf "%s  %s\n" 43c7363d3c6c2a1f0441b6bd9d36eb6f5a59373300f740a678045db22c5dcfb0 /out/original-optics-perch.json
+              } | sha256sum --check --strict
+              "${b[@]}" /input/R9-Profile.blend --python /input/author_profile_nursery_parity.py -- \
+                --author /input/author_nursery_lenticels.py --studio-audit /input/nursery-native-no-save.json \
+                --profile-raw /out/original.json --bank-raw /out/original-material.json \
+                --profile-author-audit /out/reproduced-no-save-author.json --receipt /out/reproduced-parity.json
+              cmp /input/profile-native-parity.json /out/reproduced-parity.json
+              printf "%s  %s\n" 23819aeeee52575aed07ff7108f7809f97409e2462290efbb125251bd79c6738 /out/reproduced-no-save-author.json | sha256sum --check --strict
+              "${b[@]}" /input/R9-Profile.blend --python /input/save_profile_nursery_staged.py -- \
+                --author /input/author_nursery_lenticels.py --profile-wrapper /input/author_profile_nursery_parity.py \
+                --no-save /out/reproduced-parity.json --raw-no-save /out/reproduced-no-save-author.json \
+                --master /out/direct.blend --raw-author-receipt /out/direct-author.json --save-receipt /out/save.json
+              python3 /input/archive_wide.py /out/direct.blend /out/master.blend /out/pack.json 17 40
+              test "$(stat -c %s /out/master.blend)" -gt 0
+              test "$(stat -c %s /out/master.blend)" -lt 104857600
+              zstd --long=27 --quiet --decompress --stdout -- /out/direct.blend >/out/direct-native.bin
+              zstd --long=27 --quiet --decompress --stdout -- /out/master.blend >/out/packed-native.bin
+              cmp /out/direct-native.bin /out/packed-native.bin
+              digest="$(sha256sum /out/master.blend | cut -d" " -f1)"
+              python3 /input/profile_optics_perch_dna.py /out/master.blend "$digest" >/out/packed-optics-perch.json
+              cmp /out/original-optics-perch.json /out/packed-optics-perch.json
+            '
+          v="$base/out"
+          digest="$(sha256sum "$v/master.blend" | cut -d' ' -f1)"
+          d0="$(sha256sum "$v/direct.blend" | cut -d' ' -f1)"
+          decoded="$(sha256sum "$v/packed-native.bin" | cut -d' ' -f1)"
+          bytes="$(stat -c %s "$v/master.blend")"
+          jq -e --arg d "$digest" --arg d0 "$d0" --arg native "$decoded" --argjson n "$bytes" \
+            '.archive_sha256==$d and .input_sha256==$d0 and .native_uncompressed_sha256==$native and .bytes==$n and
+             .compression_level==17 and .chunk_target_mib==40' "$v/pack.json" >/dev/null
+          jq -e --arg d "$d0" '.form=="Profile" and .output_sha256==$d and .templates==28 and .uv_wrap_faces==224 and
+            (.protected_base_material_users|length)==13 and .master_saved and .geometry_coordinate_topology_transform_native_equality and
+            .protected_cameras_and_frames and (.native_beauty_evaluated|not) and (.displacement|not)' "$v/direct-author.json" >/dev/null
+          jq --arg d "$digest" --argjson n "$bytes" \
+            '. + {direct_author_output_sha256:.output_sha256,direct_author_output_bytes:.output_bytes,output_sha256:$d,output_bytes:$n,lossless_repacked:true}' \
+            "$v/direct-author.json" >"$v/cold-input.json"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --tmpfs /tmp:rw,size=768m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/out,dst=/out" yoshino-r10-profile-nursery:trixie \
+            blender --background --factory-startup --disable-autoexec -t 2 /out/master.blend \
+              --python-exit-code 17 --python /input/cold_reopen_profile_nursery.py -- \
+              /out/original.json /input/author_nursery_lenticels.py /out/cold-input.json \
+              /out/cold.json /out/reproduced-parity.json /input/author_profile_nursery_parity.py
+          jq -e --arg d "$digest" --argjson n "$bytes" \
+            '.form=="Yoshino Profile only" and .output_saved_cold_reopened_sha256==$d and
+             .output_saved_cold_reopened_bytes==$n and .exact_geometry_against_independent_static_r9 and
+             .profile_original_mobile_camera_and_perch_equal and .rejected_hero_camera_excluded and
+             (.sampled_nursery_templates|length)==28 and
+             .scene_cameras_playheads["Fork / Portrait"]=={camera:"Profile | 390 × 844",frame:203,subframe:0} and
+             (.rendered_beauty|not) and (.app_verified|not)' "$v/cold.json" >/dev/null
+          jq -n --arg source "$SOURCE_COMMIT" --arg trigger "$GITHUB_SHA" --arg digest "$digest" --argjson bytes "$bytes" \
+            --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --slurpfile author "$v/direct-author.json" --slurpfile cold "$v/cold.json" \
+            --slurpfile cold_input "$v/cold-input.json" --slurpfile codec "$v/pack.json" \
+            --slurpfile lens "$v/packed-optics-perch.json" --slurpfile proof "$v/reproduced-parity.json" \
+            '{scope:"Profile-only nursery cork, exact original portrait optics and native perch geometry preserved. No Studio change, rejected hero camera, animation replay verification, artwork approval, beauty or app claim.",
+              source_commit:$source,workflow_commit:$trigger,run:$run,master_sha256:$digest,master_bytes:$bytes,
+              serialization:"Master hash identifies the hosted packed binary only.",
+              native_r9_static_geometry_sha256:"8253a2b3eae4cd6159f592bc0f2b3b04bef7bc2c7cad773c612d3abc4ac4ce7c",
+              native_r9_static_optics_and_perch_sha256:"43c7363d3c6c2a1f0441b6bd9d36eb6f5a59373300f740a678045db22c5dcfb0",
+              exact_profile_original_and_candidate_optics_perch_equal:true,
+              original_profile_optics_and_perch:$lens[0],
+              original_no_save_profile_native_proof_reproduced:$proof[0],
+              native_author:$author[0],cold_input:$cold_input[0],
+              lossless_codec:($codec[0]+{decoded_stream_byte_equality:true}),native_cold_reopen:$cold[0]}' >"$v/receipt.json"
+      - name: Publish only the under-cap Profile master and native receipt
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/yoshino-r10-profile-nursery"
+          git init -q "$base/publish"
+          cd "$base/publish"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone "/$MASTER_REPO_PATH" "/$RECEIPT_REPO_PATH" '/.gitattributes' '/assets/**/.gitattributes'
+          git -c protocol.version=2 fetch --no-tags --depth=32 --filter=blob:none origin refs/heads/main
+          git switch -q --detach FETCH_HEAD
+          git merge-base --is-ancestor "$GITHUB_SHA" HEAD
+          wf='.github/workflows/tree-r10-yoshino-profile-nursery-master.yml'
+          test "$(git rev-parse "HEAD:$wf")" = "$(git rev-parse "$GITHUB_SHA:$wf")"
+          while IFS="$(printf '\t')" read -r oid path; do
+            test "$(git rev-parse "HEAD:$path")" = "$oid"
+          done <"$base/pins"
+          test -z "$(git ls-tree --name-only HEAD "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH")"
+          test ! -e "$MASTER_REPO_PATH" && test ! -e "$RECEIPT_REPO_PATH"
+          test -z "$(git status --porcelain)"
+          mkdir -p "$(dirname "$MASTER_REPO_PATH")"
+          cp "$base/out/master.blend" "$MASTER_REPO_PATH"
+          cp "$base/out/receipt.json" "$RECEIPT_REPO_PATH"
+          git add --sparse -- "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH"
+          expected="$(printf '%s\n' "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH" | LC_ALL=C sort)"
+          test "$(git diff --cached --name-only | LC_ALL=C sort)" = "$expected"
+          for path in "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH"; do
+            test "$(git cat-file -s ":$path")" = "$(stat -c %s "$path")"
+            test "$(git rev-parse ":$path")" = "$(git hash-object --no-filters "$path")"
+          done
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Preserve the editable Yoshino Profile R10 nursery cork master'
+          test "$(git diff-tree --no-commit-id --name-only -r HEAD | LC_ALL=C sort)" = "$expected"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+          git rev-parse HEAD >"$base/published"
+      - name: Fresh public Git blobs, byte cmp, decoded equality and second native Profile reopen
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/yoshino-r10-profile-nursery"
+          commit="$(cat "$base/published")"
+          git init -q "$base/fresh-repo"
+          cd "$base/fresh-repo"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c protocol.version=2 fetch --no-tags --depth=32 --filter=blob:none origin refs/heads/main
+          git merge-base --is-ancestor "$commit" FETCH_HEAD
+          mkdir -p "$base/fresh" "$base/verify"
+          for path in "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH"; do
+            test "$(git rev-parse "$commit:$path")" = "$(git rev-parse "FETCH_HEAD:$path")"
+          done
+          git cat-file blob "$commit:$MASTER_REPO_PATH" >"$base/fresh/master.blend"
+          git cat-file blob "$commit:$RECEIPT_REPO_PATH" >"$base/fresh/receipt.json"
+          cmp "$base/out/master.blend" "$base/fresh/master.blend"
+          cmp "$base/out/receipt.json" "$base/fresh/receipt.json"
+          jq '.cold_input' "$base/fresh/receipt.json" >"$base/fresh/cold-input.json"
+          sha256sum "$base/fresh/master.blend" "$base/fresh/receipt.json"
+          digest="$(jq -r .master_sha256 "$base/fresh/receipt.json")"
+          decoded="$(jq -r .lossless_codec.native_uncompressed_sha256 "$base/fresh/receipt.json")"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --tmpfs /tmp:rw,size=768m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/fresh,dst=/fresh,readonly" \
+            --mount "type=bind,src=$base/verify,dst=/verify" yoshino-r10-profile-nursery:trixie bash -euo pipefail -c '
+              native="$(zstd --long=27 --quiet --decompress --stdout -- /fresh/master.blend | sha256sum | cut -d" " -f1)"
+              test "$native" = "$2"
+              python3 /input/baseline_profile_dna.py /input/R9-Profile.blend >/verify/original.json
+              printf "%s  %s\n" 8253a2b3eae4cd6159f592bc0f2b3b04bef7bc2c7cad773c612d3abc4ac4ce7c /verify/original.json | sha256sum --check --strict
+              python3 /input/profile_optics_perch_dna.py /fresh/master.blend "$1" >/verify/optics-perch.json
+              printf "%s  %s\n" 43c7363d3c6c2a1f0441b6bd9d36eb6f5a59373300f740a678045db22c5dcfb0 /verify/optics-perch.json | sha256sum --check --strict
+              blender --background --factory-startup --disable-autoexec -t 2 /fresh/master.blend \
+                --python-exit-code 17 --python /input/cold_reopen_profile_nursery.py -- \
+                /verify/original.json /input/author_nursery_lenticels.py /fresh/cold-input.json \
+                /verify/cold.json /input/profile-native-parity.json /input/author_profile_nursery_parity.py
+            ' -- "$digest" "$decoded"
+          cmp "$base/out/cold.json" "$base/verify/cold.json"
+          cmp "$base/out/original-optics-perch.json" "$base/verify/optics-perch.json"
+          jq -S '.native_cold_reopen' "$base/fresh/receipt.json" >"$base/verify/receipt-cold.json"
+          jq -S . "$base/verify/cold.json" >"$base/verify/fresh-cold.json"
+          cmp "$base/verify/receipt-cold.json" "$base/verify/fresh-cold.json"
+          printf 'VERIFIED YOSHINO PROFILE NURSERY %s %s bytes\n' "$commit" "$(stat -c %s "$base/fresh/master.blend")"
