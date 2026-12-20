@@ -1,0 +1,171 @@
+--- a/apps/android/app/src/offlineDemo/java/app/pulse/android/ReferenceReview.kt
++++ b/apps/android/app/src/offlineDemo/java/app/pulse/android/ReferenceReview.kt
+@@ -6,6 +6,7 @@
+ import app.pulse.data.local.PulseDatabase
+ import app.pulse.domain.model.*
+ import app.pulse.domain.repository.PulseRepository
++import app.pulse.protocol.checkedAsDetail
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.flow.MutableStateFlow
+ import kotlinx.coroutines.flow.asStateFlow
+@@ -32,7 +33,7 @@
+     private const val CREW="g_reference_qa_crew"
+     private const val STICKER_CONTEXT_PHOTO = "qa_sticker_context_photo"
+     private val media = mapOf(STICKER_CONTEXT_PHOTO to "street") + (0..3).associate { "qa_photo_$it" to art[it] } + (0..2).associate { "qa_group_photo_$it" to art[it] }
+-    private val storyIds = (0..3).associate { "qa_story_$it" to art[it] }
++    private val storyIds = (0..3).associate { "qa_story_$it" to art[it] } + mapOf("qa_own_story" to "dunes", "qa_viewed_second" to "street")
+     private val avatars = ReviewPhotoStudio.identityKeys.mapIndexed { index, key -> peer(index) to key }.toMap()
+     private val assets = art + ReviewPhotoStudio.identityKeys
+     // Normal avatar rendering accepts only content-address-shaped upload filenames.
+@@ -88,7 +89,7 @@
+             val members = listOf(ConversationMember(mine,owner.name,owner.color),ConversationMember(author,names[i],inks[i],avatar=avatars[author]?.let(::leaf)))
+             db.conversationDao().upsertAll(listOf(ConversationEntity(id=room(i),kind="DM",title=names[i],lastMessagePreview=last.body,
+                 lastMessageAuthorName=last.authorName,lastMessageKind=last.kind,lastActivityAt=last.createdAt,
+-                unreadCount=if(i==2)1 else 0,isPinned=false,isMuted=false,isArchived=false,memberIdsCsv="$mine,$author",
++                unreadCount=if(i==2)1 else 0,isPinned=false,isMuted=false,isArchived=i==6,memberIdsCsv="$mine,$author",
+                 memberNamesCsv="${owner.name},${names[i]}",accentColor=inks[i],streakCount=0,myDraft=null,isSelf=false,
+                 myManualUnread=false,streakAtRiskCount=0,streakLost=false,lastMessageMine=last.authorId==mine,lastMessageDeleted=false,
+                 lastMessageIsReply=false,lastMessageIsImage=false,lastMessageIsAudio=false,lastMessageIsFile=false,
+@@ -173,6 +174,125 @@
+                 if(replacement==null) editor.remove(room) else editor.putString(room,replacement.effect+"|"+replacement.id)
+                 check(editor.commit());check(composerTreatmentScope(room)==scope)
+             } } }
++        // QA only. The app's guard requires the disposable DEBUG package and denies INTERNET.
++        private val feedLikes=mutableSetOf<String>()
++
++        // Local synthetic histories only: no call starts, no service or transport.
++        private val callHistory by lazy { (0..2).map { i ->
++            val outgoing=i==1; val id=peer(i)
++            CallLogEntry("qa_history_"+i,room(i),if(outgoing)OWNER else id,if(outgoing)id else OWNER,
++                kind=if(i==2)CallKind.VIDEO else CallKind.VOICE,status=if(i==0)CallStatus.MISSED else CallStatus.COMPLETED,
++                durationSec=if(i==0)0L else (30L*i),startedAt=Instant.now().minusSeconds(600L*(i+1)).toString(),
++                outgoing=outgoing,peer=CallPeer(id,names[i],inks[i],avatars[id]?.let(::leaf)))
++        } }
++        override fun observeCallLog()=kotlinx.coroutines.flow.flowOf(if(owned())callHistory else emptyList())
++        override suspend fun refreshCallLog()=runCatching {check(owned());callHistory}
++        override suspend fun readUpdateInterests()=runCatching {
++            check(owned())
++            val rows=listOf(app.pulse.protocol.UpdateTopic("art","Art"),app.pulse.protocol.UpdateTopic("nature","Nature"),app.pulse.protocol.UpdateTopic("design","Design"))
++            app.pulse.protocol.UpdateInterests(rows,app.pulse.protocol.UpdateInterestReview(OWNER,1L,listOf("art","nature"))).checked(OWNER)
++        }
++        override suspend fun readUpdateManaged(kind:app.pulse.protocol.UpdateRelationKind,after:String?,revision:Long?)=runCatching {
++            check(owned() && after==null && revision==null)
++            val people=(if(kind==app.pulse.protocol.UpdateRelationKind.Following)listOf(0,1) else listOf(4)).map { i ->
++                app.pulse.protocol.UpdateManagedAccount(peer(i),app.pulse.protocol.UpdateAuthor(peer(i),names[i])) }
++            app.pulse.protocol.UpdateManagedPage(OWNER,kind.wire,1L,after,people).checked(OWNER,kind,after,revision)
++        }
++        override suspend fun readUpdateActivity(unread:Boolean,before:String?)=runCatching {
++            check(owned() && before==null)
++            val event=app.pulse.protocol.UpdateActivityEvent("qa_event_social_0","qa_own_social_0","reply",Instant.now().minusSeconds(3800).toString(),
++                actor=app.pulse.protocol.UpdateAuthor(peer(1),names[1]))
++            app.pulse.protocol.UpdateActivityWindow(OWNER,unread,before,listOf(event)).checked(OWNER,unread,before)
++        }
++        override suspend fun readUpdateReportHistory(request:app.pulse.protocol.UpdateReportReviewPage)=runCatching {
++            check(owned() && request.cursor.isEmpty() && request.after.isEmpty())
++            app.pulse.protocol.UpdateReportHistory(OWNER,request.cursor,request.after,
++                listOf(app.pulse.protocol.UpdateFiledReport("qa_reported_post","received",Instant.now().minusSeconds(26400).toString()))).checked(OWNER,request)
++        }
++        override suspend fun readUpdateCases(request:app.pulse.protocol.UpdateCaseRequest)=runCatching {
++            check(owned() && request.cursor.isEmpty());app.pulse.protocol.UpdateAuthorCases(OWNER,request.scope.wire,request.cursor,if(request.scope==app.pulse.protocol.UpdateCaseScope.Active)listOf(sampleCase) else emptyList()).checked(OWNER,request)
++        }
++        override suspend fun readUpdateRankControls()=runCatching {
++            check(owned());app.pulse.protocol.UpdateRankControls(OWNER,1L,listOf("bn","en"),false,false,false,true).checked(OWNER)
++        }
++
++        private fun qaTopics()=listOf(app.pulse.protocol.UpdateTopic("nature","Nature"), app.pulse.protocol.UpdateTopic("art","Art"))
++        private val sampleCase by lazy { app.pulse.protocol.UpdateAuthorCase("qa_own_case","954",true,"eligible",Instant.now().minusSeconds(19200).toString()) }
++        override suspend fun readUpdateCase(target:app.pulse.protocol.UpdateCaseTarget)=runCatching{
++            check(owned() && target==sampleCase.target)
++            app.pulse.protocol.UpdateAuthorCaseReceipt(OWNER,sampleCase).checked(OWNER,target)
++        }
++        override suspend fun readUpdatePostTopics()=runCatching{
++            check(owned());app.pulse.protocol.UpdatePostCatalog(OWNER,qaTopics()).checked(OWNER)
++        }
++        override suspend fun reviewRisingUpdates(request:app.pulse.protocol.UpdateTrendRequest)=runCatching{
++            check(owned() && request.valid() && request.cursor.isEmpty() && request.language.isEmpty())
++            val categories=if(request.topic.isEmpty())qaTopics() else qaTopics().filter{it.id==request.topic}
++            val posts=if(request.topic.isEmpty())emptyList() else feedNotes.take(2).filter{it.kind=="post" && it.audience=="public" && (request.openId.isEmpty() || it.id==request.openId)}.map{it.copy(topics=listOf(request.topic))}
++            app.pulse.protocol.UpdateTrendPage(OWNER,request.requestId,request.language,request.topic,request.cursor,request.openId,categories.map{app.pulse.protocol.UpdateRisingTopic(it.id,it.label)},posts).checked(OWNER,request)
++        }
++        override suspend fun readUpdateFollow(target:app.pulse.protocol.UpdateFollowTarget)=runCatching {
++            check(owned() && target.role=="author" && target.authorId==peer(0) && target.postId=="qa_press_1")
++            app.pulse.protocol.UpdateFollowCard(app.pulse.protocol.UpdateFollowReview(OWNER,target.authorId,target.postId,target.role,"following",true,1L),
++                app.pulse.protocol.UpdateAuthor(peer(0),names[0])).checked(OWNER,target)
++        }
++        override suspend fun readUpdateActivityDetail(event:app.pulse.protocol.UpdateActivityEvent)=runCatching{
++            check(owned() && event.eventId=="qa_event_social_0" && event.subjectId=="qa_own_social_0")
++            val own=qaNote(event.subjectId)
++            val response=app.pulse.protocol.UpdateNote(event.eventId,"reply","public","The next frame is my favourite.",event.createdAt,event.actor,nodded=false,saved=false,parentId=own.id)
++            app.pulse.protocol.UpdateActivityDetail(OWNER,event.eventId,event.subjectId,response,own).checked(OWNER,event)
++        }
++        override suspend fun readOwnedUpdate(post:String)=runCatching {
++            check(owned());val n=qaNote(post);check(n.author.id==OWNER)
++            app.pulse.protocol.UpdateOwnerEdit(OWNER,n.id,n.body,1L,emptyList()).checked(OWNER,post)
++        }
++        private val feedNotes by lazy {
++            fun writer(i:Int)=app.pulse.protocol.UpdateAuthor(peer(i),names[i],avatar=avatars[peer(i)]?.let(::leaf))
++            val stamp=Instant.now().minusSeconds(47*60)
++            fun note(id:String,i:Int,body:String,art:List<Pair<String,String>>,minutes:Long)=
++                app.pulse.protocol.UpdateNote(id,"post",if(i<2)"public" else "connections",body,
++                    stamp.minusSeconds(minutes*60).toString(),writer(i),nodded=false,saved=false,
++                    media=art.map{(key,label)->app.pulse.protocol.UpdateAttachment("qa_feed_"+key,"image/jpeg",label)})
++            listOf(note("qa_press_1",0,"The last light found the valley before we did.",listOf("valley" to "Valley after dusk"),0),
++                note("qa_press_2",1,"Two frames from the walk to the studio.",listOf("street" to "Street at dawn","dunes" to "Dune shadows"),12),
++                note("qa_press_3",2,"A quieter corner of the studio today.",emptyList(),21),
++                app.pulse.protocol.UpdateNote("qa_own_social_0","post","public","Field notes from my studio.",stamp.minusSeconds(1450).toString(),app.pulse.protocol.UpdateAuthor(OWNER,"Anuxeve Demo"),nodded=false,saved=false))
++        }
++        private fun qaNote(id:String)=feedNotes.single{it.id==id}.copy(nodded=id in feedLikes)
++        override fun boundUpdateReader():PulseRepository?=takeIf{owned()}
++        override suspend fun readUpdates(window:app.pulse.protocol.UpdateWindow):Result<app.pulse.protocol.UpdatePage> = runCatching {
++            check(owned());window.query()
++            val list=when(window.lane){app.pulse.protocol.UpdateLane.ForYou->feedNotes.sortedByDescending { it.author.id == OWNER };app.pulse.protocol.UpdateLane.Following->feedNotes.drop(1);app.pulse.protocol.UpdateLane.Saved->feedNotes.take(1)}.map{qaNote(it.id).let{n->if(window.lane==app.pulse.protocol.UpdateLane.Saved)n.copy(saved=true) else n}}
++            app.pulse.protocol.UpdatePage(OWNER,window.lane.wire,list,snapshot="qa_soft_inventory".takeIf{window.lane==app.pulse.protocol.UpdateLane.ForYou},
++                anchorId=window.anchor,anchorIndex=window.anchor?.let{id->list.indexOfFirst{it.id==id}.takeIf{it>=0}}).checked(OWNER,window)
++        }
++        override suspend fun updatesWaiting(head:String)=runCatching{check(owned());app.pulse.protocol.UpdateFreshness(OWNER,head,0,false)}
++        override suspend fun updatePicture(id:String,mime:String,poster:Boolean):Result<ByteArray> = runCatching {
++            check(owned() && mime=="image/jpeg" && !poster && feedNotes.any{n->n.media.any{it.id==id}})
++            bytes(id.removePrefix("qa_feed_"))
++        }
++        override suspend fun readDiscussionPost(root:String)=runCatching {check(owned());qaNote(root).checkedAsDetail(root)}
++        override suspend fun readUpdateThread(request:app.pulse.protocol.UpdateThreadWindow)=runCatching {
++            check(owned());val n=qaNote(request.root)
++            val parent=app.pulse.protocol.UpdateThreadHeader(n.id,n.kind,n.body,false,n.audience,n.author)
++            val items=listOf("I can see the light change.","That ridge almost disappears.","The walk was worth it.").mapIndexed{ i,body->
++                app.pulse.protocol.UpdateNote("qa_reply_"+i,"reply","public",body,n.createdAt,
++                    app.pulse.protocol.UpdateAuthor(peer(i+1),names[i+1]),parentId=n.id,nodded=false,saved=false)
++            }
++            app.pulse.protocol.UpdateThreadPage(OWNER,n.id,request.order.wire,request.cursor,parent,items).checked(OWNER,request)
++        }
++        override suspend fun markUpdate(post:String,signal:app.pulse.protocol.UpdateSignal,enabled:Boolean):Result<Unit> = runCatching {
++            check(owned() && signal==app.pulse.protocol.UpdateSignal.Nod && feedNotes.any{it.id==post})
++            if(enabled)feedLikes.add(post) else feedLikes.remove(post);Unit
++        }
++        override suspend fun pendingUpdatePublication():Result<String?> = runCatching{check(owned());null}
++        override suspend fun readUpdateDraft()=runCatching{check(owned());app.pulse.protocol.UpdateDraftWindow(OWNER,1L,app.pulse.protocol.UpdateDraftData(body="Light on the last stretch.",audience="connections",topics=listOf("nature")),emptyList()).checked(OWNER)}
++        override suspend fun searchPublicUpdates(request:app.pulse.protocol.UpdateSearchRequest)=runCatching {
++            check(owned() && request.valid())
++            val rows=feedNotes.filter{it.audience=="public" && it.body.contains(request.query,true) && (request.openId.isEmpty() || it.id==request.openId)}
++            app.pulse.protocol.UpdateSearchPage(viewerId=OWNER,requestId=request.requestId,requestedCursor=request.cursor,openId=request.openId,items=rows).checked(OWNER,request)
++        }
++        override suspend fun liveUpdatesStories()=stories()
+         override fun boundChatPhoto():PulseRepository?=takeIf { owned() }
+         override fun boundStoryComposer():PulseRepository?=takeIf { owned() }
+         override fun boundProfileAvatar():PulseRepository?=takeIf { owned() }
+@@ -196,9 +316,13 @@
+         }
+         override suspend fun stories():Result<List<StoryGroup>> = runCatching {
+             check(owned());val now=System.currentTimeMillis()
+-            art.indices.map { i -> StoryGroup(StoryUser(peer(i),names[i],color=inks[i]),false,false,listOf(
+-                StoryItem("qa_story_$i","image",leaf(art[i]),caption="Field notes",background=inks[i],
+-                    createdAtEpochMs=now-3600000L,expiresAtEpochMs=now+7200000L))) }
++            listOf(StoryGroup(StoryUser(OWNER,"Anuxeve Demo",color="emerald"),true,false,listOf(
++                StoryItem("qa_own_story","image",leaf("dunes"),caption="Notes from my desk",createdAtEpochMs=now-4000000L,expiresAtEpochMs=now+7200000L)))) +
++            art.indices.map { i ->
++                val first=StoryItem("qa_story_$i","image",leaf(art[i]),caption=if(i==0)"Valley in the blue hour" else "A new field note",
++                    background=inks[i],viewedByMe=i==0,createdAtEpochMs=now-3600000L,expiresAtEpochMs=now+7200000L)
++                val second=first.copy(id="qa_viewed_second",imagePath=leaf("street"),caption="Street lights after rain",viewedByMe=true,createdAtEpochMs=now-1800000L)
++                StoryGroup(StoryUser(peer(i),names[i],color=inks[i]),false,i==0,if(i==0)listOf(first,second) else listOf(first)) }
+         }
+         override suspend fun users(query:String):Result<List<User>> = runCatching { check(owned());names.indices.map(::member).filter { it.name.contains(query,true) } }
+         override suspend fun userProfile(userId:String):Result<UserProfile> = runCatching {
