@@ -1,0 +1,285 @@
+name: Check one native Magnolia R10 Profile still
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r11-magnolia-profile-visual-proof.yml']
+
+permissions:
+  contents: read
+concurrency:
+  group: tree-r11-native-visual-proof
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: github.event_name == 'push' && github.run_attempt == 1 && github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Read pinned signed runtime and exact Magnolia Profile source
+        timeout-minutes: 3
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2, same as R9 visual proof
+        with:
+          ref: 'e61e1e44f10e8cec011ff05e6fff7f66e6aea969'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/r10/magnolia/Master/Magnolia-R10-Lower-Bough-Succession.blend
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+      - name: Pin exact bytes and build the proven signed offline renderer
+        timeout-minutes: 6
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/magnolia-r11-visual"
+          mkdir -p "$base/input" "$base/render" "$base/docker"
+          dockerfile=assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+          master=assets/tree-birds/tree/reconstruction/r10/magnolia/Master/Magnolia-R10-Lower-Bough-Succession.blend
+          test "$(git rev-parse HEAD)" = e61e1e44f10e8cec011ff05e6fff7f66e6aea969
+          test "$(git hash-object --no-filters "$dockerfile")" = 0a8099dcdebbd979d68df66c19e1918063b63dbf
+          test "$(git hash-object --no-filters "$master")" = fe4bbe439e58b1a793a4e696d2ec31e64f81e1a4
+          test "$(stat -c %s "$master")" = 103964138
+          printf '%s  %s\n' 9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7 "$master" \
+            | sha256sum -c --strict
+          cp "$master" "$base/input/magnolia-r10.blend"
+          cp "$dockerfile" "$base/docker/Dockerfile"
+          printf '%s\n' 'RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-pil=11.1.0-5+deb13u4' >> "$base/docker/Dockerfile"
+          docker build --platform linux/amd64 --tag magnolia-r11-visual:trixie "$base/docker"
+          cat > "$base/input/render.py" <<'NATIVE_RENDER'
+          
+          """One signed-runtime, original-camera R10 Magnolia Profile still; never saves .blend."""
+          from hashlib import file_digest
+          import json
+          import sys
+          from pathlib import Path
+          
+          import bpy
+          from bpy_extras.object_utils import world_to_camera_view
+          from mathutils import Vector
+          import numpy as np
+          
+          phase,=sys.argv[sys.argv.index("--")+1:]
+          assert phase in ("inspect","render")
+          assert bpy.app.version==(4,3,2)
+          PARENT="e61e1e44f10e8cec011ff05e6fff7f66e6aea969"
+          SHA="9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7"
+          BLOB="fe4bbe439e58b1a793a4e696d2ec31e64f81e1a4"
+          master=Path(bpy.data.filepath)
+          assert master.stat().st_size==103964138
+          with master.open("rb") as f:
+              assert file_digest(f,"sha256").hexdigest()==SHA
+          s=bpy.data.scenes["04 • Anuxeve | Light-trained form"]
+          bpy.context.window.scene=s
+          s.frame_set(3770)
+          r=s.render
+          assert r.engine=="CYCLES" and (r.resolution_x,r.resolution_y)==(752,1482)
+          assert bpy.context.view_layer.name=="ViewLayer"
+          assert s.camera is not None and s.camera.name=="Grove • full profile"
+          assert s.world and s.world.name=="Meadow • cool skylight"
+          assert not s.use_nodes and r.film_transparent
+          assert s.view_settings.view_transform=="AgX"
+          d=bpy.context.evaluated_depsgraph_get()
+          cam=s.camera.evaluated_get(d)
+          assert cam.data.type=="PERSP"
+          dims=(203,400)
+          
+          trunk,=[x for x in s.objects if x.get("V67 ID")=="trunk"]
+          assert trunk.name=="P / trunk"
+          o=trunk.evaluated_get(d)
+          assert not o.hide_render and o.visible_camera
+          raw=np.empty(len(o.data.vertices)*3,dtype="<f4")
+          o.data.vertices.foreach_get("co",raw)
+          mat=np.asarray(o.matrix_world,dtype=float)
+          vv=raw.reshape(-1,3)@mat[:3,:3].T+mat[:3,3]
+          assert 5.5<np.ptp(vv[:,2])<6.
+          eye=cam.matrix_world.translation
+          witnesses=[]
+          for desired_z in (1.4,1.83,2.27,2.71,3.18,3.65,4.06,4.44,4.84):
+              ids=np.argsort(np.abs(vv[:,2]-desired_z))[:22]
+              center=Vector(np.median(vv[ids],axis=0))
+              direct=center-eye
+              if direct.length<=0.1:
+                  continue
+              ok,hit,_,_,obj,_=s.ray_cast(d,eye,direct.normalized(),distance=direct.length+0.3)
+              if not ok or obj.original.name!=trunk.name:
+                  continue
+              q=world_to_camera_view(s,cam,hit)
+              if not (.04<q.x<.96 and .04<q.y<.96 and q.z>0):
+                  continue
+              px=[float(q.x*dims[0]),float((1.-q.y)*dims[1])]
+              if all(abs(row["profile_px"][1]-px[1])>=7 for row in witnesses):
+                  witnesses.append({"profile_px":px,"native_hit_world_m":list(hit),"stem_id":obj.original.name})
+          assert len(witnesses)>=5,("not enough original native trunk witnesses",len(witnesses))
+          lights=sorted((o.name,o.data.type,o.data.energy,tuple(o.data.color),
+                         tuple(tuple(float(x) for x in row) for row in o.matrix_world),bool(o.hide_render)) for o in s.objects if o.type=="LIGHT")
+          original={"asset_commit":PARENT,"asset_sha256":SHA,"asset_git_blob":BLOB,"asset_bytes":master.stat().st_size,
+            "scene":s.name,"frame":s.frame_current,"original_camera":cam.original.name,"view_layer":bpy.context.view_layer.name,
+            "native_camera_matrix_world":[list(q) for q in cam.matrix_world],
+            "native_camera_optics":{k:getattr(cam.data,k) for k in ("lens","type","shift_x","shift_y","sensor_fit","sensor_width","sensor_height","clip_start","clip_end")},
+            "native_view":{"transform":s.view_settings.view_transform,"look":s.view_settings.look,
+                           "exposure":s.view_settings.exposure,"gamma":s.view_settings.gamma},
+            "authored_world":s.world.name,"authored_film_transparent":r.film_transparent,"authored_lights":lights,
+            "active_trunk_hit_witnesses":witnesses,"native_source_resolution":[r.resolution_x,r.resolution_y],
+            "native_crop_expected_dimensions":list(dims),"blender":bpy.app.version_string,"source_saved":False}
+          # Round-trip makes tuple/list formatting unambiguous across fresh Blender runs.
+          original=json.loads(json.dumps(original,sort_keys=True))
+          out=Path("/render")
+          receipt=out/"original-camera.json"
+          print("MAGNOLIA_PROFILE_ORIGINAL "+json.dumps(original,sort_keys=True),flush=True)
+          if phase=="inspect":
+              with receipt.open("x") as f:
+                  json.dump(original,f,indent=2,sort_keys=True);f.write("\n")
+          else:
+              assert original==json.loads(receipt.read_text()),"original native framing, lights or evaluated stem witnesses differed"
+              assert not (out/"Profile-f3770.native.png").exists()
+              # Change render throughput only; no camera, light, world, compositor,
+              # active scene dependency, material or color/view transform is edited.
+              r.resolution_percentage=27
+              assert (r.resolution_x*27//100,r.resolution_y*27//100)==dims
+              r.use_stamp=False
+              r.use_persistent_data=False
+              r.threads_mode="FIXED";r.threads=2
+              r.image_settings.file_format="PNG";r.image_settings.color_mode="RGBA";r.image_settings.color_depth="8"
+              r.filepath=str(out/"Profile-f3770.native.png")
+              c=s.cycles;c.device="CPU";c.samples=12;c.seed=29;c.use_animated_seed=False;c.use_denoising=False;c.max_bounces=4
+              assert bpy.context.scene.camera==s.camera and s.camera.name==original["original_camera"]
+              assert bpy.ops.render.render(write_still=True,layer=bpy.context.view_layer.name)=={"FINISHED"}
+              assert Path(r.filepath).is_file()
+              print("MAGNOLIA_PROFILE_NATIVE_RENDER_DONE",flush=True)
+          NATIVE_RENDER
+          cat > "$base/input/verify.py" <<'PIXEL_GATE'
+          
+          """Validate finished native PNGs; copy only unchanged accepted native output."""
+          import argparse
+          from hashlib import file_digest
+          import json
+          from pathlib import Path
+          import shutil
+          
+          from PIL import Image
+          import numpy as np
+          
+          def sha(p):
+              with p.open("rb") as f:
+                  return file_digest(f,"sha256").hexdigest()
+          
+          def proof(path,meta):
+              if not path.is_file() or not 2000<=path.stat().st_size<=2_000_000:
+                  raise ValueError("no eligible native PNG bytes")
+              with Image.open(path) as p:
+                  if p.format!="PNG":
+                      raise ValueError("native result is not PNG")
+                  p.verify()
+              with Image.open(path) as p:
+                  x=np.asarray(p.convert("RGBA"),dtype=float)
+              shape=(400,203,4)
+              if x.shape!=shape or meta["native_crop_expected_dimensions"]!=[203,400]:
+                  raise ValueError("native camera framing dimensions did not survive")
+              if (meta["scene"],meta["frame"],meta["original_camera"],meta["view_layer"],meta["asset_sha256"])!=(
+                    "04 • Anuxeve | Light-trained form",3770,"Grove • full profile","ViewLayer",
+                    "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7"):
+                  raise ValueError("unexpected frame, lens, active scene, or asset provenance")
+              alb=x[:,:,:3]@np.array([.2126,.7152,.0722])
+              a=x[:,:,3]
+              seen=float(np.mean(a>24))
+              # Neutral-paper composition is used for numeric visibility only. The native
+              # transparent output is never edited, normalized, cropped or composited.
+              gray=alb*(a/255.)+237.*(1.-a/255.)
+              if seen<=.001 or float(np.std(gray))<=1.2:
+                  raise ValueError("effectively blank native output")
+              checks=[]
+              for hit in meta["active_trunk_hit_witnesses"]:
+                  if hit["stem_id"]!="P / trunk":
+                      raise ValueError("unverified active native stem witness")
+                  x0,y0=np.rint(hit["profile_px"]).astype(int)
+                  if x0<9 or x0>=194 or y0<9 or y0>=391:
+                      raise ValueError("native ray witness outside testable interior")
+                  inner=(slice(y0-2,y0+3),slice(x0-2,x0+3))
+                  area=a[inner]>96
+                  center=alb[inner][area]
+                  ring_a=a[y0-8:y0+9,x0-8:x0+9].copy()
+                  ring_image=gray[y0-8:y0+9,x0-8:x0+9]
+                  keep=np.ones((17,17),dtype=bool);keep[5:12,5:12]=False
+                  if not len(center):
+                      checks.append({"xy":[int(x0),int(y0)],"passes":False,"stem_px":0})
+                      continue
+                  mid=float(np.median(center))
+                  # Accept either a visible alpha silhouette boundary, or sufficient
+                  # native luminance contrast against the nearby opaque context.
+                  matte_fraction=float(np.mean(ring_a[keep]<32))
+                  around=float(np.median(ring_image[keep]))
+                  passes=5.<mid<249. and (matte_fraction>=.1 or abs(mid-around)>6.)
+                  checks.append({"xy":[int(x0),int(y0)],"passes":bool(passes),"stem_px":int(len(center)),
+                                 "luma_median":mid,"transparent_surround":matte_fraction})
+              passed=sum(i["passes"] for i in checks)
+              if len(checks)<5 or passed < max(4,(len(checks)+1)//2):
+                  raise ValueError(f"only {passed}/{len(checks)} projected actual stem positions were visibly legible")
+              return {"png_resolution":[203,400],"native_alpha_coverage":seen,
+                      "neutral_numeric_luma_stddev":float(np.std(gray)),"actual_stem_witnesses_visible":passed,
+                      "actual_stem_witnesses_total":len(checks),"stem_pixel_checks":checks}
+          
+          def main():
+              ap=argparse.ArgumentParser()
+              ap.add_argument("--render",type=Path,required=True)
+              ap.add_argument("--accepted",type=Path,required=True)
+              a=ap.parse_args()
+              original=json.loads((a.render/"original-camera.json").read_text())
+              body=a.render/"Profile-f3770.native.png"
+              visibility=proof(body,original)
+              receipt={"schema":"anuxeve.magnolia-native-profile-visual-trial.v1",
+                "scope":"Single direct low-resolution native f3770 Profile still, not beauty acceptance, three-age comparison, complete species, app build, deployment, or source change.",
+                "original_scene_camera":original,"automatic_pixel_acceptance":visibility,
+                "pixels_edited":False,"master_saved":False,"native_render":{"samples":12,"denoised":False,"max_bounces":4},
+                "native_png_sha256":sha(body),"native_png_bytes":body.stat().st_size}
+              # No upload-eligible directory or files exist before all checks pass.
+              a.accepted.mkdir(exist_ok=False)
+              dest=a.accepted/body.name
+              shutil.copyfile(body,dest)
+              assert sha(dest)==receipt["native_png_sha256"]
+              with (a.accepted/"Profile-f3770.native.receipt.json").open("x") as f:
+                  json.dump(receipt,f,indent=2,sort_keys=True);f.write("\n")
+              print("MAGNOLIA_PROFILE_NATIVE_VISUAL_ADMITTED",receipt["native_png_sha256"],receipt["native_png_bytes"],flush=True)
+          if __name__=="__main__": main()
+          PIXEL_GATE
+      - name: Check original optics, render once, and reject unusable pixels
+        id: proof
+        timeout-minutes: 7
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/magnolia-r11-visual"
+          avail="$(awk '$1=="MemTotal:" { print $2 }' /proc/meminfo)"
+          test "$avail" -ge 12582912  # Refuse a runner below 12 GiB physical memory.
+          printf 'MAGNOLIA_PROFILE_HOST_MEMORY_KIB %s\n' "$avail"
+          docker run --rm --network none --platform linux/amd64 --read-only \
+            --cap-drop ALL --security-opt=no-new-privileges \
+            --memory=11g --memory-swap=11g --user "$(id -u):$(id -g)" \
+            --env HOME=/tmp --env TMPDIR=/tmp --env OPENBLAS_NUM_THREADS=1 \
+            --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=512m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/render,dst=/render" \
+            magnolia-r11-visual:trixie bash -euo pipefail -c '
+              test ! -e /render/admitted
+              timeout --kill-after=10s 60s blender --background --factory-startup --disable-autoexec -t 2 \
+                /input/magnolia-r10.blend --python-exit-code 17 --python /input/render.py -- inspect
+              timeout --kill-after=15s 170s blender --background --factory-startup --disable-autoexec -t 2 \
+                /input/magnolia-r10.blend --python-exit-code 17 --python /input/render.py -- render
+              python3 /input/verify.py --render /render --accepted /render/admitted
+            '
+          test "$(find "$base/render/admitted" -maxdepth 1 -type f | wc -l)" = 2
+          test "$(sha256sum "$base/render/admitted/Profile-f3770.native.png" | cut -d' ' -f1)" = \
+               "$(jq -er .native_png_sha256 "$base/render/admitted/Profile-f3770.native.receipt.json")"
+          printf 'accepted=yes\n' >> "$GITHUB_OUTPUT"
+      - name: Retain only the admitted native still and receipt
+        if: success() && steps.proof.outputs.accepted == 'yes'
+        timeout-minutes: 2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: magnolia-r10-profile-f3770-admitted-native-still
+          path: |
+            ${{ runner.temp }}/magnolia-r11-visual/render/admitted/Profile-f3770.native.png
+            ${{ runner.temp }}/magnolia-r11-visual/render/admitted/Profile-f3770.native.receipt.json
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 0
