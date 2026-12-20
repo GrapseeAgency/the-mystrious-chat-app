@@ -1,0 +1,429 @@
+{
+  "assets": {
+    "Maple-R11-matched-bark-detail.png": {
+      "bytes": 56781,
+      "sha256": "aa975cb09b608f821c935100d0a6af099d165c721e77154bbf52410a12640ea7"
+    },
+    "Maple-R11-matched-native-bark.png": {
+      "bytes": 103075,
+      "sha256": "16234df30d3307528c68f6cb1356da2dbef47c303225af030cf9c25f66cc71b7"
+    },
+    "README.md": {
+      "bytes": 3704,
+      "sha256": "7b0e5580e0edde6ea6a6d955ea82ace580c72c4c6715c82e67ec148b2c27733f"
+    },
+    "Source/compare_maple_native_visual.py": {
+      "bytes": 7203,
+      "sha256": "0b2835457c546c8d62b6a0ca54f4ed91d58fbc05a8736f8421658c3738735061"
+    },
+    "Source/make_maple_visual_detail.py": {
+      "bytes": 3310,
+      "sha256": "67b2f46b85de2048038576aa72bbe7c7faddeb9bb5b4482e3162eda7a8527340"
+    },
+    "Source/witness_maple_native_visual.py": {
+      "bytes": 17073,
+      "sha256": "3fd91ba51e379aeb1c55391c7c49077f296efb24d2952e95af2ce3de4b66acc1"
+    },
+    "matched-camera.json": {
+      "bytes": 6093,
+      "sha256": "e7a4690d2ce60d1b58a6fa650e004b29945628dddd5069efe36b62fc718e14a9"
+    }
+  },
+  "blender": "4.3.2",
+  "board_original_color": true,
+  "detail": {
+    "crop_xyxy_exact_native_pixels": [
+      215,
+      149,
+      345,
+      239
+    ],
+    "enlargement": 4,
+    "method": "nearest-neighbor with no color transform; same crop all four raw renders",
+    "native_signal_receipt_sha256": "78ba0e03141a6528ba7d8f979b3cd76772cda0b9dc54cee36b685d0f7f9bde40",
+    "sha256": "aa975cb09b608f821c935100d0a6af099d165c721e77154bbf52410a12640ea7"
+  },
+  "diagnostic_renders": {
+    "r10": {
+      "emergence": {
+        "beauty": {
+          "bytes": 158551,
+          "name": "emergence.png",
+          "sha256": "198dce1f4f9209057ab9242b25b6830f2944b658f5b26ed05b9b783c26981502"
+        },
+        "camera_world_matrix": [
+          [
+            -0.1226111352443695,
+            0.20498494803905487,
+            0.9710549116134644,
+            0.7249640822410583
+          ],
+          [
+            -0.5847083926200867,
+            -0.8055179715156555,
+            0.09621215611696243,
+            -0.09378979355096817
+          ],
+          [
+            0.8019242286682129,
+            -0.5559873580932617,
+            0.21862190961837769,
+            0.8081293702125549
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame": 345.7090379904073,
+        "geometry": {
+          "parent": "282caeda7ca09180309785f5823bd4ba27e52c63ddfe7206109bada437dae37f",
+          "target": "d8e518cf06b29b4adbb58294f949e949a0e8807f4fc554fff01bfed89d3aec37"
+        },
+        "id_masks": {
+          "parent": {
+            "bytes": 2749,
+            "name": "emergence-parent-0345.png",
+            "sha256": "8dcac2ad719a60a163325715dd9570821d887002e8cee0ab7e352921b4c833ac"
+          },
+          "target": {
+            "bytes": 3304,
+            "name": "emergence-target-0345.png",
+            "sha256": "60ca8bb8a30214b572184a33581d9f48d99d950ade2c8c5cb8ab0b9153e16c9f"
+          }
+        },
+        "parent_fields": {
+          "bark_birth": {
+            "max": 307.1776428222656,
+            "min": 304.45263671875,
+            "sha256": "98bd57e1878eb76d06c64f481424448f744ef10fe099efe0c9a09256d12134be"
+          },
+          "bark_light": {
+            "max": 0.9114777445793152,
+            "min": 0.25580254197120667,
+            "sha256": "e849a70bf06f5f7a1d21c1f4bdf3866df274569e36cc9b2fd904aa87b6351ef3"
+          }
+        }
+      },
+      "later": {
+        "beauty": {
+          "bytes": 163851,
+          "name": "later.png",
+          "sha256": "3c5448cb6b5327bc8ba58791c1a7a480f9be3867e755a323459688099012b292"
+        },
+        "camera_world_matrix": [
+          [
+            -0.1226111352443695,
+            0.20498494803905487,
+            0.9710549116134644,
+            0.7249640822410583
+          ],
+          [
+            -0.5847083926200867,
+            -0.8055179715156555,
+            0.09621215611696243,
+            -0.09378979355096817
+          ],
+          [
+            0.8019242286682129,
+            -0.5559873580932617,
+            0.21862190961837769,
+            0.8081293702125549
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame": 387.2090379904073,
+        "geometry": {
+          "parent": "3292e132b5260b9400f5a06b628d6dc7a116cbed5eab4ec47d686eb96615c805",
+          "target": "67a351d725cd59feffa8666aedb476c1ae20439535dc0f23287a7c2eeec755a6"
+        },
+        "id_masks": {
+          "parent": {
+            "bytes": 2902,
+            "name": "later-parent-0387.png",
+            "sha256": "2c2ebb7462a49349cf00669c59447889ca7808a0e5c6983c3e4b8b469df0bd5a"
+          },
+          "target": {
+            "bytes": 3398,
+            "name": "later-target-0387.png",
+            "sha256": "27cc25612d0416b748f12fa8b70f0844cda8d5b921d3e1045bac3faf0998fd76"
+          }
+        },
+        "parent_fields": {
+          "bark_birth": {
+            "max": 307.1776428222656,
+            "min": 304.45263671875,
+            "sha256": "98bd57e1878eb76d06c64f481424448f744ef10fe099efe0c9a09256d12134be"
+          },
+          "bark_light": {
+            "max": 0.9114777445793152,
+            "min": 0.25580254197120667,
+            "sha256": "e849a70bf06f5f7a1d21c1f4bdf3866df274569e36cc9b2fd904aa87b6351ef3"
+          }
+        }
+      }
+    },
+    "r11": {
+      "emergence": {
+        "beauty": {
+          "bytes": 157997,
+          "name": "emergence.png",
+          "sha256": "3681d5bc857def59376e270d009c3c1e85cb47634c6aa63c37b01cac75f1fff0"
+        },
+        "camera_world_matrix": [
+          [
+            -0.1226111352443695,
+            0.20498494803905487,
+            0.9710549116134644,
+            0.7249640822410583
+          ],
+          [
+            -0.5847083926200867,
+            -0.8055179715156555,
+            0.09621215611696243,
+            -0.09378979355096817
+          ],
+          [
+            0.8019242286682129,
+            -0.5559873580932617,
+            0.21862190961837769,
+            0.8081293702125549
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame": 345.7090379904073,
+        "geometry": {
+          "parent": "282caeda7ca09180309785f5823bd4ba27e52c63ddfe7206109bada437dae37f",
+          "target": "d8e518cf06b29b4adbb58294f949e949a0e8807f4fc554fff01bfed89d3aec37"
+        },
+        "id_masks": {
+          "parent": {
+            "bytes": 2749,
+            "name": "emergence-parent-0345.png",
+            "sha256": "f7ce5e5beaf9f3c275f9fdfcf9ed197a3d064aa6779a1d680afd1aa8b15b2dae"
+          },
+          "target": {
+            "bytes": 3304,
+            "name": "emergence-target-0345.png",
+            "sha256": "3620c2ab63ce0807f180c054a7b7749ec25a2bd8ffa30e86a38939d52afc456b"
+          }
+        },
+        "parent_fields": {
+          "bark_birth": {
+            "max": 307.1776428222656,
+            "min": 304.45263671875,
+            "sha256": "98bd57e1878eb76d06c64f481424448f744ef10fe099efe0c9a09256d12134be"
+          },
+          "bark_light": {
+            "max": 0.9114777445793152,
+            "min": 0.25580254197120667,
+            "sha256": "e849a70bf06f5f7a1d21c1f4bdf3866df274569e36cc9b2fd904aa87b6351ef3"
+          }
+        }
+      },
+      "later": {
+        "beauty": {
+          "bytes": 162968,
+          "name": "later.png",
+          "sha256": "23df68a334b6bc14157deaea8008347373e7dbbfb78a5d399fbb97b092fa42e4"
+        },
+        "camera_world_matrix": [
+          [
+            -0.1226111352443695,
+            0.20498494803905487,
+            0.9710549116134644,
+            0.7249640822410583
+          ],
+          [
+            -0.5847083926200867,
+            -0.8055179715156555,
+            0.09621215611696243,
+            -0.09378979355096817
+          ],
+          [
+            0.8019242286682129,
+            -0.5559873580932617,
+            0.21862190961837769,
+            0.8081293702125549
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame": 387.2090379904073,
+        "geometry": {
+          "parent": "3292e132b5260b9400f5a06b628d6dc7a116cbed5eab4ec47d686eb96615c805",
+          "target": "67a351d725cd59feffa8666aedb476c1ae20439535dc0f23287a7c2eeec755a6"
+        },
+        "id_masks": {
+          "parent": {
+            "bytes": 2902,
+            "name": "later-parent-0387.png",
+            "sha256": "dedeebf96770c0da08079e99a3c0a4749765eb0eda01ad960d06d1d62a300cd5"
+          },
+          "target": {
+            "bytes": 3398,
+            "name": "later-target-0387.png",
+            "sha256": "fcba96c4dba726ff805b10537503aff5d252da45f58f7f4af6b0bb549f71d1a9"
+          }
+        },
+        "parent_fields": {
+          "bark_birth": {
+            "max": 307.1776428222656,
+            "min": 304.45263671875,
+            "sha256": "98bd57e1878eb76d06c64f481424448f744ef10fe099efe0c9a09256d12134be"
+          },
+          "bark_light": {
+            "max": 0.9114777445793152,
+            "min": 0.25580254197120667,
+            "sha256": "e849a70bf06f5f7a1d21c1f4bdf3866df274569e36cc9b2fd904aa87b6351ef3"
+          }
+        }
+      }
+    }
+  },
+  "exact_geometry_pose_material_and_control_fields_verified": true,
+  "fixed_camera_manifest_sha256": "e7a4690d2ce60d1b58a6fa650e004b29945628dddd5069efe36b62fc718e14a9",
+  "fixed_light_manifest": true,
+  "native_archives": {
+    "r10": {
+      "commit": "c18a4c6a02b887535bb15e695cc252eaa9f68a58",
+      "sha256": "6f0cb704f9a9e36c4ec14cfac36fa57bee022b578bcfd5ada8077f1d9c0304c3"
+    },
+    "r11": {
+      "commit": "5593abf167cb595431aa0c5a9ca3071004fd7b8c",
+      "sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1"
+    }
+  },
+  "native_comparison_metrics": {
+    "emergence": {
+      "parent": {
+        "after_median_rgb": [
+          66.0,
+          40.0,
+          27.0
+        ],
+        "after_median_rgb_mean": 44.0,
+        "before_median_rgb": [
+          66.0,
+          40.0,
+          27.0
+        ],
+        "before_median_rgb_mean": 44.0,
+        "interior_pixels": 560,
+        "mask_intersection": 1005,
+        "mask_iou": 1.0,
+        "mask_union": 1005,
+        "mean_max_rgb_delta": 0.005357142857142857,
+        "median_max_rgb_delta": 0.0,
+        "p90_max_rgb_delta": 0,
+        "pixels_over_4": 0
+      },
+      "target": {
+        "after_median_rgb": [
+          86.0,
+          60.0,
+          38.0
+        ],
+        "after_median_rgb_mean": 61.333333333333336,
+        "before_median_rgb": [
+          84.0,
+          59.0,
+          39.0
+        ],
+        "before_median_rgb_mean": 61.0,
+        "interior_pixels": 3332,
+        "mask_intersection": 4731,
+        "mask_iou": 1.0,
+        "mask_union": 4731,
+        "mean_max_rgb_delta": 5.2938175270108045,
+        "median_max_rgb_delta": 4.0,
+        "p90_max_rgb_delta": 12,
+        "pixels_over_4": 984
+      }
+    },
+    "later": {
+      "parent": {
+        "after_median_rgb": [
+          67.0,
+          41.0,
+          28.0
+        ],
+        "after_median_rgb_mean": 45.0,
+        "before_median_rgb": [
+          67.0,
+          41.0,
+          28.0
+        ],
+        "before_median_rgb_mean": 45.0,
+        "interior_pixels": 802,
+        "mask_intersection": 1326,
+        "mask_iou": 1.0,
+        "mask_union": 1326,
+        "mean_max_rgb_delta": 0.0012468827930174563,
+        "median_max_rgb_delta": 0.0,
+        "p90_max_rgb_delta": 0,
+        "pixels_over_4": 0
+      },
+      "target": {
+        "after_median_rgb": [
+          86,
+          60,
+          38
+        ],
+        "after_median_rgb_mean": 61.666666666666664,
+        "before_median_rgb": [
+          81,
+          60,
+          40
+        ],
+        "before_median_rgb_mean": 60.333333333333336,
+        "interior_pixels": 3323,
+        "mask_intersection": 4751,
+        "mask_iou": 1.0,
+        "mask_union": 4751,
+        "mean_max_rgb_delta": 6.170628949744207,
+        "median_max_rgb_delta": 4,
+        "p90_max_rgb_delta": 13,
+        "pixels_over_4": 1487
+      }
+    }
+  },
+  "parent_control": "Wood b947e25426db16a330472a17",
+  "pass_identity": {
+    "parent_index": 52,
+    "scene": "Maple R11 | Native matched diagnostic",
+    "target_index": 51,
+    "view_layer": "ViewLayer"
+  },
+  "raw_assets_included": false,
+  "render_engine": "Cycles CPU",
+  "resolution": [
+    640,
+    440
+  ],
+  "samples": 20,
+  "schema": "maple-r11-matched-native-bark-evidence-v1",
+  "scope": "One isolated actual lateral and its unchanged native parent, one camera and light rig at two authored times. Both masters read-only. Four raw PNGs and object masks can be reproduced by the supplied script; the two boards contain no color enhancement.",
+  "stages": {
+    "emergence": 345.7090379904073,
+    "later": 387.2090379904073
+  },
+  "target": "Lateral | 0002 \u00b7 b947e25426db16a330472a17",
+  "whole_tree_or_profile_acceptance": false
+}

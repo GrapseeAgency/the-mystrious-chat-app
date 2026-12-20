@@ -1,0 +1,266 @@
+{
+  "schema": "maple-r11-matched-visible-lateral-v1",
+  "base_sha": "6f0cb704f9a9e36c4ec14cfac36fa57bee022b578bcfd5ada8077f1d9c0304c3",
+  "derivative_sha": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "target": "Lateral | 0002 \u00b7 b947e25426db16a330472a17",
+  "parent": "Wood b947e25426db16a330472a17",
+  "ages": [
+    345.7090379904073,
+    387.2090379904073
+  ],
+  "rig": {
+    "center": [
+      0.4398549497127533,
+      -0.12203846871852875,
+      0.7439402937889099
+    ],
+    "axes": [
+      [
+        -0.12261112034320831,
+        -0.5847085118293762,
+        0.8019241690635681
+      ],
+      [
+        0.20498517155647278,
+        -0.8055179119110107,
+        -0.5559873580932617
+      ],
+      [
+        0.9710549116134644,
+        0.09621234238147736,
+        0.21862202882766724
+      ]
+    ],
+    "distance": 0.2936076130699366,
+    "ortho_scale": 0.10485986181069165,
+    "clear_ring_fraction": [
+      1.0,
+      1.0
+    ],
+    "approx_typical_diameter_pixels": 9.696928281802393,
+    "angle": 165
+  },
+  "base_geometry_and_fields": [
+    {
+      "target": {
+        "fields": {},
+        "geometry_sha256": "d8e518cf06b29b4adbb58294f949e949a0e8807f4fc554fff01bfed89d3aec37",
+        "pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "visible": true,
+        "material": [
+          "Cortex | fine juvenile grain; no mature fissures"
+        ]
+      },
+      "parent": {
+        "fields": {
+          "bark_birth": {
+            "min": 304.45263671875,
+            "max": 307.1776428222656,
+            "sha256": "98bd57e1878eb76d06c64f481424448f744ef10fe099efe0c9a09256d12134be"
+          },
+          "bark_light": {
+            "min": 0.25580254197120667,
+            "max": 0.9114777445793152,
+            "sha256": "e849a70bf06f5f7a1d21c1f4bdf3866df274569e36cc9b2fd904aa87b6351ef3"
+          }
+        },
+        "geometry_sha256": "282caeda7ca09180309785f5823bd4ba27e52c63ddfe7206109bada437dae37f",
+        "pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.36087438464164734
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.03773172199726105
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.7169074416160583
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "visible": true,
+        "material": [
+          "Cortex | fine juvenile grain; no mature fissures"
+        ]
+      }
+    },
+    {
+      "target": {
+        "fields": {},
+        "geometry_sha256": "67a351d725cd59feffa8666aedb476c1ae20439535dc0f23287a7c2eeec755a6",
+        "pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "visible": true,
+        "material": [
+          "Cortex | fine juvenile grain; no mature fissures"
+        ]
+      },
+      "parent": {
+        "fields": {
+          "bark_birth": {
+            "min": 304.45263671875,
+            "max": 307.1776428222656,
+            "sha256": "98bd57e1878eb76d06c64f481424448f744ef10fe099efe0c9a09256d12134be"
+          },
+          "bark_light": {
+            "min": 0.25580254197120667,
+            "max": 0.9114777445793152,
+            "sha256": "e849a70bf06f5f7a1d21c1f4bdf3866df274569e36cc9b2fd904aa87b6351ef3"
+          }
+        },
+        "geometry_sha256": "3292e132b5260b9400f5a06b628d6dc7a116cbed5eab4ec47d686eb96615c805",
+        "pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.36087438464164734
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.03773172199726105
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.7169074416160583
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "visible": true,
+        "material": [
+          "Cortex | fine juvenile grain; no mature fissures"
+        ]
+      }
+    }
+  ],
+  "resolution": [
+    640,
+    440
+  ],
+  "samples": 20,
+  "diagnostic_scope": "Same real native mesh/material/Lattice and stored camera/lighting across dates and versions. Isolated scratch scope; not original Profile or landscape camera.",
+  "lighting": [
+    {
+      "name": "soft key",
+      "location": [
+        0.621528148651123,
+        -0.16507206857204437,
+        0.6658068895339966
+      ],
+      "aim": [
+        0.4398549497127533,
+        -0.12203846871852875,
+        0.7439402937889099
+      ],
+      "watts": 0.1484404733559242,
+      "size": 0.14156081344443375
+    },
+    {
+      "name": "gentle fill",
+      "location": [
+        0.5194295644760132,
+        -0.13412810862064362,
+        0.8322861790657043
+      ],
+      "aim": [
+        0.4398549497127533,
+        -0.12203846871852875,
+        0.7439402937889099
+      ],
+      "watts": 0.04948015778530807,
+      "size": 0.1730187719876412
+    },
+    {
+      "name": "edge separation",
+      "location": [
+        0.37915509939193726,
+        -0.21985486149787903,
+        0.7784075140953064
+      ],
+      "aim": [
+        0.4398549497127533,
+        -0.12203846871852875,
+        0.7439402937889099
+      ],
+      "watts": 0.054977953094786744,
+      "size": 0.09961686872015707
+    }
+  ],
+  "pass_identity": {
+    "scene": "Maple R11 | Native matched diagnostic",
+    "view_layer": "ViewLayer",
+    "target_index": 51,
+    "parent_index": 52
+  }
+}
