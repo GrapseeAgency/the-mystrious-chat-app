@@ -1,0 +1,204 @@
+{
+  "actual_optional_camera_pixels_not_measured": true,
+  "candidate_unpublished": {
+    "anchor_calibration_frame": 52,
+    "anchor_uv": [
+      0.5,
+      0.08575
+    ],
+    "bytes": 109190305,
+    "cold_exact_check_frames": [
+      22,
+      350,
+      1403,
+      1702
+    ],
+    "companion_camera": "Yoshino | Age-fit portrait companion",
+    "fully_held_frames": [
+      350,
+      750,
+      1050,
+      1294,
+      1374,
+      1403,
+      1498,
+      1545,
+      1607,
+      1669
+    ],
+    "held_min_clearance_vertical_equivalent_pixels": 2.019954831004145,
+    "immutable_world_root_xyz_m": [
+      0,
+      0,
+      0
+    ],
+    "max_one_frame_fractional_zoom": 0.007170712921099609,
+    "native_coverage_samples": 23,
+    "not_in_packet": true,
+    "original_camera_retained": "Profile | 390 \u00d7 844",
+    "original_playhead": 203,
+    "plant_and_actual_bird_scope": "Optional portrait camera against 23 sampled native living-crown envelopes, plant and actual skin only; unmodified importer bone gizmo excluded. Not the whole rendered picture, a whole animation guarantee, hero shot, app or released master.",
+    "sha256": "baceea08265aa4cd4610444d6b6c0a2184dcb474f199c82e936a5aef6b0429c7",
+    "unchanged_training_lens_keys": 12
+  },
+  "files": [
+    {
+      "bytes": 10014,
+      "name": "collect_native_profile_living_envelopes.py",
+      "sha256": "c7b60653d5f873a1c942d6bf01ecb1df5580e69f9329c18bc4c68cdd8f838a5d"
+    },
+    {
+      "bytes": 3903,
+      "name": "solve_profile_agefit_camera.py",
+      "sha256": "13d2dba2b8fda9bc0da0cd129dd542218e8c682eec0c8012ab816711f2922c6f"
+    },
+    {
+      "bytes": 2862,
+      "name": "calibrate_profile_anchor_from_f52.py",
+      "sha256": "9b1823ce74d4c9fa67c67cb80dbb94953f96df164b74e06a72e6f6760fe19b61"
+    },
+    {
+      "bytes": 7558,
+      "name": "author_profile_agefit_camera.py",
+      "sha256": "1cfa42775d6ad511873d954a3343dbd742185b89b3f5ca4d9471c4d0361709ca"
+    },
+    {
+      "bytes": 2308,
+      "name": "cold_profile_optional_agefit.py",
+      "sha256": "d7f7483bf8a291eff443690f0db576492bae483dc0fa7fc5d8702fef561d21a6"
+    },
+    {
+      "bytes": 5254,
+      "name": "probe_profile_gizmo_original.py",
+      "sha256": "9e72635867ee504b6292351ed045d4bc01a7888565ee81daa2278f395551c22b"
+    },
+    {
+      "bytes": 3395,
+      "name": "read_profile_gizmo_original.py",
+      "sha256": "c8ac5174b8886c9db7c249d80d12db2abef352372f0adefc83527358922a8571"
+    },
+    {
+      "bytes": 14006,
+      "name": "profile-native-agefit-scratch-receipt.json",
+      "sha256": "e871f87854fb449398fbc7047f80998efff6a62a07474e48aea09f6423338f74"
+    },
+    {
+      "bytes": 18396,
+      "name": "profile-native-living-agefit-calibrated.json",
+      "sha256": "898c1390cdc63574b13cc04ea433d29ee6bcb504203c58feb57957d22941082d"
+    },
+    {
+      "bytes": 2288,
+      "name": "profile-gizmo-original-f52-diagnostic.json",
+      "sha256": "bfd313977e2b5b27d8c67313231c6d33d566917513baacf02794a09e7679ae4d"
+    }
+  ],
+  "full_native_envelope_regenerable_not_in_packet": {
+    "name": "profile-native-living-tree-envelopes.json",
+    "sha256": "8bc77aaeb49729c00d4b73b32e2d4748e6e7ac701aa6f2f0c879fcc88ad9f7d6"
+  },
+  "input_profile_on_github": {
+    "commit": "466d4ace97822c9538bf83e893dc6c7911159b8d",
+    "path": "assets/tree-birds/tree/reconstruction/r10/blossom/Master/Yoshino-R10-Nursery-Cork-Profile.blend",
+    "sha256": "8261639dea8499390d9a2de2b04109e5b2cb45891a07164632e462376375f203"
+  },
+  "optional_camera_gizmo_overlaps_are_projection_only": true,
+  "original_camera_gizmo_raw_probe": null,
+  "original_camera_probe_eligibility_and_blocker": {
+    "border_xyxy_bottom_left_px": [
+      381,
+      636,
+      390,
+      844
+    ],
+    "frame": 52,
+    "layer": "ViewLayer",
+    "no_original_hide_edit_or_save": true,
+    "one_bounded_cropped_render_outcome": {
+      "diagnostic_log_sha256": "68ac603e7e3627d840753ef8f6ad964990e21650f718bf56a833b96a18de0797",
+      "exr_written": false,
+      "process_exit_code": 137,
+      "rerender_attempted": false,
+      "rgb_or_id_pixels_measured": false
+    },
+    "original_border_enabled": false,
+    "original_camera": "Profile | 390 \u00d7 844",
+    "original_camera_clip": [
+      0.10000000149011612,
+      1000.0
+    ],
+    "original_compositing_enabled": true,
+    "original_compositor_nodes": [],
+    "original_engine": "CYCLES",
+    "original_film_transparency": false,
+    "original_motion_blur": false,
+    "original_nodes_enabled": false,
+    "original_output_px": [
+      390,
+      844
+    ],
+    "raw_no_compositor_no_sequencer": true,
+    "raw_object_id": {
+      "helper": 27777,
+      "real_skin": 27778
+    },
+    "real_mesh_vertices_uvz_bounds": [
+      [
+        0.9848809838294983,
+        0.7577351331710815,
+        16.071701049804688
+      ],
+      [
+        1.6354495286941528,
+        1.0487060546875,
+        18.001157760620117
+      ]
+    ],
+    "scope": "Exact native active-object membership, render eligibility and actual mesh projection, not evidence that any camera ray hit the helper or RGB includes it. Original Profile and optional companion unchanged. No app or all-frame claim.",
+    "source_sha256": "8261639dea8499390d9a2de2b04109e5b2cb45891a07164632e462376375f203",
+    "visibility": {
+      "camera_ray_visible": true,
+      "collection_paths_name_excluded_hide_render_layer_hide_viewport_collection_hide_viewport": [
+        [
+          [
+            "Scene Collection",
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            "Yoshino R9 | Verified mature woodland perch",
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "custom_shape_native_bones": [
+        "Foot.L",
+        "Foot.R",
+        "Head",
+        "Mount",
+        "Tail",
+        "TailTip",
+        "Torso",
+        "Wing.L",
+        "Wing.R",
+        "Wrist.L",
+        "Wrist.R"
+      ],
+      "direct_viewport_depsgraph_objects": 1,
+      "object_hide_render": false,
+      "separate_actual_skin_hide_render_at_frame": true
+    }
+  },
+  "reproduce": [
+    "Use stock Blender 4.3.2 background/factory-startup/disable-autoexec to open exact Profile and run collect_native_profile_living_envelopes.py -- profile-native-living-tree-envelopes.json",
+    "Run solve_profile_agefit_camera.py profile-native-living-tree-envelopes.json profile-native-living-agefit-plan.json; expected initial hold failure frame 52 writes audit and returns nonzero.",
+    "Run calibrate_profile_anchor_from_f52.py in same directory. Run Blender on exact original and author_profile_agefit_camera.py -- <envelopes> <calibrated> <new .blend> <new receipt>.",
+    "Cold open that scratch output in separate stock Blender and run cold_profile_optional_agefit.py -- <new receipt>."
+  ],
+  "verification_boundary": "No original hide edit; no composite/beauty, full animation or app verification. All sampled camera coverage excludes verified glTF rig custom-shape helper, not actual skin. No tracked worktree or GitHub change."
+}

@@ -1,0 +1,90 @@
+{
+  "border_xyxy_bottom_left_px": [
+    381,
+    636,
+    390,
+    844
+  ],
+  "frame": 52,
+  "layer": "ViewLayer",
+  "no_original_hide_edit_or_save": true,
+  "one_bounded_cropped_render_outcome": {
+    "diagnostic_log_sha256": "68ac603e7e3627d840753ef8f6ad964990e21650f718bf56a833b96a18de0797",
+    "exr_written": false,
+    "process_exit_code": 137,
+    "rerender_attempted": false,
+    "rgb_or_id_pixels_measured": false
+  },
+  "original_border_enabled": false,
+  "original_camera": "Profile | 390 \u00d7 844",
+  "original_camera_clip": [
+    0.10000000149011612,
+    1000.0
+  ],
+  "original_compositing_enabled": true,
+  "original_compositor_nodes": [],
+  "original_engine": "CYCLES",
+  "original_film_transparency": false,
+  "original_motion_blur": false,
+  "original_nodes_enabled": false,
+  "original_output_px": [
+    390,
+    844
+  ],
+  "raw_no_compositor_no_sequencer": true,
+  "raw_object_id": {
+    "helper": 27777,
+    "real_skin": 27778
+  },
+  "real_mesh_vertices_uvz_bounds": [
+    [
+      0.9848809838294983,
+      0.7577351331710815,
+      16.071701049804688
+    ],
+    [
+      1.6354495286941528,
+      1.0487060546875,
+      18.001157760620117
+    ]
+  ],
+  "scope": "Exact native active-object membership, render eligibility and actual mesh projection, not evidence that any camera ray hit the helper or RGB includes it. Original Profile and optional companion unchanged. No app or all-frame claim.",
+  "source_sha256": "8261639dea8499390d9a2de2b04109e5b2cb45891a07164632e462376375f203",
+  "visibility": {
+    "camera_ray_visible": true,
+    "collection_paths_name_excluded_hide_render_layer_hide_viewport_collection_hide_viewport": [
+      [
+        [
+          "Scene Collection",
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          "Yoshino R9 | Verified mature woodland perch",
+          false,
+          false,
+          false,
+          false
+        ]
+      ]
+    ],
+    "custom_shape_native_bones": [
+      "Foot.L",
+      "Foot.R",
+      "Head",
+      "Mount",
+      "Tail",
+      "TailTip",
+      "Torso",
+      "Wing.L",
+      "Wing.R",
+      "Wrist.L",
+      "Wrist.R"
+    ],
+    "direct_viewport_depsgraph_objects": 1,
+    "object_hide_render": false,
+    "separate_actual_skin_hide_render_at_frame": true
+  }
+}

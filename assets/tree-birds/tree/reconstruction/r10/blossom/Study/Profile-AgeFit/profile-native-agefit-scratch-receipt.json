@@ -1,0 +1,504 @@
+{
+  "actual_camera_optics_probe": [
+    {
+      "camera_optical_scale": 3.970323324203491,
+      "crown_size_px": [
+        96.04110449552536,
+        234.99998831748962
+      ],
+      "frame": 22,
+      "margin": 0.025034221410751345,
+      "root_uv": [
+        0.5000011324882507,
+        0.08574893325567245
+      ],
+      "split": "train"
+    },
+    {
+      "camera_optical_scale": 4.346498489379883,
+      "crown_size_px": [
+        138.2170495390892,
+        350.96559254825115
+      ],
+      "frame": 52,
+      "margin": 0.00020977720618248208,
+      "root_uv": [
+        0.5000010132789612,
+        0.08574909716844559
+      ],
+      "split": "composition-calibration"
+    },
+    {
+      "camera_optical_scale": 9.101727485656738,
+      "crown_size_px": [
+        86.62488877773285,
+        243.97291913628578
+      ],
+      "frame": 203,
+      "margin": 0.024650792181491854,
+      "root_uv": [
+        0.5000002980232239,
+        0.0857495367527008
+      ],
+      "split": "train"
+    },
+    {
+      "camera_optical_scale": 11.64462947845459,
+      "crown_size_px": [
+        135.75538784265518,
+        302.0174769759178
+      ],
+      "frame": 350,
+      "margin": 0.01583446800708771,
+      "root_uv": [
+        0.5000002980232239,
+        0.08574972301721573
+      ],
+      "split": "held"
+    },
+    {
+      "camera_optical_scale": 17.695669174194336,
+      "crown_size_px": [
+        111.68065398931503,
+        309.4630135893822
+      ],
+      "frame": 611,
+      "margin": 0.021795647740364077,
+      "root_uv": [
+        0.5000001192092896,
+        0.0857497826218605
+      ],
+      "split": "train"
+    },
+    {
+      "camera_optical_scale": 17.695669174194336,
+      "crown_size_px": [
+        152.9128423333168,
+        342.9536916613579
+      ],
+      "frame": 750,
+      "margin": 0.020140754580497744,
+      "root_uv": [
+        0.5000001192092896,
+        0.0857497826218605
+      ],
+      "split": "held"
+    },
+    {
+      "camera_optical_scale": 17.695669174194336,
+      "crown_size_px": [
+        189.3098321557045,
+        366.4511701464653
+      ],
+      "frame": 928,
+      "margin": 0.018674241900444033,
+      "root_uv": [
+        0.5000001192092896,
+        0.0857497826218605
+      ],
+      "split": "train"
+    },
+    {
+      "camera_optical_scale": 20.36638832092285,
+      "crown_size_px": [
+        237.16927349567413,
+        320.8545716702938
+      ],
+      "frame": 1050,
+      "margin": 0.018064851462841036,
+      "root_uv": [
+        0.5000001192092896,
+        0.08574977517127991
+      ],
+      "split": "held"
+    },
+    {
+      "camera_optical_scale": 23.304088592529297,
+      "crown_size_px": [
+        287.10527189075947,
+        282.1872977912426
+      ],
+      "frame": 1180,
+      "margin": 0.017909134328365328,
+      "root_uv": [
+        0.5000000596046448,
+        0.08574982732534409
+      ],
+      "split": "train"
+    },
+    {
+      "camera_optical_scale": 23.856435775756836,
+      "crown_size_px": [
+        305.1351649314165,
+        289.4414565861225
+      ],
+      "frame": 1294,
+      "margin": 0.00393522769212723,
+      "root_uv": [
+        0.5000001192092896,
+        0.08574981242418289
+      ],
+      "split": "held"
+    },
+    {
+      "camera_optical_scale": 24.226598739624023,
+      "crown_size_px": [
+        289.7380808740854,
+        273.28004816174507
+      ],
+      "frame": 1374,
+      "margin": 0.017927865087985995,
+      "root_uv": [
+        0.5000000596046448,
+        0.08574983477592468
+      ],
+      "split": "held"
+    },
+    {
+      "camera_optical_scale": 24.230844497680664,
+      "crown_size_px": [
+        290.9301406145096,
+        273.20414850115776
+      ],
+      "frame": 1382,
+      "margin": 0.01792928069829941,
+      "root_uv": [
+        0.5000000596046448,
+        0.08574988692998886
+      ],
+      "split": "train"
+    },
+    {
+      "camera_optical_scale": 24.695240020751953,
+      "crown_size_px": [
+        281.80293425917625,
+        268.4354677796364
+      ],
+      "frame": 1403,
+      "margin": 0.018076377511024477,
+      "root_uv": [
+        0.5,
+        0.08574991673231125
+      ],
+      "split": "held"
+    },
+    {
+      "camera_optical_scale": 25.37259864807129,
+      "crown_size_px": [
+        288.5021301358938,
+        261.03486728668213
+      ],
+      "frame": 1430,
+      "margin": 0.018281164169311526,
+      "root_uv": [
+        0.5000000596046448,
+        0.08574984222650528
+      ],
+      "split": "train"
+    },
+    {
+      "camera_optical_scale": 26.029640197753906,
+      "crown_size_px": [
+        280.86194671690464,
+        265.7258498966694
+      ],
+      "frame": 1498,
+      "margin": 0.00522343307733536,
+      "root_uv": [
+        0.5,
+        0.08574987947940826
+      ],
+      "split": "held"
+    },
+    {
+      "camera_optical_scale": 26.162931442260742,
+      "crown_size_px": [
+        273.7705620378256,
+        266.56873229146004
+      ],
+      "frame": 1522,
+      "margin": 0.0033283630013465904,
+      "root_uv": [
+        0.5,
+        0.08574987947940826
+      ],
+      "split": "train"
+    },
+    {
+      "camera_optical_scale": 26.162931442260742,
+      "crown_size_px": [
+        261.5900619328022,
+        267.6782161742449
+      ],
+      "frame": 1545,
+      "margin": 0.0023933114111423515,
+      "root_uv": [
+        0.5,
+        0.08574987947940826
+      ],
+      "split": "held"
+    },
+    {
+      "camera_optical_scale": 26.162931442260742,
+      "crown_size_px": [
+        261.4052112400532,
+        252.57428747415543
+      ],
+      "frame": 1567,
+      "margin": 0.01850681245326996,
+      "root_uv": [
+        0.5,
+        0.08574987947940826
+      ],
+      "split": "train"
+    },
+    {
+      "camera_optical_scale": 26.162931442260742,
+      "crown_size_px": [
+        269.43392515182495,
+        253.17927128076553
+      ],
+      "frame": 1607,
+      "margin": 0.01850681245326996,
+      "root_uv": [
+        0.5,
+        0.08574987947940826
+      ],
+      "split": "held"
+    },
+    {
+      "camera_optical_scale": 26.162931442260742,
+      "crown_size_px": [
+        267.74738922715187,
+        253.05038648843765
+      ],
+      "frame": 1623,
+      "margin": 0.01850681245326996,
+      "root_uv": [
+        0.5,
+        0.08574987947940826
+      ],
+      "split": "train"
+    },
+    {
+      "camera_optical_scale": 26.162931442260742,
+      "crown_size_px": [
+        270.84980718791485,
+        252.9439383149147
+      ],
+      "frame": 1646,
+      "margin": 0.01850681245326996,
+      "root_uv": [
+        0.5,
+        0.08574987947940826
+      ],
+      "split": "train"
+    },
+    {
+      "camera_optical_scale": 26.162931442260742,
+      "crown_size_px": [
+        283.3701930195093,
+        255.12059217691422
+      ],
+      "frame": 1669,
+      "margin": 0.01850681245326996,
+      "root_uv": [
+        0.5,
+        0.08574987947940826
+      ],
+      "split": "held"
+    },
+    {
+      "camera_optical_scale": 26.162931442260742,
+      "crown_size_px": [
+        289.22866344451904,
+        255.57772570848465
+      ],
+      "frame": 1702,
+      "margin": 0.01850681245326996,
+      "root_uv": [
+        0.5,
+        0.08574987947940826
+      ],
+      "split": "train"
+    }
+  ],
+  "exact_source_preserved": true,
+  "fixed_world_root_anchor": [
+    0,
+    0,
+    0
+  ],
+  "new_master_bytes": 109190305,
+  "new_master_sha256": "baceea08265aa4cd4610444d6b6c0a2184dcb474f199c82e936a5aef6b0429c7",
+  "one_frame_max_relative_zoom": 0.007170712921099609,
+  "optional_separate_camera": "Yoshino | Age-fit portrait companion",
+  "original_active_camera_retained": "Profile | 390 \u00d7 844",
+  "original_objects_and_plant_unchanged": true,
+  "original_world_and_all_camera_markers_preserved": true,
+  "scope": "Optional portrait camera against 23 sampled native living-crown envelopes, plant and actual skin only; unmodified importer bone gizmo excluded. Not the whole rendered picture, a whole animation guarantee, hero shot, app or released master.",
+  "separate_composition_calibration_frame": 52,
+  "source_full_geometry_receipt_sha256": "8bc77aaeb49729c00d4b73b32e2d4748e6e7ac701aa6f2f0c879fcc88ad9f7d6",
+  "source_profile_sha256": "8261639dea8499390d9a2de2b04109e5b2cb45891a07164632e462376375f203",
+  "training_fit_plan_sha256": "898c1390cdc63574b13cc04ea433d29ee6bcb504203c58feb57957d22941082d",
+  "unedited_gizmo_overlap_projection_not_pixels": [
+    {
+      "frame": 22,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.0,
+      "projected_original_helper_aabb_clip_area": 0.027113558827291932
+    },
+    {
+      "frame": 52,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.0,
+      "projected_original_helper_aabb_clip_area": 0.027113558827291932
+    },
+    {
+      "frame": 203,
+      "potentially_advances_helper_presence": true,
+      "projected_optional_helper_aabb_clip_area": 0.1376497219872663,
+      "projected_original_helper_aabb_clip_area": 0.027113558827291932
+    },
+    {
+      "frame": 350,
+      "potentially_advances_helper_presence": true,
+      "projected_optional_helper_aabb_clip_area": 0.10503172797376839,
+      "projected_original_helper_aabb_clip_area": 0.027113558827291932
+    },
+    {
+      "frame": 611,
+      "potentially_advances_helper_presence": true,
+      "projected_optional_helper_aabb_clip_area": 0.045481821940578156,
+      "projected_original_helper_aabb_clip_area": 0.027113558827291932
+    },
+    {
+      "frame": 750,
+      "potentially_advances_helper_presence": true,
+      "projected_optional_helper_aabb_clip_area": 0.045481821940578156,
+      "projected_original_helper_aabb_clip_area": 0.027113558827291932
+    },
+    {
+      "frame": 928,
+      "potentially_advances_helper_presence": true,
+      "projected_optional_helper_aabb_clip_area": 0.045481821940578156,
+      "projected_original_helper_aabb_clip_area": 0.027113558827291932
+    },
+    {
+      "frame": 1050,
+      "potentially_advances_helper_presence": true,
+      "projected_optional_helper_aabb_clip_area": 0.03433552658368654,
+      "projected_original_helper_aabb_clip_area": 0.027113558827291932
+    },
+    {
+      "frame": 1180,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.02622452109587428,
+      "projected_original_helper_aabb_clip_area": 0.027113558827291932
+    },
+    {
+      "frame": 1294,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.02502422679883234,
+      "projected_original_helper_aabb_clip_area": 0.027113558827291932
+    },
+    {
+      "frame": 1374,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.024265370103456866,
+      "projected_original_helper_aabb_clip_area": 0.027113558827291932
+    },
+    {
+      "frame": 1382,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.02441725086118888,
+      "projected_original_helper_aabb_clip_area": 0.027218463148461082
+    },
+    {
+      "frame": 1403,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.023341739977115184,
+      "projected_original_helper_aabb_clip_area": 0.02984939271687408
+    },
+    {
+      "frame": 1430,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.022112091241855425,
+      "projected_original_helper_aabb_clip_area": 0.02984939271687408
+    },
+    {
+      "frame": 1498,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.021009872360435645,
+      "projected_original_helper_aabb_clip_area": 0.02984939271687408
+    },
+    {
+      "frame": 1522,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.020796340308633223,
+      "projected_original_helper_aabb_clip_area": 0.02984939271687408
+    },
+    {
+      "frame": 1545,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.020796340308633223,
+      "projected_original_helper_aabb_clip_area": 0.02984939271687408
+    },
+    {
+      "frame": 1567,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.020796340308633223,
+      "projected_original_helper_aabb_clip_area": 0.02984939271687408
+    },
+    {
+      "frame": 1607,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.020796340308633223,
+      "projected_original_helper_aabb_clip_area": 0.02984939271687408
+    },
+    {
+      "frame": 1623,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.020796340308633223,
+      "projected_original_helper_aabb_clip_area": 0.02984939271687408
+    },
+    {
+      "frame": 1646,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.020796340308633223,
+      "projected_original_helper_aabb_clip_area": 0.02984939271687408
+    },
+    {
+      "frame": 1669,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.020796340308633223,
+      "projected_original_helper_aabb_clip_area": 0.02984939271687408
+    },
+    {
+      "frame": 1702,
+      "potentially_advances_helper_presence": false,
+      "projected_optional_helper_aabb_clip_area": 0.020796340308633223,
+      "projected_original_helper_aabb_clip_area": 0.02984939271687408
+    }
+  ],
+  "unmodified_verified_rig_helper_not_fitted": {
+    "custom_shape_for_native_bones": [
+      "Foot.L",
+      "Foot.R",
+      "Head",
+      "Mount",
+      "Tail",
+      "TailTip",
+      "Torso",
+      "Wing.L",
+      "Wing.R",
+      "Wrist.L",
+      "Wrist.R"
+    ],
+    "mesh_faces": 80,
+    "mesh_vertices": 42,
+    "name": "Icosphere",
+    "physical_scene_edit": false,
+    "separate_retained_authentic_skin": "Articulated Common chaffinch"
+  }
+}
