@@ -1,10 +1,10 @@
 package app.pulse.feature.stories
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Text
 import androidx.compose.ui.unit.dp
@@ -67,6 +67,7 @@ fun VideoStoryStickerArtwork(sticker: String, modifier: Modifier = Modifier) {
 }
 
 /** Direct controls for the real video preview; the selected position is sent with the publication. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun StoryVideoStickerPositions(style: String, supported: Boolean, enabled: Boolean, onChange: (String) -> Unit) {
     val sticker = StoryVideoSticker.design(style)
@@ -82,7 +83,8 @@ fun StoryVideoStickerPositions(style: String, supported: Boolean, enabled: Boole
         return
     }
     Text("Sticker position")
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)) {
         StoryVideoSticker.placements.forEach { option ->
             FilterChip(selected = position == option, enabled = enabled,
                 onClick = { onChange(StoryVideoSticker.style(sticker, option)) },
