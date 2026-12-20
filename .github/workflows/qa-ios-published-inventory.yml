@@ -1,0 +1,129 @@
+name: Capture published native Updates inventory on isolated iPhone 16
+on:
+  push:
+    branches: ['qa/ios-published-inventory-c38786b-20261220']
+    paths: ['.github/workflows/qa-ios-published-inventory.yml']
+permissions:
+  contents: read
+concurrency:
+  group: published-inventory-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  iphone:
+    runs-on: macos-15-intel
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [feed, stories, post, compose]
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - name: Read the exact existing native-only staging helper
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          retries: 2
+          script: |
+            const {data}=await github.rest.repos.getContent({...context.repo,path:'qa/stage-native-debug-source.py',ref:context.sha});
+            const b=Buffer.from(data.content,'base64'), expected='0387603cb06e480c6ebf6e1b20fb2e3272f3d1f3';
+            if (b.length>20000 || b.length!==data.size || data.sha!==expected ||
+                require('node:crypto').createHash('sha1').update('blob '+b.length+'\u0000').update(b).digest('hex')!==expected) throw Error('Unexpected native staging helper');
+            require('node:fs').writeFileSync(process.env.RUNNER_TEMP+'/stage.py',b);
+      - name: Restore only the pinned iOS source, shared assets and existing emoji catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_STAGE_PLATFORM: ios
+        run: |
+          python3 "$RUNNER_TEMP/stage.py"
+          mkdir -p iphone-evidence
+          cp "$RUNNER_TEMP/native-source-restore.json" iphone-evidence/source.json
+          python3 - <<'PY'
+          import json,os
+          p=json.load(open('iphone-evidence/source.json'))
+          assert p['source']==os.environ['GITHUB_SHA'] and p['trees']=={
+            'apps/ios':'573c0d3fa3dccb01a06d7802d4fccf65d7721e8f',
+            'apps/shared':'ee52f87859a2358f2245f4de32f4ee42d266f4fb',
+            'services/anuxeve/emoji':'aa733629d027cad23a579cbb4370fd9265d676f6'}
+          PY
+      - name: Generate the actual Xcode project
+        working-directory: apps/ios
+        run: |
+          curl -fsSL --retry 3 'https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.artifactbundle.zip' -o "$RUNNER_TEMP/xcodegen.zip"
+          echo "ff0f326038509375ba0406181d6c3c395250c0a451e0a4cf4e7f918a6ee27529  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen"
+          "$RUNNER_TEMP/xcodegen/xcodegen.artifactbundle/xcodegen-2.49.1-macosx/bin/xcodegen" generate
+          xcodebuild -version | tee "$GITHUB_WORKSPACE/iphone-evidence/xcode.txt"
+          test "$(xcrun --sdk iphonesimulator --show-sdk-version)" = '18.5'
+      - name: Verify the known disposable iPhone helper and install the synthetic variant
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        with:
+          script: |
+            const {data}=await github.rest.repos.getContent({...context.repo,path:'apps/ios/ci/prepare_updates_photo_simulator.py',ref:'0894a8c9cdf6b80af9b2e1b918b3eff9d37518c4'});
+            const b=Buffer.from(data.content,'base64');
+            if(data.sha!=='9af139536a2c84083fc77527a9dea07bb6d764c4'||b.length!==data.size||b.length>3000)throw Error('Unexpected simulator helper');
+            require('node:fs').writeFileSync(process.env.RUNNER_TEMP+'/prepare.py',b);
+      - name: Seed only the opt-in synthetic simulator store
+        run: python3 apps/ios/ci/seed_updates_inventory.py
+      - name: Build complete iOS app and inventory bundle
+        working-directory: apps/ios
+        run: |
+          xcodebuild -project Pulse.xcodeproj -scheme PulseReferenceEvidence -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/Derived" \
+            -parallel-testing-enabled NO SWIFT_COMPILATION_MODE=singlefile COMPILER_INDEX_STORE_ENABLE=NO \
+            CODE_SIGNING_ALLOWED=NO build-for-testing > "$GITHUB_WORKSPACE/iphone-evidence/build.log" 2>&1 || { tail -100 "$GITHUB_WORKSPACE/iphone-evidence/build.log"; exit 1; }
+      - name: Boot only a new iPhone 16 simulator with the generated swatch
+        id: sim
+        run: |
+          id=$(python3 "$RUNNER_TEMP/prepare.py")
+          echo "udid=$id" >> "$GITHUB_OUTPUT"
+          xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100
+      - name: Drive distinct production screens through the real app
+        working-directory: apps/ios
+        env:
+          UDID: ${{ steps.sim.outputs.udid }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          case "$SHARD" in
+            feed) methods=(test01FeedAndFollowing test03PublicSearchAndPreferences test04InlineAndMediaEntry test54SavedAndActivity);;
+            stories) methods=(test06StoriesAndOpenedAuthor test08ViewedAndSecondReplay test10YoursAndStoryComposer);;
+            post) methods=(test11DetailAndLightbox test13MultipleActualPhotos test15PostActions test16DiscussionAndReplyEditor test20SignedReaction);;
+            compose) methods=(test18RepostDraft test19QuoteDraft test21EditorPartAndEmoji test24StockPhotos test25StockFiles);;
+          esac
+          out="$GITHUB_WORKSPACE/iphone-evidence"
+          a=()
+          for m in "${methods[@]}"; do a+=("-only-testing:PulseReferenceUITests/PublishedUpdatesInventoryTests/$m"); done
+          xcodebuild -project Pulse.xcodeproj -scheme PulseReferenceEvidence -configuration Debug \
+            -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath "$RUNNER_TEMP/Derived" \
+            -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 600 \
+            -maximum-test-execution-time-allowance 720 -resultBundlePath "$out/scenes.xcresult" "${a[@]}" \
+            CODE_SIGNING_ALLOWED=NO test-without-building > "$out/tests.log" 2>&1 || { tail -110 "$out/tests.log"; exit 1; }
+      - name: Export surviving original captures and generate exact-source receipt
+        if: always()
+        env:
+          UDID: ${{ steps.sim.outputs.udid }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          out=iphone-evidence
+          if test -d "$out/scenes.xcresult"; then
+            xcrun xcresulttool get test-results summary --path "$out/scenes.xcresult" > "$out/summary.json" || true
+            xcrun xcresulttool export attachments --path "$out/scenes.xcresult" --output-path "$out/originals" || true
+          fi
+          python3 - <<'PY'
+          import json,os,pathlib,hashlib,datetime
+          d=pathlib.Path('iphone-evidence');p=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+          files=[(str(f.relative_to(d)),p(f),f.stat().st_size) for f in (d/'originals').rglob('*') if f.is_file()]
+          (d/'context.json').write_text(json.dumps({'product':'c38786b9e8b870e553f788fac264f2a5ac017345','productLabel':'published design, not later soft-feed candidate','qa':os.getenv('GITHUB_SHA'),'job':os.getenv('SHARD'),'device':'iPhone 16 simulator','runtime':'iOS 18.5','fixture':'in-process signed synthetic responses','finishedUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'exportedFiles':files},indent=2))
+          PY
+          if test -n "$UDID"; then xcrun simctl delete "$UDID"; fi
+      - name: Original screenshot attachments and test receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: iphone-originals-${{ matrix.shard }}-${{ github.run_id }}
+          path: |
+            iphone-evidence/*.json
+            iphone-evidence/*.log
+            iphone-evidence/*.txt
+            iphone-evidence/originals/
+          retention-days: 5
