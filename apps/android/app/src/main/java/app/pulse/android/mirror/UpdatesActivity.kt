@@ -26,7 +26,7 @@ internal fun UpdatesActivityDialog(reader:PulseRepository,onClose:()->Unit){
     var openedEvent by remember(reader){mutableStateOf<UpdateActivityEvent?>(null)}
     val event=openedEvent
     Dialog(onDismissRequest={if(openedEvent!=null)openedEvent=null else onClose()}) {
-        Surface(shape=MaterialTheme.shapes.large,modifier=Modifier.fillMaxWidth().fillMaxHeight(.86f)){
+        Surface(shape=UpdatesReaderPanelShape,modifier=Modifier.fillMaxWidth().fillMaxHeight(.86f)){
             if(event!=null)key(reader,event.eventId){ActivityEvidence(reader,event){openedEvent=null}}
             else key(reader,unread,cursors.lastOrNull()){ActivityWindow(reader,unread,cursors.lastOrNull(),
                 setFilter={unread=it;cursors=emptyList()},older={cursors=cursors+it},newer={cursors=cursors.dropLast(1)},onEvent={openedEvent=it},close=onClose)}

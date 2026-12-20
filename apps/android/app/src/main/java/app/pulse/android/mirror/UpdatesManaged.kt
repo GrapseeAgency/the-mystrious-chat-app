@@ -25,7 +25,7 @@ internal fun UpdatesManagedDialog(reader:PulseRepository,onClose:(Boolean)->Unit
     var locked by remember{mutableStateOf(false)}
     fun start(note:String?){history=emptyList();notice=note;epoch++}
     Dialog(onDismissRequest={if(!locked)onClose(refreshHome)}){
-        Surface(shape=MaterialTheme.shapes.large,modifier=Modifier.fillMaxWidth().fillMaxHeight(.85f)){
+        Surface(shape=UpdatesReaderPanelShape,modifier=Modifier.fillMaxWidth().fillMaxHeight(.85f)){
             key(reader,kind,history.lastOrNull(),epoch){
                 val anchor=history.lastOrNull()
                 ManagedWindow(reader,kind,anchor?.first,anchor?.second,notice,onKind={kind=it;start(null)},older={id,rev->history=history+(id to rev)},

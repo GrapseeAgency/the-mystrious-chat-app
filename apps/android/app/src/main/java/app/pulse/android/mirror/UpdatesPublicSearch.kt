@@ -8,6 +8,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -26,7 +27,7 @@ import java.util.UUID
 /** Ephemeral search. Typing and expiration never send a request. */
 @Composable
 internal fun UpdatesPublicSearch(reader:PulseRepository,onClose:()->Unit) {
-    val scope=rememberCoroutineScope();val keyboard=LocalSoftwareKeyboardController.current
+    val scope=rememberCoroutineScope()
     var showingTopics by remember(reader){mutableStateOf(false)}
     var draft by remember{mutableStateOf("")};var submitted by remember{mutableStateOf<UpdateSearchRequest?>(null)}
     var trail by remember{mutableStateOf(emptyList<String>())};var opened by remember{mutableStateOf("")}
@@ -49,17 +50,22 @@ internal fun UpdatesPublicSearch(reader:PulseRepository,onClose:()->Unit) {
             }
         }
     }
-    fun start(){
-        val q=draft.trim();val request=UpdateSearchRequest(q,UUID.randomUUID().toString())
-        if(!request.valid())return
-        keyboard?.hide();fetch(request,emptyList())
-    }
     if(showingTopics){UpdatesRisingTopics(reader,onBack={showingTopics=false});return}
     LaunchedEffect(page,generation){
         if(page==null)return@LaunchedEffect
         delay(60_000);page=null;error="This view has expired. Refresh to recheck access."
     }
-    Dialog(onDismissRequest=onClose){Surface(shape=MaterialTheme.shapes.large,modifier=Modifier.fillMaxWidth().fillMaxHeight(.88f)){
+    Dialog(onDismissRequest=onClose){
+        // Use the dialog's focus owner / keyboard, not the feed Activity's controller.
+        val focus=LocalFocusManager.current
+        val keyboard=LocalSoftwareKeyboardController.current
+        fun dismissInput(){focus.clearFocus();keyboard?.hide()}
+        fun start(){
+            val request=UpdateSearchRequest(draft.trim(),UUID.randomUUID().toString())
+            if(!request.valid())return
+            dismissInput();fetch(request,emptyList())
+        }
+        Surface(shape=UpdatesReaderPanelShape,modifier=Modifier.fillMaxWidth().fillMaxHeight(.88f)){
         Column(Modifier.fillMaxSize().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             Text("Search public updates",style=MaterialTheme.typography.titleLarge)
             OutlinedTextField(value=draft,onValueChange={value->
@@ -71,7 +77,7 @@ internal fun UpdatesPublicSearch(reader:PulseRepository,onClose:()->Unit) {
             if(busy)LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
             error?.let{Text(it,style=MaterialTheme.typography.bodySmall)}
             val intent=submitted
-            if(intent==null){TextButton(onClick={keyboard?.hide();clear();showingTopics=true}){Text("Browse rising public topics")};Text("Find public posts and quotes from the past 90 days. Your searches aren’t saved here.",style=MaterialTheme.typography.bodyMedium)}
+            if(intent==null){TextButton(onClick={dismissInput();clear();showingTopics=true}){Text("Browse rising public topics")};Text("Find public posts and quotes from the past 90 days. Your searches aren’t saved here.",style=MaterialTheme.typography.bodyMedium)}
             else if(opened.isNotEmpty()){
                 TextButton(onClick={fetch(intent,trail)}){Text("Back to results")}
                 val note=page?.items?.singleOrNull()
@@ -86,10 +92,10 @@ internal fun UpdatesPublicSearch(reader:PulseRepository,onClose:()->Unit) {
                 val rows=page
                 if(rows!=null && rows.items.isEmpty())Text("No matching public updates.")
                 LazyColumn(Modifier.weight(1f)){items(rows?.items.orEmpty(),key={it.id}){note->
-                    TextButton(onClick={fetch(intent,trail,note.id)},modifier=Modifier.fillMaxWidth(),contentPadding=PaddingValues(vertical=8.dp)){
-                        Column(Modifier.fillMaxWidth()){Text(note.author.name,fontWeight=FontWeight.SemiBold)
-                            Text(note.body.ifEmpty{if(note.kind=="quote")"Quoted update" else "Media update"},maxLines=3,overflow=TextOverflow.Ellipsis)}
-                    };HorizontalDivider()
+                    UpdatesReaderResultRow(note.author.name,note.body.ifEmpty{if(note.kind=="quote")"Quoted update" else "Media update"}) {
+                        fetch(intent,trail,note.id)
+                    }
+                    HorizontalDivider()
                 }}
                 Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
                     if(trail.isNotEmpty())TextButton(enabled=!busy,onClick={fetch(intent,trail.dropLast(1))}){Text("Previous")}
