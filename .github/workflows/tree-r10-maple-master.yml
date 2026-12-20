@@ -1,0 +1,278 @@
+name: Preserve and reopen the Maple R10 editable master
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r10-maple-master.yml']
+
+permissions: {}
+concurrency:
+  group: tree-r9-actual-main-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      SOURCE_COMMIT: '4a7cc18dbb4a63c6a539048d6a8fbfc94660dda1'
+      R9_COMMIT: '85df5b96c36e0072167e2ac1609f196f45cdef91'
+      R9_SHA: '858adeffb63c18721584be1f9569d7d6adbe0cea0ec96d7b89852c14d6d71406'
+      MASTER_PATH: assets/tree-birds/tree/reconstruction/r10/maple/Master/Maple-Where-the-Toes-Hold-R10-Rebuilt.blend
+      RECEIPT_PATH: assets/tree-birds/tree/reconstruction/r10/maple/Master/Maple-Where-the-Toes-Hold-R10-Rebuilt.receipt.json
+      IMAGE: maple-r10-signed-native:blender-4.3.2
+      GIT_TERMINAL_PROMPT: '0'
+      GIT_LFS_SKIP_SMUDGE: '1'
+
+    steps:
+      - name: Checkout only the pinned Maple inputs and source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: '${{ github.sha }}'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/tree-r10-maple-master.yml
+            /assets/tree-birds/tree/reconstruction/r10/maple/Source/author_grip_r10.py
+            /assets/tree-birds/tree/reconstruction/r10/maple/Source/audit_grip_r10.py
+            /assets/tree-birds/tree/reconstruction/r9/maple/Source/fit_whiteeye_grip.py
+            /assets/tree-birds/tree/reconstruction/r9/maple/Master/Maple-Air-Between-the-Boughs-R9-Rebuilt.blend
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/archive_wide.py
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py
+
+      - name: Verify input pins and prepare signed offline Blender runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r10-native"
+          mkdir -p "$base/input" "$base/build" "$base/docker-context"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          r8=assets/tree-birds/tree/reconstruction/r8/persistence
+          r9=assets/tree-birds/tree/reconstruction/r9/maple
+          r10=assets/tree-birds/tree/reconstruction/r10/maple/Source
+          archived=assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source
+          original="$r9/Master/Maple-Air-Between-the-Boughs-R9-Rebuilt.blend"
+          workflow=.github/workflows/tree-r10-maple-master.yml
+          pin() {
+            test "$(git hash-object --no-filters "$2")" = "$1"
+            test "$(git rev-parse "HEAD:$2")" = "$1"
+            printf '%s\t%s\n' "$1" "$2" >> "$base/pins"
+          }
+          pin 0a8099dcdebbd979d68df66c19e1918063b63dbf "$r8/Dockerfile"
+          pin 4fe8b82a1d05a73c005fd5a5c6dc105a0c36a816 "$r9/Source/fit_whiteeye_grip.py"
+          pin 9369a1440d7557cee7c247f83bd813a1f8c87582 "$r10/author_grip_r10.py"
+          pin 2236845c7bddbdea50cb472abb8416f7514620ae "$r10/audit_grip_r10.py"
+          pin bfbbe7112dce66cc88cd17d49e7014fdc4c028ae "$archived/archive_wide.py"
+          pin 87e064c42d4aaac72ea1999bc412949a013d32c6 "$archived/validate_portable.py"
+          pin "$(git rev-parse "HEAD:$original")" "$original"
+          pin "$(git rev-parse "HEAD:$workflow")" "$workflow"
+          test "$(stat -c %s "$original")" = 102746883
+          printf '%s  %s\n' "$R9_SHA" "$original" | sha256sum --check --strict
+          cp "$original" "$base/input/r9.blend"
+          cp "$r9/Source/fit_whiteeye_grip.py" "$r10/author_grip_r10.py" "$r10/audit_grip_r10.py" \
+             "$archived/archive_wide.py" "$archived/validate_portable.py" "$base/input/"
+          cp "$r8/Dockerfile" "$base/docker-context/Dockerfile"
+          cat > "$base/input/native.sh" <<'NATIVE'
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 HOME=/tmp TMPDIR=/tmp
+          native() {
+            local asset="$1" script="$2"
+            shift 2
+            timeout 600 blender -b --factory-startup --disable-autoexec "$asset" \
+              -t 1 --python-exit-code 17 --python "/input/$script" -- "$@"
+          }
+          audit_candidate() {
+            local asset="$1" baseline="$2" authored="$3" codec="$4"
+            python3 /input/validate_portable.py "$asset" "$codec"
+            native "$asset" audit_grip_r10.py candidate /input/fit_whiteeye_grip.py "$baseline" "$authored" \
+              > /out/reopen.log 2>&1 || { cat /out/reopen.log >&2; exit 1; }
+            sed -n 's/^MAPLE_R10_AUDIT //p' /out/reopen.log | python3 -m json.tool > /out/reopened.json
+          }
+          case "$1" in
+            build)
+              native /input/r9.blend author_grip_r10.py /input/r9.blend /input/fit_whiteeye_grip.py \
+                /out/author.blend /out/authored.json > /out/author.log 2>&1 ||
+                { cat /out/author.log >&2; exit 1; }
+              native /input/r9.blend audit_grip_r10.py baseline /input/fit_whiteeye_grip.py unused \
+                > /out/baseline.log 2>&1 || { cat /out/baseline.log >&2; exit 1; }
+              sed -n 's/^MAPLE_R10_AUDIT //p' /out/baseline.log | python3 -m json.tool > /out/baseline.json
+              python3 /input/archive_wide.py /out/author.blend /out/master.blend /out/codec.json 17 40
+              zstd --quiet --decompress --stdout -- /out/author.blend > /out/author.decoded
+              zstd --quiet --decompress --stdout -- /out/master.blend > /out/master.decoded
+              cmp /out/author.decoded /out/master.decoded
+              sha256sum /out/master.decoded | cut -d' ' -f1 > /out/decoded.sha
+              stat -c %s /out/master.decoded > /out/decoded.bytes
+              audit_candidate /out/master.blend /out/baseline.json /out/authored.json /out/codec.json
+              ;;
+            readback)
+              audit_candidate /remote/master.blend /build/baseline.json /build/authored.json /remote/codec.json
+              ;;
+            *) exit 2 ;;
+          esac
+          NATIVE
+          bash -n "$base/input/native.sh"
+          docker build --platform linux/amd64 -t "$IMAGE" "$base/docker-context"
+
+      - name: Regenerate, losslessly pack, and independently verify R10
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r10-native"
+          docker run --rm --network none --platform linux/amd64 --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=128m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/build,dst=/out" \
+            "$IMAGE" bash /input/native.sh build
+          d="$base/build"
+          digest="$(sha256sum "$d/master.blend" | cut -d' ' -f1)"
+          bytes="$(stat -c %s "$d/master.blend")"
+          decoded="$(cat "$d/decoded.sha")"
+          test "$bytes" -lt 104857600
+          jq -en \
+            --arg source "$SOURCE_COMMIT" --arg original "$R9_COMMIT" --arg origsha "$R9_SHA" \
+            --arg work "$GITHUB_SHA" --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --arg hash "$digest" --arg decoded "$decoded" --argjson size "$bytes" \
+            --argjson decoded_size "$(cat "$d/decoded.bytes")" \
+            --slurpfile author "$d/authored.json" --slurpfile reopen "$d/reopened.json" \
+            --slurpfile baseline "$d/baseline.json" --slurpfile codec "$d/codec.json" '
+              $author[0] as $a | $reopen[0] as $r | $codec[0] as $c | $baseline[0] as $b |
+              select(
+                $a.schema == "maple-r10-real-native-grip-author-v1" and
+                $r.schema == "maple-r10-grip-native-reopen-v1" and
+                $b.schema == "maple-r10-native-baseline-v1" and
+                $a.baseline_sha256 == $origsha and $r.original_r9_sha256 == $origsha and
+                $b.input_sha256 == $origsha and $a.blend_version == "4.3.2" and
+                $a.native_dependency_objects == 37 and $a.complete_visible_ranges == true and
+                ([$a.results[].contact_points] == [7760,7600]) and
+                ([$a.results[].dates] == [97,95]) and
+                $a.candidate_sha256 == $c.input_sha256 and
+                $hash == $c.archive_sha256 and $hash == $r.candidate_sha256 and
+                $decoded == $c.native_uncompressed_sha256 and
+                $size == $c.bytes and $size == $r.candidate_bytes and $size < 104857600 and
+                $r.authored_native_contact_count == 15360 and $r.reopened_contacts == 1120 and
+                ([$r.reopened_sites[].contacts] == [560,560]) and
+                $r.reopened_sites[1].matching_historical_autumn_extrema_within_2_micrometres == true and
+                $r.exact_original_toe_meshes_and_hide_actions_retained == 32 and
+                $r.protected_source == $b.original_native_inventory and
+                $r.protected_source.objects == 20887 and $r.protected_source.meshes == 16060 and
+                $r.protected_source.sha256 == "d7db0b1a87e51938de391e30cb3b68da9d92e83a9a4e550914b2171aedfd978b" and
+                $r.isolated_native_dependency_evaluation == true and
+                $r.full_scene_runtime_not_replayed == true and $r.visual_acceptance == false
+              ) |
+              {
+                schema:"maple-r10-hosted-native-master-v1",
+                source_commit:$source, original_r9_commit:$original, workflow_commit:$work, run:$run,
+                master_sha256:$hash, master_bytes:$size,
+                native_seekable_zstd:($c+{decoded_byte_equality:true,native_uncompressed_bytes:$decoded_size}),
+                native_author:$a, candidate_cold_reopen:$r,
+                scope:"Separate editable native toe/claw derivative. No full-scene replay, visual sign-off, flight, app integration or release."
+              }
+            ' > "$d/receipt.json"
+          test -s "$d/receipt.json"
+          printf 'MAPLE_R10_NATIVE_PREPARED %s %s\n' "$bytes" "$digest"
+
+      - name: Prepare a guarded commit containing only the new master and receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r10-native"
+          git init -q "$base/publish"
+          cd "$base/publish"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone "/$MASTER_PATH" "/$RECEIPT_PATH" '/.gitattributes' '/assets/**/.gitattributes'
+          git -c protocol.version=2 fetch --no-tags --depth=32 --filter=blob:none origin refs/heads/main
+          git switch -q --detach FETCH_HEAD
+          parent="$(git rev-parse HEAD)"
+          git merge-base --is-ancestor "$SOURCE_COMMIT" "$parent"
+          git merge-base --is-ancestor "$GITHUB_SHA" "$parent"
+          while IFS="$(printf '\t')" read -r blob path; do
+            test "$(git rev-parse "HEAD:$path")" = "$blob"
+          done < "$base/pins"
+          test -z "$(git ls-tree --name-only HEAD -- "$MASTER_PATH" "$RECEIPT_PATH")"
+          test ! -e "$MASTER_PATH"
+          test ! -e "$RECEIPT_PATH"
+          mkdir -p "$(dirname "$MASTER_PATH")"
+          cp "$base/build/master.blend" "$MASTER_PATH"
+          cp "$base/build/receipt.json" "$RECEIPT_PATH"
+          git add --sparse -- "$MASTER_PATH" "$RECEIPT_PATH"
+          test "$(git diff --cached --name-only --diff-filter=A | LC_ALL=C sort)" = \
+            "$(printf '%s\n' "$MASTER_PATH" "$RECEIPT_PATH" | LC_ALL=C sort)"
+          test "$(git diff --cached --name-only | wc -l)" -eq 2
+          for path in "$MASTER_PATH" "$RECEIPT_PATH"; do
+            test "$(git rev-parse ":$path")" = "$(git hash-object --no-filters "$path")"
+            test "$(git cat-file -s ":$path")" = "$(stat -c %s "$path")"
+          done
+          test "$(git cat-file -s ":$MASTER_PATH")" -lt 104857600
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Preserve the independently reopened Maple R10 native master and proof'
+          test "$(git rev-parse HEAD^)" = "$parent"
+          printf '%s\n' "$parent" > "$base/expected-parent"
+          git rev-parse HEAD > "$base/prepared"
+
+      - name: Fast-forward main to the verified two-file commit
+        shell: bash
+        env:
+          MAPLE_PUSH_TOKEN: '${{ github.token }}'
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r10-native"
+          cd "$base/publish"
+          parent="$(cat "$base/expected-parent")"
+          prepared="$(cat "$base/prepared")"
+          # Keep the token out of all subprocess environments except the push.
+          token="$MAPLE_PUSH_TOKEN"
+          unset MAPLE_PUSH_TOKEN
+          test -n "$token"
+          test "$(git rev-parse HEAD)" = "$prepared"
+          test "$(git rev-parse HEAD^)" = "$parent"
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$parent"
+          GH_TOKEN="$token" git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
+            push origin HEAD:refs/heads/main
+          unset token
+          printf '%s\n' "$prepared" > "$base/published"
+          printf 'MAPLE_R10_PUBLISHED_PENDING_READBACK %s\n' "$prepared"
+
+      - name: Independently fetch exact GitHub bytes and reopen the published master
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r10-native"
+          commit="$(cat "$base/published")"
+          git init -q "$base/remote"
+          cd "$base/remote"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c protocol.version=2 fetch --no-tags --depth=32 --filter=blob:none origin refs/heads/main
+          git merge-base --is-ancestor "$commit" FETCH_HEAD
+          for path in "$MASTER_PATH" "$RECEIPT_PATH"; do
+            test "$(git rev-parse "$commit:$path")" = "$(git rev-parse "FETCH_HEAD:$path")"
+          done
+          mkdir "$base/fresh" "$base/verify"
+          git cat-file blob "$commit:$MASTER_PATH" > "$base/fresh/master.blend"
+          git cat-file blob "$commit:$RECEIPT_PATH" > "$base/fresh/receipt.json"
+          cmp "$base/build/master.blend" "$base/fresh/master.blend"
+          cmp "$base/build/receipt.json" "$base/fresh/receipt.json"
+          jq -e '.native_seekable_zstd' "$base/fresh/receipt.json" > "$base/fresh/codec.json"
+          docker run --rm --network none --platform linux/amd64 --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=128m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/build,dst=/build,readonly" \
+            --mount "type=bind,src=$base/fresh,dst=/remote,readonly" \
+            --mount "type=bind,src=$base/verify,dst=/out" \
+            "$IMAGE" bash /input/native.sh readback
+          cmp "$base/build/reopened.json" "$base/verify/reopened.json"
+          hash="$(sha256sum "$base/fresh/master.blend" | cut -d' ' -f1)"
+          bytes="$(stat -c %s "$base/fresh/master.blend")"
+          test "$hash" = "$(jq -er '.master_sha256' "$base/fresh/receipt.json")"
+          test "$bytes" = "$(jq -er '.master_bytes' "$base/fresh/receipt.json")"
+          printf 'MAPLE_R10_VERIFIED %s %s %s\n' "$commit" "$bytes" "$hash"
