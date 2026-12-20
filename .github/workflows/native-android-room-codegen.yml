@@ -1,0 +1,49 @@
+name: Exact Android room codegen check
+on:
+  push:
+    branches: ['qa/native-android-codegen-ad449c4']
+    paths: ['.github/workflows/native-android-room-codegen.yml']
+permissions:
+  contents: read
+env:
+  ROOM_SOURCE: 'ad449c4c41c6d5011e22dba31e99c69cfbadc444'
+  UPDATES_SOURCE: '112a589a8daa92b16f1cf358e34903c86767bc96'
+  COMBINED_TREE: '01162ecf937d53a59905124ba335faa9255e9a2d'
+jobs:
+  compile:
+    name: Room compile ${{ matrix.scope }}
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [app-wide, combined]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ROOM_SOURCE }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Verify and optionally combine source only on the runner
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.scope }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$ROOM_SOURCE"
+          if [ "$SCOPE" = "combined" ]; then
+            git fetch --no-tags --filter=blob:none origin "$UPDATES_SOURCE"
+            test "$(git rev-parse FETCH_HEAD)" = "$UPDATES_SOURCE"
+            git -c user.name='Native QA' -c user.email='qa@example.invalid' merge --no-commit --no-ff "$UPDATES_SOURCE"
+            test "$(git write-tree)" = "$COMBINED_TREE"
+          fi
+          git rev-parse HEAD
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile exact application Kotlin, without packaging
+        working-directory: apps/android
+        run: ./gradlew :app:compileDebugKotlin -PpulseOfflineDemo=true --console=plain -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2
