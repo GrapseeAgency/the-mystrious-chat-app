@@ -1,0 +1,392 @@
+name: Read-only Maple R11 adult native season still pilot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r11-maple-authored-season-stills.yml']
+permissions:
+  contents: read
+concurrency:
+  group: maple-r11-authored-season-visual-pilot
+  cancel-in-progress: false
+jobs:
+  capture:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 17
+    steps:
+      - name: Host guard and authenticate immutable public Maple master and signed runtime recipe
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          total="$(awk '/^MemTotal:/{print $2}' /proc/meminfo)"
+          test "$total" -ge 14680064
+          base="$RUNNER_TEMP/maple-r11-authored-season"
+          mkdir -p "$base/input" "$base/out" "$base/docker"
+          fetch() {
+            curl --fail --silent --show-error --location --proto '=https' --connect-timeout 12 --max-time 55 --retry 1 -o "$2" -- "$1"
+          }
+          root=https://raw.githubusercontent.com/GrapseeAgency/the-mystrious-chat-app/5593abf167cb595431aa0c5a9ca3071004fd7b8c
+          fetch "$root/assets/tree-birds/tree/reconstruction/r11/maple/Master/Maple-Light-at-the-Lateral-R11-Rebuilt.blend" "$base/input/r11.blend"
+          fetch "$root/assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile" "$base/docker/Dockerfile"
+          test "$(wc -c < "$base/input/r11.blend")" -eq 104056687
+          test "$(git hash-object --no-filters "$base/input/r11.blend")" = dfd0836dffa50cb7ebb8ff1be839072fd83966c5
+          test "$(git hash-object --no-filters "$base/docker/Dockerfile")" = 0a8099dcdebbd979d68df66c19e1918063b63dbf
+          printf '%s  %s\n' '9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1' "$base/input/r11.blend" | sha256sum --check --strict
+          cat > "$base/input/render_native_season_still.py" <<'MAPLE_RENDER'
+          """Single exact Maple R11 adult date, original F view/light, no .blend save."""
+          from collections import Counter
+          from hashlib import file_digest,sha256
+          from pathlib import Path
+          import argparse,json,math
+          import bpy
+          import numpy as np
+          from bpy_extras.object_utils import world_to_camera_view
+
+          COMMIT="5593abf167cb595431aa0c5a9ca3071004fd7b8c"
+          ARCHIVE="9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1"
+          GIT_BLOB="dfd0836dffa50cb7ebb8ff1be839072fd83966c5"
+          BYTES=104056687
+          SCENE="Maple | Between the Lobes"
+          NATIVE_VIEW="Maple portrait · first fork to crown"
+          CAMERA="F · From the first fork"
+          FRAMES={"summer":2897,"winter":3004}
+          RENDER_SIZE=(480,361)
+          TARGET_PROJECTION=np.array([[0.9783263206481934,-0.040427304804325104,0.2030842900276184,3.762381076812744],
+           [0.2070690542459488,0.19100421667099,-0.9594997763633728,-17.959402084350586],
+           [3.450899654922068e-08,0.9807563424110413,0.1952356994152069,5.833348274230957],[0,0,0,1]],float)
+          LEDGER="Maple | Staying with the Moss · Edit ledger"
+          DRY="Windrows | a winter on the lawn"
+          LIVE_PALETTE="07 | Inherited leaf palette · hidden in scene"
+          DRY_PALETTE="21 | In the litter · nineteen folded fans"
+          GROUND=("Unbroken soil, distant woodland blur","Garden | broken moss in the shade",
+                  "Clearing | low grass between patches of moss","Under the keys | moss hummocks")
+
+          def req(x,msg):
+              if not x:raise RuntimeError(repr(msg))
+
+          def fsha(p):
+              with Path(p).open("rb") as f:return file_digest(f,"sha256").hexdigest()
+
+          def digest_graph(g):
+              if not g:return None
+              r=([[(n.name,n.bl_idname,n.mute) for n in g.nodes],
+                  [(l.from_node.name,l.from_socket.identifier,l.to_node.name,l.to_socket.identifier) for l in g.links]])
+              return sha256(repr(r).encode()).hexdigest()
+
+          def socketval(s):
+              v=getattr(s,"default_value",None)
+              if v is None or isinstance(v,(str,int,float,bool)):return v
+              if isinstance(v,bpy.types.ID):return [v.bl_rna.identifier,v.name]
+              try:return [float(x) for x in v]
+              except (TypeError, ValueError):return str(type(v))
+
+          def optical_scene(scene,view,dep):
+              cam=scene.camera.evaluated_get(dep);c=cam.data;d=c.dof
+              dof_object=d.focus_object.name if d.focus_object else None
+              actual=cam.matrix_world
+              req(c.type=="PERSP" and abs(c.lens-86.)<1e-5 and
+                  np.max(np.abs(np.asarray(actual)-TARGET_PROJECTION))<2e-6 and abs(c.shift_x)<1e-7 and
+                  abs(c.shift_y)<1e-7 and d.use_dof and abs(d.focus_distance-19.1350002289)<1e-4,
+                  ("camera/DOF does not match historical same-frame native study; no substitute",cam.name,c.lens,d.focus_distance))
+              req(abs(c.clip_start-.00999999977648)<1e-7 and abs(c.clip_end-140.0)<1e-5,
+                 ("camera clips do not match authored f2897 evidence",c.clip_start,c.clip_end))
+              active=[]
+              for o in sorted(scene.objects,key=lambda x:x.name):
+                  if o.type!="LIGHT" or not o.visible_get(view_layer=view):continue
+                  e=o.evaluated_get(dep)
+                  if e.hide_render or e.hide_viewport:continue
+                  dt=e.data
+                  active.append(dict(object=o.name,light_type=dt.type,matrix=[[float(x) for x in row] for row in e.matrix_world],
+                                     energy=float(dt.energy),rgb=list(dt.color),light_node_graph_sha256=digest_graph(dt.node_tree)))
+              world=scene.world
+              req(world is not None,"native world missing")
+              world_graph=world.node_tree if world.use_nodes else None
+              world_linked=bool(world_graph and any(n.type=="OUTPUT_WORLD" and n.inputs["Surface"].is_linked
+                                                   for n in world_graph.nodes))
+              req(any(x["energy"]>0 for x in active) or world_linked or max(world.color)>.02,
+                  "native scene has neither authored light nor linked/native illuminated world")
+              world_parameters=[] if not world_graph else [
+                       [n.name,s.identifier,socketval(s)] for n in world_graph.nodes for s in n.inputs if not s.is_linked]
+              return dict(camera=dict(name=cam.name,type=c.type,lens_mm=float(c.lens),lens_fit=c.sensor_fit,
+                    sensor_mm=[float(c.sensor_width),float(c.sensor_height)],shift=[float(c.shift_x),float(c.shift_y)],
+                    clip_m=[float(c.clip_start),float(c.clip_end)],matrix=[[float(x) for x in row] for row in actual],
+                    focus_distance_m=float(d.focus_distance),dof_enabled=bool(d.use_dof),focus_object=dof_object,
+                    aperture_fstop=float(d.aperture_fstop),
+                    aperture_blades=int(d.aperture_blades),aperture_rotation=float(d.aperture_rotation),
+                    aperture_ratio=float(d.aperture_ratio)),active_native_lights=active,native_world_name=world.name,
+                    native_world_base_color=list(world.color),world_graph_sha256=digest_graph(world_graph),
+                    world_unlinked_node_inputs=world_parameters, ColorManagement=dict(view_transform=scene.view_settings.view_transform,
+                        look=scene.view_settings.look,exposure=float(scene.view_settings.exposure),
+                        gamma=float(scene.view_settings.gamma),display=scene.display_settings.display_device),
+                    source_compositor_enabled=bool(scene.use_nodes),source_compositor_graph_sha256=digest_graph(scene.node_tree),
+                    source_pixel_aspect=[float(scene.render.pixel_aspect_x),float(scene.render.pixel_aspect_y)])
+
+          def compact_source_geometry(o):
+              m=o.data;h=sha256()
+              for coll,k,n,t in ((m.vertices,"co",3,np.float32),(m.edges,"vertices",2,np.int32),
+                                 (m.loops,"vertex_index",1,np.int32),(m.polygons,"loop_total",1,np.int32)):
+                  v=np.empty(len(coll)*n,t);coll.foreach_get(k,v);h.update(v.tobytes())
+              return dict(name=o.name,mesh=m.name,base_vertices=len(m.vertices),base_faces=len(m.polygons),
+                          source_geometry_and_topology_sha256=h.hexdigest())
+
+          def native_state(scene,v,dep,phase):
+              note=json.loads(bpy.data.texts[LEDGER].as_string())
+              group=bpy.data.node_groups[note["active_group"]]
+              l=group.nodes["A leaf remains after the tree moves on"]
+              req(l.inputs["Selection"].links[0].from_node.name=="Resting on the leaves","native litter predicate absent")
+              req(l.inputs["Instance"].links[0].from_node.inputs["Collection"].default_value.name==DRY_PALETTE,"dry palette detached")
+              rt=bpy.data.collections
+              live=set(o.name for o in rt[LIVE_PALETTE].objects)
+              dry=set(o.name for o in rt[DRY_PALETTE].objects)
+              req(len(live)==len(dry)==19,"unexpected native source palettes")
+              fam=Counter();roles=Counter();suppressed=Counter()
+              for x in dep.object_instances:
+                  e=x.object
+                  if not e or e.type!="MESH":continue
+                  n=e.original.name
+                  if not x.is_instance:
+                      if n.startswith("Wood ") or n.startswith("Lateral |"):
+                          o=e.original
+                          if x.show_self and o.visible_get(view_layer=v) and not e.hide_viewport and not e.hide_render and len(e.data.polygons):
+                              fam["direct_source_wood_or_lateral_visible_to_viewport"]+=1
+                      continue
+                  if n not in live and n not in dry:continue
+                  state="known_live_palette" if n in live else "known_dry_windrow_palette"
+                  if not x.show_self or (x.parent and x.parent.hide_render):
+                      suppressed[state]+=1;continue
+                  fam[state]+=1
+                  if x.parent:roles[(state,x.parent.original.name)]+=1
+              expected=2000 if phase=="summer" else 10000
+              req(fam["direct_source_wood_or_lateral_visible_to_viewport"]>1000,("no actual adult branch stack",dict(fam)))
+              req((fam["known_live_palette"]>expected if phase=="summer" else
+                   fam["known_live_palette"]==0 and fam["known_dry_windrow_palette"]>expected),
+                  ("not the expected authored canopy/litter phenotype from the actual gated surface",dict(fam)))
+              root=scene.objects["Wood "+scene["tree_root_id"]];r=root.evaluated_get(dep)
+              req(root.visible_get(view_layer=v) and not r.hide_render and len(r.data.polygons)>0,"native trunk root missing")
+              arr=np.empty((len(r.data.vertices),3),np.float32);r.data.vertices.foreach_get("co",arr.ravel())
+              centers=[]
+              for i in (0,len(arr)//2,len(arr)-1):
+                  from mathutils import Vector
+                  ndc=world_to_camera_view(scene,scene.camera,r.matrix_world@Vector(arr[i]))
+                  centers.append(list(ndc))
+              ground=[]
+              for name in GROUND:
+                  o=scene.objects.get(name)
+                  if not o or not o.visible_get(view_layer=v):continue
+                  e=o.evaluated_get(dep)
+                  if not e.hide_render and e.type=="MESH" and len(e.data.polygons):
+                      ground.append(dict(name=name,triangles=len(e.data.loops)-2*len(e.data.polygons)))
+              req(any(g["name"]==GROUND[0] for g in ground),"actual orchard substrate missing")
+              clock=bpy.data.materials[DRY].node_tree.animation_data.action.fcurves.find(
+                    'nodes["Drying in winter"].outputs[0].default_value',index=0)
+              req(clock and len(clock.keyframe_points)==108,"original dry seasonal clock missing")
+              clockvalue=float(clock.evaluate(FRAMES[phase]))
+              req(clockvalue<=.45 if phase=="summer" else clockvalue>=.90,("unexpected native drying phase",clockvalue))
+              geom=compact_source_geometry(root)
+              return dict(known_occurrences=dict(fam),caveat="Measured current original portrait viewport identity and authored palette roles; not alpha, occlusion, actual image count or soil contact.",
+                          source_palette_owner_occurrences=[list(k)+[n] for k,n in sorted(roles.items())],
+                          suppressed_palette_occurrences=dict(suppressed),root_source_id=scene["tree_root_id"],root_geometry=geom,
+                          inherited_trunk_sample_ndc=centers,visible_native_ground_components=ground,original_litter_shader_drying_value=clockvalue)
+
+          def run():
+              import sys
+              p=argparse.ArgumentParser(description=__doc__)
+              p.add_argument("phase",choices=FRAMES);p.add_argument("out",type=Path)
+              args=p.parse_args(sys.argv[sys.argv.index("--")+1:])
+              source=Path(bpy.data.filepath)
+              req(tuple(bpy.app.version)==(4,3,2) and source.stat().st_size==BYTES and fsha(source)==ARCHIVE,"not pinned stock native archive")
+              req(args.out.is_dir(),"out must be existing authorized scratch mount")
+              out=args.out/(args.phase+".png");receipt=args.out/(args.phase+".json")
+              req(not any(p.exists() for p in (out,receipt)),"no output overwrite")
+              req(not bpy.utils.blend_paths(absolute=False,packed=False),"unexpected external native file dependency")
+              print("MAPLE_SEASON_SOURCE_OPEN",args.phase,FRAMES[args.phase],flush=True)
+              scene=bpy.data.scenes[SCENE]
+              bpy.context.window.scene=scene
+              req(NATIVE_VIEW in scene.view_layers and CAMERA in scene.objects and
+                  scene.frame_start<=FRAMES[args.phase]<=scene.frame_end,"native source view missing")
+              scene.frame_set(FRAMES[args.phase])
+              scene.camera=scene.objects[CAMERA]
+              bpy.context.window.view_layer=scene.view_layers[NATIVE_VIEW];layer=bpy.context.view_layer
+              for l in scene.view_layers:l.use=(l==layer)
+              layer.update()
+              dep=bpy.context.evaluated_depsgraph_get()
+              optics=optical_scene(scene,layer,dep)
+              source_state=native_state(scene,layer,dep,args.phase)
+              print("MAPLE_SEASON_AUTHORED_PREFLIGHT",args.phase,source_state["known_occurrences"],
+                    len(optics["active_native_lights"]),optics["native_world_name"],flush=True)
+              if scene.use_nodes and scene.node_tree:
+                  req(not any(n.bl_idname=="CompositorNodeOutputFile" and not n.mute for n in scene.node_tree.nodes),
+                      "native compositor file outputs not safely isolated")
+              r=scene.render
+              req(abs(r.pixel_aspect_x-r.pixel_aspect_y)<1e-7 and not r.use_border,"unmatched native render crop")
+              r.engine="CYCLES";r.resolution_x,r.resolution_y=RENDER_SIZE;r.resolution_percentage=100
+              r.use_stamp=False;r.use_persistent_data=False;r.threads_mode="FIXED";r.threads=4
+              r.image_settings.file_format="PNG";r.image_settings.color_mode="RGBA";r.image_settings.color_depth="8"
+              r.filepath=str(out)
+              c=scene.cycles;c.device="CPU";c.samples=16;c.seed=29;c.use_animated_seed=False;c.use_denoising=False;c.max_bounces=4
+              layer.update()
+              req(optical_scene(scene,layer,bpy.context.evaluated_depsgraph_get())==optics,
+                  "native optics/lighting changed during render setup")
+              req(bpy.ops.render.render(write_still=True,layer=layer.name)=={"FINISHED"} and out.is_file(),"native still not saved")
+              req(fsha(source)==ARCHIVE,"original source file changed")
+              doc=dict(schema="maple-r11-authored-season-still/1",source_commit=COMMIT,source_git_blob=GIT_BLOB,
+                  source_sha256=ARCHIVE,source_bytes=BYTES,blender=bpy.app.version_string,
+                  native_scene=scene.name,native_layer=layer.name,authored_frame=FRAMES[args.phase],season=args.phase,
+                  optics_and_authored_lighting=optics,viewport_state=source_state,png_sha256=fsha(out),png_bytes=out.stat().st_size,
+                  output_pixels=list(RENDER_SIZE),samples=16,scope="One original adult native pose, preserved source camera/lights/world and transformations. Not Profile, motion sequence, ground contact, or proof of individual bird/seed visibility.")
+              receipt.write_text(json.dumps(doc,indent=2,sort_keys=True,ensure_ascii=False)+"\n")
+              print("MAPLE_SEASON_NATIVE_STILL",args.phase,doc["png_sha256"],flush=True)
+
+          if __name__=="__main__":run()
+          MAPLE_RENDER
+          cat > "$base/input/verify_native_season_pair.py" <<'MAPLE_VERIFY'
+          """Machine sanity checks only; art legibility still requires human inspection."""
+          from hashlib import file_digest
+          from PIL import Image, ImageChops, ImageStat
+          import argparse
+          import json
+          from pathlib import Path
+
+          ARCHIVE="9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1"
+          COMMIT="5593abf167cb595431aa0c5a9ca3071004fd7b8c"
+          FRAMES={"summer":2897,"winter":3004}
+          SIZE=(480,361)
+
+          def need(cond,msg):
+              if not cond:raise RuntimeError(repr(msg))
+
+          def sha(path):
+              with path.open("rb") as f:return file_digest(f,"sha256").hexdigest()
+
+          def stats(img):
+              need(img.size==SIZE and img.mode=="RGBA","wrong mode/image size")
+              l=img.convert("L")
+              alpha=img.getchannel("A")
+              hist=alpha.histogram()
+              fraction=sum(hist[192:])/(SIZE[0]*SIZE[1])
+              mean,contrast=ImageStat.Stat(l).mean[0],ImageStat.Stat(l).stddev[0]
+              need(fraction>.70 and 4.<mean<252. and contrast>6.,("main image empty/obscured or near uniform",fraction,mean,contrast))
+              return dict(rgba_alpha_ge_192_fraction=fraction,luma_mean=mean,luma_stddev=contrast)
+
+          def compare_pixels(a,b):
+              diff=ImageChops.difference(a.convert("RGB"),b.convert("RGB"))
+              count=sum(max(p)>12 for p in diff.getdata())
+              need(count>=int(SIZE[0]*SIZE[1]*.015),("not reliably distinct portraits",count))
+              return count
+
+          def wave(folder):
+              folder=Path(folder);record=folder/"pair-preflight.json"
+              need(not record.exists(),"no overwrite")
+              specs={k:json.loads((folder/(k+".json")).read_text()) for k in FRAMES}
+              for k,m in specs.items():
+                  need(m["season"]==k and m["authored_frame"]==FRAMES[k],("wrong exact native date",k))
+                  need(m["source_sha256"]==ARCHIVE and m["source_commit"]==COMMIT and m["output_pixels"]==list(SIZE)
+                       and m["blender"]=="4.3.2" and m["samples"]==16,("unapproved render inputs",k))
+                  need(m["native_scene"]=="Maple | Between the Lobes" and m["native_layer"]=="Maple portrait · first fork to crown",
+                       ("not the actual authored portrait",k))
+              a,b=(specs[k] for k in FRAMES)
+              ap,bp=a["optics_and_authored_lighting"],b["optics_and_authored_lighting"]
+              cs,ci=ap["camera"],bp["camera"]
+              camera_names=("name","type","lens_mm","lens_fit","sensor_mm","shift","clip_m","focus_distance_m","dof_enabled",
+                            "focus_object","aperture_fstop","aperture_blades","aperture_rotation","aperture_ratio")
+              need(all(cs[k]==ci[k] for k in camera_names) and
+                   max(abs(x-y) for p,q in zip(cs["matrix"],ci["matrix"]) for x,y in zip(p,q))<2e-6,
+                   "same named camera framing/optics not confirmed across exact poses; comparison withheld")
+              va,vb=a["viewport_state"],b["viewport_state"]
+              need(va["root_source_id"]==vb["root_source_id"] and va["root_geometry"]==vb["root_geometry"],
+                   "source trunk/wood identity drift")
+              need(va["known_occurrences"].get("known_live_palette",0)>2000 and vb["known_occurrences"].get("known_live_palette",0)==0 and
+                   vb["known_occurrences"].get("known_dry_windrow_palette",0)>10000,
+                   "phase-labeled viewport state contradicted actual palette")
+              info={}
+              iims=[]
+              for k,m in specs.items():
+                  file=folder/(k+".png")
+                  need(file.stat().st_size==m["png_bytes"] and sha(file)==m["png_sha256"],("native PNG changed",k))
+                  with Image.open(file) as image:
+                      image.load()
+                      ss=stats(image);iims.append(image.copy())
+                  info[k]=dict(frame=FRAMES[k],png=file.name,sha256=m["png_sha256"],bytes=m["png_bytes"],stats=ss,
+                               per_frame_source_receipt_sha256=sha(folder/(k+".json")),
+                               known_native_viewport_role_counts=m["viewport_state"]["known_occurrences"])
+              count=compare_pixels(*iims)
+              labels=("active_native_lights","native_world_name","native_world_base_color","world_graph_sha256","world_unlinked_node_inputs",
+                      "source_compositor_enabled","source_compositor_graph_sha256","ColorManagement")
+              changes=[key for key in labels if ap[key]!=bp[key]]
+              doc=dict(schema="maple-r11-authored-adult-season-pair-preflight/1",source_commit=COMMIT,source_sha256=ARCHIVE,
+                  stills=info,matched_original_camera=True,actual_source_root_identity=va["root_source_id"],
+                  source_lighting_or_exposure_fields_that_differ=changes,
+                  native_lighting_claim="Different source lighting fields are deliberately disclosed, never recast as a fixed-light comparison.",
+                  pixels_with_max_channel_difference_gt_12=count,
+                  machine_result="Both exact native frames passed source/optics/sanity checks. Human checks remain: recognizable same trunk/forks, legible summer canopy and winter bare branch/litter, no forced paint.",
+                  human_legibility_and_release_accepted=False,
+                  scope="Two separate authored native stills, not a continuous seasonal motion asset or mobile Profile. Not seed, bird visibility, adult ground-contact, or app proof.")
+              record.write_text(json.dumps(doc,indent=2,sort_keys=True)+"\n")
+              print("MAPLE_NATIVE_SEASON_PAIR_MACHINE_PASS", json.dumps(dict(native_light_changes=changes,pixel_delta_count=count),sort_keys=True),flush=True)
+          def fixture():
+              # In-memory test of a verifier, not user-facing image evidence.
+              a=Image.new("RGBA",SIZE,(10,25,31,255)); b=Image.new("RGBA",SIZE,(10,25,31,255))
+              a.paste((70,130,65,255),(35,50,380,275))
+              b.paste((129,100,71,255),(60,50,325,338))
+              assert stats(a)["luma_stddev"]>6. and stats(b)["luma_stddev"]>6.
+              assert compare_pixels(a,b)>5000
+              for fn in (lambda:stats(Image.new("RGBA",SIZE)),lambda:compare_pixels(a,a),
+                         lambda:stats(Image.new("RGB",(200,100)))):
+                  try:fn()
+                  except RuntimeError:pass
+                  else:raise RuntimeError("bad fixture admitted")
+              print("synthetic verifier fixtures passed: distinct pair admitted, blank/duplicate/wrong dimensions refused")
+          if __name__=="__main__":
+              p=argparse.ArgumentParser(description=__doc__)
+              p.add_argument("folder",nargs="?");p.add_argument("--synthetic-check",action="store_true")
+              q=p.parse_args()
+              if q.synthetic_check:fixture()
+              else:wave(q.folder)
+          MAPLE_VERIFY
+      - name: Build already-proven stock Blender 4.3.2 from signed Debian packages
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r11-authored-season"
+          printf '%s\n' 'RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-pil=11.1.0-5+deb13u4' >>"$base/docker/Dockerfile"
+          timeout --kill-after=10s 240s docker build --tag maple-r11-authored-season:trixie "$base/docker"
+      - name: Two cold serial original-phase native stills, no alternate scene
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r11-authored-season"
+          name=maple-r11-authored-season:trixie
+          for phase in summer winter; do
+            avail="$(awk '/^MemAvailable:/{print $2}' /proc/meminfo)"
+            test "$avail" -ge 11010048
+            docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+              --memory=11g --memory-swap=11g --cpus=4 --user "$(id -u):$(id -g)" \
+              --tmpfs /tmp:rw,size=768m -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 \
+              --mount "type=bind,src=$base/input,dst=/input,readonly" \
+              --mount "type=bind,src=$base/out,dst=/out" "$name" \
+              bash -euc '
+                test "$(cat /sys/fs/cgroup/memory.max)" = 11811160064
+                test "$(cat /sys/fs/cgroup/memory.swap.max)" = 0
+                trap "echo MAPLE_SEASON_CONTAINER_PEAK_BYTES; cat /sys/fs/cgroup/memory.peak 2>/dev/null || true; cat /sys/fs/cgroup/memory.events 2>/dev/null || true" EXIT
+                timeout --kill-after=15s 170s blender --background --factory-startup --disable-autoexec -t 4 \
+                  /input/r11.blend --python-exit-code 17 --python /input/render_native_season_still.py -- "$1" /out
+              ' bash "$phase"
+          done
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --memory=512m --memory-swap=512m --cpus=1 --user "$(id -u):$(id -g)" -e PYTHONDONTWRITEBYTECODE=1 \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/out,dst=/out" "$name" \
+            /usr/bin/python3 /input/verify_native_season_pair.py /out
+          test "$(find "$base/out" -maxdepth 1 -type f | wc -l)" -eq 5
+      - name: Supply exact two stills and three native receipts for visual review only
+        timeout-minutes: 2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: maple-r11-authored-adult-summer-winter-unreviewed
+          path: ${{ runner.temp }}/maple-r11-authored-season/out/
+          if-no-files-found: error
+          compression-level: 3
+          retention-days: 7
