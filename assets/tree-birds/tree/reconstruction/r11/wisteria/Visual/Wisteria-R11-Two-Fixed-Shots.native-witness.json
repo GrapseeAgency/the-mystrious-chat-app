@@ -1,0 +1,1504 @@
+{
+  "schema": "anuxeve-wisteria-r11-two-fixed-view-native-witness-v1",
+  "source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "geometry_sha256": "253dfc6b8a23b028e7797f7b75817da4963f3c69638c9a668d177a434aafe28c",
+  "accepted_cut": 737,
+  "pilot_pair": [
+    736,
+    737
+  ],
+  "all_native_samples": [
+    714,
+    726,
+    736,
+    737,
+    751,
+    759
+  ],
+  "pilot_gate_receipt_sha256": "a0009ea7fca236dd19717362063d08c486e21932dc9a2c7de89d3daf62f422f7",
+  "timing": "Native 30 fps numbering, sampled stills only (no clip or continuous visibility claim).",
+  "scope": "True native RGB and object-ID PNGs, source lights/world/plants/motion untouched, no master save or Git publication.",
+  "frames": [
+    {
+      "native_frame": 714,
+      "shot": "A",
+      "accepted_cut": 737,
+      "native_fps": 30,
+      "source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "source_commit": "132e22928a3ee7e3981af66b7e35f8f9a3cb076b",
+      "geometry_sha256": "253dfc6b8a23b028e7797f7b75817da4963f3c69638c9a668d177a434aafe28c",
+      "geometry_commit": "e57d031bb0f9ae983a943bd1ace10121c323a6db",
+      "coordinates_px": [
+        576,
+        324
+      ],
+      "mount_xy_from_top": [
+        0.6366481781005859,
+        0.4404732584953308
+      ],
+      "body_rays": [
+        8,
+        12
+      ],
+      "bird_surface_rays": [
+        14,
+        24
+      ],
+      "twig_rays_when_seated": null,
+      "body_occluders": {
+        "A · arm2.bridge__n3__leaf__9": 4
+      },
+      "bird_occluders": {
+        "A · arm2.bridge__n3__leaf__9": 7,
+        "A · arm2.side1.shoot0__n1__leaf__9": 1
+      },
+      "fixed_camera": {
+        "location": [
+          -0.12548375129699707,
+          1.0452721118927002,
+          5.755080223083496
+        ],
+        "euler": [
+          1.288539171218872,
+          5.871274311175512e-08,
+          2.3201260566711426
+        ],
+        "ortho_width_m": 2.4241469982193737,
+        "axis": [
+          0.7031740546226501,
+          0.6541944742202759,
+          0.2785244286060333
+        ],
+        "aim": [
+          -1.67246675491333,
+          -0.39395570755004883,
+          5.142326354980469
+        ]
+      },
+      "original_camera_name_before_in_memory_override": "20 · Wisteria | full specimen",
+      "original_lights_preserved": [
+        {
+          "object": "Low sun",
+          "data": "Low sun",
+          "kind": "SUN",
+          "energy": 2.194270610809326,
+          "color": [
+            1.0,
+            0.8441941142082214,
+            0.6969078183174133
+          ],
+          "native_transform": [
+            [
+              -0.8957030773162842,
+              0.31951701641082764,
+              -0.30923277139663696,
+              -4.0
+            ],
+            [
+              -0.4446527063846588,
+              -0.6436311602592468,
+              0.6229148507118225,
+              -1.0
+            ],
+            [
+              6.310033739964638e-08,
+              0.6954479217529297,
+              0.7185764908790588,
+              6.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox",
+          "data": "Softbox",
+          "kind": "AREA",
+          "energy": 546.0,
+          "color": [
+            1.0,
+            0.8769999742507935,
+            0.7639999985694885
+          ],
+          "native_transform": [
+            [
+              0.8319140672683716,
+              0.3414424955844879,
+              -0.43741971254348755,
+              -4.235000133514404
+            ],
+            [
+              -0.5549044609069824,
+              0.5118913054466248,
+              -0.6557806730270386,
+              -4.699999809265137
+            ],
+            [
+              -2.2608743321939073e-08,
+              0.7882792949676514,
+              0.6153175830841064,
+              7.829999923706055
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox.001",
+          "data": "Softbox.001",
+          "kind": "AREA",
+          "energy": 770.0,
+          "color": [
+            0.8009999990463257,
+            0.9120000004768372,
+            1.0
+          ],
+          "native_transform": [
+            [
+              -0.9251008033752441,
+              -0.25153112411499023,
+              0.28446537256240845,
+              0.6649999618530273
+            ],
+            [
+              0.3797215521335602,
+              -0.6127955317497253,
+              0.693031907081604,
+              4.300000190734863
+            ],
+            [
+              2.7517796041820475e-08,
+              0.7491419911384583,
+              0.6624094247817993,
+              7.53000020980835
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox.002",
+          "data": "Softbox.002",
+          "kind": "AREA",
+          "energy": 179.0,
+          "color": [
+            0.8870000243186951,
+            0.9169999957084656,
+            1.0
+          ],
+          "native_transform": [
+            [
+              0.9652027487754822,
+              0.007041280157864094,
+              0.2614077925682068,
+              0.0650000125169754
+            ],
+            [
+              0.26150259375572205,
+              -0.02598920650780201,
+              -0.9648528099060059,
+              -4.300000190734863
+            ],
+            [
+              -1.8098642584618574e-08,
+              0.9996374249458313,
+              -0.02692616730928421,
+              3.299999952316284
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        }
+      ],
+      "original_world_preserved": "World",
+      "renderer": "Cycles CPU native straight color-managed Render Layers + true object-index masks",
+      "samples": 12,
+      "denoised": false,
+      "master_saved": false,
+      "geometry_changed": false,
+      "process_peak_rss_kib": 8025016,
+      "cgroup_peak_bytes": "8090173440",
+      "cgroup_limit_bytes": "11811160064",
+      "files_sha256": {
+        "native.png": "ed1237a3c46464ebb0e05b85eacdb7728a21dc25d3ff2e73ebb1648a31ce338d",
+        "bird-mask-0714.png": "8eacd8c9ce628709e41a73acf3b5857ef1742054b449752b8735105f7ae77eb4",
+        "twig-mask-0714.png": "6c5f4ded33d8430f32c45175a3130ff538880c102ad804385dca4fb74ccf68d4"
+      },
+      "bird_native_visible_px": 80,
+      "bird_native_mask_box": [
+        359,
+        131,
+        378,
+        142
+      ],
+      "indexed_original_bird_luma_mean": 158.05,
+      "indexed_original_bird_luma_stddev": 40.01496595025417,
+      "whole_image_luma_mean": 166.74255186899862,
+      "whole_image_luma_stddev": 49.05496257440109,
+      "twig_native_visible_px_near_perch": null,
+      "twig_native_luma_near_perch": null,
+      "per_frame_receipt_sha256": "6064b8c31bf53e3e290182492f1138a21916cd0e103b6540b7dddab6c3ba4e04",
+      "artifact_png_names": {
+        "native.png": "A-f0714.native.png",
+        "bird-mask-0714.png": "A-f0714.bird-ID.png",
+        "twig-mask-0714.png": "A-f0714.twig-ID.png"
+      }
+    },
+    {
+      "native_frame": 726,
+      "shot": "A",
+      "accepted_cut": 737,
+      "native_fps": 30,
+      "source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "source_commit": "132e22928a3ee7e3981af66b7e35f8f9a3cb076b",
+      "geometry_sha256": "253dfc6b8a23b028e7797f7b75817da4963f3c69638c9a668d177a434aafe28c",
+      "geometry_commit": "e57d031bb0f9ae983a943bd1ace10121c323a6db",
+      "coordinates_px": [
+        576,
+        324
+      ],
+      "mount_xy_from_top": [
+        0.5167475342750549,
+        0.5584473311901093
+      ],
+      "body_rays": [
+        7,
+        12
+      ],
+      "bird_surface_rays": [
+        14,
+        24
+      ],
+      "twig_rays_when_seated": [
+        8,
+        12
+      ],
+      "body_occluders": {
+        "A · arm2.side0__n0__leaf__9": 2
+      },
+      "bird_occluders": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 3,
+        "A · arm2.side0__n1__leaf__9": 3,
+        "A · arm2.side1__n0__leaf__9": 1,
+        "A · arm2.side0": 1
+      },
+      "fixed_camera": {
+        "location": [
+          -0.12548375129699707,
+          1.0452721118927002,
+          5.755080223083496
+        ],
+        "euler": [
+          1.288539171218872,
+          5.871274311175512e-08,
+          2.3201260566711426
+        ],
+        "ortho_width_m": 2.4241469982193737,
+        "axis": [
+          0.7031740546226501,
+          0.6541944742202759,
+          0.2785244286060333
+        ],
+        "aim": [
+          -1.67246675491333,
+          -0.39395570755004883,
+          5.142326354980469
+        ]
+      },
+      "original_camera_name_before_in_memory_override": "20 · Wisteria | full specimen",
+      "original_lights_preserved": [
+        {
+          "object": "Low sun",
+          "data": "Low sun",
+          "kind": "SUN",
+          "energy": 2.230788230895996,
+          "color": [
+            1.0,
+            0.8454552888870239,
+            0.7082138061523438
+          ],
+          "native_transform": [
+            [
+              -0.8957030773162842,
+              0.31951701641082764,
+              -0.30923277139663696,
+              -4.0
+            ],
+            [
+              -0.4446527063846588,
+              -0.6436311602592468,
+              0.6229148507118225,
+              -1.0
+            ],
+            [
+              6.310033739964638e-08,
+              0.6954479217529297,
+              0.7185764908790588,
+              6.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox",
+          "data": "Softbox",
+          "kind": "AREA",
+          "energy": 546.0,
+          "color": [
+            1.0,
+            0.8769999742507935,
+            0.7639999985694885
+          ],
+          "native_transform": [
+            [
+              0.8319140672683716,
+              0.3414424955844879,
+              -0.43741971254348755,
+              -4.235000133514404
+            ],
+            [
+              -0.5549044609069824,
+              0.5118913054466248,
+              -0.6557806730270386,
+              -4.699999809265137
+            ],
+            [
+              -2.2608743321939073e-08,
+              0.7882792949676514,
+              0.6153175830841064,
+              7.829999923706055
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox.001",
+          "data": "Softbox.001",
+          "kind": "AREA",
+          "energy": 770.0,
+          "color": [
+            0.8009999990463257,
+            0.9120000004768372,
+            1.0
+          ],
+          "native_transform": [
+            [
+              -0.9251008033752441,
+              -0.25153112411499023,
+              0.28446537256240845,
+              0.6649999618530273
+            ],
+            [
+              0.3797215521335602,
+              -0.6127955317497253,
+              0.693031907081604,
+              4.300000190734863
+            ],
+            [
+              2.7517796041820475e-08,
+              0.7491419911384583,
+              0.6624094247817993,
+              7.53000020980835
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox.002",
+          "data": "Softbox.002",
+          "kind": "AREA",
+          "energy": 179.0,
+          "color": [
+            0.8870000243186951,
+            0.9169999957084656,
+            1.0
+          ],
+          "native_transform": [
+            [
+              0.9652027487754822,
+              0.007041280157864094,
+              0.2614077925682068,
+              0.0650000125169754
+            ],
+            [
+              0.26150259375572205,
+              -0.02598920650780201,
+              -0.9648528099060059,
+              -4.300000190734863
+            ],
+            [
+              -1.8098642584618574e-08,
+              0.9996374249458313,
+              -0.02692616730928421,
+              3.299999952316284
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        }
+      ],
+      "original_world_preserved": "World",
+      "renderer": "Cycles CPU native straight color-managed Render Layers + true object-index masks",
+      "samples": 12,
+      "denoised": false,
+      "master_saved": false,
+      "geometry_changed": false,
+      "process_peak_rss_kib": 7993268,
+      "cgroup_peak_bytes": "8121823232",
+      "cgroup_limit_bytes": "11811160064",
+      "files_sha256": {
+        "native.png": "504cb68355f50343b27caf1e173f1880515b1347e4740006c2d13d730f968506",
+        "bird-mask-0726.png": "24f432cbea95c5134b5420df46037dbdca6d1bb7ab7669470405902c06853cac",
+        "twig-mask-0726.png": "5e90920e1ef69d42e122ff42e94b54982f937be297e600bd636e40a354903d4a"
+      },
+      "bird_native_visible_px": 77,
+      "bird_native_mask_box": [
+        289,
+        169,
+        306,
+        182
+      ],
+      "indexed_original_bird_luma_mean": 111.97402597402598,
+      "indexed_original_bird_luma_stddev": 47.620789421115596,
+      "whole_image_luma_mean": 160.4080396947874,
+      "whole_image_luma_stddev": 53.88586213266892,
+      "twig_native_visible_px_near_perch": 71,
+      "twig_native_luma_near_perch": 70.26760563380282,
+      "per_frame_receipt_sha256": "2af898e10d9f933e4aba81b1f544fb35a269fffc6c7e611a165d5f65b3211873",
+      "artifact_png_names": {
+        "native.png": "A-f0726.native.png",
+        "bird-mask-0726.png": "A-f0726.bird-ID.png",
+        "twig-mask-0726.png": "A-f0726.twig-ID.png"
+      }
+    },
+    {
+      "native_frame": 736,
+      "shot": "A",
+      "accepted_cut": 737,
+      "native_fps": 30,
+      "source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "source_commit": "132e22928a3ee7e3981af66b7e35f8f9a3cb076b",
+      "geometry_sha256": "253dfc6b8a23b028e7797f7b75817da4963f3c69638c9a668d177a434aafe28c",
+      "geometry_commit": "e57d031bb0f9ae983a943bd1ace10121c323a6db",
+      "coordinates_px": [
+        576,
+        324
+      ],
+      "mount_xy_from_top": [
+        0.5153902173042297,
+        0.5588604211807251
+      ],
+      "body_rays": [
+        5,
+        12
+      ],
+      "bird_surface_rays": [
+        14,
+        24
+      ],
+      "twig_rays_when_seated": [
+        7,
+        12
+      ],
+      "body_occluders": {
+        "A · arm2.side0__n0__leaf__9": 6,
+        "A · arm2.bridge__n1__leaf__9": 1
+      },
+      "bird_occluders": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side0__n0__leaf__9": 3,
+        "A · arm2.side1__n0__leaf__9": 3,
+        "A · arm2.side0__n1__leaf__9": 2,
+        "A · arm2.side0": 1
+      },
+      "fixed_camera": {
+        "location": [
+          -0.12548375129699707,
+          1.0452721118927002,
+          5.755080223083496
+        ],
+        "euler": [
+          1.288539171218872,
+          5.871274311175512e-08,
+          2.3201260566711426
+        ],
+        "ortho_width_m": 2.4241469982193737,
+        "axis": [
+          0.7031740546226501,
+          0.6541944742202759,
+          0.2785244286060333
+        ],
+        "aim": [
+          -1.67246675491333,
+          -0.39395570755004883,
+          5.142326354980469
+        ]
+      },
+      "original_camera_name_before_in_memory_override": "20 · Wisteria | full specimen",
+      "original_lights_preserved": [
+        {
+          "object": "Low sun",
+          "data": "Low sun",
+          "kind": "SUN",
+          "energy": 2.239356756210327,
+          "color": [
+            1.0,
+            0.8480361104011536,
+            0.7211101055145264
+          ],
+          "native_transform": [
+            [
+              -0.8957030773162842,
+              0.31951701641082764,
+              -0.30923277139663696,
+              -4.0
+            ],
+            [
+              -0.4446527063846588,
+              -0.6436311602592468,
+              0.6229148507118225,
+              -1.0
+            ],
+            [
+              6.310033739964638e-08,
+              0.6954479217529297,
+              0.7185764908790588,
+              6.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox",
+          "data": "Softbox",
+          "kind": "AREA",
+          "energy": 546.0,
+          "color": [
+            1.0,
+            0.8769999742507935,
+            0.7639999985694885
+          ],
+          "native_transform": [
+            [
+              0.8319140672683716,
+              0.3414424955844879,
+              -0.43741971254348755,
+              -4.235000133514404
+            ],
+            [
+              -0.5549044609069824,
+              0.5118913054466248,
+              -0.6557806730270386,
+              -4.699999809265137
+            ],
+            [
+              -2.2608743321939073e-08,
+              0.7882792949676514,
+              0.6153175830841064,
+              7.829999923706055
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox.001",
+          "data": "Softbox.001",
+          "kind": "AREA",
+          "energy": 770.0,
+          "color": [
+            0.8009999990463257,
+            0.9120000004768372,
+            1.0
+          ],
+          "native_transform": [
+            [
+              -0.9251008033752441,
+              -0.25153112411499023,
+              0.28446537256240845,
+              0.6649999618530273
+            ],
+            [
+              0.3797215521335602,
+              -0.6127955317497253,
+              0.693031907081604,
+              4.300000190734863
+            ],
+            [
+              2.7517796041820475e-08,
+              0.7491419911384583,
+              0.6624094247817993,
+              7.53000020980835
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox.002",
+          "data": "Softbox.002",
+          "kind": "AREA",
+          "energy": 179.0,
+          "color": [
+            0.8870000243186951,
+            0.9169999957084656,
+            1.0
+          ],
+          "native_transform": [
+            [
+              0.9652027487754822,
+              0.007041280157864094,
+              0.2614077925682068,
+              0.0650000125169754
+            ],
+            [
+              0.26150259375572205,
+              -0.02598920650780201,
+              -0.9648528099060059,
+              -4.300000190734863
+            ],
+            [
+              -1.8098642584618574e-08,
+              0.9996374249458313,
+              -0.02692616730928421,
+              3.299999952316284
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        }
+      ],
+      "original_world_preserved": "World",
+      "renderer": "Cycles CPU native straight color-managed Render Layers + true object-index masks",
+      "samples": 12,
+      "denoised": false,
+      "master_saved": false,
+      "geometry_changed": false,
+      "process_peak_rss_kib": 7994904,
+      "cgroup_peak_bytes": "8060751872",
+      "cgroup_limit_bytes": "11811160064",
+      "files_sha256": {
+        "native.png": "3a202ccb6a3a85be3d8436ba8fb4339b30f7839940e519b95a9124fcb720f070",
+        "bird-mask-0736.png": "ddcce9cd69d16f434cbb48ffa473478c6f459c7a82782cfc4c8833fc9956372a",
+        "twig-mask-0736.png": "9ea41947bae956b91431cf3467998d5e38f46aafbdb110fef26ae8b4ba2549b4"
+      },
+      "bird_native_visible_px": 61,
+      "bird_native_mask_box": [
+        289,
+        169,
+        305,
+        177
+      ],
+      "indexed_original_bird_luma_mean": 96.72131147540983,
+      "indexed_original_bird_luma_stddev": 51.65272790394885,
+      "whole_image_luma_mean": 158.76208847736626,
+      "whole_image_luma_stddev": 55.23780120120291,
+      "twig_native_visible_px_near_perch": 68,
+      "twig_native_luma_near_perch": 52.98529411764706,
+      "per_frame_receipt_sha256": "203b7d8d271b4b4279b634e9d898acfd4a7f236144bdcd6a3e41a6e02e3f883d",
+      "artifact_png_names": {
+        "native.png": "A-f0736.native.png",
+        "bird-mask-0736.png": "A-f0736.bird-ID.png",
+        "twig-mask-0736.png": "A-f0736.twig-ID.png"
+      }
+    },
+    {
+      "native_frame": 737,
+      "shot": "B",
+      "accepted_cut": 737,
+      "native_fps": 30,
+      "source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "source_commit": "132e22928a3ee7e3981af66b7e35f8f9a3cb076b",
+      "geometry_sha256": "253dfc6b8a23b028e7797f7b75817da4963f3c69638c9a668d177a434aafe28c",
+      "geometry_commit": "e57d031bb0f9ae983a943bd1ace10121c323a6db",
+      "coordinates_px": [
+        576,
+        324
+      ],
+      "mount_xy_from_top": [
+        0.840232789516449,
+        0.6107905805110931
+      ],
+      "body_rays": [
+        10,
+        12
+      ],
+      "bird_surface_rays": [
+        17,
+        24
+      ],
+      "twig_rays_when_seated": [
+        10,
+        12
+      ],
+      "body_occluders": {
+        "A · arm2.side0__n0__leaf__9": 1
+      },
+      "bird_occluders": {
+        "A · arm2.bridge__n1__leaf__9": 1,
+        "A · arm2.side1__n0__leaf__9": 3,
+        "A · arm2.side0__n0__leaf__9": 1,
+        "A · arm2.side0": 1
+      },
+      "fixed_camera": {
+        "location": [
+          0.2077171802520752,
+          0.7586474418640137,
+          5.551251411437988
+        ],
+        "euler": [
+          1.383034348487854,
+          1.7945015429177147e-07,
+          2.3201260566711426
+        ],
+        "ortho_width_m": 1.3927242159843445,
+        "axis": [
+          0.7192777991294861,
+          0.6691765785217285,
+          0.18666064739227295
+        ],
+        "aim": [
+          -1.3746939897537231,
+          -0.7135410308837891,
+          5.140597820281982
+        ]
+      },
+      "original_camera_name_before_in_memory_override": "20 · Wisteria | full specimen",
+      "original_lights_preserved": [
+        {
+          "object": "Low sun",
+          "data": "Low sun",
+          "kind": "SUN",
+          "energy": 2.2395949363708496,
+          "color": [
+            1.0,
+            0.8483948707580566,
+            0.7224989533424377
+          ],
+          "native_transform": [
+            [
+              -0.8957030773162842,
+              0.31951701641082764,
+              -0.30923277139663696,
+              -4.0
+            ],
+            [
+              -0.4446527063846588,
+              -0.6436311602592468,
+              0.6229148507118225,
+              -1.0
+            ],
+            [
+              6.310033739964638e-08,
+              0.6954479217529297,
+              0.7185764908790588,
+              6.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox",
+          "data": "Softbox",
+          "kind": "AREA",
+          "energy": 546.0,
+          "color": [
+            1.0,
+            0.8769999742507935,
+            0.7639999985694885
+          ],
+          "native_transform": [
+            [
+              0.8319140672683716,
+              0.3414424955844879,
+              -0.43741971254348755,
+              -4.235000133514404
+            ],
+            [
+              -0.5549044609069824,
+              0.5118913054466248,
+              -0.6557806730270386,
+              -4.699999809265137
+            ],
+            [
+              -2.2608743321939073e-08,
+              0.7882792949676514,
+              0.6153175830841064,
+              7.829999923706055
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox.001",
+          "data": "Softbox.001",
+          "kind": "AREA",
+          "energy": 770.0,
+          "color": [
+            0.8009999990463257,
+            0.9120000004768372,
+            1.0
+          ],
+          "native_transform": [
+            [
+              -0.9251008033752441,
+              -0.25153112411499023,
+              0.28446537256240845,
+              0.6649999618530273
+            ],
+            [
+              0.3797215521335602,
+              -0.6127955317497253,
+              0.693031907081604,
+              4.300000190734863
+            ],
+            [
+              2.7517796041820475e-08,
+              0.7491419911384583,
+              0.6624094247817993,
+              7.53000020980835
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox.002",
+          "data": "Softbox.002",
+          "kind": "AREA",
+          "energy": 179.0,
+          "color": [
+            0.8870000243186951,
+            0.9169999957084656,
+            1.0
+          ],
+          "native_transform": [
+            [
+              0.9652027487754822,
+              0.007041280157864094,
+              0.2614077925682068,
+              0.0650000125169754
+            ],
+            [
+              0.26150259375572205,
+              -0.02598920650780201,
+              -0.9648528099060059,
+              -4.300000190734863
+            ],
+            [
+              -1.8098642584618574e-08,
+              0.9996374249458313,
+              -0.02692616730928421,
+              3.299999952316284
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        }
+      ],
+      "original_world_preserved": "World",
+      "renderer": "Cycles CPU native straight color-managed Render Layers + true object-index masks",
+      "samples": 12,
+      "denoised": false,
+      "master_saved": false,
+      "geometry_changed": false,
+      "process_peak_rss_kib": 7990576,
+      "cgroup_peak_bytes": "8060989440",
+      "cgroup_limit_bytes": "11811160064",
+      "files_sha256": {
+        "native.png": "f5f5cb9dad4e04271fdcc39ea094bc4ff4cb0a632763acae7f413771c317637e",
+        "bird-mask-0737.png": "2d8dfdded10ae07de340e93b78f099fa156bebaf577a45da255f6f432c394fcf",
+        "twig-mask-0737.png": "99108df9bd7dd2f7823a358c821f6d5ace7ca6fc7e310f710e5cc6c7c3fb71fb"
+      },
+      "bird_native_visible_px": 212,
+      "bird_native_mask_box": [
+        469,
+        176,
+        503,
+        199
+      ],
+      "indexed_original_bird_luma_mean": 94.96698113207547,
+      "indexed_original_bird_luma_stddev": 57.847504833093176,
+      "whole_image_luma_mean": 155.81772976680384,
+      "whole_image_luma_stddev": 54.20358566421953,
+      "twig_native_visible_px_near_perch": 106,
+      "twig_native_luma_near_perch": 48.264150943396224,
+      "per_frame_receipt_sha256": "3f2da9c1a1808a851f8871e404ac1c2e60a4293824394196ec6a3fbaa1aeea23",
+      "artifact_png_names": {
+        "native.png": "B-f0737.native.png",
+        "bird-mask-0737.png": "B-f0737.bird-ID.png",
+        "twig-mask-0737.png": "B-f0737.twig-ID.png"
+      }
+    },
+    {
+      "native_frame": 751,
+      "shot": "B",
+      "accepted_cut": 737,
+      "native_fps": 30,
+      "source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "source_commit": "132e22928a3ee7e3981af66b7e35f8f9a3cb076b",
+      "geometry_sha256": "253dfc6b8a23b028e7797f7b75817da4963f3c69638c9a668d177a434aafe28c",
+      "geometry_commit": "e57d031bb0f9ae983a943bd1ace10121c323a6db",
+      "coordinates_px": [
+        576,
+        324
+      ],
+      "mount_xy_from_top": [
+        0.8238300681114197,
+        0.5284115970134735
+      ],
+      "body_rays": [
+        12,
+        12
+      ],
+      "bird_surface_rays": [
+        20,
+        24
+      ],
+      "twig_rays_when_seated": null,
+      "body_occluders": {},
+      "bird_occluders": {
+        "Renewal · arm2.side0.shoot1 · 01": 1,
+        "A · arm2.side0__n0__leaf__9": 2
+      },
+      "fixed_camera": {
+        "location": [
+          0.2077171802520752,
+          0.7586474418640137,
+          5.551251411437988
+        ],
+        "euler": [
+          1.383034348487854,
+          1.7945015429177147e-07,
+          2.3201260566711426
+        ],
+        "ortho_width_m": 1.3927242159843445,
+        "axis": [
+          0.7192777991294861,
+          0.6691765785217285,
+          0.18666064739227295
+        ],
+        "aim": [
+          -1.3746939897537231,
+          -0.7135410308837891,
+          5.140597820281982
+        ]
+      },
+      "original_camera_name_before_in_memory_override": "20 · Wisteria | full specimen",
+      "original_lights_preserved": [
+        {
+          "object": "Low sun",
+          "data": "Low sun",
+          "kind": "SUN",
+          "energy": 2.231767177581787,
+          "color": [
+            1.0,
+            0.8557392358779907,
+            0.7424116134643555
+          ],
+          "native_transform": [
+            [
+              -0.8957030773162842,
+              0.31951701641082764,
+              -0.30923277139663696,
+              -4.0
+            ],
+            [
+              -0.4446527063846588,
+              -0.6436311602592468,
+              0.6229148507118225,
+              -1.0
+            ],
+            [
+              6.310033739964638e-08,
+              0.6954479217529297,
+              0.7185764908790588,
+              6.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox",
+          "data": "Softbox",
+          "kind": "AREA",
+          "energy": 546.0,
+          "color": [
+            1.0,
+            0.8769999742507935,
+            0.7639999985694885
+          ],
+          "native_transform": [
+            [
+              0.8319140672683716,
+              0.3414424955844879,
+              -0.43741971254348755,
+              -4.235000133514404
+            ],
+            [
+              -0.5549044609069824,
+              0.5118913054466248,
+              -0.6557806730270386,
+              -4.699999809265137
+            ],
+            [
+              -2.2608743321939073e-08,
+              0.7882792949676514,
+              0.6153175830841064,
+              7.829999923706055
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox.001",
+          "data": "Softbox.001",
+          "kind": "AREA",
+          "energy": 770.0,
+          "color": [
+            0.8009999990463257,
+            0.9120000004768372,
+            1.0
+          ],
+          "native_transform": [
+            [
+              -0.9251008033752441,
+              -0.25153112411499023,
+              0.28446537256240845,
+              0.6649999618530273
+            ],
+            [
+              0.3797215521335602,
+              -0.6127955317497253,
+              0.693031907081604,
+              4.300000190734863
+            ],
+            [
+              2.7517796041820475e-08,
+              0.7491419911384583,
+              0.6624094247817993,
+              7.53000020980835
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox.002",
+          "data": "Softbox.002",
+          "kind": "AREA",
+          "energy": 179.0,
+          "color": [
+            0.8870000243186951,
+            0.9169999957084656,
+            1.0
+          ],
+          "native_transform": [
+            [
+              0.9652027487754822,
+              0.007041280157864094,
+              0.2614077925682068,
+              0.0650000125169754
+            ],
+            [
+              0.26150259375572205,
+              -0.02598920650780201,
+              -0.9648528099060059,
+              -4.300000190734863
+            ],
+            [
+              -1.8098642584618574e-08,
+              0.9996374249458313,
+              -0.02692616730928421,
+              3.299999952316284
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        }
+      ],
+      "original_world_preserved": "World",
+      "renderer": "Cycles CPU native straight color-managed Render Layers + true object-index masks",
+      "samples": 12,
+      "denoised": false,
+      "master_saved": false,
+      "geometry_changed": false,
+      "process_peak_rss_kib": 7558700,
+      "cgroup_peak_bytes": "8121823232",
+      "cgroup_limit_bytes": "11811160064",
+      "files_sha256": {
+        "native.png": "c9ca97d0f355629f7166a71b67c4f9d9dfb67a984c8441665e6b9380f0b74416",
+        "bird-mask-0751.png": "0e855a754e1d04ba649e14a787bd6f8de3fa1ef31c04773cd0e98365adb44da9",
+        "twig-mask-0751.png": "e1319b39c41054445e28132a44feb60ea2b9384eb68d5a833f9f382ad704ea5d"
+      },
+      "bird_native_visible_px": 254,
+      "bird_native_mask_box": [
+        462,
+        148,
+        494,
+        171
+      ],
+      "indexed_original_bird_luma_mean": 99.23228346456693,
+      "indexed_original_bird_luma_stddev": 47.113086237114516,
+      "whole_image_luma_mean": 157.56125150034293,
+      "whole_image_luma_stddev": 53.24160254103735,
+      "twig_native_visible_px_near_perch": null,
+      "twig_native_luma_near_perch": null,
+      "per_frame_receipt_sha256": "6255469bcd7ee5870ddcb4d22e6cd1bddc36925b2c6aa517bcd5b0a7899df5b4",
+      "artifact_png_names": {
+        "native.png": "B-f0751.native.png",
+        "bird-mask-0751.png": "B-f0751.bird-ID.png",
+        "twig-mask-0751.png": "B-f0751.twig-ID.png"
+      }
+    },
+    {
+      "native_frame": 759,
+      "shot": "B",
+      "accepted_cut": 737,
+      "native_fps": 30,
+      "source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "source_commit": "132e22928a3ee7e3981af66b7e35f8f9a3cb076b",
+      "geometry_sha256": "253dfc6b8a23b028e7797f7b75817da4963f3c69638c9a668d177a434aafe28c",
+      "geometry_commit": "e57d031bb0f9ae983a943bd1ace10121c323a6db",
+      "coordinates_px": [
+        576,
+        324
+      ],
+      "mount_xy_from_top": [
+        0.29142728447914124,
+        0.4011770486831665
+      ],
+      "body_rays": [
+        10,
+        12
+      ],
+      "bird_surface_rays": [
+        22,
+        24
+      ],
+      "twig_rays_when_seated": null,
+      "body_occluders": {},
+      "bird_occluders": {},
+      "fixed_camera": {
+        "location": [
+          0.2077171802520752,
+          0.7586474418640137,
+          5.551251411437988
+        ],
+        "euler": [
+          1.383034348487854,
+          1.7945015429177147e-07,
+          2.3201260566711426
+        ],
+        "ortho_width_m": 1.3927242159843445,
+        "axis": [
+          0.7192777991294861,
+          0.6691765785217285,
+          0.18666064739227295
+        ],
+        "aim": [
+          -1.3746939897537231,
+          -0.7135410308837891,
+          5.140597820281982
+        ]
+      },
+      "original_camera_name_before_in_memory_override": "20 · Wisteria | full specimen",
+      "original_lights_preserved": [
+        {
+          "object": "Low sun",
+          "data": "Low sun",
+          "kind": "SUN",
+          "energy": 2.2090277671813965,
+          "color": [
+            1.0,
+            0.8617005944252014,
+            0.7536799311637878
+          ],
+          "native_transform": [
+            [
+              -0.8957030773162842,
+              0.31951701641082764,
+              -0.30923277139663696,
+              -4.0
+            ],
+            [
+              -0.4446527063846588,
+              -0.6436311602592468,
+              0.6229148507118225,
+              -1.0
+            ],
+            [
+              6.310033739964638e-08,
+              0.6954479217529297,
+              0.7185764908790588,
+              6.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox",
+          "data": "Softbox",
+          "kind": "AREA",
+          "energy": 546.0,
+          "color": [
+            1.0,
+            0.8769999742507935,
+            0.7639999985694885
+          ],
+          "native_transform": [
+            [
+              0.8319140672683716,
+              0.3414424955844879,
+              -0.43741971254348755,
+              -4.235000133514404
+            ],
+            [
+              -0.5549044609069824,
+              0.5118913054466248,
+              -0.6557806730270386,
+              -4.699999809265137
+            ],
+            [
+              -2.2608743321939073e-08,
+              0.7882792949676514,
+              0.6153175830841064,
+              7.829999923706055
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox.001",
+          "data": "Softbox.001",
+          "kind": "AREA",
+          "energy": 770.0,
+          "color": [
+            0.8009999990463257,
+            0.9120000004768372,
+            1.0
+          ],
+          "native_transform": [
+            [
+              -0.9251008033752441,
+              -0.25153112411499023,
+              0.28446537256240845,
+              0.6649999618530273
+            ],
+            [
+              0.3797215521335602,
+              -0.6127955317497253,
+              0.693031907081604,
+              4.300000190734863
+            ],
+            [
+              2.7517796041820475e-08,
+              0.7491419911384583,
+              0.6624094247817993,
+              7.53000020980835
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "object": "Softbox.002",
+          "data": "Softbox.002",
+          "kind": "AREA",
+          "energy": 179.0,
+          "color": [
+            0.8870000243186951,
+            0.9169999957084656,
+            1.0
+          ],
+          "native_transform": [
+            [
+              0.9652027487754822,
+              0.007041280157864094,
+              0.2614077925682068,
+              0.0650000125169754
+            ],
+            [
+              0.26150259375572205,
+              -0.02598920650780201,
+              -0.9648528099060059,
+              -4.300000190734863
+            ],
+            [
+              -1.8098642584618574e-08,
+              0.9996374249458313,
+              -0.02692616730928421,
+              3.299999952316284
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hidden": false
+        }
+      ],
+      "original_world_preserved": "World",
+      "renderer": "Cycles CPU native straight color-managed Render Layers + true object-index masks",
+      "samples": 12,
+      "denoised": false,
+      "master_saved": false,
+      "geometry_changed": false,
+      "process_peak_rss_kib": 7049912,
+      "cgroup_peak_bytes": "8121823232",
+      "cgroup_limit_bytes": "11811160064",
+      "files_sha256": {
+        "native.png": "1df586316f06b6713fd5e3903a004ec343379f85772f57c4eb10f76d7fff63f7",
+        "bird-mask-0759.png": "26ea7e9c9f16cfca422bfa1549b7c9354f745e0d5241c95529a0b533eca302e6",
+        "twig-mask-0759.png": "58230bc67a70116a16c248aae7a1a7d205666d87138252e7e453ba8d32113bbf"
+      },
+      "bird_native_visible_px": 284,
+      "bird_native_mask_box": [
+        157,
+        105,
+        189,
+        126
+      ],
+      "indexed_original_bird_luma_mean": 170.61267605633802,
+      "indexed_original_bird_luma_stddev": 37.45078434116301,
+      "whole_image_luma_mean": 158.7809927983539,
+      "whole_image_luma_stddev": 52.43157645241341,
+      "twig_native_visible_px_near_perch": null,
+      "twig_native_luma_near_perch": null,
+      "per_frame_receipt_sha256": "adef9439b44d6cc8a0a483fed070a1b7a61fcef8621260be07420d88c8633fd9",
+      "artifact_png_names": {
+        "native.png": "B-f0759.native.png",
+        "bird-mask-0759.png": "B-f0759.bird-ID.png",
+        "twig-mask-0759.png": "B-f0759.twig-ID.png"
+      }
+    }
+  ]
+}
