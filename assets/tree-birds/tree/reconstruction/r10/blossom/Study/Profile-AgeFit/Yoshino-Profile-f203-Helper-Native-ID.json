@@ -1,0 +1,285 @@
+{
+  "frame": 203,
+  "passes": "both views have independent observed native visible bark control with positive RGB, finite Z, and real authored object index",
+  "scope": "Full 390\u00d7844 raw first-hit primary camera ID/depth scan for exact source scene at one selected age. A zero ID does not rule out subpixel, secondary rays, other ages, or variant after helper visibility changes. Not a composite, final art, animation, optional master or app release.",
+  "views": {
+    "optional": {
+      "author_setup_sha256": "bc3e59e0b7183a2bb7a4edfe3285fb340b9d26ad6e3c8fbb60d2c1474de3ce3a",
+      "gizmo": {
+        "bbox_top_left_px_xyxy": [
+          229,
+          171,
+          389,
+          349
+        ],
+        "linear_rgb_y_min_mean_max": [
+          0.2689400226056576,
+          1.3878960990099527,
+          5.338546828174591
+        ],
+        "linear_rgb_y_positive_count": 23526,
+        "pixel_count": 23526,
+        "result": "camera-visible first-hit object-ID at f203",
+        "z_depth_m_min_max": [
+          16.072690963745117,
+          17.212352752685547
+        ]
+      },
+      "native_render": {
+        "bark_controls": [
+          "TRUNK",
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08"
+        ],
+        "calibrated_plan_sha256": "898c1390cdc63574b13cc04ea433d29ee6bcb504203c58feb57957d22941082d",
+        "camera": "Yoshino | Age-fit portrait companion",
+        "clip_m": [
+          0.10000000149011612,
+          1000.0
+        ],
+        "custom_shape_collection_path": [
+          [
+            [
+              "Scene Collection",
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              "Yoshino R9 | Verified mature woodland perch",
+              false,
+              false,
+              false,
+              false
+            ]
+          ]
+        ],
+        "custom_shape_for_bones": [
+          "Foot.L",
+          "Foot.R",
+          "Head",
+          "Mount",
+          "Tail",
+          "TailTip",
+          "Torso",
+          "Wing.L",
+          "Wing.R",
+          "Wrist.L",
+          "Wrist.R"
+        ],
+        "exr_sha256": "0848adb220edd2fd58bc3cbdf07779def42a16f792d1065010975cba9f37140d",
+        "f203_actual_skin_hide_render": true,
+        "frame": 203,
+        "full_frame_pass_scan": true,
+        "helper_render_eligible": true,
+        "job_view": "optional",
+        "layer": "ViewLayer",
+        "no_blend_saved": true,
+        "no_original_visibility_or_material_mutation": true,
+        "object_ids": {
+          "bark": 27779,
+          "gizmo": 27777,
+          "skin": 27778
+        },
+        "ortho_scale": 9.101727485656738,
+        "raw_combined_no_compositor_or_sequencer": true,
+        "root_uv_depth": [
+          0.5000002980232239,
+          0.0857495367527008,
+          17.999998092651367
+        ],
+        "selected_worst_young_projection": {
+          "frame": 203,
+          "potentially_advances_helper_presence": true,
+          "projected_optional_helper_aabb_clip_area": 0.1376497219872663,
+          "projected_original_helper_aabb_clip_area": 0.027113558827291932
+        },
+        "size_px": [
+          390,
+          844
+        ],
+        "source_sha256": "8261639dea8499390d9a2de2b04109e5b2cb45891a07164632e462376375f203",
+        "true_gizmo_vertex_uv_depth_bounds": [
+          [
+            0.5867284536361694,
+            0.5856925845146179,
+            16.071701049804688
+          ],
+          [
+            1.061339020729065,
+            0.7979650497436523,
+            18.001157760620117
+          ]
+        ]
+      },
+      "positive_trunk_scaffold_control": {
+        "bbox_top_left_px_xyxy": [
+          188,
+          537,
+          196,
+          770
+        ],
+        "linear_rgb_y_min_mean_max": [
+          0.008373364312015474,
+          0.19798796994846657,
+          0.8133450139760972
+        ],
+        "linear_rgb_y_positive_count": 460,
+        "pixel_count": 460,
+        "z_depth_m_min_max": [
+          17.380844116210938,
+          17.985950469970703
+        ]
+      },
+      "separate_physical_skin": {
+        "pixel_count": 0
+      }
+    },
+    "original": {
+      "author_setup_sha256": "e62bd8327f511c2acd42a98ec1dbf8776e72fe48721df5b622f38373f4e32290",
+      "gizmo": {
+        "bbox_top_left_px_xyxy": [
+          384,
+          66,
+          389,
+          102
+        ],
+        "linear_rgb_y_min_mean_max": [
+          0.2996305434465408,
+          1.5684565196970932,
+          2.4199444492340088
+        ],
+        "linear_rgb_y_positive_count": 119,
+        "pixel_count": 119,
+        "result": "camera-visible first-hit object-ID at f203",
+        "z_depth_m_min_max": [
+          16.944522857666016,
+          17.113168716430664
+        ]
+      },
+      "native_render": {
+        "bark_controls": [
+          "TRUNK",
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08"
+        ],
+        "calibrated_plan_sha256": "898c1390cdc63574b13cc04ea433d29ee6bcb504203c58feb57957d22941082d",
+        "camera": "Profile | 390 \u00d7 844",
+        "clip_m": [
+          0.10000000149011612,
+          1000.0
+        ],
+        "custom_shape_collection_path": [
+          [
+            [
+              "Scene Collection",
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              "Yoshino R9 | Verified mature woodland perch",
+              false,
+              false,
+              false,
+              false
+            ]
+          ]
+        ],
+        "custom_shape_for_bones": [
+          "Foot.L",
+          "Foot.R",
+          "Head",
+          "Mount",
+          "Tail",
+          "TailTip",
+          "Torso",
+          "Wing.L",
+          "Wing.R",
+          "Wrist.L",
+          "Wrist.R"
+        ],
+        "exr_sha256": "25bf35611c557043a9b583291a7a8f84d2392194f2572e59bd7a8974f7cdf42d",
+        "f203_actual_skin_hide_render": true,
+        "frame": 203,
+        "full_frame_pass_scan": true,
+        "helper_render_eligible": true,
+        "job_view": "original",
+        "layer": "ViewLayer",
+        "no_blend_saved": true,
+        "no_original_visibility_or_material_mutation": true,
+        "object_ids": {
+          "bark": 27779,
+          "gizmo": 27777,
+          "skin": 27778
+        },
+        "ortho_scale": 6.639999866485596,
+        "raw_combined_no_compositor_or_sequencer": true,
+        "root_uv_depth": [
+          0.8659991025924683,
+          0.07244215905666351,
+          18.0
+        ],
+        "selected_worst_young_projection": {
+          "frame": 203,
+          "potentially_advances_helper_presence": true,
+          "projected_optional_helper_aabb_clip_area": 0.1376497219872663,
+          "projected_original_helper_aabb_clip_area": 0.027113558827291932
+        },
+        "size_px": [
+          390,
+          844
+        ],
+        "source_sha256": "8261639dea8499390d9a2de2b04109e5b2cb45891a07164632e462376375f203",
+        "true_gizmo_vertex_uv_depth_bounds": [
+          [
+            0.9848809838294983,
+            0.7577351331710815,
+            16.071701049804688
+          ],
+          [
+            1.6354495286941528,
+            1.0487060546875,
+            18.001157760620117
+          ]
+        ]
+      },
+      "positive_trunk_scaffold_control": {
+        "bbox_top_left_px_xyxy": [
+          328,
+          462,
+          339,
+          781
+        ],
+        "linear_rgb_y_min_mean_max": [
+          0.006793713422724976,
+          0.16090032303845891,
+          0.8061730451345444
+        ],
+        "linear_rgb_y_positive_count": 849,
+        "pixel_count": 849,
+        "z_depth_m_min_max": [
+          17.38446044921875,
+          17.982833862304688
+        ]
+      },
+      "separate_physical_skin": {
+        "pixel_count": 0
+      }
+    }
+  }
+}
