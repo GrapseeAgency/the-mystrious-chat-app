@@ -71,125 +71,63 @@ import UIKit
         try tap(app.buttons.matching(identifier:"updates-open-detail").firstMatch,app:app,scroll:true)
         _=try must(app.buttons["Sunlit coastal path"].firstMatch,"Signed post media")
     }
-    func test01FeedAndFollowing()throws {
-        let app=try feed();try snap("01",app,app.buttons["Sunlit coastal path"].firstMatch)
-        try tap(app.buttons["Following"],app:app)
-        let lane=app.buttons["Following"];XCTAssertTrue(lane.isSelected)
-        try snap("02",app,app.buttons["Sunlit coastal path"].firstMatch)
+    private func preferenceDestination(_ label:String)throws->XCUIApplication {
+        let app=try feed();try prefs(app);try tap(app.buttons[label],app:app,scroll:true);_=try must(app.navigationBars[label],"Actual native destination "+label);return app
     }
-    func test03PublicSearchAndPreferences()throws {
-        let app=try feed();try prefs(app);try snap("51",app,app.navigationBars["Feed preferences"])
-        try tap(app.buttons["Search public updates"],app:app)
-        try snap("03",app,app.textFields["Words or a phrase"])
-        try tap(app.buttons["Browse rising public topics"],app:app)
-        try snap("52",app,app.navigationBars["Rising public topics"])
+    private func articleMenu(_ app:XCUIApplication,action:String)throws {
+        try tap(app.buttons.matching(identifier:"More update actions").firstMatch,app:app,scroll:true)
+        try tap(app.buttons[action],app:app)
     }
-    func test04InlineAndMediaEntry()throws {
+    func test55PeopleAndMuted()throws {
+        let app=try preferenceDestination("Following and muted accounts")
+        try snap("55",app,app.buttons["Unfollow"]);try tap(app.segmentedControls.buttons["Muted"],app:app)
+        _=try must(app.staticTexts["Nora Reed"],"Signed muted account fixture")
+        try snap("56",app,app.buttons["Unmute"])
+    }
+    func test57ActivityAndDetail()throws {
+        let app=try preferenceDestination("Activity on your updates")
+        let event=app.buttons.matching(NSPredicate(format:"label CONTAINS %@ AND label CONTAINS %@ AND NOT label BEGINSWITH %@","Nora Reed","replied to your update","Select unread event")).firstMatch
+        try snap("57",app,event);try tap(event,app:app)
+        try snap("58",app,app.staticTexts["The light shifted so quickly."])
+    }
+    func test59ReportReceipts()throws {
+        let app=try preferenceDestination("Reports I filed");try snap("59",app,app.staticTexts["Reviewed"])
+    }
+    func test60CasesAndDetail()throws {
+        let app=try preferenceDestination("My moderation cases")
+        let held=app.buttons.matching(NSPredicate(format:"label CONTAINS %@","Eligible to appeal")).firstMatch
+        try snap("60",app,held);try tap(held,app:app)
+        _=try must(app.navigationBars["My update case"],"Verified case detail")
+        try snap("61",app,app.buttons["Submit appeal"])
+    }
+    func test62RankingAndPrivacy()throws {
+        let app=try preferenceDestination("Ranking and privacy")
+        try snap("62",app,app.buttons.matching(NSPredicate(format:"label BEGINSWITH %@","Remove English")).firstMatch)
+    }
+    func test63FollowCard()throws {
+        let app=try feed();try articleMenu(app,action:"Following options · Maya Chen")
+        _=try must(app.staticTexts["Author of this update."],"Exact author scope");try snap("63",app,app.buttons["Unfollow in Updates"])
+    }
+    func test64ReportForm()throws {
+        let app=try feed();try articleMenu(app,action:"Report update")
+        _=try must(app.navigationBars["Report update"],"Native report editor")
+        try snap("64",app,app.buttons["Send report"])
+    }
+    func test65OwnerEditor()throws {
         let app=try feed()
-        let field=any(app,"updates-feed-inline-body");try tap(field,app:app);field.typeText("A quiet evening by the sea.")
-        _=try must(app.buttons["updates-feed-review"],"Live reviewed draft")
-        try snap("04",app,app.keyboards.firstMatch)
-        try mediaEntry(app);try snap("05",app,app.buttons["Browse Files"])
+        let ownerPost=app.staticTexts["Two things I want to remember about today."]
+        for _ in 0..<5 {if ownerPost.exists && ownerPost.isHittable{break};app.swipeUp()}
+        _=try must(ownerPost,"Synthetic signed owned post")
+        let controls=app.buttons.matching(identifier:"More update actions").allElementsBoundByIndex.filter{$0.isHittable && $0.frame.midY<ownerPost.frame.midY}
+        guard let own=controls.sorted(by:{$0.frame.midY>$1.frame.midY}).first else{throw Missing("No visible owner action control")}
+        try tap(own,app:app);try tap(app.buttons["Manage your update"],app:app)
+        _=try must(app.navigationBars["Your update"],"Actual owner editor")
+        try snap("65",app,app.buttons["Save changes"])
     }
-    func test06StoriesAndOpenedAuthor()throws {
-        let app=try feed();try story(app)
-        try snap("06",app,app.buttons["Story from Maya Chen, 1 story"])
-        try tap(app.buttons["Story from Maya Chen, 1 story"],app:app)
-        try tap(app.buttons["Pause story playback"],app:app)
-        _=try must(app.staticTexts["Maya Chen"],"Exact selected author")
-        XCTAssertFalse(app.staticTexts["Photo unavailable"].exists)
-        try snap("07",app,app.buttons["Resume story playback"])
-    }
-    func test08ViewedAndSecondReplay()throws {
-        let app=try feed(true);try story(app);try tap(app.buttons["stories-history"],app:app)
-        let viewed=app.segmentedControls.buttons["Viewed"];try tap(viewed,app:app);XCTAssertTrue(viewed.isSelected)
-        let second=app.buttons["history-story-reference-story-3-second"]
-        try snap("09",app,second)
-        try tap(second,app:app,scroll:true)
-        let exact=app.staticTexts["Elias after the rain."]
-        _=try must(exact,"Exact second story")
-        try tap(app.buttons["Pause story playback"],app:app)
-        try snap("08",app,exact)
-    }
-    func test10YoursAndStoryComposer()throws {
-        let app=try feed(true);try story(app);try tap(app.buttons["stories-history"],app:app)
-        XCTAssertTrue(app.segmentedControls.buttons["Yours"].isSelected)
-        try snap("10",app,app.buttons["history-story-reference-story-owned"])
-        try tap(app.navigationBars["Story history"].buttons.element(boundBy:0),app:app)
-        try tap(app.buttons["Add a story"],app:app);let type=app.buttons.matching(NSPredicate(format:"label CONTAINS[c] %@","Text")).firstMatch
-        try snap("53",app,type)
-    }
-    func test11DetailAndLightbox()throws {
-        let app=try feed();try rootPost(app);try snap("11",app,app.navigationBars["Post"])
-        try tap(app.buttons["Sunlit coastal path"].firstMatch,app:app)
-        try snap("12",app,app.images["Sunlit coastal path"].firstMatch)
-    }
-    func test13MultipleActualPhotos()throws {
-        let app=try feed()
-        let body=app.staticTexts["Two colors, two skies."]
-        if !body.isHittable {app.swipeUp()}
-        _=try must(body,"Signed multi-photo fixture row")
-        let first=app.buttons["Indigo morning sky"].firstMatch
-        try snap("13",app,first)
-        try tap(first,app:app,scroll:true)
-        let opening=app.images["Indigo morning sky"].firstMatch
-        _=try must(opening,"First decoded gallery image")
-        if app.buttons["Next photo"].exists {try tap(app.buttons["Next photo"],app:app)}
-        else {opening.swipeLeft()}
-        try snap("14",app,app.images["Rose evening sky"].firstMatch)
-    }
-    func test15PostActions()throws {
-        let app=try feed();try tap(app.buttons.matching(identifier:"More update actions").firstMatch,app:app)
-        try snap("15",app,app.buttons["Keep my place"])
-    }
-    func test16DiscussionAndReplyEditor()throws {
-        let app=try feed();try rootPost(app)
-        let exact=app.buttons["updates-reply-original-updates-qa-one"]
-        for _ in 0..<3 {if exact.exists && exact.isHittable && app.frame.insetBy(dx:0,dy:48).contains(exact.frame){ break };app.swipeUp()}
-        _=try must(app.staticTexts["That light was worth waiting for."],"Verified reply")
-        guard exact.isHittable else{throw Missing("Reply row not onscreen")}
-        try snap("16",app,exact);try tap(exact,app:app)
-        try snap("17",app,any(app,"updates-draft-body"))
-    }
-    func test18RepostDraft()throws {
-        let app=try feed();let repost=app.buttons.matching(NSPredicate(format:"label == %@ OR label == %@","Repost","Repost or quote")).firstMatch
-        try tap(repost,app:app,scroll:true);try tap(app.buttons["Repost"].firstMatch,app:app)
-        try snap("18",app,app.staticTexts["Share the original post with your audience."])
-    }
-    func test19QuoteDraft()throws {
-        let app=try feed()
-        try tap(app.buttons.matching(NSPredicate(format:"label == %@ OR label == %@","Repost","Repost or quote")).firstMatch,app:app,scroll:true)
-        try tap(app.buttons["Quote"],app:app);let field=any(app,"updates-draft-body");try tap(field,app:app);field.typeText("This palette stayed with me.")
-        try snap("19",app,app.buttons["updates-confirm-part"])
-    }
-    func test20SignedReaction()throws {
-        let app=try feed();let like=app.buttons.matching(identifier:"updates-private-like").firstMatch
-        try tap(like,app:app,scroll:true)
-        let liked=app.buttons["Remove private like"].firstMatch
-        try snap("20",app,liked)
-    }
-    func test21EditorPartAndEmoji()throws {
+    func test66LabelsAndSavedDraft()throws {
         let app=try feed();try tap(app.buttons["updates-feed-write"],app:app)
-        let field=any(app,"updates-draft-body")
-        _=try must(field,"Native post field")
-        try snap("21",app,app.buttons["updates-add-part"])
-        try tap(app.buttons["updates-add-part"],app:app,scroll:true)
-        let part=any(app,"updates-thread-draft-2");try tap(part,app:app);part.typeText("Another side of the coast.")
-        try snap("22",app,part)
-        try tap(app.buttons["Append emoji to part 2"],app:app,scroll:true);try snap("23",app,app.textFields["Search emoji"])
-    }
-    func test24StockPhotos()throws {
-        let app=try feed();try mediaEntry(app);try tap(app.buttons["Choose from Photos"],app:app)
-        try snap("24",app,app.navigationBars["Photos"])
-    }
-    func test25StockFiles()throws {
-        let app=try feed();try mediaEntry(app);try tap(app.buttons["Browse Files"],app:app)
-        let cancel=app.descendants(matching:.any).matching(NSPredicate(format:"label == %@","Cancel")).firstMatch
-        _=try must(cancel,"Stock Files cancel")
-        try snap("25",app,cancel)
-    }
-    func test54SavedAndActivity()throws {
-        let app=try feed();try prefs(app);try tap(app.buttons["Open saved updates"],app:app)
-        try snap("54",app,app.staticTexts["Saved updates"])
+        try tap(app.buttons["Add language or topics"],app:app,scroll:true);try snap("66",app,app.buttons["Add Photography"])
+        try tap(app.buttons["Cancel"],app:app);try tap(app.buttons["Saved draft"],app:app,scroll:true)
+        try tap(app.buttons["Manage saved copy"],app:app,scroll:true);try snap("67",app,app.staticTexts["A note on the afternoon light."])
     }
 }
