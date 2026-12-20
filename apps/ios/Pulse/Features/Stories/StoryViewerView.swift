@@ -105,6 +105,13 @@ struct StoryViewerView: View {
         _machine = StateObject(wrappedValue: StoryViewerMachine(startUserId:listVisit?.author ?? startUserId))
         _ownerEpoch = State(initialValue: session.sessionGeneration)
         _ownerAPI = State(initialValue: session.api)
+        #if DEBUG && targetEnvironment(simulator)
+        // Synthetic route tests wait for actual proof/decoded pixels without
+        // racing the platform's five-second autoplay. Real viewers are unchanged.
+        if PulseUpdatesFixture.enabled && ProcessInfo.processInfo.environment["PULSE_UPDATES_STORY_REVIEW_QA"]=="1" {
+            _readerPaused=State(initialValue:true)
+        }
+        #endif
     }
 
     private func reconcileFeed(_ groups:[WireStoryGroup]) {

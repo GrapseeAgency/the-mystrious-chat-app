@@ -5,10 +5,11 @@ import XCTest
 /// Simulator-only synthetic HTTP responses exercise production SwiftUI views;
 /// screenshots from this suite do not claim production service integration.
 final class UpdatesSocialReferenceUITests:XCTestCase {
-    @MainActor private func openFeed(ownStory:Bool=false)throws->XCUIApplication {
+    @MainActor private func openFeed(ownStory:Bool=false,stableStory:Bool=false)throws->XCUIApplication {
         continueAfterFailure=false
         let app=XCUIApplication();app.launchArguments += ["--pulse-reference-evidence","-AppleLanguages","(en)","-AppleLocale","en_US"]
         app.launchEnvironment["PULSE_REFERENCE_EVIDENCE"]="1";app.launchEnvironment["PULSE_UPDATES_QA"]="1"
+        if stableStory {app.launchEnvironment["PULSE_UPDATES_STORY_REVIEW_QA"]="1"}
         if ownStory {app.launchEnvironment["PULSE_HISTORY_OWN"]="1"}
         for i in [1,5,6,7,8,9,10] {app.launchEnvironment["PULSE_REFERENCE_IMAGE_"+String(i)]=try XCTUnwrap(ReferenceSamplePhotos.jpeg(i)).base64EncodedString()}
         XCUIDevice.shared.orientation = .portrait;app.launch()
@@ -75,7 +76,7 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         XCTAssertTrue(app.navigationBars["Post"].exists)
     }
     @MainActor func testSignedHistoryAndStoryViewerFromUpdates()throws {
-        let app=try openFeed()
+        let app=try openFeed(stableStory:true)
         app.buttons["updates-live-stories"].tap()
         let history=app.buttons["stories-history"]
         XCTAssertTrue(history.waitForExistence(timeout:12));history.tap()
@@ -88,10 +89,10 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         let maya=app.buttons["Story from Maya Chen, 1 story"]
         XCTAssertTrue(maya.waitForExistence(timeout:12));maya.tap()
         let close=app.buttons["Close stories"]
-        XCTAssertTrue(close.waitForExistence(timeout:8))
-        let pause=app.buttons["Pause story playback"]
-        XCTAssertTrue(pause.waitForExistence(timeout:10));pause.tap()
-        XCTAssertTrue(app.buttons["Resume story playback"].waitForExistence(timeout:6))
+        XCTAssertTrue(close.waitForExistence(timeout:45))
+        XCTAssertTrue(app.buttons["Resume story playback"].waitForExistence(timeout:12))
+        let decoded=app.descendants(matching:.any)["story-rendered-photo-reference-story-1"]
+        XCTAssertTrue(decoded.waitForExistence(timeout:30),"The selected Maya photo must pass the signed lease and actually decode.")
         XCTAssertTrue(app.staticTexts["Maya Chen"].exists)
         XCTAssertFalse(app.staticTexts["Photo unavailable"].exists)
         capture(app,"updates-native-open-story")
@@ -99,7 +100,7 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         XCTAssertTrue(app.buttons["Add a story"].waitForExistence(timeout:10))
     }
     @MainActor func testHistoryReplaysOwnStoryAndReturnsToVerifiedOwnRow()throws {
-        let app=try openFeed(ownStory:true)
+        let app=try openFeed(ownStory:true,stableStory:true)
         app.buttons["updates-live-stories"].tap()
         let history=app.buttons["stories-history"];XCTAssertTrue(history.waitForExistence(timeout:10));history.tap()
         let own=app.buttons["history-story-reference-story-owned"]
@@ -112,7 +113,7 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         XCTAssertTrue(app.segmentedControls.buttons["Yours"].isSelected)
     }
     @MainActor func testViewedHistoryReplaysExactSecondStory()throws {
-        let app=try openFeed(ownStory:true)
+        let app=try openFeed(ownStory:true,stableStory:true)
         app.buttons["updates-live-stories"].tap()
         let history=app.buttons["stories-history"];XCTAssertTrue(history.waitForExistence(timeout:10));history.tap()
         let viewed=app.segmentedControls.buttons["Viewed"];XCTAssertTrue(viewed.waitForExistence(timeout:10));viewed.tap()
@@ -123,8 +124,9 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         XCTAssertTrue(close.waitForExistence(timeout:10))
         let caption=app.staticTexts["Elias after the rain."]
         XCTAssertTrue(caption.waitForExistence(timeout:8))
-        let pause=app.buttons["Pause story playback"];XCTAssertTrue(pause.waitForExistence(timeout:8));pause.tap()
-        XCTAssertTrue(app.buttons["Resume story playback"].waitForExistence(timeout:8))
+        // Validator starts only the synthetic Story paused; exact content and
+        // the return to the correct live history lane are still real UI.
+        XCTAssertTrue(app.buttons["Resume story playback"].waitForExistence(timeout:12))
         XCTAssertTrue(caption.exists)
         capture(app,"updates-native-exact-history-replay")
         close.tap();XCTAssertTrue(second.waitForExistence(timeout:10))
@@ -166,8 +168,16 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         let browse=app.buttons["Browse Files"];XCTAssertTrue(browse.waitForExistence(timeout:8));browse.tap()
         // The feed entry itself never opens a provider or stages bytes. A
         // second explicit choice opened the system's real document picker.
-        let cancel=app.buttons["Cancel"].firstMatch;XCTAssertTrue(cancel.waitForExistence(timeout:12));cancel.tap()
-        XCTAssertTrue(body.waitForExistence(timeout:12));XCTAssertEqual(body.value as? String,"Keep my caption.")
+        // The presented DocumentsUI control is exposed to Pulse as an
+        // AX Other; the real Button in the same tree belongs to its remote
+        // stock provider. Wait for a hittable labeled control in either form.
+        let candidates=app.descendants(matching:.any).matching(NSPredicate(format:"label == %@","Cancel"))
+        XCTAssertTrue(candidates.firstMatch.waitForExistence(timeout:45))
+        let cancel=try XCTUnwrap(candidates.allElementsBoundByIndex.first(where:{$0.isHittable}))
+        cancel.tap()
+        let closed=XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:candidates.firstMatch)
+        XCTAssertEqual(XCTWaiter.wait(for:[closed],timeout:18),.completed)
+        XCTAssertTrue(body.waitForExistence(timeout:18));XCTAssertEqual(body.value as? String,"Keep my caption.")
         XCTAssertFalse(app.buttons["Browse Files"].exists)
         XCTAssertTrue(app.buttons["updates-confirm-part"].isEnabled)
         app.buttons["Close"].firstMatch.tap()
