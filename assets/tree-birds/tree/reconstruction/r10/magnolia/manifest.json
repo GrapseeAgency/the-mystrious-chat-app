@@ -1,0 +1,13 @@
+{
+  "schema": "anuxeve.magnolia-r10-checkpoint.v1",
+  "title": "Magnolia R10 | Lower bough succession",
+  "scope": "Profile-only additive Blender source and verification; no saved R10 master.",
+  "files": {
+    "profile_succession.py": "386c2160a2125baea857804323c59f2ea9ecc4a13b168ff0222fbce27293ce8a",
+    "profile_succession.native.receipt.json": "5a4a5e2737484c9b63baba3075f13d0e333c1eecf9df8286b6d0aa9218f3236b",
+    "exact_camera_scaffold.py": "80ad532b06feddd3b404d2efbc80844e4bf83c525696d9f1f9548c44f95351cb",
+    "compose_scaffold_witness.py": "2dfe3d50e0c619ec600e43b2cc962feeb77d716abaffbe191801d2ad94404515",
+    "Profile-F6250-Scaffold-Witness.png": "6fa8c8ea44e02d2d394afd037af735e8f90d746f0f8bd6085285fd6279a5c0ca"
+  },
+  "figure": "Geometry silhouette projected from the original native camera; no materials or beauty lighting."
+}

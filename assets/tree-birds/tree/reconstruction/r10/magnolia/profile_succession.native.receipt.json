@@ -1,0 +1,177 @@
+{
+  "engine": "4.3.2",
+  "f6250": {
+    "exact_collar_samples": 6315,
+    "matched_band_native_unwarped_z_range_m": [
+      4.5,
+      6.7
+    ],
+    "matched_lower_wood_span_before_after_m": [
+      0.5309538802554129,
+      0.5618522414079583
+    ],
+    "max_baseline_geometry_error_m": 5.62822398464391e-7,
+    "max_candidate_geometry_error_m": 0.0000010519934487973615,
+    "max_native_organ_error_m": 0.0000011105788146892337,
+    "native_organ_instances": 5262,
+    "origins_same_roster_and_orientation": true,
+    "profile_camera_settings_unchanged": "Grove • full profile",
+    "visible_lower_direct_scaffold_witness": {
+      "before_after_first_ring_center_native_camera_px": [
+        [
+          546.3609539857933,
+          811.137666908002
+        ],
+        [
+          546.8629293318131,
+          880.8318862480158
+        ]
+      ],
+      "before_after_first_ring_center_world_m": [
+        [
+          0.05360920346742597,
+          -0.1324170976576697,
+          4.705506503582001
+        ],
+        [
+          0.05773675506112482,
+          -0.13919509628813834,
+          4.111286789178848
+        ]
+      ],
+      "id": "trunk-lateSkirtLeft",
+      "name": "P / trunk-lateSkirtLeft",
+      "native_unwarped_first_ring_center_world_m": [
+        0.049082092954877615,
+        -0.12500182156701564,
+        6.147102504968643
+      ]
+    },
+    "whole_wood_span_before_after_m": [
+      [
+        6.7392828213173805,
+        5.643134161441047,
+        9.965083412826061
+      ],
+      [
+        6.629660462309012,
+        5.583085099835208,
+        10.616776756942272
+      ]
+    ],
+    "world_vertices_changed": 128275
+  },
+  "numerics": {
+    "f6250_weights_lower_upper": {
+      "Settle": [
+        0.6414101845057294,
+        0.24682951907038345
+      ],
+      "Spread": [
+        0.8694224091028165,
+        0.29312486552260264
+      ]
+    },
+    "frame_height_samples": 2319683,
+    "min_vertical_local_scale": 0.34999999999989484
+  },
+  "parent_bytes": 90972298,
+  "parent_sha256": "61e0f1f45b70030829708edb10c8402cfbeed3c1d295446fa70cff6ce155529b",
+  "profile_objects": 1033,
+  "schema": "anuxeve.magnolia-r10-profile-succession.v1",
+  "unchanged_exact_profile_frames": [
+    1258,
+    9564
+  ],
+  "unchanged_orchard_graph_camera_timeline_and_1034_source_roster": true,
+  "scope": "Light-trained Magnolia Profile only; bough succession anchored to the actual low trunk scaffold.",
+  "status": "native_in_memory_verified_no_saved_r10_master",
+  "verified_at": "2026-12-20",
+  "parent_commit": "c40d957c9cfbd275f5827b1330305f1de623fd3d",
+  "source": {
+    "file": "profile_succession.py",
+    "sha256": "386c2160a2125baea857804323c59f2ea9ecc4a13b168ff0222fbce27293ce8a"
+  },
+  "camera_geometry_witness": {
+    "width_px": 752,
+    "height_px": 1482,
+    "frame": 6250,
+    "stock_native_engine": "Blender 4.3.2",
+    "same_native_camera_matrix_all_variants": true,
+    "figure_filename": "Profile-F6250-Scaffold-Witness.png",
+    "figure_bytes": 136509,
+    "figure_sha256": "6fa8c8ea44e02d2d394afd037af735e8f90d746f0f8bd6085285fd6279a5c0ca",
+    "prior_staggered_commit": "57e2d3f2c809462d0beef6056d19f35e034b4465",
+    "prior_staggered_receipt": "77eeb0a",
+    "prior_staggered_git_blob": "82528a8112f025d4b001f8d2cacc2a552430b46f",
+    "measurements": [
+      {
+        "variant": "r9",
+        "native_wood_triangles": 202752,
+        "inside_ndc_xy_fraction": 0.997388983444221,
+        "ndc_full_extent": [
+          [
+            -1.1759824752807617,
+            -0.856384813785553
+          ],
+          [
+            1.0038129091262817,
+            0.6450386643409729
+          ]
+        ],
+        "visible_direct_scaffold_centres_native_px": {
+          "trunk-lateSkirtLeft": [
+            546.3609539857933,
+            811.137666908002
+          ]
+        }
+      },
+      {
+        "variant": "r10",
+        "native_wood_triangles": 202752,
+        "inside_ndc_xy_fraction": 0.9979111867553767,
+        "ndc_full_extent": [
+          [
+            -1.1497657299041748,
+            -0.856384813785553
+          ],
+          [
+            0.994572639465332,
+            0.7466892600059509
+          ]
+        ],
+        "visible_direct_scaffold_centres_native_px": {
+          "trunk-lateSkirtLeft": [
+            546.8629293318131,
+            880.8318862480158
+          ]
+        }
+      },
+      {
+        "variant": "staggered",
+        "native_wood_triangles": 202752,
+        "inside_ndc_xy_fraction": 0.9979111867553767,
+        "ndc_full_extent": [
+          [
+            -1.1489245891571045,
+            -0.856384813785553
+          ],
+          [
+            0.9942761659622192,
+            0.7737357020378113
+          ]
+        ],
+        "visible_direct_scaffold_centres_native_px": {
+          "trunk-lateSkirtLeft": [
+            546.1703010018678,
+            717.2663756664942
+          ]
+        }
+      }
+    ],
+    "kind": "Rasterized native-camera silhouette of wood triangles only; not a Cycles still and not lighting/material or photoreal approval.",
+    "visually_inspected": true
+  },
+  "exclusions": "No saved R10 Blender master, new bird animation, full Orchard evaluation, new app asset, production launch, beauty render, or app/device QA.",
+  "native_audit_and_projection_exit_code": 0
+}
