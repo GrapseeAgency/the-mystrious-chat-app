@@ -3789,7 +3789,6 @@ private struct RoomContent: View {
         }
         var express: [UIMenuElement] = [
             item("Emoji", "smiley") { emojiPickerOpen = true },
-            nativeItem("Stickers", .features) { openStamps() },
             item("Explosive emoji", "sparkles") {
                 guard !viewModel.maskTransmissionHeld, !broadcastLocked, scenePhase == .active,
                       let scope = ReviewedRoomMediaScope(session: session, room: conversation.id, visit: readVisitID,
@@ -3847,30 +3846,42 @@ private struct RoomContent: View {
                 PulseHaptics.tap(); viewModel.anonOn.toggle()
             })
         }
+        // Keep the first menu short enough to use with a software keyboard.
+        // Secondary features keep their original guarded actions and system menu semantics.
+        let more = UIMenu(title: "More tools", image: UIImage(systemName: "ellipsis.circle"), children: [
+            UIMenu(title: "Files and location", image: UIImage(systemName: "paperclip"), children: [
+                nativeItem("Document", .file) { openRoomFile(.document) },
+                item("Audio file", "waveform") { openRoomFile(.audio) },
+                nativeItem("Location", .location) { beginLocationReview() },
+                item("GIF from device", "photo.on.rectangle") { openRoomFile(.gif) },
+            ]),
+            UIMenu(title: "Scheduled messages", image: UIImage(systemName: "calendar"), children: [
+                item("Schedule send", "calendar.badge.clock") { scheduleOpen = true },
+                nativeItem("Scheduled sends", .pending) { scheduledManagerOpen = true },
+            ]),
+            UIMenu(title: "Create together", image: UIImage(systemName: "square.and.pencil"), children: [
+                item("New Poll", "chart.bar") { pollBuilderOpen = true },
+                item("Whiteboard", "pencil.and.outline") { wave7.whiteboardOpen = true },
+                item("Red packet", "gift.fill") { wave7.redPacketCreateOpen = true },
+                item("Events", "calendar") { wave7.eventsOpen = true },
+                item("Game", "gamecontroller") { wave7.gameCreateOpen = true },
+                item("Tournament", "trophy") {
+                    if conversation.isGroup { wave7.tournamentCreateOpen = true }
+                    else { wave7.toast("Tournaments are for groups only", isError: true) }
+                },
+                item("Kanban", "square.stack.3d.up.fill") { wave7.kanbanOpen = true },
+            ]),
+            UIMenu(title: "Express", image: UIImage(systemName: "sparkles"), children: express),
+        ])
         return UIMenu(children: [
+            nativeItem("Stickers", .features) { openStamps() },
             nativeItem("Photo Library", .photo) {
                 if !showFileImporter, !showCamera, let scope = viewModel.captureRoomAttachment(session) {
                     photoPickerReview = scope; showPhotoPicker = true
                 }
             },
             nativeItem("Camera", .camera) { requestCamera() },
-            nativeItem("Document", .file) { openRoomFile(.document) },
-            item("Audio file", "waveform") { openRoomFile(.audio) },
-            nativeItem("Location", .location) { beginLocationReview() },
-            item("Schedule send", "calendar.badge.clock") { scheduleOpen = true },
-            nativeItem("Scheduled sends", .pending) { scheduledManagerOpen = true },
-            item("New Poll", "chart.bar") { pollBuilderOpen = true },
-            item("Whiteboard", "pencil.and.outline") { wave7.whiteboardOpen = true },
-            item("Red packet", "gift.fill") { wave7.redPacketCreateOpen = true },
-            item("Events", "calendar") { wave7.eventsOpen = true },
-            item("Game", "gamecontroller") { wave7.gameCreateOpen = true },
-            item("Tournament", "trophy") {
-                if conversation.isGroup { wave7.tournamentCreateOpen = true }
-                else { wave7.toast("Tournaments are for groups only", isError: true) }
-            },
-            item("Kanban", "square.stack.3d.up.fill") { wave7.kanbanOpen = true },
-            item("GIF from device", "photo.on.rectangle") { openRoomFile(.gif) },
-            UIMenu(title: "Express", options: .displayInline, children: express),
+            more,
         ])
     }
 

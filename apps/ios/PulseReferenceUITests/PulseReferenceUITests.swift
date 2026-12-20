@@ -538,9 +538,13 @@ final class PulseReferenceUITests: XCTestCase {
         let row = control(app, "native-chat-row-reference-sticker")
         let archive = control(app, "native-chat-swipe-archive-reference-sticker")
         requireHittable(row)
-        XCTAssertFalse(archive.exists)
+        let pin = app.buttons["native-chat-swipe-pin-reference-sticker"]
+        XCTAssertFalse(archive.exists, "A closed tray must not contain an archive element of any role.")
+        XCTAssertFalse(pin.exists, "The closed pin action must not create an offstage Button.")
         row.swipeLeft()
         requireHittable(archive)
+        requireHittable(pin)
+        XCTAssertEqual(archive.elementType, .button)
         row.swipeRight()
         let closed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: archive)
         XCTAssertEqual(XCTWaiter.wait(for: [closed], timeout: 8), .completed)
@@ -559,12 +563,14 @@ final class PulseReferenceUITests: XCTestCase {
         editor.tap()
         let draft = "A separate typed draft"
         editor.typeText(draft)
+        require(app.keyboards.firstMatch, "Exercise the native tools with the software keyboard actually open.")
         XCTAssertEqual(editor.value as? String, draft)
         let menu = control(app, "native-chat-composer-features")
         requireHittable(menu)
         menu.tap()
-        let stickers = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Stickers")).firstMatch
-        require(stickers)
+        let stickers = app.buttons["Stickers"]
+        requireHittable(stickers)
+        XCTAssertTrue(app.frame.contains(stickers.frame), "The direct Stickers action is completely on screen.")
         stickers.tap()
         let destination = app.staticTexts["Send a stamp to Nora Reed"]
         require(destination)

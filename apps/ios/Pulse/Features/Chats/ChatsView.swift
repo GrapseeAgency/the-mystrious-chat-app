@@ -1556,7 +1556,11 @@ private struct ConversationRow: View {
     var body: some View {
         VStack(spacing: 0) {
             ZStack(alignment: .trailing) {
-                swipeTray
+                // A transparent UIKit accessibility node can still be queried.
+                // A settled, closed row owns no offstage action views at all.
+                if !selectMode && (swipeOpen || (dragEngaged && swipeOffset < -4)) {
+                    swipeTray
+                }
                 rowBody
                     .offset(x: swipeOffset)
             }
@@ -1586,6 +1590,8 @@ private struct ConversationRow: View {
                 icon: row.isPinned ? "pin.slash" : "pin",
                 iconTint: row.isPinned ? PulseTheme.amber500 : PulseTheme.emberGlowTop,
                 label: row.isPinned ? "Unpin" : "Pin",
+                active: swipeOpen && !dragEngaged,
+                identifier: "native-chat-swipe-pin-" + row.id,
                 action: {
                     closeSwipe()
                     onPin()
@@ -1595,17 +1601,16 @@ private struct ConversationRow: View {
                 icon: row.isArchived ? "archivebox" : "archivebox",
                 iconTint: row.isArchived ? PulseTheme.amber500 : Color.white.opacity(0.80),
                 label: row.isArchived ? "Unarchive" : "Archive",
+                active: swipeOpen && !dragEngaged,
+                identifier: "native-chat-swipe-archive-" + row.id,
                 action: {
                     closeSwipe()
                     onArchive()
                 },
             )
-            .accessibilityIdentifier("native-chat-swipe-archive-" + row.id)
         }
-        .opacity(swipeOffset < -4 && !selectMode ? 1 : 0)
-        .allowsHitTesting(swipeOffset < -8 && !selectMode)
-        // Opacity and hit testing alone leave every closed tray in VoiceOver's tree.
-        .accessibilityHidden(!swipeOpen || selectMode)
+        .allowsHitTesting(swipeOpen && !dragEngaged && !selectMode)
+        .accessibilityHidden(!swipeOpen || dragEngaged || selectMode)
     }
 
     private func closeSwipe() {
@@ -1894,30 +1899,40 @@ private struct SwipeActionChip: View {
     let icon: String
     let iconTint: Color
     let label: String
+    let active: Bool
+    let identifier: String
     let action: () -> Void
 
-    var body: some View {
-        Button(action: action) {
-            VStack(spacing: 2) {
-                Image(systemName: icon)
-                    .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(iconTint)
-                Text(label)
-                    .font(.system(size: 9, weight: .semibold))
-                    .foregroundStyle(PulseTheme.textSecondary)
-            }
-            .frame(width: 48, height: 48)
-            .background(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(Color.white.opacity(0.10)),
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(Color.white.opacity(0.12), lineWidth: 1),
-            )
+    @ViewBuilder var body: some View {
+        if active {
+            Button(action: action) { artwork }
+                .buttonStyle(PulseButtonStyle())
+                .accessibilityLabel(label)
+                .accessibilityIdentifier(identifier)
+        } else {
+            // During a drag, paint the reveal but do not create an actionable node.
+            artwork.accessibilityHidden(true).allowsHitTesting(false)
         }
-        .buttonStyle(PulseButtonStyle())
-        .accessibilityLabel(label)
+    }
+
+    private var artwork: some View {
+        VStack(spacing: 2) {
+            Image(systemName: icon)
+                .font(.system(size: 15, weight: .medium))
+                .foregroundStyle(iconTint)
+            Text(label)
+                .font(.system(size: 9, weight: .semibold))
+                .foregroundStyle(PulseTheme.textSecondary)
+        }
+        .frame(width: 48, height: 48)
+        .background(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color.white.opacity(0.10)),
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.12), lineWidth: 1),
+        )
     }
 }
 
