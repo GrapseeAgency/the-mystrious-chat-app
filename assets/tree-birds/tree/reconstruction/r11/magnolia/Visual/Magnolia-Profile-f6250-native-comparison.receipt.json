@@ -1,0 +1,884 @@
+{
+  "comparison_sheet": {
+    "bytes": 57865,
+    "handling": "Full native rasters, neutral paper behind their original alpha, external panel labels only. Original RGBA PNGs are preserved unchanged.",
+    "sha256": "72ff5216e09a6f87b31f307ccf8296977b2d1654aa3bcc2f86efdd17cc16029a"
+  },
+  "matched_original_controls": {
+    "all_original_camera_light_and_shade_inputs_exact": true,
+    "changed_visible_pixels_threshold_13": 7070,
+    "qualification": "Centroids are measured native material seats; a projected center is not evidence that the exact join appears unoccluded in every render.",
+    "same_named_scaffold_centroid_lower_m": 0.5942196846008301,
+    "same_scaffold_delta_native_raster_px": [
+      0.13548615681384035,
+      18.810851957385893
+    ]
+  },
+  "native_inputs_and_stills": {
+    "r10": {
+      "automatic_visibility": {
+        "actual_stem_witnesses_total": 9,
+        "actual_stem_witnesses_visible": 9,
+        "native_alpha_coverage": 0.07972906403940887,
+        "neutral_numeric_luma_stddev": 23.725874938599308,
+        "png_resolution": [
+          203,
+          400
+        ],
+        "stem_pixel_checks": [
+          {
+            "luma_median": 161.0092,
+            "passes": true,
+            "stem_px": 15,
+            "transparent_surround": 0.4375,
+            "xy": [
+              144,
+              324
+            ]
+          },
+          {
+            "luma_median": 77.91290000000001,
+            "passes": true,
+            "stem_px": 18,
+            "transparent_surround": 0.42916666666666664,
+            "xy": [
+              135,
+              307
+            ]
+          },
+          {
+            "luma_median": 158.6516,
+            "passes": true,
+            "stem_px": 10,
+            "transparent_surround": 0.5,
+            "xy": [
+              149,
+              293
+            ]
+          },
+          {
+            "luma_median": 159.2258,
+            "passes": true,
+            "stem_px": 13,
+            "transparent_surround": 0.4708333333333333,
+            "xy": [
+              149,
+              279
+            ]
+          },
+          {
+            "luma_median": 149.58139999999997,
+            "passes": true,
+            "stem_px": 8,
+            "transparent_surround": 0.44583333333333336,
+            "xy": [
+              149,
+              265
+            ]
+          },
+          {
+            "luma_median": 84.0894,
+            "passes": true,
+            "stem_px": 17,
+            "transparent_surround": 0.42916666666666664,
+            "xy": [
+              141,
+              252
+            ]
+          },
+          {
+            "luma_median": 94.6,
+            "passes": true,
+            "stem_px": 25,
+            "transparent_surround": 0.4125,
+            "xy": [
+              145,
+              240
+            ]
+          },
+          {
+            "luma_median": 138.8006,
+            "passes": true,
+            "stem_px": 25,
+            "transparent_surround": 0.275,
+            "xy": [
+              148,
+              228
+            ]
+          },
+          {
+            "luma_median": 149.0814,
+            "passes": true,
+            "stem_px": 25,
+            "transparent_surround": 0.4583333333333333,
+            "xy": [
+              151,
+              217
+            ]
+          }
+        ]
+      },
+      "native_png_bytes": 81816,
+      "native_png_sha256": "40ed72653027b54af843a9d2fd9c69d36004378e67d5242a0a2e367c0e98f10c",
+      "original": {
+        "active_trunk_hit_witnesses": [
+          {
+            "native_hit_world_m": [
+              -0.03907046094536781,
+              -0.18787574768066406,
+              1.3921815156936646
+            ],
+            "profile_px": [
+              144.439172839486,
+              323.97831289262496
+            ],
+            "stem_id": "P / trunk"
+          },
+          {
+            "native_hit_world_m": [
+              -0.32453107833862305,
+              -0.15256503224372864,
+              1.9148470163345337
+            ],
+            "profile_px": [
+              135.06899477914152,
+              307.167067367875
+            ],
+            "stem_id": "P / trunk"
+          },
+          {
+            "native_hit_world_m": [
+              0.08768443018198013,
+              -0.14182661473751068,
+              2.351515531539917
+            ],
+            "profile_px": [
+              148.5998725210347,
+              293.29162464305625
+            ],
+            "stem_id": "P / trunk"
+          },
+          {
+            "native_hit_world_m": [
+              0.08749071508646011,
+              -0.10720252245664597,
+              2.800788640975952
+            ],
+            "profile_px": [
+              148.59351386829104,
+              278.8023555239808
+            ],
+            "stem_id": "P / trunk"
+          },
+          {
+            "native_hit_world_m": [
+              0.0855269655585289,
+              -0.10517119616270065,
+              3.2303969860076904
+            ],
+            "profile_px": [
+              148.52905424891986,
+              265.2284631359875
+            ],
+            "stem_id": "P / trunk"
+          },
+          {
+            "native_hit_world_m": [
+              -0.13520973920822144,
+              -0.08117295801639557,
+              3.641733407974243
+            ],
+            "profile_px": [
+              141.28342349604878,
+              252.03235741016945
+            ],
+            "stem_id": "P / trunk"
+          },
+          {
+            "native_hit_world_m": [
+              -0.02377339079976082,
+              -0.212982177734375,
+              4.057995796203613
+            ],
+            "profile_px": [
+              144.9412955924416,
+              240.0905262576816
+            ],
+            "stem_id": "P / trunk"
+          },
+          {
+            "native_hit_world_m": [
+              0.07675613462924957,
+              -0.2982654571533203,
+              4.459715843200684
+            ],
+            "profile_px": [
+              148.24115377320797,
+              228.18659799511377
+            ],
+            "stem_id": "P / trunk"
+          },
+          {
+            "native_hit_world_m": [
+              0.15352901816368103,
+              -0.3097686767578125,
+              4.8093156814575195
+            ],
+            "profile_px": [
+              150.76120573516633,
+              217.25968615510797
+            ],
+            "stem_id": "P / trunk"
+          }
+        ],
+        "asset_bytes": 103964138,
+        "asset_commit": "e61e1e44f10e8cec011ff05e6fff7f66e6aea969",
+        "asset_git_blob": "fe4bbe439e58b1a793a4e696d2ec31e64f81e1a4",
+        "asset_sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+        "authored_film_transparent": true,
+        "authored_lights": [
+          [
+            "Fill",
+            "AREA",
+            590.0,
+            [
+              1.0,
+              0.8799999952316284,
+              0.7870000004768372
+            ],
+            [
+              [
+                -0.789352297782898,
+                -0.4552273750305176,
+                0.4119357168674469,
+                3.5
+              ],
+              [
+                0.6139405369758606,
+                -0.585292398929596,
+                0.5296317934989929,
+                4.5
+              ],
+              [
+                -4.149172028178327e-08,
+                0.67097008228302,
+                0.7414844036102295,
+                11.300000190734863
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            false
+          ],
+          [
+            "Key",
+            "AREA",
+            240.0,
+            [
+              1.0,
+              0.8370000123977661,
+              0.6859999895095825
+            ],
+            [
+              [
+                0.6332377791404724,
+                0.5618162155151367,
+                -0.5323273539543152,
+                -5.5
+              ],
+              [
+                -0.7739573121070862,
+                0.459667831659317,
+                -0.4355405867099762,
+                -4.5
+              ],
+              [
+                -2.9331616246963677e-08,
+                0.6877993941307068,
+                0.7259008288383484,
+                12.5
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            false
+          ],
+          [
+            "Raking daylight",
+            "SUN",
+            3.063636302947998,
+            [
+              1.0,
+              0.9246363639831543,
+              0.8084545731544495
+            ],
+            [
+              [
+                0.5004903674125671,
+                -0.3583080470561981,
+                0.7881146669387817,
+                0.0
+              ],
+              [
+                0.8657420873641968,
+                0.20713992416858673,
+                -0.45561352372169495,
+                0.0
+              ],
+              [
+                -2.0295546576676315e-08,
+                0.9103342294692993,
+                0.41387391090393066,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            false
+          ]
+        ],
+        "authored_world": "Meadow \u2022 cool skylight",
+        "blender": "4.3.2",
+        "frame": 6250,
+        "native_active_shading": {
+          "active_materials": 165,
+          "shader_inputs_sha256": "3ff1cc11ed97482459de42cf11d65d6e4d8eb0db8b917278548084ec2bf36d3a"
+        },
+        "native_camera_matrix_world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -1.3472038507461548
+          ],
+          [
+            0.0,
+            0.2756374478340149,
+            -0.9612616896629333,
+            -22.239704132080078
+          ],
+          [
+            0.0,
+            0.9612616896629333,
+            0.2756374478340149,
+            11.644628524780273
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "native_camera_optics": {
+          "clip_end": 1000.0,
+          "clip_start": 0.10000000149011612,
+          "lens": 50.0,
+          "ortho_scale": 12.185920715332031,
+          "sensor_fit": "VERTICAL",
+          "sensor_height": 24.0,
+          "sensor_width": 36.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "type": "ORTHO"
+        },
+        "native_crop_expected_dimensions": [
+          203,
+          400
+        ],
+        "native_raster_projection": [
+          [
+            0.3233967125415802,
+            0.0,
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            0.16412383317947388,
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -0.0020001998636871576,
+            -1.0001999139785767
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "native_ray_model": "parallel native near-to-far clip segment",
+        "native_scaffold_first_ring": {
+          "branch": "P / trunk-lateSkirtLeft",
+          "raster_center_px": [
+            147.61684721702215,
+            237.74140460797472
+          ],
+          "world_center_m": [
+            0.05773675913566222,
+            -0.13919510932665405,
+            4.1112872660160065
+          ]
+        },
+        "native_source_resolution": [
+          752,
+          1482
+        ],
+        "native_view": {
+          "exposure": 0.10499999672174454,
+          "gamma": 1.0,
+          "look": "AgX - Medium High Contrast",
+          "transform": "AgX"
+        },
+        "original_camera": "Grove \u2022 full profile",
+        "scene": "04 \u2022 Anuxeve | Light-trained form",
+        "source_saved": false,
+        "variation": "r10",
+        "view_layer": "ViewLayer"
+      }
+    },
+    "r9": {
+      "automatic_visibility": {
+        "actual_stem_witnesses_total": 8,
+        "actual_stem_witnesses_visible": 8,
+        "native_alpha_coverage": 0.06956896551724139,
+        "neutral_numeric_luma_stddev": 21.99852719799504,
+        "png_resolution": [
+          203,
+          400
+        ],
+        "stem_pixel_checks": [
+          {
+            "luma_median": 76.949,
+            "passes": true,
+            "stem_px": 17,
+            "transparent_surround": 0.4583333333333333,
+            "xy": [
+              133,
+              322
+            ]
+          },
+          {
+            "luma_median": 78.947,
+            "passes": true,
+            "stem_px": 22,
+            "transparent_surround": 0.42083333333333334,
+            "xy": [
+              135,
+              309
+            ]
+          },
+          {
+            "luma_median": 155.3622,
+            "passes": true,
+            "stem_px": 15,
+            "transparent_surround": 0.4583333333333333,
+            "xy": [
+              147,
+              293
+            ]
+          },
+          {
+            "luma_median": 82.15759999999999,
+            "passes": true,
+            "stem_px": 15,
+            "transparent_surround": 0.45416666666666666,
+            "xy": [
+              138,
+              283
+            ]
+          },
+          {
+            "luma_median": 157.3582,
+            "passes": true,
+            "stem_px": 15,
+            "transparent_surround": 0.45416666666666666,
+            "xy": [
+              148,
+              266
+            ]
+          },
+          {
+            "luma_median": 154.937,
+            "passes": true,
+            "stem_px": 11,
+            "transparent_surround": 0.42916666666666664,
+            "xy": [
+              148,
+              249
+            ]
+          },
+          {
+            "luma_median": 92.19369999999998,
+            "passes": true,
+            "stem_px": 18,
+            "transparent_surround": 0.42916666666666664,
+            "xy": [
+              140,
+              240
+            ]
+          },
+          {
+            "luma_median": 89.1576,
+            "passes": true,
+            "stem_px": 19,
+            "transparent_surround": 0.4166666666666667,
+            "xy": [
+              143,
+              227
+            ]
+          }
+        ]
+      },
+      "native_png_bytes": 76216,
+      "native_png_sha256": "5d2aa8baa1ebe1ad1d720495a87760411f8241e2838bf80956ecebddc4a644bd",
+      "original": {
+        "active_trunk_hit_witnesses": [
+          {
+            "native_hit_world_m": [
+              -0.37827274203300476,
+              -0.1831054985523224,
+              1.4496394395828247
+            ],
+            "profile_px": [
+              133.30493722656576,
+              322.122172188653
+            ],
+            "stem_id": "P / trunk"
+          },
+          {
+            "native_hit_world_m": [
+              -0.33815693855285645,
+              -0.17049792408943176,
+              1.871872067451477
+            ],
+            "profile_px": [
+              134.62172910165984,
+              308.68531611542676
+            ],
+            "stem_id": "P / trunk"
+          },
+          {
+            "native_hit_world_m": [
+              0.0506817027926445,
+              -0.1703338623046875,
+              2.3795807361602783
+            ],
+            "profile_px": [
+              147.3852666411672,
+              292.66400393435913
+            ],
+            "stem_id": "P / trunk"
+          },
+          {
+            "native_hit_world_m": [
+              -0.2407565861940384,
+              -0.07959940284490585,
+              2.6644132137298584
+            ],
+            "profile_px": [
+              137.818872907613,
+              282.8556895129754
+            ],
+            "stem_id": "P / trunk"
+          },
+          {
+            "native_hit_world_m": [
+              0.08083663135766983,
+              -0.10173796862363815,
+              3.2091124057769775
+            ],
+            "profile_px": [
+              148.37509512480003,
+              265.86899659628926
+            ],
+            "stem_id": "P / trunk"
+          },
+          {
+            "native_hit_world_m": [
+              0.07902222871780396,
+              -0.0997314378619194,
+              3.735056161880493
+            ],
+            "profile_px": [
+              148.31553778213063,
+              249.25563907835578
+            ],
+            "stem_id": "P / trunk"
+          },
+          {
+            "native_hit_world_m": [
+              -0.17557887732982635,
+              -0.03880120813846588,
+              4.013180255889893
+            ],
+            "profile_px": [
+              139.95831597054737,
+              239.9286563133088
+            ],
+            "stem_id": "P / trunk"
+          },
+          {
+            "native_hit_world_m": [
+              -0.07329975813627243,
+              -0.12579345703125,
+              4.458911418914795
+            ],
+            "profile_px": [
+              143.315604157795,
+              226.6514992723159
+            ],
+            "stem_id": "P / trunk"
+          }
+        ],
+        "asset_bytes": 90972298,
+        "asset_commit": "c40d957c9cfbd275f5827b1330305f1de623fd3d",
+        "asset_git_blob": "6039d9d217fa8980a83d19e8d843daada536487b",
+        "asset_sha256": "61e0f1f45b70030829708edb10c8402cfbeed3c1d295446fa70cff6ce155529b",
+        "authored_film_transparent": true,
+        "authored_lights": [
+          [
+            "Fill",
+            "AREA",
+            590.0,
+            [
+              1.0,
+              0.8799999952316284,
+              0.7870000004768372
+            ],
+            [
+              [
+                -0.789352297782898,
+                -0.4552273750305176,
+                0.4119357168674469,
+                3.5
+              ],
+              [
+                0.6139405369758606,
+                -0.585292398929596,
+                0.5296317934989929,
+                4.5
+              ],
+              [
+                -4.149172028178327e-08,
+                0.67097008228302,
+                0.7414844036102295,
+                11.300000190734863
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            false
+          ],
+          [
+            "Key",
+            "AREA",
+            240.0,
+            [
+              1.0,
+              0.8370000123977661,
+              0.6859999895095825
+            ],
+            [
+              [
+                0.6332377791404724,
+                0.5618162155151367,
+                -0.5323273539543152,
+                -5.5
+              ],
+              [
+                -0.7739573121070862,
+                0.459667831659317,
+                -0.4355405867099762,
+                -4.5
+              ],
+              [
+                -2.9331616246963677e-08,
+                0.6877993941307068,
+                0.7259008288383484,
+                12.5
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            false
+          ],
+          [
+            "Raking daylight",
+            "SUN",
+            3.063636302947998,
+            [
+              1.0,
+              0.9246363639831543,
+              0.8084545731544495
+            ],
+            [
+              [
+                0.5004903674125671,
+                -0.3583080470561981,
+                0.7881146669387817,
+                0.0
+              ],
+              [
+                0.8657420873641968,
+                0.20713992416858673,
+                -0.45561352372169495,
+                0.0
+              ],
+              [
+                -2.0295546576676315e-08,
+                0.9103342294692993,
+                0.41387391090393066,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            false
+          ]
+        ],
+        "authored_world": "Meadow \u2022 cool skylight",
+        "blender": "4.3.2",
+        "frame": 6250,
+        "native_active_shading": {
+          "active_materials": 165,
+          "shader_inputs_sha256": "3ff1cc11ed97482459de42cf11d65d6e4d8eb0db8b917278548084ec2bf36d3a"
+        },
+        "native_camera_matrix_world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -1.3472038507461548
+          ],
+          [
+            0.0,
+            0.2756374478340149,
+            -0.9612616896629333,
+            -22.239704132080078
+          ],
+          [
+            0.0,
+            0.9612616896629333,
+            0.2756374478340149,
+            11.644628524780273
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "native_camera_optics": {
+          "clip_end": 1000.0,
+          "clip_start": 0.10000000149011612,
+          "lens": 50.0,
+          "ortho_scale": 12.185920715332031,
+          "sensor_fit": "VERTICAL",
+          "sensor_height": 24.0,
+          "sensor_width": 36.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "type": "ORTHO"
+        },
+        "native_crop_expected_dimensions": [
+          203,
+          400
+        ],
+        "native_raster_projection": [
+          [
+            0.3233967125415802,
+            0.0,
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            0.16412383317947388,
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -0.0020001998636871576,
+            -1.0001999139785767
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "native_ray_model": "parallel native near-to-far clip segment",
+        "native_scaffold_first_ring": {
+          "branch": "P / trunk-lateSkirtLeft",
+          "raster_center_px": [
+            147.48136106020831,
+            218.93055265058882
+          ],
+          "world_center_m": [
+            0.053609200222348455,
+            -0.13241709300105714,
+            4.7055069506168365
+          ]
+        },
+        "native_source_resolution": [
+          752,
+          1482
+        ],
+        "native_view": {
+          "exposure": 0.10499999672174454,
+          "gamma": 1.0,
+          "look": "AgX - Medium High Contrast",
+          "transform": "AgX"
+        },
+        "original_camera": "Grove \u2022 full profile",
+        "scene": "04 \u2022 Anuxeve | Light-trained form",
+        "source_saved": false,
+        "variation": "r9",
+        "view_layer": "ViewLayer"
+      }
+    }
+  },
+  "render": {
+    "denoised": false,
+    "max_bounces": 4,
+    "native_camera": "Grove \u2022 full profile",
+    "samples": 12
+  },
+  "schema": "anuxeve.magnolia-native-f6250-profile-pair.v1",
+  "scope": "Two direct low-resolution Profile renders from pinned published masters, one age f6250. No photoreal or multi-age, production, app or device claim.",
+  "source_master_saved": false
+}
