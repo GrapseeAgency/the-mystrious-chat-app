@@ -1,0 +1,172 @@
+{
+  "schema": "maple-r10-hosted-native-master-v1",
+  "source_commit": "4a7cc18dbb4a63c6a539048d6a8fbfc94660dda1",
+  "original_r9_commit": "85df5b96c36e0072167e2ac1609f196f45cdef91",
+  "workflow_commit": "c3885e8ba685c7a80d8a9c7087dd5119b1473c7f",
+  "run": "https://github.com/GrapseeAgency/the-mystrious-chat-app/actions/runs/50636664045",
+  "master_sha256": "6f0cb704f9a9e36c4ec14cfac36fa57bee022b578bcfd5ada8077f1d9c0304c3",
+  "master_bytes": 104018052,
+  "native_seekable_zstd": {
+    "input_sha256": "c91427c14cab325da9c831be571203c54a2ecb3f0b2e0ce59f217ef0e66cf3de",
+    "archive_sha256": "6f0cb704f9a9e36c4ec14cfac36fa57bee022b578bcfd5ada8077f1d9c0304c3",
+    "native_uncompressed_sha256": "857ad1d7c23b806a9f525d31c26477829df9764e84c37cb5e7a26a5a52385953",
+    "bytes": 104018052,
+    "compression_level": 17,
+    "chunk_target_mib": 40,
+    "frames": 12,
+    "decoded_byte_equality": true,
+    "native_uncompressed_bytes": 493454218
+  },
+  "native_author": {
+    "schema": "maple-r10-real-native-grip-author-v1",
+    "baseline_sha256": "858adeffb63c18721584be1f9569d7d6adbe0cea0ec96d7b89852c14d6d71406",
+    "blend_version": "4.3.2",
+    "native_dependency_objects": 37,
+    "results": [
+      {
+        "site": "Summer, olive in the light",
+        "wood": "Wood art9b-015233958e506790e2cb",
+        "visible_interval": [
+          2874,
+          2922
+        ],
+        "original_editable_meshes": [
+          "Maple R9 | Warbling White-eye · Summer, olive in the light fle",
+          "Maple R9 | Warbling White-eye · Summer, olive in the light cla",
+          "Maple R9 | Warbling White-eye · Summer, olive in the light.065",
+          "Maple R9 | Warbling White-eye · Summer, olive in the light.066",
+          "Maple R9 | Warbling White-eye · Summer, olive in the light.067",
+          "Maple R9 | Warbling White-eye · Summer, olive in the light.068",
+          "Maple R9 | Warbling White-eye · Summer, olive in the light.069",
+          "Maple R9 | Warbling White-eye · Summer, olive in the light.070",
+          "Maple R9 | Warbling White-eye · Summer, olive in the light.072",
+          "Maple R9 | Warbling White-eye · Summer, olive in the light.073",
+          "Maple R9 | Warbling White-eye · Summer, olive in the light.074",
+          "Maple R9 | Warbling White-eye · Summer, olive in the light.075",
+          "Maple R9 | Warbling White-eye · Summer, olive in the light.076",
+          "Maple R9 | Warbling White-eye · Summer, olive in the light.077",
+          "Maple R9 | Warbling White-eye · Summer, olive in the light.078",
+          "Maple R9 | Warbling White-eye · Summer, olive in the light.079"
+        ],
+        "contact_points": 7760,
+        "signed_bark_clearance_mm": [
+          -0.05683649578713812,
+          0.08967218309408054
+        ],
+        "dates": 97,
+        "half_frame_samples": true
+      },
+      {
+        "site": "Autumn, the copper bough",
+        "wood": "Wood art9b-4b1b4b3089e0e819418f",
+        "visible_interval": [
+          2950,
+          2997
+        ],
+        "original_editable_meshes": [
+          "Maple R9 | Warbling White-eye · Autumn, the copper bough flex ",
+          "Maple R9 | Warbling White-eye · Autumn, the copper bough claw ",
+          "Maple R9 | Warbling White-eye · Autumn, the copper bough f",
+          "Maple R9 | Warbling White-eye · Autumn, the copper bough c.052",
+          "Maple R9 | Warbling White-eye · Autumn, the copper bough f.001",
+          "Maple R9 | Warbling White-eye · Autumn, the copper bough c.053",
+          "Maple R9 | Warbling White-eye · Autumn, the copper bough f.002",
+          "Maple R9 | Warbling White-eye · Autumn, the copper bough c.054",
+          "Maple R9 | Warbling White-eye · Autumn, the copper bough f.003",
+          "Maple R9 | Warbling White-eye · Autumn, the copper bough c.055",
+          "Maple R9 | Warbling White-eye · Autumn, the copper bough f.004",
+          "Maple R9 | Warbling White-eye · Autumn, the copper bough c.056",
+          "Maple R9 | Warbling White-eye · Autumn, the copper bough f.005",
+          "Maple R9 | Warbling White-eye · Autumn, the copper bough c.057",
+          "Maple R9 | Warbling White-eye · Autumn, the copper bough f.006",
+          "Maple R9 | Warbling White-eye · Autumn, the copper bough c.058"
+        ],
+        "contact_points": 7600,
+        "signed_bark_clearance_mm": [
+          -0.05904910358367488,
+          0.09605915693100542
+        ],
+        "dates": 95,
+        "half_frame_samples": true
+      }
+    ],
+    "complete_visible_ranges": true,
+    "isolated_native_dependencies": true,
+    "full_scene_evaluation_equivalence_pending": true,
+    "scope": "Existing Summer and Autumn white-eye digits and claws only; no flight, no app integration.",
+    "candidate_sha256": "c91427c14cab325da9c831be571203c54a2ecb3f0b2e0ce59f217ef0e66cf3de",
+    "candidate_bytes": 119130140
+  },
+  "candidate_cold_reopen": {
+    "authored_native_contact_count": 15360,
+    "candidate_bytes": 104018052,
+    "candidate_sha256": "6f0cb704f9a9e36c4ec14cfac36fa57bee022b578bcfd5ada8077f1d9c0304c3",
+    "exact_original_toe_meshes_and_hide_actions_retained": 32,
+    "full_scene_runtime_not_replayed": true,
+    "isolated_native_dependency_evaluation": true,
+    "original_r9_sha256": "858adeffb63c18721584be1f9569d7d6adbe0cea0ec96d7b89852c14d6d71406",
+    "protected_source": {
+      "meshes": 16060,
+      "objects": 20887,
+      "sha256": "d7db0b1a87e51938de391e30cb3b68da9d92e83a9a4e550914b2171aedfd978b"
+    },
+    "reopened_contacts": 1120,
+    "reopened_sites": [
+      {
+        "clearance_mm": [
+          -0.0671959132887423,
+          0.09637220500735566
+        ],
+        "compression_mm": 0.056747176131466404,
+        "contacts": 560,
+        "frames": [
+          2873,
+          2874,
+          2874.5,
+          2897,
+          2897.5,
+          2898,
+          2921.5,
+          2922,
+          2923
+        ],
+        "matching_historical_autumn_extrema_within_2_micrometres": false,
+        "name": "Summer, olive in the light",
+        "previous_r9_full_scene_sample_frames": [
+          2897,
+          2897.5,
+          2898
+        ]
+      },
+      {
+        "clearance_mm": [
+          -0.05768851769971661,
+          0.09492598474025726
+        ],
+        "compression_mm": 0.058850175264524296,
+        "contacts": 560,
+        "frames": [
+          2949,
+          2950,
+          2950.5,
+          2972,
+          2972.5,
+          2973,
+          2996.5,
+          2997,
+          2998
+        ],
+        "matching_historical_autumn_extrema_within_2_micrometres": true,
+        "name": "Autumn, the copper bough",
+        "previous_r9_full_scene_sample_frames": [
+          2972,
+          2972.5,
+          2973
+        ]
+      }
+    ],
+    "schema": "maple-r10-grip-native-reopen-v1",
+    "visual_acceptance": false
+  },
+  "scope": "Separate editable native toe/claw derivative. No full-scene replay, visual sign-off, flight, app integration or release."
+}
