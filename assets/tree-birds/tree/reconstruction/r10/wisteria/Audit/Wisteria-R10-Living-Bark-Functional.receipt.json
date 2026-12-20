@@ -1,0 +1,336 @@
+{
+  "schema": "anuxeve-wisteria-r10-native-living-bark-functional-receipt-v1",
+  "status": "bounded_native_functional_improvement_no_save",
+  "scope": "Bounded native validation in memory only, not a new saved master, bird video, full-season/full-app acceptance, visual penetration guarantee, or physical load simulation. Two original f320 ties are intentionally withheld by the existing author visibility rule; all later paired dates retain all four.",
+  "master_commit": "425dcac305c420878b69ab7f30610d3f0e37081a",
+  "master_sha256": "b46a87e60edb7032f768e84161f7a4c26959bd7b4a16fbe096b873d0ff2401e7",
+  "master_bytes": 104721496,
+  "master_file_unchanged": true,
+  "author_source_git_blob": "db4818a43fccf2a18f162a2a3497554577e13e62",
+  "blender": "4.3.2",
+  "diagnostic_source_sha256": "9d741844957abfc79b1380b7c175a685606aa2683fa46bd6e998644fb3c82b57",
+  "functional_fixture_sha256": "d20650db81d8bcca321ce608f31fee0adf2bdc204c1b98fdacb38e776873d29f",
+  "baseline_and_after_native_log_bytes": 164728,
+  "baseline_and_after_native_log_sha256": "caa3b0acee470ea1d0873b56a94133b978921f650c58217eed738e7e79a8c627",
+  "causal_differential_compact_sha256": "2d3655c249387fc8bed50e3464de9e58124b8c883c95f0cac08bedbdff57b575",
+  "representative_baseline_and_after_frames": [
+    94,
+    320,
+    420,
+    527,
+    622,
+    726,
+    810,
+    978,
+    1016,
+    1084
+  ],
+  "active_matched_pairs": 32,
+  "actual_3d_geometry_method": "Native Hook-deformed polyline, real deformed 16-vertex tube rim per active pair, world-space evaluated wood triangle nearest surface BVH.",
+  "center_contact_limit_m": 0.0115,
+  "worst_matched_center_gap_m": {
+    "before": 0.01461783703416586,
+    "after": 0.007035260088741779
+  },
+  "max_native_center_vs_hook_m": 4.768953623117584e-07,
+  "max_true_tube_rim_center_residual_m": 4.924151790695877e-07,
+  "range_of_nearest_rendered_rim_vertex_bark_gap_m": [
+    0.0034940929617732763,
+    0.006221381016075611
+  ],
+  "range_of_nearest_saddle_control_bark_gap_m": [
+    0.007468149997293949,
+    0.015812592580914497
+  ],
+  "ties": {
+    "Fujidana · batten tether 1": {
+      "paired_samples_frame_before_after_center_gap_m": [
+        [
+          420,
+          0.010726610198616982,
+          0.006711168214678764
+        ],
+        [
+          527,
+          0.005983089562505484,
+          0.005984524730592966
+        ],
+        [
+          622,
+          0.005984432529658079,
+          0.00598490796983242
+        ],
+        [
+          726,
+          0.005984717048704624,
+          0.005985192954540253
+        ],
+        [
+          810,
+          0.005984801333397627,
+          0.005984333343803883
+        ],
+        [
+          978,
+          0.005984354764223099,
+          0.005984354764223099
+        ],
+        [
+          1016,
+          0.005984178278595209,
+          0.005983694922178984
+        ],
+        [
+          1084,
+          0.005984524264931679,
+          0.005984526593238115
+        ]
+      ],
+      "worst_before_center_gap_m": 0.010726610198616982,
+      "worst_after_center_gap_m": 0.006711168214678764,
+      "rail_maximum_displacement_m": 0.0,
+      "middle_maximum_displacement_m": 0.0,
+      "frozen_f978_cap_center_displacement_m": 1.228781230931777e-07,
+      "target": {
+        "native_host": "A · arm0",
+        "triangle": [
+          245,
+          246,
+          254
+        ],
+        "reach_m": 0.09274339640267865
+      }
+    },
+    "Fujidana · batten tether 2": {
+      "paired_samples_frame_before_after_center_gap_m": [
+        [
+          420,
+          0.01461783703416586,
+          0.007035260088741779
+        ],
+        [
+          527,
+          0.005638661794364452,
+          0.005639131646603346
+        ],
+        [
+          622,
+          0.0056393761187791824,
+          0.005639385897666216
+        ],
+        [
+          726,
+          0.005639237817376852,
+          0.00563872279599309
+        ],
+        [
+          810,
+          0.005639221984893084,
+          0.005639190785586834
+        ],
+        [
+          978,
+          0.005638826638460159,
+          0.005638777744024992
+        ],
+        [
+          1016,
+          0.00563959451392293,
+          0.005639097653329372
+        ],
+        [
+          1084,
+          0.005639784503728151,
+          0.005639268551021814
+        ]
+      ],
+      "worst_before_center_gap_m": 0.01461783703416586,
+      "worst_after_center_gap_m": 0.007035260088741779,
+      "rail_maximum_displacement_m": 0.0,
+      "middle_maximum_displacement_m": 0.0,
+      "frozen_f978_cap_center_displacement_m": 5.339525004377638e-07,
+      "target": {
+        "native_host": "A · arm0",
+        "triangle": [
+          101,
+          102,
+          110
+        ],
+        "reach_m": 0.1822035354877634
+      }
+    },
+    "Fujidana · batten tether 3": {
+      "paired_samples_frame_before_after_center_gap_m": [
+        [
+          420,
+          0.008378730155527592,
+          0.006065347697585821
+        ],
+        [
+          527,
+          0.00585184246301651,
+          0.005851841066032648
+        ],
+        [
+          622,
+          0.005852476228028536,
+          0.00585198076441884
+        ],
+        [
+          726,
+          0.005851593799889088,
+          0.005851585417985916
+        ],
+        [
+          810,
+          0.005852062255144119,
+          0.00585206551477313
+        ],
+        [
+          978,
+          0.0058523681946098804,
+          0.0058518750593066216
+        ],
+        [
+          1016,
+          0.005852353759109974,
+          0.005852344911545515
+        ],
+        [
+          1084,
+          0.00585224898532033,
+          0.0058517539873719215
+        ]
+      ],
+      "worst_before_center_gap_m": 0.008378730155527592,
+      "worst_after_center_gap_m": 0.006065347697585821,
+      "rail_maximum_displacement_m": 0.0,
+      "middle_maximum_displacement_m": 0.0,
+      "frozen_f978_cap_center_displacement_m": 4.777675730550706e-07,
+      "target": {
+        "native_host": "A · arm3",
+        "triangle": [
+          277,
+          278,
+          286
+        ],
+        "reach_m": 0.1088481518762739
+      }
+    },
+    "Fujidana · batten tether 4": {
+      "paired_samples_frame_before_after_center_gap_m": [
+        [
+          420,
+          0.009301573969423771,
+          0.006072246935218573
+        ],
+        [
+          527,
+          0.0058170827105641365,
+          0.00581708736717701
+        ],
+        [
+          622,
+          0.005816649179905653,
+          0.005816654302179813
+        ],
+        [
+          726,
+          0.005817257799208164,
+          0.0058167679235339165
+        ],
+        [
+          810,
+          0.005816912278532982,
+          0.00581688666716218
+        ],
+        [
+          978,
+          0.0058172778226435184,
+          0.005817281547933817
+        ],
+        [
+          1016,
+          0.005817512981593609,
+          0.0058175078593194485
+        ],
+        [
+          1084,
+          0.005818037316203117,
+          0.005817066412419081
+        ]
+      ],
+      "worst_before_center_gap_m": 0.009301573969423771,
+      "worst_after_center_gap_m": 0.006072246935218573,
+      "rail_maximum_displacement_m": 0.0,
+      "middle_maximum_displacement_m": 0.0,
+      "frozen_f978_cap_center_displacement_m": 3.0719530773294423e-08,
+      "target": {
+        "native_host": "A · arm4",
+        "triangle": [
+          165,
+          166,
+          174
+        ],
+        "reach_m": 0.09812869782388567
+      }
+    }
+  },
+  "withheld_baseline_visible_poses": [
+    {
+      "frame": 320,
+      "tie": "Fujidana · batten tether 3",
+      "reach_m": null,
+      "limit_m": null
+    },
+    {
+      "frame": 320,
+      "tie": "Fujidana · batten tether 4",
+      "reach_m": null,
+      "limit_m": null
+    }
+  ],
+  "strict_preservation": {
+    "protected_ids": [
+      "A · stem",
+      "A · root0",
+      "A · root1",
+      "A · root2",
+      "A · arm0",
+      "A · arm3",
+      "A · arm4",
+      "A · arm2.side0",
+      "Hooked apex • 00",
+      "Hooked apex • 01",
+      "Hooked apex • 02",
+      "Hooked apex • 03",
+      "Bronze primordium • 00",
+      "Bronze primordium • 02",
+      "Twining stem · 00",
+      "Mature twin · 0",
+      "Mature twin · 1",
+      "Fujidana · Mejiro · native perch frame",
+      "Fujidana · cedar upright 1.1",
+      "Fujidana · shallow fieldstone 1.1",
+      "Fujidana · first split stake"
+    ],
+    "original_structure_action_geometry_visibility_sample_count": 210,
+    "available_evaluated_native_snapshot_count": 98,
+    "original_material_signatures": {
+      "01B · Sappy shoot hardens to grey bark": "d55a41182e7b4fa821c0908b01fa17df5e11eecb698c0c7a2bf52797ee5acdee",
+      "07 · Leaf midrib": "c89fa9624980ca59446fa638958881850f0ee6f829b8cb2e6b55eeeb0d7f6da1",
+      "18 · Scar below bud": "b9112abe380c3fc49b23084b26ba9bd7e0c3e3c3f7b1d1e4cf93e96834bc2762",
+      "19 · Tips of bud scales": "4764f2fa9059b69db7e31f340f259f8bafbea5c4bfb822f657f7dd6547085b23",
+      "20 · Vascular marks": "1a1aeb771b4fd81e8742372f367987b0dcba151f5e4ed3440dd35f2887c752fa",
+      "Fujidana · grey wet fieldstone": "de71125739d725659bba8454e8b911d9e5c909ee7bd9c70e2aba102d27ae645e",
+      "Fujidana · rain-dark cedar": "fd4eb64f795c7cae5fd9bce7251d9cdf52419cf19a5d66b8dd08befd5633a027",
+      "Fujidana · soft weathered palm fibre": "e483d01c8710a6e32b1f280bf70658c103453e9874ba4533692ad091bb81a857",
+      "Fujidana · split cedar end": "8a013ba7bd19c375ea2afb09ca0d2686a98dffe1792250ada8ecced1b85b0fa9",
+      "Kihada · green arm becomes grey bark": "f37e83ffe76c85dee6299980fe43c5e95c84e7c5018e86e0ab6d02a95533571c",
+      "Kihada · green sidewood becomes cinnamon": "7978f0929e7263d5ee55c8050a059539e841f679cde59bec27b11d293979e8f6",
+      "Kioku • sap through silvered grain": "de5a16f632c7306ec458688a3d9fceb773a0e6cb60df18e67955ff8bc9bb33a9"
+    },
+    "original_fps_frame_bounds_and_timeline_markers_exact": true,
+    "hidden_fallback_world_matrix_not_counted_as_a_valid_evaluated_witness": true
+  }
+}

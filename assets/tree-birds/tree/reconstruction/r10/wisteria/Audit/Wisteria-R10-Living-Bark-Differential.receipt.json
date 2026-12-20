@@ -1,0 +1,219 @@
+{
+  "schema": "anuxeve-wisteria-r10-living-bark-staged-native-differential-v1",
+  "status": "native_hidden_transform_variance_isolated_active_samples_exact",
+  "master_commit": "425dcac305c420878b69ab7f30610d3f0e37081a",
+  "master_sha256_unchanged": "b46a87e60edb7032f768e84161f7a4c26959bd7b4a16fbe096b873d0ff2401e7",
+  "master_bytes": 104721496,
+  "blender": "4.3.2",
+  "pinned_refinement_author_git_blob": "db4818a43fccf2a18f162a2a3497554577e13e62",
+  "local_no_save_diagnostic_sha256": "26218475458e2f285ef38b8f98abc14ca0b6d04f9980b5f8e1aa396eb2b2a8c9",
+  "full_scratch_evidence_sha256": "7449179bcb4a18edf13834ad72c99a0a93576c932956229a58b785e62f388c15",
+  "full_scratch_evidence_bytes": 692800,
+  "findings": {
+    "untouched_same_route_repeat_mismatches": 0,
+    "f320_fallback_mismatches_after_anchors": 6,
+    "hook_saddle_and_visibility_change_relative_to_anchor_delta": false,
+    "observed_fields_of_f320_differences": [
+      "world_matrix",
+      "translation"
+    ],
+    "hidden_targets_evaluated_graph_membership": [
+      false,
+      false
+    ],
+    "hidden_targets_flags_viewport_and_render": [
+      true,
+      true
+    ],
+    "raw_source_coord_axis_max_delta_m": 0.0,
+    "physical_motion_in_active_native_bark_observed": false,
+    "common_evaluated_snapshot_probes_per_stage": 25
+  },
+  "hidden_f320_transforms": [
+    {
+      "comparison": "untouched_same_f320_different_entry",
+      "entry": "direct_from_bind",
+      "subject": "A · arm0",
+      "shift_m": 0.010550464819523686,
+      "max_matrix_entry_delta": 0.00999545305967331
+    },
+    {
+      "comparison": "untouched_same_f320_different_entry",
+      "entry": "direct_from_bind",
+      "subject": "A · arm2.side0",
+      "shift_m": 0.029656213911498367,
+      "max_matrix_entry_delta": 0.025526821613311768
+    },
+    {
+      "comparison": "untouched_same_f320_different_entry",
+      "entry": "repeat_exact_320",
+      "subject": "A · arm0",
+      "shift_m": 0.010550464819523686,
+      "max_matrix_entry_delta": 0.00999545305967331
+    },
+    {
+      "comparison": "untouched_same_f320_different_entry",
+      "entry": "repeat_exact_320",
+      "subject": "A · arm2.side0",
+      "shift_m": 0.029656213911498367,
+      "max_matrix_entry_delta": 0.025526821613311768
+    },
+    {
+      "comparison": "edited_same_route",
+      "entry": "direct_from_bind",
+      "subject": "A · arm0",
+      "shift_m": 0.01849465166516431,
+      "max_matrix_entry_delta": 0.017716392874717712
+    },
+    {
+      "comparison": "edited_same_route",
+      "entry": "from_319",
+      "subject": "A · arm0",
+      "shift_m": 0.02904047563751952,
+      "max_matrix_entry_delta": 0.02771184593439102
+    },
+    {
+      "comparison": "edited_same_route",
+      "entry": "from_319",
+      "subject": "A · arm2.side0",
+      "shift_m": 0.029656213911498367,
+      "max_matrix_entry_delta": 0.025526821613311768
+    },
+    {
+      "comparison": "edited_same_route",
+      "entry": "from_321",
+      "subject": "A · arm0",
+      "shift_m": 0.02904047563751952,
+      "max_matrix_entry_delta": 0.02771184593439102
+    },
+    {
+      "comparison": "edited_same_route",
+      "entry": "from_321",
+      "subject": "A · arm2.side0",
+      "shift_m": 0.029656213911498367,
+      "max_matrix_entry_delta": 0.025526821613311768
+    },
+    {
+      "comparison": "edited_same_route",
+      "entry": "repeat_exact_320",
+      "subject": "A · arm0",
+      "shift_m": 0.01849465166516431,
+      "max_matrix_entry_delta": 0.017716392874717712
+    }
+  ],
+  "available_native_frames_exact": {
+    "active_arbor": {
+      "frames": [
+        978,
+        527
+      ],
+      "exact_evaluated_probes": [
+        "A · arm0",
+        "A · arm2.side0",
+        "A · arm3",
+        "A · arm4"
+      ]
+    },
+    "active_bird": {
+      "frames": [
+        978,
+        726
+      ],
+      "exact_evaluated_probes": [
+        "A · arm0",
+        "A · arm2.side0",
+        "A · arm3",
+        "A · arm4",
+        "Fujidana · Mejiro · native perch frame"
+      ]
+    },
+    "direct_from_bind": {
+      "frames": [
+        978,
+        320
+      ],
+      "exact_evaluated_probes": [
+        "A · arm3",
+        "A · arm4",
+        "A · root0",
+        "A · stem"
+      ]
+    },
+    "from_319": {
+      "frames": [
+        319,
+        320
+      ],
+      "exact_evaluated_probes": [
+        "A · arm3",
+        "A · arm4",
+        "A · root0",
+        "A · stem"
+      ]
+    },
+    "from_321": {
+      "frames": [
+        321,
+        320
+      ],
+      "exact_evaluated_probes": [
+        "A · arm3",
+        "A · arm4",
+        "A · root0",
+        "A · stem"
+      ]
+    },
+    "repeat_exact_320": {
+      "frames": [
+        978,
+        320,
+        320
+      ],
+      "exact_evaluated_probes": [
+        "A · arm3",
+        "A · arm4",
+        "A · root0",
+        "A · stem"
+      ]
+    }
+  },
+  "four_authored_triangle_probes": [
+    {
+      "host": "A · arm0",
+      "native_triangle": [
+        245,
+        246,
+        254
+      ],
+      "tie": "Fujidana · batten tether 1"
+    },
+    {
+      "host": "A · arm0",
+      "native_triangle": [
+        101,
+        102,
+        110
+      ],
+      "tie": "Fujidana · batten tether 2"
+    },
+    {
+      "host": "A · arm3",
+      "native_triangle": [
+        277,
+        278,
+        286
+      ],
+      "tie": "Fujidana · batten tether 3"
+    },
+    {
+      "host": "A · arm4",
+      "native_triangle": [
+        165,
+        166,
+        174
+      ],
+      "tie": "Fujidana · batten tether 4"
+    }
+  ],
+  "scope": "No Blender file saved. Hidden graph-absent f320 entries expose path-dependent transforms on an untouched control and additional hidden differences from adding the four anchors. Exact parity only for available evaluated objects at those sampled frames. No visible trunk movement in sampled native geometry, no support contact improvement claimed, no full range/save/reopen/app acceptance."
+}
