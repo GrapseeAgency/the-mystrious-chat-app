@@ -72,6 +72,7 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
     androidx.activity.compose.BackHandler(enabled=lane==UpdateLane.Saved && foreground){leaveSaved()}
     val places = remember(viewer, repository.attachmentSessionKey()) { mutableStateMapOf<UpdateLane, UpdateWindow>() }
     val returnWindows=remember(viewer,repository.attachmentSessionKey()){mutableStateMapOf<UpdateLane,List<UpdateWindow>>()}
+    val postBuffer=remember(viewer,repository,repository.attachmentSessionKey()){ReaderPostBuffer(repository.attachmentSessionKey())}
     var composeEntry by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<ReaderComposeEntry?>(null)}
     var published by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateTarget?>(null)}
     // Preserve only the signed route while the composer or media picker covers a discussion.
@@ -81,11 +82,13 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
     val reader = remember(viewer, repository, repository.attachmentSessionKey()) { repository.boundUpdateReader() }
     if(reader!=null) composeEntry?.let{ entry->
         val target=entry.target
-        key(viewer,reader,entry){ReaderComposer(reader,target,foreground,entry.mediaEpoch,onClose={composeEntry=null},onPosted={ completedRoot ->
+        key(viewer,reader,entry){
+            val buffer=if(target.kind==UpdatePublicationKind.Post)postBuffer else remember(reader,target){ReaderPostBuffer(reader.attachmentSessionKey())}
+            ReaderComposer(reader,target,foreground,entry.mediaEpoch,buffer,onClose={buffer.handOff();composeEntry=null},onPosted={ completedRoot ->
             if(completedRoot!=null){thread=ReaderReplyPlace(completedRoot)} else if(target.kind==UpdatePublicationKind.Reply){
                 thread=thread?.takeIf{it.root==target.id}?.first(published=true)
             }else published=target
-            composeEntry=null
+            if(target.kind==UpdatePublicationKind.Post)postBuffer.reset();composeEntry=null
         })}
     }
     if(!foreground)return
@@ -112,8 +115,8 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
     }
     val displayedLane=lane;val displayedKey=reader.attachmentSessionKey()
     key(reader, displayedLane) {
-        ReaderLane(reader, lane, { lane = it }, places[lane], { p -> if (p == null) places.remove(lane) else places[lane] = p },
-            compose={composeEntry=ReaderComposeEntry(it)},composeMedia={reader.attachmentSessionKey()?.let{composeEntry=ReaderComposeEntry(UpdateTarget(),it)}},editing=composeEntry!=null,discussion=thread,goToThread={thread=it},
+        ReaderLane(reader,postBuffer,{composeEntry==null && thread==null},lane, { lane = it }, places[lane], { p -> if (p == null) places.remove(lane) else places[lane] = p },
+            compose={if(it.kind==UpdatePublicationKind.Post)postBuffer.handOff();composeEntry=ReaderComposeEntry(it)},composeMedia={reader.attachmentSessionKey()?.let{postBuffer.handOff();composeEntry=ReaderComposeEntry(UpdateTarget(),it)}},editing=composeEntry!=null,discussion=thread,goToThread={thread=it},
             published=published,onConsumed={published=null},initial=restoring?.takeIf{it.lane==lane},
             entry=returnWindows[displayedLane].orEmpty(),keepEntry={
                 if(displayedKey!=null && lane==displayedLane && reader.attachmentSessionKey()==displayedKey){
@@ -294,7 +297,7 @@ private data class OwnerTarget(val id:String,val kind:String,val isPublic:Boolea
 private enum class OwnerConfirm { Reload,Restrict,Delete,Discard }
 private data class AuthorControl(val author:UpdateAuthor,val block:Boolean)
 @Composable
-private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (UpdateLane) -> Unit,
+private fun ReaderLane(reader: PulseRepository,postBuffer:ReaderPostBuffer,canEditInline:()->Boolean,lane: UpdateLane, switch: (UpdateLane) -> Unit,
                        place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit, compose:(UpdateTarget)->Unit,composeMedia:()->Unit,editing:Boolean,
                        discussion:ReaderReplyPlace?,goToThread:(ReaderReplyPlace?)->Unit,published:UpdateTarget?,onConsumed:()->Unit,initial:UpdateWindow?,entry:List<UpdateWindow>,keepEntry:(List<UpdateWindow>)->Unit,didRestore:()->Unit,invalidateForYou:()->Unit,invalidateFollows:()->Unit,openSaved:(UpdateWindow)->Unit,leaveSaved:()->Unit,openStories:()->Unit) {
     val scope = rememberCoroutineScope()
@@ -578,17 +581,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
             )
             LazyColumn(state=list,contentPadding=PaddingValues(bottom=70.dp)) {
                 if (lane != UpdateLane.Saved) item(key = "pulse:write-an-update") {
-                    Row(Modifier.fillMaxWidth().padding(horizontal=textInset,vertical=8.dp),
-                        verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                        Row(Modifier.weight(1f).heightIn(min=48.dp).clickable(role=Role.Button,onClickLabel="Write an update"){compose(UpdateTarget())},
-                            verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
-                            Box(Modifier.size(38.dp).background(MaterialTheme.colorScheme.surfaceContainerHigh,CircleShape),contentAlignment=Alignment.Center) {
-                                MirrorPhosphorIcon("PPencilSimpleBold",accent,Modifier.size(19.dp))
-                            }
-                            Text("What’s happening?",style=MaterialTheme.typography.bodyLarge,color=quiet)
-                        }
-                        ReaderControl("Add photos or video to an update",true,composeMedia){MirrorLucideIcon("LImage",quiet,Modifier.size(19.dp))}
-                    }
+                    ReaderInlineComposer(reader,postBuffer,canEditInline,textInset,accent,quiet,open={compose(UpdateTarget())},media=composeMedia)
                 }
                 items(rows,key={it.id}) { note ->
                     ReaderNote(reader,note,textInset,mediaInset,lane=lane,snapshot=snapshot,canAct=!busy && !mutating,accented=place?.anchor == note.id,mark={
@@ -1281,16 +1274,53 @@ private fun readUpdateSelection(context:android.content.Context,uri:Uri):Pair<By
         else->error("Choose JPEG, PNG or MP4.")
     };return b to mime
 }
+private class ReaderPostBuffer(owner:String?){
+    var state by mutableStateOf(UpdatePostDraft(owner))
+    var body:String get()=state.text;set(value){state=state.copy(text=value)}
+    var client:String get()=state.key;set(value){state=state.copy(key=value)}
+    fun handOff(){state=state.handOff()}
+    fun reset(){state=UpdatePostDraft(state.owner)}
+}
+@Composable private fun ReaderInlineComposer(reader:PulseRepository,buffer:ReaderPostBuffer,available:()->Boolean,
+    inset:Dp,accent:Color,quiet:Color,open:()->Unit,media:()->Unit){
+    val state=buffer.state;val epoch=reader.attachmentSessionKey()
+    if(epoch==null || state.owner!=epoch)return
+    val focus=androidx.compose.ui.platform.LocalFocusManager.current
+    var problem by remember(epoch,state.field){mutableStateOf(false)}
+    Column(Modifier.fillMaxWidth().padding(horizontal=inset,vertical=8.dp)){
+        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
+            ReaderControl("Open full update editor",true,{focus.clearFocus();open()}){MirrorPhosphorIcon("PPencilSimpleBold",accent,Modifier.size(19.dp))}
+            androidx.compose.foundation.text.BasicTextField(value=if(available())state.text else "",onValueChange={input->
+                val live=buffer.state
+                if(available() && reader.attachmentSessionKey()==epoch && live.key==state.key && live.field==state.field){
+                    val edited=live.editInline(input,epoch,state.key,state.field,true);problem=edited==null
+                    if(edited!=null)buffer.state=edited
+                }
+            },modifier=Modifier.weight(1f).heightIn(min=48.dp).semantics{contentDescription="Update draft"},
+                textStyle=MaterialTheme.typography.bodyLarge.copy(color=MaterialTheme.colorScheme.onSurface),
+                cursorBrush=androidx.compose.ui.graphics.SolidColor(accent),minLines=1,maxLines=5,
+                decorationBox={input->Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.CenterStart){
+                    if(state.text.isEmpty() || !available())Text("What’s happening?",style=MaterialTheme.typography.bodyLarge,color=quiet);input()
+                }})
+            ReaderControl("Add photos or video to an update",true,{focus.clearFocus();media()}){MirrorLucideIcon("LImage",quiet,Modifier.size(19.dp))}
+        }
+        if(problem)Text("A post can contain up to 5,000 characters and no null character.",style=MaterialTheme.typography.bodySmall,color=quiet)
+        if(available() && state.text.isNotEmpty())Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+            Text("Not posted.",Modifier.weight(1f),style=MaterialTheme.typography.bodySmall,color=quiet)
+            Button(onClick={focus.clearFocus();open()},shape=CircleShape,colors=ButtonDefaults.buttonColors(containerColor=accent,contentColor=app.pulse.ui.pulseInkOnAccent(accent))){Text("Review post")}
+        }
+    }
+}
 private data class ReaderComposeEntry(val target:UpdateTarget,val mediaEpoch:String?=null)
 private class ReaderMediaOpenIssue(cause:Exception):Exception(cause)
 private data class ReaderPickedMedia(val review:UpdateMediaPickReview,val uri:Uri,val key:String=UUID.randomUUID().toString())
 private data class ReaderEmojiVisit(val account:String,val draft:String,val part:String?)
 
 @Composable
-private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground:Boolean,mediaEntryEpoch:String?,onClose:()->Unit,onPosted:(String?)->Unit) {
-    val scope=rememberCoroutineScope();var body by remember{mutableStateOf("")};var audience by remember{mutableStateOf("connections")}
+private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground:Boolean,mediaEntryEpoch:String?,buffer:ReaderPostBuffer,onClose:()->Unit,onPosted:(String?)->Unit) {
+    val scope=rememberCoroutineScope();var body by buffer::body;var audience by remember{mutableStateOf("connections")}
     var frozen by remember{mutableStateOf(false)};var working by remember{mutableStateOf(false)}
-    var client by remember{mutableStateOf(UUID.randomUUID().toString())};var error by remember{mutableStateOf<String?>(null)}
+    var client by buffer::client;var error by remember{mutableStateOf<String?>(null)}
     val context=androidx.compose.ui.platform.LocalContext.current
     var media by remember{mutableStateOf(emptyList<UpdateAttachmentInput>())}
     var queue by remember(reader,target){mutableStateOf(emptyList<ReaderPickedMedia>())}
@@ -1350,7 +1380,7 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
         '\u0000' !in body && body.codePointCount(0,body.length)<=5000 && plan.valid
     fun acceptConfirmed(id:String?) {
         when(val step=plan.confirmed(id)) {
-            is UpdateThreadPlan.Step.Finished -> onPosted(step.root)
+            is UpdateThreadPlan.Step.Finished -> onPosted(confirmedUpdateDestination(step.root,id,target.kind==UpdatePublicationKind.Post))
             UpdateThreadPlan.Step.NeedsRoot -> error="Your first part was published. Recover its link before sending another part."
             is UpdateThreadPlan.Step.Next -> {
                 plan=step.plan;body=step.body;media=emptyList();missing=emptySet();draftRevision=null;draftLanguage=null;draftTopics=emptyList();savedEditor=null
@@ -1531,7 +1561,7 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
     if(confirmClose)AlertDialog(onDismissRequest={confirmClose=false},title={Text("Leave the editor?")},
         text={Text("Unsaved text, labels and attachment changes will be discarded. Closing does not cancel a send already submitted.")},
         dismissButton={TextButton(onClick={confirmClose=false}){Text("Keep editing")}},
-        confirmButton={TextButton(onClick={confirmClose=false;onClose()}){Text("Discard unsaved changes")}})
+        confirmButton={TextButton(onClick={confirmClose=false;buffer.reset();onClose()}){Text("Discard unsaved changes")}})
     if(confirmCancelSend)AlertDialog(onDismissRequest={confirmCancelSend=false},title={Text("Cancel the unconfirmed send?")},
         text={Text("If the server already published it, the post stays. Otherwise this prevents that send from publishing later.")},
         dismissButton={TextButton(onClick={confirmCancelSend=false}){Text("Keep receipt")}},
@@ -1556,7 +1586,10 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
                     Text("You",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold)
                     if(target.kind==UpdatePublicationKind.Repost)Text("Share the original post with your audience.") else {
                         val prompt=when(actualTarget.kind){UpdatePublicationKind.Reply->"Write your reply…";UpdatePublicationKind.Quote->"Add your thoughts…";else->"What’s happening?"}
-                        androidx.compose.foundation.text.BasicTextField(value=body,onValueChange={body=it},minLines=3,maxLines=10,enabled=!frozen&&!working,
+                        val fieldClient=client;val fieldOwner=reader.attachmentSessionKey();val fieldLease=buffer.state.field
+                        androidx.compose.foundation.text.BasicTextField(value=body,onValueChange={
+                            if(fieldOwner!=null && reader.attachmentSessionKey()==fieldOwner && client==fieldClient && buffer.state.field==fieldLease && !working && !frozen)body=it
+                        },minLines=3,maxLines=10,enabled=!frozen&&!working,
                             textStyle=MaterialTheme.typography.titleLarge.copy(color=MaterialTheme.colorScheme.onSurface),
                             cursorBrush=androidx.compose.ui.graphics.SolidColor(readerAccent()),
                             modifier=Modifier.fillMaxWidth().semantics{contentDescription=prompt},decorationBox={input->

@@ -60,4 +60,24 @@ final class UpdateThreadPlanTests:XCTestCase {
         let root=UpdateDraftField(epoch:owner,editor:"next",part:nil)
         XCTAssertEqual(root.edit("hello",epoch:owner,editor:"next",editable:true,plan:plan),.body("hello"))
     }
+
+    func testInlineAndExpandedEditorShareBodyAndPublicationKeyWithoutStaleInput() {
+        let epoch=UUID();var draft=UpdatePostDraft(owner:epoch);let key=draft.key,first=draft.field
+        XCTAssertTrue(draft.editInline("from the feed",epoch:epoch,key:key,field:first,visible:true))
+        draft.handOff();XCTAssertEqual(draft.key,key);XCTAssertEqual(draft.text,"from the feed")
+        XCTAssertFalse(draft.editInline("old keyboard",epoch:epoch,key:key,field:first,visible:true))
+        XCTAssertFalse(draft.editInline("covered",epoch:epoch,key:key,field:draft.field,visible:false))
+        XCTAssertFalse(draft.editInline("wrong account",epoch:UUID(),key:key,field:draft.field,visible:true))
+        XCTAssertFalse(draft.editInline(String(repeating:"😀",count:5001),epoch:epoch,key:key,field:draft.field,visible:true))
+        XCTAssertEqual(draft.text,"from the feed")
+        draft=UpdatePostDraft(owner:epoch);XCTAssertNotEqual(draft.key,key);XCTAssertTrue(draft.text.isEmpty)
+        XCTAssertFalse(draft.editInline("late",epoch:epoch,key:key,field:first,visible:true))
+    }
+    func testOnlyConfirmedServerIDsCanOpenAnOriginalPostAfterPublishing() {
+        XCTAssertEqual(confirmedUpdateDestination(threadRoot:nil,signedID:"post-id",originalPost:true),"post-id")
+        XCTAssertEqual(confirmedUpdateDestination(threadRoot:"root",signedID:"child",originalPost:true),"root")
+        XCTAssertNil(confirmedUpdateDestination(threadRoot:nil,signedID:nil,originalPost:true))
+        XCTAssertNil(confirmedUpdateDestination(threadRoot:nil,signedID:"",originalPost:true))
+        XCTAssertNil(confirmedUpdateDestination(threadRoot:nil,signedID:"reply-id",originalPost:false))
+    }
 }

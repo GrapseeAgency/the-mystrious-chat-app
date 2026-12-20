@@ -30,3 +30,18 @@ internal fun appendUpdateEmoji(text:String,symbol:String):String? {
     if(symbol.isBlank() || '\u0000' in symbol || text.codePointCount(0,text.length)+symbol.codePointCount(0,symbol.length)>5000) return null
     return text+symbol
 }
+
+/** A single memory-only signed feed draft. Switching surfaces retires the inline
+ * input callback but keeps the same publication journal key and text. */
+internal data class UpdatePostDraft(val owner:String?,val key:String=UUID.randomUUID().toString(),
+    val text:String="",val field:String=UUID.randomUUID().toString()) {
+    fun handOff()=copy(field=UUID.randomUUID().toString())
+    fun editInline(value:String,epoch:String?,expected:String,source:String,visible:Boolean):UpdatePostDraft? {
+        if(owner.isNullOrBlank() || owner!=epoch || key!=expected || field!=source || !visible ||
+            '\u0000' in value || value.codePointCount(0,value.length)>5000)return null
+        return copy(text=value)
+    }
+}
+
+internal fun confirmedUpdateDestination(threadRoot:String?,signedId:String?,originalPost:Boolean):String? =
+    threadRoot?.takeIf{it.isNotEmpty()} ?: signedId?.takeIf{originalPost && it.isNotEmpty()}

@@ -58,3 +58,25 @@ struct UpdateDraftField:Hashable {
         return .body(value)
     }
 }
+
+/// One per authenticated feed, shared by the native inline field and the
+/// expanded editor. Only the publication ID enters the existing journal.
+/// Text remains in memory unless the user explicitly chooses Save draft.
+struct UpdatePostDraft {
+    let owner:UUID?
+    var key=UUID().uuidString
+    var text=""
+    private(set) var field=UUID()
+    init(owner:UUID?=nil){self.owner=owner}
+    mutating func handOff(){field=UUID()}
+    mutating func editInline(_ value:String,epoch:UUID,key expected:String,field source:UUID,visible:Bool)->Bool {
+        guard owner==epoch,key==expected,field==source,visible,!value.utf8.contains(0),value.unicodeScalars.count<=5000 else{return false}
+        text=value;return true
+    }
+}
+
+/// A settlement state without a server post ID is never a discussion target.
+func confirmedUpdateDestination(threadRoot:String?,signedID:String?,originalPost:Bool)->String? {
+    if let threadRoot,!threadRoot.isEmpty{return threadRoot}
+    return originalPost ? signedID.flatMap{$0.isEmpty ? nil : $0} : nil
+}

@@ -17,6 +17,11 @@ struct UpdatesReaderView: View {
     @State private var restoring:UpdateWindow?
     @State private var preferenceOrigin:UpdateWindow?
     @State private var sheet:UpdateSheet?
+    @State private var postDraft:UpdatePostDraft
+    @MainActor init(session:PulseSession) {
+        self.session=session
+        _postDraft=State(initialValue:UpdatePostDraft(owner:session.sessionGeneration))
+    }
     @State private var followedReplyReturn:(target:UpdateFollowedReplyTarget,epoch:UUID)?
     @State private var savedReplyReturn:(target:UpdateSavedReplyTarget,epoch:UUID)?
     @State private var quoteReturn:(target:UpdateQuoteTarget,epoch:UUID)?
@@ -25,7 +30,7 @@ struct UpdatesReaderView: View {
         let displayedLane=lane,displayedEpoch=session.sessionGeneration
         Group {
             if scene == .active && session.isForeground && session.ready && session.ownsForegroundSignIn(session.api, epoch: session.sessionGeneration) {
-                UpdatesLaneView(session: session, lane: lane, select: { lane = $0 }, place: places[lane], setPlace: { places[lane] = $0 },sheet:$sheet,change:change,initial:restoring,entry:returns[displayedLane] ?? [],keepEntry:{ids in
+                UpdatesLaneView(session: session, lane: lane, select: { lane = $0 }, place: places[lane], setPlace: { places[lane] = $0 },sheet:$sheet,postDraft:$postDraft,change:change,initial:restoring,entry:returns[displayedLane] ?? [],keepEntry:{ids in
                         if lane==displayedLane && session.sessionGeneration==displayedEpoch{returns[displayedLane]=ids.isEmpty ? nil : ids}
                     },
                     didRestore:{restoring=nil},openPreferences:{at in preferenceOrigin=at;sheet = .interests},leaveSaved:{
@@ -41,6 +46,7 @@ struct UpdatesReaderView: View {
                 .padding(20)
             }
         }.sheet(item:$sheet,onDismiss:{
+            postDraft.handOff() // A dismissed editor may still have a pending native input callback.
             if let p=followedReplyReturn{followedReplyReturn=nil
                 if scene == .active,session.ownsForegroundSignIn(session.api,epoch:p.epoch){change=UpdateReaderChange(kind:"followedReplyReturn",anchor:p.target.carrier)}
             }
@@ -70,7 +76,7 @@ struct UpdatesReaderView: View {
             case .interests: UpdateInterestsSheet(session:session,openSearch:{preferenceOrigin=nil;sheet = .search},openRelationships:{preferenceOrigin=nil;sheet = .managed},openActivity:{preferenceOrigin=nil;sheet = .activity},openCases:{preferenceOrigin=nil;sheet = .cases(session.sessionGeneration)},openReports:{preferenceOrigin=nil;sheet = .reportHistory(session.sessionGeneration)},openControls:{preferenceOrigin=nil;sheet = .controls},onSaved:{sheet=nil;preferenceOrigin=nil;places[.forYou]=nil;returns[.forYou]=nil;change=UpdateReaderChange(kind:"interests")},openSaved:{
                 savedReturn=preferenceOrigin ?? UpdateWindow(lane:lane);preferenceOrigin=nil;restoring=nil;sheet=nil;lane = .saved
             })
-            case .compose(let target,let mediaEpoch): UpdateTextComposer(target:target,session:session,mediaEntryEpoch:mediaEpoch,onPosted:{ completedRoot in
+            case .compose(let target,let mediaEpoch): UpdateTextComposer(target:target,session:session,mediaEntryEpoch:mediaEpoch,sharedDraft:target.kind == .post && postDraft.owner==session.sessionGeneration ? $postDraft : nil,onPosted:{ completedRoot in
                 if let completedRoot {sheet = .discussion(completedRoot)} else if target.kind == .reply,let root=target.post {sheet = .discussion(root)}else{sheet=nil;change=UpdateReaderChange(kind:"published")}
             })
             case .discussion(let root): UpdateDiscussionSheet(session:session,root:root,onPrivateLike:{ id,value in
@@ -89,7 +95,7 @@ struct UpdatesReaderView: View {
             guard state != .active else{return}
             switch sheet {case .compose?,.discussion?:break;default:sheet=nil}
         }
-        .onChange(of: session.sessionGeneration) { _, _ in places=[:];returns=[:];savedReturn=nil;restoring=nil;preferenceOrigin=nil;lane = .forYou;quoteReturn=nil;savedReplyReturn=nil;followedReplyReturn=nil;sheet=nil;change=nil }
+        .onChange(of: session.sessionGeneration) { _, owner in postDraft=UpdatePostDraft(owner:owner);places=[:];returns=[:];savedReturn=nil;restoring=nil;preferenceOrigin=nil;lane = .forYou;quoteReturn=nil;savedReplyReturn=nil;followedReplyReturn=nil;sheet=nil;change=nil }
     }
     private func finishGraph(_ refresh:Bool){
         sheet=nil
@@ -127,6 +133,9 @@ private struct UpdatesLaneView: View {
     let place: UpdateWindow?
     let setPlace: (UpdateWindow?) -> Void
     @Binding var sheet:UpdateSheet?
+    @Binding var postDraft:UpdatePostDraft
+    @FocusState private var inlineFocused:Bool
+    @State private var inlineLimitNote=false
     let change:UpdateReaderChange?
     let initial:UpdateWindow?
     let entry:[UpdateWindow],keepEntry:([UpdateWindow])->Void
@@ -310,23 +319,7 @@ private struct UpdatesLaneView: View {
             ScrollView {
                 LazyVStack(spacing:0) {
                     if lane != .saved {
-                        HStack(spacing:8) {
-                            Button {sheet = .compose(UpdateTarget(kind:.post))} label:{
-                                HStack(spacing:12){
-                                    ChatInk.edit.glyph(19).foregroundStyle(accent)
-                                        .frame(width:38,height:38).background(soft ? PulseSoftSurface.control : Color(uiColor:.secondarySystemBackground),in:Circle())
-                                    Text("What’s happening?").font(.body).foregroundStyle(quiet)
-                                    Spacer(minLength:0)
-                                }.frame(minHeight:44).contentShape(Rectangle())
-                            }.buttonStyle(.plain).accessibilityIdentifier("updates-feed-write").accessibilityLabel("Write an update")
-                            Button {
-                                let epoch=session.sessionGeneration
-                                guard session.ownsForegroundSignIn(session.api,epoch:epoch) else{return}
-                                sheet = .compose(UpdateTarget(kind:.post),mediaEpoch:epoch)
-                            } label:{ChatInk.photo.glyph(19).foregroundStyle(quiet).frame(width:44,height:44).contentShape(Rectangle())}
-                            .buttonStyle(.plain).accessibilityIdentifier("updates-feed-media")
-                            .accessibilityLabel("Add photos or video to an update").accessibilityHint("Choose Photos or Files in the editor. Nothing is published.")
-                        }.padding(.horizontal,textInset).padding(.vertical,8)
+                        inlineComposer(inset:textInset)
                     }
                     ForEach(rows) { note in
                         laneArticle(note, textInset: textInset, mediaInset: mediaInset)
@@ -344,10 +337,54 @@ private struct UpdatesLaneView: View {
         }
     }
 
+    private func reviewPost(media:Bool=false){
+        let epoch=session.sessionGeneration
+        guard sheet==nil,postDraft.owner==epoch,session.ownsForegroundSignIn(session.api,epoch:epoch) else{return}
+        postDraft.handOff();inlineFocused=false;inlineLimitNote=false
+        sheet = .compose(UpdateTarget(kind:.post),mediaEpoch:media ? epoch : nil)
+    }
+    @ViewBuilder private func inlineComposer(inset:CGFloat)->some View {
+        let epoch=session.sessionGeneration,key=postDraft.key,field=postDraft.field
+        if postDraft.owner==epoch {
+            VStack(alignment:.leading,spacing:4){
+                HStack(alignment:.top,spacing:8){
+                    Button{reviewPost()}label:{
+                        ChatInk.edit.glyph(19).foregroundStyle(accent).frame(width:38,height:38)
+                            .background(soft ? PulseSoftSurface.control : Color(uiColor:.secondarySystemBackground),in:Circle())
+                            .frame(width:44,height:44).contentShape(Rectangle())
+                    }.buttonStyle(.plain).accessibilityIdentifier("updates-feed-write").accessibilityLabel("Open full update editor")
+                    TextField("What’s happening?",text:Binding(get:{
+                        postDraft.owner==epoch && postDraft.key==key && postDraft.field==field && sheet==nil ? postDraft.text : ""
+                    },set:{value in
+                        guard sheet==nil,postDraft.owner==epoch,postDraft.key==key,postDraft.field==field,
+                              session.ownsForegroundSignIn(session.api,epoch:epoch) else{return}
+                        inlineLimitNote = !postDraft.editInline(value,epoch:epoch,key:key,field:field,visible:true)
+                    }),axis:.vertical).font(.body).lineLimit(1...5).focused($inlineFocused)
+                        .frame(maxWidth:.infinity,minHeight:44).accessibilityLabel("Update draft")
+                        .accessibilityIdentifier("updates-feed-inline-body")
+                    Button{reviewPost(media:true)}label:{ChatInk.photo.glyph(19).foregroundStyle(quiet).frame(width:44,height:44).contentShape(Rectangle())}
+                        .buttonStyle(.plain).accessibilityIdentifier("updates-feed-media").accessibilityLabel("Add photos or video to an update")
+                }
+                if inlineLimitNote{Text("A post can contain up to 5,000 characters and no null character.").font(.footnote).foregroundStyle(quiet)}
+                if sheet==nil && !postDraft.text.isEmpty {
+                    HStack{Text("Not posted.").font(.footnote).foregroundStyle(quiet);Spacer()
+                        Button{reviewPost()}label:{
+                            Text("Review post").font(.subheadline.weight(.semibold))
+                                .padding(.horizontal,14).padding(.vertical,7)
+                                .foregroundStyle(soft ? PulseSoftSurface.onAction : Color(uiColor:.systemBackground))
+                                .background(soft ? PulseSoftSurface.accent : Color.primary,in:Capsule())
+                                .frame(minHeight:44).contentShape(Rectangle())
+                        }.buttonStyle(.plain).accessibilityIdentifier("updates-feed-review")
+                            .accessibilityHint("Opens the same draft. You choose Post to publish.")
+                    }
+                }
+            }.padding(.horizontal,inset).padding(.vertical,8)
+        }
+    }
     @ViewBuilder
     private var composeOverlay: some View {
         if lane != .saved {
-            Button { sheet = .compose(UpdateTarget(kind: .post)) } label: {
+            Button {reviewPost()} label: {
                 ChatInk.edit.glyph(22)
                     .foregroundStyle(soft ? PulseSoftSurface.onAction : Color.primary)
                     .frame(width: 52, height: 52)
@@ -828,10 +865,18 @@ private struct UpdateTextComposer: View {
     let target:UpdateTarget
     @ObservedObject var session:PulseSession
     var mediaEntryEpoch:UUID?=nil
+    var sharedDraft:Binding<UpdatePostDraft>?=nil
     @State private var dismissedMediaEntry=false
     let onPosted:(String?)->Void
     @Environment(\.dismiss) var dismiss
-    @State private var bodyText=""
+    @State private var privateDraft=UpdatePostDraft()
+    private var draft:Binding<UpdatePostDraft>{sharedDraft ?? $privateDraft}
+    private var bodyText:String {get{draft.wrappedValue.text} nonmutating set{draft.wrappedValue.text=newValue}}
+    private var key:String {get{draft.wrappedValue.key} nonmutating set{draft.wrappedValue.key=newValue}}
+    private func retireSharedDraft(){
+        guard let sharedDraft,sharedDraft.wrappedValue.owner==session.sessionGeneration else{return}
+        sharedDraft.wrappedValue=UpdatePostDraft(owner:session.sessionGeneration)
+    }
     private struct EmojiVisit:Identifiable {let id=UUID();let account:UUID;let draft:String;let part:UUID?}
     @State private var emojiVisit:EmojiVisit?
     @State private var plan=UpdateThreadPlan()
@@ -851,7 +896,6 @@ private struct UpdateTextComposer: View {
         switch target.kind {case .repost:return "Repost";case .reply:return "Reply";default:return "Post"}
     }
     @State private var audience="connections"
-    @State private var key=UUID().uuidString
     @State private var frozen=false
     @State private var busy=false
     @State private var problem:String?
@@ -964,7 +1008,7 @@ private struct UpdateTextComposer: View {
             })
         }.onChange(of:phase){_,state in if state != .active{savedCopyVisit=nil;emojiVisit=nil;journalReady=false}}
         .confirmationDialog("Leave the editor?",isPresented:$confirmClose,titleVisibility:.visible){
-            Button("Discard unsaved changes",role:.destructive){dismiss()};Button("Keep editing",role:.cancel){}
+            Button("Discard unsaved changes",role:.destructive){retireSharedDraft();dismiss()};Button("Keep editing",role:.cancel){}
         }message:{Text("Unsaved text, labels and attachment changes will be discarded. Closing does not cancel a send already submitted.")}
         .opacity(phase == .active ? 1 : 0).onDisappear{submission?.cancel()}
         .task(id:probe.uuidString+session.sessionGeneration.uuidString+(phase == .active ? "-active":"-idle")){await checkPriorReceipt()}
@@ -1071,9 +1115,10 @@ private struct UpdateTextComposer: View {
         UpdateDraftField(epoch:session.sessionGeneration,editor:key,part:part)
     }
     private func textBinding(_ field:UpdateDraftField)->Binding<String> {
-        Binding(get:{field.text(epoch:session.sessionGeneration,editor:key,body:bodyText,plan:plan) ?? ""},
+        let lease=draft.wrappedValue.field
+        return Binding(get:{draft.wrappedValue.field==lease ? (field.text(epoch:session.sessionGeneration,editor:key,body:bodyText,plan:plan) ?? "") : ""},
                 set:{value in
-            guard session.ownsForegroundSignIn(session.api,epoch:field.epoch) else{return}
+            guard draft.wrappedValue.field==lease,session.ownsForegroundSignIn(session.api,epoch:field.epoch) else{return}
             switch field.edit(value,epoch:session.sessionGeneration,editor:key,
                               editable:phase == .active && !frozen && !busy,plan:plan) {
             case .body(let text):bodyText=text
@@ -1147,7 +1192,9 @@ private struct UpdateTextComposer: View {
     private func acceptConfirmed(_ publishedID:String?) {
         focusedDraft=nil
         switch plan.confirmed(publishedID) {
-        case .finished(let root):onPosted(root)
+        case .finished(let root):
+            let destination=confirmedUpdateDestination(threadRoot:root,signedID:publishedID,originalPost:target.kind == .post)
+            retireSharedDraft();onPosted(destination)
         case .needsRoot:problem="Your first part was published. Recover its link before sending another part."
         case .next(let next):
             bodyText=next;attachments=[];missing=[];draftRevision=nil;draftLanguage=nil;draftTopics=[];savedEditor=nil

@@ -134,6 +134,23 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         XCTAssertEqual(body.value as? String,"Still a draft.")
         XCTAssertTrue(app.buttons["updates-confirm-part"].isEnabled)
     }
+    @MainActor func testInlineDraftReviewsAndPublishesOneVerifiedPost()throws {
+        let app=try openFeed()
+        let inline=app.descendants(matching:.any)["updates-feed-inline-body"];XCTAssertTrue(inline.waitForExistence(timeout:10))
+        inline.tap();inline.typeText("Review this exact draft.")
+        let review=app.buttons["updates-feed-review"];XCTAssertTrue(review.waitForExistence(timeout:8));review.tap()
+        let body=app.descendants(matching:.any)["updates-draft-body"];XCTAssertTrue(body.waitForExistence(timeout:8))
+        XCTAssertEqual(body.value as? String,"Review this exact draft.")
+        // Merely opening the full editor has not created a post or a reply.
+        XCTAssertFalse(app.navigationBars["Post"].exists)
+        let send=app.buttons["updates-confirm-part"];XCTAssertTrue(send.isEnabled);send.tap()
+        XCTAssertTrue(app.navigationBars["Post"].waitForExistence(timeout:12))
+        XCTAssertTrue(app.staticTexts["Review this exact draft."].waitForExistence(timeout:12))
+        capture(app,"updates-native-reviewed-inline-publication")
+        app.buttons["Close"].firstMatch.tap();XCTAssertTrue(inline.waitForExistence(timeout:8))
+        XCTAssertFalse(app.buttons["updates-feed-review"].exists)
+    }
+
     @MainActor func testFeedMediaEntryUsesTheSameEditorAfterSystemFilesCancellation()throws {
         let app=try openFeed()
         let media=app.buttons["updates-feed-media"];XCTAssertTrue(media.waitForExistence(timeout:8));media.tap()

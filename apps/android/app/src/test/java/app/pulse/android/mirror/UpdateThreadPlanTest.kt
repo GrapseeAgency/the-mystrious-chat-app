@@ -39,4 +39,22 @@ class UpdateThreadPlanTest {
         assertNull(appendUpdateEmoji("😀".repeat(4999),"❤️"))
         assertNull(appendUpdateEmoji("kept",""));assertNull(appendUpdateEmoji("kept","\u0000"))
     }
+
+    @Test fun inlineReviewSharesExactlyOneDraftKeyAndBlocksLateInput() {
+        val initial=UpdatePostDraft("signed");val key=initial.key
+        val written=initial.editInline("from feed","signed",key,initial.field,true)!!
+        val review=written.handOff()
+        assertEquals(key,review.key);assertEquals("from feed",review.text)
+        assertNull(review.editInline("stale","signed",key,initial.field,true))
+        assertNull(review.editInline("changed","other",key,review.field,true))
+        assertNull(review.editInline("covered","signed",key,review.field,false))
+        assertNull(review.editInline("😀".repeat(5001),"signed",key,review.field,true))
+        val reset=UpdatePostDraft("signed");assertNotEquals(key,reset.key);assertEquals("",reset.text)
+    }
+    @Test fun onlyGenuinePublicationIdsBecomePostDestinations() {
+        assertEquals("post",confirmedUpdateDestination(null,"post",true))
+        assertEquals("root",confirmedUpdateDestination("root","child",true))
+        assertNull(confirmedUpdateDestination(null,null,true));assertNull(confirmedUpdateDestination(null,"",true))
+        assertNull(confirmedUpdateDestination(null,"reply",false))
+    }
 }
