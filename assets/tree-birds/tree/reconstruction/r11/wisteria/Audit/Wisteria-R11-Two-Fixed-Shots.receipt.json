@@ -1,0 +1,159 @@
+{
+  "schema": "anuxeve-wisteria-r11-earlier-cut-geometry-v1",
+  "status": "exact_native_two_fixed_view_geometry_pass_no_render",
+  "source": {
+    "native_blender": "4.3.2",
+    "master_commit": "132e22928a3ee7e3981af66b7e35f8f9a3cb076b",
+    "master_path": "assets/tree-birds/tree/reconstruction/r10/wisteria/Master/Wisteria-R10-Living-Bark.blend",
+    "master_git_blob": "d76bfe212e2d30a52f38ba416b2b11771add8e8d",
+    "master_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+    "master_bytes": 104719949,
+    "master_unchanged": true,
+    "r10_signed_publication_workflow": "https://github.com/GrapseeAgency/the-mystrious-chat-app/actions/runs/50642632094"
+  },
+  "evidence_inputs": {
+    "prior": {
+      "path": "assets/tree-birds/tree/reconstruction/r11/wisteria/Audit/Wisteria-R11-Two-Fixed-Shots.geometry.json",
+      "sha256": "86e7be390620f20c48e87b5daa044ee6887f67235badc1a417ad996730ba2d47",
+      "bytes": 31099
+    },
+    "gate": {
+      "path": "assets/tree-birds/tree/reconstruction/r11/wisteria/Audit/Wisteria-R11-Two-Fixed-Shots.early-cut.geometry.json",
+      "sha256": "253dfc6b8a23b028e7797f7b75817da4963f3c69638c9a668d177a434aafe28c",
+      "bytes": 34794
+    },
+    "source": {
+      "path": "assets/tree-birds/tree/reconstruction/r11/wisteria/Source/verify_earlier_cut_native.py",
+      "sha256": "57f555988b5bfbdd8e20235f81c327a8c64353092b4948283ac0caab70cb65c0",
+      "bytes": 9156
+    }
+  },
+  "geometry": {
+    "visible_native_frame_range": [
+      708,
+      762
+    ],
+    "visibility_guard_frames": [
+      707,
+      763
+    ],
+    "covering_native_frames": 55,
+    "fixed_camera_transform_changed": false,
+    "plant_or_bird_geometry_changed": false,
+    "native_fps": 30,
+    "cut_frame": 737,
+    "cut_time_from_visible_start_seconds": 0.9666666666666667,
+    "cut_while_planted": true,
+    "shot_frame_counts": {
+      "A": 29,
+      "B": 26
+    },
+    "minimum_conservative_edge_margin": 0.08999967575073242,
+    "same_view_projection_frames_reused": 51,
+    "new_lower_native_frames": [
+      737,
+      738,
+      739,
+      740
+    ],
+    "rechecked_ray_sample_dates": [
+      708,
+      711,
+      714,
+      716,
+      719,
+      726,
+      737,
+      738,
+      739,
+      740,
+      741,
+      748,
+      751,
+      754,
+      756,
+      759,
+      762
+    ],
+    "minimum_sampled_body_rays": [
+      4,
+      12
+    ],
+    "minimum_sampled_surface_rays": [
+      9,
+      24
+    ],
+    "f739_wide_to_lower_surface_rays": {
+      "wide": [
+        4,
+        24
+      ],
+      "lower": [
+        14,
+        24
+      ]
+    },
+    "f751_wide_to_lower_body_rays": {
+      "wide_body": [
+        2,
+        12
+      ],
+      "lower_body": [
+        12,
+        12
+      ]
+    },
+    "supporting_twig_rays": {
+      "726": [
+        8,
+        12
+      ],
+      "737": [
+        10,
+        12
+      ],
+      "741": [
+        4,
+        12
+      ]
+    },
+    "gates": {
+      "continuous_native_frame_coverage": true,
+      "scene_visibility_guard": true,
+      "fixed_cameras": true,
+      "both_frame_fit": true,
+      "all_selected_body_rays_at_least_3_of_12": true,
+      "all_selected_bird_surface_at_least_7_of_24": true,
+      "perch_twig_visible_both": true,
+      "takeoff_improves_without_removing_occluders": true
+    },
+    "limitations": "Full declared projection fit and selected native ray dates, not proof of continuously unobstructed flight, a render, or a movie."
+  },
+  "local_beauty_pilot": {
+    "planned_native_frames": [
+      726,
+      737
+    ],
+    "blender_process_status": "killed",
+    "exit_code": 137,
+    "not_timeout": true,
+    "outcome": "Stopped before any beauty or ID PNG; checker and remaining four samples were not run.",
+    "resource_interpretation": "Exit 137 is consistent with memory or resource termination. No kernel OOM counter was captured; not a measured lighting, mask, branch, or aesthetic failure.",
+    "observed_original_engine": "CYCLES",
+    "observed_original_compositor_enabled": false,
+    "observed_original_light_object_count": 4,
+    "beauty_frames_written": 0,
+    "id_masks_written": 0,
+    "local_retry_performed": false,
+    "render_or_video_published": false,
+    "render_script_sha256": "76cc92759aafb26f2efd65a464ab361873430adbba3e9947b64d7824d51bd2c5",
+    "quality_checker_sha256": "63057c9ce6ed76e8fecbdd1e18a87b204ea9693e5a4aad8eab5d04eabca2d5df",
+    "partial_log_sha256": "aee891a0b3d1a2c69ee326d6b04eb465d5c3391b225016c0e4ba3769ab00b11a"
+  },
+  "reproduce": {
+    "command": "blender -b --factory-startup --disable-autoexec -t 2 Wisteria-R10-published.blend --python-exit-code 17 --python verify_earlier_cut_native.py -- .",
+    "instructions": "Use a fresh working directory. Fetch the master from the exact source commit and save as Wisteria-R10-published.blend. Place the source script and f741 prior receipt (exact basename Wisteria-R11-Two-Fixed-Shots.geometry.json) beside it. Verify the input digests, use Blender 4.3.2, and run the command. The script reads the verified f741 pose bounds for the 51 unchanged assignments, reprojects the four newly assigned frames, reruns all original ray dates plus the switched dates, and writes only a new Wisteria-R11-Two-Fixed-Shots.early-cut.geometry.json. Do not pre-place the reference output in the fresh run directory.",
+    "expected_scratch_output_sha256": "253dfc6b8a23b028e7797f7b75817da4963f3c69638c9a668d177a434aafe28c",
+    "expected_result": "passed_full_existing_geometry_gates=true; no Blender file saved or graphical media produced."
+  }
+}
