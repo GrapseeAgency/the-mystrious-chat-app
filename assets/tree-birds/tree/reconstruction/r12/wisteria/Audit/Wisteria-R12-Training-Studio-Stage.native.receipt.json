@@ -1,0 +1,807 @@
+{
+  "schema": "wisteria-f217-f420-native-no-render-seam-feasibility-v1",
+  "original_source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "runtime": "Blender 4.3.2",
+  "native_frames": [
+    217,
+    420
+  ],
+  "view_dimensions_px": [
+    390,
+    640
+  ],
+  "same_existing_matched_front": true,
+  "camera_edited": false,
+  "rendered": false,
+  "master_saved": false,
+  "exact_authored_ground_at_both": false,
+  "actor_sparse_ray_readability": true,
+  "decision": "withhold_no_passing_native_context",
+  "peak_blender_rss_kib": 2526748,
+  "scope": "Same original stem and named native soil first-hit mesh/material/slots, not root proxy. Scene-ray coverage is native geometry only, no framebuffer or material appearance proof.",
+  "dates": [
+    {
+      "frame": 217,
+      "native_elapsed_seconds_fraction": "216/30",
+      "authored_scene": {
+        "native_world": "World",
+        "native_camera_binding": "20 · Wisteria | full specimen",
+        "native_camera_count": 76,
+        "native_light_count": 4
+      },
+      "camera_identity_and_optics": [
+        "Fujidana · matched front",
+        "Fujidana · matched front",
+        [
+          [
+            0.9987073540687561,
+            -0.0032943824771791697,
+            0.05072273313999176,
+            -0.25
+          ],
+          [
+            0.050829604268074036,
+            0.06472843885421753,
+            -0.9966075420379639,
+            -10.5
+          ],
+          [
+            3.1406823808310946e-09,
+            0.9978975057601929,
+            0.06481221318244934,
+            3.119999885559082
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "ORTHO",
+        "AUTO",
+        6.519999980926514,
+        0.0,
+        0.0,
+        0.10000000149011612,
+        80.0
+      ],
+      "stage_flags_live_view_render": {
+        "Fujidana · first split stake": [
+          true,
+          false,
+          false
+        ],
+        "Fujidana · loose young loop 1": [
+          true,
+          false,
+          false
+        ],
+        "Fujidana · loose young loop 2": [
+          true,
+          false,
+          false
+        ],
+        "Fujidana · loose young loop 3": [
+          true,
+          false,
+          false
+        ],
+        "Fujidana · cedar upright 1.1": [
+          false,
+          true,
+          true
+        ],
+        "Fujidana · cedar upright 2.1": [
+          false,
+          true,
+          true
+        ],
+        "Fujidana · long mortised header 1": [
+          false,
+          true,
+          true
+        ],
+        "Fujidana · long mortised header 2": [
+          false,
+          true,
+          true
+        ]
+      },
+      "stem": "A · stem",
+      "near_grade_stem_projection": [
+        270.2227225645516,
+        527.4735173339998,
+        281.54317911709495,
+        564.616546566659
+      ],
+      "fixed_camera_seam_search_roi": [
+        252.2227225645516,
+        522.4735173339998,
+        299.54317911709495,
+        578.616546566659
+      ],
+      "first_hit_original_candidates": [
+        [
+          "Sweep · hide this for transparent film",
+          624
+        ],
+        [
+          "Fujidana · first split stake",
+          68
+        ],
+        [
+          "A · stem",
+          21
+        ],
+        [
+          "Cambium · 05",
+          7
+        ],
+        [
+          "Nokori · rested leaf 03",
+          7
+        ],
+        [
+          "Cambium · 04",
+          3
+        ],
+        [
+          "Cambium · 07",
+          2
+        ],
+        [
+          "Nokori · rested leaf 04",
+          2
+        ]
+      ],
+      "geometric_up_near_grade_candidate_counts": [
+        [
+          "Sweep · hide this for transparent film",
+          140
+        ]
+      ],
+      "ground_exact_identity": null,
+      "seam_admitted_column_indices": [],
+      "seam_first_hit_pair_count": 0,
+      "native_ground_and_stem_sample_pairs": [],
+      "stem_soil_seam_authenticated": false,
+      "active_support_screen": {
+        "Fujidana · first split stake": {
+          "object": "Fujidana · first split stake",
+          "projected_box": [
+            288.6123724858592,
+            346.7267361082416,
+            296.0270404203359,
+            571.4414437660159
+          ],
+          "native_actor_globally_in_frame_12px_margin": true,
+          "selected_rays": 294,
+          "first_hits": 237,
+          "first_hit_screen_box": [
+            289.1419916240361,
+            349.40191119940556,
+            295.497421282159,
+            552.7152181278681
+          ],
+          "first_hit_spans_px": [
+            6.355429658122887,
+            203.3133069284625
+          ],
+          "distinct_screen_rows_with_first_hit": 39
+        }
+      },
+      "native_sparse_ray_count": 1028,
+      "native_lights": [
+        [
+          "Low sun",
+          "Low sun",
+          1.571376085281372,
+          [
+            1.0,
+            0.8767573833465576,
+            0.7420116066932678
+          ],
+          [
+            [
+              -0.8957030773162842,
+              0.31951701641082764,
+              -0.30923277139663696,
+              -4.0
+            ],
+            [
+              -0.4446527063846588,
+              -0.6436311602592468,
+              0.6229148507118225,
+              -1.0
+            ],
+            [
+              6.310033739964638e-08,
+              0.6954479217529297,
+              0.7185764908790588,
+              6.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          false
+        ],
+        [
+          "Softbox",
+          "Softbox",
+          546.0,
+          [
+            1.0,
+            0.8769999742507935,
+            0.7639999985694885
+          ],
+          [
+            [
+              0.8319140672683716,
+              0.3414424955844879,
+              -0.43741971254348755,
+              -4.235000133514404
+            ],
+            [
+              -0.5549044609069824,
+              0.5118913054466248,
+              -0.6557806730270386,
+              -4.699999809265137
+            ],
+            [
+              -2.2608743321939073e-08,
+              0.7882792949676514,
+              0.6153175830841064,
+              7.829999923706055
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          false
+        ],
+        [
+          "Softbox.001",
+          "Softbox.001",
+          770.0,
+          [
+            0.8009999990463257,
+            0.9120000004768372,
+            1.0
+          ],
+          [
+            [
+              -0.9251008033752441,
+              -0.25153112411499023,
+              0.28446537256240845,
+              0.6649999618530273
+            ],
+            [
+              0.3797215521335602,
+              -0.6127955317497253,
+              0.693031907081604,
+              4.300000190734863
+            ],
+            [
+              2.7517796041820475e-08,
+              0.7491419911384583,
+              0.6624094247817993,
+              7.53000020980835
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          false
+        ],
+        [
+          "Softbox.002",
+          "Softbox.002",
+          179.0,
+          [
+            0.8870000243186951,
+            0.9169999957084656,
+            1.0
+          ],
+          [
+            [
+              0.9652027487754822,
+              0.007041280157864094,
+              0.2614077925682068,
+              0.0650000125169754
+            ],
+            [
+              0.26150259375572205,
+              -0.02598920650780201,
+              -0.9648528099060059,
+              -4.300000190734863
+            ],
+            [
+              -1.8098642584618574e-08,
+              0.9996374249458313,
+              -0.02692616730928421,
+              3.299999952316284
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          false
+        ]
+      ]
+    },
+    {
+      "frame": 420,
+      "native_elapsed_seconds_fraction": "419/30",
+      "authored_scene": {
+        "native_world": "World",
+        "native_camera_binding": "20 · Wisteria | full specimen",
+        "native_camera_count": 76,
+        "native_light_count": 4
+      },
+      "camera_identity_and_optics": [
+        "Fujidana · matched front",
+        "Fujidana · matched front",
+        [
+          [
+            0.9987073540687561,
+            -0.0032943824771791697,
+            0.05072273313999176,
+            -0.25
+          ],
+          [
+            0.050829604268074036,
+            0.06472843885421753,
+            -0.9966075420379639,
+            -10.5
+          ],
+          [
+            3.1406823808310946e-09,
+            0.9978975057601929,
+            0.06481221318244934,
+            3.119999885559082
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "ORTHO",
+        "AUTO",
+        6.519999980926514,
+        0.0,
+        0.0,
+        0.10000000149011612,
+        80.0
+      ],
+      "stage_flags_live_view_render": {
+        "Fujidana · first split stake": [
+          false,
+          true,
+          true
+        ],
+        "Fujidana · loose young loop 1": [
+          false,
+          true,
+          true
+        ],
+        "Fujidana · loose young loop 2": [
+          false,
+          true,
+          true
+        ],
+        "Fujidana · loose young loop 3": [
+          false,
+          true,
+          true
+        ],
+        "Fujidana · cedar upright 1.1": [
+          true,
+          false,
+          false
+        ],
+        "Fujidana · cedar upright 2.1": [
+          true,
+          false,
+          false
+        ],
+        "Fujidana · long mortised header 1": [
+          true,
+          false,
+          false
+        ],
+        "Fujidana · long mortised header 2": [
+          true,
+          false,
+          false
+        ]
+      },
+      "stem": "A · stem",
+      "near_grade_stem_projection": [
+        265.5656119988498,
+        526.7145097625826,
+        284.8575191659618,
+        566.86276884346
+      ],
+      "fixed_camera_seam_search_roi": [
+        247.56561199884982,
+        521.7145097625826,
+        302.8575191659618,
+        580.86276884346
+      ],
+      "first_hit_original_candidates": [
+        [
+          "Sweep · hide this for transparent film",
+          674
+        ],
+        [
+          "A · stem",
+          33
+        ],
+        [
+          "New leader · return to post",
+          31
+        ],
+        [
+          "Mature twin · 0",
+          29
+        ],
+        [
+          "Fujidana · cedar upright 2.1",
+          17
+        ],
+        [
+          "Raised seam · 0",
+          15
+        ],
+        [
+          "Root toe • 03",
+          15
+        ],
+        [
+          "Cambium · 05",
+          12
+        ],
+        [
+          "Mature twin · 1",
+          12
+        ],
+        [
+          "Mature twin · 3",
+          11
+        ],
+        [
+          "Root toe • 00",
+          10
+        ],
+        [
+          "Buttress · 00",
+          7
+        ],
+        [
+          "Root toe • 04",
+          7
+        ],
+        [
+          "Cambium · 04",
+          6
+        ],
+        [
+          "Crevice · 0",
+          2
+        ],
+        [
+          "Twining stem · 00",
+          2
+        ],
+        [
+          "New leader · golden ridge",
+          2
+        ],
+        [
+          "Unfurling pinna • 13.00",
+          1
+        ],
+        [
+          "Root toe • 01",
+          1
+        ]
+      ],
+      "geometric_up_near_grade_candidate_counts": [
+        [
+          "Sweep · hide this for transparent film",
+          110
+        ],
+        [
+          "Mature twin · 1",
+          8
+        ],
+        [
+          "Root toe • 03",
+          8
+        ],
+        [
+          "Root toe • 00",
+          6
+        ],
+        [
+          "New leader · return to post",
+          1
+        ],
+        [
+          "Root toe • 04",
+          1
+        ],
+        [
+          "Root toe • 01",
+          1
+        ]
+      ],
+      "ground_exact_identity": null,
+      "seam_admitted_column_indices": [],
+      "seam_first_hit_pair_count": 0,
+      "native_ground_and_stem_sample_pairs": [],
+      "stem_soil_seam_authenticated": false,
+      "active_support_screen": {
+        "Fujidana · cedar upright 1.1": {
+          "object": "Fujidana · cedar upright 1.1",
+          "projected_box": [
+            82.67189644990583,
+            139.68891499324494,
+            101.59451052858888,
+            560.7306252816136
+          ],
+          "native_actor_globally_in_frame_12px_margin": true,
+          "selected_rays": 420,
+          "first_hits": 400,
+          "first_hit_screen_box": [
+            83.61802715383999,
+            154.72611893211524,
+            100.64837982465474,
+            545.6934213427434
+          ],
+          "first_hit_spans_px": [
+            17.03035267081475,
+            390.9673024106281
+          ],
+          "distinct_screen_rows_with_first_hit": 40
+        },
+        "Fujidana · cedar upright 2.1": {
+          "object": "Fujidana · cedar upright 2.1",
+          "projected_box": [
+            302.2649802925785,
+            225.98515515920985,
+            321.1875824004159,
+            561.4549851962905
+          ],
+          "native_actor_globally_in_frame_12px_margin": true,
+          "selected_rays": 420,
+          "first_hits": 398,
+          "first_hit_screen_box": [
+            303.2111103979704,
+            237.96622051767702,
+            320.24145229502403,
+            549.4739198378234
+          ],
+          "first_hit_spans_px": [
+            17.03034189705363,
+            311.50769932014634
+          ],
+          "distinct_screen_rows_with_first_hit": 40
+        },
+        "Fujidana · long mortised header 1": {
+          "object": "Fujidana · long mortised header 1",
+          "projected_box": [
+            73.58535905848552,
+            127.65061504131626,
+            328.3134661717687,
+            240.53042434082568
+          ],
+          "native_actor_globally_in_frame_12px_margin": true,
+          "selected_rays": 855,
+          "first_hits": 133,
+          "first_hit_screen_box": [
+            76.41567135974422,
+            130.62113633867176,
+            325.48315387051,
+            237.55990304347017
+          ],
+          "first_hit_spans_px": [
+            249.06748251076579,
+            106.93876670479841
+          ],
+          "distinct_screen_rows_with_first_hit": 19
+        },
+        "Fujidana · long mortised header 2": {
+          "object": "Fujidana · long mortised header 2",
+          "projected_box": [
+            77.07794259512677,
+            123.20301736082189,
+            331.8060555591726,
+            236.08282666033128
+          ],
+          "native_actor_globally_in_frame_12px_margin": true,
+          "selected_rays": 855,
+          "first_hits": 33,
+          "first_hit_screen_box": [
+            85.5688796939283,
+            126.17353865817739,
+            328.97574319290544,
+            227.17126276826474
+          ],
+          "first_hit_spans_px": [
+            243.40686349897715,
+            100.99772411008735
+          ],
+          "distinct_screen_rows_with_first_hit": 16
+        }
+      },
+      "native_sparse_ray_count": 3437,
+      "native_lights": [
+        [
+          "Low sun",
+          "Low sun",
+          1.5809860229492188,
+          [
+            1.0,
+            0.9128192067146301,
+            0.8086104393005371
+          ],
+          [
+            [
+              -0.8957030773162842,
+              0.31951701641082764,
+              -0.30923277139663696,
+              -4.0
+            ],
+            [
+              -0.4446527063846588,
+              -0.6436311602592468,
+              0.6229148507118225,
+              -1.0
+            ],
+            [
+              6.310033739964638e-08,
+              0.6954479217529297,
+              0.7185764908790588,
+              6.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          false
+        ],
+        [
+          "Softbox",
+          "Softbox",
+          546.0,
+          [
+            1.0,
+            0.8769999742507935,
+            0.7639999985694885
+          ],
+          [
+            [
+              0.8319140672683716,
+              0.3414424955844879,
+              -0.43741971254348755,
+              -4.235000133514404
+            ],
+            [
+              -0.5549044609069824,
+              0.5118913054466248,
+              -0.6557806730270386,
+              -4.699999809265137
+            ],
+            [
+              -2.2608743321939073e-08,
+              0.7882792949676514,
+              0.6153175830841064,
+              7.829999923706055
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          false
+        ],
+        [
+          "Softbox.001",
+          "Softbox.001",
+          770.0,
+          [
+            0.8009999990463257,
+            0.9120000004768372,
+            1.0
+          ],
+          [
+            [
+              -0.9251008033752441,
+              -0.25153112411499023,
+              0.28446537256240845,
+              0.6649999618530273
+            ],
+            [
+              0.3797215521335602,
+              -0.6127955317497253,
+              0.693031907081604,
+              4.300000190734863
+            ],
+            [
+              2.7517796041820475e-08,
+              0.7491419911384583,
+              0.6624094247817993,
+              7.53000020980835
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          false
+        ],
+        [
+          "Softbox.002",
+          "Softbox.002",
+          179.0,
+          [
+            0.8870000243186951,
+            0.9169999957084656,
+            1.0
+          ],
+          [
+            [
+              0.9652027487754822,
+              0.007041280157864094,
+              0.2614077925682068,
+              0.0650000125169754
+            ],
+            [
+              0.26150259375572205,
+              -0.02598920650780201,
+              -0.9648528099060059,
+              -4.300000190734863
+            ],
+            [
+              -1.8098642584618574e-08,
+              0.9996374249458313,
+              -0.02692616730928421,
+              3.299999952316284
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          false
+        ]
+      ]
+    }
+  ]
+}
