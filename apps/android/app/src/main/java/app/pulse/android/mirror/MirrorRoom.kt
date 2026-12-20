@@ -93,6 +93,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisallowComposableCalls
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -540,8 +541,8 @@ internal fun MirrorRoom(
 ) {
     // R73 - the composer draft is a TextFieldValue: the mention autocomplete
     // needs the caret position to replace the @token in place (web L2923-2961).
-    var editing by remember(groupId) { mutableStateOf<Message?>(null) }
-    var stagedDraftToken by remember(repository, groupId) { mutableStateOf<app.pulse.domain.model.ComposerDraftToken?>(null) }
+    var editing by rememberMirrorRoomValue(groupId) { mutableStateOf<Message?>(null) }
+    var stagedDraftToken by rememberMirrorRoomValue(repository, groupId) { mutableStateOf<app.pulse.domain.model.ComposerDraftToken?>(null) }
     val composerDraft = remember(repository, groupId) {
         RoomComposerDraft { text ->
             if (editing == null) {
@@ -551,29 +552,29 @@ internal fun MirrorRoom(
         }
     }
     var draftValue by composerDraft
-    var viewOnceGrant by remember(groupId, viewerId) { mutableStateOf<app.pulse.domain.repository.ViewedOncePhoto?>(null) }
-    var ordinaryPhoto by remember(groupId, viewerId) { mutableStateOf<Message?>(null) }
-    var openingViewOnce by remember(groupId, viewerId) { mutableStateOf(false) }
+    var viewOnceGrant by rememberMirrorRoomValue(groupId, viewerId) { mutableStateOf<app.pulse.domain.repository.ViewedOncePhoto?>(null) }
+    var ordinaryPhoto by rememberMirrorRoomValue(groupId, viewerId) { mutableStateOf<Message?>(null) }
+    var openingViewOnce by rememberMirrorRoomValue(groupId, viewerId) { mutableStateOf(false) }
     val roomActionsLive = remember(groupId) { java.util.concurrent.atomic.AtomicBoolean(true) }
     DisposableEffect(roomActionsLive) { onDispose { roomActionsLive.set(false) } }
-    var composerFocused by remember { mutableStateOf(false) }
-    var phraseManagerOpen by remember { mutableStateOf(false) }
-    var menuOpen by remember { mutableStateOf(false) }
-    var trayOpen by remember { mutableStateOf(false) }
-    var roomContentHeightPx by remember { mutableStateOf(0) }
+    var composerFocused by rememberMirrorRoomValue { mutableStateOf(false) }
+    var phraseManagerOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var menuOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var trayOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var roomContentHeightPx by rememberMirrorRoomValue { mutableStateOf(0) }
     val roomTrayHeight = with(LocalDensity.current) {
         if (roomContentHeightPx > 0) minOf((roomContentHeightPx * 0.42f).toDp(), 440.dp) else 200.dp
     }
-    var roomSearchOpen by remember { mutableStateOf(false) }
-    var pinnedOpen by remember { mutableStateOf(false) }
-    var muteStripOpen by remember { mutableStateOf(false) }
-    var ttlStripOpen by remember { mutableStateOf(false) }
+    var roomSearchOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var pinnedOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var muteStripOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var ttlStripOpen by rememberMirrorRoomValue { mutableStateOf(false) }
     // R73 - message-level state (web chat-room.tsx): reply bar, edit bar,
     // the long-press action panel and the surfaces it opens.
     val mediaSession = repository.attachmentSessionKey()
-    var replySelection by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorReplySelection?>(null) }
-    var draftBeforeEdit by remember(groupId) { mutableStateOf<TextFieldValue?>(null) }
-    var replyBeforeEdit by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<Message?>(null) }
+    var replySelection by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorReplySelection?>(null) }
+    var draftBeforeEdit by rememberMirrorRoomValue(groupId) { mutableStateOf<TextFieldValue?>(null) }
+    var replyBeforeEdit by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<Message?>(null) }
     fun consumeReplySelection(token: String?) {
         if (token != null && replySelection?.token == token) replySelection = null
     }
@@ -585,38 +586,38 @@ internal fun MirrorRoom(
         replyBeforeEdit = null
     }
 
-    var threadFor by remember(repository, groupId, viewerId) { mutableStateOf<Message?>(null) }
-    var threadJumpId by remember(repository, groupId, viewerId) { mutableStateOf<String?>(null) }
-    var infoFor by remember { mutableStateOf<Message?>(null) }
-    var pollOpen by remember { mutableStateOf(false) }
-    var stickerReview by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorStampDestination?>(null) }
+    var threadFor by rememberMirrorRoomValue(repository, groupId, viewerId) { mutableStateOf<Message?>(null) }
+    var threadJumpId by rememberMirrorRoomValue(repository, groupId, viewerId) { mutableStateOf<String?>(null) }
+    var infoFor by rememberMirrorRoomValue { mutableStateOf<Message?>(null) }
+    var pollOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var stickerReview by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorStampDestination?>(null) }
     val stickerOpen = stickerReview != null
-    var emojiPickerOpen by remember { mutableStateOf(false) }
-    var smallRichBusy by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
-    var locationOpen by remember { mutableStateOf(false) }
-    var locationReview by remember(repository, groupId) { mutableStateOf<app.pulse.feature.chat.RoomPinReview?>(null) }
+    var emojiPickerOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var smallRichBusy by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
+    var locationOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var locationReview by rememberMirrorRoomValue(repository, groupId) { mutableStateOf<app.pulse.feature.chat.RoomPinReview?>(null) }
     LaunchedEffect(locationOpen) { if (!locationOpen) locationReview = null }
-    var retainedThreadFor by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<String?>(null) }
-    var captionFor by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
-    var pendingPhoto by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
+    var retainedThreadFor by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<String?>(null) }
+    var captionFor by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
+    var pendingPhoto by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
     // Subsequent picker grants are not drafts and never send by themselves.
     // Re-entering a room or changing account discards the unreviewed tail.
-    var photoBatch by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<PhotoReviewQueue<Uri>?>(null) }
-    var pendingDocument by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
-    var pendingCamera by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
-    var pendingAudio by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
-    var pendingGif by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
-    var cameraScratch by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<Uri?>(null) }
-    var uploadingImage by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
-    var preparingAttachment by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
-    var attachmentJob by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var photoBatch by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<PhotoReviewQueue<Uri>?>(null) }
+    var pendingDocument by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
+    var pendingCamera by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
+    var pendingAudio by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
+    var pendingGif by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
+    var cameraScratch by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<Uri?>(null) }
+    var uploadingImage by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
+    var preparingAttachment by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
+    var attachmentJob by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     DisposableEffect(repository, groupId, viewerId, mediaSession) { onDispose { attachmentJob?.cancel() } }
     // R73 - slow mode: server 429 retryAfter drives the countdown chip
-    var slowModeUntil by remember { mutableStateOf(0L) }
-    var slowModeSecondsLeft by remember { mutableStateOf(0) }
-    var sendError by remember { mutableStateOf<String?>(null) }
+    var slowModeUntil by rememberMirrorRoomValue { mutableStateOf(0L) }
+    var slowModeSecondsLeft by rememberMirrorRoomValue { mutableStateOf(0) }
+    var sendError by rememberMirrorRoomValue { mutableStateOf<String?>(null) }
     // R73 - offline outbox pill (web pulse-outbox: queued sends count)
-    var queueReadAttempt by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(0) }
+    var queueReadAttempt by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf(0) }
     val queueFlow = remember(repository, groupId, viewerId, mediaSession, queueReadAttempt) {
         repository.observeRoomQueue(groupId).map { rows -> Result.success(rows) }
             .catch { problem -> emit(Result.failure(problem)) }
@@ -628,10 +629,10 @@ internal fun MirrorRoom(
     val roomOutbox = remember(roomStamps) { roomStamps.associateBy { app.pulse.domain.model.TEMP_MESSAGE_PREFIX + it.clientId } }
     val rejectedOutbox = roomStamps.count { it.rejected }
     val pendingOutbox = roomStamps.size - rejectedOutbox
-    var outboxReviewOpen by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
+    var outboxReviewOpen by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
     // R73 - scheduled sends chip above the composer (web scheduled chip)
-    var scheduledCount by remember(repository, viewerId, groupId) { mutableStateOf(0) }
-    var scheduledRefresh by remember { mutableStateOf(0) }
+    var scheduledCount by rememberMirrorRoomValue(repository, viewerId, groupId) { mutableStateOf(0) }
+    var scheduledRefresh by rememberMirrorRoomValue { mutableStateOf(0) }
     LaunchedEffect(repository, viewerId, groupId, scheduledRefresh) {
         try {
             val page = repository.scheduledMessages(groupId).getOrThrow()
@@ -643,7 +644,7 @@ internal fun MirrorRoom(
     }
     // R73 - composer draft persistence (web pulse-drafts): restore once,
     // debounced 600ms save, clear on send (web saveDraft cadence).
-    var draftRestored by remember(groupId) { mutableStateOf(false) }
+    var draftRestored by rememberMirrorRoomValue(groupId) { mutableStateOf(false) }
     LaunchedEffect(groupId) {
         val initialRevision = composerDraft.revision
         val saved = runCatching { repository.observeDraft(groupId).firstOrNull() }.getOrNull()
@@ -667,63 +668,63 @@ internal fun MirrorRoom(
     // disposal: a queued send may already own this text while its ACK is pending.
     // R69 - the web Conversation menu full set (chat-room.tsx L4096-4454):
     // every row opens the same real surface the web opens.
-    var remindersOpen by remember { mutableStateOf(false) }
-    var scheduledOpen by remember { mutableStateOf(false) }
-    var recapOpen by remember { mutableStateOf(false) }
-    var eventsOpen by remember { mutableStateOf(false) }
-    var kanbanOpen by remember { mutableStateOf(false) }
-    var whiteboardOpen by remember { mutableStateOf(false) }
-    var tournamentOpen by remember { mutableStateOf(false) }
-    var topicsVisible by remember { mutableStateOf(false) }
-    var activeTopicId by remember(groupId) { mutableStateOf<String?>(null) }
-    var actionFor by remember(repository, groupId, viewerId, mediaSession, activeTopicId, readingEnabled) { mutableStateOf<Message?>(null) }
-    var forwardFor by remember(repository, groupId, viewerId, mediaSession, activeTopicId, readingEnabled) { mutableStateOf<Message?>(null) }
-    var quoteFocus by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+    var remindersOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var scheduledOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var recapOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var eventsOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var kanbanOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var whiteboardOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var tournamentOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var topicsVisible by rememberMirrorRoomValue { mutableStateOf(false) }
+    var activeTopicId by rememberMirrorRoomValue(groupId) { mutableStateOf<String?>(null) }
+    var actionFor by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession, activeTopicId, readingEnabled) { mutableStateOf<Message?>(null) }
+    var forwardFor by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession, activeTopicId, readingEnabled) { mutableStateOf<Message?>(null) }
+    var quoteFocus by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession, activeTopicId) {
         mutableStateOf<MirrorRoomQuoteReview?>(null)
     }
-    var pendingRoomFocus by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+    var pendingRoomFocus by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession, activeTopicId) {
         mutableStateOf<MirrorRoomQuoteReview?>(null)
     }
-    var quoteThreadScope by remember(repository, groupId, viewerId) {
+    var quoteThreadScope by rememberMirrorRoomValue(repository, groupId, viewerId) {
         mutableStateOf<MirrorRoomQuoteReview?>(null)
     }
-    var quoteLoadRequest by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+    var quoteLoadRequest by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession, activeTopicId) {
         mutableStateOf<Any?>(null)
     }
-    var quoteOpenJob by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+    var quoteOpenJob by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession, activeTopicId) {
         mutableStateOf<kotlinx.coroutines.Job?>(null)
     }
-    var quoteFlashId by remember(groupId, viewerId, mediaSession, activeTopicId) { mutableStateOf<String?>(null) }
+    var quoteFlashId by rememberMirrorRoomValue(groupId, viewerId, mediaSession, activeTopicId) { mutableStateOf<String?>(null) }
     DisposableEffect(repository, groupId, viewerId, mediaSession, activeTopicId) {
         onDispose { quoteOpenJob?.cancel() }
     }
     // R74 - the seven parity surfaces: slash palette arming, incognito,
     // red packet, effects queue, effects tray chooser, help sheet.
-    var redPacketOpen by remember { mutableStateOf(false) }
-    var trayEffectsOpen by remember { mutableStateOf(false) }
-    var pendingEffect by remember(groupId, viewerId, mediaSession) { mutableStateOf<MirrorMessageEffect?>(null) }
+    var redPacketOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var trayEffectsOpen by rememberMirrorRoomValue { mutableStateOf(false) }
+    var pendingEffect by rememberMirrorRoomValue(groupId, viewerId, mediaSession) { mutableStateOf<MirrorMessageEffect?>(null) }
     val treatmentScope = repository.composerTreatmentScope(groupId)?.takeIf { it.owner == viewerId && it.epoch == mediaSession }
-    var savedTreatment by remember(repository, groupId, treatmentScope) { mutableStateOf<app.pulse.domain.model.ComposerTreatment?>(null) }
-    var treatmentLoaded by remember(repository, groupId, treatmentScope) { mutableStateOf(false) }
-    var needsTreatmentReview by remember(repository, groupId, treatmentScope) { mutableStateOf(false) }
-    var treatmentBusy by remember(repository, groupId, treatmentScope) { mutableStateOf(false) }
-    var treatmentError by remember(repository, groupId, treatmentScope) { mutableStateOf<String?>(null) }
-    var treatmentReload by remember(repository, groupId, treatmentScope) { mutableStateOf(0) }
-    var treatmentWasBackgrounded by remember(repository, groupId, treatmentScope) { mutableStateOf(false) }
-    var removeEffectReview by remember(groupId, viewerId, mediaSession) { mutableStateOf<MirrorMessageEffect?>(null) }
-    var anonNext by remember(groupId) { mutableStateOf(false) }
-    var slashHelpOpen by remember { mutableStateOf(false) }
+    var savedTreatment by rememberMirrorRoomValue(repository, groupId, treatmentScope) { mutableStateOf<app.pulse.domain.model.ComposerTreatment?>(null) }
+    var treatmentLoaded by rememberMirrorRoomValue(repository, groupId, treatmentScope) { mutableStateOf(false) }
+    var needsTreatmentReview by rememberMirrorRoomValue(repository, groupId, treatmentScope) { mutableStateOf(false) }
+    var treatmentBusy by rememberMirrorRoomValue(repository, groupId, treatmentScope) { mutableStateOf(false) }
+    var treatmentError by rememberMirrorRoomValue(repository, groupId, treatmentScope) { mutableStateOf<String?>(null) }
+    var treatmentReload by rememberMirrorRoomValue(repository, groupId, treatmentScope) { mutableStateOf(0) }
+    var treatmentWasBackgrounded by rememberMirrorRoomValue(repository, groupId, treatmentScope) { mutableStateOf(false) }
+    var removeEffectReview by rememberMirrorRoomValue(groupId, viewerId, mediaSession) { mutableStateOf<MirrorMessageEffect?>(null) }
+    var anonNext by rememberMirrorRoomValue(groupId) { mutableStateOf(false) }
+    var slashHelpOpen by rememberMirrorRoomValue { mutableStateOf(false) }
     val gameOwner = repository.reminderDeliveryOwner()
-    var gameBusy by remember(repository, groupId, viewerId, gameOwner) { mutableStateOf(false) }
+    var gameBusy by rememberMirrorRoomValue(repository, groupId, viewerId, gameOwner) { mutableStateOf(false) }
     val gameScope = rememberCoroutineScope()
-    var gameJob by remember(repository, groupId, viewerId, gameOwner) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var gameJob by rememberMirrorRoomValue(repository, groupId, viewerId, gameOwner) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     DisposableEffect(repository, groupId, viewerId, gameOwner) { onDispose { gameJob?.cancel() } }
     val roomEffects = remember(repository, mediaSession, viewerId, groupId, activeTopicId) {
         MirrorRoomCelebrations(groupId, activeTopicId, viewerId)
     }
     // menu badges, fetched live each time the menu opens (web queries)
-    var pinnedCount by remember { mutableStateOf(0) }
-    var upcomingReminders by remember { mutableStateOf(0) }
+    var pinnedCount by rememberMirrorRoomValue { mutableStateOf(0) }
+    var upcomingReminders by rememberMirrorRoomValue { mutableStateOf(0) }
     // R72 - channel truth (web broadcastLocked chat-room.tsx:2294): only
     // admins post in a broadcast room - the composer is replaced with the
     // locked pill and every input path is gated, not swallowed server-side.
@@ -731,10 +732,10 @@ internal fun MirrorRoom(
     val broadcastLocked = isGroup && isBroadcast && !viewerIsAdmin
     // R72 - DM safety number (web ShieldCheck row chat-room.tsx:4232)
     val dmPeerId = if (!isGroup) members.firstOrNull { it.id != viewerId }?.id else null
-    var safetyVerified by remember { mutableStateOf<Boolean?>(null) }
-    var safetyOpen by remember { mutableStateOf(false) }
+    var safetyVerified by rememberMirrorRoomValue { mutableStateOf<Boolean?>(null) }
+    var safetyOpen by rememberMirrorRoomValue { mutableStateOf(false) }
     // R72 - schedule message (web /schedule palette entry + drawer)
-    var scheduleOpen by remember { mutableStateOf(false) }
+    var scheduleOpen by rememberMirrorRoomValue { mutableStateOf(false) }
     LaunchedEffect(menuOpen, dmPeerId) {
         if (menuOpen && !isGroup && dmPeerId != null) {
             safetyVerified = runCatching { repository.safetyState(dmPeerId).getOrNull() }
@@ -742,7 +743,7 @@ internal fun MirrorRoom(
         }
     }
     // live voice roster for the Voice room pill (web voice.inRoom / roster.length)
-    var voiceRoster by remember { mutableStateOf(emptyList<VoicePeerDto>()) }
+    var voiceRoster by rememberMirrorRoomValue { mutableStateOf(emptyList<VoicePeerDto>()) }
     val voiceInRoom = voiceRoster.any { it.userId == viewerId }
 
     // R93 - room-internal back refinement. The root contract (MirrorRoot.kt)
@@ -817,7 +818,7 @@ internal fun MirrorRoom(
         }
     }
     // topic rail data: real observeTopics + a server refetch per topic switch
-    val topics by remember(groupId) { repository.observeTopics(groupId) }
+    val topics by rememberMirrorRoomValue(groupId) { repository.observeTopics(groupId) }
         .collectAsStateWithLifecycle(initialValue = emptyList())
     LaunchedEffect(topicsVisible) {
         if (topicsVisible) runCatching { repository.refreshTopics(groupId) }
@@ -829,7 +830,7 @@ internal fun MirrorRoom(
     }
     val listState = rememberLazyListState()
     val context = LocalContext.current
-    var timelineNow by remember(groupId) { mutableStateOf(System.currentTimeMillis()) }
+    var timelineNow by rememberMirrorRoomValue(groupId) { mutableStateOf(System.currentTimeMillis()) }
     LaunchedEffect(messages, readerLifecycle) {
         readerLifecycle.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             while (true) {
@@ -856,7 +857,7 @@ internal fun MirrorRoom(
     val authorEdges = remember(entries) { referenceAuthorEdges(entries) }
     val demoRoom = app.pulse.android.OfflineDemoMode.enabled
     val latestEntries = androidx.compose.runtime.rememberUpdatedState(entries)
-    var expandedPhotoIds by remember(groupId, viewerId, mediaSession, activeTopicId) { mutableStateOf(emptySet<String>()) }
+    var expandedPhotoIds by rememberMirrorRoomValue(groupId, viewerId, mediaSession, activeTopicId) { mutableStateOf(emptySet<String>()) }
     val splitPhotoIds = remember(expandedPhotoIds, jumpMessageId, quoteFlashId) {
         expandedPhotoIds + listOfNotNull(jumpMessageId, quoteFlashId)
     }
@@ -935,7 +936,7 @@ internal fun MirrorRoom(
         }
     }
     val readIntents = remember(repository, viewerId, groupId) { mutableMapOf<String, app.pulse.domain.sync.VisibleReadIntent>() }
-    val readConnected by remember(repository) { repository.observeConnected() }
+    val readConnected by rememberMirrorRoomValue(repository) { repository.observeConnected() }
         .collectAsStateWithLifecycle(initialValue = false)
     val motionReceipts=remember(repository,mediaSession,groupId,viewerId,activeTopicId){
         repository.boundToCurrentAccount().roomMotionReceipts()
@@ -1171,14 +1172,14 @@ internal fun MirrorRoom(
             }
         }
     }
-    var loadingHistory by remember(repository, groupId, viewerId, mediaSession, activeTopicId) { mutableStateOf(false) }
-    var historyHasMore by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+    var loadingHistory by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession, activeTopicId) { mutableStateOf(false) }
+    var historyHasMore by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession, activeTopicId) {
         mutableStateOf(!repository.completeLocalRoomHistory(groupId))
     }
-    var historyCursor by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+    var historyCursor by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession, activeTopicId) {
         mutableStateOf<MessageHistoryCursor?>(null)
     }
-    var olderHistoryJob by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+    var olderHistoryJob by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession, activeTopicId) {
         mutableStateOf<kotlinx.coroutines.Job?>(null)
     }
     val historyRequestEpoch = remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
@@ -1229,7 +1230,7 @@ internal fun MirrorRoom(
     // resolve an exact server window when uncached, scroll to it and
     // flash the bubble - the Spotlight / home search / reminder links all
     // anchor the room this way.
-    var jumpFlashId by remember { mutableStateOf<String?>(null) }
+    var jumpFlashId by rememberMirrorRoomValue { mutableStateOf<String?>(null) }
     val jumpActive = jumpMessageId != null || quoteFocus != null || quoteLoadRequest != null || quoteThreadScope != null
     LaunchedEffect(jumpMessageId, jumpRequestId, groupId) {
         val target = jumpMessageId ?: return@LaunchedEffect
@@ -1308,30 +1309,30 @@ internal fun MirrorRoom(
     // (web signalTyping), cancelled on send / blur / draft clear.
     val maskCandidate = isGroup && groupId.startsWith("g_") && mediaSession != null
     val maskRepository = remember(repository, groupId, viewerId, mediaSession) { repository.boundToCurrentAccount() }
-    var maskTransportAvailable by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
-    var maskAudienceEligible by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
-    var maskSessions by remember(repository, groupId, viewerId, mediaSession) {
+    var maskTransportAvailable by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
+    var maskAudienceEligible by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
+    var maskSessions by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) {
         mutableStateOf<List<app.pulse.domain.model.OwnedMaskSession>?>(null)
     }
-    var maskRecentBefore by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<String?>(null) }
-    var maskArchive by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<app.pulse.domain.model.OwnedMaskPage?>(null) }
-    var maskArchiveBusy by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
-    var maskArchiveError by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<String?>(null) }
-    var maskBusy by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
-    var maskUnconfirmed by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
-    var knownActiveMask by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
-    var maskJournalReady by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
-    var maskStart by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<Pair<String, String>?>(null) }
-    var maskOpen by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
-    var maskAvatarPreview by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<String?>(null) }
-    var maskNotice by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MaskActionNotice?>(null) }
-    var maskForegroundStamp by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(0L) }
-    var maskConsent by remember(repository, groupId, viewerId, mediaSession) {
+    var maskRecentBefore by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<String?>(null) }
+    var maskArchive by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<app.pulse.domain.model.OwnedMaskPage?>(null) }
+    var maskArchiveBusy by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
+    var maskArchiveError by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<String?>(null) }
+    var maskBusy by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
+    var maskUnconfirmed by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
+    var knownActiveMask by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
+    var maskJournalReady by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
+    var maskStart by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<Pair<String, String>?>(null) }
+    var maskOpen by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
+    var maskAvatarPreview by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<String?>(null) }
+    var maskNotice by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<MaskActionNotice?>(null) }
+    var maskForegroundStamp by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf(0L) }
+    var maskConsent by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) {
         mutableStateOf<MaskConsentReview?>(null)
     }
-    var maskVersion by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(0L) }
-    var maskProofWake by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(0L) }
-    var maskMotionCue by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MaskSealCue?>(null) }
+    var maskVersion by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf(0L) }
+    var maskProofWake by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf(0L) }
+    var maskMotionCue by rememberMirrorRoomValue(repository, groupId, viewerId, mediaSession) { mutableStateOf<MaskSealCue?>(null) }
     LaunchedEffect(maskMotionCue, foreground, windowFocused, maskOpen) {
         val cue = maskMotionCue ?: return@LaunchedEffect
         if (foreground.isAtLeast(Lifecycle.State.RESUMED) && (windowFocused || maskOpen)) {
@@ -1355,7 +1356,7 @@ internal fun MirrorRoom(
     }
     fun maskHoldsComposer(): Boolean = (maskCandidate && !maskJournalReady) || maskBusy || maskUnconfirmed ||
         knownActiveMask || maskStart != null || currentMask() != null
-    val maskRoomAccess by remember(maskRepository, groupId, viewerId, maskTransportAvailable) {
+    val maskRoomAccess by rememberMirrorRoomValue(maskRepository, groupId, viewerId, maskTransportAvailable) {
         if (maskTransportAvailable) {
             maskRepository.observeConversations().map { rows ->
                 rows.any { it.id == groupId && it.kind == app.pulse.domain.model.Conversation.Kind.GROUP && viewerId in it.memberIds }
@@ -1370,8 +1371,8 @@ internal fun MirrorRoom(
         rows = messages, wake = maskProofWake,
         visibleIds = { listState.layoutInfo.visibleItemsInfo.mapNotNull { it.key as? String }.toSet() },
     ) { refs -> maskRepository.readMaskRevealProofs(groupId, refs) }
-    var lastTypingSentAt by remember { mutableStateOf(0L) }
-    var typingActive by remember { mutableStateOf(false) }
+    var lastTypingSentAt by rememberMirrorRoomValue { mutableStateOf(0L) }
+    var typingActive by rememberMirrorRoomValue { mutableStateOf(false) }
     fun pumpTyping(text: String) {
         if (maskHoldsComposer()) {
             if (typingActive) {
@@ -1528,7 +1529,7 @@ internal fun MirrorRoom(
 
     val quietEffects = app.pulse.ui.LocalPulseReducedMotion.current || app.pulse.ui.LocalPulseGentleMotion.current ||
         app.pulse.ui.PulseMotionGate.quiet || reducedMotion
-    val atEffectTail by remember(listState) { androidx.compose.runtime.derivedStateOf {
+    val atEffectTail by rememberMirrorRoomValue(listState) { androidx.compose.runtime.derivedStateOf {
         val layout = listState.layoutInfo
         val last = layout.visibleItemsInfo.lastOrNull()?.index
         last != null && layout.totalItemsCount - last <= 3
@@ -1565,7 +1566,7 @@ internal fun MirrorRoom(
     // surfacing, typing stop. Zero silent failures.
     // R74 - armed effects ride kind:"text" + payload {effect} (web L1646);
     // incognito arms anon + the deterministic alias preview (web L1672).
-    var sending by remember(groupId) { mutableStateOf(false) }
+    var sending by rememberMirrorRoomValue(groupId) { mutableStateOf(false) }
     fun ownsTreatment(scope: app.pulse.domain.push.PushRegistrationScope): Boolean =
         roomActionsLive.get() && repository.composerTreatmentScope(groupId) == scope
 
@@ -2082,12 +2083,12 @@ internal fun MirrorRoom(
     // R73 - voice notes (web startRecording chat-room.tsx:3550-3620): real
     // MediaRecorder AAC capture, live timer, discard below 600ms on cancel.
     val voiceScope = rememberCoroutineScope()
-    var voiceSendJob by remember(groupId) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
-    var recording by remember(groupId) { mutableStateOf(false) }
-    var recordSeconds by remember(groupId) { mutableStateOf(0) }
-    var voiceBusy by remember(groupId) { mutableStateOf(false) }
-    var recordStartAt by remember(groupId) { mutableStateOf(0L) }
-    var recordedDurationMs by remember(groupId) { mutableStateOf(0L) }
+    var voiceSendJob by rememberMirrorRoomValue(groupId) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var recording by rememberMirrorRoomValue(groupId) { mutableStateOf(false) }
+    var recordSeconds by rememberMirrorRoomValue(groupId) { mutableStateOf(0) }
+    var voiceBusy by rememberMirrorRoomValue(groupId) { mutableStateOf(false) }
+    var recordStartAt by rememberMirrorRoomValue(groupId) { mutableStateOf(0L) }
+    var recordedDurationMs by rememberMirrorRoomValue(groupId) { mutableStateOf(0L) }
     val recordFileRef = remember(groupId) { mutableStateOf<File?>(null) }
     fun changeMask(avatar: String? = null, ending: app.pulse.domain.model.OwnedMaskSession? = null, reveal: Boolean = false) {
         if (!ownsMaskContext() || !readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) ||
@@ -2196,9 +2197,9 @@ internal fun MirrorRoom(
     }
     val recorderAudioToken = remember(groupId) { java.util.UUID.randomUUID().toString() }
     val recorderRef = remember(groupId) { mutableStateOf<MediaRecorder?>(null) }
-    var voiceReview by remember(groupId) { mutableStateOf<MirrorMediaSelection?>(null) }
-    var permissionReview by remember(groupId) { mutableStateOf<MirrorMediaSelection?>(null) }
-    var voiceStartJob by remember(groupId) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var voiceReview by rememberMirrorRoomValue(groupId) { mutableStateOf<MirrorMediaSelection?>(null) }
+    var permissionReview by rememberMirrorRoomValue(groupId) { mutableStateOf<MirrorMediaSelection?>(null) }
+    var voiceStartJob by rememberMirrorRoomValue(groupId) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     fun voiceDraftAllowed(): Boolean = editing == null && pendingEffect == null && !anonNext && !maskHoldsComposer() &&
         treatmentLoaded && !treatmentBusy && !needsTreatmentReview
     fun ownsVoice(review: MirrorMediaSelection): Boolean =
@@ -2406,147 +2407,150 @@ internal fun MirrorRoom(
         foreground.isAtLeast(Lifecycle.State.RESUMED) && maskTransportAvailable && maskAudienceEligible &&
         !isBroadcast && !maskBusy && !maskUnconfirmed && maskStart == null && currentMask() == null
     LaunchedEffect(maskPreviewAllowed) { if (!maskPreviewAllowed) maskAvatarPreview = null }
-    if (maskOpen && maskSessions != null && ownsMaskContext()) {
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { maskAvatarPreview = null; maskOpen = false },
-            title = {
-                val dialogFocused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
-                val cue = if (dialogFocused) drawableMaskCue() else null
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    MaskSealArtwork(currentMask() != null, cue, androidx.compose.material3.MaterialTheme.colorScheme.primary)
-                    Text(if (cue?.sealed == false) "Mask ended" else "Mask Mode")
-                }
-            },
-            text = {
-                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    // Mask sheets own their own composition body, not the room controller.
+    MirrorRoomContentBoundary {
+        if (maskOpen && maskSessions != null && ownsMaskContext()) {
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = { maskAvatarPreview = null; maskOpen = false },
+                title = {
+                    val dialogFocused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
+                    val cue = if (dialogFocused) drawableMaskCue() else null
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        MaskSealArtwork(currentMask() != null, cue, androidx.compose.material3.MaterialTheme.colorScheme.primary)
+                        Text(if (cue?.sealed == false) "Mask ended" else "Mask Mode")
+                    }
+                },
+                text = {
+                    Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(when {
+                            !maskTransportAvailable || isBroadcast -> "New masked sends are unavailable. You can end an existing mask without revealing."
+                            !maskAudienceEligible -> "Mask Mode requires a group with at least two other members, all accepted friends."
+                            else -> "Use an alias for plain group messages. End your mask to react, pin, or vote. Members may still guess who wrote a message."
+                        })
+                        maskNotice?.let { Text(it.message, Modifier.semantics {
+                            liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
+                        }) }
+                        if (maskUnconfirmed || maskStart != null) {
+                            Text(if (maskBusy) "Confirming your mask. Your draft is kept." else
+                                "Your mask state isn't confirmed. Your draft won't send with your name.")
+                            androidx.compose.material3.TextButton(enabled = !maskBusy, onClick = { refreshMasks() }) {
+                                Text("Refresh")
+                            }
+                        }
+                        val pending = maskStart
+                        if (maskTransportAvailable && !isBroadcast && pending != null) {
+                            androidx.compose.material3.TextButton(enabled = !maskBusy, onClick = { changeMask(avatar = pending.first) }) {
+                                MirrorMaskGlyph(pending.first, sizeDp = 20)
+                                Spacer(Modifier.width(6.dp))
+                                Text("Retry the same mask")
+                            }
+                        } else if (maskPreviewAllowed) {
+                            val avatar = maskAvatarPreview
+                            if (avatar == null) {
+                                listOf("hare", "heron", "moth", "fox").forEach { option ->
+                                    androidx.compose.material3.TextButton(onClick = { maskAvatarPreview = option }) {
+                                        MirrorMaskGlyph(option, sizeDp = 24)
+                                        Spacer(Modifier.width(8.dp))
+                                        Text("Preview ${option.replaceFirstChar { it.uppercase() }}")
+                                    }
+                                }
+                            } else {
+                                val shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp)
+                                val colors = androidx.compose.material3.MaterialTheme.colorScheme
+                                Column(Modifier.fillMaxWidth().background(colors.primary.copy(alpha = .08f), shape)
+                                    .border(1.dp, colors.primary.copy(alpha = .28f), shape).padding(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                        MirrorMaskGlyph(avatar, sizeDp = 42)
+                                        Column {
+                                            Text("ONLY YOU SEE THIS PREVIEW", style = androidx.compose.material3.MaterialTheme.typography.labelSmall)
+                                            Text(avatar.replaceFirstChar { it.uppercase() }, style = androidx.compose.material3.MaterialTheme.typography.titleSmall)
+                                        }
+                                    }
+                                    Text("Once confirmed, your new plain messages use this face and a room alias. Nothing has changed yet.")
+                                    androidx.compose.material3.Button(onClick = {
+                                        if (maskAvatarPreview == avatar && maskPreviewAllowed) {
+                                            maskAvatarPreview = null
+                                            changeMask(avatar = avatar)
+                                        }
+                                    }) { Text("Wear this mask") }
+                                    androidx.compose.material3.TextButton(onClick = { maskAvatarPreview = null }) { Text("Choose another") }
+                                }
+                            }
+                        }
+                        val shownMasks = maskArchive?.sessions ?: maskSessions.orEmpty()
+                        shownMasks.filter { !it.revealed }.forEach { mask ->
+                            Text(mask.selection.presentation.alias + if (mask.ended) " · Ended" else " · Active")
+                            if (!mask.ended) androidx.compose.material3.TextButton(
+                                enabled = !maskBusy && pending == null,
+                                onClick = { reviewMaskChoice(mask, reveal = false) },
+                            ) { Text("End without revealing") }
+                            if (maskTransportAvailable && !isBroadcast) androidx.compose.material3.TextButton(
+                                enabled = !maskBusy && !maskUnconfirmed && pending == null,
+                                onClick = { reviewMaskChoice(mask, reveal = true) },
+                            ) { Text("Reveal identity…") }
+                        }
+                        if (shownMasks.none { !it.revealed } && maskArchive != null) Text("No unrevealed masks on this page.")
+                        maskArchiveError?.let { Text(it) }
+                        if (maskArchive?.nextBefore != null || (maskArchive == null && maskRecentBefore != null)) {
+                            androidx.compose.material3.TextButton(
+                                enabled = !maskBusy && !maskArchiveBusy && !maskUnconfirmed,
+                                onClick = { loadOlderMasks() },
+                            ) { Text(if (maskArchiveBusy) "Loading older masks…" else "Older masks") }
+                        }
+                        if (maskArchive != null) androidx.compose.material3.TextButton(
+                            enabled = !maskArchiveBusy,
+                            onClick = { maskArchive = null; maskArchiveError = null },
+                        ) { Text("Back to recent masks") }
+                    }
+                },
+                confirmButton = { androidx.compose.material3.TextButton(onClick = { maskAvatarPreview = null; maskOpen = false }) { Text("Done") } },
+            )
+        }
+        maskConsent?.takeIf { ownsMaskContext() && foreground.isAtLeast(Lifecycle.State.RESUMED) }?.let { review ->
+            val current = maskChoiceCurrent(review)
+            val mask = review.mask
+            fun closeReview() { if (maskConsent === review) maskConsent = null }
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = ::closeReview,
+                title = { Text(if (review.reveal) "Reveal your identity?" else "End this mask?") },
+                text = {
                     Text(when {
-                        !maskTransportAvailable || isBroadcast -> "New masked sends are unavailable. You can end an existing mask without revealing."
-                        !maskAudienceEligible -> "Mask Mode requires a group with at least two other members, all accepted friends."
-                        else -> "Use an alias for plain group messages. End your mask to react, pin, or vote. Members may still guess who wrote a message."
+                        !current -> "This mask or its availability changed. Close and review masks again."
+                        review.reveal -> "Friends still in the group who were there when ${mask.selection.presentation.alias} sent each message can see your name. This cannot be undone."
+                        else -> "Earlier masked messages keep their alias. After the change is confirmed, new messages use your name."
                     })
-                    maskNotice?.let { Text(it.message, Modifier.semantics {
-                        liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
-                    }) }
-                    if (maskUnconfirmed || maskStart != null) {
-                        Text(if (maskBusy) "Confirming your mask. Your draft is kept." else
-                            "Your mask state isn't confirmed. Your draft won't send with your name.")
-                        androidx.compose.material3.TextButton(enabled = !maskBusy, onClick = { refreshMasks() }) {
-                            Text("Refresh")
-                        }
+                },
+                dismissButton = {
+                    androidx.compose.material3.TextButton(onClick = ::closeReview) {
+                        Text(if (review.reveal) "Cancel" else "Keep mask")
                     }
-                    val pending = maskStart
-                    if (maskTransportAvailable && !isBroadcast && pending != null) {
-                        androidx.compose.material3.TextButton(enabled = !maskBusy, onClick = { changeMask(avatar = pending.first) }) {
-                            MirrorMaskGlyph(pending.first, sizeDp = 20)
-                            Spacer(Modifier.width(6.dp))
-                            Text("Retry the same mask")
-                        }
-                    } else if (maskPreviewAllowed) {
-                        val avatar = maskAvatarPreview
-                        if (avatar == null) {
-                            listOf("hare", "heron", "moth", "fox").forEach { option ->
-                                androidx.compose.material3.TextButton(onClick = { maskAvatarPreview = option }) {
-                                    MirrorMaskGlyph(option, sizeDp = 24)
-                                    Spacer(Modifier.width(8.dp))
-                                    Text("Preview ${option.replaceFirstChar { it.uppercase() }}")
-                                }
-                            }
-                        } else {
-                            val shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp)
-                            val colors = androidx.compose.material3.MaterialTheme.colorScheme
-                            Column(Modifier.fillMaxWidth().background(colors.primary.copy(alpha = .08f), shape)
-                                .border(1.dp, colors.primary.copy(alpha = .28f), shape).padding(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                    MirrorMaskGlyph(avatar, sizeDp = 42)
-                                    Column {
-                                        Text("ONLY YOU SEE THIS PREVIEW", style = androidx.compose.material3.MaterialTheme.typography.labelSmall)
-                                        Text(avatar.replaceFirstChar { it.uppercase() }, style = androidx.compose.material3.MaterialTheme.typography.titleSmall)
-                                    }
-                                }
-                                Text("Once confirmed, your new plain messages use this face and a room alias. Nothing has changed yet.")
-                                androidx.compose.material3.Button(onClick = {
-                                    if (maskAvatarPreview == avatar && maskPreviewAllowed) {
-                                        maskAvatarPreview = null
-                                        changeMask(avatar = avatar)
-                                    }
-                                }) { Text("Wear this mask") }
-                                androidx.compose.material3.TextButton(onClick = { maskAvatarPreview = null }) { Text("Choose another") }
-                            }
-                        }
+                },
+                confirmButton = {
+                    val dialogWindow = androidx.compose.ui.platform.LocalWindowInfo.current
+                    val focused = dialogWindow.isWindowFocused
+                    var hadFocus by remember(review) { mutableStateOf(false) }
+                    LaunchedEffect(review, focused) {
+                        if (focused) hadFocus = true
+                        else if (hadFocus) closeReview()
                     }
-                    val shownMasks = maskArchive?.sessions ?: maskSessions.orEmpty()
-                    shownMasks.filter { !it.revealed }.forEach { mask ->
-                        Text(mask.selection.presentation.alias + if (mask.ended) " · Ended" else " · Active")
-                        if (!mask.ended) androidx.compose.material3.TextButton(
-                            enabled = !maskBusy && pending == null,
-                            onClick = { reviewMaskChoice(mask, reveal = false) },
-                        ) { Text("End without revealing") }
-                        if (maskTransportAvailable && !isBroadcast) androidx.compose.material3.TextButton(
-                            enabled = !maskBusy && !maskUnconfirmed && pending == null,
-                            onClick = { reviewMaskChoice(mask, reveal = true) },
-                        ) { Text("Reveal identity…") }
-                    }
-                    if (shownMasks.none { !it.revealed } && maskArchive != null) Text("No unrevealed masks on this page.")
-                    maskArchiveError?.let { Text(it) }
-                    if (maskArchive?.nextBefore != null || (maskArchive == null && maskRecentBefore != null)) {
-                        androidx.compose.material3.TextButton(
-                            enabled = !maskBusy && !maskArchiveBusy && !maskUnconfirmed,
-                            onClick = { loadOlderMasks() },
-                        ) { Text(if (maskArchiveBusy) "Loading older masks…" else "Older masks") }
-                    }
-                    if (maskArchive != null) androidx.compose.material3.TextButton(
-                        enabled = !maskArchiveBusy,
-                        onClick = { maskArchive = null; maskArchiveError = null },
-                    ) { Text("Back to recent masks") }
-                }
-            },
-            confirmButton = { androidx.compose.material3.TextButton(onClick = { maskAvatarPreview = null; maskOpen = false }) { Text("Done") } },
-        )
-    }
-    maskConsent?.takeIf { ownsMaskContext() && foreground.isAtLeast(Lifecycle.State.RESUMED) }?.let { review ->
-        val current = maskChoiceCurrent(review)
-        val mask = review.mask
-        fun closeReview() { if (maskConsent === review) maskConsent = null }
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = ::closeReview,
-            title = { Text(if (review.reveal) "Reveal your identity?" else "End this mask?") },
-            text = {
-                Text(when {
-                    !current -> "This mask or its availability changed. Close and review masks again."
-                    review.reveal -> "Friends still in the group who were there when ${mask.selection.presentation.alias} sent each message can see your name. This cannot be undone."
-                    else -> "Earlier masked messages keep their alias. After the change is confirmed, new messages use your name."
-                })
-            },
-            dismissButton = {
-                androidx.compose.material3.TextButton(onClick = ::closeReview) {
-                    Text(if (review.reveal) "Cancel" else "Keep mask")
-                }
-            },
-            confirmButton = {
-                val dialogWindow = androidx.compose.ui.platform.LocalWindowInfo.current
-                val focused = dialogWindow.isWindowFocused
-                var hadFocus by remember(review) { mutableStateOf(false) }
-                LaunchedEffect(review, focused) {
-                    if (focused) hadFocus = true
-                    else if (hadFocus) closeReview()
-                }
-                androidx.compose.material3.TextButton(
-                    enabled = focused && current,
-                    onClick = confirm@{
-                        // The confirmation window, not the chat behind it, owns this tap.
-                        if (maskConsent !== review || !dialogWindow.isWindowFocused ||
-                            !maskChoiceCurrent(review)) return@confirm
-                        maskConsent = null
-                        changeMask(ending = mask, reveal = review.reveal)
-                    },
-                ) { Text(if (review.reveal) "Reveal identity" else "End without revealing") }
-            },
-        )
+                    androidx.compose.material3.TextButton(
+                        enabled = focused && current,
+                        onClick = confirm@{
+                            // The confirmation window, not the chat behind it, owns this tap.
+                            if (maskConsent !== review || !dialogWindow.isWindowFocused ||
+                                !maskChoiceCurrent(review)) return@confirm
+                            maskConsent = null
+                            changeMask(ending = mask, reveal = review.reveal)
+                        },
+                    ) { Text(if (review.reveal) "Reveal identity" else "End without revealing") }
+                },
+            )
+        }
     }
 
-    var previousEntryCount by remember(groupId, activeTopicId) { mutableStateOf(0) }
-    var previousTailId by remember(groupId, activeTopicId) { mutableStateOf<String?>(null) }
+    var previousEntryCount by rememberMirrorRoomValue(groupId, activeTopicId) { mutableStateOf(0) }
+    var previousTailId by rememberMirrorRoomValue(groupId, activeTopicId) { mutableStateOf<String?>(null) }
     LaunchedEffect(visibleMessages.lastOrNull()?.id, entries.size, activeTopicId, visualThemePreview != null) {
         if (visualThemePreview != null) return@LaunchedEffect
         val tail = visibleMessages.lastOrNull()
@@ -4158,19 +4162,22 @@ internal fun MirrorRoom(
         }
     }
 
-    removeEffectReview?.let { reviewed ->
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { removeEffectReview = null },
-            title = { Text("Use plain text instead?") },
-            text = { Text("If you send this draft after removing ${reviewed.interactiveTitle}, it will arrive as an ordinary message. Nothing sends now.") },
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { removeEffectReview = null }) { Text("Keep effect") } },
-            confirmButton = { androidx.compose.material3.TextButton(onClick = {
-                removeEffectReview = null
-                if (mediaSession != null && roomActionsLive.get() && repository.attachmentSessionKey() == mediaSession && !sending && pendingEffect == reviewed) {
-                    prepareTreatment(null)
-                }
-            }) { Text("Use plain text") } },
-        )
+    // Compose the draft review only within its presentation boundary.
+    MirrorRoomContentBoundary {
+        removeEffectReview?.let { reviewed ->
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = { removeEffectReview = null },
+                title = { Text("Use plain text instead?") },
+                text = { Text("If you send this draft after removing ${reviewed.interactiveTitle}, it will arrive as an ordinary message. Nothing sends now.") },
+                dismissButton = { androidx.compose.material3.TextButton(onClick = { removeEffectReview = null }) { Text("Keep effect") } },
+                confirmButton = { androidx.compose.material3.TextButton(onClick = {
+                    removeEffectReview = null
+                    if (mediaSession != null && roomActionsLive.get() && repository.attachmentSessionKey() == mediaSession && !sending && pendingEffect == reviewed) {
+                        prepareTreatment(null)
+                    }
+                }) { Text("Use plain text") } },
+            )
+        }
     }
 
     // R64 - the room kebab: the web Conversation menu (chat-room.tsx R54-c)
@@ -4380,173 +4387,180 @@ internal fun MirrorRoom(
         // R64 - search in conversation: real filter over the cached room messages.
     }
 
-    if (roomSearchOpen) {
-        val bound = remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
-            repository.boundRoomQuotes(groupId)
-        }
-        MirrorRoomSearchSheet(
-            groupId = groupId,
-            topicId = activeTopicId,
-            repository = bound,
-            onOpen = { hit ->
-                val epoch = bound?.attachmentSessionKey()
-                if (bound != null && epoch != null && hit.conversationId == groupId &&
-                    (activeTopicId == null || hit.topicId == activeTopicId) && hit.isLiveRoomSearchHit()) {
-                    pendingRoomFocus = MirrorRoomQuoteReview(bound, epoch, groupId, viewerId, activeTopicId,
-                        null, hit.topicId, hit.id, hit.threadRootId)
-                    roomSearchOpen = false
-                }
-            },
-            onDismiss = { roomSearchOpen = false },
-        )
-    }
-    // R64 - pinned messages: live server list with unpin.
-    if (pinnedOpen) {
-        val pinnedBinding = remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
-            repository.boundRoomQuotes(groupId)
-        }
-        MirrorPinnedSheet(
-            messages = messages,
-            fetchPinned = fetchPinned,
-            onOpen = { message ->
-                val signed = pinnedBinding
-                val epoch = signed?.attachmentSessionKey()
-                val stamp = message.pinnedAt
-                if (signed != null && epoch != null && stamp != null &&
-                    message.conversationId == groupId && !message.viewOnce && !message.isDeleted) {
-                    pendingRoomFocus = MirrorRoomQuoteReview(signed, epoch, groupId, viewerId, activeTopicId,
-                        null, message.topicId, message.id, message.threadRootId, reviewedPinAt = stamp)
-                    pinnedOpen = false
-                }
-            },
-            onUnpin = { id ->
-                if (maskHoldsComposer()) Result.failure(IllegalStateException("End your mask before changing pins."))
-                else onUnpinMessage(id)
-            },
-            onDismiss = { pinnedOpen = false },
-        )
-    }
-
-    // R69 - the Conversation menu surfaces: the same real sheets the web opens
-    if (remindersOpen) {
-        MirrorRemindersSheet(repository, viewerId, groupId,
-            onOpen = { target ->
-                if (roomActionsLive.get() && repository.viewerId == viewerId) {
-                    remindersOpen = false
-                    onOpenReminder(target)
-                }
-            }, onDismiss = { remindersOpen = false })
-    }
-    if (scheduledOpen) {
-        MirrorScheduledSheet(repository, groupId) { scheduledOpen = false; scheduledRefresh++ }
-    }
-    // R72 - DM safety number sheet (verify/unverify on the real contract)
-    if (safetyOpen && dmPeerId != null) {
-        MirrorRoomSafetySheet(repository, dmPeerId) { safetyOpen = false }
-    }
-    // R72 - schedule message composer (web /schedule drawer)
-    if (scheduleOpen) {
-        val scheduledRevision = remember { composerDraft.revision }
-        MirrorScheduleComposerSheet(
-            repository = repository,
-            conversationId = groupId,
-            initialDraft = draftValue.text.trim().removePrefix("/schedule").trim(),
-            onConsumedDraft = { submitted ->
-                if (roomActionsLive.get()) {
-                    if (draftValue.text.trim().removePrefix("/schedule").trim() == submitted.trim()) composerDraft.clearIfUnchanged(scheduledRevision)
-                    scheduledRefresh++
-                }
-            },
-            onDismiss = { scheduleOpen = false },
-        )
-    }
-    if (recapOpen) {
-        MirrorRecapSheet(repository, groupId) { recapOpen = false }
-    }
-    if (eventsOpen) {
-        MirrorEventsSheet(repository, groupId, viewerId, viewerIsAdmin) { eventsOpen = false }
-    }
-    if (kanbanOpen) {
-        MirrorKanbanSheet(repository, groupId, viewerId, viewerIsAdmin) { kanbanOpen = false }
-    }
-    if (whiteboardOpen) {
-        MirrorWhiteboardSheet(repository, groupId, viewerId) { whiteboardOpen = false }
-    }
-    if (tournamentOpen) {
-        MirrorTournamentSheet(repository, groupId, viewerId) { tournamentOpen = false }
-    }
-
-    if (phraseManagerOpen) {
-        MirrorPhraseManager(
-            phrases = phrases,
-            busy = phraseBusy,
-            onAdd = onAddPhrase,
-            onEdit = onEditPhrase,
-            onDelete = onDeletePhrase,
-            onDismiss = { phraseManagerOpen = false },
-        )
-    }
-
-    // R73 - the message-level surfaces (web chat-room.tsx mounts)
-    if (outboxReviewOpen && mediaSession != null) {
-        MirrorRoomOutboxReview(repository, viewerId, mediaSession, queueSnapshot, onRefresh = { queueReadAttempt++ }, onManage = {
-            if (readingEnabled && roomActionsLive.get() && repository.viewerId == viewerId &&
-                repository.attachmentSessionKey() == mediaSession) {
-                outboxReviewOpen = false
-                onManageSavedSends()
+    // Conversation-level destinations remain in their original overlay order.
+    MirrorRoomContentBoundary {
+        if (roomSearchOpen) {
+            val bound = remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+                repository.boundRoomQuotes(groupId)
             }
-        }) { outboxReviewOpen = false }
+            MirrorRoomSearchSheet(
+                groupId = groupId,
+                topicId = activeTopicId,
+                repository = bound,
+                onOpen = { hit ->
+                    val epoch = bound?.attachmentSessionKey()
+                    if (bound != null && epoch != null && hit.conversationId == groupId &&
+                        (activeTopicId == null || hit.topicId == activeTopicId) && hit.isLiveRoomSearchHit()) {
+                        pendingRoomFocus = MirrorRoomQuoteReview(bound, epoch, groupId, viewerId, activeTopicId,
+                            null, hit.topicId, hit.id, hit.threadRootId)
+                        roomSearchOpen = false
+                    }
+                },
+                onDismiss = { roomSearchOpen = false },
+            )
+        }
+        // R64 - pinned messages: live server list with unpin.
+        if (pinnedOpen) {
+            val pinnedBinding = remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+                repository.boundRoomQuotes(groupId)
+            }
+            MirrorPinnedSheet(
+                messages = messages,
+                fetchPinned = fetchPinned,
+                onOpen = { message ->
+                    val signed = pinnedBinding
+                    val epoch = signed?.attachmentSessionKey()
+                    val stamp = message.pinnedAt
+                    if (signed != null && epoch != null && stamp != null &&
+                        message.conversationId == groupId && !message.viewOnce && !message.isDeleted) {
+                        pendingRoomFocus = MirrorRoomQuoteReview(signed, epoch, groupId, viewerId, activeTopicId,
+                            null, message.topicId, message.id, message.threadRootId, reviewedPinAt = stamp)
+                        pinnedOpen = false
+                    }
+                },
+                onUnpin = { id ->
+                    if (maskHoldsComposer()) Result.failure(IllegalStateException("End your mask before changing pins."))
+                    else onUnpinMessage(id)
+                },
+                onDismiss = { pinnedOpen = false },
+            )
+        }
+
+        // R69 - the Conversation menu surfaces: the same real sheets the web opens
+        if (remindersOpen) {
+            MirrorRemindersSheet(repository, viewerId, groupId,
+                onOpen = { target ->
+                    if (roomActionsLive.get() && repository.viewerId == viewerId) {
+                        remindersOpen = false
+                        onOpenReminder(target)
+                    }
+                }, onDismiss = { remindersOpen = false })
+        }
+        if (scheduledOpen) {
+            MirrorScheduledSheet(repository, groupId) { scheduledOpen = false; scheduledRefresh++ }
+        }
+        // R72 - DM safety number sheet (verify/unverify on the real contract)
+        if (safetyOpen && dmPeerId != null) {
+            MirrorRoomSafetySheet(repository, dmPeerId) { safetyOpen = false }
+        }
+        // R72 - schedule message composer (web /schedule drawer)
+        if (scheduleOpen) {
+            val scheduledRevision = remember { composerDraft.revision }
+            MirrorScheduleComposerSheet(
+                repository = repository,
+                conversationId = groupId,
+                initialDraft = draftValue.text.trim().removePrefix("/schedule").trim(),
+                onConsumedDraft = { submitted ->
+                    if (roomActionsLive.get()) {
+                        if (draftValue.text.trim().removePrefix("/schedule").trim() == submitted.trim()) composerDraft.clearIfUnchanged(scheduledRevision)
+                        scheduledRefresh++
+                    }
+                },
+                onDismiss = { scheduleOpen = false },
+            )
+        }
+        if (recapOpen) {
+            MirrorRecapSheet(repository, groupId) { recapOpen = false }
+        }
+        if (eventsOpen) {
+            MirrorEventsSheet(repository, groupId, viewerId, viewerIsAdmin) { eventsOpen = false }
+        }
+        if (kanbanOpen) {
+            MirrorKanbanSheet(repository, groupId, viewerId, viewerIsAdmin) { kanbanOpen = false }
+        }
+        if (whiteboardOpen) {
+            MirrorWhiteboardSheet(repository, groupId, viewerId) { whiteboardOpen = false }
+        }
+        if (tournamentOpen) {
+            MirrorTournamentSheet(repository, groupId, viewerId) { tournamentOpen = false }
+        }
+
+        if (phraseManagerOpen) {
+            MirrorPhraseManager(
+                phrases = phrases,
+                busy = phraseBusy,
+                onAdd = onAddPhrase,
+                onEdit = onEditPhrase,
+                onDelete = onDeletePhrase,
+                onDismiss = { phraseManagerOpen = false },
+            )
+        }
     }
 
-    actionFor?.let { target ->
-        MirrorMessageActionPanel(
-            message = target,
-            conversationId = groupId,
-            viewerId = viewerId,
-            members = members,
-            repository = repository,
-            namedActionsAllowed = !maskHoldsComposer(),
-            roomCurrent = { roomActionsLive.get() && readingEnabled &&
-                readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
-                repository.viewerId == viewerId && mediaSession != null && repository.attachmentSessionKey() == mediaSession },
-            onReaction = { emoji -> toggleReaction(target, emoji, maskHoldsComposer()) },
-            onReply = { selectReviewedReply(target) },
-            onEdit = {
-                if (editing == null) {
-                    draftBeforeEdit = draftValue
-                    replyBeforeEdit = replySelection?.message
+    // Message-action dialogs recompose independently of room setup.
+    MirrorRoomContentBoundary {
+        // R73 - the message-level surfaces (web chat-room.tsx mounts)
+        if (outboxReviewOpen && mediaSession != null) {
+            MirrorRoomOutboxReview(repository, viewerId, mediaSession, queueSnapshot, onRefresh = { queueReadAttempt++ }, onManage = {
+                if (readingEnabled && roomActionsLive.get() && repository.viewerId == viewerId &&
+                    repository.attachmentSessionKey() == mediaSession) {
+                    outboxReviewOpen = false
+                    onManageSavedSends()
                 }
-                val actionRepository = repository.boundToCurrentAccount()
-                val owner = actionRepository.attachmentSessionKey()
-                historyScope.launch {
-                    val recovered = runCatching { actionRepository.recoveredEditDraft(target.id) }.getOrNull()
-                    if (roomActionsLive.get() && owner == actionRepository.attachmentSessionKey()) {
-                        editing = target
-                        draftValue = TextFieldValue(recovered ?: target.body)
+            }) { outboxReviewOpen = false }
+        }
+
+        actionFor?.let { target ->
+            MirrorMessageActionPanel(
+                message = target,
+                conversationId = groupId,
+                viewerId = viewerId,
+                members = members,
+                repository = repository,
+                namedActionsAllowed = !maskHoldsComposer(),
+                roomCurrent = { roomActionsLive.get() && readingEnabled &&
+                    readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+                    repository.viewerId == viewerId && mediaSession != null && repository.attachmentSessionKey() == mediaSession },
+                onReaction = { emoji -> toggleReaction(target, emoji, maskHoldsComposer()) },
+                onReply = { selectReviewedReply(target) },
+                onEdit = {
+                    if (editing == null) {
+                        draftBeforeEdit = draftValue
+                        replyBeforeEdit = replySelection?.message
                     }
-                }
-            },
-            onThread = { threadJumpId = null; threadFor = target },
-            onForward = { forwardFor = target },
-            onRemind = { remindersOpen = true },
-            onInfo = { infoFor = target },
-            beginDeletePresentation = ownDeletion::begin,
-            onDeleted = { actionFor = null },
-            onTaskCreated = { note -> sendError = note },
-            onDismiss = { actionFor = null },
-        )
+                    val actionRepository = repository.boundToCurrentAccount()
+                    val owner = actionRepository.attachmentSessionKey()
+                    historyScope.launch {
+                        val recovered = runCatching { actionRepository.recoveredEditDraft(target.id) }.getOrNull()
+                        if (roomActionsLive.get() && owner == actionRepository.attachmentSessionKey()) {
+                            editing = target
+                            draftValue = TextFieldValue(recovered ?: target.body)
+                        }
+                    }
+                },
+                onThread = { threadJumpId = null; threadFor = target },
+                onForward = { forwardFor = target },
+                onRemind = { remindersOpen = true },
+                onInfo = { infoFor = target },
+                beginDeletePresentation = ownDeletion::begin,
+                onDeleted = { actionFor = null },
+                onTaskCreated = { note -> sendError = note },
+                onDismiss = { actionFor = null },
+            )
+        }
+        forwardFor?.let { target ->
+            MirrorForwardSheet(
+                repository = repository,
+                source = target,
+                ownsView = { roomActionsLive.get() && readingEnabled &&
+                    readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+                    repository.viewerId == viewerId && mediaSession != null && repository.attachmentSessionKey() == mediaSession },
+                onDismiss = { forwardFor = null },
+                onForwarded = { name -> sendError = "Forward queued for $name" },
+            )
+        }
     }
-    forwardFor?.let { target ->
-        MirrorForwardSheet(
-            repository = repository,
-            source = target,
-            ownsView = { roomActionsLive.get() && readingEnabled &&
-                readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
-                repository.viewerId == viewerId && mediaSession != null && repository.attachmentSessionKey() == mediaSession },
-            onDismiss = { forwardFor = null },
-            onForwarded = { name -> sendError = "Forward queued for $name" },
-        )
-    }
+
     LaunchedEffect(quoteThreadScope, activeTopicId, mediaSession, foreground, readingEnabled) {
         val review = quoteThreadScope ?: return@LaunchedEffect
         while (review.isCurrent() && review.selectedTopic == activeTopicId && readingEnabled &&
@@ -4560,221 +4574,232 @@ internal fun MirrorRoom(
     LaunchedEffect(foreground, readingEnabled, activeTopicId) {
         retainedThreadFor = null
     }
-    if (foreground.isAtLeast(Lifecycle.State.RESUMED) && readingEnabled) {
-        retainedThreadFor?.let { rootId ->
-            androidx.compose.runtime.key(repository, groupId, rootId, mediaSession) {
-                MirrorRetainedReplies(repository, groupId, rootId, screenPrivacyOn) { retainedThreadFor = null }
+    // Thread and quote windows retain their own signed scopes.
+    MirrorRoomContentBoundary {
+        if (foreground.isAtLeast(Lifecycle.State.RESUMED) && readingEnabled) {
+            retainedThreadFor?.let { rootId ->
+                androidx.compose.runtime.key(repository, groupId, rootId, mediaSession) {
+                    MirrorRetainedReplies(repository, groupId, rootId, screenPrivacyOn) { retainedThreadFor = null }
+                }
             }
         }
+        threadFor?.takeIf { quoteThreadScope?.isCurrent() != false }?.let { root ->
+            androidx.compose.runtime.key(root.id, repository, viewerId) {
+                MirrorThreadSheet(
+                    repository = repository,
+                    root = root,
+                    viewerId = viewerId,
+                    viewerName = viewerName,
+                    memberNames = memberNames,
+                    members = members,
+                    jumpMessageId = threadJumpId,
+                    privateConversationId = groupId.takeUnless { isGroup || isNotebook },
+                    readingEnabled = readingEnabled && !roomPanelOpen,
+                    canPost = !broadcastLocked && !maskHoldsComposer(),
+                    // Section 13 item 11 - the thread lightbox dialog leases its own
+                    // window with the room's screen-privacy state.
+                    screenPrivacyOn = screenPrivacyOn,
+                    onDismiss = { threadFor = null; threadJumpId = null; quoteThreadScope = null },
+                )
+            }
+        }
+        quoteFocus?.let { review ->
+            MirrorFocusedQuoteDialog(review, foreground.isAtLeast(Lifecycle.State.RESUMED) && readingEnabled) { quoteFocus = null }
+        }
     }
-    threadFor?.takeIf { quoteThreadScope?.isCurrent() != false }?.let { root ->
-        androidx.compose.runtime.key(root.id, repository, viewerId) {
-            MirrorThreadSheet(
+
+    // Rich picker dialogs recompose without recompiling room setup.
+    MirrorRoomContentBoundary {
+        if (pollOpen) {
+            MirrorPollBuilderSheet(
                 repository = repository,
-                root = root,
-                viewerId = viewerId,
-                viewerName = viewerName,
-                memberNames = memberNames,
-                members = members,
-                jumpMessageId = threadJumpId,
-                privateConversationId = groupId.takeUnless { isGroup || isNotebook },
-                readingEnabled = readingEnabled && !roomPanelOpen,
-                canPost = !broadcastLocked && !maskHoldsComposer(),
-                // Section 13 item 11 - the thread lightbox dialog leases its own
-                // window with the room's screen-privacy state.
-                screenPrivacyOn = screenPrivacyOn,
-                onDismiss = { threadFor = null; threadJumpId = null; quoteThreadScope = null },
+                conversationId = groupId,
+                onDismiss = { pollOpen = false },
+                onPosted = { note ->
+                    pollOpen = false
+                    sendError = note
+                },
+            )
+        }
+        if (emojiPickerOpen) {
+            MirrorEmojiSheet(
+                onDismiss = { emojiPickerOpen = false },
+                onPick = { char ->
+                    // Into the draft at the caret; what it sends is plain Unicode.
+                    val (text, caret) = mirrorInsertEmoji(draftValue.text, draftValue.selection.min, char)
+                    draftValue = TextFieldValue(text, TextRange(caret))
+                    pumpTyping(text)
+                    emojiPickerOpen = false
+                },
+            )
+        }
+        stickerReview?.let { review ->
+            var submissionIssue by remember(review) { mutableStateOf<String?>(null) }
+            MirrorStickerSheet(
+                destination = (if (review.anonymous) "Anonymous · " else "") + title +
+                    (review.topic?.let { id -> " · " + (topics.firstOrNull { it.id == id }?.name ?: "Original topic") } ?: "") +
+                    (if (review.reply != null) " · Reply" else ""),
+                busy = smallRichBusy, issue = submissionIssue,
+                onDismiss = { if (!smallRichBusy) stickerReview = null },
+                onPick = pick@{ emoji, pack ->
+                    if (smallRichBusy || submissionIssue != null) return@pick
+                    val owned = repository.boundToCurrentAccount()
+                    if (stickerReview !== review || !review.owns(currentStampDestination()) || owned.attachmentSessionKey() != review.session) {
+                        submissionIssue = "The destination changed. Close this picker and reopen the original chat."
+                        return@pick
+                    }
+                    smallRichBusy = true
+                    historyScope.launch {
+                        try {
+                            val payload = kotlinx.serialization.json.buildJsonObject {
+                                put("emoji", kotlinx.serialization.json.JsonPrimitive(emoji))
+                                put("pack", kotlinx.serialization.json.JsonPrimitive(pack))
+                            }.toString()
+                            if (stickerReview !== review || !review.owns(currentStampDestination()) ||
+                                owned.attachmentSessionKey() != review.session) {
+                                submissionIssue = "The destination changed. The stamp was not submitted."
+                                return@launch
+                            }
+                            val receipt = owned.sendRichMessage(conversationId = review.room, body = emoji, kind = "sticker", payload = payload,
+                                topicId = review.topic, replyToId = review.reply, anon = review.anonymous,
+                                anonAliasPreview = if (review.anonymous) mirrorAnonAliasPreview(review.owner, review.room) else null)
+                            if (roomActionsLive.get() && stickerReview === review && repository.attachmentSessionKey() == review.session) {
+                                when (mirrorStampOutcome(receipt.isSuccess, review, currentStampDestination())) {
+                                    MirrorStampOutcome.ConsumeReviewed -> {
+                                        consumeReplySelection(review.replyToken)
+                                        if (review.anonymous) anonNext = false
+                                        stickerReview = null
+                                    }
+                                    MirrorStampOutcome.CloseOnly -> stickerReview = null
+                                    MirrorStampOutcome.NotConfirmed -> submissionIssue = "Stamp not confirmed. Check this chat’s Outbox before sending it again."
+                                }
+                            }
+                        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+                        catch (error: Exception) {
+                            if (roomActionsLive.get() && stickerReview === review && repository.attachmentSessionKey() == review.session)
+                                submissionIssue = "Stamp not confirmed. Check this chat’s Outbox before sending it again."
+                        } finally { if (roomActionsLive.get() && repository.attachmentSessionKey() == review.session) smallRichBusy = false }
+                    }
+                },
+            )
+        }
+        locationReview?.takeIf { locationOpen }?.let { review ->
+            fun ownsPin() = locationOpen && locationReview === review && roomActionsLive.get() &&
+                review.roomId == groupId && review.current(repository) && !anonNext && !maskHoldsComposer() && !broadcastLocked
+            MirrorLocationSheet(
+                onDismiss = { locationOpen = false; locationReview = null },
+                canReview = ::ownsPin,
+                destination = review.topicId?.let { id -> topics.firstOrNull { it.id == id }?.name ?: "Original topic" } ?: "Main chat",
+                onSend = { pin, label, stillReviewing ->
+                    try {
+                        review.enqueue(repository, pin, label) {
+                            ownsPin() && stillReviewing() && readingEnabled &&
+                                readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+                        }.getOrThrow()
+                        ownsPin()
+                    } catch (cancelled: CancellationException) { throw cancelled }
+                    catch (_: Exception) {
+                        if (ownsPin()) sendError = "Location was not queued. Your pin is kept for review."
+                        false
+                    }
+                },
             )
         }
     }
-    quoteFocus?.let { review ->
-        MirrorFocusedQuoteDialog(review, foreground.isAtLeast(Lifecycle.State.RESUMED) && readingEnabled) { quoteFocus = null }
-    }
-    if (pollOpen) {
-        MirrorPollBuilderSheet(
-            repository = repository,
-            conversationId = groupId,
-            onDismiss = { pollOpen = false },
-            onPosted = { note ->
-                pollOpen = false
-                sendError = note
-            },
-        )
-    }
-    if (emojiPickerOpen) {
-        MirrorEmojiSheet(
-            onDismiss = { emojiPickerOpen = false },
-            onPick = { char ->
-                // Into the draft at the caret; what it sends is plain Unicode.
-                val (text, caret) = mirrorInsertEmoji(draftValue.text, draftValue.selection.min, char)
-                draftValue = TextFieldValue(text, TextRange(caret))
-                pumpTyping(text)
-                emojiPickerOpen = false
-            },
-        )
-    }
-    stickerReview?.let { review ->
-        var submissionIssue by remember(review) { mutableStateOf<String?>(null) }
-        MirrorStickerSheet(
-            destination = (if (review.anonymous) "Anonymous · " else "") + title +
-                (review.topic?.let { id -> " · " + (topics.firstOrNull { it.id == id }?.name ?: "Original topic") } ?: "") +
-                (if (review.reply != null) " · Reply" else ""),
-            busy = smallRichBusy, issue = submissionIssue,
-            onDismiss = { if (!smallRichBusy) stickerReview = null },
-            onPick = pick@{ emoji, pack ->
-                if (smallRichBusy || submissionIssue != null) return@pick
-                val owned = repository.boundToCurrentAccount()
-                if (stickerReview !== review || !review.owns(currentStampDestination()) || owned.attachmentSessionKey() != review.session) {
-                    submissionIssue = "The destination changed. Close this picker and reopen the original chat."
-                    return@pick
-                }
-                smallRichBusy = true
-                historyScope.launch {
+
+    // Media and message-detail overlays form the final dialog section.
+    MirrorRoomContentBoundary {
+        infoFor?.let { target ->
+            var exactReaders by remember(target.id, viewerId, globalPrefs.readReceipts) { mutableStateOf<List<String>?>(null) }
+            LaunchedEffect(target.id, readerLifecycle, repository, viewerId, globalPrefs.readReceipts) {
+                readerLifecycle.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                     try {
-                        val payload = kotlinx.serialization.json.buildJsonObject {
-                            put("emoji", kotlinx.serialization.json.JsonPrimitive(emoji))
-                            put("pack", kotlinx.serialization.json.JsonPrimitive(pack))
-                        }.toString()
-                        if (stickerReview !== review || !review.owns(currentStampDestination()) ||
-                            owned.attachmentSessionKey() != review.session) {
-                            submissionIssue = "The destination changed. The stamp was not submitted."
-                            return@launch
+                        repository.messageReceiptSnapshots(groupId, target.id).collect { proof ->
+                            if (proof?.available == false && infoFor?.id == target.id) infoFor = null
+                            exactReaders = proof?.memberships
                         }
-                        val receipt = owned.sendRichMessage(conversationId = review.room, body = emoji, kind = "sticker", payload = payload,
-                            topicId = review.topic, replyToId = review.reply, anon = review.anonymous,
-                            anonAliasPreview = if (review.anonymous) mirrorAnonAliasPreview(review.owner, review.room) else null)
-                        if (roomActionsLive.get() && stickerReview === review && repository.attachmentSessionKey() == review.session) {
-                            when (mirrorStampOutcome(receipt.isSuccess, review, currentStampDestination())) {
-                                MirrorStampOutcome.ConsumeReviewed -> {
-                                    consumeReplySelection(review.replyToken)
-                                    if (review.anonymous) anonNext = false
-                                    stickerReview = null
-                                }
-                                MirrorStampOutcome.CloseOnly -> stickerReview = null
-                                MirrorStampOutcome.NotConfirmed -> submissionIssue = "Stamp not confirmed. Check this chat’s Outbox before sending it again."
-                            }
-                        }
-                    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-                    catch (error: Exception) {
-                        if (roomActionsLive.get() && stickerReview === review && repository.attachmentSessionKey() == review.session)
-                            submissionIssue = "Stamp not confirmed. Check this chat’s Outbox before sending it again."
-                    } finally { if (roomActionsLive.get() && repository.attachmentSessionKey() == review.session) smallRichBusy = false }
+                    } finally { exactReaders = null }
                 }
-            },
-        )
-    }
-    locationReview?.takeIf { locationOpen }?.let { review ->
-        fun ownsPin() = locationOpen && locationReview === review && roomActionsLive.get() &&
-            review.roomId == groupId && review.current(repository) && !anonNext && !maskHoldsComposer() && !broadcastLocked
-        MirrorLocationSheet(
-            onDismiss = { locationOpen = false; locationReview = null },
-            canReview = ::ownsPin,
-            destination = review.topicId?.let { id -> topics.firstOrNull { it.id == id }?.name ?: "Original topic" } ?: "Main chat",
-            onSend = { pin, label, stillReviewing ->
-                try {
-                    review.enqueue(repository, pin, label) {
-                        ownsPin() && stillReviewing() && readingEnabled &&
-                            readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
-                    }.getOrThrow()
-                    ownsPin()
-                } catch (cancelled: CancellationException) { throw cancelled }
-                catch (_: Exception) {
-                    if (ownsPin()) sendError = "Location was not queued. Your pin is kept for review."
-                    false
-                }
-            },
-        )
-    }
-    infoFor?.let { target ->
-        var exactReaders by remember(target.id, viewerId, globalPrefs.readReceipts) { mutableStateOf<List<String>?>(null) }
-        LaunchedEffect(target.id, readerLifecycle, repository, viewerId, globalPrefs.readReceipts) {
-            readerLifecycle.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                try {
-                    repository.messageReceiptSnapshots(groupId, target.id).collect { proof ->
-                        if (proof?.available == false && infoFor?.id == target.id) infoFor = null
-                        exactReaders = proof?.memberships
-                    }
-                } finally { exactReaders = null }
             }
+            val current = messages.firstOrNull { it.id == target.id }
+            if (current == null) {
+                LaunchedEffect(target.id) { infoFor = null }
+            } else MirrorMessageInfoPanel(
+                message = current,
+                members = members,
+                viewerId = viewerId,
+                showReceipts = globalPrefs.readReceipts == true,
+                exactReaders = exactReaders,
+                onDismiss = { infoFor = null },
+            )
         }
-        val current = messages.firstOrNull { it.id == target.id }
-        if (current == null) {
-            LaunchedEffect(target.id) { infoFor = null }
-        } else MirrorMessageInfoPanel(
-            message = current,
-            members = members,
-            viewerId = viewerId,
-            showReceipts = globalPrefs.readReceipts == true,
-            exactReaders = exactReaders,
-            onDismiss = { infoFor = null },
-        )
-    }
-    captionFor?.let { staged ->
-        MirrorCaptionSheet(
-            selection = staged,
-            batchProgress = photoBatch?.takeIf { it.selectionId == staged.draft.selectionId && it.size > 1 }?.let { "Photo ${it.position} of ${it.size} · review each photo before sending" },
-            destination = if (isGroup) "$title · ${staged.draft.topicId?.let { id -> topics.firstOrNull { it.id == id }?.name ?: "Original topic" } ?: "General"}" else title,
-            busy = uploadingImage,
-            error = sendError,
-            onViewOnce = { value -> if (!uploadingImage && staged.submitted == null) captionFor = staged.withViewOnce(value) },
-            onEdit = { caption, viewOnce -> editStagedMedia(staged.draft.selectionId, caption, viewOnce) },
-            onDismiss = {
-                if (!uploadingImage) {
-                    // An unsubmitted dismiss is the user's discard: journal the
-                    // consumption receipt. A locked (already attempted) dismiss
-                    // keeps the journal row - it may already be queued.
-                    if (staged.submitted == null) discardStagedMedia(staged)
-                    photoBatch = null
-                    captionFor = null
-                }
-            },
-            onSend = { caption -> sendStagedAttachment(staged, caption) },
-        )
-    }
+        captionFor?.let { staged ->
+            MirrorCaptionSheet(
+                selection = staged,
+                batchProgress = photoBatch?.takeIf { it.selectionId == staged.draft.selectionId && it.size > 1 }?.let { "Photo ${it.position} of ${it.size} · review each photo before sending" },
+                destination = if (isGroup) "$title · ${staged.draft.topicId?.let { id -> topics.firstOrNull { it.id == id }?.name ?: "Original topic" } ?: "General"}" else title,
+                busy = uploadingImage,
+                error = sendError,
+                onViewOnce = { value -> if (!uploadingImage && staged.submitted == null) captionFor = staged.withViewOnce(value) },
+                onEdit = { caption, viewOnce -> editStagedMedia(staged.draft.selectionId, caption, viewOnce) },
+                onDismiss = {
+                    if (!uploadingImage) {
+                        // An unsubmitted dismiss is the user's discard: journal the
+                        // consumption receipt. A locked (already attempted) dismiss
+                        // keeps the journal row - it may already be queued.
+                        if (staged.submitted == null) discardStagedMedia(staged)
+                        photoBatch = null
+                        captionFor = null
+                    }
+                },
+                onSend = { caption -> sendStagedAttachment(staged, caption) },
+            )
+        }
 
-    // R74 - red packet composer (web useRedPacketSheet wiring)
-    if (redPacketOpen) {
-        MirrorRedPacketSheet(
-            conversationId = groupId,
-            repository = repository,
-            onDismiss = { redPacketOpen = false },
-            onSent = {
-                redPacketOpen = false
-                // createRedPacket already caches the confirmed carrier message and
-                // schedules its account-owned conversation refresh. No detached job.
-            },
-        )
-    }
+        // R74 - red packet composer (web useRedPacketSheet wiring)
+        if (redPacketOpen) {
+            MirrorRedPacketSheet(
+                conversationId = groupId,
+                repository = repository,
+                onDismiss = { redPacketOpen = false },
+                onSent = {
+                    redPacketOpen = false
+                    // createRedPacket already caches the confirmed carrier message and
+                    // schedules its account-owned conversation refresh. No detached job.
+                },
+            )
+        }
 
-    // R74 - /help sheet: every command with its args + help line
-    if (slashHelpOpen) {
-        MirrorSheet(title = "Slash commands", onDismiss = { slashHelpOpen = false }) {
-            Column(
-                Modifier
-                    .heightIn(max = 420.dp)
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                for (command in MIRROR_SLASH_COMMANDS) {
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Box(
+        // R74 - /help sheet: every command with its args + help line
+        if (slashHelpOpen) {
+            MirrorSheet(title = "Slash commands", onDismiss = { slashHelpOpen = false }) {
+                Column(
+                    Modifier
+                        .heightIn(max = 420.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    for (command in MIRROR_SLASH_COMMANDS) {
+                        Row(
                             Modifier
-                                .size(28.dp)
-                                .clip(RoundedCornerShape(9.dp))
-                                .background(MirrorArt.White7),
-                            contentAlignment = Alignment.Center,
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            MirrorLucideIcon(command.glyph, tint = command.tone, modifier = Modifier.size(14.dp))
-                        }
-                        Column(Modifier.weight(1f)) {
-                            Text(command.cmd, color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                            Text(command.help, color = MirrorArt.Dim, fontSize = 11.sp)
+                            Box(
+                                Modifier
+                                    .size(28.dp)
+                                    .clip(RoundedCornerShape(9.dp))
+                                    .background(MirrorArt.White7),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                MirrorLucideIcon(command.glyph, tint = command.tone, modifier = Modifier.size(14.dp))
+                            }
+                            Column(Modifier.weight(1f)) {
+                                Text(command.cmd, color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                Text(command.help, color = MirrorArt.Dim, fontSize = 11.sp)
+                            }
                         }
                     }
                 }
@@ -4839,6 +4864,30 @@ private fun MirrorDraftTryout(effect: MirrorMessageEffect, text: String, ownsDra
         }
     }
 }
+
+/**
+ * Keep Compose's inline slot-cache operations out of the already large
+ * room method. Keys, their order, and the state initializers stay the same.
+ */
+@Composable
+private fun <T> rememberMirrorRoomValue(calculation: @DisallowComposableCalls () -> T): T =
+    remember(calculation = calculation)
+
+@Composable
+private fun <T> rememberMirrorRoomValue(key: Any?, calculation: @DisallowComposableCalls () -> T): T =
+    remember(key, calculation = calculation)
+
+@Composable
+private fun <T> rememberMirrorRoomValue(key1: Any?, key2: Any?, calculation: @DisallowComposableCalls () -> T): T =
+    remember(key1, key2, calculation = calculation)
+
+@Composable
+private fun <T> rememberMirrorRoomValue(key1: Any?, key2: Any?, key3: Any?, calculation: @DisallowComposableCalls () -> T): T =
+    remember(key1, key2, key3, calculation = calculation)
+
+@Composable
+private fun <T> rememberMirrorRoomValue(vararg keys: Any?, calculation: @DisallowComposableCalls () -> T): T =
+    remember(*keys, calculation = calculation)
 
 /** Non-inline bytecode boundary: Compose's inline Column/Row content otherwise
  * grows MirrorRoom beyond the JVM's 64 KiB method limit. This adds no layout
