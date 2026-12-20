@@ -1,0 +1,83 @@
+{
+  "actual_leaf_buffer_probe": {
+    "geometry_raw_bytes_both": 83940,
+    "minimal_arithmetic_examples": {
+      "12": 33624,
+      "2": 5604,
+      "24": 67248,
+      "48": 134496
+    },
+    "scope": "Positions/indices/material-selector in-memory roundtrip only; does not include normals, renderer upload, resident GPU buffers, wood, mounts, imagery, or an asset format.",
+    "slot01_five_lobed": {
+      "actual_stage_buffers": {
+        "float32_positions": 22356,
+        "uint16_triangle_indices": 16812,
+        "uint8_triangle_material_selector": 2802
+      },
+      "float_author_fields": null,
+      "geometry_only_raw_bytes": 41970,
+      "source_field_byte_roundtrip": null,
+      "triangles": 2802,
+      "unique_vertices": 1863
+    },
+    "slot08_true_seven_lobed": {
+      "actual_stage_buffers": {
+        "float32_positions": 22356,
+        "uint16_triangle_indices": 16812,
+        "uint8_triangle_material_selector": 2802
+      },
+      "float_author_fields": 12,
+      "geometry_only_raw_bytes": 41970,
+      "source_field_byte_roundtrip": 253368,
+      "triangles": 2802,
+      "unique_vertices": 1863
+    }
+  },
+  "all_leaf_bank_occurrences": 49015,
+  "all_leaf_bank_raw_expanded_triangles": 244816050,
+  "counterfactual_total_after_replacing_slot01_only": 250749005,
+  "current_profile_file_snapshot": "75939d80871ba9d72bb26edaee40986d6f7dc2bd",
+  "dominant_cohorts_fraction_scene": 0.7751720186937593,
+  "dominant_real_cohort_instance_triangles": {
+    "Acer | cohort stations 3": 73959468,
+    "Acer | cohort stations 4": 126042132
+  },
+  "exact_legacy_payload_collision": {
+    "adult_summer_lab_case": {
+      "birds": 1,
+      "blossoms": 8,
+      "foliage": 95,
+      "stage": 5,
+      "treeStyle": "oak"
+    },
+    "adult_winter_lab_case": {
+      "birds": 1,
+      "blossoms": 8,
+      "foliage": 95,
+      "stage": 5,
+      "treeStyle": "oak"
+    },
+    "baseline_canvas_art_api_operations_in_example": 24,
+    "distinct_equal_payloads": true,
+    "legacy_zero_story_foliage_and_bird_case": {
+      "birds": 1,
+      "blossoms": 0,
+      "foliage": 35,
+      "stage": 1,
+      "treeStyle": "oak"
+    }
+  },
+  "raw_expanded_summer_scene_triangles": 258009313,
+  "retained_blender_slot01_commit": "41a4a61780d3246fabe5385c5caf10be57ee21dc",
+  "schema": "maple-r11-profile-handoff-measured-inputs/1",
+  "scope": "Scratch model only; policy truth table, exact source arrays and arithmetic verified. No built app, renderer, phone data, market GPU budget, or synthetic still delivery.",
+  "separate_winter_litter": {
+    "expanded_instance_triangles": 112215102,
+    "native_prototypes": 19,
+    "occurrences": 16017
+  },
+  "single_native_slot01_uses": 1727,
+  "slot01_replacement_arithmetic_fraction_of_scene": 0.028139712925788846,
+  "slot01_replacement_arithmetic_triangles_saved": 7260308,
+  "source_commit": "5593abf167cb595431aa0c5a9ca3071004fd7b8c"
+}
