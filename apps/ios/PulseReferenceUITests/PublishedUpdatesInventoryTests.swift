@@ -34,13 +34,38 @@ import UIKit
         app.launchEnvironment["PULSE_SCREEN_INVENTORY"]="1";XCUIDevice.shared.orientation = .portrait;app.launch()
         return app
     }
-    private func feed(_ own:Bool=false)throws->XCUIApplication {
-        let app=try start(own)
-        try tap(any(app,"native-chat-dock-updates"),app:app)
-        _=try must(app.buttons["updates-feed-write"],"Real feed composer",20)
-        return app
+    private func safeVisible(_ q:XCUIElement,_ app:XCUIApplication,inset:CGFloat=18)->Bool {
+        q.exists && q.isHittable && app.frame.insetBy(dx:0,dy:inset).contains(CGPoint(x:q.frame.midX,y:q.frame.midY))
     }
+    private func bringTop(_ app:XCUIApplication)throws {
+        let editor=any(app,"updates-feed-inline-body")
+        for _ in 0..<5 {
+            if safeVisible(editor,app) && editor.frame.minY<app.frame.midY { return }
+            app.swipeDown()
+        }
+        throw Missing("Inline writer did not scroll above the first article")
+    }
+    private func feed(_ own:Bool=false)throws->XCUIApplication {
+        let app=try start(own),updates=any(app,"native-chat-dock-updates"),chat=any(app,"native-chat-dock-message")
+        let signedRow=any(app,"native-chat-row-reference-album")
+        _=try must(signedRow,"Signed fixture inbox rows did not arrive",60)
+        _=try must(updates,"Visible native Updates destination",24)
+        let expected=app.buttons["updates-feed-write"]
+        for attempt in 0...1 {
+            let enabled=XCTNSPredicateExpectation(predicate:NSPredicate(format:"hittable == true AND enabled == true"),object:updates)
+            guard XCTWaiter.wait(for:[enabled],timeout:25) == .completed else{throw Missing("Dock not legitimately tappable")}
+            updates.coordinate(withNormalizedOffset:CGVector(dx:0.48,dy:0.43)).tap()
+            if expected.waitForExistence(timeout:22){return app}
+            guard attempt==0,chat.exists,chat.isSelected,signedRow.exists,!updates.isSelected else {
+                throw Missing("Actual Updates destination did not remain selected")
+            }
+            print("INVENTORY_FIRST_DOCK_TAP_NOT_RETAINED: retry only after confirming signed inbox remained onscreen")
+        }
+        throw Missing("Native Updates route failed")
+    }
+    private static var firstFeedCaptured=false
     private func snap(_ id:String,_ app:XCUIApplication,_ gate:XCUIElement)throws {
+        if id=="01" && Self.firstFeedCaptured {return}
         _=try must(gate,"Scene \(id) verification",16)
         // Screen capture is performed only on this opt-in disposable OS fixture,
         // including for the genuine stock Files/Photos providers.
@@ -51,9 +76,11 @@ import UIKit
              "os":UIDevice.current.systemVersion,"orientation":"portrait","appBundle":"app.pulse.chat"],options:[.sortedKeys])
         let receipt=XCTAttachment(data:stamp,uniformTypeIdentifier:"public.json")
         receipt.name="iphone-receipt-"+id;receipt.lifetime = .keepAlways;add(receipt)
+        if id=="01" {Self.firstFeedCaptured=true}
         print("INVENTORY_CAPTURE \(id)")
     }
     private func mediaEntry(_ app:XCUIApplication)throws {
+        if !safeVisible(app.buttons["updates-feed-media"],app) { try bringTop(app) }
         try tap(app.buttons["updates-feed-media"],app:app)
         _=try must(app.buttons["Choose from Photos"],"Genuine media editor")
     }
@@ -72,10 +99,13 @@ import UIKit
         _=try must(app.buttons["Sunlit coastal path"].firstMatch,"Signed post media")
     }
     func test01FeedAndFollowing()throws {
-        let app=try feed();try snap("01",app,app.buttons["Sunlit coastal path"].firstMatch)
+        let app=try feed()
+        let first=app.buttons["Sunlit coastal path"].firstMatch
+        try bringTop(app);_=try must(first,"Signed first post decoded",30)
+        try snap("01",app,any(app,"updates-feed-inline-body"))
         try tap(app.buttons["Following"],app:app)
         let lane=app.buttons["Following"];XCTAssertTrue(lane.isSelected)
-        try snap("02",app,app.buttons["Sunlit coastal path"].firstMatch)
+        try bringTop(app);try snap("02",app,first)
     }
     func test03PublicSearchAndPreferences()throws {
         let app=try feed();try prefs(app);try snap("51",app,app.navigationBars["Feed preferences"])
@@ -85,14 +115,14 @@ import UIKit
         try snap("52",app,app.navigationBars["Rising public topics"])
     }
     func test04InlineAndMediaEntry()throws {
-        let app=try feed()
+        let app=try feed();try bringTop(app)
         let field=any(app,"updates-feed-inline-body");try tap(field,app:app);field.typeText("A quiet evening by the sea.")
         _=try must(app.buttons["updates-feed-review"],"Live reviewed draft")
         try snap("04",app,app.keyboards.firstMatch)
         try mediaEntry(app);try snap("05",app,app.buttons["Browse Files"])
     }
     func test06StoriesAndOpenedAuthor()throws {
-        let app=try feed();try story(app)
+        let app=try feed();try bringTop(app);_=try must(app.buttons["Sunlit coastal path"].firstMatch,"Decoded first feed photo",30);try snap("01",app,any(app,"updates-feed-inline-body"));try story(app)
         try snap("06",app,app.buttons["Story from Maya Chen, 1 story"])
         try tap(app.buttons["Story from Maya Chen, 1 story"],app:app)
         try tap(app.buttons["Pause story playback"],app:app)
@@ -120,22 +150,30 @@ import UIKit
         try snap("53",app,type)
     }
     func test11DetailAndLightbox()throws {
-        let app=try feed();try rootPost(app);try snap("11",app,app.navigationBars["Post"])
+        let app=try feed();try bringTop(app);_=try must(app.buttons["Sunlit coastal path"].firstMatch,"Decoded first feed photo",30);try snap("01",app,any(app,"updates-feed-inline-body"));try rootPost(app);try snap("11",app,app.navigationBars["Post"])
         try tap(app.buttons["Sunlit coastal path"].firstMatch,app:app)
         try snap("12",app,app.images["Sunlit coastal path"].firstMatch)
     }
     func test13MultipleActualPhotos()throws {
         let app=try feed()
-        let body=app.staticTexts["Two colors, two skies."]
-        if !body.isHittable {app.swipeUp()}
-        _=try must(body,"Signed multi-photo fixture row")
-        let first=app.buttons["Indigo morning sky"].firstMatch
+        let first=app.buttons["Indigo morning sky"].firstMatch,second=app.buttons["Rose evening sky"].firstMatch
+        let viewport=app.frame.insetBy(dx:0,dy:120)
+        func pairVisible()->Bool{
+            guard first.exists,second.exists else{return false}
+            return viewport.intersection(first.frame).height>=64 && viewport.intersection(second.frame).height>=64
+        }
+        for _ in 0..<8 {
+            if pairVisible(){break}
+            let start=app.coordinate(withNormalizedOffset:CGVector(dx:0.45,dy:0.76))
+            let finish=app.coordinate(withNormalizedOffset:CGVector(dx:0.45,dy:0.47))
+            start.press(forDuration:0.13,thenDragTo:finish)
+        }
+        guard pairVisible() else {throw Missing("Both distinct gallery thumbnails must actually be visible")}
         try snap("13",app,first)
         try tap(first,app:app,scroll:true)
         let opening=app.images["Indigo morning sky"].firstMatch
         _=try must(opening,"First decoded gallery image")
-        if app.buttons["Next photo"].exists {try tap(app.buttons["Next photo"],app:app)}
-        else {opening.swipeLeft()}
+        try tap(app.buttons["Next"],app:app)
         try snap("14",app,app.images["Rose evening sky"].firstMatch)
     }
     func test15PostActions()throws {
@@ -153,7 +191,9 @@ import UIKit
     }
     func test18RepostDraft()throws {
         let app=try feed();let repost=app.buttons.matching(NSPredicate(format:"label == %@ OR label == %@","Repost","Repost or quote")).firstMatch
-        try tap(repost,app:app,scroll:true);try tap(app.buttons["Repost"].firstMatch,app:app)
+        try tap(repost,app:app,scroll:true)
+        let buttons=app.buttons.matching(NSPredicate(format:"label == %@","Repost")).allElementsBoundByAccessibilityElement
+        guard let option=buttons.last(where:{$0.exists && $0.isHittable}) else{throw Missing("No enabled native Repost menu action")};option.tap()
         try snap("18",app,app.staticTexts["Share the original post with your audience."])
     }
     func test19QuoteDraft()throws {
@@ -169,14 +209,14 @@ import UIKit
         try snap("20",app,liked)
     }
     func test21EditorPartAndEmoji()throws {
-        let app=try feed();try tap(app.buttons["updates-feed-write"],app:app)
+        let app=try feed();try bringTop(app);try tap(app.buttons["updates-feed-write"],app:app)
         let field=any(app,"updates-draft-body")
         _=try must(field,"Native post field")
         try snap("21",app,app.buttons["updates-add-part"])
         try tap(app.buttons["updates-add-part"],app:app,scroll:true)
         let part=any(app,"updates-thread-draft-2");try tap(part,app:app);part.typeText("Another side of the coast.")
         try snap("22",app,part)
-        try tap(app.buttons["Append emoji to part 2"],app:app,scroll:true);try snap("23",app,app.textFields["Search emoji"])
+        let em=app.buttons["Append emoji to part 2"];if !em.isHittable{app.swipeDown()};try tap(em,app:app);try snap("23",app,app.textFields["Search emoji"])
     }
     func test24StockPhotos()throws {
         let app=try feed();try mediaEntry(app);try tap(app.buttons["Choose from Photos"],app:app)

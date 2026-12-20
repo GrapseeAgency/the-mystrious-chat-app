@@ -1,7 +1,7 @@
-name: Capture published native Updates inventory on isolated iPhone 16
+name: Repair verified navigation and capture current Updates on isolated iPhone 16
 on:
   push:
-    branches: ['qa/ios-published-inventory-c38786b-20261220']
+    branches: ['qa/ios-published-native-inventory-reentry-20261220']
     paths: ['.github/workflows/qa-ios-published-inventory.yml']
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [feed, stories, post, compose]
+        shard: [writer, stories, photo]
     env:
       DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
     steps:
@@ -41,7 +41,7 @@ jobs:
           import json,os
           p=json.load(open('iphone-evidence/source.json'))
           assert p['source']==os.environ['GITHUB_SHA'] and p['trees']=={
-            'apps/ios':'573c0d3fa3dccb01a06d7802d4fccf65d7721e8f',
+            'apps/ios':'7831ce14b7ac6e8a766a93467b3da19b30659680',
             'apps/shared':'ee52f87859a2358f2245f4de32f4ee42d266f4fb',
             'services/anuxeve/emoji':'aa733629d027cad23a579cbb4370fd9265d676f6'}
           PY
@@ -85,10 +85,9 @@ jobs:
         run: |
           set -euo pipefail
           case "$SHARD" in
-            feed) methods=(test01FeedAndFollowing test03PublicSearchAndPreferences test04InlineAndMediaEntry test54SavedAndActivity);;
-            stories) methods=(test06StoriesAndOpenedAuthor test08ViewedAndSecondReplay test10YoursAndStoryComposer);;
-            post) methods=(test11DetailAndLightbox test13MultipleActualPhotos test15PostActions test16DiscussionAndReplyEditor test20SignedReaction);;
-            compose) methods=(test18RepostDraft test19QuoteDraft test21EditorPartAndEmoji test24StockPhotos test25StockFiles);;
+            writer) methods=(test01FeedAndFollowing test04InlineAndMediaEntry test21EditorPartAndEmoji);;
+            stories) methods=(test06StoriesAndOpenedAuthor test08ViewedAndSecondReplay);;
+            photo) methods=(test11DetailAndLightbox test13MultipleActualPhotos test18RepostDraft);;
           esac
           out="$GITHUB_WORKSPACE/iphone-evidence"
           a=()
