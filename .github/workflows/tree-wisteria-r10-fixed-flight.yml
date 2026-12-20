@@ -1,0 +1,71 @@
+name: Wisteria R10 fixed-flight proof
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-wisteria-r10-fixed-flight.yml']
+permissions:
+  contents: read
+concurrency:
+  group: tree-r9-actual-main-publication
+  cancel-in-progress: false
+jobs:
+  witness:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    env:
+      R10: assets/tree-birds/tree/reconstruction/r10/wisteria
+      MASTER: assets/tree-birds/tree/reconstruction/r9/wisteria/Master/Wisteria-R9-Fujidana-Rebuilt.blend
+      DOCKERFILE: assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+    steps:
+      - name: Checkout exact single native master and proof sources
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '${{ github.sha }}'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+            /assets/tree-birds/tree/reconstruction/r9/wisteria/Master/Wisteria-R9-Fujidana-Rebuilt.blend
+            /assets/tree-birds/tree/reconstruction/r10/wisteria/
+      - name: Verify immutable native input and build signed Blender runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/wisteria-r10"
+          mkdir -p "$base/input" "$base/out" "$base/docker"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object "$MASTER")" = d770835a83038f4f67ca26807d6bfaf4213f4019
+          test "$(git hash-object "$DOCKERFILE")" = 0a8099dcdebbd979d68df66c19e1918063b63dbf
+          test "$(stat -c%s "$MASTER")" = 104721496
+          printf '%s  %s\n' b46a87e60edb7032f768e84161f7a4c26959bd7b4a16fbe096b873d0ff2401e7 "$MASTER" | sha256sum -c --strict
+          cp "$MASTER" "$base/input/wisteria.blend"
+          cp "$R10/fixed-flight.py" "$R10/review-flight.py" "$base/input/"
+          cp "$DOCKERFILE" "$base/docker/Dockerfile"
+          printf '%s\n' 'RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-pil=11.1.0-5+deb13u4' >> "$base/docker/Dockerfile"
+          docker build --tag wisteria-r10:trixie "$base/docker"
+      - name: Fit camera to every visible native frame and render eight controlled visual witnesses
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/wisteria-r10"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --tmpfs /tmp:rw,size=512m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/out,dst=/out" wisteria-r10:trixie bash -euo pipefail -c '
+              timeout --kill-after=15s 360s blender -b --factory-startup --disable-autoexec -t 2 /input/wisteria.blend \
+                --python-exit-code 17 --python /input/fixed-flight.py -- fit /out
+              timeout --kill-after=15s 870s blender -b --factory-startup --disable-autoexec -t 4 /input/wisteria.blend \
+                --python-exit-code 17 --python /input/fixed-flight.py -- stills /out
+              python3 /input/review-flight.py /out
+            '
+      - name: Preserve generated proof as a short-lived review artifact, without Git push
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Wisteria-R10-fixed-flight-review
+          path: ${{ runner.temp }}/wisteria-r10/out/
+          if-no-files-found: ignore
+          retention-days: 7
+          compression-level: 0
