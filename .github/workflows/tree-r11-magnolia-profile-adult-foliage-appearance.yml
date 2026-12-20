@@ -1,0 +1,574 @@
+name: Show native summer and autumn foliage on the published Magnolia Profile
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r11-magnolia-profile-adult-foliage-appearance.yml']
+
+permissions:
+  contents: read
+concurrency:
+  group: tree-r11-native-visual-proof
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    if: github.event_name == 'push' && github.run_attempt == 1 && github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - name: Read exact published Profile master and signed runtime
+        timeout-minutes: 3
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2; proven R9 and juvenile f3770 runner
+        with:
+          ref: 'e61e1e44f10e8cec011ff05e6fff7f66e6aea969'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/r10/magnolia/Master/Magnolia-R10-Lower-Bough-Succession.blend
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+      - name: Pin all exact inputs and build the proven signed renderer
+        timeout-minutes: 6
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/magnolia-profile-adult-foliage"
+          mkdir -p "$base/input" "$base/render" "$base/docker"
+          dockerfile=assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+          r10=assets/tree-birds/tree/reconstruction/r10/magnolia/Master/Magnolia-R10-Lower-Bough-Succession.blend
+          test "$(git rev-parse HEAD)" = e61e1e44f10e8cec011ff05e6fff7f66e6aea969
+          test "$(git hash-object --no-filters "$dockerfile")" = 0a8099dcdebbd979d68df66c19e1918063b63dbf
+          pin() {
+            name="$1"; file="$2"; bytes="$3"; blob="$4"; sha="$5"
+            test "$(git hash-object --no-filters "$file")" = "$blob"
+            test "$(stat -c %s "$file")" = "$bytes"
+            printf '%s  %s\n' "$sha" "$file" | sha256sum -c --strict
+            cp "$file" "$base/input/$name.blend"
+          }
+          pin r10 "$r10" 103964138 fe4bbe439e58b1a793a4e696d2ec31e64f81e1a4 9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7
+          cp "$dockerfile" "$base/docker/Dockerfile"
+          printf '%s\n' 'RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-pil=11.1.0-5+deb13u4' >> "$base/docker/Dockerfile"
+          docker build --platform linux/amd64 --tag magnolia-r11-visual:trixie "$base/docker"
+          cat > "$base/input/render.py" <<'NATIVE_RENDER'
+
+          """One signed-runtime, original-camera R10 Magnolia adult season still; never saves .blend."""
+          from hashlib import file_digest,sha256
+          from collections import Counter
+          import json
+          import sys
+          from pathlib import Path
+
+          import bpy
+          from mathutils import Vector
+          import numpy as np
+
+
+          def class_period(projection, mode):
+              p=np.asarray(projection,dtype=float)
+              if p.shape!=(4,4) or not np.isfinite(p).all():
+                  raise ValueError("invalid native camera projection")
+              expected={"ORTHO":np.array([0.,0.,0.,1.]),"PERSP":np.array([0.,0.,-1.,0.])}
+              if mode not in expected or not np.allclose(p[3],expected[mode],rtol=0,atol=1e-7):
+                  raise ValueError("reported native camera class disagrees with its projection matrix")
+              return p
+
+          def camera_ray(mode,projection,camera_to_world,ndc_xy):
+              """Return the optical origin, actual near/far clipping endpoints and unit direction."""
+              p=class_period(projection,mode)
+              tw=np.asarray(camera_to_world,dtype=float)
+              uv=np.asarray(ndc_xy,dtype=float)
+              if tw.shape!=(4,4) or uv.shape!=(2,) or not np.isfinite(tw).all() or not np.isfinite(uv).all():
+                  raise ValueError("invalid native camera geometry")
+              if not np.allclose(tw[:3,:3].T@tw[:3,:3],np.eye(3),rtol=0.,atol=3e-6):
+                  raise ValueError("expected a rigid original camera pose")
+              pv=tw@np.linalg.inv(p)
+              xyz=[]
+              for depth in (-1.,1.):
+                  h=pv@np.r_[uv,depth,1.]
+                  if not np.isfinite(h).all() or abs(h[3])<1e-10:
+                      raise ValueError("invalid finite native clipping endpoint")
+                  xyz.append(h[:3]/h[3])
+              near,far=xyz
+              unit=(far-near)/np.linalg.norm(far-near)
+              if mode=="ORTHO":
+                  optical=near
+                  if not np.allclose(unit,-tw[:3,2],atol=3e-6,rtol=0.):
+                      raise ValueError("orthographic rays must be parallel to original camera forward")
+              else:
+                  optical=tw[:3,3]
+                  if np.linalg.norm(np.cross(unit,near-optical))>1e-6:
+                      raise ValueError("perspective rays must pass through the original camera center")
+              return optical,near,far,unit
+
+          phase,variation=sys.argv[sys.argv.index("--")+1:]
+          frame={'autumn': 9825, 'summer': 9721}[variation]
+          assert phase in ("inspect","render","preflight") and bpy.app.version==(4,3,2)
+          PARENT="e61e1e44f10e8cec011ff05e6fff7f66e6aea969"
+          SHA="9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7"
+          BLOB="fe4bbe439e58b1a793a4e696d2ec31e64f81e1a4"
+          master=Path(bpy.data.filepath)
+          assert master.name in ("r10.blend","Magnolia-R10.blend") and master.stat().st_size==103964138
+          with master.open("rb") as f:
+              assert file_digest(f,"sha256").hexdigest()==SHA
+          s=bpy.data.scenes["04 • Anuxeve | Light-trained form"]
+          bpy.context.window.scene=s
+          s.frame_set(frame)
+          r=s.render
+          assert r.engine=="CYCLES" and (r.resolution_x,r.resolution_y)==(752,1482)
+          assert bpy.context.view_layer.name=="ViewLayer"
+          assert s.camera is not None and s.camera.name=="Grove • full profile"
+          assert s.world and s.world.name=="Meadow • cool skylight"
+          assert not s.use_nodes and r.film_transparent
+          assert s.view_settings.view_transform=="AgX"
+          d=bpy.context.evaluated_depsgraph_get()
+          cam=s.camera.evaluated_get(d)
+          # Class and exact output projection are measured at both native dates.
+          assert cam.data.type=="ORTHO"
+          dims=(203,400)
+          world=np.asarray(cam.matrix_world,dtype=float)
+          raster_p=class_period(cam.calc_matrix_camera(d,x=dims[0],y=dims[1],scale_x=r.pixel_aspect_x,scale_y=r.pixel_aspect_y),cam.data.type)
+          actual_projection=raster_p@np.linalg.inv(world)
+          def project_native(co):
+              xyzw=actual_projection@np.r_[np.asarray(co,dtype=float),1.]
+              if not np.isfinite(xyzw).all() or abs(xyzw[3])<=1.e-10:
+                  raise ValueError("could not project exact native trunk")
+              return xyzw[:3]/xyzw[3]
+
+          trunk,=[x for x in s.objects if x.get("V67 ID")=="trunk"]
+          assert trunk.name=="P / trunk"
+          o=trunk.evaluated_get(d)
+          assert not o.hide_render and o.visible_camera
+          raw=np.empty(len(o.data.vertices)*3,dtype="<f4")
+          o.data.vertices.foreach_get("co",raw)
+          mat=np.asarray(o.matrix_world,dtype=float)
+          vv=raw.reshape(-1,3)@mat[:3,:3].T+mat[:3,3]
+          assert 6.5<np.ptp(vv[:,2])<20.
+          witnesses=[]
+          for desired_z in (1.4,1.83,2.27,2.71,3.18,3.65,4.06,4.44,4.84):
+              ids=np.argsort(np.abs(vv[:,2]-desired_z))[:22]
+              center=Vector(np.median(vv[ids],axis=0))
+              projected=project_native(center)
+              if not (-1.<projected[2]<1.):
+                  continue
+              _,near,far,unit=camera_ray(cam.data.type,raster_p,world,projected[:2])
+              # A real orthographic sample starts at its independent near-plane point,
+              # never at the camera object. Respect both native clipping planes.
+              limit=min(float(np.linalg.norm(far-near)),float(np.linalg.norm(np.asarray(center)-near))+.3)
+              if limit<=.001: continue
+              ok,hit,_,_,obj,_=s.ray_cast(d,Vector(near),Vector(unit),distance=limit)
+              if not ok or obj.original.name!=trunk.name:
+                  continue
+              q=project_native(hit)
+              if not (np.max(np.abs(q[:2]))<.92 and -1.<q[2]<1.):
+                  continue
+              if np.max(np.abs(q[:2]-projected[:2]))>1e-5:
+                  raise ValueError("exact raster-ray hit did not project back onto its native witness")
+              px=[float((q[0]+1.)*dims[0]/2.),float((1.-q[1])*dims[1]/2.)]
+              if all(abs(row["profile_px"][1]-px[1])>=7 for row in witnesses):
+                  witnesses.append({"profile_px":px,"native_hit_world_m":list(hit),"stem_id":obj.original.name})
+          assert len(witnesses)>=5,("not enough original native trunk witnesses",len(witnesses))
+          live={"P / Leaf • living calendar","Profile / Soft terminal leaves","Profile / Nursery flush"}
+          floral={"P / Flower • before leaves","Profile / Side flowers","Profile / Early cups"}
+          floor="04 · Afterlight / annual floor record"
+          organ=Counter({"foliage":0,"flower":0,"ground_litter":0,"crown_zone":0,"near_grade":0})
+          zones=set()
+          grade=[]
+          for it in d.object_instances:
+              if not it.is_instance or it.parent is None:continue
+              name=it.parent.original.name
+              if name in floral:
+                  organ["flower"]+=1;continue
+              if name==floor:
+                  organ["ground_litter"]+=1;grade.append(it.matrix_world.translation.z);continue
+              if name not in live:continue
+              organ["foliage"]+=1
+              loc=np.asarray(it.matrix_world.translation,dtype=float)
+              if loc[2]<.25:organ["near_grade"]+=1
+              if loc[2]<=2.:continue
+              q=project_native(loc)
+              if np.max(np.abs(q[:2]))>=1. or not -1.<q[2]<1.:continue
+              x,y=int((q[0]+1.)*dims[0]/2.),int((1.-q[1])*dims[1]/2.)
+              zones.add((x//12,y//12));organ["crown_zone"]+=1
+          assert len(zones)>=25 and organ["crown_zone"]>=3000
+          expected={'autumn': {'crown_zone': 23695, 'flower': 0, 'foliage': 24719, 'ground_litter': 0, 'near_grade': 992}, 'summer': {'crown_zone': 29536, 'flower': 0, 'foliage': 29570, 'ground_litter': 16, 'near_grade': 0}}
+          assert all(organ[k]==n for k,n in expected[variation].items()),(variation,organ)
+          ground={"reference":"native 04 Afterlight annual floor record separate from Profile tray",
+                  "litter_count":len(grade),"litter_z_m_bounds":[min(grade),max(grade)] if grade else None}
+          assert all(-.08<z<.07 for z in grade)
+          near_root=vv[vv[:,2]<=vv[:,2].min()+.30]
+          assert len(near_root)>=16
+          root={"vertices":len(near_root),"world_xyz_sha256":sha256(near_root.astype("<f8").tobytes()).hexdigest(),
+                "center_world_m":np.mean(near_root,axis=0).tolist()}
+          flares=[]
+          for index in range(9):
+              obj=s.objects["P / Root flare %02d" % index]
+              eo=obj.evaluated_get(d)
+              assert obj.type=="MESH" and len(eo.data.vertices)
+              xy=np.empty(len(eo.data.vertices)*3,dtype="<f4")
+              eo.data.vertices.foreach_get("co",xy)
+              flares.append({"object":obj.name,"vertices":len(eo.data.vertices),
+                             "mesh_sample_sha256":sha256(xy.tobytes()).hexdigest(),"matrix":[list(q) for q in eo.matrix_world],
+                             "camera_visible":bool(not eo.hide_render and eo.visible_camera)})
+          lights=[]
+          for obj in s.objects:
+              if obj.type!="LIGHT":continue
+              light=obj.evaluated_get(d)
+              lights.append((light.name,light.data.type,light.data.energy,tuple(light.data.color),
+                        tuple(tuple(float(x) for x in row) for row in light.matrix_world),bool(light.hide_render)))
+          lights.sort()
+
+          def shade_inventory(deps):
+              """Pin the active world and material shader wiring/defaults, not evaluated lighting."""
+              cache={}
+              def setting(v):
+                  if isinstance(v,(bool,int,float,str)) or v is None:
+                      return v
+                  if isinstance(v,bpy.types.ID):
+                      return [v.bl_rna.identifier,v.name]
+                  if hasattr(v,"__iter__"):
+                      return [setting(q) for q in v]
+                  return type(v).__name__
+              def graph(tree):
+                  if not tree: return None
+                  if tree.as_pointer() in cache: return {"shared_shader_group":tree.name}
+                  cache[tree.as_pointer()]=True
+                  return {"name":tree.name,
+                      "nodes":[{"name":n.name,"kind":n.bl_idname,"mute":bool(n.mute),
+                                "input_defaults":[[o.identifier,setting(o.default_value)] for o in n.inputs if hasattr(o,"default_value")],
+                                "settings":{k:setting(getattr(n,k)) for k in ("operation","blend_type","noise_dimensions","normalize","use_clamp","interpolation","extension") if hasattr(n,k)},
+                                "ramp":([n.color_ramp.interpolation,[[e.position,list(e.color)] for e in n.color_ramp.elements]] if hasattr(n,"color_ramp") else None),
+                                "image":([n.image.name,n.image.source,n.image.colorspace_settings.name,list(n.image.size)] if getattr(n,"image",None) else None),
+                                "group":graph(n.node_tree) if n.type=="GROUP" and n.node_tree else None}
+                               for n in sorted(tree.nodes,key=lambda v:v.name)],
+                      "links":sorted([q.from_node.name,q.from_socket.identifier,q.to_node.name,q.to_socket.identifier] for q in tree.links)}
+              mats={x.original.name:x.original for x in deps.ids if isinstance(x,bpy.types.Material)}
+              w=s.world
+              world=[w.name,tuple(w.color),graph(w.node_tree) if w.use_nodes else None]
+              rows=[]
+              for k,m in sorted(mats.items()):
+                  rows.append([k,bool(m.use_nodes),tuple(m.diffuse_color),
+                               [getattr(m,n,None) for n in ("surface_render_method","use_transparency_overlap")],
+                               graph(m.node_tree) if m.use_nodes else None])
+              state={"materials":rows,"world":world}
+              dig=sha256(json.dumps(state,sort_keys=True).encode()).hexdigest()
+              return {"active_materials":len(rows),"shader_inputs_sha256":dig,
+                      "world_shader_sha256":sha256(json.dumps(world,sort_keys=True).encode()).hexdigest()}
+
+          original={"variation":variation,"asset_commit":PARENT,"asset_sha256":SHA,"asset_git_blob":BLOB,"asset_bytes":master.stat().st_size,
+            "scene":s.name,"frame":s.frame_current,"original_camera":cam.original.name,"view_layer":bpy.context.view_layer.name,
+            "native_camera_matrix_world":[list(q) for q in cam.matrix_world],
+            "native_camera_optics":{k:getattr(cam.data,k) for k in ("lens","type","shift_x","shift_y","sensor_fit","sensor_width","sensor_height","clip_start","clip_end","ortho_scale")},
+            "native_ray_model":"parallel native near-to-far clip segment","native_raster_projection":raster_p.tolist(),
+            "native_view":{"transform":s.view_settings.view_transform,"look":s.view_settings.look,
+                           "exposure":s.view_settings.exposure,"gamma":s.view_settings.gamma},
+            "native_active_shading":shade_inventory(d),
+            "authored_world":s.world.name,"authored_film_transparent":r.film_transparent,"authored_lights":lights,
+            "native_root_collar":root,"original_root_flares":flares,
+            "native_season_donor_parts":dict(organ),"on_screen_crown_foliage_tiles_12px":sorted(zones),"native_floor_litter":ground,
+            "active_trunk_hit_witnesses":witnesses,"native_source_resolution":[r.resolution_x,r.resolution_y],
+            "native_crop_expected_dimensions":list(dims),"blender":bpy.app.version_string,"source_saved":False}
+          # Round-trip makes tuple/list formatting unambiguous across fresh Blender runs.
+          original=json.loads(json.dumps(original,sort_keys=True))
+          out=Path("/render")
+          receipt=out/(variation+".original-camera.json")
+          print("MAGNOLIA_PROFILE_ADULT_FOLIAGE_ORIGINAL "+json.dumps(original,sort_keys=True),flush=True)
+          if phase=="preflight":
+              pass
+          elif phase=="inspect":
+              with receipt.open("x") as f:
+                  json.dump(original,f,indent=2,sort_keys=True);f.write("\n")
+          else:
+              assert original==json.loads(receipt.read_text()),"original native framing, lights or evaluated stem witnesses differed"
+              assert not (out/(variation+"-Profile-f"+str(frame)+".native.png")).exists()
+              # Change render throughput only; no camera, light, world, compositor,
+              # active scene dependency, material or color/view transform is edited.
+              r.resolution_percentage=27
+              assert (r.resolution_x*27//100,r.resolution_y*27//100)==dims
+              r.use_stamp=False
+              r.use_persistent_data=False
+              r.threads_mode="FIXED";r.threads=2
+              r.image_settings.file_format="PNG";r.image_settings.color_mode="RGBA";r.image_settings.color_depth="8"
+              r.filepath=str(out/(variation+"-Profile-f"+str(frame)+".native.png"))
+              c=s.cycles;c.device="CPU";c.samples=12;c.seed=29;c.use_animated_seed=False;c.use_denoising=False;c.max_bounces=4
+              assert bpy.context.scene.camera==s.camera and s.camera.name==original["original_camera"]
+              assert bpy.ops.render.render(write_still=True,layer=bpy.context.view_layer.name)=={"FINISHED"}
+              assert Path(r.filepath).is_file()
+              print("MAGNOLIA_PROFILE_ADULT_FOLIAGE_NATIVE_RENDER_DONE",variation,flush=True)
+          NATIVE_RENDER
+          cat > "$base/input/verify.py" <<'PIXEL_GATE'
+
+          """Validate finished native PNGs; copy only unchanged accepted native output."""
+          import argparse
+          from hashlib import file_digest
+          import json
+          from pathlib import Path
+          import shutil
+
+          NATIVE_PHASE_PINS={'autumn': {'authored_lights': [['Fill', 'AREA', 590.0, [1.0, 0.8799999952316284, 0.7870000004768372], [[-0.789352297782898, -0.4552273750305176, 0.4119357168674469, 3.5], [0.6139405369758606, -0.585292398929596, 0.5296317934989929, 4.5], [-4.149172028178327e-08, 0.67097008228302, 0.7414844036102295, 11.300000190734863], [0.0, 0.0, 0.0, 1.0]], False], ['Key', 'AREA', 240.0, [1.0, 0.8370000123977661, 0.6859999895095825], [[0.6332377791404724, 0.5618162155151367, -0.5323273539543152, -5.5], [-0.7739573121070862, 0.459667831659317, -0.4355405867099762, -4.5], [-2.9331616246963677e-08, 0.6877993941307068, 0.7259008288383484, 12.5], [0.0, 0.0, 0.0, 1.0]], False], ['Raking daylight', 'SUN', 3.6714999675750732, [1.0, 0.7814499735832214, 0.5262500047683716], [[0.5004903674125671, -0.34850093722343445, 0.7925001382827759, 0.0], [0.8657420873641968, 0.20147037506103516, -0.4581487774848938, 0.0], [-2.0295546576676315e-08, 0.9153997898101807, 0.40254589915275574, 0.0], [0.0, 0.0, 0.0, 1.0]], False]], 'frame': 9825, 'native_camera_matrix_world': [[1.0, 0.0, 0.0, -1.7511959075927734], [0.0, 0.2756374478340149, -0.9612616896629333, -21.979331970214844], [0.0, 0.9612616896629333, 0.2756374478340149, 12.552659034729004], [0.0, 0.0, 0.0, 1.0]], 'native_camera_optics': {'clip_end': 1000.0, 'clip_start': 0.10000000149011612, 'lens': 50.0, 'ortho_scale': 15.15999984741211, 'sensor_fit': 'VERTICAL', 'sensor_height': 24.0, 'sensor_width': 36.0, 'shift_x': 0.003000000026077032, 'shift_y': 0.016499999910593033, 'type': 'ORTHO'}, 'native_raster_projection': [[0.25995296239852905, 0.0, 0.0, -0.011822632513940334], [0.0, 0.13192611932754517, 0.0, -0.03300005570054054], [0.0, 0.0, -0.0020001998636871576, -1.0001999139785767], [0.0, 0.0, 0.0, 1.0]]}, 'summer': {'authored_lights': [['Fill', 'AREA', 590.0, [1.0, 0.8799999952316284, 0.7870000004768372], [[-0.789352297782898, -0.4552273750305176, 0.4119357168674469, 3.5], [0.6139405369758606, -0.585292398929596, 0.5296317934989929, 4.5], [-4.149172028178327e-08, 0.67097008228302, 0.7414844036102295, 11.300000190734863], [0.0, 0.0, 0.0, 1.0]], False], ['Key', 'AREA', 240.0, [1.0, 0.8370000123977661, 0.6859999895095825], [[0.6332377791404724, 0.5618162155151367, -0.5323273539543152, -5.5], [-0.7739573121070862, 0.459667831659317, -0.4355405867099762, -4.5], [-2.9331616246963677e-08, 0.6877993941307068, 0.7259008288383484, 12.5], [0.0, 0.0, 0.0, 1.0]], False], ['Raking daylight', 'SUN', 3.75, [1.0, 0.8899999856948853, 0.7350000143051147], [[0.5004903674125671, -0.5097085237503052, 0.6997904181480408, 0.0], [0.8657420873641968, 0.2946653962135315, -0.40455275774002075, 0.0], [-2.0295546576676315e-08, 0.8083127737045288, 0.588753342628479, 0.0], [0.0, 0.0, 0.0, 1.0]], False]], 'frame': 9721, 'native_camera_matrix_world': [[1.0, 0.0, 0.0, -1.7511959075927734], [0.0, 0.2756374478340149, -0.9612616896629333, -21.979331970214844], [0.0, 0.9612616896629333, 0.2756374478340149, 12.552659034729004], [0.0, 0.0, 0.0, 1.0]], 'native_camera_optics': {'clip_end': 1000.0, 'clip_start': 0.10000000149011612, 'lens': 50.0, 'ortho_scale': 15.15999984741211, 'sensor_fit': 'VERTICAL', 'sensor_height': 24.0, 'sensor_width': 36.0, 'shift_x': 0.003000000026077032, 'shift_y': 0.016499999910593033, 'type': 'ORTHO'}, 'native_raster_projection': [[0.25995296239852905, 0.0, 0.0, -0.011822632513940334], [0.0, 0.13192611932754517, 0.0, -0.03300005570054054], [0.0, 0.0, -0.0020001998636871576, -1.0001999139785767], [0.0, 0.0, 0.0, 1.0]]}}
+          NATIVE_FRAME_MAP={'autumn': 9825, 'summer': 9721}
+          NATIVE_COHORT_PINS={'autumn': {'crown_zone': 23695, 'flower': 0, 'foliage': 24719, 'ground_litter': 0, 'near_grade': 992}, 'summer': {'crown_zone': 29536, 'flower': 0, 'foliage': 29570, 'ground_litter': 16, 'near_grade': 0}}
+          NATIVE_REFERENCE={'autumn': {'autumn_cover_mean': 0.9892609513115345, 'autumn_front_mean': 0.6066613693885297, 'frame': 9825, 'native_day': 286.0, 'screened_crown_zone_at_least_2m_above_scene_origin': 23695, 'warm_cover_over_0p9_count': 22858}, 'field_proof_method': 'Each selected original organ point is sampled using an unsaved Geometry Node duplicate with identical final selector and one output redirected before instancing. Actual original per-emitter native counts were reproduced exactly; both original graphs remained untouched.', 'later_separate_floor_observation': {'frame': 9866, 'native_day': 327, 'qualification': 'This later frame is not in the two-image recipe and does not establish real soil contact.', 'separate_visible_floor_litter_instances': 73, 'standing_or_falling_leaves': 0}, 'provenance': {'inspect_adult_foliage_calendar.py': '0b81667a6d6c8c699695178682a920e7605ba88689fa6f4d41499543f0558b2a', 'native-adult-foliage-calendar.log': 'e418edca2609c29632d3af611507d149231442007a04ad8f73d488c868f512ae', 'native-adult-leaf-point-field.log': 'f08257a82ed9291bb214bb551a2122f9dcb4bd2021658695b1d3ec7f2e5eaa9b', 'probe_adult_leaf_field.py': 'da58d53783dfe135a6d187b9f6de37bf97b5415db046788cae55e142a4939c9a'}, 'species_context': {'reason': 'Saucer magnolia has dark green summer blades that turn yellow-brown before abscission.', 'source': 'https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/'}, 'summer': {'autumn_cover_mean': 0.0, 'autumn_front_mean': 0.0, 'frame': 9721, 'native_day': 182.0, 'screened_crown_zone_at_least_2m_above_scene_origin': 29536, 'warm_cover_over_0p9_count': 0}}
+          from PIL import Image,ImageDraw
+          import numpy as np
+
+          def sha(p):
+              with p.open("rb") as f:
+                  return file_digest(f,"sha256").hexdigest()
+
+          def proof(path,meta,variant):
+              if not path.is_file() or not 2000<=path.stat().st_size<=2_000_000:
+                  raise ValueError("no eligible native PNG bytes")
+              with Image.open(path) as p:
+                  if p.format!="PNG":
+                      raise ValueError("native result is not PNG")
+                  p.verify()
+              with Image.open(path) as p:
+                  x=np.asarray(p.convert("RGBA"),dtype=float)
+              shape=(400,203,4)
+              if x.shape!=shape or meta["native_crop_expected_dimensions"]!=[203,400]:
+                  raise ValueError("native camera framing dimensions did not survive")
+              frames=NATIVE_FRAME_MAP
+              if (meta["scene"],meta["frame"],meta["original_camera"],meta["view_layer"],meta["asset_sha256"],meta["variation"])!=(
+                    "04 • Anuxeve | Light-trained form",frames[variant],"Grove • full profile","ViewLayer",
+                    "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",variant):
+                  raise ValueError("unexpected date, lens, active scene, or asset provenance")
+              alb=x[:,:,:3]@np.array([.2126,.7152,.0722])
+              a=x[:,:,3]
+              seen=float(np.mean(a>24))
+              # Neutral-paper composition is used for numeric visibility only. The native
+              # transparent output is never edited, normalized, cropped or composited.
+              gray=alb*(a/255.)+237.*(1.-a/255.)
+              if seen<=.001 or float(np.std(gray))<=1.2:
+                  raise ValueError("effectively blank native output")
+              checks=[]
+              for hit in meta["active_trunk_hit_witnesses"]:
+                  if hit["stem_id"]!="P / trunk":
+                      raise ValueError("unverified active native stem witness")
+                  x0,y0=np.rint(hit["profile_px"]).astype(int)
+                  if x0<9 or x0>=194 or y0<9 or y0>=391:
+                      raise ValueError("native ray witness outside testable interior")
+                  inner=(slice(y0-2,y0+3),slice(x0-2,x0+3))
+                  area=a[inner]>96
+                  center=alb[inner][area]
+                  ring_a=a[y0-8:y0+9,x0-8:x0+9].copy()
+                  ring_image=gray[y0-8:y0+9,x0-8:x0+9]
+                  keep=np.ones((17,17),dtype=bool);keep[5:12,5:12]=False
+                  if not len(center):
+                      checks.append({"xy":[int(x0),int(y0)],"passes":False,"stem_px":0})
+                      continue
+                  mid=float(np.median(center))
+                  # Accept either a visible alpha silhouette boundary, or sufficient
+                  # native luminance contrast against the nearby opaque context.
+                  matte_fraction=float(np.mean(ring_a[keep]<32))
+                  around=float(np.median(ring_image[keep]))
+                  passes=5.<mid<249. and (matte_fraction>=.1 or abs(mid-around)>6.)
+                  checks.append({"xy":[int(x0),int(y0)],"passes":bool(passes),"stem_px":int(len(center)),
+                                 "luma_median":mid,"transparent_surround":matte_fraction})
+              passed=sum(i["passes"] for i in checks)
+              if len(checks)<5 or passed < max(4,(len(checks)+1)//2):
+                  raise ValueError(f"only {passed}/{len(checks)} projected actual stem positions were visibly legible")
+              return {"png_resolution":[203,400],"native_alpha_coverage":seen,
+                      "neutral_numeric_luma_stddev":float(np.std(gray)),"actual_stem_witnesses_visible":passed,
+                      "actual_stem_witnesses_total":len(checks),"stem_pixel_checks":checks}
+
+
+          def root_pixel(meta):
+              p=np.asarray(meta["native_raster_projection"],dtype=float)
+              camera_world=np.asarray(meta["native_camera_matrix_world"],dtype=float)
+              root=np.r_[meta["native_root_collar"]["center_world_m"],1.]
+              c=p@np.linalg.inv(camera_world)@root
+              if abs(c[3])<1e-9: raise ValueError("invalid projected root")
+              return np.asarray([(c[0]/c[3]+1.)*101.5,(1.-c[1]/c[3])*200.])
+
+          def native_settings_equal(a,b):
+              if isinstance(a,dict): return isinstance(b,dict) and set(a)==set(b) and all(native_settings_equal(a[k],b[k]) for k in a)
+              if isinstance(a,list): return isinstance(b,list) and len(a)==len(b) and all(native_settings_equal(x,y) for x,y in zip(a,b))
+              if isinstance(a,(int,float)) and not isinstance(a,bool): return isinstance(b,(int,float)) and not isinstance(b,bool) and abs(a-b)<=3.e-6
+              return type(a) is type(b) and a==b
+
+          def visible_leaf_evidence(rgba,tiles,root_xy,phase):
+              x0,y0=np.rint(root_xy).astype(int)
+              a=np.asarray(rgba,dtype=float)
+              if a.shape!=(400,203,4):
+                  raise ValueError("wrong native Profile RGBA size")
+              shades=[]; warmed=[]
+              for tx,ty in sorted(set(map(tuple,tiles))):
+                  if not (0<=tx<17 and 0<=ty<34):raise ValueError("out-of-crop projected foliage tile")
+                  if (ty+1)*12>y0-20:continue
+                  sl=(slice(ty*12,(ty+1)*12),slice(tx*12,(tx+1)*12))
+                  r,g,b,alpha=np.moveaxis(a[sl],-1,0)
+                  vis=alpha>100
+                  green=vis&(g>=r+7.)&(g>=b+11.)&(g>=39.)
+                  ochre=vis&(r>=g+7.)&(g>=b+11.)&(r>=64.)&(g>=39.)&(g>=.43*r)
+                  row=[tx,ty,int(np.count_nonzero(green)),int(np.count_nonzero(ochre))]
+                  if row[2]+row[3]>0:shades.append(row)
+                  if row[3]>=4:warmed.append((tx,ty))
+              green=sum(row[2] for row in shades)
+              ochre=sum(row[3] for row in shades)
+              probability=ochre/max(green+ochre,1)
+              if green+ochre<500 or len(shades)<15:
+                  raise ValueError("too little independently projected leaf-color coverage")
+              if phase=="summer" and (green<420 or probability>.34):
+                  raise ValueError(f"native summer green not supported: {green} green, {ochre} ochre")
+              if phase=="autumn" and (ochre<250 or probability<.29 or len(warmed)<12 or len({x for x,_ in warmed})<3):
+                  raise ValueError(f"native autumn foliage not visibly yellow-brown: {green} green, {ochre} ochre, {len(warmed)} warm tiles")
+              return {"green_pixel_support":green,"yellow_brown_pixel_support":ochre,"warm_fraction_of_classified_visible_leaf_pixels":probability,
+                      "warmer_tiles":len(warmed),"qualification":"Filtered pixels projected from the native live foliage cohort; not leaf IDs or exact per-leaf measured colors."}
+
+          def compare_foliage_pixels(first_rgba,last_rgba,first_tiles,last_tiles,first_root,last_root):
+              first=visible_leaf_evidence(first_rgba,first_tiles,first_root,"summer")
+              last=visible_leaf_evidence(last_rgba,last_tiles,last_root,"autumn")
+              delta=last["warm_fraction_of_classified_visible_leaf_pixels"]-first["warm_fraction_of_classified_visible_leaf_pixels"]
+              if delta<.14:
+                  raise ValueError(f"autumn does not visibly increase yellow-brown foliage in the native crop: {delta}")
+              return {"summer":first,"autumn":last,"warm_fraction_increase":delta,
+                      "qualification":"Per-date authored sun/optics vary; both panels need native leaf palette and foreground support. This is not a matched-light or annual-motion proof."}
+
+          def matched_metadata(before,after):
+              stable=("scene","original_camera","view_layer","native_view","authored_world","authored_film_transparent",
+                      "native_source_resolution","native_crop_expected_dimensions","asset_sha256","asset_bytes","asset_commit",
+                      "asset_git_blob","original_root_flares","native_camera_matrix_world","native_camera_optics","native_raster_projection")
+              mismatches=[k for k in stable if before[k]!=after[k]]
+              if before["native_active_shading"]["world_shader_sha256"]!=after["native_active_shading"]["world_shader_sha256"]:
+                  mismatches.append("world shader")
+              if mismatches:raise ValueError(f"unexpectedly changed stable native controls: {mismatches}")
+              if len(before["original_root_flares"])!=9 or not all(o["camera_visible"] for o in before["original_root_flares"]):
+                  raise ValueError("all nine original root flares are required")
+              a=np.asarray(before["native_root_collar"]["center_world_m"])
+              b=np.asarray(after["native_root_collar"]["center_world_m"])
+              drift_mm=float(np.linalg.norm(b-a)*1000.)
+              px0,px1=root_pixel(before),root_pixel(after)
+              if before["native_root_collar"]["vertices"]!=after["native_root_collar"]["vertices"] or not before["native_root_collar"]["vertices"]>=16 or drift_mm>.5 or np.linalg.norm(px1-px0)>.2:
+                  raise ValueError("root/ground-base registration not plausible for the same adult")
+              for m,v in [(before,"summer"),(after,"autumn")]:
+                  pin=NATIVE_PHASE_PINS[v]
+                  if not all(k in m and native_settings_equal(val,m[k]) for k,val in pin.items()):
+                      raise ValueError(f"{v} did not reproduce exact authored optics/lights")
+                  oc=m["native_season_donor_parts"]
+                  if not all(oc[k]==n for k,n in NATIVE_COHORT_PINS[v].items()):
+                      raise ValueError("native foliage/ground-litter counts did not reproduce")
+              return {"same_original_Grove_optics_and_pose":True,"original_root_flares_exact":True,
+                      "lower_collar_native_centroid_delta_mm":drift_mm,"root_px":[px0.tolist(),px1.tolist()],
+                      "raking_daylight_changes_with_authored_season":True,"pre_render_selected_point_field_evidence":NATIVE_REFERENCE,
+                      "qualifier":"Authentic authored appearances. Original Grove framing matches; the original sun changes. Not an equal-light or a full-year biological comparison."}
+
+          def matched(before,after,rgba_before,rgba_after):
+              result=matched_metadata(before,after)
+              x,y=np.rint(root_pixel(before)).astype(int)
+              root_area=(slice(y-10,y+15),slice(x-16,x+17))
+              mask=[(np.asarray(i)[:,:,3]>72)[root_area] for i in (rgba_before,rgba_after)]
+              iou=float(np.count_nonzero(mask[0]&mask[1])/max(1,np.count_nonzero(mask[0]|mask[1])))
+              if min(np.count_nonzero(m) for m in mask)<16 or iou<.65:raise ValueError("authored root/base visibility has shifted outside its control")
+              color=compare_foliage_pixels(rgba_before,rgba_after,before["on_screen_crown_foliage_tiles_12px"],after["on_screen_crown_foliage_tiles_12px"],*result["root_px"])
+              return {**result,"registered_root_alpha_iou":iou,"color_evidence":color}
+
+          def filename(v):
+              return v+"-Profile-f"+str(NATIVE_FRAME_MAP[v])+".native.png"
+
+          def main():
+              ap=argparse.ArgumentParser()
+              ap.add_argument("--render",type=Path,required=True)
+              ap.add_argument("--accepted",type=Path)
+              ap.add_argument("--inspect-only",action="store_true")
+              a=ap.parse_args()
+              if a.inspect_only:
+                  pair=[json.loads((a.render/(v+".original-camera.json")).read_text()) for v in ("summer","autumn")]
+                  print("MAGNOLIA_PROFILE_ADULT_FOLIAGE_PINNED_INPUTS",json.dumps(matched_metadata(*pair),sort_keys=True),flush=True)
+                  return
+              if not a.accepted:
+                  raise ValueError("fresh accepted directory required")
+              claims={}
+              frames={}
+              for variant in ("summer","autumn"):
+                  meta=json.loads((a.render/(variant+".original-camera.json")).read_text())
+                  p=a.render/filename(variant)
+                  gate=proof(p,meta,variant)
+                  if gate["actual_stem_witnesses_visible"]<4:
+                      raise ValueError("source native pixels did not pass the stem witness gate")
+                  claims[variant]={"original":meta,"automatic_visibility":gate,"native_png_sha256":sha(p),
+                                   "native_png_bytes":p.stat().st_size}
+                  with Image.open(p) as im:
+                      frames[variant]=im.convert("RGBA")
+              compare=matched(claims["summer"]["original"],claims["autumn"]["original"],frames["summer"],frames["autumn"])
+              paper=(238,236,229)
+              board=Image.new("RGB",(442,465),paper)
+              d=ImageDraw.Draw(board)
+              d.text((12,10),"Adult Magnolia Profile  |  Original Grove camera",fill=(37,39,37))
+              d.text((12,27),"Same native framing. Original seasonal light. No retouch.",fill=(70,69,62))
+              for variant,x in (("summer",12),("autumn",227)):
+                  pic=frames[variant]
+                  board.paste(pic,(x,43),pic.getchannel("A"))
+                  d.text((x,448),(("Summer green" if variant=="summer" else "Autumn turn")+" / f"+str(NATIVE_FRAME_MAP[variant])),fill=(37,39,37))
+              a.accepted.mkdir(exist_ok=False)
+              for variant in frames:
+                  name=filename(variant)
+                  shutil.copyfile(a.render/name,a.accepted/name)
+                  assert sha(a.accepted/name)==claims[variant]["native_png_sha256"]
+              sheet=a.accepted/"Magnolia-Profile-adult-foliage-native-appearances.png"
+              board.save(sheet,format="PNG",optimize=True)
+              receipt={"schema":"anuxeve.magnolia-native-adult-foliage-profile-appearance.v1",
+                       "native_per_date_controls":compare,"native_inputs_and_stills":claims,
+                       "comparison_sheet":{"sha256":sha(sheet),"bytes":sheet.stat().st_size,
+                         "handling":"Full native rasters, neutral paper behind their original alpha, external panel labels only. Original RGBA PNGs are preserved unchanged."},
+                       "scope":"Two direct low-resolution adult Profile stills from the same published R10 master. Native adult summer and autumn foliage dates only; not a continuous seasonal or app/device claim.",
+                       "render":{"samples":12,"max_bounces":4,"denoised":False,"native_camera":"Grove • full profile"},
+                       "source_master_saved":False}
+              with (a.accepted/"Magnolia-Profile-adult-foliage-native-appearances.receipt.json").open("x") as f:
+                  json.dump(receipt,f,indent=2,sort_keys=True);f.write("\n")
+              print("MAGNOLIA_PROFILE_ADULT_FOLIAGE_PAIR_ADMITTED",receipt["comparison_sheet"]["sha256"],receipt["comparison_sheet"]["bytes"],flush=True)
+
+          if __name__=="__main__": main()
+          PIXEL_GATE
+      - name: Verify native foliage and controls, then render two authored appearances
+        id: proof
+        timeout-minutes: 11
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/magnolia-profile-adult-foliage"
+          avail="$(awk '$1=="MemTotal:" { print $2 }' /proc/meminfo)"
+          test "$avail" -ge 12582912
+          printf 'MAGNOLIA_PROFILE_ADULT_FOLIAGE_HOST_MEMORY_KIB %s\n' "$avail"
+          docker run --rm --network none --platform linux/amd64 --read-only \
+            --cap-drop ALL --security-opt=no-new-privileges --memory=11g --memory-swap=11g \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --env TMPDIR=/tmp --env OPENBLAS_NUM_THREADS=1 \
+            --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=512m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/render,dst=/render" \
+            magnolia-r11-visual:trixie bash -euo pipefail -c '
+              test ! -e /render/admitted
+              for v in summer autumn; do
+                timeout --kill-after=10s 60s blender --background --factory-startup --disable-autoexec -t 2 \
+                  /input/r10.blend --python-exit-code 17 --python /input/render.py -- inspect "$v"
+              done
+              python3 /input/verify.py --render /render --inspect-only
+              for v in summer autumn; do
+                timeout --kill-after=15s 170s blender --background --factory-startup --disable-autoexec -t 2 \
+                  /input/r10.blend --python-exit-code 17 --python /input/render.py -- render "$v"
+              done
+              python3 /input/verify.py --render /render --accepted /render/admitted
+            '
+          test "$(find "$base/render/admitted" -maxdepth 1 -type f | wc -l)" = 4
+          receipt="$base/render/admitted/Magnolia-Profile-adult-foliage-native-appearances.receipt.json"
+          for v in summer autumn; do
+            if [ "$v" = summer ]; then frame=9721; else frame=9825; fi
+            test "$(sha256sum "$base/render/admitted/$v-Profile-f${frame}.native.png" | cut -d' ' -f1)" = \
+                 "$(jq -er --arg src "$v" '.native_inputs_and_stills[$src].native_png_sha256' "$receipt")"
+          done
+          test "$(sha256sum "$base/render/admitted/Magnolia-Profile-adult-foliage-native-appearances.png" | cut -d' ' -f1)" = \
+               "$(jq -er .comparison_sheet.sha256 "$receipt")"
+          printf 'accepted=yes\n' >> "$GITHUB_OUTPUT"
+      - name: Retain only the admitted original appearances and receipt
+        if: success() && steps.proof.outputs.accepted == 'yes'
+        timeout-minutes: 2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: magnolia-profile-adult-foliage-original-appearances
+          path: |
+            ${{ runner.temp }}/magnolia-profile-adult-foliage/render/admitted/summer-Profile-f9721.native.png
+            ${{ runner.temp }}/magnolia-profile-adult-foliage/render/admitted/autumn-Profile-f9825.native.png
+            ${{ runner.temp }}/magnolia-profile-adult-foliage/render/admitted/Magnolia-Profile-adult-foliage-native-appearances.png
+            ${{ runner.temp }}/magnolia-profile-adult-foliage/render/admitted/Magnolia-Profile-adult-foliage-native-appearances.receipt.json
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 0
