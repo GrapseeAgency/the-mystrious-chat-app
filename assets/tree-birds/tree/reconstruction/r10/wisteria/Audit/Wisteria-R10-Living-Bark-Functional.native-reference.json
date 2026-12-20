@@ -1,0 +1,4940 @@
+{
+  "source_sha256": "b46a87e60edb7032f768e84161f7a4c26959bd7b4a16fbe096b873d0ff2401e7",
+  "source_bytes": 104721496,
+  "pinned_author_blob": "db4818a43fccf2a18f162a2a3497554577e13e62",
+  "blender": "4.3.2",
+  "sample_frames": [
+    94,
+    320,
+    420,
+    527,
+    622,
+    726,
+    810,
+    978,
+    1016,
+    1084
+  ],
+  "protected_object_names": [
+    "A · stem",
+    "A · root0",
+    "A · root1",
+    "A · root2",
+    "A · arm0",
+    "A · arm3",
+    "A · arm4",
+    "A · arm2.side0",
+    "Hooked apex • 00",
+    "Hooked apex • 01",
+    "Hooked apex • 02",
+    "Hooked apex • 03",
+    "Bronze primordium • 00",
+    "Bronze primordium • 02",
+    "Twining stem · 00",
+    "Mature twin · 0",
+    "Mature twin · 1",
+    "Fujidana · Mejiro · native perch frame",
+    "Fujidana · cedar upright 1.1",
+    "Fujidana · shallow fieldstone 1.1",
+    "Fujidana · first split stake"
+  ],
+  "center_bark_gap_limit_m": 0.0115,
+  "rail_displacement_limit_m": 5e-05,
+  "frozen_bind_displacement_limit_m": 0.0002,
+  "scope": "Scratch native evidence only; no binary save or evergreen/full app proof.",
+  "stage": "paired_acceptance",
+  "baseline": {
+    "94": {
+      "protected": {
+        "A · stem": [
+          "51e1c86413854bd33d2f2cb18e3e641363263c0c6dd6bf0bb2f0a3d361fe27f2",
+          "55f9ad9eb49f55dad3f62bc773d7db1ef85ab7796b2068308ff0ddf83b37abd7"
+        ],
+        "A · root0": [
+          "6809dcebf30280bb79e6198ac0f110f59305db2f4a290e3b36c4be7e1f519496",
+          "eb3991c8fe7d20bb7b63e05f5ff6518987228c242f2082d1ba270b4e906ac6a5"
+        ],
+        "A · root1": [
+          "cda2c670d6882e0a4278fc10c28688e60ff94a294bddc1d201913823de0433b3",
+          "5fa3d125865835ff5261705608a8caa0bed07e9858f5e9e4b3aaccdbfb524519"
+        ],
+        "A · root2": [
+          "748bf36192e06e742e360858c5a333c3c92325f7d828e7f2b010fb0c14ea36f3",
+          null
+        ],
+        "A · arm0": [
+          "4ea2c32fe789ce993855d9740bd6eb3db9a6d00e2a58eafcc74c900074bfc299",
+          null
+        ],
+        "A · arm3": [
+          "dfe0da1ba56dd3e930919057a41815862f0aca19cd3a028244fc522892d933a8",
+          null
+        ],
+        "A · arm4": [
+          "ea3a69cd2e7be56e44e0133da59f089c0adb856eaad6e0f898af4be440831153",
+          null
+        ],
+        "A · arm2.side0": [
+          "46191e50f8bfdb3287e9bd86c4fb1cf22acd98008d83e808f2d35506c6a0c9f2",
+          null
+        ],
+        "Hooked apex • 00": [
+          "844205798903278cdefffc4c5dd6e50a9bff6854c8339b9e7d2e3a42df08c212",
+          "48bb04bb2abaf57729fb7fe77d6ba5e5575f8e673cab0373e5b7d5375208ac06"
+        ],
+        "Hooked apex • 01": [
+          "3ca77955f5ac89bee7af02d52bd9fdb949cd13d0a4b3cc5c36dc1f2b75f2121d",
+          "9890c2b960b37ec3c7005cae1f91b85f6161646e6bad7285f7e3fb588c20ca17"
+        ],
+        "Hooked apex • 02": [
+          "cf9c06942e19154dfda6e2cd141f33d87995029dfadb9e42ffb5c8ef746bc690",
+          "f21bcfa960d480cf8e95b7e092a736539b53659f58b18ed9dcd2863940ba021e"
+        ],
+        "Hooked apex • 03": [
+          "60f1da8778ca8062eb92efff462a6297515acc28485a78e06b967f720e852c9b",
+          "bbdee038414531fd6cffb289c468ed1632753a079cb06f8fc8229b2eb3ad9f4b"
+        ],
+        "Bronze primordium • 00": [
+          "60d6ba510a589a5c1685cf7862a2d77657a1cbb35be11db32538e31285c75742",
+          "d089e1df955c8dcd96a29d39891d6303dc09bafbf94be327ebafcd1b26645d30"
+        ],
+        "Bronze primordium • 02": [
+          "dfcca09bd057d11d7b80b1257dfe03222086e6dc0c59fa95845c9d1efeeca37f",
+          "dfd3afb39bf7ee4d9cae75a3dabafed3f353dabdb657d1770bcf7c5a8865c9f0"
+        ],
+        "Twining stem · 00": [
+          "9b6f03f9e8dd149b5fa0ea75d4ab7dcf930e1a96befabf8f10abea8cfd8d7a82",
+          null
+        ],
+        "Mature twin · 0": [
+          "4fc84c31ab615762b68a9aee6abff966bb805e8cca28884a39ae6347c05475d4",
+          null
+        ],
+        "Mature twin · 1": [
+          "e390a616b1b09a2f4720aaef58c4574885fdff576c491e9a98a7dcd2bfed0613",
+          null
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "2077be59ec1b11b423ba35a404353d17ecdeff00fc0d002881d6f5c86092d97c",
+          null
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "d074fe210d9c84adbc2eb97173363fffecddf85d362d6fcd171f06147266da1f",
+          null
+        ],
+        "Fujidana · first split stake": [
+          "716c16cf390c7b477a3af44e269c9664869c689d4aed85762f177d564feeef26",
+          "a2a5e3410e53a5a078130ab4275579a33829ae2aa22c29fa522b2b4c96ad86ac"
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            true,
+            true
+          ],
+          "saddle_flags": [
+            true,
+            true
+          ],
+          "arm_flags": [
+            true,
+            true
+          ],
+          "center": null
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            true,
+            true
+          ],
+          "saddle_flags": [
+            true,
+            true
+          ],
+          "arm_flags": [
+            true,
+            true
+          ],
+          "center": null
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            true,
+            true
+          ],
+          "saddle_flags": [
+            true,
+            true
+          ],
+          "arm_flags": [
+            true,
+            true
+          ],
+          "center": null
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            true,
+            true
+          ],
+          "saddle_flags": [
+            true,
+            true
+          ],
+          "arm_flags": [
+            true,
+            true
+          ],
+          "center": null
+        }
+      }
+    },
+    "320": {
+      "protected": {
+        "A · stem": [
+          "df1cece3337e524b27f2c93c8983415cdb9b0b3d197dfd04faf4c5d79fbbf1ac",
+          "61958a254acc7e84aa48807c5ad4c35e93ffded4afdce0884eb6a5a4ea1a11dc"
+        ],
+        "A · root0": [
+          "de3847c18006e1f4eaa8a7bb0e636912ade82e32f742f40af237284d06be185f",
+          "4a2317a24719fcef0281a7a24d04e7edd52d0fb8ad9430cfd00f13f219551f88"
+        ],
+        "A · root1": [
+          "bc2882527474358658b42e74be652d6103f0eb74f52a8abbe15c1f2c3f78e90f",
+          "57fc31292415693ef23c06a40f374f430cca27de280efe55ca3362692b38242d"
+        ],
+        "A · root2": [
+          "45c48c045bdcef62bf46890ebd291d802b8ad2205ae2ff19983add099c19a706",
+          "9f36c50ac8a0bea1a8f3b6f22551c4ce650ccbbab7f474268701e4f76003ac7d"
+        ],
+        "A · arm0": [
+          "4ea2c32fe789ce993855d9740bd6eb3db9a6d00e2a58eafcc74c900074bfc299",
+          null
+        ],
+        "A · arm3": [
+          "4658126738ed155e3474a7bd434fbb9a4318f4f6d46121beaff11d14817acb79",
+          "fca05932653d7a393800e7b4ad16593386fcd0e2396e4c55234ddacc65b8297e"
+        ],
+        "A · arm4": [
+          "da23fd4e1bd2683576d753a7eacd248e3edef5c5fe247f3445a169efbeb95176",
+          "c5ae9d6112b59c44e6680f2c1258c6db008c1de1b08d445f4d1c6e6048c48e1d"
+        ],
+        "A · arm2.side0": [
+          "46191e50f8bfdb3287e9bd86c4fb1cf22acd98008d83e808f2d35506c6a0c9f2",
+          null
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "6dd9b69a739e3afcab3ae381e5e7dc2de891dccdcbd365cdfcd610c0ad3497f3",
+          "b5fc8c95c15e595eabdcf55939419cd53307483171e68a4cabdab0b7507ce966"
+        ],
+        "Mature twin · 0": [
+          "6747caa2b408545222e9aabf8f1291cc95234c6b7d81f9ac819ea228136fe01e",
+          "307ec088a44731a8104d4ec64fb20cf13065d9ac599cc397a094a3d6cc1a2922"
+        ],
+        "Mature twin · 1": [
+          "8a0d520c66ffc75faf240a670dcde210a398b87856f15c9c114ceab82355d77c",
+          "4f27ca8dc374246fefba83df1ba176788fc42937475a15538744034fd6772b11"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            true,
+            true
+          ],
+          "saddle_flags": [
+            true,
+            true
+          ],
+          "arm_flags": [
+            true,
+            true
+          ],
+          "center": null
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            true,
+            true
+          ],
+          "saddle_flags": [
+            true,
+            true
+          ],
+          "arm_flags": [
+            true,
+            true
+          ],
+          "center": null
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.8704305291175842,
+            -0.48860830068588257,
+            4.516452789306641
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 5.960464477539063e-08,
+          "center_distance_m": 0.6473363041877747,
+          "signed_center_normal_m": 0.5803321171551943,
+          "rim_minimum_surface_gap_m": 0.6449671387672424,
+          "rim_minimum_signed_normal_m": 0.5768246911466122,
+          "saddle_nearest_control_gap_m": 0.6387349367141724,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.3728956878185272,
+            0.1092836856842041,
+            4.2928667068481445
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 3.332000937312528e-08,
+          "rendered_rim_center_residual_m": 2.9802322387695312e-08,
+          "center_distance_m": 0.10816869139671326,
+          "signed_center_normal_m": 0.1015880040358752,
+          "rim_minimum_surface_gap_m": 0.10465525835752487,
+          "rim_minimum_signed_normal_m": 0.09870636486448348,
+          "saddle_nearest_control_gap_m": 0.09798124432563782,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    },
+    "420": {
+      "protected": {
+        "A · stem": [
+          "a58092cef1506358749cde43d57793a37cacdaa6a19388ea62da2d6ea1039a26",
+          "84972d735595567a800e60de4106630583787ef0ed5506de2e4daf04ac18ece8"
+        ],
+        "A · root0": [
+          "68d8fb8be0a8d0ccaa4f35ca1bf552b2189d17e51202e1eefcc50e2c3c75dd0f",
+          "fe6fb29bf63c22770cf1429fe99158a402c8efdb600e958b4a7eba5e349fdab0"
+        ],
+        "A · root1": [
+          "22ed84b9ccd1aa222b5858fcc495745ee8ef9b771e1cce6e4dd5237e4368f4ea",
+          "e8bf3e9b93f4d66153fec5787ef95114c7deb893365361673064ce26ef7f2355"
+        ],
+        "A · root2": [
+          "f0f7c0623cc590c374e26ce4b4fbb4509e8342ed416ce1ed306e9861bf1a131d",
+          "919c44d3cf0bbe26cc322fdd374062c295641d84ffd97a3b38c1eb422a6611ad"
+        ],
+        "A · arm0": [
+          "6028020e1224be8e8fc9ebb7242e01851cf394b67235b17dea65e9ccf3c38c25",
+          "fa989f4c080df83099034a1fa15ba6e623837bc3ac902a7bd4c0ea15960180f4"
+        ],
+        "A · arm3": [
+          "94b0e6dfaa9ac2ac5f3bc35938d7391c3b685eba601436cfac6d04b0f05d086c",
+          "b4f13c0a0a6e65000d4ae451d9eb1f474bd098913470f288987e954b591d6220"
+        ],
+        "A · arm4": [
+          "bb91139032b0bba3fdbe26d8499f28bc459ed5aba31bbd44035c72cc496ab59d",
+          "d3882405b759e5f78ea1e3aa92ec8b6e0d3cc8a29ce11556c55e0f17590c9400"
+        ],
+        "A · arm2.side0": [
+          "078aabf485af7f743a01bba3a8889cad61fbeede7ff6e0536920d2c45d9183db",
+          "30626d0f4dd69db3769c4382ac623b0ab642211306f115ddfe1877ba17b74abe"
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "a6be936e1b1e5bb06f37cf2bef35ecfcdaf8146a7a6bc69c6f75147b031c89c0",
+          "dae9a971ba07427000831a64a94f99ffddc223369ad77bb16700d29c581bd998"
+        ],
+        "Mature twin · 0": [
+          "791ee3b14b2eefbae66c8786a4499517c9650533de465b5d28df220c4ca497b3",
+          "21bbb0abad82538fcbbf4beeb7dd881174c9199deea97110a1ab6a30eec5542a"
+        ],
+        "Mature twin · 1": [
+          "4f70c90a029fb617b0cc00aa89b412515e8abdd09ce7822325a4544c597c3759",
+          "80f9e96d2fe328d56792f9496c19c7e015068ab818dbd5de3cd88e755fc8eb64"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -1.659999966621399,
+            0.45375001430511475,
+            4.864701747894287
+          ],
+          "middle": [
+            -1.6582130193710327,
+            0.46175000071525574,
+            4.866478443145752
+          ],
+          "center": [
+            -1.65974760055542,
+            0.4437131881713867,
+            4.899146556854248
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 0.0,
+          "center_distance_m": 0.010726610198616982,
+          "signed_center_normal_m": 0.009584629748133011,
+          "rim_minimum_surface_gap_m": 0.0095708342269063,
+          "rim_minimum_signed_normal_m": 0.00768574956964585,
+          "saddle_nearest_control_gap_m": 0.017559954896569252,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -1.25,
+            0.3477843999862671,
+            4.7110819816589355
+          ],
+          "middle": [
+            -1.232118844985962,
+            0.3557843863964081,
+            4.755031108856201
+          ],
+          "center": [
+            -1.216353178024292,
+            0.3434567153453827,
+            4.829086780548096
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 4.76837158203125e-07,
+          "rendered_rim_center_residual_m": 2.9802322387695312e-08,
+          "center_distance_m": 0.01461783703416586,
+          "signed_center_normal_m": 0.013266503636259586,
+          "rim_minimum_surface_gap_m": 0.014271903783082962,
+          "rim_minimum_signed_normal_m": 0.011696149013005197,
+          "saddle_nearest_control_gap_m": 0.01646197773516178,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.8710465431213379,
+            -0.4868716597557068,
+            4.5178542137146
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 6.664001874625056e-08,
+          "rendered_rim_center_residual_m": 2.9802322387695312e-08,
+          "center_distance_m": 0.008378730155527592,
+          "signed_center_normal_m": 0.007471569384506438,
+          "rim_minimum_surface_gap_m": 0.006543175783008337,
+          "rim_minimum_signed_normal_m": 0.005893957684747875,
+          "saddle_nearest_control_gap_m": 0.01724899746477604,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.37153929471969604,
+            0.11385035514831543,
+            4.291543483734131
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 3.725290298461914e-08,
+          "rendered_rim_center_residual_m": 0.0,
+          "center_distance_m": 0.009301573969423771,
+          "signed_center_normal_m": 0.008933737306506373,
+          "rim_minimum_surface_gap_m": 0.008013126440346241,
+          "rim_minimum_signed_normal_m": 0.007820434359018691,
+          "saddle_nearest_control_gap_m": 0.013959155417978764,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    },
+    "527": {
+      "protected": {
+        "A · stem": [
+          "6a13987c153be3a29d5cb1beff9189bb2a34063d536bf8749508acade79db2bd",
+          null
+        ],
+        "A · root0": [
+          "dddcec4a232ad0c57aa85420c105209e93378c0be642fd058e4fc306064fdac4",
+          null
+        ],
+        "A · root1": [
+          "cd6cc10ab9547ad6064a3496f73b66603891a46b6e68b5215658c366c06a9fb7",
+          null
+        ],
+        "A · root2": [
+          "2d44017b2a5e90ae6be49b467e9639caae75d576dd5cc71cce8f0e26f8fd06ad",
+          null
+        ],
+        "A · arm0": [
+          "ca0b504fd99f33216eb154126ec69266ccafb81b8a203691a98ee54f72035ddf",
+          "d400384939f9726fac8d2bec532728d992e0a5f1b8e7336c17dbc18c17702268"
+        ],
+        "A · arm3": [
+          "3970d2aa3e117f2f1a7fdb4694b775b3c2c1aa4159a85aed2aa5607372ada08d",
+          "2e0f71986ae35d5d97e476ee101165866e6dbd753f4f30ba9414b1e6dd39c704"
+        ],
+        "A · arm4": [
+          "c23d7aac15eba130c5cd90ae022a99d40e11763981619c8d7c904c1bfbd212cc",
+          "3a6477c8eb137bfa19d4f05b0e8cd630ca519108f96bdd13f0dfee972f244f3f"
+        ],
+        "A · arm2.side0": [
+          "4574333e5f21bba92145986a10c38d774e52d7a934c7a26a65b984e53b78dec8",
+          "33c893955733e03e9dcd561c9c90cef63c1b9e812a2a18fb42b75a74575a00a1"
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "3bc47ba9bb1e69e38201448f8358b9b28435962d9e0b2cfa37e064198a5629d4",
+          "91352405e7b0755897dafef1bbf0b3b26bb2c8145c6638002ce8284ddd9002a6"
+        ],
+        "Mature twin · 0": [
+          "9f509384085c8c343261e807e4c84e2b00fbe9a53327baa989f3dc7756f70e70",
+          "6ab461f3400fcfa118c60bfb618f6c0d137c72298e0f8a6119f34eecc15c246e"
+        ],
+        "Mature twin · 1": [
+          "ef8c30ba3e5dd6bf35e2b1f08cfe2a4fbca1b7c0573ebf85e81c5be3efb39218",
+          "77810de7228bedb640c85e342c7c92c1421e6ff4e28e3417aba8fb4aa0cc0981"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -1.659999966621399,
+            0.45375001430511475,
+            4.864701747894287
+          ],
+          "middle": [
+            -1.6582130193710327,
+            0.46175000071525574,
+            4.866478443145752
+          ],
+          "center": [
+            -1.6597201824188232,
+            0.4432002305984497,
+            4.899751663208008
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 1.228781230931777e-07,
+          "rendered_rim_center_residual_m": 1.1920928955078125e-07,
+          "center_distance_m": 0.005983089562505484,
+          "signed_center_normal_m": 0.005181068556339596,
+          "rim_minimum_surface_gap_m": 0.00508003868162632,
+          "rim_minimum_signed_normal_m": 0.0049390039584977785,
+          "saddle_nearest_control_gap_m": 0.01311835739761591,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -1.25,
+            0.3477843999862671,
+            4.7110819816589355
+          ],
+          "middle": [
+            -1.232118844985962,
+            0.3557843863964081,
+            4.755031108856201
+          ],
+          "center": [
+            -1.216367244720459,
+            0.3427707552909851,
+            4.829676628112793
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 1.228781230931777e-07,
+          "rendered_rim_center_residual_m": 4.76837158203125e-07,
+          "center_distance_m": 0.005638661794364452,
+          "signed_center_normal_m": 0.005408582204836421,
+          "rim_minimum_surface_gap_m": 0.005274710711091757,
+          "rim_minimum_signed_normal_m": 0.004149977670749649,
+          "saddle_nearest_control_gap_m": 0.0074684214778244495,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.862899661064148,
+            -0.5009398460388184,
+            4.517128944396973
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 1.3328003749250113e-07,
+          "rendered_rim_center_residual_m": 0.0,
+          "center_distance_m": 0.00585184246301651,
+          "signed_center_normal_m": 0.005620270654617343,
+          "rim_minimum_surface_gap_m": 0.0038718210998922586,
+          "rim_minimum_signed_normal_m": 0.003871821056236513,
+          "saddle_nearest_control_gap_m": 0.01488243043422699,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.3709579408168793,
+            0.1127249002456665,
+            4.293425559997559
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 3.0719530773294423e-08,
+          "rendered_rim_center_residual_m": 4.777675730550706e-07,
+          "center_distance_m": 0.0058170827105641365,
+          "signed_center_normal_m": 0.004897543432889506,
+          "rim_minimum_surface_gap_m": 0.0046300883404910564,
+          "rim_minimum_signed_normal_m": 0.0035231500369263813,
+          "saddle_nearest_control_gap_m": 0.010408854112029076,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    },
+    "622": {
+      "protected": {
+        "A · stem": [
+          "6a13987c153be3a29d5cb1beff9189bb2a34063d536bf8749508acade79db2bd",
+          null
+        ],
+        "A · root0": [
+          "dddcec4a232ad0c57aa85420c105209e93378c0be642fd058e4fc306064fdac4",
+          null
+        ],
+        "A · root1": [
+          "cd6cc10ab9547ad6064a3496f73b66603891a46b6e68b5215658c366c06a9fb7",
+          null
+        ],
+        "A · root2": [
+          "2d44017b2a5e90ae6be49b467e9639caae75d576dd5cc71cce8f0e26f8fd06ad",
+          null
+        ],
+        "A · arm0": [
+          "ca0b504fd99f33216eb154126ec69266ccafb81b8a203691a98ee54f72035ddf",
+          "38e3dc79652e6620469a8701ab691749ec375acb1f2eac5f42fe44b4aebf30ad"
+        ],
+        "A · arm3": [
+          "3970d2aa3e117f2f1a7fdb4694b775b3c2c1aa4159a85aed2aa5607372ada08d",
+          "2ecaa7e8282af6e3897c7a551e7745f9f49c43ca769270240fdd32433c2e8de3"
+        ],
+        "A · arm4": [
+          "c23d7aac15eba130c5cd90ae022a99d40e11763981619c8d7c904c1bfbd212cc",
+          "38618276008c2fa05ebb254f84cfa3b74e5e17662b112064871833b8eba26bd1"
+        ],
+        "A · arm2.side0": [
+          "4574333e5f21bba92145986a10c38d774e52d7a934c7a26a65b984e53b78dec8",
+          "28ee0be76a2407e54f9ee4d954b1c878a5db0ceb03164df7b677f2f807483590"
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "3bc47ba9bb1e69e38201448f8358b9b28435962d9e0b2cfa37e064198a5629d4",
+          "91352405e7b0755897dafef1bbf0b3b26bb2c8145c6638002ce8284ddd9002a6"
+        ],
+        "Mature twin · 0": [
+          "4b5631313af143d66ace6704e6f8ed9c1a30f3ec7e40ad8231dbdb4fdac40329",
+          "e998698b45dc19470bddb825998a23683b928b0ff4eece4241e7c3d680761422"
+        ],
+        "Mature twin · 1": [
+          "8e36394743e7c0acfa7c708a4ad2a34d64b619966963a6db3e1e3f0c5cf8fa31",
+          "64f364c9ee5e26ead972bcf4dda102bd98ec7960ea642391461ca2411bf02113"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -1.659999966621399,
+            0.45375001430511475,
+            4.864701747894287
+          ],
+          "middle": [
+            -1.6582130193710327,
+            0.46175000071525574,
+            4.866478443145752
+          ],
+          "center": [
+            -1.6580826044082642,
+            0.45074009895324707,
+            4.896650314331055
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 1.228781230931777e-07,
+          "rendered_rim_center_residual_m": 1.1920928955078125e-07,
+          "center_distance_m": 0.005984432529658079,
+          "signed_center_normal_m": 0.00518234141782159,
+          "rim_minimum_surface_gap_m": 0.005323195829987526,
+          "rim_minimum_signed_normal_m": 0.004919865845295135,
+          "saddle_nearest_control_gap_m": 0.013118795119225979,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -1.25,
+            0.3477843999862671,
+            4.7110819816589355
+          ],
+          "middle": [
+            -1.232118844985962,
+            0.3557843863964081,
+            4.755031108856201
+          ],
+          "center": [
+            -1.2154077291488647,
+            0.3462104797363281,
+            4.828305244445801
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 1.228781230931777e-07,
+          "center_distance_m": 0.0056393761187791824,
+          "signed_center_normal_m": 0.005409262957982719,
+          "rim_minimum_surface_gap_m": 0.005279583856463432,
+          "rim_minimum_signed_normal_m": 0.004283463262254372,
+          "saddle_nearest_control_gap_m": 0.007468880154192448,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.8666350245475769,
+            -0.49276676774024963,
+            4.52117919921875
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 5.960464477539063e-08,
+          "rendered_rim_center_residual_m": 6.664001874625056e-08,
+          "center_distance_m": 0.005852476228028536,
+          "signed_center_normal_m": 0.00562087007710943,
+          "rim_minimum_surface_gap_m": 0.004434000235050917,
+          "rim_minimum_signed_normal_m": 0.0041344622150063515,
+          "saddle_nearest_control_gap_m": 0.014882710762321949,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.372605562210083,
+            0.1106467917561531,
+            4.292287826538086
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 7.450580596923828e-09,
+          "rendered_rim_center_residual_m": 2.9802322387695312e-08,
+          "center_distance_m": 0.005816649179905653,
+          "signed_center_normal_m": 0.005682308204995934,
+          "rim_minimum_surface_gap_m": 0.004585248418152332,
+          "rim_minimum_signed_normal_m": 0.003354064727318473,
+          "saddle_nearest_control_gap_m": 0.010408902540802956,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    },
+    "726": {
+      "protected": {
+        "A · stem": [
+          "6a13987c153be3a29d5cb1beff9189bb2a34063d536bf8749508acade79db2bd",
+          null
+        ],
+        "A · root0": [
+          "dddcec4a232ad0c57aa85420c105209e93378c0be642fd058e4fc306064fdac4",
+          null
+        ],
+        "A · root1": [
+          "cd6cc10ab9547ad6064a3496f73b66603891a46b6e68b5215658c366c06a9fb7",
+          null
+        ],
+        "A · root2": [
+          "2d44017b2a5e90ae6be49b467e9639caae75d576dd5cc71cce8f0e26f8fd06ad",
+          null
+        ],
+        "A · arm0": [
+          "ca0b504fd99f33216eb154126ec69266ccafb81b8a203691a98ee54f72035ddf",
+          "a05a089aedf43ca14143e2bca200c7429750b6cccf3124cff8e29e08a826c4e7"
+        ],
+        "A · arm3": [
+          "3970d2aa3e117f2f1a7fdb4694b775b3c2c1aa4159a85aed2aa5607372ada08d",
+          "92c359caff64eb0282b42d7f3ce0853e2a1e2654d03c6adb9b7a0857ec13fb1d"
+        ],
+        "A · arm4": [
+          "c23d7aac15eba130c5cd90ae022a99d40e11763981619c8d7c904c1bfbd212cc",
+          "d33e25d16475de5c6826a63d8e1c643e749dc7fa43398b66de6bbc0903d6b5e3"
+        ],
+        "A · arm2.side0": [
+          "4574333e5f21bba92145986a10c38d774e52d7a934c7a26a65b984e53b78dec8",
+          "9e149c4aa4720db400b5d754d7ab01682770cec5d06be8d17baea90f8f995999"
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "3bc47ba9bb1e69e38201448f8358b9b28435962d9e0b2cfa37e064198a5629d4",
+          "57e4992167870ba806bf4c6c18993f8cd96855f7497169a90836bf28354a2c82"
+        ],
+        "Mature twin · 0": [
+          "4b5631313af143d66ace6704e6f8ed9c1a30f3ec7e40ad8231dbdb4fdac40329",
+          "ad16bff0ec63b35c0ea23a11be6d61d646d240954734c2d28ebfa0c89fba8c8c"
+        ],
+        "Mature twin · 1": [
+          "8e36394743e7c0acfa7c708a4ad2a34d64b619966963a6db3e1e3f0c5cf8fa31",
+          "f3d8b4b625ff109ce69a430709851ef5a5a79716966cbfe9a0feb2a3c6954337"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "ae850a855fdce65e7cd63dc9dfd393021d3b03f745f9f72e9f897848b503668e",
+          "62f096abeb08ca0797bcce35c5d157594d8be19b5fd3a67ad81fd689cdacb7b7"
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -1.659999966621399,
+            0.45375001430511475,
+            4.864701747894287
+          ],
+          "middle": [
+            -1.6582130193710327,
+            0.46175000071525574,
+            4.866478443145752
+          ],
+          "center": [
+            -1.6575896739959717,
+            0.44724157452583313,
+            4.901721000671387
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 0.0,
+          "center_distance_m": 0.005984717048704624,
+          "signed_center_normal_m": 0.005781356579063868,
+          "rim_minimum_surface_gap_m": 0.005235513672232628,
+          "rim_minimum_signed_normal_m": 0.004808080137081561,
+          "saddle_nearest_control_gap_m": 0.013118472881615162,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -1.25,
+            0.3477843999862671,
+            4.7110819816589355
+          ],
+          "middle": [
+            -1.232118844985962,
+            0.3557843863964081,
+            4.755031108856201
+          ],
+          "center": [
+            -1.214942455291748,
+            0.3442293107509613,
+            4.830936908721924
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 0.0,
+          "center_distance_m": 0.005639237817376852,
+          "signed_center_normal_m": 0.0054091205456643365,
+          "rim_minimum_surface_gap_m": 0.005283519625663757,
+          "rim_minimum_signed_normal_m": 0.004237417160766199,
+          "saddle_nearest_control_gap_m": 0.007468679919838905,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.8697691559791565,
+            -0.48864442110061646,
+            4.518713474273682
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 5.960464477539063e-08,
+          "rendered_rim_center_residual_m": 4.76837158203125e-07,
+          "center_distance_m": 0.005851593799889088,
+          "signed_center_normal_m": 0.005620102543616667,
+          "rim_minimum_surface_gap_m": 0.004176285583525896,
+          "rim_minimum_signed_normal_m": 0.0037107794341864064,
+          "saddle_nearest_control_gap_m": 0.014882199466228485,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.37300562858581543,
+            0.1113579124212265,
+            4.291043281555176
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 7.450580596923828e-09,
+          "rendered_rim_center_residual_m": 4.77825663829564e-07,
+          "center_distance_m": 0.005817257799208164,
+          "signed_center_normal_m": 0.005682947456080001,
+          "rim_minimum_surface_gap_m": 0.004578243941068649,
+          "rim_minimum_signed_normal_m": 0.0033632480481173843,
+          "saddle_nearest_control_gap_m": 0.010409046895802021,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    },
+    "810": {
+      "protected": {
+        "A · stem": [
+          "6a13987c153be3a29d5cb1beff9189bb2a34063d536bf8749508acade79db2bd",
+          null
+        ],
+        "A · root0": [
+          "dddcec4a232ad0c57aa85420c105209e93378c0be642fd058e4fc306064fdac4",
+          null
+        ],
+        "A · root1": [
+          "cd6cc10ab9547ad6064a3496f73b66603891a46b6e68b5215658c366c06a9fb7",
+          null
+        ],
+        "A · root2": [
+          "2d44017b2a5e90ae6be49b467e9639caae75d576dd5cc71cce8f0e26f8fd06ad",
+          null
+        ],
+        "A · arm0": [
+          "ca0b504fd99f33216eb154126ec69266ccafb81b8a203691a98ee54f72035ddf",
+          "021ecd4a713183a452c0dfe2179e5a4991da91729fb775bf06c97ef8ec85fe54"
+        ],
+        "A · arm3": [
+          "3970d2aa3e117f2f1a7fdb4694b775b3c2c1aa4159a85aed2aa5607372ada08d",
+          "a67a8ee41caca737aed8f47c9a8d56b638d2419981ee49801e3766a132549372"
+        ],
+        "A · arm4": [
+          "c23d7aac15eba130c5cd90ae022a99d40e11763981619c8d7c904c1bfbd212cc",
+          "3376be17d92e88a2062fd0338dbf698a1c381ece30356f505090dfdd4f017339"
+        ],
+        "A · arm2.side0": [
+          "4574333e5f21bba92145986a10c38d774e52d7a934c7a26a65b984e53b78dec8",
+          "9b4678356e355e0524f3d0590d28db338611664d832effd0e7987598bdeafc85"
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "3bc47ba9bb1e69e38201448f8358b9b28435962d9e0b2cfa37e064198a5629d4",
+          "9ee119bf4a2feb5d2715ebc0b309ee0203b735c29acd39adba9b37551a83284c"
+        ],
+        "Mature twin · 0": [
+          "4b5631313af143d66ace6704e6f8ed9c1a30f3ec7e40ad8231dbdb4fdac40329",
+          "1f44d6053a3b90aff4d54ed96896d6cec3f57ca4e2f1587a7fbb6557ec1fc0c4"
+        ],
+        "Mature twin · 1": [
+          "8e36394743e7c0acfa7c708a4ad2a34d64b619966963a6db3e1e3f0c5cf8fa31",
+          "2c7ff39afb35d5bea929c6c9be2e8ba3f1d1bd7881d43e5c04b1657de85cab1d"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -1.659999966621399,
+            0.45375001430511475,
+            4.864701747894287
+          ],
+          "middle": [
+            -1.6582130193710327,
+            0.46175000071525574,
+            4.866478443145752
+          ],
+          "center": [
+            -1.6638416051864624,
+            0.44679927825927734,
+            4.883703708648682
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 2.9802322387695312e-08,
+          "rendered_rim_center_residual_m": 5.960464477539063e-08,
+          "center_distance_m": 0.005984801333397627,
+          "signed_center_normal_m": 0.005781503718026215,
+          "rim_minimum_surface_gap_m": 0.004187808372080326,
+          "rim_minimum_signed_normal_m": 0.004181872031040257,
+          "saddle_nearest_control_gap_m": 0.013118986040353775,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -1.25,
+            0.3477843999862671,
+            4.7110819816589355
+          ],
+          "middle": [
+            -1.232118844985962,
+            0.3557843863964081,
+            4.755031108856201
+          ],
+          "center": [
+            -1.2193892002105713,
+            0.34669727087020874,
+            4.820457458496094
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 2.9802322387695312e-08,
+          "rendered_rim_center_residual_m": 0.0,
+          "center_distance_m": 0.005639221984893084,
+          "signed_center_normal_m": 0.005409049350419082,
+          "rim_minimum_surface_gap_m": 0.0052398391999304295,
+          "rim_minimum_signed_normal_m": 0.004133623820962384,
+          "saddle_nearest_control_gap_m": 0.007469282019883394,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.872078537940979,
+            -0.4843447208404541,
+            4.519374370574951
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 1.228781230931777e-07,
+          "rendered_rim_center_residual_m": 0.0,
+          "center_distance_m": 0.005852062255144119,
+          "signed_center_normal_m": 0.0056205167129519396,
+          "rim_minimum_surface_gap_m": 0.004058107268065214,
+          "rim_minimum_signed_normal_m": 0.0035128982563037425,
+          "saddle_nearest_control_gap_m": 0.014882395975291729,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.36737680435180664,
+            0.11851073801517487,
+            4.294752597808838
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 2.9802322387695312e-08,
+          "rendered_rim_center_residual_m": 2.9802322387695312e-08,
+          "center_distance_m": 0.005816912278532982,
+          "signed_center_normal_m": 0.005682611299562268,
+          "rim_minimum_surface_gap_m": 0.0046208687126636505,
+          "rim_minimum_signed_normal_m": 0.0038363631610991433,
+          "saddle_nearest_control_gap_m": 0.010408849455416203,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    },
+    "978": {
+      "protected": {
+        "A · stem": [
+          "6a13987c153be3a29d5cb1beff9189bb2a34063d536bf8749508acade79db2bd",
+          null
+        ],
+        "A · root0": [
+          "dddcec4a232ad0c57aa85420c105209e93378c0be642fd058e4fc306064fdac4",
+          null
+        ],
+        "A · root1": [
+          "cd6cc10ab9547ad6064a3496f73b66603891a46b6e68b5215658c366c06a9fb7",
+          null
+        ],
+        "A · root2": [
+          "2d44017b2a5e90ae6be49b467e9639caae75d576dd5cc71cce8f0e26f8fd06ad",
+          null
+        ],
+        "A · arm0": [
+          "ca0b504fd99f33216eb154126ec69266ccafb81b8a203691a98ee54f72035ddf",
+          "4fe9578a324a000b9d3eb2e23838bbb4c16ebf74acc3a1d6e38377951dd51bfe"
+        ],
+        "A · arm3": [
+          "3970d2aa3e117f2f1a7fdb4694b775b3c2c1aa4159a85aed2aa5607372ada08d",
+          "a5d60abd6daf17ae28f86d77de863846687f5968e9db95b11e09fbaf10c24764"
+        ],
+        "A · arm4": [
+          "c23d7aac15eba130c5cd90ae022a99d40e11763981619c8d7c904c1bfbd212cc",
+          "88a8f12b9285898777d6d5c0b65b716fc77b0066e5487ba1480ee7d663864b2f"
+        ],
+        "A · arm2.side0": [
+          "4574333e5f21bba92145986a10c38d774e52d7a934c7a26a65b984e53b78dec8",
+          "19f425d543312358100d5742a34cccc85af46cf846c73b91dd6bfb8d8f4380fd"
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "3bc47ba9bb1e69e38201448f8358b9b28435962d9e0b2cfa37e064198a5629d4",
+          "331d74a5199a04fdc6121e72fd625a5d9974f92b472d2a603a7a0098167c973a"
+        ],
+        "Mature twin · 0": [
+          "4b5631313af143d66ace6704e6f8ed9c1a30f3ec7e40ad8231dbdb4fdac40329",
+          "5539a2e0c5796efb99b8d13f6de17ea582d891c365b63a1c88412e7169321b83"
+        ],
+        "Mature twin · 1": [
+          "8e36394743e7c0acfa7c708a4ad2a34d64b619966963a6db3e1e3f0c5cf8fa31",
+          "9a7f6dd23db7d12c9dc63361238512fcb868e8ecc9efb46f1bfd4122f6944fa6"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -1.659999966621399,
+            0.45375001430511475,
+            4.864701747894287
+          ],
+          "middle": [
+            -1.6582130193710327,
+            0.46175000071525574,
+            4.866478443145752
+          ],
+          "center": [
+            -1.656425952911377,
+            0.45374998450279236,
+            4.898255825042725
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 2.9802322387695312e-08,
+          "center_distance_m": 0.005984354764223099,
+          "signed_center_normal_m": 0.00518228170585644,
+          "rim_minimum_surface_gap_m": 0.005249796900898218,
+          "rim_minimum_signed_normal_m": 0.004881885281065479,
+          "saddle_nearest_control_gap_m": 0.01311857532709837,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -1.25,
+            0.3477843999862671,
+            4.7110819816589355
+          ],
+          "middle": [
+            -1.232118844985962,
+            0.3557843863964081,
+            4.755031108856201
+          ],
+          "center": [
+            -1.2142374515533447,
+            0.3477843701839447,
+            4.828980922698975
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 2.9802322387695312e-08,
+          "rendered_rim_center_residual_m": 2.9802322387695312e-08,
+          "center_distance_m": 0.005638826638460159,
+          "signed_center_normal_m": 0.005408745382737834,
+          "rim_minimum_surface_gap_m": 0.005286360625177622,
+          "rim_minimum_signed_normal_m": 0.0043492358818184584,
+          "saddle_nearest_control_gap_m": 0.007468427065759897,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.8690771460533142,
+            -0.4871208369731903,
+            4.524193286895752
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 6.664001874625056e-08,
+          "center_distance_m": 0.0058523681946098804,
+          "signed_center_normal_m": 0.005620769901724998,
+          "rim_minimum_surface_gap_m": 0.004644319415092468,
+          "rim_minimum_signed_normal_m": 0.004045417212182656,
+          "saddle_nearest_control_gap_m": 0.014882419258356094,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.3757936954498291,
+            0.10999148339033127,
+            4.287323474884033
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 7.450580596923828e-09,
+          "rendered_rim_center_residual_m": 4.77825663829564e-07,
+          "center_distance_m": 0.0058172778226435184,
+          "signed_center_normal_m": 0.0056829620589269325,
+          "rim_minimum_surface_gap_m": 0.0044847833923995495,
+          "rim_minimum_signed_normal_m": 0.004484782817598898,
+          "saddle_nearest_control_gap_m": 0.010408936068415642,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    },
+    "1016": {
+      "protected": {
+        "A · stem": [
+          "6a13987c153be3a29d5cb1beff9189bb2a34063d536bf8749508acade79db2bd",
+          null
+        ],
+        "A · root0": [
+          "dddcec4a232ad0c57aa85420c105209e93378c0be642fd058e4fc306064fdac4",
+          null
+        ],
+        "A · root1": [
+          "cd6cc10ab9547ad6064a3496f73b66603891a46b6e68b5215658c366c06a9fb7",
+          null
+        ],
+        "A · root2": [
+          "2d44017b2a5e90ae6be49b467e9639caae75d576dd5cc71cce8f0e26f8fd06ad",
+          null
+        ],
+        "A · arm0": [
+          "ca0b504fd99f33216eb154126ec69266ccafb81b8a203691a98ee54f72035ddf",
+          "95caf3e348d78b2e8e8b00a532488b233dc069a3060e65599366da7d681d12a8"
+        ],
+        "A · arm3": [
+          "3970d2aa3e117f2f1a7fdb4694b775b3c2c1aa4159a85aed2aa5607372ada08d",
+          "21c0b5e6637a4e80295e798534b634d53f35dcefba4f2b3b8d5cb35135ff9db4"
+        ],
+        "A · arm4": [
+          "c23d7aac15eba130c5cd90ae022a99d40e11763981619c8d7c904c1bfbd212cc",
+          "b1ed26c5a4145ce640daa6d424afda4e0fe02d5c8d299f89daf6cda554f7a720"
+        ],
+        "A · arm2.side0": [
+          "4574333e5f21bba92145986a10c38d774e52d7a934c7a26a65b984e53b78dec8",
+          "6585c663a2964428c2be8bb65ef28b886f588ff0524f2ab1430150ecc5f8ec8a"
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "3bc47ba9bb1e69e38201448f8358b9b28435962d9e0b2cfa37e064198a5629d4",
+          "331d74a5199a04fdc6121e72fd625a5d9974f92b472d2a603a7a0098167c973a"
+        ],
+        "Mature twin · 0": [
+          "4b5631313af143d66ace6704e6f8ed9c1a30f3ec7e40ad8231dbdb4fdac40329",
+          "5539a2e0c5796efb99b8d13f6de17ea582d891c365b63a1c88412e7169321b83"
+        ],
+        "Mature twin · 1": [
+          "8e36394743e7c0acfa7c708a4ad2a34d64b619966963a6db3e1e3f0c5cf8fa31",
+          "9a7f6dd23db7d12c9dc63361238512fcb868e8ecc9efb46f1bfd4122f6944fa6"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -1.659999966621399,
+            0.45375001430511475,
+            4.864701747894287
+          ],
+          "middle": [
+            -1.6582130193710327,
+            0.46175000071525574,
+            4.866478443145752
+          ],
+          "center": [
+            -1.6612603664398193,
+            0.4406626224517822,
+            4.89788293838501
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 1.1920928955078125e-07,
+          "rendered_rim_center_residual_m": 4.777675730550706e-07,
+          "center_distance_m": 0.005984178278595209,
+          "signed_center_normal_m": 0.005181965798328747,
+          "rim_minimum_surface_gap_m": 0.004865509457886219,
+          "rim_minimum_signed_normal_m": 0.004865509228693554,
+          "saddle_nearest_control_gap_m": 0.01311863586306572,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -1.25,
+            0.3477843999862671,
+            4.7110819816589355
+          ],
+          "middle": [
+            -1.232118844985962,
+            0.3557843863964081,
+            4.755031108856201
+          ],
+          "center": [
+            -1.2174243927001953,
+            0.3418339490890503,
+            4.828593730926514
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 4.76837158203125e-07,
+          "rendered_rim_center_residual_m": 0.0,
+          "center_distance_m": 0.00563959451392293,
+          "signed_center_normal_m": 0.0054094745210022666,
+          "rim_minimum_surface_gap_m": 0.005268818698823452,
+          "rim_minimum_signed_normal_m": 0.004091911279829219,
+          "saddle_nearest_control_gap_m": 0.0074686454609036446,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.8619490265846252,
+            -0.5041863918304443,
+            4.51350212097168
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 5.960464477539063e-08,
+          "rendered_rim_center_residual_m": 4.76837158203125e-07,
+          "center_distance_m": 0.005852353759109974,
+          "signed_center_normal_m": 0.005620831172564067,
+          "rim_minimum_surface_gap_m": 0.0034940929617732763,
+          "rim_minimum_signed_normal_m": 0.0034940930563607253,
+          "saddle_nearest_control_gap_m": 0.014882386662065983,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.36819109320640564,
+            0.11437118798494339,
+            4.296725749969482
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 3.0719530773294423e-08,
+          "rendered_rim_center_residual_m": 4.777675730550706e-07,
+          "center_distance_m": 0.005817512981593609,
+          "signed_center_normal_m": 0.005683161740307696,
+          "rim_minimum_surface_gap_m": 0.004693383816629648,
+          "rim_minimum_signed_normal_m": 0.003694192389957607,
+          "saddle_nearest_control_gap_m": 0.010408811271190643,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    },
+    "1084": {
+      "protected": {
+        "A · stem": [
+          "6a13987c153be3a29d5cb1beff9189bb2a34063d536bf8749508acade79db2bd",
+          null
+        ],
+        "A · root0": [
+          "dddcec4a232ad0c57aa85420c105209e93378c0be642fd058e4fc306064fdac4",
+          null
+        ],
+        "A · root1": [
+          "cd6cc10ab9547ad6064a3496f73b66603891a46b6e68b5215658c366c06a9fb7",
+          null
+        ],
+        "A · root2": [
+          "2d44017b2a5e90ae6be49b467e9639caae75d576dd5cc71cce8f0e26f8fd06ad",
+          null
+        ],
+        "A · arm0": [
+          "ca0b504fd99f33216eb154126ec69266ccafb81b8a203691a98ee54f72035ddf",
+          "d6991a0c2db0826333cfaafd5f4dd756eb418238f681a04f972975dea3f73fed"
+        ],
+        "A · arm3": [
+          "3970d2aa3e117f2f1a7fdb4694b775b3c2c1aa4159a85aed2aa5607372ada08d",
+          "42ee8f447aca227eabeadacf60715856ac22cac2ad30891e6a760c2437bd8a74"
+        ],
+        "A · arm4": [
+          "c23d7aac15eba130c5cd90ae022a99d40e11763981619c8d7c904c1bfbd212cc",
+          "f2f828281c84488e513437374fc49d63b3e4a9feacccf93c5bb317ce9813865d"
+        ],
+        "A · arm2.side0": [
+          "4574333e5f21bba92145986a10c38d774e52d7a934c7a26a65b984e53b78dec8",
+          "ff89b9936cb1e79ff3574f9e9fcfa9d5a68f5ecfbf6303a03dbc9fe4455b2191"
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "3bc47ba9bb1e69e38201448f8358b9b28435962d9e0b2cfa37e064198a5629d4",
+          "bdd39908523343547f3615178e825737c2844c957bd01939144536bc3b2d7fda"
+        ],
+        "Mature twin · 0": [
+          "4b5631313af143d66ace6704e6f8ed9c1a30f3ec7e40ad8231dbdb4fdac40329",
+          "51004bb46400ce1b31f370eb4a5f106f4c4367e92d90f9155789740d1eb481a4"
+        ],
+        "Mature twin · 1": [
+          "8e36394743e7c0acfa7c708a4ad2a34d64b619966963a6db3e1e3f0c5cf8fa31",
+          "ea634d0dab87fffa496d0714172dba804b899783a63388d4ba3b06470733f655"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -1.659999966621399,
+            0.45375001430511475,
+            4.864701747894287
+          ],
+          "middle": [
+            -1.6582130193710327,
+            0.46175000071525574,
+            4.866478443145752
+          ],
+          "center": [
+            -1.6566133499145508,
+            0.45776915550231934,
+            4.893373489379883
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 4.924151790695877e-07,
+          "rendered_rim_center_residual_m": 0.0,
+          "center_distance_m": 0.005984524264931679,
+          "signed_center_normal_m": 0.005182257016713265,
+          "rim_minimum_surface_gap_m": 0.005336062982678413,
+          "rim_minimum_signed_normal_m": 0.004938001093250932,
+          "saddle_nearest_control_gap_m": 0.013118727132678032,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -1.25,
+            0.3477843999862671,
+            4.7110819816589355
+          ],
+          "middle": [
+            -1.232118844985962,
+            0.3557843863964081,
+            4.755031108856201
+          ],
+          "center": [
+            -1.2144100666046143,
+            0.3506425619125366,
+            4.826004505157471
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 4.777675730550706e-07,
+          "rendered_rim_center_residual_m": 4.805480091749757e-07,
+          "center_distance_m": 0.005639784503728151,
+          "signed_center_normal_m": 0.005409636069089174,
+          "rim_minimum_surface_gap_m": 0.005283600650727749,
+          "rim_minimum_signed_normal_m": 0.004414600523887202,
+          "saddle_nearest_control_gap_m": 0.007468869909644127,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.8747701048851013,
+            -0.47295424342155457,
+            4.5322957038879395
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 6.664001874625056e-08,
+          "rendered_rim_center_residual_m": 4.924151790695877e-07,
+          "center_distance_m": 0.00585224898532033,
+          "signed_center_normal_m": 0.0056206809531431645,
+          "rim_minimum_surface_gap_m": 0.004595898557454348,
+          "rim_minimum_signed_normal_m": 0.0036518538545351475,
+          "saddle_nearest_control_gap_m": 0.014882703311741352,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.3790833652019501,
+            0.11258438974618912,
+            4.279324531555176
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 4.76837158203125e-07,
+          "rendered_rim_center_residual_m": 7.450580596923828e-09,
+          "center_distance_m": 0.005818037316203117,
+          "signed_center_normal_m": 0.005683742398105096,
+          "rim_minimum_surface_gap_m": 0.004210447892546654,
+          "rim_minimum_signed_normal_m": 0.004177554859779775,
+          "saddle_nearest_control_gap_m": 0.010408920235931873,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    }
+  },
+  "seat_targets": {
+    "Fujidana · batten tether 1": {
+      "native_host": "A · arm0",
+      "triangle": [
+        245,
+        246,
+        254
+      ],
+      "reach_m": 0.09274339640267865
+    },
+    "Fujidana · batten tether 2": {
+      "native_host": "A · arm0",
+      "triangle": [
+        101,
+        102,
+        110
+      ],
+      "reach_m": 0.1822035354877634
+    },
+    "Fujidana · batten tether 3": {
+      "native_host": "A · arm3",
+      "triangle": [
+        277,
+        278,
+        286
+      ],
+      "reach_m": 0.1088481518762739
+    },
+    "Fujidana · batten tether 4": {
+      "native_host": "A · arm4",
+      "triangle": [
+        165,
+        166,
+        174
+      ],
+      "reach_m": 0.09812869782388567
+    }
+  },
+  "after": {
+    "94": {
+      "protected": {
+        "A · stem": [
+          "51e1c86413854bd33d2f2cb18e3e641363263c0c6dd6bf0bb2f0a3d361fe27f2",
+          "55f9ad9eb49f55dad3f62bc773d7db1ef85ab7796b2068308ff0ddf83b37abd7"
+        ],
+        "A · root0": [
+          "6809dcebf30280bb79e6198ac0f110f59305db2f4a290e3b36c4be7e1f519496",
+          "eb3991c8fe7d20bb7b63e05f5ff6518987228c242f2082d1ba270b4e906ac6a5"
+        ],
+        "A · root1": [
+          "cda2c670d6882e0a4278fc10c28688e60ff94a294bddc1d201913823de0433b3",
+          "5fa3d125865835ff5261705608a8caa0bed07e9858f5e9e4b3aaccdbfb524519"
+        ],
+        "A · root2": [
+          "748bf36192e06e742e360858c5a333c3c92325f7d828e7f2b010fb0c14ea36f3",
+          null
+        ],
+        "A · arm0": [
+          "4ea2c32fe789ce993855d9740bd6eb3db9a6d00e2a58eafcc74c900074bfc299",
+          null
+        ],
+        "A · arm3": [
+          "dfe0da1ba56dd3e930919057a41815862f0aca19cd3a028244fc522892d933a8",
+          null
+        ],
+        "A · arm4": [
+          "ea3a69cd2e7be56e44e0133da59f089c0adb856eaad6e0f898af4be440831153",
+          null
+        ],
+        "A · arm2.side0": [
+          "46191e50f8bfdb3287e9bd86c4fb1cf22acd98008d83e808f2d35506c6a0c9f2",
+          null
+        ],
+        "Hooked apex • 00": [
+          "844205798903278cdefffc4c5dd6e50a9bff6854c8339b9e7d2e3a42df08c212",
+          "48bb04bb2abaf57729fb7fe77d6ba5e5575f8e673cab0373e5b7d5375208ac06"
+        ],
+        "Hooked apex • 01": [
+          "3ca77955f5ac89bee7af02d52bd9fdb949cd13d0a4b3cc5c36dc1f2b75f2121d",
+          "9890c2b960b37ec3c7005cae1f91b85f6161646e6bad7285f7e3fb588c20ca17"
+        ],
+        "Hooked apex • 02": [
+          "cf9c06942e19154dfda6e2cd141f33d87995029dfadb9e42ffb5c8ef746bc690",
+          "f21bcfa960d480cf8e95b7e092a736539b53659f58b18ed9dcd2863940ba021e"
+        ],
+        "Hooked apex • 03": [
+          "60f1da8778ca8062eb92efff462a6297515acc28485a78e06b967f720e852c9b",
+          "bbdee038414531fd6cffb289c468ed1632753a079cb06f8fc8229b2eb3ad9f4b"
+        ],
+        "Bronze primordium • 00": [
+          "60d6ba510a589a5c1685cf7862a2d77657a1cbb35be11db32538e31285c75742",
+          "d089e1df955c8dcd96a29d39891d6303dc09bafbf94be327ebafcd1b26645d30"
+        ],
+        "Bronze primordium • 02": [
+          "dfcca09bd057d11d7b80b1257dfe03222086e6dc0c59fa95845c9d1efeeca37f",
+          "dfd3afb39bf7ee4d9cae75a3dabafed3f353dabdb657d1770bcf7c5a8865c9f0"
+        ],
+        "Twining stem · 00": [
+          "9b6f03f9e8dd149b5fa0ea75d4ab7dcf930e1a96befabf8f10abea8cfd8d7a82",
+          null
+        ],
+        "Mature twin · 0": [
+          "4fc84c31ab615762b68a9aee6abff966bb805e8cca28884a39ae6347c05475d4",
+          null
+        ],
+        "Mature twin · 1": [
+          "e390a616b1b09a2f4720aaef58c4574885fdff576c491e9a98a7dcd2bfed0613",
+          null
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "2077be59ec1b11b423ba35a404353d17ecdeff00fc0d002881d6f5c86092d97c",
+          null
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "d074fe210d9c84adbc2eb97173363fffecddf85d362d6fcd171f06147266da1f",
+          null
+        ],
+        "Fujidana · first split stake": [
+          "716c16cf390c7b477a3af44e269c9664869c689d4aed85762f177d564feeef26",
+          "a2a5e3410e53a5a078130ab4275579a33829ae2aa22c29fa522b2b4c96ad86ac"
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            true,
+            true
+          ],
+          "saddle_flags": [
+            true,
+            true
+          ],
+          "arm_flags": [
+            true,
+            true
+          ],
+          "center": null
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            true,
+            true
+          ],
+          "saddle_flags": [
+            true,
+            true
+          ],
+          "arm_flags": [
+            true,
+            true
+          ],
+          "center": null
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            true,
+            true
+          ],
+          "saddle_flags": [
+            true,
+            true
+          ],
+          "arm_flags": [
+            true,
+            true
+          ],
+          "center": null
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            true,
+            true
+          ],
+          "saddle_flags": [
+            true,
+            true
+          ],
+          "arm_flags": [
+            true,
+            true
+          ],
+          "center": null
+        }
+      }
+    },
+    "320": {
+      "protected": {
+        "A · stem": [
+          "df1cece3337e524b27f2c93c8983415cdb9b0b3d197dfd04faf4c5d79fbbf1ac",
+          "61958a254acc7e84aa48807c5ad4c35e93ffded4afdce0884eb6a5a4ea1a11dc"
+        ],
+        "A · root0": [
+          "de3847c18006e1f4eaa8a7bb0e636912ade82e32f742f40af237284d06be185f",
+          "4a2317a24719fcef0281a7a24d04e7edd52d0fb8ad9430cfd00f13f219551f88"
+        ],
+        "A · root1": [
+          "bc2882527474358658b42e74be652d6103f0eb74f52a8abbe15c1f2c3f78e90f",
+          "57fc31292415693ef23c06a40f374f430cca27de280efe55ca3362692b38242d"
+        ],
+        "A · root2": [
+          "45c48c045bdcef62bf46890ebd291d802b8ad2205ae2ff19983add099c19a706",
+          "9f36c50ac8a0bea1a8f3b6f22551c4ce650ccbbab7f474268701e4f76003ac7d"
+        ],
+        "A · arm0": [
+          "4ea2c32fe789ce993855d9740bd6eb3db9a6d00e2a58eafcc74c900074bfc299",
+          null
+        ],
+        "A · arm3": [
+          "4658126738ed155e3474a7bd434fbb9a4318f4f6d46121beaff11d14817acb79",
+          "fca05932653d7a393800e7b4ad16593386fcd0e2396e4c55234ddacc65b8297e"
+        ],
+        "A · arm4": [
+          "da23fd4e1bd2683576d753a7eacd248e3edef5c5fe247f3445a169efbeb95176",
+          "c5ae9d6112b59c44e6680f2c1258c6db008c1de1b08d445f4d1c6e6048c48e1d"
+        ],
+        "A · arm2.side0": [
+          "46191e50f8bfdb3287e9bd86c4fb1cf22acd98008d83e808f2d35506c6a0c9f2",
+          null
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "6dd9b69a739e3afcab3ae381e5e7dc2de891dccdcbd365cdfcd610c0ad3497f3",
+          "b5fc8c95c15e595eabdcf55939419cd53307483171e68a4cabdab0b7507ce966"
+        ],
+        "Mature twin · 0": [
+          "6747caa2b408545222e9aabf8f1291cc95234c6b7d81f9ac819ea228136fe01e",
+          "307ec088a44731a8104d4ec64fb20cf13065d9ac599cc397a094a3d6cc1a2922"
+        ],
+        "Mature twin · 1": [
+          "8a0d520c66ffc75faf240a670dcde210a398b87856f15c9c114ceab82355d77c",
+          "4f27ca8dc374246fefba83df1ba176788fc42937475a15538744034fd6772b11"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            true,
+            true
+          ],
+          "saddle_flags": [
+            true,
+            true
+          ],
+          "arm_flags": [
+            true,
+            true
+          ],
+          "center": null
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            true,
+            true
+          ],
+          "saddle_flags": [
+            true,
+            true
+          ],
+          "arm_flags": [
+            true,
+            true
+          ],
+          "center": null
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            true,
+            true
+          ],
+          "saddle_flags": [
+            true,
+            true
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "center": null
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            true,
+            true
+          ],
+          "saddle_flags": [
+            true,
+            true
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "center": null
+        }
+      }
+    },
+    "420": {
+      "protected": {
+        "A · stem": [
+          "a58092cef1506358749cde43d57793a37cacdaa6a19388ea62da2d6ea1039a26",
+          "84972d735595567a800e60de4106630583787ef0ed5506de2e4daf04ac18ece8"
+        ],
+        "A · root0": [
+          "68d8fb8be0a8d0ccaa4f35ca1bf552b2189d17e51202e1eefcc50e2c3c75dd0f",
+          "fe6fb29bf63c22770cf1429fe99158a402c8efdb600e958b4a7eba5e349fdab0"
+        ],
+        "A · root1": [
+          "22ed84b9ccd1aa222b5858fcc495745ee8ef9b771e1cce6e4dd5237e4368f4ea",
+          "e8bf3e9b93f4d66153fec5787ef95114c7deb893365361673064ce26ef7f2355"
+        ],
+        "A · root2": [
+          "f0f7c0623cc590c374e26ce4b4fbb4509e8342ed416ce1ed306e9861bf1a131d",
+          "919c44d3cf0bbe26cc322fdd374062c295641d84ffd97a3b38c1eb422a6611ad"
+        ],
+        "A · arm0": [
+          "6028020e1224be8e8fc9ebb7242e01851cf394b67235b17dea65e9ccf3c38c25",
+          "fa989f4c080df83099034a1fa15ba6e623837bc3ac902a7bd4c0ea15960180f4"
+        ],
+        "A · arm3": [
+          "94b0e6dfaa9ac2ac5f3bc35938d7391c3b685eba601436cfac6d04b0f05d086c",
+          "b4f13c0a0a6e65000d4ae451d9eb1f474bd098913470f288987e954b591d6220"
+        ],
+        "A · arm4": [
+          "bb91139032b0bba3fdbe26d8499f28bc459ed5aba31bbd44035c72cc496ab59d",
+          "d3882405b759e5f78ea1e3aa92ec8b6e0d3cc8a29ce11556c55e0f17590c9400"
+        ],
+        "A · arm2.side0": [
+          "078aabf485af7f743a01bba3a8889cad61fbeede7ff6e0536920d2c45d9183db",
+          "30626d0f4dd69db3769c4382ac623b0ab642211306f115ddfe1877ba17b74abe"
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "a6be936e1b1e5bb06f37cf2bef35ecfcdaf8146a7a6bc69c6f75147b031c89c0",
+          "dae9a971ba07427000831a64a94f99ffddc223369ad77bb16700d29c581bd998"
+        ],
+        "Mature twin · 0": [
+          "791ee3b14b2eefbae66c8786a4499517c9650533de465b5d28df220c4ca497b3",
+          "21bbb0abad82538fcbbf4beeb7dd881174c9199deea97110a1ab6a30eec5542a"
+        ],
+        "Mature twin · 1": [
+          "4f70c90a029fb617b0cc00aa89b412515e8abdd09ce7822325a4544c597c3759",
+          "80f9e96d2fe328d56792f9496c19c7e015068ab818dbd5de3cd88e755fc8eb64"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.04026602535510126,
+          "allowed_reach_m": 0.0927434,
+          "rail": [
+            -1.659999966621399,
+            0.45375001430511475,
+            4.864701747894287
+          ],
+          "middle": [
+            -1.6582130193710327,
+            0.46175000071525574,
+            4.866478443145752
+          ],
+          "center": [
+            -1.6602365970611572,
+            0.4420512616634369,
+            4.903230667114258
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 0.0,
+          "center_distance_m": 0.006711168214678764,
+          "signed_center_normal_m": 0.006679638112473185,
+          "rim_minimum_surface_gap_m": 0.005194887053221464,
+          "rim_minimum_signed_normal_m": 0.004241662427375559,
+          "saddle_nearest_control_gap_m": 0.015702124685049057,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.13049482843771268,
+          "allowed_reach_m": 0.18220354,
+          "rail": [
+            -1.25,
+            0.3477843999862671,
+            4.7110819816589355
+          ],
+          "middle": [
+            -1.232118844985962,
+            0.3557843863964081,
+            4.755031108856201
+          ],
+          "center": [
+            -1.2148702144622803,
+            0.33982956409454346,
+            4.836507797241211
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 2.9802322387695312e-08,
+          "rendered_rim_center_residual_m": 2.9802322387695312e-08,
+          "center_distance_m": 0.007035260088741779,
+          "signed_center_normal_m": 0.0070352594630094245,
+          "rim_minimum_surface_gap_m": 0.006221381016075611,
+          "rim_minimum_signed_normal_m": 0.005728891570470296,
+          "saddle_nearest_control_gap_m": 0.014124040491878986,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.04942374472758367,
+          "allowed_reach_m": 0.10884815,
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.8714710474014282,
+            -0.4873606562614441,
+            4.520130157470703
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 2.9802322387695312e-08,
+          "rendered_rim_center_residual_m": 6.664001874625056e-08,
+          "center_distance_m": 0.006065347697585821,
+          "signed_center_normal_m": 0.005586854837019928,
+          "rim_minimum_surface_gap_m": 0.004482828546315432,
+          "rim_minimum_signed_normal_m": 0.0036608705413527787,
+          "saddle_nearest_control_gap_m": 0.015812592580914497,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.04716883377645685,
+          "allowed_reach_m": 0.0981287,
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.3710319399833679,
+            0.11316191405057907,
+            4.294712066650391
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 4.768953623117584e-07,
+          "center_distance_m": 0.006072246935218573,
+          "signed_center_normal_m": 0.005682393191818846,
+          "rim_minimum_surface_gap_m": 0.004832914099097252,
+          "rim_minimum_signed_normal_m": 0.004637046302377712,
+          "saddle_nearest_control_gap_m": 0.012401984073221684,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    },
+    "527": {
+      "protected": {
+        "A · stem": [
+          "6a13987c153be3a29d5cb1beff9189bb2a34063d536bf8749508acade79db2bd",
+          null
+        ],
+        "A · root0": [
+          "dddcec4a232ad0c57aa85420c105209e93378c0be642fd058e4fc306064fdac4",
+          null
+        ],
+        "A · root1": [
+          "cd6cc10ab9547ad6064a3496f73b66603891a46b6e68b5215658c366c06a9fb7",
+          null
+        ],
+        "A · root2": [
+          "2d44017b2a5e90ae6be49b467e9639caae75d576dd5cc71cce8f0e26f8fd06ad",
+          null
+        ],
+        "A · arm0": [
+          "ca0b504fd99f33216eb154126ec69266ccafb81b8a203691a98ee54f72035ddf",
+          "d400384939f9726fac8d2bec532728d992e0a5f1b8e7336c17dbc18c17702268"
+        ],
+        "A · arm3": [
+          "3970d2aa3e117f2f1a7fdb4694b775b3c2c1aa4159a85aed2aa5607372ada08d",
+          "2e0f71986ae35d5d97e476ee101165866e6dbd753f4f30ba9414b1e6dd39c704"
+        ],
+        "A · arm4": [
+          "c23d7aac15eba130c5cd90ae022a99d40e11763981619c8d7c904c1bfbd212cc",
+          "3a6477c8eb137bfa19d4f05b0e8cd630ca519108f96bdd13f0dfee972f244f3f"
+        ],
+        "A · arm2.side0": [
+          "4574333e5f21bba92145986a10c38d774e52d7a934c7a26a65b984e53b78dec8",
+          "33c893955733e03e9dcd561c9c90cef63c1b9e812a2a18fb42b75a74575a00a1"
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "3bc47ba9bb1e69e38201448f8358b9b28435962d9e0b2cfa37e064198a5629d4",
+          "91352405e7b0755897dafef1bbf0b3b26bb2c8145c6638002ce8284ddd9002a6"
+        ],
+        "Mature twin · 0": [
+          "9f509384085c8c343261e807e4c84e2b00fbe9a53327baa989f3dc7756f70e70",
+          "6ab461f3400fcfa118c60bfb618f6c0d137c72298e0f8a6119f34eecc15c246e"
+        ],
+        "Mature twin · 1": [
+          "ef8c30ba3e5dd6bf35e2b1f08cfe2a4fbca1b7c0573ebf85e81c5be3efb39218",
+          "77810de7228bedb640c85e342c7c92c1421e6ff4e28e3417aba8fb4aa0cc0981"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.036602361952924684,
+          "allowed_reach_m": 0.0927434,
+          "rail": [
+            -1.659999966621399,
+            0.45375001430511475,
+            4.864701747894287
+          ],
+          "middle": [
+            -1.6582130193710327,
+            0.46175000071525574,
+            4.866478443145752
+          ],
+          "center": [
+            -1.6597201824188232,
+            0.44320032000541687,
+            4.899750232696533
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 1.228781230931777e-07,
+          "center_distance_m": 0.005984524730592966,
+          "signed_center_normal_m": 0.005182361252082046,
+          "rim_minimum_surface_gap_m": 0.005081197712570429,
+          "rim_minimum_signed_normal_m": 0.004940363896821509,
+          "saddle_nearest_control_gap_m": 0.013118879869580269,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.12337251861877495,
+          "allowed_reach_m": 0.18220354,
+          "rail": [
+            -1.25,
+            0.3477843999862671,
+            4.7110819816589355
+          ],
+          "middle": [
+            -1.232118844985962,
+            0.3557843863964081,
+            4.755031108856201
+          ],
+          "center": [
+            -1.2163671255111694,
+            0.3427704870700836,
+            4.829676151275635
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 2.9802322387695312e-08,
+          "rendered_rim_center_residual_m": 0.0,
+          "center_distance_m": 0.005639131646603346,
+          "signed_center_normal_m": 0.005409083270933479,
+          "rim_minimum_surface_gap_m": 0.005274781491607428,
+          "rim_minimum_signed_normal_m": 0.0041504787805024534,
+          "saddle_nearest_control_gap_m": 0.007468612864613533,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.04293919066069567,
+          "allowed_reach_m": 0.10884815,
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.8628994822502136,
+            -0.5009400844573975,
+            4.517128944396973
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 5.960464477539063e-08,
+          "rendered_rim_center_residual_m": 5.960464477539063e-08,
+          "center_distance_m": 0.005851841066032648,
+          "signed_center_normal_m": 0.005620200805424247,
+          "rim_minimum_surface_gap_m": 0.0038713752292096615,
+          "rim_minimum_signed_normal_m": 0.003871375185553916,
+          "saddle_nearest_control_gap_m": 0.014882560819387436,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.046495445940361466,
+          "allowed_reach_m": 0.0981287,
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.3709579408168793,
+            0.11272507905960083,
+            4.293425559997559
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 4.76837158203125e-07,
+          "rendered_rim_center_residual_m": 4.77825663829564e-07,
+          "center_distance_m": 0.00581708736717701,
+          "signed_center_normal_m": 0.004897477047052234,
+          "rim_minimum_surface_gap_m": 0.004630104172974825,
+          "rim_minimum_signed_normal_m": 0.004615546602508402,
+          "saddle_nearest_control_gap_m": 0.010408719070255756,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    },
+    "622": {
+      "protected": {
+        "A · stem": [
+          "6a13987c153be3a29d5cb1beff9189bb2a34063d536bf8749508acade79db2bd",
+          null
+        ],
+        "A · root0": [
+          "dddcec4a232ad0c57aa85420c105209e93378c0be642fd058e4fc306064fdac4",
+          null
+        ],
+        "A · root1": [
+          "cd6cc10ab9547ad6064a3496f73b66603891a46b6e68b5215658c366c06a9fb7",
+          null
+        ],
+        "A · root2": [
+          "2d44017b2a5e90ae6be49b467e9639caae75d576dd5cc71cce8f0e26f8fd06ad",
+          null
+        ],
+        "A · arm0": [
+          "ca0b504fd99f33216eb154126ec69266ccafb81b8a203691a98ee54f72035ddf",
+          "38e3dc79652e6620469a8701ab691749ec375acb1f2eac5f42fe44b4aebf30ad"
+        ],
+        "A · arm3": [
+          "3970d2aa3e117f2f1a7fdb4694b775b3c2c1aa4159a85aed2aa5607372ada08d",
+          "2ecaa7e8282af6e3897c7a551e7745f9f49c43ca769270240fdd32433c2e8de3"
+        ],
+        "A · arm4": [
+          "c23d7aac15eba130c5cd90ae022a99d40e11763981619c8d7c904c1bfbd212cc",
+          "38618276008c2fa05ebb254f84cfa3b74e5e17662b112064871833b8eba26bd1"
+        ],
+        "A · arm2.side0": [
+          "4574333e5f21bba92145986a10c38d774e52d7a934c7a26a65b984e53b78dec8",
+          "28ee0be76a2407e54f9ee4d954b1c878a5db0ceb03164df7b677f2f807483590"
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "3bc47ba9bb1e69e38201448f8358b9b28435962d9e0b2cfa37e064198a5629d4",
+          "91352405e7b0755897dafef1bbf0b3b26bb2c8145c6638002ce8284ddd9002a6"
+        ],
+        "Mature twin · 0": [
+          "4b5631313af143d66ace6704e6f8ed9c1a30f3ec7e40ad8231dbdb4fdac40329",
+          "e998698b45dc19470bddb825998a23683b928b0ff4eece4241e7c3d680761422"
+        ],
+        "Mature twin · 1": [
+          "8e36394743e7c0acfa7c708a4ad2a34d64b619966963a6db3e1e3f0c5cf8fa31",
+          "64f364c9ee5e26ead972bcf4dda102bd98ec7960ea642391461ca2411bf02113"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.03214631022454831,
+          "allowed_reach_m": 0.0927434,
+          "rail": [
+            -1.659999966621399,
+            0.45375001430511475,
+            4.864701747894287
+          ],
+          "middle": [
+            -1.6582130193710327,
+            0.46175000071525574,
+            4.866478443145752
+          ],
+          "center": [
+            -1.6580824851989746,
+            0.45074009895324707,
+            4.8966498374938965
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 2.9802322387695312e-08,
+          "rendered_rim_center_residual_m": 1.228781230931777e-07,
+          "center_distance_m": 0.00598490796983242,
+          "signed_center_normal_m": 0.005182752596738283,
+          "rim_minimum_surface_gap_m": 0.00532367080450058,
+          "rim_minimum_signed_normal_m": 0.0049203176095034,
+          "saddle_nearest_control_gap_m": 0.0131189851090312,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.12223052097802184,
+          "allowed_reach_m": 0.18220354,
+          "rail": [
+            -1.25,
+            0.3477843999862671,
+            4.7110819816589355
+          ],
+          "middle": [
+            -1.232118844985962,
+            0.3557843863964081,
+            4.755031108856201
+          ],
+          "center": [
+            -1.2154076099395752,
+            0.34621018171310425,
+            4.828305244445801
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 2.9802322387695312e-08,
+          "center_distance_m": 0.005639385897666216,
+          "signed_center_normal_m": 0.005409347140812315,
+          "rim_minimum_surface_gap_m": 0.005279564298689365,
+          "rim_minimum_signed_normal_m": 0.004283547430532053,
+          "saddle_nearest_control_gap_m": 0.007469009142369032,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.046414824060374685,
+          "allowed_reach_m": 0.10884815,
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.8666350841522217,
+            -0.4927668571472168,
+            4.521179676055908
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 5.960464477539063e-08,
+          "rendered_rim_center_residual_m": 4.76837158203125e-07,
+          "center_distance_m": 0.00585198076441884,
+          "signed_center_normal_m": 0.0056203770654974505,
+          "rim_minimum_surface_gap_m": 0.004433488938957453,
+          "rim_minimum_signed_normal_m": 0.004133959489990957,
+          "saddle_nearest_control_gap_m": 0.014882679097354412,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.04441846266616243,
+          "allowed_reach_m": 0.0981287,
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.372605562210083,
+            0.1106470376253128,
+            4.292287826538086
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 4.768953623117584e-07,
+          "rendered_rim_center_residual_m": 2.9802322387695312e-08,
+          "center_distance_m": 0.005816654302179813,
+          "signed_center_normal_m": 0.0056823525883373804,
+          "rim_minimum_surface_gap_m": 0.004585279617458582,
+          "rim_minimum_signed_normal_m": 0.0033539758587721735,
+          "saddle_nearest_control_gap_m": 0.01040870975703001,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    },
+    "726": {
+      "protected": {
+        "A · stem": [
+          "6a13987c153be3a29d5cb1beff9189bb2a34063d536bf8749508acade79db2bd",
+          null
+        ],
+        "A · root0": [
+          "dddcec4a232ad0c57aa85420c105209e93378c0be642fd058e4fc306064fdac4",
+          null
+        ],
+        "A · root1": [
+          "cd6cc10ab9547ad6064a3496f73b66603891a46b6e68b5215658c366c06a9fb7",
+          null
+        ],
+        "A · root2": [
+          "2d44017b2a5e90ae6be49b467e9639caae75d576dd5cc71cce8f0e26f8fd06ad",
+          null
+        ],
+        "A · arm0": [
+          "ca0b504fd99f33216eb154126ec69266ccafb81b8a203691a98ee54f72035ddf",
+          "a05a089aedf43ca14143e2bca200c7429750b6cccf3124cff8e29e08a826c4e7"
+        ],
+        "A · arm3": [
+          "3970d2aa3e117f2f1a7fdb4694b775b3c2c1aa4159a85aed2aa5607372ada08d",
+          "92c359caff64eb0282b42d7f3ce0853e2a1e2654d03c6adb9b7a0857ec13fb1d"
+        ],
+        "A · arm4": [
+          "c23d7aac15eba130c5cd90ae022a99d40e11763981619c8d7c904c1bfbd212cc",
+          "d33e25d16475de5c6826a63d8e1c643e749dc7fa43398b66de6bbc0903d6b5e3"
+        ],
+        "A · arm2.side0": [
+          "4574333e5f21bba92145986a10c38d774e52d7a934c7a26a65b984e53b78dec8",
+          "9e149c4aa4720db400b5d754d7ab01682770cec5d06be8d17baea90f8f995999"
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "3bc47ba9bb1e69e38201448f8358b9b28435962d9e0b2cfa37e064198a5629d4",
+          "57e4992167870ba806bf4c6c18993f8cd96855f7497169a90836bf28354a2c82"
+        ],
+        "Mature twin · 0": [
+          "4b5631313af143d66ace6704e6f8ed9c1a30f3ec7e40ad8231dbdb4fdac40329",
+          "ad16bff0ec63b35c0ea23a11be6d61d646d240954734c2d28ebfa0c89fba8c8c"
+        ],
+        "Mature twin · 1": [
+          "8e36394743e7c0acfa7c708a4ad2a34d64b619966963a6db3e1e3f0c5cf8fa31",
+          "f3d8b4b625ff109ce69a430709851ef5a5a79716966cbfe9a0feb2a3c6954337"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "ae850a855fdce65e7cd63dc9dfd393021d3b03f745f9f72e9f897848b503668e",
+          "62f096abeb08ca0797bcce35c5d157594d8be19b5fd3a67ad81fd689cdacb7b7"
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.037663294309794926,
+          "allowed_reach_m": 0.0927434,
+          "rail": [
+            -1.659999966621399,
+            0.45375001430511475,
+            4.864701747894287
+          ],
+          "middle": [
+            -1.6582130193710327,
+            0.46175000071525574,
+            4.866478443145752
+          ],
+          "center": [
+            -1.6575896739959717,
+            0.4472413659095764,
+            4.9017205238342285
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 0.0,
+          "center_distance_m": 0.005985192954540253,
+          "signed_center_normal_m": 0.005781870703913228,
+          "rim_minimum_surface_gap_m": 0.0052359639666974545,
+          "rim_minimum_signed_normal_m": 0.00480859922390664,
+          "saddle_nearest_control_gap_m": 0.013119466602802277,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.12492750475739904,
+          "allowed_reach_m": 0.18220354,
+          "rail": [
+            -1.25,
+            0.3477843999862671,
+            4.7110819816589355
+          ],
+          "middle": [
+            -1.232118844985962,
+            0.3557843863964081,
+            4.755031108856201
+          ],
+          "center": [
+            -1.2149425745010376,
+            0.344229131937027,
+            4.830937385559082
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 1.1920928955078125e-07,
+          "center_distance_m": 0.00563872279599309,
+          "signed_center_normal_m": 0.0054086783129605465,
+          "rim_minimum_surface_gap_m": 0.0052830129861831665,
+          "rim_minimum_signed_normal_m": 0.004237452754750848,
+          "saddle_nearest_control_gap_m": 0.007468456868082285,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.04724980812041745,
+          "allowed_reach_m": 0.10884815,
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.869769275188446,
+            -0.4886443614959717,
+            4.518713474273682
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 5.960464477539063e-08,
+          "rendered_rim_center_residual_m": 4.805480091749757e-07,
+          "center_distance_m": 0.005851585417985916,
+          "signed_center_normal_m": 0.005620122166874353,
+          "rim_minimum_surface_gap_m": 0.004175814799964428,
+          "rim_minimum_signed_normal_m": 0.003710361517732963,
+          "saddle_nearest_control_gap_m": 0.014882620424032211,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.04343560266205344,
+          "allowed_reach_m": 0.0981287,
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.37300553917884827,
+            0.11135803908109665,
+            4.291043758392334
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 7.450580596923828e-09,
+          "rendered_rim_center_residual_m": 4.768953623117584e-07,
+          "center_distance_m": 0.0058167679235339165,
+          "signed_center_normal_m": 0.005682499744580127,
+          "rim_minimum_surface_gap_m": 0.0045777871273458,
+          "rim_minimum_signed_normal_m": 0.003362772418768145,
+          "saddle_nearest_control_gap_m": 0.01040845550596714,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    },
+    "810": {
+      "protected": {
+        "A · stem": [
+          "6a13987c153be3a29d5cb1beff9189bb2a34063d536bf8749508acade79db2bd",
+          null
+        ],
+        "A · root0": [
+          "dddcec4a232ad0c57aa85420c105209e93378c0be642fd058e4fc306064fdac4",
+          null
+        ],
+        "A · root1": [
+          "cd6cc10ab9547ad6064a3496f73b66603891a46b6e68b5215658c366c06a9fb7",
+          null
+        ],
+        "A · root2": [
+          "2d44017b2a5e90ae6be49b467e9639caae75d576dd5cc71cce8f0e26f8fd06ad",
+          null
+        ],
+        "A · arm0": [
+          "ca0b504fd99f33216eb154126ec69266ccafb81b8a203691a98ee54f72035ddf",
+          "021ecd4a713183a452c0dfe2179e5a4991da91729fb775bf06c97ef8ec85fe54"
+        ],
+        "A · arm3": [
+          "3970d2aa3e117f2f1a7fdb4694b775b3c2c1aa4159a85aed2aa5607372ada08d",
+          "a67a8ee41caca737aed8f47c9a8d56b638d2419981ee49801e3766a132549372"
+        ],
+        "A · arm4": [
+          "c23d7aac15eba130c5cd90ae022a99d40e11763981619c8d7c904c1bfbd212cc",
+          "3376be17d92e88a2062fd0338dbf698a1c381ece30356f505090dfdd4f017339"
+        ],
+        "A · arm2.side0": [
+          "4574333e5f21bba92145986a10c38d774e52d7a934c7a26a65b984e53b78dec8",
+          "9b4678356e355e0524f3d0590d28db338611664d832effd0e7987598bdeafc85"
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "3bc47ba9bb1e69e38201448f8358b9b28435962d9e0b2cfa37e064198a5629d4",
+          "9ee119bf4a2feb5d2715ebc0b309ee0203b735c29acd39adba9b37551a83284c"
+        ],
+        "Mature twin · 0": [
+          "4b5631313af143d66ace6704e6f8ed9c1a30f3ec7e40ad8231dbdb4fdac40329",
+          "1f44d6053a3b90aff4d54ed96896d6cec3f57ca4e2f1587a7fbb6557ec1fc0c4"
+        ],
+        "Mature twin · 1": [
+          "8e36394743e7c0acfa7c708a4ad2a34d64b619966963a6db3e1e3f0c5cf8fa31",
+          "2c7ff39afb35d5bea929c6c9be2e8ba3f1d1bd7881d43e5c04b1657de85cab1d"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.0205947792944277,
+          "allowed_reach_m": 0.0927434,
+          "rail": [
+            -1.659999966621399,
+            0.45375001430511475,
+            4.864701747894287
+          ],
+          "middle": [
+            -1.6582130193710327,
+            0.46175000071525574,
+            4.866478443145752
+          ],
+          "center": [
+            -1.6638416051864624,
+            0.44679906964302063,
+            4.88370418548584
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 2.9802322387695312e-08,
+          "rendered_rim_center_residual_m": 0.0,
+          "center_distance_m": 0.005984333343803883,
+          "signed_center_normal_m": 0.0057811082297121175,
+          "rim_minimum_surface_gap_m": 0.004187278915196657,
+          "rim_minimum_signed_normal_m": 0.004181343985692365,
+          "saddle_nearest_control_gap_m": 0.013119012117385864,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.11358340819897471,
+          "allowed_reach_m": 0.18220354,
+          "rail": [
+            -1.25,
+            0.3477843999862671,
+            4.7110819816589355
+          ],
+          "middle": [
+            -1.232118844985962,
+            0.3557843863964081,
+            4.755031108856201
+          ],
+          "center": [
+            -1.2193894386291504,
+            0.34669700264930725,
+            4.820457935333252
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 4.777675730550706e-07,
+          "center_distance_m": 0.005639190785586834,
+          "signed_center_normal_m": 0.005409114783105906,
+          "rim_minimum_surface_gap_m": 0.005239373538643122,
+          "rim_minimum_signed_normal_m": 0.0041332658438477665,
+          "saddle_nearest_control_gap_m": 0.007468787953257561,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.0496089799871239,
+          "allowed_reach_m": 0.10884815,
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.8720785975456238,
+            -0.4843446612358093,
+            4.519374370574951
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 2.9802322387695312e-08,
+          "rendered_rim_center_residual_m": 6.664001874625056e-08,
+          "center_distance_m": 0.00585206551477313,
+          "signed_center_normal_m": 0.005620536314381752,
+          "rim_minimum_surface_gap_m": 0.004058096557855606,
+          "rim_minimum_signed_normal_m": 0.003512917668558657,
+          "saddle_nearest_control_gap_m": 0.014882770366966724,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.05087069496749491,
+          "allowed_reach_m": 0.0981287,
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.36737674474716187,
+            0.11851098388433456,
+            4.294753074645996
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 7.450580596923828e-09,
+          "rendered_rim_center_residual_m": 4.768953623117584e-07,
+          "center_distance_m": 0.00581688666716218,
+          "signed_center_normal_m": 0.005682632589014247,
+          "rim_minimum_surface_gap_m": 0.004620348569005728,
+          "rim_minimum_signed_normal_m": 0.0038362482882803306,
+          "saddle_nearest_control_gap_m": 0.010408418253064156,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    },
+    "978": {
+      "protected": {
+        "A · stem": [
+          "6a13987c153be3a29d5cb1beff9189bb2a34063d536bf8749508acade79db2bd",
+          null
+        ],
+        "A · root0": [
+          "dddcec4a232ad0c57aa85420c105209e93378c0be642fd058e4fc306064fdac4",
+          null
+        ],
+        "A · root1": [
+          "cd6cc10ab9547ad6064a3496f73b66603891a46b6e68b5215658c366c06a9fb7",
+          null
+        ],
+        "A · root2": [
+          "2d44017b2a5e90ae6be49b467e9639caae75d576dd5cc71cce8f0e26f8fd06ad",
+          null
+        ],
+        "A · arm0": [
+          "ca0b504fd99f33216eb154126ec69266ccafb81b8a203691a98ee54f72035ddf",
+          "4fe9578a324a000b9d3eb2e23838bbb4c16ebf74acc3a1d6e38377951dd51bfe"
+        ],
+        "A · arm3": [
+          "3970d2aa3e117f2f1a7fdb4694b775b3c2c1aa4159a85aed2aa5607372ada08d",
+          "a5d60abd6daf17ae28f86d77de863846687f5968e9db95b11e09fbaf10c24764"
+        ],
+        "A · arm4": [
+          "c23d7aac15eba130c5cd90ae022a99d40e11763981619c8d7c904c1bfbd212cc",
+          "88a8f12b9285898777d6d5c0b65b716fc77b0066e5487ba1480ee7d663864b2f"
+        ],
+        "A · arm2.side0": [
+          "4574333e5f21bba92145986a10c38d774e52d7a934c7a26a65b984e53b78dec8",
+          "19f425d543312358100d5742a34cccc85af46cf846c73b91dd6bfb8d8f4380fd"
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "3bc47ba9bb1e69e38201448f8358b9b28435962d9e0b2cfa37e064198a5629d4",
+          "331d74a5199a04fdc6121e72fd625a5d9974f92b472d2a603a7a0098167c973a"
+        ],
+        "Mature twin · 0": [
+          "4b5631313af143d66ace6704e6f8ed9c1a30f3ec7e40ad8231dbdb4fdac40329",
+          "5539a2e0c5796efb99b8d13f6de17ea582d891c365b63a1c88412e7169321b83"
+        ],
+        "Mature twin · 1": [
+          "8e36394743e7c0acfa7c708a4ad2a34d64b619966963a6db3e1e3f0c5cf8fa31",
+          "9a7f6dd23db7d12c9dc63361238512fcb868e8ecc9efb46f1bfd4122f6944fa6"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.03374339640267864,
+          "allowed_reach_m": 0.0927434,
+          "rail": [
+            -1.659999966621399,
+            0.45375001430511475,
+            4.864701747894287
+          ],
+          "middle": [
+            -1.6582130193710327,
+            0.46175000071525574,
+            4.866478443145752
+          ],
+          "center": [
+            -1.6564260721206665,
+            0.45375001430511475,
+            4.898255825042725
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 1.228781230931777e-07,
+          "center_distance_m": 0.005984354764223099,
+          "signed_center_normal_m": 0.005182296325074276,
+          "rim_minimum_surface_gap_m": 0.005249796900898218,
+          "rim_minimum_signed_normal_m": 0.004881885281065479,
+          "saddle_nearest_control_gap_m": 0.013118586502969265,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.1232035354877634,
+          "allowed_reach_m": 0.18220354,
+          "rail": [
+            -1.25,
+            0.3477843999862671,
+            4.7110819816589355
+          ],
+          "middle": [
+            -1.232118844985962,
+            0.3557843863964081,
+            4.755031108856201
+          ],
+          "center": [
+            -1.2142376899719238,
+            0.3477843999862671,
+            4.828981399536133
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 2.9802322387695312e-08,
+          "center_distance_m": 0.005638777744024992,
+          "signed_center_normal_m": 0.005408710574556608,
+          "rim_minimum_surface_gap_m": 0.005285905208438635,
+          "rim_minimum_signed_normal_m": 0.004349205584730953,
+          "saddle_nearest_control_gap_m": 0.007468149997293949,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.04984815187627391,
+          "allowed_reach_m": 0.10884815,
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.8690771460533142,
+            -0.4871208667755127,
+            4.52419376373291
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 5.960464477539063e-08,
+          "center_distance_m": 0.0058518750593066216,
+          "signed_center_normal_m": 0.005620285679469816,
+          "rim_minimum_surface_gap_m": 0.004643842112272978,
+          "rim_minimum_signed_normal_m": 0.0040449427760904655,
+          "saddle_nearest_control_gap_m": 0.01488236803561449,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.03912869782388567,
+          "allowed_reach_m": 0.0981287,
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.3757937252521515,
+            0.10999147593975067,
+            4.287323474884033
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 4.76837158203125e-07,
+          "center_distance_m": 0.005817281547933817,
+          "signed_center_normal_m": 0.005682959359546658,
+          "rim_minimum_surface_gap_m": 0.004484784323722124,
+          "rim_minimum_signed_normal_m": 0.004484783828047512,
+          "saddle_nearest_control_gap_m": 0.010408946312963963,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    },
+    "1016": {
+      "protected": {
+        "A · stem": [
+          "6a13987c153be3a29d5cb1beff9189bb2a34063d536bf8749508acade79db2bd",
+          null
+        ],
+        "A · root0": [
+          "dddcec4a232ad0c57aa85420c105209e93378c0be642fd058e4fc306064fdac4",
+          null
+        ],
+        "A · root1": [
+          "cd6cc10ab9547ad6064a3496f73b66603891a46b6e68b5215658c366c06a9fb7",
+          null
+        ],
+        "A · root2": [
+          "2d44017b2a5e90ae6be49b467e9639caae75d576dd5cc71cce8f0e26f8fd06ad",
+          null
+        ],
+        "A · arm0": [
+          "ca0b504fd99f33216eb154126ec69266ccafb81b8a203691a98ee54f72035ddf",
+          "95caf3e348d78b2e8e8b00a532488b233dc069a3060e65599366da7d681d12a8"
+        ],
+        "A · arm3": [
+          "3970d2aa3e117f2f1a7fdb4694b775b3c2c1aa4159a85aed2aa5607372ada08d",
+          "21c0b5e6637a4e80295e798534b634d53f35dcefba4f2b3b8d5cb35135ff9db4"
+        ],
+        "A · arm4": [
+          "c23d7aac15eba130c5cd90ae022a99d40e11763981619c8d7c904c1bfbd212cc",
+          "b1ed26c5a4145ce640daa6d424afda4e0fe02d5c8d299f89daf6cda554f7a720"
+        ],
+        "A · arm2.side0": [
+          "4574333e5f21bba92145986a10c38d774e52d7a934c7a26a65b984e53b78dec8",
+          "6585c663a2964428c2be8bb65ef28b886f588ff0524f2ab1430150ecc5f8ec8a"
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "3bc47ba9bb1e69e38201448f8358b9b28435962d9e0b2cfa37e064198a5629d4",
+          "331d74a5199a04fdc6121e72fd625a5d9974f92b472d2a603a7a0098167c973a"
+        ],
+        "Mature twin · 0": [
+          "4b5631313af143d66ace6704e6f8ed9c1a30f3ec7e40ad8231dbdb4fdac40329",
+          "5539a2e0c5796efb99b8d13f6de17ea582d891c365b63a1c88412e7169321b83"
+        ],
+        "Mature twin · 1": [
+          "8e36394743e7c0acfa7c708a4ad2a34d64b619966963a6db3e1e3f0c5cf8fa31",
+          "9a7f6dd23db7d12c9dc63361238512fcb868e8ecc9efb46f1bfd4122f6944fa6"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.03569111401955003,
+          "allowed_reach_m": 0.0927434,
+          "rail": [
+            -1.659999966621399,
+            0.45375001430511475,
+            4.864701747894287
+          ],
+          "middle": [
+            -1.6582130193710327,
+            0.46175000071525574,
+            4.866478443145752
+          ],
+          "center": [
+            -1.6612603664398193,
+            0.44066253304481506,
+            4.897883415222168
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 2.9802322387695312e-08,
+          "rendered_rim_center_residual_m": 2.9802322387695312e-08,
+          "center_distance_m": 0.005983694922178984,
+          "signed_center_normal_m": 0.005181496746445191,
+          "rim_minimum_surface_gap_m": 0.004864980466663837,
+          "rim_minimum_signed_normal_m": 0.004864979771809885,
+          "saddle_nearest_control_gap_m": 0.013118498027324677,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.1220884564743809,
+          "allowed_reach_m": 0.18220354,
+          "rail": [
+            -1.25,
+            0.3477843999862671,
+            4.7110819816589355
+          ],
+          "middle": [
+            -1.232118844985962,
+            0.3557843863964081,
+            4.755031108856201
+          ],
+          "center": [
+            -1.2174245119094849,
+            0.34183356165885925,
+            4.828594207763672
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 1.1920928955078125e-07,
+          "rendered_rim_center_residual_m": 4.924151790695877e-07,
+          "center_distance_m": 0.005639097653329372,
+          "signed_center_normal_m": 0.005409117497038096,
+          "rim_minimum_surface_gap_m": 0.005268343258649111,
+          "rim_minimum_signed_normal_m": 0.004091554234037176,
+          "saddle_nearest_control_gap_m": 0.007468946278095245,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.041500854730623614,
+          "allowed_reach_m": 0.10884815,
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.8619492053985596,
+            -0.5041863918304443,
+            4.51350212097168
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 5.960464477539063e-08,
+          "rendered_rim_center_residual_m": 4.805480091749757e-07,
+          "center_distance_m": 0.005852344911545515,
+          "signed_center_normal_m": 0.00562084250850603,
+          "rim_minimum_surface_gap_m": 0.0034940929617732763,
+          "rim_minimum_signed_normal_m": 0.0034940930563607253,
+          "saddle_nearest_control_gap_m": 0.014882809482514858,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.05073307711096774,
+          "allowed_reach_m": 0.0981287,
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.3681909739971161,
+            0.11437132954597473,
+            4.296725749969482
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 7.450580596923828e-09,
+          "rendered_rim_center_residual_m": 4.77999893794818e-07,
+          "center_distance_m": 0.0058175078593194485,
+          "signed_center_normal_m": 0.0056831968613551,
+          "rim_minimum_surface_gap_m": 0.004693401046097279,
+          "rim_minimum_signed_normal_m": 0.0036941037978976965,
+          "saddle_nearest_control_gap_m": 0.010408629663288593,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    },
+    "1084": {
+      "protected": {
+        "A · stem": [
+          "6a13987c153be3a29d5cb1beff9189bb2a34063d536bf8749508acade79db2bd",
+          null
+        ],
+        "A · root0": [
+          "dddcec4a232ad0c57aa85420c105209e93378c0be642fd058e4fc306064fdac4",
+          null
+        ],
+        "A · root1": [
+          "cd6cc10ab9547ad6064a3496f73b66603891a46b6e68b5215658c366c06a9fb7",
+          null
+        ],
+        "A · root2": [
+          "2d44017b2a5e90ae6be49b467e9639caae75d576dd5cc71cce8f0e26f8fd06ad",
+          null
+        ],
+        "A · arm0": [
+          "ca0b504fd99f33216eb154126ec69266ccafb81b8a203691a98ee54f72035ddf",
+          "d6991a0c2db0826333cfaafd5f4dd756eb418238f681a04f972975dea3f73fed"
+        ],
+        "A · arm3": [
+          "3970d2aa3e117f2f1a7fdb4694b775b3c2c1aa4159a85aed2aa5607372ada08d",
+          "42ee8f447aca227eabeadacf60715856ac22cac2ad30891e6a760c2437bd8a74"
+        ],
+        "A · arm4": [
+          "c23d7aac15eba130c5cd90ae022a99d40e11763981619c8d7c904c1bfbd212cc",
+          "f2f828281c84488e513437374fc49d63b3e4a9feacccf93c5bb317ce9813865d"
+        ],
+        "A · arm2.side0": [
+          "4574333e5f21bba92145986a10c38d774e52d7a934c7a26a65b984e53b78dec8",
+          "ff89b9936cb1e79ff3574f9e9fcfa9d5a68f5ecfbf6303a03dbc9fe4455b2191"
+        ],
+        "Hooked apex • 00": [
+          "a5072be983dc9ec7cbc3d5f9730754a0a6acb3dbf19cf9f455c96c8c0b395464",
+          null
+        ],
+        "Hooked apex • 01": [
+          "5c01bb4301f9d2bde0caf221b9de1cd02d6041f705c8cc062e27d912777c879f",
+          null
+        ],
+        "Hooked apex • 02": [
+          "628af177368ac9c304f9388c73504a3efe48b882fa2aabc518f7a73200167988",
+          null
+        ],
+        "Hooked apex • 03": [
+          "3aa86e22adec6be5a173fe46ac16beef0486077735b42f79fb8cba0c6d13328c",
+          null
+        ],
+        "Bronze primordium • 00": [
+          "17930d6d5cdcf792a52dfbc860abab984cb027ebbd973c42e1efff26fd32a3a0",
+          null
+        ],
+        "Bronze primordium • 02": [
+          "cb3dee3d42f3e0ec9498e11788b8c98529afc731f0f20b65a0333f05605c130e",
+          null
+        ],
+        "Twining stem · 00": [
+          "3bc47ba9bb1e69e38201448f8358b9b28435962d9e0b2cfa37e064198a5629d4",
+          "bdd39908523343547f3615178e825737c2844c957bd01939144536bc3b2d7fda"
+        ],
+        "Mature twin · 0": [
+          "4b5631313af143d66ace6704e6f8ed9c1a30f3ec7e40ad8231dbdb4fdac40329",
+          "51004bb46400ce1b31f370eb4a5f106f4c4367e92d90f9155789740d1eb481a4"
+        ],
+        "Mature twin · 1": [
+          "8e36394743e7c0acfa7c708a4ad2a34d64b619966963a6db3e1e3f0c5cf8fa31",
+          "ea634d0dab87fffa496d0714172dba804b899783a63388d4ba3b06470733f655"
+        ],
+        "Fujidana · Mejiro · native perch frame": [
+          "7b82bce7524b7a098464840b8d35688b2ac329fe53b7a1135d2916b6be8a18b9",
+          null
+        ],
+        "Fujidana · cedar upright 1.1": [
+          "986d5dd48d65d189e5635160944d4c5865960f0b9825b1894c15443ac0b7ad9e",
+          "ea271bc37d39f7fe06dfc14135b268def24441b460ec68ec82bcbc0cb74ff248"
+        ],
+        "Fujidana · shallow fieldstone 1.1": [
+          "9a8e164d8ce7f9ec7636edf47db0fc8d7fb4a4455a9c8e2509b0fbdb5d04f496",
+          "c613fdd6eda46d849afb50c3f1a17f4f38dba1eb8094e713cb3df50edb92e44e"
+        ],
+        "Fujidana · first split stake": [
+          "a182e540b5d0245e415f3681db233ae9ed63a642dde70ab6b0818f252ffdb754",
+          null
+        ]
+      },
+      "contacts": {
+        "Fujidana · batten tether 1": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.02914894459056058,
+          "allowed_reach_m": 0.0927434,
+          "rail": [
+            -1.659999966621399,
+            0.45375001430511475,
+            4.864701747894287
+          ],
+          "middle": [
+            -1.6582130193710327,
+            0.46175000071525574,
+            4.866478443145752
+          ],
+          "center": [
+            -1.6566133499145508,
+            0.4577685594558716,
+            4.893373489379883
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 5.960464477539063e-08,
+          "center_distance_m": 0.005984526593238115,
+          "signed_center_normal_m": 0.005181956432352308,
+          "rim_minimum_surface_gap_m": 0.005335994530469179,
+          "rim_minimum_signed_normal_m": 0.004937714507832425,
+          "saddle_nearest_control_gap_m": 0.013119720853865147,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 2": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.12034170288964066,
+          "allowed_reach_m": 0.18220354,
+          "rail": [
+            -1.25,
+            0.3477843999862671,
+            4.7110819816589355
+          ],
+          "middle": [
+            -1.232118844985962,
+            0.3557843863964081,
+            4.755031108856201
+          ],
+          "center": [
+            -1.2144100666046143,
+            0.3506423234939575,
+            4.826004981994629
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 4.76837158203125e-07,
+          "rendered_rim_center_residual_m": 4.777675730550706e-07,
+          "center_distance_m": 0.005639268551021814,
+          "signed_center_normal_m": 0.0054092017890070565,
+          "rim_minimum_surface_gap_m": 0.00528313172981143,
+          "rim_minimum_signed_normal_m": 0.004414166265632957,
+          "saddle_nearest_control_gap_m": 0.007468655705451965,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 3": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.06107398883975611,
+          "allowed_reach_m": 0.10884815,
+          "rail": [
+            -0.8299999833106995,
+            -0.4871208667755127,
+            4.493244647979736
+          ],
+          "middle": [
+            -0.8495385646820068,
+            -0.4791208803653717,
+            4.493719100952148
+          ],
+          "center": [
+            -0.8747700452804565,
+            -0.4729543924331665,
+            4.532296180725098
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 8.429369702178807e-08,
+          "center_distance_m": 0.0058517539873719215,
+          "signed_center_normal_m": 0.0056201689621957485,
+          "rim_minimum_surface_gap_m": 0.004595509264618158,
+          "rim_minimum_signed_normal_m": 0.003651341699878685,
+          "saddle_nearest_control_gap_m": 0.01488218642771244,
+          "saddle_bevel_m": 0.006000000052154064
+        },
+        "Fujidana · batten tether 4": {
+          "tie_flags": [
+            false,
+            false
+          ],
+          "saddle_flags": [
+            false,
+            false
+          ],
+          "arm_flags": [
+            false,
+            false
+          ],
+          "reach_m": 0.03291817863774217,
+          "allowed_reach_m": 0.0981287,
+          "rail": [
+            -0.4099999964237213,
+            0.10999147593975067,
+            4.2683234214782715
+          ],
+          "middle": [
+            -0.3928968608379364,
+            0.11799147725105286,
+            4.262823581695557
+          ],
+          "center": [
+            -0.3790832459926605,
+            0.11258459836244583,
+            4.279325485229492
+          ],
+          "native_bevel_m": 0.004000000189989805,
+          "rim_vertex_count": 16,
+          "curve_vs_hook_center_m": 0.0,
+          "rendered_rim_center_residual_m": 2.9802322387695312e-08,
+          "center_distance_m": 0.005817066412419081,
+          "signed_center_normal_m": 0.005682846080162562,
+          "rim_minimum_surface_gap_m": 0.004209505394101143,
+          "rim_minimum_signed_normal_m": 0.004176654096227139,
+          "saddle_nearest_control_gap_m": 0.01040827389806509,
+          "saddle_bevel_m": 0.006000000052154064
+        }
+      }
+    }
+  },
+  "protected_material_digests": {
+    "01B · Sappy shoot hardens to grey bark": "d55a41182e7b4fa821c0908b01fa17df5e11eecb698c0c7a2bf52797ee5acdee",
+    "07 · Leaf midrib": "c89fa9624980ca59446fa638958881850f0ee6f829b8cb2e6b55eeeb0d7f6da1",
+    "18 · Scar below bud": "b9112abe380c3fc49b23084b26ba9bd7e0c3e3c3f7b1d1e4cf93e96834bc2762",
+    "19 · Tips of bud scales": "4764f2fa9059b69db7e31f340f259f8bafbea5c4bfb822f657f7dd6547085b23",
+    "20 · Vascular marks": "1a1aeb771b4fd81e8742372f367987b0dcba151f5e4ed3440dd35f2887c752fa",
+    "Fujidana · grey wet fieldstone": "de71125739d725659bba8454e8b911d9e5c909ee7bd9c70e2aba102d27ae645e",
+    "Fujidana · rain-dark cedar": "fd4eb64f795c7cae5fd9bce7251d9cdf52419cf19a5d66b8dd08befd5633a027",
+    "Fujidana · soft weathered palm fibre": "e483d01c8710a6e32b1f280bf70658c103453e9874ba4533692ad091bb81a857",
+    "Fujidana · split cedar end": "8a013ba7bd19c375ea2afb09ca0d2686a98dffe1792250ada8ecced1b85b0fa9",
+    "Kihada · green arm becomes grey bark": "f37e83ffe76c85dee6299980fe43c5e95c84e7c5018e86e0ab6d02a95533571c",
+    "Kihada · green sidewood becomes cinnamon": "7978f0929e7263d5ee55c8050a059539e841f679cde59bec27b11d293979e8f6",
+    "Kioku • sap through silvered grain": "de5a16f632c7306ec458688a3d9fceb773a0e6cb60df18e67955ff8bc9bb33a9"
+  },
+  "withheld_baseline_visible_poses": [
+    {
+      "frame": 320,
+      "tie": "Fujidana · batten tether 3",
+      "reach_m": null,
+      "limit_m": null
+    },
+    {
+      "frame": 320,
+      "tie": "Fujidana · batten tether 4",
+      "reach_m": null,
+      "limit_m": null
+    }
+  ],
+  "common_pairs": {
+    "Fujidana · batten tether 1": [
+      [
+        420,
+        0.010726610198616982,
+        0.006711168214678764
+      ],
+      [
+        527,
+        0.005983089562505484,
+        0.005984524730592966
+      ],
+      [
+        622,
+        0.005984432529658079,
+        0.00598490796983242
+      ],
+      [
+        726,
+        0.005984717048704624,
+        0.005985192954540253
+      ],
+      [
+        810,
+        0.005984801333397627,
+        0.005984333343803883
+      ],
+      [
+        978,
+        0.005984354764223099,
+        0.005984354764223099
+      ],
+      [
+        1016,
+        0.005984178278595209,
+        0.005983694922178984
+      ],
+      [
+        1084,
+        0.005984524264931679,
+        0.005984526593238115
+      ]
+    ],
+    "Fujidana · batten tether 2": [
+      [
+        420,
+        0.01461783703416586,
+        0.007035260088741779
+      ],
+      [
+        527,
+        0.005638661794364452,
+        0.005639131646603346
+      ],
+      [
+        622,
+        0.0056393761187791824,
+        0.005639385897666216
+      ],
+      [
+        726,
+        0.005639237817376852,
+        0.00563872279599309
+      ],
+      [
+        810,
+        0.005639221984893084,
+        0.005639190785586834
+      ],
+      [
+        978,
+        0.005638826638460159,
+        0.005638777744024992
+      ],
+      [
+        1016,
+        0.00563959451392293,
+        0.005639097653329372
+      ],
+      [
+        1084,
+        0.005639784503728151,
+        0.005639268551021814
+      ]
+    ],
+    "Fujidana · batten tether 3": [
+      [
+        420,
+        0.008378730155527592,
+        0.006065347697585821
+      ],
+      [
+        527,
+        0.00585184246301651,
+        0.005851841066032648
+      ],
+      [
+        622,
+        0.005852476228028536,
+        0.00585198076441884
+      ],
+      [
+        726,
+        0.005851593799889088,
+        0.005851585417985916
+      ],
+      [
+        810,
+        0.005852062255144119,
+        0.00585206551477313
+      ],
+      [
+        978,
+        0.0058523681946098804,
+        0.0058518750593066216
+      ],
+      [
+        1016,
+        0.005852353759109974,
+        0.005852344911545515
+      ],
+      [
+        1084,
+        0.00585224898532033,
+        0.0058517539873719215
+      ]
+    ],
+    "Fujidana · batten tether 4": [
+      [
+        420,
+        0.009301573969423771,
+        0.006072246935218573
+      ],
+      [
+        527,
+        0.0058170827105641365,
+        0.00581708736717701
+      ],
+      [
+        622,
+        0.005816649179905653,
+        0.005816654302179813
+      ],
+      [
+        726,
+        0.005817257799208164,
+        0.0058167679235339165
+      ],
+      [
+        810,
+        0.005816912278532982,
+        0.00581688666716218
+      ],
+      [
+        978,
+        0.0058172778226435184,
+        0.005817281547933817
+      ],
+      [
+        1016,
+        0.005817512981593609,
+        0.0058175078593194485
+      ],
+      [
+        1084,
+        0.005818037316203117,
+        0.005817066412419081
+      ]
+    ]
+  },
+  "worst_common_pair_m": {
+    "before": 0.01461783703416586,
+    "after": 0.007035260088741779
+  },
+  "status": "bounded_native_functional_improvement_no_save",
+  "masters_unchanged": true
+}

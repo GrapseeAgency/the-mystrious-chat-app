@@ -1,0 +1,215 @@
+name: Publish verified Wisteria R10 living-bark master
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r10-wisteria-living-bark-master.yml']
+permissions: {}
+concurrency:
+  group: tree-r9-actual-main-publication
+  cancel-in-progress: false
+jobs:
+  tree:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 36
+    permissions:
+      contents: write
+    env:
+      MASTER: assets/tree-birds/tree/reconstruction/r10/wisteria/Master/Wisteria-R10-Living-Bark.blend
+      RECEIPT: assets/tree-birds/tree/reconstruction/r10/wisteria/Master/Wisteria-R10-Living-Bark.receipt.json
+      R9: assets/tree-birds/tree/reconstruction/r9/wisteria/Master/Wisteria-R9-Fujidana-Rebuilt.blend
+      SOURCE: assets/tree-birds/tree/reconstruction/r10/wisteria
+      FRESH_PROOF: assets/tree-birds/tree/reconstruction/r10/wisteria/Audit/Wisteria-R10-Living-Bark-Functional.native-reference.json
+    steps:
+      - name: Checkout the exact reviewed Wisteria source tree
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '${{ github.sha }}'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/tree-r10-wisteria-living-bark-master.yml
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+            /assets/tree-birds/tree/reconstruction/r8/persistence/pack_wisteria.py
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py
+            /assets/tree-birds/tree/reconstruction/r9/wisteria/Master/Wisteria-R9-Fujidana-Rebuilt.blend
+            /assets/tree-birds/tree/reconstruction/r9/wisteria/refinements/author-living-seats.py
+            /assets/tree-birds/tree/reconstruction/r10/wisteria/Source/
+            /assets/tree-birds/tree/reconstruction/r10/wisteria/Audit/Wisteria-R10-Living-Bark-Functional.native-reference.json
+      - name: Verify exact native parent, accepted sources and signed Blender runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/wisteria-r10-native"
+          mkdir -p "$base/input" "$base/build" "$base/docker"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          pin() {
+            test "$(git hash-object --no-filters "$2")" = "$1"
+            printf '%s\t%s\n' "$1" "$2" >>"$base/pins"
+          }
+          h=assets/tree-birds/tree/reconstruction/r8/persistence
+          portable=assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py
+          author=assets/tree-birds/tree/reconstruction/r9/wisteria/refinements/author-living-seats.py
+          pin d770835a83038f4f67ca26807d6bfaf4213f4019 "$R9"
+          pin 0a8099dcdebbd979d68df66c19e1918063b63dbf "$h/Dockerfile"
+          pin 1f477feabfa0f72c8cc25fcca60612a7e0e9b3b8 "$h/pack_wisteria.py"
+          pin 87e064c42d4aaac72ea1999bc412949a013d32c6 "$portable"
+          pin db4818a43fccf2a18f162a2a3497554577e13e62 "$author"
+          pin 215c7aacdfead98a8e5c05caf507e44bd8ceff83 "$SOURCE/Source/author_living_bark_master.py"
+          pin a01b06bcd6afb6da62116c14b2bce3d4bcc38e6a "$SOURCE/Source/verify_living_bark_functional.py"
+          pin e4428599cb7f8a6512e3e239643b9e753180683e "$SOURCE/Source/verify_living_bark_hook_fixture.py"
+          pin 444736b21c3c6dad245fec94f8e67cba882e450a "$FRESH_PROOF"
+          test "$(stat -c %s "$R9")" = 104721496
+          printf '%s  %s\n' b46a87e60edb7032f768e84161f7a4c26959bd7b4a16fbe096b873d0ff2401e7 "$R9" | sha256sum --check --strict
+          printf '%s  %s\n' caa3b0acee470ea1d0873b56a94133b978921f650c58217eed738e7e79a8c627 "$FRESH_PROOF" | sha256sum --check --strict
+          cp "$R9" "$base/input/wisteria.blend"
+          cp "$h/Dockerfile" "$base/docker/Dockerfile"
+          cp "$h/pack_wisteria.py" "$base/input/pack_wisteria.py"
+          cp "$portable" "$base/input/validate_portable.py"
+          cp "$author" "$base/input/author-living-seats.pinned.py"
+          cp "$SOURCE/Source/author_living_bark_master.py" "$base/input/living-bark-master.v2.py"
+          cp "$SOURCE/Source/verify_living_bark_functional.py" "$base/input/living-bark-functional.py"
+          cp "$SOURCE/Source/verify_living_bark_hook_fixture.py" "$base/input/living-bark-functional.fixture.py"
+          cp "$FRESH_PROOF" "$base/input/Wisteria-R10-Living-Bark-Functional.scratch.json"
+          docker build --tag wisteria-r10-living-bark:trixie "$base/docker"
+      - name: Reproduce the additive tie-only editable master, pack it, and cold-verify it
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/wisteria-r10-native"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 \
+            --tmpfs /tmp:rw,size=512m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/build,dst=/proof" \
+            wisteria-r10-living-bark:trixie bash -euo pipefail -c '
+              cp /input/wisteria.blend /input/author-living-seats.pinned.py \
+                /input/living-bark-functional.py /input/living-bark-functional.fixture.py \
+                /input/Wisteria-R10-Living-Bark-Functional.scratch.json /proof/
+              timeout --kill-after=12s 30s blender -b --factory-startup --disable-autoexec -t 1 \
+                --python-exit-code 17 --python /proof/living-bark-functional.fixture.py -- /proof
+              timeout --kill-after=15s 420s blender -b --factory-startup --disable-autoexec -t 2 \
+                /proof/wisteria.blend --python-exit-code 17 --python /input/living-bark-master.v2.py -- /proof author
+              d=/proof/master-r10
+              stem="$d/Wisteria-R10-Living-Bark"
+              zstd --long=27 --quiet --decompress --stdout -- "$stem.author.blend" >"$stem.native"
+              timeout --kill-after=15s 720s python3 /input/pack_wisteria.py "$stem.author.blend" "$stem.native" \
+                "$stem.blend" "$stem.codec.json"
+              test "$(stat -c %s "$stem.blend")" -lt 104857600
+              python3 /input/validate_portable.py "$stem.blend" "$stem.codec.json"
+              cmp "$stem.native" <(zstd --long=27 --quiet --decompress --stdout -- "$stem.blend")
+              timeout --kill-after=15s 360s blender -b --factory-startup --disable-autoexec -t 2 \
+                "$stem.blend" --python-exit-code 17 --python /input/living-bark-master.v2.py -- /proof cold
+            '
+          stem="$base/build/master-r10/Wisteria-R10-Living-Bark"
+          test -s "$stem.blend"
+          test "$(stat -c %s "$stem.blend")" -lt 104857600
+          archive_sha="$(sha256sum "$stem.blend" | cut -d" " -f1)"
+          test "$archive_sha" = "$(jq -r .master_sha256 "$stem.cold.json")"
+          test "$archive_sha" = "$(jq -r .archive_sha256 "$stem.codec.json")"
+          jq -e '.native_parity.paired_active_contacts==32 and .native_parity.exact_visible_native_probe_pairs==98 and .native_parity.exact_protected_raw_metadata_pairs==210 and .whole_original_graph.original_untargeted_objects==12687 and .frozen_frame_978' "$stem.cold.json" >/dev/null
+          jq -n \
+            --arg approved_source "$GITHUB_SHA" \
+            --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --arg existing_r9 "425dcac305c420878b69ab7f30610d3f0e37081a" \
+            --arg accepted_scratch_sha "6a70f0c9c889f0fe2ed30fac80ada3302e26c40972211a1ed85ed14a576a0fab" \
+            --arg accepted_scratch_cold_sha "d065e8ba1cd81ec3f1983eb3a371feae6c7f1aad9563588f95021dd4490f5506" \
+            --slurpfile codec "$stem.codec.json" --slurpfile author "$stem.author.json" --slurpfile cold "$stem.cold.json" '
+            {
+              schema:"anuxeve-wisteria-r10-living-bark-editable-master-v1",
+              source_commit:$approved_source, workflow_run:$run, exact_r9_master_commit:$existing_r9,
+              local_reference_archive_sha256:$accepted_scratch_sha, local_reference_cold_sha256:$accepted_scratch_cold_sha,
+              master_sha256:$codec[0].archive_sha256, master_bytes:$codec[0].bytes,
+              native_seekable_zstd:($codec[0]+{decoded_byte_equality:true,private_path_scan_passed:true}),
+              candidate_author:$author[0], signed_native_cold_reopen:$cold[0],
+              scope:"Tie-only continuation of exact reconstructed Wisteria R9. Preserves original graph/cameras and tested native geometry. No camera scouting edits, video, unsampled motion, photoreal acceptance or app-release claim."
+            }' >"$base/Wisteria-R10-Living-Bark.receipt.json"
+      - name: Publish only the accepted Wisteria master and exact receipt, non-force
+        shell: bash
+        env:
+          GH_TOKEN: '${{ github.token }}'
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/wisteria-r10-native"
+          src="$base/build/master-r10/Wisteria-R10-Living-Bark.blend"
+          report="$base/Wisteria-R10-Living-Bark.receipt.json"
+          test "$(stat -c %s "$src")" -lt 104857600
+          test "$(sha256sum "$src" | cut -d" " -f1)" = "$(jq -r .master_sha256 "$report")"
+          git init -q "$base/publish"
+          cd "$base/publish"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone "/$MASTER" "/$RECEIPT" '/.gitattributes' '/assets/**/.gitattributes'
+          git -c protocol.version=2 fetch --no-tags --depth=64 --filter=blob:none origin refs/heads/main
+          git switch -q --detach FETCH_HEAD
+          git merge-base --is-ancestor "$GITHUB_SHA" HEAD
+          workflow=.github/workflows/tree-r10-wisteria-living-bark-master.yml
+          test "$(git rev-parse "HEAD:$workflow")" = "$(git rev-parse "$GITHUB_SHA:$workflow")"
+          while IFS="$(printf '\t')" read -r oid path; do
+            test "$(git rev-parse "HEAD:$path")" = "$oid"
+          done <"$base/pins"
+          test -z "$(git ls-tree --name-only HEAD "$MASTER" "$RECEIPT")"
+          mkdir -p "$(dirname "$MASTER")"
+          cp "$src" "$MASTER"
+          cp "$report" "$RECEIPT"
+          git add --sparse -- "$MASTER" "$RECEIPT"
+          test "$(git diff --cached --name-only | LC_ALL=C sort)" = "$(printf '%s\n' "$MASTER" "$RECEIPT" | LC_ALL=C sort)"
+          test "$(git rev-parse ":$MASTER")" = "$(git hash-object --no-filters "$MASTER")"
+          test "$(git rev-parse ":$RECEIPT")" = "$(git hash-object --no-filters "$RECEIPT")"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Preserve the cold-verified editable Wisteria R10 living-bark master'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+          git rev-parse HEAD >"$base/published"
+      - name: Fresh independent GitHub fetch, native bytes and cold Blender readback
+        shell: bash
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/wisteria-r10-native"
+          commit="$(cat "$base/published")"
+          git init -q "$base/fresh"
+          cd "$base/fresh"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c protocol.version=2 fetch --no-tags --depth=64 --filter=blob:none origin refs/heads/main
+          git merge-base --is-ancestor "$commit" FETCH_HEAD
+          test "$(git rev-parse "$commit:$MASTER")" = "$(git rev-parse "FETCH_HEAD:$MASTER")"
+          test "$(git rev-parse "$commit:$RECEIPT")" = "$(git rev-parse "FETCH_HEAD:$RECEIPT")"
+          mkdir -p master-r10
+          file=master-r10/Wisteria-R10-Living-Bark
+          git cat-file blob "$commit:$MASTER" >"$file.blend"
+          git cat-file blob "$commit:$RECEIPT" >remote-receipt.json
+          cmp "$base/build/master-r10/Wisteria-R10-Living-Bark.blend" "$file.blend"
+          cmp "$base/Wisteria-R10-Living-Bark.receipt.json" remote-receipt.json
+          test "$(stat -c %s "$file.blend")" -lt 104857600
+          test "$(sha256sum "$file.blend" | cut -d" " -f1)" = "$(jq -r .master_sha256 remote-receipt.json)"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 \
+            --tmpfs /tmp:rw,size=512m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/build,dst=/build,readonly" \
+            --mount "type=bind,src=$base/fresh,dst=/fresh" \
+            wisteria-r10-living-bark:trixie bash -euo pipefail -c '
+              cp /input/wisteria.blend /input/author-living-seats.pinned.py \
+                /input/living-bark-functional.py /input/living-bark-functional.fixture.py \
+                /input/Wisteria-R10-Living-Bark-Functional.scratch.json /fresh/
+              build=/build/master-r10/Wisteria-R10-Living-Bark
+              fresh=/fresh/master-r10/Wisteria-R10-Living-Bark
+              cp "$build.author.json" "$fresh.author.json"
+              cp "$build.codec.json" "$fresh.codec.json"
+              python3 /input/validate_portable.py "$fresh.blend" "$fresh.codec.json"
+              cmp "$build.native" <(zstd --long=27 --quiet --decompress --stdout -- "$fresh.blend")
+              timeout --kill-after=15s 360s blender -b --factory-startup --disable-autoexec -t 2 \
+                "$fresh.blend" --python-exit-code 17 --python /input/living-bark-master.v2.py -- /fresh cold
+              cmp "$build.cold.json" "$fresh.cold.json"
+            '
+          printf 'VERIFIED WISTERIA R10 EDITABLE MASTER %s ' "$commit"
+          sha256sum "$file.blend"
