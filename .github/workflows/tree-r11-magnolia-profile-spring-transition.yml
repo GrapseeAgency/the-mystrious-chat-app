@@ -46,7 +46,7 @@ jobs:
           cat > "$base/input/render.py" <<'NATIVE_RENDER'
           """R10 true original Profile f9607..9680 motion. Read-only .blend input; no scene geometry edits."""
           from collections import Counter
-          from hashlib import file_digest
+          from hashlib import file_digest,sha256
           from pathlib import Path
           import json,sys
           import bpy
@@ -54,18 +54,20 @@ jobs:
           import numpy as np
 
           S=9607;E=9680
-          CRITICAL={9607:(31108,0),9615:(35026,0),9645:(2810,0),9651:(451,422),9658:(11,6456),9671:(5,29229),9680:(0,29686)}
+          NATIVE_COHORTS={9607: (31108, 0), 9608: (32777, 0), 9609: (34244, 0), 9610: (34945, 0), 9611: (35264, 0), 9612: (35233, 0), 9613: (35189, 0), 9614: (35121, 0), 9615: (35026, 0), 9616: (34877, 0), 9617: (34659, 0), 9618: (34338, 0), 9619: (33943, 0), 9620: (33466, 0), 9621: (32892, 0), 9622: (32125, 0), 9623: (31249, 0), 9624: (30249, 0), 9625: (29125, 0), 9626: (27945, 0), 9627: (26593, 0), 9628: (25214, 0), 9629: (23830, 0), 9630: (22388, 0), 9631: (20869, 0), 9632: (19309, 0), 9633: (17864, 0), 9634: (16379, 0), 9635: (14897, 0), 9636: (13411, 0), 9637: (12056, 0), 9638: (10517, 0), 9639: (9145, 0), 9640: (7822, 0), 9641: (6642, 0), 9642: (5522, 0), 9643: (4471, 0), 9644: (3614, 0), 9645: (2810, 0), 9646: (2135, 0), 9647: (1556, 0), 9648: (1115, 0), 9649: (826, 0), 9650: (621, 127), 9651: (451, 422), 9652: (324, 674), 9653: (201, 935), 9654: (138, 1196), 9655: (79, 1478), 9656: (44, 2695), 9657: (28, 4579), 9658: (11, 6456), 9659: (6, 8184), 9660: (5, 10052), 9661: (5, 11886), 9662: (5, 13660), 9663: (5, 15464), 9664: (5, 17287), 9665: (5, 19173), 9666: (5, 20978), 9667: (5, 22796), 9668: (5, 24654), 9669: (5, 26435), 9670: (5, 28231), 9671: (5, 29229), 9672: (5, 29544), 9673: (5, 29696), 9674: (5, 29695), 9675: (5, 29694), 9676: (0, 29693), 9677: (0, 29692), 9678: (0, 29692), 9679: (0, 29690), 9680: (0, 29686)}
+          NATIVE_ROOT_TOPOLOGY={'P / Root flare 00': '93c35cf861eb9735dd5ff5c5d8f2eda5823a97d4d31ead095e239ae557b196d1', 'P / Root flare 01': '93c35cf861eb9735dd5ff5c5d8f2eda5823a97d4d31ead095e239ae557b196d1', 'P / Root flare 02': '93c35cf861eb9735dd5ff5c5d8f2eda5823a97d4d31ead095e239ae557b196d1', 'P / Root flare 03': '93c35cf861eb9735dd5ff5c5d8f2eda5823a97d4d31ead095e239ae557b196d1', 'P / Root flare 04': '93c35cf861eb9735dd5ff5c5d8f2eda5823a97d4d31ead095e239ae557b196d1', 'P / Root flare 05': '93c35cf861eb9735dd5ff5c5d8f2eda5823a97d4d31ead095e239ae557b196d1', 'P / Root flare 06': '93c35cf861eb9735dd5ff5c5d8f2eda5823a97d4d31ead095e239ae557b196d1', 'P / Root flare 07': '93c35cf861eb9735dd5ff5c5d8f2eda5823a97d4d31ead095e239ae557b196d1', 'P / Root flare 08': '93c35cf861eb9735dd5ff5c5d8f2eda5823a97d4d31ead095e239ae557b196d1'}
           SRC="9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7"
           SCENE="04 • Anuxeve | Light-trained form"
           CAM="Grove • full profile"
           W,H=203,400
           L0={"P / Leaf • living calendar","Profile / Soft terminal leaves","Profile / Nursery flush"}
           F0={"P / Flower • before leaves","Profile / Side flowers","Profile / Early cups"}
+          start,last=map(int,sys.argv[sys.argv.index("--")+1:])
+          assert (start,last)==(S,E)
+          frame_seq=range(start,last+1)
           master=Path(bpy.data.filepath)
           assert master.name=="r10.blend" and master.stat().st_size==103964138 and bpy.app.version==(4,3,2)
           with master.open("rb") as f:assert file_digest(f,"sha256").hexdigest()==SRC
-          start,last=map(int,sys.argv[sys.argv.index("--")+1:])
-          assert S<=start<=last<=E and last-start<8
           s=bpy.data.scenes[SCENE];bpy.context.window.scene=s
           assert bpy.context.view_layer.name=="ViewLayer"
           r=s.render
@@ -87,12 +89,33 @@ jobs:
           assert abs(float(s.camera.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.ortho_scale)-15.159452438354492)<3e-6
           lights=sorted((x.name for x in s.objects if x.type=="LIGHT"))
           assert lights==["Fill","Key","Raking daylight"]
-          roots=sorted((x for x in s.objects if x.name.startswith("P / Root flare ")),key=lambda x:x.name)
-          assert len(roots)==9 and all(o.visible_camera and not o.hide_render for o in roots)
-          base_root_seat=[(o.name,[list(n) for n in o.matrix_world],len(o.data.vertices)) for o in roots]
-          trunk=s.objects["P / trunk"]; vv=np.empty(0)
+          root_names=tuple(f"P / Root flare {i:02d}" for i in range(9))
+          roots=tuple(s.objects[n] for n in root_names)
+          assert all(o.type=="MESH" and not o.hide_render and o.visible_camera for o in roots)
+          def evaluated_root_snapshot(deps):
+              out=[]
+              for expected,obj in zip(root_names,roots):
+                  root=obj.evaluated_get(deps)
+                  assert root.original==obj and root.original.name==expected and root.type=="MESH"
+                  assert not root.hide_render and root.visible_camera
+                  me=root.data
+                  counts=(len(me.vertices),len(me.edges),len(me.polygons),len(me.loops))
+                  assert counts[:3]==(310,616,308)
+                  edges=np.empty(2*counts[1],dtype="<i4");me.edges.foreach_get("vertices",edges)
+                  loops=np.empty(counts[3],dtype="<i4");me.loops.foreach_get("vertex_index",loops)
+                  polys=np.empty(counts[2],dtype="<i4");me.polygons.foreach_get("loop_start",polys)
+                  topology=sha256(edges.tobytes()+loops.tobytes()+polys.tobytes()).hexdigest()
+                  local=np.empty(3*counts[0],dtype="<f4");me.vertices.foreach_get("co",local)
+                  world_seat=np.asarray(root.matrix_world,dtype=float)
+                  local=local.reshape(-1,3).astype(float)
+                  assert np.isfinite(world_seat).all() and np.isfinite(local).all()
+                  assert np.array_equal(world_seat[3],(0,0,0,1))
+                  out.append((expected,world_seat,counts,topology,local))
+              return tuple(out)
+          base_root_seat=evaluated_root_snapshot(bpy.context.evaluated_depsgraph_get())
+          trunk=s.objects["P / trunk"]
           out=Path("/out/native")
-          for frame in range(start,last+1):
+          for frame in frame_seq:
               s.frame_set(frame)
               d=bpy.context.evaluated_depsgraph_get()
               p,w,m=camera(d)
@@ -104,7 +127,21 @@ jobs:
                   v=s.objects[n].evaluated_get(d)
                   mats.append([n,v.data.type,v.data.energy,list(v.data.color),[list(row) for row in v.matrix_world]])
               assert all(np.isfinite(o[2]) for o in mats) and 3.65<=mats[-1][2]<=4.12
-              assert [(o.name,[list(n) for n in o.matrix_world],len(o.data.vertices)) for o in roots]==base_root_seat
+              evaluated_roots=evaluated_root_snapshot(d)
+              root_fields=[]
+              for (name,before_seat,before_counts,before_topology,before_surface),(nn,seat,counts,topology,surface) in zip(base_root_seat,evaluated_roots):
+                  assert nn==name and counts==before_counts and topology==before_topology==NATIVE_ROOT_TOPOLOGY[name],("root structure changed",frame,name)
+                  assert np.array_equal(seat,before_seat),("world mount transform shifted",frame,name)
+                  # Same evaluated object/world seat and ordered topology are not the same
+                  # as a frozen mesh. Preserve measured local native surface deformation.
+                  delta=(surface-before_surface)@seat[:3,:3].T
+                  gap=float(np.max(np.linalg.norm(delta,axis=1)))
+                  # 12.491 mm was measured at leaf-out. A +2.509 mm upper margin is
+                  # subpixel at tested Grove framing; no fallback for larger/invalid motion.
+                  assert gap<=.015,("unproved local root deformation",frame,name,gap)
+                  root_fields.append({"root":name,"evaluated_seat_pose_exact":True,"evaluated_topology_sha256":topology,
+                                      "evaluated_shape_sha256":sha256(surface.astype("<f8").tobytes()).hexdigest(),
+                                      "vertex_count":counts[0],"local_native_surface_displacement_bound_m":gap})
               assert q.visible_camera and not q.hide_render
               n=len(q.data.vertices);pnt=np.empty(3*n,dtype="<f4");q.data.vertices.foreach_get("co",pnt)
               xy=np.c_[pnt.reshape(n,3),np.ones(n)]@np.asarray(q.matrix_world,dtype=float).T
@@ -146,7 +183,7 @@ jobs:
                   if key is None:continue
                   count[key]+=1;pos=i.matrix_world.translation
                   if pos.z>2.:coords[key].append(list(pos))
-              if frame in CRITICAL:assert (count["flower"],count["leaf"])==CRITICAL[frame],(frame,count)
+              assert (count["flower"],count["leaf"])==NATIVE_COHORTS[frame],(frame,count)
               regions={}
               for k,pos in coords.items():
                   if not pos:regions[k]=[];continue
@@ -161,7 +198,7 @@ jobs:
                    "native_world_projection":m.tolist(),"authored_camera_optics_type":"ORTHO","native_light_records":mats,
                    "native_lights_and_camera_changed_by_workflow":False,"original_blend_saved":False,
                    "clip_projection_delta_from_first":drift,"original_root_px":root_px,"original_root_flares_count":len(roots),
-                   "native_trunk_witness_pixels":witness,"native_donor_part_counts":dict(count),"projected_crown_organ_tiles_12px":regions}
+                   "evaluated_original_root_fields":root_fields,"native_trunk_witness_pixels":witness,"native_donor_part_counts":dict(count),"projected_crown_organ_tiles_12px":regions}
               filepath=out/f"f{frame:04d}.png";rp=out/f"f{frame:04d}.json"
               assert not filepath.exists() and not rp.exists()
               r.resolution_percentage=27
@@ -171,6 +208,7 @@ jobs:
               r.filepath=str(filepath)
               cy=s.cycles;cy.device="CPU";cy.samples=12;cy.seed=29;cy.use_animated_seed=False;cy.use_denoising=False;cy.max_bounces=4
               assert s.frame_current==frame and s.camera.name==CAM and r.film_transparent
+              assert (r.resolution_x*r.resolution_percentage//100,r.resolution_y*r.resolution_percentage//100)==(W,H)
               assert bpy.ops.render.render(write_still=True,layer=bpy.context.view_layer.name)=={"FINISHED"}
               assert filepath.is_file() and filepath.stat().st_size>=2000
               with filepath.open("rb") as f:rec["original_png_sha256"]=file_digest(f,"sha256").hexdigest()
@@ -317,54 +355,166 @@ jobs:
               if hits<max(4,(len(points)+1)//2):raise ValueError(f"only {hits} original trunk witnesses legible")
               return hits
 
-          def admit(output:Path):
+
+          # Appended after audited common motion helpers. All media stays review-only.
+          from shutil import rmtree
+
+          LOSSLESS_NAME="Magnolia-Profile-f9607-f9680-native-rgba-lossless.mov"
+          COMPATIBLE_NAME="Magnolia-Profile-f9607-f9680-neutral-matte-viewing-copy.mp4"
+          CLASSIFICATION_NAME="Magnolia-Profile-f9607-f9680-render-classification.json"
+          LOCAL_PROOF_SHA256="171a47a6532aa2fe443123e388b9edb6d4ece09cbe59323f6d0e408ac252a2c9"
+          LOCAL_ORDERED_LOG_SHA256="522b6cad9bc59aa9120939598c0fd9de05621e1d7c8022f2786d3c5c144caa7e"
+          ROOT_IDS={f"P / Root flare {i:02d}" for i in range(9)}
+
+          def original_rgba(path):
+              with Image.open(path) as im:
+                  if im.format!="PNG" or im.size!=(W,H) or im.mode!="RGBA":
+                      raise ValueError("invalid native original PNG/RGBA/raster")
+                  im.load()
+                  return np.asarray(im,dtype=np.uint8).copy()
+
+          def lossless_encode_native(ordered_files,archive,first,count):
+              assert len(ordered_files)==count and sorted(x.name for x in ordered_files)==[f"f{i:04d}.png" for i in range(first,first+count)]
+              subprocess.run(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-n","-framerate","30",
+                 "-start_number",str(first),"-i",str(ordered_files[0].parent/"f%04d.png"),"-map","0:v:0","-an",
+                 "-frames:v",str(count),"-c:v","png","-pix_fmt","rgba","-compression_level","6","-threads","2","-fps_mode","passthrough",
+                 "-video_track_timescale","30000","-movflags","+faststart","-map_metadata","-1",str(archive)],check=True,timeout=55)
+
+          def verify_lossless_native(ordered_files,archive,frames):
+              if frames!=list(range(frames[0],frames[-1]+1)):raise ValueError("lossless frames must be exactly contiguous")
+              cmd=["ffprobe","-v","error","-count_frames","-show_streams","-show_frames","-show_entries",
+                  "stream=codec_type,codec_name,pix_fmt,width,height,nb_frames,nb_read_frames,r_frame_rate,avg_frame_rate,time_base,start_pts,duration_ts:frame=best_effort_timestamp",
+                  "-of","json",str(archive)]
+              report=json.loads(subprocess.check_output(cmd,text=True,timeout=40))
+              if len(report["streams"])!=1:raise ValueError("unexpected streams in lossless native proof")
+              stream=report["streams"][0]
+              for k,v in {"codec_type":"video","codec_name":"png","pix_fmt":"rgba","width":W,"height":H,"nb_frames":str(len(frames)),
+                          "nb_read_frames":str(len(frames)),"r_frame_rate":"30/1","avg_frame_rate":"30/1","time_base":"1/30000",
+                          "start_pts":0,"duration_ts":len(frames)*1000}.items():
+                  if stream.get(k)!=v: raise ValueError(("lossless stream mismatch",k,stream.get(k),v))
+              pts=[x["best_effort_timestamp"] for x in report["frames"]]
+              if pts!=[1000*k for k in range(len(frames))]:raise ValueError("lossless actual PTS mismatch")
+              # 74 frames at 203*400*4 is 24,035,200 bytes; require the exact byte count
+              # and compare actual decoded RGBA values including RGB beneath transparent pixels.
+              raw=subprocess.check_output(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-threads","2",
+                      "-i",str(archive),"-map","0:v:0","-fps_mode","passthrough","-threads","1","-pix_fmt","rgba",
+                      "-c:v","rawvideo","-f","rawvideo","pipe:1"],timeout=55)
+              stride=W*H*4
+              if len(raw)!=stride*len(frames):raise ValueError("missing/extra lossless decoded pixels")
+              rows=[]
+              for i,(frame,source) in enumerate(zip(frames,ordered_files)):
+                  a=original_rgba(source).tobytes()
+                  b=raw[i*stride:(i+1)*stride]
+                  if a!=b:raise ValueError(f"lossless output changed native RGBA at f{frame}")
+                  rows.append({"native_frame":frame,"decoded_pts_to_1_over_30000":pts[i],"decoded_rgba_sha256":sha256(b).hexdigest()})
+              return {"name":archive.name,"sha256":digest(archive),"bytes":archive.stat().st_size,"decoded_exact_rgba_frames":len(frames),
+                      "duration_seconds_exact":str(Fraction(len(frames),30)),"stream":stream,"source_pixels_untouched":True,
+                      "frames":rows,"qualification":"PNG-coded RGBA without pad, crop, tone changes, background, interpolation, retiming, or audio."}
+
+          def integrity_record(rec,f,pic,root_ref):
+              if (rec["native_frame"],rec["native_fps"],rec["frame_step"],rec["frame_remap"],rec["source_sha256"],rec["scene"],rec["camera"],
+                  rec["world"],rec["view_layer"],rec["authored_camera_optics_type"])!=(
+                  f,30,1,[100,100],SOURCE,"04 • Anuxeve | Light-trained form","Grove • full profile","Meadow • cool skylight","ViewLayer","ORTHO"):
+                  raise ValueError(f"native frame-source identity changed at f{f}")
+              if (rec["original_png_sha256"]!=digest(pic) or rec["original_blend_saved"] or rec["native_lights_and_camera_changed_by_workflow"]
+                  or rec["original_root_flares_count"]!=9 or rec["clip_projection_delta_from_first"]>=2.5e-5
+                  or len(rec["native_trunk_witness_pixels"])<5):
+                  raise ValueError(f"native integrity failed at f{f}")
+              root=rec["original_root_px"]
+              if len(root)!=2 or np.linalg.norm(np.asarray(root)-[146.5,365.5])>=.16:
+                  raise ValueError(f"authored base registration breached at f{f}")
+              roots=rec["evaluated_original_root_fields"]
+              if len(roots)!=9 or {v["root"] for v in roots}!=ROOT_IDS:raise ValueError("missing evaluated native root field")
+              root_topology={v["root"]:v["evaluated_topology_sha256"] for v in roots}
+              if root_ref is not None and root_topology!=root_ref:raise ValueError(f"root topology differs at f{f}")
+              if any(not v["evaluated_seat_pose_exact"] or v["vertex_count"]!=310 or
+                     not 0.<=v["local_native_surface_displacement_bound_m"]<=.015 for v in roots):
+                  raise ValueError(f"evaluated root mounting/surface failed at f{f}")
+              return root_topology
+
+          def classify_visuals(ordered_files,recs):
+              signals=[];stem_issues=[];rgba_issues=[];bases=[]
+              for pic,rec in zip(ordered_files,recs):
+                  raw=original_rgba(pic); f=rec['native_frame']
+                  try:stem=confirm_stem(raw,rec["native_trunk_witness_pixels"])
+                  except ValueError as fail:
+                      stem=0;stem_issues.append({"frame":f,"reason":str(fail)})
+                  if np.count_nonzero(raw[:,:,3]>=80)<500:
+                      rgba_issues.append(f)
+                  x,y=np.rint(rec["original_root_px"]).astype(int)
+                  bases.append(raw[y-9:y+13,x-12:x+13,3]>72)
+                  signals.append({"frame":f,"native_trunk_visible_rays":stem,
+                          **visibility(raw,rec["projected_crown_organ_tiles_12px"]["flower"],rec["projected_crown_organ_tiles_12px"]["leaf"],rec["original_root_px"])})
+              iou=min(np.count_nonzero(bases[0]&v)/max(1,np.count_nonzero(bases[0]|v)) for v in bases)
+              issues=[]
+              if stem_issues:issues.append("trunk readability failed one or more native frames")
+              if rgba_issues:issues.append("foreground alpha visibility below minimum")
+              if iou<.60:issues.append("projected ground-base visual consistency below .60 alpha IoU")
+              try:phase=phase_guard(signals)
+              except ValueError as fail:
+                  phase=None;issues.append(str(fail))
+              return {"status":"withheld_visual" if issues else "eligible_for_human_motion_review",
+                  "blockers":issues,"root_base_alpha_iou_min":float(iou),"frames_without_readable_trunk":stem_issues,"frames_without_readable_alpha":rgba_issues,
+                  "required_sustained_phase_evidence":phase,"per_frame_signals":signals,
+                  "limits":"Native-aligned pixels are evidence for readability only, not donor identities or proof of individual petal paths. Human motion review remains required."}
+
+          def optional_viewing_copy(output,ordered_files,frames):
+              matte=output/"matte_for_viewing_copy";dest=output/COMPATIBLE_NAME
+              decoded=output/"viewing_decode"
+              try:
+                  matte.mkdir()
+                  for src in ordered_files:normalize(src,matte/src.name)
+                  encode(matte,dest,frames)
+                  if dest.stat().st_size>1_048_576:raise ValueError("compatible viewing copy exceeded optional 1 MiB cap")
+                  data=cadence_and_decode(matte,dest,decoded,frames)
+                  return {"status":"verified_derivative_for_review","filename":dest.name,"bytes":dest.stat().st_size,"sha256":digest(dest),
+                          "exact_native_fps_and_duration_verified":data["duration_seconds_exact"],"max_decode_mean_error":data["max_decode_mean_error"],
+                          "handling":"Lossy H.264 with neutral matte and one extra right pixel for 4:2:0; not native alpha or lossless source proof."}
+              except (subprocess.SubprocessError,ValueError,AssertionError,OSError) as fail:
+                  dest.unlink(missing_ok=True)
+                  return {"status":"optional_derivative_withheld","reason":str(fail)[:300]}
+              finally:
+                  for d in [matte,decoded]:
+                      if d.is_dir():rmtree(d)
+
+          def admit_final(output):
               native=output/"native";frames=NATIVE_FRAMES
-              png=[f"f{f:04d}.png" for f in frames]
-              notes=[f"f{f:04d}.json" for f in frames]
-              if sorted(x.name for x in native.iterdir())!=sorted(png+notes):raise ValueError("missing/extra native inputs")
-              staged=output/"matte"
-              staged.mkdir()
-              accepted_meta=[]
-              roots=[]
-              for f in frames:
-                  pic=native/f"f{f:04d}.png";recpath=native/f"f{f:04d}.json"
-                  rec=json.loads(recpath.read_bytes())
-                  if (rec["native_frame"],rec["native_fps"],rec["frame_step"],rec["frame_remap"],rec["source_sha256"],rec["scene"],rec["camera"],rec["world"],rec["view_layer"])!=(
-                     f,30,1,[100,100],SOURCE,"04 • Anuxeve | Light-trained form","Grove • full profile","Meadow • cool skylight","ViewLayer"):
-                      raise ValueError("native source/date/camera/cadence signature")
-                  if (rec["original_png_sha256"]!=digest(pic) or rec["original_blend_saved"]
-                      or rec["native_lights_and_camera_changed_by_workflow"] or rec["original_root_flares_count"]!=9
-                      or rec["clip_projection_delta_from_first"]>=2.5e-5):
-                      raise ValueError("unproven authentic native image/camera")
-                  raw=normalize(pic,staged/pic.name)
-                  foot=rec["original_root_px"]
-                  x,y=np.rint(foot).astype(int)
-                  roots.append(raw[y-9:y+13,x-12:x+13,3]>72)
-                  stem=confirm_stem(raw,rec["native_trunk_witness_pixels"])
-                  shade=visibility(raw,rec["projected_crown_organ_tiles_12px"]["flower"],rec["projected_crown_organ_tiles_12px"]["leaf"],foot)
-                  accepted_meta.append({"frame":f,"source_png_sha256":digest(pic),"source_png_B":pic.stat().st_size,
-                    "source_native_receipt_sha256":digest(recpath),"native_trunk_witnesses_visibly_legible":stem,**shade})
-              root_overlap=min(np.count_nonzero(roots[0]&n)/max(1,np.count_nonzero(roots[0]|n)) for n in roots)
-              if root_overlap<.60:raise ValueError(f"insufficient stable framing/ground-base continuity: {root_overlap}")
-              stage=phase_guard(accepted_meta)
-              clip=output/"Magnolia-Profile-f9607-f9680-native-transition.mp4"
-              encode(staged,clip,frames)
-              control=cadence_and_decode(staged,clip,output/"decoded",frames)
-              receipt={"schema":"anuxeve.magnolia-r11-sampled-native-contiguous-transition.v1",
-                    "master":{"repo_commit":"e61e1e44f10e8cec011ff05e6fff7f66e6aea969","sha256":SOURCE},
-                    "theme":"Original adult Profile from opening cups through early leaf-out, two biological stages and their native intervening petal-loss period.",
-                    "limits":"Different original instantaneous seasonal lighting. No confirmed individual falling petal trajectories or all-year coverage. Model/app untouched. No frame interpolation, rescaling within native raster, speed edits, title cards or frame substitution.",
-                    "visual_control":{"camera":"Grove • full profile","root_alpha_iou_floor":float(root_overlap),**stage},
-                    "cadence":control,"native_frame_proofs":accepted_meta,
-                    "encoded_mp4":{"name":clip.name,"sha256":digest(clip),"bytes":clip.stat().st_size}}
-              with (output/"Magnolia-Profile-f9607-f9680-native-transition.receipt.json").open("x") as f:json.dump(receipt,f,sort_keys=True,indent=2);f.write("\n")
-              print("MAGNOLIA_MOTION_ADMITTED",receipt["encoded_mp4"]["sha256"],clip.stat().st_size,len(frames),control["duration_seconds_exact"],flush=True)
+              fn=[f"f{f:04d}.png" for f in frames];js=[f"f{f:04d}.json" for f in frames]
+              if sorted(x.name for x in native.iterdir())!=sorted(fn+js):raise ValueError("missing/extra original native outputs")
+              files=[];recs=[];provenance=[];root_ref=None
+              for f,name,note in zip(frames,fn,js):
+                  pic,meta=native/name,native/note
+                  rec=json.loads(meta.read_bytes())
+                  ref=integrity_record(rec,f,pic,root_ref)
+                  if root_ref is None:root_ref=ref
+                  assert original_rgba(pic).shape==(H,W,4)
+                  files.append(pic);recs.append(rec)
+                  provenance.append({"native_frame":f,"png_sha256":digest(pic),"original_png_bytes":pic.stat().st_size,
+                                     "native_metadata_sha256":digest(meta),"native_donor_part_counts":rec["native_donor_part_counts"]})
+              lossless=output/LOSSLESS_NAME
+              lossless_encode_native(files,lossless,frames[0],len(frames))
+              storage=verify_lossless_native(files,lossless,frames)
+              visual=classify_visuals(files,recs)
+              compatible=(optional_viewing_copy(output,files,frames) if visual["status"]=="eligible_for_human_motion_review" else
+                          {"status":"not_created_because_native_appearance_was_withheld"})
+              proof={"schema":"anuxeve.magnolia-r11-contiguous-native-lossless-classification.v1",
+                "native_integrity_pass":True,"original_master":{"commit":"e61e1e44f10e8cec011ff05e6fff7f66e6aea969","sha256":SOURCE},
+                "proven_no_image_preflight_receipt_sha256":LOCAL_PROOF_SHA256,"proven_ordered_no_image_log_sha256":LOCAL_ORDERED_LOG_SHA256,
+                "original_camera_and_world":{"camera":"Grove • full profile","world":"Meadow • cool skylight","runtime_overrides":"none for camera, root, geometry, light or world; output resolution/quality/format only",
+                 "baked_root_surface_frozen":False,"max_original_evaluated_root_surface_displacement_m":max(v["local_native_surface_displacement_bound_m"] for r in recs for v in r["evaluated_original_root_fields"]),
+                 "max_native_projection_matrix_delta":max(r["clip_projection_delta_from_first"] for r in recs),
+                 "root_topology_sha256":root_ref,"authored_light_varies":True},
+                "lossless_media":storage,"native_source_frame_provenance":provenance,"visual_classification":visual,
+                "separate_compatible_viewing_copy":compatible,"review_only":True}
+              with (output/CLASSIFICATION_NAME).open("x") as f:json.dump(proof,f,sort_keys=True,indent=2);f.write("\n")
+              print("MAGNOLIA_MOTION_LOSSLESS_CLASSIFIED",visual["status"],storage["sha256"],storage["bytes"],storage["decoded_exact_rgba_frames"],flush=True)
+
           if __name__=="__main__":
               import sys
               assert len(sys.argv)==2
-              admit(Path(sys.argv[1]))
+              admit_final(Path(sys.argv[1]))
           NATIVE_ADMIT
-      - name: Render 74 exact sequential original native frames; verify legibility and actual decode
+      - name: Render native frames once, verify lossless RGBA and classify visibility
         id: motion
         timeout-minutes: 49
         shell: bash
@@ -381,29 +531,39 @@ jobs:
             magnolia-r11-motion:trixie bash -euo pipefail -c '
               dpkg-query -W ffmpeg | grep -F "7:7.1.6-0+deb13u1"
               test -z "$(ls -A /out/native)"
-              for ((first=9607; first<=9680; first+=8)); do
-                last=$((first+7)); if [ "$last" -gt 9680 ]; then last=9680; fi
-                timeout --kill-after=10s 255s blender --background --factory-startup --disable-autoexec -t 2 \
-                  /input/r10.blend --python-exit-code 17 --python /input/render.py -- "$first" "$last"
-              done
-              timeout --kill-after=10s 160s python3 /input/admit.py /out
+              timeout --kill-after=10s 2580s blender --background --factory-startup --disable-autoexec -t 2 \
+                /input/r10.blend --python-exit-code 17 --python /input/render.py -- 9607 9680
+              timeout --kill-after=10s 250s python3 /input/admit.py /out
             '
-          clip="$base/out/Magnolia-Profile-f9607-f9680-native-transition.mp4"
-          receipt="$base/out/Magnolia-Profile-f9607-f9680-native-transition.receipt.json"
+          report="$base/out/Magnolia-Profile-f9607-f9680-render-classification.json"
           test "$(find "$base/out/native" -maxdepth 1 -type f -name '*.png' | wc -l)" = 74
           test "$(find "$base/out/native" -maxdepth 1 -type f -name '*.json' | wc -l)" = 74
-          test "$(sha256sum "$clip" | cut -d' ' -f1)" = "$(jq -er '.encoded_mp4.sha256' "$receipt")"
-          jq -e '.cadence.frame_count==74 and .cadence.duration_seconds_exact=="37/15" and .cadence.native_frame_start==9607 and .cadence.native_frame_end_inclusive==9680' "$receipt"
-          printf 'accepted=yes\n' >> "$GITHUB_OUTPUT"
-      - name: Retain only admitted clip, straight native RGBA frames, and provenance
-        if: success() && steps.motion.outputs.accepted == 'yes'
-        timeout-minutes: 2
+          test "$(sha256sum "$base/out/Magnolia-Profile-f9607-f9680-native-rgba-lossless.mov" | cut -d' ' -f1)" = "$(jq -er '.lossless_media.sha256' "$report")"
+          jq -e '.native_integrity_pass and .lossless_media.decoded_exact_rgba_frames==74 and .lossless_media.duration_seconds_exact=="37/15"' "$report"
+          printf 'native_verified=yes\n' >> "$GITHUB_OUTPUT"
+          if jq -e '.visual_classification.status=="eligible_for_human_motion_review"' "$report"; then
+            printf 'media_review=yes\n' >> "$GITHUB_OUTPUT"
+          else
+            printf 'media_review=no\n' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Retain objective integrity and visual classification, even if media withheld
+        if: success() && steps.motion.outputs.native_verified == 'yes'
+        timeout-minutes: 1
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: magnolia-profile-f9607-f9680-native-spring-transition
+          name: magnolia-spring-transition-native-classification
+          path: ${{ runner.temp }}/magnolia-profile-spring-motion/out/Magnolia-Profile-f9607-f9680-render-classification.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain native PNGs and lossless playback for human review only if visible
+        if: success() && steps.motion.outputs.media_review == 'yes'
+        timeout-minutes: 1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: magnolia-spring-transition-native-review-only
           path: |
-            ${{ runner.temp }}/magnolia-profile-spring-motion/out/Magnolia-Profile-f9607-f9680-native-transition.mp4
-            ${{ runner.temp }}/magnolia-profile-spring-motion/out/Magnolia-Profile-f9607-f9680-native-transition.receipt.json
+            ${{ runner.temp }}/magnolia-profile-spring-motion/out/Magnolia-Profile-f9607-f9680-native-rgba-lossless.mov
+            ${{ runner.temp }}/magnolia-profile-spring-motion/out/Magnolia-Profile-f9607-f9680-neutral-matte-viewing-copy.mp4
             ${{ runner.temp }}/magnolia-profile-spring-motion/out/native/*.png
             ${{ runner.temp }}/magnolia-profile-spring-motion/out/native/*.json
           if-no-files-found: error
