@@ -1,0 +1,73 @@
+name: Exact combined native source checks
+on:
+  push:
+    branches: ['qa/native-integrated-source-6e07960-453d4aa']
+    paths: ['.github/workflows/native-integrated-source-check.yml']
+permissions:
+  contents: read
+env:
+  APP_WIDE: '6e07960fe73b7535ad80652bbbd58fd42c324b4b'
+  UPDATES: '453d4aa54687ab9a36f611958b511ccf22fe25f5'
+  MERGED_TREE: 'b072d31c7a41a2a8643e9113891b7d242aa8a78b'
+  HOMEBREW_NO_AUTO_UPDATE: '1'
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.APP_WIDE }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Combine exact source revisions locally without publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$APP_WIDE"
+          git fetch --no-tags --filter=blob:none origin "$UPDATES"
+          test "$(git rev-parse FETCH_HEAD)" = "$UPDATES"
+          git -c user.name='Native QA' -c user.email='qa@example.invalid' merge --no-commit --no-ff "$UPDATES"
+          test "$(git write-tree)" = "$MERGED_TREE"
+          printf 'Exact combined tree: %s\n' "$MERGED_TREE"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile the combined native Android Kotlin source
+        working-directory: apps/android
+        run: ./gradlew :app:compileDebugKotlin -PpulseOfflineDemo=true --console=plain -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2
+  ios:
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.APP_WIDE }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Combine exact source revisions locally without publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$APP_WIDE"
+          git fetch --no-tags --filter=blob:none origin "$UPDATES"
+          test "$(git rev-parse FETCH_HEAD)" = "$UPDATES"
+          git -c user.name='Native QA' -c user.email='qa@example.invalid' merge --no-commit --no-ff "$UPDATES"
+          test "$(git write-tree)" = "$MERGED_TREE"
+          printf 'Exact combined tree: %s\n' "$MERGED_TREE"
+      - name: Generate and build the combined native iOS simulator source
+        shell: bash
+        working-directory: apps/ios
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 3 'https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.artifactbundle.zip' -o "$RUNNER_TEMP/xcodegen.zip"
+          echo 'ff0f326038509375ba0406181d6c3c395250c0a451e0a4cf4e7f918a6ee27529  '"$RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen-pinned"
+          "$RUNNER_TEMP/xcodegen-pinned/xcodegen.artifactbundle/xcodegen-2.49.1-macosx/bin/xcodegen" generate
+          LOG="$RUNNER_TEMP/xcode-build.log"
+          xcodebuild -project Pulse.xcodeproj -scheme Pulse -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/Derived" SWIFT_COMPILATION_MODE=singlefile COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO build > "$LOG" 2>&1 || { grep -E ':[0-9]+:[0-9]+: error:|fatal error:|BUILD FAILED' "$LOG" | tail -100; exit 1; }
+          tail -8 "$LOG"
