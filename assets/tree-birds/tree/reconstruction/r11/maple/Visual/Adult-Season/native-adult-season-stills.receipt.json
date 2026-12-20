@@ -1,0 +1,217 @@
+{
+  "authored_light_difference": {
+    "changed_fields": [
+      "energy",
+      "matrix",
+      "rgb"
+    ],
+    "light": "October | clearing light",
+    "other_active_lights_equal": 8,
+    "same_light_position": true,
+    "summer": {
+      "energy": 3.189944267272949,
+      "matrix": [
+        [
+          -0.30238077044487,
+          0.7900427579879761,
+          -0.5332901477813721,
+          -3.309999942779541
+        ],
+        [
+          -0.9531830549240112,
+          -0.2489587962627411,
+          0.17164410650730133,
+          0.7300000190734863
+        ],
+        [
+          0.002838919870555401,
+          0.5602250099182129,
+          0.8283356428146362,
+          4.929999828338623
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rgb": [
+        1.0,
+        0.9478602409362793,
+        0.8025141358375549
+      ]
+    },
+    "type": "SUN",
+    "winter": {
+      "energy": 1.9424525499343872,
+      "matrix": [
+        [
+          -0.11945385485887527,
+          0.5921317338943481,
+          -0.7969382405281067,
+          -3.309999942779541
+        ],
+        [
+          -0.9928394556045532,
+          -0.07176025211811066,
+          0.09549926221370697,
+          0.7300000190734863
+        ],
+        [
+          -0.0006404159357771277,
+          0.8026395440101624,
+          0.5964639186859131,
+          4.929999828338623
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rgb": [
+        0.7954254746437073,
+        0.8871422410011292,
+        1.0
+      ]
+    }
+  },
+  "fixed_authored_optics": {
+    "camera": {
+      "aperture_blades": 9,
+      "aperture_fstop": 13.899999618530273,
+      "aperture_ratio": 1.0,
+      "aperture_rotation": 0.0,
+      "clip_m": [
+        0.009999999776482582,
+        140.0
+      ],
+      "dof_enabled": true,
+      "focus_distance_m": 19.135000228881836,
+      "focus_object": null,
+      "lens_fit": "AUTO",
+      "lens_mm": 86.0,
+      "matrix": [
+        [
+          0.9783263206481934,
+          -0.040427304804325104,
+          0.2030842900276184,
+          3.762381076812744
+        ],
+        [
+          0.2070690542459488,
+          0.19100421667099,
+          -0.9594997763633728,
+          -17.959402084350586
+        ],
+        [
+          3.450899654922068e-08,
+          0.9807563424110413,
+          0.1952356994152069,
+          5.833348274230957
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "name": "F · From the first fork",
+      "sensor_mm": [
+        36.0,
+        24.0
+      ],
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "type": "PERSP"
+    },
+    "color_management": {
+      "display": "sRGB",
+      "exposure": -0.18000000715255737,
+      "gamma": 1.0,
+      "look": "AgX - Medium High Contrast",
+      "view_transform": "AgX"
+    },
+    "pixel_aspect": [
+      1.0,
+      1.0
+    ],
+    "source_compositor_enabled": false,
+    "source_render_border_disabled": true,
+    "world_graph_sha256": "037c4fffdc9387b839758f1ef9dfe7132dbb630e4f4014bb1ffbeaddf3f9550f",
+    "world_name": "Open sky"
+  },
+  "manual_visual_review": {
+    "scope": "Both original PNGs viewed after byte check. Same recognizable leaning forked trunk; summer dense green canopy, winter bare branch lattice and orange litter near foot. Authored framing clips top/outer crown, and 16 undenoised samples show visible grain. Not full tree framing or final beauty."
+  },
+  "provenance": {
+    "actions_run_id": 50659556500,
+    "artifact_bytes": 919107,
+    "artifact_id": 17380155506,
+    "artifact_sha256": "3edf4b1c2bf5f72d322f5bc25185d2db72c170bb6c51b2eae2c97245df18edfb",
+    "raw_pair_receipt_sha256": "7cac280f3436d96834ce8434d2435d1d121e07d01799b249da491985694009a2",
+    "run_attempt": 1,
+    "verification": "Downloaded archive digest matched GitHub; ZIP CRC and exact members passed; a separate extraction and pair validator replay matched raw receipt. Published PNG payloads are unmodified ZIP member bytes.",
+    "workflow_commit": "55f3d7efc7bdd59e6c30a8b4d6dfa70d07aa23ec",
+    "workflow_path": ".github/workflows/tree-r11-maple-authored-season-stills.yml",
+    "workflow_sha256": "35076c8e78aa7b3f5e6c8f3d3450f61171f8adfdc1c6bbf50571311769704550"
+  },
+  "render": {
+    "blender": "4.3.2",
+    "denoise": false,
+    "engine": "Cycles CPU",
+    "max_bounces": 4,
+    "pixels": [
+      480,
+      361
+    ],
+    "postprocess": "None. PNGs retain original native camera framing; no added crop, compositing, or retouch.",
+    "samples": 16,
+    "seed": 29
+  },
+  "schema": "maple-r11-adult-native-season-stills/1",
+  "scope": "Two authored adult native appearance samples for Japanese maple (Acer palmatum), not fixed-light, full-crown, continuous-season, bird/seed/terrain-contact, Profile, or production acceptance proof.",
+  "source": {
+    "bytes": 104056687,
+    "commit": "5593abf167cb595431aa0c5a9ca3071004fd7b8c",
+    "git_blob": "dfd0836dffa50cb7ebb8ff1be839072fd83966c5",
+    "path": "assets/tree-birds/tree/reconstruction/r11/maple/Master/Maple-Light-at-the-Lateral-R11-Rebuilt.blend",
+    "same_evaluated_root_identity": "1c73bbb2b483902c68e1709e",
+    "scene": "Maple | Between the Lobes",
+    "sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+    "view_layer": "Maple portrait · first fork to crown"
+  },
+  "stills": {
+    "summer": {
+      "authored_frame": 2897,
+      "bytes": 463226,
+      "filename": "Maple-R11-adult-summer-f2897.png",
+      "native_artifact_filename": "summer.png",
+      "raw_frame_receipt_sha256": "67cb2e41b747fd736560f31a9ef0c9370991857393bedf6c177ce88bc344fbdf",
+      "sha256": "bd61b3c944b9041231191753c6066bc01bccdec00d5fa56a91752848a6e0526d",
+      "viewport_role_counts": {
+        "direct_source_wood_or_lateral_visible_to_viewport": 3353,
+        "known_dry_windrow_palette": 1796,
+        "known_live_palette": 30499
+      }
+    },
+    "winter": {
+      "authored_frame": 3004,
+      "bytes": 445789,
+      "filename": "Maple-R11-adult-winter-f3004.png",
+      "native_artifact_filename": "winter.png",
+      "raw_frame_receipt_sha256": "e577e934c871ec4b5ec919d1c02b7abef1974d933292a19ca89f6083dc06c754",
+      "sha256": "6fffcbd4dc976ff4a7ff0a55adf3cb1c51e2a6766140669caf0cf5c0f30351d0",
+      "viewport_role_counts": {
+        "direct_source_wood_or_lateral_visible_to_viewport": 3353,
+        "known_dry_windrow_palette": 16017,
+        "known_live_palette": 0
+      }
+    }
+  }
+}
