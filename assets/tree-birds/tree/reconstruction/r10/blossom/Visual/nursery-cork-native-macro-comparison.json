@@ -1,0 +1,34 @@
+{
+  "display_luma_8bit_absolute_change_p95": 0.0,
+  "display_luma_8bit_at_least_three_levels_px": 1981,
+  "display_luma_8bit_brighter_at_least_three_levels_px": 4,
+  "display_luma_8bit_darker_at_least_three_levels_px": 1977,
+  "display_luma_8bit_mean": {
+    "r10": 114.1919629743508,
+    "r9": 114.31595395730444
+  },
+  "exact_geometry_hashes_and_macro_transforms_match": true,
+  "native_alpha_footprint_disagreement_px": 0,
+  "native_common_near_opaque_bark_px": 125540,
+  "native_images_sha256": {
+    "r10": "39fc781ab09623ea23030c80cf8a2bb277d086e282277c4b78ad9135d26a66d5",
+    "r9": "90a88e803928a55ba8fd916b0379f256d40148ecda92550dd0f5befa6d7f48fd"
+  },
+  "native_input_commits": {
+    "R10": "feb2463f41565ba92db3097afa7a03dc11479f08",
+    "R9": "9d850395d209222565a50f28d8a59d6e0c8d6e0d"
+  },
+  "native_pixels_unretouched_composite_background_only": true,
+  "native_source_sha256": {
+    "r10": "65a8d5cb9feba69f8ed11c8cd3019bae9f7d791fadd524e36570f517f31922c2",
+    "r9": "b8ee1d0b313a1464782108d3d0900dc16a09b67219842f8ba9ce43c6b0b6e25f"
+  },
+  "original_authored_masters_unchanged": true,
+  "proof_sheet_sha256": "1fbf4e04b7db666979a64caab5582987d9bfafc6ce3c95d3c2805934aeee1172",
+  "sample_names": [
+    "Spur 00",
+    "Spur 12",
+    "Spur 25"
+  ],
+  "scope": "Three authentic Studio nursery source templates in fixed neutral macro views; not tree framing, in-app size, seasonal motion or overall art approval."
+}
