@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -17,6 +19,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -32,7 +35,11 @@ import java.time.format.FormatStyle
 
 /** Pages are ephemeral, and opening a chat requires a separate current-access check. */
 @Composable
-fun GroupCallHistorySection(repository: PulseRepository, onOpenRoom: (String) -> Unit) {
+fun GroupCallHistorySection(
+    repository: PulseRepository,
+    onOpenRoom: (String) -> Unit,
+    collapsedActionContentColor: Color = LocalContentColor.current,
+) {
     val accountFlow = remember(repository) { repository.observeAccountRepository() }
     val initial = remember(repository) { repository.boundToCurrentAccount() }
     val account by accountFlow.collectAsStateWithLifecycle(initialValue = initial)
@@ -42,7 +49,14 @@ fun GroupCallHistorySection(repository: PulseRepository, onOpenRoom: (String) ->
     if (active && expanded) {
         GroupCallHistoryPageView(account, onOpenRoom) { expanded = false }
     } else if (active) {
-        OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
+        // Native button chrome and interaction stay unchanged. Mirror supplies
+        // the readable ink for its panel; a baseline caller can retain defaults.
+        val colors = if (collapsedActionContentColor == Color.Unspecified) {
+            ButtonDefaults.outlinedButtonColors()
+        } else {
+            ButtonDefaults.outlinedButtonColors(contentColor = collapsedActionContentColor)
+        }
+        OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth(), colors = colors) {
             Text("Group call history")
         }
     }

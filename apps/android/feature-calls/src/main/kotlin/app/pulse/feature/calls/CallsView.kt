@@ -190,7 +190,9 @@ fun CallsView(
             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            item(key = "group-call-history") { GroupCallHistorySection(vm.repo, onOpenRoom) }
+            item(key = "group-call-history") {
+                GroupCallHistorySection(vm.repo, onOpenRoom, collapsedActionContentColor = Color.Unspecified)
+            }
             if (rows.isEmpty() && notice == null) item(key = "empty-direct-calls") {
                 Text(
                     "No direct calls yet",
