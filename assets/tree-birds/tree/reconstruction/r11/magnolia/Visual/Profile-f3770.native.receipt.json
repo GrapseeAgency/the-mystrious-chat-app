@@ -1,0 +1,365 @@
+{
+  "automatic_pixel_acceptance": {
+    "actual_stem_witnesses_total": 6,
+    "actual_stem_witnesses_visible": 6,
+    "native_alpha_coverage": 0.07035714285714285,
+    "neutral_numeric_luma_stddev": 22.0441747303197,
+    "png_resolution": [
+      203,
+      400
+    ],
+    "stem_pixel_checks": [
+      {
+        "luma_median": 120.22699999999999,
+        "passes": true,
+        "stem_px": 15,
+        "transparent_surround": 0.6625,
+        "xy": [
+          134,
+          285
+        ]
+      },
+      {
+        "luma_median": 146.1771,
+        "passes": true,
+        "stem_px": 20,
+        "transparent_surround": 0.3958333333333333,
+        "xy": [
+          137,
+          258
+        ]
+      },
+      {
+        "luma_median": 112.36099999999999,
+        "passes": true,
+        "stem_px": 17,
+        "transparent_surround": 0.4041666666666667,
+        "xy": [
+          133,
+          226
+        ]
+      },
+      {
+        "luma_median": 130.29659999999998,
+        "passes": true,
+        "stem_px": 18,
+        "transparent_surround": 0.6791666666666667,
+        "xy": [
+          137,
+          163
+        ]
+      },
+      {
+        "luma_median": 151.639,
+        "passes": true,
+        "stem_px": 15,
+        "transparent_surround": 0.65,
+        "xy": [
+          139,
+          137
+        ]
+      },
+      {
+        "luma_median": 106.74269999999999,
+        "passes": true,
+        "stem_px": 14,
+        "transparent_surround": 0.8208333333333333,
+        "xy": [
+          139,
+          120
+        ]
+      }
+    ]
+  },
+  "master_saved": false,
+  "native_png_bytes": 76155,
+  "native_png_sha256": "c8c117f339e809ee0c0add391cf202948ec31068d8451364dee6476723a41544",
+  "native_render": {
+    "denoised": false,
+    "max_bounces": 4,
+    "samples": 12
+  },
+  "original_scene_camera": {
+    "active_trunk_hit_witnesses": [
+      {
+        "native_hit_world_m": [
+          -0.20974010229110718,
+          -0.15734292566776276,
+          1.6018716096878052
+        ],
+        "profile_px": [
+          134.01377791659448,
+          285.2651961273164
+        ],
+        "stem_id": "P / trunk"
+      },
+      {
+        "native_hit_world_m": [
+          -0.14888931810855865,
+          -0.1601867824792862,
+          2.1355016231536865
+        ],
+        "profile_px": [
+          137.26977304175912,
+          257.85985175756696
+        ],
+        "stem_id": "P / trunk"
+      },
+      {
+        "native_hit_world_m": [
+          -0.2193705290555954,
+          -0.13020898401737213,
+          2.7390196323394775
+        ],
+        "profile_px": [
+          133.49847440786135,
+          226.3757356475205
+        ],
+        "stem_id": "P / trunk"
+      },
+      {
+        "native_hit_world_m": [
+          -0.1583675593137741,
+          -0.09398271143436432,
+          3.9669415950775146
+        ],
+        "profile_px": [
+          136.76261265633607,
+          162.68321210546551
+        ],
+        "stem_id": "P / trunk"
+      },
+      {
+        "native_hit_world_m": [
+          -0.11702220141887665,
+          -0.05591965839266777,
+          4.461831569671631
+        ],
+        "profile_px": [
+          138.9749141995688,
+          136.66713710532946
+        ],
+        "stem_id": "P / trunk"
+      },
+      {
+        "native_hit_world_m": [
+          -0.12416910380125046,
+          -0.03693581745028496,
+          4.786280632019043
+        ],
+        "profile_px": [
+          138.59249876105568,
+          119.69909426609975
+        ],
+        "stem_id": "P / trunk"
+      }
+    ],
+    "asset_bytes": 103964138,
+    "asset_commit": "e61e1e44f10e8cec011ff05e6fff7f66e6aea969",
+    "asset_git_blob": "fe4bbe439e58b1a793a4e696d2ec31e64f81e1a4",
+    "asset_sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+    "authored_film_transparent": true,
+    "authored_lights": [
+      [
+        "Fill",
+        "AREA",
+        590.0,
+        [
+          1.0,
+          0.8799999952316284,
+          0.7870000004768372
+        ],
+        [
+          [
+            -0.789352297782898,
+            -0.4552273750305176,
+            0.4119357168674469,
+            3.5
+          ],
+          [
+            0.6139405369758606,
+            -0.585292398929596,
+            0.5296317934989929,
+            4.5
+          ],
+          [
+            -4.149172028178327e-08,
+            0.67097008228302,
+            0.7414844036102295,
+            11.300000190734863
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        false
+      ],
+      [
+        "Key",
+        "AREA",
+        240.0,
+        [
+          1.0,
+          0.8370000123977661,
+          0.6859999895095825
+        ],
+        [
+          [
+            0.6332377791404724,
+            0.5618162155151367,
+            -0.5323273539543152,
+            -5.5
+          ],
+          [
+            -0.7739573121070862,
+            0.459667831659317,
+            -0.4355405867099762,
+            -4.5
+          ],
+          [
+            -2.9331616246963677e-08,
+            0.6877993941307068,
+            0.7259008288383484,
+            12.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        false
+      ],
+      [
+        "Raking daylight",
+        "SUN",
+        3.063636302947998,
+        [
+          1.0,
+          0.9246363639831543,
+          0.8084545731544495
+        ],
+        [
+          [
+            0.5004903674125671,
+            -0.3583080470561981,
+            0.7881146669387817,
+            0.0
+          ],
+          [
+            0.8657420873641968,
+            0.20713992416858673,
+            -0.45561352372169495,
+            0.0
+          ],
+          [
+            -2.0295546576676315e-08,
+            0.9103342294692993,
+            0.41387391090393066,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        false
+      ]
+    ],
+    "authored_world": "Meadow \u2022 cool skylight",
+    "blender": "4.3.2",
+    "frame": 3770,
+    "native_camera_matrix_world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -0.8173850178718567
+      ],
+      [
+        0.0,
+        0.2756374478340149,
+        -0.9612616896629333,
+        -22.783672332763672
+      ],
+      [
+        0.0,
+        0.9612616896629333,
+        0.2756374478340149,
+        9.747594833374023
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "native_camera_optics": {
+      "clip_end": 1000.0,
+      "clip_start": 0.10000000149011612,
+      "lens": 50.0,
+      "ortho_scale": 7.4755377769470215,
+      "sensor_fit": "VERTICAL",
+      "sensor_height": 24.0,
+      "sensor_width": 36.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "type": "ORTHO"
+    },
+    "native_crop_expected_dimensions": [
+      203,
+      400
+    ],
+    "native_raster_projection": [
+      [
+        0.5271710157394409,
+        0.0,
+        0.0,
+        -0.0
+      ],
+      [
+        0.0,
+        0.26753929257392883,
+        0.0,
+        -0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -0.0020001998636871576,
+        -1.0001999139785767
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "native_ray_model": "parallel native near-to-far clip segment",
+    "native_source_resolution": [
+      752,
+      1482
+    ],
+    "native_view": {
+      "exposure": 0.10499999672174454,
+      "gamma": 1.0,
+      "look": "AgX - Medium High Contrast",
+      "transform": "AgX"
+    },
+    "original_camera": "Grove \u2022 full profile",
+    "scene": "04 \u2022 Anuxeve | Light-trained form",
+    "source_saved": false,
+    "view_layer": "ViewLayer"
+  },
+  "pixels_edited": false,
+  "schema": "anuxeve.magnolia-native-profile-visual-trial.v1",
+  "scope": "Single direct low-resolution native f3770 Profile still, not beauty acceptance, three-age comparison, complete species, app build, deployment, or source change."
+}
