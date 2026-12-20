@@ -2,7 +2,7 @@ name: Android native extended Updates and app catalogue
 on:
   push:
     branches: ['qa/android-soft-catalog2-20261220']
-    paths: ['.github/workflows/android-soft-catalog2.yml']
+    paths: ['.github/workflows/android-soft-catalog2.yml', 'qa/android-soft-catalog2/fixture.patch', 'qa/android-soft-catalog2/feed_device.py']
 permissions:
   contents: read
 jobs:
