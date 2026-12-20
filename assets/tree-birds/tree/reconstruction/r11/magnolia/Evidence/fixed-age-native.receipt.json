@@ -1,0 +1,86 @@
+{
+  "schema": "anuxeve.magnolia-r11-fixed-age-witness.v1",
+  "status": "readonly_geometry_witness_no_art_change",
+  "engine": "Blender 4.3.2",
+  "original_r9": {
+    "commit": "c40d957c9cfbd275f5827b1330305f1de623fd3d",
+    "sha256": "61e0f1f45b70030829708edb10c8402cfbeed3c1d295446fa70cff6ce155529b"
+  },
+  "published_r10": {
+    "commit": "e61e1e44f10e8cec011ff05e6fff7f66e6aea969",
+    "sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7"
+  },
+  "scope": "Direct visible native wood only, original Grove camera matrix frozen at f6250. Cull <.05 square-pixel triangles for readability. Framing is not an app, beauty render, or foliage witness.",
+  "same_projected_native_raw_triangles_r9_r10_frames": [
+    1258,
+    3770,
+    9564
+  ],
+  "different_projected_native_raw_triangles_r9_r10_frames": [
+    6250
+  ],
+  "interpretation": "The registered later branch faces are present in the native mesh inventory throughout, but their mapped tips are almost fully collapsed before emergence; raw bounds do not establish a visible mature tree at seedling age.",
+  "sources": {
+    "inspect_fixed_age.py": "22f3a419b4535c7b3b4aca7d76ec8a6599bfa22fc98fa4d050fd0bd1e69df6ba",
+    "compose_fixed_age.py": "805f85e816f7187165ee41261eab6badcd91003a4317c9d03d088596f88aff9c"
+  },
+  "image": {
+    "file": "Magnolia-Four-Native-Ages.png",
+    "bytes": 140314,
+    "sha256": "0951976c2a187d30036607a0156a2a665a0e7c3f2bfa511373573e5032d2d36a"
+  },
+  "frames": [
+    {
+      "frame": 1258,
+      "all_native_wood_triangles": 171840,
+      "native_triangles_at_or_above_0p05_px_squared": 423,
+      "projected_width_height_px_before_crop": [
+        4.645883321762085,
+        24.678378760814667
+      ],
+      "lowest_direct_scaffold_world_z_bounds_m": [
+        6.115265995264053,
+        6.115270763635635
+      ]
+    },
+    {
+      "frame": 3770,
+      "all_native_wood_triangles": 171840,
+      "native_triangles_at_or_above_0p05_px_squared": 7362,
+      "projected_width_height_px_before_crop": [
+        36.58709454536438,
+        668.8276970386505
+      ],
+      "lowest_direct_scaffold_world_z_bounds_m": [
+        6.1149822771549225,
+        6.1149870455265045
+      ]
+    },
+    {
+      "frame": 6250,
+      "all_native_wood_triangles": 202752,
+      "native_triangles_at_or_above_0p05_px_squared": 72068,
+      "projected_width_height_px_before_crop": [
+        582.8272790908813,
+        1137.6283385753632
+      ],
+      "lowest_direct_scaffold_world_z_bounds_m": [
+        4.074976593255997,
+        7.626217037439346
+      ]
+    },
+    {
+      "frame": 9564,
+      "all_native_wood_triangles": 202752,
+      "native_triangles_at_or_above_0p05_px_squared": 184039,
+      "projected_width_height_px_before_crop": [
+        965.3020515441895,
+        909.8958277702332
+      ],
+      "lowest_direct_scaffold_world_z_bounds_m": [
+        2.8200587332248688,
+        5.256343513727188
+      ]
+    }
+  ]
+}

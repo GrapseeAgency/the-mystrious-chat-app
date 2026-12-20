@@ -1,0 +1,126 @@
+{
+  "schema": "anuxeve.magnolia-r11-native-season-audit.v1",
+  "parent": {
+    "sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+    "bytes": 103964138,
+    "commit": "e61e1e44f10e8cec011ff05e6fff7f66e6aea969"
+  },
+  "source_sha256": "245230d7c5401044868a61f74e981eb3c4cec3390a5fcfec9b0a7f9793758e27",
+  "native_log_sha256": "7998cf0817f846d6ccf11d19de3c3edf8b7ab2066940ab245289a85d4601da71",
+  "engine": "Blender 4.3.2",
+  "threads": 1,
+  "scope": "Adult Light-trained Profile, exact R10, read-only; no save or art edit.",
+  "frames": [
+    {
+      "frame": 9564,
+      "winter_casing_instances": 3299,
+      "floral_part_instances": 0,
+      "soft_leaf_instances": 0,
+      "main_leaf_blade_instances": 0,
+      "fruit_part_instances": 0
+    },
+    {
+      "frame": 9596,
+      "winter_casing_instances": 3023,
+      "floral_part_instances": 14113,
+      "soft_leaf_instances": 0,
+      "main_leaf_blade_instances": 0,
+      "fruit_part_instances": 0
+    },
+    {
+      "frame": 9607,
+      "winter_casing_instances": 1404,
+      "floral_part_instances": 31108,
+      "soft_leaf_instances": 0,
+      "main_leaf_blade_instances": 0,
+      "fruit_part_instances": 0
+    },
+    {
+      "frame": 9611,
+      "winter_casing_instances": 839,
+      "floral_part_instances": 35264,
+      "soft_leaf_instances": 0,
+      "main_leaf_blade_instances": 0,
+      "fruit_part_instances": 0
+    },
+    {
+      "frame": 9615,
+      "winter_casing_instances": 265,
+      "floral_part_instances": 35026,
+      "soft_leaf_instances": 0,
+      "main_leaf_blade_instances": 0,
+      "fruit_part_instances": 0
+    },
+    {
+      "frame": 9621,
+      "winter_casing_instances": 6,
+      "floral_part_instances": 32892,
+      "soft_leaf_instances": 0,
+      "main_leaf_blade_instances": 0,
+      "fruit_part_instances": 0
+    },
+    {
+      "frame": 9628,
+      "winter_casing_instances": 6,
+      "floral_part_instances": 25214,
+      "soft_leaf_instances": 0,
+      "main_leaf_blade_instances": 0,
+      "fruit_part_instances": 0
+    },
+    {
+      "frame": 9635,
+      "winter_casing_instances": 6,
+      "floral_part_instances": 14897,
+      "soft_leaf_instances": 0,
+      "main_leaf_blade_instances": 0,
+      "fruit_part_instances": 0
+    },
+    {
+      "frame": 9645,
+      "winter_casing_instances": 6,
+      "floral_part_instances": 2810,
+      "soft_leaf_instances": 0,
+      "main_leaf_blade_instances": 0,
+      "fruit_part_instances": 0
+    },
+    {
+      "frame": 9651,
+      "winter_casing_instances": 3145,
+      "floral_part_instances": 451,
+      "soft_leaf_instances": 422,
+      "main_leaf_blade_instances": 0,
+      "fruit_part_instances": 5
+    },
+    {
+      "frame": 9658,
+      "winter_casing_instances": 3425,
+      "floral_part_instances": 11,
+      "soft_leaf_instances": 2455,
+      "main_leaf_blade_instances": 4001,
+      "fruit_part_instances": 5
+    },
+    {
+      "frame": 9671,
+      "winter_casing_instances": 3425,
+      "floral_part_instances": 5,
+      "soft_leaf_instances": 6343,
+      "main_leaf_blade_instances": 22886,
+      "fruit_part_instances": 5
+    },
+    {
+      "frame": 9721,
+      "winter_casing_instances": 3425,
+      "floral_part_instances": 0,
+      "soft_leaf_instances": 6811,
+      "main_leaf_blade_instances": 22759,
+      "fruit_part_instances": 5
+    }
+  ],
+  "interpretation": "Crown floral parts are present well before leaf blades; earliest sampled soft leaf instances are f9651 and earliest sampled main blades f9658. Individual opening, receptivity, aperture, and detachment are not inferred from the number of evaluated donor parts.",
+  "references": {
+    "NC State species profile": "https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/",
+    "USA-NPN open flowers and leaf emergence definitions": "https://mynpn.usanpn.org/npnapps/species/Magnolia/soulangeana",
+    "'Hongyun' flower reopening; cultivar-qualified, no timing transplanted": "https://www.sciencedirect.com/science/article/abs/pii/S0304423823008075"
+  },
+  "exit_code": 0
+}
