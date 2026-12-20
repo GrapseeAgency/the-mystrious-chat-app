@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_public_search_title">উন্মুক্ত আপডেট খুঁজুন</string>
+    <string name="updates_public_search_query_hint">শব্দ বা বাক্যাংশ</string>
+    <string name="updates_public_search_submit">খুঁজুন</string>
+    <string name="updates_public_search_done">বন্ধ করুন</string>
+    <string name="updates_public_search_browse_topics">এখন আলোচনায় থাকা বিষয়গুলো দেখুন</string>
+    <string name="updates_public_search_intro">গত ৯০ দিনের সবার জন্য উন্মুক্ত পোস্ট ও উদ্ধৃত পোস্ট খুঁজুন। এখানে আপনার সার্চ সংরক্ষণ করা হয় না।</string>
+    <string name="updates_public_search_back_to_results">ফলাফলে ফিরুন</string>
+    <string name="updates_public_search_quoted_by">উদ্ধৃতি · %1$s</string>
+    <string name="updates_public_search_original_unavailable">মূল আপডেটটি পাওয়া যাচ্ছে না।</string>
+    <string name="updates_public_search_check_again">আবার দেখুন</string>
+    <string name="updates_public_search_empty">মিলে যায় এমন কোনো উন্মুক্ত আপডেট পাওয়া যায়নি।</string>
+    <string name="updates_public_search_quote_fallback">উদ্ধৃত আপডেট</string>
+    <string name="updates_public_search_media_fallback">মিডিয়াসহ আপডেট</string>
+    <string name="updates_public_search_previous">আগের পাতা</string>
+    <string name="updates_public_search_refresh">রিফ্রেশ</string>
+    <string name="updates_public_search_next">পরের পাতা</string>
+    <string name="updates_public_search_error_missing">আপডেটটি এই সার্চের ফলাফলে আর নেই।</string>
+    <string name="updates_public_search_error_page_expired">সার্চের এই পৃষ্ঠার মেয়াদ শেষ। নতুন করে খুঁজুন।</string>
+    <string name="updates_public_search_error_throttled">খুব বেশি সার্চ হয়েছে। এক মিনিট পর আবার চেষ্টা করুন।</string>
+    <string name="updates_public_search_error_unavailable">এখন সার্চ করা যাচ্ছে না। কোনো সংরক্ষিত কপি দেখানো হচ্ছে না।</string>
+    <string name="updates_public_search_error_lease_expired">এই ফলাফলের মেয়াদ শেষ। অ্যাক্সেস আবার যাচাই করতে রিফ্রেশ করুন।</string>
+</resources>
