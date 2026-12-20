@@ -1,0 +1,1502 @@
+{
+  "scope": "Profile-only nursery cork, exact original portrait optics and native perch geometry preserved. No Studio change, rejected hero camera, animation replay verification, artwork approval, beauty or app claim.",
+  "source_commit": "5b2864667ed808160adacbb9248b748962b13026",
+  "workflow_commit": "38e9bc95a7d4ed7de3fb8a0021f1debbd24e0606",
+  "run": "https://github.com/GrapseeAgency/the-mystrious-chat-app/actions/runs/50641203296",
+  "master_sha256": "8261639dea8499390d9a2de2b04109e5b2cb45891a07164632e462376375f203",
+  "master_bytes": 89224056,
+  "serialization": "Master hash identifies the hosted packed binary only.",
+  "native_r9_static_geometry_sha256": "8253a2b3eae4cd6159f592bc0f2b3b04bef7bc2c7cad773c612d3abc4ac4ce7c",
+  "native_r9_static_optics_and_perch_sha256": "43c7363d3c6c2a1f0441b6bd9d36eb6f5a59373300f740a678045db22c5dcfb0",
+  "exact_profile_original_and_candidate_optics_perch_equal": true,
+  "original_profile_optics_and_perch": {
+    "native_mount_transform": {
+      "loc": [
+        0.011408980935811996,
+        1.486703634262085,
+        5.5682692527771
+      ],
+      "restrictflag": 0,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "native_perch_mesh_fingerprints": {
+      "Articulated Common chaffinch": {
+        "animation_data_present": true,
+        "edges": 9733,
+        "faces": 5944,
+        "loops": 17832,
+        "mesh": "MEArticulated Common chaffinch",
+        "object": {
+          "loc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "restrictflag": 5,
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "raw_arrays_sha256": {
+          ".corner_vert": "40314b4e48040c99c1d8f197db8956c4f227f731523d5b7dd7a1770d06b6d797",
+          ".edge_verts": "6d2a37026b5faf8ce1df2a90b3cc42bd0ace86e35961686e37382bffc853cdb1",
+          "UVMap": "ef8da7c08ad61862c6b501d9672dbaedd8bceddf5a38ea8d24c4f85ac56d6064",
+          "material_index": "a6faf365d7c94567719dfa174002b60bc4382f6799f3e3895c5771d67821d735",
+          "poly_offset_indices": "fc770d98e7877252b09391873eb7d3c18bb8cdaa5a84f53cd2c4e00402e6b2ea",
+          "position": "7f7930fcbe52757944d3ead5e12d79e82bae3653c8d25e3f98ee5e299389af84"
+        },
+        "shape_key_present": true,
+        "vertices": 3893
+      },
+      "B04": {
+        "animation_data_present": true,
+        "edges": 90,
+        "faces": 44,
+        "loops": 180,
+        "mesh": "MEB04",
+        "object": {
+          "loc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "restrictflag": 0,
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "raw_arrays_sha256": {
+          ".corner_vert": "4ce3b692ba7380ea835440aeaad48abdc9c292d82c764cecbcb696a00cffd66d",
+          ".edge_verts": "9b65a0947601e5aa6d7485e0ad07166644d82e6c3cbfaadfafaa3b4adf461162",
+          "material_index": "86d2cf5b090f43ee54d8f7c1dcf746a853951191457ff6dac96269a9d24860b9",
+          "poly_offset_indices": "2b8e9f0c161a4bad3bee748917371b209808d30d8f2b0686e3ae502670c044a8",
+          "position": "b25922ff377f7b54b49b5d5bedc313e02f3788422b15b5efab99b1f8fe81f598"
+        },
+        "shape_key_present": true,
+        "vertices": 48
+      },
+      "Yoshino R9 | Living outer lateral": {
+        "animation_data_present": true,
+        "edges": 1260,
+        "faces": 626,
+        "loops": 2520,
+        "mesh": "MEYoshino R9 | Living outer lateral",
+        "object": {
+          "loc": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "restrictflag": 5,
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "raw_arrays_sha256": {
+          ".corner_vert": "dc08fdbd815d1027af2658ed821666b1fa6683a25151aa0af46c724796dc8dcc",
+          ".edge_verts": "1bd0e45883e6df3893d88727018396c43d1e468bc661780694c461a22900e287",
+          "UVMap": "36393e40f91b72b139a72987f15e1caf73f3fa75d5766ec2d60ef425f902f1e5",
+          "material_index": "b4a1781b4f9c0bf924a6d4385a2aa806cb1af3dd66c512982a88c87ff41dff5e",
+          "poly_offset_indices": "77672c5851f41c106dc5757582ebe8bcc97d6c5a994e6ea978c132fffdf409a9",
+          "position": "f8910a24108b4665b16217fd3ba1a51617c48973632cff144e7e78fb21807a9d"
+        },
+        "shape_key_present": false,
+        "vertices": 636
+      }
+    },
+    "portrait_camera": {
+      "clipend": 1000.0,
+      "clipsta": 0.10000000149011612,
+      "dof.aperture_fstop": 2.799999952316284,
+      "dof.flag": 0,
+      "dof.focus_distance": 10.0,
+      "id.name": "CACamera.005",
+      "lens": 50.0,
+      "object": {
+        "id.name": "OBProfile | 390 × 844",
+        "loc": [
+          14.635178565979004,
+          -7.745254039764404,
+          7.690479278564453
+        ],
+        "rot": [
+          1.2915436029434204,
+          4.923992946714861E-8,
+          1.1519170999526978
+        ],
+        "rotmode": 1,
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "ortho_scale": 6.639999866485596,
+      "sensor_fit": 2,
+      "sensor_x": 36.0,
+      "sensor_y": 24.0,
+      "shiftx": 0.0,
+      "shifty": 0.0,
+      "type": 1
+    },
+    "portrait_scene": {
+      "id.name": "SCFork / Portrait",
+      "r.cfra": 203,
+      "r.size": 50,
+      "r.subframe": 0.0,
+      "r.xasp": 1.0,
+      "r.xsch": 780,
+      "r.yasp": 1.0,
+      "r.ysch": 1688
+    }
+  },
+  "original_no_save_profile_native_proof_reproduced": {
+    "activated_native_profile_author_receipt_sha256": "23819aeeee52575aed07ff7108f7809f97409e2462290efbb125251bd79c6738",
+    "app_verified": false,
+    "form": "Profile, not Studio",
+    "geometry_coordinates_topology_transforms_preserved": true,
+    "native_template_receipts_match_published_studio": true,
+    "paired_static_bank_material_sha256": "55f0eb8d52b067424bf7a323ac2ad8b6c9a891b843d230e21071745870ad3eaf",
+    "profile_camera_frame_and_native_perch_before_after_equal": true,
+    "profile_original_material_users_preserved": [
+      "Fan 01 | B03",
+      "Fan 02 | B03",
+      "Fan 03 | B05",
+      "Fan 04 | B05",
+      "Fan 05 | B01",
+      "Fan 06 | B04",
+      "Fan 07 | B02",
+      "Fan 08 | B06",
+      "Fan 09 | B07",
+      "Fan 10 | B08",
+      "Fan 11 | B04",
+      "Fan 12 | B06",
+      "Short shoots | nursery forks"
+    ],
+    "profile_original_native_perch": {
+      "collection": "Yoshino R9 | Verified mature woodland perch",
+      "members": [
+        "Articulated Common chaffinch",
+        "BirdAsset",
+        "EditableBird",
+        "Icosphere",
+        "Ordinary chaffinch | verified Yoshino branch seat"
+      ],
+      "mount": "Ordinary chaffinch | verified Yoshino branch seat",
+      "original_branch_mesh_faces": 626,
+      "original_branch_mesh_vertices": 636,
+      "unchanged_branch": "Yoshino R9 | Living outer lateral",
+      "unchanged_host": "B04",
+      "verified_native_perch_date": "1374-1397"
+    },
+    "profile_original_staged_pose": {
+      "Fork / Portrait": {
+        "active_camera_world_matrix": [
+          [
+            0.406736820936203,
+            -0.25180724263191223,
+            0.8781561851501465,
+            14.635178565979004
+          ],
+          [
+            0.9135453701019287,
+            0.11211192607879639,
+            -0.3909805119037628,
+            -7.745254039764404
+          ],
+          [
+            -4.923992946714861E-8,
+            0.9612616896629333,
+            0.2756373882293701,
+            7.690479278564453
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "camera": "Profile | 390 × 844",
+        "frame": 203,
+        "resolution": [
+          780,
+          1688,
+          50
+        ],
+        "subframe": 0.0
+      }
+    },
+    "profile_templates": 28,
+    "profile_uv_wrap_faces": 224,
+    "published_studio_author_commit": "8bf9abf28342632657ed28d0048d78eb86bd27f4",
+    "published_studio_author_sha256": "15de103b6c7e7081e1384b143991a94d98c9a0d0fe97a7a75e37954345f65750",
+    "rejected_hero_excluded": true,
+    "rendered": false,
+    "saved_blender_master": false,
+    "source_profile_bytes": 89270454,
+    "source_profile_commit": "9d850395d209222565a50f28d8a59d6e0c8d6e0d",
+    "source_profile_sha256": "06986040c73eb12faf343091e0fcce57f008abdf895978daa0e774b5d416773e",
+    "static_profile_original_geometry_sha256": "8253a2b3eae4cd6159f592bc0f2b3b04bef7bc2c7cad773c612d3abc4ac4ce7c"
+  },
+  "native_author": {
+    "actual_native_templates": [
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295397745501,
+          35.26710619869329,
+          12.931272966426498
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.406858574321438,
+          2.698076029296073,
+          0.9892945971363076
+        ],
+        "object": "Spur 00",
+        "rest_axis_length": 1.040173482719327,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.6029537408011,
+          35.26710859523457,
+          12.931271919587193
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.3783840535200325,
+          2.680642846579604,
+          0.9829022834353102
+        ],
+        "object": "Spur 01",
+        "rest_axis_length": 1.0469381754179108,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295824376434,
+          35.267123030896805,
+          12.931280547123876
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.525923861806132,
+          2.770974243845667,
+          1.016024054602664
+        ],
+        "object": "Spur 02",
+        "rest_axis_length": 1.0128092982934762,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295307663524,
+          35.26711499105398,
+          12.931278974192283
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.482982595502372,
+          2.7446832888608386,
+          1.0063841432185827
+        ],
+        "object": "Spur 03",
+        "rest_axis_length": 1.022510630315043,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.602950100214244,
+          35.26711121844211,
+          12.931280383646655
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.477498110611882,
+          2.7413252892880284,
+          1.0051530934585768
+        ],
+        "object": "Spur 04",
+        "rest_axis_length": 1.0237630501056805,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295531099859,
+          35.26712524837711,
+          12.931228758290068
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.408357916470667,
+          2.6989953890466563,
+          0.9896277779243846
+        ],
+        "object": "Spur 05",
+        "rest_axis_length": 1.0398197297222533,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295631444127,
+          35.26711798924617,
+          12.931273039241505
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.4825269876491864,
+          2.7444044243224255,
+          1.0062813454685204
+        ],
+        "object": "Spur 06",
+        "rest_axis_length": 1.0226146166448165,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.602952965165706,
+          35.26711095375409,
+          12.931262502147453
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.41062723798335,
+          2.700383785388133,
+          0.9901398396706347
+        ],
+        "object": "Spur 07",
+        "rest_axis_length": 1.0392846874640689,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295538932703,
+          35.26711300350913,
+          12.931300109569317
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.385850874214954,
+          2.68521462747964,
+          0.9845806262363914
+        ],
+        "object": "Spur 08",
+        "rest_axis_length": 1.0451558146689517,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.602960782883606,
+          35.26711344297621,
+          12.931275204929596
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.410985753077468,
+          2.7006031085013174,
+          0.9902211609063225
+        ],
+        "object": "Spur 09",
+        "rest_axis_length": 1.0392003577577082,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295810059921,
+          35.26711517439461,
+          12.931298332967653
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.363750706572685,
+          2.6716839522768168,
+          0.9796191740507644
+        ],
+        "object": "Spur 10",
+        "rest_axis_length": 1.0504490442839867,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295387533807,
+          35.26712002185997,
+          12.931284716954847
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.345681625756846,
+          2.6606218112362168,
+          0.9755618872170413
+        ],
+        "object": "Spur 11",
+        "rest_axis_length": 1.054816670371916,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.602954469932186,
+          35.26712604594657,
+          12.931278090301799
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.4849738669439185,
+          2.7459032289889036,
+          1.0068310702962509
+        ],
+        "object": "Spur 12",
+        "rest_axis_length": 1.0220566733016518,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60296050509151,
+          35.267116393318226,
+          12.931260411556496
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.453970627838192,
+          2.7269206160073325,
+          0.9998696863663563
+        ],
+        "object": "Spur 13",
+        "rest_axis_length": 1.0291711224824884,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295099737698,
+          35.2671209790955,
+          12.931292752851904
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.376370238055907,
+          2.679410967015541,
+          0.9824518321248178
+        ],
+        "object": "Spur 14",
+        "rest_axis_length": 1.0474198809999826,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295493662597,
+          35.267115791916034,
+          12.931310099234071
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.36420852886641,
+          2.6719644451735567,
+          0.9797228959275209
+        ],
+        "object": "Spur 15",
+        "rest_axis_length": 1.0503387904387125,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295197839953,
+          35.26713675835735,
+          12.931276205538998
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.452997160442911,
+          2.7263265934844285,
+          0.9996525220749294
+        ],
+        "object": "Spur 16",
+        "rest_axis_length": 1.0293959566701694,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295971712423,
+          35.26710966306052,
+          12.931280012615609
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.397020209337882,
+          2.6920525381843023,
+          0.9870864245049331
+        ],
+        "object": "Spur 17",
+        "rest_axis_length": 1.0425009823964586,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.602949767971424,
+          35.26712251612941,
+          12.93126482103837
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.437610562169094,
+          2.716905228035839,
+          0.9961975486184617
+        ],
+        "object": "Spur 18",
+        "rest_axis_length": 1.0329651581419528,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295837459435,
+          35.267118496713934,
+          12.931265807398079
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.408729574559896,
+          2.699222274572386,
+          0.9897139940422812
+        ],
+        "object": "Spur 19",
+        "rest_axis_length": 1.0397321277012732,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295306634404,
+          35.26711521066104,
+          12.931281631659402
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.436991747154192,
+          2.716525643319255,
+          0.9960598689049279
+        ],
+        "object": "Spur 20",
+        "rest_axis_length": 1.0331092821030334,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.602954835785894,
+          35.26711720626721,
+          12.931292473339667
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.3971251165922,
+          2.6921175710440925,
+          0.9871110099580668
+        ],
+        "object": "Spur 21",
+        "rest_axis_length": 1.04247602191493,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295851043549,
+          35.267114387891766,
+          12.931292330565881
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.474887176722894,
+          2.7397266045945528,
+          1.004567746603175
+        ],
+        "object": "Spur 22",
+        "rest_axis_length": 1.0243605281649855,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.602954952661726,
+          35.26711051529812,
+          12.931294066888327
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.300616223452646,
+          2.633029985371959,
+          0.9654458369366544
+        ],
+        "object": "Spur 23",
+        "rest_axis_length": 1.0658699289907507,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295192375849,
+          35.26710020180503,
+          12.93129562393096
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.479965609624291,
+          2.742835059293112,
+          1.0057081755076114
+        ],
+        "object": "Spur 24",
+        "rest_axis_length": 1.0231992089019424,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295321586856,
+          35.26710902640008,
+          12.931299521299655
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.301516789795417,
+          2.633581320667676,
+          0.9656484416049081
+        ],
+        "object": "Spur 25",
+        "rest_axis_length": 1.065646746136808,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295006425193,
+          35.26710327955999,
+          12.931286374284992
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.36575071708949,
+          2.672907919831686,
+          0.9800673871468915
+        ],
+        "object": "Spur 26",
+        "rest_axis_length": 1.049967672628957,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295159009189,
+          35.267111529720765,
+          12.931296935104
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.428497679378824,
+          2.7113249799968004,
+          0.9941542384143515
+        ],
+        "object": "Spur 27",
+        "rest_axis_length": 1.0350908079884353,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      }
+    ],
+    "blender": "4.3.2",
+    "common_original_material": "One-year wood | cinnamon",
+    "contrast_maximum": 0.38,
+    "displacement": false,
+    "form": "Profile",
+    "geometry_coordinate_topology_transform_native_equality": true,
+    "master_saved": true,
+    "median_tangential_to_axial_estimate_base_mid_tip": [
+      4.409678406271623,
+      2.6998030299802593,
+      0.989926916856458
+    ],
+    "native_beauty_evaluated": false,
+    "new_separate_material": "Yoshino | Cinnamon cork across the grain",
+    "output_bytes": 109185978,
+    "output_sha256": "c4e86a224734626117c6dc73056b3b3d7c5d9e75b74e965046eb1e6f5ef88e66",
+    "protected_base_material_users": [
+      "Fan 01 | B03",
+      "Fan 02 | B03",
+      "Fan 03 | B05",
+      "Fan 04 | B05",
+      "Fan 05 | B01",
+      "Fan 06 | B04",
+      "Fan 07 | B02",
+      "Fan 08 | B06",
+      "Fan 09 | B07",
+      "Fan 10 | B08",
+      "Fan 11 | B04",
+      "Fan 12 | B06",
+      "Short shoots | nursery forks"
+    ],
+    "protected_cameras_and_frames": true,
+    "source_sha256": "06986040c73eb12faf343091e0fcce57f008abdf895978daa0e774b5d416773e",
+    "templates": 28,
+    "unchanged_source_collection_info": {
+      "group": "Yoshino • 01 • Flowering spurs",
+      "input": "A | Flexing spur templates",
+      "node": "Native editable geometry"
+    },
+    "uv_wrap_faces": 224
+  },
+  "cold_input": {
+    "actual_native_templates": [
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295397745501,
+          35.26710619869329,
+          12.931272966426498
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.406858574321438,
+          2.698076029296073,
+          0.9892945971363076
+        ],
+        "object": "Spur 00",
+        "rest_axis_length": 1.040173482719327,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.6029537408011,
+          35.26710859523457,
+          12.931271919587193
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.3783840535200325,
+          2.680642846579604,
+          0.9829022834353102
+        ],
+        "object": "Spur 01",
+        "rest_axis_length": 1.0469381754179108,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295824376434,
+          35.267123030896805,
+          12.931280547123876
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.525923861806132,
+          2.770974243845667,
+          1.016024054602664
+        ],
+        "object": "Spur 02",
+        "rest_axis_length": 1.0128092982934762,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295307663524,
+          35.26711499105398,
+          12.931278974192283
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.482982595502372,
+          2.7446832888608386,
+          1.0063841432185827
+        ],
+        "object": "Spur 03",
+        "rest_axis_length": 1.022510630315043,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.602950100214244,
+          35.26711121844211,
+          12.931280383646655
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.477498110611882,
+          2.7413252892880284,
+          1.0051530934585768
+        ],
+        "object": "Spur 04",
+        "rest_axis_length": 1.0237630501056805,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295531099859,
+          35.26712524837711,
+          12.931228758290068
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.408357916470667,
+          2.6989953890466563,
+          0.9896277779243846
+        ],
+        "object": "Spur 05",
+        "rest_axis_length": 1.0398197297222533,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295631444127,
+          35.26711798924617,
+          12.931273039241505
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.4825269876491864,
+          2.7444044243224255,
+          1.0062813454685204
+        ],
+        "object": "Spur 06",
+        "rest_axis_length": 1.0226146166448165,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.602952965165706,
+          35.26711095375409,
+          12.931262502147453
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.41062723798335,
+          2.700383785388133,
+          0.9901398396706347
+        ],
+        "object": "Spur 07",
+        "rest_axis_length": 1.0392846874640689,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295538932703,
+          35.26711300350913,
+          12.931300109569317
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.385850874214954,
+          2.68521462747964,
+          0.9845806262363914
+        ],
+        "object": "Spur 08",
+        "rest_axis_length": 1.0451558146689517,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.602960782883606,
+          35.26711344297621,
+          12.931275204929596
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.410985753077468,
+          2.7006031085013174,
+          0.9902211609063225
+        ],
+        "object": "Spur 09",
+        "rest_axis_length": 1.0392003577577082,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295810059921,
+          35.26711517439461,
+          12.931298332967653
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.363750706572685,
+          2.6716839522768168,
+          0.9796191740507644
+        ],
+        "object": "Spur 10",
+        "rest_axis_length": 1.0504490442839867,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295387533807,
+          35.26712002185997,
+          12.931284716954847
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.345681625756846,
+          2.6606218112362168,
+          0.9755618872170413
+        ],
+        "object": "Spur 11",
+        "rest_axis_length": 1.054816670371916,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.602954469932186,
+          35.26712604594657,
+          12.931278090301799
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.4849738669439185,
+          2.7459032289889036,
+          1.0068310702962509
+        ],
+        "object": "Spur 12",
+        "rest_axis_length": 1.0220566733016518,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60296050509151,
+          35.267116393318226,
+          12.931260411556496
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.453970627838192,
+          2.7269206160073325,
+          0.9998696863663563
+        ],
+        "object": "Spur 13",
+        "rest_axis_length": 1.0291711224824884,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295099737698,
+          35.2671209790955,
+          12.931292752851904
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.376370238055907,
+          2.679410967015541,
+          0.9824518321248178
+        ],
+        "object": "Spur 14",
+        "rest_axis_length": 1.0474198809999826,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295493662597,
+          35.267115791916034,
+          12.931310099234071
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.36420852886641,
+          2.6719644451735567,
+          0.9797228959275209
+        ],
+        "object": "Spur 15",
+        "rest_axis_length": 1.0503387904387125,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295197839953,
+          35.26713675835735,
+          12.931276205538998
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.452997160442911,
+          2.7263265934844285,
+          0.9996525220749294
+        ],
+        "object": "Spur 16",
+        "rest_axis_length": 1.0293959566701694,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295971712423,
+          35.26710966306052,
+          12.931280012615609
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.397020209337882,
+          2.6920525381843023,
+          0.9870864245049331
+        ],
+        "object": "Spur 17",
+        "rest_axis_length": 1.0425009823964586,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.602949767971424,
+          35.26712251612941,
+          12.93126482103837
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.437610562169094,
+          2.716905228035839,
+          0.9961975486184617
+        ],
+        "object": "Spur 18",
+        "rest_axis_length": 1.0329651581419528,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295837459435,
+          35.267118496713934,
+          12.931265807398079
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.408729574559896,
+          2.699222274572386,
+          0.9897139940422812
+        ],
+        "object": "Spur 19",
+        "rest_axis_length": 1.0397321277012732,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295306634404,
+          35.26711521066104,
+          12.931281631659402
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.436991747154192,
+          2.716525643319255,
+          0.9960598689049279
+        ],
+        "object": "Spur 20",
+        "rest_axis_length": 1.0331092821030334,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.602954835785894,
+          35.26711720626721,
+          12.931292473339667
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.3971251165922,
+          2.6921175710440925,
+          0.9871110099580668
+        ],
+        "object": "Spur 21",
+        "rest_axis_length": 1.04247602191493,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295851043549,
+          35.267114387891766,
+          12.931292330565881
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.474887176722894,
+          2.7397266045945528,
+          1.004567746603175
+        ],
+        "object": "Spur 22",
+        "rest_axis_length": 1.0243605281649855,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.602954952661726,
+          35.26711051529812,
+          12.931294066888327
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.300616223452646,
+          2.633029985371959,
+          0.9654458369366544
+        ],
+        "object": "Spur 23",
+        "rest_axis_length": 1.0658699289907507,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295192375849,
+          35.26710020180503,
+          12.93129562393096
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.479965609624291,
+          2.742835059293112,
+          1.0057081755076114
+        ],
+        "object": "Spur 24",
+        "rest_axis_length": 1.0231992089019424,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295321586856,
+          35.26710902640008,
+          12.931299521299655
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.301516789795417,
+          2.633581320667676,
+          0.9656484416049081
+        ],
+        "object": "Spur 25",
+        "rest_axis_length": 1.065646746136808,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295006425193,
+          35.26710327955999,
+          12.931286374284992
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.36575071708949,
+          2.672907919831686,
+          0.9800673871468915
+        ],
+        "object": "Spur 26",
+        "rest_axis_length": 1.049967672628957,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      },
+      {
+        "circumference_mm_base_mid_tip": [
+          57.60295159009189,
+          35.267111529720765,
+          12.931296935104
+        ],
+        "nominal_tangential_to_axial_ratio_base_mid_tip": [
+          4.428497679378824,
+          2.7113249799968004,
+          0.9941542384143515
+        ],
+        "object": "Spur 27",
+        "rest_axis_length": 1.0350908079884353,
+        "side_quads": 40,
+        "surface_rings": 9,
+        "wrapped_faces": 8
+      }
+    ],
+    "blender": "4.3.2",
+    "common_original_material": "One-year wood | cinnamon",
+    "contrast_maximum": 0.38,
+    "displacement": false,
+    "form": "Profile",
+    "geometry_coordinate_topology_transform_native_equality": true,
+    "master_saved": true,
+    "median_tangential_to_axial_estimate_base_mid_tip": [
+      4.409678406271623,
+      2.6998030299802593,
+      0.989926916856458
+    ],
+    "native_beauty_evaluated": false,
+    "new_separate_material": "Yoshino | Cinnamon cork across the grain",
+    "output_bytes": 89224056,
+    "output_sha256": "8261639dea8499390d9a2de2b04109e5b2cb45891a07164632e462376375f203",
+    "protected_base_material_users": [
+      "Fan 01 | B03",
+      "Fan 02 | B03",
+      "Fan 03 | B05",
+      "Fan 04 | B05",
+      "Fan 05 | B01",
+      "Fan 06 | B04",
+      "Fan 07 | B02",
+      "Fan 08 | B06",
+      "Fan 09 | B07",
+      "Fan 10 | B08",
+      "Fan 11 | B04",
+      "Fan 12 | B06",
+      "Short shoots | nursery forks"
+    ],
+    "protected_cameras_and_frames": true,
+    "source_sha256": "06986040c73eb12faf343091e0fcce57f008abdf895978daa0e774b5d416773e",
+    "templates": 28,
+    "unchanged_source_collection_info": {
+      "group": "Yoshino • 01 • Flowering spurs",
+      "input": "A | Flexing spur templates",
+      "node": "Native editable geometry"
+    },
+    "uv_wrap_faces": 224,
+    "direct_author_output_sha256": "c4e86a224734626117c6dc73056b3b3d7c5d9e75b74e965046eb1e6f5ef88e66",
+    "direct_author_output_bytes": 109185978,
+    "lossless_repacked": true
+  },
+  "lossless_codec": {
+    "input_sha256": "c4e86a224734626117c6dc73056b3b3d7c5d9e75b74e965046eb1e6f5ef88e66",
+    "archive_sha256": "8261639dea8499390d9a2de2b04109e5b2cb45891a07164632e462376375f203",
+    "native_uncompressed_sha256": "815e76d4380266868eb864abbca6a348f16c3a593fadfbe8c3b6b3ee2622d8e4",
+    "bytes": 89224056,
+    "compression_level": 17,
+    "chunk_target_mib": 40,
+    "frames": 15,
+    "decoded_stream_byte_equality": true
+  },
+  "native_cold_reopen": {
+    "app_verified": false,
+    "exact_geometry_against_independent_static_r9": true,
+    "form": "Yoshino Profile only",
+    "input_r9_sha256": "06986040c73eb12faf343091e0fcce57f008abdf895978daa0e774b5d416773e",
+    "master_saved_in_scratch": true,
+    "output_saved_cold_reopened_bytes": 89224056,
+    "output_saved_cold_reopened_sha256": "8261639dea8499390d9a2de2b04109e5b2cb45891a07164632e462376375f203",
+    "profile_original_mobile_camera_and_perch_equal": true,
+    "protected_material_users": [
+      "Fan 01 | B03",
+      "Fan 02 | B03",
+      "Fan 03 | B05",
+      "Fan 04 | B05",
+      "Fan 05 | B01",
+      "Fan 06 | B04",
+      "Fan 07 | B02",
+      "Fan 08 | B06",
+      "Fan 09 | B07",
+      "Fan 10 | B08",
+      "Fan 11 | B04",
+      "Fan 12 | B06",
+      "Short shoots | nursery forks"
+    ],
+    "rejected_hero_camera_excluded": true,
+    "rendered_beauty": false,
+    "sampled_nursery_templates": [
+      {
+        "name": "Spur 00",
+        "seam_faces": 8,
+        "uv_sha256": "2ad5645e5e042ba6f3ef7f87a966dd1a4eebe912c524407c693d4699cc7b940e"
+      },
+      {
+        "name": "Spur 01",
+        "seam_faces": 8,
+        "uv_sha256": "9589c0f7138286dde5cf52d1d34aea48afd59e4f216347cafdecaa67a0f5198c"
+      },
+      {
+        "name": "Spur 02",
+        "seam_faces": 8,
+        "uv_sha256": "1a8bec50141cefb6d2c51345744565ad9a3f22f35bc0b56e02c1c315a7998159"
+      },
+      {
+        "name": "Spur 03",
+        "seam_faces": 8,
+        "uv_sha256": "6b99ef34c1d1feb253dd617523712c54078ec7c7e2712e78e68d6543cae0bc02"
+      },
+      {
+        "name": "Spur 04",
+        "seam_faces": 8,
+        "uv_sha256": "fdbd0538227dadf231d33952a02aa798c0e5d5b31d1ae25d5679a6864fbd826b"
+      },
+      {
+        "name": "Spur 05",
+        "seam_faces": 8,
+        "uv_sha256": "20a6a44bf867a7111f9fe867e4164d68c14ae8f2d8b06f1b6e140779f6473fc3"
+      },
+      {
+        "name": "Spur 06",
+        "seam_faces": 8,
+        "uv_sha256": "856db8fc5601778100520eceb1cbef19230e32115993dff01e0f14ec731ab7a4"
+      },
+      {
+        "name": "Spur 07",
+        "seam_faces": 8,
+        "uv_sha256": "6cc7ffd3064787165e702d0746f3a29bda2991e62f4fd6a26d6edcc4c484118a"
+      },
+      {
+        "name": "Spur 08",
+        "seam_faces": 8,
+        "uv_sha256": "8f6bf7525dc955a09c9ba295127f43e4850228e09ce5062000bc0350c62a85ad"
+      },
+      {
+        "name": "Spur 09",
+        "seam_faces": 8,
+        "uv_sha256": "472037fc82b65cd6ceb51e53926979563b5127c74be1082f62644a1b35c2108e"
+      },
+      {
+        "name": "Spur 10",
+        "seam_faces": 8,
+        "uv_sha256": "bf1c8f2ecdfcf64b049903af0ee246b5441fea0ca003d3a340be1d9c2d3a30e4"
+      },
+      {
+        "name": "Spur 11",
+        "seam_faces": 8,
+        "uv_sha256": "d76e1a816d61ba3851c7c74c0781ef47f540904c54e735535edecfa7383f9fd9"
+      },
+      {
+        "name": "Spur 12",
+        "seam_faces": 8,
+        "uv_sha256": "27d1fcb3667b34ceb8a3e41a39cc5545b01a5fa95b93dca7337dbd3c38b79875"
+      },
+      {
+        "name": "Spur 13",
+        "seam_faces": 8,
+        "uv_sha256": "0fb991a52a275ed0f9f29b7d516d168f0f314d9c68358eefbdc4f53a5050a597"
+      },
+      {
+        "name": "Spur 14",
+        "seam_faces": 8,
+        "uv_sha256": "e956c83ffe3b142f91beb057c8948a767b6b49c6d399df3f8c6e58d11e296da1"
+      },
+      {
+        "name": "Spur 15",
+        "seam_faces": 8,
+        "uv_sha256": "39565dd4044641400069fbc948107e51b94f224fdf1b450b37a1225ff7cb6238"
+      },
+      {
+        "name": "Spur 16",
+        "seam_faces": 8,
+        "uv_sha256": "0ba47271003efa9dba1dece2ee863b095dbcc2bd8f0d3b4248d9c10b73df63a6"
+      },
+      {
+        "name": "Spur 17",
+        "seam_faces": 8,
+        "uv_sha256": "32c59d4ec8e6196d61993948f1961717d5c25a4bd7c6a7fd3844acd4a34b4fac"
+      },
+      {
+        "name": "Spur 18",
+        "seam_faces": 8,
+        "uv_sha256": "c498b5ad2c3b6a9fe86a08cb022da7b0e58fa1592cb99043f082d703a0b56bb9"
+      },
+      {
+        "name": "Spur 19",
+        "seam_faces": 8,
+        "uv_sha256": "9c9c34f2b6704c37fae37ea19c9710fd6211b2f3c03e621d4f43dac61045b3f6"
+      },
+      {
+        "name": "Spur 20",
+        "seam_faces": 8,
+        "uv_sha256": "e3d56a858fcf8dacb47ba45475ea893311dd44ae0a6c3e454149e6131e8803c0"
+      },
+      {
+        "name": "Spur 21",
+        "seam_faces": 8,
+        "uv_sha256": "5434ef4d7e226fc083d8c8e7103a134e73e8351fa5927ab7bece014bfa7446ed"
+      },
+      {
+        "name": "Spur 22",
+        "seam_faces": 8,
+        "uv_sha256": "e9dcea61d7c534819f62a2f5a070d0fe5fd13c07e214161550e4d11b6d4ed3e7"
+      },
+      {
+        "name": "Spur 23",
+        "seam_faces": 8,
+        "uv_sha256": "acdc672a22a862ed70c9c765079bbb174a0bf00ccbc7a75825f27369e6bdd7fd"
+      },
+      {
+        "name": "Spur 24",
+        "seam_faces": 8,
+        "uv_sha256": "38f2cbe9296e0c975f804ed36f1f6df7ec852444befa2a82ac339fc38fcd0f86"
+      },
+      {
+        "name": "Spur 25",
+        "seam_faces": 8,
+        "uv_sha256": "38e49dbc6fff79fe50c7dd3bff735bcf402f7db1564d59f8306e1868e973f6ab"
+      },
+      {
+        "name": "Spur 26",
+        "seam_faces": 8,
+        "uv_sha256": "1c2a085e1e0d25d3174c09cda17bf277b19a004d1a90e3c31dec4c183bdf3c5a"
+      },
+      {
+        "name": "Spur 27",
+        "seam_faces": 8,
+        "uv_sha256": "c914e34411901de4ea5e060d16f00045cde888050984ee2c0d7c88a4cb333c64"
+      }
+    ],
+    "scene_cameras_playheads": {
+      "Fork / Portrait": {
+        "camera": "Profile | 390 × 844",
+        "frame": 203,
+        "subframe": 0.0
+      }
+    },
+    "under_ordinary_git_private_cutoff": true
+  }
+}
