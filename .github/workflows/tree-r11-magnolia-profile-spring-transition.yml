@@ -351,7 +351,7 @@ jobs:
                   la=a[row-8:row+9,col-8:col+9]
                   u=paper[row-8:row+9,col-8:col+9]
                   ring=np.ones(la.shape,dtype=bool);ring[5:12,5:12]=False
-                  hits+=5.<m<249. and (np.mean(la[ring]<32)>=.10 or abs(m-float(np.median(u[ring])))>6.)
+                  hits+=int(5.<m<249. and (np.mean(la[ring]<32)>=.10 or abs(m-float(np.median(u[ring])))>6.))
               if hits<max(4,(len(points)+1)//2):raise ValueError(f"only {hits} original trunk witnesses legible")
               return hits
 
@@ -477,6 +477,20 @@ jobs:
                   for d in [matte,decoded]:
                       if d.is_dir():rmtree(d)
 
+          def write_completed_classification(output,proof):
+              from os import link
+              # Fully validate all native values first. Do not publish a partial JSON file
+              # or convert unexpected third-party scalar types to strings.
+              encoded=(json.dumps(proof,sort_keys=True,indent=2,allow_nan=False)+"\n").encode("utf-8")
+              target=output/CLASSIFICATION_NAME
+              temporary=output/(CLASSIFICATION_NAME+".tmp")
+              with temporary.open("xb") as handle:
+                  handle.write(encoded)
+              try:
+                  link(temporary,target)
+              finally:
+                  temporary.unlink()
+
           def admit_final(output):
               native=output/"native";frames=NATIVE_FRAMES
               fn=[f"f{f:04d}.png" for f in frames];js=[f"f{f:04d}.json" for f in frames]
@@ -506,7 +520,7 @@ jobs:
                  "root_topology_sha256":root_ref,"authored_light_varies":True},
                 "lossless_media":storage,"native_source_frame_provenance":provenance,"visual_classification":visual,
                 "separate_compatible_viewing_copy":compatible,"review_only":True}
-              with (output/CLASSIFICATION_NAME).open("x") as f:json.dump(proof,f,sort_keys=True,indent=2);f.write("\n")
+              write_completed_classification(output,proof)
               print("MAGNOLIA_MOTION_LOSSLESS_CLASSIFIED",visual["status"],storage["sha256"],storage["bytes"],storage["decoded_exact_rgba_frames"],flush=True)
 
           if __name__=="__main__":
