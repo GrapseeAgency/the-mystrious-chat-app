@@ -15,6 +15,7 @@ import android.net.Uri
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.geometry.Offset
@@ -486,21 +487,21 @@ private fun ReaderLane(reader: PulseRepository,postBuffer:ReaderPostBuffer,canEd
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
     val accent = readerAccent()
     val ink = MaterialTheme.colorScheme.onSurface
-    BoxWithConstraints(Modifier.fillMaxSize().background(readerFloor())
+    BoxWithConstraints(Modifier.fillMaxSize().readerFeedCanvas()
         .statusBarsPadding().padding(bottom = 90.dp)) {
-        val textInset = if (maxWidth < 390.dp) 18.dp else 20.dp
-        val mediaInset = if (maxWidth < 390.dp) 12.dp else 16.dp
+        val textInset = if (maxWidth < 360.dp) 16.dp else 20.dp
+        val mediaInset = textInset
         Column(Modifier.fillMaxSize()) {
             Row(
-                Modifier.fillMaxWidth().heightIn(min = 58.dp).padding(horizontal = textInset),
+                Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = textInset, end = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
                     if (lane == UpdateLane.Saved) "Saved updates" else "Updates",
                     modifier = Modifier.weight(1f).semantics { heading() },
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.SemiBold,
+                    style = MaterialTheme.typography.headlineMedium.copy(letterSpacing = (-0.65).sp),
+                    fontWeight = FontWeight.Medium,
                     color = ink,
                 )
                 if (lane != UpdateLane.Saved) ReaderControl("Stories", true, openStories) {
@@ -519,7 +520,7 @@ private fun ReaderLane(reader: PulseRepository,postBuffer:ReaderPostBuffer,canEd
                 }
             }
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = textInset).padding(bottom = 6.dp),
+                Modifier.fillMaxWidth().padding(start = textInset - 8.dp, end = 8.dp),
                 verticalAlignment = Alignment.Top,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -556,8 +557,7 @@ private fun ReaderLane(reader: PulseRepository,postBuffer:ReaderPostBuffer,canEd
                     MirrorLucideIcon("LRefreshCw", accent, Modifier.size(19.dp))
                 }
             }
-            HorizontalDivider(Modifier.padding(horizontal = textInset),
-                color = MaterialTheme.colorScheme.outlineVariant)
+            // The tabs and inline writer share the same canvas; no second toolbar border.
             if(showFreshness && (waiting?.count ?: 0)>0) Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.Center){
                 val n=waiting!!.count
                 TextButton(onClick={load(UpdateWindow(lane),false)},enabled=!busy&&!mutating){
@@ -609,7 +609,10 @@ private fun ReaderLane(reader: PulseRepository,postBuffer:ReaderPostBuffer,canEd
                 if (busy && rows.isNotEmpty()) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             }
         }
-        if (lane != UpdateLane.Saved) FloatingActionButton(
+        // The inline editor is the write entry while it is on screen. Only
+        // restore the floating shortcut after the writer has scrolled away.
+        val writerOffscreen by remember(list) { derivedStateOf { list.firstVisibleItemIndex > 0 } }
+        if (lane != UpdateLane.Saved && writerOffscreen) FloatingActionButton(
             onClick = { compose(UpdateTarget()) },
             shape = RoundedCornerShape(18.dp),
             elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp),
@@ -697,6 +700,25 @@ private fun readerFloor(): Color {
 }
 
 @Composable
+private fun Modifier.readerFeedCanvas(): Modifier {
+    val floor = readerFloor()
+    if (app.pulse.ui.LocalPulseUiTheme.current != app.pulse.ui.PulseUiTheme.GLASS ||
+        app.pulse.ui.LocalPulseHighContrast.current) return background(floor)
+    // Local to the top edge: long feeds never get an opaque gradient card.
+    val top = if (floor.luminance() < .35f) Color(0xFF302624) else Color(0xFFF2E5DB)
+    val depth = with(androidx.compose.ui.platform.LocalDensity.current) { 220.dp.toPx() }
+    return background(Brush.verticalGradient(listOf(top, floor), endY = depth))
+}
+
+@Composable
+private fun ReaderHairline(modifier:Modifier = Modifier) {
+    val contrast=app.pulse.ui.LocalPulseHighContrast.current
+    val scheme=MaterialTheme.colorScheme
+    HorizontalDivider(modifier, thickness=if(contrast) 1.dp else Dp.Hairline,
+        color=if(contrast) scheme.outline else scheme.onSurface.copy(alpha=.13f))
+}
+
+@Composable
 private fun readerAccent(): Color {
     val material = MaterialTheme.colorScheme
     return if (app.pulse.ui.LocalPulseUiTheme.current == app.pulse.ui.PulseUiTheme.GLASS &&
@@ -710,7 +732,7 @@ private fun ReaderControl(label: String, enabled: Boolean, onClick: () -> Unit, 
     val shape = CircleShape
     val contrast = app.pulse.ui.LocalPulseHighContrast.current
     Box(
-        Modifier.size(48.dp).clip(shape).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        Modifier.size(48.dp).clip(shape)
             .then(if (contrast) Modifier.border(1.dp, MaterialTheme.colorScheme.outline, shape) else Modifier)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label },
@@ -741,8 +763,10 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
     var more by remember(n.id) { mutableStateOf(false) }
     var menu by remember(n.id) { mutableStateOf(false) }
     val quiet=MaterialTheme.colorScheme.onSurfaceVariant
-    HorizontalDivider(modifier=Modifier.padding(horizontal=textInset),color=MaterialTheme.colorScheme.outlineVariant.copy(alpha=.55f))
-    Column(Modifier.fillMaxWidth().padding(top=10.dp,bottom=8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+    // Separate posts with a quiet inset rule and whitespace rather than
+    // drawing a container around the author, body, media and actions.
+    ReaderHairline(Modifier.padding(start=textInset, end=textInset))
+    Column(Modifier.fillMaxWidth().padding(top=15.dp,bottom=9.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
         Column(Modifier.fillMaxWidth().padding(horizontal=textInset)) {
         if(accented) Text("Saved reading position",style=MaterialTheme.typography.labelSmall)
         if(n.kind=="repost") Text(n.author.name+" reposted",style=MaterialTheme.typography.labelSmall)
@@ -754,7 +778,7 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
             val published=remember(authorDate){runCatching { java.time.OffsetDateTime.parse(authorDate).toInstant() }.getOrNull()}
             val time=published?.let { android.text.format.DateUtils.getRelativeTimeSpanString(it.toEpochMilli(),System.currentTimeMillis(),60_000L,android.text.format.DateUtils.FORMAT_ABBREV_RELATIVE).toString()+" · " }.orEmpty()
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(author.name, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.titleSmall)
+                Text(author.name, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.titleSmall.copy(fontSize=15.sp,letterSpacing=(-0.15).sp))
                 Text(time + when(authorAudience){"public"->"Public";"connections"->"Connections";else->""},
                     style = MaterialTheme.typography.labelSmall, color = quiet)
             }
@@ -783,10 +807,10 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
         Column(Modifier.fillMaxWidth().padding(horizontal=textInset)) {
         val body = if(n.kind=="repost") n.original?.body.orEmpty() else n.body
         val end = if(body.codePointCount(0,body.length)>220) body.offsetByCodePoints(0,220) else body.length
-        if(body.isNotEmpty()) Text(if(!more && end<body.length) body.substring(0,end)+"…" else body,style=MaterialTheme.typography.bodyLarge)
+        if(body.isNotEmpty()) Text(if(!more && end<body.length) body.substring(0,end)+"…" else body,style=MaterialTheme.typography.bodyLarge.copy(fontSize=16.sp,lineHeight=23.sp,letterSpacing=0.sp))
         if(end<body.length) TextButton(onClick={more=!more}){Text(if(more)"Show less" else "Read more")}
         }
-        if(media.isNotEmpty()) Box(Modifier.fillMaxWidth().padding(horizontal=mediaInset)){ ReaderMedia(reader,media) }
+        if(media.isNotEmpty()) Column(Modifier.fillMaxWidth().padding(horizontal=mediaInset),verticalArrangement=Arrangement.spacedBy(4.dp)){ ReaderMedia(reader,media) }
         Column(Modifier.fillMaxWidth().padding(horizontal=textInset)) {
         if(n.kind=="quote") {
             n.original?.let { original->
@@ -986,7 +1010,7 @@ private fun ReaderAvatar(reader:PulseRepository,a:UpdateAuthor) {
         }
         if(reader.attachmentSessionKey()!=null)value=bm?.let{mediaKey to it}
     }
-    Box(Modifier.size(36.dp).clip(androidx.compose.foundation.shape.CircleShape).background(MaterialTheme.colorScheme.surfaceVariant),contentAlignment=Alignment.Center){
+    Box(Modifier.size(40.dp).clip(androidx.compose.foundation.shape.CircleShape).background(MaterialTheme.colorScheme.surfaceVariant),contentAlignment=Alignment.Center){
         current?.takeIf{it.first==mediaKey}?.second?.let{Image(it,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop)}
             ?: Text(a.name.trim().take(1).uppercase(),style=MaterialTheme.typography.labelSmall)
     }
@@ -1305,8 +1329,15 @@ private class ReaderPostBuffer(owner:String?){
     if(epoch==null || state.owner!=epoch)return
     val visible=available()
     var problem by remember(epoch,state.field){mutableStateOf(false)}
-    Column(Modifier.fillMaxWidth().padding(horizontal=inset,vertical=8.dp)){
-        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
+    val scheme=MaterialTheme.colorScheme
+    val highContrast=app.pulse.ui.LocalPulseHighContrast.current
+    val plane=RoundedCornerShape(19.dp)
+    Column(Modifier.fillMaxWidth().padding(horizontal=inset).padding(top=5.dp,bottom=12.dp)){
+        Row(Modifier.fillMaxWidth().clip(plane)
+            .background(if(highContrast) scheme.surface else scheme.onSurface.copy(alpha=.055f))
+            .then(if(highContrast) Modifier.border(1.dp,scheme.outline,plane) else Modifier)
+            .padding(horizontal=2.dp,vertical=3.dp),
+            verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(2.dp)){
             ReaderControl("Open full update editor",visible,open){MirrorPhosphorIcon("PPencilSimpleBold",accent,Modifier.size(19.dp))}
             androidx.compose.foundation.text.BasicTextField(value=if(visible)state.text else "",enabled=visible,onValueChange={input->
                 val live=buffer.state
@@ -1317,10 +1348,10 @@ private class ReaderPostBuffer(owner:String?){
             },modifier=Modifier.weight(1f).heightIn(min=48.dp).semantics{contentDescription="Update draft"},
                 textStyle=MaterialTheme.typography.bodyLarge.copy(color=MaterialTheme.colorScheme.onSurface),
                 cursorBrush=androidx.compose.ui.graphics.SolidColor(accent),minLines=1,maxLines=5,
-                decorationBox={input->Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.CenterStart){
+                decorationBox={input->Box(Modifier.fillMaxWidth().heightIn(min=48.dp),contentAlignment=Alignment.CenterStart){
                     if(state.text.isEmpty() || !visible)Text("What’s happening?",style=MaterialTheme.typography.bodyLarge,color=quiet);input()
                 }})
-            ReaderControl("Add photos or video to an update",visible,media){MirrorLucideIcon("LImage",quiet,Modifier.size(19.dp))}
+            ReaderControl("Add photos or video to an update",visible,media){MirrorLucideIcon("LImage",quiet,Modifier.size(20.dp))}
         }
         if(visible && problem)Text("A post can contain up to 5,000 characters and no null character.",style=MaterialTheme.typography.bodySmall,color=quiet)
         if(visible && state.text.isNotEmpty())Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
