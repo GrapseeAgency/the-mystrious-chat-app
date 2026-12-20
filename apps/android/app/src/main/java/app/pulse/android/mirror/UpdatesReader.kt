@@ -38,6 +38,8 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -63,8 +65,12 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
     openHistoryStory: ((StoryHistoryTarget) -> Boolean)? = null,
     returningHistory:StoryHistoryLane? = null, consumeHistoryReturn:()->Unit = {},
 ) {
-    val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+    val viewLifecycle=LocalLifecycleOwner.current.lifecycle
+    val lifecycle by viewLifecycle.currentStateFlow.collectAsState()
     val foreground = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
+    val focus=LocalFocusManager.current
+    val keyboard=LocalSoftwareKeyboardController.current
+    val accountEpoch=repository.attachmentSessionKey()
     var lane by remember(viewer) { mutableStateOf(UpdateLane.ForYou) }
     var savedReturn by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateWindow?>(null)}
     var restoring by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateWindow?>(null)}
@@ -72,14 +78,25 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
     androidx.activity.compose.BackHandler(enabled=lane==UpdateLane.Saved && foreground){leaveSaved()}
     val places = remember(viewer, repository.attachmentSessionKey()) { mutableStateMapOf<UpdateLane, UpdateWindow>() }
     val returnWindows=remember(viewer,repository.attachmentSessionKey()){mutableStateMapOf<UpdateLane,List<UpdateWindow>>()}
-    val postBuffer=remember(viewer,repository,repository.attachmentSessionKey()){ReaderPostBuffer(repository.attachmentSessionKey())}
+    val postBuffer=remember(viewer,repository,accountEpoch){ReaderPostBuffer(accountEpoch)}
     var composeEntry by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<ReaderComposeEntry?>(null)}
     var published by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateTarget?>(null)}
     // Preserve only the signed route while the composer or media picker covers a discussion.
     var thread by remember(viewer,repository.attachmentSessionKey(),lane){mutableStateOf<ReaderReplyPlace?>(null)}
     val appContext=androidx.compose.ui.platform.LocalContext.current.applicationContext
     LaunchedEffect(appContext){withContext(Dispatchers.IO){UpdateMovieFiles.prepare(appContext.cacheDir)}}
-    val reader = remember(viewer, repository, repository.attachmentSessionKey()) { repository.boundUpdateReader() }
+    val reader = remember(viewer, repository, accountEpoch) { repository.boundUpdateReader() }
+    fun inlineAvailable()=viewLifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+        composeEntry==null && thread==null && accountEpoch!=null && reader?.attachmentSessionKey()==accountEpoch
+    fun openPostEditor(media:Boolean) {
+        val next=postBuffer.state.beginReview(reader?.attachmentSessionKey(),visible=inlineAvailable()) ?: return
+        // Retire the inline writer before releasing focus. A keyboard can
+        // deliver its last callback during dismissal of the old input target.
+        postBuffer.state=next
+        focus.clearFocus(force=true)
+        keyboard?.hide()
+        composeEntry=ReaderComposeEntry(UpdateTarget(),accountEpoch.takeIf{media})
+    }
     if(reader!=null) composeEntry?.let{ entry->
         val target=entry.target
         key(viewer,reader,entry){
@@ -115,8 +132,9 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
     }
     val displayedLane=lane;val displayedKey=reader.attachmentSessionKey()
     key(reader, displayedLane) {
-        ReaderLane(reader,postBuffer,{composeEntry==null && thread==null},lane, { lane = it }, places[lane], { p -> if (p == null) places.remove(lane) else places[lane] = p },
-            compose={if(it.kind==UpdatePublicationKind.Post)postBuffer.handOff();composeEntry=ReaderComposeEntry(it)},composeMedia={reader.attachmentSessionKey()?.let{postBuffer.handOff();composeEntry=ReaderComposeEntry(UpdateTarget(),it)}},editing=composeEntry!=null,discussion=thread,goToThread={thread=it},
+        ReaderLane(reader,postBuffer,::inlineAvailable,lane, { lane = it }, places[lane], { p -> if (p == null) places.remove(lane) else places[lane] = p },
+            compose={ if(it.kind==UpdatePublicationKind.Post)openPostEditor(media=false) else composeEntry=ReaderComposeEntry(it) },
+            composeMedia={openPostEditor(media=true)},editing=composeEntry!=null,discussion=thread,goToThread={thread=it},
             published=published,onConsumed={published=null},initial=restoring?.takeIf{it.lane==lane},
             entry=returnWindows[displayedLane].orEmpty(),keepEntry={
                 if(displayedKey!=null && lane==displayedLane && reader.attachmentSessionKey()==displayedKey){
@@ -1285,12 +1303,12 @@ private class ReaderPostBuffer(owner:String?){
     inset:Dp,accent:Color,quiet:Color,open:()->Unit,media:()->Unit){
     val state=buffer.state;val epoch=reader.attachmentSessionKey()
     if(epoch==null || state.owner!=epoch)return
-    val focus=androidx.compose.ui.platform.LocalFocusManager.current
+    val visible=available()
     var problem by remember(epoch,state.field){mutableStateOf(false)}
     Column(Modifier.fillMaxWidth().padding(horizontal=inset,vertical=8.dp)){
         Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
-            ReaderControl("Open full update editor",true,{focus.clearFocus();open()}){MirrorPhosphorIcon("PPencilSimpleBold",accent,Modifier.size(19.dp))}
-            androidx.compose.foundation.text.BasicTextField(value=if(available())state.text else "",onValueChange={input->
+            ReaderControl("Open full update editor",visible,open){MirrorPhosphorIcon("PPencilSimpleBold",accent,Modifier.size(19.dp))}
+            androidx.compose.foundation.text.BasicTextField(value=if(visible)state.text else "",enabled=visible,onValueChange={input->
                 val live=buffer.state
                 if(available() && reader.attachmentSessionKey()==epoch && live.key==state.key && live.field==state.field){
                     val edited=live.editInline(input,epoch,state.key,state.field,true);problem=edited==null
@@ -1300,14 +1318,14 @@ private class ReaderPostBuffer(owner:String?){
                 textStyle=MaterialTheme.typography.bodyLarge.copy(color=MaterialTheme.colorScheme.onSurface),
                 cursorBrush=androidx.compose.ui.graphics.SolidColor(accent),minLines=1,maxLines=5,
                 decorationBox={input->Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.CenterStart){
-                    if(state.text.isEmpty() || !available())Text("What’s happening?",style=MaterialTheme.typography.bodyLarge,color=quiet);input()
+                    if(state.text.isEmpty() || !visible)Text("What’s happening?",style=MaterialTheme.typography.bodyLarge,color=quiet);input()
                 }})
-            ReaderControl("Add photos or video to an update",true,{focus.clearFocus();media()}){MirrorLucideIcon("LImage",quiet,Modifier.size(19.dp))}
+            ReaderControl("Add photos or video to an update",visible,media){MirrorLucideIcon("LImage",quiet,Modifier.size(19.dp))}
         }
-        if(problem)Text("A post can contain up to 5,000 characters and no null character.",style=MaterialTheme.typography.bodySmall,color=quiet)
-        if(available() && state.text.isNotEmpty())Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+        if(visible && problem)Text("A post can contain up to 5,000 characters and no null character.",style=MaterialTheme.typography.bodySmall,color=quiet)
+        if(visible && state.text.isNotEmpty())Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
             Text("Not posted.",Modifier.weight(1f),style=MaterialTheme.typography.bodySmall,color=quiet)
-            Button(onClick={focus.clearFocus();open()},shape=CircleShape,colors=ButtonDefaults.buttonColors(containerColor=accent,contentColor=app.pulse.ui.pulseInkOnAccent(accent))){Text("Review post")}
+            Button(onClick=open,shape=CircleShape,colors=ButtonDefaults.buttonColors(containerColor=accent,contentColor=app.pulse.ui.pulseInkOnAccent(accent))){Text("Review post")}
         }
     }
 }

@@ -43,14 +43,29 @@ class UpdateThreadPlanTest {
     @Test fun inlineReviewSharesExactlyOneDraftKeyAndBlocksLateInput() {
         val initial=UpdatePostDraft("signed");val key=initial.key
         val written=initial.editInline("from feed","signed",key,initial.field,true)!!
-        val review=written.handOff()
-        assertEquals(key,review.key);assertEquals("from feed",review.text)
+        assertNull(written.beginReview("other",true))
+        assertNull(written.beginReview(null,true))
+        assertNull(written.beginReview("signed",false))
+        val review=written.beginReview("signed",true)!!
+        assertEquals(initial.owner,review.owner);assertEquals(key,review.key);assertEquals("from feed",review.text)
+        assertNotEquals(written.field,review.field)
         assertNull(review.editInline("stale","signed",key,initial.field,true))
         assertNull(review.editInline("changed","other",key,review.field,true))
         assertNull(review.editInline("covered","signed",key,review.field,false))
         assertNull(review.editInline("😀".repeat(5001),"signed",key,review.field,true))
         val reset=UpdatePostDraft("signed");assertNotEquals(key,reset.key);assertEquals("",reset.text)
     }
+    @Test fun inlineFocusLossCannotWriteIntoTheOpenedOrReturnedDraft() {
+        val focused=UpdatePostDraft("signed",key="durable-journal-key",text="Composing")
+        val editor=focused.beginReview("signed",true)!!
+        assertNull(editor.editInline("late composition",focused.owner,focused.key,focused.field,true))
+        val returned=editor.handOff()
+        assertEquals("durable-journal-key",returned.key)
+        assertEquals("Composing",returned.text)
+        assertNull(returned.editInline("stale editor",editor.owner,editor.key,editor.field,true))
+        assertEquals("Continue composing",returned.editInline("Continue composing",returned.owner,returned.key,returned.field,true)?.text)
+    }
+
     @Test fun onlyGenuinePublicationIdsBecomePostDestinations() {
         assertEquals("post",confirmedUpdateDestination(null,"post",true))
         assertEquals("root",confirmedUpdateDestination("root","child",true))

@@ -36,6 +36,8 @@ internal fun appendUpdateEmoji(text:String,symbol:String):String? {
 internal data class UpdatePostDraft(val owner:String?,val key:String=UUID.randomUUID().toString(),
     val text:String="",val field:String=UUID.randomUUID().toString()) {
     fun handOff()=copy(field=UUID.randomUUID().toString())
+    fun beginReview(epoch:String?,visible:Boolean):UpdatePostDraft? =
+        if(visible && !owner.isNullOrBlank() && owner==epoch) handOff() else null
     fun editInline(value:String,epoch:String?,expected:String,source:String,visible:Boolean):UpdatePostDraft? {
         if(owner.isNullOrBlank() || owner!=epoch || key!=expected || field!=source || !visible ||
             '\u0000' in value || value.codePointCount(0,value.length)>5000)return null
