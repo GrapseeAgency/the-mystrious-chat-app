@@ -447,7 +447,8 @@ struct WhoReactedSheet: View {
 /// SF Symbol large on the pack gradient; recents keep their AppStorage
 /// key and normalize legacy values through the registry on render.
 struct StickerPickerSheet: View {
-    let onPick: (_ emoji: String, _ pack: String) -> Void
+    let destination: String
+    let onPick: (_ emoji: String, _ pack: String) -> Bool
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
@@ -457,6 +458,8 @@ struct StickerPickerSheet: View {
     private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
     @AppStorage("pulse.sticker-recents.v1") private var recentsRaw = ""
     @State private var packIndex = 0
+    @State private var acknowledged = false
+    @State private var queueIssue = false
 
     var body: some View {
         VStack(spacing: 10) {
@@ -480,17 +483,18 @@ struct StickerPickerSheet: View {
                     }
                 }
             }
-            // pack selector - custom capsules with the pack badge glyph
-            HStack(spacing: 6) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
                 ForEach(Array(PulseRemediationLogic.stampPacks.enumerated()), id: \.offset) { index, pack in
                     Button {
                         PulseHaptics.tap()
                         packIndex = index
                     } label: {
-                        Image(systemName: pack.badge)
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(index == packIndex ? (seasonal ? PulseTheme.emberChrome : PulseTheme.onAccent) : PulseTheme.textSecondary)
-                            .frame(width: 40, height: 30)
+                        Label(pack.name, systemImage: pack.badge)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(index == packIndex ? (seasonal ? PulseTheme.emberChrome : PulseTheme.onAccent) : Color.primary)
+                            .padding(.horizontal, 12)
+                            .frame(minHeight: 44)
                             .background(
                                 Capsule().fill(index == packIndex ? accent : (seasonal ? PulseTheme.emberBubbleIncoming : PulseTheme.glassFill)),
                             )
@@ -500,11 +504,12 @@ struct StickerPickerSheet: View {
                     .accessibilityLabel("\(pack.name) pack")
                     .accessibilityAddTraits(index == packIndex ? [.isSelected] : [])
                 }
+                }
+                .padding(.horizontal, 12)
             }
-            .padding(.horizontal, 12)
             let active = PulseRemediationLogic.stampPacks[packIndex]
             ScrollView {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 76, maximum: 128), spacing: 10)], spacing: 10) {
                     ForEach(active.items, id: \.self) { stamp in
                         tile(stamp, packName: active.name, size: 78)
                     }
@@ -512,9 +517,13 @@ struct StickerPickerSheet: View {
                 .padding(.horizontal, 14)
                 .padding(.bottom, 16)
             }
-            Text("\(active.name) pack - tap to send")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+            Text(queueIssue ? "Stamp not queued. Close this picker and check the original chat."
+                            : "Send a stamp to \(destination)")
+                .font(.footnote)
+                .foregroundStyle(.primary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 12)
+                .padding(.bottom, 8)
         }
         .background {
             if seasonal { PulseSeasonalBackdrop().ignoresSafeArea() }
@@ -547,16 +556,21 @@ struct StickerPickerSheet: View {
     private func tile(_ stamp: PulseStampId, packName: String, size: CGFloat) -> some View {
         let pack = PulseRemediationLogic.stampGradientPack(named: packName)
         return Button {
-            PulseHaptics.tap()
+            guard !acknowledged, !queueIssue else { return }
+            guard onPick(stamp.rawValue, pack.name) else { queueIssue = true; return }
+            acknowledged = true
             remember(stamp, pack: pack.name)
-            onPick(stamp.rawValue, pack.name)
+            PulseHaptics.tap()
+            dismiss()
         } label: {
-            ChatStampArtwork(stamp: stamp, size: size * 0.86)
+            ChatStampArtwork(stamp: stamp, size: size * 0.76)
                 .frame(width: size, height: size)
-                .contentShape(RoundedRectangle(cornerRadius: 10))
-
+                .background(seasonal ? Color.white.opacity(0.08) : PulseSoftSurface.control,
+                            in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .contentShape(RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(PulseButtonStyle())
+        .disabled(acknowledged || queueIssue)
         .accessibilityLabel("Send the \(stamp.label) stamp from \(pack.name)")
     }
 }

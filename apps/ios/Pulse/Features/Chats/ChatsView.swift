@@ -1586,6 +1586,8 @@ private struct ConversationRow: View {
         }
         .opacity(swipeOffset < -4 && !selectMode ? 1 : 0)
         .allowsHitTesting(swipeOffset < -8 && !selectMode)
+        // Opacity and hit testing alone leave every closed tray in VoiceOver's tree.
+        .accessibilityHidden(!swipeOpen || selectMode)
     }
 
     private func closeSwipe() {
@@ -1656,6 +1658,12 @@ private struct ConversationRow: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(row.name), \(row.time), \(row.previewText)")
         .accessibilityIdentifier("native-chat-row-" + row.id)
+        .accessibilityActions {
+            if !selectMode && !swipeOpen {
+                Button(row.isPinned ? "Unpin" : "Pin", action: onPin)
+                Button(row.isArchived ? "Unarchive" : "Archive", action: onArchive)
+            }
+        }
         #if DEBUG && targetEnvironment(simulator)
         .modifier(ReferenceInboxAvatarEvidence(isDirect: !row.isGroup))
         #endif
@@ -1793,6 +1801,8 @@ private struct RowPressStyle: ButtonStyle {
                 if configuration.isPressed {
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
                         .fill(PulseTheme.pressOverlay)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
                 }
             }
             .scaleEffect(

@@ -7,6 +7,30 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MirrorMessagePresentationTest {
+    @Test fun stampIdentityResolvesWireBeforeBodyForBothSenderForms() {
+        assertEquals("paw", mirrorStampIdentity("paw", ""))
+        assertEquals("heart", mirrorStampIdentity("heart", "rocket"))
+        assertEquals("rocket", mirrorStampIdentity(null, "🚀"))
+        assertEquals("gift", mirrorStampIdentity(" ", "gift"))
+        assertEquals("sparkles", mirrorStampIdentity(null, null))
+    }
+    @Test fun receiptConsumesOnlyTheOriginalReplyAndOnlyAfterSuccess() {
+        val sent = MirrorStampDestination("room", "me", "session", null, "quoted", "token-a", true)
+        assertEquals(MirrorStampOutcome.NotConfirmed, mirrorStampOutcome(false, sent, sent))
+        assertEquals(MirrorStampOutcome.NotConfirmed, mirrorStampOutcome(false, sent, null))
+        assertEquals(MirrorStampOutcome.CloseOnly, mirrorStampOutcome(true, sent, sent.copy(replyToken = "token-b")))
+        assertEquals(MirrorStampOutcome.CloseOnly, mirrorStampOutcome(true, sent, null))
+        assertEquals(MirrorStampOutcome.ConsumeReviewed, mirrorStampOutcome(true, sent, sent.copy()))
+    }
+
+    @Test fun stampReviewNeverRetargetsOrConsumesANewerReply() {
+        val d = MirrorStampDestination("room", "me", "epoch", "topic", "message", "first-selection", true)
+        assertTrue(d.owns(d.copy()))
+        for (changed in listOf(null, d.copy(owner = "other"), d.copy(session = "next"),
+            d.copy(room = "other"), d.copy(topic = null), d.copy(reply = null),
+            d.copy(replyToken = "second-selection"), d.copy(anonymous = false))) assertFalse(d.owns(changed))
+    }
+
     @Test fun temporaryRowNeverHasAReceiptEvenIfProjectionIsOutOfOrder() {
         assertEquals(MirrorReceipt.Pending, mirrorReceiptFor(true, false, false, true, true))
         assertEquals(MirrorReceipt.Queued, mirrorReceiptFor(true, true, false, true, true))

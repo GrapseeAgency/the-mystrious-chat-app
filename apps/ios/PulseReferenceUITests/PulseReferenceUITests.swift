@@ -103,7 +103,15 @@ final class PulseReferenceUITests: XCTestCase {
         require(item, "The fixture row must be in the real inbox.")
         item.tap()
         let header = control(app, "native-chat-room-identity")
-        require(header)
+        // Keep room entry a hard prerequisite, but distinguish a navigation failure
+        // from a missing header accessibility identity on the installed app.
+        if !header.waitForExistence(timeout: 14) {
+            let back = control(app, "native-chat-back").exists
+            let editor = control(app, "native-chat-composer-editor").exists
+            let fixtureRow = item.exists
+            XCTFail("Expected the room identity after tapping \(row); back=\(back), editor=\(editor), inboxRow=\(fixtureRow), appState=\(app.state.rawValue).")
+            return header
+        }
         XCTAssertTrue(header.label.contains(name), "Expected \(name); saw \(header.label).")
         return header
     }
@@ -439,6 +447,7 @@ final class PulseReferenceUITests: XCTestCase {
         ], readiness: ["stickerPresent": hasSticker, "adjacentTextPresent": hasText,
                        "latestVisibleOnEntry": showsNewestOnEntry, "olderPhotoNotFullyVisible": olderPhotoNotWhole])
         XCTAssertTrue(hasSticker, "The seeded stamp must use the real native sticker renderer.")
+        XCTAssertTrue(sticker.label.localizedCaseInsensitiveContains("paw"), "A payload-only paw must not become the fallback stamp.")
         XCTAssertTrue(hasText, "Regular text stays in the same live conversation.")
         XCTAssertTrue(showsNewestOnEntry, "The newest message must be within the live river on first open, without a swipe.")
         XCTAssertTrue(olderPhotoNotWhole, "The older received photo should be partly clipped or above this overflowing river.")

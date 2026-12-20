@@ -21,6 +21,26 @@ internal fun mirrorReceiptFor(
     else -> MirrorReceipt.Sent
 }
 
+/** What the picker originally displayed. Never retarget a pending stamp to another room,
+ * account, topic or quote; selecting the same quote again starts a new selection. */
+internal data class MirrorStampDestination(
+    val room: String, val owner: String, val session: String,
+    val topic: String?, val reply: String?, val replyToken: String?, val anonymous: Boolean,
+) {
+    fun owns(current: MirrorStampDestination?) = current == this
+}
+
+internal enum class MirrorStampOutcome { NotConfirmed, CloseOnly, ConsumeReviewed }
+internal fun mirrorStampOutcome(accepted: Boolean, submitted: MirrorStampDestination, current: MirrorStampDestination?) =
+    when {
+        !accepted -> MirrorStampOutcome.NotConfirmed
+        submitted.owns(current) -> MirrorStampOutcome.ConsumeReviewed
+        else -> MirrorStampOutcome.CloseOnly
+    }
+
+internal fun mirrorStampIdentity(payloadStamp: String?, body: String?): String =
+    app.pulse.protocol.stampId(payloadStamp?.takeIf { it.isNotBlank() } ?: body)
+
 internal data class MirrorAnchorCorners(val top: Int, val bottom: Int)
 internal fun mirrorBubbleCorners(head: Boolean, tail: Boolean): MirrorAnchorCorners =
     MirrorAnchorCorners(

@@ -105,7 +105,7 @@ struct ChatStampArtwork: View {
             Image(systemName: stamp.symbolName)
                 .symbolRenderingMode(.hierarchical)
                 .font(.system(size: size * 0.74, weight: .medium))
-                .foregroundStyle(Color.white)
+                .foregroundStyle(Color.primary)
                 .frame(width: size, height: size)
         }
     }

@@ -125,7 +125,8 @@ enum PulseReferenceFixture {
                 message(room, 2, 0, "Yes! Same place as last time?", minute: 2),
                 message(room, 3, 2, "By the window. I saved you a seat.", minute: 3),
                 message(room, 7, 2, "Should I order for us?", minute: 3, seconds: 18),
-                message(room, 4, 0, "paw", minute: 4, kind: "sticker"),
+                // The Android default sender historically writes the identity only in payload.
+                message(room, 4, 0, "", minute: 4, kind: "sticker"),
                 message(room, 8, 0, "Only if I get the last dumpling.", minute: 4, seconds: 12),
                 message(room, 5, 2, "See you there!", minute: 5),
                 message(room, 9, 2, "I'll save you one.", minute: 5, seconds: 19),

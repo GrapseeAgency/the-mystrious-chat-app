@@ -589,9 +589,10 @@ internal fun MirrorRoom(
     var threadJumpId by remember(repository, groupId, viewerId) { mutableStateOf<String?>(null) }
     var infoFor by remember { mutableStateOf<Message?>(null) }
     var pollOpen by remember { mutableStateOf(false) }
-    var stickerOpen by remember { mutableStateOf(false) }
+    var stickerReview by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorStampDestination?>(null) }
+    val stickerOpen = stickerReview != null
     var emojiPickerOpen by remember { mutableStateOf(false) }
-    var smallRichBusy by remember(groupId, viewerId) { mutableStateOf(false) }
+    var smallRichBusy by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
     var locationOpen by remember { mutableStateOf(false) }
     var locationReview by remember(repository, groupId) { mutableStateOf<app.pulse.feature.chat.RoomPinReview?>(null) }
     LaunchedEffect(locationOpen) { if (!locationOpen) locationReview = null }
@@ -774,7 +775,7 @@ internal fun MirrorRoom(
             remindersOpen -> remindersOpen = false
             pollOpen -> pollOpen = false
             locationOpen -> locationOpen = false
-            stickerOpen -> stickerOpen = false
+            stickerOpen -> if (!smallRichBusy) stickerReview = null
             emojiPickerOpen -> emojiPickerOpen = false
             trayEffectsOpen -> trayEffectsOpen = false
             slashHelpOpen -> slashHelpOpen = false
@@ -1973,6 +1974,24 @@ internal fun MirrorRoom(
             sendError = "Scheduling supports plain named messages only. Clear anonymous mode, reply, edit or topic first."
         } else { scheduleOpen = true }
     }
+    fun currentStampDestination(): MirrorStampDestination? {
+        val epoch = repository.attachmentSessionKey() ?: return null
+        if (mediaSession != epoch || repository.viewerId != viewerId || !roomActionsLive.get() || !readingEnabled ||
+            !readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) || broadcastLocked ||
+            maskHoldsComposer() || editing != null || sending || pendingEffect != null || (anonNext && !isGroup) ||
+            slowModeUntil > System.currentTimeMillis() || preparingAttachment || uploadingImage || captionFor != null) return null
+        val selected = replySelection
+        val reply = selected?.message
+        if (reply != null && (reply.conversationId != groupId ||
+            reply.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX) ||
+            readRows.value.none { it.id == reply.id && it.conversationId == groupId && !it.isDeleted &&
+                (it.expiresAtRaw == null || it.expiresAtEpochMs?.let { expiry -> expiry > System.currentTimeMillis() } == true) })) return null
+        return MirrorStampDestination(groupId, viewerId, epoch, activeTopicId, reply?.id, selected?.token, anonNext)
+    }
+    fun openStamps() {
+        stickerReview = currentStampDestination()
+        if (stickerReview == null) sendError = "Stickers aren’t available in this chat state. Your draft is unchanged."
+    }
     fun beginLocationReview() {
         if (anonNext || maskHoldsComposer() || broadcastLocked || editing != null) {
             sendError = "Return to named chat mode before sharing a pin."
@@ -1992,7 +2011,7 @@ internal fun MirrorRoom(
         when {
             cmd == "/poll" -> { openPoll() }
             cmd == "/schedule" -> { openSchedule() }
-            cmd == "/sticker" -> { draftValue = TextFieldValue(""); stickerOpen = true }
+            cmd == "/sticker" -> { openStamps(); if (stickerReview != null) draftValue = TextFieldValue("") }
             cmd == "/location" -> { beginLocationReview(); if (locationOpen) draftValue = TextFieldValue("") }
             cmd == "/whiteboard" -> { draftValue = TextFieldValue(""); whiteboardOpen = true }
             cmd == "/redpacket" -> { draftValue = TextFieldValue(""); redPacketOpen = true }
@@ -3726,7 +3745,7 @@ internal fun MirrorRoom(
                             add(
                                 MirrorTrayTileSpec("LSticker", "Sticker", "Send a stamp from the packs", TrayToneAmber) {
                                     trayOpen = false
-                                    stickerOpen = true
+                                    openStamps()
                                 },
                             )
                             if (!isGroup && !isNotebook && !app.pulse.android.OfflineDemoMode.enabled) add(
@@ -4585,13 +4604,21 @@ internal fun MirrorRoom(
             },
         )
     }
-    if (stickerOpen) {
+    stickerReview?.let { review ->
+        var submissionIssue by remember(review) { mutableStateOf<String?>(null) }
         MirrorStickerSheet(
-            onDismiss = { stickerOpen = false },
+            destination = (if (review.anonymous) "Anonymous · " else "") + title +
+                (review.topic?.let { id -> " · " + (topics.firstOrNull { it.id == id }?.name ?: "Original topic") } ?: "") +
+                (if (review.reply != null) " · Reply" else ""),
+            busy = smallRichBusy, issue = submissionIssue,
+            onDismiss = { if (!smallRichBusy) stickerReview = null },
             onPick = pick@{ emoji, pack ->
-                if (smallRichBusy) return@pick
+                if (smallRichBusy || submissionIssue != null) return@pick
                 val owned = repository.boundToCurrentAccount()
-                val epoch = owned.attachmentSessionKey()
+                if (stickerReview !== review || !review.owns(currentStampDestination()) || owned.attachmentSessionKey() != review.session) {
+                    submissionIssue = "The destination changed. Close this picker and reopen the original chat."
+                    return@pick
+                }
                 smallRichBusy = true
                 historyScope.launch {
                     try {
@@ -4599,12 +4626,30 @@ internal fun MirrorRoom(
                             put("emoji", kotlinx.serialization.json.JsonPrimitive(emoji))
                             put("pack", kotlinx.serialization.json.JsonPrimitive(pack))
                         }.toString()
-                        owned.sendRichMessage(conversationId = groupId, body = "", kind = "sticker", payload = payload).getOrThrow()
-                        if (roomActionsLive.get() && repository.attachmentSessionKey() == epoch) stickerOpen = false
+                        if (stickerReview !== review || !review.owns(currentStampDestination()) ||
+                            owned.attachmentSessionKey() != review.session) {
+                            submissionIssue = "The destination changed. The stamp was not submitted."
+                            return@launch
+                        }
+                        val receipt = owned.sendRichMessage(conversationId = review.room, body = emoji, kind = "sticker", payload = payload,
+                            topicId = review.topic, replyToId = review.reply, anon = review.anonymous,
+                            anonAliasPreview = if (review.anonymous) mirrorAnonAliasPreview(review.owner, review.room) else null)
+                        if (roomActionsLive.get() && stickerReview === review && repository.attachmentSessionKey() == review.session) {
+                            when (mirrorStampOutcome(receipt.isSuccess, review, currentStampDestination())) {
+                                MirrorStampOutcome.ConsumeReviewed -> {
+                                    consumeReplySelection(review.replyToken)
+                                    if (review.anonymous) anonNext = false
+                                    stickerReview = null
+                                }
+                                MirrorStampOutcome.CloseOnly -> stickerReview = null
+                                MirrorStampOutcome.NotConfirmed -> submissionIssue = "Stamp not confirmed. Check this chat’s Outbox before sending it again."
+                            }
+                        }
                     } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
                     catch (error: Exception) {
-                        if (roomActionsLive.get() && repository.attachmentSessionKey() == epoch) sendError = error.message ?: "Sticker was not queued. Try again."
-                    } finally { if (repository.attachmentSessionKey() == epoch) smallRichBusy = false }
+                        if (roomActionsLive.get() && stickerReview === review && repository.attachmentSessionKey() == review.session)
+                            submissionIssue = "Stamp not confirmed. Check this chat’s Outbox before sending it again."
+                    } finally { if (roomActionsLive.get() && repository.attachmentSessionKey() == review.session) smallRichBusy = false }
                 }
             },
         )
@@ -6022,13 +6067,13 @@ private fun MirrorBubbleRow(
                                         Json.decodeFromString(StickerPayload.serializer(), raw)
                                     }.getOrNull()
                                 }
-                                val glyph = stamp?.let { MirrorStickerGlyphs[it.emoji] }
-                                val label = stamp?.emoji?.takeIf { it.isNotBlank() } ?: "Sticker"
+                                val label = mirrorStampIdentity(stamp?.emoji, message.body)
+                                val glyph = MirrorStickerGlyphs[label]
                                 Box(Modifier.size(width = 84.dp, height = 98.dp).semantics { contentDescription = "Sticker: $label" },
                                     contentAlignment = Alignment.Center) {
                                     when {
                                         label == "paw" -> ReferencePawStamp(Modifier.fillMaxSize())
-                                        glyph != null -> MirrorLucideIcon(glyph, tint = MirrorArt.Accent2, modifier = Modifier.size(72.dp))
+                                        glyph != null -> MirrorLucideIcon(glyph, tint = BotanicalChrome.text, modifier = Modifier.size(72.dp))
                                         MirrorEmojiCatalog.isOnlyEmoji(label) -> MirrorEmojiText(label, fontSize = 48.sp, lineHeight = 56.sp)
                                         else -> MirrorLucideIcon("LSticker", tint = MirrorArt.Text, modifier = Modifier.size(60.dp))
                                     }

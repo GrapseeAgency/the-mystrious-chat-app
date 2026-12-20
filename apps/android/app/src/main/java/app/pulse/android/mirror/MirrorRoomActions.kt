@@ -1551,6 +1551,7 @@ internal fun MirrorPollBuilderSheet(
  */
 @Composable
 internal fun MirrorStickerSheet(
+    destination: String, busy: Boolean, issue: String?,
     onDismiss: () -> Unit,
     onPick: (emoji: String, pack: String) -> Unit,
 ) {
@@ -1577,8 +1578,11 @@ internal fun MirrorStickerSheet(
                     }
                 }
             }
-            Text("Tap a stamp to send it", color = BotanicalChrome.muted, fontSize = 13.sp,
-                modifier = Modifier.padding(horizontal = 3.dp))
+            Text(issue ?: if (busy) "Queuing stamp…" else "Send a stamp to $destination",
+                color = BotanicalChrome.text, fontSize = 13.sp, lineHeight = 18.sp,
+                modifier = Modifier.padding(horizontal = 3.dp).semantics {
+                    liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
+                })
             val items = packs.first { it.first == pack }.second
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val columns = mirrorBalancedColumns(maxWidth.value, items.size, minimumWidthDp = 52f,
@@ -1590,7 +1594,7 @@ internal fun MirrorStickerSheet(
                                 Box(
                                     Modifier.weight(1f).height(58.dp).clip(RoundedCornerShape(14.dp))
                                         .background(BotanicalChrome.groupSurface)
-                                        .clickable(role = Role.Button) { onPick(item, pack) }
+                                        .clickable(enabled = !busy && issue == null, role = Role.Button) { onPick(item, pack) }
                                         .semantics { contentDescription = "Send $item stamp from $pack" },
                                     contentAlignment = Alignment.Center,
                                 ) {

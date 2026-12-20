@@ -707,7 +707,13 @@ private struct RoomContent: View {
     @State private var scheduleOpen = false
     @State private var scheduledManagerOpen = false
     @State private var reactionTarget: WireChatMessage?
-    @State private var stickerOpen = false
+    private struct StickerReview: Identifiable {
+        let id = UUID()
+        let scope: ReviewedRoomMediaScope
+        let anonymous: Bool
+    }
+    @State private var stickerReview: StickerReview?
+    private var stickerOpen: Bool { stickerReview != nil }
     @State private var emojiPickerOpen = false
     private struct EmojiTryout: Identifiable {
         let id = UUID()
@@ -1543,9 +1549,17 @@ private struct RoomContent: View {
                 viewModel.react(target, emoji: reaction.rawValue, session: session)
             }
         }
-        .sheet(isPresented: $stickerOpen) {
-            StickerPickerSheet { emoji, pack in
-                viewModel.sendSticker(emoji: emoji, pack: pack, session: session)
+        .sheet(item: $stickerReview) { review in
+            StickerPickerSheet(destination: stampDestinationLabel(review)) { emoji, pack in
+                guard stickerReview?.id == review.id, canChooseSticker,
+                      review.scope.currentStore(session, requireVisible: true) != nil,
+                      review.scope.room == conversation.id, review.scope.visit == readVisitID,
+                      review.scope.topic == viewModel.activeTopicId, review.scope.reply == viewModel.replyTarget?.id,
+                      review.anonymous == viewModel.anonOn else {
+                    session.toasts.show("The chat changed. Reopen the stamp picker before sending.")
+                    return false
+                }
+                return viewModel.sendSticker(emoji: emoji, pack: pack, session: session)
             }
         }
         // The app's own emoji artwork: categories in WhatsApp's order, CLDR search, recents.
@@ -1645,7 +1659,7 @@ private struct RoomContent: View {
             switch name {
             case "poll": pollBuilderOpen = true
             case "schedule": scheduleOpen = true
-            case "sticker": stickerOpen = true
+            case "sticker": openStamps()
             case "whiteboard": wave7.whiteboardOpen = true
             case "redpacket": wave7.redPacketCreateOpen = true
             case "kanban": wave7.kanbanOpen = true
@@ -3454,6 +3468,32 @@ private struct RoomContent: View {
         .background(PulseTheme.seasonalSurfaceMaterial())
     }
 
+    private func stampDestinationLabel(_ review: StickerReview) -> String {
+        let room = conversation.isSelf == true ? "Saved messages" :
+            conversation.isGroup ? (conversation.name ?? "Group") : (dmPartner?.name ?? "Chat")
+        let topic = review.scope.topic.map { id in viewModel.topics.first { $0.id == id }?.name ?? "Original topic" }
+        return [review.anonymous ? "Anonymous" : nil, room, topic, review.scope.reply == nil ? nil : "Reply"]
+            .compactMap { $0 }.joined(separator: " · ")
+    }
+
+    private var canChooseSticker: Bool {
+        scenePhase == .active && departureEpoch == nil && !veilEngaged && !broadcastLocked &&
+        !viewModel.dmBlocked && !viewModel.maskTransmissionHeld && viewModel.editingTarget == nil &&
+        viewModel.armedInteraction == nil && !viewModel.isSlowModeLocked && !viewModel.isRecording &&
+        !viewModel.sendingVoice && viewModel.staged == nil && !viewModel.uploading &&
+        (!viewModel.anonOn || conversation.isGroup)
+    }
+
+    private func openStamps() {
+        guard canChooseSticker,
+              let scope = ReviewedRoomMediaScope(session: session, room: conversation.id, visit: readVisitID,
+                  topic: viewModel.activeTopicId, reply: viewModel.replyTarget?.id) else {
+            session.toasts.show("Stickers aren’t available in this chat state. Your draft is unchanged.")
+            return
+        }
+        stickerReview = StickerReview(scope: scope, anonymous: viewModel.anonOn)
+    }
+
     private func beginLocationReview() {
         locationReview = viewModel.captureRoomPin(session: session)
         locationOpen = locationReview != nil
@@ -3735,7 +3775,7 @@ private struct RoomContent: View {
         }
         var express: [UIMenuElement] = [
             item("Emoji", "smiley") { emojiPickerOpen = true },
-            nativeItem("Stickers", .features) { stickerOpen = true },
+            nativeItem("Stickers", .features) { openStamps() },
             item("Explosive emoji", "sparkles") {
                 guard !viewModel.maskTransmissionHeld, !broadcastLocked, scenePhase == .active,
                       let scope = ReviewedRoomMediaScope(session: session, room: conversation.id, visit: readVisitID,
@@ -4727,7 +4767,7 @@ struct BubbleView: View {
             case "image":
                 imageContent
             case "sticker":
-                let stamp = PulseStampId.normalize(message.content)
+                let stamp = PulseRemediationLogic.stampOfPayload(message.payload)?.stamp ?? PulseStampId.normalize(message.content)
                 ChatStampArtwork(stamp: stamp, size: 96)
                     .shadow(color: .black.opacity(0.22), radius: 2, y: 1)
                     .accessibilityElement(children: .ignore)
@@ -7753,12 +7793,12 @@ final class RoomViewModel: ObservableObject {
 
     /// kind "sticker" + payload { emoji, pack } (web sticker-picker parity;
     /// the bubble renders the emoji big). Uses the shared durable dispatcher.
-    func sendSticker(emoji: String, pack: String, session: PulseSession) {
-        enqueueRich(kind: "sticker", content: emoji, payload: ["emoji": emoji, "pack": pack], session: session)
+    func sendSticker(emoji: String, pack: String, session: PulseSession) -> Bool {
+        enqueueRich(kind: "sticker", content: emoji, payload: ["emoji": emoji, "pack": pack], session: session, exactReply: true)
     }
 
     @discardableResult
-    private func enqueueRich(kind: String, content: String, payload: [String: Any], session: PulseSession) -> Bool {
+    private func enqueueRich(kind: String, content: String, payload: [String: Any], session: PulseSession, exactReply: Bool = false) -> Bool {
         guard !maskTransmissionHeld else { errorText = "End the mask before sending anything other than plain group text."; return false }
         guard let viewer = session.viewer, let store = session.store, session.ready else {
             session.toasts.show("Local storage is not ready. Nothing was queued.")
@@ -7766,7 +7806,8 @@ final class RoomViewModel: ObservableObject {
         }
         do {
             let message = try PulseTextDelivery.enqueueRich(store: store, viewer: viewer, conversationId: conversationId,
-                kind: kind, content: content, payload: payload, replyTo: replyTarget, topicId: activeTopicId, anon: isGroupRoom && anonOn)
+                kind: kind, content: content, payload: payload, replyTo: replyTarget, topicId: activeTopicId, anon: isGroupRoom && anonOn,
+                exactReply: exactReply)
             upsert(message)
             replyTarget = nil
             if isGroupRoom { anonOn = false }
