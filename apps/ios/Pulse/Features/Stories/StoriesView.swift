@@ -86,21 +86,20 @@ struct StoriesView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .seasonalSubpage()
             .tint(accent)
+            .seasonalSubpage()
+            .navigationTitle("Stories")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     NavigationLink { LiveStoryHistoryView(session: session) } label: { Text("History") }
                         .accessibilityIdentifier("stories-history")
                 }
-                ToolbarItem(placement: .principal) {
-                    Text("Stories").font(.headline)
-                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
                 }
             }
+            .modifier(StoryNavigationChrome())
         }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
@@ -263,5 +262,25 @@ struct StoriesView: View {
         } else {
             phase = .loaded
         }
+    }
+}
+
+/// Seasonal pages render on a dark canvas even if the presenting sheet is
+/// light. Specify the same mode for native nav buttons, title and Back, with
+/// an opaque paired background so the OS cannot choose ink for the wrong layer.
+struct StoryNavigationChrome: ViewModifier {
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.colorSchemeContrast) private var contrast
+    func body(content:Content)->some View {
+        let scheme:ColorScheme=theme.seasonalAppearance != nil ? .dark : systemScheme
+        let dark=scheme == .dark
+        let background:Color=contrast == .increased ? (dark ? .black : .white) :
+            (dark ? Color(red:0.17,green:0.14,blue:0.13) : Color(red:0.99,green:0.98,blue:0.96))
+        return content
+            .toolbarBackground(background,for:.navigationBar)
+            .toolbarBackground(.visible,for:.navigationBar)
+            .toolbarColorScheme(scheme,for:.navigationBar)
+            .tint(dark ? Color.white : Color.black)
     }
 }

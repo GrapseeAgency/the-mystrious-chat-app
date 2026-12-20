@@ -1,4 +1,6 @@
 import SwiftUI
+import PhotosUI
+import CoreTransferable
 import ImageIO
 import UIKit
 import UniformTypeIdentifiers
@@ -773,7 +775,34 @@ private struct UpdateMovieSheet:View{
         }
     }
 }
-private struct UpdateChosenFile:Identifiable,Sendable {let url:URL;let id=UUID().uuidString}
+private struct UpdateChosenFile:Identifiable {
+    enum Source {case file(URL),photos(PhotosPickerItem)}
+    let source:Source
+    let review:UpdateMediaPickReview
+    let id=UUID().uuidString
+    func bytes()async throws->(Data,String){
+        switch source{
+        case .file(let url):return try await Task.detached(priority:.utility){try readUpdateSelection(url)}.value
+        case .photos(let item):
+            guard let picked=try await item.loadTransferable(type:UpdatePickedMedia.self) else{throw CocoaError(.fileReadUnsupportedScheme)}
+            return(picked.data,picked.mime)
+        }
+    }
+}
+private struct UpdatePickedMedia:Transferable,Sendable {
+    let data:Data,mime:String
+    static var transferRepresentation:some TransferRepresentation {
+        FileRepresentation(importedContentType:.jpeg){try read($0.file,as:"image/jpeg")}
+        FileRepresentation(importedContentType:.png){try read($0.file,as:"image/png")}
+        FileRepresentation(importedContentType:.mpeg4Movie){try read($0.file,as:"video/mp4")}
+    }
+    private static func read(_ url:URL,as expected:String)throws->Self {
+        // Only this bounded item leaves the provider's temporary file scope.
+        let (data,mime)=try readUpdateSelection(url)
+        guard mime==expected else{throw CocoaError(.fileReadCorruptFile)}
+        return Self(data:data,mime:mime)
+    }
+}
 private func readUpdateSelection(_ file:URL)throws->(Data,String) {
     let bad=PulseAPIClient.Failure(kind:.validation,message:"Choose a JPEG, PNG or MP4 file up to 10 MiB.")
     guard file.isFileURL else{throw bad}
@@ -818,6 +847,10 @@ private struct UpdateTextComposer: View {
     @State private var submission:Task<Void,Never>?
     @Environment(\.scenePhase) private var phase
     @State private var selecting=false
+    @State private var mediaChoices=false
+    @State private var photoLibrary=false
+    @State private var photos:[PhotosPickerItem]=[]
+    @State private var pickerScope:UpdateMediaPickReview?
     @State private var draftRevision:Int64?
     @State private var draftLanguage:String?
     @State private var draftTopics:[String]=[]
@@ -908,12 +941,12 @@ private struct UpdateTextComposer: View {
                 savedCopyVisit=nil;draftRevision=nil;savedEditor=nil
                 problem=confirmed ? "The reviewed saved copy is gone. Your current editor is unchanged." : "No saved draft. Your current editor is unchanged."
             })
-        }.onChange(of:phase){_,state in if state != .active{savedCopyVisit=nil;emojiVisit=nil}}
+        }.onChange(of:phase){_,state in if state != .active{savedCopyVisit=nil;emojiVisit=nil;journalReady=false}}
         .confirmationDialog("Leave the editor?",isPresented:$confirmClose,titleVisibility:.visible){
             Button("Discard unsaved changes",role:.destructive){dismiss()};Button("Keep editing",role:.cancel){}
         }message:{Text("Unsaved text, labels and attachment changes will be discarded. Closing does not cancel a send already submitted.")}
         .opacity(phase == .active ? 1 : 0).onDisappear{submission?.cancel()}
-        .task(id:probe.uuidString+(phase == .active ? "-active":"-idle")){await checkPriorReceipt()}
+        .task(id:probe.uuidString+session.sessionGeneration.uuidString+(phase == .active ? "-active":"-idle")){await checkPriorReceipt()}
         .confirmationDialog("Cancel the unconfirmed send?",isPresented:$confirmCancelSend,titleVisibility:.visible){
             Button("Cancel pending send",role:.destructive){resolveReceipt(cancel:true)};Button("Keep receipt",role:.cancel){}
         }message:{Text("If the server already published it, the post stays. Otherwise this prevents that send from publishing later.")}
@@ -921,24 +954,87 @@ private struct UpdateTextComposer: View {
             Button("Keep editing",role:.cancel){}
             Button("Load saved draft",action:readDraft)
         }message:{Text("Unsaved changes are replaced only after the saved draft is retrieved.")}
+        .confirmationDialog("Add media",isPresented:$mediaChoices,titleVisibility:.visible){
+            Button("Choose from Photos"){openPicker(photos:true)}
+            Button("Browse Files"){openPicker(photos:false)}
+            Button("Cancel",role:.cancel){}
+        }message:{Text("Selected items upload privately before you post. Choose JPEG, PNG, or MP4, up to 10 MiB each.")}
+        .photosPicker(isPresented:$photoLibrary,selection:$photos,maxSelectionCount:max(1,8-attachments.count),
+                      selectionBehavior:.ordered,matching:.any(of:[.images,.videos]),preferredItemEncoding:.compatible)
+        .onChange(of:photos){_,items in
+            guard !items.isEmpty else{return}
+            photos=[];acceptPicked(items.map{.photos($0)})
+        }
         .fileImporter(isPresented:$selecting,allowedContentTypes:[.jpeg,.png,.mpeg4Movie],allowsMultipleSelection:true){ result in
-            guard case .success(let urls)=result else{return}
-            guard !frozen,queue.isEmpty,urls.count<=8-attachments.count else{problem="Choose up to eight attachments.";return}
-            queue=urls.map{UpdateChosenFile(url:$0)};stageFailed=false;problem=nil
-        }.task(id:(queue.first?.id ?? "")+retry.uuidString+(phase == .active ? "active":"inactive")){
-            guard phase == .active,!stageFailed,let chosen=queue.first else{return}
-            let c=session.api,e=session.sessionGeneration
-            guard session.ownsForegroundSignIn(c,epoch:e) else{return}
-            do{
-                let (bytes,mime)=try await Task.detached(priority:.utility){try readUpdateSelection(chosen.url)}.value
-                try Task.checkCancellation()
-                guard session.ownsForegroundSignIn(c,epoch:e) else{return}
-                let id=try await c.uploadUpdateAttachment(bytes:bytes,mime:mime,key:chosen.id)
-                guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e),queue.first?.id==chosen.id else{return}
+            guard case .success(let urls)=result else{pickerScope=nil;return}
+            acceptPicked(urls.map{.file($0)})
+        }.task(id:mediaStageKey){await stageFirst()}
+    }
+
+    private var mediaStageKey:String {
+        [queue.first?.id ?? "",retry.uuidString,session.sessionGeneration.uuidString,key,
+         phase == .active ? "active":"covered",journalReady ? "checked":"checking",receiptKey ?? "",
+         busy ? "working":"idle",frozen ? "frozen":"editable"].joined(separator:":")
+    }
+    @MainActor private func stageFirst() async {
+        guard let chosen=queue.first else{return}
+        let c=session.api,e=session.sessionGeneration
+        @MainActor func decision()->UpdateMediaPickReview.Stage {
+            chosen.review.stage(epoch:session.sessionGeneration,editor:key,foreground:phase == .active,
+                journalReady:journalReady,pending:receiptKey != nil,editable:!busy && !frozen,
+                available:8-attachments.count,remaining:queue.count)
+        }
+        @MainActor func owned()->Bool {
+            !Task.isCancelled && queue.first?.id==chosen.id && decision() == .ready && session.ownsForegroundSignIn(c,epoch:e)
+        }
+        switch decision(){
+        case .wait:return
+        case .discard:queue=[];stageFailed=false;return
+        case .ready:break
+        }
+        guard !stageFailed,owned() else{return}
+        @MainActor func cleared() async -> Bool {
+            guard owned() else{return false}
+            do {
+                let pending=try await UpdatePublicationJournal.shared.pending(owner:c.userId,gateway:c.baseURL)
+                guard owned() else{return false}
+                if pending==nil{return true}
+            }catch {guard owned() else{return false}}
+            queue=[];journalReady=false;probe=UUID();problem="Review the send receipt before choosing media again."
+            return false
+        }
+        do{
+            try await stageReviewedUpdateMedia(cleared:cleared,read:{
+                do{return try await chosen.bytes()}catch{throw UpdateSelectionIssue.unreadable}
+            },upload:{prepared in
+                try await c.uploadUpdateAttachment(bytes:prepared.0,mime:prepared.1,key:chosen.id)
+            },attach:{id in
                 if !attachments.contains(where:{$0.id==id}){attachments.append(UpdateAttachmentInput(id:id))}
                 queue.removeFirst();problem=nil
-            }catch{if !Task.isCancelled{stageFailed=true;problem="Attachment wasn’t confirmed. Retry uses the same upload identity, or remove it."}}
+            })
+        }catch{if owned(){
+            stageFailed=true;problem=error is UpdateSelectionIssue ? "Couldn’t open this selection as JPEG, PNG, or MP4 up to 10 MiB. Retry or remove this item." :
+                "Attachment wasn’t confirmed. Retry uses the same upload identity, or remove it."
+        }}
+    }
+    private enum UpdateSelectionIssue:Error {case unreadable}
+    private func openPicker(photos:Bool) {
+        guard phase == .active,journalReady,receiptKey==nil,!busy,!frozen,queue.isEmpty,attachments.count<8,session.ownsForegroundSignIn(session.api,epoch:session.sessionGeneration) else{return}
+        pickerScope=UpdateMediaPickReview(epoch:session.sessionGeneration,draft:key,slots:8-attachments.count)
+        if photos {photoLibrary=true}else{selecting=true}
+    }
+    private func acceptPicked(_ inputs:[UpdateChosenFile.Source]) {
+        defer{pickerScope=nil}
+        // A picker can return before the scene resumes. Keep only its opaque
+        // handles here; the foreground + signed guard above precedes byte I/O.
+        guard let scope=pickerScope else{return}
+        switch scope.decide(epoch:session.sessionGeneration,editor:key,available:8-attachments.count,count:inputs.count,
+                            editable:!busy && !frozen && receiptKey==nil && queue.isEmpty){
+        case .ignore:return
+        case .overflow:problem="Choose no more than "+String(8-attachments.count)+" more attachments.";return
+        case .accept:break
         }
+        queue=inputs.map{UpdateChosenFile(source:$0,review:scope)};stageFailed=false;problem=nil
     }
     @ViewBuilder private var socialEditor:some View {
         if plan.active {Text("Part "+String(plan.current)+" of "+String(plan.total)).font(.caption.weight(.semibold)).foregroundStyle(.secondary)}
@@ -983,7 +1079,7 @@ private struct UpdateTextComposer: View {
         .accessibilityHint("Adds a character at the end of this part without publishing.")
     }
     @ViewBuilder private var composerTools:some View {
-        Button{selecting=true}label:{ChatInk.photo.glyph(21).frame(width:44,height:44)}.disabled(frozen || attachments.count>=8 || !queue.isEmpty)
+        Button{mediaChoices=true}label:{ChatInk.photo.glyph(21).frame(width:44,height:44)}.disabled(!journalReady || receiptKey != nil || frozen || attachments.count>=8 || !queue.isEmpty)
             .accessibilityLabel("Add photos or video")
         emojiButton(part:nil,label:"Append emoji")
         Button{editingLabels=true}label:{ChatInk.features.glyph(21).frame(width:44,height:44)}.disabled(frozen || !queue.isEmpty)
@@ -1212,12 +1308,13 @@ private struct UpdateDiscussionSheet:View{
                 HStack{UpdateAvatar(session:session,author:note.author);Text(note.author.name).fontWeight(.bold)}
                 if !note.body.isEmpty{Text(note.body)}
                 if !note.media.isEmpty{UpdateImages(session:session,items:note.media)}
+                Button { open(.write) } label: {
+                    HStack(spacing:6){ChatInk.reply.glyph(16);Text("Reply to original post")}.frame(minHeight:44)
+                }.buttonStyle(.borderless).accessibilityLabel("Reply to original post").accessibilityIdentifier("updates-reply-original-"+note.id)
+                .accessibilityHint("Replies go to the original post. Replies to individual replies aren’t supported.")
                 DisclosureGroup("Reply actions") {VStack(alignment:.leading,spacing:6){
                 Text("Replies go to the original post. Replies to individual replies aren’t supported.")
                     .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
-                Button { open(.write) } label: {
-                    HStack(spacing:6){ChatInk.reply.glyph(16);Text("Reply to original post")}.frame(minHeight:44)
-                }.accessibilityIdentifier("updates-reply-original")
                 ReplyLibraryControl(session:session,target:UpdateSavedReplyTarget(root:root,reply:note.id),epoch:session.sessionGeneration,saved:note.saved){status in
                     saveNotice=status;clear();refresh=UUID()
                 }
@@ -1264,7 +1361,8 @@ private struct UpdateDiscussionSheet:View{
             fullPost=detail.flatMap{page.parent.confirms($0) ? $0 : nil};result=page;busy=false
             try await Task.sleep(nanoseconds:60_000_000_000)
             guard !Task.isCancelled,key==expected,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
-            fullPost=nil;result=nil;message="This discussion view expired. Refresh to recheck access."
+            // Never keep the old page actionable beyond its lease. Reload the same scope.
+            clear();refresh=UUID()
         }catch{
             guard !Task.isCancelled,key==expected,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
             result=nil;busy=false

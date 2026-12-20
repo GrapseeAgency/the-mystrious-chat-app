@@ -10,6 +10,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.result.PickVisualMediaRequest
 import android.net.Uri
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.CircleShape
@@ -1022,7 +1023,7 @@ private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(Re
                     else->"Replies are unavailable. No saved copy is shown."
                 }
             }
-            if(page!=null){delay(60_000);full=null;page=null;problem="This discussion view expired. Refresh to recheck access."}
+            if(page!=null){delay(60_000);full=null;page=null;busy=true;refresh++} // Hide prior data before revalidating the same signed page.
         }
         ReaderSocialPage(onDismissRequest=onClose,title={Text("Post")},text={
             Column(Modifier.fillMaxSize().padding(horizontal=18.dp,vertical=8.dp)){
@@ -1068,11 +1069,11 @@ private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(Re
                         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){ReaderAvatar(reader,note.author);Text(note.author.name,fontWeight=FontWeight.SemiBold)};if(note.body.isNotEmpty())Text(note.body)
                         if(note.media.isNotEmpty())ReaderMedia(reader,note.media)
                         var options by remember(note.id){mutableStateOf(false)}
+                        TextButton(onClick=onReply){MirrorLucideIcon("LReply",readerAccent(),Modifier.size(17.dp));Spacer(Modifier.width(6.dp));Text("Reply to original post")}
                         TextButton(onClick={options=!options}){Text(if(options)"Hide reply actions" else "Reply actions")}
                         if(options){
                         Text("Replies go to the original post. Replies to individual replies aren’t supported.",
                             style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
-                        TextButton(onClick=onReply){MirrorLucideIcon("LReply",readerAccent(),Modifier.size(17.dp));Spacer(Modifier.width(6.dp));Text("Reply to original post")}
                         ReplyLibraryControl(reader,UpdateSavedReplyTarget(root,note.id),note.saved){status->saveNotice=status;refresh++}
                         if(note.author.id==reader.viewerId)TextButton(onClick={onManage(note)}){Text("Manage your reply")}
                         else TextButton(onClick={onReport(note.id)}){Text("Report reply")}}
@@ -1268,13 +1269,17 @@ private fun readUpdateSelection(context:android.content.Context,uri:Uri):Pair<By
         while(true){val n=input.read(buffer);if(n<0)break;require(n>0 && output.size()+n<=10*1024*1024);output.write(buffer,0,n)}
     }?:error("Selection unavailable.")
     val b=output.toByteArray();require(b.size>=12)
+    val declared=context.contentResolver.getType(uri)?.lowercase()
     val mime=when{
         b[0]==0xff.toByte() && b[1]==0xd8.toByte() && b[2]==0xff.toByte()->"image/jpeg"
         b.take(8)==listOf<Byte>(0x89.toByte(),0x50,0x4e,0x47,0xd,0xa,0x1a,0xa)->"image/png"
-        String(b,4,4,Charsets.US_ASCII)=="ftyp"->"video/mp4"
+        String(b,4,4,Charsets.US_ASCII)=="ftyp" && declared?.startsWith("image/")!=true &&
+            declared!="video/quicktime"->"video/mp4"
         else->error("Choose JPEG, PNG or MP4.")
     };return b to mime
 }
+private class ReaderMediaOpenIssue(cause:Exception):Exception(cause)
+private data class ReaderPickedMedia(val review:UpdateMediaPickReview,val uri:Uri,val key:String=UUID.randomUUID().toString())
 private data class ReaderEmojiVisit(val account:String,val draft:String,val part:String?)
 
 @Composable
@@ -1284,7 +1289,8 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
     var client by remember{mutableStateOf(UUID.randomUUID().toString())};var error by remember{mutableStateOf<String?>(null)}
     val context=androidx.compose.ui.platform.LocalContext.current
     var media by remember{mutableStateOf(emptyList<UpdateAttachmentInput>())}
-    var queue by remember{mutableStateOf(emptyList<Pair<Uri,String>>())}
+    var queue by remember(reader,target){mutableStateOf(emptyList<ReaderPickedMedia>())}
+    val activeNow by rememberUpdatedState(foreground)
     var stageRetry by remember{mutableIntStateOf(0)}
     var stageFailed by remember{mutableStateOf(false)}
     var draftRevision by remember{mutableStateOf<Long?>(null)}
@@ -1315,15 +1321,16 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
     var confirmCancelSend by remember{mutableStateOf(false)}
     var receiptNote by remember{mutableStateOf<String?>(null)}
     LaunchedEffect(reader,foreground,probe){
-        if(!foreground){reviewingSaved=false;emojiVisit=null;return@LaunchedEffect}
         journalReady=false
+        if(!foreground){reviewingSaved=false;emojiVisit=null;return@LaunchedEffect}
+        val receiptEpoch=reader.attachmentSessionKey() ?: return@LaunchedEffect
         val saved=reader.pendingUpdatePublication()
-        if(reader.attachmentSessionKey()==null)return@LaunchedEffect
+        if(reader.attachmentSessionKey()!=receiptEpoch)return@LaunchedEffect
         if(saved.isFailure){receiptNote="The device’s send receipt couldn’t be read. Nothing new has been submitted.";return@LaunchedEffect}
         val prior=saved.getOrNull();receiptKey=prior;receiptState=null;receiptNote=null
         if(prior!=null){
             val check=reader.checkUpdatePublication(prior)
-            if(reader.attachmentSessionKey()==null)return@LaunchedEffect
+            if(reader.attachmentSessionKey()!=receiptEpoch)return@LaunchedEffect
             receiptState=check.getOrNull()
             receiptNote=when(receiptState){UpdateSendState.Committed->"The server recorded your earlier publication."
                 UpdateSendState.Cancelled->"Your earlier send was cancelled before publication."
@@ -1420,21 +1427,66 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
             "A post topic is no longer available. Remove or replace it in Post labels. Your saved draft is unchanged."
             else "Draft wasn’t confirmed. Your local edits are still here."}finally{working=false}}
     }
-    val picker=rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()){uris->
-        if(uris.size>8-media.size)error="Choose no more than "+(8-media.size)+" additional attachments."
-        else {queue=uris.distinct().map{it to UUID.randomUUID().toString()};stageFailed=false;error=null}
+    var pickerScope by remember(reader,target){mutableStateOf<UpdateMediaPickReview?>(null)}
+    var mediaChoices by remember(reader,target){mutableStateOf(false)}
+    fun startPick():Boolean {
+        val epoch=reader.attachmentSessionKey() ?: return false
+        if(!activeNow || !journalReady || receiptKey!=null || working || frozen || queue.isNotEmpty() || media.size>=8)return false
+        pickerScope=UpdateMediaPickReview(epoch,client,8-media.size);return true
     }
-    LaunchedEffect(foreground,queue.firstOrNull(),stageRetry){
-        if(!foreground || stageFailed || reader.attachmentSessionKey()==null)return@LaunchedEffect
-        val selection=queue.firstOrNull()?:return@LaunchedEffect
+    fun acceptSelection(selected:List<Uri>) {
+        val scope=pickerScope ?: return;pickerScope=null
+        val uris=selected.distinct()
+        when(scope.decide(reader.attachmentSessionKey() ?: scope.account.takeIf{!activeNow},client,8-media.size,uris.size,!working && !frozen && receiptKey==null && queue.isEmpty())){
+            UpdateMediaPickReview.Result.Accept -> Unit
+            UpdateMediaPickReview.Result.Overflow -> {error="Choose no more than "+(8-media.size)+" additional attachments.";return}
+            else -> return
+        }
+        // Some document-provider fallbacks ignore system maxItems. Check them
+        // again here; reading and staging still wait for a signed foreground.
+        queue=uris.map{ReaderPickedMedia(scope,it)};stageFailed=false;error=null
+    }
+    val documents=rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments(),::acceptSelection)
+    val singlePhoto=rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()){uri->acceptSelection(listOfNotNull(uri))}
+    val multiPhotoContract=remember(media.size){ActivityResultContracts.PickMultipleVisualMedia((8-media.size).coerceIn(2,8))}
+    val photos=rememberLauncherForActivityResult(multiPhotoContract,::acceptSelection)
+    val pickerEpoch=reader.attachmentSessionKey()
+    LaunchedEffect(reader,pickerEpoch,client,foreground,journalReady,receiptKey,working,frozen,queue.firstOrNull(),stageRetry){
+        val picked=queue.firstOrNull() ?: return@LaunchedEffect
+        fun decision()=picked.review.stage(reader.attachmentSessionKey(),client,activeNow,journalReady,
+            receiptKey!=null,!working && !frozen,8-media.size,queue.size)
+        fun owned()=queue.firstOrNull()==picked && decision()==UpdateMediaPickReview.Stage.Ready
+        when(decision()){
+            UpdateMediaPickReview.Stage.Wait -> return@LaunchedEffect
+            UpdateMediaPickReview.Stage.Discard -> {queue=emptyList();stageFailed=false;return@LaunchedEffect}
+            UpdateMediaPickReview.Stage.Ready -> Unit
+        }
+        if(stageFailed)return@LaunchedEffect
+        // A separate editor may have reserved the durable publication journal while
+        // the picker or the OS provider was open. Check it at both I/O boundaries.
+        suspend fun cleared():Boolean {
+            if(!owned())return false
+            val pending=reader.pendingUpdatePublication()
+            if(!owned())return false
+            if(pending.isFailure || pending.getOrNull()!=null){
+                queue=emptyList();journalReady=false;probe++
+                error="Review the send receipt before choosing media again.";return false
+            }
+            return true
+        }
         try {
-            val (bytes,mime)=withContext(Dispatchers.IO){readUpdateSelection(context,selection.first)}
-            val id=reader.uploadUpdateAttachment(bytes,mime,selection.second).getOrThrow()
-            if(reader.attachmentSessionKey()==null)return@LaunchedEffect
-            if(media.none{it.id==id})media=media+UpdateAttachmentInput(id)
-            queue=queue.drop(1);error=null
-        }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){
-            stageFailed=true;error="Attachment wasn’t confirmed. Retry uses the same upload identity, or remove it."
+            stageReviewedUpdateMedia(::cleared,
+                read={
+                    try {withContext(Dispatchers.IO){readUpdateSelection(context,picked.uri)}}
+                    catch(cancel:kotlinx.coroutines.CancellationException){throw cancel}
+                    catch(failure:Exception){throw ReaderMediaOpenIssue(failure)}
+                },
+                upload={mediaBytes->reader.uploadUpdateAttachment(mediaBytes.first,mediaBytes.second,picked.key).getOrThrow()},
+                attach={id->if(media.none{it.id==id})media=media+UpdateAttachmentInput(id);queue=queue.drop(1);error=null})
+        }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){
+            if(owned()){stageFailed=true;error=if(e is ReaderMediaOpenIssue)
+                "Couldn’t open this selection as JPEG, PNG, or MP4 up to 10 MiB. Retry or remove this item." else
+                "Attachment wasn’t confirmed. Retry uses the same upload identity, or remove it."}
         }
     }
     if(!foreground)return
@@ -1506,8 +1558,23 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
             if(target.kind!=UpdatePublicationKind.Repost){
                 HorizontalDivider()
                 FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-                    ReaderControl("Add photos or video",!working && !frozen && queue.isEmpty() && media.size<8,
-                        {picker.launch(arrayOf("image/jpeg","image/png","video/mp4"))}){MirrorLucideIcon("LImage",readerAccent(),Modifier.size(21.dp))}
+                    Box {
+                        ReaderControl("Add photos or video",journalReady && receiptKey==null && !working && !frozen && queue.isEmpty() && media.size<8,
+                            {mediaChoices=true}){MirrorLucideIcon("LImage",readerAccent(),Modifier.size(21.dp))}
+                        DropdownMenu(expanded=mediaChoices,onDismissRequest={mediaChoices=false}){
+                            Text("Selected items upload privately before you post. JPEG, PNG, or MP4, up to 10 MiB each.",
+                                modifier=Modifier.widthIn(max=260.dp).padding(12.dp),style=MaterialTheme.typography.bodySmall)
+                            DropdownMenuItem(text={Text("Choose from Photos")},onClick={
+                                mediaChoices=false
+                                if(startPick()){
+                                    val request=PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)
+                                    if(media.size==7)singlePhoto.launch(request) else photos.launch(request)
+                                }
+                            })
+                            DropdownMenuItem(text={Text("Browse Files")},onClick={mediaChoices=false
+                                if(startPick())documents.launch(arrayOf("image/jpeg","image/png","video/mp4"))})
+                        }
+                    }
                     ReaderControl("Append emoji",!working&&!frozen&&queue.isEmpty(),{openEmoji(null)}){
                         MirrorLucideIcon("LSmile",readerAccent(),Modifier.size(21.dp))}
                     ReaderControl("Add language or topics",!working&&!frozen&&queue.isEmpty(),{editingLabels=true}){

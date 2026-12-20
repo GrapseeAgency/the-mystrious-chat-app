@@ -69,14 +69,14 @@ struct LiveStoryHistoryView: View {
     }
     private var request: Request {
         Request(lane:lane,epoch:session.sessionGeneration,revision:revision,
-                active:scene == .active && session.ownsForegroundSignIn(session.api, epoch:session.sessionGeneration))
+                active:replay == nil && scene == .active && session.ownsForegroundSignIn(session.api, epoch:session.sessionGeneration))
     }
 
     var body: some View {
         VStack(alignment:.leading,spacing:12) {
             Picker("Story history",selection:$lane) {
                 ForEach(StoryHistoryLane.allCases) { Text($0.rawValue).tag($0) }
-            }.pickerStyle(.segmented)
+            }.pickerStyle(.segmented).disabled(pending != nil || replay != nil)
             Text(lane == .yours ? "Your live stories, newest posts first. Expired stories aren’t archived." :
                 "Stories you viewed that are still live, sorted by when they were posted.")
                 .font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
@@ -114,6 +114,8 @@ struct LiveStoryHistoryView: View {
         .toolbar { ToolbarItem(placement:.topBarTrailing) {
             Button {revision=UUID()} label:{Image(systemName:"arrow.clockwise")}.accessibilityLabel("Refresh history")
         } }
+        .modifier(StoryNavigationChrome())
+        .accessibilityHidden(replay != nil)
         .task(id:request) { await load(request) }
         .onDisappear { opening?.cancel();pending=nil;verified=nil;entries=[] }
         .onChange(of:request){_,_ in opening?.cancel();pending=nil;replayNotice=nil}

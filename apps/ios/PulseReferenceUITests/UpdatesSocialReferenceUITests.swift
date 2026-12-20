@@ -10,7 +10,7 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         let app=XCUIApplication();app.launchArguments += ["--pulse-reference-evidence","-AppleLanguages","(en)","-AppleLocale","en_US"]
         app.launchEnvironment["PULSE_REFERENCE_EVIDENCE"]="1";app.launchEnvironment["PULSE_UPDATES_QA"]="1"
         if ownStory {app.launchEnvironment["PULSE_HISTORY_OWN"]="1"}
-        for i in [1,5,6] {app.launchEnvironment["PULSE_REFERENCE_IMAGE_"+String(i)]=try XCTUnwrap(ReferenceSamplePhotos.jpeg(i)).base64EncodedString()}
+        for i in [1,5,6,7,8,9,10] {app.launchEnvironment["PULSE_REFERENCE_IMAGE_"+String(i)]=try XCTUnwrap(ReferenceSamplePhotos.jpeg(i)).base64EncodedString()}
         XCUIDevice.shared.orientation = .portrait;app.launch()
         let tab=app.descendants(matching:.any)["native-chat-dock-updates"]
         XCTAssertTrue(tab.waitForExistence(timeout:18));tab.tap()
@@ -54,12 +54,11 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         let app=try openFeed()
         let detail=app.buttons.matching(identifier:"updates-open-detail").firstMatch
         XCTAssertTrue(detail.waitForExistence(timeout:12));if !detail.isHittable{app.swipeUp()};detail.tap()
-        let actions=app.buttons["Reply actions"].firstMatch
-        XCTAssertTrue(actions.waitForExistence(timeout:12));if !actions.isHittable{app.swipeUp()};actions.tap()
-        let original=app.buttons["updates-reply-original"]
-        XCTAssertTrue(original.waitForExistence(timeout:8))
-        XCTAssertTrue(app.staticTexts["Replies go to the original post. Replies to individual replies aren’t supported."].exists)
-        if !original.isHittable{app.swipeUp()};original.tap()
+        // The row exposes its real root target without a disclosure or an
+        // unscoped swipe that can move the button off-screen during a refresh.
+        let original=app.buttons["updates-reply-original-updates-qa-one"]
+        XCTAssertTrue(original.waitForExistence(timeout:12));XCTAssertEqual(original.label,"Reply to original post")
+        original.tap()
         let draft=app.descendants(matching:.any)["updates-draft-body"]
         XCTAssertTrue(draft.waitForExistence(timeout:8));draft.tap();draft.typeText("Joining the original discussion.")
         let send=app.buttons["updates-confirm-part"];XCTAssertTrue(send.isEnabled);send.tap()
@@ -83,12 +82,16 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         XCTAssertTrue(maya.waitForExistence(timeout:12));maya.tap()
         let close=app.buttons["Close stories"]
         XCTAssertTrue(close.waitForExistence(timeout:8))
-        XCTAssertTrue(app.staticTexts["Maya Chen"].waitForExistence(timeout:6))
+        let pause=app.buttons["Pause story playback"]
+        XCTAssertTrue(pause.waitForExistence(timeout:10));pause.tap()
+        XCTAssertTrue(app.buttons["Resume story playback"].waitForExistence(timeout:6))
+        XCTAssertTrue(app.staticTexts["Maya Chen"].exists)
+        XCTAssertFalse(app.staticTexts["Photo unavailable"].exists)
         capture(app,"updates-native-open-story")
         close.tap()
         XCTAssertTrue(app.buttons["Add a story"].waitForExistence(timeout:10))
     }
-    @MainActor func testHistoryReplaysExactSecondStoryAndOwnStory()throws {
+    @MainActor func testHistoryReplaysOwnStoryAndReturnsToVerifiedOwnRow()throws {
         let app=try openFeed(ownStory:true)
         app.buttons["updates-live-stories"].tap()
         let history=app.buttons["stories-history"];XCTAssertTrue(history.waitForExistence(timeout:10));history.tap()
@@ -97,14 +100,39 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         let close=app.buttons["Close stories"]
         XCTAssertTrue(close.waitForExistence(timeout:10))
         XCTAssertTrue(app.staticTexts["My live update."].exists);close.tap()
-        let viewed=app.segmentedControls.buttons["Viewed"]
-        XCTAssertTrue(viewed.waitForExistence(timeout:10));viewed.tap()
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:close)],timeout:12),.completed)
+        XCTAssertTrue(own.waitForExistence(timeout:12))
+        XCTAssertTrue(app.segmentedControls.buttons["Yours"].isSelected)
+    }
+    @MainActor func testViewedHistoryReplaysExactSecondStory()throws {
+        let app=try openFeed(ownStory:true)
+        app.buttons["updates-live-stories"].tap()
+        let history=app.buttons["stories-history"];XCTAssertTrue(history.waitForExistence(timeout:10));history.tap()
+        let viewed=app.segmentedControls.buttons["Viewed"];XCTAssertTrue(viewed.waitForExistence(timeout:10));viewed.tap()
+        XCTAssertEqual(XCTWaiter.wait(for:[XCTNSPredicateExpectation(predicate:NSPredicate(format:"selected == true"),object:viewed)],timeout:8),.completed)
+        let close=app.buttons["Close stories"]
         let second=app.buttons["history-story-reference-story-3-second"]
         XCTAssertTrue(second.waitForExistence(timeout:10));second.tap()
         XCTAssertTrue(close.waitForExistence(timeout:10))
-        XCTAssertTrue(app.staticTexts["Elias after the rain."].exists)
+        let caption=app.staticTexts["Elias after the rain."]
+        XCTAssertTrue(caption.waitForExistence(timeout:8))
+        let pause=app.buttons["Pause story playback"];XCTAssertTrue(pause.waitForExistence(timeout:8));pause.tap()
+        XCTAssertTrue(app.buttons["Resume story playback"].waitForExistence(timeout:8))
+        XCTAssertTrue(caption.exists)
         capture(app,"updates-native-exact-history-replay")
         close.tap();XCTAssertTrue(second.waitForExistence(timeout:10))
+    }
+    @MainActor func testMediaSourceChoiceIsExplicitAndCancellingKeepsDraft()throws {
+        let app=try openFeed();app.buttons["updates-feed-write"].tap()
+        let body=app.descendants(matching:.any)["updates-draft-body"]
+        XCTAssertTrue(body.waitForExistence(timeout:8));body.tap();body.typeText("Still a draft.")
+        let add=app.buttons["Add photos or video"];XCTAssertTrue(add.waitForExistence(timeout:8))
+        if !add.isHittable{app.swipeUp()};add.tap()
+        XCTAssertTrue(app.buttons["Choose from Photos"].waitForExistence(timeout:6))
+        XCTAssertTrue(app.buttons["Browse Files"].exists)
+        app.buttons["Cancel"].tap()
+        XCTAssertEqual(body.value as? String,"Still a draft.")
+        XCTAssertTrue(app.buttons["updates-confirm-part"].isEnabled)
     }
     @MainActor func testNativeEmojiPickerAppendsOnlyToChosenPart()throws {
         let app=try openFeed();app.buttons["updates-feed-write"].tap()
