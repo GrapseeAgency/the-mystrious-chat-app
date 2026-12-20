@@ -1,0 +1,58 @@
+{
+  "guards": {
+    "basal_pedicel_rule": "Native Cherry | pedicel material triangles with a vertex within 20 mm of the exact selected station.",
+    "camera_changed": false,
+    "evaluated_composite_unchanged_sha256": "a331bcb89a0a9f1cdfe97e0b9b33d6fb5d2b00673735a8ff9ff4d379e8d4997b",
+    "intersection_rule": "BVHTree.overlap of native evaluated world-space triangle surfaces, epsilon 0, not vertex proximity or volumes.",
+    "master_modified": false,
+    "native_evaluation_observed_wall_s": 16.573,
+    "native_evaluation_wall_cap_s": 300,
+    "rendered": false,
+    "saved_blend": false,
+    "wood_provenance_rule": "Fully axis-owned original faces only; temporary Face labels carried through evaluation and removed. No inferred bridge faces."
+  },
+  "master": {
+    "bytes": 79585745,
+    "commit": "feb2463f41565ba92db3097afa7a03dc11479f08",
+    "path": "assets/tree-birds/tree/reconstruction/r10/blossom/Master/Yoshino-R10-Nursery-Cork-Studio.blend",
+    "sha256": "65a8d5cb9feba69f8ed11c8cd3019bae9f7d791fadd524e36570f517f31922c2"
+  },
+  "native_sample": {
+    "bank": "Fan | clustered flowers",
+    "blender": "4.3.2",
+    "frame": 1374,
+    "instance_persistent_id": [
+      450,
+      2147483647,
+      2147483647,
+      2147483647,
+      2147483647,
+      2147483647,
+      2147483647,
+      2147483647
+    ],
+    "original_composite": "Fan 01 | B03",
+    "scene": "Fork / Yoshino",
+    "selected_instance_prototype": "Cluster 05 | 3 flowers",
+    "station": 450,
+    "stored_parent": "B03",
+    "view_layer": "ViewLayer",
+    "wood_axes": [
+      100,
+      98,
+      0
+    ]
+  },
+  "reproduction": {
+    "script": "verify_studio_f1374_fan450_seating.py",
+    "sha256": "cc0dfe046adb87ac782f64b64511c0cff0ecd5c9035b13153a80c11e3ffab783",
+    "validation": "Standalone adaptation syntax and unchanged core operations verified offline; original native audit produced the recorded counts."
+  },
+  "schema": "yoshino-studio-f1374-fan450-native-seating-v1",
+  "scope": "Positive triangle pairs at one native frame only. Does not measure the next junction outside this composite, any surface visibility, shot composition, motion, or app behavior.",
+  "triangle_overlap_pairs": {
+    "100_to_98": 25,
+    "98_to_0": 54,
+    "basal_pedicel_to_100": 26
+  }
+}
