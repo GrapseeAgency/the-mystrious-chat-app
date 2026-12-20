@@ -1,0 +1,119 @@
+name: Check native Wisteria R11 two-view stills
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r11-wisteria-two-view-visual-pilot.yml']
+permissions:
+  contents: read
+concurrency:
+  group: tree-r9-actual-main-publication
+  cancel-in-progress: false
+jobs:
+  evidence:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    env:
+      MASTER: assets/tree-birds/tree/reconstruction/r10/wisteria/Master/Wisteria-R10-Living-Bark.blend
+      ROOT: assets/tree-birds/tree/reconstruction/r11/wisteria
+    steps:
+      - name: Read exact signed R10 source and approved R11 two-view proof
+        timeout-minutes: 3
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '${{ github.sha }}'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+            /assets/tree-birds/tree/reconstruction/r10/wisteria/Master/Wisteria-R10-Living-Bark.blend
+            /assets/tree-birds/tree/reconstruction/r11/wisteria/Audit/Wisteria-R11-Two-Fixed-Shots.geometry.json
+            /assets/tree-birds/tree/reconstruction/r11/wisteria/Audit/Wisteria-R11-Two-Fixed-Shots.early-cut.geometry.json
+            /assets/tree-birds/tree/reconstruction/r11/wisteria/Audit/Wisteria-R11-Two-Fixed-Shots.receipt.json
+            /assets/tree-birds/tree/reconstruction/r11/wisteria/Source/verify_earlier_cut_native.py
+            /assets/tree-birds/tree/reconstruction/r11/wisteria/Source/render_verified_two_view_native.py
+            /assets/tree-birds/tree/reconstruction/r11/wisteria/Source/review_verified_two_view_native.py
+      - name: Verify byte identities and build the signed offline Blender runtime
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/wisteria-r11-native-visual"
+          historical=assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+          mkdir -p "$base/input" "$base/output/work" "$base/docker"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          pin() { test "$(git hash-object --no-filters "$2")" = "$1"; }
+          pin d76bfe212e2d30a52f38ba416b2b11771add8e8d "$MASTER"
+          pin 0a8099dcdebbd979d68df66c19e1918063b63dbf "$historical"
+          pin b385334172b3d92d944667d8e9130b5988768d10 "$ROOT/Audit/Wisteria-R11-Two-Fixed-Shots.geometry.json"
+          pin 3839f5405a73aba3afe827410798d2351321a00c "$ROOT/Audit/Wisteria-R11-Two-Fixed-Shots.early-cut.geometry.json"
+          pin ff6342f16c625e45a7f8e638f1fdbc3b3831e901 "$ROOT/Audit/Wisteria-R11-Two-Fixed-Shots.receipt.json"
+          pin 839b5a42c7aa19202bf28a72ab2be3abe06460a0 "$ROOT/Source/verify_earlier_cut_native.py"
+          pin 683f2ebbe0c1461eda1ab5246707691d6102ad3f "$ROOT/Source/render_verified_two_view_native.py"
+          pin a1a2be7834bf0ce97385bc6a50f506b5f08e03eb "$ROOT/Source/review_verified_two_view_native.py"
+          test "$(stat -c %s "$MASTER")" = 104719949
+          printf '%s  %s\n' \
+            89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5 "$MASTER" \
+            253dfc6b8a23b028e7797f7b75817da4963f3c69638c9a668d177a434aafe28c "$ROOT/Audit/Wisteria-R11-Two-Fixed-Shots.early-cut.geometry.json" \
+            86e7be390620f20c48e87b5daa044ee6887f67235badc1a417ad996730ba2d47 "$ROOT/Audit/Wisteria-R11-Two-Fixed-Shots.geometry.json" \
+            | sha256sum --check --strict
+          cp "$MASTER" "$base/input/wisteria-r10.blend"
+          cp "$ROOT/Audit/Wisteria-R11-Two-Fixed-Shots.early-cut.geometry.json" "$base/input/geometry.json"
+          cp "$ROOT/Audit/Wisteria-R11-Two-Fixed-Shots.geometry.json" "$base/input/prior-geometry.json"
+          cp "$ROOT/Source/render_verified_two_view_native.py" "$base/input/render.py"
+          cp "$ROOT/Source/review_verified_two_view_native.py" "$base/input/review.py"
+          cp "$historical" "$base/docker/Dockerfile"
+          printf '%s\n' 'RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-pil=11.1.0-5+deb13u4' >>"$base/docker/Dockerfile"
+          docker build --tag wisteria-r11-pilot:trixie "$base/docker"
+      - name: Pilot exact adjacent cut frames and only then admit six true native witnesses
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/wisteria-r11-native-visual"
+          total="$(awk '$1=="MemTotal:" { print $2 }' /proc/meminfo)"
+          avail="$(awk '$1=="MemAvailable:" { print $2 }' /proc/meminfo)"
+          printf 'WISTERIA_R11_HOST_MEMORY_KIB total=%s available=%s\n' "$total" "$avail"
+          test "$total" -ge 14680064  # 14 GiB actual host memory.
+          test "$avail" -ge 12582912  # 12 GiB free before an 11 GiB no-swap container.
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --memory=11g --memory-swap=11g --cpus=2 --user "$(id -u):$(id -g)" \
+            --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --env OMP_NUM_THREADS=2 --env MALLOC_ARENA_MAX=2 \
+            --tmpfs /tmp:rw,size=512m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/output,dst=/output" \
+            wisteria-r11-pilot:trixie bash -euo pipefail -c '
+              test ! -e /output/admitted
+              test "$(cat /sys/fs/cgroup/memory.max)" = 11811160064
+              test "$(cat /sys/fs/cgroup/memory.swap.max)" = 0
+              trap "cat /sys/fs/cgroup/memory.events 2>/dev/null || true; printf \"WISTERIA_R11_CONTAINER_PEAK_BYTES \"; cat /sys/fs/cgroup/memory.peak 2>/dev/null || true" EXIT
+              render() {
+                timeout --kill-after=12s 125s blender --background --factory-startup --disable-autoexec -t 2 \
+                  /input/wisteria-r10.blend --python-exit-code 17 --python /input/render.py -- \
+                  /output/work /input/geometry.json /input/prior-geometry.json "$1" "$2"
+              }
+              # A fresh Blender process per frame; no cached scene BVHs and
+              # no concurrent masters. The two pilot dates straddle the cut.
+              render 736 pilot
+              render 737 pilot
+              python3 /input/review.py /output/work pilot
+              for f in 714 726 751 759; do render "$f" follow; done
+              python3 /input/review.py /output/work all
+            '
+          test "$(find "$base/output/admitted" -maxdepth 1 -type f | wc -l)" = 19
+          test "$(find "$base/output/admitted" -maxdepth 1 -name '*.native.png' | wc -l)" = 6
+          test "$(find "$base/output/admitted" -maxdepth 1 -name '*-ID.png' | wc -l)" = 12
+          jq -e '.pilot_pair==[736,737] and .all_native_samples==[714,726,736,737,751,759] and .accepted_cut==737' \
+            "$base/output/admitted/Wisteria-R11-Two-Fixed-Shots.native-witness.json" >/dev/null
+          printf 'Six verified, sampled native frames; no continuous clip or master changes.\n' >>"$GITHUB_STEP_SUMMARY"
+      - name: Retain only the admitted signed native stills, actual IDs and receipt
+        if: success()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Wisteria-R11-two-fixed-view-native-witnesses
+          path: '${{ runner.temp }}/wisteria-r11-native-visual/output/admitted/'
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
