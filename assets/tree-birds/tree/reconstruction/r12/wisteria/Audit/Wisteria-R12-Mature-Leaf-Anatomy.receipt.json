@@ -1,0 +1,415 @@
+{
+  "schema": "anuxeve-wisteria-native-mature-leaf-anatomy-evidence-v1",
+  "decision": "Keep existing compound leaf anatomy and original render-level modifier. No new template or serif/serration is justified by the tested native sample.",
+  "species_baseline": "Wisteria floribunda; source is an artist specimen with no accession identity. The genus-level observation that the terminal is often largest is not a cultivar rule.",
+  "references": {
+    "botanical_species_entire_margin_and_count": "https://landscapeplants.oregonstate.edu/plants/wisteria-floribunda",
+    "odd_pinnate_entire_wavy_usda_field_guide": "https://research.fs.usda.gov/treesearch/download/40123.pdf#page=135",
+    "horticultural_flora_opposite_pairs_single_apical_leaflet": "https://hortflora.rbg.vic.gov.au/taxon/ad97285c-5340-11e7-b82b-005056b0018f",
+    "dawes_shiro_noda_cultivar_comparison_only": "https://dawesarb.arboretumexplorer.org/taxon-29217.aspx",
+    "kpu_species_leaflet_size_variability": "https://plantdatabase.kpu.ca/plant/wifl"
+  },
+  "source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "source_commit": "132e22928a3ee7e3981af66b7e35f8f9a3cb076b",
+  "runtime": "Blender 4.3.2",
+  "native_scene": "Ochiba • Japanese wisteria",
+  "one_native_frame": 832,
+  "scope": "One actual green mature scene pose, 12 connected material-partitioned leaves from six original woody shoulders. No footage or app claim.",
+  "max_contact_interpretation": "Unsigned closest native leaf mesh vertex to its own evaluated stem, not signed penetration or contact-force proof.",
+  "likely_canopy_leaf_actors_named_with_shoulder_parent": 385,
+  "original_leaf_and_owning_wood_coevaluated_by_shoulder": {
+    "arm0": 70,
+    "arm1": 70,
+    "arm2": 63,
+    "arm3": 75,
+    "arm4": 55,
+    "arm5": 31
+  },
+  "native_subsample": {
+    "compound_leaf_count": 12,
+    "by_leaflet_count": {
+      "17": 3,
+      "15": 5,
+      "19": 4
+    },
+    "laminae": 202,
+    "all_lateral_pairs_have_opposite_sign_and_single_axial_terminal": true,
+    "all_laminae_width_broaden_and_narrow_without_over_5pct_reversal": true,
+    "full_leaf_measured_along_route_mm_min_median_max": [
+      242.72965830658026,
+      332.83589311617095,
+      413.17397172315754
+    ],
+    "leaflet_centerline_length_mm_min_median_max": [
+      44.12106782291951,
+      75.31752523909103,
+      112.54974804374989
+    ],
+    "leaflet_max_width_mm_min_median_max": [
+      17.073519361356905,
+      29.635440086314457,
+      46.05328422869049
+    ],
+    "terminal_to_longest_lateral_ratio_min_median_max": [
+      0.6329615071636239,
+      0.6798568258114972,
+      0.7647750450770416
+    ],
+    "terminal_direction_error_deg_min_median_max": [
+      0.001146936459061969,
+      0.012577424284340083,
+      0.06744003010284819
+    ],
+    "maximum_native_leaflet_rib_root_to_rachis_mm": 5.03764256024713e-05,
+    "only_tested_color_scope": "Original green object inputs, material slots plus linked Principled/translucent nodes in the native mesh. Not a rendered color sample.",
+    "native_lamina_material": "06 · Chlorophyll → straw · individual timing",
+    "native_midrib_material": "07 · Leaf midrib"
+  },
+  "original_subsurf_test": {
+    "all_raw_mesh_margin_sides_screened_offline": 404,
+    "raw_sides_with_interior_turn_gt50_and_adjacent_chord_offset_gt3mm": 10,
+    "worst_raw_turn_deg": 58.390546762273594,
+    "native_modifier_settings": {
+      "subdivision_type": "CATMULL_CLARK",
+      "quality": 3,
+      "uv_smooth": "PRESERVE_BOUNDARIES",
+      "boundary_smooth": "ALL",
+      "use_limit_surface": true,
+      "use_creases": true,
+      "use_custom_normals": false,
+      "show_only_control_edges": true,
+      "levels": 1,
+      "render_levels": 2,
+      "show_viewport": false,
+      "show_render": true
+    },
+    "detached_single_leaf_native_render_level_fixture_only": {
+      "source_master_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+      "modifier_fixture_sha256": "2618c0c7e232afe7c0b7ecb3e2ee921ff22ed70b9bcf0e3eac136caa6cae8c9e",
+      "original_native_leaf": "A · arm2.side2.shoot0__n5__leaf__9",
+      "sampled_lamina_index_zero_based": 6,
+      "existing_native_render_level": 2,
+      "baseline_raw": {
+        "lamina_perimeter_segments": 22,
+        "local_corner_section_curve_vertices": 1,
+        "largest_individual_outline_turn_degrees": 58.390546762273594,
+        "nearest_point_to_raw_corner_mm": 0.0,
+        "measured_projected_lamina_area_mm2": 2117.6165450048693
+      },
+      "same_native_existing_subsurf_detached_geometry": {
+        "lamina_perimeter_segments": 88,
+        "local_corner_section_curve_vertices": 9,
+        "largest_individual_outline_turn_degrees": 14.94682864975657,
+        "nearest_point_to_raw_corner_mm": 2.770003504951204,
+        "measured_projected_lamina_area_mm2": 2076.4279267365096
+      },
+      "note": "Same baseline SVD plane and same longitudinal side window for both boundaries. Geometry evidence only; never rendered, no source modifier changes."
+    },
+    "no_render": true,
+    "no_author_settings_change": true
+  },
+  "evidence_sha256": {
+    "mature-native-meshes.json": "5d6a9180b4b138d39ed05c45a6d2dd1711c43f7709436b1d57af33c7f6bbf955",
+    "mature-leaf-anatomy-full.scratch.json": "1ff68722332651635378d234ff10da2d91296512989e7305adaa3303731d323c",
+    "native-existing-subsurf.json": "2618c0c7e232afe7c0b7ecb3e2ee921ff22ed70b9bcf0e3eac136caa6cae8c9e",
+    "mature-outline-comparison.scratch.json": "160611c3a84ec7a1d2ed8558caeb571bb9c2d07078b8de4f167e7af520d7b0d8"
+  },
+  "source_producer_sha256": {
+    "extract_native_leaf_anatomy.scratch.py": "b49ad212ed4921352e136dde027f8a04b12877ebbdd7c2cfec8ef7acbe3bd000",
+    "check_compound_leaf_topology.scratch.py": "84982a29a13687f0cab09193ab6dd094d596ed0d0ca2f24c1f0dee27a3a3ede0",
+    "check_existing_subsurf_fixture.scratch.py": "f7bf6abbdee37e6646ef5d68a9bc5d235d8c31d7b80faefdd967cb3d0ee5bac0",
+    "compare_existing_subsurf_outline.scratch.py": "56448be9105cb9a4ea526f121e2f6db46e35b11504302dda690ea61a7856ffe2"
+  },
+  "actual_master_saved": false,
+  "visual_render_performed": false,
+  "records": [
+    {
+      "leaf": "A · arm0.side0__n3__leaf__9",
+      "wood": "A · arm0.side0",
+      "whole_leaf_route_length_mm": 337.44389250344545,
+      "petiole_and_rachis_length_mm": 280.45818188469525,
+      "leaflet_count": 17,
+      "opposite_pairs": 8,
+      "terminal_vein_axial_alignment_degrees": 0.001146936459061969,
+      "minimum_surface_to_same_wood_mm": 2.1290427539497614,
+      "native_local_geometry_sha256": "a7b4f29027316b2bd9d4f331333c9c57e760ffd742f1f682e00f568c36ce7d76",
+      "native_owning_wood_evaluated_sha256": "a6bb3b8d830b6eb3f95b2cab249d63cdf91cd0763582d38fecd21dd3f981bc93",
+      "terminal_length_vs_longest_lateral": 0.6469434438635301,
+      "maximum_leaflet_midrib_root_to_rachis_mm": 3.473032966472777e-05,
+      "original_green_object_rgb_input": [
+        0.06305902451276779,
+        0.21203702688217163,
+        0.03422529250383377
+      ],
+      "leaflet_length_range_mm": [
+        55.905490894395896,
+        90.31686559271067
+      ],
+      "leaflet_width_monotonic_shape_matches": 17
+    },
+    {
+      "leaf": "A · arm0.side2.shoot1__n3__leaf__9",
+      "wood": "A · arm0.side2.shoot1",
+      "whole_leaf_route_length_mm": 357.3918259771498,
+      "petiole_and_rachis_length_mm": 293.4485594296359,
+      "leaflet_count": 17,
+      "opposite_pairs": 8,
+      "terminal_vein_axial_alignment_degrees": 0.007760973625861943,
+      "minimum_surface_to_same_wood_mm": 0.08247150981333107,
+      "native_local_geometry_sha256": "200a8159ea6674ce5e53db742e9ab31fea068969df212869644fcd12eaddd714",
+      "native_owning_wood_evaluated_sha256": "fbada457946e17331f67d506bacdb57b1e9042bb669ae1322972101314d9cf04",
+      "terminal_length_vs_longest_lateral": 0.747120030849573,
+      "maximum_leaflet_midrib_root_to_rachis_mm": 3.449868428635592e-05,
+      "original_green_object_rgb_input": [
+        0.045598939061164856,
+        0.20723789930343628,
+        0.031380508095026016
+      ],
+      "leaflet_length_range_mm": [
+        67.21872871612389,
+        90.63649719207267
+      ],
+      "leaflet_width_monotonic_shape_matches": 17
+    },
+    {
+      "leaf": "A · arm1.side0__n3__leaf__9",
+      "wood": "A · arm1.side0",
+      "whole_leaf_route_length_mm": 242.72965830658026,
+      "petiole_and_rachis_length_mm": 198.2868233576938,
+      "leaflet_count": 15,
+      "opposite_pairs": 7,
+      "terminal_vein_axial_alignment_degrees": 0.011667185047070245,
+      "minimum_surface_to_same_wood_mm": 1.9914803560823202,
+      "native_local_geometry_sha256": "1ffa08fcb00f1542958d4984c5bcee48a73d7c0f41691d692dbf0c61122499e8",
+      "native_owning_wood_evaluated_sha256": "44ce9f2433d3069988f4435028e8b523f27740484138f787485ca35786540da9",
+      "terminal_length_vs_longest_lateral": 0.6810304963942663,
+      "maximum_leaflet_midrib_root_to_rachis_mm": 2.2058293629719448e-05,
+      "original_green_object_rgb_input": [
+        0.06390530616044998,
+        0.21287459135055542,
+        0.034855376929044724
+      ],
+      "leaflet_length_range_mm": [
+        44.12106782291951,
+        65.62546303742496
+      ],
+      "leaflet_width_monotonic_shape_matches": 15
+    },
+    {
+      "leaf": "A · arm1.side2.shoot1__n3__leaf__9",
+      "wood": "A · arm1.side2.shoot1",
+      "whole_leaf_route_length_mm": 328.2278937288965,
+      "petiole_and_rachis_length_mm": 269.4426740542137,
+      "leaflet_count": 17,
+      "opposite_pairs": 8,
+      "terminal_vein_axial_alignment_degrees": 0.007465143873410895,
+      "minimum_surface_to_same_wood_mm": 0.12707459973171353,
+      "native_local_geometry_sha256": "236d6d5e85afd326569746802ca72f18fa7e329d67a9d24a94ce785ac1b9d140",
+      "native_owning_wood_evaluated_sha256": "cf45569dc02ebacdbac2016e7649f2fd9c2fdbb63f34ce77f2f7ed8be2ee4d41",
+      "terminal_length_vs_longest_lateral": 0.6741492333500472,
+      "maximum_leaflet_midrib_root_to_rachis_mm": 2.9950962832380373e-05,
+      "original_green_object_rgb_input": [
+        0.050109464675188065,
+        0.18945254385471344,
+        0.02997969463467598
+      ],
+      "leaflet_length_range_mm": [
+        58.32250694390531,
+        86.51275423704556
+      ],
+      "leaflet_width_monotonic_shape_matches": 17
+    },
+    {
+      "leaf": "A · arm2.side0.shoot1__n1__leaf__9",
+      "wood": "A · arm2.side0.shoot1",
+      "whole_leaf_route_length_mm": 326.21894079745283,
+      "petiole_and_rachis_length_mm": 265.7904616034707,
+      "leaflet_count": 15,
+      "opposite_pairs": 7,
+      "terminal_vein_axial_alignment_degrees": 0.015423924998609883,
+      "minimum_surface_to_same_wood_mm": 0.16048485122155398,
+      "native_local_geometry_sha256": "a66909070b5741c428b9983ffda56e5e61a3a8d6dc7c7359e65fb2cf2405b82c",
+      "native_owning_wood_evaluated_sha256": "43aabd630e3e0a4c07ddeef13149575ed50834356ecfc2fc3e2268fea9f4e498",
+      "terminal_length_vs_longest_lateral": 0.7647750450770416,
+      "maximum_leaflet_midrib_root_to_rachis_mm": 3.975525260587865e-05,
+      "original_green_object_rgb_input": [
+        0.0574190691113472,
+        0.22216948866844177,
+        0.037013180553913116
+      ],
+      "leaflet_length_range_mm": [
+        60.61061737796166,
+        82.33987197917384
+      ],
+      "leaflet_width_monotonic_shape_matches": 15
+    },
+    {
+      "leaf": "A · arm2.side2.shoot0__n5__leaf__9",
+      "wood": "A · arm2.side2.shoot0",
+      "whole_leaf_route_length_mm": 413.17397172315754,
+      "petiole_and_rachis_length_mm": 344.03027065339137,
+      "leaflet_count": 19,
+      "opposite_pairs": 9,
+      "terminal_vein_axial_alignment_degrees": 0.06744003010284819,
+      "minimum_surface_to_same_wood_mm": 0.2786055556498468,
+      "native_local_geometry_sha256": "19c8d54b4d8ff780ff3ad32b65bf27eae797b77e912a7ce5865a164bf86a4453",
+      "native_owning_wood_evaluated_sha256": "5470cff9be7780029c3651702fd529de4032330130e7b20dd0fac606560b4dc3",
+      "terminal_length_vs_longest_lateral": 0.7291915047186623,
+      "maximum_leaflet_midrib_root_to_rachis_mm": 4.623364692581562e-05,
+      "original_green_object_rgb_input": [
+        0.05744839087128639,
+        0.23895128071308136,
+        0.041060954332351685
+      ],
+      "leaflet_length_range_mm": [
+        70.77424092607542,
+        107.19577364787067
+      ],
+      "leaflet_width_monotonic_shape_matches": 19
+    },
+    {
+      "leaf": "A · arm3.side0.shoot1__n4__leaf__9",
+      "wood": "A · arm3.side0.shoot1",
+      "whole_leaf_route_length_mm": 400.0834486446798,
+      "petiole_and_rachis_length_mm": 327.9967199583916,
+      "leaflet_count": 19,
+      "opposite_pairs": 9,
+      "terminal_vein_axial_alignment_degrees": 0.03856850841796225,
+      "minimum_surface_to_same_wood_mm": 0.028791650038328953,
+      "native_local_geometry_sha256": "ce405556489e0147cc104287c83e82a9f6abb050df9b9ef0a0db5f11c1a427c1",
+      "native_owning_wood_evaluated_sha256": "d1590fa11aad78439d5e789ea5934f029ec916c0763d7268768dde268dc18d0a",
+      "terminal_length_vs_longest_lateral": 0.7497184937445632,
+      "maximum_leaflet_midrib_root_to_rachis_mm": 3.490928843313957e-05,
+      "original_green_object_rgb_input": [
+        0.04036455601453781,
+        0.14071698486804962,
+        0.01948394626379013
+      ],
+      "leaflet_length_range_mm": [
+        75.41355077672421,
+        109.15148342224215
+      ],
+      "leaflet_width_monotonic_shape_matches": 19
+    },
+    {
+      "leaf": "A · arm3.side2.shoot1__n0__leaf__9",
+      "wood": "A · arm3.side2.shoot1",
+      "whole_leaf_route_length_mm": 409.7155345546713,
+      "petiole_and_rachis_length_mm": 339.5208660160324,
+      "leaflet_count": 19,
+      "opposite_pairs": 9,
+      "terminal_vein_axial_alignment_degrees": 0.055114454828700164,
+      "minimum_surface_to_same_wood_mm": 0.13039654004387558,
+      "native_local_geometry_sha256": "3a6abb3bf04e1a83cee61deb6b05c1a84a4f76bcfb8fc40c7b33af849099404e",
+      "native_owning_wood_evaluated_sha256": "90eb24859c43ca7d58ac700551f7de6ae29184ab53f5f9dcddaded40ad3ceaa1",
+      "terminal_length_vs_longest_lateral": 0.6683400097192405,
+      "maximum_leaflet_midrib_root_to_rachis_mm": 5.03764256024713e-05,
+      "original_green_object_rgb_input": [
+        0.06029251217842102,
+        0.21355558931827545,
+        0.0350702665746212
+      ],
+      "leaflet_length_range_mm": [
+        71.48691256971587,
+        112.54974804374989
+      ],
+      "leaflet_width_monotonic_shape_matches": 19
+    },
+    {
+      "leaf": "A · arm4.side0.shoot1__n6__leaf__9",
+      "wood": "A · arm4.side0.shoot1",
+      "whole_leaf_route_length_mm": 268.3598459885884,
+      "petiole_and_rachis_length_mm": 220.32667532564628,
+      "leaflet_count": 15,
+      "opposite_pairs": 7,
+      "terminal_vein_axial_alignment_degrees": 0.0077022167815973056,
+      "minimum_surface_to_same_wood_mm": 0.02553505328251049,
+      "native_local_geometry_sha256": "aff9111f36fd96d926603211b27ffa6e4aa987d763a19c02d3e579b76221f045",
+      "native_owning_wood_evaluated_sha256": "2dc331ed155242d3ebcf1df73ea548ae3e33deea97ce9e7c983069f444eb12ba",
+      "terminal_length_vs_longest_lateral": 0.676210395386522,
+      "maximum_leaflet_midrib_root_to_rachis_mm": 2.43841348097582e-05,
+      "original_green_object_rgb_input": [
+        0.0683150440454483,
+        0.23235242068767548,
+        0.037867605686187744
+      ],
+      "leaflet_length_range_mm": [
+        50.20260733379994,
+        74.24110554393965
+      ],
+      "leaflet_width_monotonic_shape_matches": 15
+    },
+    {
+      "leaf": "A · arm4.side2__n0__leaf__9",
+      "wood": "A · arm4.side2",
+      "whole_leaf_route_length_mm": 401.1205987669332,
+      "petiole_and_rachis_length_mm": 332.24674956805006,
+      "leaflet_count": 19,
+      "opposite_pairs": 9,
+      "terminal_vein_axial_alignment_degrees": 0.040972678721551366,
+      "minimum_surface_to_same_wood_mm": 1.592392916791141,
+      "native_local_geometry_sha256": "e7a0e6982a0f014c9eee6db2a3ea6f1020b89d2dfb145d4313befabf5e54b8a4",
+      "native_owning_wood_evaluated_sha256": "21175659d25f2272c4b4708f2501f1c585e062f9f0b4aa0d23a0de5da1e6f03e",
+      "terminal_length_vs_longest_lateral": 0.6786831552287282,
+      "maximum_leaflet_midrib_root_to_rachis_mm": 3.593140591115509e-05,
+      "original_green_object_rgb_input": [
+        0.0527685210108757,
+        0.21996740996837616,
+        0.03686176612973213
+      ],
+      "leaflet_length_range_mm": [
+        71.60985935768427,
+        107.34522528368016
+      ],
+      "leaflet_width_monotonic_shape_matches": 19
+    },
+    {
+      "leaf": "A · arm5.side0__n4__leaf__9",
+      "wood": "A · arm5.side0",
+      "whole_leaf_route_length_mm": 260.7033993007369,
+      "petiole_and_rachis_length_mm": 212.9105280411236,
+      "leaflet_count": 15,
+      "opposite_pairs": 7,
+      "terminal_vein_axial_alignment_degrees": 0.013487663521609922,
+      "minimum_surface_to_same_wood_mm": 0.3068963414989412,
+      "native_local_geometry_sha256": "0f034ef9bb3c092fa759ff9293feab88e726c4d5379cb4f67aa12035ad29b63f",
+      "native_owning_wood_evaluated_sha256": "9cf248f07ef381049bf3619d5edc6f1315757eaf5451e5d238ad9ec17502fbbb",
+      "terminal_length_vs_longest_lateral": 0.6329615071636239,
+      "maximum_leaflet_midrib_root_to_rachis_mm": 2.1877602442624555e-05,
+      "original_green_object_rgb_input": [
+        0.05851937457919121,
+        0.22256939113140106,
+        0.0360700786113739
+      ],
+      "leaflet_length_range_mm": [
+        47.811386551704075,
+        77.08808691207446
+      ],
+      "leaflet_width_monotonic_shape_matches": 15
+    },
+    {
+      "leaf": "A · arm5.side2__n6__leaf__9",
+      "wood": "A · arm5.side2",
+      "whole_leaf_route_length_mm": 261.5459124668297,
+      "petiole_and_rachis_length_mm": 213.17224860233304,
+      "leaflet_count": 15,
+      "opposite_pairs": 7,
+      "terminal_vein_axial_alignment_degrees": 0.004749165081904305,
+      "minimum_surface_to_same_wood_mm": 0.5067675374448299,
+      "native_local_geometry_sha256": "439b216f23a230c82fc2f373e7ac7bccfa0b6ae12c9aa06499f4a61e86de8d23",
+      "native_owning_wood_evaluated_sha256": "8666a0c7225abc1be83a20c76cdd2603dfd98f7b115aec0f97806e58494b15de",
+      "terminal_length_vs_longest_lateral": 0.7573045920354666,
+      "maximum_leaflet_midrib_root_to_rachis_mm": 1.9738957191477562e-05,
+      "original_green_object_rgb_input": [
+        0.0545087493956089,
+        0.18814058601856232,
+        0.029610401019454002
+      ],
+      "leaflet_length_range_mm": [
+        49.08741927845387,
+        69.18534629470983
+      ],
+      "leaflet_width_monotonic_shape_matches": 15
+    }
+  ]
+}
