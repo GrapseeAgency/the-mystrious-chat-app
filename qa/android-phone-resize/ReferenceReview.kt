@@ -2,6 +2,7 @@ package app.pulse.android
 
 import android.content.Context
 import app.pulse.data.local.ConversationEntity
+import app.pulse.data.local.DraftEntity
 import app.pulse.data.local.MessageEntity
 import app.pulse.data.local.PulseDatabase
 import app.pulse.domain.model.*
@@ -127,6 +128,8 @@ internal object ReferenceReview {
                 lastMessagePreview=null,lastMessageAuthorName=null,lastMessageKind=null,lastActivityAt=now.minusSeconds(42000).toString()),
         ))
         db.messageDao().upsertAll(groupFeed)
+        // Synthetic offline fixture only. The native composer restores it through the ordinary Room draft DAO.
+        db.draftDao().upsert(DraftEntity(CREW, "QA draft keep this unsent", now.toString()))
     }
 
     fun repository(ctx: Context, base: PulseRepository): PulseRepository {

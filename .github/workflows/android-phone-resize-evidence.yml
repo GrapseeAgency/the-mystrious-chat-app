@@ -16,7 +16,7 @@ jobs:
       - name: Check out exact QA commit without persistent credentials
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 7
+          fetch-depth: 8
           persist-credentials: false
           sparse-checkout: |
             apps/android
@@ -129,15 +129,39 @@ jobs:
           python3 qa/android-phone-resize/capture.py --apk-sha256 "$PHONE_QA_APK_SHA256" --source "$RUNNER_TEMP/android-phone-source.json" --output "$RUNNER_TEMP/android-phone-pngs"
           test "$(find "$RUNNER_TEMP/android-phone-pngs" -maxdepth 1 -name '*.png' -type f | wc -l)" = 4
           test -f "$RUNNER_TEMP/android-phone-pngs/receipt.json"
-      - name: Upload only untouched PNGs and technical provenance
+      - name: Classify individually verified originals
+        id: frame-check
+        if: ${{ always() && !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'FRAME_CHECK'
+          import hashlib, json, os, pathlib
+          d=pathlib.Path(os.environ["RUNNER_TEMP"])/"android-phone-pngs"
+          receipt=d/"receipt.json"
+          if receipt.is_file():
+              proof=json.loads(receipt.read_text())
+              assert proof["sourceCommit"]==os.environ["GITHUB_SHA"]
+              assert proof["apkSha256UsedForAll"]==os.environ["PHONE_QA_APK_SHA256"]
+              expected_names={f"{p}-ime-{k}.png" for p in ("compact","large") for k in ("open","closed")}
+              frames=[profile[key] for profile in proof["profiles"] for key in ("keyboardOpen","keyboardClosed") if key in profile]
+              names={frame["name"] for frame in frames}
+              assert len(frames)==len(names)==proof["verifiedFrameCount"] and 1<=len(names)<=4
+              assert names<=expected_names and {f.name for f in d.iterdir()}==names|{"receipt.json"}
+              assert proof["complete"] == (len(frames)==4)
+              for frame in frames:
+                  data=(d/frame["name"]).read_bytes()
+                  assert len(data)==frame["bytes"] and hashlib.sha256(data).hexdigest()==frame["sha256"]
+              with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+                  print("kind="+("complete" if proof["complete"] else "partial"),file=f)
+          FRAME_CHECK
+      - name: Upload only individually verified originals and technical provenance
+        if: ${{ always() && !cancelled() && steps.frame-check.outputs.kind != '' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Android-generic-AOSP-native-resize-PNGs-${{ github.run_id }}
+          name: Android-generic-AOSP-native-resize-PNGs-${{ github.run_id }}-${{ steps.frame-check.outputs.kind }}
           path: |
-            ${{ runner.temp }}/android-phone-pngs/compact-ime-open.png
-            ${{ runner.temp }}/android-phone-pngs/compact-ime-closed.png
-            ${{ runner.temp }}/android-phone-pngs/large-ime-open.png
-            ${{ runner.temp }}/android-phone-pngs/large-ime-closed.png
+            ${{ runner.temp }}/android-phone-pngs/*.png
             ${{ runner.temp }}/android-phone-pngs/receipt.json
           if-no-files-found: error
           retention-days: 3

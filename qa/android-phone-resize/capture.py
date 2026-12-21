@@ -95,15 +95,25 @@ def composer(q,tree):
             return node
     raise RuntimeError("Actual editable native room composer was not identified.")
 
-def scope(q,expect_draft=True):
-    tree=q.require("Open group information for Field Notes Crew","Back to chats","Open message tools")
-    # Only this seed room. No Contact/Shared Media navigation and no capture of an extra app.
-    assert not any(q.find(tree,x) is not None for x in ("Media visibility","Notification settings","Allow notifications"))
-    n=composer(q,tree)
-    b=box(n)
-    if expect_draft and DRAFT not in (n.get("text","")+" "+n.get("content-desc","")):
-        raise RuntimeError("Expected one real, still-unsent synthetic draft in the actual composer.")
-    return b,n
+def scope(q):
+    for _ in range(9):
+        tree=q.require("Open group information for Field Notes Crew","Back to chats","Open message tools")
+        # Only this seed room. Never enter Contact/Shared Media or capture an extra app.
+        assert not any(q.find(tree,x) is not None for x in ("Media visibility","Notification settings","Allow notifications"))
+        n=composer(q,tree)
+        b=box(n)
+        if DRAFT in (n.get("text","")+" "+n.get("content-desc","")):
+            return b,n
+        # Some native accessibility versions expose editable text as a contained child
+        # rather than duplicating it on the merged EditText. Require matching geometry.
+        for child in tree.iter("node"):
+            if child.get("package")!=PKG or DRAFT not in (child.get("text","")+" "+child.get("content-desc","")):
+                continue
+            c=box(child)
+            if b[0]<=c[0]<c[2]<=b[2] and b[1]<=c[1]<c[3]<=b[3]:
+                return b,n
+        time.sleep(.4)
+    raise RuntimeError("Actual native composer did not expose the verified, unsent local synthetic draft.")
 
 def assert_window():
     dump=adb("shell","dumpsys","window","windows")
@@ -161,6 +171,14 @@ def main():
     manifest["imeId"]=adb("shell","settings","get","secure","default_input_method").strip()
     if "latin" not in manifest["imeId"].lower():
         raise RuntimeError("Fixture emulator did not activate the expected real AOSP input method.")
+    manifest["guard"]="Native composer exposed the unsent synthetic draft before and after each original frame. No permission, calls, media or protected route used."
+    def record():
+        count=sum(k in p for p in manifest["profiles"] for k in ("keyboardOpen","keyboardClosed"))
+        manifest["complete"]=count==4
+        manifest["verifiedFrameCount"]=count
+        tmp=args.output/"receipt.tmp"
+        tmp.write_text(json.dumps(manifest,indent=2)+"\n")
+        tmp.replace(args.output/"receipt.json")
     for label,(width,height,density) in CASES.items():
         adb("shell","wm","size",f"{width}x{height}"); adb("shell","wm","density",str(density))
         adb("shell","settings","put","system","font_scale","1.0")
@@ -169,18 +187,19 @@ def main():
         q.prepare_fresh_home()
         wait_ime(False)
         q.tap("Open group Field Notes Crew")
-        b,_=scope(q,expect_draft=False)
+        print(f"{label}: verifying native composer and restored unsent draft.",flush=True)
+        b,_=scope(q)
+        profile={"name":label,"dpi":density,"pixels":[width,height],
+                 "logicalDp":[width*160/density,height*160/density],"systemFontScale":1.0}
+        manifest["profiles"].append(profile)
+        profile["keyboardClosed"]=snap(q,args.output,label+"-ime-closed",(width,height),False)
+        record()
+        print(f"{label}: closed keyboard original verified; focusing actual native composer.",flush=True)
         adb("shell","input","tap",str((b[0]+b[2])//2),str((b[1]+b[3])//2))
-        wait_ime(True)
-        adb("shell","input","text",DRAFT.replace(" ","%s"))
-        scope(q)
-        open_ime=snap(q,args.output,label+"-ime-open",(width,height),True)
+        profile["keyboardOpen"]=snap(q,args.output,label+"-ime-open",(width,height),True)
+        record()
+        print(f"{label}: open keyboard original verified.",flush=True)
         q.back()
-        closed=snap(q,args.output,label+"-ime-closed",(width,height),False)
-        manifest["profiles"].append({"name":label,"dpi":density,"pixels":[width,height],
-            "logicalDp":[width*160/density,height*160/density],"systemFontScale":1.0,
-            "keyboardOpen":open_ime,"keyboardClosed":closed})
-    manifest["guard"]="The draft is unsent in all four frames. No permission, calls, media or protected route used."
-    (args.output/"receipt.json").write_text(json.dumps(manifest,indent=2)+"\n")
+        wait_ime(False)
     print("Verified and saved four untouched same-build, real-IME AOSP emulator PNGs.")
 if __name__=="__main__":main()

@@ -24,6 +24,9 @@ assert subprocess.run(["git","-C",str(ROOT),"merge-base","--is-ancestor",FIRST_Q
 assert set(git("diff","--name-only",FIRST_QA_COMMIT,"HEAD").splitlines()) == {
     ".github/workflows/android-phone-resize-evidence.yml",
     "qa/android-phone-resize/prepare.py",
+    "qa/android-phone-resize/capture.py",
+    "qa/android-phone-resize/manifest.json",
+    "qa/android-phone-resize/ReferenceReview.kt",
 }, "Unexpected change relative to the verified screenshot candidate."
 assert not git("status","--porcelain")
 for path, expected in manifest["product_pins"].items():
