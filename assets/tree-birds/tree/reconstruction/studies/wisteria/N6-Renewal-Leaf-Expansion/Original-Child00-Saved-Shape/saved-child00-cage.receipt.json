@@ -1,0 +1,93 @@
+{
+  "source": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "object": "Renewal · arm0.side0.shoot0 · 00",
+  "parent": "Whip · arm0.side0.shoot0",
+  "mesh": "arm5.side1__n2__leaf__9.002",
+  "scope": "saved cage only; not evaluated f1016 and not accepted input to fold_native_lamina",
+  "saved_object_has_modifier_list": true,
+  "saved_key_id_has_animation_data": true,
+  "awase_storage_scope": "MLoopCol, 4 opaque saved bytes per point; no vector/color decode",
+  "counts": {
+    "vertices": 1102,
+    "polygons": 878,
+    "corners": 3480
+  },
+  "face_roles": {
+    "07 · Leaf midrib": 402,
+    "06 · Chlorophyll → straw · individual timing": 476
+  },
+  "components_polygon_counts": {
+    "06 · Chlorophyll → straw · individual timing": [
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28
+    ],
+    "07 · Leaf midrib": [
+      62,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  "shape_keys_relative_and_stored_value_not_f1016": {
+    "Full form": [
+      0,
+      0.0
+    ],
+    "Folded primordium": [
+      0,
+      0.010428804904222488
+    ],
+    "Air · distal flex": [
+      0,
+      0.6002649664878845
+    ]
+  },
+  "full_fold_max_delta_mm": 106.06179943022723,
+  "nonzero_full_fold_vertices": 991,
+  "saved_position_identical_to_full_key": true,
+  "saved_attribute_hashes": {
+    "position": "06f738706fc8d7c42199a3be8d08ec503a102fdfe6976b1fd12419312327b276",
+    "Awase · compressed unfolding vector": "f609c302f588c30468a1a1e8efed79681782f538157c72c7328e4b6624ca116f",
+    "Mizue · blade": "09032d1a0ab817d96b240f97ee7eb6bc8f685896138475745e3d9dfbd057ba36",
+    ".corner_vert": "fe235b33971854fe96ecc4b5668d66c983c1fb1bf27c5c40ab3a5b89afd5dd56",
+    "material_index": "088a9260b827411434624014be124f912aea814b1ab87e421196b3ad014f0ff3"
+  },
+  "saved_shape_hashes": {
+    "Full form": "06f738706fc8d7c42199a3be8d08ec503a102fdfe6976b1fd12419312327b276",
+    "Folded primordium": "dc5911e81a292982a989ca5d74bbe8095544f16e4f76af964f1d6173e278bb08"
+  },
+  "unavailable_from_this_read": [
+    "evaluated shape-key weights and evaluated modifier graph",
+    "n6 native surface contacts",
+    "independent anatomical basis orientation and opposite-pair admission"
+  ]
+}
