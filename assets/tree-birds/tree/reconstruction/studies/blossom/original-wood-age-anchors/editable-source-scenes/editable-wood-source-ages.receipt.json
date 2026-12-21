@@ -1,0 +1,59 @@
+{
+  "artifact": {
+    "bytes": 370998,
+    "name": "Yoshino-R11-Stored-Wood-Source-Age-Scenes.blend",
+    "sha256": "c155fd6f58b9b7f506c6df01034d8975b7982da436d4dbabf9ca9fee9439ff70"
+  },
+  "authoring_blender_version": "4.3.2",
+  "authoring_executable_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "default_editor_scene": "Yoshino R11 | f0859-subframe | stored wood only",
+  "materials_present": false,
+  "native_master_opened": false,
+  "neutral_path_write": "Supported RNA only; receipt does not substitute for saved SDNA validation",
+  "original_source_labels_retained": [
+    "original object",
+    "original face part index",
+    "original absolute KeyBlock"
+  ],
+  "scenes": [
+    {
+      "editable_mesh_objects": 1,
+      "input_ply_sha256": "354f69d161276e6dfbadf0895aa89934f131c2ecbe8353788bbf4e85716f8d11",
+      "original_vertex_bytes_polygon_loops_and_face_roles_verified_in_memory": true,
+      "polygons": 376,
+      "scene": "Yoshino R11 | f0001 | stored wood only",
+      "source_clock_coordinate": 1.0,
+      "vertices": 374
+    },
+    {
+      "editable_mesh_objects": 1,
+      "input_ply_sha256": "5c6260da4cc1bd68ea3501e3e7318489821110f5bfa60dd8cf87ef660cad6d34",
+      "original_vertex_bytes_polygon_loops_and_face_roles_verified_in_memory": true,
+      "polygons": 376,
+      "scene": "Yoshino R11 | f0049 | stored wood only",
+      "source_clock_coordinate": 49.0,
+      "vertices": 374
+    },
+    {
+      "editable_mesh_objects": 5,
+      "input_ply_sha256": "1d3e22714270d1f80f551d4bfc69c694b9ad8724185978589c8541c5e576dd4e",
+      "original_vertex_bytes_polygon_loops_and_face_roles_verified_in_memory": true,
+      "polygons": 556,
+      "scene": "Yoshino R11 | f0454 | stored wood only",
+      "source_clock_coordinate": 454.0,
+      "vertices": 597
+    },
+    {
+      "editable_mesh_objects": 331,
+      "input_ply_sha256": "4b01f147f3d934b1ce97c06b5bc8d51479302004846af725fa9af6aae429b224",
+      "original_vertex_bytes_polygon_loops_and_face_roles_verified_in_memory": true,
+      "polygons": 14905,
+      "scene": "Yoshino R11 | f0859-subframe | stored wood only",
+      "source_clock_coordinate": 859.2738037109375,
+      "vertices": 16269
+    }
+  ],
+  "scope": "No source master, timeline, simulation, GN, mounted attachment, appearance, render, or app work; source geometry remains independently editable.",
+  "source_age_commit": "97f68135fde6e3fef8f859fed245038a32be3acd",
+  "source_age_receipt_sha256": "69e5974fa526a36b545ef02942f90bbd1b2764373a1b7d23cda67b191e0a0cf4"
+}
