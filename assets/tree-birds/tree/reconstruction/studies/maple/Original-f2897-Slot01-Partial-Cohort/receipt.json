@@ -1,0 +1,36 @@
+{
+  "scope": "Partial f2897 Maple slot01 cohort only, 1727 of 49015 leaf-bank occurrences. No tree/wood, attachment, shader, rendered or mobile performance claim.",
+  "native_archive_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "frame": 2897,
+  "view_layer": "ViewLayer",
+  "original_prototype": "Leaf · seven lobes · 01",
+  "native_matrix_npz_sha256": "e014510d5e76ab9406cb438becdf2d0fdb03b17bea44e919d48df0e51487767d",
+  "instance_identity_json_sha256": "03af63092df0113f55cfa1b2fbe510cc93e8a22911026fe462292e0abd0c1aff",
+  "evaluated_prototype_npz_sha256": "b48a81b4658207c9b2da552c0c148c5db3506b042ca86222a1b5931898a8662c",
+  "prototype_geometry_bytes_match_prior_capture": true,
+  "instance_count": 1727,
+  "adult_summer_leaf_bank_reference_occurrences": 49015,
+  "percent_of_adult_summer_leaf_bank": 3.5234112006528617,
+  "shared_prototype_vertices": 3965,
+  "shared_prototype_triangles": 7006,
+  "original_slot_triangle_counts": {
+    "0": 294,
+    "1": 6624,
+    "3": 88
+  },
+  "owners": {
+    "Acer | Opposite pairs · pendant bough": 4,
+    "Acer | cohort stations 2": 121,
+    "Acer | cohort stations 3": 520,
+    "Acer | cohort stations 4": 892,
+    "After the Rain | Three pairs on new wood": 173,
+    "Kaede | fine paired mounts": 17
+  },
+  "archive_matrices_sha256": "9c5b804e1e240ef65b13edf1366678741b64c06d6f811af40c0a57e96cd2d119",
+  "maximum_normalized_basis_nonorthogonality": 2.824983083696694e-07,
+  "max_render_matrix_component_difference": 6.82272533608641e-09,
+  "max_render_translation_component_difference_m": 0.0,
+  "worst_coordinate_roundoff_bound_m": 1.0217762467311944e-08,
+  "glb_bytes": 582664,
+  "glb_sha256": "2de5149f03583416a99c38ddbbb1a6b8a1324dcf55e60ad88fb67b8893f1f446"
+}
