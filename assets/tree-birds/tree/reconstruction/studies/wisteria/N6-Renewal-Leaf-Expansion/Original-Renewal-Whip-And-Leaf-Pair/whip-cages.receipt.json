@@ -1,0 +1,109 @@
+{
+  "whip_source_mesh": "Whip · arm0.side0.shoot0",
+  "parent": "Shoulder 0 · support pivot",
+  "whip_saved_modifier_list_nonempty": true,
+  "source_origin_shoulder_local_xyz": [
+    -0.877664715051651,
+    -0.5844843909144402,
+    0.39629030227661133
+  ],
+  "original_Object_location": [
+    -1.005368709564209,
+    -0.5719963908195496,
+    2.108210325241089
+  ],
+  "authored_parent_inverse": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.12770399451255798,
+    -0.012488000094890594,
+    -1.7119200229644775,
+    1.0
+  ],
+  "held_scale_keys": {
+    "0": [
+      480.02777099609375,
+      1.0,
+      2
+    ],
+    "1": [
+      480.02777099609375,
+      1.0,
+      2
+    ],
+    "2": [
+      480.02777099609375,
+      1.0,
+      2
+    ]
+  },
+  "original_both_show": [
+    460.64752197265625,
+    0.0,
+    0
+  ],
+  "wood_fields_metadata_only": {
+    "Fushi · old basal station": {
+      "raw_components": 237,
+      "sha256": "e1b2d5abe62e3fb063e1f45f0bd1f7241d572220c2a5ca53b4d6a935b9c17a86"
+    },
+    "Fushi · rind at the heel": {
+      "raw_components": 237,
+      "sha256": "804fdbba8f968fac032b3bf65439f9bba5f24c4e4e9bb84cdc9afd69b47bac04"
+    },
+    "Fushi · seated basal ring": {
+      "raw_components": 237,
+      "sha256": "ba73cf1c106b7f51c0c361ba772dbef5193a21f6bed04029bf403a248c0f90fa"
+    },
+    "Fushi · seated offset": {
+      "raw_components": 711,
+      "sha256": "883989e1d2b2a2830a3c67c33802ffd8a0127be620afe6119ee1adc136cfd5e6"
+    }
+  },
+  "wood_polygon_masks_not_extruded": {
+    "Fushi · native wood only": {
+      "true": 128,
+      "total": 212,
+      "sha256": "f8f061e539888685a01ec30ccfa48a5f039aac6c5a2e01ce7345ae75d221f0cd"
+    },
+    "Fushi · original base cap": {
+      "true": 1,
+      "total": 212,
+      "sha256": "58c2d73a4d2a1c1eb10a606a6e0bf6a201fb8f288fce1cbe0ce5364f7271fb46"
+    }
+  },
+  "source_master": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "parent_glb": "f4d0b2fe0feb1dd11374a3865f3e4e263a156d15bc0c58681ed12efac995da66",
+  "asset": "Wisteria-Renewal-Whip-and-Leaf-Pair-Saved-Cages.glb",
+  "bytes": 56744,
+  "sha256": "264996bfff571f663c4e192bf0faf65f2e4a9466619ff3ddb30e155cc345f8b1",
+  "scope": "saved cages, exact authored local channels only; not evaluated attachment or scene",
+  "whip_original_vertices": 237,
+  "whip_original_polygon_count": 212,
+  "source_polygon_count_by_role": {
+    "03 · Cinnamon spur": 128,
+    "05 · Bud scales": 84
+  },
+  "triangles_by_source_role": {
+    "03 · Cinnamon spur": 260,
+    "05 · Bud scales": 182
+  },
+  "source_encoded_Shoulder_local_translation": [
+    -0.877664715051651,
+    0.39629030227661133,
+    0.5844843909144402
+  ],
+  "unchanged_portable_leaf_bytes": 47136,
+  "common_stored_terminal_channel_reference": 1090,
+  "no_actual_live_surface_attachment_claim": true
+}
