@@ -92,12 +92,86 @@ jobs:
                         "Spring extensions | leader and eight scaffolds":28}
           EXPECTED_WOOD_TRIS=9780
           SAFE_TITLE="Yoshino-R11-Profile-f52-Native"
+          # These four were exclusive in the full f52 viewport-mode preflight.
+          FOLIAGE_WITNESSES={
+              "Blade 01 | source leaf":{"06 • Whip and scaffold foliage":1,"Nurse wood | alternating serrate blades":1},
+              "Blade 12 | source leaf":{"06 • Whip and scaffold foliage":1,"Nurse wood | alternating serrate blades":2},
+              "Blade 16 | source leaf":{"06 • Whip and scaffold foliage":1,"Nurse wood | alternating serrate blades":3},
+              "Blade 18 | source leaf":{"Nurse wood | alternating serrate blades":1},
+          }
+          ORIGINAL_OCCURRENCE_SHA="985f10e2929466f791c36c3091328de81ad1b38cf277dcb0718994d4ac3d03fe"
+          PALETTE="D | Serrate blades with petiole"
+          # SHA of canonical sorted [ID name, original Object.index] rows from exact
+          # master SDNA; all 2,556 original local objects had index 0.
+          ORIGINAL_PASS_INDEX_SHA="cf4a2100a475c94d4f68bdc4da5ea124b597c4903a3353adabf48eeaf964fe36"
+          RENDER_MODE_LIMIT=("Preflight owner, transform and Random diagnostics use a viewport-mode dependency graph. "
+                             "IndexOB in the stock Cycles render identifies the authenticated source object template, "
+                             "not its instancer or a particular occurrence. Competing render-only reuse of those same "
+                             "templates is not excluded. This pooled control does not prove all four are visible, "
+                             "attachment, or owner identity in the still.")
           
           def require(ok,msg):
               if not ok: raise ValueError(msg)
           
           def sha(p):
               with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+          
+          def assert_original_pass_index_contract(objects):
+              # Blender v4.3.2 rna_object.cc: Object.pass_index uses SDNA Object.index.
+              # Cycles blender/object.cpp: set_pass_id(b_ob.pass_index()); parent and
+              # per-instance Random are distinct from that source-object pass ID.
+              rows=sorted([o.name,int(o.pass_index)] for o in objects if o.library is None)
+              require(len(objects)==len(rows)==2556 and all(v==0 for _,v in rows) and
+                      len({n for n,_ in rows})==len(rows) and
+                      hashlib.sha256(json.dumps(rows,ensure_ascii=True,separators=(",",":"),
+                                                allow_nan=False).encode()).hexdigest()==ORIGINAL_PASS_INDEX_SHA,
+                      "Exact original local pass-index namespace differs")
+              labels={BARK,LEAF,HELPER}
+              require(len(labels)==3 and all(0<n<=32767 and float(np.float32(n))==n for n in labels),
+                      "Pass-index controls are not distinct positive exact Blender/float32 values")
+          
+          def assert_exclusive_tag_assignment(objects,targets):
+              expected={"TRUNK":BARK,"Icosphere":HELPER,**{n:LEAF for n in targets}}
+              assigned={o.name:int(o.pass_index) for o in objects if o.pass_index!=0}
+              require(len(objects)==2556 and assigned==expected,
+                      "An unrelated original source object has a nonzero or controlled pass ID")
+          
+          def camera_pose_value(camera):
+              # Copy evaluated RNA into plain Python values before invalidation.
+              return (tuple(tuple(float(v) for v in row) for row in camera.matrix_world),
+                      float(camera.data.ortho_scale))
+          
+          def native_rng(obj):
+              return int(obj.random_id)
+          
+          def one_random_witness(inst):
+              return (inst.parent.original.name,inst.object.original.name,
+                      tuple(int(x) for x in inst.persistent_id),native_rng(inst))
+          
+          def assert_no_index_driven_shader(obj):
+              mats={slot.material for slot in obj.material_slots if slot.material}
+              mats.update(m for m in obj.data.materials if m)
+              visited=set()
+              def visit(t):
+                  if t is None or t in visited:return
+                  visited.add(t)
+                  require(t.library is None,"Linked shader graph outside the pass-label scope")
+                  for node in t.nodes:
+                      if node.type=="GROUP":visit(node.node_tree)
+                      if node.bl_idname=="ShaderNodeObjectInfo":
+                          require(not any(o.is_linked and (o.identifier=="Object Index" or o.name=="Object Index")
+                                          for o in node.outputs),
+                                  "A proposed object-ID witness reads Object Index in its original shader")
+                      if node.bl_idname=="ShaderNodeAttribute":
+                          require(node.attribute_type!="OBJECT","Object attributes need separate pass-label review")
+                      require(node.bl_idname!="ShaderNodeScript","Script shader cannot be safely instrumented")
+              require(mats,"Missing actual original material on proposed witness")
+              for m in mats:
+                  require(m.library is None,"Linked witness material")
+                  visit(m.node_tree)
+          
+          def verify_native_witness_counts(readback):
+              require(readback==FOLIAGE_WITNESSES,"Exact four-prototype owner/count witness changed")
           
           def actual_census(scene,dg):
               admitted={o.name:o for coll in COLL for o in bpy.data.collections[coll].all_objects
@@ -122,31 +196,70 @@ jobs:
                       if np.any(active):dnames[name]=int(np.count_nonzero(active));tri_count+=dnames[name]
                   finally:e.to_mesh_clear()
               require(set(dnames)==DIRECT and tri_count==EXPECTED_WOOD_TRIS,"Original direct woody actors/triangles differ")
+              palette={o.name:o for o in bpy.data.collections[PALETTE].all_objects}
+              require(set(palette)=={f"Blade {i:02d} | source leaf" for i in range(22)} and
+                      all(o.type=="MESH" and o.library is None for o in palette.values()),
+                      "Exact original leaf palette differs")
+              witness={p:{} for p in FOLIAGE_WITNESSES};qualified=[];random_classes=[];shader_sources=set()
               for q in dg.object_instances:
-                  if not q.is_instance or q.parent is None:continue
-                  owner=q.parent.original.name; obj=q.object
+                  obj=q.object
                   proto=obj.original.name
+                  is_witness=proto in FOLIAGE_WITNESSES
+                  if is_witness:
+                      require(q.is_instance and q.parent is not None and obj.original==palette[proto],
+                              "A proposed leaf ID has direct, ambiguous, or ownerless use")
+                  if not q.is_instance or q.parent is None:continue
+                  owner=q.parent.original.name
                   box=source_bound(obj,cache)
                   M=mat(q.matrix_world)
-                  if box is None or np.linalg.norm(M[:3,:3],ord="fro")<1e-7:continue
-                  if owner not in admitted:excluded.append((owner,proto));continue
+                  if box is None or np.linalg.norm(M[:3,:3],ord="fro")<1e-7:
+                      require(not is_witness,"A proposed leaf ID has degenerate native use")
+                      continue
+                  if owner not in admitted:
+                      excluded.append((owner,proto))
+                      require(not is_witness,"A proposed leaf ID is also used outside admitted original owners")
+                      continue
                   mid,rad=box
                   top=(M[:3,:3]@mid+M[:3,3])[2]+np.abs(M[2,:3])@rad
                   if kind(owner) in ("leaf","bloom") and top<=.045:
-                      excluded.append((owner,proto));continue
+                      excluded.append((owner,proto))
+                      require(not is_witness,"A proposed leaf ID is also used below the living band")
+                      continue
                   key=(owner,proto,tuple(int(x) for x in q.persistent_id))
                   require(key not in keys,"Duplicate native occurrence identity")
                   keys.add(key);counts[owner]=counts.get(owner,0)+1
                   protos.setdefault(proto,set()).add(owner)
+                  owned=False
+                  if proto in palette and obj.original==palette[proto] and np.isfinite(M).all():
+                      fresh=source_bound(obj,{})
+                      if fresh is not None:
+                          center,radius=fresh
+                          z=(M[:3,:3]@center+M[:3,3])[2]+np.abs(M[2,:3])@radius
+                          if owner in OWNER_COUNTS and math.isfinite(z) and z>.045:
+                              owned=True
+                              qualified.append([owner,proto,list(key[2]),M.tolist()])
+                  if is_witness:
+                      require(owned,"Proposed witness has ineligible, foreign or unresolved occurrence")
+                      found=witness[proto];found[owner]=found.get(owner,0)+1
+                      random_classes.append(one_random_witness(q))
+                      shader_id=(obj.data.as_pointer(),tuple(slot.material.as_pointer() if slot.material else 0
+                                                            for slot in obj.material_slots))
+                      if shader_id not in shader_sources:
+                          assert_no_index_driven_shader(obj)
+                          shader_sources.add(shader_id)
               require(counts==OWNER_COUNTS and len(keys)==85,"Active f52 instance census differs")
+              pin=hashlib.sha256(json.dumps(sorted(qualified,key=lambda a:a[:3]),sort_keys=True,
+                                           separators=(",",":"),allow_nan=False).encode()).hexdigest()
+              require(len(qualified)==75 and pin==ORIGINAL_OCCURRENCE_SHA,"Exact f52 authored occurrence identities or transforms changed")
               target={p for p,v in protos.items() if all(kind(n)=="leaf" for n in v)}
               alias={p for p,v in protos.items() if any(kind(n)=="leaf" for n in v) and p not in target}
-              require(not alias and target and not (target & {p for _,p in excluded}),
-                      "Ambiguous native leaf prototype cannot be used as a visibility witness")
-              targets=target | {n for n in counts if kind(n)=="leaf"}
-              require(all(p in bpy.data.objects and bpy.data.objects[p].type=="MESH" for p in targets),
-                      "Actual leaf render controls missing")
-              return counts,dnames,sorted(targets)
+              # Pin the measured legacy false-positive set; never tag a mixed-role prototype.
+              require(target==set(FOLIAGE_WITNESSES) and not target.intersection(p for _,p in excluded)
+                      and alias==set(palette)-target-{"Blade 15 | source leaf"},
+                      "The exact f52 name-role diagnostic controls changed")
+              verify_native_witness_counts(witness)
+              require(len(random_classes)==10 and shader_sources,"Expected ten exact original foliage occurrences")
+              return counts,dnames,sorted(target),sorted(random_classes)
           
           def evidence(path):
               box,ch=read_native_exr(path)
@@ -175,7 +288,7 @@ jobs:
                           "num_lit_opaque_depth_pixels":len(xs),"bounds_top_left_xyxy":box,
                           "positive_depth_min_max":[float(z[q].min()),float(z[q].max())],
                           "raw_linear_luma_mean":float(luma[q].mean())}
-              return {"actual_rootstock":witness(BARK,40),"actual_owned_foliage":witness(LEAF,40),
+              return {"actual_rootstock":witness(BARK,40),"authenticated_foliage_templates_collective":witness(LEAF,40),
                       "rig_helper_native_pixels":0}
           
           def sequence_editor_is_structurally_empty(scene):
@@ -204,6 +317,7 @@ jobs:
               require(helper.hide_render and len(helper.data.vertices)==42 and bark.type=="MESH" and
                       len([b for b in scene.objects["BirdAsset"].pose.bones if b.custom_shape==helper])==11,
                       "Cannot authenticate non-plant render helper")
+              assert_original_pass_index_contract(bpy.data.objects)
               scene.frame_set(FRAME)
               require(sequence_editor_is_structurally_empty(scene),"f52 Sequencer is populated or structurally ambiguous")
               scene.camera=target;L.update()
@@ -216,11 +330,24 @@ jobs:
                       abs(e.data.ortho_scale-4.346498507967572)<5e-5 and
                       (e.matrix_world.to_quaternion()@Vector((0,0,1))-original.matrix_world.to_quaternion()@Vector((0,0,1))).length<2e-6,
                       "Previously calibrated f52 native optical witness differs")
-              counts,wood,targets=actual_census(scene,dg)
+              camera_pose=camera_pose_value(e)
+              root_uv_depth=tuple(float(v) for v in root)
+              del e,root
+              counts,wood,targets,random_before=actual_census(scene,dg)
+              assert_no_index_driven_shader(bark.evaluated_get(dg))
               require(not {BARK,LEAF,HELPER}.intersection(o.pass_index for o in bpy.data.objects),
                       "Native pass-index collisions")
+              assert_original_pass_index_contract(bpy.data.objects)
               bark.pass_index=BARK;helper.pass_index=HELPER
               for n in targets:bpy.data.objects[n].pass_index=LEAF
+              del dg
+              L.update();updated=bpy.context.evaluated_depsgraph_get()
+              require(camera_pose_value(target.evaluated_get(updated))==camera_pose,
+                      "Pass labels changed exact authored f52 evaluated camera matrix or scale")
+              assert_exclusive_tag_assignment(bpy.data.objects,targets)
+              random_after=sorted(one_random_witness(q) for q in updated.object_instances
+                                  if q.is_instance and q.parent is not None and q.object.original.name in targets)
+              require(random_after==random_before,"Pass labels changed native instance identity/Random")
               # Render bookkeeping only. Original geometry, material/texture/attributes,
               # camera properties, World, lights, exposure, look and ground are untouched.
               L.use_pass_object_index=True;L.use_pass_z=True;L.pass_alpha_threshold=.5
@@ -232,12 +359,21 @@ jobs:
               require(out.is_dir() and not list(out.iterdir()),"Dedicated empty staging folder required")
               exr=out/"unadmitted-f52.exr";r.filepath=str(exr)
               receipt={"scope":"Exact current R11 optional Profile camera, one native authored f52 juvenile still. "
+                               "Authentic rootstock and foliage-template pixels from one or more of four source templates, measured collectively. "
                                "Unmodified source/lighting/materials. Not photorealism approval, continuous growth, app, or device evidence.",
+                       "render_mode_attribution_limit":RENDER_MODE_LIMIT,
+                       "stock_4_3_2_original_object_pass_index_sha256":ORIGINAL_PASS_INDEX_SHA,
+                       "pass_index_reading":"Cycles IndexOB uses the synchronized source object pass_index, not parent or per-instance Random.",
                        "source_commit":SOURCE_COMMIT,"source_master_sha256":MASTER_SHA,"source_master_bytes":89299148,
                        "frame":FRAME,"picture_px":[W,H],"authored_view_camera":target.name,"default_camera_at_read":original.name,
-                       "camera_matrix":[list(v) for v in e.matrix_world],"orthographic_scale_m":e.data.ortho_scale,
-                       "root_uv_depth":list(root),"native_woods":wood,"native_instance_owner_counts":counts,
-                       "foliage_native_control_names":targets,"world":scene.world.name,"cycles_cpu_samples":32,
+                       "camera_matrix":camera_pose[0],"orthographic_scale_m":camera_pose[1],
+                       "root_uv_depth":root_uv_depth,"viewport_preflight_native_woods":wood,
+                       "viewport_preflight_instance_owner_counts":counts,
+                       "native_foliage_pass_index_source_templates":targets,
+                       "viewport_preflight_tagged_template_occurrences":10,
+                       "viewport_preflight_foliage_identity_and_transform_sha256":ORIGINAL_OCCURRENCE_SHA,
+                       "foliage_instance_Random_preserved_in_viewport_preflight":True,
+                       "world":scene.world.name,"cycles_cpu_samples":32,
                        "exposure":scene.view_settings.exposure,"view_transform":scene.view_settings.view_transform,
                        "shader_or_mesh_edits":False,"source_saved":False}
               print("YOSHINO_F52_NATIVE_PREFLIGHT",json.dumps(receipt,sort_keys=True),flush=True)
@@ -261,7 +397,7 @@ jobs:
               require(not sys.flags.optimize and len(sys.argv[sys.argv.index("--")+1:])==1,"Expected output folder only")
               run(Path(sys.argv[-1]))
           SOURCE_EXACT_F52
-          printf '%s  %s\n' '9f8f72488156427e25f54f6489baea81f86490d2cde55c8f31af9b280ff5f99c' "$base/input/render_yoshino_r11_f52.py" | sha256sum --check --strict
+          printf '%s  %s\n' '4cb644c4f4050be21629d761d4970c2aa3f378873fc619fc256569e98611bdb3' "$base/input/render_yoshino_r11_f52.py" | sha256sum --check --strict
           docker build --platform linux/amd64 --tag exact-yoshino-r11-f52:trixie "$base/docker"
       - name: Render one untouched authored f52 pose and admit only real native witnesses
         timeout-minutes: 6
