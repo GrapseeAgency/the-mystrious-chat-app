@@ -1,0 +1,98 @@
+{
+  "schema": "yoshino.r11.neutral-reference-composition.v1",
+  "source_master_commit": "c1730ce0712c385bc1778e29a13493690ae19f9a",
+  "source_master_sha256": "ebbbd3144909c9a2e656c332afa1f09de75bb9e6333f2da1fbd646edb5fd5053",
+  "original_axes": "Original Blender scene XYZ / original scene units; no up-axis swap or normalization. Z up.",
+  "layers": [
+    {
+      "id": "wood",
+      "label": "Saved woody shape endpoints",
+      "default_enabled": true,
+      "published_at": "46bd11f602bcb2717f8701a71c013f18f5c17d5c",
+      "source_directory": "assets/tree-birds/tree/reconstruction/studies/blossom/wood-scaffold-saved-endpoints",
+      "geometry": {
+        "file": "Yoshino-R11-wood-scaffold-saved-endpoints.ply.gz",
+        "compression": "gzip",
+        "published_bytes": 1843389,
+        "published_sha256": "7f3a909530c2396caabe59625ead38d14ae0d7520f9a2b48c5ac5c63a40c685a",
+        "decoded_bytes": 3494120,
+        "decoded_sha256": "45b48925ac520e703c5589b9c5a746fd8d46e094130ea0ec729d5303133d0aa4"
+      },
+      "provenance": {
+        "file": "wood-scaffold-saved-endpoints.receipt.json.gz",
+        "compression": "gzip",
+        "published_bytes": 74924,
+        "published_sha256": "bb0a8abed76b8ebe3a708365b92dbf049243e53a2d6d73ccb877363a7b7485d1",
+        "decoded_bytes": 663517,
+        "decoded_sha256": "dd34181bc60eb8f4b68cec39bbd74205138e844b8419e0fd6c7bcc4d9e13152f"
+      },
+      "coordinate_evidence": "Original unparented identity-basis wood actors; original final local absolute KeyBlock positions copied with no transform. Not a common authored evaluated frame.",
+      "placement": "identity",
+      "vertices": 116419,
+      "polygon_faces": 108157,
+      "wood_parts": 1503,
+      "bbox": [
+        [
+          -2.014352321624756,
+          -1.6632007360458374,
+          0
+        ],
+        [
+          1.9476971626281738,
+          1.9903497695922852,
+          7.571972370147705
+        ]
+      ]
+    },
+    {
+      "id": "litter",
+      "label": "Original static habitat litter",
+      "default_enabled": true,
+      "published_at": "f40f0acf51191505e081a9287e2c94a68487a6db",
+      "source_directory": "assets/tree-birds/tree/reconstruction/studies/blossom/original-weathered-litter",
+      "geometry": {
+        "file": "Yoshino-R11-original-weathered-litter-scene-basis.ply",
+        "compression": "none",
+        "published_bytes": 317071,
+        "published_sha256": "0fcef83e3b65bcf34531e8b578a06f6dfa40ca24f46a9520bde6ef9a15ba90f8",
+        "decoded_bytes": 317071,
+        "decoded_sha256": "0fcef83e3b65bcf34531e8b578a06f6dfa40ca24f46a9520bde6ef9a15ba90f8"
+      },
+      "provenance": {
+        "file": "original-weathered-litter.receipt.json",
+        "compression": "none",
+        "published_bytes": 2520,
+        "published_sha256": "5971df08e05b1247f0a48576b350e06e0bc495268e5d9356160e072c36b99493",
+        "decoded_bytes": 2520,
+        "decoded_sha256": "5971df08e05b1247f0a48576b350e06e0bc495268e5d9356160e072c36b99493"
+      },
+      "coordinate_evidence": "Identity local and parent inverse; original static Verge parent scale, Z rotation and Z translation already baked into source PLY once from saved float32 inputs. Do not apply parent again.",
+      "placement": "identity",
+      "vertices": 10500,
+      "polygon_faces": 7200,
+      "bbox": [
+        [
+          -1.4333959120487811,
+          -2.697021528748108,
+          -0.08067948129354852
+        ],
+        [
+          0.574041506921955,
+          0.5494147074997098,
+          0.024605231807795967
+        ]
+      ]
+    }
+  ],
+  "separate_unplaced_atlas": {
+    "published_at": "c739cd2f2a6426b1cd3ef6421e466596c61132d1",
+    "source_directory": "assets/tree-birds/tree/reconstruction/studies/blossom/original-adult-station-atlas",
+    "composition_input": false,
+    "reason": "Stored input station columns do not establish native placement, selected occurrences or final world transforms."
+  },
+  "limits": [
+    "No Geometry Nodes or other Blender evaluation",
+    "No authored common frame, terrain, ground fit or contact, seasonal visibility, appearance or app behavior",
+    "No bird, living foliage, bloom, or roots beyond the exact woody scaffold"
+  ]
+}
