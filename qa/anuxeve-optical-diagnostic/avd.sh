@@ -22,9 +22,23 @@ export ANDROID_AVD_HOME="$base/avds" ANDROID_USER_HOME="$base/android-user"
 sdk="$ANDROID_SDK_ROOT"
 export PATH="$sdk/platform-tools:$PATH"
 adb_target(){ adb -s "$serial" "$@"; }
+# The AOSP console emits CRLF; preserve the exact name and remove only the final CR.
+avd_console_name() {
+  local reply first terminal
+  reply="$(adb_target emu avd name)" || return 1
+  first="${reply%%$'\n'*}"
+  first="${first%$'\r'}"
+  [[ -n "$first" ]] || return 2
+  [[ "$first" != KO && "$first" != KO:* && "$first" != OK ]] || return 1
+  if [[ "$reply" == *$'\n'* ]]; then
+    terminal="${reply#*$'\n'}"
+    [[ "${terminal%$'\r'}" == OK ]] || return 1
+  fi
+  printf '%s\n' "$first"
+}
 if [[ "$phase" == stop ]]; then
   if [[ -f "$base/owner.pid" ]]; then
-    if [[ "$(adb_target emu avd name 2>/dev/null | head -1 || true)" == "$name" ]]; then adb_target emu kill || true; fi
+    if stopped_name="$(avd_console_name 2>/dev/null)" && [[ "$stopped_name" == "$name" ]]; then adb_target emu kill || true; fi
     pid="$(cat "$base/owner.pid")"
     if [[ "$pid" =~ ^[0-9]+$ && -r "/proc/$pid/cmdline" ]]; then
       owner_cmd="$(tr '\000' '\n' < "/proc/$pid/cmdline")"
@@ -60,22 +74,42 @@ CONFIG
   sleep 3; kill -0 "$(cat "$base/owner.pid")"
   exit 0
 fi
-test "$phase" = capture
-test -f "$base/owner.pid"
-test ! -e "$base/capture.started"; touch "$base/capture.started"
+capture_preinstall_fail() {
+  printf '%s: capture pre-install check failed: %s.\n' "$profile" "$1" >&2
+  exit 1
+}
+check_adb_value() {
+  local expected="$1" reason="$2" actual
+  shift 2
+  actual="$(adb_target "$@" 2>/dev/null)" || capture_preinstall_fail "$reason (ADB command failed)"
+  [[ "${actual%$'\r'}" == "$expected" ]] || capture_preinstall_fail "$reason"
+}
+test "$phase" = capture || capture_preinstall_fail "unexpected phase"
+test -f "$base/owner.pid" || capture_preinstall_fail "missing fresh emulator owner PID record"
+test ! -e "$base/capture.started" || capture_preinstall_fail "capture already started for this fresh emulator"
+touch "$base/capture.started" || capture_preinstall_fail "could not mark capture start"
 for i in {1..55}; do
   if ! kill -0 "$(cat "$base/owner.pid")" 2>/dev/null; then
-    echo "$profile: fresh emulator stopped before boot."; exit 1
+    capture_preinstall_fail "fresh emulator stopped before boot"
   fi
   if [[ "$(adb_target get-state 2>/dev/null || true)" == device ]] &&
      [[ "$(adb_target shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]; then break; fi
   sleep 3
 done
-test "$(adb_target get-state)" = device
-test "$(adb_target shell getprop sys.boot_completed | tr -d '\r')" = 1
-test "$(adb_target shell getprop ro.kernel.qemu | tr -d '\r')" = 1
-test "$(adb_target emu avd name | head -1)" = "$name"
-test -z "$(adb_target shell pm path app.pulse.chat.demo.debug)"
+check_adb_value device "ADB transport is not ready" get-state
+check_adb_value 1 "Android did not report boot complete" shell getprop sys.boot_completed
+check_adb_value 1 "ADB target did not report emulator mode" shell getprop ro.kernel.qemu
+if actual_name="$(avd_console_name 2>/dev/null)"; then
+  [[ "$actual_name" == "$name" ]] || capture_preinstall_fail "AVD identity did not match the expected name"
+else
+  case $? in
+    2) capture_preinstall_fail "AVD console returned no name" ;;
+    *) capture_preinstall_fail "AVD console name query failed" ;;
+  esac
+fi
+# The platform package command also returns a nonzero status for an absent package.
+test -z "$(adb_target shell pm path app.pulse.chat.demo.debug)" ||
+  capture_preinstall_fail "expected synthetic package to be absent"
 printf '%s: separate cold AVD booted; exact synthetic package not installed yet.\n' "$profile"
 # Both system values are set before the very first launch. Resolution is
 # physical AVD config and is never changed at runtime. No second onboarding.

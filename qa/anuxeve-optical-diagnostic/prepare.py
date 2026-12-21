@@ -5,13 +5,12 @@ from xml.etree import ElementTree
 D=pathlib.Path(__file__).resolve().parent
 ROOT=D.parents[1]
 FINGERPRINT="02b67b3ba636601d393a4a433c94f0fb961181e730ecc96abeaf1531b5c7166a"
-PARENT="e3d2777df28427e5e34ab819f10e3e3761d77fbb"
+PARENT="081aba2d218d222d461be7317c8b7aeb7b8d9fae"
+SEALED_PRODUCT_PARENT="e3d2777df28427e5e34ab819f10e3e3761d77fbb"
 BASELINE="44430a6a32a86829d581af6ac29a437230235325"
 SUCCESSOR_PATHS={
     ".github/workflows/anuxeve-optical-responsive-diagnostic.yml",
-    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomBoard.kt",
     "qa/anuxeve-optical-diagnostic/avd.sh",
-    "qa/anuxeve-optical-diagnostic/pins.json",
     "qa/anuxeve-optical-diagnostic/prepare.py",
 }
 BRANCH="refs/heads/qa/android-phone-resize-20261221"
@@ -25,7 +24,8 @@ def accepted():
     assert os.environ.get("ANUXEVE_QA_FINGERPRINT")==FINGERPRINT
     commit=git("rev-parse","HEAD")
     assert commit==os.environ.get("GITHUB_SHA") and git("rev-parse","HEAD^")==PARENT
-    assert git("rev-parse","HEAD^^")==BASELINE
+    assert git("rev-parse","HEAD^^")==SEALED_PRODUCT_PARENT
+    assert git("rev-parse","HEAD^^^")==BASELINE
     assert not git("status","--porcelain")
     return commit
 def main():
@@ -35,7 +35,7 @@ def main():
     manifest=json.loads(pins_raw)
     assert manifest["authorizationStatus"]=="APPROVED_CURRENT_EXACT_QA_SCOPE", "Private hold: exact product+QA scope has not been approved."
     assert not manifest["unresolvedScopeGates"]
-    assert manifest["candidateFingerprint"]==FINGERPRINT and manifest["candidateParent"]==PARENT
+    assert manifest["candidateFingerprint"]==FINGERPRINT and manifest["candidateParent"]==SEALED_PRODUCT_PARENT
     assert manifest["roomBlob"]=="b953d9b9ef0ecebc8338fa68409b3c83bff354af"
     product=manifest["product_pins"]; assert len(product)==71 and len(manifest["changed_paths"])==46 and len(manifest["qa_files"])==6
     assert set(git("diff","--name-only",PARENT,commit).splitlines())==SUCCESSOR_PATHS

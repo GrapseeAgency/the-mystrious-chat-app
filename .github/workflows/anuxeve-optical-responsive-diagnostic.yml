@@ -18,7 +18,7 @@ jobs:
       - name: Exact sparse checkout without persistent credentials
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
           sparse-checkout: |
             .github/workflows
