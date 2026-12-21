@@ -1,0 +1,156 @@
+{
+  "alternative_receiver_diagonal_checks": [
+    {
+      "candidate": [
+        {
+          "endpoint_signed_m": [
+            7.037922196990028e-05,
+            -7.037897042716236e-05
+          ],
+          "proper_crossing": true,
+          "triangle_vertex_ids": [
+            24,
+            25,
+            33
+          ]
+        },
+        {
+          "endpoint_signed_m": [
+            7.039505218753441e-05,
+            -7.036443437109335e-05
+          ],
+          "proper_crossing": false,
+          "triangle_vertex_ids": [
+            24,
+            33,
+            32
+          ]
+        }
+      ],
+      "original": [
+        {
+          "endpoint_signed_m": [
+            0.0006991863902835707,
+            0.0005584281978865079
+          ],
+          "proper_crossing": false,
+          "triangle_vertex_ids": [
+            24,
+            25,
+            33
+          ]
+        },
+        {
+          "endpoint_signed_m": [
+            0.0006992022204914751,
+            0.0005584427339328471
+          ],
+          "proper_crossing": false,
+          "triangle_vertex_ids": [
+            24,
+            33,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": [
+        {
+          "endpoint_signed_m": [
+            7.037470904257194e-05,
+            -7.038483939402293e-05
+          ],
+          "proper_crossing": true,
+          "triangle_vertex_ids": [
+            24,
+            25,
+            32
+          ]
+        },
+        {
+          "endpoint_signed_m": [
+            7.037332425981863e-05,
+            -7.038517433221599e-05
+          ],
+          "proper_crossing": false,
+          "triangle_vertex_ids": [
+            25,
+            33,
+            32
+          ]
+        }
+      ],
+      "original": [
+        {
+          "endpoint_signed_m": [
+            0.0006991818773542601,
+            0.0005584223289176651
+          ],
+          "proper_crossing": false,
+          "triangle_vertex_ids": [
+            24,
+            25,
+            32
+          ]
+        },
+        {
+          "endpoint_signed_m": [
+            0.0006991804925652032,
+            0.0005584219939731684
+          ],
+          "proper_crossing": false,
+          "triangle_vertex_ids": [
+            25,
+            33,
+            32
+          ]
+        }
+      ]
+    }
+  ],
+  "anatomy_sha256": "8d973c5921d6ab330565828b7e9935536aec990a1ce765ddcd33dabef245bf85",
+  "apply_scope": "Additive and detached one-site branch only; no global edit of shared atlas or master.",
+  "archive_sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+  "archived_seat_sha256": "e8a1b3373b2c80f21b000012bd989eef4cb06be5d5398a0ae52203168c906b1b",
+  "atlas_mesh": "Heel index • from 16 source flowers",
+  "attribute": "Hinge",
+  "candidate_id": "main:50/ledger-1200",
+  "conceptual_one_row_atlas_override_sha256": "e026537fc4b8d4eda4a299ab986aa7a307a3f16fae7a4980ceff75e297dbf9b4",
+  "delta_m": [
+    -0.0005797762423753738,
+    -0.000240146997384727,
+    3.984197974205017e-05
+  ],
+  "face_max_planarity_error_m": 3.4335727495168195e-08,
+  "original_float32_xyz_m": [
+    0.017134251073002815,
+    0.0008828528225421906,
+    0.04663187265396118
+  ],
+  "original_row_le_f32_hex": "215d8c3c406f673a10013f3d",
+  "override_float32_xyz_m": [
+    0.01655447483062744,
+    0.0006427058251574636,
+    0.04667171463370323
+  ],
+  "override_row_le_f32_hex": "409d873c427b283ad72a3f3d",
+  "receiver_face": 20,
+  "receiver_face_vertex_ids": [
+    24,
+    25,
+    33,
+    32
+  ],
+  "receiver_mesh": "Cup 03 • exposed heart",
+  "row": 27,
+  "schema": "anuxeve.magnolia.form03-neutral-seat-override.v1",
+  "scope": "Neutral donor basis only: not evaluated f9615, activation, rendered visibility, or live attachment.",
+  "tepal_edge": 242,
+  "tepal_edge_vertex_ids": [
+    3,
+    66
+  ],
+  "tepal_mesh": "Tepal 03.00 • attached to ground",
+  "unapplied_atlas_original_sha256": "387dc37faf3ca84673d89b276dc5a2d0c7a1101d7e3455a00488e5cef339ea92"
+}
