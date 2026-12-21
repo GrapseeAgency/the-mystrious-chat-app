@@ -1,0 +1,41 @@
+{
+  "scope": "Exact original stored Blender POINT float32 Cortex channels, not sampled time/no shader replay. No geometry or model changes.",
+  "core_surfaces_commit": "9e6715de1425be14e092fb7f4b8a475b12bf4279",
+  "core_surface_glb_sha256": "1922a0fe7c07aada99c63c5dc952f929152818625f6340b05f78fc038748d010",
+  "core_surface_glb_gzip_sha256": "cb2010c849f85871431cc3a6ae4d47397c5ec6322e15ee60854893b2351ba694",
+  "role_ledger_commit": "8b81697ed57fdd0c68e2327eff7217056f976d5c",
+  "source_archive_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "actors": 2889,
+  "point_count": 516480,
+  "source_ids_sha256": "712c7e4facfe99ad6091cf5c88e915ba76693561560a13e50695f032671ce357",
+  "native_local_coordinate_bytes_sha256": "0b76f821d0ea383be3360c1982b4ec5ff9d5160d183b4dd34e0c1a497fa3c5a1",
+  "portable_local_coordinate_bytes_sha256": "4c99cffed8196989be08d7727ce1e96a481f67aeaa85fef8b2e27e1a004c3715",
+  "alignment": "Published GLB scene node order; vertices in each POSITION accessor order. Every local vertex bit and actor translation verified by inverse axis mapping.",
+  "format": "gzip enclosing two consecutive little-endian float32 arrays; no embedded geometry or header",
+  "raw_bytes": 4131840,
+  "raw_sha256": "d895de2ff708dbb8bfb059d84d473be95a121f832d82daf1669f2a48482a7c7d",
+  "gzip_bytes": 1476992,
+  "gzip_sha256": "c4ae49aeb1e3d3b735012adccae006be337335ff756fec684d7cf1f9686ddcda",
+  "fields": [
+    {
+      "name": "bark_birth",
+      "domain": "POINT",
+      "scalar": "float32le",
+      "offset_bytes": 0,
+      "count": 516480,
+      "sha256": "387ebfebdb4bc48649a27c575feccb84037bc19600156d6f71c9aea41ab124b5",
+      "min": 54.0,
+      "max": 1745.718017578125
+    },
+    {
+      "name": "bark_light",
+      "domain": "POINT",
+      "scalar": "float32le",
+      "offset_bytes": 2065920,
+      "count": 516480,
+      "sha256": "77af2ca1d0d3045c10c46f4f954915da5af3370018a259a25057457c8e2d53d6",
+      "min": 0.19095377624034882,
+      "max": 0.9990209341049194
+    }
+  ]
+}
