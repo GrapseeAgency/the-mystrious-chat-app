@@ -1,0 +1,45 @@
+{
+  "exact_published_wood_ply_sha256": "271e44d320873b545ce44384192955038cfb283431eb1404aaac6c5aebcfaa94",
+  "exact_source_roles_sha256": "d1801f5ad84b2aef6d4b327aec545529357d621deced8d5c401fb774ac87a5d7",
+  "exact_wood_provenance_sha256": "fd2c9d58329fd488dd2c3e547daca479f53963a3556cdcd3e31a3ad08033224e",
+  "field_encoding": "column-major across fields, contiguous raw little-endian float32 row values within each field",
+  "fields": {
+    "FW Cork born": {
+      "byte_length": 255108,
+      "byte_offset": 0,
+      "component_count": 1,
+      "owner_content_records_sha256": "0ac72cfc21ed4b4734b361e9bd1de4bc4afa2404641e0689611fda2218db5584",
+      "sha256": "a199139c15ba51a48c35a9487f82cf5fc70877b6dc722f2f6443e081642a7bc5",
+      "source_sdna_custom_data_type": 10
+    },
+    "FW Cork coordinates": {
+      "byte_length": 765324,
+      "byte_offset": 255108,
+      "component_count": 3,
+      "owner_content_records_sha256": "bb17da277557d5c88360b0ff2ecf2bf34796aece7e2923912ba0966f2b743580",
+      "sha256": "c768dc9302148a905a5b90f9dc579834c5d5579bb24b6ecfcf5d49e0052eb292",
+      "source_sdna_custom_data_type": 48
+    },
+    "FW Mature cortex": {
+      "byte_length": 765324,
+      "byte_offset": 1020432,
+      "component_count": 3,
+      "owner_content_records_sha256": "3085a2b1ab815a94b511c5b6953d1a72eb405e1e130b4574586f69090aed0d90",
+      "sha256": "a2a435a61455aa33cf8eb266d381ad4b16085100a47b5a2a67b4ba6a389db0ca",
+      "source_sdna_custom_data_type": 48
+    }
+  },
+  "gzip_bytes": 1028511,
+  "gzip_sha256": "3faae39367ac6884308c8bbc606f63983616559235b002d4b090c84cb5fc5ff0",
+  "owner_join_records": "little-endian uint16 owner index, uint32 first_vertex, uint32 rows, 32 raw SHA256 bytes (exact PLY-matched owner XYZ digest); ordered by owner index",
+  "owner_join_sha256": "71f700dae29d4802b2f9ec0ca8cdd38f5c8ae05e55fc4b981cbbd8a6a4abc756",
+  "physical_geometry_payload": "none",
+  "published_owner_count": 1025,
+  "published_vertex_count": 63777,
+  "raw_bytes": 1785756,
+  "raw_sha256": "5899d1a684ce7066a44d7fb441efa03a7e8d30496653d01327fa37a295d8b337",
+  "schema": "magnolia.orchard.year25.raw-cork-point-sidecar.v1",
+  "scope": "Only three original unapplied POINT inputs; no positions, topology, style, shaders, computed fields, or evaluated frame.",
+  "source_archive_sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+  "source_scene": "01 • Magnolia | Orchard"
+}
