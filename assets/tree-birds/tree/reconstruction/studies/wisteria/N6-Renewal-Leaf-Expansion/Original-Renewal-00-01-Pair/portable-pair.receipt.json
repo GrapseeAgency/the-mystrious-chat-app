@@ -1,0 +1,208 @@
+{
+  "source_master": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "source_scene_saved_frame": 726,
+  "comparison_authored_channel_frame": 1090,
+  "position_scope": "exact terminal Object action channel values in same parent local frame; not evaluated world transforms",
+  "relative_common_parent": "Whip · arm0.side0.shoot0",
+  "saved_full_cages_only": true,
+  "not_a_native_frame_image_or_attachment": true,
+  "units": "metres",
+  "leaf_01_later_show_frames": 22.3382568359375,
+  "raw_local_origin_spacing_mm": 51.41877251728784,
+  "names_and_authored_channels": {
+    "Renewal · arm0.side0.shoot0 · 00": {
+      "mesh": "arm5.side1__n2__leaf__9.002",
+      "key_datablock": "Key.490",
+      "object_action": "Renewal · arm0.side0.shoot0 · 00Action",
+      "source_has_modifier_list": true,
+      "original_parent": "Whip · arm0.side0.shoot0",
+      "show_source_frame": 1004.7001953125,
+      "terminal_keys": {
+        "location": [
+          [
+            901.3460083007812,
+            0.014793606474995613,
+            2
+          ],
+          [
+            901.3460083007812,
+            -0.050352297723293304,
+            2
+          ],
+          [
+            901.3460083007812,
+            0.06281456351280212,
+            2
+          ]
+        ],
+        "rotation_euler": [
+          [
+            901.3460083007812,
+            -0.1968849003314972,
+            2
+          ],
+          [
+            901.3460083007812,
+            0.07728846371173859,
+            2
+          ],
+          [
+            901.3460083007812,
+            2.954681158065796,
+            2
+          ]
+        ],
+        "scale": [
+          [
+            1066.7001953125,
+            0.9117090106010437,
+            2
+          ],
+          [
+            1066.7001953125,
+            0.9117090106010437,
+            2
+          ],
+          [
+            1066.7001953125,
+            0.9117090106010437,
+            2
+          ]
+        ],
+        "both_show": [
+          1004.7001953125,
+          0.0,
+          0
+        ]
+      }
+    },
+    "Renewal · arm0.side0.shoot0 · 01": {
+      "mesh": "arm3.side2.shoot1__n1__leaf__9.002",
+      "key_datablock": "Key.491",
+      "object_action": "Renewal · arm0.side0.shoot0 · 01Action",
+      "source_has_modifier_list": true,
+      "original_parent": "Whip · arm0.side0.shoot0",
+      "show_source_frame": 1027.0384521484375,
+      "terminal_keys": {
+        "location": [
+          [
+            909.1028442382812,
+            0.017771264538168907,
+            2
+          ],
+          [
+            909.1028442382812,
+            -0.09206651151180267,
+            2
+          ],
+          [
+            909.1028442382812,
+            0.09273024648427963,
+            2
+          ]
+        ],
+        "rotation_euler": [
+          [
+            909.1028442382812,
+            0.32057344913482666,
+            2
+          ],
+          [
+            909.1028442382812,
+            -0.06759540736675262,
+            2
+          ],
+          [
+            909.1028442382812,
+            -2.750518560409546,
+            2
+          ]
+        ],
+        "scale": [
+          [
+            1089.0384521484375,
+            0.8849812746047974,
+            2
+          ],
+          [
+            1089.0384521484375,
+            0.8849812746047974,
+            2
+          ],
+          [
+            1089.0384521484375,
+            0.8849812746047974,
+            2
+          ]
+        ],
+        "both_show": [
+          1027.0384521484375,
+          0.0,
+          0
+        ]
+      }
+    }
+  },
+  "geometry": {
+    "Renewal · arm0.side0.shoot0 · 00": {
+      "native_full_key_sha256": "06f738706fc8d7c42199a3be8d08ec503a102fdfe6976b1fd12419312327b276",
+      "vertices": 1102,
+      "source_polygons": 878,
+      "triangles_by_role": {
+        "06 · Chlorophyll → straw · individual timing": 952,
+        "07 · Leaf midrib": 772
+      },
+      "encoded_TRS": {
+        "name": "Renewal · arm0.side0.shoot0 · 00",
+        "mesh": 0,
+        "translation": [
+          0.014793606474995613,
+          0.06281456351280212,
+          0.050352297723293304
+        ],
+        "rotation": [
+          -0.047444733298009314,
+          0.9904303808103165,
+          0.09419366143810834,
+          0.08901804421068328
+        ],
+        "scale": [
+          0.9117090106010437,
+          0.9117090106010437,
+          0.9117090106010437
+        ]
+      }
+    },
+    "Renewal · arm0.side0.shoot0 · 01": {
+      "native_full_key_sha256": "ad49bb4ad677303c39f93306320fb29bc1122d48a7a708e487203f892d87ccba",
+      "vertices": 1102,
+      "source_polygons": 878,
+      "triangles_by_role": {
+        "06 · Chlorophyll → straw · individual timing": 952,
+        "07 · Leaf midrib": 772
+      },
+      "encoded_TRS": {
+        "name": "Renewal · arm0.side0.shoot0 · 01",
+        "mesh": 1,
+        "translation": [
+          0.017771264538168907,
+          0.09273024648427963,
+          0.09206651151180267
+        ],
+        "rotation": [
+          -0.0017306693986763287,
+          -0.9667684303576517,
+          0.1629516675310598,
+          0.19698365641870305
+        ],
+        "scale": [
+          0.8849812746047974,
+          0.8849812746047974,
+          0.8849812746047974
+        ]
+      }
+    }
+  },
+  "asset_sha256": "f4d0b2fe0feb1dd11374a3865f3e4e263a156d15bc0c58681ed12efac995da66",
+  "bytes": 49976
+}
