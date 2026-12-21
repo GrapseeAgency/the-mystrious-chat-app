@@ -1,0 +1,105 @@
+{
+  "app_integrated": false,
+  "artifact": "Magnolia-Orchard-Original-Sapling-Juvenile.blend",
+  "author_and_single_cold_reopen_new_artifact_only": true,
+  "author_blender_version": "4.3.2",
+  "author_executable_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "blend_bytes": 167138,
+  "blend_sha256": "2b453dea46b6bba7f6eb8ee12a200b488ec550c82c89730a3a35d07643cf6c7e",
+  "decoded_blend_bytes": 1968276,
+  "decoded_blend_header": "BLENDER-v403",
+  "decoded_blend_sha256": "c64a5b68f529e0b05381d27be517bb61fe2df1843747c4ee2ed5dbae1007952d",
+  "exact_authoring_and_reopen": {
+    "build": {
+      "2": {
+        "editables": 12,
+        "evaluated_world_nonzero_f32_bits_exact": true,
+        "original_owner_parent_ids_exact": true,
+        "pinned_matrix_storage_sha256": "c4bb000bdb3e23e42194d7c4690bd05a1132cb19dbbd9621a162d9744f5110df",
+        "polygons_exact": 1218,
+        "scene": "Year 02 | Sapling archive",
+        "technical_basis_helpers": 1,
+        "vertices_f32_exact": 1380,
+        "zero_sign_only_count": 0
+      },
+      "9": {
+        "editables": 124,
+        "evaluated_world_nonzero_f32_bits_exact": true,
+        "original_owner_parent_ids_exact": true,
+        "pinned_matrix_storage_sha256": "c4bb000bdb3e23e42194d7c4690bd05a1132cb19dbbd9621a162d9744f5110df",
+        "polygons_exact": 9634,
+        "scene": "Year 09 | Juvenile archive",
+        "technical_basis_helpers": 1,
+        "vertices_f32_exact": 10596,
+        "zero_sign_only_count": 0
+      }
+    },
+    "verify": {
+      "2": {
+        "editables": 12,
+        "evaluated_world_nonzero_f32_bits_exact": true,
+        "original_owner_parent_ids_exact": true,
+        "pinned_matrix_storage_sha256": "c4bb000bdb3e23e42194d7c4690bd05a1132cb19dbbd9621a162d9744f5110df",
+        "polygons_exact": 1218,
+        "scene": "Year 02 | Sapling archive",
+        "technical_basis_helpers": 1,
+        "vertices_f32_exact": 1380,
+        "zero_sign_only_count": 0
+      },
+      "9": {
+        "editables": 124,
+        "evaluated_world_nonzero_f32_bits_exact": true,
+        "original_owner_parent_ids_exact": true,
+        "pinned_matrix_storage_sha256": "c4bb000bdb3e23e42194d7c4690bd05a1132cb19dbbd9621a162d9744f5110df",
+        "polygons_exact": 9634,
+        "scene": "Year 09 | Juvenile archive",
+        "technical_basis_helpers": 1,
+        "vertices_f32_exact": 10596,
+        "zero_sign_only_count": 0
+      }
+    }
+  },
+  "opened_scene_default": "Year 02 | Sapling archive",
+  "original_master_opened": false,
+  "rendered": false,
+  "schema": "magnolia.orchard.editable-archive-pose-pair.v1",
+  "serialized_private_path_and_tmp_patterns_absent": true,
+  "source": "Published original Year 02 and Year 09 portable raw Orchard wood cage pair and pinned provenance, no original .blend opened.",
+  "source_clock_knots": {
+    "Year 02": 1,
+    "Year 09": 71
+  },
+  "source_commit": "726ae822072226e189164dca04c6dabc1ddd9817",
+  "source_only_clock_scope": "No evaluated source frame or visibility.",
+  "source_portable_provenance_sha256": "7aa82323b60c0609a4b004c1202fb121aa1c561c0524c5457093be8c6938177c",
+  "source_script_sha256": "ea5c437e6a938dc449e898153f96e0c07c359abdc15b2048690b2a177b5a9b95",
+  "static_scanner_sha256": "80354f6e1614e6f2115d093aafbc53d708f83da8e39dcd7282e5617739e9ab9e",
+  "static_whole_field_scan": {
+    "FileSelectParams": [
+      {
+        "benign_fill_bytes": 1086,
+        "field": "dir",
+        "neutral_prefix": "//",
+        "sha256": "91f36fd9a17732f8e5c10f1dde56c81a4622f1372d0209fc634d5852ce0b7bc1",
+        "whole_field_bytes": 1090
+      }
+    ],
+    "Scene": [
+      {
+        "benign_fill_bytes": 1020,
+        "field": "r.pic",
+        "neutral_prefix": "//",
+        "sha256": "175caf2af98b09b4f436c275f9acb1ef59afb0e42f56536734e8d8d3199e0178",
+        "whole_field_bytes": 1024
+      },
+      {
+        "benign_fill_bytes": 1020,
+        "field": "r.pic",
+        "neutral_prefix": "//",
+        "sha256": "175caf2af98b09b4f436c275f9acb1ef59afb0e42f56536734e8d8d3199e0178",
+        "whole_field_bytes": 1024
+      }
+    ]
+  },
+  "terrain_contact_verified": false
+}
