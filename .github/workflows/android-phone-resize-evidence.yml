@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: exact-android-phone-resize-$GITHUB_SHA
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   screenshot-evidence:
     runs-on: ubuntu-24.04
@@ -16,8 +16,13 @@ jobs:
       - name: Check out exact QA commit without persistent credentials
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
+          sparse-checkout: |
+            apps/android
+            apps/shared
+            services/anuxeve/emoji
+            qa/android-phone-resize
       - name: Verify source pins, prepare isolated fixture and JDK 21
         shell: bash
         run: |
