@@ -98,6 +98,30 @@ class MirrorEmojiTest {
         assertEquals(11, rows.size - 4)
     }
 
+    @Test fun androidDefaultPaletteWorksWithoutAnArtworkCatalog() {
+        val groups = MirrorNativeEmojiChoices.groups
+        val all = groups.flatMap { it.choices }
+        assertEquals(listOf("Faces", "Gestures", "Hearts", "Everyday"), groups.map { it.name })
+        assertEquals(28, all.size)
+        assertEquals(all.size, all.map { it.emoji }.distinct().size)
+        assertTrue(all.all { it.label.isNotBlank() })
+    }
+
+    @Test fun nativeFallbackSearchAcceptsBanglaEnglishAndAnExactEmoji() {
+        assertEquals("😀", MirrorNativeEmojiChoices.search("GRINNING face").single().emoji)
+        assertTrue(MirrorNativeEmojiChoices.search("ভালোবাসা").any { it.emoji == "❤️" })
+        assertEquals("❤️", MirrorNativeEmojiChoices.search("❤").single().emoji)
+        assertEquals("👍", MirrorNativeEmojiChoices.search("thumbs up").single().emoji)
+        assertTrue(MirrorNativeEmojiChoices.search("missing-symbol").isEmpty())
+        assertTrue(MirrorNativeEmojiChoices.search("  ").isEmpty())
+    }
+
+    @Test fun nativeFallbackRecentsExcludeUnknownsDeduplicateAndKeepUnicode() {
+        val recents = MirrorNativeEmojiChoices.recent(listOf("❤", "not emoji", "👋", "❤️", "😀"))
+        assertEquals(listOf("❤️", "👋", "😀"), recents.map { it.emoji })
+        assertEquals("বাংলা❤️!" to 7, mirrorInsertEmoji("বাংলা!", 5, recents.first().emoji))
+    }
+
     @Test fun emojiGoInAtTheCaretWithoutSplittingAPair() {
         assertEquals("ab😀c" to 4, mirrorInsertEmoji("abc", 2, "😀"))
         assertEquals("😀abc" to 2, mirrorInsertEmoji("abc", 0, "😀"))

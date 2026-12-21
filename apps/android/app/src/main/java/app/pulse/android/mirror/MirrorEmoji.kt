@@ -16,12 +16,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,6 +43,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -62,9 +67,9 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 /**
- * The app draws emoji itself, from its own artwork, the way WhatsApp does - never from the phone's
- * font. `apps/shared/emoji-pack/` (scripts/build-emoji-pack.mjs) holds sheets of 96 px cells plus a
- * catalog of every emoji; [MirrorEmojiCatalog] finds emoji in text and [MirrorEmojiImages] crops them.
+ * If the build includes optional emoji artwork, the app crops 96 px cells from the bundled sheets.
+ * [MirrorEmojiCatalog] finds Unicode sequences in text and [MirrorEmojiImages] crops their artwork.
+ * Without the optional catalog, Unicode text and the native picker use the Android font.
  */
 internal object MirrorEmojiCatalog {
     class Entry(val id: String, val char: String, val tab: Int, val sheet: Int, val column: Int, val row: Int)
@@ -373,14 +378,15 @@ internal fun MirrorJumboEmoji(text: String, size: Dp = 46.dp) {
 private sealed interface EmojiRow {
     class Header(val title: String) : EmojiRow
     class Emoji(val index: Int) : EmojiRow
+    class Native(val choice: MirrorNativeEmojiChoices.Choice) : EmojiRow
 }
 
 private const val RECENTS_MAX = 24
 private const val RECENTS_PREFS = "mirror-emoji"
 
 /**
- * The emoji picker: search over CLDR names, a tab per category in WhatsApp's order, recents.
- * Tapping inserts the character into the draft - ordinary Unicode, which the app then draws itself.
+ * Search and insert ordinary Unicode in the draft. The offline set remains usable even
+ * when this build is missing the optional artwork catalog (or it hasn't loaded yet).
  */
 @Composable
 internal fun MirrorEmojiSheet(onDismiss: () -> Unit, onPick: (String) -> Unit) {
@@ -392,23 +398,44 @@ internal fun MirrorEmojiSheet(onDismiss: () -> Unit, onPick: (String) -> Unit) {
     var query by remember { mutableStateOf("") }
     var jump by remember { mutableStateOf(-1) }
     val grid = rememberLazyGridState()
-    // Empty until the pack is read; recomposed when it lands.
-    val ready = MirrorEmojiCatalog.readyState.value
-    val rows: List<EmojiRow> = remember(recents, query, ready) {
-        if (query.isNotBlank()) {
-            MirrorEmojiCatalog.search(query).map { EmojiRow.Emoji(it) }
-        } else {
-            MirrorEmojiCatalog.browsing(recents.mapNotNull { MirrorEmojiCatalog.indexOf(it).takeIf { it >= 0 } }).map {
+    // Do not change the grid underneath an ongoing tap when optional artwork finishes loading.
+    val artwork = remember { MirrorEmojiCatalog.isReady() && MirrorEmojiCatalog.entryAt(0) != null }
+    val categories = remember(artwork) {
+        if (artwork) (0 until MirrorEmojiCatalog.tabCount()).map(MirrorEmojiCatalog::tabName)
+        else MirrorNativeEmojiChoices.groups.map { it.name }
+    }
+    val rows: List<EmojiRow> = remember(recents, query, artwork) {
+        when {
+            artwork && query.isNotBlank() -> MirrorEmojiCatalog.search(query).map { EmojiRow.Emoji(it) }
+            artwork -> MirrorEmojiCatalog.browsing(recents.mapNotNull { MirrorEmojiCatalog.indexOf(it).takeIf { it >= 0 } }).map {
                 when (it) {
                     is MirrorEmojiCatalog.Header -> EmojiRow.Header(it.title)
                     else -> EmojiRow.Emoji(it as Int)
                 }
             }
+            query.isNotBlank() -> MirrorNativeEmojiChoices.search(query).map { EmojiRow.Native(it) }
+            else -> buildList {
+                val previous = MirrorNativeEmojiChoices.recent(recents)
+                if (previous.isNotEmpty()) {
+                    add(EmojiRow.Header("Recent"))
+                    addAll(previous.map { EmojiRow.Native(it) })
+                }
+                MirrorNativeEmojiChoices.groups.forEach { group ->
+                    add(EmojiRow.Header(group.name))
+                    addAll(group.choices.map { EmojiRow.Native(it) })
+                }
+            }
         }
+    }
+    fun choose(char: String) {
+        if (char.isEmpty()) return
+        recents = (listOf(char) + recents.filter { it != char }).take(RECENTS_MAX)
+        prefs.edit().putString("recents", recents.joinToString("\u0001")).apply()
+        onPick(char)
     }
     // Header position -> category, to highlight the tab in view and to jump to one.
     val headers = remember(rows) { rows.withIndex().filter { it.value is EmojiRow.Header }.map { it.index to (it.value as EmojiRow.Header).title } }
-    val active by remember { derivedStateOf { headers.lastOrNull { it.first <= grid.firstVisibleItemIndex + 1 }?.second } }
+    val active by remember(headers, grid) { derivedStateOf { headers.lastOrNull { it.first <= grid.firstVisibleItemIndex + 1 }?.second } }
     LaunchedEffect(jump) { if (jump >= 0) { grid.scrollToItem(jump); jump = -1 } }
     LaunchedEffect(query) { if (query.isNotBlank() && grid.firstVisibleItemIndex > 0) grid.scrollToItem(0) }
 
@@ -418,59 +445,72 @@ internal fun MirrorEmojiSheet(onDismiss: () -> Unit, onPick: (String) -> Unit) {
         MirrorSheetSearchField(query, onQuery = { query = it })
         if (query.isBlank()) {
             Row(
-                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 10.dp),
+                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup().padding(top = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                for (tab in 0 until MirrorEmojiCatalog.tabCount()) {
-                    val name = MirrorEmojiCatalog.tabName(tab)
+                for (name in categories) {
                     val selected = active == name
                     Box(
                         Modifier
+                            .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                             .clip(CircleShape)
                             .background(if (selected) accent else BotanicalChrome.field)
                             .border(1.dp, if (selected) BotanicalChrome.border else Color.Transparent, CircleShape)
-                            .clickable { jump = headers.firstOrNull { it.second == name }?.first ?: -1 }
+                            .selectable(selected = selected, role = Role.Tab) {
+                                jump = headers.firstOrNull { it.second == name }?.first ?: -1
+                            }
                             .padding(horizontal = 12.dp, vertical = 6.dp),
+                        contentAlignment = Alignment.Center,
                     ) {
                         Text(name, color = if (selected) onAccent else BotanicalChrome.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
         }
-        if (rows.isEmpty() && ready) {
+        if (rows.isEmpty()) {
             Box(Modifier.fillMaxWidth().padding(vertical = 28.dp), contentAlignment = Alignment.Center) {
                 Text("No emoji match", color = BotanicalChrome.muted, fontSize = 13.sp)
             }
         }
-        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(minSize = 46.dp),
+            columns = GridCells.Adaptive(minSize = if (artwork) 46.dp else 48.dp),
             state = grid,
             modifier = Modifier.fillMaxWidth().heightIn(max = 392.dp).padding(top = 6.dp),
         ) {
-            itemsIndexed(rows, key = { at, row -> if (row is EmojiRow.Header) "h-$at" else "e-${(row as EmojiRow.Emoji).index}-$at" }) { _, row ->
+            itemsIndexed(
+                rows,
+                key = { at, row -> when (row) {
+                    is EmojiRow.Header -> "h-$at"
+                    is EmojiRow.Emoji -> "e-${row.index}-$at"
+                    is EmojiRow.Native -> "u-$at"
+                } },
+                span = { _, row -> GridItemSpan(if (row is EmojiRow.Header) maxLineSpan else 1) },
+            ) { _, row ->
                 when (row) {
-                    is EmojiRow.Header -> Box(Modifier.width(maxWidth).padding(start = 4.dp, top = 8.dp, bottom = 4.dp), contentAlignment = Alignment.CenterStart) {
-                        Text(row.title, color = BotanicalChrome.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    is EmojiRow.Header -> Box(
+                        Modifier.fillMaxWidth().padding(start = 4.dp, top = 8.dp, bottom = 4.dp),
+                        contentAlignment = Alignment.CenterStart,
+                    ) {
+                        Text(row.title, color = BotanicalChrome.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
                     is EmojiRow.Emoji -> {
                         val char = MirrorEmojiCatalog.charOf(row.index).orEmpty()
                         Box(
-                            Modifier
-                                .size(46.dp)
-                                .clip(CircleShape)
-                                .clickable {
-                                    recents = (listOf(char) + recents.filter { it != char }).take(RECENTS_MAX)
-                                    prefs.edit().putString("recents", recents.joinToString("\u0001")).apply()
-                                    onPick(char)
-                                }
+                            Modifier.size(46.dp).clip(CircleShape).clickable { choose(char) }
                                 .semantics { contentDescription = MirrorEmojiCatalog.nameOf(row.index) ?: char },
                             contentAlignment = Alignment.Center,
                         ) { MirrorEmojiImage(row.index, 36.dp, fallback = char) }
                     }
+                    is EmojiRow.Native -> Box(
+                        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(CircleShape)
+                            .clickable(role = Role.Button) { choose(row.choice.emoji) }
+                            .semantics { contentDescription = row.choice.label },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(row.choice.emoji, fontSize = 27.sp, modifier = Modifier.clearAndSetSemantics {})
+                    }
                 }
             }
-        }
         }
     }
 }
