@@ -1,0 +1,64 @@
+{
+  "artifact_sha256": "2ec7dd06b154f0d3cb705c2e6d74857ec69c2670f9d2c3542895303a97014fd9",
+  "decoded_blend_sha256": "07b537066f908b89e9668c78b6f31f1cceb64f59f0ccec8ad02f91be9ddb0c2c",
+  "decoded_bytes": 781724,
+  "decoded_header": "BLENDER-v403",
+  "no_blender_open_or_asset_edit": true,
+  "path_fields_full_serialized_bytes": {
+    "FileGlobal.filename": [
+      {
+        "inline_field_bytes": 1024,
+        "whole_field_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      }
+    ],
+    "FileSelectParams.dir": [
+      {
+        "benign_fill_bytes_after_nul": 1086,
+        "inline_field_bytes": 1090,
+        "value": "//",
+        "whole_field_sha256": "91f36fd9a17732f8e5c10f1dde56c81a4622f1372d0209fc634d5852ce0b7bc1"
+      }
+    ],
+    "Scene.r.pic": {
+      "Yoshino R11 | original closed bud": {
+        "benign_fill_bytes_after_nul": 1020,
+        "inline_field_bytes": 1024,
+        "value": "//",
+        "whole_field_sha256": "175caf2af98b09b4f436c275f9acb1ef59afb0e42f56536734e8d8d3199e0178"
+      },
+      "Yoshino R11 | original two-flower corymb": {
+        "benign_fill_bytes_after_nul": 1020,
+        "inline_field_bytes": 1024,
+        "value": "//",
+        "whole_field_sha256": "175caf2af98b09b4f436c275f9acb1ef59afb0e42f56536734e8d8d3199e0178"
+      }
+    }
+  },
+  "scanned_managed_path_and_credential_patterns_absent": true,
+  "serialized_expected_scenes": [
+    "Yoshino R11 | original closed bud",
+    "Yoshino R11 | original two-flower corymb"
+  ],
+  "serialized_geometry": {
+    "exact_serialized_original_vertices_and_polygon_loops": true,
+    "opened_with_blender": false,
+    "per_scene": [
+      {
+        "bank": "B | Rosy bud templates",
+        "bank_index": 0,
+        "polygons": 108,
+        "scene": "Yoshino R11 | original closed bud",
+        "template": "Closed bud 0",
+        "vertices": 135
+      },
+      {
+        "bank": "C | Pedicel and flower templates",
+        "bank_index": 8,
+        "polygons": 5024,
+        "scene": "Yoshino R11 | original two-flower corymb",
+        "template": "Cluster 08 | 2 flowers",
+        "vertices": 5707
+      }
+    ]
+  }
+}

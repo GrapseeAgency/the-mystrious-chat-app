@@ -1,0 +1,36 @@
+{
+  "artifact": {
+    "bytes": 250832,
+    "name": "Yoshino-R11-Original-Closed-Bud-and-Two-Flower-Templates.blend",
+    "sha256": "2ec7dd06b154f0d3cb705c2e6d74857ec69c2670f9d2c3542895303a97014fd9"
+  },
+  "author_executable_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "authored_station": {
+    "applied": false,
+    "internode": 5,
+    "row": 2,
+    "spur": 43
+  },
+  "bloom_commit": "01494476c77c58774d739ded7fe72719e7ca5741",
+  "bud_commit": "778fafb4197832bec777a5225475b96dd8f254df",
+  "original_master_sha256": "ebbbd3144909c9a2e656c332afa1f09de75bb9e6333f2da1fbd646edb5fd5053",
+  "scenes": [
+    {
+      "input_ply_sha256": "3d90c5a906addec4026738159d055fe157d1c318b405842e6a042841d03a4328",
+      "original_bank": "B | Rosy bud templates",
+      "original_bank_index": 0,
+      "polygons": 108,
+      "scene": "Yoshino R11 | original closed bud",
+      "vertices": 135
+    },
+    {
+      "input_ply_sha256": "cc78bb2516b1e76315ee97813c3263600e4303c72affeeff7a5c42a72f4769ef",
+      "original_bank": "C | Pedicel and flower templates",
+      "original_bank_index": 8,
+      "polygons": 5024,
+      "scene": "Yoshino R11 | original two-flower corymb",
+      "vertices": 5707
+    }
+  ],
+  "scope": "Two original detached editable template cages only. No placed occurrence, interpolation, material assignment, runtime, or timeline."
+}
