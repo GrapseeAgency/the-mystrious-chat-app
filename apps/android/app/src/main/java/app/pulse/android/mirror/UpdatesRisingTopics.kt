@@ -3,6 +3,7 @@ package app.pulse.android.mirror
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
@@ -37,10 +38,12 @@ internal fun UpdatesRisingTopics(reader:PulseRepository,onBack:()->Unit){
     fun directory(){topic="";opened="";trail=listOf("")}
     fun leave(){when{opened.isNotEmpty()->opened="";topic.isNotEmpty()->directory();else->onBack()}}
     val request=seed?.copy(topic=topic,cursor=if(opened.isEmpty())trail.last() else "",openId=opened)
-    key(session,request,revision){
-        var page by remember{mutableStateOf<UpdateTrendPage?>(null)}
-        var busy by remember{mutableStateOf(request!=null)};var problem by remember{mutableStateOf<String?>(null)}
-        LaunchedEffect(Unit){
+    // Only the signed data lease is replaced on refresh or search. Do not dispose the
+    // Android dialog (and its active text input connection) for a new response.
+    key(reader,session){
+        var page by remember(request,revision){mutableStateOf<UpdateTrendPage?>(null)}
+        var busy by remember(request,revision){mutableStateOf(request!=null)};var problem by remember(request,revision){mutableStateOf<String?>(null)}
+        LaunchedEffect(request,revision){
             val submitted=request ?: return@LaunchedEffect
             val result=reader.reviewRisingUpdates(submitted)
             if(!isActive || reader.attachmentSessionKey()!=session)return@LaunchedEffect
@@ -59,12 +62,14 @@ internal fun UpdatesRisingTopics(reader:PulseRepository,onBack:()->Unit){
             val focus=LocalFocusManager.current
             val keyboard=LocalSoftwareKeyboardController.current
             fun begin(){
+                if(busy)return
                 val q=UpdateTrendRequest(UUID.randomUUID().toString(),draft.trim().lowercase(Locale.ROOT))
                 if(!q.valid())return
                 focus.clearFocus();keyboard?.hide();topic="";opened="";trail=listOf("");seed=q
             }
             Surface(shape=UpdatesReaderPanelShape,modifier=Modifier.fillMaxWidth().fillMaxHeight(.88f)){
-            LazyColumn(Modifier.fillMaxSize().padding(16.dp),verticalArrangement=Arrangement.spacedBy(9.dp)){
+            val listState=key(topic,opened,trail.last()){rememberLazyListState()}
+            LazyColumn(Modifier.fillMaxSize().padding(16.dp),state=listState,verticalArrangement=Arrangement.spacedBy(9.dp)){
                 item{Text(if(opened.isNotEmpty())"Public update" else if(topic.isNotEmpty())page?.topics?.firstOrNull()?.label ?: "Public topic" else "Rising public topics",
                     style=MaterialTheme.typography.titleLarge)}
                 item{TextButton(onClick={leave()}){Text(if(opened.isNotEmpty())"Back to topic posts" else if(topic.isNotEmpty())"Back to topics" else "Back to search")}}
