@@ -1,0 +1,18 @@
+{
+  "scope": "Exact original Cortex POINT field binding plan. No shader assignment, geometry edits, render, native maturity or runtime claim.",
+  "core_glb_sha256": "1922a0fe7c07aada99c63c5dc952f929152818625f6340b05f78fc038748d010",
+  "sidecar_decoded_sha256": "d895de2ff708dbb8bfb059d84d473be95a121f832d82daf1669f2a48482a7c7d",
+  "role_ledger_sha256": "01261bfdfa6582722b59fef585d1662cf49684fd2daca3113d1e0c6195b293e9",
+  "actor_ids_order_sha256": "712c7e4facfe99ad6091cf5c88e915ba76693561560a13e50695f032671ce357",
+  "actor_partition_sha256": "f317cbac72bd099b1a83934b7d34d36a839f950062e04fc8ce8b06f5be46d9b0",
+  "native_cortex_role": "Cortex | fine juvenile grain; no mature fissures",
+  "actors": 2889,
+  "points_per_field": 516480,
+  "triangles": 1021404,
+  "field_sha256": {
+    "bark_birth": "387ebfebdb4bc48649a27c575feccb84037bc19600156d6f71c9aea41ab124b5",
+    "bark_light": "77af2ca1d0d3045c10c46f4f954915da5af3370018a259a25057457c8e2d53d6"
+  },
+  "blender_runtime_invoked": false,
+  "originals_saved_or_modified": false
+}
