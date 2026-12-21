@@ -1,0 +1,136 @@
+{
+  "schema": "anuxeve.wisteria.r20.f978.retained-pod.still.public-proof.v1",
+  "authored_frame": 978,
+  "source_master_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "source_geometry": "A · arm0.side0.shoot0__n2__pod__9",
+  "original_host": "A · arm0.side0.shoot0",
+  "detached_input_sha256": "fcd6b6250cddafe7d6a1a891f9b894b1d3be0a3eaf87db6c9bf69d979dbf5480",
+  "original_geometry_proof": {
+    "pod_pca_major_extent_m": 0.15361329686675163,
+    "proximal_native_pod_to_host_polygon_intersections": 70,
+    "absent_leaf_actors_local_to_same_original_shoot": 7,
+    "selected_native_mesh_count": 7,
+    "selected_native_vertex_count": 9398
+  },
+  "fixed_selected_scene_optics": {
+    "full_pod_margin": 0.1280431980564557,
+    "pod": 232,
+    "host": 131,
+    "upstream": 466,
+    "near_host": 19,
+    "near_pod": 10
+  },
+  "independent_cold_reopen_actual_native_identity": {
+    "A · arm0.side0.shoot0": {
+      "geometry": "a2f11f6bdd1d0daf54881f266231592888314e46034ae41c2cc4ec948b353053",
+      "face_roles": [
+        "03 · Cinnamon spur"
+      ],
+      "attributes": {}
+    },
+    "A · arm0.side0": {
+      "geometry": "22174de2a937ddbf4aee25283cb72be3ec7a46fb8a719c896cc985034a7355d2",
+      "face_roles": [
+        "03 · Cinnamon spur"
+      ],
+      "attributes": {}
+    },
+    "A · arm0": {
+      "geometry": "e845ed15ed5ca89fcc232f41a34b3da9c1726f9e3fca7f9f106237f59fb86ed0",
+      "face_roles": [
+        "01 · Fibrous grey bark"
+      ],
+      "attributes": {}
+    },
+    "A · arm0.side0.shoot0__n2__pod__9": {
+      "geometry": "f7b2a026b4aebc0bb43a88be135df7e49280e6e0725c6bb42e5b98680f8201f1",
+      "face_roles": [
+        null,
+        "Grain · Short pile",
+        "Grain · Outer velvet",
+        "Grain · Papery lining",
+        "Grain · Dry rim",
+        "08 · Raceme axis",
+        "15 · Changing pod"
+      ],
+      "attributes": {
+        "Grain · season": "facb9f9fcae4d0a341daec989ca462bbc1308e8915d4c8c9cd2b1b296110e000",
+        "Grain · rest": "a016d33ec915534a6b5fc7ace0b2ab340736d87f30afab12fec54ac77c9983d3"
+      }
+    },
+    "Grain · 02 / 1": {
+      "geometry": "66a40b3b4b758f7d1cdb9de7ecd6ba19a4b1977a654d67684aff07ec34b04868",
+      "face_roles": [
+        "Grain · Polished testa",
+        "Grain · Hilum"
+      ],
+      "attributes": {}
+    },
+    "Grain · 02 / 2": {
+      "geometry": "d064315fc6b198b3342013104d99e8395f2c572ce956cd39d0173209ee6c8a4d",
+      "face_roles": [
+        "Grain · Polished testa",
+        "Grain · Hilum"
+      ],
+      "attributes": {}
+    },
+    "Grain · 02 / 3": {
+      "geometry": "4b0d1c6d3f4081bd26a8331a46ea4639f0e5660d3b4283150d69c08e4c93c9e4",
+      "face_roles": [
+        "Grain · Polished testa",
+        "Grain · Hilum"
+      ],
+      "attributes": {}
+    }
+  },
+  "native_pod_attributes": {
+    "Grain · season": {
+      "digest": "facb9f9fcae4d0a341daec989ca462bbc1308e8915d4c8c9cd2b1b296110e000",
+      "domain": "POINT",
+      "length": 7272,
+      "type": "FLOAT"
+    },
+    "Grain · rest": {
+      "digest": "a016d33ec915534a6b5fc7ace0b2ab340736d87f30afab12fec54ac77c9983d3",
+      "domain": "POINT",
+      "length": 7272,
+      "type": "FLOAT_VECTOR"
+    }
+  },
+  "independent_source_receipt_sha256": {
+    "construction": "9332050c0b3d84a4087585f086d35f83cffa10e4d75c17132acd52782ef7c821",
+    "cold_readback": "167d79f73652400f83a6966105a8743cd010406482cdd1b6b66220fdc1f3d9c3"
+  },
+  "verified_runtime": {
+    "blender_version": "4.3.2",
+    "blender_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "render_wall_seconds": 10.739,
+    "render_peak_rss_kib": 245168,
+    "cold_wall_seconds": 2.216,
+    "cold_peak_rss_kib": 209908,
+    "socket_creation_blocked_in_both_Blender_processes": true
+  },
+  "independent_png_decode": {
+    "dimensions": [
+      560,
+      690
+    ],
+    "pixel_mode": "RGB",
+    "full_decode": true
+  },
+  "visual_review": "Original retained split pod still attached at the top; a thicker foreground branch crosses the pod's middle. The two tips and upper attachment remain in frame. Seed readability is not established.",
+  "new_display_shading_and_lighting_not_original_scene_or_native_shader_parity": true,
+  "no_seeds_or_full_canopy_visibility_claim": true,
+  "not_an_animation_or_app": true,
+  "working_artifacts": {
+    "Wisteria-R20-Retained-After-Leaf-Fall-f978.blend": {
+      "sha256": "202c2cbdbaba4b4539e62d3f91fcb0146d000ec0f0f770f148e86fc4a4468f4b",
+      "bytes": 401637,
+      "status": "Verified prepublication editable. Held outside public payload pending serialization privacy review."
+    },
+    "Wisteria-R20-Retained-After-Leaf-Fall-f978.png": {
+      "sha256": "187ef8dc6aa4310bf4b9b5446020358d4b6d3187bd5f8ebe176c985303bfbf0a",
+      "bytes": 385078
+    }
+  }
+}

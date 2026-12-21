@@ -1,0 +1,377 @@
+{
+  "active_emitter_counts": {
+    "Field / Early cups": 682,
+    "Field / Nursery flush": 1934,
+    "Field / Young tips": 49
+  },
+  "alternative_comparison_camera_fit_not_rendered": {
+    "four_axes": {
+      "range_m": [
+        [
+          -1.3762378275120988,
+          -0.032508355125054816,
+          -0.05457221381152171
+        ],
+        [
+          0.7354769518498324,
+          4.016873784062043,
+          1.2471798454525795
+        ]
+      ],
+      "width_at_four_percent_margin_m": 5.3797416750830935
+    },
+    "four_axes_and_original_living_organs": {
+      "range_m": [
+        [
+          -1.383822105751325,
+          -0.032508355125054816,
+          -0.6990485799290568
+        ],
+        [
+          0.9306991702330972,
+          4.02632652417404,
+          1.3519679465012282
+        ]
+      ],
+      "width_at_four_percent_margin_m": 5.392401594875946
+    },
+    "grade_anchor_world": [
+      0.0,
+      0.0,
+      -0.0020000000949949026
+    ],
+    "ground_anchor_uv_from_bottom": [
+      0.49,
+      0.12
+    ],
+    "new_camera_scope": "not authored camera or rendered pixels; whole target body and live organ bounds only",
+    "orientation_fixed_at_authored_f1258_reference": [
+      [
+        0.9902673363685608,
+        0.011388910003006458,
+        -0.1387113481760025
+      ],
+      [
+        -0.1391780972480774,
+        0.08103327453136444,
+        -0.9869463443756104
+      ],
+      [
+        -8.385303118529919e-09,
+        0.9966463446617126,
+        0.08182969689369202
+      ]
+    ],
+    "resolution": [
+      576,
+      512
+    ]
+  },
+  "evaluation_mode": "VIEWPORT",
+  "native_limits_and_actual": {
+    "exit": 17,
+    "max_resident_KiB": 2523284,
+    "min_system_available_KiB": 3551944,
+    "native_blender": "4.3.2",
+    "no_guard_kill": true,
+    "status": "HOLD",
+    "wall_seconds": 15.237
+  },
+  "native_log_SHA256": "e7d9a54b3fdd230ce95ccb5aab86a6d12c31ffbd53efc8ec27ff710ebda446a0",
+  "native_script_SHA256": "f219428b46f9bd80c8ec9a5ba9db62190c197e960076989ba371cb775f3d285c",
+  "no_mesh_write": true,
+  "not_a_render": true,
+  "observed_frame": 3770,
+  "observed_geometry": {
+    "bough_to_trunk": {
+      "trunk-0": {
+        "positive_native_tri_crossings": 37,
+        "sample_crossing_world_m": [
+          [
+            -0.10344940423965454,
+            -0.40227779746055603,
+            2.734051465988159
+          ],
+          [
+            -0.10488304495811462,
+            -0.40567684173583984,
+            2.742861270904541
+          ],
+          [
+            -0.1074935719370842,
+            -0.4078221321105957,
+            2.7546112537384033
+          ],
+          [
+            -0.11217780411243439,
+            -0.40749087929725647,
+            2.7676548957824707
+          ]
+        ],
+        "tested_actual_near_heel_mesh_edges": 272
+      },
+      "trunk-lateBasal": {
+        "positive_native_tri_crossings": 32,
+        "sample_crossing_world_m": [
+          [
+            0.04970903694629669,
+            -0.2891765236854553,
+            2.274921417236328
+          ],
+          [
+            0.04987063258886337,
+            -0.28945598006248474,
+            2.2749335765838623
+          ],
+          [
+            0.050987016409635544,
+            -0.29135817289352417,
+            2.2746474742889404
+          ],
+          [
+            0.05125831067562103,
+            -0.2918309271335602,
+            2.2744228839874268
+          ]
+        ],
+        "tested_actual_near_heel_mesh_edges": 208
+      },
+      "trunk-lateSkirtLeft": {
+        "positive_native_tri_crossings": 38,
+        "sample_crossing_world_m": [
+          [
+            0.028334511443972588,
+            -0.22705009579658508,
+            1.901737928390503
+          ],
+          [
+            0.028188444674015045,
+            -0.22822383046150208,
+            1.9090496301651
+          ],
+          [
+            0.02787845954298973,
+            -0.22896616160869598,
+            1.9161970615386963
+          ],
+          [
+            0.02689243108034134,
+            -0.22808128595352173,
+            1.9253251552581787
+          ]
+        ],
+        "tested_actual_near_heel_mesh_edges": 272
+      }
+    },
+    "grade": {
+      "sample": [
+        [
+          -0.0014128874754533172,
+          -0.06409943848848343,
+          -0.0020000003278255463
+        ],
+        [
+          0.011994054540991783,
+          -0.061443280428647995,
+          -0.0020000000949949026
+        ],
+        [
+          0.024481259286403656,
+          -0.056487392634153366,
+          -0.001999999862164259
+        ],
+        [
+          0.03399626165628433,
+          -0.04753023386001587,
+          -0.0020000003278255463
+        ]
+      ],
+      "source_object": "Orchard floor • 01 only",
+      "verified_stem_segment_triangle_crossings": 226,
+      "world_matrix": [
+        [
+          9.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.0020000000949949026
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "wood": {
+      "trunk": {
+        "first_16_center_world_m": [
+          0.025878581154888385,
+          0.0006018950948694394,
+          -0.021162019693292677
+        ],
+        "native_counts": [
+          20610,
+          41216,
+          20608
+        ],
+        "reachable_xy_m": 0.6800007502676749,
+        "source_object": "trunk",
+        "xyz_span_m": [
+          0.46373859617595026,
+          0.6163776276425764,
+          4.111718688160181
+        ]
+      },
+      "trunk-0": {
+        "first_16_center_world_m": [
+          -0.09794338565147519,
+          -0.3882182568254872,
+          2.731990620493889
+        ],
+        "native_counts": [
+          546,
+          1088,
+          544
+        ],
+        "reachable_xy_m": 0.7277142571491976,
+        "source_object": "trunk-0",
+        "xyz_span_m": [
+          0.6549975705908678,
+          0.3682841916979905,
+          0.8232741355895996
+        ]
+      },
+      "trunk-lateBasal": {
+        "first_16_center_world_m": [
+          0.05855305232197081,
+          -0.2871109605800892,
+          2.271124839782715
+        ],
+        "native_counts": [
+          546,
+          1088,
+          544
+        ],
+        "reachable_xy_m": 0.6646001361133989,
+        "source_object": "trunk-lateBasal",
+        "xyz_span_m": [
+          0.6893792344340423,
+          0.10389847910544814,
+          0.29596734046936035
+        ]
+      },
+      "trunk-lateSkirtLeft": {
+        "first_16_center_world_m": [
+          0.02724979449298534,
+          -0.2121831350420391,
+          1.9104381501674652
+        ],
+        "native_counts": [
+          546,
+          1088,
+          544
+        ],
+        "reachable_xy_m": 1.6379051040209924,
+        "source_object": "trunk-lateSkirtLeft",
+        "xyz_span_m": [
+          1.5554254430306464,
+          0.6038050347235212,
+          1.1673641204833984
+        ]
+      }
+    }
+  },
+  "original_renderer_modifier_mismatches": {
+    "trunk": [
+      {
+        "levels": 2,
+        "name": "Weathered cambium",
+        "render": true,
+        "render_levels": 3,
+        "scheme": "CATMULL_CLARK",
+        "type": "SUBSURF",
+        "use_limit_surface": true,
+        "viewport": true
+      }
+    ],
+    "trunk-0": [
+      {
+        "levels": 1,
+        "name": "Weathered cambium",
+        "render": true,
+        "render_levels": 2,
+        "scheme": "CATMULL_CLARK",
+        "type": "SUBSURF",
+        "use_limit_surface": true,
+        "viewport": true
+      }
+    ],
+    "trunk-lateBasal": [
+      {
+        "levels": 1,
+        "name": "Weathered cambium",
+        "render": true,
+        "render_levels": 2,
+        "scheme": "CATMULL_CLARK",
+        "type": "SUBSURF",
+        "use_limit_surface": true,
+        "viewport": true
+      }
+    ],
+    "trunk-lateSkirtLeft": [
+      {
+        "levels": 1,
+        "name": "Weathered cambium",
+        "render": true,
+        "render_levels": 2,
+        "scheme": "CATMULL_CLARK",
+        "type": "SUBSURF",
+        "use_limit_surface": true,
+        "viewport": true
+      }
+    ]
+  },
+  "original_scene": "01 • Magnolia | Orchard",
+  "release_blockers": [
+    "original render eval separately required; viewport bake is not exact render geometry",
+    "compact viewport estimate outside original cap"
+  ],
+  "schema": "anuxeve.magnolia.orchard.first-boughs.f3770.native-geometry.v1",
+  "separate_scene_dressing": {
+    "01 · Afterlight / annual floor record": 87
+  },
+  "source_master_SHA256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+  "source_master_commit": "e61e1e44f10e8cec011ff05e6fff7f66e6aea969",
+  "viewport_resource_model_and_limits": {
+    "estimated_raw_bytes_including_whole_original_packed_ceiling": 148211804,
+    "exact_final_file_or_original_render_dependency_size": "NOT MEASURED",
+    "live_render_candidate_context_instances_not_necessarily_in_target_crop": 2665,
+    "proposed_future_blend_ceiling_bytes": 33554432,
+    "proposed_future_writer_cutoff_bytes": 37748736,
+    "tree_and_terrain_tris_no_donor_expansion": 44482,
+    "unchanged_cap_bytes": 110100480,
+    "unique_organ_prototype_mesh_count": 155
+  },
+  "visible_nondegenerate_emitted_mesh_parts_not_complete_organs_or_attachment": {
+    "bud": 0,
+    "fall": 0,
+    "flower": 682,
+    "fruit": 0,
+    "leaf": 1934,
+    "wood_detail": 0,
+    "young_tip": 49
+  }
+}
