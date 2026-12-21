@@ -1,0 +1,123 @@
+{
+  "asset_coordinate_system": "original Orchard Z-up metres",
+  "assets": [
+    {
+      "bytes": 1027966,
+      "decoded_ply_bytes": 1905424,
+      "decoded_ply_sha256": "271e44d320873b545ce44384192955038cfb283431eb1404aaac6c5aebcfaa94",
+      "face_tag": "wood_object",
+      "filename": "Magnolia-Orchard-Year25-Raw-Wood.ply.gz",
+      "id": "wood",
+      "name": "Year 25 raw wood",
+      "polygons": 58708,
+      "sha256": "557beee58bcabedd483df4fe03918ba05d32d7feb0332e26c0be804ac62dd9aa",
+      "url": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/3923759f54e62b702d8cbb69807f30a18d1ab4ae/assets/tree-birds/tree/reconstruction/studies/magnolia/orchard-year25-raw-wood-scaffold/Magnolia-Orchard-Year25-Raw-Wood.ply.gz",
+      "vertices": 63777,
+      "world_matrix_row_major": [
+        -1.0,
+        8.742277657347586e-08,
+        0.0,
+        0.0,
+        -8.742277657347586e-08,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bytes": 423,
+      "filename": "Orchard-Original-Grade.obj",
+      "id": "grade",
+      "name": "Full original grade",
+      "polygons": 1,
+      "sha256": "7008235fc5dcae2307b856a2ac7b165959b6afed6a8165add39ff447f037118f",
+      "url": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/8e4fe2506814d1a5548cf302620fc20d90dc2bec/assets/tree-birds/tree/reconstruction/studies/magnolia/orchard-year25-raw-wood-scaffold/Original-Root-Habitat/Orchard-Original-Grade.obj",
+      "vertices": 4,
+      "world_matrix_row_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "bytes": 759076,
+      "decoded_ply_bytes": 1152811,
+      "decoded_ply_sha256": "7c19058edba3580966fb86c7ff9025faff35e0ab0a0426510714ceab5646a6b6",
+      "face_tag": "source_blade_index",
+      "filename": "Orchard-Root-Verge-Raw.ply.gz",
+      "id": "verge",
+      "name": "Original root verge excerpt",
+      "polygons": 23520,
+      "sha256": "7f476cb745be2c42cdee934289e86ebb9c2355fb902db17aa66b0d46d96b28db",
+      "url": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/8e4fe2506814d1a5548cf302620fc20d90dc2bec/assets/tree-birds/tree/reconstruction/studies/magnolia/orchard-year25-raw-wood-scaffold/Original-Root-Habitat/Orchard-Root-Verge-Raw.ply.gz",
+      "vertices": 58800,
+      "world_matrix_row_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "gltf_root_map": "x,y,z → x,z,-y",
+  "grade_z_m": -0.0020000000949949026,
+  "grounding_adjustment": null,
+  "master_sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+  "provenance_dependencies": [
+    {
+      "bytes": 518299,
+      "filename": "Orchard-Year25-Raw-Wood.provenance.json",
+      "sha256": "fd2c9d58329fd488dd2c3e547daca479f53963a3556cdcd3e31a3ad08033224e",
+      "url": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/3923759f54e62b702d8cbb69807f30a18d1ab4ae/assets/tree-birds/tree/reconstruction/studies/magnolia/orchard-year25-raw-wood-scaffold/Orchard-Year25-Raw-Wood.provenance.json"
+    },
+    {
+      "bytes": 2725,
+      "filename": "Orchard-Root-Habitat.provenance.json",
+      "sha256": "081209ca478fbc584a220e2b7955d0340bb76c18aeac79255de0e5f34f3c3d66",
+      "url": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/8e4fe2506814d1a5548cf302620fc20d90dc2bec/assets/tree-birds/tree/reconstruction/studies/magnolia/orchard-year25-raw-wood-scaffold/Original-Root-Habitat/Orchard-Root-Habitat.provenance.json"
+    }
+  ],
+  "scene": "01 • Magnolia | Orchard",
+  "schema": "magnolia.orchard.raw-composition.v1",
+  "scope": "Pre-modifier adult wood and original raw habitat in one archived world basis; not an evaluated Orchard frame or contact claim.",
+  "toggles": [
+    "wood",
+    "grade",
+    "verge"
+  ],
+  "wood_bound_min_z_m": -0.08647788316011429,
+  "wood_world_matrix_sha256": "c4bb000bdb3e23e42194d7c4690bd05a1132cb19dbbd9621a162d9744f5110df"
+}
