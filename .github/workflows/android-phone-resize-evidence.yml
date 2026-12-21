@@ -16,7 +16,7 @@ jobs:
       - name: Check out exact QA commit without persistent credentials
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
           sparse-checkout: |
             apps/android
@@ -43,14 +43,24 @@ jobs:
           test -x "$sdkmanager"
           avdmanager="$(dirname "$sdkmanager")/avdmanager"
           "$sdkmanager" --install 'platform-tools' 'emulator' 'platforms;android-35' 'build-tools;35.0.0' 'system-images;android-34;default;x86_64'
-          printf 'no\n' | "$avdmanager" create avd -f -n exact-phone-qa -k 'system-images;android-34;default;x86_64'
+          printf 'no\n' | "$avdmanager" create avd -f -n exact-phone-qa -k 'system-images;android-34;default;x86_64' --device pixel_2
           printf '%s\n' "$sdk/platform-tools" >> "$GITHUB_PATH"
           export PATH="$sdk/platform-tools:$PATH"
           "$sdk/emulator/emulator" -accel-check
-          nohup "$sdk/emulator/emulator" -avd exact-phone-qa -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu lavapipe -cores 2 -memory 2304 -camera-back none -camera-front none > "$RUNNER_TEMP/android-phone-emulator.log" 2>&1 < /dev/null &
+          "$sdk/emulator/emulator" -version | sed -n '1,3p'
+          adb start-server
           export ANDROID_SERIAL=emulator-5554
           printf 'ANDROID_SERIAL=%s\n' "$ANDROID_SERIAL" >> "$GITHUB_ENV"
-          timeout 180 adb wait-for-device
+          log="$RUNNER_TEMP/android-phone-emulator.log"
+          nohup "$sdk/emulator/emulator" -avd exact-phone-qa -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu software -cores 2 -memory 3072 -camera-back none -camera-front none > "$log" 2>&1 < /dev/null &
+          emulator_pid="$!"
+          printf 'PHONE_QA_EMU_PID=%s\n' "$emulator_pid" >> "$GITHUB_ENV"
+          sleep 6
+          if ! kill -0 "$emulator_pid" 2>/dev/null; then
+            tail -100 "$log"
+            exit 1
+          fi
+          printf 'The emulator is alive; the one local build may proceed during boot.\n'
       - name: Build once, Internet-less demo DEBUG only
         shell: bash
         working-directory: apps/android
@@ -71,13 +81,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          log="$RUNNER_TEMP/android-phone-emulator.log"
+          for i in {1..110}; do
+            if ! kill -0 "$PHONE_QA_EMU_PID" 2>/dev/null; then tail -100 "$log"; exit 1; fi
+            if test "$(adb get-state 2>/dev/null || true)" = device &&
+               test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1; then break; fi
+            sleep 3
+          done
+          if ! test "$(adb get-state 2>/dev/null || true)" = device ||
+             ! test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1; then
+            tail -100 "$log"
+            exit 1
+          fi
           test "$(adb get-serialno)" = emulator-5554
           test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1
-          for i in {1..100}; do
-            if test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1; then break; fi
-            sleep 2
-          done
-          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
           adb install "$PHONE_QA_APK"
           python3 qa/android-phone-resize/capture.py --apk-sha256 "$PHONE_QA_APK_SHA256" --source "$RUNNER_TEMP/android-phone-source.json" --output "$RUNNER_TEMP/android-phone-pngs"
           test "$(find "$RUNNER_TEMP/android-phone-pngs" -maxdepth 1 -name '*.png' -type f | wc -l)" = 4
