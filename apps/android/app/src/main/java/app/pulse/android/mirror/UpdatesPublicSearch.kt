@@ -4,6 +4,7 @@ import android.text.BidiFormatter
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
@@ -38,7 +39,8 @@ internal fun UpdatesPublicSearch(reader:PulseRepository,onClose:()->Unit) {
     var trail by remember{mutableStateOf(emptyList<String>())};var opened by remember{mutableStateOf("")}
     var page by remember{mutableStateOf<UpdateSearchPage?>(null)};var error by remember{mutableStateOf<Int?>(null)}
     var busy by remember{mutableStateOf(false)};var generation by remember{mutableLongStateOf(0L)};var job by remember{mutableStateOf<Job?>(null)}
-    fun clear(){generation++;job?.cancel();busy=false;page=null;submitted=null;trail=emptyList();opened="";error=null}
+    var returnTo by remember(reader){mutableStateOf<String?>(null)}
+    fun clear(){returnTo=null;generation++;job?.cancel();busy=false;page=null;submitted=null;trail=emptyList();opened="";error=null}
     fun fetch(seed:UpdateSearchRequest,path:List<String>,id:String=""){
         generation++;val ticket=generation;job?.cancel();busy=true;page=null;error=null;submitted=seed;trail=path;opened=id
         val request=seed.copy(cursor=if(id.isEmpty())path.lastOrNull().orEmpty() else "",openId=id)
@@ -60,57 +62,104 @@ internal fun UpdatesPublicSearch(reader:PulseRepository,onClose:()->Unit) {
         if(page==null)return@LaunchedEffect
         delay(60_000);page=null;error=R.string.updates_public_search_error_lease_expired
     }
-    Dialog(onDismissRequest=onClose){
-        // Use the dialog's focus owner / keyboard, not the feed Activity's controller.
+    // Back from a public post means recheck its signed result page, not leave Search.
+    fun back() = leaveUpdatesSearch(opened,submitted,trail,
+        returnToResults = { request, path, postId ->
+            returnTo=postId
+            fetch(request,path)
+        }, close = onClose)
+    Dialog(onDismissRequest={back()}){
         val focus=LocalFocusManager.current
         val keyboard=LocalSoftwareKeyboardController.current
         val bidi=BidiFormatter.getInstance(LocalLayoutDirection.current == LayoutDirection.Rtl)
         fun dismissInput(){focus.clearFocus();keyboard?.hide()}
         fun start(){
+            if(busy)return
             val request=UpdateSearchRequest(draft.trim(),UUID.randomUUID().toString())
             if(!request.valid())return
+            returnTo=null
             dismissInput();fetch(request,emptyList())
         }
-        Surface(shape=UpdatesReaderPanelShape,modifier=Modifier.fillMaxWidth().fillMaxHeight(.88f)){
-        Column(Modifier.fillMaxSize().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-            Text(stringResource(R.string.updates_public_search_title),style=MaterialTheme.typography.titleLarge)
-            OutlinedTextField(value=draft,onValueChange={value->
-                if(value.codePointCount(0,value.length)<=100){clear();draft=value}
-            },label={Text(stringResource(R.string.updates_public_search_query_hint))},singleLine=true,modifier=Modifier.fillMaxWidth(),
-                keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={start()}))
-            FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalArrangement=Arrangement.spacedBy(4.dp)){
-                TextButton(enabled=draft.trim().let{it.codePointCount(0,it.length) in 2..100} && !busy,onClick={start()}){Text(stringResource(R.string.updates_public_search_submit))}
-                TextButton(onClick=onClose){Text(stringResource(R.string.updates_public_search_done))}
+        val listState=key(opened){rememberLazyListState()}
+        val rows=page
+        val intent=submitted
+        // Positions are derived only from the freshly checked page. No stale row is rendered.
+        LaunchedEffect(rows,generation,opened){
+            if(opened.isNotEmpty() || rows==null || busy)return@LaunchedEffect
+            returnTo?.let { target ->
+                val index=rows.items.indexOfFirst { it.id==target }
+                listState.scrollToItem(if(index>=0) index+1 else 0)
+                returnTo=null
             }
-            if(busy)LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
-            error?.let{Text(stringResource(it),style=MaterialTheme.typography.bodySmall)}
-            val intent=submitted
-            if(intent==null){TextButton(onClick={dismissInput();clear();showingTopics=true}){Text(stringResource(R.string.updates_public_search_browse_topics))};Text(stringResource(R.string.updates_public_search_intro),style=MaterialTheme.typography.bodyMedium)}
-            else if(opened.isNotEmpty()){
-                TextButton(onClick={fetch(intent,trail)}){Text(stringResource(R.string.updates_public_search_back_to_results))}
-                val note=page?.items?.singleOrNull()
-                if(note!=null){LazyColumn(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(10.dp)){item{Text(note.author.name,fontWeight=FontWeight.SemiBold)}
-                    if(note.body.isNotEmpty())item{Text(note.body)}
-                    if(note.media.isNotEmpty())item{ReaderMedia(reader,note.media)}
-                    note.original?.let{o->item{Text(stringResource(R.string.updates_public_search_quoted_by,bidi.unicodeWrap(o.author.name)),fontWeight=FontWeight.SemiBold);Text(o.body)}}
-                    if(note.originalUnavailable)item{Text(stringResource(R.string.updates_public_search_original_unavailable),style=MaterialTheme.typography.bodySmall)}
-                }}
-                if(!busy && note==null)TextButton(onClick={fetch(intent,trail,opened)}){Text(stringResource(R.string.updates_public_search_check_again))}
-            }else{
-                val rows=page
-                if(rows!=null && rows.items.isEmpty())Text(stringResource(R.string.updates_public_search_empty))
-                LazyColumn(Modifier.weight(1f)){items(rows?.items.orEmpty(),key={it.id}){note->
-                    UpdatesReaderResultRow(note.author.name,note.body.ifEmpty{if(note.kind=="quote")stringResource(R.string.updates_public_search_quote_fallback) else stringResource(R.string.updates_public_search_media_fallback)}) {
-                        fetch(intent,trail,note.id)
+        }
+        Surface(shape=UpdatesReaderPanelShape,modifier=Modifier.fillMaxWidth().fillMaxHeight(.88f)){
+            // One vertical scroller. A keyboard, landscape, or large text must not leave
+            // the results between two non-scrolling headers with zero height.
+            LazyColumn(state=listState,modifier=Modifier.fillMaxSize(),contentPadding=PaddingValues(16.dp),
+                verticalArrangement=Arrangement.spacedBy(8.dp)){
+                item(key="search-controls"){
+                    Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
+                        Text(stringResource(R.string.updates_public_search_title),style=MaterialTheme.typography.titleLarge)
+                        if(opened.isEmpty()){
+                            OutlinedTextField(value=draft,onValueChange={value->
+                                if(value.codePointCount(0,value.length)<=100){clear();draft=value}
+                            },label={Text(stringResource(R.string.updates_public_search_query_hint))},singleLine=true,modifier=Modifier.fillMaxWidth(),
+                                keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={start()}))
+                        }
+                        FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalArrangement=Arrangement.spacedBy(4.dp)){
+                            if(opened.isNotEmpty()){
+                                TextButton(onClick={back()}){Text(stringResource(R.string.updates_public_search_back_to_results))}
+                            }else{
+                                TextButton(enabled=draft.trim().let{it.codePointCount(0,it.length) in 2..100} && !busy,onClick={start()}){Text(stringResource(R.string.updates_public_search_submit))}
+                            }
+                            TextButton(onClick=onClose){Text(stringResource(R.string.updates_public_search_done))}
+                        }
+                        if(busy)LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
+                        error?.let{Text(stringResource(it),style=MaterialTheme.typography.bodySmall)}
                     }
-                    HorizontalDivider()
-                }}
-                FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalArrangement=Arrangement.spacedBy(4.dp)){
-                    if(trail.isNotEmpty())TextButton(enabled=!busy,onClick={fetch(intent,trail.dropLast(1))}){Text(stringResource(R.string.updates_public_search_previous))}
-                    TextButton(enabled=!busy,onClick={fetch(intent,trail)}){Text(stringResource(R.string.updates_public_search_refresh))}
-                    rows?.next?.let{next->TextButton(enabled=!busy,onClick={fetch(intent,trail+next)}){Text(stringResource(R.string.updates_public_search_next))}}
+                }
+                if(intent==null){
+                    item{TextButton(onClick={dismissInput();clear();showingTopics=true}){Text(stringResource(R.string.updates_public_search_browse_topics))}}
+                    item{Text(stringResource(R.string.updates_public_search_intro),style=MaterialTheme.typography.bodyMedium)}
+                }else if(opened.isNotEmpty()){
+                    val note=rows?.items?.singleOrNull()
+                    if(note!=null){
+                        item{Text(note.author.name,fontWeight=FontWeight.SemiBold)}
+                        if(note.body.isNotEmpty())item{Text(note.body)}
+                        if(note.media.isNotEmpty())item{ReaderMedia(reader,note.media)}
+                        note.original?.let{o->item{Text(stringResource(R.string.updates_public_search_quoted_by,bidi.unicodeWrap(o.author.name)),fontWeight=FontWeight.SemiBold);Text(o.body)}}
+                        if(note.originalUnavailable)item{Text(stringResource(R.string.updates_public_search_original_unavailable),style=MaterialTheme.typography.bodySmall)}
+                    }
+                    if(!busy && note==null)item{TextButton(onClick={fetch(intent,trail,opened)}){Text(stringResource(R.string.updates_public_search_check_again))}}
+                }else{
+                    if(rows!=null && rows.items.isEmpty())item{Text(stringResource(R.string.updates_public_search_empty))}
+                    items(rows?.items.orEmpty(),key={"post:"+it.id}){note->
+                        Column{
+                            UpdatesReaderResultRow(note.author.name,note.body.ifEmpty{if(note.kind=="quote")stringResource(R.string.updates_public_search_quote_fallback) else stringResource(R.string.updates_public_search_media_fallback)}) {
+                                dismissInput()
+                                fetch(intent,trail,note.id)
+                            }
+                            HorizontalDivider()
+                        }
+                    }
+                    item(key="search-pagination"){
+                        FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalArrangement=Arrangement.spacedBy(4.dp)){
+                            if(trail.isNotEmpty())TextButton(enabled=!busy,onClick={returnTo=null;fetch(intent,trail.dropLast(1))}){Text(stringResource(R.string.updates_public_search_previous))}
+                            TextButton(enabled=!busy,onClick={fetch(intent,trail)}){Text(stringResource(R.string.updates_public_search_refresh))}
+                            rows?.next?.let{next->TextButton(enabled=!busy,onClick={returnTo=null;fetch(intent,trail+next)}){Text(stringResource(R.string.updates_public_search_next))}}
+                        }
+                    }
                 }
             }
         }
-    }}
+    }
+}
+
+/** A result is a child destination, including while the post is loading or expired. */
+private fun leaveUpdatesSearch(
+    opened:String, submitted:UpdateSearchRequest?, trail:List<String>,
+    returnToResults:(UpdateSearchRequest,List<String>,String)->Unit, close:()->Unit,
+){
+    if(opened.isEmpty() || submitted==null) close()
+    else returnToResults(submitted,trail,opened)
 }
