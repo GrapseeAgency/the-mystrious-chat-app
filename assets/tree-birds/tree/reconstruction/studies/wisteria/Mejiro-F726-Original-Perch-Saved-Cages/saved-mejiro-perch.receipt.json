@@ -1,0 +1,99 @@
+{
+  "asset": "Wisteria-Mejiro-And-Original-Perch-Saved-Cages.glb",
+  "bytes": 38976,
+  "sha256": "4038e218707bd3c5df67a18136bc88a4a7b804cf836648d2dd6f548cf62bc365",
+  "source": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "source_saved_frame": 726,
+  "source_prior_readonly_witness_sha256": "d56adc7c47b7d8854b252908cce3aa7adfe8e7d4f845f53aa3e9e9f21080947f",
+  "perch_branch": "A · arm2.side0",
+  "saved_transform_corroboration": {
+    "branch_coordinates": [
+      -0.4242350267718784,
+      0.40157512870947754,
+      2.448977452091519
+    ],
+    "reference_origin_distance_mm": 0.000342509773479682,
+    "body_euler_local_witness_difference_deg": 5.778022821158522e-07,
+    "hinge_euler_local_max_witness_difference_deg": 6.364274454947947e-07
+  },
+  "source_mesh_parts": {
+    "A · arm2.side0": {
+      "original_mesh": "arm2.side0.001",
+      "source_positions_sha256": "316513c3933ab56cc64291bfccf5d76aecfa2dc69da786e73f9d243c3b2b9b03",
+      "vertices": 304,
+      "polygons": 298,
+      "triangles": 604,
+      "triangle_count_by_role": {
+        "Kihada · green sidewood becomes cinnamon": 604
+      }
+    },
+    "Fujidana · Mejiro · beak": {
+      "original_mesh": "Fujidana · Mejiro · beak",
+      "source_positions_sha256": "ce0846d05894720bfa46bc2d0ca00c277c09c699d7851bebbad465e43603a1aa",
+      "vertices": 60,
+      "polygons": 42,
+      "triangles": 116,
+      "triangle_count_by_role": {
+        "Fujidana · Mejiro · cornea and fine bill": 116
+      }
+    },
+    "Fujidana · Mejiro · breast to crown": {
+      "original_mesh": "Fujidana · Mejiro · breast to crown",
+      "source_positions_sha256": "d413c0b5ee39ab6e2fac55d57d3bbbb011c7321e0f172ee9da8231b3f81a89c3",
+      "vertices": 180,
+      "polygons": 162,
+      "triangles": 356,
+      "triangle_count_by_role": {
+        "Fujidana · Mejiro · olive crown and back": 146,
+        "Fujidana · Mejiro · warm grey underparts": 128,
+        "Fujidana · Mejiro · yellow green wash": 82
+      }
+    },
+    "Fujidana · Mejiro · layered wing -1": {
+      "original_mesh": "Fujidana · Mejiro · layered wing -1",
+      "source_positions_sha256": "1df9055a44dc79249bda830d2134dc66e497cd0f6165a27f7f506a37a8890931",
+      "vertices": 315,
+      "polygons": 168,
+      "triangles": 336,
+      "triangle_count_by_role": {
+        "Fujidana · Mejiro · olive crown and back": 160,
+        "Fujidana · Mejiro · smoke primary feathers": 176
+      }
+    },
+    "Fujidana · Mejiro · layered wing +1": {
+      "original_mesh": "Fujidana · Mejiro · layered wing +1",
+      "source_positions_sha256": "3414c97ef4cad94d02fb18dc1566b935ec763a790112ab3aaaf75af0084a8fc2",
+      "vertices": 315,
+      "polygons": 168,
+      "triangles": 336,
+      "triangle_count_by_role": {
+        "Fujidana · Mejiro · olive crown and back": 160,
+        "Fujidana · Mejiro · smoke primary feathers": 176
+      }
+    },
+    "Fujidana · Mejiro · narrow tail fan": {
+      "original_mesh": "Fujidana · Mejiro · narrow tail fan",
+      "source_positions_sha256": "9da5d2b861dc0fd2104be930c4b98cec24bb93d4e29b056c561f8d5315d40b6c",
+      "vertices": 105,
+      "polygons": 56,
+      "triangles": 112,
+      "triangle_count_by_role": {
+        "Fujidana · Mejiro · smoke primary feathers": 112
+      }
+    },
+    "Fujidana · Mejiro · white feather rings and dark eyes": {
+      "original_mesh": "Fujidana · Mejiro · white feather rings and dark eyes",
+      "source_positions_sha256": "5ffe994a46d50b46442b77e670166febb58f4307137a074f3ee6b4bf8c4a8d50",
+      "vertices": 170,
+      "polygons": 112,
+      "triangles": 168,
+      "triangle_count_by_role": {
+        "Fujidana · Mejiro · white orbital feathers": 112,
+        "Fujidana · Mejiro · cornea and fine bill": 56
+      }
+    }
+  },
+  "stored_total_vertices": 1449,
+  "scope": "one branch-local saved cage and six original named bird mesh parts; no grip Curves, evaluated branch surface, live seat, world flight, animation, rendered pose or app",
+  "mature_f832_context": "separate scene reference interval; not overlaid"
+}
