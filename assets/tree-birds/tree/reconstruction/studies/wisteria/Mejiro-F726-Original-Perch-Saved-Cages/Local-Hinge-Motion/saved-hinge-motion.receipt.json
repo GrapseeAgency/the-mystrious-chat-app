@@ -1,0 +1,121 @@
+{
+  "asset": "Wisteria-Mejiro-Saved-Body-and-Wing-Hinge-Motion.glb",
+  "asset_bytes": 82432,
+  "asset_sha256": "8e5d37d6e5a582a84a3c7d032079f9e0f7eae52e121c2f2578d888d2a86d7a16",
+  "exact_predecessor": "4038e218707bd3c5df67a18136bc88a4a7b804cf836648d2dd6f548cf62bc365",
+  "source_master": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "source_original_witness_sha256": "d56adc7c47b7d8854b252908cce3aa7adfe8e7d4f845f53aa3e9e9f21080947f",
+  "source_interval_frames": [
+    720.0,
+    749.0
+  ],
+  "fps": 30.0,
+  "duration_seconds": 0.9666666388511658,
+  "keys_per_channel": 813,
+  "rotation_channels": [
+    "Fujidana · Mejiro · small feathered body",
+    "Fujidana · Mejiro · wing hinge -1",
+    "Fujidana · Mejiro · wing hinge +1"
+  ],
+  "explicit_authoring_knots": {
+    "Fujidana · Mejiro · small feathered body": [
+      720.0,
+      728.0,
+      738.0,
+      749.0
+    ],
+    "Fujidana · Mejiro · wing hinge -1": [
+      720.0,
+      732.0,
+      735.0,
+      749.0
+    ],
+    "Fujidana · Mejiro · wing hinge +1": [
+      720.0,
+      732.0,
+      735.0,
+      749.0
+    ]
+  },
+  "authored_root_location_constant_all_axes": [
+    -1.7467886209487915,
+    -0.40764978528022766,
+    5.040861129760742
+  ],
+  "unchanged_geometry_bytes": 29556,
+  "saved_f726_angle_crosscheck_error_deg": {
+    "Fujidana · Mejiro · small feathered body": 5.068144774178297e-07,
+    "Fujidana · Mejiro · wing hinge -1": 4.535672496017979e-07,
+    "Fujidana · Mejiro · wing hinge +1": 6.364274454947947e-07
+  },
+  "analytic_local_shortest_slerp_error_bound_deg": {
+    "Fujidana · Mejiro · small feathered body": 0.03497494115742896,
+    "Fujidana · Mejiro · wing hinge -1": 0.03495121367446996,
+    "Fujidana · Mejiro · wing hinge +1": 0.03495121367446996
+  },
+  "adaptive_archived_intervals": [
+    {
+      "seconds": [
+        0.0,
+        0.26666666666666666
+      ],
+      "steps": 231,
+      "per_channel_angular_rate_bound_rad_s": {
+        "Fujidana · Mejiro · small feathered body": 0.5287580710577184,
+        "Fujidana · Mejiro · wing hinge -1": 0.36750000435858965,
+        "Fujidana · Mejiro · wing hinge +1": 0.36750000435858965
+      }
+    },
+    {
+      "seconds": [
+        0.26666666666666666,
+        0.4
+      ],
+      "steps": 134,
+      "per_channel_angular_rate_bound_rad_s": {
+        "Fujidana · Mejiro · small feathered body": 0.6120037434880932,
+        "Fujidana · Mejiro · wing hinge -1": 0.36750000435858965,
+        "Fujidana · Mejiro · wing hinge +1": 0.36750000435858965
+      }
+    },
+    {
+      "seconds": [
+        0.4,
+        0.5
+      ],
+      "steps": 241,
+      "per_channel_angular_rate_bound_rad_s": {
+        "Fujidana · Mejiro · small feathered body": 0.6120037434880932,
+        "Fujidana · Mejiro · wing hinge -1": 1.4700000174343588,
+        "Fujidana · Mejiro · wing hinge +1": 1.4700000174343588
+      }
+    },
+    {
+      "seconds": [
+        0.5,
+        0.6
+      ],
+      "steps": 101,
+      "per_channel_angular_rate_bound_rad_s": {
+        "Fujidana · Mejiro · small feathered body": 0.6120037434880932,
+        "Fujidana · Mejiro · wing hinge -1": 0.0,
+        "Fujidana · Mejiro · wing hinge +1": 0.0
+      }
+    },
+    {
+      "seconds": [
+        0.6,
+        0.9666666666666667
+      ],
+      "steps": 104,
+      "per_channel_angular_rate_bound_rad_s": {
+        "Fujidana · Mejiro · small feathered body": 0.17182009386096336,
+        "Fujidana · Mejiro · wing hinge -1": 0.0,
+        "Fujidana · Mejiro · wing hinge +1": 0.0
+      }
+    }
+  ],
+  "ideal_max_grid_interval_seconds": 0.003525641025641124,
+  "float32_clock_shift_seconds": 2.974330792770985e-08,
+  "scope": "stored Bezier-to-portable local channel approximation; no flight, grips, live seating, original rendering or viewer validation"
+}
