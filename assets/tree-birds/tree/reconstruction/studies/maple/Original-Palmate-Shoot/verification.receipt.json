@@ -1,0 +1,79 @@
+{
+  "schema": "maple-r11-f160-palmate-portable-validation/1",
+  "source_commit": "5593abf167cb595431aa0c5a9ca3071004fd7b8c",
+  "source_git_blob": "dfd0836dffa50cb7ebb8ff1be839072fd83966c5",
+  "source_blend_bytes": 104056687,
+  "source_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "native_run": false,
+  "khronos": {
+    "validator_version": "2.0.0-dev.3.10",
+    "bytes": 1361912,
+    "sha256": "e8c212d77c370a6b2cd89782438cc9ac79ce55b9a709e8d78392dfd2a18d1bc7",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  "portable_decode": {
+    "check": "Independent pygltflib plus decoded strict geometry crossings",
+    "glb_bytes": 1361912,
+    "glb_sha256": "e8c212d77c370a6b2cd89782438cc9ac79ce55b9a709e8d78392dfd2a18d1bc7",
+    "counts_vertices_triangles_fields": [
+      [
+        144,
+        284,
+        0
+      ],
+      [
+        192,
+        380,
+        0
+      ],
+      [
+        192,
+        380,
+        0
+      ],
+      [
+        3965,
+        7006,
+        11
+      ],
+      [
+        3965,
+        7006,
+        11
+      ]
+    ],
+    "triangulated_edges_strict_forward_reverse": [
+      [
+        3,
+        2,
+        18,
+        11
+      ],
+      [
+        4,
+        2,
+        16,
+        10
+      ],
+      [
+        2,
+        1,
+        22,
+        13
+      ],
+      [
+        1,
+        0,
+        25,
+        13
+      ]
+    ]
+  }
+}
