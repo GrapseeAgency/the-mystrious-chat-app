@@ -1,0 +1,45 @@
+{
+  "scope": "Editable static derivative from the published neutral Maple main f49 GLB. Not the original Blender master, evaluated tree, visible season, render, animation or app asset.",
+  "source_commit": "900e4b2edc9d0915729e3c4a7db3fd3ae0532f7b",
+  "source_glb_sha256": "3db5468b6aa0eeb8b523745abe50b85b3cf40b3ff7b28fef02d89225a052af6c",
+  "author_blender": "4.3.2",
+  "author_executable_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "original_master_opened": false,
+  "objects": 55,
+  "vertices": 10080,
+  "triangles": 19940,
+  "presave_coordinates_and_face_indices_exact": true,
+  "presave_metadata_and_transforms_exact": true,
+  "original_parent_ids_are_metadata_only": true,
+  "rna_neutralized_paths": [
+    "FileSelectParams.dir",
+    "Scene.r.pic"
+  ],
+  "smoothing": false,
+  "rendered": false,
+  "whole_tree_evaluated": false,
+  "cold_reopened": false,
+  "blend_basename": "Maple-R11-Main-f049-Editable-Static-Derivative.blend",
+  "blend_bytes": 233794,
+  "blend_sha256": "c8e5bb9934c370349d6cfe441a2d6ed3f4a51271271d2548fdd0fe285c42acb8",
+  "decoded_blend_sha256": "a3dcd307e8e1c39e94bb1938e11aa577be9e26a2cbff31287a72bde30f12ef4f",
+  "decoded_blend_bytes": 1769564,
+  "decoded_blend_header": "BLENDER-v403",
+  "static_whole_field_scan": {
+    "FileSelectParams": {
+      "field": "dir",
+      "whole_field_bytes": 1090,
+      "sha256": "91f36fd9a17732f8e5c10f1dde56c81a4622f1372d0209fc634d5852ce0b7bc1",
+      "benign_fill_bytes": 1086,
+      "neutral_prefix": "//"
+    },
+    "Scene": {
+      "field": "r.pic",
+      "whole_field_bytes": 1024,
+      "sha256": "175caf2af98b09b4f436c275f9acb1ef59afb0e42f56536734e8d8d3199e0178",
+      "benign_fill_bytes": 1020,
+      "neutral_prefix": "//"
+    }
+  },
+  "serialized_private_path_and_tmp_patterns_absent": true
+}
