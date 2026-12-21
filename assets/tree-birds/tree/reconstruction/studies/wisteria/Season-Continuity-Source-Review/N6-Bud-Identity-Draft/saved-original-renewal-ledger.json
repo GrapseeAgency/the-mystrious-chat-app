@@ -1,0 +1,392 @@
+{
+  "source_master_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "scope": "saved parent-space origin distances and authored actions/markers only, not evaluated surface attachment",
+  "native_late_calendar": {
+    "New wood sets": 809,
+    "Pods": 832,
+    "Colour break": 878,
+    "Gold": 904,
+    "Vascular trace • Unfurling pinna • 13.02": 919,
+    "Leaf fall": 922,
+    "Dormancy": 978,
+    "Renewal": 1016,
+    "Scale separation • Unfurling pinna • 13.02": 1026,
+    "Return of bloom": 1044,
+    "Return of the sprays": 1072,
+    "Second flush": 1084
+  },
+  "common_parent_whip_to_axil_origin_distance_mm": {
+    "3": 157.22721610506562,
+    "6": 0.6936080852143122
+  },
+  "selected_objects": {
+    "A · arm0.side0.shoot0": {
+      "parent": "Shoulder 0 · support pivot",
+      "saved_parent_space_location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": "arm0.side0.shoot0.001",
+      "raw_vertices": 288,
+      "constant_both_hide_channels": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          431.98309326171875,
+          0.0
+        ]
+      ]
+    },
+    "Whip · arm0.side0.shoot0": {
+      "parent": "Shoulder 0 · support pivot",
+      "saved_parent_space_location": [
+        -1.005368709564209,
+        -0.5719963908195496,
+        2.108210325241089
+      ],
+      "mesh": "Whip · arm0.side0.shoot0",
+      "raw_vertices": 237,
+      "constant_both_hide_channels": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          460.64752197265625,
+          0.0
+        ]
+      ]
+    },
+    "Axil · arm0.side0.shoot0/n3": {
+      "parent": "Shoulder 0 · support pivot",
+      "saved_parent_space_location": [
+        -1.0172436237335205,
+        -0.4314415454864502,
+        2.1776633262634277
+      ],
+      "mesh": "Axil · arm0.side0.shoot0/n3",
+      "raw_vertices": 39,
+      "constant_both_hide_channels": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          451.52703857421875,
+          0.0
+        ]
+      ]
+    },
+    "Axil · arm0.side0.shoot0/n6": {
+      "parent": "Shoulder 0 · support pivot",
+      "saved_parent_space_location": [
+        -1.0055115222930908,
+        -0.5714728832244873,
+        2.108642339706421
+      ],
+      "mesh": "Axil · arm0.side0.shoot0/n6",
+      "raw_vertices": 39,
+      "constant_both_hide_channels": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          460.64752197265625,
+          0.0
+        ]
+      ]
+    },
+    "Renewal · arm0.side0.shoot0 · 00": {
+      "parent": "Whip · arm0.side0.shoot0",
+      "saved_parent_space_location": [
+        0.014793606474995613,
+        -0.050352297723293304,
+        0.06281456351280212
+      ],
+      "mesh": "arm5.side1__n2__leaf__9.002",
+      "raw_vertices": 1102,
+      "constant_both_hide_channels": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          463.2533874511719,
+          0.0
+        ],
+        [
+          558.166015625,
+          1.0
+        ],
+        [
+          647.6799926757812,
+          0.0
+        ],
+        [
+          898.5660400390625,
+          1.0
+        ],
+        [
+          1004.7001953125,
+          0.0
+        ]
+      ]
+    },
+    "Renewal · arm0.side0.shoot0 · 01": {
+      "parent": "Whip · arm0.side0.shoot0",
+      "saved_parent_space_location": [
+        0.017771264538168907,
+        -0.09206651151180267,
+        0.09273024648427963
+      ],
+      "mesh": "arm3.side2.shoot1__n1__leaf__9.002",
+      "raw_vertices": 1102,
+      "constant_both_hide_channels": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          465.8592529296875,
+          0.0
+        ],
+        [
+          566.05615234375,
+          1.0
+        ],
+        [
+          671.1799926757812,
+          0.0
+        ],
+        [
+          906.3228759765625,
+          1.0
+        ],
+        [
+          1027.0384521484375,
+          0.0
+        ]
+      ]
+    },
+    "Renewal · arm0.side0.shoot0 · 02": {
+      "parent": "Whip · arm0.side0.shoot0",
+      "saved_parent_space_location": [
+        0.023511853069067,
+        -0.12174154072999954,
+        0.08855238556861877
+      ],
+      "mesh": "arm2.bridge__n2__leaf__9.002",
+      "raw_vertices": 1229,
+      "constant_both_hide_channels": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          469.76800537109375,
+          0.0
+        ],
+        [
+          584.219482421875,
+          1.0
+        ],
+        [
+          656.3599853515625,
+          0.0
+        ],
+        [
+          923.7528686523438,
+          1.0
+        ],
+        [
+          1017.2474975585938,
+          0.0
+        ]
+      ]
+    },
+    "Renewal · arm0.side0.shoot0 · 03": {
+      "parent": "Whip · arm0.side0.shoot0",
+      "saved_parent_space_location": [
+        0.013919495046138763,
+        -0.16217564046382904,
+        0.07564496994018555
+      ],
+      "mesh": "arm2.bridge__n3__leaf__9.002",
+      "raw_vertices": 1102,
+      "constant_both_hide_channels": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          472.3738708496094,
+          0.0
+        ],
+        [
+          580.1034545898438,
+          1.0
+        ],
+        [
+          652.9400024414062,
+          0.0
+        ],
+        [
+          919.9701538085938,
+          1.0
+        ],
+        [
+          1010.088623046875,
+          0.0
+        ]
+      ]
+    },
+    "Renewal · arm0.side0.shoot0 · 04": {
+      "parent": "Whip · arm0.side0.shoot0",
+      "saved_parent_space_location": [
+        0.022480558604002,
+        -0.2171308994293213,
+        0.057924460619688034
+      ],
+      "mesh": "arm3.side1.shoot1__n3__leaf__9.002",
+      "raw_vertices": 975,
+      "constant_both_hide_channels": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          474.979736328125,
+          0.0
+        ],
+        [
+          582.6571044921875,
+          1.0
+        ],
+        [
+          660.3499755859375,
+          0.0
+        ],
+        [
+          922.923828125,
+          1.0
+        ],
+        [
+          1016.6453857421875,
+          0.0
+        ]
+      ]
+    },
+    "Renewal · arm0.side0.shoot0 · 05": {
+      "parent": "Whip · arm0.side0.shoot0",
+      "saved_parent_space_location": [
+        0.007423467934131622,
+        -0.2867768406867981,
+        -0.006613230332732201
+      ],
+      "mesh": "arm5.side1__n2__leaf__9.003",
+      "raw_vertices": 1102,
+      "constant_both_hide_channels": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          478.7916564941406,
+          0.0
+        ],
+        [
+          582.0382080078125,
+          1.0
+        ],
+        [
+          647.52001953125,
+          0.0
+        ],
+        [
+          922.1049194335938,
+          1.0
+        ],
+        [
+          1006.5303955078125,
+          0.0
+        ]
+      ]
+    },
+    "A · arm0.side0.shoot0__n3__leaf__9": {
+      "parent": "Shoulder 0 · support pivot",
+      "saved_parent_space_location": [
+        -1.0172436237335205,
+        -0.4314415156841278,
+        2.1776633262634277
+      ],
+      "mesh": "arm0.side0.shoot0__n3__leaf__9.001",
+      "raw_vertices": 975,
+      "constant_both_hide_channels": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          451.52703857421875,
+          0.0
+        ],
+        [
+          557.6559448242188,
+          1.0
+        ],
+        [
+          670.989990234375,
+          0.0
+        ],
+        [
+          899.4559326171875,
+          1.0
+        ],
+        [
+          1027.721435546875,
+          0.0
+        ]
+      ]
+    },
+    "A · arm0.side0.shoot0__n6__leaf__9": {
+      "parent": "Shoulder 0 · support pivot",
+      "saved_parent_space_location": [
+        -1.0055115222930908,
+        -0.5714728832244873,
+        2.108642339706421
+      ],
+      "mesh": "arm0.side0.shoot0__n6__leaf__9.001",
+      "raw_vertices": 975,
+      "constant_both_hide_channels": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          460.64752197265625,
+          0.0
+        ],
+        [
+          597.554931640625,
+          1.0
+        ],
+        [
+          666.8099975585938,
+          0.0
+        ],
+        [
+          937.2216186523438,
+          1.0
+        ],
+        [
+          1027.3807373046875,
+          0.0
+        ]
+      ]
+    }
+  }
+}

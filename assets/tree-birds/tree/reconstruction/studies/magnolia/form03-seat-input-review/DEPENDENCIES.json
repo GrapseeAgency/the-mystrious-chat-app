@@ -1,0 +1,50 @@
+{
+  "checked": "GitHub exact-commit raw bytes independently matched source handoff",
+  "commit": "57284d50d7e779c05193db08b5ce321f374f8e87",
+  "files": [
+    {
+      "git_blob": "4e5d6bcdd1435170e82b57766183753d674b38ed",
+      "name": "Orchard-Adult-Casing-to-Cup.source.json",
+      "sha256": "e927782a81ed9b2debc91a4128fe33e9daf0f883049233236147e09598213294",
+      "url": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/57284d50d7e779c05193db08b5ce321f374f8e87/assets/tree-birds/tree/reconstruction/studies/magnolia/orchard-cup-source-review/Orchard-Adult-Casing-to-Cup.source.json"
+    },
+    {
+      "git_blob": "f1db654ffafb26d019a567ba7ed7c7c50d8a243c",
+      "name": "Orchard-Cup-Anatomy.source.json",
+      "sha256": "8d973c5921d6ab330565828b7e9935536aec990a1ce765ddcd33dabef245bf85",
+      "url": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/57284d50d7e779c05193db08b5ce321f374f8e87/assets/tree-birds/tree/reconstruction/studies/magnolia/orchard-cup-source-review/Orchard-Cup-Anatomy.source.json"
+    },
+    {
+      "git_blob": "65acc1e7644e3a6fa5c5adf46834b1c28dbbbb32",
+      "name": "Orchard-Archived-Seat-Candidates.json",
+      "sha256": "e8a1b3373b2c80f21b000012bd989eef4cb06be5d5398a0ae52203168c906b1b",
+      "url": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/57284d50d7e779c05193db08b5ce321f374f8e87/assets/tree-birds/tree/reconstruction/studies/magnolia/orchard-cup-source-review/Orchard-Archived-Seat-Candidates.json"
+    },
+    {
+      "git_blob": "62c7e081b0c0d3a5da66c53aee8c23e16a1ab3a4",
+      "name": "capture_stock_origins.py",
+      "sha256": "68b0da54c76a56a7bec4b36172b627df7f42716181f1c451dee26418941f4b4e",
+      "url": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/57284d50d7e779c05193db08b5ce321f374f8e87/assets/tree-birds/tree/reconstruction/studies/magnolia/orchard-cup-source-review/capture_stock_origins.py"
+    },
+    {
+      "git_blob": "439246cdf4ed21903c72eea9bddc98d02bef22f7",
+      "name": "check_orchard_contact.py",
+      "sha256": "c228357c11146131528ada0cf734d66e07107968f22c6d557ad9c4b58a237700",
+      "url": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/57284d50d7e779c05193db08b5ce321f374f8e87/assets/tree-birds/tree/reconstruction/studies/magnolia/orchard-cup-source-review/check_orchard_contact.py"
+    },
+    {
+      "git_blob": "05d3edfe5cd23988cd08566c1ab9531568ff752a",
+      "name": "normalize_stock_observations.py",
+      "sha256": "3e783a3ba822fd6318e2a82796f8bc835023514993ca88a0cb97ff0c8dd27073",
+      "url": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/57284d50d7e779c05193db08b5ce321f374f8e87/assets/tree-birds/tree/reconstruction/studies/magnolia/orchard-cup-source-review/normalize_stock_observations.py"
+    },
+    {
+      "git_blob": "e9678e10fab362c64be12a2ccb6bb274df779a0a",
+      "name": "Orchard-Adult-Casing-to-Cup.no-injection-review.md",
+      "sha256": "3c985eeeda1a77e66cbab9f00e874b49f1b70887fe392df5187577c50a85d393",
+      "url": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/57284d50d7e779c05193db08b5ce321f374f8e87/assets/tree-birds/tree/reconstruction/studies/magnolia/orchard-cup-source-review/Orchard-Adult-Casing-to-Cup.no-injection-review.md"
+    }
+  ],
+  "repository": "GrapseeAgency/the-mystrious-chat-app",
+  "schema": "magnolia.form03.public-dependencies.v1"
+}
