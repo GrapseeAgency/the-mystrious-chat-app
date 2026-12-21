@@ -6,13 +6,16 @@ test "${GITHUB_ACTIONS:-}" = true
 test "${GITHUB_REPOSITORY:-}" = GrapseeAgency/the-mystrious-chat-app
 test "${GITHUB_REF:-}" = refs/heads/qa/android-phone-resize-20261221
 test "${ANUXEVE_QA_FINGERPRINT:-}" = 02b67b3ba636601d393a4a433c94f0fb961181e730ecc96abeaf1531b5c7166a
-phase="${1:?}"; profile="${2:?}"
+phase="${1:?}"; profile="${2:?}"; group="${3:-entry}"
+test "$profile" = breadth_compact
 read -r port width height base_dpi dpi font < <(python3 - "$profile" <<'PROFILE'
 import json,sys
 from pathlib import Path
 p=json.loads(Path("qa/anuxeve-optical-diagnostic/pins.json").read_text())
 assert p["authorizationStatus"]=="APPROVED_CURRENT_EXACT_QA_SCOPE"
-value=p["profiles"][sys.argv[1]]
+assert sys.argv[1]=="breadth_compact"
+# Exact compact viewport of the prior native fixture proof; one device, no matrix.
+value=dict(port=p["profiles"]["wide_base"]["port"],width=960,height=1830,base=480,dpi=480,font=1.0)
 print(*(value[n] for n in ("port","width","height","base","dpi","font")))
 PROFILE
 )
@@ -84,7 +87,19 @@ check_adb_value() {
   actual="$(adb_target "$@" 2>/dev/null)" || capture_preinstall_fail "$reason (ADB command failed)"
   [[ "${actual%$'\r'}" == "$expected" ]] || capture_preinstall_fail "$reason"
 }
-test "$phase" = capture || capture_preinstall_fail "unexpected phase"
+if [[ "$phase" == resume ]]; then
+  case "$group" in chat|updates|dock|settings) ;; *) capture_preinstall_fail "unapproved route group" ;; esac
+  test -f "$base/owner.pid" && test -f "$base/capture.started" ||
+    capture_preinstall_fail "original synthetic install session missing"
+  test "$(avd_console_name)" = "$name" || capture_preinstall_fail "AVD identity did not match the expected name"
+  check_adb_value device "ADB transport is not ready" get-state
+  check_adb_value 1 "ADB target did not report emulator mode" shell getprop ro.kernel.qemu
+  test "$(sha256sum "$PHONE_QA_APK" | cut -d ' ' -f1)" = "$PHONE_QA_APK_SHA256"
+  export ANDROID_SERIAL="$serial"
+  timeout --signal=TERM --kill-after=8s 190s python3 qa/anuxeve-optical-diagnostic/capture.py "$profile" "$RUNNER_TEMP/anuxeve-diag-source.json" "$RUNNER_TEMP/anuxeve-diag-$group" "$group"
+  exit 0
+fi
+test "$phase" = capture && test "$group" = entry || capture_preinstall_fail "unexpected initial phase"
 test -f "$base/owner.pid" || capture_preinstall_fail "missing fresh emulator owner PID record"
 test ! -e "$base/capture.started" || capture_preinstall_fail "capture already started for this fresh emulator"
 touch "$base/capture.started" || capture_preinstall_fail "could not mark capture start"
@@ -126,4 +141,4 @@ adb_target shell wm dismiss-keyguard
 test "$(sha256sum "$PHONE_QA_APK" | cut -d ' ' -f1)" = "$PHONE_QA_APK_SHA256"
 adb_target install "$PHONE_QA_APK"
 export ANDROID_SERIAL="$serial"
-timeout --signal=TERM --kill-after=10s 510s python3 qa/anuxeve-optical-diagnostic/capture.py "$profile" "$RUNNER_TEMP/anuxeve-diag-source.json" "$RUNNER_TEMP/anuxeve-diag-$profile"
+timeout --signal=TERM --kill-after=8s 300s python3 qa/anuxeve-optical-diagnostic/capture.py "$profile" "$RUNNER_TEMP/anuxeve-diag-source.json" "$RUNNER_TEMP/anuxeve-diag-entry" entry

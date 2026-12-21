@@ -1,122 +1,479 @@
 #!/usr/bin/env python3
-"""Diagnostic capture only; use exact sealed native app and original screencap bytes."""
+"""One real offline Android launch, original unprotected screen proofs, evidence first."""
 from datetime import datetime, timezone
-import hashlib, importlib.util, json, os, pathlib, re, sys, time
 from prepare import BRANCH, FINGERPRINT, blob
-D=pathlib.Path(__file__).resolve().parent
-ROOT=D.parents[1]
-PKG="app.pulse.chat.demo.debug"
-ROOM="Open group Field Notes Crew"
-POSTS=("The last light found the valley before we did.", "Two frames from the walk to the studio.", "A quieter corner of the studio today.")
-# The files stay dormant until the complete exact pins are approved.
-PINSET=json.loads((D/"pins.json").read_text())
-PROFILE_SPECS=PINSET["profiles"]
-PROFILES={name:((p["width"],p["height"]),p["base"],p["dpi"],p["font"]) for name,p in PROFILE_SPECS.items()}
-ROUTES={name:("chat-closed","chat-open","settings","updates") for name in PROFILES}
-def import_pinned(tag,path,digest):
-    assert blob(path.read_bytes())==digest,path.name
-    spec=importlib.util.spec_from_file_location(tag,path);mod=importlib.util.module_from_spec(spec)
-    sys.modules[tag]=mod;spec.loader.exec_module(mod);return mod
-def utc():return datetime.now(timezone.utc).isoformat()
-def config(guard,profile):
-    dims,base,dpi,font=PROFILES[profile]
-    sizes=guard.adb("shell","wm","size")
-    scale=guard.adb("shell","wm","density")
-    raw_font=guard.adb("shell","settings","get","system","font_scale").strip()
-    assert re.findall(r"Physical size:\s*(\d+)x(\d+)",sizes)==[(str(dims[0]),str(dims[1]))]
+import hashlib, importlib.util, json, os, pathlib, re, subprocess, sys, time
+import xml.etree.ElementTree as ET
+
+DIR = pathlib.Path(__file__).resolve().parent
+ROOT = DIR.parents[1]
+PINSET = json.loads((DIR / "pins.json").read_text())
+PKG = "app.pulse.chat.demo.debug"
+PROFILE = "breadth_compact"
+DIMENSIONS = (960, 1830)
+DPI = 480
+PORT = PINSET["profiles"]["wide_base"]["port"]
+CONTROLLERS = {"com.android.permissioncontroller", "com.google.android.permissioncontroller", "com.android.packageinstaller"}
+ROOM = ("Open group Field Notes Crew", "Field Notes Crew")
+ENTRY = "Enter demo as Anuxeve Demo"
+POSTS = (
+    "The last light found the valley before we did.",
+    "Two frames from the walk to the studio.",
+    "A quieter corner of the studio today.",
+)
+PHOTOS = ("Valley after dusk", "Street at dawn")
+SETTINGS = (
+    ("account", "Account"), ("appearance", "Appearance"), ("chat", "Chat"),
+    ("connections", "Connections"), ("notifications", "Notifications"),
+    ("privacy", "Privacy & Security"), ("voice", "Real-time & Voice"),
+    ("accessibility", "Accessibility"), ("storage", "Data & Storage"),
+    ("support", "Support"), ("about", "About"),
+)
+ROUTES = {
+    "entry": ("offline-demo-entry", "inbox"),
+    "chat": ("group-chat", "group-album-inline", "group-chat-keyboard"),
+    "updates": ("updates-feed", "updates-inline-media", "updates-photo", "updates-stories",
+                "updates-story-history", "updates-saved", "updates-search"),
+    "dock": ("profile", "call", "explore"),
+    "settings": ("settings",) + tuple("settings-" + tag for tag, _ in SETTINGS) + ("settings-drafts",),
+}
+GUARD_SCRIPT = "qa/android-phone-resize/capture.py"
+NAV_SCRIPT = "apps/android/ci/reference_review.py"
+NO_INTERNET = "exact offline QA package; no live service or real account"
+ROUTE_WITNESS = {
+    "offline-demo-entry": (ENTRY,), "inbox": ("Chats", "Instant Chat", *ROOM),
+    "group-chat": ("Back to chats", "Open message tools"), "group-album-inline": ("Album of 3 photos",),
+    "group-chat-keyboard": ("Open message tools",), "updates-feed": ("For You", *POSTS),
+    "updates-inline-media": PHOTOS, "updates-photo": ("Photo", "Close", *PHOTOS),
+    "updates-stories": ("Back to Updates", "Stories", "Add a story", "History"),
+    "updates-story-history": ("Story history", "Back to Stories", "Refresh history"),
+    "updates-saved": ("Saved updates", "Back to feed"),
+    "updates-search": ("Search public updates", "Words or a phrase"),
+    "profile": ("Anuxeve Demo", "Edit profile", "Settings"),
+    "call": ("Calls", "Recent calls", "Voice and video", "No calls yet", "Start a call"),
+    "explore": ("Explore", "Search people", "Contacts", "Discover"),
+    "settings": ("Close settings", "Personal"),
+    "settings-drafts": ("Drafts & outbox", "Back to chat"),
+}
+for key, title in SETTINGS:
+    ROUTE_WITNESS["settings-" + key] = (title, "Back to settings")
+assert set(ROUTE_WITNESS) == {n for group in ROUTES.values() for n in group}
+
+def import_pinned(tag, path):
+    location = ROOT / path
+    assert blob(location.read_bytes()) == PINSET["frozen_qa_blobs"][path]
+    spec = importlib.util.spec_from_file_location(tag, location)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[tag] = module
+    spec.loader.exec_module(module)
+    return module
+
+def adb(*args, raw=False, timeout=18):
+    data = subprocess.check_output(["adb", *args], timeout=timeout, stderr=subprocess.DEVNULL)
+    return data if raw else data.decode("utf-8", "replace")
+
+def utc():
+    return datetime.now(timezone.utc).isoformat()
+
+def settings():
+    sizes = adb("shell","wm","size")
+    densities = adb("shell","wm","density")
+    font = adb("shell","settings","get","system","font_scale").strip()
+    assert re.findall(r"Physical size:\s*(\d+)x(\d+)", sizes) == [(str(DIMENSIONS[0]),str(DIMENSIONS[1]))]
     assert "Override size" not in sizes
-    assert re.findall(r"Physical density:\s*(\d+)",scale)==[str(base)]
-    assert re.findall(r"Override density:\s*(\d+)",scale)==([] if base==dpi else [str(dpi)])
-    assert float(raw_font)==font
-    return {"dimensionsPx":dims,"physicalDensityDpi":base,"activeDensityDpi":dpi,"fontScale":font,
-             "logicalDpApprox":[dims[0]*160/dpi,dims[1]*160/dpi],
-            "systemWmDensity":scale.strip(),"systemFontScale":raw_font,
-            "axis":PROFILE_SPECS[profile]["axis"]}
+    assert re.findall(r"Physical density:\s*(\d+)", densities) == [str(DPI)] and "Override density" not in densities
+    assert float(font) == 1.0
+    return {"dimensionsPx":DIMENSIONS,"physicalDensityDpi":DPI,"activeDensityDpi":DPI,
+            "systemFontScale":font,"logicalDpApprox":[w*160/DPI for w in DIMENSIONS]}
+
+def norm(s):
+    return s.strip().casefold().replace("’", "'")
+
+def bounding(n):
+    box = tuple(map(int,re.findall(r"-?\d+",n.get("bounds",""))))
+    if len(box) != 4 or not (0 <= box[0] < box[2] <= DIMENSIONS[0] and 0 <= box[1] < box[3] <= DIMENSIONS[1]):
+        return None
+    return box
+
+def dump_path():
+    return "/data/local/tmp/anuxeve-approved-breadth-" + str(time.monotonic_ns()) + ".xml"
+
+class RouteAbsent(RuntimeError):
+    pass
+
+class Native:
+    def __init__(self, navigation, guard):
+        self.navigation = navigation
+        self.guard = guard
+        self.probe = "not yet sampled"
+        self.fresh_count = 0
+        self.last_counts = (0,0)
+        self.dismissed = False
+        self.reported_crash = False
+
+    def fresh_tree(self):
+        path = dump_path()
+        try:
+            output = adb("shell","uiautomator","dump",path,timeout=17)
+            if "dumped to" not in output.lower():
+                reason = output.casefold()
+                self.probe = ("accessibility not idle" if "idle" in reason else
+                              "accessibility returned no root" if "root" in reason else "fresh dump not produced")
+                return None
+            raw = adb("exec-out","cat",path,timeout=8)
+            if len(raw) > 1_600_000:
+                self.probe = "fresh hierarchy outside size bound"
+                return None
+            start, stop = raw.find("<hierarchy"), raw.rfind("</hierarchy>")
+            if start < 0 or stop < start:
+                self.probe = "fresh dump has no hierarchy document"
+                return None
+            tree = ET.fromstring(raw[start:stop+len("</hierarchy>")])
+            nodes = list(tree.iter("node"))
+            if not nodes:
+                self.probe = "fresh dump has no nodes"
+                return None
+            self.probe = "fresh tree"
+            self.last_counts = (len(nodes),sum(n.get("package") == PKG for n in nodes))
+            self.fresh_count += 1
+            return tree
+        except subprocess.TimeoutExpired:
+            self.probe = "accessibility command timed out"
+        except (subprocess.SubprocessError, ET.ParseError):
+            self.probe = "fresh accessibility command or parsing failed"
+        finally:
+            try:
+                adb("shell","rm","-f",path,timeout=5)
+            except subprocess.SubprocessError:
+                pass
+        return None
+
+    def matching(self, tree, names, owners=(PKG,)):
+        requested = {norm(n):n for n in names}
+        found = []
+        for n in tree.iter("node"):
+            if n.get("package") not in owners or not bounding(n):
+                continue
+            for label in self.navigation.labels(n):
+                if norm(label) in requested:
+                    found.append((n,requested[norm(label)]))
+        return sorted(found,key=lambda p:(p[0].get("clickable")!="true",
+                      (bounding(p[0])[2]-bounding(p[0])[0])*(bounding(p[0])[3]-bounding(p[0])[1])))
+
+    def focus(self):
+        try:
+            snapshot = adb("shell","dumpsys","window","displays",timeout=7)
+        except subprocess.SubprocessError:
+            return "unknown"
+        found = re.findall(r"mCurrentFocus=\s*Window\{[^}\r\n]+?\s([a-zA-Z0-9_.]+)/[^}\r\n]+\}",snapshot)
+        return found[0] if len(found) == 1 else "unknown"
+
+    def focus_kind(self):
+        owner = self.focus()
+        if owner == PKG:return "exact off-network QA app"
+        if owner in CONTROLLERS:return "Android permission controller"
+        if owner in {"com.android.launcher3","com.google.android.apps.nexuslauncher"}:return "Android launcher"
+        return "unknown/other foreground"
+
+    def crash_class(self):
+        try:
+            raw = adb("logcat","-b","crash","-d","-t","90",timeout=7)
+        except subprocess.SubprocessError:
+            return None
+        proc = re.search(r"Process: "+re.escape(PKG)+r", PID: \d+([^\n]*\n(?:[^\n]*\n){0,9})",raw)
+        if not proc:return None
+        block = proc.group(1)
+        if "Vertically scrollable component" in block or "Horizontally scrollable component" in block:
+            return "Compose scroll constraint failure"
+        exc = re.search(r"\b((?:[A-Za-z0-9_]+\.){1,8}[A-Za-z0-9_]+(?:Exception|Error))\b",block)
+        return exc.group(1) if exc else "fatal report for exact QA app"
+
+    def diagnose(self, context):
+        try:
+            alive = bool(adb("shell","pidof",PKG,timeout=6).strip())
+        except subprocess.SubprocessError:
+            alive = False
+        print(f"{context}: foreground={self.focus_kind()}; app process {'observed' if alive else 'not observed'}; "
+              f"fresh trees={self.fresh_count}; last nodes={self.last_counts[0]}/{self.last_counts[1]} app; "
+              f"last probe={self.probe}; exact-app crash={self.crash_class() or 'not observed'}",flush=True)
+
+    def tap_node(self,n):
+        x1,y1,x2,y2 = bounding(n)
+        adb("shell","input","tap",str((x1+x2)//2),str((y1+y2)//2))
+        time.sleep(.65)
+
+    def deny_optional_notification(self,tree):
+        if self.dismissed:return False
+        owner = self.focus()
+        if owner not in CONTROLLERS:return False
+        scoped = [n for n in tree.iter("node") if n.get("package") == owner]
+        notification = any(
+            "anuxeve offline demo" in norm(label) and "send you notifications" in norm(label)
+            for n in scoped for label in self.navigation.labels(n)
+        )
+        if not notification:return False
+        verified = adb("shell","pm","list","packages","-s",owner,timeout=8).strip().splitlines()
+        if "package:"+owner not in verified:return False
+        denial = next((n for n in scoped if bounding(n) and
+                (n.get("resource-id") == owner+":id/permission_deny_button" or
+                 any(norm(l) in ("don't allow","deny") for l in self.navigation.labels(n)))),None)
+        if denial is None:return False
+        self.tap_node(denial)
+        self.dismissed = True
+        print("Denied verified Android-owned optional notification prompt; no permissions granted.",flush=True)
+        return True
+
+    def observe(self,names,timeout=14,entry=False,require_all=False):
+        until = time.monotonic()+timeout
+        checks = 0
+        while time.monotonic()<until:
+            tree = self.fresh_tree()
+            if tree is not None:
+                if entry and self.focus() in CONTROLLERS:
+                    if self.deny_optional_notification(tree):continue
+                    self.probe = "Android-owned permission prompt not verified as dismissible"
+                else:
+                    hits = self.matching(tree,names)
+                    if hits and (not require_all or set(names) <= {item[1] for item in hits}):
+                        return tree,hits[0]
+            checks += 1
+            if entry and checks % 3 == 0:
+                crash = self.crash_class()
+                if crash:raise RouteAbsent(crash)
+            time.sleep(.6)
+        raise RouteAbsent("verified native route not observed")
+
+    def tap(self,names,timeout=12):
+        _,(n,anchor) = self.observe(names,timeout=timeout)
+        if self.focus() != PKG: raise RouteAbsent("exact app no longer foreground")
+        self.tap_node(n)
+        return anchor
+
+    def swipe(self,up=True):
+        if self.focus() != PKG:raise RouteAbsent("no app navigation in unknown foreground")
+        w,h = DIMENSIONS
+        a,b = (round(h*.76),round(h*.30)) if up else (round(h*.33),round(h*.73))
+        adb("shell","input","swipe",str(w//2),str(a),str(w//2),str(b),"320")
+        time.sleep(.35)
+
+    def reveal(self,names,attempts=3,up=True):
+        for i in range(attempts+1):
+            try:return self.observe(names,timeout=5)
+            except RouteAbsent:
+                if i==attempts:raise
+                self.swipe(up)
+
+    def go_dock(self,name):
+        destinations = ("Instant Chat", "Profile", "Call", "Explore", "Updates")
+        closers = ("Back to settings", "Close settings", "Back to feed", "Back to Stories", "Back to Updates", "Back to chats", "Close")
+        for _ in range(6):
+            tree = self.fresh_tree()
+            if tree is None:raise RouteAbsent("dock/accessibility unavailable")
+            dock = self.matching(tree,(name,))
+            witnesses = {m[1] for m in self.matching(tree,destinations)}
+            if dock and len(witnesses) >= 3 and self.focus() == PKG:
+                self.tap_node(dock[0][0]);return
+            choices = self.matching(tree,closers)
+            if not choices or self.focus() != PKG:raise RouteAbsent("no verified app Back or dock control")
+            self.tap_node(choices[0][0])
+        raise RouteAbsent("dock not reachable within route bound")
+
+class OriginalRecorder:
+    def __init__(self,native,profile,group,out,source,apk):
+        self.native,self.group,self.out,self.guard = native,group,out,native.guard
+        self.proof = {
+            "candidateCommit":source["candidateCommit"],"candidateFingerprint":FINGERPRINT,
+            "runtimeSourceFingerprint":source["runtimeSourceFingerprint"],"roomBlob":source["roomBlob"],
+            "apkSha256":apk,"device":"Generic Android 14 AOSP emulator; not a physical Galaxy",
+            "profile":profile,"settings":settings(),"freshAvd":True,"group":group,
+            "scope":NO_INTERNET,"frames":[],
+        }
+        out.mkdir(exist_ok=False)
+
+    def record(self,route,observed,extra=None):
+        assert route in ROUTES[self.group] and all(i["route"] != route for i in self.proof["frames"])
+        if observed not in ROUTE_WITNESS[route]:raise RouteAbsent("unreviewed route witness")
+        self.guard.assert_window()
+        data = adb("exec-out","screencap","-p",raw=True,timeout=12)
+        if len(data) < max(24_000,DIMENSIONS[0]*DIMENSIONS[1]//110) or self.guard.png_size(data) != DIMENSIONS:
+            raise RouteAbsent("original does not match the actual full emulator frame")
+        self.guard.assert_window()
+        name = "anuxeve-aosp-" + route + ".png"
+        entry = {"route":route,"witness":observed,"name":name,"bytes":len(data),
+                 "sha256":hashlib.sha256(data).hexdigest(),"pixels":DIMENSIONS,
+                 "capturePolicy":"exact QA native window confirmed unprotected before and after screencap",
+                 "capturedAtUtc":utc()}
+        if extra:entry.update(extra)
+        (self.out/name).write_bytes(data)
+        self.proof["frames"].append(entry)
+        ongoing = self.out/"receipt.tmp"
+        ongoing.write_text(json.dumps(self.proof,indent=2)+"\n")
+        ongoing.replace(self.out/"receipt.json")
+        print(f"{route}: original verified.",flush=True)
+
+    def observe_record(self,route,timeout=12,require_all=False):
+        _,(_,witness) = self.native.observe(ROUTE_WITNESS[route],timeout,require_all=require_all)
+        self.record(route,witness)
+
+def attempt(native,route,action):
+    try:
+        action()
+        return True
+    except (RouteAbsent, RuntimeError, ValueError, subprocess.SubprocessError, AssertionError) as ex:
+        kind = str(ex)[:110] if isinstance(ex,RouteAbsent) else type(ex).__name__
+        print(f"{route}: no verified image ({kind}).",flush=True)
+        return False
+
+def start_first(native,rec):
+    native.navigation.wait_boot()
+    native.navigation.launch_native()
+    _,(entry,anchor) = native.observe((ENTRY,),timeout=80,entry=True)
+    # The known optional permission blocking a frame is never itself captured.
+    attempt(native,"offline-demo-entry",lambda:rec.record("offline-demo-entry",anchor))
+    if native.focus() != PKG:raise RouteAbsent("app lost foreground before synthetic entry")
+    native.tap_node(entry)
+    print("One exact synthetic demo entry tapped; allowing the Room seed to settle.",flush=True)
+    time.sleep(12)
+    # Exact previous native fixture item first; native Chats + accessible dock suffice if the
+    # fixture route is scrolled outside the first frame. No second enrollment or retries of taps.
+    until = time.monotonic()+155
+    while time.monotonic()<until:
+        tree = native.fresh_tree()
+        if tree is not None:
+            rooms = native.matching(tree,ROOM)
+            inbox = native.matching(tree,("Chats","Instant Chat"))
+            if rooms or len({m[1] for m in inbox})==2:
+                rec.record("inbox", (rooms or inbox)[0][1]);return
+        crash = native.crash_class()
+        if crash:raise RouteAbsent(crash)
+        time.sleep(1)
+    raise RouteAbsent("synthetic demo never exposed a fresh native Inbox")
+
+def capture_chat(n,rec):
+    n.go_dock("Instant Chat")
+    _,(group,_) = n.reveal(ROOM,attempts=2)
+    n.tap_node(group)
+    _,(_,witness) = n.observe(("Open message tools",),timeout=25)
+    rec.record("group-chat",witness)
+    def album():
+        n.reveal(("Album of 3 photos",),attempts=3,up=False)
+        rec.record("group-album-inline","Album of 3 photos")
+    attempt(n,"group-album-inline",album)
+    def keyboard():
+        tree,_ = n.observe(("Open message tools",),timeout=10)
+        edit = n.guard.composer(n.navigation,tree)
+        if n.focus()!=PKG or not bounding(edit):raise RouteAbsent("verified editable native composer absent")
+        n.tap_node(edit)
+        shown = n.guard.wait_ime(True,tries=8)
+        new_tree,_ = n.observe(("Open message tools",),timeout=8)
+        node = n.guard.composer(n.navigation,new_tree)
+        b = bounding(node)
+        if not b or node.get("focused")!="true" or not any(b[3]<=frame[1] for frame in shown["visibleImeFramesPx"]):
+            raise RouteAbsent("native composer is not verified above the IME")
+        rec.record("group-chat-keyboard","Open message tools",{"nativeIme":shown,"composerBoundsPx":b})
+    attempt(n,"group-chat-keyboard",keyboard)
+    # Back for the known synthetic keyboard alone; explicit dock controls close the actual chat.
+    try:
+        if n.focus()==PKG and n.guard.parse_ime_signal(adb("shell","dumpsys","input_method")) is True:
+            adb("shell","input","keyevent","KEYCODE_BACK")
+    except subprocess.SubprocessError:
+        pass
+
+def capture_updates(n,rec):
+    def feed():
+        n.go_dock("Updates")
+        rec.observe_record("updates-feed",timeout=18)
+    attempt(n,"updates-feed",feed)
+    def media():
+        _,(node,anchor) = n.reveal(PHOTOS,attempts=2)
+        rec.record("updates-inline-media",anchor)
+        if n.focus()!=PKG:return
+        n.tap_node(node)
+        tree,_ = n.observe(("Close","Photo"),timeout=8,require_all=True)
+        if n.matching(tree,PHOTOS):
+            rec.record("updates-photo","Photo")
+        else:
+            raise RouteAbsent("photo viewer did not show the expected synthetic image")
+    attempt(n,"updates-photo",media)
+    def story():
+        n.go_dock("Updates")
+        n.tap(("Stories",))
+        _,(_,title) = n.observe(("Back to Updates",),timeout=12)
+        rec.record("updates-stories",title)
+        n.tap(("History",))
+        rec.observe_record("updates-story-history")
+    attempt(n,"updates-stories",story)
+    def menu_page(action,tag):
+        n.go_dock("Updates")
+        n.tap(("Feed preferences",))
+        n.tap((action,))
+        rec.observe_record(tag)
+    attempt(n,"updates-saved",lambda:menu_page("Open saved updates","updates-saved"))
+    attempt(n,"updates-search",lambda:menu_page("Search public updates","updates-search"))
+
+def capture_dock(n,rec):
+    for title,tag in (("Profile","profile"),("Call","call"),("Explore","explore")):
+        def one():
+            n.go_dock(title)
+            rec.observe_record(tag,timeout=10)
+        attempt(n,tag,one)
+
+def capture_settings(n,rec):
+    n.go_dock("Profile")
+    n.tap(("Settings",))
+    rec.observe_record("settings")
+    for key,title in SETTINGS:
+        tag="settings-"+key
+        def open_section():
+            _,(row,_) = n.reveal((title,),attempts=3)
+            if n.focus()!=PKG:raise RouteAbsent("settings row not in foreground")
+            n.tap_node(row)
+            n.observe(("Back to settings",),timeout=12)
+            rec.record(tag,"Back to settings")
+            n.tap(("Back to settings",))
+        if not attempt(n,tag,open_section):
+            # A protected or inaccessible section cannot starve its independent neighboring pages.
+            try:n.tap(("Back to settings",),timeout=3)
+            except RouteAbsent:pass
+    def drafts():
+        _,(row,_) = n.reveal(("Chat",),attempts=3,up=False)
+        if n.focus()!=PKG:raise RouteAbsent("settings row not in foreground")
+        n.tap_node(row)
+        _,(draft,_) = n.reveal(("Drafts & outbox",),attempts=2)
+        if n.focus()!=PKG:raise RouteAbsent("draft navigation not in foreground")
+        n.tap_node(draft)
+        rec.observe_record("settings-drafts")
+    attempt(n,"settings-drafts",drafts)
+
 def main():
-    profile,source_file,out_path=sys.argv[1:];assert profile in PROFILES
+    profile,source_file,out_path,*phase = sys.argv[1:]
+    group = phase[0] if phase else "entry"
+    assert not phase[1:] and profile==PROFILE and group in ROUTES
     assert PINSET["authorizationStatus"]=="APPROVED_CURRENT_EXACT_QA_SCOPE"
     assert os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("GITHUB_REF")==BRANCH
     assert os.environ.get("GITHUB_REPOSITORY")=="GrapseeAgency/the-mystrious-chat-app"
-    manifest=json.loads(pathlib.Path(source_file).read_text())
-    assert manifest["candidateCommit"]==os.environ["GITHUB_SHA"] and manifest["candidateFingerprint"]==FINGERPRINT
-    guard=import_pinned("verified_capture_gate",ROOT/"qa/android-phone-resize/capture.py","6be022d70c192fe175fb6f8b45084d2ecc4e8b5b")
-    q=import_pinned("reference_review",ROOT/"apps/android/ci/reference_review.py","a2a899ea155a4c8c42d2c63aaf0293dfe1c57077")
-    assert guard.PKG==q.PKG==PKG
-    assert guard.adb("get-serialno").strip()==f"emulator-{PROFILE_SPECS[profile]['port']}"
-    assert guard.adb("shell","getprop","ro.kernel.qemu").strip()=="1"
-    model=guard.adb("shell","getprop","ro.product.model").strip()
-    android=guard.adb("shell","getprop","ro.build.version.release").strip()
-    ime_id=guard.adb("shell","settings","get","secure","default_input_method").strip()
-    assert android=="14" and "latin" in ime_id.lower()
-    start_config=config(guard,profile); pixels=tuple(PROFILES[profile][0])
-    out=pathlib.Path(out_path);out.mkdir(exist_ok=False)
-    apk_hash=os.environ["PHONE_QA_APK_SHA256"];assert re.fullmatch(r"[a-f0-9]{64}",apk_hash)
-    proof={"candidateCommit":manifest["candidateCommit"],"candidateFingerprint":FINGERPRINT,
-        "runtimeSourceFingerprint":manifest["runtimeSourceFingerprint"],"roomBlob":manifest["roomBlob"],"apkSha256":apk_hash,
-        "device":"Generic Android 14 AOSP emulator; not a physical Galaxy","model":model,
-        "imeId":ime_id,"profile":profile,"settings":start_config,"freshAvd":True,
-         "scope":"Only four unprotected synthetic native originals; not all-route, native Galaxy, or TalkBack proof. Semantic title is not proof of painted title width.",
-        "frames":[],"completeForProfile":False}
-    def record(tag, verify_route, keyboard):
-        assert tag not in [f["route"] for f in proof["frames"]] and tag in ROUTES[profile]
-        print(f"{profile}:{tag}: checking route, native IME and unprotected window before capturing.",flush=True)
-        before=guard.wait_ime(keyboard,tries=12)
-        route=verify_route()
-        guard.assert_window()
-        assert config(guard,profile)==start_config
-        png=guard.adb("exec-out","screencap","-p",raw=True)
-        assert len(png)>=max(24_000,pixels[0]*pixels[1]//110) and guard.png_size(png)==pixels
-        tail=verify_route()
-        assert tail["routeProof"]==route["routeProof"]
-        guard.assert_window()
-        after=guard.wait_ime(keyboard,tries=12)
-        assert before==after and config(guard,profile)==start_config
-        if keyboard:
-            for checked,sample in ((route,before),(tail,after)):
-                assert any(checked["composerBoundsPx"][3]<=f[1] for f in sample["visibleImeFramesPx"])
-        name=f"{profile}-{tag}.png"
-        data={"route":tag,"name":name,"sha256":hashlib.sha256(png).hexdigest(),"bytes":len(png),
-              "pixels":pixels,"ime":after,"capturedAtUtc":utc(),**route}
-        (out/name).write_bytes(png)
-        proof["frames"].append(data)
-        proof["completeForProfile"]=tuple(f["route"] for f in proof["frames"])==ROUTES[profile]
-        tmp=out/"receipt.tmp";tmp.write_text(json.dumps(proof,indent=2)+"\n");tmp.replace(out/"receipt.json")
-        print(f"{profile}:{tag} independently verified.",flush=True)
-    def room_route(shown):
-        bounds,node=guard.scope(q)
-        if shown and node.get("focused")!="true":raise RuntimeError("Room composer is not the focused IME owner.")
-        return {"routeProof":"Verified room identity and original unsent synthetic draft","composerBoundsPx":bounds}
-    def settings_route():
-        q.require("Settings","Close settings","Personal",timeout=21)
-        return {"routeProof":"Native Settings root via the Profile destination"}
-    def feed_view():
-        root=q.screen(timeout=12)
-        assert q.find(root,"Updates") is not None or q.find(root,"Write an update") is not None,"Exact Updates destination not present."
-        found=next((label for label in POSTS if q.find(root,label)),None)
-        if not found:raise RuntimeError("No signed synthetic post visible in native feed.")
-        return {"routeProof":"Native Updates with signed synthetic post","fixtureHasVisiblePost":True}
-    print(f"{profile}: one fresh offline enrollment.",flush=True)
-    q.launch_native()
-    q.startup("Enter demo as Anuxeve Demo",timeout=70);q.tap("Enter demo as Anuxeve Demo")
-    print(f"{profile}: one demo entry requested; waiting for the exact fixture Inbox.",flush=True)
-    time.sleep(10)
-    q.startup(ROOM,timeout=120)
-    q.tap(ROOM)
-    record("chat-closed",lambda:room_route(False),False)
-    bounds,_=guard.scope(q)
-    guard.adb("shell","input","tap",str((bounds[0]+bounds[2])//2),str((bounds[1]+bounds[3])//2))
-    record("chat-open",lambda:room_route(True),True)
-    q.back();guard.wait_ime(False,tries=12);q.tap("Back to chats")
-    q.tap("Profile");q.tap("Settings")
-    record("settings",settings_route,False)
-    q.tap("Close settings");q.tap("Updates")
-    q.require("For You","Feed preferences",timeout=35)
-    try:feed_view()
-    except RuntimeError:
-        # The feed header/inline writer can fill a very short viewport. One
-        # native swipe only, still before capture and never into a subpage.
-        w,h=pixels
-        guard.adb("shell","input","swipe",str(w//2),str(h*68//100),str(w//2),str(h*35//100),"350")
-        time.sleep(.7);feed_view()
-    record("updates",feed_view,False)
-if __name__=="__main__":main()
+    assert os.environ.get("GITHUB_EVENT_NAME")=="push"
+    source = json.loads(pathlib.Path(source_file).read_text())
+    assert source["candidateCommit"]==os.environ["GITHUB_SHA"] and source["candidateFingerprint"]==FINGERPRINT
+    apk = os.environ["PHONE_QA_APK_SHA256"]
+    assert re.fullmatch("[a-f0-9]{64}",apk)
+    guard = import_pinned("verified_protected_window_gate",GUARD_SCRIPT)
+    navigation = import_pinned("exact_pinned_native_walk",NAV_SCRIPT)
+    assert guard.PKG==navigation.PKG==PKG and guard.CASES["compact"]==(*DIMENSIONS,DPI)
+    assert adb("get-serialno").strip()==f"emulator-{PORT}"
+    assert adb("shell","getprop","ro.kernel.qemu").strip()=="1"
+    assert adb("shell","getprop","ro.build.version.release").strip()=="14"
+    assert adb("shell","pm","path",PKG).strip().startswith("package:")
+    n = Native(navigation,guard)
+    rec = OriginalRecorder(n,profile,group,pathlib.Path(out_path),source,apk)
+    action = {"entry":start_first,"chat":capture_chat,"updates":capture_updates,
+              "dock":capture_dock,"settings":capture_settings}[group]
+    try:
+        action(n,rec)
+    except (RouteAbsent, RuntimeError, ValueError, subprocess.SubprocessError, AssertionError) as e:
+        issue = str(e)[:110] if isinstance(e,RouteAbsent) else type(e).__name__
+        print(f"{group}: stopped while obtaining independently verified originals ({issue}).",flush=True)
+        n.diagnose(group)
+
+if __name__=="__main__":
+    main()

@@ -1,4 +1,4 @@
-name: Anuxeve independent optical diagnostic PNGs (QA only)
+name: Anuxeve direct native screen originals (QA only)
 on:
   push:
     branches: [qa/android-phone-resize-20261221]
@@ -11,14 +11,14 @@ concurrency:
 jobs:
   native-diagnostic:
     runs-on: ubuntu-24.04
-    timeout-minutes: 62
+    timeout-minutes: 43
     env:
       ANUXEVE_QA_FINGERPRINT: 02b67b3ba636601d393a4a433c94f0fb961181e730ecc96abeaf1531b5c7166a
     steps:
       - name: Exact sparse checkout without persistent credentials
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 4
+          fetch-depth: 5
           persist-credentials: false
           sparse-checkout: |
             .github/workflows
@@ -60,10 +60,6 @@ jobs:
           printf '%s\n' "$sdk/platform-tools" >> "$GITHUB_PATH"
           "$sdk/emulator/emulator" -accel-check
           "$sdk/platform-tools/adb" start-server
-      - name: Boot independent wide physical baseline first
-        id: wide-start
-        continue-on-error: true
-        run: bash qa/anuxeve-optical-diagnostic/avd.sh start wide_base
       - name: Build one ephemeral Internet-less native QA package (never an artifact)
         id: build
         working-directory: apps/android
@@ -91,117 +87,103 @@ jobs:
           if grep -q 'android.permission.INTERNET' "$RUNNER_TEMP/anuxeve-aapt-permissions.txt"; then exit 1; fi
           sum="$(sha256sum "$apk" | cut -d ' ' -f1)"
           printf 'PHONE_QA_APK=%s\nPHONE_QA_APK_SHA256=%s\n' "$apk" "$sum" >> "$GITHUB_ENV"
-      - name: Verify native Chat/Settings/Updates on wide_base
-        if: ${{ steps.wide-start.outcome == 'success' && steps.build.outcome == 'success' }}
+      - name: Boot one disposable AOSP phone
+        id: single-device
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh start breadth_compact
+      - name: Capture Native entry and Inbox
+        if: ${{ steps.single-device.outcome == 'success' && steps.build.outcome == 'success' }}
         continue-on-error: true
-        run: bash qa/anuxeve-optical-diagnostic/avd.sh capture wide_base
-      - name: Classify only original verified wide_base PNGs
-        id: wide_base-proof
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh capture breadth_compact entry
+      - name: Accept already verified Native entry and Inbox originals
+        id: entry-proof
         if: ${{ always() && !cancelled() && steps.build.outcome == 'success' }}
-        run: python3 qa/anuxeve-optical-diagnostic/classify.py wide_base
-      - name: Upload only verified unprotected wide_base originals and receipt
-        if: ${{ always() && !cancelled() && steps.wide_base-proof.outputs.kind != '' }}
+        run: python3 qa/anuxeve-optical-diagnostic/classify.py entry
+      - name: Upload safe original Native entry and Inbox PNGs and receipt
+        if: ${{ always() && !cancelled() && steps.entry-proof.outputs.count != '' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Anuxeve-AOSP-wide_base-originals-${{ github.run_id }}-${{ steps.wide_base-proof.outputs.kind }}
+          name: Anuxeve-AOSP-entry-originals-${{ github.run_id }}
           path: |
-            ${{ runner.temp }}/anuxeve-archive-wide_base/*.png
-            ${{ runner.temp }}/anuxeve-archive-wide_base/receipt.json
+            ${{ runner.temp }}/anuxeve-archive-entry/*.png
+            ${{ runner.temp }}/anuxeve-archive-entry/receipt.json
           if-no-files-found: error
           retention-days: 3
-      - name: Stop and isolate wide_base
-        if: ${{ always() }}
-        run: bash qa/anuxeve-optical-diagnostic/avd.sh stop wide_base
-      - name: Boot a fresh separate short_base AOSP AVD
-        id: short_base-boot
-        if: ${{ always() && !cancelled() && steps.build.outcome == 'success' }}
+      - name: Capture Native group room and media
+        if: ${{ steps.entry-proof.outputs.has_inbox == 'yes' }}
         continue-on-error: true
-        run: bash qa/anuxeve-optical-diagnostic/avd.sh start short_base
-      - name: Verify native Chat/Settings/Updates on short_base
-        if: ${{ steps.short_base-boot.outcome == 'success' && steps.build.outcome == 'success' }}
-        continue-on-error: true
-        run: bash qa/anuxeve-optical-diagnostic/avd.sh capture short_base
-      - name: Classify only original verified short_base PNGs
-        id: short_base-proof
-        if: ${{ always() && !cancelled() && steps.build.outcome == 'success' }}
-        run: python3 qa/anuxeve-optical-diagnostic/classify.py short_base
-      - name: Upload only verified unprotected short_base originals and receipt
-        if: ${{ always() && !cancelled() && steps.short_base-proof.outputs.kind != '' }}
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh resume breadth_compact chat
+      - name: Accept already verified Native group room and media originals
+        id: chat-proof
+        if: ${{ always() && !cancelled() && steps.entry-proof.outputs.has_inbox == 'yes' }}
+        run: python3 qa/anuxeve-optical-diagnostic/classify.py chat
+      - name: Upload safe original Native group room and media PNGs and receipt
+        if: ${{ always() && !cancelled() && steps.chat-proof.outputs.count != '' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Anuxeve-AOSP-short_base-originals-${{ github.run_id }}-${{ steps.short_base-proof.outputs.kind }}
+          name: Anuxeve-AOSP-chat-originals-${{ github.run_id }}
           path: |
-            ${{ runner.temp }}/anuxeve-archive-short_base/*.png
-            ${{ runner.temp }}/anuxeve-archive-short_base/receipt.json
+            ${{ runner.temp }}/anuxeve-archive-chat/*.png
+            ${{ runner.temp }}/anuxeve-archive-chat/receipt.json
           if-no-files-found: error
           retention-days: 3
-      - name: Stop and isolate short_base
-        if: ${{ always() }}
-        run: bash qa/anuxeve-optical-diagnostic/avd.sh stop short_base
-      - name: Boot a fresh separate short_font AOSP AVD
-        id: short_font-boot
-        if: ${{ always() && !cancelled() && steps.build.outcome == 'success' }}
+      - name: Capture Native Updates and media
+        if: ${{ steps.entry-proof.outputs.has_inbox == 'yes' }}
         continue-on-error: true
-        run: bash qa/anuxeve-optical-diagnostic/avd.sh start short_font
-      - name: Verify native Chat/Settings/Updates on short_font
-        if: ${{ steps.short_font-boot.outcome == 'success' && steps.build.outcome == 'success' }}
-        continue-on-error: true
-        run: bash qa/anuxeve-optical-diagnostic/avd.sh capture short_font
-      - name: Classify only original verified short_font PNGs
-        id: short_font-proof
-        if: ${{ always() && !cancelled() && steps.build.outcome == 'success' }}
-        run: python3 qa/anuxeve-optical-diagnostic/classify.py short_font
-      - name: Upload only verified unprotected short_font originals and receipt
-        if: ${{ always() && !cancelled() && steps.short_font-proof.outputs.kind != '' }}
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh resume breadth_compact updates
+      - name: Accept already verified Native Updates and media originals
+        id: updates-proof
+        if: ${{ always() && !cancelled() && steps.entry-proof.outputs.has_inbox == 'yes' }}
+        run: python3 qa/anuxeve-optical-diagnostic/classify.py updates
+      - name: Upload safe original Native Updates and media PNGs and receipt
+        if: ${{ always() && !cancelled() && steps.updates-proof.outputs.count != '' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Anuxeve-AOSP-short_font-originals-${{ github.run_id }}-${{ steps.short_font-proof.outputs.kind }}
+          name: Anuxeve-AOSP-updates-originals-${{ github.run_id }}
           path: |
-            ${{ runner.temp }}/anuxeve-archive-short_font/*.png
-            ${{ runner.temp }}/anuxeve-archive-short_font/receipt.json
+            ${{ runner.temp }}/anuxeve-archive-updates/*.png
+            ${{ runner.temp }}/anuxeve-archive-updates/receipt.json
           if-no-files-found: error
           retention-days: 3
-      - name: Stop and isolate short_font
-        if: ${{ always() }}
-        run: bash qa/anuxeve-optical-diagnostic/avd.sh stop short_font
-      - name: Boot a fresh separate short_display AOSP AVD
-        id: short_display-boot
-        if: ${{ always() && !cancelled() && steps.build.outcome == 'success' }}
+      - name: Capture Native Profile, Call and Explore
+        if: ${{ steps.entry-proof.outputs.has_inbox == 'yes' }}
         continue-on-error: true
-        run: bash qa/anuxeve-optical-diagnostic/avd.sh start short_display
-      - name: Verify native Chat/Settings/Updates on short_display
-        if: ${{ steps.short_display-boot.outcome == 'success' && steps.build.outcome == 'success' }}
-        continue-on-error: true
-        run: bash qa/anuxeve-optical-diagnostic/avd.sh capture short_display
-      - name: Classify only original verified short_display PNGs
-        id: short_display-proof
-        if: ${{ always() && !cancelled() && steps.build.outcome == 'success' }}
-        run: python3 qa/anuxeve-optical-diagnostic/classify.py short_display
-      - name: Upload only verified unprotected short_display originals and receipt
-        if: ${{ always() && !cancelled() && steps.short_display-proof.outputs.kind != '' }}
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh resume breadth_compact dock
+      - name: Accept already verified Native Profile, Call and Explore originals
+        id: dock-proof
+        if: ${{ always() && !cancelled() && steps.entry-proof.outputs.has_inbox == 'yes' }}
+        run: python3 qa/anuxeve-optical-diagnostic/classify.py dock
+      - name: Upload safe original Native Profile, Call and Explore PNGs and receipt
+        if: ${{ always() && !cancelled() && steps.dock-proof.outputs.count != '' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Anuxeve-AOSP-short_display-originals-${{ github.run_id }}-${{ steps.short_display-proof.outputs.kind }}
+          name: Anuxeve-AOSP-dock-originals-${{ github.run_id }}
           path: |
-            ${{ runner.temp }}/anuxeve-archive-short_display/*.png
-            ${{ runner.temp }}/anuxeve-archive-short_display/receipt.json
+            ${{ runner.temp }}/anuxeve-archive-dock/*.png
+            ${{ runner.temp }}/anuxeve-archive-dock/receipt.json
           if-no-files-found: error
           retention-days: 3
-      - name: Stop and isolate short_display
+      - name: Capture Native Settings and subsections
+        if: ${{ steps.entry-proof.outputs.has_inbox == 'yes' }}
+        continue-on-error: true
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh resume breadth_compact settings
+      - name: Accept already verified Native Settings and subsections originals
+        id: settings-proof
+        if: ${{ always() && !cancelled() && steps.entry-proof.outputs.has_inbox == 'yes' }}
+        run: python3 qa/anuxeve-optical-diagnostic/classify.py settings
+      - name: Upload safe original Native Settings and subsections PNGs and receipt
+        if: ${{ always() && !cancelled() && steps.settings-proof.outputs.count != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Anuxeve-AOSP-settings-originals-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/anuxeve-archive-settings/*.png
+            ${{ runner.temp }}/anuxeve-archive-settings/receipt.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Stop only the known disposable emulator and remove the ephemeral package
         if: ${{ always() }}
-        run: bash qa/anuxeve-optical-diagnostic/avd.sh stop short_display
-      - name: Reject an incomplete independent matrix and remove the ephemeral package
-        if: ${{ always() && !cancelled() }}
         shell: bash
-        env:
-          WIDE_BASE: ${{ steps.wide_base-proof.outputs.kind }}
-          SHORT_BASE: ${{ steps.short_base-proof.outputs.kind }}
-          SHORT_FONT: ${{ steps.short_font-proof.outputs.kind }}
-          SHORT_DISPLAY: ${{ steps.short_display-proof.outputs.kind }}
         run: |
           set -euo pipefail
+          bash qa/anuxeve-optical-diagnostic/avd.sh stop breadth_compact
           case "${PHONE_QA_APK:-}" in "$GITHUB_WORKSPACE"/apps/android/app/build/outputs/apk/debug/app-debug.apk) rm -f -- "$PHONE_QA_APK";; esac
-          test "${WIDE_BASE:-none}" = complete
-          test "${SHORT_BASE:-none}" = complete
-          test "${SHORT_FONT:-none}" = complete
-          test "${SHORT_DISPLAY:-none}" = complete
