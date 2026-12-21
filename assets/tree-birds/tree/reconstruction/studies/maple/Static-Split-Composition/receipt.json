@@ -1,0 +1,33 @@
+{
+  "scope": "Reference-only composition of separately published static Maple core wood and lateral meshes. No geometry copies, positional edits, welding, viewport rendering, evaluated growth, season, foliage, terrain or app.",
+  "source_sha256": [
+    "1922a0fe7c07aada99c63c5dc952f929152818625f6340b05f78fc038748d010",
+    "72d9c575f7499a3cf18b344bb8d13bca89afe179f469e97e464614380c9db4f5"
+  ],
+  "default_scene": "both",
+  "source_actors": {
+    "core": 2889,
+    "laterals": 492
+  },
+  "selected_actors": {
+    "core": 2889,
+    "laterals": 492
+  },
+  "resolved_lateral_parents": 305,
+  "exact_referenced_accessor_spans": {
+    "core": 2900,
+    "laterals": 1477
+  },
+  "source_accessor_span_digests": [
+    "429cd3e51173b2d2c22581c4cdd25b3768d65ac7a2d1f1978d9bc1369078e2c6",
+    "e2b61debdb71b29d16ed10f913c969ce9601442b797d75ba01bb1fa7c23ab82b"
+  ],
+  "external_binary_resources": [
+    "Maple-R11-Original-Core-Wood-Surfaces.glb",
+    "Maple-R11-Original-Lateral-Surfaces.glb"
+  ],
+  "new_embedded_geometry_bytes": 0,
+  "descriptor_sha256": "5204487c7b66d35f4bb9f2148e54a3648676b201fa94cc701d53101423659b86",
+  "descriptor_bytes": 2223743,
+  "viewer_or_native_run": false
+}
