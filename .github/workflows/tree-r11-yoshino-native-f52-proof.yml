@@ -60,6 +60,22 @@ jobs:
           import numpy as np
           from bpy_extras.object_utils import world_to_camera_view
           from mathutils import Vector
+          # Blender's embedded Python may ignore PYTHONPATH. Admit only the two
+          # already-pinned helpers in this script's immutable input directory.
+          _SCRIPT_DIR=Path(__file__).resolve(strict=True).parent
+          _HELPERS={
+              "collect_native_profile_living_envelopes":"c7b60653d5f873a1c942d6bf01ecb1df5580e69f9329c18bc4c68cdd8f838a5d",
+              "verify_profile_helper_fixed_native":"efc5cb9229b53069d036262f93abb4ae7629e30a4af3731ccbc9ec43d2f396fb",
+          }
+          for _module,_expected in _HELPERS.items():
+              _helper=_SCRIPT_DIR/(_module+".py")
+              if _helper.resolve(strict=True)!=_helper or not _helper.is_file() or _module in sys.modules:
+                  raise ImportError("Unexpected phase input module path or preloaded module: "+_module)
+              with _helper.open("rb") as _stream:
+                  if hashlib.file_digest(_stream,"sha256").hexdigest()!=_expected:
+                      raise ImportError("Phase input module SHA-256 mismatch: "+_module)
+          sys.path.insert(0,str(_SCRIPT_DIR))
+          
           from collect_native_profile_living_envelopes import COLL, OMIT, kind, source_bound, mat
           from verify_profile_helper_fixed_native import read as read_native_exr
           
@@ -236,7 +252,7 @@ jobs:
               require(not sys.flags.optimize and len(sys.argv[sys.argv.index("--")+1:])==1,"Expected output folder only")
               run(Path(sys.argv[-1]))
           SOURCE_EXACT_F52
-          printf '%s  %s\n' '255374a3c01be18c9a22d5087698557393d705a5d3781d1555f7c8dc2621aaee' "$base/input/render_yoshino_r11_f52.py" | sha256sum --check --strict
+          printf '%s  %s\n' 'edc372e36c09d9495fb5bc102a3c58cfc81f8736a1151dc089d454407ef4021f' "$base/input/render_yoshino_r11_f52.py" | sha256sum --check --strict
           docker build --platform linux/amd64 --tag exact-yoshino-r11-f52:trixie "$base/docker"
       - name: Render one untouched authored f52 pose and admit only real native witnesses
         timeout-minutes: 6
