@@ -1,0 +1,37 @@
+{
+  "artifact": "Wisteria-Separate-Saved-Scene-Inspection.gltf",
+  "bytes": 37987,
+  "sha256": "5f73e43ba8e53ab10649fbc92c2c2b492c960cf50910e83793a5feb77167fa49",
+  "linked_scenes": [
+    {
+      "scene_index": 0,
+      "name": "f832 | mature cedar trainer and central braid — saved cages",
+      "uri": "../Fujidana-Mature-Cedar-And-Braid-Saved-Cages/Wisteria-Mature-Cedar-and-Braid-Saved-Cages.glb",
+      "asset_sha256": "d8c6724f261f56ef753c5298222eb9464b8823bb26dc243b106e75d8f5e4e1f6",
+      "asset_git_blob": "816c93700cf62a427fc32d9eb0d35fde9b4613e6",
+      "asset_bytes": 336104,
+      "original_meshes": 35,
+      "original_animations": 0,
+      "linked_buffer_views": 70,
+      "linked_exact_byte_range_fingerprint_SHA256": "a76deddeea0b7798d5a9a2a45b45f58fab4841e0103a07dec68a08187372d004"
+    },
+    {
+      "scene_index": 1,
+      "name": "f726 | Mejiro branch-local cages — f720–749 body and wing cues",
+      "uri": "../Mejiro-F726-Original-Perch-Saved-Cages/Local-Hinge-Motion/Wisteria-Mejiro-Saved-Body-and-Wing-Hinge-Motion.glb",
+      "asset_sha256": "8e5d37d6e5a582a84a3c7d032079f9e0f7eae52e121c2f2578d888d2a86d7a16",
+      "asset_git_blob": "7ce1a4d041dbeca6c18b8c9238f7da5a85084a73",
+      "asset_bytes": 82432,
+      "original_meshes": 7,
+      "original_animations": 1,
+      "linked_buffer_views": 25,
+      "linked_exact_byte_range_fingerprint_SHA256": "5dc897d492ad603754de40e29e79d4f8e6ed61cb7d83a764dc68e18bb5209c09"
+    }
+  ],
+  "scene_reachable_nodes": [
+    35,
+    11
+  ],
+  "duplicated_binary_bytes": 0,
+  "scope": "source-native timing labels only, no overlay, camera alignment, live evaluation or viewer check"
+}
