@@ -1,6 +1,7 @@
 package app.pulse.android.mirror
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -12,11 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import app.pulse.domain.model.PulseApiException
@@ -28,6 +30,7 @@ import java.util.UUID
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun UpdatesRisingTopics(reader:PulseRepository,onBack:()->Unit){
     val session=reader.attachmentSessionKey() ?: return
@@ -67,45 +70,99 @@ internal fun UpdatesRisingTopics(reader:PulseRepository,onBack:()->Unit){
                 if(!q.valid())return
                 focus.clearFocus();keyboard?.hide();topic="";opened="";trail=listOf("");seed=q
             }
-            Surface(shape=UpdatesReaderPanelShape,modifier=Modifier.fillMaxWidth().fillMaxHeight(.88f)){
+            val title=if(opened.isNotEmpty())"Public update"
+                else if(topic.isNotEmpty())page?.topics?.firstOrNull()?.label ?: "Public topic"
+                else "Rising public topics"
+            val back=if(opened.isNotEmpty())"Back to topic posts" else if(topic.isNotEmpty())"Back to topics" else "Back to search"
+            val canRefresh=request!=null && !busy && (topic.isNotEmpty() || problem!=null)
             val listState=key(topic,opened,trail.last()){rememberLazyListState()}
-            LazyColumn(Modifier.fillMaxSize().padding(16.dp),state=listState,verticalArrangement=Arrangement.spacedBy(9.dp)){
-                item{Text(if(opened.isNotEmpty())"Public update" else if(topic.isNotEmpty())page?.topics?.firstOrNull()?.label ?: "Public topic" else "Rising public topics",
-                    style=MaterialTheme.typography.titleLarge)}
-                item{TextButton(onClick={leave()}){Text(if(opened.isNotEmpty())"Back to topic posts" else if(topic.isNotEmpty())"Back to topics" else "Back to search")}}
-                if(topic.isEmpty()){
-                    item{Text("Topics with more public authors posting in the last six hours than usual. Only public updates you can see count. This is not a news ranking.",style=MaterialTheme.typography.bodyMedium)}
-                    item{OutlinedTextField(value=draft,onValueChange={v->if(v.length<=30){seed=null;directory();draft=v}},
-                        modifier=Modifier.fillMaxWidth(),singleLine=true,label={Text("Optional language tag")},placeholder={Text("e.g. en or sw-KE")},
-                        keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={begin()}))}
-                    item{Text("Leave blank for all languages. A tag matches posts marked with that primary language; your feed preferences won’t change.",style=MaterialTheme.typography.bodySmall)}
-                    item{TextButton(enabled=!busy && UpdateTrendRequest.acceptsLanguage(draft.trim().lowercase(Locale.ROOT)),onClick={begin()}){Text("Show rising topics")}}
-                }
-                if(busy)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
-                problem?.let{v->item{Text(v,Modifier.semantics{liveRegion=LiveRegionMode.Polite})}}
-                if(request!=null && !busy && (topic.isNotEmpty() || problem!=null))item{TextButton(onClick={revision++}){Text("Refresh this view")}}
-                page?.let{p->
-                    if(topic.isEmpty()){
-                        if(p.topics.isEmpty())item{Text("No public topics meet the threshold for this language selection.")}
-                        items(p.topics,key={it.topic}){t->TextButton(onClick={topic=t.topic;trail=listOf("");opened=""}){Text(t.label)}}
-                    }else if(opened.isEmpty()){
-                        if(p.items.isEmpty())item{Text("No older qualifying updates on this page.")}
-                        items(p.items,key={it.id}){v->
-                            UpdatesReaderResultRow(v.author.name,v.body.ifEmpty{"Media update"}) { opened=v.id }
-                            HorizontalDivider()
+            BoxWithConstraints(Modifier.fillMaxWidth()){
+                Surface(
+                    shape=UpdatesReaderPanelShape,
+                    modifier=Modifier.fillMaxWidth().heightIn(max=(maxHeight*.90f).coerceAtMost(644.dp))
+                        .semantics{paneTitle=title},
+                ){
+                    // One scroll region; compact readers don't inherit the height of a full post.
+                    LazyColumn(Modifier.fillMaxWidth(),state=listState,
+                        contentPadding=PaddingValues(start=16.dp,end=16.dp,top=16.dp,bottom=12.dp),
+                        verticalArrangement=Arrangement.spacedBy(9.dp)){
+                        item("title"){
+                            Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(3.dp)){
+                                Text(title,style=MaterialTheme.typography.titleLarge,
+                                    modifier=Modifier.semantics{heading()})
+                                FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),
+                                    verticalArrangement=Arrangement.spacedBy(4.dp)){
+                                    TopicNavigation(back){leave()}
+                                    if(canRefresh)TopicNavigation("Refresh this view"){revision++}
+                                }
+                            }
                         }
-                        p.next?.let{next->item{TextButton(onClick={trail=(trail+next).takeLast(32)}){Text("Older updates")}}}
-                    }else p.items.singleOrNull()?.let{v->
-                        item{Text(v.author.name,fontWeight=FontWeight.SemiBold)}
-                        if(v.body.isNotEmpty())item{Text(v.body)}
-                        if(v.media.isNotEmpty())item{ReaderMedia(reader,v.media)}
+                        if(topic.isEmpty()){
+                            item("language"){
+                                Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(7.dp)){
+                                    Text("Topics with more public authors posting in the last six hours than usual. Only public updates you can see count. This is not a news ranking.",
+                                        style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                                    OutlinedTextField(value=draft,onValueChange={v->if(v.length<=30){seed=null;directory();draft=v}},
+                                        modifier=Modifier.fillMaxWidth(),singleLine=true,label={Text("Optional language tag")},placeholder={Text("e.g. en or sw-KE")},
+                                        keyboardOptions=KeyboardOptions(imeAction=ImeAction.Search),keyboardActions=KeyboardActions(onSearch={begin()}))
+                                    Text("Leave blank for all languages. A tag matches posts marked with that primary language; your feed preferences won’t change.",
+                                        style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Button(onClick={begin()},enabled=!busy && UpdateTrendRequest.acceptsLanguage(draft.trim().lowercase(Locale.ROOT)),
+                                        shape=RoundedCornerShape(999.dp),modifier=Modifier.heightIn(min=48.dp)){
+                                        Text("Show rising topics")
+                                    }
+                                }
+                            }
+                        }
+                        if(busy)item("loading"){LinearProgressIndicator(Modifier.fillMaxWidth())}
+                        problem?.let{v->item("problem"){Text(v,Modifier.semantics{liveRegion=LiveRegionMode.Polite})}}
+                        page?.let{p->
+                            if(topic.isEmpty()){
+                                if(p.topics.isEmpty())item("empty-topics"){Text("No public topics meet the threshold for this language selection.")}
+                                else item("topics"){
+                                    FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(7.dp),
+                                        verticalArrangement=Arrangement.spacedBy(4.dp)){
+                                        p.topics.forEach{t->OutlinedButton(
+                                            onClick={topic=t.topic;trail=listOf("");opened=""},
+                                            shape=RoundedCornerShape(14.dp),modifier=Modifier.heightIn(min=48.dp),
+                                        ){Text(t.label)}}
+                                    }
+                                }
+                            }else if(opened.isEmpty()){
+                                if(p.items.isEmpty())item("empty-posts"){Text("No older qualifying updates on this page.")}
+                                items(p.items,key={"post:"+it.id}){v->
+                                    UpdatesReaderResultRow(v.author.name,v.body.ifEmpty{"Media update"}) { opened=v.id }
+                                    HorizontalDivider()
+                                }
+                            }else p.items.singleOrNull()?.let{v->
+                                item("author"){Text(v.author.name,fontWeight=FontWeight.SemiBold,style=MaterialTheme.typography.titleSmall)}
+                                if(v.body.isNotEmpty())item("body"){Text(v.body,style=MaterialTheme.typography.bodyLarge)}
+                                if(v.media.isNotEmpty())item("media"){ReaderMedia(reader,v.media)}
+                            }
+                        }
+                        if(topic.isNotEmpty() && opened.isEmpty()){
+                            val next=page?.next
+                            if(next!=null || trail.last().isNotEmpty())item("pages"){
+                                FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),
+                                    verticalArrangement=Arrangement.spacedBy(4.dp)){
+                                    if(trail.size>1)TopicNavigation("Previous page"){trail=trail.dropLast(1)}
+                                    next?.let{cursor->TopicNavigation("Older updates"){trail=(trail+cursor).takeLast(32)}}
+                                    if(trail.last().isNotEmpty())TopicNavigation("First topic page"){trail=listOf("")}
+                                }
+                            }
+                        }
                     }
                 }
-                if(topic.isNotEmpty() && opened.isEmpty()){
-                    if(trail.size>1)item{TextButton(onClick={trail=trail.dropLast(1)}){Text("Previous page")}}
-                    if(trail.last().isNotEmpty())item{TextButton(onClick={trail=listOf("")}){Text("First topic page")}}
-                }
             }
-        }}
+        }
     }
+}
+
+@Composable
+private fun TopicNavigation(label:String,activate:()->Unit){
+    TextButton(
+        onClick=activate,
+        modifier=Modifier.heightIn(min=48.dp),
+        colors=ButtonDefaults.textButtonColors(contentColor=MaterialTheme.colorScheme.onSurfaceVariant),
+    ){Text(label)}
 }
