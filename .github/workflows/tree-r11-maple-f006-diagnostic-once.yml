@@ -1,0 +1,443 @@
+name: One-shot Maple R11 f006 diagnostic
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/tree-r11-maple-f006-diagnostic-once.yml
+
+permissions: {}
+concurrency:
+  group: maple-r11-f006-diag-wood
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    if: >-
+      ${{ github.event_name == 'push' &&
+          github.repository == 'GrapseeAgency/the-mystrious-chat-app' &&
+          github.ref == 'refs/heads/main' &&
+          github.run_attempt == 1 &&
+          github.event.created == false &&
+          github.event.deleted == false &&
+          github.event.forced == false &&
+          github.event.after == github.sha }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - name: Stage exact reviewed code, original master and signed Debian recipe
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = 'GrapseeAgency/the-mystrious-chat-app'
+          test "$GITHUB_REF" = 'refs/heads/main'
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_EVENT_NAME" = push
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          reviewed_sha="$GITHUB_SHA"
+          total="$(awk '/^MemTotal:/{print $2}' /proc/meminfo)"
+          available="$(awk '/^MemAvailable:/{print $2}' /proc/meminfo)"
+          test "$total" -ge 14680064
+          test "$available" -ge 12058624
+
+          base="$RUNNER_TEMP/maple-r11-f006-diag"
+          install -d -m 0700 "$base" "$base/input" "$base/docker"
+          # GitHub's Actions push commit summaries omit per-file paths. Verify the one
+          # exact pushed commit before fetching a master, provisioning or native work.
+          curl --fail --silent --show-error --proto '=https' --connect-timeout 10 --max-time 20 \
+            --header 'Accept: application/vnd.github+json' \
+            --header 'X-GitHub-Api-Version: 2022-11-28' \
+            --max-filesize 524288 --dump-header "$base/commit.headers" --output "$base/commit.json" -- \
+            "https://api.github.com/repos/GrapseeAgency/the-mystrious-chat-app/commits/$reviewed_sha?per_page=5"
+          test "$(stat -c %s "$base/commit.json")" -le 524288
+          if grep -Eqi '^link:.*rel="next"' "$base/commit.headers"; then
+            echo 'Commit file list is paginated; refusing native work.' >&2
+            exit 1
+          fi
+          python3 -I -B - "$base/commit.json" "$GITHUB_EVENT_PATH" "$reviewed_sha" <<'PY'
+          import json,re,sys
+          from pathlib import Path
+          def require(ok,message):
+              if not ok:
+                  raise SystemExit(message)
+          c,e=[json.loads(Path(s).read_text(encoding="utf-8")) for s in sys.argv[1:3]]
+          ref=sys.argv[3]
+          parent=e.get("before","")
+          require(e.get("ref")=="refs/heads/main" and e.get("after")==c.get("sha")==ref and
+                  all(e.get(k) is False for k in ("created","deleted","forced")) and
+                  e.get("repository",{}).get("full_name")=="GrapseeAgency/the-mystrious-chat-app",
+                  "unexpected push scope")
+          require(re.fullmatch("[0-9a-f]{40}",parent) and
+                  [x.get("sha") for x in c.get("parents",[])]==[parent],
+                  "require a one-commit, one-parent fast-forward publication")
+          own=".github/workflows/tree-r11-maple-f006-diagnostic-once.yml"
+          files=c.get("files",[])
+          require(len(files)==1 and files[0].get("filename")==own and
+                  files[0].get("status")=="added","only this new workflow is admitted")
+          PY
+
+          repo=https://raw.githubusercontent.com/GrapseeAgency/the-mystrious-chat-app
+          archive_ref=5593abf167cb595431aa0c5a9ca3071004fd7b8c
+          reviewed="$repo/a85bba38b78a0817d73895d4fe51fdc424972672/assets/tree-birds/tree/reconstruction/r11/maple/Study/Early-F-Wood/Source"
+          fetch() {
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+              --connect-timeout 12 --max-time 65 --output "$2" -- "$1"
+          }
+          sha() {
+            printf '%s  %s\n' "$1" "$2" | sha256sum --check --strict
+          }
+
+          fetch "$repo/$archive_ref/assets/tree-birds/tree/reconstruction/r11/maple/Master/Maple-Light-at-the-Lateral-R11-Rebuilt.blend" "$base/r11.blend"
+          fetch "$repo/$archive_ref/assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile" "$base/docker/Dockerfile"
+          test "$(stat -c %s "$base/r11.blend")" = 104056687
+          test "$(git hash-object --no-filters "$base/r11.blend")" = dfd0836dffa50cb7ebb8ff1be839072fd83966c5
+          sha 9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1 "$base/r11.blend"
+          test "$(git hash-object --no-filters "$base/docker/Dockerfile")" = 0a8099dcdebbd979d68df66c19e1918063b63dbf
+          sha 637b46a7c1ebb402c81da2b6a7919c989ee76ff8cdcdf1a89ec62599a8242747 "$base/docker/Dockerfile"
+
+          fetch "$reviewed/maple_f_witness.py" "$base/input/maple_f_witness.py"
+          fetch "$reviewed/maple_f_native.py" "$base/input/maple_f_native.py"
+          cat > "$base/input/maple_f006_diagnostic.py" <<'MAPLE_F006_PY'
+          """Bounded original R11 frame-6 diagnostic. No download, save, export or render."""
+          from hashlib import file_digest
+          import json
+          from math import isfinite
+          import os
+          from pathlib import Path
+          import sys
+          import types
+          
+          FRAME=6
+          SOURCE="9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1"
+          BINARY="0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4"
+          HELPERS={"maple_f_witness":"537ab5aa7c76a56e36428188e8482c3e0f70b9051ea1f310c9d9f33216cb772a",
+                   "maple_f_native":"875bbaf0eccc18ae346ce3bfa5f364fd0bebef61de44a0e3376855ba5845ebdf"}
+          STAGES=("opt_in","runtime","containment","input_preflight","helper_import","authored_context",
+                  "source_bindings","depsgraph","wood_snapshot","root_intersections","f_camera_rays",
+                  "public_evidence","input_postflight")
+          WOOD="355b42d31d197a5ea818ad6a"
+          PARENT="2e31c1cfebe2b7ef5cd29819"
+          RINGS="502138b85731f36642f9d82de625f135216900451c78defc21bdc7d6f4a6a0ef"
+          
+          def need(ok):
+              if not ok: raise ValueError()
+          
+          def digest(p):
+              with p.open("rb") as f: return file_digest(f,"sha256").hexdigest()
+          
+          def locked(p):
+              return bool(os.statvfs(p).f_flag & os.ST_RDONLY)
+          
+          def frame_record(mm,seat,view,topology,mode):
+              a=seat["original_child_edges_through_parent_at_root"]
+              b=seat["original_parent_edges_through_child_root"]
+              hit=sum(x["accepted"] is True for x in view["viewport_first_hits"])
+              clip=view["projection"]["inside_view"] is True
+              need(type(a) is int and type(b) is int and 0<a<=368 and 0<b<=368)
+              need(seat["strict_reciprocal_root_contact"] is True and type(mm) is float and isfinite(mm) and mm>0)
+              need(1<=hit<=4 and clip and view["any_first_hit"] is True and topology==RINGS and mode=="VIEWPORT")
+              return {"axis_mm":mm,"child_root_crossings":a,"parent_root_crossings":b,
+                      "first_hit_samples":hit,"fully_in_f_frustum":clip,"original_topology_sha256":RINGS}
+          
+          def failure(stage,exc):
+              kind=type(exc).__name__
+              allowed={"ValueError","RuntimeError","TypeError","AttributeError","KeyError","IndexError",
+                       "ImportError","ModuleNotFoundError","OSError","FileNotFoundError","AssertionError","StopIteration"}
+              return {"status":"HOLD","stage":stage if stage in STAGES else "unknown",
+                      "exception":kind if kind in allowed else "unclassified"}
+          
+          def output(doc):
+              body=json.dumps({"schema":"maple-r11-native-f006-diagnostic/1","frame":6,**doc},
+                              allow_nan=False,separators=(",",":"),sort_keys=True)
+              need(len(body.encode("ascii"))<=2048)
+              print("MAPLE_F006_DIAGNOSTIC "+body,flush=True)
+          
+          def self_test():
+              seat={"original_child_edges_through_parent_at_root":2,
+                    "original_parent_edges_through_child_root":1,"strict_reciprocal_root_contact":True}
+              view={"projection":{"inside_view":True},"viewport_first_hits":[{"accepted":True}],"any_first_hit":True}
+              assert frame_record(4.0,seat,view,RINGS,"VIEWPORT")["axis_mm"]==4
+              for args in ((float("nan"),seat,view,RINGS,"VIEWPORT"),
+                           (4.0,{**seat,"original_parent_edges_through_child_root":0},view,RINGS,"VIEWPORT"),
+                           (4.0,seat,{**view,"viewport_first_hits":[]},RINGS,"VIEWPORT"),
+                           (4.0,seat,{**view,"projection":{"inside_view":False}},RINGS,"VIEWPORT"),
+                           (4.0,seat,view,"fake","VIEWPORT"),(4.0,seat,view,RINGS,"RENDER")):
+                  try: frame_record(*args)
+                  except ValueError: pass
+                  else: raise AssertionError("bad evidence accepted")
+              assert failure("unauthorized path",ValueError("private message"))=={
+                  "status":"HOLD","stage":"unknown","exception":"ValueError"}
+              print("Offline output-contract checks only; no native pose evaluated")
+          
+          def native():
+              p=None
+              admitted=False
+              stage="opt_in"
+              try:
+                  args=sys.argv[sys.argv.index("--")+1:]
+                  need(len(args)==2 and args[0]=="--review-approved-once")
+                  stage="runtime"
+                  import bpy
+                  need(tuple(bpy.app.version)==(4,3,2) and digest(Path(bpy.app.binary_path))==BINARY)
+                  need(not bpy.data.filepath)
+                  stage="containment"
+                  cg=Path("/sys/fs/cgroup")
+                  need((cg/"memory.max").read_text().strip()=="11811160064")
+                  need((cg/"memory.swap.max").read_text().strip()=="0")
+                  folder=Path(__file__).resolve().parent
+                  p=Path(args[1]).resolve(strict=True)
+                  need(locked(p) and locked(folder))
+                  stage="input_preflight"
+                  need(p.is_file() and p.stat().st_size==104056687 and digest(p)==SOURCE)
+                  admitted=True
+                  stage="helper_import"
+                  modules={}
+                  for name,want in HELPERS.items():
+                      b=(folder/(name+".py")).read_bytes()
+                      from hashlib import sha256
+                      need(sha256(b).hexdigest()==want)
+                      module=types.ModuleType(name)
+                      module.__file__=folder.as_posix()+"/"+name+".py"
+                      sys.modules[name]=module
+                      exec(compile(b,name+".py","exec"),module.__dict__)
+                      modules[name]=module
+                  v=modules["maple_f_native"]
+                  stage="authored_context"
+                  need(bpy.ops.wm.open_mainfile(filepath=str(p),load_ui=False,use_scripts=False)=={"FINISHED"})
+                  need(Path(bpy.data.filepath).resolve()==p and not bpy.data.libraries
+                       and not bpy.utils.blend_paths(absolute=False,packed=False))
+                  s=bpy.data.scenes["Maple | Between the Lobes"];l=s.view_layers["ViewLayer"]
+                  v.genuine_cut_camera()
+                  stage="source_bindings"
+                  v.source_bindings(s,l)
+                  win=bpy.context.window
+                  need(win is not None)
+                  win.scene=s
+                  win.view_layer=l
+                  stage="depsgraph"
+                  s.frame_set(FRAME)
+                  g=bpy.context.evaluated_depsgraph_get()
+                  stage="wood_snapshot"
+                  a=v.capture_current_wood_and_camera(s,l,g,FRAME)
+                  a["child_world_matrix"]=v.np.asarray(l.objects["Wood "+WOOD].evaluated_get(g).matrix_world)
+                  c,parent=a[WOOD],a[PARENT]
+                  rings=v.ring_centres(c["world_m"],v.np.arange(192).reshape(12,16))
+                  mm=float(v.np.linalg.norm(v.np.diff(rings,axis=0),axis=1).sum()*1e3)
+                  stage="root_intersections"
+                  seat=v.wood_contact(c,parent)
+                  need(seat["strict_reciprocal_root_contact"] is True)
+                  stage="f_camera_rays"
+                  view=v.visible_wood(s,g,a,c)
+                  stage="public_evidence"
+                  ev=frame_record(mm,seat,view,c["source_topology_sha256"],g.mode)
+                  doc={"status":"PASS_WOOD_VIEWPORT_ONLY","source_sha256":SOURCE,
+                       "child":WOOD,"parent":PARENT,"display_frame":173,"evidence":ev}
+              except Exception as err:
+                  doc=failure(stage,err)
+              if admitted:
+                  try:
+                      need(locked(p) and digest(p)==SOURCE)
+                  except Exception as err:
+                      doc=failure("input_postflight",err)
+              output(doc)
+              if doc["status"]=="HOLD":
+                  raise SystemExit(17)
+          
+          if __name__=="__main__":
+              if sys.argv[1:]==["--self-test"]: self_test()
+              else: native()
+          MAPLE_F006_PY
+          sha 1e94b5b1b2f30023819f3184c0ef1dd0fb769337694244215510d5ac1b50dd95 "$base/input/maple_f006_diagnostic.py"
+          cat > "$base/maple_f_hosted_watcher.py" <<'MAPLE_F006_WATCH'
+          """Reviewed use only. One hosted full-original f006 only run, serial/cold.
+          This launcher does not build, download, write Git, or render. It has no fallback."""
+          import argparse
+          from hashlib import file_digest
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import stat
+          import subprocess
+          import time
+          import uuid
+          
+          MASTER_SHA="9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1"
+          FILES={"maple_f_witness.py":"537ab5aa7c76a56e36428188e8482c3e0f70b9051ea1f310c9d9f33216cb772a",
+                 "maple_f_native.py":"875bbaf0eccc18ae346ce3bfa5f364fd0bebef61de44a0e3376855ba5845ebdf",
+                 "maple_f006_diagnostic.py":"1e94b5b1b2f30023819f3184c0ef1dd0fb769337694244215510d5ac1b50dd95"}
+          BLENDER="0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4"
+          DATES=(6,)
+          HOST_TOTAL=14*1024**2
+          HOST_START_AVAILABLE=int(11.5*1024**2)
+          SHARED_RESERVE=int(1.5*1024**2)
+          CGROUP_MAX=11*1024**3
+          PER_POSE_WALL=105
+          STALL=60
+          OVERALL_WALL=105
+          LOG_MAX=2*1024**2
+          OLD_HOSTED_PEAKS=(7472451584,7385743360)
+          
+          def need(x,msg):
+              if not x: raise RuntimeError(msg)
+          
+          def digest(p):
+              with p.open("rb") as f: return file_digest(f,"sha256").hexdigest()
+          
+          def meminfo():
+              with open("/proc/meminfo",encoding="ascii") as f:
+                  return {k:int(v.split()[0]) for k,v in (x.split(":",1) for x in f)
+                          if k in ("MemTotal","MemAvailable")}
+          
+          def run_once(t,ident,image,inp,master,dest,start):
+              # Digest-pinned image must already be present. Run without network, SWAP, image pull, output mount or asset write.
+              min_avail=meminfo()["MemAvailable"]
+              need(min_avail>=HOST_START_AVAILABLE,"runner had insufficient current available memory")
+              p=dest/f"f{t:03d}.diagnostic.log"
+              script=r"""
+          set -euo pipefail
+          test "$(cat /sys/fs/cgroup/memory.max)" = 11811160064
+          test "$(cat /sys/fs/cgroup/memory.swap.max)" = 0
+          test "$(dpkg-query -W -f='${Version}' blender)" = '4.3.2+dfsg-2'
+          printf '%s  %s\n' "$2" /usr/bin/blender | sha256sum --check --strict
+          test "$(stat -c '%s' /master.blend)" = 104056687
+          printf '%s  %s\n' "$3" /master.blend | sha256sum --check --strict
+          trap 'echo F_CGROUP_PEAK_BYTES; cat /sys/fs/cgroup/memory.peak; cat /sys/fs/cgroup/memory.events' EXIT
+          exec_at=blender  # Do not exec: EXIT trap must retain the cgroup gauges.
+          timeout --kill-after=8s 95s "$exec_at" --background --factory-startup --disable-autoexec -t 4 \
+              --python-exit-code 17 --python /watch/maple_f006_diagnostic.py -- --review-approved-once /master.blend
+          """
+              args=["docker","run","--name",ident,"--rm","--pull","never","--network","none","--read-only",
+                    "--cap-drop","ALL","--security-opt","no-new-privileges","--memory","11g","--memory-swap","11g",
+                    "--cpus","4","--pids-limit","256","--user",f"{os.getuid()}:{os.getgid()}",
+                    "--tmpfs","/tmp:rw,size=256m","-e","HOME=/tmp","-e","PYTHONDONTWRITEBYTECODE=1",
+                    "-e","OPENBLAS_NUM_THREADS=1","-e","OMP_NUM_THREADS=1",
+                    "--mount",f"type=bind,src={master},dst=/master.blend,readonly",
+                    "--mount",f"type=bind,src={inp},dst=/watch,readonly",
+                    image,"bash","-euc",script,"watch",str(t),BLENDER,MASTER_SHA]
+              created=time.monotonic()
+              last=created
+              prev_size=0
+              stop=None
+              with p.open("xb",buffering=0) as out:
+                  proc=subprocess.Popen(args,stdout=out,stderr=subprocess.STDOUT)
+                  try:
+                      while proc.poll() is None:
+                          now=time.monotonic()
+                          avail=meminfo()["MemAvailable"]; min_avail=min(min_avail,avail)
+                          size=p.stat().st_size
+                          if size!=prev_size:
+                              prev_size=size
+                              last=now
+                          if avail < SHARED_RESERVE: stop="host headroom"
+                          elif size > LOG_MAX: stop="diagnostic bytes"
+                          elif now-start >= OVERALL_WALL or now-created >= PER_POSE_WALL: stop="time"
+                          elif now-last >= STALL: stop="progress stall"
+                          if stop: break
+                          time.sleep(.25)
+                  finally:
+                      if proc.poll() is None:
+                          try:
+                              subprocess.run(["docker","rm","-f",ident],check=False,capture_output=True,timeout=10)
+                          except subprocess.TimeoutExpired:
+                              stop="native teardown unconfirmed"
+                          proc.terminate()
+                          try: proc.wait(timeout=5)
+                          except subprocess.TimeoutExpired: proc.kill(); proc.wait(timeout=5)
+              elapsed=round(time.monotonic()-created,3)
+              need(p.stat().st_size<=LOG_MAX,"diagnostic log exceeded hard review limit")
+              text=p.read_text(encoding="utf-8",errors="replace")
+              removed=subprocess.run(["docker","ps","-a","--format","{{.Names}}"],
+                                     check=True,capture_output=True,text=True,timeout=10)
+              need(ident not in removed.stdout.splitlines(),"temporary container teardown not confirmed")
+              m=re.search(r"F_CGROUP_PEAK_BYTES\n([0-9]+)\n((?:[a-z_]+ [0-9]+\n)+)",text)
+              tag=f"F{t:03d} rc={proc.returncode} elapsed_s={elapsed} minimum_host_available_kib={min_avail}"
+              if m:
+                  peak=int(m[1]);events={k:int(v) for k,v in (ln.split() for ln in m[2].splitlines())}
+                  tag+=f" cgroup_peak_B={peak} memory_events={events}"
+              print(tag,flush=True)
+              need(stop is None and m and proc.returncode in (0,17),"native stopped without an admitted result")
+              need(0<peak<CGROUP_MAX and events.get("max")==events.get("oom")==events.get("oom_kill")==0,
+                   "native memory cap/cgroup-event gate did not close")
+              rows=[x.removeprefix("MAPLE_F006_DIAGNOSTIC ") for x in text.splitlines()
+                    if x.startswith("MAPLE_F006_DIAGNOSTIC ")]
+              need(len(rows)==1 and len(rows[0])<=2048,"missing bounded result")
+              r=json.loads(rows[0])
+              need(r.get("schema")=="maple-r11-native-f006-diagnostic/1" and r.get("frame")==6,"wrong diagnostic")
+              if proc.returncode==17:
+                  allowed={"opt_in","runtime","containment","input_preflight","helper_import","authored_context",
+                           "source_bindings","depsgraph","wood_snapshot","root_intersections","f_camera_rays",
+                           "public_evidence","input_postflight","unknown"}
+                  stage=r.get("stage")
+                  need(r.get("status")=="HOLD" and isinstance(stage,str) and stage in allowed,"invalid hold result")
+                  return {"status":"HOLD","stage":stage}
+              need(r.get("status")=="PASS_WOOD_VIEWPORT_ONLY" and r.get("source_sha256")==MASTER_SHA and
+                   r.get("display_frame")==173 and r.get("child")=="355b42d31d197a5ea818ad6a" and
+                   r.get("parent")=="2e31c1cfebe2b7ef5cd29819","invalid positive result")
+              return {"status":"PASS_WOOD_VIEWPORT_ONLY","frame":6,"display_frame":173}
+          
+          def main():
+              p=argparse.ArgumentParser(description=__doc__)
+              p.add_argument("--review-approved-once",action="store_true")
+              p.add_argument("--master",required=True,type=Path)
+              p.add_argument("--input",required=True,type=Path)
+              p.add_argument("--new-scratch",required=True,type=Path)
+              p.add_argument("--image-id",required=True,help="prebuilt pinned signed Debian runtime, full sha256 Docker image ID")
+              a=p.parse_args()
+              if not a.review_approved_once: p.error("STAGED ONLY: parent review/approval required")
+              need(re.fullmatch("sha256:[0-9a-f]{64}",a.image_id),"exact image ID required")
+              master,inp,dest=(x.resolve() for x in (a.master,a.input,a.new_scratch))
+              need(master.is_file() and master.stat().st_size==104056687 and digest(master)==MASTER_SHA,"wrong original input")
+              need(inp.is_dir() and all(digest(inp/name)==d for name,d in FILES.items()),"witness source pins failed")
+              need(set(x.name for x in inp.iterdir())==set(FILES),"mount only the exact two pins; no other files or secrets")
+              need(not dest.exists() and dest.parent.is_dir() and master.parent!=dest and inp.parent!=dest,
+                   "independent new scratch directory required")
+              need(all("," not in str(x) for x in (master,inp,dest)), "mount path contains comma")
+              mem=meminfo()
+              print("WATCHER_PREFLIGHT_HOST_KIB "+json.dumps(mem,sort_keys=True),flush=True)
+              need(mem["MemTotal"]>=HOST_TOTAL and mem["MemAvailable"]>=HOST_START_AVAILABLE,
+                   "inadequate hosted physical/available memory; no local fallback")
+              image=subprocess.run(["docker","image","inspect","--format","{{.Id}}",a.image_id],
+                                   check=True,capture_output=True,text=True,timeout=10)
+              need(image.stdout.strip()==a.image_id,"pinned image not already available")
+              dest.mkdir(mode=0o700)
+              id0=uuid.uuid4().hex[:12]
+              start=time.monotonic()
+              try:
+                  result=[run_once(t,f"maple-original-{id0}-{t}",a.image_id,inp,master,dest,start) for t in DATES]
+              finally:
+                  need(digest(master)==MASTER_SHA and all(digest(inp/name)==d for name,d in FILES.items()),
+                       "authoritative source pins failed after evaluation")
+              print("MAPLE_F006_RESULT "+json.dumps(result[0],sort_keys=True),flush=True)
+              need(result[0]["status"]=="PASS_WOOD_VIEWPORT_ONLY","f006 native gate held")
+          
+          if __name__=="__main__": main()
+          MAPLE_F006_WATCH
+          sha a17c95156f7f65deccddd8b6a9a8b84324f717f4e90d37fbffa53b7871de60cc "$base/maple_f_hosted_watcher.py"
+          chmod 0444 "$base/r11.blend" "$base/docker/Dockerfile" "$base/input/"*.py "$base/maple_f_hosted_watcher.py"
+
+          sha 537ab5aa7c76a56e36428188e8482c3e0f70b9051ea1f310c9d9f33216cb772a "$base/input/maple_f_witness.py"
+          sha 875bbaf0eccc18ae346ce3bfa5f364fd0bebef61de44a0e3376855ba5845ebdf "$base/input/maple_f_native.py"
+
+      - name: Build the previously admitted signed Debian package recipe unmodified
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r11-f006-diag"
+          # This provisioning step may fetch the digest-pinned base and signed APT packages.
+          # The subsequent Blender evaluation container has network disabled and pulls nothing.
+          timeout --kill-after=10s 240s docker build --iidfile "$base/image-id" "$base/docker"
+          grep -Eq '^sha256:[0-9a-f]{64}$' "$base/image-id"
+
+      - name: Measure only original frame f006, no render or save
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r11-f006-diag"
+          python3 -I -B "$base/maple_f_hosted_watcher.py" --review-approved-once \
+            --master "$base/r11.blend" --input "$base/input" --new-scratch "$base/output" \
+            --image-id "$(cat "$base/image-id")"
+
