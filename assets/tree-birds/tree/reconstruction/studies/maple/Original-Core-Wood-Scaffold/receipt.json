@@ -1,0 +1,28 @@
+{
+  "scope": "Exact resident original Maple Source woody axes, before shape keys and modifiers. Neutral GLB line scaffold with original ring centers and measured section radii, not source surface skin or date-specific evaluated scene. No appended anatomy, welded links, foliage, season, render or app.",
+  "original_archive_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "actor_count": 2889,
+  "root_wood_id": "1c73bbb2b483902c68e1709e",
+  "source_surface_vertices": 516480,
+  "ring_count": 32280,
+  "line_segments": 29391,
+  "original_zero_radius_terminal_rings": 757,
+  "raw_source_extent_blender_m": [
+    [
+      -2.0998549461364746,
+      -2.4867403507232666,
+      -0.008342325687408447
+    ],
+    [
+      1.9656332731246948,
+      2.0652854442596436,
+      3.7986631393432617
+    ]
+  ],
+  "unique_declared_joints": 2888,
+  "failures_of_parent_centerline_combined_radii_plus_0p25mm_guard": 0,
+  "gap_max_m": 0.01722249743869699,
+  "gap_median_m": 1.8155183786173376e-12,
+  "glb_sha256": "dbbbf0081ef16780b0129adf3f936b7c242a937e9459acbab3316c21410c196b",
+  "glb_bytes": 900224
+}
