@@ -16,7 +16,7 @@ jobs:
       - name: Check out exact QA commit without persistent credentials
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 6
+          fetch-depth: 7
           persist-credentials: false
           sparse-checkout: |
             apps/android
@@ -81,7 +81,22 @@ jobs:
         working-directory: apps/android
         run: |
           set -euo pipefail
-          bash gradlew :app:assembleDebug -PpulseOfflineDemo=true -PpulseReferenceQA=true -PpulseQuietAnims=true -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 --console=plain
+          # Published KSP artifacts stay on the project's exact version; use their canonical repository.
+          ksp_repo='https://repo.maven.apache.org/maven2/com/google/devtools/ksp'
+          marker="com.google.devtools.ksp.gradle.plugin/2.0.21-1.0.28/com.google.devtools.ksp.gradle.plugin-2.0.21-1.0.28.pom"
+          curl --fail --silent --show-error --retry 2 --max-time 25 "$ksp_repo/$marker" -o "$RUNNER_TEMP/ksp-marker.pom"
+          grep -q '<artifactId>symbol-processing-gradle-plugin</artifactId>' "$RUNNER_TEMP/ksp-marker.pom"
+          cat > "$RUNNER_TEMP/phone-qa-ksp.init.gradle" <<'GRADLE_INIT'
+          settingsEvaluated { settings ->
+              settings.pluginManagement.repositories {
+                  exclusiveContent {
+                      forRepository { maven { name = "CanonicalKspCentral"; url = uri("https://repo.maven.apache.org/maven2/") } }
+                      filter { includeGroup("com.google.devtools.ksp") }
+                  }
+              }
+          }
+          GRADLE_INIT
+          bash gradlew --init-script "$RUNNER_TEMP/phone-qa-ksp.init.gradle" :app:assembleDebug -PpulseOfflineDemo=true -PpulseReferenceQA=true -PpulseQuietAnims=true -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 --console=plain --info
           apk="$PWD/app/build/outputs/apk/debug/app-debug.apk"
           aapt="$ANDROID_SDK_ROOT/build-tools/35.0.0/aapt"
           test -f "$apk" && test -x "$aapt"
