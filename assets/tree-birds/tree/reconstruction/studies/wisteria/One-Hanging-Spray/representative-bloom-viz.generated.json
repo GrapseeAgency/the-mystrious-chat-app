@@ -1,0 +1,74 @@
+{
+  "original_master_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "detached_original_f726_sha256": "7af1ba1e0fc0c3223eb2bfe4045e5d0859314b395b158e946331249e7eff91fb",
+  "frame": 726,
+  "native_same_node_leaf": "A · arm2.side2.shoot1__n6__leaf__9",
+  "native_wood": "A · arm2.side2.shoot1",
+  "original_live_florets": 20,
+  "axis_host_bvh_overlaps": 44,
+  "all_original_floret_axis_bvh_overlaps": 207,
+  "physical_axis_length_m": 0.3761005494668341,
+  "new_lens": 4,
+  "screen_geometry_fit": {
+    "bloom": [
+      0.4303534047869024,
+      0.07650302411730375,
+      0.7000689989614032,
+      0.7925858432476856
+    ],
+    "same_node_leaf": [
+      0.066081249231426,
+      0.7214094657087027,
+      0.5819199823744539,
+      0.9055783294500004
+    ],
+    "axis": [
+      0.5252162343744128,
+      0.11141422250933297,
+      0.5795285225767567,
+      0.8135828018444702
+    ]
+  },
+  "original_actors_reopened_exact": 25,
+  "new_display_shaders_from_original_palette_and_face_roles": true,
+  "not_animation_app_or_an_earlier_pose": true,
+  "exact_first_hit_counts": {
+    "florets": 580,
+    "axis": 79,
+    "wood": 256,
+    "same_node_leaf": 814,
+    "adjacent_same_shoot_leaf": 72
+  },
+  "by_floret_first_hits": {
+    "A · arm2.side2.shoot1__n6__raceme__9__fl5": 23,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl2": 34,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl10": 20,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl0": 45,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl8": 32,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl7": 30,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl13": 24,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl15": 30,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl18": 12,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl6": 28,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl16": 37,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl12": 30,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl4": 37,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl3": 44,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl9": 32,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl19": 15,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl11": 38,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl14": 15,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl1": 31,
+    "A · arm2.side2.shoot1__n6__raceme__9__fl17": 23
+  },
+  "files": {
+    "Wisteria-R20-One-Original-Hanging-Spray.blend": {
+      "bytes": 259618,
+      "sha256": "26032dcf30071d1fd2a4612a43ec2814562fe5b97667c69a73f695372f720460"
+    },
+    "Wisteria-R20-One-Original-Hanging-Spray.png": {
+      "bytes": 482853,
+      "sha256": "42cdf48844b1117551a9e76d76f6e9de5c8386b6b7803e482f632694f658ecf4"
+    }
+  }
+}
