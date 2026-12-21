@@ -24,17 +24,30 @@ enum PulseSoftTimeline {
     /// its own transparent rendering and stable ID. Never include a quoted,
     /// protected, masked, or unfamiliar rich sticker carrier.
     static func isLooseSticker(_ message: WireChatMessage, parentID: String? = nil) -> Bool {
+        stickerBeat(message, parentID: parentID) != nil
+    }
+
+    private enum Beat: Equatable { case ordinary, payloadOnlySticker }
+
+    private static func stickerBeat(_ message: WireChatMessage, parentID: String?) -> Beat? {
         guard message.kind == "sticker", message.deletedAt == nil, message.parentId == parentID,
               message.anon != true, message.mask == nil, !message.hasUnrevealedMask,
               message.viewOnce != true, message.expiresAt == nil, message.replyTo == nil,
               message.pinnedAt == nil, message.integrationLabel == nil, message.viaAutomation != true,
               message.linkPreview == nil, message.translations?.isEmpty != false,
-              message.allowsDetachedInteractionBody else { return false }
-        guard let payload = message.payload else { return true } // older server stamps
+              message.allowsDetachedInteractionBody else { return nil }
+        guard let payload = message.payload else { return .ordinary } // older server stamps
         guard payload.utf8.count <= 2048,
               let fields = (try? JSONSerialization.jsonObject(with: Data(payload.utf8))) as? [String: String],
-              Set(fields.keys).isSubset(of: Set(["emoji", "pack"])), fields["emoji"] == message.content else { return false }
-        return true
+              Set(fields.keys).isSubset(of: Set(["emoji", "pack"])),
+              let stamp = fields["emoji"] else { return nil }
+        if !message.content.isEmpty && stamp == message.content { return .ordinary }
+
+        // Android's original native wire carrier left the text empty. Match
+        // the existing renderer's known registry only, not its fallback art.
+        guard message.content.isEmpty, !message.id.hasPrefix("local_"),
+              PulseStampId(rawValue: stamp) != nil || PulseStampId.legacy[stamp] != nil else { return nil }
+        return .payloadOnlySticker
     }
 
     static func replyDisplacement(_ dx: CGFloat, mine: Bool, rightToLeft: Bool) -> CGFloat {
@@ -45,15 +58,21 @@ enum PulseSoftTimeline {
     static func clusters(_ messages: [WireChatMessage], unreadAt: Int?, parentID: String? = nil,
                          calendar: Calendar = .current) -> [PulseCluster.Flags] {
         let dates = messages.map { PulseFormat.date($0.createdAt) }
-        let sharesBeat = messages.map { canJoin($0, parentID: parentID) || isLooseSticker($0, parentID: parentID) }
+        let beats: [Beat?] = messages.map {
+            canJoin($0, parentID: parentID) ? .ordinary : stickerBeat($0, parentID: parentID)
+        }
         var heads = [Bool](repeating: true, count: messages.count)
         for index in messages.indices.dropFirst() {
             let row = messages[index], previous = messages[index - 1]
-            guard index != unreadAt, sharesBeat[index], sharesBeat[index - 1],
+            guard index != unreadAt, let beat = beats[index], let precedingBeat = beats[index - 1],
                   row.senderId == previous.senderId, row.conversationId == previous.conversationId,
                   row.topicId == previous.topicId, let at = dates[index], let before = dates[index - 1],
                   calendar.isDate(at, inSameDayAs: before),
                   (0...(PulseCluster.clusterWindowMs / 1000)).contains(at.timeIntervalSince(before)) else { continue }
+            if beat == .payloadOnlySticker || precedingBeat == .payloadOnlySticker {
+                // Do not suppress a distinct visible timestamp for an older carrier.
+                guard calendar.isDate(at, equalTo: before, toGranularity: .minute) else { continue }
+            }
             heads[index] = false
         }
         return heads.indices.map { PulseCluster.Flags(head: heads[$0], tail: $0 + 1 == heads.count || heads[$0 + 1]) }
