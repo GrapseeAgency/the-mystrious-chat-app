@@ -74,9 +74,18 @@ internal class OutboxColdFlush(
         val complete = app.pulse.domain.sync.flushBackgroundQueues(
             messages = {
                 coroutineScope {
-                    val bookmarks = async { stillOwner() && deps.flushSavedIntents().getOrThrow() == 0 }
-                    val composer = async { stillOwner() && deps.flushComposerIntents().getOrThrow() == 0 }
-                    val messages = async { stillOwner() && deps.flushOutbox().pending == 0 }
+                    // A transient saved-item/draft failure must not cancel an in-flight message
+                    // upload. Keep the whole wake pending, but let independent durable lanes finish.
+                    suspend fun settle(lane: suspend () -> Boolean): Boolean = try {
+                        stillOwner() && lane()
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        false
+                    }
+                    val bookmarks = async { settle { deps.flushSavedIntents().getOrThrow() == 0 } }
+                    val composer = async { settle { deps.flushComposerIntents().getOrThrow() == 0 } }
+                    val messages = async { settle { deps.flushOutbox().pending == 0 } }
                     // Await every lane even if the first is incomplete.
                     val savedComplete = bookmarks.await()
                     val messagesComplete = messages.await()

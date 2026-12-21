@@ -1,5 +1,10 @@
 package app.pulse.android
 
+import java.io.IOException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -30,6 +35,9 @@ class OutboxColdFlushTest {
         var outboxPending: Int = 0,
         var readRemaining: Int = 0,
         var reconcile: Boolean = true,
+        val savedWork: (suspend () -> Result<Int>)? = null,
+        val composerWork: (suspend () -> Result<Int>)? = null,
+        val messageWork: (suspend () -> FlushReport)? = null,
     ) : OutboxColdFlush.Deps {
         val appliedBases = mutableListOf<String>()
         var invalidatedRooms = 0
@@ -48,9 +56,9 @@ class OutboxColdFlushTest {
         override suspend fun startBackgroundIfIdle(ownerToBind: String): Boolean = startBackground && ownerToBind == owner
         override fun boundViewerId(): String? = boundViewerId
         override fun invalidateReadProjections(room: String) { invalidatedRooms++ }
-        override suspend fun flushSavedIntents(): Result<Int> = Result.success(savedRemaining)
-        override suspend fun flushComposerIntents(): Result<Int> = Result.success(composerRemaining)
-        override suspend fun flushOutbox(): FlushReport = FlushReport(sent = 0, dropped = 0, pending = outboxPending)
+        override suspend fun flushSavedIntents(): Result<Int> = savedWork?.invoke() ?: Result.success(savedRemaining)
+        override suspend fun flushComposerIntents(): Result<Int> = composerWork?.invoke() ?: Result.success(composerRemaining)
+        override suspend fun flushOutbox(): FlushReport = messageWork?.invoke() ?: FlushReport(sent = 0, dropped = 0, pending = outboxPending)
         override suspend fun flushReadReceipts(): Result<Int> = Result.success(readRemaining)
         override suspend fun refreshConversations(): Result<Unit> = Result.success(Unit)
         override suspend fun reconcileNotifications(stillOwner: suspend () -> Boolean): Boolean =
@@ -136,6 +144,74 @@ class OutboxColdFlushTest {
     fun `reconciliation that reports pending notifications keeps the work queued`() = runBlocking {
         val harness = Harness(reconcile = false)
         assertEquals(OutboxColdFlush.Verdict.Retry, OutboxColdFlush(harness).run())
+    }
+
+    @Test fun `a saved-items failure cannot cancel an in-flight message or draft flush`() = runBlocking {
+        assertIndependentFailure(failSaved = true)
+    }
+
+    @Test fun `a draft failure cannot cancel an in-flight message or saved-items flush`() = runBlocking {
+        assertIndependentFailure(failSaved = false)
+    }
+
+    private suspend fun assertIndependentFailure(failSaved: Boolean) {
+        val messageStarted = CompletableDeferred<Unit>()
+        val otherStarted = CompletableDeferred<Unit>()
+        val injected = CompletableDeferred<Unit>()
+        var messageSent = false
+        var otherCompleted = false
+        val fail: suspend () -> Result<Int> = {
+            messageStarted.await()
+            otherStarted.await()
+            injected.complete(Unit)
+            Result.failure(IOException("Synthetic storage outage"))
+        }
+        val healthy: suspend () -> Result<Int> = {
+            otherStarted.complete(Unit)
+            injected.await()
+            otherCompleted = true
+            Result.success(0)
+        }
+        val harness = Harness(
+            savedWork = if (failSaved) fail else healthy,
+            composerWork = if (failSaved) healthy else fail,
+            messageWork = {
+                messageStarted.complete(Unit)
+                injected.await()
+                messageSent = true
+                FlushReport(sent = 1)
+            },
+        )
+        assertEquals(OutboxColdFlush.Verdict.Retry, withTimeout(5_000) { OutboxColdFlush(harness).run() })
+        assertTrue("The independent queued message must finish this wake", messageSent)
+        assertTrue("The other durable lane must also finish this wake", otherCompleted)
+    }
+
+    @Test fun `account cancellation still cancels the active message upload`() = runBlocking {
+        val started = CompletableDeferred<Unit>()
+        var messageCancelled = false
+        val harness = Harness(
+            savedWork = {
+                started.await()
+                throw CancellationException("Synthetic account retirement")
+            },
+            messageWork = {
+                started.complete(Unit)
+                try {
+                    awaitCancellation()
+                } finally {
+                    messageCancelled = true
+                }
+            },
+        )
+        val failure = try {
+            withTimeout(5_000) { OutboxColdFlush(harness).run() }
+            null
+        } catch (cancelled: CancellationException) {
+            cancelled
+        }
+        assertEquals("Synthetic account retirement", failure?.message)
+        assertTrue(messageCancelled)
     }
 
     @Test
