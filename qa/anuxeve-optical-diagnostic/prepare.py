@@ -4,8 +4,16 @@ import hashlib, json, os, pathlib, subprocess
 from xml.etree import ElementTree
 D=pathlib.Path(__file__).resolve().parent
 ROOT=D.parents[1]
-FINGERPRINT="24a03721804b649636e572c0d36dc1fdf1f1e8c778a16ea76f14f4855fe8410d"
-PARENT="44430a6a32a86829d581af6ac29a437230235325"
+FINGERPRINT="02b67b3ba636601d393a4a433c94f0fb961181e730ecc96abeaf1531b5c7166a"
+PARENT="e3d2777df28427e5e34ab819f10e3e3761d77fbb"
+BASELINE="44430a6a32a86829d581af6ac29a437230235325"
+SUCCESSOR_PATHS={
+    ".github/workflows/anuxeve-optical-responsive-diagnostic.yml",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomBoard.kt",
+    "qa/anuxeve-optical-diagnostic/avd.sh",
+    "qa/anuxeve-optical-diagnostic/pins.json",
+    "qa/anuxeve-optical-diagnostic/prepare.py",
+}
 BRANCH="refs/heads/qa/android-phone-resize-20261221"
 def blob(b):return hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -17,24 +25,26 @@ def accepted():
     assert os.environ.get("ANUXEVE_QA_FINGERPRINT")==FINGERPRINT
     commit=git("rev-parse","HEAD")
     assert commit==os.environ.get("GITHUB_SHA") and git("rev-parse","HEAD^")==PARENT
+    assert git("rev-parse","HEAD^^")==BASELINE
     assert not git("status","--porcelain")
     return commit
 def main():
     commit=accepted()
     pins_raw=(D/"pins.json").read_bytes()
-    assert sha(pins_raw)=="dfa011d7356027a3c6f02f8a89f6d0dccf6b54f220276956575c929038f8275e","Diagnostic pin set is not the locally reviewed file."
+    assert sha(pins_raw)=="ef435bb2023ab49a2caa044dc7922faae2def4c0dabcce2a6a4227e094b6aa6c","Diagnostic pin set is not the locally reviewed file."
     manifest=json.loads(pins_raw)
     assert manifest["authorizationStatus"]=="APPROVED_CURRENT_EXACT_QA_SCOPE", "Private hold: exact product+QA scope has not been approved."
     assert not manifest["unresolvedScopeGates"]
     assert manifest["candidateFingerprint"]==FINGERPRINT and manifest["candidateParent"]==PARENT
     assert manifest["roomBlob"]=="b953d9b9ef0ecebc8338fa68409b3c83bff354af"
     product=manifest["product_pins"]; assert len(product)==71 and len(manifest["changed_paths"])==46 and len(manifest["qa_files"])==6
-    assert set(git("diff","--name-only",PARENT,commit).splitlines())==set(manifest["changed_paths"])|set(manifest["qa_files"])
+    assert set(git("diff","--name-only",PARENT,commit).splitlines())==SUCCESSOR_PATHS
+    assert set(git("diff","--name-only",BASELINE,commit).splitlines())==set(manifest["changed_paths"])|set(manifest["qa_files"])
     old_workflow=manifest["oldWorkflowUnchanged"]
     assert blob((ROOT/old_workflow["path"]).read_bytes())==old_workflow["gitBlob"]
     for path,old_blob in manifest["changed_path_preimages"].items():
         try:
-            val=git("rev-parse","--verify",f"{PARENT}:{path}")
+            val=git("rev-parse","--verify",f"{BASELINE}:{path}")
         except subprocess.CalledProcessError:
             val=None
         assert val==old_blob,(path,"public source changed before approval")

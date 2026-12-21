@@ -5,7 +5,7 @@ set -euo pipefail
 test "${GITHUB_ACTIONS:-}" = true
 test "${GITHUB_REPOSITORY:-}" = GrapseeAgency/the-mystrious-chat-app
 test "${GITHUB_REF:-}" = refs/heads/qa/android-phone-resize-20261221
-test "${ANUXEVE_QA_FINGERPRINT:-}" = 24a03721804b649636e572c0d36dc1fdf1f1e8c778a16ea76f14f4855fe8410d
+test "${ANUXEVE_QA_FINGERPRINT:-}" = 02b67b3ba636601d393a4a433c94f0fb961181e730ecc96abeaf1531b5c7166a
 phase="${1:?}"; profile="${2:?}"
 read -r port width height base_dpi dpi font < <(python3 - "$profile" <<'PROFILE'
 import json,sys

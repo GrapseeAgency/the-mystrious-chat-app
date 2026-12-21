@@ -1363,7 +1363,12 @@ private fun MirrorKanbanColumn(
                 .clip(RoundedCornerShape(8.dp))
                 .background(BotanicalChrome.field)
                 .border(1.dp, BotanicalChrome.border, RoundedCornerShape(8.dp))
-                .padding(start = authoredChromeDp(8f), end = authoredChromeDp(18f), vertical = authoredChromeDp(5f)),
+                .padding(
+                    start = authoredChromeDp(8f),
+                    top = authoredChromeDp(5f),
+                    end = authoredChromeDp(18f),
+                    bottom = authoredChromeDp(5f),
+                ),
             contentAlignment = Alignment.CenterStart,
         ) {
             if (draft.isEmpty()) {

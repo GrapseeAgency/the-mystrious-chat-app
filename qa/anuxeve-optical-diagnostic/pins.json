@@ -51,8 +51,8 @@
     }
   },
   "authorizationStatus": "APPROVED_CURRENT_EXACT_QA_SCOPE",
-  "candidateFingerprint": "24a03721804b649636e572c0d36dc1fdf1f1e8c778a16ea76f14f4855fe8410d",
-  "candidateParent": "44430a6a32a86829d581af6ac29a437230235325",
+  "candidateFingerprint": "02b67b3ba636601d393a4a433c94f0fb961181e730ecc96abeaf1531b5c7166a",
+  "candidateParent": "e3d2777df28427e5e34ab819f10e3e3761d77fbb",
   "changed_path_preimages": {
     "apps/android/app/src/main/java/app/pulse/android/AnuxeveProtectedOnboarding.kt": "66e5fecd7fe2f2b4a04b26e91240e581d7c81c02",
     "apps/android/app/src/main/java/app/pulse/android/MainActivity.kt": "62a5d6de00e2797560530c154f9e06e9a244d342",
@@ -255,8 +255,8 @@
       "sha256": "2322266c52eda2d729b24c4be0a31bbff86dcbef1db2ef400478b79c6881130b"
     },
     "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomBoard.kt": {
-      "gitBlob": "9661a72dd0dc0d1be68dfbdb153ae5f8d8af0600",
-      "sha256": "9477954efb60345208bb6bdb0f5aaad4fb10246dfd5fad3292d221185d0e8f46"
+      "gitBlob": "3b434872fd7dcc564dfa43d30a7708116f874053",
+      "sha256": "2c571822fc360f1f90b6c10f9d4a9fdf02e236121da6df2fab0a54faba07e87c"
     },
     "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomCards.kt": {
       "gitBlob": "1042197a46b1f525cdab59fbdabb02cbfb97ad20",

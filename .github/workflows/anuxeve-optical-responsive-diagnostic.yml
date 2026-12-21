@@ -13,12 +13,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 62
     env:
-      ANUXEVE_QA_FINGERPRINT: 24a03721804b649636e572c0d36dc1fdf1f1e8c778a16ea76f14f4855fe8410d
+      ANUXEVE_QA_FINGERPRINT: 02b67b3ba636601d393a4a433c94f0fb961181e730ecc96abeaf1531b5c7166a
     steps:
       - name: Exact sparse checkout without persistent credentials
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
           sparse-checkout: |
             .github/workflows
