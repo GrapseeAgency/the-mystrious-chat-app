@@ -19,16 +19,21 @@ import androidx.compose.ui.unit.dp
 internal object MirrorIcons {
     private fun nativeVector(name: String, tint: Color, selected: Boolean = false): ImageVector? {
         val mark = PulseInkPaths.find(name, selected) ?: return null
-        return ImageVector.Builder("Pulse.Ink.$name", 24.dp, 24.dp, 24f, 24f, autoMirror = mark.followsDirection)
-            .addPath(
-                pathData = addPathNodes(mark.d),
-                stroke = SolidColor(tint),
-                strokeLineWidth = mark.width,
-                strokeLineCap = StrokeCap.Round,
-                strokeLineJoin = StrokeJoin.Round,
-                fill = if (mark.filled) SolidColor(tint) else null,
-            )
-            .build()
+        val builder = ImageVector.Builder("Pulse.Ink.$name", 24.dp, 24.dp, 24f, 24f, autoMirror = mark.followsDirection)
+        val verticalOverflow = name == "LKebab"
+        // Kebab is the vertical header action; Ellipsis stays horizontal.
+        // Reuse the same optical dot spacing and ink without a second path.
+        if (verticalOverflow) builder.addGroup(name = "Vertical overflow", rotate = 90f, pivotX = 12f, pivotY = 12f)
+        builder.addPath(
+            pathData = addPathNodes(mark.d),
+            stroke = SolidColor(tint),
+            strokeLineWidth = mark.width,
+            strokeLineCap = StrokeCap.Round,
+            strokeLineJoin = StrokeJoin.Round,
+            fill = if (mark.filled) SolidColor(tint) else null,
+        )
+        if (verticalOverflow) builder.clearGroup()
+        return builder.build()
     }
 
     internal fun phosphorVector(name: String, tint: Color): ImageVector {
