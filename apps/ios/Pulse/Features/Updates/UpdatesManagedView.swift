@@ -27,32 +27,170 @@ private struct ManagedWindowView:View{
     @State private var busy=false
     @State private var failure:String?
     @State private var job:Task<Void,Never>?
-    var body:some View{List{
-        Picker("Relationship",selection:Binding(get:{kind},set:setKind)){
-            ForEach(UpdateRelationKind.allCases){k in Text(k.label).tag(k)}
-        }.pickerStyle(.segmented).disabled(busy)
-        Text(kind == .following ? "People you follow in Updates. This is separate from your connections." : "Accounts you muted in Updates. Your blocks are separate.").font(.footnote)
-        if let notice{Text(notice).font(.footnote)};if let failure{Text(failure)}
-        if busy{ProgressView()}
-        if let page{
-            if page.items.isEmpty{Text("No accounts on this page.")}
-            ForEach(page.items){entry in HStack{
-                Text(label(entry));Spacer()
-                Button(kind == .following ? "Unfollow" : "Unmute"){load(forId:entry.id)}.buttonStyle(.borderless).disabled(busy)
-            }}
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 14) {
+                Text("Following and muted accounts")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(PulseSoftSurface.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                relationshipSelector
+                Text(kind == .following ? "People you follow in Updates. This is separate from your connections." : "Accounts you muted in Updates. Your blocks are separate.")
+                    .font(.footnote)
+                    .foregroundStyle(PulseSoftSurface.quiet)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let notice { status(notice) }
+                if let failure { status(failure) }
+                if busy { ProgressView().accessibilityLabel("Checking Updates accounts") }
+                if let page {
+                    if page.items.isEmpty { status("No accounts on this page.") }
+                    ForEach(page.items) { entry in accountRow(entry) }
+                }
+                if anchor != nil || page?.nextAfter != nil { pageControls }
+                Button("First page") { restart(nil) }
+                    .buttonStyle(ManagedQuietButton())
+                    .disabled(busy)
+            }
+            .frame(maxWidth: 590, alignment: .leading)
+            .padding(.horizontal, 16).padding(.vertical, 16)
+            .frame(maxWidth: .infinity, alignment: .top)
         }
-        HStack{if anchor != nil{Button("Previous",action:newer).buttonStyle(.borderless)};Spacer()
-            if let page,let next=page.nextAfter{Button("Next"){older(ManagedCursor(after:next,revision:page.revision))}.buttonStyle(.borderless)}
-        }.disabled(busy)
-        Button("First page"){restart(nil)}.disabled(busy)
-    }.navigationTitle("Following and muted accounts").toolbar{ToolbarItem(placement:.cancellationAction){Button("Done",action:close).disabled(busy)}}
+        .background(PulseSoftSurface.floor)
+        .navigationTitle("Updates accounts")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Done", action: close).disabled(busy)
+            }
+        }
     .task{load();while !Task.isCancelled{do{try await Task.sleep(nanoseconds:30_000_000_000)}catch{return};if selected==nil{load()}}}
     .onDisappear{job?.cancel()}
     .confirmationDialog(kind == .following ? "Unfollow this account?" : "Unmute this account?",isPresented:Binding(get:{selected != nil},set:{if !$0{selected=nil}}),
         titleVisibility:.visible,presenting:selected){entry in
             Button(kind == .following ? "Unfollow in Updates" : "Unmute in Updates",role:.destructive){remove(entry)}
             Button("Cancel",role:.cancel){selected=nil}
-        }message:{entry in Text(label(entry)+". "+(kind == .following ? "This only removes this entry from your Updates follows." : "Their eligible updates may appear again. Blocks and private audiences still apply."))}}
+        }message:{entry in Text(label(entry)+". "+(kind == .following ? "This only removes this entry from your Updates follows." : "Their eligible updates may appear again. Blocks and private audiences still apply."))}
+    }
+
+    private var relationshipSelector: some View {
+        Group {
+            if typeSize.isAccessibilitySize {
+                stackedRelationshipSelector
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 7) {
+                        ForEach(UpdateRelationKind.allCases) { tab in
+                            relationshipOption(tab).fixedSize(horizontal: true, vertical: false)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    stackedRelationshipSelector
+                }
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Relationship")
+    }
+
+    private var stackedRelationshipSelector: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            ForEach(UpdateRelationKind.allCases) { tab in relationshipOption(tab) }
+        }.frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func relationshipOption(_ tab: UpdateRelationKind) -> some View {
+        Button {
+            if kind != tab { setKind(tab) }
+        } label: {
+            chromeLabel(tab.label, symbol: tab == .following ? "person.2" : "speaker.slash")
+        }
+        .buttonStyle(ManagedQuietButton(selected: kind == tab))
+        .disabled(busy)
+        .accessibilityAddTraits(kind == tab ? .isSelected : [])
+        .accessibilityIdentifier(tab == .following ? "updates-managed-following" : "updates-managed-muted")
+    }
+
+    @ViewBuilder private func accountRow(_ entry: UpdateManagedAccount) -> some View {
+        Group {
+            if typeSize.isAccessibilitySize {
+                stackedAccountRow(entry)
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) {
+                        accountName(entry).fixedSize(horizontal: true, vertical: false)
+                        Spacer(minLength: 0)
+                        reviewAction(entry).fixedSize(horizontal: true, vertical: false)
+                    }
+                    stackedAccountRow(entry)
+                }
+            }
+        }
+        .padding(.horizontal, 12).padding(.vertical, 7)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(PulseSoftSurface.panel, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+    }
+
+    private func stackedAccountRow(_ entry: UpdateManagedAccount) -> some View {
+        VStack(alignment: .leading, spacing: 7) {
+            accountName(entry)
+            reviewAction(entry)
+        }.frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func accountName(_ entry: UpdateManagedAccount) -> some View {
+        Text(verbatim: label(entry))
+            .font(.body.weight(.semibold))
+            .foregroundStyle(PulseSoftSurface.ink)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func reviewAction(_ entry: UpdateManagedAccount) -> some View {
+        Button(kind == .following ? "Unfollow" : "Unmute") { load(forId: entry.id) }
+            .buttonStyle(ManagedQuietButton())
+            .disabled(busy)
+            .accessibilityHint("Reviews this change before applying it")
+    }
+
+    private var pageControls: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) { pagingActions(ideal: true) }
+            VStack(alignment: .leading, spacing: 7) { pagingActions(ideal: false) }
+        }.disabled(busy)
+    }
+
+    @ViewBuilder private func pagingActions(ideal: Bool) -> some View {
+        if anchor != nil {
+            Button(action: newer) { chromeLabel("Previous", symbol: "chevron.backward") }
+                .buttonStyle(ManagedQuietButton()).fixedSize(horizontal: ideal, vertical: false)
+        }
+        if let page, let next = page.nextAfter {
+            Button { older(ManagedCursor(after: next, revision: page.revision)) } label: {
+                chromeLabel("Next", symbol: "chevron.forward")
+            }.buttonStyle(ManagedQuietButton()).fixedSize(horizontal: ideal, vertical: false)
+        }
+    }
+
+    private func chromeLabel(_ title: String, symbol: String) -> some View {
+        HStack(spacing: 7) {
+            Image(systemName: symbol)
+                .font(.system(size: 15, weight: .semibold))
+                .frame(width: 22)
+                .accessibilityHidden(true)
+            Text(title).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func status(_ text: String) -> some View {
+        Text(text)
+            .font(.subheadline).foregroundStyle(PulseSoftSurface.ink)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(PulseSoftSurface.panel, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+    }
     private func label(_ e:UpdateManagedAccount)->String{
         guard let p=e.profile else{return "Unavailable account"}
         return p.name.isEmpty ? (p.username ?? "Updates account") : p.name
@@ -81,5 +219,30 @@ private struct ManagedWindowView:View{
             guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
             markWrite(false);busy=false;page=nil;restart(text)
         }
+    }
+}
+
+/// The same material and 44pt touch floor are used in both layout axes.
+private struct ManagedQuietButton: ButtonStyle {
+    var selected = false
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.isEnabled) private var enabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        return configuration.label
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(PulseSoftSurface.ink)
+            .padding(.horizontal, 11).padding(.vertical, 6)
+            .frame(minWidth: 44, minHeight: 44, alignment: .leading)
+            .background(selected || (enabled && configuration.isPressed)
+                ? PulseSoftSurface.selected : PulseSoftSurface.control, in: shape)
+            .overlay {
+                if selected || contrast == .increased {
+                    shape.strokeBorder(PulseSoftSurface.strongStroke, lineWidth: 1)
+                        .allowsHitTesting(false).accessibilityHidden(true)
+                }
+            }
+            .contentShape(shape)
     }
 }
