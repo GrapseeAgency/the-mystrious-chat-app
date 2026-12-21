@@ -1,0 +1,84 @@
+{
+  "asset": "Magnolia-Form03-Original-Furled-and-Open.blend",
+  "authored_reconstruction_runtime": "Blender 4.3.2",
+  "date_or_timing_claim": false,
+  "default_scene": "Form03 | Tightly furled archive",
+  "native_cold_reopen": false,
+  "origin": "Exact original published untouched Form03 endpoint OBJ, anatomy, and archived donor seat provenance.",
+  "original_master_opened": false,
+  "rendered": false,
+  "schema": "magnolia.form03.detached-editable-frozen-endpoints.v1",
+  "source_commit": "926007d34228f596272b601643635b87b105435e",
+  "source_scripts_sha256": {
+    "audit_form03_blend_paths.py": "93659ea68f4d49115dfae49066f11b3430197f9bb18f1db33ca83282a693a970",
+    "audit_form03_saved_states.py": "e75211911b194c75ea8a1a9333a4996faf7a48b2e8ed4e5ea30fd426ba1cdd34",
+    "build_form03_editable_states.py": "aaf3b945552f71d63b9b7ed60af91250bd38feabde940c3afcf059fcb39fb0b8"
+  },
+  "static_file_hygiene": {
+    "blend_bytes": 162171,
+    "blend_sha256": "f3b114e3bb5bf58ddef56b75cd5435c6f27ac158afd370e36662c092fc480d75",
+    "decoded_blend_bytes": 838844,
+    "decoded_blend_header": "BLENDER-v403",
+    "decoded_blend_sha256": "79f6c4d503c78fcc339c09d737f49a695903768735b914d2f37844a411f7dc6f",
+    "serialized_private_path_and_tmp_patterns_absent": true,
+    "static_whole_field_scan": {
+      "FileSelectParams": [
+        {
+          "benign_fill_bytes": 1086,
+          "field": "dir",
+          "neutral_prefix": "//",
+          "sha256": "91f36fd9a17732f8e5c10f1dde56c81a4622f1372d0209fc634d5852ce0b7bc1",
+          "whole_field_bytes": 1090
+        }
+      ],
+      "Scene": [
+        {
+          "benign_fill_bytes": 1020,
+          "field": "r.pic",
+          "neutral_prefix": "//",
+          "sha256": "175caf2af98b09b4f436c275f9acb1ef59afb0e42f56536734e8d8d3199e0178",
+          "whole_field_bytes": 1024
+        },
+        {
+          "benign_fill_bytes": 1020,
+          "field": "r.pic",
+          "neutral_prefix": "//",
+          "sha256": "175caf2af98b09b4f436c275f9acb1ef59afb0e42f56536734e8d8d3199e0178",
+          "whole_field_bytes": 1024
+        }
+      ]
+    }
+  },
+  "static_saved_geometry": {
+    "blend_sha256": "f3b114e3bb5bf58ddef56b75cd5435c6f27ac158afd370e36662c092fc480d75",
+    "mounted_or_timed": false,
+    "native_cold_reopen": false,
+    "rendered": false,
+    "states": {
+      "Open": {
+        "face_component_labels_exact": true,
+        "named_vertex_groups": 48,
+        "native_pose_sha256": "19290f22d52e3df5cc7b2dcb19c74a48fce57d8ad61c006e750d03e620f3225f",
+        "original_corner_sha256": "169cf9d4ab19da628dc9f10132d788dcc903f9731c4e3004e1f630a017838a98",
+        "original_offset_sha256": "144ba6b4e629d9e41dd0e10bd1a808f01c2d5df81b9d1649f97cde208d701528",
+        "polygons": 1518,
+        "vertex_identity_and_component_labels_exact": true,
+        "vertex_memberships": 1620,
+        "vertices": 1620
+      },
+      "Tightly furled": {
+        "face_component_labels_exact": true,
+        "named_vertex_groups": 48,
+        "native_pose_sha256": "b3e0aecfce996bd5cc9ea98193fe09cb941ab88bf1dfab45a2042df8da2790d9",
+        "original_corner_sha256": "169cf9d4ab19da628dc9f10132d788dcc903f9731c4e3004e1f630a017838a98",
+        "original_offset_sha256": "144ba6b4e629d9e41dd0e10bd1a808f01c2d5df81b9d1649f97cde208d701528",
+        "polygons": 1518,
+        "vertex_identity_and_component_labels_exact": true,
+        "vertex_memberships": 1620,
+        "vertices": 1620
+      }
+    },
+    "static_source_tracking_sha256": "58b7c371618e478ef4790ee4d88385a5b966aaced840f6028ee24cba7e5e421c"
+  },
+  "world_mounted": false
+}

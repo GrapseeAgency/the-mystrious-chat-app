@@ -1,0 +1,328 @@
+{
+  "archive_key_id": "Key.1028",
+  "archive_mesh": "Double tepals / trunk-0-0-2:n4-flower",
+  "archive_object": "Cup 03 • nine tepals",
+  "archive_state_clock": null,
+  "component_sizes": [
+    126,
+    126,
+    126,
+    126,
+    126,
+    126,
+    126,
+    126,
+    126,
+    18,
+    24,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "face_component_ids_sha256": "1a5321ed91ca0f6d55e48d86dc438a8718a874a69c2b51183b01f537510c4c94",
+  "orchard_visibility": null,
+  "orchard_world_placement": null,
+  "point_component_ids_sha256": "07133af723447176c19c32285ab3f36142476dd9761ebc01dc31cd7566079e01",
+  "polygons_per_state": 1518,
+  "portable_obj_sha256": "7d90653c5c7bead22eca45bb5570f08ea915ed826c5e7ca4d53179f2306d6402",
+  "raw_source_xyz_sha256": {
+    "Open": "19290f22d52e3df5cc7b2dcb19c74a48fce57d8ad61c006e750d03e620f3225f",
+    "Tightly furled": "b3e0aecfce996bd5cc9ea98193fe09cb941ab88bf1dfab45a2042df8da2790d9"
+  },
+  "schema": "magnolia.form03.detached-editable-state-source.v1",
+  "scope": "Frozen editable source geometries; the correspondence is not an interpolated motion trajectory.",
+  "source_anatomy_sha256": "8d973c5921d6ab330565828b7e9935536aec990a1ce765ddcd33dabef245bf85",
+  "source_corner_sha256": "169cf9d4ab19da628dc9f10132d788dcc903f9731c4e3004e1f630a017838a98",
+  "source_offset_sha256": "144ba6b4e629d9e41dd0e10bd1a808f01c2d5df81b9d1649f97cde208d701528",
+  "source_seats_sha256": "e8a1b3373b2c80f21b000012bd989eef4cb06be5d5398a0ae52203168c906b1b",
+  "tracked_tepals": [
+    {
+      "archive_heel_vertex_ids": [
+        3,
+        66
+      ],
+      "atlas_row": 27,
+      "authored_whorl_zero_based": 0,
+      "changed_vertices": 124,
+      "first_source_vertex": 0,
+      "furled_heel_midpoint_m": [
+        0.017134251073002815,
+        0.0008828528225421906,
+        0.04663187079131603
+      ],
+      "furled_local_xyz_sha256": "fe4ed2139e33f8b866d9ad7170fcb3bd95ce80235cd2827952f9e0c13c354f95",
+      "max_paired_endpoint_displacement_m": 0.1225996250114828,
+      "open_heel_midpoint_m": [
+        0.017134251073002815,
+        0.0008828528225421906,
+        0.04663187079131603
+      ],
+      "open_local_xyz_sha256": "b08e24160d75b8376d9cfb367f68fe3f3fe4c11d38cfda6e398855ba14b31d9b",
+      "original_face_count": 124,
+      "original_face_ids_sha256": "f4334331d70d2fa7fa1597990bfbd23272148c8d3cd3eee05a0d1ce62a439cc1",
+      "rank_zero_based": 0,
+      "source_donor": "Tepal 03.00 • attached to ground",
+      "source_vertex_count": 126
+    },
+    {
+      "archive_heel_vertex_ids": [
+        129,
+        192
+      ],
+      "atlas_row": 28,
+      "authored_whorl_zero_based": 0,
+      "changed_vertices": 124,
+      "first_source_vertex": 126,
+      "furled_heel_midpoint_m": [
+        0.013245545793324709,
+        0.0037602526135742664,
+        0.04663187079131603
+      ],
+      "furled_local_xyz_sha256": "c78b0ad8835e388e9671b99b05a921f6484644ac03dd969f2bea9addd07580ac",
+      "max_paired_endpoint_displacement_m": 0.10206525501776943,
+      "open_heel_midpoint_m": [
+        0.013245545793324709,
+        0.0037602526135742664,
+        0.04663187079131603
+      ],
+      "open_local_xyz_sha256": "5d4096e50dd79665f744933f82b58482face5b58bff58d9550645e7c9deb047b",
+      "original_face_count": 124,
+      "original_face_ids_sha256": "da28c903711a4efd43f24ac213388a23085f9bbafac63d9dc88586ef29d5e780",
+      "rank_zero_based": 1,
+      "source_donor": "Tepal 03.01 • attached to ground",
+      "source_vertex_count": 126
+    },
+    {
+      "archive_heel_vertex_ids": [
+        255,
+        318
+      ],
+      "atlas_row": 29,
+      "authored_whorl_zero_based": 0,
+      "changed_vertices": 124,
+      "first_source_vertex": 252,
+      "furled_heel_midpoint_m": [
+        0.008648558519780636,
+        0.0028697748202830553,
+        0.04663187079131603
+      ],
+      "furled_local_xyz_sha256": "9cbd67f3f6089d958eeabec3c84000c009034421cca96d5a28b45c93fd1a0bd4",
+      "max_paired_endpoint_displacement_m": 0.07727728272400095,
+      "open_heel_midpoint_m": [
+        0.008648558519780636,
+        0.0028697748202830553,
+        0.04663187079131603
+      ],
+      "open_local_xyz_sha256": "72ec725bfd53f7d38bbc5beeebd27f5819b68220fb1b455e5b74939c5d167275",
+      "original_face_count": 124,
+      "original_face_ids_sha256": "80ed73e1f581932e5d84c24c17fe0561a882302809e5f50f4451a0666714c2aa",
+      "rank_zero_based": 2,
+      "source_donor": "Tepal 03.02 • attached to ground",
+      "source_vertex_count": 126
+    },
+    {
+      "archive_heel_vertex_ids": [
+        381,
+        444
+      ],
+      "atlas_row": 30,
+      "authored_whorl_zero_based": 1,
+      "changed_vertices": 124,
+      "first_source_vertex": 378,
+      "furled_heel_midpoint_m": [
+        0.004944841144606471,
+        2.9904069378972054e-05,
+        0.05288793705403805
+      ],
+      "furled_local_xyz_sha256": "3aa8d43f9693e35fd2731ba4bfb7accb7272ec7071bafdc960ac6e179d69ea76",
+      "max_paired_endpoint_displacement_m": 0.09836003124255017,
+      "open_heel_midpoint_m": [
+        0.004944841144606471,
+        2.9904069378972054e-05,
+        0.05288793705403805
+      ],
+      "open_local_xyz_sha256": "b6b2e45176c33777f43dba4a6455effb68a05bb6a81cf1e5169536591d367f29",
+      "original_face_count": 124,
+      "original_face_ids_sha256": "d59b3361f405d7754d38db865244f2b4571adc9902f864d1692db8a29986bfac",
+      "rank_zero_based": 3,
+      "source_donor": "Tepal 03.03 • attached to ground",
+      "source_vertex_count": 126
+    },
+    {
+      "archive_heel_vertex_ids": [
+        507,
+        570
+      ],
+      "atlas_row": 31,
+      "authored_whorl_zero_based": 1,
+      "changed_vertices": 124,
+      "first_source_vertex": 504,
+      "furled_heel_midpoint_m": [
+        0.004504540236666799,
+        -0.004759291419759393,
+        0.05283444747328758
+      ],
+      "furled_local_xyz_sha256": "c50a55ca2f5970a97acf86ba44a1f41d9003f5d45328668358de58b1b21a4778",
+      "max_paired_endpoint_displacement_m": 0.07785414877819624,
+      "open_heel_midpoint_m": [
+        0.004504540236666799,
+        -0.004759291419759393,
+        0.05283444747328758
+      ],
+      "open_local_xyz_sha256": "fab9dca9fe97f929d41c01590e81f3f9864ec123663f76a5ba0fbfa716c11f07",
+      "original_face_count": 124,
+      "original_face_ids_sha256": "9044d3f40eedace82684de6f0682bcd99277c76111e207ffbe4480be41f3fb6f",
+      "rank_zero_based": 4,
+      "source_donor": "Tepal 03.04 • attached to ground",
+      "source_vertex_count": 126
+    },
+    {
+      "archive_heel_vertex_ids": [
+        633,
+        696
+      ],
+      "atlas_row": 32,
+      "authored_whorl_zero_based": 1,
+      "changed_vertices": 124,
+      "first_source_vertex": 630,
+      "furled_heel_midpoint_m": [
+        0.007393859094008803,
+        -0.008437058422714472,
+        0.0525338388979435
+      ],
+      "furled_local_xyz_sha256": "43388af7fb7ec2ae7347340f3f687c77625c125b081e13e66a7587a17de631da",
+      "max_paired_endpoint_displacement_m": 0.06047769647209429,
+      "open_heel_midpoint_m": [
+        0.007393859094008803,
+        -0.008437058422714472,
+        0.0525338388979435
+      ],
+      "open_local_xyz_sha256": "9994ce392b06bec56c227acb092b186b077556a22f1b2bde917fa8cee2628770",
+      "original_face_count": 124,
+      "original_face_ids_sha256": "2e042979edc3ea66fdb42dff4d82031e58aba52c5ba8f67257b600cdcccfae8e",
+      "rank_zero_based": 5,
+      "source_donor": "Tepal 03.05 • attached to ground",
+      "source_vertex_count": 126
+    },
+    {
+      "archive_heel_vertex_ids": [
+        759,
+        822
+      ],
+      "atlas_row": 33,
+      "authored_whorl_zero_based": 2,
+      "changed_vertices": 124,
+      "first_source_vertex": 756,
+      "furled_heel_midpoint_m": [
+        0.011684587225317955,
+        -0.00859677791595459,
+        0.056288233026862144
+      ],
+      "furled_local_xyz_sha256": "0a5a16793479a4c1b9cef8534e2ca6b80c37dd3302cc4832552e1ac19b080bbd",
+      "max_paired_endpoint_displacement_m": 0.05397429660473136,
+      "open_heel_midpoint_m": [
+        0.011684587225317955,
+        -0.00859677791595459,
+        0.056288233026862144
+      ],
+      "open_local_xyz_sha256": "0a95cace42d28d50747f6e328c942029e468a719a3e939d54f4d093f3647e1d9",
+      "original_face_count": 124,
+      "original_face_ids_sha256": "996cf17ced480c9a1cb48e0a15bee7081ef9b025b4981fa2c169b06ec78ff5ba",
+      "rank_zero_based": 6,
+      "source_donor": "Tepal 03.06 • attached to ground",
+      "source_vertex_count": 126
+    },
+    {
+      "archive_heel_vertex_ids": [
+        885,
+        948
+      ],
+      "atlas_row": 34,
+      "authored_whorl_zero_based": 2,
+      "changed_vertices": 124,
+      "first_source_vertex": 882,
+      "furled_heel_midpoint_m": [
+        0.01574169658124447,
+        -0.007661755895242095,
+        0.057487837970256805
+      ],
+      "furled_local_xyz_sha256": "5ad18aa1e3fb5e8b0549b6b4cad87a53864d3283bde9b3d4a6af4cb3985309d7",
+      "max_paired_endpoint_displacement_m": 0.0546209143700054,
+      "open_heel_midpoint_m": [
+        0.01574169658124447,
+        -0.007661755895242095,
+        0.057487837970256805
+      ],
+      "open_local_xyz_sha256": "60f3f0960509ca974e1e97185eeb4cb9b8472a4d85834ea20997e2c29ca8d2f9",
+      "original_face_count": 124,
+      "original_face_ids_sha256": "84b281143e45a6eb81f46dc5c46ce8be3cc8fbd1995959e7d2078e9c047a9aee",
+      "rank_zero_based": 7,
+      "source_donor": "Tepal 03.07 • attached to ground",
+      "source_vertex_count": 126
+    },
+    {
+      "archive_heel_vertex_ids": [
+        1011,
+        1074
+      ],
+      "atlas_row": 35,
+      "authored_whorl_zero_based": 2,
+      "changed_vertices": 124,
+      "first_source_vertex": 1008,
+      "furled_heel_midpoint_m": [
+        0.0179438479244709,
+        -0.003756499383598566,
+        0.05787697061896324
+      ],
+      "furled_local_xyz_sha256": "54287c840d4e490a5c572ebcdd160dd2c7d4cf16f632b7beddc1455ae854f858",
+      "max_paired_endpoint_displacement_m": 0.043434384965901345,
+      "open_heel_midpoint_m": [
+        0.0179438479244709,
+        -0.003756499383598566,
+        0.05787697061896324
+      ],
+      "open_local_xyz_sha256": "6aee59da747a644fc4b2fa020d3923043694e8f39c605834dd8817e35c229317",
+      "original_face_count": 124,
+      "original_face_ids_sha256": "2680dccb5ce54f22fe8d077c759e91dc0d7c88422be3b2cca5941847845b0f85",
+      "rank_zero_based": 8,
+      "source_donor": "Tepal 03.08 • attached to ground",
+      "source_vertex_count": 126
+    }
+  ],
+  "unchanged_heart_and_filament_vertices": 486,
+  "vertices_per_state": 1620
+}
