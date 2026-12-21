@@ -1,0 +1,47 @@
+{
+  "glb_bytes": 314156,
+  "glb_sha256": "7b6a2b3bd4127d9c0a8f940064773062ca905f04715cb29f8dd559e99d50059a",
+  "included": {
+    "grade": {
+      "display_triangles": 2,
+      "matrix_f32_sha256": "a1263632a6b7ba461febfa21be17ad4d3a7de799bb0a2486910b5ba96e5e76ff",
+      "original_topology_is_lossless": true,
+      "source_geometry_sha256": {
+        "edges": "b76d3b6400a4f6a225b69a9789af0a5fa7a712d07d3c9e7e40109498e47350c9",
+        "face_count": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
+        "face_start": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "loops_verts": "9e97865f268fbcc4190687a97d459d7ac09dfaded381b251528e2041ffe51739",
+        "offsets": "1b03ab083d0fb41e44d480f48d5bba181c623c0594bda1aa8ea71a3b67dbf3b1",
+        "vertices": "f69cbb67088dc9a345cdb801e2d5ecfdca2581181cb7cf0748038cb79debda84"
+      },
+      "source_native_counts": [
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    "stem": {
+      "display_triangles": 10304,
+      "matrix_f32_sha256": "c4bb000bdb3e23e42194d7c4690bd05a1132cb19dbbd9621a162d9744f5110df",
+      "original_topology_is_lossless": true,
+      "source_geometry_sha256": {
+        "edges": "51cc4bd8bedf670c6f33816426b49efa85ddfb1caed7989d7f97bd2f00d8367a",
+        "face_count": "4141621d729338c0ad498c8b99c2893ce4b16387f1b20cfaf33471685cd1c0f3",
+        "face_start": "7f2f8b1d3c8b181dcbf876a885f76dfb94ec7b9d86b549de9aae848c483701f0",
+        "loops_verts": "260e0936140a06a3fb0839103c42074447398228e31ee82dd8d42fd2e3929c52",
+        "offsets": "1fc5bc9a59801264ea6591f86eac4e2572ebfecdc6b15ad649fb17228bc7b9db",
+        "vertices": "cbf390c05ab0bcbef4649623ece4ce39898da2e6c63ba262732becdc77c22e4e"
+      },
+      "source_native_counts": [
+        5154,
+        10304,
+        20608,
+        5152
+      ]
+    }
+  },
+  "original_camera": false,
+  "partial_same_capture": "First Wood f1258",
+  "scope": "static stem/grade only; no grass, organ geometry, runtime contact, lighting, render or app."
+}

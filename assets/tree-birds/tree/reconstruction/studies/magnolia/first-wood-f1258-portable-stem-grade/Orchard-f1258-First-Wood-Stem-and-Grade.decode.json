@@ -1,0 +1,10 @@
+{
+  "decoder": "pygltflib 1.16.5",
+  "default_joint_and_optional_stem_only": true,
+  "geometry_only_rederived_archived_edge_crossings": 112,
+  "glb_bytes": 314156,
+  "glb_sha256": "7b6a2b3bd4127d9c0a8f940064773062ca905f04715cb29f8dd559e99d50059a",
+  "new_camera": true,
+  "no_runtime_contact_claim": true,
+  "source_topology_and_world_affines_exact": true
+}
