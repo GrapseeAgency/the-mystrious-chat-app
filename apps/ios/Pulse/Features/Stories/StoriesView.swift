@@ -11,6 +11,8 @@ struct StoriesView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.colorScheme) private var scheme
 
     private var accent: Color { botanicalTheme == .glass ? PulseSoftSurface.accent : (botanicalTheme.seasonalAppearance == nil ? PulseTheme.emeraldDeep : PulseTheme.emberGlowTop) }
     private var ink:Color {botanicalTheme == .glass ? PulseSoftSurface.ink : PulseTheme.titleOnWash}
@@ -179,56 +181,99 @@ struct StoriesView: View {
                 viewerVisit=StoryListVisit(author:author,epoch:epoch)
             }
         } label: {
-            HStack(spacing: 14) {
-                StoryRingCell(
-                    name: name,
-                    color: group.user?.color,
-                    ring: ring(for: group),
-                    plus: !isMine ? false : !hasLive, // D1: plus badge even while live
-                    label: name,
-                    onPress: {},
-                )
-                .disabled(true)
-                .allowsHitTesting(false)
-
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(isMine ? "Your story" : name)
-                        .font(.headline)
-                        .foregroundStyle(ink)
-                        .fixedSize(horizontal:false,vertical:true)
-                    Text(count == 1 ? "1 story" : "\(count) stories")
-                        .font(.subheadline)
+            HStack(spacing: 11) {
+                directoryMedallion(name: name, isMine: isMine, hasLive: hasLive, allSeen: group.allSeen)
+                directoryDetails(name: isMine ? "Your story" : name, count: count,
+                                 status: StoryDirectoryStatus(mine: isMine, seen: group.allSeen))
+                if !typeSize.isAccessibilitySize {
+                    Image(systemName: "chevron.forward")
+                        .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
                 }
-                Spacer()
-                if isMine {
-                    chip("You", icon: "person.fill")
-                } else if group.allSeen == true {
-                    chip("Seen", icon: "checkmark")
-                }
-                ChatInk.chevronRight.glyph(15)
-                    .foregroundStyle(.tertiary)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+            .padding(.horizontal, 12)
+            .background(PulseTheme.glassFill, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
             .contentShape(Rectangle())
+            .padding(.horizontal, 16).padding(.vertical, 3)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Story from \(isMine ? "you" : name), \(count == 1 ? "1 story" : "\(count) stories")")
+        .accessibilityValue(StoryDirectoryStatus(mine: isMine, seen: group.allSeen).announcement)
     }
 
-    private func chip(_ text: String, icon: String) -> some View {
-        Label(text, systemImage: icon)
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(accent)
-            .padding(.horizontal, 9)
-            .padding(.vertical, 4)
-            .background(Capsule().fill(accent.opacity(0.14)))
+    private func directoryMedallion(name: String, isMine: Bool, hasLive: Bool, allSeen: Bool?) -> some View {
+        let dark = botanicalTheme.seasonalAppearance != nil || scheme == .dark
+        let paper = dark
+            ? Color(red: 70.0 / 255, green: 55.0 / 255, blue: 55.0 / 255)
+            : Color(red: 239.0 / 255, green: 222.0 / 255, blue: 214.0 / 255)
+        let ink = dark
+            ? Color(red: 250.0 / 255, green: 230.0 / 255, blue: 218.0 / 255)
+            : Color(red: 57.0 / 255, green: 40.0 / 255, blue: 34.0 / 255)
+        return ZStack {
+            Circle().fill(paper).padding(3)
+            if isMine && !hasLive {
+                ChatInk.plus.glyph(16).foregroundStyle(ink)
+            } else {
+                Text(verbatim: PulseFormat.initials(of: name))
+                    .font(.system(size: 14, weight: .semibold, design: .rounded))
+                    .foregroundStyle(ink)
+                    .lineLimit(1).minimumScaleFactor(0.75)
+                    .padding(.horizontal, 6)
+            }
+            Circle().strokeBorder(allSeen == false ? accent : ink.opacity(0.26),
+                                  lineWidth: allSeen == false ? 1.7 : 1)
+        }
+        .frame(width: 46, height: 46)
+        .accessibilityHidden(true)
+        .allowsHitTesting(false)
     }
 
-    private func ring(for group: WireStoryGroup) -> StoryRingCell.Ring {
-        if group.allSeen == true { return .seen }
-        return .unseen
+    @ViewBuilder
+    private func directoryDetails(name: String, count: Int, status: StoryDirectoryStatus) -> some View {
+        if typeSize.isAccessibilitySize {
+            stackedDirectoryDetails(name: name, count: count, status: status)
+        } else {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) {
+                    directoryByline(name: name, count: count).fixedSize(horizontal: true, vertical: false)
+                    Spacer(minLength: 0)
+                    directoryStatus(status).fixedSize(horizontal: true, vertical: false)
+                }
+                stackedDirectoryDetails(name: name, count: count, status: status)
+            }
+        }
+    }
+
+    private func stackedDirectoryDetails(name: String, count: Int, status: StoryDirectoryStatus) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            directoryByline(name: name, count: count)
+            directoryStatus(status)
+        }
+        .padding(.vertical, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func directoryByline(name: String, count: Int) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(verbatim: name)
+                .font(.headline).foregroundStyle(ink)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(count == 1 ? "1 story" : "\(count) stories")
+                .font(.subheadline).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    @ViewBuilder
+    private func directoryStatus(_ status: StoryDirectoryStatus) -> some View {
+        if !status.announcement.isEmpty {
+            Text(status.announcement)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(status == .new ? accent : Color.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     private var skeletonRow: some View {
@@ -266,6 +311,24 @@ struct StoriesView: View {
             phase = .failed(model.flags.lastError ?? "Can't reach the gateway")
         } else {
             phase = .loaded
+        }
+    }
+}
+
+/// Directory-only labels; an unknown read marker is never presented as new or seen.
+private enum StoryDirectoryStatus: Equatable {
+    case yours, seen, new, unknown
+
+    init(mine: Bool, seen: Bool?) {
+        self = mine ? .yours : (seen.map { $0 ? .seen : .new } ?? .unknown)
+    }
+
+    var announcement: String {
+        switch self {
+        case .yours: return "You"
+        case .seen: return "Seen"
+        case .new: return "New"
+        case .unknown: return ""
         }
     }
 }
