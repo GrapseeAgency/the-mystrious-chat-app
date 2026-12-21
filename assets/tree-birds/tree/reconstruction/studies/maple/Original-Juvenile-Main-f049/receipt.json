@@ -1,0 +1,56 @@
+{
+  "scope": "Static original R11 juvenile core wood at authored main-study f49; shape keys and exact saved FCurve values only. No Breeze, GN, leaf/floor/bird geometry, rendered visibility, splicing, animation, or app. Not opening-scene f49.",
+  "source_archive_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "authored_main_frame": 49,
+  "scope_selection": "All 55 original core wood actors with stored spring_frame <= 49; each tip_frame <49; root-closed graph",
+  "actors": 55,
+  "continuing_study_ids": 7,
+  "other_original_juvenile_wood_actors": 48,
+  "source_shoot_kinds": {
+    "framework": 29,
+    "proximal-axillary": 26
+  },
+  "vertices": 10080,
+  "triangles": 19940,
+  "zero_area_triangles": 0,
+  "weight_modes": {
+    "flat_handles": 119,
+    "post_const": 79,
+    "knot": 55,
+    "inside_equal": 28,
+    "pre_const": 2
+  },
+  "positive_post_knot_weights": 24,
+  "strict_bidirectional_joint_evidence_counts": {
+    "endcap_center_surface_distance_m": 2,
+    "strict_edge_triangle_crossings": 52
+  },
+  "end_on_joint_cap_distances_m": {
+    "7928c7472851f08047bb4eff": [
+      0.0,
+      0.0
+    ],
+    "d815e9e25bfabd6f4859dcd3": [
+      1.6926019990488083e-08,
+      1.6235279828605602e-08
+    ]
+  },
+  "raw_world_bounds_blender_m": [
+    [
+      -0.23803071305155754,
+      -0.08775237947702408,
+      0.0
+    ],
+    [
+      0.19759179651737213,
+      0.1790015995502472,
+      0.5963141098618507
+    ]
+  ],
+  "positions_translations_sha256": "355ea7e3f7615623d72868042c65f8d54500b0f8ae595d129353945151a14229",
+  "packaged_triangles_and_positions_byte_roundtrip": true,
+  "glb_bytes": 313988,
+  "glb_sha256": "3db5468b6aa0eeb8b523745abe50b85b3cf40b3ff7b28fef02d89225a052af6c",
+  "native_evaluated": false,
+  "rendered": false
+}
