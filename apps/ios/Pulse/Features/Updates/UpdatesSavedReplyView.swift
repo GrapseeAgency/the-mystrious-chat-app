@@ -1,33 +1,109 @@
 import SwiftUI
 
-struct ReplyLibraryControl:View{
-    @ObservedObject var session:PulseSession
-    let target:UpdateSavedReplyTarget,epoch:UUID,saved:Bool,onSettled:(String)->Void
+private struct ReplyLibraryBinding: Equatable {
+    let target: UpdateSavedReplyTarget
+    let epoch: UUID
+}
+
+private struct ReplyRemovalReview {
+    let id = UUID()
+    let binding: ReplyLibraryBinding
+}
+
+private enum ReplyLibraryIntent {
+    case save, remove
+    var enabled: Bool { self == .save }
+    var success: String { self == .save ? "Reply saved privately." : "Reply removed from Saved." }
+}
+
+struct ReplyLibraryControl: View {
+    @ObservedObject var session: PulseSession
+    let target: UpdateSavedReplyTarget, epoch: UUID, saved: Bool, onSettled: (String) -> Void
     @Environment(\.scenePhase) private var phase
-    @State private var ask=false
-    @State private var busy=false
-    @State private var job:Task<Void,Never>?
-    private var current:Bool{phase == .active && session.ownsForegroundSignIn(session.api,epoch:epoch)}
-    var body:some View{
-        Button(busy ? "Checking…" : (saved ? "Remove saved reply" : "Save reply privately")){if saved{ask=true}else{submit()}}
-            .buttonStyle(.borderless).disabled(!current || !target.valid || busy)
-            .confirmationDialog("Remove this saved reply?",isPresented:$ask,titleVisibility:.visible){
-                Button("Remove from Saved",role:.destructive,action:submit);Button("Keep saved",role:.cancel){}
-            }message:{Text("This only removes your private bookmark, not the reply.")}
-            .onDisappear{job?.cancel()}
+    @State private var ask = false
+    @State private var removal: ReplyRemovalReview?
+    @State private var mutation: UUID?
+    @State private var job: Task<Void, Never>?
+    private var current: Bool { phase == .active && session.ownsForegroundSignIn(session.api, epoch: epoch) }
+    private var bound: ReplyLibraryBinding { ReplyLibraryBinding(target: target, epoch: epoch) }
+    private var busy: Bool { mutation != nil }
+
+    var body: some View {
+        Button {
+            begin()
+        } label: {
+            Label(busy ? "Checking…" : (saved ? "Remove saved reply" : "Save reply privately"),
+                  systemImage: saved ? "bookmark.fill" : "bookmark")
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
+        .disabled(!current || !target.valid || busy)
+        .confirmationDialog("Remove this saved reply?", isPresented: $ask, titleVisibility: .visible, presenting: removal) { review in
+            Button("Remove from Saved", role: .destructive) { confirm(review) }
+            Button("Keep saved", role: .cancel) { retireReview() }
+        } message: { _ in
+            Text("This only removes your private bookmark, not the reply.")
+        }
+        .onChange(of: bound) { _, _ in retire() }
+        .onChange(of: saved) { _, value in if !value { retireReview() } }
+        .onChange(of: current) { _, owns in if !owns { retire() } }
+        .onDisappear { retire() }
     }
-    private func submit(){
-        guard !busy,current,target.valid else{return}
-        let api=session.api;busy=true
-        job=Task{@MainActor in
-            do{
-                try await api.setSavedDiscussionReply(target,enabled:!saved)
-                guard !Task.isCancelled,current,session.ownsForegroundSignIn(api,epoch:epoch) else{return}
-                busy=false;onSettled(saved ? "Reply removed from Saved." : "Reply saved privately.")
-            }catch{
-                guard !Task.isCancelled,current,session.ownsForegroundSignIn(api,epoch:epoch) else{return}
-                busy=false;onSettled((error as? PulseAPIClient.Failure)?.status==404 ? "This reply is no longer available in this discussion." :
-                    "The save change was not confirmed. Rechecking the discussion.")
+
+    private func retireReview() {
+        ask = false
+        removal = nil
+    }
+
+    private func retire() {
+        retireReview()
+        job?.cancel()
+        job = nil
+        mutation = nil
+    }
+
+    private func begin() {
+        guard current, target.valid, !busy else { return }
+        if saved {
+            removal = ReplyRemovalReview(binding: bound)
+            ask = true
+        } else {
+            submit(.save, binding: bound)
+        }
+    }
+
+    private func confirm(_ review: ReplyRemovalReview) {
+        guard removal?.id == review.id else { return }
+        retireReview()
+        // A dialog for removing one item cannot save another item, or rewrite
+        // an item that a fresh signed reading already shows as removed.
+        guard saved, bound == review.binding else { return }
+        submit(.remove, binding: review.binding)
+    }
+
+    private func submit(_ intent: ReplyLibraryIntent, binding: ReplyLibraryBinding) {
+        guard !busy, current, binding == bound, binding.target.valid,
+              saved != intent.enabled else { return }
+        let api = session.api, ticket = UUID()
+        mutation = ticket
+        job = Task { @MainActor in
+            defer {
+                if mutation == ticket { mutation = nil; job = nil }
+            }
+            do {
+                guard !Task.isCancelled, current, binding == bound, mutation == ticket,
+                      session.ownsForegroundSignIn(api, epoch: binding.epoch) else { return }
+                try await api.setSavedDiscussionReply(binding.target, enabled: intent.enabled)
+                guard !Task.isCancelled, current, binding == bound, mutation == ticket,
+                      session.ownsForegroundSignIn(api, epoch: binding.epoch) else { return }
+                onSettled(intent.success)
+            } catch {
+                guard !Task.isCancelled, current, binding == bound, mutation == ticket,
+                      session.ownsForegroundSignIn(api, epoch: binding.epoch) else { return }
+                onSettled((error as? PulseAPIClient.Failure)?.status == 404
+                    ? "This reply is no longer available in this discussion."
+                    : "The save change was not confirmed. Rechecking the discussion.")
             }
         }
     }
