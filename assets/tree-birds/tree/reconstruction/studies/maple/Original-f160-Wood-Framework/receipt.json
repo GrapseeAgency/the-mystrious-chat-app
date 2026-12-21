@@ -1,0 +1,154 @@
+{
+  "scope": "Static unshifted young Maple f160 wood framework, seven original shafts and both established lateral arms. Stored pose before modifiers; no leaves, terrain, motion, native visibility or attachment, render, or app.",
+  "frame": 160,
+  "source_master_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "glb_bytes": 54076,
+  "glb_sha256": "746891df6c614126455353d94ace3fe790b3cdc11af04bfdf606dd7d79055fb6",
+  "source_extents_m": [
+    [
+      -0.057501137256622314,
+      -0.049164220690727234,
+      1.145736314356327e-05
+    ],
+    [
+      0.05286382511258125,
+      0.012521963566541672,
+      0.4114214777946472
+    ]
+  ],
+  "actors": [
+    {
+      "source_actor": "1c73bbb2b483902c68e1709e",
+      "vertices": 144,
+      "triangles": 284,
+      "position_sha256": "64f9755affeb5c7c03b41ce5f08fc0c9042e2bdb59a5db1ff7398abe126ebf48",
+      "positions_exact_to_published_f160": true,
+      "topology_exact_to_published_f136": false
+    },
+    {
+      "source_actor": "7928c7472851f08047bb4eff",
+      "vertices": 192,
+      "triangles": 380,
+      "position_sha256": "6aab6441d4f82d0e263d87cf8263c27e5981d7a3326c54ad1499057787fdd718",
+      "positions_exact_to_published_f160": true,
+      "topology_exact_to_published_f136": false
+    },
+    {
+      "source_actor": "69992a4c7c551935773bc78c",
+      "vertices": 192,
+      "triangles": 380,
+      "position_sha256": "96cc12bd0a579222c99b3ad8ae74c8bf61b9b37ec516843acee58b732fb1c676",
+      "positions_exact_to_published_f160": true,
+      "topology_exact_to_published_f136": true
+    },
+    {
+      "source_actor": "a6e2bf1a36d1bb3b1a094056",
+      "vertices": 192,
+      "triangles": 380,
+      "position_sha256": "96f7f5f8388b281c62d43e0e79354dbeb9b4a6c5420f8c8afeff70a0f2184374",
+      "positions_exact_to_published_f160": false,
+      "topology_exact_to_published_f136": false
+    },
+    {
+      "source_actor": "21eb96442b45c2013317a22b",
+      "vertices": 192,
+      "triangles": 380,
+      "position_sha256": "f28c0192303c4e0954ff37d65612a7c91fcb0795f79f8119593bcebf8be8b851",
+      "positions_exact_to_published_f160": false,
+      "topology_exact_to_published_f136": true
+    },
+    {
+      "source_actor": "2a5dfea0f101c753481dac3d",
+      "vertices": 192,
+      "triangles": 380,
+      "position_sha256": "7b4187e725d2675f4e7dbf1cdec612d955ab4fb415a3220d1d3f7ae9327fc444",
+      "positions_exact_to_published_f160": false,
+      "topology_exact_to_published_f136": true
+    },
+    {
+      "source_actor": "2e31c1cfebe2b7ef5cd29819",
+      "vertices": 192,
+      "triangles": 380,
+      "position_sha256": "612ede46f70a7bcb972d2f3dcdb33faaf54b851e7cf8026f8e6320656841b1b6",
+      "positions_exact_to_published_f160": false,
+      "topology_exact_to_published_f136": true
+    }
+  ],
+  "original_edge_seats": [
+    {
+      "child": "7928c7472851f08047bb4eff",
+      "parent": "1c73bbb2b483902c68e1709e",
+      "child_edges_all_and_strict": [
+        9,
+        6
+      ],
+      "reverse_edges_all_and_strict": [
+        0,
+        0
+      ]
+    },
+    {
+      "child": "69992a4c7c551935773bc78c",
+      "parent": "7928c7472851f08047bb4eff",
+      "child_edges_all_and_strict": [
+        5,
+        3
+      ],
+      "reverse_edges_all_and_strict": [
+        0,
+        0
+      ]
+    },
+    {
+      "child": "a6e2bf1a36d1bb3b1a094056",
+      "parent": "7928c7472851f08047bb4eff",
+      "child_edges_all_and_strict": [
+        16,
+        16
+      ],
+      "reverse_edges_all_and_strict": [
+        3,
+        3
+      ]
+    },
+    {
+      "child": "21eb96442b45c2013317a22b",
+      "parent": "69992a4c7c551935773bc78c",
+      "child_edges_all_and_strict": [
+        14,
+        8
+      ],
+      "reverse_edges_all_and_strict": [
+        0,
+        0
+      ]
+    },
+    {
+      "child": "2a5dfea0f101c753481dac3d",
+      "parent": "21eb96442b45c2013317a22b",
+      "child_edges_all_and_strict": [
+        16,
+        16
+      ],
+      "reverse_edges_all_and_strict": [
+        3,
+        3
+      ]
+    },
+    {
+      "child": "2e31c1cfebe2b7ef5cd29819",
+      "parent": "21eb96442b45c2013317a22b",
+      "child_edges_all_and_strict": [
+        10,
+        6
+      ],
+      "reverse_edges_all_and_strict": [
+        0,
+        0
+      ]
+    }
+  ],
+  "previous_wood_actor_overlap": [
+    "69992a4c7c551935773bc78c"
+  ]
+}
