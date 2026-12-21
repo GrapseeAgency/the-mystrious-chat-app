@@ -1,0 +1,426 @@
+{
+  "scope": "Detached original R11 same-palette slot01 static live vs dry leaf author recipe only; not a mounted leaf, appearance/render, Dawn, runtime or season simulation.",
+  "native_archive_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "portable_glb_commit": "18d1c1ad058e217a19a94ea41fb8d5ef5d0b338e",
+  "portable_glb_sha256": "1be5bab7b8e5949d579116287055ae38047af8908939d0c260e0115cf51be2c8",
+  "prototypes": [
+    {
+      "source": "Leaf · seven lobes · 01",
+      "native_slots": [
+        "Lamina | two surfaces; mottled pigment and translucent edges",
+        "Petiole • brick green",
+        "Fine palmate veins"
+      ],
+      "portable_node": 0
+    },
+    {
+      "source": "Windrow · 01",
+      "native_slots": [
+        "Windrows | a winter on the lawn",
+        "Windrows | faded petiole",
+        "Fine palmate veins"
+      ],
+      "portable_node": 1
+    }
+  ],
+  "all_source_face_counts_by_material_slot": [
+    525,
+    48,
+    49
+  ],
+  "portable_triangle_count_by_slot": [
+    945,
+    96,
+    98
+  ],
+  "shared_portable_triangle_slot_runs_slot_count": [
+    [
+      0,
+      945
+    ],
+    [
+      1,
+      96
+    ],
+    [
+      2,
+      98
+    ]
+  ],
+  "material_graph_dependency_evidence": [
+    {
+      "original_material": "Fine palmate veins",
+      "saved_viewport_rgba": [
+        0.1469999998807907,
+        0.1599999964237213,
+        0.05700000002980232,
+        1.0
+      ],
+      "node_shading_enabled": true,
+      "node_count": 3,
+      "stored_node_external_id_references": [],
+      "geometry_attribute_inputs": [],
+      "context_coordinate_nodes": [],
+      "material_or_graph_has_animdata": false
+    },
+    {
+      "original_material": "Lamina | two surfaces; mottled pigment and translucent edges",
+      "saved_viewport_rgba": [
+        0.5199999809265137,
+        0.23999999463558197,
+        0.0689999982714653,
+        1.0
+      ],
+      "node_shading_enabled": true,
+      "node_count": 175,
+      "stored_node_external_id_references": [],
+      "geometry_attribute_inputs": [
+        [
+          "Unchanging rest tissue coordinates",
+          "bladeRestFan",
+          0
+        ],
+        [
+          "Palette | living ribs",
+          "palmate_ray",
+          0
+        ],
+        [
+          "fg_after_break",
+          "fg_after_break",
+          2
+        ],
+        [
+          "sv_path",
+          "sv_path",
+          0
+        ],
+        [
+          "sv_bands",
+          "sv_bands",
+          0
+        ]
+      ],
+      "context_coordinate_nodes": [
+        [
+          "Object Info",
+          "ShaderNodeObjectInfo"
+        ],
+        [
+          "Texture Coordinate",
+          "ShaderNodeTexCoord"
+        ],
+        [
+          "Geometry",
+          "ShaderNodeNewGeometry"
+        ],
+        [
+          "Geometry.001",
+          "ShaderNodeNewGeometry"
+        ],
+        [
+          "Object Info.001",
+          "ShaderNodeObjectInfo"
+        ]
+      ],
+      "material_or_graph_has_animdata": true
+    },
+    {
+      "original_material": "Petiole • brick green",
+      "saved_viewport_rgba": [
+        0.125,
+        0.08699999749660492,
+        0.041999999433755875,
+        1.0
+      ],
+      "node_shading_enabled": true,
+      "node_count": 3,
+      "stored_node_external_id_references": [],
+      "geometry_attribute_inputs": [],
+      "context_coordinate_nodes": [],
+      "material_or_graph_has_animdata": false
+    },
+    {
+      "original_material": "Windrows | a winter on the lawn",
+      "saved_viewport_rgba": [
+        0.5199999809265137,
+        0.23999999463558197,
+        0.0689999982714653,
+        1.0
+      ],
+      "node_shading_enabled": true,
+      "node_count": 190,
+      "stored_node_external_id_references": [],
+      "geometry_attribute_inputs": [
+        [
+          "Unchanging rest tissue coordinates",
+          "bladeRestFan",
+          0
+        ],
+        [
+          "Palette | living ribs",
+          "palmate_ray",
+          0
+        ],
+        [
+          "windrow_days",
+          "windrow_days",
+          2
+        ],
+        [
+          "wr_shelter",
+          "wr_shelter",
+          2
+        ],
+        [
+          "sv_path",
+          "sv_path",
+          0
+        ],
+        [
+          "sv_bands",
+          "sv_bands",
+          0
+        ]
+      ],
+      "context_coordinate_nodes": [
+        [
+          "Object Info",
+          "ShaderNodeObjectInfo"
+        ],
+        [
+          "Texture Coordinate",
+          "ShaderNodeTexCoord"
+        ],
+        [
+          "Geometry",
+          "ShaderNodeNewGeometry"
+        ],
+        [
+          "Geometry.001",
+          "ShaderNodeNewGeometry"
+        ],
+        [
+          "Object Info.001",
+          "ShaderNodeObjectInfo"
+        ]
+      ],
+      "material_or_graph_has_animdata": true
+    },
+    {
+      "original_material": "Windrows | faded petiole",
+      "saved_viewport_rgba": [
+        0.125,
+        0.08699999749660492,
+        0.041999999433755875,
+        1.0
+      ],
+      "node_shading_enabled": true,
+      "node_count": 3,
+      "stored_node_external_id_references": [],
+      "geometry_attribute_inputs": [],
+      "context_coordinate_nodes": [],
+      "material_or_graph_has_animdata": false
+    }
+  ],
+  "source_context": {
+    "main_scene": "Maple | Between the Lobes",
+    "live_shape_main_frame": 2897,
+    "dry_fold_pose_metadata": 2612,
+    "identity": "Context markers/light are original source metadata only, not a light rig for the detached objects.",
+    "additional_late_or_named_markers": [
+      [
+        1881,
+        "First autumn",
+        false
+      ],
+      [
+        2596,
+        "Deep autumn | before release",
+        false
+      ],
+      [
+        2637,
+        "Winter",
+        false
+      ],
+      [
+        2705,
+        "AN | At the second pair",
+        false
+      ],
+      [
+        2706,
+        "Out beyond last year",
+        false
+      ],
+      [
+        2708,
+        "AN | The second leaf pair",
+        false
+      ],
+      [
+        2730,
+        "The next summer",
+        false
+      ],
+      [
+        2741,
+        "Renewal",
+        false
+      ],
+      [
+        2761,
+        "AO | Between leaf and wood",
+        false
+      ],
+      [
+        2764,
+        "AK | Summer wood",
+        false
+      ],
+      [
+        2772,
+        "AP | Paired points",
+        false
+      ],
+      [
+        2777,
+        "Amber above the bud",
+        false
+      ],
+      [
+        2799,
+        "A falling leaf uncovers the scar",
+        false
+      ],
+      [
+        2822,
+        "Winter at the last fork",
+        false
+      ],
+      [
+        2833,
+        "A first scale lifts",
+        false
+      ],
+      [
+        2839,
+        "Another shoot emerges",
+        false
+      ],
+      [
+        2846,
+        "Red flowers above the bank",
+        false
+      ],
+      [
+        2850,
+        "A young pair opens",
+        false
+      ],
+      [
+        2868,
+        "Three new pairs",
+        false
+      ],
+      [
+        2897,
+        "The green crown",
+        false
+      ],
+      [
+        2940,
+        "Next year in the axils",
+        false
+      ],
+      [
+        2940,
+        "The previous scene ended here",
+        false
+      ],
+      [
+        2958,
+        "Paired wings slip from the tree",
+        false
+      ],
+      [
+        2971,
+        "Old leaves colour and loosen",
+        false
+      ],
+      [
+        2999,
+        "Winter on the youngest wood",
+        false
+      ],
+      [
+        3013,
+        "The new apex stirs",
+        false
+      ],
+      [
+        3026,
+        "Small flowers under the red and green leaves",
+        false
+      ],
+      [
+        3041,
+        "The crown returns",
+        false
+      ],
+      [
+        3064,
+        "Winged fruit in the shade",
+        false
+      ],
+      [
+        3120,
+        "These leaves now have their own buds",
+        false
+      ]
+    ],
+    "october_clearing_light": {
+      "name": "October | clearing light",
+      "saved_base_light_data": {
+        "type": 1,
+        "r": 1.0,
+        "g": 0.9286777973175049,
+        "b": 0.7731401324272156,
+        "energy": 3.09032940864563,
+        "area_size": 0.25,
+        "area_sizey": 0.25,
+        "area_shape": 0
+      },
+      "stored_base_object_transform": {
+        "loc": [
+          -3.309999942779541,
+          0.7300000190734863,
+          4.929999828338623
+        ],
+        "rot": [
+          0.6023104786872864,
+          -8.032404252844572e-08,
+          -1.7878652811050415
+        ],
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "object_animation_present": true,
+      "light_animation_present": true,
+      "parented": false,
+      "constraints_present": false,
+      "context_metadata_only": true
+    },
+    "dawn_look_verified": false
+  },
+  "author_contract": {
+    "surfaces": "Keep two separate prototype meshes, each 694 vertices and 1139 triangles, with untouched local coordinates, exact existing NORMAL and PALMATE_RAY provenance. Do not weld or parent to tree.",
+    "preview_mode": "Assign these exact per-triangle original roles. Optionally copy their exact saved display swatches as viewport-only materials, disclose duplicate swatches, never pretend native shader color.",
+    "native_shader_mode": "HOLD without verified complete stored graph, camera/light/world state and required geometry attributes/runtimes. Do not synthesize.",
+    "context_mode": "Keep October/main markers as source annotations only. No assumed Dawn, dynamic auto season, or invented light rig."
+  }
+}

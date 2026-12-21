@@ -1,0 +1,38 @@
+{
+  "scope": "Static serialized editable leaf mesh, field, shader-free swatch and material role check; no native reopen.",
+  "blend_sha256": "af253fed587e6af182988ffdc837214460688288f178d064a90c10ef27c6a3e4",
+  "decoded_blend_sha256": "b592b1a6c007b7234348d00b3cda9c20fbca778d48bc6b69e7882e24291a82b6",
+  "decoded_blend_bytes": 552024,
+  "saved_original_viewport_swatches_exact": 5,
+  "material_indices_per_role_per_pose": [
+    945,
+    96,
+    98
+  ],
+  "per_leaf": [
+    {
+      "name": "Leaf · seven lobes · 01",
+      "positions": 694,
+      "triangles": 1139,
+      "original_slots": [
+        "Lamina | two surfaces; mottled pigment and translucent edges",
+        "Petiole • brick green",
+        "Fine palmate veins"
+      ],
+      "serialized_triangle_roles_sha256": "0248d6385d83411602d37a81ea80cc8961cd61da88756c9d1cdf67efb8ec5dd4",
+      "palmate_ray_f32_exact": true
+    },
+    {
+      "name": "Windrow · 01",
+      "positions": 694,
+      "triangles": 1139,
+      "original_slots": [
+        "Windrows | a winter on the lawn",
+        "Windrows | faded petiole",
+        "Fine palmate veins"
+      ],
+      "serialized_triangle_roles_sha256": "0248d6385d83411602d37a81ea80cc8961cd61da88756c9d1cdf67efb8ec5dd4",
+      "palmate_ray_f32_exact": true
+    }
+  ]
+}

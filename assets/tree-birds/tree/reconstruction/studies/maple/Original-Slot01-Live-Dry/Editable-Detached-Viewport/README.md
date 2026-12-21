@@ -1,0 +1,7 @@
+# Maple slot 01: editable detached live/dry leaf pair
+
+This small Blender 4.3.2 derivative has two distinct original prototypes from the matched source slot 01 GLB: the main f2897 live shape and the stored dry Windrow counterpart. They are detached specimens, not the same individual at two times. The two view layers isolate the live and dry specimens without repositioning either. Each mesh has 694 vertices and 1,139 triangles, including 945 blade, 96 petiole, and 98 vein triangles with the exact saved original per-face roles. Both preserve the native palmate-ray point field.
+
+Five original material names and stored viewport-display swatches are restored in their exact slots. **Procedural shaders are disabled.** Corresponding live and dry swatches can be equal, and these swatches are not native bark, autumn pigment, or surface-shader proof. No lighting, scene camera, mounted leaf, animation or render was authored. The manifest's original autumn metadata is reference only; it does not define a transplanted lighting or timing setup.
+
+The included author uses the pinned source GLB and manifest without opening any original Blender file. Saved geometry, triangle assignment, swatch values and serialized path hygiene were checked offline. The Blender file was not cold-reopened or rendered. Compressed artifact SHA-256: `af253fed587e6af182988ffdc837214460688288f178d064a90c10ef27c6a3e4` (120,077 bytes).
