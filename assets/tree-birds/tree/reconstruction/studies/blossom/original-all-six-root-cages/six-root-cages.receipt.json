@@ -1,0 +1,518 @@
+{
+  "artifact": {
+    "bytes": 44174,
+    "name": "Yoshino-R11-six-original-root-cages.obj",
+    "saved_obj_exact_position_and_polygon_readback": true,
+    "sha256": "017e00cf4d661afbb2f9ea61769616d5335a0b164569d6267c0e413dadb4c64b"
+  },
+  "contact_held_at_five_shoulders": true,
+  "graph_source_only": {
+    "shared_six_shoulders": {
+      "expansion": {
+        "feeds": [
+          "Math",
+          "Value_001"
+        ],
+        "source_frames": [
+          204,
+          337
+        ],
+        "source_response_range": [
+          0,
+          1
+        ]
+      },
+      "group": "Rootflare | seat the six original shoulders",
+      "sha256": "37725a8a956eaf3e4661a0429e5c36cc31d9afd0193c61566b3d7976a7543326",
+      "vertical_guide": {
+        "feeds": [
+          "Math.003",
+          "Value_001"
+        ],
+        "source_frames": [
+          127,
+          210
+        ],
+        "source_response_range": [
+          0,
+          1
+        ]
+      }
+    },
+    "trunk": {
+      "crease_relax_clock_link_retained": true,
+      "group": "Rootflare | true root shoulder profile",
+      "ramp": {
+        "feeds": [
+          "Vector Math.013",
+          "Scale"
+        ],
+        "source_frames": [
+          204,
+          337
+        ],
+        "source_response_range": [
+          0,
+          1
+        ]
+      },
+      "sha256": "39aa9b37884789cfecce73786907b2d97c8b074b5be3230d202f13224bc640b3"
+    }
+  },
+  "no_claim": "No evaluation of Geometry Nodes, subdivision, whole root anatomy, contact through the timeline, soil, materials, view or app.",
+  "objects": {
+    "Collar tongue 00": {
+      "faces": 58,
+      "obj_group": "Collar_tongue_00",
+      "original_rootflare_fields": {
+        "yd_flare_root_guide": {
+          "components": 1,
+          "count": 64,
+          "domain": "POINT",
+          "max": [
+            1.0
+          ],
+          "min": [
+            0.0
+          ],
+          "nonzero_elements": 32,
+          "original_array_sha256": "b948101a4578c354cc1ba9d9736570eaecbd149b4f75aae1fcb683a25a6a90a9"
+        },
+        "yd_flare_tongue_delta": {
+          "components": 3,
+          "count": 64,
+          "domain": "POINT",
+          "max": [
+            0.0,
+            0.009986205026507378,
+            0.06300000101327896
+          ],
+          "min": [
+            -0.04787641018629074,
+            -0.016558555886149406,
+            0.0
+          ],
+          "nonzero_elements": 92,
+          "original_array_sha256": "b4f0eeefc5ef371d2968f53b3b1d08ce350b62ba5a561c4aab98cc8a5ca7e181"
+        }
+      },
+      "vertex_f32_sha256": "e82644f7d1d5133c533d2d31fce06cd1f78ef0020eb4e1dc9f7a81054280b4f3",
+      "vertices": 64
+    },
+    "Collar tongue 01": {
+      "faces": 58,
+      "obj_group": "Collar_tongue_01",
+      "original_rootflare_fields": {
+        "yd_flare_root_guide": {
+          "components": 1,
+          "count": 64,
+          "domain": "POINT",
+          "max": [
+            1.0
+          ],
+          "min": [
+            0.0
+          ],
+          "nonzero_elements": 32,
+          "original_array_sha256": "b948101a4578c354cc1ba9d9736570eaecbd149b4f75aae1fcb683a25a6a90a9"
+        },
+        "yd_flare_tongue_delta": {
+          "components": 3,
+          "count": 64,
+          "domain": "POINT",
+          "max": [
+            0.009755090810358524,
+            0.0,
+            0.06300000101327896
+          ],
+          "min": [
+            -0.016322538256645203,
+            -0.05305902287364006,
+            0.0
+          ],
+          "nonzero_elements": 89,
+          "original_array_sha256": "d46c6a9f8417b73ada09bf8ca1d7cb49ed734ca3fe85e99847b4ee926ee38e08"
+        }
+      },
+      "vertex_f32_sha256": "31e60ab1987042e9b49df5ee864afa61733c4d3227f884c07ccd4e73dd74626b",
+      "vertices": 64
+    },
+    "Collar tongue 02": {
+      "faces": 58,
+      "obj_group": "Collar_tongue_02",
+      "original_rootflare_fields": {
+        "yd_flare_root_guide": {
+          "components": 1,
+          "count": 64,
+          "domain": "POINT",
+          "max": [
+            1.0
+          ],
+          "min": [
+            0.0
+          ],
+          "nonzero_elements": 32,
+          "original_array_sha256": "b948101a4578c354cc1ba9d9736570eaecbd149b4f75aae1fcb683a25a6a90a9"
+        },
+        "yd_flare_tongue_delta": {
+          "components": 3,
+          "count": 64,
+          "domain": "POINT",
+          "max": [
+            0.04299960657954216,
+            0.0,
+            0.06300000101327896
+          ],
+          "min": [
+            0.0,
+            -0.03603876382112503,
+            0.0
+          ],
+          "nonzero_elements": 92,
+          "original_array_sha256": "ddbd8adc90e46d7d0818a5f1a35130773fcb6e07ba29aaf0a5983bffb1a14345"
+        }
+      },
+      "vertex_f32_sha256": "8a5d9f841a274abc8d8bd5aaccb79107a7298e80ed29a73b57b1ecd2d6b9c167",
+      "vertices": 64
+    },
+    "Collar tongue 03": {
+      "faces": 58,
+      "obj_group": "Collar_tongue_03",
+      "original_rootflare_fields": {
+        "yd_flare_root_guide": {
+          "components": 1,
+          "count": 64,
+          "domain": "POINT",
+          "max": [
+            1.0
+          ],
+          "min": [
+            0.0
+          ],
+          "nonzero_elements": 32,
+          "original_array_sha256": "b948101a4578c354cc1ba9d9736570eaecbd149b4f75aae1fcb683a25a6a90a9"
+        },
+        "yd_flare_tongue_delta": {
+          "components": 3,
+          "count": 64,
+          "domain": "POINT",
+          "max": [
+            0.05269821360707283,
+            0.016249435022473335,
+            0.06300000101327896
+          ],
+          "min": [
+            0.0,
+            -0.010224749334156513,
+            0.0
+          ],
+          "nonzero_elements": 90,
+          "original_array_sha256": "1e654e3d61873b886f571b211b38ece514c0df501a1aac6d2482602067faade2"
+        }
+      },
+      "vertex_f32_sha256": "5a981fd054e0caf95651e0f3f860c614facd322c6fe357d8fd53ba5627e8efd6",
+      "vertices": 64
+    },
+    "Collar tongue 04": {
+      "faces": 58,
+      "obj_group": "Collar_tongue_04",
+      "original_rootflare_fields": {
+        "yd_flare_root_guide": {
+          "components": 1,
+          "count": 64,
+          "domain": "POINT",
+          "max": [
+            1.0
+          ],
+          "min": [
+            0.0
+          ],
+          "nonzero_elements": 32,
+          "original_array_sha256": "b948101a4578c354cc1ba9d9736570eaecbd149b4f75aae1fcb683a25a6a90a9"
+        },
+        "yd_flare_tongue_delta": {
+          "components": 3,
+          "count": 64,
+          "domain": "POINT",
+          "max": [
+            0.015320594422519207,
+            0.05219399929046631,
+            0.06300000101327896
+          ],
+          "min": [
+            -0.01003914326429367,
+            0.0,
+            0.0
+          ],
+          "nonzero_elements": 91,
+          "original_array_sha256": "6774381a0318c4e9481816faf5ea112578550e63a36de321ee47916a28d3bd05"
+        }
+      },
+      "vertex_f32_sha256": "ebe37ec444aa070805e9f428ee90261b60580cad1a20126b7366cbfda2196ba1",
+      "vertices": 64
+    },
+    "Collar tongue 05": {
+      "faces": 58,
+      "obj_group": "Collar_tongue_05",
+      "original_rootflare_fields": {
+        "yd_flare_root_guide": {
+          "components": 1,
+          "count": 64,
+          "domain": "POINT",
+          "max": [
+            1.0
+          ],
+          "min": [
+            0.0
+          ],
+          "nonzero_elements": 32,
+          "original_array_sha256": "b948101a4578c354cc1ba9d9736570eaecbd149b4f75aae1fcb683a25a6a90a9"
+        },
+        "yd_flare_tongue_delta": {
+          "components": 3,
+          "count": 64,
+          "domain": "POINT",
+          "max": [
+            0.0,
+            0.03836807981133461,
+            0.06300000101327896
+          ],
+          "min": [
+            -0.04107658565044403,
+            0.0,
+            0.0
+          ],
+          "nonzero_elements": 92,
+          "original_array_sha256": "80b28e126bd947db45cd550cbda1be29aa0f5ce43c7788cedc3d6f323ce8a633"
+        }
+      },
+      "vertex_f32_sha256": "073703d3f8b2dc92b3953bc70b812291ecab59c8929af72cd28b98f7bd461df8",
+      "vertices": 64
+    },
+    "TRUNK": {
+      "faces": 376,
+      "obj_group": "TRUNK",
+      "original_rootflare_fields": {
+        "crease_edge": {
+          "components": 1,
+          "count": 748,
+          "domain": "EDGE",
+          "max": [
+            0.9750000238418579
+          ],
+          "min": [
+            0.0
+          ],
+          "nonzero_elements": 154,
+          "original_array_sha256": "bde012388fb86b775c8f1089006ea9972efa74cfde639dfc991653d82d356e1c"
+        },
+        "yd_flare_cuff": {
+          "components": 1,
+          "count": 374,
+          "domain": "POINT",
+          "max": [
+            0.9399999976158142
+          ],
+          "min": [
+            0.0
+          ],
+          "nonzero_elements": 143,
+          "original_array_sha256": "12c66e9c9917c3be616129018510d633383d2daf544251424dbb986c85eb6497"
+        },
+        "yd_flare_edge_relax": {
+          "components": 1,
+          "count": 748,
+          "domain": "EDGE",
+          "max": [
+            0.7095364332199097
+          ],
+          "min": [
+            0.0
+          ],
+          "nonzero_elements": 22,
+          "original_array_sha256": "d57636bff2cd74050c4397654c00f4b1eebc8ffa9de1f22f68762a506117f8d0"
+        },
+        "yd_flare_lift": {
+          "components": 1,
+          "count": 374,
+          "domain": "POINT",
+          "max": [
+            0.03200000151991844
+          ],
+          "min": [
+            0.0
+          ],
+          "nonzero_elements": 165,
+          "original_array_sha256": "29ab65ec03879e36c98750d24cec5642ebba5e35da6268c977e0b3d45ae6a368"
+        },
+        "yd_flare_slot_a": {
+          "components": 1,
+          "count": 374,
+          "domain": "POINT",
+          "max": [
+            10
+          ],
+          "min": [
+            0
+          ],
+          "nonzero_elements": 130,
+          "original_array_sha256": "feb82e9c8ad620c0c257248e324e5294200b2af50491c3f99dda477aabde3161"
+        },
+        "yd_flare_slot_b": {
+          "components": 1,
+          "count": 374,
+          "domain": "POINT",
+          "max": [
+            10
+          ],
+          "min": [
+            0
+          ],
+          "nonzero_elements": 130,
+          "original_array_sha256": "739d37113444b0e67f234669ed58a81d800acef548670ad8b4b59c0a89d07081"
+        },
+        "yd_flare_span": {
+          "components": 1,
+          "count": 374,
+          "domain": "POINT",
+          "max": [
+            0.9996397495269775
+          ],
+          "min": [
+            0.0
+          ],
+          "nonzero_elements": 132,
+          "original_array_sha256": "bce6f9a171c13ea15372136697f131bac25cc4f48dfa02d8da20ddd42904e527"
+        }
+      },
+      "vertex_f32_sha256": "86cc9c1299c999641f24e1b785354833d078cbfd25d1eea16cafe3362338b229",
+      "vertices": 374
+    }
+  },
+  "position_basis": "exact original Blender XYZ; no rotation, translation, scale, join, or invented terrain",
+  "scope": "Exact static unmodified saved cages of one original trunk and six original root shoulders, separate parts.",
+  "source_commit": "c1730ce0712c385bc1778e29a13493690ae19f9a",
+  "source_master_sha256": "ebbbd3144909c9a2e656c332afa1f09de75bb9e6333f2da1fbd646edb5fd5053",
+  "stored_triangle_quad_contacts": {
+    "Collar tongue 00": {
+      "shoulder_to_trunk": {
+        "edge_face_pairs": 0,
+        "unique_edges": 0,
+        "zero_based_pairs": []
+      },
+      "status": "contact_unproven_in_stored_cage",
+      "trunk_to_shoulder": {
+        "edge_face_pairs": 0,
+        "unique_edges": 0,
+        "zero_based_pairs": []
+      }
+    },
+    "Collar tongue 01": {
+      "shoulder_to_trunk": {
+        "edge_face_pairs": 0,
+        "unique_edges": 0,
+        "zero_based_pairs": []
+      },
+      "status": "contact_unproven_in_stored_cage",
+      "trunk_to_shoulder": {
+        "edge_face_pairs": 0,
+        "unique_edges": 0,
+        "zero_based_pairs": []
+      }
+    },
+    "Collar tongue 02": {
+      "shoulder_to_trunk": {
+        "edge_face_pairs": 0,
+        "unique_edges": 0,
+        "zero_based_pairs": []
+      },
+      "status": "contact_unproven_in_stored_cage",
+      "trunk_to_shoulder": {
+        "edge_face_pairs": 0,
+        "unique_edges": 0,
+        "zero_based_pairs": []
+      }
+    },
+    "Collar tongue 03": {
+      "shoulder_to_trunk": {
+        "edge_face_pairs": 0,
+        "unique_edges": 0,
+        "zero_based_pairs": []
+      },
+      "status": "contact_unproven_in_stored_cage",
+      "trunk_to_shoulder": {
+        "edge_face_pairs": 0,
+        "unique_edges": 0,
+        "zero_based_pairs": []
+      }
+    },
+    "Collar tongue 04": {
+      "shoulder_to_trunk": {
+        "edge_face_pairs": 0,
+        "unique_edges": 0,
+        "zero_based_pairs": []
+      },
+      "status": "contact_unproven_in_stored_cage",
+      "trunk_to_shoulder": {
+        "edge_face_pairs": 0,
+        "unique_edges": 0,
+        "zero_based_pairs": []
+      }
+    },
+    "Collar tongue 05": {
+      "shoulder_to_trunk": {
+        "edge_face_pairs": 2,
+        "unique_edges": 1,
+        "zero_based_pairs": [
+          [
+            19,
+            27
+          ],
+          [
+            19,
+            30
+          ]
+        ]
+      },
+      "status": "stored_transverse_overlap",
+      "trunk_to_shoulder": {
+        "edge_face_pairs": 8,
+        "unique_edges": 8,
+        "zero_based_pairs": [
+          [
+            55,
+            6
+          ],
+          [
+            56,
+            6
+          ],
+          [
+            58,
+            6
+          ],
+          [
+            60,
+            6
+          ],
+          [
+            62,
+            6
+          ],
+          [
+            64,
+            6
+          ],
+          [
+            72,
+            6
+          ],
+          [
+            74,
+            6
+          ]
+        ]
+      }
+    }
+  }
+}
