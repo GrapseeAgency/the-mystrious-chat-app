@@ -1,0 +1,279 @@
+name: Yoshino R11 Profile f52 native image, read only
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/tree-r11-yoshino-native-f52-proof.yml]
+permissions:
+  contents: read
+concurrency:
+  group: tree-r11-native-visual-proof
+  cancel-in-progress: false
+jobs:
+  exact_yoshino_r11_f52:
+    if: github.event_name == 'push' && github.run_attempt == 1 && github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Checkout exact immutable published input
+        timeout-minutes: 3
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 'c1730ce0712c385bc1778e29a13493690ae19f9a'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/r11/blossom/Master/Yoshino-R11-Optional-Profile-AgeFit-NoRenderedGizmo.blend
+            /assets/tree-birds/tree/reconstruction/r11/blossom/Source/verify_profile_helper_fixed_native.py
+            /assets/tree-birds/tree/reconstruction/r10/blossom/Study/Profile-AgeFit/collect_native_profile_living_envelopes.py
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+      - name: Authenticate exact master and build pinned signed Debian Blender
+        timeout-minutes: 6
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/yoshino-r11-f52-native-proof"
+          mkdir -p "$base/input" "$base/docker" "$base/output"
+          test "$(git rev-parse HEAD)" = c1730ce0712c385bc1778e29a13493690ae19f9a
+          df="assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile"
+          master="assets/tree-birds/tree/reconstruction/r11/blossom/Master/Yoshino-R11-Optional-Profile-AgeFit-NoRenderedGizmo.blend"
+          helper="assets/tree-birds/tree/reconstruction/r10/blossom/Study/Profile-AgeFit/collect_native_profile_living_envelopes.py"
+          decoder="assets/tree-birds/tree/reconstruction/r11/blossom/Source/verify_profile_helper_fixed_native.py"
+          test "$(git hash-object --no-filters "$df")" = 0a8099dcdebbd979d68df66c19e1918063b63dbf
+          test "$(git hash-object --no-filters "$master")" = cd0cc84fbfa91dd4320850f58acd205375746313
+          test "$(stat -c %s "$master")" = 89299148
+          printf '%s  %s\n' 'ebbbd3144909c9a2e656c332afa1f09de75bb9e6333f2da1fbd646edb5fd5053' "$master" | sha256sum --check --strict
+          printf '%s  %s\n' 'c7b60653d5f873a1c942d6bf01ecb1df5580e69f9329c18bc4c68cdd8f838a5d' "$helper" | sha256sum --check --strict
+          printf '%s  %s\n' 'efc5cb9229b53069d036262f93abb4ae7629e30a4af3731ccbc9ec43d2f396fb' "$decoder" | sha256sum --check --strict
+          cp "$master" "$base/input/R11-Profile.blend"
+          cp "$helper" "$decoder" "$base/input/"
+          cp "$df" "$base/docker/Dockerfile"
+          cat >"$base/input/render_yoshino_r11_f52.py" <<'SOURCE_EXACT_F52'
+          """Read-only hosted f52 proof from the exact published Yoshino R11 Profile.
+          One native still; no geometry/material/light/source-file changes. Frame and
+          active camera are sampled from preserved authored options. No device claim.
+          """
+          import hashlib, json, math, sys
+          from pathlib import Path
+          
+          import bpy
+          import numpy as np
+          from bpy_extras.object_utils import world_to_camera_view
+          from mathutils import Vector
+          from collect_native_profile_living_envelopes import COLL, OMIT, kind, source_bound, mat
+          from verify_profile_helper_fixed_native import read as read_native_exr
+          
+          MASTER_SHA="ebbbd3144909c9a2e656c332afa1f09de75bb9e6333f2da1fbd646edb5fd5053"
+          CAMERA="Yoshino | Age-fit portrait companion"
+          SOURCE_COMMIT="c1730ce0712c385bc1778e29a13493690ae19f9a"
+          FRAME=52
+          W,H=390,844
+          BARK,LEAF,HELPER=27841,27842,27843
+          DIRECT={"TRUNK","Scion | extending apical tip","Nurse wood | annual extension and release"}
+          OWNER_COUNTS={"06 • Whip and scaffold foliage":17,
+                        "07 • Copper terminal flush":5,
+                        "Nurse wood | alternating serrate blades":35,
+                        "Spring extensions | leader and eight scaffolds":28}
+          EXPECTED_WOOD_TRIS=9780
+          SAFE_TITLE="Yoshino-R11-Profile-f52-Native"
+          
+          def require(ok,msg):
+              if not ok: raise ValueError(msg)
+          
+          def sha(p):
+              with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+          
+          def actual_census(scene,dg):
+              admitted={o.name:o for coll in COLL for o in bpy.data.collections[coll].all_objects
+                        if o.type=="MESH" and o.name in scene.objects and o.name!="Icosphere"
+                        and not any(k.casefold() in o.name.casefold() for k in OMIT)}
+              counts={};protos={};keys=set();excluded=[];cache={};dnames={};tri_count=0
+              for name,o in admitted.items():
+                  e=o.evaluated_get(dg)
+                  if e.hide_render or e.hide_viewport or abs(e.matrix_world.to_3x3().determinant())<1e-12:continue
+                  m=e.to_mesh()
+                  try:
+                      if not len(m.polygons):continue
+                      m.calc_loop_triangles(); n=len(m.loop_triangles)
+                      if not n:continue
+                      xyz=np.empty(len(m.vertices)*3,"f4");m.vertices.foreach_get("co",xyz)
+                      wm=mat(e.matrix_world);v=xyz.reshape((-1,3))@wm[:3,:3].T+wm[:3,3]
+                      ids=np.empty(n*3,"i4");m.loop_triangles.foreach_get("vertices",ids)
+                      faces=v[ids.reshape(-1,3)]
+                      cross=np.cross(faces[:,1]-faces[:,0],faces[:,2]-faces[:,0])
+                      active=np.einsum("ij,ij->i",cross,cross)>4e-12
+                      if kind(name) in {"leaf","bloom"}:active &= faces[:,:,2].max(axis=1)>.045
+                      if np.any(active):dnames[name]=int(np.count_nonzero(active));tri_count+=dnames[name]
+                  finally:e.to_mesh_clear()
+              require(set(dnames)==DIRECT and tri_count==EXPECTED_WOOD_TRIS,"Original direct woody actors/triangles differ")
+              for q in dg.object_instances:
+                  if not q.is_instance or q.parent is None:continue
+                  owner=q.parent.original.name; obj=q.object
+                  proto=obj.original.name
+                  box=source_bound(obj,cache)
+                  M=mat(q.matrix_world)
+                  if box is None or np.linalg.norm(M[:3,:3],ord="fro")<1e-7:continue
+                  if owner not in admitted:excluded.append((owner,proto));continue
+                  mid,rad=box
+                  top=(M[:3,:3]@mid+M[:3,3])[2]+np.abs(M[2,:3])@rad
+                  if kind(owner) in ("leaf","bloom") and top<=.045:
+                      excluded.append((owner,proto));continue
+                  key=(owner,proto,tuple(int(x) for x in q.persistent_id))
+                  require(key not in keys,"Duplicate native occurrence identity")
+                  keys.add(key);counts[owner]=counts.get(owner,0)+1
+                  protos.setdefault(proto,set()).add(owner)
+              require(counts==OWNER_COUNTS and len(keys)==85,"Active f52 instance census differs")
+              target={p for p,v in protos.items() if all(kind(n)=="leaf" for n in v)}
+              alias={p for p,v in protos.items() if any(kind(n)=="leaf" for n in v) and p not in target}
+              require(not alias and target and not (target & {p for _,p in excluded}),
+                      "Ambiguous native leaf prototype cannot be used as a visibility witness")
+              targets=target | {n for n in counts if kind(n)=="leaf"}
+              require(all(p in bpy.data.objects and bpy.data.objects[p].type=="MESH" for p in targets),
+                      "Actual leaf render controls missing")
+              return counts,dnames,sorted(targets)
+          
+          def evidence(path):
+              box,ch=read_native_exr(path)
+              require(box==[0,0,W-1,H-1],"EXR full native aperture differs")
+              def find(p,k=None):
+                  rows=[a for n,a in ch.items() if n.startswith("ViewLayer."+p+".") and (k is None or n.endswith("."+k))]
+                  require(len(rows)==1,"Bad native render channel: "+p+str(k))
+                  out=np.asarray(rows[0],dtype="f4")
+                  require(out.shape==(H,W),"Wrong native render channel plane")
+                  return out
+              ids=find("IndexOB");z=find("Depth");a=find("Combined","A")
+              r,g,b=(find("Combined",k) for k in ("R","G","B"))
+              require(np.all(np.isfinite(ids)) and np.all(ids==np.rint(ids)) and
+                      all(np.all(np.isfinite(x)) for x in (a,r,g,b)),"Nonfinite native source pixels")
+              luma=.2126*r+.7152*g+.0722*b
+              require(np.count_nonzero(ids==HELPER)==0,"Hidden rig helper entered authored f52 render")
+              def witness(label,threshold):
+                  p=(ids==label)
+                  q=p & np.isfinite(z) & (z>0.) & (z<1000.) & (a>.5) & (luma>.012)
+                  ys,xs=np.nonzero(q)
+                  require(len(xs)>=threshold,f"Insufficient true native lit/positive-depth ID pixels for {label}: {len(xs)}")
+                  box=[int(xs.min()),int(ys.min()),int(xs.max()),int(ys.max())]
+                  require(box[0]>1 and box[1]>1 and box[2]<W-2 and box[3]<H-2,
+                          "Positive control touches image edge")
+                  return {"num_raw_object_id_pixels":int(np.count_nonzero(p)),
+                          "num_lit_opaque_depth_pixels":len(xs),"bounds_top_left_xyxy":box,
+                          "positive_depth_min_max":[float(z[q].min()),float(z[q].max())],
+                          "raw_linear_luma_mean":float(luma[q].mean())}
+              return {"actual_rootstock":witness(BARK,40),"actual_owned_foliage":witness(LEAF,40),
+                      "rig_helper_native_pixels":0}
+          
+          def run(out):
+              src=Path(bpy.data.filepath)
+              require(bpy.app.version==(4,3,2) and src.stat().st_size==89299148 and sha(src)==MASTER_SHA,
+                      "Wrong published R11 master or native runtime")
+              scene=bpy.data.scenes["Fork / Portrait"];bpy.context.window.scene=scene
+              original=scene.camera; L=bpy.context.view_layer; r=scene.render
+              require(original.name=="Profile | 390 × 844" and scene.frame_current==203 and
+                      len(scene.view_layers)==1 and L.name=="ViewLayer" and not scene.use_nodes and
+                      scene.sequence_editor is None and not r.use_border and not r.film_transparent and
+                      not any(m.camera for m in scene.timeline_markers) and r.engine=="CYCLES" and
+                      (r.resolution_x,r.resolution_y,r.resolution_percentage,r.pixel_aspect_x,r.pixel_aspect_y)==(780,1688,50,1,1),
+                      "Published authored camera/scene invariants differ")
+              target=scene.objects[CAMERA]
+              require(target.type=="CAMERA" and target.data.type=="ORTHO" and scene.world,
+                      "Missing actual authored age-fit Profile camera or World")
+              helper=scene.objects["Icosphere"]; bark=scene.objects["TRUNK"]; bird=scene.objects["Articulated Common chaffinch"]
+              require(helper.hide_render and len(helper.data.vertices)==42 and bark.type=="MESH" and
+                      len([b for b in scene.objects["BirdAsset"].pose.bones if b.custom_shape==helper])==11,
+                      "Cannot authenticate non-plant render helper")
+              scene.frame_set(FRAME);scene.camera=target;L.update()
+              dg=bpy.context.evaluated_depsgraph_get()
+              e=target.evaluated_get(dg)
+              require(helper.evaluated_get(dg).hide_render and bird.evaluated_get(dg).hide_render,
+                      "Young authored visibility differs")
+              root=world_to_camera_view(scene,e,Vector((0.,0.,0.)))
+              require(abs(root.x-.5)<2e-6 and abs(root.y-.08575)<2e-6 and
+                      abs(e.data.ortho_scale-4.346498507967572)<5e-5 and
+                      (e.matrix_world.to_quaternion()@Vector((0,0,1))-original.matrix_world.to_quaternion()@Vector((0,0,1))).length<2e-6,
+                      "Previously calibrated f52 native optical witness differs")
+              counts,wood,targets=actual_census(scene,dg)
+              require(not {BARK,LEAF,HELPER}.intersection(o.pass_index for o in bpy.data.objects),
+                      "Native pass-index collisions")
+              bark.pass_index=BARK;helper.pass_index=HELPER
+              for n in targets:bpy.data.objects[n].pass_index=LEAF
+              # Render bookkeeping only. Original geometry, material/texture/attributes,
+              # camera properties, World, lights, exposure, look and ground are untouched.
+              L.use_pass_object_index=True;L.use_pass_z=True;L.pass_alpha_threshold=.5
+              r.use_compositing=False;r.use_sequencer=False;r.use_persistent_data=False;r.use_stamp=False
+              r.threads_mode="FIXED";r.threads=2
+              scene.cycles.device="CPU";scene.cycles.samples=32
+              scene.cycles.use_animated_seed=False;scene.cycles.seed=29
+              r.image_settings.file_format="OPEN_EXR_MULTILAYER";r.image_settings.color_depth="32";r.image_settings.exr_codec="NONE"
+              require(out.is_dir() and not list(out.iterdir()),"Dedicated empty staging folder required")
+              exr=out/"unadmitted-f52.exr";r.filepath=str(exr)
+              receipt={"scope":"Exact current R11 optional Profile camera, one native authored f52 juvenile still. "
+                               "Unmodified source/lighting/materials. Not photorealism approval, continuous growth, app, or device evidence.",
+                       "source_commit":SOURCE_COMMIT,"source_master_sha256":MASTER_SHA,"source_master_bytes":89299148,
+                       "frame":FRAME,"picture_px":[W,H],"authored_view_camera":target.name,"default_camera_at_read":original.name,
+                       "camera_matrix":[list(v) for v in e.matrix_world],"orthographic_scale_m":e.data.ortho_scale,
+                       "root_uv_depth":list(root),"native_woods":wood,"native_instance_owner_counts":counts,
+                       "foliage_native_control_names":targets,"world":scene.world.name,"cycles_cpu_samples":32,
+                       "exposure":scene.view_settings.exposure,"view_transform":scene.view_settings.view_transform,
+                       "shader_or_mesh_edits":False,"source_saved":False}
+              print("YOSHINO_F52_NATIVE_PREFLIGHT",json.dumps(receipt,sort_keys=True),flush=True)
+              require(bpy.ops.render.render(write_still=True,layer=L.name)=={"FINISHED"} and exr.is_file(),
+                      "The exact native render did not finish")
+              require(exr.stat().st_size<32*1024**2,"Raw pass above cap")
+              receipt["raw_native_pass_sha256"]=sha(exr)
+              receipt["controlled_native_pixels"]=evidence(exr)
+              r.image_settings.file_format="PNG";r.image_settings.color_mode="RGB";r.image_settings.color_depth="8"
+              png=out/(SAFE_TITLE+".png")
+              bpy.data.images["Render Result"].save_render(filepath=str(png),scene=scene)
+              require(png.is_file() and 0<png.stat().st_size<4000000 and sha(src)==MASTER_SHA,
+                      "Admitted PNG missing/oversized or source bytes changed")
+              receipt["png_sha256"]=sha(png);receipt["png_bytes"]=png.stat().st_size
+              with (out/(SAFE_TITLE+".receipt.json")).open("x",encoding="utf8") as f:
+                  json.dump(receipt,f,sort_keys=True,indent=2,allow_nan=False)
+              exr.unlink()
+              print("YOSHINO_F52_NATIVE_TECHNICAL_PASS_PENDING_HUMAN_REVIEW",receipt["png_sha256"],flush=True)
+          
+          if __name__=="__main__":
+              require(not sys.flags.optimize and len(sys.argv[sys.argv.index("--")+1:])==1,"Expected output folder only")
+              run(Path(sys.argv[-1]))
+          SOURCE_EXACT_F52
+          printf '%s  %s\n' '255374a3c01be18c9a22d5087698557393d705a5d3781d1555f7c8dc2621aaee' "$base/input/render_yoshino_r11_f52.py" | sha256sum --check --strict
+          docker build --platform linux/amd64 --tag exact-yoshino-r11-f52:trixie "$base/docker"
+      - name: Render one untouched authored f52 pose and admit only real native witnesses
+        timeout-minutes: 6
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/yoshino-r11-f52-native-proof"
+          total="$(awk '$1=="MemTotal:" {print $2}' /proc/meminfo)"
+          avail="$(awk '$1=="MemAvailable:" {print $2}' /proc/meminfo)"
+          test "$total" -ge 12582912 && test "$avail" -ge 11534336
+          printf 'YOSHINO_F52_HOST_KIB total=%s available=%s\n' "$total" "$avail"
+          runner=(docker run --rm --network none --platform linux/amd64 --read-only --memory=11g --memory-swap=11g
+            --cap-drop ALL --security-opt=no-new-privileges --user "$(id -u):$(id -g)"
+            --env HOME=/tmp --env TMPDIR=/tmp --env OPENBLAS_NUM_THREADS=1 --env OMP_NUM_THREADS=2
+            --env PYTHONDONTWRITEBYTECODE=1 --env PYTHONPATH=/input
+            --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=512m
+            --mount "type=bind,src=$base/input,dst=/input,readonly"
+            --mount "type=bind,src=$base/output,dst=/out" exact-yoshino-r11-f52:trixie)
+          "${runner[@]}" sh -euc '
+            test "$(dpkg-query -W blender | cut -f2)" = 4.3.2+dfsg-2
+            printf "%s  %s\n" "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4" /usr/bin/blender | sha256sum --check --strict
+            timeout --kill-after=12s 215s /usr/bin/blender --background --factory-startup --disable-autoexec -t 2 \
+              /input/R11-Profile.blend --python-exit-code 17 --python /input/render_yoshino_r11_f52.py -- /out
+          '
+          test "$(find "$base/output" -maxdepth 1 -type f | wc -l)" = 2
+          test -s "$base/output/Yoshino-R11-Profile-f52-Native.png"
+          test "$(stat -c %s "$base/output/Yoshino-R11-Profile-f52-Native.png")" -lt 4000000
+          test -s "$base/output/Yoshino-R11-Profile-f52-Native.receipt.json"
+          test "$(stat -c %s "$base/output/Yoshino-R11-Profile-f52-Native.receipt.json")" -le 32768
+          sha256sum "$base/output"/Yoshino-R11-Profile-f52-Native.*
+      - name: Preserve gated still and receipt in GitHub Actions for human review
+        timeout-minutes: 1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: yoshino-r11-f52-native-proof
+          path: |
+            ${{ runner.temp }}/yoshino-r11-f52-native-proof/output/Yoshino-R11-Profile-f52-Native.png
+            ${{ runner.temp }}/yoshino-r11-f52-native-proof/output/Yoshino-R11-Profile-f52-Native.receipt.json
+          if-no-files-found: error
+          retention-days: 7
