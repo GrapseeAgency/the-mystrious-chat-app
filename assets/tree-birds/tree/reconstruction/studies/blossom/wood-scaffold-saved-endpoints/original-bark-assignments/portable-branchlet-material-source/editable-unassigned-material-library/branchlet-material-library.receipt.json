@@ -1,0 +1,29 @@
+{
+  "artifact": {
+    "bytes": 114641,
+    "name": "Yoshino-R11-Detached-Branchlet-Material-Library.blend",
+    "sha256": "f4d3a7f90d3c1cc2886b63458d28f642ea83408e2e110f34018b10bf80be6515"
+  },
+  "clock": {
+    "fps": 24,
+    "fps_base": 1.0,
+    "not_bound_to_original_placement": true,
+    "original_frame_end": 1702,
+    "original_frame_start": 1,
+    "visible_or_procedural_parity_verified": false
+  },
+  "exact_keys": 30,
+  "graph_nodes_links": [
+    [
+      35,
+      43
+    ],
+    [
+      86,
+      120
+    ]
+  ],
+  "portable_source_sha256": "af2122140a502d66c369b0e6a0eb0ad293b870332351b251f34f9346cdc9f053",
+  "presave_rna_and_bez_handle_checks_passed": true,
+  "scope": "Unassigned source material only, no original/native append, geometry, render or parity claim."
+}

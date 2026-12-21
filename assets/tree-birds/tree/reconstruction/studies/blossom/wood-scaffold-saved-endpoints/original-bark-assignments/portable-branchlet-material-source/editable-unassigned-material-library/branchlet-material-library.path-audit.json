@@ -1,0 +1,35 @@
+{
+  "artifact_sha256": "f4d3a7f90d3c1cc2886b63458d28f642ea83408e2e110f34018b10bf80be6515",
+  "decoded_blend_sha256": "f9bc29f9362cf8ed85ce0766be9ece72508b647adae29e17af5a98d0821d2853",
+  "decoded_bytes": 949400,
+  "decoded_header": "BLENDER-v403",
+  "no_blender_open_or_asset_edit": true,
+  "path_fields_full_serialized_bytes": {
+    "FileGlobal.filename": [
+      {
+        "inline_field_bytes": 1024,
+        "whole_field_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      }
+    ],
+    "FileSelectParams.dir": [
+      {
+        "benign_fill_bytes_after_nul": 1086,
+        "inline_field_bytes": 1090,
+        "value": "//",
+        "whole_field_sha256": "91f36fd9a17732f8e5c10f1dde56c81a4622f1372d0209fc634d5852ce0b7bc1"
+      }
+    ],
+    "Scene.r.pic": {
+      "Yoshino R11 | original branchlet material library": {
+        "benign_fill_bytes_after_nul": 1020,
+        "inline_field_bytes": 1024,
+        "value": "//",
+        "whole_field_sha256": "175caf2af98b09b4f436c275f9acb1ef59afb0e42f56536734e8d8d3199e0178"
+      }
+    }
+  },
+  "scanned_managed_path_and_credential_patterns_absent": true,
+  "serialized_expected_scenes": [
+    "Yoshino R11 | original branchlet material library"
+  ]
+}

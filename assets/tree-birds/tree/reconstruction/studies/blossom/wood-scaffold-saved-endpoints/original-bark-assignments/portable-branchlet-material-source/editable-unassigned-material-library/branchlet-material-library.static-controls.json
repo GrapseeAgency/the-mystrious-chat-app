@@ -1,0 +1,28 @@
+{
+  "artifact_sha256": "f4d3a7f90d3c1cc2886b63458d28f642ea83408e2e110f34018b10bf80be6515",
+  "decoded_blend_bytes": 949400,
+  "decoded_blend_sha256": "f9bc29f9362cf8ed85ce0766be9ece72508b647adae29e17af5a98d0821d2853",
+  "exact_node_socket_link_and_authored_controls": true,
+  "graph_counts": [
+    [
+      35,
+      43
+    ],
+    [
+      86,
+      120
+    ]
+  ],
+  "no_original_append_geometry_or_render": "Material-only derivative custody, not visual parity",
+  "opened_with_blender": false,
+  "original_action_keys_and_handle_xy_sha256": "d167c6c9d31e297374e7ad3ab10e5fbe9efd11dc0860926cb8264ac73ea5399f",
+  "original_clock": {
+    "efra": 1702,
+    "frs_sec": 24,
+    "frs_sec_base": {
+      "little_endian_hex": "0000803f",
+      "value": 1.0
+    },
+    "sfra": 1
+  }
+}
