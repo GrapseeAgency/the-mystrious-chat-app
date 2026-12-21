@@ -5,6 +5,18 @@ struct UpdateSavedCopyVisit: Identifiable {
     let epoch: UUID
 }
 
+/// A confirmation applies only to the exact signed review the person saw.
+private struct SavedCopyDeleteReview: Equatable {
+    let visitID: UUID
+    let readID: UUID
+    let revision: Int64
+    let expires: ContinuousClock.Instant
+
+    func matches(visit: UUID, read: UUID, revision: Int64?, now: ContinuousClock.Instant) -> Bool {
+        visitID == visit && readID == read && self.revision == revision && now < expires
+    }
+}
+
 struct UpdatesSavedCopyReviewView:View {
     @ObservedObject var session:PulseSession
     let visit:UpdateSavedCopyVisit,onAbsent:(Bool)->Void
@@ -14,6 +26,9 @@ struct UpdatesSavedCopyReviewView:View {
     @State private var busy=true
     @State private var loading=UUID()
     @State private var problem:String?
+    @State private var deadline: ContinuousClock.Instant?
+    @State private var pendingDelete: SavedCopyDeleteReview?
+    @State private var showDelete = false
     @State private var clearing:Task<Void,Never>?
     private var current:Bool{phase == .active && session.ownsForegroundSignIn(session.api,epoch:visit.epoch)}
     private var readTaskID: String { loading.uuidString + (current ? "-active" : "-idle") }
@@ -38,7 +53,13 @@ struct UpdatesSavedCopyReviewView:View {
         .interactiveDismissDisabled(busy)
         .task(id: readTaskID) { await readSavedCopy() }
         .task(id: expiryTaskID) { await expireReview() }
-        .onDisappear { clearing?.cancel() }
+        .confirmationDialog("Delete the saved copy from your account?", isPresented: $showDelete, titleVisibility: .visible, presenting: pendingDelete) { review in
+            Button("Delete saved copy", role: .destructive) { confirmDeletion(review) }
+            Button("Keep saved copy", role: .cancel) { pendingDelete = nil }
+        } message: { _ in
+            Text("Only the saved account copy will be removed. The open editor and any published update will stay as they are.")
+        }
+        .onDisappear { dismissDeleteReview(); clearing?.cancel() }
     }
 
     private var reviewList: some View {
@@ -84,7 +105,7 @@ struct UpdatesSavedCopyReviewView:View {
 
     private func deleteSection(revision: Int64) -> some View {
         Section {
-            Button("Delete saved copy", role: .destructive) { clear(revision) }.disabled(!current || busy)
+            Button("Delete saved copy", role: .destructive) { reviewDeletion(revision) }.disabled(!current || busy)
             Text("Deleting this saved copy will not change the open editor or a published update.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
@@ -101,6 +122,8 @@ struct UpdatesSavedCopyReviewView:View {
     @MainActor
     private func readSavedCopy() async {
         let api = session.api
+        dismissDeleteReview()
+        deadline = nil
         proof = nil
         problem = nil
         busy = true
@@ -109,7 +132,10 @@ struct UpdatesSavedCopyReviewView:View {
             let receipt = try await api.readUpdateDraft()
             guard !Task.isCancelled, current, session.ownsForegroundSignIn(api, epoch: visit.epoch) else { return }
             busy = false
-            if receipt.draft == nil { onAbsent(false) } else { proof = receipt }
+            if receipt.draft == nil { onAbsent(false) } else {
+                deadline = ContinuousClock.now.advanced(by: .seconds(60))
+                proof = receipt
+            }
         } catch {
             if !Task.isCancelled, current {
                 busy = false
@@ -120,20 +146,45 @@ struct UpdatesSavedCopyReviewView:View {
 
     @MainActor
     private func expireReview() async {
-        guard !busy, let reviewed = proof else { return }
-        do { try await Task.sleep(nanoseconds: 60_000_000_000) } catch { return }
-        if current, !busy, proof?.revision == reviewed.revision {
+        guard !busy, let reviewed = proof, let expires = deadline else { return }
+        do { try await ContinuousClock().sleep(until: expires) } catch { return }
+        if current, !busy, proof?.revision == reviewed.revision, deadline == expires {
+            dismissDeleteReview()
+            deadline = nil
             proof = nil
             problem = "This review expired. Check the saved copy again."
         }
     }
 
-    private func clear(_ revision:Int64){
-        let api=session.api;guard current,!busy,proof?.revision==revision else{return}
+    private func dismissDeleteReview() {
+        showDelete = false
+        pendingDelete = nil
+    }
+
+    private func reviewDeletion(_ revision: Int64) {
+        guard current, !busy, proof?.draft != nil, proof?.revision == revision,
+              let deadline, ContinuousClock.now < deadline else { return }
+        pendingDelete = .init(visitID: visit.id, readID: loading, revision: revision, expires: deadline)
+        showDelete = true
+    }
+
+    private func stillReviewed(_ review: SavedCopyDeleteReview) -> Bool {
+        current && proof?.draft != nil && deadline == review.expires &&
+            review.matches(visit: visit.id, read: loading, revision: proof?.revision, now: .now)
+    }
+
+    private func confirmDeletion(_ review: SavedCopyDeleteReview) {
+        guard !busy, pendingDelete == review, stillReviewed(review) else { return }
+        dismissDeleteReview()
+        let api = session.api
+        let revision = review.revision
         busy=true;clearing=Task{@MainActor in
             do{
                 let pending=try await UpdatePublicationJournal.shared.pending(owner:api.userId,gateway:api.baseURL)
                 guard !Task.isCancelled,current,session.ownsForegroundSignIn(api,epoch:visit.epoch) else{return}
+                guard stillReviewed(review) else {
+                    busy=false;proof=nil;deadline=nil;problem="The review expired. Check the saved copy before deleting it.";return
+                }
                 if pending != nil{busy=false;proof=nil;problem="Return to the editor and check the pending send before changing a saved copy.";return}
                 try await api.clearReviewedUpdateDraft(expected:revision)
                 guard !Task.isCancelled,current,session.ownsForegroundSignIn(api,epoch:visit.epoch) else{return}
