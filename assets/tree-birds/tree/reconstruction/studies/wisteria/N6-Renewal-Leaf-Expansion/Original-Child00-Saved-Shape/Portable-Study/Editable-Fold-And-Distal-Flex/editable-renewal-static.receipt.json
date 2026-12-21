@@ -1,0 +1,80 @@
+{
+  "asset": "Wisteria-Renewal00-Editable-Saved-Fold-and-Distal-Flex.blend",
+  "bytes": 619728,
+  "sha256": "06681491c3cb5b5f7b1fb427f848c678d7e738f1254e6497335cdb047bad3e35",
+  "source_portable_sha256": "dff3ec36df457c8c9cda55d5cc3bd2d1bf17fbcfde089240dec735f310ad07cc",
+  "key_owner": "single detached Mesh relative shape-key datablock",
+  "curves": [
+    {
+      "shape": "Folded primordium (saved)",
+      "keys": 383,
+      "x_frame_y_weight_sha256": "5fc3df63b4dc61504b55b16e2c33b003e2910f24554d4414ae7ab40e7032056e",
+      "min_weight": 0.0,
+      "max_weight": 1.0,
+      "interpolation": "LINEAR"
+    },
+    {
+      "shape": "Air · distal flex (saved)",
+      "keys": 383,
+      "x_frame_y_weight_sha256": "3f12a57efd3e93affbf5a3f5ef419d3e2d4d8232013e61938665415249425272",
+      "min_weight": -0.5448670387268066,
+      "max_weight": 0.999988853931427,
+      "interpolation": "LINEAR"
+    }
+  ],
+  "shapes": [
+    {
+      "name": "Full form (saved basis)",
+      "slider": [
+        0.0,
+        1.0
+      ],
+      "saved_coordinate_array_sha256": "06f738706fc8d7c42199a3be8d08ec503a102fdfe6976b1fd12419312327b276"
+    },
+    {
+      "name": "Folded primordium (saved)",
+      "slider": [
+        0.0,
+        1.0
+      ],
+      "saved_coordinate_array_sha256": "722e7627d66513d9688f0028cb206e2c5ec0a85dc4c2c1fa88e34ab3d3d9bb2d"
+    },
+    {
+      "name": "Air · distal flex (saved)",
+      "slider": [
+        -1.0,
+        1.0
+      ],
+      "saved_coordinate_array_sha256": "37e806a247e62a6d2684a9faae418776a2cc518c7e69764f22d319370c94e380"
+    }
+  ],
+  "geometry": {
+    "exact_shared_vertex_and_role_indices": true,
+    "vertices": 1102,
+    "triangles_by_role": [
+      952,
+      772
+    ]
+  },
+  "closest_interval_frames": 0.00033283233642578125,
+  "frame_interval": [
+    0.0,
+    81.528564453125
+  ],
+  "fps": 30,
+  "serialized_browser_directory": {
+    "field_bytes": 1090,
+    "sha256": "91f36fd9a17732f8e5c10f1dde56c81a4622f1372d0209fc634d5852ce0b7bc1",
+    "benign_tail_bytes": 1086
+  },
+  "serialized_render_path": {
+    "field_bytes": 1024,
+    "sha256": "175caf2af98b09b4f436c275f9acb1ef59afb0e42f56536734e8d8d3199e0178",
+    "benign_tail_bytes": 1020
+  },
+  "fileglobal_filename_all_zero": true,
+  "whole_file_private_path_credential_scan": true,
+  "master_opened": false,
+  "rendered": false,
+  "cold_reopened": false
+}
