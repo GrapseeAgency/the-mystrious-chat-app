@@ -1,0 +1,115 @@
+{
+  "scope": "Original Maple upper fork, origin f128 and f136 discrete pre-modifier shape samples. Separate poses, no tween, mesh foliage, soil, native render, or contact after modifiers.",
+  "source_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "glb_sha256": "1248ccb3e5842591d09518a22859941f47ad4fc0efa496799be67e4c1e95e03f",
+  "glb_bytes": 65544,
+  "leader_z_increment_mm": 26.86464786529541,
+  "poses": [
+    {
+      "frame": 128,
+      "seats": [
+        {
+          "child": "21eb96442b45c2013317a22b",
+          "parent": "69992a4c7c551935773bc78c",
+          "original_edges_child_to_parent": 14,
+          "strict_child_to_parent": 10,
+          "original_edges_parent_to_child": 0,
+          "strict_parent_to_child": 0
+        },
+        {
+          "child": "2a5dfea0f101c753481dac3d",
+          "parent": "21eb96442b45c2013317a22b",
+          "original_edges_child_to_parent": 16,
+          "strict_child_to_parent": 16,
+          "original_edges_parent_to_child": 5,
+          "strict_parent_to_child": 5
+        },
+        {
+          "child": "2e31c1cfebe2b7ef5cd29819",
+          "parent": "21eb96442b45c2013317a22b",
+          "original_edges_child_to_parent": 10,
+          "strict_child_to_parent": 10,
+          "original_edges_parent_to_child": 0,
+          "strict_parent_to_child": 0
+        }
+      ],
+      "lateral_tip_z_mm": 342.61974692344666,
+      "leader_tip_z_mm": 384.54800844192505,
+      "meshes": {
+        "69992a4c7c551935773bc78c": {
+          "vertices": 192,
+          "triangles": 380,
+          "raw_position_sha256": "38f0abcfc7fb20f24956426c6b9f670ab911d52c628816daac3ff7c960f5fc78"
+        },
+        "21eb96442b45c2013317a22b": {
+          "vertices": 192,
+          "triangles": 380,
+          "raw_position_sha256": "eccf7935a4616ef0a5aaa7d333364cee1f615cae2d50b464bbdddf6106270ba3"
+        },
+        "2a5dfea0f101c753481dac3d": {
+          "vertices": 192,
+          "triangles": 380,
+          "raw_position_sha256": "8db05596c80b14df9fa530c70de22c09e5784525b148f9c207edd7664ad80308"
+        },
+        "2e31c1cfebe2b7ef5cd29819": {
+          "vertices": 192,
+          "triangles": 380,
+          "raw_position_sha256": "3b260e7f1fe613ae2474345973cbf221a3de06b48c5d09cd2709f1baae06c580"
+        }
+      }
+    },
+    {
+      "frame": 136,
+      "seats": [
+        {
+          "child": "21eb96442b45c2013317a22b",
+          "parent": "69992a4c7c551935773bc78c",
+          "original_edges_child_to_parent": 12,
+          "strict_child_to_parent": 10,
+          "original_edges_parent_to_child": 0,
+          "strict_parent_to_child": 0
+        },
+        {
+          "child": "2a5dfea0f101c753481dac3d",
+          "parent": "21eb96442b45c2013317a22b",
+          "original_edges_child_to_parent": 16,
+          "strict_child_to_parent": 16,
+          "original_edges_parent_to_child": 3,
+          "strict_parent_to_child": 3
+        },
+        {
+          "child": "2e31c1cfebe2b7ef5cd29819",
+          "parent": "21eb96442b45c2013317a22b",
+          "original_edges_child_to_parent": 10,
+          "strict_child_to_parent": 7,
+          "original_edges_parent_to_child": 0,
+          "strict_parent_to_child": 0
+        }
+      ],
+      "lateral_tip_z_mm": 342.6312208175659,
+      "leader_tip_z_mm": 411.41265630722046,
+      "meshes": {
+        "69992a4c7c551935773bc78c": {
+          "vertices": 192,
+          "triangles": 380,
+          "raw_position_sha256": "6fe4ebb163bcbd1e48a7724cbf68dcc379d4647ec45e58e1cf9d02de87374da2"
+        },
+        "21eb96442b45c2013317a22b": {
+          "vertices": 192,
+          "triangles": 380,
+          "raw_position_sha256": "36f401f621f8c74b23c67fbcf986052650b079a5479fcc9121ef87e1bf6f92cd"
+        },
+        "2a5dfea0f101c753481dac3d": {
+          "vertices": 192,
+          "triangles": 380,
+          "raw_position_sha256": "aae9c7a287987cb083611835e011402e9b63e42992c96a7bf41e7a4b4f31414d"
+        },
+        "2e31c1cfebe2b7ef5cd29819": {
+          "vertices": 192,
+          "triangles": 380,
+          "raw_position_sha256": "2492c6162f1eec2c09fc3a7b832804e47bd1058a0b1d5a9cfbcfcb82f9ff45c9"
+        }
+      }
+    }
+  ]
+}
