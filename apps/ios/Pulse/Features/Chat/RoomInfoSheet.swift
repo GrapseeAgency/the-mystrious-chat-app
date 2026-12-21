@@ -38,6 +38,8 @@ struct RoomInfoSheet: View {
 
     @Environment(\.pulseBotanicalTheme) private var season
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var profileTextSize
+    private var compactIdentityRhythm: Bool { !profileTextSize.isAccessibilitySize }
     private var seasonal: Bool { season.usesSeasonalChatChrome }
     private var contactInk: Color { seasonal ? .white : PulseSoftSurface.ink }
     private var contactQuiet: Color { seasonal ? .white.opacity(0.77) : PulseSoftSurface.quiet }
@@ -95,8 +97,10 @@ struct RoomInfoSheet: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                profileTopBar
+            // The two edge actions retain their full targets above the portrait.
+            // Only the loaded, non-accessibility portrait can enter that quiet space.
+            VStack(spacing: phase == .loaded && detail != nil && compactIdentityRhythm ? -6 : 0) {
+                profileTopBar.zIndex(1)
                 Group {
                     switch phase {
                     case .loading:
@@ -286,7 +290,7 @@ struct RoomInfoSheet: View {
         ScrollView {
             VStack(spacing: 12) {
                 identityCard(detail)
-                    .padding(.bottom, 6)
+                    .padding(.bottom, compactIdentityRhythm ? 3 : 6)
                 if let roomModel {
                     RoomSharedPhotoSection(model: roomModel, session: session, prefs: prefs,
                         conversationId: conversation.id, referenceLayout: true, sharedGroups: { verifiedGroupCount })
@@ -332,7 +336,8 @@ struct RoomInfoSheet: View {
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 10)
+        .padding(.top, compactIdentityRhythm ? 0 : 10)
+        .padding(.bottom, compactIdentityRhythm ? 5 : 10)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("native-chat-contact-identity")
     }
@@ -342,7 +347,7 @@ struct RoomInfoSheet: View {
             .buttonStyle(.plain)
             .padding(.horizontal, 12)
             .padding(.vertical, 2)
-            .background(contactMaterial, in: RoundedRectangle(cornerRadius: 19, style: .continuous))
+            .background(contactMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
     private var photoDownloadValue: String {
@@ -434,7 +439,30 @@ struct RoomInfoSheet: View {
     }
 
     private func profileRow(_ title: String, icon: ChatInk, value: String? = nil, chevron: Bool = true) -> some View {
-        ChatMetadataRow(title: title, glyph: icon, detail: value, chevron: chevron)
+        // A single panel carries the actions, as in the contact reference.
+        // The actual Button, Menu and Toggle own all accessibility and state.
+        HStack(spacing: 10) {
+            icon.glyph(17)
+                .foregroundStyle(contactQuiet)
+                .frame(width: 24, height: 31)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.subheadline.weight(.medium))
+                    .fixedSize(horizontal: false, vertical: true)
+                if let value {
+                    Text(value)
+                        .font(.caption)
+                        .foregroundStyle(contactQuiet)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Spacer(minLength: 4)
+            if chevron { ChatInk.chevronRight.glyph(12).foregroundStyle(contactQuiet) }
+        }
+        .foregroundStyle(contactInk)
+        .padding(.vertical, 3)
+        .frame(minHeight: 50)
+        .contentShape(Rectangle())
     }
 
     private func mutePresetRow(_ label: String, preset: String) -> some View {
