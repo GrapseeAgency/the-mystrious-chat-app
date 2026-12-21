@@ -18,14 +18,13 @@ def git(*argv):
 manifest=json.loads((D/"manifest.json").read_text())
 assert os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("GITHUB_REF")==BRANCH
 FIRST_QA_COMMIT="2400745d65f14cd696f34194fe2634dd9c842b0d"
-SPARSE_QA_COMMIT="c7577cd8683346f3c749e5f2c4eb8af9cdc57bc1"
 assert os.environ["GITHUB_SHA"]==git("rev-parse","HEAD")
-assert git("rev-parse","HEAD^")==SPARSE_QA_COMMIT
-assert git("rev-parse","HEAD^^")==FIRST_QA_COMMIT and git("rev-parse","HEAD^^^")==BASE
-assert set(git("diff","--name-only","HEAD^","HEAD").splitlines()) == {
+assert git("rev-parse",FIRST_QA_COMMIT+"^")==BASE
+assert subprocess.run(["git","-C",str(ROOT),"merge-base","--is-ancestor",FIRST_QA_COMMIT,"HEAD"]).returncode==0
+assert set(git("diff","--name-only",FIRST_QA_COMMIT,"HEAD").splitlines()) == {
     ".github/workflows/android-phone-resize-evidence.yml",
     "qa/android-phone-resize/prepare.py",
-}, "Unexpected change relative to the already verified screenshot candidate."
+}, "Unexpected change relative to the verified screenshot candidate."
 assert not git("status","--porcelain")
 for path, expected in manifest["product_pins"].items():
     assert sha_file((ROOT/path).read_bytes())==expected, f"Exact product pin mismatch: {path}"
