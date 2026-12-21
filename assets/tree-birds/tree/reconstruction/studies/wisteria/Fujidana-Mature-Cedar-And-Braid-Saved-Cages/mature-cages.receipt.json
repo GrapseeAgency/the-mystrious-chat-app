@@ -1,0 +1,1236 @@
+{
+  "asset": "Wisteria-Mature-Cedar-and-Braid-Saved-Cages.glb",
+  "bytes": 336104,
+  "sha256": "d8c6724f261f56ef753c5298222eb9464b8823bb26dc243b106e75d8f5e4e1f6",
+  "source": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "authored_enabled_reference": 832.0,
+  "selected_source_objects": 35,
+  "original_vertices": 12924,
+  "original_polygons": 17096,
+  "portable_triangles": 25708,
+  "cedar_subassembly_members": {
+    "cedar upright": 4,
+    "long mortised header": 2,
+    "upright cross head": 2,
+    "upper batten": 6,
+    "raised bearing": 10,
+    "seated knee": 8
+  },
+  "mature_braid_actor_count": 3,
+  "objects": {
+    "A · Wisteria | Root collar": {
+      "source_mesh": "stem triangle operand.001",
+      "role": "Kioku • sap through silvered grain",
+      "vertices": 4270,
+      "source_polygons": 8536,
+      "export_triangles": 8536,
+      "basis_key_if_any": null,
+      "positions_SHA256": "32d7cf1993561e430d1bfd1b7f30aee3a86a938b83ce0ef80776fa4f87090a27",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          527.0,
+          0.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · cedar upright 1.1": {
+      "source_mesh": "Fujidana · cedar upright 1.1",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "083342cdec17eb6eb63a9f0408780425985ce08ceb68f426bd806d4c8f3de0b7",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -1.850000023841858,
+        0.3199999928474426,
+        2.1044700145721436
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · cedar upright 1.2": {
+      "source_mesh": "Fujidana · cedar upright 1.2",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "083342cdec17eb6eb63a9f0408780425985ce08ceb68f426bd806d4c8f3de0b7",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -1.850000023841858,
+        1.0199999809265137,
+        2.1044700145721436
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · cedar upright 2.1": {
+      "source_mesh": "Fujidana · cedar upright 2.1",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "6d7b45b0924d41b30ea7841b80e035613e5e7e1b278cbed815efb072082d0501",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        0.38999998569488525,
+        0.3199999928474426,
+        1.6676698923110962
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · cedar upright 2.2": {
+      "source_mesh": "Fujidana · cedar upright 2.2",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "6d7b45b0924d41b30ea7841b80e035613e5e7e1b278cbed815efb072082d0501",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        0.38999998569488525,
+        1.0199999809265137,
+        1.6676698923110962
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · long mortised header 1": {
+      "source_mesh": "Fujidana · long mortised header 1",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "fbfb003c7e658664219226dac1d11f28493248961fb21f3cf3fb0780dcc7c6a0",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -0.7400000095367432,
+        0.3199999928474426,
+        3.80403995513916
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        0.39895325899124146,
+        0.58381187915802,
+        0.5838118195533752,
+        0.3989531993865967
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · long mortised header 2": {
+      "source_mesh": "Fujidana · long mortised header 2",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "fbfb003c7e658664219226dac1d11f28493248961fb21f3cf3fb0780dcc7c6a0",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -0.7400000095367432,
+        1.0199999809265137,
+        3.80403995513916
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        0.39895325899124146,
+        0.58381187915802,
+        0.5838118195533752,
+        0.3989531993865967
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · raised bearing 1.1": {
+      "source_mesh": "Fujidana · raised bearing 1.1",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "bd7435e39be2c141533713f8bf87a3169b61e6fb66306e2a873873bcfc41288d",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -1.659999966621399,
+        0.3199999928474426,
+        4.516270637512207
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · raised bearing 1.2": {
+      "source_mesh": "Fujidana · raised bearing 1.2",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "bd7435e39be2c141533713f8bf87a3169b61e6fb66306e2a873873bcfc41288d",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -1.659999966621399,
+        1.0199999809265137,
+        4.516270637512207
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · raised bearing 2.1": {
+      "source_mesh": "Fujidana · raised bearing 2.1",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "f9d0dbd4e4c0559e3d51e49317cd37d7b53e8b70c805fbe7e570252dc1be7294",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -1.25,
+        0.3199999928474426,
+        4.359510898590088
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · raised bearing 2.2": {
+      "source_mesh": "Fujidana · raised bearing 2.2",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "f9d0dbd4e4c0559e3d51e49317cd37d7b53e8b70c805fbe7e570252dc1be7294",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -1.25,
+        1.0199999809265137,
+        4.359510898590088
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · raised bearing 3.1": {
+      "source_mesh": "Fujidana · raised bearing 3.1",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "9ff8cdfaad0aa130f3790c81f07df39599fd76b3e8071ce30dda4629a87dadcb",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -0.8299999833106995,
+        0.3199999928474426,
+        4.168692111968994
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · raised bearing 3.2": {
+      "source_mesh": "Fujidana · raised bearing 3.2",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "9ff8cdfaad0aa130f3790c81f07df39599fd76b3e8071ce30dda4629a87dadcb",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -0.8299999833106995,
+        1.0199999809265137,
+        4.168692111968994
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · raised bearing 4.1": {
+      "source_mesh": "Fujidana · raised bearing 4.1",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "20cec02dce78582d3a01f1b0613532fa4603ccc771ea8c5f94a283a397453f4f",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -0.4099999964237213,
+        0.3199999928474426,
+        3.974331855773926
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        0.9999999403953552
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · raised bearing 4.2": {
+      "source_mesh": "Fujidana · raised bearing 4.2",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "20cec02dce78582d3a01f1b0613532fa4603ccc771ea8c5f94a283a397453f4f",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -0.4099999964237213,
+        1.0199999809265137,
+        3.974331855773926
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        0.9999999403953552
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · raised bearing 6.1": {
+      "source_mesh": "Fujidana · raised bearing 6.1",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "574a77b1c934c820590338c6854cd1421ea4173c1c872f6af6573e5e10ee9f96",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        0.30000001192092896,
+        0.3199999928474426,
+        3.6337199211120605
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · raised bearing 6.2": {
+      "source_mesh": "Fujidana · raised bearing 6.2",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "574a77b1c934c820590338c6854cd1421ea4173c1c872f6af6573e5e10ee9f96",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        0.30000001192092896,
+        1.0199999809265137,
+        3.6337199211120605
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · seated knee 1.1.0.1": {
+      "source_mesh": "Fujidana · seated knee 1.1.0.1",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "e9a3e2f716c2c26f8a2aab1a8ddcc743e460863a19a003cca683113124775874",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -1.850000023841858,
+        0.5099999904632568,
+        3.9294400215148926
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -4.170134459968722e-08,
+        1.3102799734099335e-08,
+        0.29975712299346924,
+        0.9540156126022339
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · seated knee 1.1.1.0": {
+      "source_mesh": "Fujidana · seated knee 1.1.1.0",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "1e1f0813b2d9c5b34f160383243db11a4882879d45557eeabec3348d9ccc0427",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -1.6150000095367432,
+        0.3199999928474426,
+        3.837790012359619
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        0.6344056725502014,
+        0.3122970759868622,
+        0.3122970461845398,
+        0.6344056129455566
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · seated knee 1.2.0.-1": {
+      "source_mesh": "Fujidana · seated knee 1.2.0.-1",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "e9a3e2f716c2c26f8a2aab1a8ddcc743e460863a19a003cca683113124775874",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -1.850000023841858,
+        0.8299999833106995,
+        3.9294400215148926
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        0.9540155529975891,
+        0.29975712299346924,
+        0.0,
+        0.0
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · seated knee 1.2.1.0": {
+      "source_mesh": "Fujidana · seated knee 1.2.1.0",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "1e1f0813b2d9c5b34f160383243db11a4882879d45557eeabec3348d9ccc0427",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -1.6150000095367432,
+        1.0199999809265137,
+        3.837790012359619
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        0.6344056725502014,
+        0.3122970759868622,
+        0.3122970461845398,
+        0.6344056129455566
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · seated knee 2.1.-1.0": {
+      "source_mesh": "Fujidana · seated knee 2.1.-1.0",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "a6336a34413170b46edc7a865c12516b4d6028b0a9918ebff298f9839a04a112",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        0.1550000011920929,
+        0.3199999928474426,
+        3.1474897861480713
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        0.6782751679420471,
+        0.1998569518327713,
+        -0.19985687732696533,
+        -0.6782751083374023
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · seated knee 2.1.0.1": {
+      "source_mesh": "Fujidana · seated knee 2.1.0.1",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "d9350b8f88ab47ac9ef386dac3cdbcc56e9251b8c13231c473067be567dda26d",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        0.38999998569488525,
+        0.5099999904632568,
+        3.055839776992798
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -4.170134104697354e-08,
+        1.3102806839526693e-08,
+        0.299757182598114,
+        0.9540154933929443
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · seated knee 2.2.-1.0": {
+      "source_mesh": "Fujidana · seated knee 2.2.-1.0",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "a6336a34413170b46edc7a865c12516b4d6028b0a9918ebff298f9839a04a112",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        0.1550000011920929,
+        1.0199999809265137,
+        3.1474897861480713
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        0.6782751679420471,
+        0.1998569518327713,
+        -0.19985687732696533,
+        -0.6782751083374023
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · seated knee 2.2.0.-1": {
+      "source_mesh": "Fujidana · seated knee 2.2.0.-1",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "d9350b8f88ab47ac9ef386dac3cdbcc56e9251b8c13231c473067be567dda26d",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        0.38999998569488525,
+        0.8299999833106995,
+        3.055839776992798
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        0.9540154933929443,
+        0.2997572720050812,
+        0.0,
+        0.0
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · upper batten 1": {
+      "source_mesh": "Fujidana · upper batten 1",
+      "role": "Fujidana · split cedar end",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "861114628ba5ec63d36b72c8f9ac59ba64fcef8ddee73c7e75f0131d055de6aa",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -1.659999966621399,
+        0.3199999928474426,
+        4.8337016105651855
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -3.0908619663705394e-08,
+        3.0908619663705394e-08,
+        0.7071067690849304,
+        0.7071067690849304
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · upper batten 2": {
+      "source_mesh": "Fujidana · upper batten 2",
+      "role": "Fujidana · split cedar end",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "861114628ba5ec63d36b72c8f9ac59ba64fcef8ddee73c7e75f0131d055de6aa",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -1.25,
+        0.3199999928474426,
+        4.680081844329834
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -3.0908619663705394e-08,
+        3.0908619663705394e-08,
+        0.7071067690849304,
+        0.7071067690849304
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · upper batten 3": {
+      "source_mesh": "Fujidana · upper batten 3",
+      "role": "Fujidana · split cedar end",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "861114628ba5ec63d36b72c8f9ac59ba64fcef8ddee73c7e75f0131d055de6aa",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -0.8299999833106995,
+        0.3199999928474426,
+        4.462244510650635
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -3.0908619663705394e-08,
+        3.0908619663705394e-08,
+        0.7071067690849304,
+        0.7071067690849304
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · upper batten 4": {
+      "source_mesh": "Fujidana · upper batten 4",
+      "role": "Fujidana · split cedar end",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "861114628ba5ec63d36b72c8f9ac59ba64fcef8ddee73c7e75f0131d055de6aa",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -0.4099999964237213,
+        0.3199999928474426,
+        4.237323760986328
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -3.0908619663705394e-08,
+        3.0908619663705394e-08,
+        0.7071067690849304,
+        0.7071067690849304
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · upper batten 5": {
+      "source_mesh": "Fujidana · upper batten 5",
+      "role": "Fujidana · split cedar end",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "861114628ba5ec63d36b72c8f9ac59ba64fcef8ddee73c7e75f0131d055de6aa",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -0.03999999910593033,
+        0.3199999928474426,
+        3.6640398502349854
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -3.0908619663705394e-08,
+        3.0908619663705394e-08,
+        0.7071067690849304,
+        0.7071067690849304
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · upper batten 6": {
+      "source_mesh": "Fujidana · upper batten 6",
+      "role": "Fujidana · split cedar end",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "861114628ba5ec63d36b72c8f9ac59ba64fcef8ddee73c7e75f0131d055de6aa",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        0.30000001192092896,
+        0.3199999928474426,
+        3.8329999446868896
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -3.0908619663705394e-08,
+        3.0908619663705394e-08,
+        0.7071067690849304,
+        0.7071067690849304
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · upright cross head 1": {
+      "source_mesh": "Fujidana · upright cross head 1",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "0663657ffeb9a9b2b25ce5f27cf259b88f8e3994183f14afcea69bbc533a4206",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        -1.850000023841858,
+        0.6700000166893005,
+        4.181940078735352
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -3.0908619663705394e-08,
+        3.0908619663705394e-08,
+        0.7071067690849304,
+        0.7071067690849304
+      ],
+      "original_modifier_list_present": true
+    },
+    "Fujidana · upright cross head 2": {
+      "source_mesh": "Fujidana · upright cross head 2",
+      "role": "Fujidana · rain-dark cedar",
+      "vertices": 8,
+      "source_polygons": 6,
+      "export_triangles": 12,
+      "basis_key_if_any": null,
+      "positions_SHA256": "0663657ffeb9a9b2b25ce5f27cf259b88f8e3994183f14afcea69bbc533a4206",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          320.0,
+          0.0
+        ],
+        [
+          1093.0,
+          1.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        0.38999998569488525,
+        0.6700000166893005,
+        3.308339834213257
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        -3.0908619663705394e-08,
+        3.0908619663705394e-08,
+        0.7071067690849304,
+        0.7071067690849304
+      ],
+      "original_modifier_list_present": true
+    },
+    "Mature twin · 0": {
+      "source_mesh": "Mature twin · 0",
+      "role": "Kioku • sap through silvered grain",
+      "vertices": 4386,
+      "source_polygons": 4371,
+      "export_triangles": 8768,
+      "basis_key_if_any": "Mature",
+      "positions_SHA256": "5058b6da70ccefeeb5599510d35ddba9749e8b223ae3fabdcec03b4d8839df8f",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          109.23529052734375,
+          0.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original_modifier_list_present": true
+    },
+    "Mature twin · 1": {
+      "source_mesh": "Mature twin · 1",
+      "role": "Kioku • sap through silvered grain",
+      "vertices": 4012,
+      "source_polygons": 3997,
+      "export_triangles": 8020,
+      "basis_key_if_any": "Mature",
+      "positions_SHA256": "187c56b222a0e14127ed5cd7e5a52055779a86d7bf67e01e94470cd0c31b3648",
+      "original_show_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          122.66667175292969,
+          0.0
+        ]
+      ],
+      "parentless_authored_translation_Z_up": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parentless_authored_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original_modifier_list_present": true
+    }
+  },
+  "claim": "saved independent parentless authored placement and cages; no evaluated scene, contacts, field soil, full plant, original materials or visual verification"
+}
