@@ -1,0 +1,113 @@
+{
+  "asset": "Wisteria-First-Stake-and-Young-Stem-Saved-Cages.glb",
+  "asset_sha256": "d62ae5fb45da584fc139688627aac98ee8edb7ad228281d431cc5aa484c14a07",
+  "bytes": 37364,
+  "source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "saved_shape_peak_frame": 210.84774780273438,
+  "authored_shape_curves_checked": 64,
+  "independent_parentless_original_objects": {
+    "A · stem": {
+      "source_mesh": "stem.001",
+      "source_position_sha256": "7dc68f41d12d5e806c438ac80521f381e1617665bcb9b4c491e38ebdd8ba0fcf",
+      "original_material_role": "Kioku • sap through silvered grain",
+      "authored_Z_up_bounds_m": [
+        [
+          -0.14816662669181824,
+          -0.10077053308486938,
+          -0.05606386438012123
+        ],
+        [
+          0.15123875439167023,
+          0.1560521423816681,
+          2.3309812545776367
+        ]
+      ],
+      "authored_translation_Z_up_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "authored_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stored_shape": "Year 4.00",
+      "original_visibility_keys": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          527.0,
+          1.0
+        ]
+      ],
+      "vertices": 1464,
+      "source_polygons": 1442,
+      "portable_triangles": 2924,
+      "original_modifier_present_not_applied": false
+    },
+    "Fujidana · first split stake": {
+      "source_mesh": "Fujidana · first split stake",
+      "source_position_sha256": "e3e3f2d612616ba349f370f63be8410ce8b4b3030f003cbd2d68b062db4792eb",
+      "original_material_role": "Fujidana · split cedar end",
+      "authored_Z_up_bounds_m": [
+        [
+          0.16392741379567877,
+          0.04493776961035603,
+          -0.13012365023702355
+        ],
+        [
+          0.2440725785749267,
+          0.1250622321777833,
+          2.160123860045373
+        ]
+      ],
+      "authored_translation_Z_up_m": [
+        0.20399999618530273,
+        0.08500000089406967,
+        1.0150001049041748
+      ],
+      "authored_quaternion_wxyz": [
+        0.38268226385116577,
+        0.0009494886035099626,
+        -0.002283915411680937,
+        -0.9238766431808472
+      ],
+      "stored_shape": "raw mesh position",
+      "original_visibility_keys": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          94.0,
+          0.0
+        ],
+        [
+          320.0,
+          1.0
+        ]
+      ],
+      "vertices": 8,
+      "source_polygons": 6,
+      "portable_triangles": 12,
+      "original_modifier_present_not_applied": true
+    }
+  },
+  "source_frame_claim": "stored key peak only",
+  "excluded": [
+    "native evaluation",
+    "native shaders",
+    "stake modifier",
+    "loose loop curves",
+    "roots",
+    "foliage",
+    "soil",
+    "hardware contact",
+    "app integration",
+    "viewer check"
+  ]
+}
