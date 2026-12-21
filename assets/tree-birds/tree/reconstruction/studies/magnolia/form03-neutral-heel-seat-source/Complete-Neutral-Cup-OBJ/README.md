@@ -1,0 +1,14 @@
+# Form 03: complete original neutral Cup, one localized heel candidate
+
+This portable OBJ uses the original static archive Object `Cup 03 • nine tepals` and its saved Mesh `Double tepals / trunk-0-0-2:n4-flower`, not a recombination from loose petals. It preserves all **1,620 vertices by identity** and **1,518 original, untriangulated polygons**. Its original connected components comprise 9 tepals, 2 parts of the embedded heart and 37 filaments. Neutral donor metres, Z up; the archive's display-layout object offset is intentionally excluded. No material, light, camera, phase or app asset is exported.
+
+Rank bindings use the original indexed edge/face sets and material heel midpoint from each archived component against its corresponding Hinge atlas row (all nine agree within 2.1 nm). The 42 embedded heart vertex positions match the exact original heart donor bytes. No runtime transform or guessed opening angle is substituted. The prior [two-donor diagnostic](https://github.com/GrapseeAgency/the-mystrious-chat-app/tree/6e268b81d89cfc9dd3c859cf506147066820327c/assets/tree-birds/tree/reconstruction/studies/magnolia/form03-neutral-heel-seat-source/Neutral-OBJ) remains a separate artifact; this candidate uses the actual **assembled** source pose, not that isolated local tepal basis.
+
+Only rank00’s 126 position records move. The other 1,494 positions, all faces, the heart and filaments remain unchanged. The isolated rank00 move is the unchanged [published neutral f32 hinge override](https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/d897f64d42a8b563a4917916192ebc01811a9738/assets/tree-birds/tree/reconstruction/studies/magnolia/form03-neutral-heel-seat-source/Form03-Rank00-Neutral-Hinge.override.json) minus its exact previous value. In the **assembled neutral source** the original edge endpoints are 0.309–0.948 mm outside upper heart polygon 20; with the correction they straddle it by roughly ±0.319 mm and the edge crosses its interior under either diagonal. This is one neutral source seating correction, not verified opening or f9615 attachment, not a claim of no other intersections, not a scene or a render, and not a master replacement.
+
+The Python emitter reads only pinned archive bytes, with no Blender or data writes; it prints the OBJ. It needs Python 3.11+, zstandard, the exact R10 archive and the [published station verifier](https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/57284d50d7e779c05193db08b5ce321f374f8e87/assets/tree-birds/tree/reconstruction/studies/magnolia/orchard-cup-source-review/verify_orchard_station_ledger.py) on the import path. Use the matching published anatomy and archived seat receipts from the same source-review directory.
+
+```sh
+python emit_form03_full_archive_candidate.py R10.blend ANATOMY.json ARCHIVED-SEATS.json OVERRIDE.json > Form03-Complete-Neutral-Cup.rank00-candidate.obj
+```
+
