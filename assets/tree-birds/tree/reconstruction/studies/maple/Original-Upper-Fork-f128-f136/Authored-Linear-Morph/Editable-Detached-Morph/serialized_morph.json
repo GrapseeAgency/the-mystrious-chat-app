@@ -1,0 +1,18 @@
+{
+  "scope": "Static binary verification only; no native reopen.",
+  "blend_sha256": "232c555827c94ae282cb034b0a75d261fcd711d18ac17d5d984fad7d9c6cbda7",
+  "decoded_blend_sha256": "8a9ec99b6beada7b78ce187b832a5e2e5d7c087e183bb8acc8312d47c64c36df",
+  "decoded_blend_bytes": 523384,
+  "exact_source_meshes_and_f32_endpoint_keys": 4,
+  "exact_vertices_per_endpoint": 768,
+  "exact_triangles": 1520,
+  "exact_flat_triangle_flags": 1520,
+  "exact_serialized_linear_relative_curves": 4,
+  "clock_fps": 18,
+  "original_frames": [
+    128,
+    136
+  ],
+  "duration_exact": "4/9 s",
+  "source_id_and_parent_metadata_exact": true
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "Detached f128–136 upper-fork wood trajectory; original authored LINEAR base-shape data only. No native scene, modifiers, surface-normal morph, evaluated junctions, foliage, camera, render, app, or whole tree.",
+  "source_morph_commit": "e853bda26318757c1a1b2a1f5d6b35c76bc0f62c",
+  "source_morph_sha256": "08e8b3059b29c30f889e957aeeeeaab9aa7110084f6a8fd218ff38339e423c21",
+  "source_pair_sha256": "1248ccb3e5842591d09518a22859941f47ad4fc0efa496799be67e4c1e95e03f",
+  "blend_sha256": "232c555827c94ae282cb034b0a75d261fcd711d18ac17d5d984fad7d9c6cbda7",
+  "blend_bytes": 116760,
+  "fps": 18,
+  "frames": [
+    128,
+    136
+  ],
+  "duration_s_rational": "4/9",
+  "meshes": 4,
+  "vertices": 768,
+  "triangles": 1520,
+  "relative_shape_key_curves_linear": 4,
+  "cold_reopened": false,
+  "rendered": false,
+  "decoded_blend_sha256": "8a9ec99b6beada7b78ce187b832a5e2e5d7c087e183bb8acc8312d47c64c36df",
+  "decoded_blend_bytes": 523384,
+  "decoded_blend_header": "BLENDER-v403",
+  "static_whole_field_scan": {
+    "FileSelectParams": {
+      "field": "dir",
+      "whole_field_bytes": 1090,
+      "sha256": "91f36fd9a17732f8e5c10f1dde56c81a4622f1372d0209fc634d5852ce0b7bc1",
+      "benign_fill_bytes": 1086,
+      "neutral_prefix": "//"
+    },
+    "Scene": {
+      "field": "r.pic",
+      "whole_field_bytes": 1024,
+      "sha256": "175caf2af98b09b4f436c275f9acb1ef59afb0e42f56536734e8d8d3199e0178",
+      "benign_fill_bytes": 1020,
+      "neutral_prefix": "//"
+    }
+  },
+  "serialized_private_path_and_tmp_patterns_absent": true
+}
