@@ -1,0 +1,56 @@
+{
+  "scope": "Matched original adult-season Maple palette slot 01, live source shape-frame 2897 vs stored dry Windrow blade. Two separate normalized local prototype poses, identical indexed source topology, neutral untextured presentation. Before both original Geometry Nodes modifiers. No same-instance, fall, timing, render, native geometry or app claim.",
+  "master_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "palette_ledger_sha256": "57d4eabbe2de42b058e491074b577a823ea79494a2e551f37e0219a4378e7014",
+  "live_sample_frame": 2897,
+  "dry_fold_pose_metadata": 2612,
+  "live_source_weights": {
+    "Membrane unfolds": 0.0,
+    "Seasonal curl": 0.0,
+    "Midrib flex": 0.03247855207435354,
+    "Blade edge": 0.23731768131256104,
+    "Acer | taper to deep sinuses": 0.8799999952316284,
+    "Kaede | irregular teeth and curled tips": 0.9126220345497131,
+    "Kaede | acuminate tip": 0.8899999856948853,
+    "Marginal roll in the light": 0.7253528863622918,
+    "Thaw | leaf opens off the petiole": 0.19220466298760838,
+    "A ragged double edge": 0.9100000262260437,
+    "From a fold to paper": 0.031182126760058534,
+    "First green | the concertina opens": 0.0
+  },
+  "shared_raw_topology_sha256": {
+    "offsets": "03c7aadb11af19421a72e77bb374c667c02a59264e690447e9546d2ab3f69b03",
+    ".edge_verts": "afac75140ad1c6cd10c38915b01be8e5adbe57dbd537397c9abb449b60d637b2",
+    ".corner_vert": "6cc9983d20eb72d45d917c7c12fec95502f4207f5208045990fb9f78fd27e311",
+    ".corner_edge": "c62c3176edc4dd3d00a5170510638d0a24fdda2727026914836fbd29d4d8419a"
+  },
+  "shared_palmate_ray_sha256": "4a9c02de5bd8a4efafe4bb3352c0b1875e78def195768fdcc4cd6ecaa0aae4c0",
+  "vertices_per_pose": 694,
+  "triangles_per_pose": 1139,
+  "measurements": [
+    {
+      "actor": "Leaf · seven lobes · 01",
+      "local_xyz_extent": [
+        1.357884407043457,
+        1.2646455764770508,
+        0.24373719096183777
+      ],
+      "local_surface_area": 0.7021105200587636,
+      "local_position_sha256": "7efca6c60492a0e9fa77e1259d2945ab4c6d855133c4ddf20ab060220ef9dec6"
+    },
+    {
+      "actor": "Windrow · 01",
+      "local_xyz_extent": [
+        1.301992416381836,
+        1.1916193962097168,
+        0.25087806582450867
+      ],
+      "local_surface_area": 0.6838465061779468,
+      "local_position_sha256": "f34d0927e8ef2c006f4055fee47073ac209f92282931baf284d4a3b537e534b2"
+    }
+  ],
+  "max_local_vertex_displacement": 0.13946092128753662,
+  "vertices_displaced_over_0p02_local_units": 93,
+  "glb_bytes": 51720,
+  "glb_sha256": "1be5bab7b8e5949d579116287055ae38047af8908939d0c260e0115cf51be2c8"
+}
