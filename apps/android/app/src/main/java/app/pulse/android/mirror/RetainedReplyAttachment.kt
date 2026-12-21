@@ -46,6 +46,14 @@ private fun retainedAttachmentDeadline(requestedAt: Long, server: Long?, message
     return minOf(requestedAt + 5_000L, wallDeadline ?: Long.MAX_VALUE)
 }
 
+private enum class RetainedVoicePrompt(val detail: String?, val action: String) {
+    Paused(null, "Play voice message"),
+    Finished("Playback finished.", "Replay voice message"),
+    Interrupted("Playback stopped.", "Play voice message again"),
+}
+
+private class RetainedVoiceInterrupted : CancellationException("Playback interrupted")
+
 @Composable
 internal fun RetainedReplyAttachment(
     repository: PulseRepository, room: String, root: String, reply: PulseRepository.RetainedReply, close: () -> Unit,
@@ -56,7 +64,7 @@ internal fun RetainedReplyAttachment(
     val foreground = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
     val voice = reply.attachmentKind == "voice"
     val epoch = repository.attachmentSessionKey()
-    var playAgain by remember(repository, room, root, reply, epoch) { mutableStateOf(false) }
+    var voicePrompt by remember(repository, room, root, reply, epoch) { mutableStateOf<RetainedVoicePrompt?>(null) }
     var content by remember(repository, room, root, reply, epoch, foreground) { mutableStateOf<String?>(null) }
     var contentUntil by remember(repository, room, root, reply, epoch, foreground) { mutableLongStateOf(0L) }
     var status by remember(repository, room, root, reply, epoch, foreground) { mutableStateOf("Checking attachment…") }
@@ -64,14 +72,16 @@ internal fun RetainedReplyAttachment(
     var pdf by remember(repository, room, root, reply, epoch, foreground) { mutableStateOf<PulseRepository.RetainedAttachment?>(null) }
     DisposableEffect(lifecycle, voice, repository, room, root, reply, epoch) {
         val observer = LifecycleEventObserver { _, event ->
-            if (voice && event == Lifecycle.Event.ON_PAUSE) playAgain = true
+            if (voice && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && event == Lifecycle.Event.ON_PAUSE) {
+                voicePrompt = RetainedVoicePrompt.Paused
+            }
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
-    LaunchedEffect(repository, room, root, reply, epoch, foreground, playAgain) {
+    LaunchedEffect(repository, room, root, reply, epoch, foreground, voicePrompt) {
         fun current() = epoch != null && repository.attachmentSessionKey() == epoch &&
-            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && (!voice || !playAgain)
+            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && (!voice || voicePrompt == null)
         if (!foreground || !current()) return@LaunchedEffect
         pdf = null
         pending = true
@@ -98,9 +108,10 @@ internal fun RetainedReplyAttachment(
                     status = "Private voice playback is unavailable on this Android version."
                     return@LaunchedEffect
                 }
-                playRetainedVoice(context, data.bytes, ::current, ::lease) { message ->
+                val finished = playRetainedVoice(context, data.bytes, ::current, ::lease) { message ->
                     pending = false; status = message
                 }
+                if (finished && current()) voicePrompt = RetainedVoicePrompt.Finished
             } else {
                 val text = data.bytes.decodeToString(throwOnInvalidSequence = true)
                 while (current()) {
@@ -116,7 +127,10 @@ internal fun RetainedReplyAttachment(
             pending = false; status = "Attachment access could not be confirmed."
         } catch (cancelled: CancellationException) {
             pending = false
-            if (voice) status = "Playback stopped."
+            if (voice) {
+                status = "Playback stopped."
+                if (cancelled is RetainedVoiceInterrupted && current()) voicePrompt = RetainedVoicePrompt.Interrupted
+            }
             throw cancelled
         } catch (_: Exception) {
             pending = false; status = "Attachment unavailable."
@@ -124,9 +138,17 @@ internal fun RetainedReplyAttachment(
     }
     Column {
         val text = content
+        val prompt = voicePrompt
         when {
             !foreground || epoch == null || repository.attachmentSessionKey() != epoch -> Text("Attachment hidden.")
-            voice && playAgain -> TextButton(onClick = { playAgain = false }) { Text("Play voice message") }
+            voice && prompt != null -> {
+                prompt.detail?.let { Text(it) }
+                TextButton(onClick = {
+                    // A fresh explicit play goes through the original load and lease path.
+                    if (voicePrompt == prompt && repository.attachmentSessionKey() == epoch &&
+                        lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) voicePrompt = null
+                }) { Text(prompt.action) }
+            }
             pdf != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ->
                 pdf?.let { RetainedPdfPage(repository, room, root, reply, it) }
             text != null && SystemClock.elapsedRealtime() < contentUntil ->
@@ -141,7 +163,7 @@ internal fun RetainedReplyAttachment(
 @androidx.annotation.RequiresApi(android.os.Build.VERSION_CODES.M)
 private suspend fun playRetainedVoice(
     context: Context, bytes: ByteArray, current: () -> Boolean, lease: suspend () -> Long, status: (String) -> Unit,
-) {
+): Boolean {
     val token = UUID.randomUUID().toString()
     val job = checkNotNull(currentCoroutineContext()[Job])
     val player = MediaPlayer()
@@ -158,7 +180,7 @@ private suspend fun playRetainedVoice(
         override fun close() = Unit
     }
     fun interrupt() {
-        job.cancel(CancellationException("Audio output changed"))
+        job.cancel(RetainedVoiceInterrupted())
     }
     val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) { interrupt() }
@@ -196,7 +218,7 @@ private suspend fun playRetainedVoice(
                 runCatching { if (player.isPlaying) player.pause() }
             }
         }
-        if (complete) status("Playback finished.")
+        return complete
     } finally {
         if (registered) runCatching { context.unregisterReceiver(receiver) }
         runCatching { player.release() }
