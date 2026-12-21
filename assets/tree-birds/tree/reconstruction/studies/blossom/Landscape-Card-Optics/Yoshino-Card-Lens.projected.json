@@ -1,0 +1,438 @@
+{
+  "camera_name": "Yoshino | Landscape card companion 360x168",
+  "crop": "Projective geometry only; no rendered or app view.",
+  "fit_path": "assets/tree-birds/tree/reconstruction/r10/blossom/Study/Profile-AgeFit/profile-native-living-agefit-calibrated.json",
+  "fit_ref": "de99044a1c75586aca59c974a468fbee33e2e2f5",
+  "fit_sha256": "898c1390cdc63574b13cc04ea433d29ee6bcb504203c58feb57957d22941082d",
+  "mature_lock_frame": 1180,
+  "optional_master_pin_sha256": "ebbbd3144909c9a2e656c332afa1f09de75bb9e6333f2da1fbd646edb5fd5053",
+  "poses": [
+    {
+      "f": 22,
+      "living_aabb_height_px": 88.43848199048843,
+      "margin_inside_safe_px": 12.37298972965589,
+      "portrait_contain_height_px": 46.77725118483412,
+      "projected_uv": [
+        [
+          0.45295882078207306,
+          0.12864874839080886
+        ],
+        [
+          0.5533574829858134,
+          0.6550682840484781
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "f": 52,
+      "living_aabb_height_px": 137.83227955778244,
+      "margin_inside_safe_px": 4.134782441059687,
+      "portrait_contain_height_px": 69.86045437863211,
+      "projected_uv": [
+        [
+          0.42364314911565626,
+          0.0796118002444029
+        ],
+        [
+          0.5744236834536721,
+          0.9000420357073935
+        ]
+      ],
+      "split": "composition-calibration"
+    },
+    {
+      "f": 203,
+      "living_aabb_height_px": 126.0939643119553,
+      "margin_inside_safe_px": 11.305321100917448,
+      "portrait_contain_height_px": 48.56333410373362,
+      "projected_uv": [
+        [
+          0.4390799000099511,
+          0.12714711063766215
+        ],
+        [
+          0.5634433187008027,
+          0.8777064220183485
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "f": 350,
+      "living_aabb_height_px": 139.78059735376658,
+      "margin_inside_safe_px": 1.0125195177997934,
+      "portrait_contain_height_px": 60.11722713146631,
+      "projected_uv": [
+        [
+          0.3954130479498967,
+          0.10694573290734301
+        ],
+        [
+          0.5699427066248348,
+          0.9389730981083345
+        ]
+      ],
+      "split": "held"
+    },
+    {
+      "f": 611,
+      "living_aabb_height_px": 126.98409533205418,
+      "margin_inside_safe_px": 11.23058356702837,
+      "portrait_contain_height_px": 61.59928509892921,
+      "projected_uv": [
+        [
+          0.4265408629065399,
+          0.1218487117085022
+        ],
+        [
+          0.5538371505220331,
+          0.8777064220183485
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "f": 750,
+      "living_aabb_height_px": 131.2164729349543,
+      "margin_inside_safe_px": 7.514803246791914,
+      "portrait_contain_height_px": 68.26567625108538,
+      "projected_uv": [
+        [
+          0.42220811621552123,
+          0.11921859415627245
+        ],
+        [
+          0.5847233552507143,
+          0.9002690282929052
+        ]
+      ],
+      "split": "held"
+    },
+    {
+      "f": 928,
+      "living_aabb_height_px": 127.6956302218342,
+      "margin_inside_safe_px": 10.519048677248367,
+      "portrait_contain_height_px": 72.94289395820036,
+      "projected_uv": [
+        [
+          0.4211331805938335,
+          0.11761338498362124
+        ],
+        [
+          0.6043774671157628,
+          0.8777064220183486
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "f": 1050,
+      "living_aabb_height_px": 127.27691157918372,
+      "margin_inside_safe_px": 10.027096035151137,
+      "portrait_contain_height_px": 63.866789675927535,
+      "projected_uv": [
+        [
+          0.35774048963148414,
+          0.1146850954473282
+        ],
+        [
+          0.6190752276143732,
+          0.872285759609136
+        ]
+      ],
+      "split": "held"
+    },
+    {
+      "f": 1180,
+      "living_aabb_height_px": 126.56531796620283,
+      "margin_inside_safe_px": 9.631922509827954,
+      "portrait_contain_height_px": 56.1699924973799,
+      "projected_uv": [
+        [
+          0.3060791823647404,
+          0.11233287208230924
+        ],
+        [
+          0.6637765755330222,
+          0.8656978599763737
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "f": 1294,
+      "living_aabb_height_px": 132.89585097734025,
+      "margin_inside_safe_px": 4.146427143941529,
+      "portrait_contain_height_px": 57.613946435924674,
+      "projected_uv": [
+        [
+          0.2928735776191711,
+          0.07968111395203291
+        ],
+        [
+          0.6820444069668825,
+          0.8707278459600105
+        ]
+      ],
+      "split": "held"
+    },
+    {
+      "f": 1374,
+      "living_aabb_height_px": 127.42233081099617,
+      "margin_inside_safe_px": 9.521792688578854,
+      "portrait_contain_height_px": 54.3969905006472,
+      "projected_uv": [
+        [
+          0.2995105313777525,
+          0.111677337432017
+        ],
+        [
+          0.6747776517667012,
+          0.8701435922593752
+        ]
+      ],
+      "split": "held"
+    },
+    {
+      "f": 1382,
+      "living_aabb_height_px": 127.40926368154389,
+      "margin_inside_safe_px": 9.521792688578854,
+      "portrait_contain_height_px": 54.381881837736934,
+      "projected_uv": [
+        [
+          0.2983673495558418,
+          0.111677337432017
+        ],
+        [
+          0.6752444670924933,
+          0.8700658117269211
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "f": 1403,
+      "living_aabb_height_px": 127.58461164875834,
+      "margin_inside_safe_px": 9.521792688578852,
+      "portrait_contain_height_px": 53.43266414493151,
+      "projected_uv": [
+        [
+          0.29694676954871424,
+          0.11167733743201698
+        ],
+        [
+          0.6689966986009384,
+          0.8711095496270072
+        ]
+      ],
+      "split": "held"
+    },
+    {
+      "f": 1430,
+      "living_aabb_height_px": 127.47018864129568,
+      "margin_inside_safe_px": 9.521792688578852,
+      "portrait_contain_height_px": 51.95955901855134,
+      "projected_uv": [
+        [
+          0.28886644663297945,
+          0.11167733743201698
+        ],
+        [
+          0.6802084305928339,
+          0.8704284602968723
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "f": 1498,
+      "living_aabb_height_px": 133.12116409412423,
+      "margin_inside_safe_px": 3.9209988605875528,
+      "portrait_contain_height_px": 52.89330846093953,
+      "projected_uv": [
+        [
+          0.28868873315116694,
+          0.07833927893206877
+        ],
+        [
+          0.6795327736988308,
+          0.8707271604447129
+        ]
+      ],
+      "split": "held"
+    },
+    {
+      "f": 1522,
+      "living_aabb_height_px": 134.22725406522835,
+      "margin_inside_safe_px": 3.0711816918327846,
+      "portrait_contain_height_px": 53.06107968045903,
+      "projected_uv": [
+        [
+          0.2938031020436902,
+          0.07328084340376657
+        ],
+        [
+          0.6767297773976073,
+          0.8722525937920307
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "f": 1545,
+      "living_aabb_height_px": 134.78593205253802,
+      "margin_inside_safe_px": 2.673794843817792,
+      "portrait_contain_height_px": 53.28192944310076,
+      "projected_uv": [
+        [
+          0.3055427738403913,
+          0.07091544549891543
+        ],
+        [
+          0.6714324370674628,
+          0.8732126600973561
+        ]
+      ],
+      "split": "held"
+    },
+    {
+      "f": 1567,
+      "living_aabb_height_px": 127.18053752888483,
+      "margin_inside_safe_px": 9.521792688578854,
+      "portrait_contain_height_px": 50.275457712517785,
+      "projected_uv": [
+        [
+          0.30242907689319287,
+          0.111677337432017
+        ],
+        [
+          0.6680601206331105,
+          0.8687043465325219
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "f": 1607,
+      "living_aabb_height_px": 127.48517824273806,
+      "margin_inside_safe_px": 9.521792688578854,
+      "portrait_contain_height_px": 50.395884561031146,
+      "projected_uv": [
+        [
+          0.2958075687112919,
+          0.111677337432017
+        ],
+        [
+          0.6726685593529007,
+          0.8705176841149816
+        ]
+      ],
+      "split": "held"
+    },
+    {
+      "f": 1623,
+      "living_aabb_height_px": 127.42027232935092,
+      "margin_inside_safe_px": 9.521792688578854,
+      "portrait_contain_height_px": 50.37022674760157,
+      "projected_uv": [
+        [
+          0.29866292471320144,
+          0.111677337432017
+        ],
+        [
+          0.6731649162441646,
+          0.8701313393924391
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "f": 1646,
+      "living_aabb_height_px": 127.36667604985357,
+      "margin_inside_safe_px": 9.521792688578854,
+      "portrait_contain_height_px": 50.34903972059436,
+      "projected_uv": [
+        [
+          0.2942919430714487,
+          0.111677337432017
+        ],
+        [
+          0.6731333230226406,
+          0.8698123139192406
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "f": 1669,
+      "living_aabb_height_px": 128.46270356402997,
+      "margin_inside_safe_px": 9.521792688578854,
+      "portrait_contain_height_px": 50.782307939233675,
+      "projected_uv": [
+        [
+          0.282971234653253,
+          0.111677337432017
+        ],
+        [
+          0.6793250314337477,
+          0.8763362872179097
+        ]
+      ],
+      "split": "held"
+    },
+    {
+      "f": 1702,
+      "living_aabb_height_px": 128.69288621050367,
+      "margin_inside_safe_px": 9.521792688578854,
+      "portrait_contain_height_px": 50.87330093339615,
+      "projected_uv": [
+        [
+          0.28469689893659766,
+          0.111677337432017
+        ],
+        [
+          0.6892450297072791,
+          0.8777064220183485
+        ]
+      ],
+      "split": "train"
+    }
+  ],
+  "rect_px": [
+    360,
+    168
+  ],
+  "root_uv_bottom_left": [
+    0.5,
+    0.13
+  ],
+  "safe_uv": [
+    0.055,
+    0.055,
+    0.945,
+    0.945
+  ],
+  "vertical_field_m_keys": [
+    [
+      22,
+      2.1
+    ],
+    [
+      203,
+      3.5054035111682724
+    ],
+    [
+      611,
+      8.58407121320017
+    ],
+    [
+      928,
+      10.108202252883999
+    ],
+    [
+      1180,
+      10.342410334586955
+    ]
+  ]
+}

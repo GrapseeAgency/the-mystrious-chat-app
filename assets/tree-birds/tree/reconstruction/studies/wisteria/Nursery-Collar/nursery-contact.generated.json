@@ -1,0 +1,133 @@
+{
+  "source_master_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "native_frame": 217,
+  "exact_native_extraction_sha256": "c0cfea0bcb315e53b7ed086f0157743d10f9780106c5b9a610867cae66a5e58d",
+  "no_master_or_app_write": true,
+  "native_geometry_only_materials_reinterpreted": true,
+  "geometry_native_in_study": {
+    "A · stem": {
+      "geometry_sha256": "43564a660388d72b1ba77217f65fc616a8123643868b4cf7306b8ab30c10cd1b",
+      "vertices": 1464,
+      "faces": 1442,
+      "role": "stem"
+    },
+    "Fujidana · first split stake": {
+      "geometry_sha256": "c58c21539acdfc00141443a715b2c0aee9e62b044a42728ce0ba9a28acf83978",
+      "vertices": 56,
+      "faces": 54,
+      "role": "stake"
+    },
+    "A · root0": {
+      "geometry_sha256": "d0578b4b16cd0d27768c678601d59d8a226ae59a5aedd7c54addd390b72c16ac",
+      "vertices": 864,
+      "faces": 842,
+      "role": "root"
+    },
+    "A · root1": {
+      "geometry_sha256": "2fa5ff1774ed70820b367bcf05fab4fcf37fb032f0ad90fe44c4ed7c26a783a7",
+      "vertices": 864,
+      "faces": 842,
+      "role": "root"
+    },
+    "A · root2": {
+      "geometry_sha256": "f60585ef233ab8df31da9b3327aaec24a8e75ab3d5249703984772fb0bf605b0",
+      "vertices": 864,
+      "faces": 842,
+      "role": "root"
+    },
+    "Fujidana · loose young loop 1": {
+      "geometry_sha256": "aecd56a94968729b30727f8c7f99c05ce4dd320816fa6809ca198d1d335568d2",
+      "vertices": 56,
+      "faces": 44,
+      "role": "tie"
+    },
+    "Fujidana · loose young loop 2": {
+      "geometry_sha256": "ae26cd3d9d23987edec4f3190b7148c4db0e0e5ba91f7761783b3898801df5ef",
+      "vertices": 56,
+      "faces": 44,
+      "role": "tie"
+    },
+    "Fujidana · loose young loop 3": {
+      "geometry_sha256": "608782ead1aab99b11023d21447226caf6f7f8cbb4ffcee796b1b0775788e00c",
+      "vertices": 56,
+      "faces": 44,
+      "role": "tie"
+    }
+  },
+  "new_soil_crossings": {
+    "A · stem": {
+      "below": 24,
+      "above": 1440,
+      "signed_min_max_mm": [
+        -46.5327,
+        2338.6047
+      ],
+      "confirmed_mesh_edges_crossing_surface": 24
+    },
+    "Fujidana · first split stake": {
+      "below": 28,
+      "above": 28,
+      "signed_min_max_mm": [
+        -136.6528,
+        2156.3189
+      ],
+      "confirmed_mesh_edges_crossing_surface": 12
+    },
+    "A · root0": {
+      "below": 388,
+      "above": 476,
+      "signed_min_max_mm": [
+        -11.5301,
+        30.8804
+      ],
+      "confirmed_mesh_edges_crossing_surface": 28
+    },
+    "A · root1": {
+      "below": 0,
+      "above": 864,
+      "signed_min_max_mm": [
+        3.5355,
+        29.4347
+      ],
+      "confirmed_mesh_edges_crossing_surface": 0
+    },
+    "A · root2": {
+      "below": 0,
+      "above": 864,
+      "signed_min_max_mm": [
+        18.3724,
+        28.4304
+      ],
+      "confirmed_mesh_edges_crossing_surface": 0
+    }
+  },
+  "single_detached_detail_first_hit_counts": {
+    "A · root2": 0,
+    "A · root1": 19,
+    "Fujidana · first split stake": 1579,
+    "A · stem": 636,
+    "A · root0": 36,
+    "New authored loam • nursery grade": 14402,
+    "Fujidana · loose young loop 1": 32,
+    "New sparse mineral crumbs • irregular scale": 96
+  },
+  "native_original_bound_camera": "20 · Wisteria | full specimen",
+  "study_camera_is_new": true,
+  "saved_file_reopen_geometry_match": true,
+  "denoise": false,
+  "cycles_cpu_samples": 36,
+  "dimensions": [
+    560,
+    680
+  ],
+  "files": {
+    "Wisteria-R20-Nursery-Collar-Study.blend": {
+      "sha256": "6564317c1ac5499b2bdbb1f226e1f7df9259051443a0d8ebb740c6695b67a110",
+      "bytes": 846967
+    },
+    "Wisteria-R20-Nursery-Collar-Study.png": {
+      "sha256": "a1cabc5609c949cbdf6cb59f3bc2c9c1fa78cf2b2ac6e4b3d52b990831b50bee",
+      "bytes": 559498
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Yoshino landscape-card optics candidate
+
+Optional projected camera framing for a 360×168 viewport. The projection uses the pinned original Blender geometry envelopes at 23 sampled dates; the adult lens is held across seasons. The included factory-only check tested the projected bounds against Blender 4.3.2's camera matrix, without loading the plant. The full-scene attempt returned no image. The authoring code only creates a separate optional camera derivative and is not yet validated on a saved/reopened tree. No visual, full-canopy, age-span or app claim. The published masters and default framing are unchanged.
