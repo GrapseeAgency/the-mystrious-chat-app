@@ -1549,6 +1549,7 @@ internal fun MirrorPollBuilderSheet(
  * web sticker-picker.tsx - five packs of stamp tiles; a tap sends the REAL
  * kind:'sticker' row with the { emoji, pack } payload (chat-room.tsx:3227).
  */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 internal fun MirrorStickerSheet(
     destination: String, busy: Boolean, issue: String?,
@@ -1565,11 +1566,17 @@ internal fun MirrorStickerSheet(
     var pack by remember { mutableStateOf(packs.first().first) }
     MirrorSheet(title = "Stamps", onDismiss = onDismiss) {
         val accent = BotanicalChrome.accent
-        Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup(),
-                horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(9.dp),
+        ) {
+            androidx.compose.foundation.layout.FlowRow(
+                Modifier.fillMaxWidth().selectableGroup(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(5.dp),
+            ) {
                 for ((name, _) in packs) {
-                    Box(Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(13.dp))
+                    Box(Modifier.widthIn(min = 48.dp).heightIn(min = 48.dp).clip(RoundedCornerShape(13.dp))
                         .background(if (pack == name) BotanicalChrome.selectionLow else Color.Transparent)
                         .selectable(selected = pack == name, role = Role.Tab, onClick = { pack = name })
                         .padding(horizontal = 11.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
