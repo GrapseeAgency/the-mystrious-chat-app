@@ -1,0 +1,15 @@
+{
+  "scope": "Optional standard-node fallback generator output, no renderer or device verification.",
+  "expected_source_sha256": "2de5149f03583416a99c38ddbbb1a6b8a1324dcf55e60ad88fb67b8893f1f446",
+  "selected_instances": 16,
+  "full_cohort_count": 1727,
+  "native_owners_retained": 6,
+  "one_shared_prototype": true,
+  "geometry_section_bytes_including_alignment": 89616,
+  "prototype_triangles": 7006,
+  "unculled_triangles_upper_bound": 112096,
+  "exact_archival_matrix_slice_sha256": "2c9866e89c775c737ea3da4aa7c95e09a72a9f28aa39e995f72954ea6ebd49d8",
+  "exact_published_trs_and_occurrence_identities": true,
+  "generated_glb_bytes": 102200,
+  "generated_glb_sha256": "05fb3a3647b668859b224a9a976149d121937bfd127adb736108826b077e873f"
+}
