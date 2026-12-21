@@ -1,0 +1,4236 @@
+{
+  "frames": [
+    {
+      "artifact": "Yoshino-R11-original-wood-age-f0001.ply.gz",
+      "classification_counts": {
+        "exact_exported": 1,
+        "exact_single_point": 1502,
+        "off_key_same_single_point": 0
+      },
+      "classification_source_part_indices_in_half_open_ranges": {
+        "exact_exported": [
+          [
+            0,
+            1
+          ]
+        ],
+        "exact_single_point": [
+          [
+            1,
+            1503
+          ]
+        ],
+        "off_key_same_single_point": []
+      },
+      "exact_exported_original_parts": [
+        {
+          "anchor_eval_time": 0.0,
+          "polygons": 376,
+          "saved_key_name": "Graft",
+          "saved_key_position_f32": 0.0,
+          "saved_xyz_sha256": "86cc9c1299c999641f24e1b785354833d078cbfd25d1eea16cafe3362338b229",
+          "source_object": "TRUNK",
+          "source_part": 0,
+          "vertex_start": 0,
+          "vertices": 374
+        }
+      ],
+      "gzip_bytes": 5513,
+      "gzip_sha256": "b06de51bba80d85eff4e667369f8182b375b7d6ede46347267146c02a96e9a9d",
+      "original_xyz_min_max_scene_units": [
+        [
+          -0.00297876400873065,
+          -0.038679514080286026,
+          0.0
+        ],
+        [
+          0.049840476363897324,
+          0.004442266188561916,
+          0.55167555809021
+        ]
+      ],
+      "ply_bytes": 11889,
+      "ply_sha256": "354f69d161276e6dfbadf0895aa89934f131c2ecbe8353788bbf4e85716f8d11",
+      "polygons": 376,
+      "source_clock_frame": 1.0,
+      "vertices": 374
+    },
+    {
+      "artifact": "Yoshino-R11-original-wood-age-f0049.ply.gz",
+      "classification_counts": {
+        "exact_exported": 1,
+        "exact_single_point": 0,
+        "off_key_same_single_point": 1502
+      },
+      "classification_source_part_indices_in_half_open_ranges": {
+        "exact_exported": [
+          [
+            0,
+            1
+          ]
+        ],
+        "exact_single_point": [],
+        "off_key_same_single_point": [
+          [
+            1,
+            1503
+          ]
+        ]
+      },
+      "exact_exported_original_parts": [
+        {
+          "anchor_eval_time": 10.0,
+          "polygons": 376,
+          "saved_key_name": "Station 013",
+          "saved_key_position_f32": 0.10000000149011612,
+          "saved_xyz_sha256": "5ef85764d33fa4204a7bdb614e8cea9a62aa1d47f66a6cf9fbf667f9b3e711f0",
+          "source_object": "TRUNK",
+          "source_part": 0,
+          "vertex_start": 0,
+          "vertices": 374
+        }
+      ],
+      "gzip_bytes": 5655,
+      "gzip_sha256": "80204ef587e0b40333c46eb218a291928ac87c50475c70c56f02e58294dc228b",
+      "original_xyz_min_max_scene_units": [
+        [
+          -0.05705433711409569,
+          -0.06820077449083328,
+          0.0
+        ],
+        [
+          0.08449698984622955,
+          0.012670659460127354,
+          1.6459530591964722
+        ]
+      ],
+      "ply_bytes": 11890,
+      "ply_sha256": "5c6260da4cc1bd68ea3501e3e7318489821110f5bfa60dd8cf87ef660cad6d34",
+      "polygons": 376,
+      "source_clock_frame": 49.0,
+      "vertices": 374
+    },
+    {
+      "artifact": "Yoshino-R11-original-wood-age-f0454.ply.gz",
+      "classification_counts": {
+        "exact_exported": 5,
+        "exact_single_point": 5,
+        "off_key_same_single_point": 1493
+      },
+      "classification_source_part_indices_in_half_open_ranges": {
+        "exact_exported": [
+          [
+            0,
+            2
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            35,
+            36
+          ],
+          [
+            52,
+            53
+          ]
+        ],
+        "exact_single_point": [
+          [
+            2,
+            3
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            69,
+            70
+          ],
+          [
+            86,
+            87
+          ]
+        ],
+        "off_key_same_single_point": [
+          [
+            3,
+            6
+          ],
+          [
+            7,
+            18
+          ],
+          [
+            20,
+            35
+          ],
+          [
+            36,
+            52
+          ],
+          [
+            53,
+            69
+          ],
+          [
+            70,
+            86
+          ],
+          [
+            87,
+            1503
+          ]
+        ]
+      },
+      "exact_exported_original_parts": [
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 376,
+          "saved_key_name": "Station 049",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "a0e2c41a2f3a40c14a8a84bfef4a748356181d9c5e406ae3fabdb609355467fc",
+          "source_object": "TRUNK",
+          "source_part": 0,
+          "vertex_start": 0,
+          "vertices": 374
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 48,
+          "saved_key_name": "Station 049",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "80866e9cda48e01bac915574ccd97d8606989ec84171cac6efadfb468858c94f",
+          "source_object": "B01",
+          "source_part": 1,
+          "vertex_start": 374,
+          "vertices": 79
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 049",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "ccbb8c84a5a2803af9aed48ca4960e6e4481b2a7b01911d6039d70a885ddf13e",
+          "source_object": "B02",
+          "source_part": 18,
+          "vertex_start": 453,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 049",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "3b587d9952f0e1ef18163fb095c94a54545e1269ecb658c26e7a3a204a38f50c",
+          "source_object": "B03",
+          "source_part": 35,
+          "vertex_start": 501,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 049",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "a2f70cd04af19076bcc1970c681ed883c092064bd1bf2484a3317a0771835cbf",
+          "source_object": "B04",
+          "source_part": 52,
+          "vertex_start": 549,
+          "vertices": 48
+        }
+      ],
+      "gzip_bytes": 8609,
+      "gzip_sha256": "64d111fc741ade2b6de192020fcd3ae95b531511eed626ff3d2914aa5441edc4",
+      "original_xyz_min_max_scene_units": [
+        [
+          -0.7475683689117432,
+          -0.11288651823997498,
+          0.0
+        ],
+        [
+          0.5206027030944824,
+          0.4858403205871582,
+          5.365819931030273
+        ]
+      ],
+      "ply_bytes": 18167,
+      "ply_sha256": "1d3e22714270d1f80f551d4bfc69c694b9ad8724185978589c8541c5e576dd4e",
+      "polygons": 556,
+      "source_clock_frame": 454.0,
+      "vertices": 597
+    },
+    {
+      "artifact": "Yoshino-R11-original-wood-age-f0859-subframe.ply.gz",
+      "classification_counts": {
+        "exact_exported": 331,
+        "exact_single_point": 58,
+        "off_key_same_single_point": 1114
+      },
+      "classification_source_part_indices_in_half_open_ranges": {
+        "exact_exported": [
+          [
+            0,
+            157
+          ],
+          [
+            158,
+            159
+          ],
+          [
+            160,
+            161
+          ],
+          [
+            163,
+            166
+          ],
+          [
+            168,
+            169
+          ],
+          [
+            170,
+            171
+          ],
+          [
+            173,
+            176
+          ],
+          [
+            178,
+            179
+          ],
+          [
+            183,
+            187
+          ],
+          [
+            188,
+            190
+          ],
+          [
+            193,
+            196
+          ],
+          [
+            198,
+            199
+          ],
+          [
+            203,
+            205
+          ],
+          [
+            208,
+            209
+          ],
+          [
+            213,
+            216
+          ],
+          [
+            218,
+            219
+          ],
+          [
+            223,
+            225
+          ],
+          [
+            228,
+            229
+          ],
+          [
+            233,
+            311
+          ],
+          [
+            312,
+            313
+          ],
+          [
+            314,
+            332
+          ],
+          [
+            333,
+            358
+          ],
+          [
+            360,
+            368
+          ],
+          [
+            369,
+            372
+          ],
+          [
+            376,
+            382
+          ],
+          [
+            383,
+            384
+          ],
+          [
+            385,
+            386
+          ],
+          [
+            388,
+            389
+          ],
+          [
+            393,
+            394
+          ]
+        ],
+        "exact_single_point": [
+          [
+            157,
+            158
+          ],
+          [
+            159,
+            160
+          ],
+          [
+            161,
+            163
+          ],
+          [
+            166,
+            168
+          ],
+          [
+            169,
+            170
+          ],
+          [
+            171,
+            173
+          ],
+          [
+            176,
+            178
+          ],
+          [
+            179,
+            183
+          ],
+          [
+            187,
+            188
+          ],
+          [
+            190,
+            193
+          ],
+          [
+            196,
+            198
+          ],
+          [
+            199,
+            202
+          ],
+          [
+            205,
+            208
+          ],
+          [
+            209,
+            212
+          ],
+          [
+            216,
+            218
+          ],
+          [
+            219,
+            223
+          ],
+          [
+            225,
+            228
+          ],
+          [
+            229,
+            232
+          ],
+          [
+            311,
+            312
+          ],
+          [
+            313,
+            314
+          ],
+          [
+            332,
+            333
+          ],
+          [
+            359,
+            360
+          ],
+          [
+            368,
+            369
+          ],
+          [
+            372,
+            374
+          ],
+          [
+            375,
+            376
+          ],
+          [
+            382,
+            383
+          ],
+          [
+            384,
+            385
+          ],
+          [
+            386,
+            388
+          ],
+          [
+            391,
+            393
+          ],
+          [
+            394,
+            395
+          ],
+          [
+            396,
+            397
+          ]
+        ],
+        "off_key_same_single_point": [
+          [
+            202,
+            203
+          ],
+          [
+            212,
+            213
+          ],
+          [
+            232,
+            233
+          ],
+          [
+            358,
+            359
+          ],
+          [
+            374,
+            375
+          ],
+          [
+            389,
+            391
+          ],
+          [
+            395,
+            396
+          ],
+          [
+            397,
+            1503
+          ]
+        ]
+      },
+      "exact_exported_original_parts": [
+        {
+          "anchor_eval_time": 130.00001525878906,
+          "polygons": 376,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 1.3000001907348633,
+          "saved_xyz_sha256": "47625208c127475ed2a59e334ddc7d803152ba208d38a40be96fdd36bbe086f0",
+          "source_object": "TRUNK",
+          "source_part": 0,
+          "vertex_start": 0,
+          "vertices": 374
+        },
+        {
+          "anchor_eval_time": 110.00001525878906,
+          "polygons": 48,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 1.1000001430511475,
+          "saved_xyz_sha256": "3cbe396c608345e95a311168a2362c6eb1c54599af2145d89c33824d5aafde5d",
+          "source_object": "B01",
+          "source_part": 1,
+          "vertex_start": 374,
+          "vertices": 79
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 133",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "dc2dcb47035ed633f3daa165c959e8ff639b14fb3756eed639914db42d0bc29d",
+          "source_object": "B01.1",
+          "source_part": 2,
+          "vertex_start": 453,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 145",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "218c2939e27b198661ffeea16cdbd5f04f460a0ef5b50556b2629ba39e69db8e",
+          "source_object": "B01.1.1",
+          "source_part": 3,
+          "vertex_start": 501,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "547c75d94c861226e24577b3e901f8f24474037e7b77a41b6975c8146cd9bbdc",
+          "source_object": "B01.1.2",
+          "source_part": 4,
+          "vertex_start": 549,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "741ce6dbffc58fe32a7e5b8717c83d4ca798185273da15e19f2a72e49d48404e",
+          "source_object": "B01.1.3",
+          "source_part": 5,
+          "vertex_start": 597,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 133",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "1c3dd8232c2b55877aa5809cb063eae31fa87a81b69c947b27059433207a5e9e",
+          "source_object": "B01.2",
+          "source_part": 6,
+          "vertex_start": 645,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 145",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "c923dcc627cc7ffa457cdc27b1e797835df5daf6aed0701b5764d65cb7a28c0f",
+          "source_object": "B01.2.1",
+          "source_part": 7,
+          "vertex_start": 693,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "0e77fa0c1de9c540f7eb54aee3846aad43912082f1270a72d6880112a99f14aa",
+          "source_object": "B01.2.2",
+          "source_part": 8,
+          "vertex_start": 741,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "53defefae612ccc930b35ae4305cc02339ce6d59b4e2c2ea6b6b6821abf56b99",
+          "source_object": "B01.2.3",
+          "source_part": 9,
+          "vertex_start": 789,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 90.00000762939453,
+          "polygons": 50,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.9000000953674316,
+          "saved_xyz_sha256": "fdfb51e0c35880ecc3900c37b34916c68543a398d4bca44629991b4c7ab6dd11",
+          "source_object": "B01.3",
+          "source_part": 10,
+          "vertex_start": 837,
+          "vertices": 68
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "eca4704ab97534fab1b9296c2080eafaf2ba2df87cfdf149d5aa9e9161816a4c",
+          "source_object": "B01.3.1",
+          "source_part": 11,
+          "vertex_start": 905,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "8c73e5739c1db1cd9753298d0eace8c4a240fce1882cabb3eea434a87f7099e5",
+          "source_object": "B01.3.2",
+          "source_part": 12,
+          "vertex_start": 953,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "ddde640d636b4285d0dc1cf6686e829d14c0aa1d18d8ce5c597a9756f7458af6",
+          "source_object": "B01.3.3",
+          "source_part": 13,
+          "vertex_start": 1001,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 145",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "f9ac0d7fb503dcaf0369630ab4145d8d8f72ae7e64a38c75521a0c27f3765a60",
+          "source_object": "B01.4",
+          "source_part": 14,
+          "vertex_start": 1049,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "e78e48b8b3dc67d6cb52c34190c2770a576d1f0015897c71294591d739ce7ff4",
+          "source_object": "B01.4.1",
+          "source_part": 15,
+          "vertex_start": 1097,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "3dc92a0bac16a0bdc7f56da34a1e0e2c295e70f274c1b907073bdf048a979c4c",
+          "source_object": "B01.4.2",
+          "source_part": 16,
+          "vertex_start": 1145,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "350e495349476e5779a0e800bd5a78e55527e9cd5f6337d3ee02d4be80e19ef2",
+          "source_object": "B01.4.3",
+          "source_part": 17,
+          "vertex_start": 1193,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 109",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "aadcd3f16c5336bef56d611874dbca650fdae77a63463475085f6cc19690092f",
+          "source_object": "B02",
+          "source_part": 18,
+          "vertex_start": 1241,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 90.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 145",
+          "saved_key_position_f32": 0.9000000953674316,
+          "saved_xyz_sha256": "bc26dbbe17b943b00b67239786600e5c2a42a59a67fa8dcc720c533a54c5b033",
+          "source_object": "B02.1",
+          "source_part": 19,
+          "vertex_start": 1289,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "9a2ae13f38ce2552371caf998b7a8a667f59b4ce80f9d028923482056b1f1b69",
+          "source_object": "B02.1.1",
+          "source_part": 20,
+          "vertex_start": 1337,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "1b32151d0c68da04c9cc142ba23ce731c27a4f22665c2b66c72bd4a68b98de64",
+          "source_object": "B02.1.2",
+          "source_part": 21,
+          "vertex_start": 1385,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "5932a146ed45c88639ae84733980652fdbfd1f939a04e1e679ff922d1169207a",
+          "source_object": "B02.1.3",
+          "source_part": 22,
+          "vertex_start": 1433,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 145",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "580d134ea8b97798dcb3e898bb82373fedb064f3c044d041b45df4b1014e883e",
+          "source_object": "B02.2",
+          "source_part": 23,
+          "vertex_start": 1481,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "73e146f9c220ab402fb13f1103afbfd007a841a6d5e2b413e76837a80dee1ba6",
+          "source_object": "B02.2.1",
+          "source_part": 24,
+          "vertex_start": 1529,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "a46579099e848e262f7e9c026b058751274432f5c5740dd4e89c883448f6bec4",
+          "source_object": "B02.2.2",
+          "source_part": 25,
+          "vertex_start": 1577,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "ab450199deeae9db532e4789f7583229ab5afdecdcc76f569d5fe522d655b40c",
+          "source_object": "B02.2.3",
+          "source_part": 26,
+          "vertex_start": 1625,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 145",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "641895ca771165172db07721e3e6082a02fcb751f075f2002eee361aa00d8530",
+          "source_object": "B02.3",
+          "source_part": 27,
+          "vertex_start": 1673,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "46aa738ecd14fa71eefb476396f45cf9910cb3d4e950c453bc075c9a06a7410e",
+          "source_object": "B02.3.1",
+          "source_part": 28,
+          "vertex_start": 1721,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "5d69a91b1c4a20d669137c9d72def6b5f5d945aa766e2aa58363d7503cb8fa8f",
+          "source_object": "B02.3.2",
+          "source_part": 29,
+          "vertex_start": 1769,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "9e1322c64d72f49024ada753c6e9385de0141017319100385f166520ab91c29e",
+          "source_object": "B02.3.3",
+          "source_part": 30,
+          "vertex_start": 1817,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "703523e27aa101348cebdcc093b03200842a753a929ce4d00457abb83f6d6478",
+          "source_object": "B02.4",
+          "source_part": 31,
+          "vertex_start": 1865,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "c118687d7fffd1af3c34e22ab6012a59264713d625426435c9092ddc778417bf",
+          "source_object": "B02.4.1",
+          "source_part": 32,
+          "vertex_start": 1913,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "486fdafe229c4f411d7d6718f9fcc871643b081d25f3736bb8dc679c8efd1218",
+          "source_object": "B02.4.2",
+          "source_part": 33,
+          "vertex_start": 1961,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "a5cf2aca4da8bfba94e27db66d1fb0d4f81b3808e29e04796b77df10e64c6c42",
+          "source_object": "B02.4.3",
+          "source_part": 34,
+          "vertex_start": 2009,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 121",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "e86f4d0da2a6fedc06eabd418b04406dbc9c565aa3bbd865b4913ca366747d5c",
+          "source_object": "B03",
+          "source_part": 35,
+          "vertex_start": 2057,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 145",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "4861ff59eac07f4a2c7e07f02ed8de0168f89e7e5c0f9549ed44b08fcc2e818e",
+          "source_object": "B03.1",
+          "source_part": 36,
+          "vertex_start": 2105,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "2a9443b7b22c89024dec268100986a356806e4dc094a3d79d5b31d359c1f3a85",
+          "source_object": "B03.1.1",
+          "source_part": 37,
+          "vertex_start": 2153,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "a5164282ac752a75f7e9777306c5434363a262936fa3be8f11e1caefa3503064",
+          "source_object": "B03.1.2",
+          "source_part": 38,
+          "vertex_start": 2201,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "f38081fc29154e5af795ad63340932f28cf6e661806540b263e6ffaa918d5104",
+          "source_object": "B03.1.3",
+          "source_part": 39,
+          "vertex_start": 2249,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 145",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "ce3b0bd6e48737ce5745e20bc8831a2321c012f092630c833484e36aec50e8da",
+          "source_object": "B03.2",
+          "source_part": 40,
+          "vertex_start": 2297,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "7c5ec4f6fc8b6d32a5b9f9523866fabdce4b6bd5a97a527ef12bf33182a6dd3a",
+          "source_object": "B03.2.1",
+          "source_part": 41,
+          "vertex_start": 2345,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "07bb9445e08ecc373ba35bce11c1b03f913b6ad856faeb538c5bd7884a723d46",
+          "source_object": "B03.2.2",
+          "source_part": 42,
+          "vertex_start": 2393,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "96dd1722b919b6ead13bf4016f22e51b1cc8bf25d0d7822cf20634c96081e98d",
+          "source_object": "B03.2.3",
+          "source_part": 43,
+          "vertex_start": 2441,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 145",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "68fd293301a2e5ab519dec9b88f511c8e7fd9936958c77791ac5163f9a15e83d",
+          "source_object": "B03.3",
+          "source_part": 44,
+          "vertex_start": 2489,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "ba552194d31dd1c70eea74f0ac84e8074b5d26f4f07b9512a47c245c98e7971c",
+          "source_object": "B03.3.1",
+          "source_part": 45,
+          "vertex_start": 2537,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "b604221b6ec02422c580eff8b5bb3d126b431c9d003434d9919e1b10ddd92cdf",
+          "source_object": "B03.3.2",
+          "source_part": 46,
+          "vertex_start": 2585,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "152c76a9ad41b97e45b8ef84ac424f0bbfc9455cc38617119a6b5697a86c5189",
+          "source_object": "B03.3.3",
+          "source_part": 47,
+          "vertex_start": 2633,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "a25890d250defadb4d2587c8ebfffdfc32bb687bb3bbb1cd255c2592f9e12070",
+          "source_object": "B03.4",
+          "source_part": 48,
+          "vertex_start": 2681,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "d156b7da529f6ccf55ca5a31e6391d9e271391795a1476ff9d278202b5f90ca2",
+          "source_object": "B03.4.1",
+          "source_part": 49,
+          "vertex_start": 2729,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "e875e3a643718b6af7ccf722cd0f1cd5263f5a7489e61dd1d913d95f9e8a9681",
+          "source_object": "B03.4.2",
+          "source_part": 50,
+          "vertex_start": 2777,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "6666f4fa233dd7bcb6af13add59751a1a8b1fe8d055cc75c34f40f6dd12cb696",
+          "source_object": "B03.4.3",
+          "source_part": 51,
+          "vertex_start": 2825,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 121",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "107cdc9d7a3d6d163531168b62360b082ce0894be49d295ef7889b9eaca9b43f",
+          "source_object": "B04",
+          "source_part": 52,
+          "vertex_start": 2873,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 145",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "3ef6514bb5cd159b96c4382c0bd095bdcbcf80d390d191918139edba8d81ee9d",
+          "source_object": "B04.1",
+          "source_part": 53,
+          "vertex_start": 2921,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "a1bc661db53c147c4488b83179f201669c5252095711a9b88b7db916868fa701",
+          "source_object": "B04.1.1",
+          "source_part": 54,
+          "vertex_start": 2969,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "5fdf2ef80a001485651e2209f91b80b286cbd826d6951491e851ba9d66783174",
+          "source_object": "B04.1.2",
+          "source_part": 55,
+          "vertex_start": 3017,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "3487c01ce10b6d9f5f4eab116bda307fd4502fb9fcc190bd04eec1861aba9f9c",
+          "source_object": "B04.1.3",
+          "source_part": 56,
+          "vertex_start": 3065,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "50998cf49fa21b945f30e6665c9b6233075e7f9f07bcf2cd10c86b02bc207f0a",
+          "source_object": "B04.2",
+          "source_part": 57,
+          "vertex_start": 3113,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "c2075d4cc992a5bc37766f794e33d9b9289ffded145af4e7604effccca4ba190",
+          "source_object": "B04.2.1",
+          "source_part": 58,
+          "vertex_start": 3161,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "346afc8cd011218d804809ede91a7a37b23d775243418ecad34c931f69ef3d7c",
+          "source_object": "B04.2.2",
+          "source_part": 59,
+          "vertex_start": 3209,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "3ed274b2dbdac5c0d544c87cd7c54b076eb36ed832bbe9d0a44b2a823112ceff",
+          "source_object": "B04.2.3",
+          "source_part": 60,
+          "vertex_start": 3257,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "cf0bd3ffb5b2c8b8e22abf2bcf37fab659e299495ef57ca51cc332f79b8809cd",
+          "source_object": "B04.3",
+          "source_part": 61,
+          "vertex_start": 3305,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "a05c5e93219c82182dacf97933b78b4f3fa718f4d5fd7485f348b3df534607f4",
+          "source_object": "B04.3.1",
+          "source_part": 62,
+          "vertex_start": 3353,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "bee8acefb6ee01bb06612738bf400b8ae035215eb95fe6e5f3ba5aa2c6a0604f",
+          "source_object": "B04.3.2",
+          "source_part": 63,
+          "vertex_start": 3401,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "9868ff0fa90da814477d00f8dd226d82fc0517a20fec10bf8d30eccf4d01ada0",
+          "source_object": "B04.3.3",
+          "source_part": 64,
+          "vertex_start": 3449,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "a97f3d571d42e9783bb1d18f523ff3d6524301f49f128ab9367c8f558683d584",
+          "source_object": "B04.4",
+          "source_part": 65,
+          "vertex_start": 3497,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "ded2e14eaeb36b00c68ff46fe659ac7b9d94eb70438e9e8131d6b2107527ac8e",
+          "source_object": "B04.4.1",
+          "source_part": 66,
+          "vertex_start": 3545,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "3f45114a5901e5db04b141ff2912be24f0630d64dd6ca618220337d12332b594",
+          "source_object": "B04.4.2",
+          "source_part": 67,
+          "vertex_start": 3593,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "039ec157ccdcb8bede0140508cf3173ed06dfeb603b726640d809f8f21be5203",
+          "source_object": "B04.4.3",
+          "source_part": 68,
+          "vertex_start": 3641,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 133",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "9b0ca224d144fc7dc4eaadf2195e4978d437140b2a21e08bcbe51ae8a46d60f5",
+          "source_object": "B05",
+          "source_part": 69,
+          "vertex_start": 3689,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 145",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "3c638291cb7361b841f5b1ddf42017b1b9fb42106c3d7b2e49d8237178237fab",
+          "source_object": "B05.1",
+          "source_part": 70,
+          "vertex_start": 3737,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "813accad4fd4a262bd38cbfc3e8224b5de30d81baefe3b1448699d831c00cd66",
+          "source_object": "B05.1.1",
+          "source_part": 71,
+          "vertex_start": 3785,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "d771fe841b57b3d3448c19b81eff969c9195e1719168f7a5ea23e8eab5fec4b4",
+          "source_object": "B05.1.2",
+          "source_part": 72,
+          "vertex_start": 3833,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "712df9a721d202e1f4364512950e06402d06fbb2ba458619fbbbe4ceaae8784f",
+          "source_object": "B05.1.3",
+          "source_part": 73,
+          "vertex_start": 3881,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "0827c3d41736a5f0389e46d1c9a385ededfb7cac28b6b250255a9448fe12124a",
+          "source_object": "B05.2",
+          "source_part": 74,
+          "vertex_start": 3929,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "8cfe2f9204ba85bf06d1c85958d85fe8c0a33ce54739b266e87a1bd9e71ccb9e",
+          "source_object": "B05.2.1",
+          "source_part": 75,
+          "vertex_start": 3977,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "6c76aa46a3fee8742b5b74bafdf7fd74dcafd4b622826b0f95a8344899986d0d",
+          "source_object": "B05.2.2",
+          "source_part": 76,
+          "vertex_start": 4025,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "7c05e60043f5f907d68f90b72e83a149c7856cd98da641228709e7bb693e1023",
+          "source_object": "B05.2.3",
+          "source_part": 77,
+          "vertex_start": 4073,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "ed730f5c28ea6bdc207d714252bdb4fd93df10f884aba17339ee3df9a103ad7c",
+          "source_object": "B05.3",
+          "source_part": 78,
+          "vertex_start": 4121,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "e776f2d3f05d8b7789c25bf4f1b4ff542908308930289e4ba135b84b5a4e38a8",
+          "source_object": "B05.3.1",
+          "source_part": 79,
+          "vertex_start": 4169,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "7f372e02bc1dc667f827c2e1911d98bf33439dea9120e7394f65f86737aef6e3",
+          "source_object": "B05.3.2",
+          "source_part": 80,
+          "vertex_start": 4217,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "e7ab3b569a7ee032654665b82718b37bc6d44bc41dc18d96c6c59a6fc2b89aae",
+          "source_object": "B05.3.3",
+          "source_part": 81,
+          "vertex_start": 4265,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "74e7f8acc524a3dca5b382ff99d0d754e73387ba8cdd1571c798749da23df6b2",
+          "source_object": "B05.4",
+          "source_part": 82,
+          "vertex_start": 4313,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "08e011a9308961825e4ec1369864c3c172cb62b19baa4f054ca9c9868a2136c8",
+          "source_object": "B05.4.1",
+          "source_part": 83,
+          "vertex_start": 4361,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "cb55e6874e1111040c73ed4c34fd12c55d331f7d66729c5d0002602bd419a149",
+          "source_object": "B05.4.2",
+          "source_part": 84,
+          "vertex_start": 4409,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "656b9114d22ef4b8a134bfc4837146159af14e846cf6c1ac17cb175d946bb42c",
+          "source_object": "B05.4.3",
+          "source_part": 85,
+          "vertex_start": 4457,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 133",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "b706f5272b563568e4450d3e27970944c2ce081886e42f084c15ba1941234e19",
+          "source_object": "B06",
+          "source_part": 86,
+          "vertex_start": 4505,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "bf051f7996f40081689150fcb140a1931c7950dff8959c7b219bd3cfac21b28b",
+          "source_object": "B06.1",
+          "source_part": 87,
+          "vertex_start": 4553,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "4cd6a34b09bb22a33bd5a6562f56b744fdbe8396367bce59a3e5aa06a481ee55",
+          "source_object": "B06.1.1",
+          "source_part": 88,
+          "vertex_start": 4601,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "893e2d0cf1ad307bd75fe97b824c8fc77b23162320bbf445d5576eb0eec60ce0",
+          "source_object": "B06.1.2",
+          "source_part": 89,
+          "vertex_start": 4649,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "0f77e074d0bfcd963bf8238fca9cdfa3bf51c60317fc9d22951abfae20834c6a",
+          "source_object": "B06.1.3",
+          "source_part": 90,
+          "vertex_start": 4697,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "90f7c2dcea054fa367641295a6dd9d18778e2f4d7c83670d41359fbab80fa8c7",
+          "source_object": "B06.2",
+          "source_part": 91,
+          "vertex_start": 4745,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "9c8e8ea830fad9b99d46ad7d4a64f10ba5342a59848b6314ad65cf8fb4e8f90b",
+          "source_object": "B06.2.1",
+          "source_part": 92,
+          "vertex_start": 4793,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "99b2d82301cca1972f193935cd9a8db898314fe0b8f092e85ee1e17142062b5a",
+          "source_object": "B06.2.2",
+          "source_part": 93,
+          "vertex_start": 4841,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "33d19e612e6eef161cc3aa50008299d5ed3803d281b5def531d9266833170825",
+          "source_object": "B06.2.3",
+          "source_part": 94,
+          "vertex_start": 4889,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "6cd79340cd14b3ecdbfcdaa0e1a868290b0da18368dc624b55052a2bfdc33049",
+          "source_object": "B06.3",
+          "source_part": 95,
+          "vertex_start": 4937,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "beb1eb274e7deb3ab53f3c7e2412f999459b11ed090a3168e1ce9a146ebf3674",
+          "source_object": "B06.3.1",
+          "source_part": 96,
+          "vertex_start": 4985,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "2da2e2b493d8968c15f62157492f95ae564a1a81ec07c870bed35e9cf8e85993",
+          "source_object": "B06.3.2",
+          "source_part": 97,
+          "vertex_start": 5033,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "7d8debe915f9ca46a58da2835c5a11d2c4c8b25f81e5376781b1a1ef7a22bfd1",
+          "source_object": "B06.3.3",
+          "source_part": 98,
+          "vertex_start": 5081,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "5ef2a99e8a1ea737273080ef8db8caf036904d282b59c70dacef1be49e991682",
+          "source_object": "B06.4",
+          "source_part": 99,
+          "vertex_start": 5129,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "91f481f5d8aea6ae3c79027a58bc021201142ec2cce25b379a67c32de6314297",
+          "source_object": "B06.4.1",
+          "source_part": 100,
+          "vertex_start": 5177,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "1322beeb4fe975db95ebed550ea3ef89379aac51185f5ff77e53c144002c9f9a",
+          "source_object": "B06.4.2",
+          "source_part": 101,
+          "vertex_start": 5225,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "e187d0bef61fb8594081b097a90b49eade63f41621f96f9bb3414d090c62d6b2",
+          "source_object": "B06.4.3",
+          "source_part": 102,
+          "vertex_start": 5273,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 145",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "4a1bd99ea63d661e0e98f1352f384cb0b9dc18c866d9a3a9aef970b4abe3ef9e",
+          "source_object": "B07",
+          "source_part": 103,
+          "vertex_start": 5321,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "b9f0f3105100b20ee197d2e95149aba56d9a897f0ee8813c7b0cca04655f0e53",
+          "source_object": "B07.1",
+          "source_part": 104,
+          "vertex_start": 5369,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "ac4b8abcd277de959468f4fd17b5a730e1591fb3cdd31c4b777e01d3700ee818",
+          "source_object": "B07.1.1",
+          "source_part": 105,
+          "vertex_start": 5417,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "93024f4ac0e47baf353c40bdba402d32a269691ca6264a6ead4e30da03919c24",
+          "source_object": "B07.1.2",
+          "source_part": 106,
+          "vertex_start": 5465,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "0311729e0ef9db1a3a8ee52a4e9acb7259dcebed57036ce64062102e00e89a7d",
+          "source_object": "B07.1.3",
+          "source_part": 107,
+          "vertex_start": 5513,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "1a7ca8cfab42ed7c45a5329fd51b502b4f4faa0939f066bc1ffeb19757426ae8",
+          "source_object": "B07.2",
+          "source_part": 108,
+          "vertex_start": 5561,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "593cd1909ce3583d5ac8757676caed84054c3719b484b137f56b6a35c3995cf9",
+          "source_object": "B07.2.1",
+          "source_part": 109,
+          "vertex_start": 5609,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "4e3349ff45ac040a99d1e8b3ccdbb76bb02f5bfaa0e8a62ad6b3af04eb8a03a0",
+          "source_object": "B07.2.2",
+          "source_part": 110,
+          "vertex_start": 5657,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "c2e9fc6583a2c953c33350b24ee29b21fa330cec8d6527ef04bef6ff2df447a2",
+          "source_object": "B07.2.3",
+          "source_part": 111,
+          "vertex_start": 5705,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "93c48ee5e2b988e9fe9bc3de29d5ef114ca8805f74fa5e6c8d54db8069b0dadd",
+          "source_object": "B07.3",
+          "source_part": 112,
+          "vertex_start": 5753,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "cdb5a3db1ce96432b93e792e0a7c4bf4bd57bc9c537e33b6d0c2198e18cc9ee1",
+          "source_object": "B07.3.1",
+          "source_part": 113,
+          "vertex_start": 5801,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "f4dc758f12413faa894b8626bd7a2055e442196b3f308f6e3e65ee9e5c2839a4",
+          "source_object": "B07.3.2",
+          "source_part": 114,
+          "vertex_start": 5849,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "f0a3e49d552678e6fde229643c1cb87ee3f6b82c8a654c46a78611879bd04c34",
+          "source_object": "B07.3.3",
+          "source_part": 115,
+          "vertex_start": 5897,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "f54de746cee9e305bb69f9c0202dc5e0d5155ff55a4e10e98faf4da481ca43ac",
+          "source_object": "B07.4",
+          "source_part": 116,
+          "vertex_start": 5945,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "0dc424f591d25df770296d633dca55581547056c30def095f7147af819aea6bd",
+          "source_object": "B07.4.1",
+          "source_part": 117,
+          "vertex_start": 5993,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "b4cea16b0c6e7fe67c40369095a616450722900e4078b8dedd0e7cf2082b108d",
+          "source_object": "B07.4.2",
+          "source_part": 118,
+          "vertex_start": 6041,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "5c9a4bbcbf66f1bdb4fb50d306bf362e6abfe3ec0922e6cbf4893e90de6b5cec",
+          "source_object": "B07.4.3",
+          "source_part": 119,
+          "vertex_start": 6089,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 80.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 145",
+          "saved_key_position_f32": 0.8000000715255737,
+          "saved_xyz_sha256": "f2267a2654eef23a32570cac8f211147027a891c059bc791745aa91e59250288",
+          "source_object": "B08",
+          "source_part": 120,
+          "vertex_start": 6137,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 70.00000762939453,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.7000000476837158,
+          "saved_xyz_sha256": "29949708b1095bdef009ced6322dff7446c5858db4dde1a346d579a6e449e186",
+          "source_object": "B08.1",
+          "source_part": 121,
+          "vertex_start": 6185,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "4b4ec0f206201a6870edc4c9fd9c007471862c2ba8f6ac9407a09d11cdd4ae2b",
+          "source_object": "B08.1.1",
+          "source_part": 122,
+          "vertex_start": 6233,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "34e94d8d16a107a9859c58eca9c09456eefd8ac8bfa1f469c3490669f36864dc",
+          "source_object": "B08.1.2",
+          "source_part": 123,
+          "vertex_start": 6281,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "e817c63319cda3d2edbde4ac99b84ad69a057599081015f07360f1e85fc75efa",
+          "source_object": "B08.1.3",
+          "source_part": 124,
+          "vertex_start": 6329,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "da675162f736eb89927d5035591c8c047b676a27588a15d5ad942e68dbd51575",
+          "source_object": "B08.2",
+          "source_part": 125,
+          "vertex_start": 6377,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "b3d0019cf5925126668b014d6331e4cc6cb42a1e7db549e596d0fb197e26621c",
+          "source_object": "B08.2.1",
+          "source_part": 126,
+          "vertex_start": 6425,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "cc3ee91a45ca3d8b05adce17d61f2bc6ae6d981fe013669a2075d02ab010f25d",
+          "source_object": "B08.2.2",
+          "source_part": 127,
+          "vertex_start": 6473,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "dcc29b84bd07ebf8965d1905868ec361e6c67c4aaf0e7cd41553af11fc6c57b8",
+          "source_object": "B08.2.3",
+          "source_part": 128,
+          "vertex_start": 6521,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "5dbf40d90417d3204dd1e17ac15e9892865ff2628077e09738d35c812b014dfa",
+          "source_object": "B08.3",
+          "source_part": 129,
+          "vertex_start": 6569,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "021f90fcc5fdb731056b8c99de13b1efc8e7331214cace4551f6df5847e7b3e2",
+          "source_object": "B08.3.1",
+          "source_part": 130,
+          "vertex_start": 6617,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "d3fe56666b5989dd66d539995b7eaccca661cf4c124a9ebf02623741c3a2a724",
+          "source_object": "B08.3.2",
+          "source_part": 131,
+          "vertex_start": 6665,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "bf481004668a6debb65125d71341c8fea748ce3d7fc3ad57ab8a40193101b69f",
+          "source_object": "B08.3.3",
+          "source_part": 132,
+          "vertex_start": 6713,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 60.000003814697266,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.6000000238418579,
+          "saved_xyz_sha256": "cc67e2539aaba36bb5200906a3e9b10d74484fd9386437f958f8052f9a464baf",
+          "source_object": "B08.4",
+          "source_part": 133,
+          "vertex_start": 6761,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 50.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.5,
+          "saved_xyz_sha256": "5d5cc9705c03d2758944254518403a333cf209c3153e91cbaccef41dcea8ac66",
+          "source_object": "B08.4.1",
+          "source_part": 134,
+          "vertex_start": 6809,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "ed157443dbe99a590e588e7139ed58508aee283982729ae880ca1cec26e00a8e",
+          "source_object": "B08.4.2",
+          "source_part": 135,
+          "vertex_start": 6857,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "411ef73a92f5e705899331f65aaf3be7b168b7ace0695a420b4149f6492957a0",
+          "source_object": "B08.4.3",
+          "source_part": 136,
+          "vertex_start": 6905,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "c973ea60f72a11a6dec70aae7e783cc14e60b53b5f9e962481ecec9a366c39ce",
+          "source_object": "B01.A1",
+          "source_part": 137,
+          "vertex_start": 6953,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 43,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "580ef8dce603a788f99f07aa4be567339d1da6d8bc46d6fa965a608676e2e7c4",
+          "source_object": "B01.A2",
+          "source_part": 138,
+          "vertex_start": 7001,
+          "vertices": 52
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "7992682752d9fdb52a85c1e55bc2345aa59545d7031e61d6cf5c79bd37097a87",
+          "source_object": "B02.A1",
+          "source_part": 139,
+          "vertex_start": 7053,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "581a13fd456a29b3b59a29c931f548e2445c5dbecc48a9f674c87f3cf9722f5f",
+          "source_object": "B02.A2",
+          "source_part": 140,
+          "vertex_start": 7101,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "caa7eacb5d863ab14d6952b825bc8e41986e988bb23cc4bd1f0fcc78bdbabf74",
+          "source_object": "B03.A1",
+          "source_part": 141,
+          "vertex_start": 7149,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "ff09c7d6c775d71de540a10ed40566d9f5ff7ae134996ae760b885abab260983",
+          "source_object": "B03.A2",
+          "source_part": 142,
+          "vertex_start": 7197,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "5c58ab0990dca0903dbf72ef1e2a202b8e3da8ce1d51e6aa6201a5fd66b7f52e",
+          "source_object": "B04.A1",
+          "source_part": 143,
+          "vertex_start": 7245,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "bc442a7b290c25d7b2bbbd434b17bb34a8f26382c2f3ccc7f7fe9ece69e6c5a1",
+          "source_object": "B04.A2",
+          "source_part": 144,
+          "vertex_start": 7293,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "541d7c47dc3e93470083816345de0c522be3c5fc14c8927deeecac18d7bd57e8",
+          "source_object": "B05.A1",
+          "source_part": 145,
+          "vertex_start": 7341,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "54a5125fb6e1028248e7654f9fe2c2c942fe6a09d614e869f2ddd6cbc26ec3e2",
+          "source_object": "B05.A2",
+          "source_part": 146,
+          "vertex_start": 7389,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "dcb7220c0a9ce6464975d9856c794dca5f53c2afda4a472d4be29feca11954ea",
+          "source_object": "B06.A1",
+          "source_part": 147,
+          "vertex_start": 7437,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "d9c15f9b71581ba78a1d6fd41005fe2287d526805384698d1ba702fe86484e15",
+          "source_object": "B06.A2",
+          "source_part": 148,
+          "vertex_start": 7485,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "fa0b99f3eee2d3ba9cdcaa20ed5eac0e19255725949b622d4fa832749d39cf3f",
+          "source_object": "B07.A1",
+          "source_part": 149,
+          "vertex_start": 7533,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "db9f352b2ee647f4628ba0eac03fad65347dcc00ac31e62a58799bfcb3ebd2d8",
+          "source_object": "B07.A2",
+          "source_part": 150,
+          "vertex_start": 7581,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "ea7da25b7f867c3122ad970920fcdbfc2eecc79ee16d86d5ecaa6823ee14d8ca",
+          "source_object": "B08.A1",
+          "source_part": 151,
+          "vertex_start": 7629,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "7cd1ce4d9742a8132f046d76c9847dc79df5dd1ffce91c00d8e8919a1c1d99fb",
+          "source_object": "B08.A2",
+          "source_part": 152,
+          "vertex_start": 7677,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "6b29ae3a611d00003556ab3cd1e164ae730942af12e6dde6689eeadad6a69fe1",
+          "source_object": "B01.A1.L1",
+          "source_part": 153,
+          "vertex_start": 7725,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "f6efcff1a7d69e33929c63c57d1d133e094762b8ad119774c3275b9cf68cae08",
+          "source_object": "B01.A1.L2",
+          "source_part": 154,
+          "vertex_start": 7773,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "db9d43ec043c1e7cfbfd2615ad708acea8d28cf8f6f4a7f36a5a629fafc6c97a",
+          "source_object": "B01.A1.L3",
+          "source_part": 155,
+          "vertex_start": 7821,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "616a4cd95fb3e5894af261de6f99f39e185d0b033b072a6933d470d39749133b",
+          "source_object": "B01.A1.L4",
+          "source_part": 156,
+          "vertex_start": 7869,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "4c85eaadc223f597be738f9d5e934619fe580303a2b3bd2a98bd3cd721e69b15",
+          "source_object": "B01.A2.L1",
+          "source_part": 158,
+          "vertex_start": 7917,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "0ec1e6b7e566a4d3d8e4f3e5c9f776ac799009baf6814eaa32db005e67bf1086",
+          "source_object": "B01.A2.L3",
+          "source_part": 160,
+          "vertex_start": 7965,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "db2e6e7e6a8ffe1243c40b99f11e9b5c3e73c3aa6eced174ca6c362b63b0843f",
+          "source_object": "B02.A1.L1",
+          "source_part": 163,
+          "vertex_start": 8013,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "a38850ca464c5b6f924659cdc98d68358071eadc6ea32db36d6023609ee5e577",
+          "source_object": "B02.A1.L2",
+          "source_part": 164,
+          "vertex_start": 8061,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "8304395531b651604db67aa01971a225db227b5ee9414a9766122b46dd33c890",
+          "source_object": "B02.A1.L3",
+          "source_part": 165,
+          "vertex_start": 8109,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "547c2eb32e50ae5c382fa5dd25f4bf961c80295041e50f95820819feba7808d7",
+          "source_object": "B02.A2.L1",
+          "source_part": 168,
+          "vertex_start": 8157,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "d0f71b7a926453b2f305ec0a4989aca6fa190eab96753f4fb2dded4a12133ada",
+          "source_object": "B02.A2.L3",
+          "source_part": 170,
+          "vertex_start": 8205,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "f73749d1abf85f547b2e99e989bac1f2ddd0368dfe08eb04bc5f4bc568f5d6de",
+          "source_object": "B03.A1.L1",
+          "source_part": 173,
+          "vertex_start": 8253,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "c23f850e3733aad4e5fc8a684d1945e254c58ddf115c884dcbb259d1e4902c7c",
+          "source_object": "B03.A1.L2",
+          "source_part": 174,
+          "vertex_start": 8301,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "9f8abc1c19ee300dc2dafedbf9aec73023b290cc6e8a6cccb7e04ff55fdd6c1e",
+          "source_object": "B03.A1.L3",
+          "source_part": 175,
+          "vertex_start": 8349,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "c96e84d7608881aca5891d9d9c6a55057fca4e9a691381bcc4e7eb235092f1c3",
+          "source_object": "B03.A2.L1",
+          "source_part": 178,
+          "vertex_start": 8397,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "bd715cb8aa327fd6ea4174b8ee6a04fc6c729268a5f44efe4a12d2c7a41f231b",
+          "source_object": "B04.A1.L1",
+          "source_part": 183,
+          "vertex_start": 8445,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "054e4eb85396092ca5ef83f084c41ad381627b64cb0c4dce6a055632b3958255",
+          "source_object": "B04.A1.L2",
+          "source_part": 184,
+          "vertex_start": 8493,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "59f506f964d2df0433716f9cba5831fde181ca1c90ed3a8267800c6d42ab792e",
+          "source_object": "B04.A1.L3",
+          "source_part": 185,
+          "vertex_start": 8541,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "e26a3c7a4820d9eb4f185b68d1db322a3a400fc32238b2208fb7b52e70e827a7",
+          "source_object": "B04.A1.L4",
+          "source_part": 186,
+          "vertex_start": 8589,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "6302f3b53d84ddac228a5360b710e6a86723b3638b647aac2a732f9cca84e313",
+          "source_object": "B04.A2.L1",
+          "source_part": 188,
+          "vertex_start": 8637,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "662937fedfe363034668360c84c0aa09b521d2ec433bff842dfd65f48bbb8449",
+          "source_object": "B04.A2.L2",
+          "source_part": 189,
+          "vertex_start": 8685,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "417337fdb4da079901224e9c90e08dbd4f4610f00abb82e1094d11b1341d97d9",
+          "source_object": "B05.A1.L1",
+          "source_part": 193,
+          "vertex_start": 8733,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "a1a9d9c729ce76b0a47f3c4648a1957f11bc7839806b61ad0623218b8863ce13",
+          "source_object": "B05.A1.L2",
+          "source_part": 194,
+          "vertex_start": 8781,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "65b81af4fc984abb46487cd4e1742f5d9361e34da9c340f83955c92b4d152b0d",
+          "source_object": "B05.A1.L3",
+          "source_part": 195,
+          "vertex_start": 8829,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "9949051ce69e881385ee6c838b4f19fb9f3efa5dd9b8fb9819232bd6308254a3",
+          "source_object": "B05.A2.L1",
+          "source_part": 198,
+          "vertex_start": 8877,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "610e9738a28151fc75f9d33a0275fee7db518a7ed2ff5784e9b008ed4e6c0d2b",
+          "source_object": "B06.A1.L1",
+          "source_part": 203,
+          "vertex_start": 8925,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "32ff9eb361ad4f4ca6184f51fe8a996fbce20a3a3f5230d2985b143b5d4339c9",
+          "source_object": "B06.A1.L2",
+          "source_part": 204,
+          "vertex_start": 8973,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "2a00f3db2394b278068eefbce5743c6147130f0aca1b4b677442f71ebaf3d8b6",
+          "source_object": "B06.A2.L1",
+          "source_part": 208,
+          "vertex_start": 9021,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "ae6af9acf15e555af653c9bb0baa4568fcf85bcd0bdc44ce82ed9d096fc41008",
+          "source_object": "B07.A1.L1",
+          "source_part": 213,
+          "vertex_start": 9069,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "8166ffc0b41c6c18a17b06269a257df4ab2c9d9d915b86d9188f0be1345f592c",
+          "source_object": "B07.A1.L2",
+          "source_part": 214,
+          "vertex_start": 9117,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "86c695625c0624ccefd759f88f212af704c915fe98e69b4429225152bddbff0c",
+          "source_object": "B07.A1.L3",
+          "source_part": 215,
+          "vertex_start": 9165,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "0d6814dc1202fb2017b228e2d990e2851a19d76ab14097dcedd81a0d09667bd5",
+          "source_object": "B07.A2.L1",
+          "source_part": 218,
+          "vertex_start": 9213,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "8b529f198e2a4dfff7af19ecf9e9906cdacfeb67e38d43732dcd76ae09087a0b",
+          "source_object": "B08.A1.L1",
+          "source_part": 223,
+          "vertex_start": 9261,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "a3bfac27b0c027717941d0965069f20427cf90b85acbd7045967344a7e7fcb63",
+          "source_object": "B08.A1.L2",
+          "source_part": 224,
+          "vertex_start": 9309,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "b93e665c52ed40fc4708c1b986a9c8e9adc93bc277f2db9143001febb314cb6f",
+          "source_object": "B08.A2.L1",
+          "source_part": 228,
+          "vertex_start": 9357,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "de0018b9eb70ce6ff452526911935acbea6c4547aac461fa035ff2948fee6350",
+          "source_object": "B01.1.1.S1",
+          "source_part": 233,
+          "vertex_start": 9405,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "5d34a876ba0635d9034e1d9dbaccaed923682021744c47fc97c08488081b4a4c",
+          "source_object": "B01.1.1.S2",
+          "source_part": 234,
+          "vertex_start": 9453,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "2bc42e6719b52a6c8c08f85c61dc1b8df19c1f8851145852301d860456fde4a7",
+          "source_object": "B01.1.2.S1",
+          "source_part": 235,
+          "vertex_start": 9501,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "93d73d8ab66182fcd352ac913d8a5f100e8a8a94e43251c6af256986615cb34e",
+          "source_object": "B01.1.2.S2",
+          "source_part": 236,
+          "vertex_start": 9549,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "55292cd3b2f8cb7d06cccd6d43823751929eac0bfcb95feb59cc7c573baa08a1",
+          "source_object": "B01.2.1.S1",
+          "source_part": 237,
+          "vertex_start": 9597,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "d9b0ab33d266b255c7fb8d5fbe667ccce9618a9f6ef39477384ee91713227235",
+          "source_object": "B01.2.2.S1",
+          "source_part": 238,
+          "vertex_start": 9645,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "d749d80263885fc08c6bcac222d7754c1d3300903c8b8cd8faf1a100158bf246",
+          "source_object": "B01.2.3.S1",
+          "source_part": 239,
+          "vertex_start": 9693,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "52ef6b2dabc219f110fd04dee3a274aaaceb586f67f27ac628aa3b88055148f4",
+          "source_object": "B01.3.1.S1",
+          "source_part": 240,
+          "vertex_start": 9741,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "f7394c78a235bc579d69cf584a192c2841241aacd4f994a31c937542c9b83f18",
+          "source_object": "B01.4.1.S1",
+          "source_part": 241,
+          "vertex_start": 9789,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "2382b0f53db094da1bfe77f0616b4de91523e5489254a152e8bcdc67eaf1d9af",
+          "source_object": "B01.4.1.S2",
+          "source_part": 242,
+          "vertex_start": 9837,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "7e91641f7507e779e2f74792cbc030306ef4ab74b63f3e8b1dabd10458e6f0be",
+          "source_object": "B01.4.1.S3",
+          "source_part": 243,
+          "vertex_start": 9885,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "5dbf6733495d29bd01d716ab78d64870f7255e05015426d2faea4a113e5df162",
+          "source_object": "B01.4.2.S1",
+          "source_part": 244,
+          "vertex_start": 9933,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "49e88e78613c9c58b07763f9082073851e815655b5178b1ec160d8844baabd7b",
+          "source_object": "B01.4.3.S1",
+          "source_part": 245,
+          "vertex_start": 9981,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "a1e18fbc6646fb05f9369c67c4472e8c9cadc03f75f818254446365d17d269c7",
+          "source_object": "B01.4.3.S2",
+          "source_part": 246,
+          "vertex_start": 10029,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "4ddc3906107635e19291a37710f29c35512891abe82b2c2076acff3a7f703138",
+          "source_object": "B02.1.1.S1",
+          "source_part": 247,
+          "vertex_start": 10077,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "9081de8632cb5b65bea69dcdc861bcb71aaa977015d42f67a4d769bb14a50355",
+          "source_object": "B02.1.2.S1",
+          "source_part": 248,
+          "vertex_start": 10125,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "2e87e20f8fb44fa3e6ba7c4317e88a02a531d561c876ac061696604c59109c0a",
+          "source_object": "B02.1.2.S2",
+          "source_part": 249,
+          "vertex_start": 10173,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "6181d42d50e7a7850f3e25874e3c6057e4fa5f523851b805026ac6d60e5ad3df",
+          "source_object": "B02.1.3.S1",
+          "source_part": 250,
+          "vertex_start": 10221,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "6765d0d0ca6e73046fe5ed4241667fbbabe7789f30129a9d55fc1c17c8d812ee",
+          "source_object": "B02.1.3.S2",
+          "source_part": 251,
+          "vertex_start": 10269,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "c906ff5a97f550ee5d058230a1ddb24d70adee8ac0c99ffc9e0c1199d447e1e7",
+          "source_object": "B02.2.2.S1",
+          "source_part": 252,
+          "vertex_start": 10317,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "f47985a178484cbd928cc4d337c9f8025e25369881b3e37e7a842325b021b843",
+          "source_object": "B02.2.2.S2",
+          "source_part": 253,
+          "vertex_start": 10365,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "4c4c5364d6ec8cc37025779d5f76dca0682a57622524bea06b070b95a57a164a",
+          "source_object": "B02.2.2.S3",
+          "source_part": 254,
+          "vertex_start": 10413,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "5116b28bf2bfdc935bf94970bfdeb298b53dfa68620b04826ff1a5182d2368e7",
+          "source_object": "B02.2.3.S1",
+          "source_part": 255,
+          "vertex_start": 10461,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "3afc79adbd88a4a15a9ac7af60a8d88ab63eaa624cc52e6dd06505fea844377d",
+          "source_object": "B02.3.1.S1",
+          "source_part": 256,
+          "vertex_start": 10509,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "d5303120c36824e3a0120bc4c86cc970e39f27045838044654aa80fb2c499ca0",
+          "source_object": "B02.3.2.S1",
+          "source_part": 257,
+          "vertex_start": 10557,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "e9c88ab9bc259015e9c43431afc1b2a4adc3eff52113f8c831873b942f205011",
+          "source_object": "B02.3.2.S2",
+          "source_part": 258,
+          "vertex_start": 10605,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "9a4fee63fe005400dd373af706cd960a4b8e89e99e06e445726eebe4d6be485b",
+          "source_object": "B02.3.2.S3",
+          "source_part": 259,
+          "vertex_start": 10653,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "8fbcf813665252115160951b0319f9c2cbfce6a1d9a179d9d73cd744a4f3b62b",
+          "source_object": "B02.3.3.S1",
+          "source_part": 260,
+          "vertex_start": 10701,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "cc2b077d5ef04e42f0004a2871719be143b8183ec206ecaba4e803c4737e7222",
+          "source_object": "B02.3.3.S2",
+          "source_part": 261,
+          "vertex_start": 10749,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "f0410ef4130d6eea9c44d550891d7b631fac866ee4d6d19010178a9dfd4a2b83",
+          "source_object": "B02.4.1.S1",
+          "source_part": 262,
+          "vertex_start": 10797,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "5e65983354fe7687c06de2fff616d25fb64c511dd4548fc7d58691338710f295",
+          "source_object": "B02.4.1.S2",
+          "source_part": 263,
+          "vertex_start": 10845,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "86a1c83b365db1030a950e63b3207778cb510a693c2956182027aab25a569554",
+          "source_object": "B02.4.1.S3",
+          "source_part": 264,
+          "vertex_start": 10893,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "500ad65408d52cf578482aac3ac2c77dc199a8057689d119ebd6d1caa4d0d7cf",
+          "source_object": "B02.4.2.S1",
+          "source_part": 265,
+          "vertex_start": 10941,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "c7100588a6c03dcc205f86c4d4d3e6346d4a8b123486c5dbff74e199d3295df7",
+          "source_object": "B02.4.2.S2",
+          "source_part": 266,
+          "vertex_start": 10989,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "c9360ee13831e9147599a7aa0a21d7a21cdf1906051ae51020072729c2adf1a8",
+          "source_object": "B03.1.1.S1",
+          "source_part": 267,
+          "vertex_start": 11037,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "e1cf182efec859690ba96e34c8f0b6c9b9b69cd7b9247b1132896afd5519b85e",
+          "source_object": "B03.1.1.S2",
+          "source_part": 268,
+          "vertex_start": 11085,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "2fa92408f37fda0b0432a867dfa7c120db8dc9e24627f90beed3e651c7163596",
+          "source_object": "B03.1.2.S1",
+          "source_part": 269,
+          "vertex_start": 11133,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "39e32b57258ed81ab04f1957e77a9f0ff97505cc26f4db63b6e92f9094a2103b",
+          "source_object": "B03.1.2.S2",
+          "source_part": 270,
+          "vertex_start": 11181,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "f0165c9d9fe9c423cf97e2d0e99b341b717ebe009b562f00b7b6f3654842b2e9",
+          "source_object": "B03.1.3.S1",
+          "source_part": 271,
+          "vertex_start": 11229,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "4e3266d430cdca3bf3340d641b39f80765e19d70a3f47df399a2a7a331f0c599",
+          "source_object": "B03.1.3.S2",
+          "source_part": 272,
+          "vertex_start": 11277,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "64ed487155c55f3a5f1db96109937d31c7f8ef5f6f89fe4c53de0f657027ef51",
+          "source_object": "B03.2.1.S1",
+          "source_part": 273,
+          "vertex_start": 11325,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "dcd0cc8f17bf60c73d765377a6345feb1730449f07bff46de0aff9ac7b28f80b",
+          "source_object": "B03.2.1.S2",
+          "source_part": 274,
+          "vertex_start": 11373,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "d7133fcc294434d3463193352b7e1c022f45b227af35897eeb9e50e57795bbf0",
+          "source_object": "B03.2.3.S1",
+          "source_part": 275,
+          "vertex_start": 11421,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "3d38eb68dee3d4f37145b52623e76b8fe3496e946053b18b5b4ea62e9ddfdb11",
+          "source_object": "B03.2.3.S2",
+          "source_part": 276,
+          "vertex_start": 11469,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "309b74b992564bbd779c90dbb775f71de2827b77d5dfc625d609ec73a00287fc",
+          "source_object": "B03.2.3.S3",
+          "source_part": 277,
+          "vertex_start": 11517,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "c2841bd0931db988debca3c180d3c5af56c53399791096227e84356889a48edb",
+          "source_object": "B03.3.1.S1",
+          "source_part": 278,
+          "vertex_start": 11565,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "3744df1e1af673c4a655da7d3ef1f02857de316a5e96a66a496d36dbdd77f07e",
+          "source_object": "B03.3.1.S2",
+          "source_part": 279,
+          "vertex_start": 11613,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "036188d9434651e45ff84a84863fb7b147d5bd11c2a9691d5b83d03e53dd8d70",
+          "source_object": "B03.3.2.S1",
+          "source_part": 280,
+          "vertex_start": 11661,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "69a4484bb2387511280b550289dd29f4df3cf13276b100dee42216a0ebe7ee68",
+          "source_object": "B03.3.2.S2",
+          "source_part": 281,
+          "vertex_start": 11709,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "c1fa7a7d465e69e52465b4cd8ad3d562d467240601201e439ac9656775d5613c",
+          "source_object": "B03.3.2.S3",
+          "source_part": 282,
+          "vertex_start": 11757,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "778784b7f3e79d1f5f1bcf38ffd660f40c3d7a9a832af324295f8d9a3a488015",
+          "source_object": "B03.3.3.S1",
+          "source_part": 283,
+          "vertex_start": 11805,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "74a524c977313990c7286019ea1438f6c0b1a14a8948b4a006a81b849166d8f6",
+          "source_object": "B03.3.3.S2",
+          "source_part": 284,
+          "vertex_start": 11853,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "d71ab9decd596b045dbf136ecf77b3b689b807319ec9f48e86e9626089d65e6a",
+          "source_object": "B03.4.2.S1",
+          "source_part": 285,
+          "vertex_start": 11901,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "f37b187d5b49cf2bf1fa073fb621d4dee20b453e50a0b82a74b772059d365267",
+          "source_object": "B03.4.2.S2",
+          "source_part": 286,
+          "vertex_start": 11949,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "004ad2e24f6ac8204fbf0f66fa01fe764ae7a17522b5ea863cfbbbd389e1897f",
+          "source_object": "B03.4.2.S3",
+          "source_part": 287,
+          "vertex_start": 11997,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "1d5efe9177b2a6923a915622187e022bff6e1235560bce28f8e095a8b0c8e13a",
+          "source_object": "B03.4.3.S1",
+          "source_part": 288,
+          "vertex_start": 12045,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "fb69b4d97c1f57adbe6e09fe662c6782e5e69c539f78bbb5b3fbc3a406429532",
+          "source_object": "B04.1.1.S1",
+          "source_part": 289,
+          "vertex_start": 12093,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "4ad37636b051c99b84f57862d2ada2cadb84240999a4ffba5846d1dcc7a1f41d",
+          "source_object": "B04.1.1.S2",
+          "source_part": 290,
+          "vertex_start": 12141,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "944dc01824dd2c89c948783f33781c49b1ec1361cec3f7d0d837dfebc438fc2f",
+          "source_object": "B04.1.1.S3",
+          "source_part": 291,
+          "vertex_start": 12189,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "cd1451bf6da5719f65083542c33e0f0bc714c9afecd5d1add39ef0c54126d919",
+          "source_object": "B04.1.2.S1",
+          "source_part": 292,
+          "vertex_start": 12237,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "1da0f2fdafcddd8d59fd4e454d99abd950520ff5fc829cccf3c3157816b0076d",
+          "source_object": "B04.1.3.S1",
+          "source_part": 293,
+          "vertex_start": 12285,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "b278e65d174a28a094978fcd33d62dfcbf960dd8e3df23b81ccf0b6172b22623",
+          "source_object": "B04.2.1.S1",
+          "source_part": 294,
+          "vertex_start": 12333,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "5792be6cd893c55b89a67482a350d063ab7d9d5223060719b1506bc5946acc5b",
+          "source_object": "B04.2.2.S1",
+          "source_part": 295,
+          "vertex_start": 12381,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "e489ace4eefe2fd8ba912ae2cb3ecc735e9a904786067062339d181cccfe8ca8",
+          "source_object": "B04.2.2.S2",
+          "source_part": 296,
+          "vertex_start": 12429,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "b1de8a701c2c9d7ee61a01d61f5330e44ece0afb8aca4b1c794bb42052789050",
+          "source_object": "B04.2.2.S3",
+          "source_part": 297,
+          "vertex_start": 12477,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "5e9d30203b34808c271d417a0cac2ba34b18b3d5f243f80818d28b55bd6b82b5",
+          "source_object": "B04.2.3.S1",
+          "source_part": 298,
+          "vertex_start": 12525,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "76aae1a144acb936205b1cb0e5a3238a207c899cb4a39f3dd0d2765f752fb213",
+          "source_object": "B04.2.3.S2",
+          "source_part": 299,
+          "vertex_start": 12573,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "21fa12875113ebcc4d342bb77a31ab228ffc6b97097c8f7db77ded99177d44ed",
+          "source_object": "B04.2.3.S3",
+          "source_part": 300,
+          "vertex_start": 12621,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "5369fa4827ef428b0a049e203cfa2e9bc75c3d92bb44527796743d130bf0114b",
+          "source_object": "B04.3.1.S1",
+          "source_part": 301,
+          "vertex_start": 12669,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "86ddd5bd78b17a3a75c84e33a87890461ef630b47c947bf8588042e7222c78c8",
+          "source_object": "B04.3.1.S2",
+          "source_part": 302,
+          "vertex_start": 12717,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "177e194ced65120d357ef8779b2520ca5974a5ce416eba0f7ce4976844405c3f",
+          "source_object": "B04.3.2.S1",
+          "source_part": 303,
+          "vertex_start": 12765,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "9444797cc5bc940263232aad50713a0e6f36bd3d2b6e466753948accd72cc864",
+          "source_object": "B04.3.2.S2",
+          "source_part": 304,
+          "vertex_start": 12813,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "d83bb1455d8e3c2bb51ac928199f3017f2e8ae7b73b9b99d3ecc1f3e61d9479e",
+          "source_object": "B04.3.2.S3",
+          "source_part": 305,
+          "vertex_start": 12861,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "903cedc0bfbd09ae7407f6401eda30a3829f5fde1d6c7a9ba0bccadee22a7180",
+          "source_object": "B04.4.1.S1",
+          "source_part": 306,
+          "vertex_start": 12909,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "c9091f99049f3431469c796e739ad2097406a256dbcaea0294f961e3b84b8ad5",
+          "source_object": "B04.4.1.S2",
+          "source_part": 307,
+          "vertex_start": 12957,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "2f00943c6ca3646bd1b47bc118a72745ce3f7a5a40a76b02867758c0febac8e5",
+          "source_object": "B04.4.1.S3",
+          "source_part": 308,
+          "vertex_start": 13005,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "189283c8fd65b06e1e2ab273b570be59151b77475eed16f0163e14a49798bcfc",
+          "source_object": "B04.4.2.S1",
+          "source_part": 309,
+          "vertex_start": 13053,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "519bf829044efd999176b281246f3d08f48a0e0adcbe37176afbb1e6926bd22d",
+          "source_object": "B04.4.2.S2",
+          "source_part": 310,
+          "vertex_start": 13101,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "9a48da2e91bfe71001a75b47ccc143735007333e224d5c40cec2cac1f2129d97",
+          "source_object": "B04.4.3.S2",
+          "source_part": 312,
+          "vertex_start": 13149,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "78fe777127a90fac4a23ead7e246542ae127bd9d7189bbb35891884eaacf7936",
+          "source_object": "B05.1.2.S1",
+          "source_part": 314,
+          "vertex_start": 13197,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "75e5988c9a0f9bbcad15c1c46c0a20136bccd45354896903bfda0a0d9b256202",
+          "source_object": "B05.1.2.S2",
+          "source_part": 315,
+          "vertex_start": 13245,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "1c9b02c6cb90e0fe4b77bc7d393cc5efa1b3a5a6e85b6a9b0011ffe4e9c937cc",
+          "source_object": "B05.1.3.S1",
+          "source_part": 316,
+          "vertex_start": 13293,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "7611b67ff6de6d56c28698413e4dd6fb01883342d2d745bf931c923bd875a9da",
+          "source_object": "B05.1.3.S2",
+          "source_part": 317,
+          "vertex_start": 13341,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "accb7e7ce5f53fa349fac1f85a9bb22fab6581522ec8bf9a93c0485ddcadca61",
+          "source_object": "B05.2.1.S1",
+          "source_part": 318,
+          "vertex_start": 13389,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "8ce408fc6ecf6a00f2e7fb8df227e6bb39c2e47468ccf38ce544a0e8096a412a",
+          "source_object": "B05.2.1.S2",
+          "source_part": 319,
+          "vertex_start": 13437,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "db31e98ee9b96487440819e96b560a495dcc0e0ffa969e1e5068dd66d4e15ea8",
+          "source_object": "B05.2.2.S1",
+          "source_part": 320,
+          "vertex_start": 13485,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "68d08ad73e6642dbbfb8cba741ca3128c609564afeb08dd462a7b24f1517f532",
+          "source_object": "B05.2.2.S2",
+          "source_part": 321,
+          "vertex_start": 13533,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "2eff1980cd43b25a7b0cf987c6560121ee14a73f2c32d2d0c5677b9e6e80a87b",
+          "source_object": "B05.2.2.S3",
+          "source_part": 322,
+          "vertex_start": 13581,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "96ed41c9da4ac27ff16a7ea59faa99ec2f91f312485b3cf3902726ea00695a2d",
+          "source_object": "B05.2.3.S1",
+          "source_part": 323,
+          "vertex_start": 13629,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "e54286127885c5a055b676eace749ccf5b33eca5aa757fa571ed76a038c58541",
+          "source_object": "B05.3.2.S1",
+          "source_part": 324,
+          "vertex_start": 13677,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "224a6af19a6dc1143cfe5dc796bcb99f8b013de72e1f14f5770ef2fa671488ec",
+          "source_object": "B05.3.3.S1",
+          "source_part": 325,
+          "vertex_start": 13725,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "c4e534b1c378e9eea3a42ac361d711e855e568e06f5fefd59a62e3712af1ac8b",
+          "source_object": "B05.3.3.S2",
+          "source_part": 326,
+          "vertex_start": 13773,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "f72d540bfeef991989ac88e97bdac50898090033cd8ff353b08781335fb717de",
+          "source_object": "B05.3.3.S3",
+          "source_part": 327,
+          "vertex_start": 13821,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 40.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.4000000059604645,
+          "saved_xyz_sha256": "c3aabb697a62b9c5c46603e5f0dc733736c63a6dd989086cc8502420e82758f4",
+          "source_object": "B05.4.1.S1",
+          "source_part": 328,
+          "vertex_start": 13869,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "b63042845f0356bf52ca4596782e43606a47e45de8eaaa3e3c0356aae7126c20",
+          "source_object": "B05.4.1.S2",
+          "source_part": 329,
+          "vertex_start": 13917,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "809308b4b656dd763e4d9a4fc9261989db02445eff54bb756d2ada20daa07df6",
+          "source_object": "B05.4.1.S3",
+          "source_part": 330,
+          "vertex_start": 13965,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "be91b7299a066d80da8f55589a9f5ce685b5e78d982fc6c19c90d9155056dacd",
+          "source_object": "B05.4.2.S1",
+          "source_part": 331,
+          "vertex_start": 14013,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "6e23b57384bc27b1158e1715657dfe60f6df851fa310af0d673f58f499a76818",
+          "source_object": "B05.4.3.S2",
+          "source_part": 333,
+          "vertex_start": 14061,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "15b88711558e006d8e4579b89abcbcd9efc35a6db6f3a4d4a6c221f7666b732b",
+          "source_object": "B05.4.3.S3",
+          "source_part": 334,
+          "vertex_start": 14109,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "4ef5eba948455187e53e4ee60a66a6b6198d71478f0b86b9a170746e81009d5d",
+          "source_object": "B06.1.1.S1",
+          "source_part": 335,
+          "vertex_start": 14157,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "b40603d5f5403e87cbd6be826b526da35cd0ca80e2ac2c8eca17ffa3e27ca93a",
+          "source_object": "B06.1.1.S2",
+          "source_part": 336,
+          "vertex_start": 14205,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "886a3bebfb4de3ddaac7ea3ae747e6122446a1debd2c5bd514c4d3c5e00ef0e3",
+          "source_object": "B06.1.1.S3",
+          "source_part": 337,
+          "vertex_start": 14253,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "2cb1d4067bb597d8401968c4a6c12613dec4a2a2911443c2cab4c52d0e4fc3ad",
+          "source_object": "B06.1.2.S1",
+          "source_part": 338,
+          "vertex_start": 14301,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "c3b6001633fa55c56cc1757674223a9aba68870f734b336fe661a5d1dfd0a4a4",
+          "source_object": "B06.1.2.S2",
+          "source_part": 339,
+          "vertex_start": 14349,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "c53b3e2e050b55471490bec5e3e5727a02e2187aba0e2623295cde5654dda99f",
+          "source_object": "B06.1.2.S3",
+          "source_part": 340,
+          "vertex_start": 14397,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "09941a4332cbfb49443e4e090d8ad75f66893e8719f35f0a8277feece955adb5",
+          "source_object": "B06.1.3.S1",
+          "source_part": 341,
+          "vertex_start": 14445,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "d67e9b0edb72fbdd4d7438321d3e5ee91f34cec4f614918ec98e4fc414953826",
+          "source_object": "B06.1.3.S2",
+          "source_part": 342,
+          "vertex_start": 14493,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "7f67d21967268e2105dc980dccd9e70caecc7b23cf7ad03acfbc05e1dd1f6111",
+          "source_object": "B06.2.1.S1",
+          "source_part": 343,
+          "vertex_start": 14541,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "373120146f8d13a49c38d6dbb453136e845a57f73942daaf338064d8a33c4d2d",
+          "source_object": "B06.2.1.S2",
+          "source_part": 344,
+          "vertex_start": 14589,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "8aee8016ecfcfd20caf393874d44f2ad46f321c5aa4a448a73ba25d34b393204",
+          "source_object": "B06.2.1.S3",
+          "source_part": 345,
+          "vertex_start": 14637,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "6155ff4fe216248e2d2f0981e1eb13f9d54fc61e4d99e288f235df3f20b03cd1",
+          "source_object": "B06.3.1.S1",
+          "source_part": 346,
+          "vertex_start": 14685,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "bdb85714dc8857ad2031865fbed539652bbc13196f75b36c7fc2beeb0d261d63",
+          "source_object": "B06.3.2.S1",
+          "source_part": 347,
+          "vertex_start": 14733,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "f889b73d15138a84ca175818b97dbefd0a98b388667376e748d15af6287a26c5",
+          "source_object": "B06.3.2.S2",
+          "source_part": 348,
+          "vertex_start": 14781,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "1f8f7fce7bcaf082a7044b039aaaee45c49fde33da8b3cf29a1b45071a5e0fcf",
+          "source_object": "B06.3.3.S1",
+          "source_part": 349,
+          "vertex_start": 14829,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "b18267a0cb3161a66e2f3d6975e3cc260c18fd3e8d4d5347e1bd1ad53ffa70e5",
+          "source_object": "B06.3.3.S2",
+          "source_part": 350,
+          "vertex_start": 14877,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "a8af1ebdd77f4e143f6245103f0536506e911fce3ac8e546c1444d00b72fe20a",
+          "source_object": "B06.3.3.S3",
+          "source_part": 351,
+          "vertex_start": 14925,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "61c89aa1ec1c6237d0298a2546d6b87b0049740b72009b8576ced8f685820294",
+          "source_object": "B06.4.1.S1",
+          "source_part": 352,
+          "vertex_start": 14973,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "e3b01345cf3e5f463a12c9333a8f7bde36a6a342d7c3b6e24a2c12ee285f77a8",
+          "source_object": "B06.4.1.S2",
+          "source_part": 353,
+          "vertex_start": 15021,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "355de423badf56c0636939e583ff4c91a39bb9f6d80c1bfd9fb6fa6d449c6ad2",
+          "source_object": "B06.4.1.S3",
+          "source_part": 354,
+          "vertex_start": 15069,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "94b3235c6f76d5a919cf9d97e89c7d53272b45c5b89f6674809d014020db5500",
+          "source_object": "B06.4.2.S1",
+          "source_part": 355,
+          "vertex_start": 15117,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "8c53ce894cd9a3fbe83e87297b9a411ac27b7053504d4c6d30f35b49b2518e46",
+          "source_object": "B06.4.2.S2",
+          "source_part": 356,
+          "vertex_start": 15165,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "9fc4ae0fc397351133668939c470b5ca068b6616249a5625bd7ddea888c498d8",
+          "source_object": "B06.4.2.S3",
+          "source_part": 357,
+          "vertex_start": 15213,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "f1e02ff20353d9ff4e5f555615893be8773e26104866a952fbbf65d2553e36d1",
+          "source_object": "B07.1.1.S1",
+          "source_part": 360,
+          "vertex_start": 15261,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "7b0dd150d50d96e622d5fd80b690d4a695f56c34c850e487ffb3a9cc78b339b8",
+          "source_object": "B07.1.2.S1",
+          "source_part": 361,
+          "vertex_start": 15309,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "249e1a041b7f010923d8ed9103edb88126d2e0f6663eaf490d34eedfb6006bc6",
+          "source_object": "B07.1.2.S2",
+          "source_part": 362,
+          "vertex_start": 15357,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "1c1ecec7892070a982e2376a1600c70a4ea7ff119f4a232d7b082525326729e2",
+          "source_object": "B07.1.3.S1",
+          "source_part": 363,
+          "vertex_start": 15405,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "a706b62cd982455cd59b5dfb6b3e42d92088c8a1b1aa1ccb11fc4d2a88af5efd",
+          "source_object": "B07.1.3.S2",
+          "source_part": 364,
+          "vertex_start": 15453,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "7ab01433284dc0653a89da9ee47912e46799b18fa850b66f5cc37a3c6e68f1a5",
+          "source_object": "B07.1.3.S3",
+          "source_part": 365,
+          "vertex_start": 15501,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "f3fff3d0046c240bda3193844c553f0f384b97e146844b609801929970ca6d91",
+          "source_object": "B07.2.2.S1",
+          "source_part": 366,
+          "vertex_start": 15549,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "cda8d1ea1c93907cbdf8dd10293820af6ac1cb4c92094f27bca9fd17c25953fa",
+          "source_object": "B07.2.3.S1",
+          "source_part": 367,
+          "vertex_start": 15597,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "889d4ba99c544e1b67d1b78b2f7f45d4b220da0f2e9cb420c435a1da0d0c2dd8",
+          "source_object": "B07.3.1.S1",
+          "source_part": 369,
+          "vertex_start": 15645,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "cc29a72db6d292e8585d5bd5ccde7557d0e474567111fdc986497f85130780d5",
+          "source_object": "B07.3.2.S1",
+          "source_part": 370,
+          "vertex_start": 15693,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "2d3e5ba5ace91fd2b52b4ceb6752b48de7184aa7480a7ee700e76b47b1a87fdd",
+          "source_object": "B07.3.2.S2",
+          "source_part": 371,
+          "vertex_start": 15741,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "a740e616caf04616df2b56be1a196145ca01d9eca1c6ad69ff2c625dcd703800",
+          "source_object": "B08.1.1.S1",
+          "source_part": 376,
+          "vertex_start": 15789,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "392a36d525ecb67a8066f5895378c5fb34856f2678dc2eab2f7effa24482349f",
+          "source_object": "B08.1.1.S2",
+          "source_part": 377,
+          "vertex_start": 15837,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "83544ae2ea31b80d27b3adba07300c75b3af0cf601d8f2318c1fae565f132d66",
+          "source_object": "B08.1.1.S3",
+          "source_part": 378,
+          "vertex_start": 15885,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 30.000001907348633,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.30000001192092896,
+          "saved_xyz_sha256": "d3abeaab8d6a92a7b6f770a9831ac8e5b9ea5e6b5b17c9ed0c1b8a34bf9fc7eb",
+          "source_object": "B08.1.2.S1",
+          "source_part": 379,
+          "vertex_start": 15933,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "13b7cbb2f368255171bb2337ad70fdaa4480dcc637f2904364fe94163fa901ad",
+          "source_object": "B08.1.2.S2",
+          "source_part": 380,
+          "vertex_start": 15981,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "a7c5d32ccf8eb2b8d33a5d024f7250a02dd65f19f65b0d5736f30f1e240576a2",
+          "source_object": "B08.1.2.S3",
+          "source_part": 381,
+          "vertex_start": 16029,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "1a998e709c12acc55ae5878e07c8c68a38c58cf166b18cf57bd2337b90c9433d",
+          "source_object": "B08.2.1.S1",
+          "source_part": 383,
+          "vertex_start": 16077,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "f4148d0a8ec64958dc3077f950860bf20e68261f631cde62600923eb2975b8c8",
+          "source_object": "B08.2.1.S3",
+          "source_part": 385,
+          "vertex_start": 16125,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "e5acd90f97f416880974fc17f2d2155c50e55a8a95ffb7f0657e1faf88d76337",
+          "source_object": "B08.3.1.S1",
+          "source_part": 388,
+          "vertex_start": 16173,
+          "vertices": 48
+        },
+        {
+          "anchor_eval_time": 20.0,
+          "polygons": 44,
+          "saved_key_name": "Station 157",
+          "saved_key_position_f32": 0.20000000298023224,
+          "saved_xyz_sha256": "cd9743e6d9723510e4e3052d1ec6b8582b654f03d5a0874e861a4f68aec8d0ff",
+          "source_object": "B08.4.1.S2",
+          "source_part": 393,
+          "vertex_start": 16221,
+          "vertices": 48
+        }
+      ],
+      "gzip_bytes": 245042,
+      "gzip_sha256": "c1023e883f2ca4d2a837a1051e8adda4ab4f7bbd68810d8464632e17dee013eb",
+      "original_xyz_min_max_scene_units": [
+        [
+          -1.7540618181228638,
+          -1.1608079671859741,
+          0.0
+        ],
+        [
+          1.6027257442474365,
+          1.8044644594192505,
+          7.571972370147705
+        ]
+      ],
+      "ply_bytes": 484130,
+      "ply_sha256": "4b01f147f3d934b1ce97c06b5bc8d51479302004846af725fa9af6aae429b224",
+      "polygons": 14905,
+      "source_clock_frame": 859.2738037109375,
+      "vertices": 16269
+    }
+  ],
+  "per_part_clock_sha256_input": "little-endian original KeyBlock position float32 array followed by original action (frame,value) float32 pairs, one SHA per wood source part",
+  "per_part_clock_sha256_of_ascii_concatenated_hashes": "1384952fb23330c1fa2e1694074ce66ac16eda33df7e91bc7e036a54ff37599a",
+  "scope": "Original stored pre-modifier Yoshino wood source at fixed original local-clock anchors; not measured Blender visibility, assembly/contact, appearance, or any whole living-tree pose",
+  "scope_omissions": [
+    "native modifier or Geometry Nodes outputs",
+    "nursery roles, later root/fan/art extra collections",
+    "living foliage, flowers, materials, birds or terrain",
+    "tested native visibility, physically seated branches, full rendered tree or app delivery"
+  ],
+  "source_collection": "01 Woody organs",
+  "source_master_commit": "c1730ce0712c385bc1778e29a13493690ae19f9a",
+  "source_master_sha256": "ebbbd3144909c9a2e656c332afa1f09de75bb9e6333f2da1fbd646edb5fd5053",
+  "source_part_count": 1503,
+  "source_parts_same_zero_based_order_as_published_adult_endpoint_catalog_at": "46bd11f602bcb2717f8701a71c013f18f5c17d5c",
+  "source_reader_sha256": "6da83c65b8a51899390d22fe9359759983420f75cd4201e7fce17c3e9c166235",
+  "stock_key_basis": "v4.3.2 do_mesh_key computes float32 eval_time / 100; noncyclic setkeys clamps outside support and copies an exact KEY_LINEAR block. Off-key substitution is never used."
+}
