@@ -1,0 +1,90 @@
+{
+  "archived_skin_role": "Velvet / tawny stipule",
+  "branch": "original captured trunk, not an inferred twig",
+  "crossings": {
+    "half_a": {
+      "common_original_edges": 17,
+      "diagonal_a_crossings": 18,
+      "diagonal_b_crossings": 19,
+      "eligible_basal_skin_edges": 607,
+      "sample_stem_polygon_and_intersection": {
+        "intersection_world_m": [
+          -0.03297986888831824,
+          -0.024009391702586896,
+          0.2468901988246704
+        ],
+        "owner_face": 1630
+      },
+      "strict_both_diagonal_edge_ids": [
+        92,
+        93,
+        96,
+        97,
+        100,
+        101,
+        248,
+        251,
+        252,
+        255,
+        257,
+        258,
+        378,
+        381,
+        383,
+        384,
+        506
+      ]
+    },
+    "half_b": {
+      "common_original_edges": 29,
+      "diagonal_a_crossings": 29,
+      "diagonal_b_crossings": 29,
+      "eligible_basal_skin_edges": 619,
+      "sample_stem_polygon_and_intersection": {
+        "intersection_world_m": [
+          -0.031101200559243057,
+          -0.022850280000859466,
+          0.2467068419630413
+        ],
+        "owner_face": 1582
+      },
+      "strict_both_diagonal_edge_ids": [
+        71,
+        72,
+        75,
+        76,
+        78,
+        81,
+        84,
+        87,
+        90,
+        92,
+        97,
+        245,
+        246,
+        249,
+        250,
+        253,
+        254,
+        256,
+        259,
+        379,
+        380,
+        383,
+        385,
+        386,
+        506,
+        509,
+        511,
+        512,
+        5315
+      ]
+    }
+  },
+  "decoder": "pygltflib 1.16.5 and exact archived source buffers",
+  "glb_bytes": 1441140,
+  "glb_sha256": "8a89f2fb74dced9d088942ed6a4acc402b944eafc74a73e6051933d37b9b60b5",
+  "measure": "static basal skin edge vs same-capture original stem surface, fibers excluded",
+  "no_floor_or_bloom_or_mobile_claim": true,
+  "source_geometry_and_affines_exact": true
+}

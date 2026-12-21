@@ -1,0 +1,68 @@
+{
+  "glb_bytes": 1441140,
+  "glb_sha256": "8a89f2fb74dced9d088942ed6a4acc402b944eafc74a73e6051933d37b9b60b5",
+  "included": {
+    "half_a": {
+      "display_triangles": 12141,
+      "matrix_f32_sha256": "8b681208fbf1d72b290904cbddf1b41ab28e093e944ca93b4973c924064493e6",
+      "original_topology_is_lossless": true,
+      "source_geometry_sha256": {
+        "edges": "dd9e96ee5bf4484339ba398cf249f5df853e8cc3383c2315ccd3b9d65c693c80",
+        "face_count": "eca5a5cf647e1e8af3b72d7790abf90ff0b6f39711efdd728f35f5b708b870ea",
+        "face_material": "2416218f5a0607250e35f70af169f10e8e3089c1d9af9435aa1ef35b01ad4fb5",
+        "face_start": "fc70520e7d7feda7b6eabb8b9e96c045f5454694a8cfa3d666b5ddd3f9318cb5",
+        "loops_verts": "e4da79e619ea014fd307125ba83ba5db15f78706fc0ec6cc04f1d03a85b6b418",
+        "offsets": "8755407153cb4491385d20b2ed5dbf08ec54dc4005afde580fb57f1cd8e5e826",
+        "vertices": "049f35c77189b664127e3de0daf1eb7c686ba0b5d27089a0983ba247be94d147"
+      },
+      "source_native_counts": [
+        14021,
+        18954,
+        26553,
+        7206
+      ]
+    },
+    "half_b": {
+      "display_triangles": 12309,
+      "matrix_f32_sha256": "a44c3f029eb9d9342302a1e6e181f83bd3a0f260313fddb048f7a2d74101d24f",
+      "original_topology_is_lossless": true,
+      "source_geometry_sha256": {
+        "edges": "95c5271accfd22f59603f4ea6896365de88fc879cdb255f98168be470284c6fd",
+        "face_count": "c3551635ad36b5a9357b1b3da5acb584e69930e9834af1cc5f0adb1f9f827d45",
+        "face_material": "8892d2b515705d9052f672b25b8f81d968bfbbc66ba0714f29268e058df5b228",
+        "face_start": "99627fbe4dfc6e150af7627d6c5a21f97b8fecf5458ab1269201b9db4d116f12",
+        "loops_verts": "8227728ecca89606324b71d1edcdffb0b372758898d402dec445dfb348787b2d",
+        "offsets": "351619ec6787dfd64fcc8b83c0cf780fb1deae3ced58b2cf12e73f71e5d4a739",
+        "vertices": "1cef4b603a2aec7f3ca0e4e2db2c9617e3e25ab317bb7b94154a80a58ab681c3"
+      },
+      "source_native_counts": [
+        14301,
+        19290,
+        26945,
+        7318
+      ]
+    },
+    "stem": {
+      "display_triangles": 10304,
+      "matrix_f32_sha256": "c4bb000bdb3e23e42194d7c4690bd05a1132cb19dbbd9621a162d9744f5110df",
+      "original_topology_is_lossless": true,
+      "source_geometry_sha256": {
+        "edges": "51cc4bd8bedf670c6f33816426b49efa85ddfb1caed7989d7f97bd2f00d8367a",
+        "face_count": "4141621d729338c0ad498c8b99c2893ce4b16387f1b20cfaf33471685cd1c0f3",
+        "face_start": "7f2f8b1d3c8b181dcbf876a885f76dfb94ec7b9d86b549de9aae848c483701f0",
+        "loops_verts": "260e0936140a06a3fb0839103c42074447398228e31ee82dd8d42fd2e3929c52",
+        "offsets": "1fc5bc9a59801264ea6591f86eac4e2572ebfecdc6b15ad649fb17228bc7b9db",
+        "vertices": "cbf390c05ab0bcbef4649623ece4ce39898da2e6c63ba262732becdc77c22e4e"
+      },
+      "source_native_counts": [
+        5154,
+        10304,
+        20608,
+        5152
+      ]
+    }
+  },
+  "original_camera": false,
+  "partial_same_capture": "First Wood f1258 actual paired stipule",
+  "scope": "static original stem and 2 stipule halves only; no floor, flower, live contact, shading, rendering, or app."
+}
