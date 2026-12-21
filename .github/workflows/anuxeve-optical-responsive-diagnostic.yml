@@ -18,7 +18,7 @@ jobs:
       - name: Exact sparse checkout without persistent credentials
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 5
+          fetch-depth: 6
           persist-credentials: false
           sparse-checkout: |
             .github/workflows
@@ -90,15 +90,15 @@ jobs:
       - name: Boot one disposable AOSP phone
         id: single-device
         run: bash qa/anuxeve-optical-diagnostic/avd.sh start breadth_compact
-      - name: Capture Native entry and Inbox
+      - name: Capture native journey to Inbox
         if: ${{ steps.single-device.outcome == 'success' && steps.build.outcome == 'success' }}
         continue-on-error: true
         run: bash qa/anuxeve-optical-diagnostic/avd.sh capture breadth_compact entry
-      - name: Accept already verified Native entry and Inbox originals
+      - name: Accept already verified native Inbox original
         id: entry-proof
         if: ${{ always() && !cancelled() && steps.build.outcome == 'success' }}
         run: python3 qa/anuxeve-optical-diagnostic/classify.py entry
-      - name: Upload safe original Native entry and Inbox PNGs and receipt
+      - name: Upload safe original native Inbox original PNG and receipt
         if: ${{ always() && !cancelled() && steps.entry-proof.outputs.count != '' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -108,13 +108,31 @@ jobs:
             ${{ runner.temp }}/anuxeve-archive-entry/receipt.json
           if-no-files-found: error
           retention-days: 3
+      - name: Capture Native Settings and subsections
+        if: ${{ steps.single-device.outcome == 'success' && steps.build.outcome == 'success' }}
+        continue-on-error: true
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh resume breadth_compact settings
+      - name: Accept already verified Native Settings and subsections originals
+        id: settings-proof
+        if: ${{ always() && !cancelled() && steps.single-device.outcome == 'success' && steps.build.outcome == 'success' }}
+        run: python3 qa/anuxeve-optical-diagnostic/classify.py settings
+      - name: Upload safe original Native Settings and subsections PNGs and receipt
+        if: ${{ always() && !cancelled() && steps.settings-proof.outputs.count != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Anuxeve-AOSP-settings-originals-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/anuxeve-archive-settings/*.png
+            ${{ runner.temp }}/anuxeve-archive-settings/receipt.json
+          if-no-files-found: error
+          retention-days: 3
       - name: Capture Native group room and media
-        if: ${{ steps.entry-proof.outputs.has_inbox == 'yes' }}
+        if: ${{ steps.single-device.outcome == 'success' && steps.build.outcome == 'success' }}
         continue-on-error: true
         run: bash qa/anuxeve-optical-diagnostic/avd.sh resume breadth_compact chat
       - name: Accept already verified Native group room and media originals
         id: chat-proof
-        if: ${{ always() && !cancelled() && steps.entry-proof.outputs.has_inbox == 'yes' }}
+        if: ${{ always() && !cancelled() && steps.single-device.outcome == 'success' && steps.build.outcome == 'success' }}
         run: python3 qa/anuxeve-optical-diagnostic/classify.py chat
       - name: Upload safe original Native group room and media PNGs and receipt
         if: ${{ always() && !cancelled() && steps.chat-proof.outputs.count != '' }}
@@ -127,12 +145,12 @@ jobs:
           if-no-files-found: error
           retention-days: 3
       - name: Capture Native Updates and media
-        if: ${{ steps.entry-proof.outputs.has_inbox == 'yes' }}
+        if: ${{ steps.single-device.outcome == 'success' && steps.build.outcome == 'success' }}
         continue-on-error: true
         run: bash qa/anuxeve-optical-diagnostic/avd.sh resume breadth_compact updates
       - name: Accept already verified Native Updates and media originals
         id: updates-proof
-        if: ${{ always() && !cancelled() && steps.entry-proof.outputs.has_inbox == 'yes' }}
+        if: ${{ always() && !cancelled() && steps.single-device.outcome == 'success' && steps.build.outcome == 'success' }}
         run: python3 qa/anuxeve-optical-diagnostic/classify.py updates
       - name: Upload safe original Native Updates and media PNGs and receipt
         if: ${{ always() && !cancelled() && steps.updates-proof.outputs.count != '' }}
@@ -145,12 +163,12 @@ jobs:
           if-no-files-found: error
           retention-days: 3
       - name: Capture Native Profile, Call and Explore
-        if: ${{ steps.entry-proof.outputs.has_inbox == 'yes' }}
+        if: ${{ steps.single-device.outcome == 'success' && steps.build.outcome == 'success' }}
         continue-on-error: true
         run: bash qa/anuxeve-optical-diagnostic/avd.sh resume breadth_compact dock
       - name: Accept already verified Native Profile, Call and Explore originals
         id: dock-proof
-        if: ${{ always() && !cancelled() && steps.entry-proof.outputs.has_inbox == 'yes' }}
+        if: ${{ always() && !cancelled() && steps.single-device.outcome == 'success' && steps.build.outcome == 'success' }}
         run: python3 qa/anuxeve-optical-diagnostic/classify.py dock
       - name: Upload safe original Native Profile, Call and Explore PNGs and receipt
         if: ${{ always() && !cancelled() && steps.dock-proof.outputs.count != '' }}
@@ -162,24 +180,14 @@ jobs:
             ${{ runner.temp }}/anuxeve-archive-dock/receipt.json
           if-no-files-found: error
           retention-days: 3
-      - name: Capture Native Settings and subsections
-        if: ${{ steps.entry-proof.outputs.has_inbox == 'yes' }}
-        continue-on-error: true
-        run: bash qa/anuxeve-optical-diagnostic/avd.sh resume breadth_compact settings
-      - name: Accept already verified Native Settings and subsections originals
-        id: settings-proof
-        if: ${{ always() && !cancelled() && steps.entry-proof.outputs.has_inbox == 'yes' }}
-        run: python3 qa/anuxeve-optical-diagnostic/classify.py settings
-      - name: Upload safe original Native Settings and subsections PNGs and receipt
-        if: ${{ always() && !cancelled() && steps.settings-proof.outputs.count != '' }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: Anuxeve-AOSP-settings-originals-${{ github.run_id }}
-          path: |
-            ${{ runner.temp }}/anuxeve-archive-settings/*.png
-            ${{ runner.temp }}/anuxeve-archive-settings/receipt.json
-          if-no-files-found: error
-          retention-days: 3
+      - name: Require at least one genuine Settings original (not launcher or Inbox)
+        if: ${{ always() && !cancelled() }}
+        shell: bash
+        run: |
+          test -s "$RUNNER_TEMP/anuxeve-archive-settings/anuxeve-aosp-settings.png" || {
+            echo "No verified Settings root original; this run does not satisfy interior delivery." >&2
+            exit 1
+          }
       - name: Stop only the known disposable emulator and remove the ephemeral package
         if: ${{ always() }}
         shell: bash

@@ -5,7 +5,8 @@ from xml.etree import ElementTree
 D=pathlib.Path(__file__).resolve().parent
 ROOT=D.parents[1]
 FINGERPRINT="02b67b3ba636601d393a4a433c94f0fb961181e730ecc96abeaf1531b5c7166a"
-PARENT="8fa4f4877be1bf7e53f41c6366b5b6a6e679f765"
+PARENT="b128cea152af35fd8a3821d32c3bb9b78033ea6c"
+PREVIOUS_PARENT="8fa4f4877be1bf7e53f41c6366b5b6a6e679f765"
 PRODUCT_COMMIT="081aba2d218d222d461be7317c8b7aeb7b8d9fae"
 SEALED_PRODUCT_PARENT="e3d2777df28427e5e34ab819f10e3e3761d77fbb"
 BASELINE="44430a6a32a86829d581af6ac29a437230235325"
@@ -13,7 +14,6 @@ SUCCESSOR_PATHS={
     ".github/workflows/anuxeve-optical-responsive-diagnostic.yml",
     "qa/anuxeve-optical-diagnostic/avd.sh",
     "qa/anuxeve-optical-diagnostic/capture.py",
-    "qa/anuxeve-optical-diagnostic/classify.py",
     "qa/anuxeve-optical-diagnostic/prepare.py",
 }
 BRANCH="refs/heads/qa/android-phone-resize-20261221"
@@ -27,9 +27,10 @@ def accepted():
     assert os.environ.get("ANUXEVE_QA_FINGERPRINT")==FINGERPRINT
     commit=git("rev-parse","HEAD")
     assert commit==os.environ.get("GITHUB_SHA") and git("rev-parse","HEAD^")==PARENT
-    assert git("rev-parse","HEAD^^")==PRODUCT_COMMIT
-    assert git("rev-parse","HEAD^^^")==SEALED_PRODUCT_PARENT
-    assert git("rev-parse","HEAD^^^^")==BASELINE
+    assert git("rev-parse","HEAD^^")==PREVIOUS_PARENT
+    assert git("rev-parse","HEAD^^^")==PRODUCT_COMMIT
+    assert git("rev-parse","HEAD^^^^")==SEALED_PRODUCT_PARENT
+    assert git("rev-parse","HEAD^^^^^")==BASELINE
     assert not git("status","--porcelain")
     return commit
 def main():

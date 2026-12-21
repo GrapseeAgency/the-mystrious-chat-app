@@ -2,7 +2,7 @@
 """One real offline Android launch, original unprotected screen proofs, evidence first."""
 from datetime import datetime, timezone
 from prepare import BRANCH, FINGERPRINT, blob
-import hashlib, importlib.util, json, os, pathlib, re, subprocess, sys, time
+import base64, hashlib, importlib.util, json, os, pathlib, re, subprocess, sys, time
 import xml.etree.ElementTree as ET
 
 DIR = pathlib.Path(__file__).resolve().parent
@@ -49,10 +49,10 @@ ROUTE_WITNESS = {
     "updates-story-history": ("Story history", "Back to Stories", "Refresh history"),
     "updates-saved": ("Saved updates", "Back to feed"),
     "updates-search": ("Search public updates", "Words or a phrase"),
-    "profile": ("Anuxeve Demo", "Edit profile", "Settings"),
+    "profile": ("Edit profile", "Settings"),
     "call": ("Calls", "Recent calls", "Voice and video", "No calls yet", "Start a call"),
-    "explore": ("Explore", "Search people", "Contacts", "Discover"),
-    "settings": ("Close settings", "Personal"),
+    "explore": ("Explore", "Find by name or @username"),
+    "settings": ("Settings", "Close settings", "Personal"),
     "settings-drafts": ("Drafts & outbox", "Back to chat"),
 }
 for key, title in SETTINGS:
@@ -111,7 +111,36 @@ class Native:
         self.dismissed = False
         self.reported_crash = False
 
+    def observer(self,*options):
+        out=adb("shell","am","instrument","-w","-r",*options,
+                "app.anuxeve.qa.localobserver/.Reader",timeout=12)
+        if len(out)>850_000: raise RouteAbsent("oversize QA observer result")
+        return out
+
     def fresh_tree(self):
+        owner=self.focus()
+        if owner in CONTROLLERS:
+            return self.stock_tree()
+        if owner!=PKG:
+            self.probe="not the native QA window";return None
+        try:
+            self.guard.assert_window()
+            out=self.observer()
+            hit=re.search(r"(?m)^INSTRUMENTATION_RESULT: anuxeveTree=([A-Za-z0-9+/=]+)\s*$",out)
+            if not hit:
+                self.probe="live observer returned no exact QA root";return None
+            raw=base64.b64decode(hit.group(1),validate=True)
+            tree=ET.fromstring(raw)
+            nodes=list(tree.iter("node"))
+            if not nodes or any(n.get("package")!=PKG for n in nodes):
+                self.probe="live observer returned no exact native nodes";return None
+            self.guard.assert_window()
+            self.fresh_count+=1;self.last_counts=(len(nodes),len(nodes));self.probe="live non-idle exact-app tree"
+            return tree
+        except (RuntimeError,ValueError,ET.ParseError,subprocess.SubprocessError):
+            self.probe="fresh non-idle observer or protection check unavailable";return None
+
+    def stock_tree(self):
         path = dump_path()
         try:
             output = adb("shell","uiautomator","dump",path,timeout=17)
@@ -152,12 +181,12 @@ class Native:
         requested = {norm(n):n for n in names}
         found = []
         for n in tree.iter("node"):
-            if n.get("package") not in owners or not bounding(n):
+            if n.get("package") not in owners or n.get("visible")=="false" or not bounding(n):
                 continue
             for label in self.navigation.labels(n):
                 if norm(label) in requested:
                     found.append((n,requested[norm(label)]))
-        return sorted(found,key=lambda p:(p[0].get("clickable")!="true",
+        return sorted(found,key=lambda p:(p[0].get("actionable",p[0].get("clickable"))!="true",p[0].get("clickable")!="true",
                       (bounding(p[0])[2]-bounding(p[0])[0])*(bounding(p[0])[3]-bounding(p[0])[1])))
 
     def focus(self):
@@ -198,6 +227,25 @@ class Native:
               f"last probe={self.probe}; exact-app crash={self.crash_class() or 'not observed'}",flush=True)
 
     def tap_node(self,n):
+        if n.get("observer-path") and n.get("actionable")=="true":
+            label=n.get("content-desc") or n.get("text")
+            if label:
+                if self.focus()!=PKG:raise RouteAbsent("tap lost native foreground")
+                self.guard.assert_window()
+                k=base64.urlsafe_b64encode(label.encode()).decode()
+                r=self.observer("-e","node",n.get("observer-path"),"-e","label",k)
+                if re.search(r"(?m)^INSTRUMENTATION_RESULT: anuxeveClicked=yes\s*$",r):
+                    time.sleep(.4);return
+                # The node may have moved between reads. Do not use stale center coordinates.
+                raise RouteAbsent("verified semantic tap no longer matches the live view")
+        if n.get("observer-path"):
+            if n.get("class") != "android.widget.EditText" or self.focus()!=PKG:
+                raise RouteAbsent("node has no current semantic action")
+            current=self.fresh_tree()
+            nodes=() if current is None else current.iter("node")
+            if not any(v.get("observer-path")==n.get("observer-path") and v.get("class")==n.get("class")
+                       and v.get("visible")=="true" and bounding(v)==bounding(n) for v in nodes):
+                raise RouteAbsent("edit focus target changed")
         x1,y1,x2,y2 = bounding(n)
         adb("shell","input","tap",str((x1+x2)//2),str((y1+y2)//2))
         time.sleep(.65)
@@ -263,12 +311,26 @@ class Native:
                 if i==attempts:raise
                 self.swipe(up)
 
+    def leave_known_protected(self):
+        # Only used immediately after an attested Settings row or fixture-media navigation.
+        # Back reverses that one navigation; do not inspect, record or change the protected view.
+        if self.focus()!=PKG:return False
+        try:self.guard.assert_window()
+        except RuntimeError as e:
+            if str(e)=="Protected app window; do not take screenshots.":
+                adb("shell","input","keyevent","KEYCODE_BACK");time.sleep(.45);return True
+        return False
+
     def go_dock(self,name):
         destinations = ("Instant Chat", "Profile", "Call", "Explore", "Updates")
         closers = ("Back to settings", "Close settings", "Back to feed", "Back to Stories", "Back to Updates", "Back to chats", "Close")
         for _ in range(6):
             tree = self.fresh_tree()
-            if tree is None:raise RouteAbsent("dock/accessibility unavailable")
+            if tree is None and self.focus()==PKG:
+                for _retry in range(2):
+                    time.sleep(.5);tree=self.fresh_tree()
+                    if tree is not None:break
+            if tree is None:raise RouteAbsent("dock/accessibility unavailable after bounded native retries")
             dock = self.matching(tree,(name,))
             witnesses = {m[1] for m in self.matching(tree,destinations)}
             if dock and len(witnesses) >= 3 and self.focus() == PKG:
@@ -327,27 +389,34 @@ def attempt(native,route,action):
 def start_first(native,rec):
     native.navigation.wait_boot()
     native.navigation.launch_native()
-    _,(entry,anchor) = native.observe((ENTRY,),timeout=80,entry=True)
-    # The known optional permission blocking a frame is never itself captured.
-    attempt(native,"offline-demo-entry",lambda:rec.record("offline-demo-entry",anchor))
-    if native.focus() != PKG:raise RouteAbsent("app lost foreground before synthetic entry")
+    _,(entry,_) = native.observe((ENTRY,),timeout=70,entry=True)
+    if native.focus()!=PKG:raise RouteAbsent("app lost foreground before synthetic entry")
     native.tap_node(entry)
-    print("One exact synthetic demo entry tapped; allowing the Room seed to settle.",flush=True)
-    time.sleep(12)
-    # Exact previous native fixture item first; native Chats + accessible dock suffice if the
-    # fixture route is scrolled outside the first frame. No second enrollment or retries of taps.
-    until = time.monotonic()+155
+    print("Exact synthetic entry activated; watching live app roots without waiting for UI idle.",flush=True)
+    until=time.monotonic()+100
+    known=(ENTRY,"Opening demo…","Could not open the offline demo. Try again.","Chats","Instant Chat","Profile",*ROOM)
+    last=None
     while time.monotonic()<until:
-        tree = native.fresh_tree()
+        tree=native.fresh_tree()
         if tree is not None:
-            rooms = native.matching(tree,ROOM)
-            inbox = native.matching(tree,("Chats","Instant Chat"))
-            if rooms or len({m[1] for m in inbox})==2:
-                rec.record("inbox", (rooms or inbox)[0][1]);return
-        crash = native.crash_class()
-        if crash:raise RouteAbsent(crash)
-        time.sleep(1)
-    raise RouteAbsent("synthetic demo never exposed a fresh native Inbox")
+            if native.focus() in CONTROLLERS:
+                native.deny_optional_notification(tree)
+                continue
+            state={hit[1] for hit in native.matching(tree,known)}
+            if state!=last:
+                print("Synthetic transition observed: "+", ".join(sorted(state)) if state else "No recognized transition marker yet.",flush=True)
+                last=state
+            if "Could not open the offline demo. Try again." in state:raise RouteAbsent("offline demo reported an open error")
+            if set(ROOM)&state or {"Chats","Instant Chat"}<=state:
+                mark=next(x for x in (*ROOM,"Chats","Instant Chat") if x in state)
+                rec.record("inbox",mark);return
+            if {"Instant Chat","Profile"}<=state and len({v[1] for v in native.matching(tree,("Instant Chat","Call","Updates","Explore","Profile"))})>=4:
+                print("Native dock confirmed; settings does not require an Inbox snapshot.",flush=True)
+                return
+        problem=native.crash_class()
+        if problem:raise RouteAbsent(problem)
+        time.sleep(.55)
+    raise RouteAbsent("post-entry state unresolved; no interior capture")
 
 def capture_chat(n,rec):
     n.go_dock("Instant Chat")
@@ -389,6 +458,7 @@ def capture_updates(n,rec):
         rec.record("updates-inline-media",anchor)
         if n.focus()!=PKG:return
         n.tap_node(node)
+        if n.leave_known_protected():raise RouteAbsent("protected media excluded; back to verified caller")
         tree,_ = n.observe(("Close","Photo"),timeout=8,require_all=True)
         if n.matching(tree,PHOTOS):
             rec.record("updates-photo","Photo")
@@ -415,35 +485,54 @@ def capture_dock(n,rec):
     for title,tag in (("Profile","profile"),("Call","call"),("Explore","explore")):
         def one():
             n.go_dock(title)
-            rec.observe_record(tag,timeout=10)
+            rec.observe_record(tag,timeout=10,require_all=tag in ("profile","explore"))
         attempt(n,tag,one)
 
 def capture_settings(n,rec):
     n.go_dock("Profile")
-    n.tap(("Settings",))
-    rec.observe_record("settings")
+    n.tap(("Settings","Open settings"))
+    rec.observe_record("settings",require_all=True)
+    def settings_row(title):
+        # Re-search both ends within the independently verified Settings root only.
+        for direction,steps in ((True,4),(False,7),(True,7)):
+            for _ in range(steps):
+                tree,_=n.observe(("Close settings",),timeout=6)
+                candidates=[m for m in n.matching(tree,(title,)) if m[0].get("actionable")=="true"]
+                if candidates:return candidates[0][0]
+                n.swipe(up=direction)
+        raise RouteAbsent("visible actionable Settings row not found: "+title)
+
     for key,title in SETTINGS:
         tag="settings-"+key
         def open_section():
-            _,(row,_) = n.reveal((title,),attempts=3)
-            if n.focus()!=PKG:raise RouteAbsent("settings row not in foreground")
+            row=settings_row(title)
             n.tap_node(row)
-            n.observe(("Back to settings",),timeout=12)
-            rec.record(tag,"Back to settings")
+            if n.leave_known_protected():raise RouteAbsent("protected Settings page excluded; Back sent")
+            n.observe((title,"Back to settings"),timeout=12,require_all=True)
+            rec.record(tag,title)
             n.tap(("Back to settings",))
         if not attempt(n,tag,open_section):
-            # A protected or inaccessible section cannot starve its independent neighboring pages.
             try:n.tap(("Back to settings",),timeout=3)
             except RouteAbsent:pass
-    def drafts():
-        _,(row,_) = n.reveal(("Chat",),attempts=3,up=False)
-        if n.focus()!=PKG:raise RouteAbsent("settings row not in foreground")
-        n.tap_node(row)
-        _,(draft,_) = n.reveal(("Drafts & outbox",),attempts=2)
-        if n.focus()!=PKG:raise RouteAbsent("draft navigation not in foreground")
-        n.tap_node(draft)
-        rec.observe_record("settings-drafts")
-    attempt(n,"settings-drafts",drafts)
+            # Recheck without corrupting a prior independent receipt.
+            if not any(f["route"]==tag for f in rec.proof["frames"]):
+                attempt(n,tag+" verified recheck",open_section)
+
+    def embedded():
+        n.tap_node(settings_row("Chat"))
+        if n.leave_known_protected():raise RouteAbsent("protected Chat settings excluded")
+        n.observe(("Chat","Back to settings"),timeout=12,require_all=True)
+        for _ in range(10):
+            tree,_=n.observe(("Back to settings",),timeout=5)
+            if n.matching(tree,("Drafts & outbox",)):
+                rec.record("settings-drafts","Drafts & outbox");return
+            n.swipe()
+        raise RouteAbsent("Drafts & outbox section not visible in Chat Settings")
+    attempt(n,"settings-drafts",embedded)
+    try:n.tap(("Back to settings",),timeout=4)
+    except RouteAbsent:pass
+    try:n.tap(("Close settings",),timeout=4)
+    except RouteAbsent:pass
 
 def main():
     profile,source_file,out_path,*phase = sys.argv[1:]

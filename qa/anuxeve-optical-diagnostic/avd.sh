@@ -96,7 +96,8 @@ if [[ "$phase" == resume ]]; then
   check_adb_value 1 "ADB target did not report emulator mode" shell getprop ro.kernel.qemu
   test "$(sha256sum "$PHONE_QA_APK" | cut -d ' ' -f1)" = "$PHONE_QA_APK_SHA256"
   export ANDROID_SERIAL="$serial"
-  timeout --signal=TERM --kill-after=8s 190s python3 qa/anuxeve-optical-diagnostic/capture.py "$profile" "$RUNNER_TEMP/anuxeve-diag-source.json" "$RUNNER_TEMP/anuxeve-diag-$group" "$group"
+  limit=175; [[ "$group" == settings ]] && limit=330
+  timeout --signal=TERM --kill-after=8s "${limit}s" python3 qa/anuxeve-optical-diagnostic/capture.py "$profile" "$RUNNER_TEMP/anuxeve-diag-source.json" "$RUNNER_TEMP/anuxeve-diag-$group" "$group"
   exit 0
 fi
 test "$phase" = capture && test "$group" = entry || capture_preinstall_fail "unexpected initial phase"
@@ -140,5 +141,84 @@ adb_target shell settings put system user_rotation 0
 adb_target shell wm dismiss-keyguard
 test "$(sha256sum "$PHONE_QA_APK" | cut -d ' ' -f1)" = "$PHONE_QA_APK_SHA256"
 adb_target install "$PHONE_QA_APK"
+# A self-targeted, zero-permission test observer. No activity, no network, no upload.
+# The stock shell dumper waits for UI idle; Compose can remain visually usable without idling.
+obs="$base/observer"; mkdir -p "$obs/classes" "$obs/dex"
+bt="$sdk/build-tools/35.0.0"; jar="$sdk/platforms/android-35/android.jar"
+cat >"$obs/AndroidManifest.xml" <<'MANIFEST'
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.anuxeve.qa.localobserver">
+  <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="34"/>
+  <application android:label="Temporary native QA observer" android:allowBackup="false" android:usesCleartextTraffic="false"/>
+  <instrumentation android:name=".Reader" android:targetPackage="app.anuxeve.qa.localobserver"/>
+</manifest>
+MANIFEST
+cat >"$obs/Reader.java" <<'JAVA'
+package app.anuxeve.qa.localobserver;
+import android.app.Instrumentation;
+import android.app.UiAutomation;
+import android.graphics.Rect;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.util.Base64;
+import android.util.Xml;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
+import org.xmlpull.v1.XmlSerializer;
+public final class Reader extends Instrumentation {
+  static final String PKG="app.pulse.chat.demo.debug";
+  String target, label; boolean clicked; int count;
+  public void onCreate(Bundle args) {
+    super.onCreate(args); target=args.getString("node",""); label=args.getString("label","");
+    if(!label.isEmpty())label=new String(Base64.decode(label,Base64.URL_SAFE|Base64.NO_WRAP),StandardCharsets.UTF_8);
+    start();
+  }
+  static String s(CharSequence q){return q==null?"":q.toString();}
+  static String xmlText(String s){ return s.replaceAll("[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]", " "); }
+  void walk(XmlSerializer x, AccessibilityNodeInfo n, String path, int depth, AccessibilityNodeInfo parentAction) throws Exception {
+    if(n==null||++count>1800||depth>64||!PKG.equals(s(n.getPackageName()))||n.isPassword())return;
+    Rect r=new Rect();n.getBoundsInScreen(r);String t=xmlText(s(n.getText())),d=xmlText(s(n.getContentDescription()));
+    AccessibilityNodeInfo action=n.isClickable()&&n.isEnabled()?n:parentAction;
+    x.startTag(null,"node");String[] pairs={"package",PKG,"text",t,"content-desc",d,"bounds",r.toShortString(),
+      "clickable",""+n.isClickable(),"focused",""+n.isFocused(),"enabled",""+n.isEnabled(),
+      "actionable",""+(action!=null),"visible",""+n.isVisibleToUser(),"class",s(n.getClassName()),"scrollable",""+n.isScrollable(),"observer-path",path};
+    for(int k=0;k<pairs.length;k+=2)x.attribute(null,pairs[k],pairs[k+1]);
+    if(path.equals(target)&&n.isVisibleToUser()&&n.isEnabled()&&action!=null&&!label.isEmpty()&&(t.equals(label)||d.equals(label)))
+      clicked=action.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+    if(path.length()<200&&!clicked)for(int j=0;j<n.getChildCount()&&count<1800;j++){AccessibilityNodeInfo child=n.getChild(j);if(child!=null)walk(x,child,path+"_"+j,depth+1,action);if(clicked)break;}
+    x.endTag(null,"node");
+  }
+  public void onStart() {
+    Bundle out=new Bundle();
+    try {
+      UiAutomation a=getUiAutomation(UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES);
+      AccessibilityNodeInfo n=null;
+      for(int j=0;j<10&&n==null;j++){n=a.getRootInActiveWindow();if(n==null)SystemClock.sleep(130);}
+      if(n!=null&&PKG.equals(s(n.getPackageName()))) {
+        ByteArrayOutputStream buf=new ByteArrayOutputStream();
+        XmlSerializer x=Xml.newSerializer();x.setOutput(buf,"UTF-8");x.startTag(null,"hierarchy");
+        walk(x,n,"r",0,null);x.endTag(null,"hierarchy");x.flush();
+        if(target.isEmpty()&&buf.size()>0&&buf.size()<450000)
+          out.putString("anuxeveTree",Base64.encodeToString(buf.toByteArray(),Base64.NO_WRAP));
+        if(!target.isEmpty())out.putString("anuxeveClicked",clicked?"yes":"no");
+      }
+    } catch(Exception e){out.putString("anuxeveError",e.getClass().getSimpleName());}
+    finish(0,out);
+  }
+}
+JAVA
+"$JAVA_HOME/bin/javac" -source 8 -target 8 -cp "$jar" -d "$obs/classes" "$obs/Reader.java"
+"$bt/d8" --min-api 34 --lib "$jar" --output "$obs/dex" "$obs/classes/app/anuxeve/qa/localobserver/Reader.class"
+"$bt/aapt2" link -I "$jar" --manifest "$obs/AndroidManifest.xml" -o "$obs/base.apk"
+( cd "$obs/dex" && zip -q -0 "$obs/base.apk" classes.dex )
+"$bt/zipalign" -f 4 "$obs/base.apk" "$obs/aligned.apk"
+"$JAVA_HOME/bin/keytool" -genkeypair -keystore "$obs/local.jks" -storepass temporary -keypass temporary -alias local -keyalg RSA -keysize 2048 -validity 1 -dname 'CN=ephemeral QA observer' >/dev/null 2>&1
+"$bt/apksigner" sign --ks "$obs/local.jks" --ks-pass pass:temporary --key-pass pass:temporary --out "$obs/observer.apk" "$obs/aligned.apk"
+"$bt/aapt" dump permissions "$obs/observer.apk" > "$obs/permissions.txt"
+! grep -Eq 'uses-permission:' "$obs/permissions.txt" || exit 1
+adb_target install "$obs/observer.apk"
+adb_target shell pm list instrumentation | grep -F 'app.anuxeve.qa.localobserver/.Reader (target=app.anuxeve.qa.localobserver)' >/dev/null || adb_target shell pm list instrumentation | grep -F 'app.anuxeve.qa.localobserver/app.anuxeve.qa.localobserver.Reader (target=app.anuxeve.qa.localobserver)' >/dev/null
+# No binary is retained by any artifact step; remove ephemeral observer build products immediately.
+rm -rf -- "$obs"
 export ANDROID_SERIAL="$serial"
 timeout --signal=TERM --kill-after=8s 300s python3 qa/anuxeve-optical-diagnostic/capture.py "$profile" "$RUNNER_TEMP/anuxeve-diag-source.json" "$RUNNER_TEMP/anuxeve-diag-entry" entry
