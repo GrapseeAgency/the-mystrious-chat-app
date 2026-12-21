@@ -1,0 +1,270 @@
+{
+  "source": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "saved_identity": [
+    "Renewal · arm0.side0.shoot0 · 00",
+    "Whip · arm0.side0.shoot0",
+    "arm5.side1__n2__leaf__9.002",
+    "Key.490",
+    "Key.490Action"
+  ],
+  "scope": "saved owned curves and separate object visibility; numerics approximate stored handles, not evaluated Blender",
+  "fold_curve": {
+    "keys": [
+      {
+        "left": [
+          460.2132263183594,
+          1.0
+        ],
+        "key": [
+          463.2533874511719,
+          1.0
+        ],
+        "right": [
+          466.2935485839844,
+          1.0
+        ],
+        "interp": 2
+      },
+      {
+        "left": [
+          469.3337097167969,
+          0.0
+        ],
+        "key": [
+          472.3738708496094,
+          0.0
+        ],
+        "right": [
+          516.249267578125,
+          0.0
+        ],
+        "interp": 2
+      },
+      {
+        "left": [
+          560.1246337890625,
+          0.0
+        ],
+        "key": [
+          604.0,
+          0.0
+        ],
+        "right": [
+          618.5477294921875,
+          0.0
+        ],
+        "interp": 2
+      },
+      {
+        "left": [
+          633.0953979492188,
+          1.0
+        ],
+        "key": [
+          647.6431274414062,
+          1.0
+        ],
+        "right": [
+          652.0541381835938,
+          1.0
+        ],
+        "interp": 2
+      },
+      {
+        "left": [
+          656.4652099609375,
+          0.8968226313591003
+        ],
+        "key": [
+          660.876220703125,
+          0.8100000023841858
+        ],
+        "right": [
+          679.113037109375,
+          0.4510434567928314
+        ],
+        "interp": 2
+      },
+      {
+        "left": [
+          697.349853515625,
+          0.37163135409355164
+        ],
+        "key": [
+          715.586669921875,
+          0.12999999523162842
+        ],
+        "right": [
+          720.114990234375,
+          0.07000108063220978
+        ],
+        "interp": 2
+      },
+      {
+        "left": [
+          724.6433715820312,
+          0.0
+        ],
+        "key": [
+          729.1716918945312,
+          0.0
+        ],
+        "right": [
+          784.247802734375,
+          0.0
+        ],
+        "interp": 2
+      },
+      {
+        "left": [
+          839.3239135742188,
+          0.0
+        ],
+        "key": [
+          894.4000244140625,
+          0.01600000075995922
+        ],
+        "right": [
+          931.1544799804688,
+          0.02667742595076561
+        ],
+        "interp": 2
+      },
+      {
+        "left": [
+          967.9088745117188,
+          1.0
+        ],
+        "key": [
+          1004.663330078125,
+          1.0
+        ],
+        "right": [
+          1009.0743408203125,
+          1.0
+        ],
+        "interp": 2
+      },
+      {
+        "left": [
+          1013.4854125976562,
+          0.8968225717544556
+        ],
+        "key": [
+          1017.8964233398438,
+          0.8100000023841858
+        ],
+        "right": [
+          1036.13330078125,
+          0.4510432779788971
+        ],
+        "interp": 2
+      },
+      {
+        "left": [
+          1054.3701171875,
+          0.37163305282592773
+        ],
+        "key": [
+          1072.60693359375,
+          0.12999999523162842
+        ],
+        "right": [
+          1077.13525390625,
+          0.07000100612640381
+        ],
+        "interp": 2
+      },
+      {
+        "left": [
+          1081.66357421875,
+          0.0
+        ],
+        "key": [
+          1086.19189453125,
+          0.0
+        ],
+        "right": [
+          1090.72021484375,
+          0.0
+        ],
+        "interp": 2
+      }
+    ],
+    "raw_flags": 7,
+    "raw_extend": 0
+  },
+  "distal_flex_key_count": 81,
+  "child_object_action": "Renewal · arm0.side0.shoot0 · 00Action",
+  "both_visibility_keyframes": [
+    [
+      1.0,
+      1.0
+    ],
+    [
+      463.2533874511719,
+      0.0
+    ],
+    [
+      558.166015625,
+      1.0
+    ],
+    [
+      647.6799926757812,
+      0.0
+    ],
+    [
+      898.5660400390625,
+      1.0
+    ],
+    [
+      1004.7001953125,
+      0.0
+    ]
+  ],
+  "renewal_fold_1_frame": 1004.663330078125,
+  "child_visibility_frame": 1004.7001953125,
+  "renewal_fold_0_frame": 1086.19189453125,
+  "fold_1_to_0_frames": 81.528564453125,
+  "first_visible_to_zero_fold_frames": 81.49169921875,
+  "zero_fold_does_not_disable_distal_flex": true,
+  "half_fold_raw_polynomial_frame": 1038.482886360782,
+  "separate_raw_bezier_estimates": [
+    {
+      "frame": 1005.0,
+      "fold": 0.9998016155671932,
+      "fold_after_final_key_assumed_constant_only_if_raw_extend_0": false,
+      "distal_flex": 0.08003654460883526
+    },
+    {
+      "frame": 1016.0,
+      "fold": 0.8479833713304689,
+      "fold_after_final_key_assumed_constant_only_if_raw_extend_0": false,
+      "distal_flex": 0.02018563449383285
+    },
+    {
+      "frame": 1038,
+      "fold": 0.5056172170275763,
+      "fold_after_final_key_assumed_constant_only_if_raw_extend_0": false,
+      "distal_flex": -0.1317443535730752
+    },
+    {
+      "frame": 1073.0,
+      "fold": 0.12476879193023103,
+      "fold_after_final_key_assumed_constant_only_if_raw_extend_0": false,
+      "distal_flex": -0.34819279270256553
+    },
+    {
+      "frame": 1087.0,
+      "fold": 0.0,
+      "fold_after_final_key_assumed_constant_only_if_raw_extend_0": true,
+      "distal_flex": -0.22937380930298876
+    }
+  ],
+  "object_scale_action_key_counts": {
+    "0": 16,
+    "1": 16,
+    "2": 16
+  },
+  "awase_direction_inferred": false
+}
