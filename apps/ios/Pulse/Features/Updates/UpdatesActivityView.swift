@@ -17,6 +17,15 @@ struct UpdatesActivityView:View {
     }}
 }
 
+/// Reading and marking are different operations. A read can refresh the current
+/// signed window without taking away the user's navigation or local selection.
+private enum ActivityWindowOperation {
+    case idle, reading, marking
+
+    var allowsReadOnlyInteraction: Bool { self != .marking }
+    var allowsRequest: Bool { self == .idle }
+}
+
 private struct ActivityWindowView:View {
     @ObservedObject var session:PulseSession
     let unread:Bool,before:String?
@@ -25,47 +34,56 @@ private struct ActivityWindowView:View {
     @State private var selected=Set<String>()
     @State private var next:String?
     @State private var note:String?
-    @State private var busy=false
+    @State private var operation = ActivityWindowOperation.idle
     @State private var loaded=false
     @State private var loadFailed=false
     @State private var job:Task<Void,Never>?
     var body:some View{List{
         Section{
             Text("Replies, quotes and reposts from the last 30 days. Opening an event doesn’t mark it read.").font(.footnote)
-            Toggle("Unread only",isOn:Binding(get:{unread},set:setFilter)).disabled(busy)
-            if busy{ProgressView()}
+            Toggle("Unread only",isOn:Binding(get:{unread},set:setFilter))
+                .disabled(!operation.allowsReadOnlyInteraction)
+            if operation == .reading && !loaded {
+                ProgressView().accessibilityLabel("Checking activity")
+            }
+            if operation == .marking {
+                ProgressView().accessibilityLabel("Marking selected activity read")
+            }
             if let note{Text(note).font(.footnote)}
-            if !selected.isEmpty{Button("Mark selected read (\(selected.count))"){mark()}.disabled(busy)}
+            if !selected.isEmpty{Button("Mark selected read (\(selected.count))"){mark()}.disabled(!operation.allowsRequest)}
         }
         if loaded && rows.isEmpty {Text(unread ? "No unread activity on this page." : "No activity on this page.")}
         ForEach(rows){row in
             HStack(spacing:8){
                 if row.readAt==nil{
                     Button{if selected.contains(row.id){selected.remove(row.id)}else{selected.insert(row.id)}}label:{
-                        Image(systemName:selected.contains(row.id) ? "checkmark.circle.fill" : "circle").frame(minWidth:40,minHeight:44)
-                    }.buttonStyle(.borderless).disabled(busy)
+                        Image(systemName:selected.contains(row.id) ? "checkmark.circle.fill" : "circle").frame(minWidth:44,minHeight:44).contentShape(Rectangle())
+                    }.buttonStyle(.borderless).disabled(!operation.allowsReadOnlyInteraction)
                     .accessibilityLabel("Select unread event: \(row.actor.name) \(row.actionLabel)")
                     .accessibilityAddTraits(selected.contains(row.id) ? [.isSelected] : [])
                 }
                 Button{open(row)}label:{VStack(alignment:.leading,spacing:3){
-                    Text(row.actor.name).bold();Text(row.actionLabel)
+                    Text(row.actor.name).font(.body.weight(.semibold))
+                    Text(row.actionLabel).font(.subheadline)
                     Text([row.readAt==nil ? "Unread" : nil,activityStamp(row.createdAt)].compactMap{$0}.joined(separator:" · ")).font(.caption).foregroundStyle(.secondary)
-                }.frame(maxWidth:.infinity,alignment:.leading)}.buttonStyle(.borderless).disabled(busy)
+                }.frame(maxWidth:.infinity,minHeight:44,alignment:.leading).contentShape(Rectangle())}
+                .buttonStyle(.borderless).disabled(!operation.allowsReadOnlyInteraction)
             }
         }
         if before != nil || next != nil{Section{HStack{
             if before != nil{Button("Newer",action:newer).buttonStyle(.borderless)}
             Spacer()
             if let next{Button("Older"){older(next)}.buttonStyle(.borderless)}
-        }.disabled(busy)}}
+        }.disabled(!operation.allowsReadOnlyInteraction)}}
     }.navigationTitle("Activity on your updates").toolbar{
         ToolbarItem(placement:.cancellationAction){Button("Close",action:close)}
-        ToolbarItem(placement:.primaryAction){Button("Refresh"){note=nil;load()}.disabled(busy)}
+        ToolbarItem(placement:.primaryAction){Button("Refresh"){note=nil;load()}.disabled(!operation.allowsRequest)}
     }.task{load();while !Task.isCancelled{do{try await Task.sleep(nanoseconds:30_000_000_000)}catch{return};load()}}
     .onDisappear{job?.cancel()}}
     private func load(){
-        let c=session.api,e=session.sessionGeneration;guard !busy,session.ownsForegroundSignIn(c,epoch:e) else{return}
-        busy=true;job=Task{@MainActor in defer{busy=false}
+        let c=session.api,e=session.sessionGeneration;guard operation.allowsRequest,session.ownsForegroundSignIn(c,epoch:e) else{return}
+        operation = .reading
+        job=Task{@MainActor in defer{operation = .idle}
             do{let page=try await c.readUpdateActivity(unread:unread,before:before)
                 guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
                 if loadFailed{note=nil;loadFailed=false}
@@ -78,8 +96,10 @@ private struct ActivityWindowView:View {
     }
     private func mark(){
         let c=session.api,e=session.sessionGeneration,wanted=selected
-        guard !busy,!wanted.isEmpty,session.ownsForegroundSignIn(c,epoch:e) else{return}
-        busy=true;job=Task{@MainActor in
+        guard operation.allowsRequest,!wanted.isEmpty,session.ownsForegroundSignIn(c,epoch:e) else{return}
+        operation = .marking
+        job=Task{@MainActor in
+            defer { if operation == .marking { operation = .idle } }
             do{let confirmed=try await c.markUpdateActivityRead(wanted)
                 guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
                 note=confirmed.count==wanted.count ? "Selected activity marked read." : "Some selected activity is no longer available."
@@ -87,7 +107,7 @@ private struct ActivityWindowView:View {
                 guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
                 note="The change wasn’t confirmed. Check current activity."
             }
-            rows=[];selected=[];next=nil;loaded=false;busy=false;load()
+            rows=[];selected=[];next=nil;loaded=false;operation = .idle;load()
         }
     }
 }
