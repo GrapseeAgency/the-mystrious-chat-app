@@ -1,0 +1,46 @@
+{
+  "scope": "Original R11 secondary lateral meshes in original saved coordinates. Neutral independent supplement to resident core, before animated shape keys, Breeze, and Geometry Nodes. Not a dated scene, welded splice, footage or app asset.",
+  "source_archive_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "source_author_record_compared_to_read": "Native R11 cold receipt recorded 492 lateral meshes, 305 parents and 94,464 stored point scalars",
+  "original_core_study": "9e6715de1425be14e092fb7f4b8a475b12bf4279",
+  "excluded_aggregate_collection_mesh": "Acer | sheltered lateral fans",
+  "original_actors": 492,
+  "distinct_source_node_ids": 492,
+  "declared_core_parents": 305,
+  "vertices": 47232,
+  "stored_polygons": 44280,
+  "derived_triangles": 92496,
+  "degenerate_triangles": 0,
+  "exact_saved_bark_point_scalars": 94464,
+  "source_arrays_sha256": "7e866c353497606599b163ad84ce9ae35c648837d76d73640db96f6d1161fea6",
+  "source_bounds_blender_m": [
+    [
+      -2.052739381790161,
+      -2.1979241371154785,
+      0.5151588916778564
+    ],
+    [
+      1.8426728248596191,
+      1.918927550315857,
+      3.585916519165039
+    ]
+  ],
+  "raw_base_to_declared_parent_centerline_m": {
+    "count": 492,
+    "maximum": 2.7594040248642365e-07,
+    "median": 2.1121311187973112e-08
+  },
+  "saved_lateral_centerline_length_m": [
+    0.044674793711891946,
+    0.3135491247324147
+  ],
+  "stored_extension_start_end_outer_range": [
+    330.03753215409506,
+    1636.7244805387184
+  ],
+  "native_evaluated": false,
+  "rendered": false,
+  "surface_splices_or_welds_checked": false,
+  "glb_sha256": "72d9c575f7499a3cf18b344bb8d13bca89afe179f469e97e464614380c9db4f5",
+  "glb_bytes": 1433060
+}
