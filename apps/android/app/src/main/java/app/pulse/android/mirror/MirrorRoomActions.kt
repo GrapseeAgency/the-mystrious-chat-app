@@ -1468,7 +1468,10 @@ internal fun MirrorPollBuilderSheet(
     MirrorSheet(title = "New poll", onDismiss = onDismiss) {
         val accent = BotanicalChrome.accent
         val onAccent = app.pulse.ui.pulseInkOnAccent(accent)
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             MirrorSheetInput(value = question, placeholder = "Ask a question", max = 140, onValue = { if (!busy) question = it })
             for ((index, option) in options.withIndex()) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1483,10 +1486,13 @@ internal fun MirrorPollBuilderSheet(
                     if (options.size > 2) {
                         Box(
                             Modifier
-                                .size(30.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
                                 .mirrorPressClick(enabled = !busy, onClick = { options = options.filterIndexed { i, _ -> i != index } })
-                                .semantics { contentDescription = "Remove option ${index + 1}" },
+                                .semantics {
+                                    contentDescription = "Remove option ${index + 1}"
+                                    role = Role.Button
+                                },
                             contentAlignment = Alignment.Center,
                         ) {
                             MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(14.dp))
@@ -1495,22 +1501,22 @@ internal fun MirrorPollBuilderSheet(
                 }
             }
             if (options.size < 6) {
-                Text(
-                    "+ Add another option",
-                    color = accent,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier
-                        .clickable(enabled = !busy) { options = options + "" }
-                        .padding(vertical = 4.dp),
-                )
+                TextButton(
+                    enabled = !busy, onClick = { options = options + "" },
+                    modifier = Modifier.widthIn(min = 48.dp).heightIn(min = 48.dp),
+                ) {
+                    Text("+ Add another option", color = accent, fontSize = 13.sp,
+                        lineHeight = 18.sp, fontWeight = FontWeight.SemiBold)
+                }
             }
             error?.let { Text(it, color = MirrorArt.Red, fontSize = 12.sp) }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 Box(
                     Modifier
+                        .widthIn(min = 48.dp).heightIn(min = 48.dp)
                         .clip(CircleShape)
                         .background(if (busy) BotanicalChrome.field else accent)
+                        .semantics { role = Role.Button }
                         .mirrorPressClick(enabled = !busy, onClick = {
                             val clean = options.map { it.trim() }.filter { it.isNotEmpty() }
                             if (question.isBlank() || clean.size < 2) {
@@ -1532,6 +1538,7 @@ internal fun MirrorPollBuilderSheet(
                             }
                         })
                         .padding(horizontal = 18.dp, vertical = 9.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         if (busy) "Submitting…" else "Post poll",
