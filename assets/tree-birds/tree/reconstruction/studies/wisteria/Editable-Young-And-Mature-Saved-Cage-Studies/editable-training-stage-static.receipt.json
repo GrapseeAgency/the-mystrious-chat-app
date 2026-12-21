@@ -1,0 +1,47 @@
+{
+  "blend_basename": "Wisteria-Separate-Young-and-Mature-Saved-Cage-Studies.blend",
+  "blend_bytes": 2047504,
+  "blend_sha256": "3b9023ea19d13005665daca9a6ab84391cab4524a617fcd99b050f32958bfed5",
+  "blender_author_executable_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "file_header": "BLENDER-v403",
+  "file_global_filename_entirely_zero": true,
+  "file_browser_directory": {
+    "bytes": 1090,
+    "sha256": "91f36fd9a17732f8e5c10f1dde56c81a4622f1372d0209fc634d5852ce0b7bc1",
+    "benign_tail_fill_bytes": 1086,
+    "prefix": "//"
+  },
+  "full_file_private_pattern_scan_passed": true,
+  "separately_owned_scene_graphs": [
+    {
+      "scene": "01 · Young vine and first stake",
+      "objects": 2,
+      "vertices": 1472,
+      "triangles": 2936,
+      "source_portable_sha256": "d62ae5fb45da584fc139688627aac98ee8edb7ad228281d431cc5aa484c14a07",
+      "relative_render_path_field": {
+        "bytes": 1024,
+        "sha256": "175caf2af98b09b4f436c275f9acb1ef59afb0e42f56536734e8d8d3199e0178",
+        "benign_tail_fill_bytes": 1020,
+        "prefix": "//"
+      }
+    },
+    {
+      "scene": "02 · Mature cedar and central braid",
+      "objects": 35,
+      "vertices": 12924,
+      "triangles": 25708,
+      "source_portable_sha256": "d8c6724f261f56ef753c5298222eb9464b8823bb26dc243b106e75d8f5e4e1f6",
+      "relative_render_path_field": {
+        "bytes": 1024,
+        "sha256": "175caf2af98b09b4f436c275f9acb1ef59afb0e42f56536734e8d8d3199e0178",
+        "benign_tail_fill_bytes": 1020,
+        "prefix": "//"
+      }
+    }
+  ],
+  "external_reference_ids": 0,
+  "master_opened": false,
+  "rendered": false,
+  "cold_reopened": false
+}
