@@ -1,0 +1,9 @@
+# Wisteria spring support basis at f726
+
+This is a transform anchor for the existing [One Hanging Spray](../One-Hanging-Spray/README.md), not another flower asset. It binds the observed f726 origins of the original bloom's wood host and upstream twig to the same Shoulder 2 coordinate basis as the independently witnessed sibling side0. It does not place, add or redraw any wood, foliage or bird.
+
+The [anchor](f726-spring-support-anchor.json) records only the relevant saved values: fixed Fork 2 pose; original Shoulder 2 Bézier controls bracketing f726; three siblings' shared translation-only parent inverse and identity local transforms; and the independently measured side0 matrix, with the prior witness digest. It contains no raw native archive or additional bird state. The driver/NLA/constraint and visibility limits are recorded for the scoped owners.
+
+The [verifier](verify_spring_support_anchor.py) takes the anchor and the exact [published f726 capture](../One-Hanging-Spray/f726-bloom-native.json), in that order. It reconstructs the shared transform in both directions. Forward from original Bézier controls, the largest absolute matrix component difference from side0's measured f726 matrix is about **9.10e-8**. Reversing the known parent inverse puts Shoulder 2 within **7.56e-8 m** of the fixed Fork 2 origin. The two published spring wood origins match the witnessed side0 origin exactly. These are measured floating-point residuals, not a claim of bit-identical evaluation.
+
+The pieces named `A · arm2` and `A · arm2.bridge` both hide at f527 and are excluded at f726. The shown bridge spur is a sibling; it is not evidence of physical support. The separate root collar and mature twins still lack a same-frame evaluated surface connection to this bloom branch. No root/cedar contact, native runtime, render, or app result is implied.

@@ -1,0 +1,43 @@
+{
+  "source_master_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "spring_capture_sha256": "7af1ba1e0fc0c3223eb2bfe4045e5d0859314b395b158e946331249e7eff91fb",
+  "one_hanging_spray_commit": "16342b1557e9889cea848302c08be44157b3f828",
+  "prior_bounded_witness_sha256": "d56adc7c47b7d8854b252908cce3aa7adfe8e7d4f845f53aa3e9e9f21080947f",
+  "frame": 726,
+  "coordinates": "Original Z-up metres, row-major displayed matrices applied to column vectors",
+  "lineage": {
+    "Fork 2 · training hinge": null,
+    "Shoulder 2 · support pivot": "Fork 2 · training hinge",
+    "A · arm2.side0": "Shoulder 2 · support pivot",
+    "A · arm2.side2": "Shoulder 2 · support pivot",
+    "A · arm2.side2.shoot1": "Shoulder 2 · support pivot"
+  },
+  "fork2_saved_location": [-1.121000051498413, -0.06300000101327896, 4.715000152587891],
+  "fork2_saved_euler_xyz": [-0.6283185482025146, -2.569290913356781e-08, 1.972222089767456],
+  "shoulder2_bezier_721_733_controls_xy": [
+    [[721.0,0.367240309715271],[725.0,0.36775946617126465],[729.0,0.36775946617126465],[733.0,0.36775946617126465]],
+    [[721.0,0.2274087369441986],[725.0,0.2274087369441986],[729.0,0.22512881457805634],[733.0,0.22417668998241425]],
+    [[721.0,-0.5429572463035583],[725.0,-0.539072573184967],[729.0,-0.5382615327835083],[733.0,-0.5362442135810852]]
+  ],
+  "shared_mesh_parent_inverse_translation": [0.018506944179534912,0.08829215914011002,-1.9885485172271729],
+  "assumptions_verified_in_saved_source": [
+    "Fork 2 unparented, unit scales, identity parent inverse, no Object action and no transform constraint",
+    "Shoulder 2 under Fork 2, zero local translation, unit scales, identity parent inverse, XYZ Euler rotation-only action; no driver, constraints or NLA",
+    "side0, side2 and side2.shoot1 are siblings under Shoulder 2, each uses the identical translation-only stored parent inverse and identity local TRS; their Object actions control visibility only",
+    "All named transforms use original Z-up metres and XYZ eulers; forward world transform is parent world times parent inverse times local TRS"
+  ],
+  "side0_actual_world_matrix_f726": [
+    [0.16752484440803528,-0.9692383408546448,-0.18031197786331177,-0.8449167013168335],
+    [0.9794257283210754,0.1844974160194397,-0.08176830410957336,0.13401608169078827],
+    [0.11252005398273468,-0.16290393471717834,0.9802048802375793,2.753514528274536],
+    [0.0,0.0,0.0,1.0]
+  ],
+  "observed_side2_and_shoot_world_origin_f726": [-0.8449167013168335,0.13401608169078827,2.753514528274536],
+  "visibility_exclusions": {
+    "A · arm2": {"hide_viewport_and_render_step_keys":[[1.0,1.0],[369.1333312988281,0.0],[527.0,1.0]],"f726":"hidden; cannot be the live wood addition"},
+    "A · arm2.bridge": {"hide_viewport_and_render_step_keys":[[1.0,1.0],[447.16705322265625,0.0],[527.0,1.0]],"f726":"hidden; cannot be the live wood addition"},
+    "A · arm2.bridge.spur": {"hide_viewport_and_render_step_keys":[[1.0,1.0],[486.69696044921875,0.0]],"f726":"shown sibling, not a proven support owner"},
+    "mature root collar and mature twins": {"f726":"separate modifier-bearing source objects; no same-frame evaluated contact evidence in this package"}
+  },
+  "scope": "Source transform basis only. No new geometry, native evaluation, cross-frame overlay or physical seat claim."
+}
