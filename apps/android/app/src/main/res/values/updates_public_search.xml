@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_public_search_title">Search public updates</string>
+    <string name="updates_public_search_query_hint">Words or a phrase</string>
+    <string name="updates_public_search_submit">Search</string>
+    <string name="updates_public_search_done">Done</string>
+    <string name="updates_public_search_browse_topics">Browse rising public topics</string>
+    <string name="updates_public_search_intro">Find public posts and quotes from the past 90 days. Your searches aren’t saved here.</string>
+    <string name="updates_public_search_back_to_results">Back to results</string>
+    <string name="updates_public_search_quoted_by">Quoted · %1$s</string>
+    <string name="updates_public_search_original_unavailable">Original update unavailable.</string>
+    <string name="updates_public_search_check_again">Check again</string>
+    <string name="updates_public_search_empty">No matching public updates.</string>
+    <string name="updates_public_search_quote_fallback">Quoted update</string>
+    <string name="updates_public_search_media_fallback">Media update</string>
+    <string name="updates_public_search_previous">Previous</string>
+    <string name="updates_public_search_refresh">Refresh</string>
+    <string name="updates_public_search_next">Next</string>
+    <string name="updates_public_search_error_missing">This update is no longer in this search.</string>
+    <string name="updates_public_search_error_page_expired">This search page expired. Start a new search.</string>
+    <string name="updates_public_search_error_throttled">Too many searches. Wait a minute and try again.</string>
+    <string name="updates_public_search_error_unavailable">Search is unavailable. No saved copy is shown.</string>
+    <string name="updates_public_search_error_lease_expired">This view has expired. Refresh to recheck access.</string>
+</resources>

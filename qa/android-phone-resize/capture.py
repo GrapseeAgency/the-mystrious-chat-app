@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Capture untouched full-screen PNGs of the native Room on a disposable emulator only."""
+import argparse, hashlib, importlib.util, json, os, pathlib, re, struct, subprocess, sys, time, zlib
+from datetime import datetime, timezone
+
+PKG="app.pulse.chat.demo.debug"
+ROOM="Field Notes Crew"
+DRAFT="QA draft keep this unsent"
+PNG_HEADER=b"\x89PNG\r\n\x1a\n"
+CASES={"compact":(960,1830,480),"large":(1320,2820,480)}
+EXACT_PACKAGE=PKG
+COMPOSER_LABEL="Message"
+
+def png_size(data):
+    if not data.startswith(PNG_HEADER):
+        raise ValueError("Not an authentic PNG.")
+    width=height=None
+    chunk_index=0
+    pos=8
+    idat=False
+    while pos+12<=len(data):
+        length=struct.unpack(">I",data[pos:pos+4])[0]
+        name=data[pos+4:pos+8]
+        end=pos+8+length
+        if end+4>len(data):raise ValueError("Truncated PNG chunk.")
+        payload=data[pos+8:end]
+        crc=struct.unpack(">I",data[end:end+4])[0]
+        if crc != zlib.crc32(name+payload):raise ValueError("PNG CRC failure.")
+        if chunk_index==0:
+            if name!=b"IHDR" or length!=13:raise ValueError("Bad IHDR.")
+            width,height=struct.unpack(">II",payload[:8])
+            if width==0 or height==0:raise ValueError("Empty image dimensions.")
+        if name==b"IDAT":idat=True
+        if name==b"IEND":
+            if not idat or length!=0 or end+4!=len(data):raise ValueError("Not an untouched complete screenshot.")
+            return width,height
+        pos=end+4;chunk_index+=1
+    raise ValueError("No IEND.")
+
+def parse_ime_signal(raw):
+    # Android 14 InputMethodManagerService's input-shown flag, not just a show request.
+    hits=re.findall(r"(?<![A-Za-z])mInputShown=(true|false)\b",raw)
+    if len(set(hits))!=1:
+        return None
+    return hits[0]=="true"
+
+def parse_ime_frames(raw):
+    frames=[]
+    for line in raw.splitlines():
+        if not re.search(r"\btype=ime\b",line,re.I) or not re.search(r"\b(?:m)?visible=true\b",line,re.I):
+            continue
+        coords=re.search(r"(?:\bframe|\bmFrame)=\[(-?\d+),\s*(-?\d+)\]\[(-?\d+),\s*(-?\d+)\]",line)
+        if coords:
+            area=tuple(map(int,coords.groups()))
+            if area[2]-area[0]>0 and area[3]-area[1]>0:frames.append(area)
+    return frames
+
+def adb(*args,raw=False):
+    data=subprocess.check_output(["adb",*args],timeout=45)
+    return data if raw else data.decode("utf-8","replace")
+
+def wait_ime(shown, tries=24):
+    """Two independent native signals. Require two consecutive stable frames."""
+    stable=0
+    for _ in range(tries):
+        raw=adb("shell","dumpsys","input_method")
+        status=parse_ime_signal(raw)
+        frames=parse_ime_frames(adb("shell","dumpsys","window","displays"))
+        # WindowManager does not always print the structured IME source in this sub-dump.
+        if shown and not frames:
+            frames=parse_ime_frames(adb("shell","dumpsys","window"))
+        if status is shown and bool(frames)==shown:
+            stable+=1
+            if stable==2:return {"nativeInputShown":shown,"visibleImeFramesPx":frames}
+        else:
+            stable=0
+        time.sleep(.35)
+    raise RuntimeError(f"Real AOSP IME never verified as {'open' if shown else 'closed'}; no screenshot claimed.")
+
+def box(node):
+    coords=list(map(int,re.findall(r"-?\d+",node.get("bounds",""))))
+    if len(coords)!=4 or coords[2]<=coords[0] or coords[3]<=coords[1]:
+        raise RuntimeError("Composer has no visible bounds.")
+    return coords
+
+def composer(q,tree):
+    relevant=[]
+    for node in tree.iter("node"):
+        if node.get("package")==EXACT_PACKAGE and node.get("class")=="android.widget.EditText" and node.get("enabled")=="true":
+            relevant.append(node)
+    if len(relevant)==1:
+        return relevant[0]
+    for node in relevant:
+        if COMPOSER_LABEL in q.labels(node):
+            return node
+    raise RuntimeError("Actual editable native room composer was not identified.")
+
+def scope(q,expect_draft=True):
+    tree=q.require("Open group information for Field Notes Crew","Back to chats","Open message tools")
+    # Only this seed room. No Contact/Shared Media navigation and no capture of an extra app.
+    assert not any(q.find(tree,x) is not None for x in ("Media visibility","Notification settings","Allow notifications"))
+    n=composer(q,tree)
+    b=box(n)
+    if expect_draft and DRAFT not in (n.get("text","")+" "+n.get("content-desc","")):
+        raise RuntimeError("Expected one real, still-unsent synthetic draft in the actual composer.")
+    return b,n
+
+def assert_window():
+    dump=adb("shell","dumpsys","window","windows")
+    ident=re.search(r"(?m)^\s*mCurrentFocus=Window\{[^\n]*\s"+re.escape(PKG)+r"/[^\n]*\}",dump)
+    if ident is None:
+        raise RuntimeError("Offline demo app is not the actual focused window.")
+    # Refuse any focused app window whose attrs explicitly request secure capture.
+    for block in re.split(r"(?m)^\s*Window #\d+",dump):
+        if PKG+"/app.pulse.android.MainActivity" not in block:continue
+        if re.search(r"(?m)\b(?:fl|flags)=[^\n}]*\b(?:FLAG_)?SECURE\b",block):
+            raise RuntimeError("Protected app window; do not take screenshots.")
+
+def snap(q,out,tag,expected,shown):
+    ime_before=wait_ime(shown)
+    bounds,n=scope(q)
+    if shown and n.get("focused")!="true":
+        raise RuntimeError("IME belongs to another input or field not focused.")
+    if shown and not any(bounds[3]<=frame[1] for frame in ime_before["visibleImeFramesPx"]):
+        raise RuntimeError("Actual room composer is clipped by the shown keyboard.")
+    assert_window()
+    png=adb("exec-out","screencap","-p",raw=True)
+    if len(png) < max(24_000,expected[0]*expected[1]//110):
+        raise RuntimeError("Frame is consistent with blank/protected capture; do not publish it.")
+    if png_size(png)!=expected:
+        raise RuntimeError(f"Full screen dimensions {png_size(png)} do not match {expected}.")
+    # The keyboard/foreground must stay correct after the original frame was sampled.
+    scope(q); assert_window(); ime_after=wait_ime(shown)
+    assert ime_before==ime_after,"IME moved while capture was taken."
+    filename=tag+".png"
+    (out/filename).write_bytes(png)
+    return {"name":filename,"sha256":hashlib.sha256(png).hexdigest(),"bytes":len(png),
+            "dimensionsPx":expected,"composerBoundsPx":bounds,"ime":ime_after,
+            "capturedAtUtc":datetime.now(timezone.utc).isoformat()}
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument("--apk-sha256",required=True)
+    ap.add_argument("--source",type=pathlib.Path,required=True);ap.add_argument("--output",type=pathlib.Path,required=True)
+    args=ap.parse_args()
+    assert os.environ.get("GITHUB_ACTIONS")=="true", "Not an authorized disposable Actions runner."
+    serial=adb("get-serialno").strip()
+    assert serial.startswith("emulator-") and adb("shell","getprop","ro.kernel.qemu").strip()=="1", "Never change a physical phone."
+    assert re.fullmatch("[a-f0-9]{64}",args.apk_sha256)
+    qpath=pathlib.Path(__file__).resolve().parents[2]/"apps/android/ci/reference_review.py"
+    assert (hashlib.sha1((f"blob {qpath.stat().st_size}\0").encode()+qpath.read_bytes()).hexdigest()=="a2a899ea155a4c8c42d2c63aaf0293dfe1c57077")
+    spec=importlib.util.spec_from_file_location("reference_review",qpath);q=importlib.util.module_from_spec(spec);sys.modules[spec.name]=q;spec.loader.exec_module(q)
+    assert q.PKG==PKG
+    source=json.loads(args.source.read_text())
+    assert source["candidateCommit"]==os.environ["GITHUB_SHA"]
+    args.output.mkdir(parents=True, exist_ok=False)
+    manifest={"sourceCommit":source["candidateCommit"],"sourceFingerprint":source["runtimeSourceFingerprint"],
+              "apkSha256UsedForAll":args.apk_sha256,"installType":"one build, disposable offline fixture, data reset between viewport sizes",
+              "deviceLabel":"Generic AOSP Android emulator (not Samsung Galaxy hardware)","profiles":[]}
+    for env,target in (("ro.product.manufacturer","manufacturer"),("ro.product.model","model"),("ro.build.version.release","android"),("ro.build.fingerprint","fingerprint")):
+        manifest[target]=adb("shell","getprop",env).strip()
+    manifest["imeId"]=adb("shell","settings","get","secure","default_input_method").strip()
+    if "latin" not in manifest["imeId"].lower():
+        raise RuntimeError("Fixture emulator did not activate the expected real AOSP input method.")
+    for label,(width,height,density) in CASES.items():
+        adb("shell","wm","size",f"{width}x{height}"); adb("shell","wm","density",str(density))
+        adb("shell","settings","put","system","font_scale","1.0")
+        adb("shell","settings","put","system","accelerometer_rotation","0")
+        adb("shell","settings","put","system","user_rotation","0")
+        q.prepare_fresh_home()
+        wait_ime(False)
+        q.tap("Open group Field Notes Crew")
+        b,_=scope(q,expect_draft=False)
+        adb("shell","input","tap",str((b[0]+b[2])//2),str((b[1]+b[3])//2))
+        wait_ime(True)
+        adb("shell","input","text",DRAFT.replace(" ","%s"))
+        scope(q)
+        open_ime=snap(q,args.output,label+"-ime-open",(width,height),True)
+        q.back()
+        closed=snap(q,args.output,label+"-ime-closed",(width,height),False)
+        manifest["profiles"].append({"name":label,"dpi":density,"pixels":[width,height],
+            "logicalDp":[width*160/density,height*160/density],"systemFontScale":1.0,
+            "keyboardOpen":open_ime,"keyboardClosed":closed})
+    manifest["guard"]="The draft is unsent in all four frames. No permission, calls, media or protected route used."
+    (args.output/"receipt.json").write_text(json.dumps(manifest,indent=2)+"\n")
+    print("Verified and saved four untouched same-build, real-IME AOSP emulator PNGs.")
+if __name__=="__main__":main()

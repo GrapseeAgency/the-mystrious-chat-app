@@ -28,8 +28,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -113,7 +112,7 @@ fun CallOverlay(vm: CallViewModel) {
         ) {
             RemoteVideoSurface(vm.engine, Modifier.fillMaxSize())
         }
-        BoxWithConstraints(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
             val compact = maxHeight < 480.dp || LocalDensity.current.fontScale >= 1.6f
             Column(
                 Modifier.align(Alignment.Center).widthIn(max = 560.dp).fillMaxSize()

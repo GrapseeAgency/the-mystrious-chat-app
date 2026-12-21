@@ -65,14 +65,19 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -109,13 +114,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInRoot
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
@@ -128,6 +133,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.MeasurePolicy
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.input.pointer.pointerInput
@@ -164,6 +170,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import app.pulse.core.PulseEndpoints
@@ -519,6 +526,7 @@ internal fun MirrorRoom(
     unreadAnchorId: String? = null,
     onOpenReminder: (MirrorReminderTarget) -> Unit,
     onJumpConsumed: () -> Unit = {},
+    onReadingAnchorChanged: (String?) -> Unit = {},
     onBack: () -> Unit,
     phraseBusy: Boolean,
     onAddPhrase: (String, () -> Unit) -> Unit,
@@ -561,10 +569,6 @@ internal fun MirrorRoom(
     var phraseManagerOpen by rememberMirrorRoomValue { mutableStateOf(false) }
     var menuOpen by rememberMirrorRoomValue { mutableStateOf(false) }
     var trayOpen by rememberMirrorRoomValue { mutableStateOf(false) }
-    var roomContentHeightPx by rememberMirrorRoomValue { mutableStateOf(0) }
-    val roomTrayHeight = with(LocalDensity.current) {
-        if (roomContentHeightPx > 0) minOf((roomContentHeightPx * 0.42f).toDp(), 440.dp) else 200.dp
-    }
     var roomSearchOpen by rememberMirrorRoomValue { mutableStateOf(false) }
     var pinnedOpen by rememberMirrorRoomValue { mutableStateOf(false) }
     var muteStripOpen by rememberMirrorRoomValue { mutableStateOf(false) }
@@ -1294,6 +1298,36 @@ internal fun MirrorRoom(
             if (roomActionsLive.get()) sendError = "Couldn't open that message. Try again."
         } finally {
             if (kotlinx.coroutines.currentCoroutineContext().isActive && roomActionsLive.get()) onJumpConsumed()
+        }
+    }
+    val reportReadingAnchor by androidx.compose.runtime.rememberUpdatedState(onReadingAnchorChanged)
+    val resumeEligibleIds = remember(entries) {
+        entries.asSequence().mapNotNull { (it as? RoomEntry.Msg)?.message }.filter {
+            !it.isDeleted && !it.viewOnce && !it.anon && it.mask == null && !it.hasUnrevealedMask &&
+                it.expiresAtRaw == null && it.expiresAtEpochMs == null && it.allowsDetachedInteractionBody &&
+                !it.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)
+        }.map { it.id }.toSet()
+    }
+    val latestResumeEligibleIds by androidx.compose.runtime.rememberUpdatedState(resumeEligibleIds)
+    val viewportHistoryArmed = readingEnabled && !jumpActive && activeTopicId == null && mediaSession != null &&
+        windowFocused && !readObscured && visualThemePreview == null
+    LaunchedEffect(viewportHistoryArmed, viewerId, mediaSession, groupId, readerLifecycle, listState) {
+        if (!viewportHistoryArmed) return@LaunchedEffect
+        readerLifecycle.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            androidx.compose.runtime.snapshotFlow {
+                val layout = listState.layoutInfo
+                val slots = layout.visibleItemsInfo
+                if (slots.isEmpty()) return@snapshotFlow null
+                if (latestEntries.value.isEmpty()) return@snapshotFlow null
+                val ids = slots.mapNotNull { it.key as? String }
+                listOf(roomVisibleReadingAnchor(!listState.canScrollForward, ids, latestResumeEligibleIds))
+            }.collect { observed ->
+                // Invalid/initial render does not erase an in-flight restored jump.
+                if (observed != null && roomActionsLive.get() && repository.viewerId == viewerId &&
+                    repository.attachmentSessionKey() == mediaSession && readWindow.isWindowFocused) {
+                    reportReadingAnchor(observed.single())
+                }
+            }
         }
     }
     // R64 - the web typing label: DM = "typing…", groups roll names
@@ -2882,19 +2916,13 @@ internal fun MirrorRoom(
     val appearance = app.pulse.ui.LocalPulseUiTheme.current
     val warmCanvas = referenceMaterialActive()
     val plainWarmRoom = warmCanvas && roomWallpaper == "none" && roomTint == null && visualThemePreview == null
-    val roomConfig = LocalConfiguration.current
-    val roomFont = LocalDensity.current.fontScale
-    // Use breathing room on tall portrait windows; compact/large-type layouts
-    // measure the identity independently of the action rail and real insets.
-    val roomyRoomHeader = plainWarmRoom && roomConfig.screenWidthDp in 360..600 &&
-        roomConfig.screenHeightDp >= 620 && roomConfig.screenHeightDp > roomConfig.screenWidthDp &&
-        roomFont <= 1.15f && roomConfig.screenWidthDp - 12 - 8 - 48 * 4 >= 152 * roomFont.coerceAtLeast(1f)
     val roomHeaderTapDp = 48
+    val roomBars = WindowInsets.systemBars.union(WindowInsets.displayCutout)
 
     val backdrop = if (warmCanvas) Modifier.referenceScene(ReferenceScene.Room, nativeRoom = plainWarmRoom) else Modifier.background(MirrorArt.Bg)
 
     MirrorRoomContentBoundary {
-        Column(
+        MirrorRoomViewport(
             Modifier
                 .fillMaxSize()
                 // R87 - the room canvas is OPAQUE (web art-scene absolute inset-0):
@@ -2902,19 +2930,19 @@ internal fun MirrorRoom(
                 // through every surface of the room.
                 .then(if (warmCanvas) backdrop else botanicalSurface(appearance, backdrop))
                 .then(if (actionFor != null || forwardFor != null || outboxReviewOpen) Modifier.clearAndSetSemantics {} else Modifier)
-                .statusBarsPadding()
-                .navigationBarsPadding()
-                .imePadding()
-                .onSizeChanged { roomContentHeightPx = it.height },
-        ) {
+                .windowInsetsPadding(roomBars.union(WindowInsets.ime))
+                .nativePhoneStage(),
+            measureTray = trayOpen && !recording && !broadcastLocked,
+        ) { editorViewport, roomTrayHeight ->
             // Header: min-h-14, bg #0d0906/70, hairline bottom, px-1.5, gap-0.5
             val strongHeader = app.pulse.ui.LocalPulseHighContrast.current
             Column(Modifier.background(if (strongHeader) BotanicalChrome.panel else BotanicalChrome.roomHeader)) {
                 MirrorChatHeaderLayout(
                     Modifier
                         .fillMaxWidth()
-                        .heightIn(min = if (roomyRoomHeader) 60.dp else 54.dp)
+                        .heightIn(min = 48.dp)
                         .padding(horizontal = 6.dp),
+                    preferOneLine = true,
                 ) {
                     // Back stays visually compact while the roomy hit target is 48dp.
                     Box(
@@ -3997,7 +4025,7 @@ internal fun MirrorRoom(
                     Modifier
                         .fillMaxWidth()
                         .background(if (plainWarmRoom) ReferenceRoomInk.composerShelf else BotanicalChrome.roomHeader)
-                        .padding(start = 12.dp, end = 12.dp, top = 9.dp, bottom = 9.dp),
+                        .padding(start = 12.dp, end = 12.dp, top = editorViewport.shelfPaddingDp.dp, bottom = editorViewport.shelfPaddingDp.dp),
                     verticalAlignment = Alignment.Bottom,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
@@ -4007,11 +4035,13 @@ internal fun MirrorRoom(
                             .weight(1f)
                             .heightIn(min = ReferenceMeasure.composerHeight)
                             .clip(inputShape)
-                            .background(if (plainWarmRoom) ReferenceRoomInk.entry else BotanicalChrome.composerField)
+                            .then(if (plainWarmRoom) Modifier.mirrorRoomPillInk(ReferenceRoomInk.entry, 24.dp, 0.dp)
+                                else Modifier.background(BotanicalChrome.composerField))
                             .then(if (composerFocused || app.pulse.ui.LocalPulseHighContrast.current) {
                                 Modifier.border(1.dp, if (composerFocused) composerFocusColor else BotanicalChrome.composerRim, inputShape)
                             } else Modifier)
                             .padding(horizontal = 2.dp),
+                        preferOneRail = true,
                     ) {
                         Box(
                             Modifier
@@ -4049,7 +4079,9 @@ internal fun MirrorRoom(
                             val draftMeasurer = rememberTextMeasurer()
                             val density = androidx.compose.ui.platform.LocalDensity.current
                             val draftWidthPx = with(density) { maxWidth.roundToPx() }
-                            val draftLimitPx = with(density) { (5 * 21.sp.toPx()).roundToInt() }
+                            val draftLimitPx = with(density) {
+                                minOf(5 * 21.sp.toPx(), (editorViewport.maxDraftHeightDp - 16f).dp.toPx()).roundToInt()
+                            }
                             val editorHeightPx = constraints.maxHeight.takeIf { constraints.hasBoundedHeight }
                                 ?.let { (it - with(density) { 16.dp.roundToPx() }).coerceAtLeast(0) }
                             // Android owns the focused IME composition, selection and cursor.
@@ -4091,6 +4123,7 @@ internal fun MirrorRoom(
                                 ),
                                 modifier = Modifier
                                     .fillMaxWidth()
+                                    .heightIn(max = editorViewport.maxDraftHeightDp.dp)
                                     .semantics { contentDescription = if (editing == null) "Message" else "Edit message" }
                                     .onFocusChanged {
                                         composerFocused = it.isFocused
@@ -4141,7 +4174,8 @@ internal fun MirrorRoom(
                         Modifier
                             .size(48.dp)
                             .clip(actionShape)
-                            .background(actionFill)
+                            .then(if (plainWarmRoom) Modifier.mirrorRoomPillInk(actionFill, 24.dp, 2.dp)
+                                else Modifier.background(actionFill))
                             .semantics { role = Role.Button; contentDescription = actionLabel }
                             .mirrorPressClick(onClick = {
                                 when (slot.intent) {
@@ -4889,6 +4923,39 @@ private fun <T> rememberMirrorRoomValue(key1: Any?, key2: Any?, key3: Any?, calc
 private fun <T> rememberMirrorRoomValue(vararg keys: Any?, calculation: @DisallowComposableCalls () -> T): T =
     remember(*keys, calculation = calculation)
 
+/** Draw a 44dp optical pill inside a 48dp ordinary hit, not a smaller control. */
+private fun Modifier.mirrorRoomPillInk(fill: Color, corner: Dp, side: Dp): Modifier = drawBehind {
+    val iy = 2.dp.toPx()
+    val ix = side.toPx()
+    val height = (size.height - 2 * iy).coerceAtLeast(0f)
+    val width = (size.width - 2 * ix).coerceAtLeast(0f)
+    val radius = minOf(corner.toPx(), width / 2, height / 2)
+    drawRoundRect(fill, Offset(ix, iy), Size(width, height), CornerRadius(radius, radius))
+}
+
+/**
+ * Insets reduce the current measurement before the density-aware editor plan
+ * is computed. No previous-frame size or IME snapshot drives the editor.
+ */
+@Composable
+private fun MirrorRoomViewport(
+    modifier: Modifier,
+    measureTray: Boolean,
+    content: @Composable ColumnScope.(RoomViewportPlan, Dp) -> Unit,
+) {
+    BoxWithConstraints(modifier) {
+        val lineDp = with(LocalDensity.current) { 21.sp.toPx() / density }
+        val viewport = roomViewportPlan(maxHeight.value, lineDp)
+        // Closed tray has a stable argument across IME animation frames.
+        val trayHeight = when {
+            !measureTray -> 0.dp
+            maxHeight.value.isFinite() -> minOf(maxHeight * .42f, 440.dp)
+            else -> 200.dp
+        }
+        Column(Modifier.fillMaxSize()) { content(viewport, trayHeight) }
+    }
+}
+
 /** Non-inline bytecode boundary: Compose's inline Column/Row content otherwise
  * grows MirrorRoom beyond the JVM's 64 KiB method limit. This adds no layout
  * node, moves no remember/effect ownership, and preserves section ordering. */
@@ -5358,36 +5425,38 @@ internal fun MirrorRoomStamp(iso: String): String =
 
 /** Measure the editor and its two actions without changing composition or IME focus. */
 @Composable
-private fun MirrorComposerLayout(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    Layout(content = content, modifier = modifier) { children, constraints ->
-        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else constraints.constrainWidth(264.dp.roundToPx())
-        val gap = 4.dp.roundToPx()
-        val buttons = listOf(children[0], children[2]).map { child ->
-            child.measure(Constraints(maxWidth = width / 2, maxHeight = constraints.maxHeight))
-        }
-        val railHeight = buttons.maxOf { it.height }
-        val inlineEditorWidth = (width - buttons.sumOf { it.width } - 2 * gap).coerceAtLeast(0)
-        val separateRail = inlineEditorWidth < (104f * fontScale.coerceAtLeast(1f)).dp.roundToPx()
-        val editorWidth = if (separateRail) width else inlineEditorWidth
-        val editorMaxHeight = if (separateRail && constraints.hasBoundedHeight) {
-            (constraints.maxHeight - railHeight - gap).coerceAtLeast(0)
-        } else constraints.maxHeight
-        val editor = children[1].measure(Constraints(minWidth = editorWidth, maxWidth = editorWidth, maxHeight = editorMaxHeight))
-        val height = constraints.constrainHeight(if (separateRail) editor.height + gap + railHeight else maxOf(editor.height, railHeight))
-        layout(width, height) {
-            if (separateRail) {
-                editor.placeRelative(0, 0)
-                buttons.forEachIndexed { index, button ->
-                    val slot = width / 2
-                    button.placeRelative(index * slot + (slot - button.width) / 2, (height - button.height).coerceAtLeast(0))
-                }
-            } else {
-                var x = 0
-                val baselineHeight = maxOf(editor.height, railHeight)
-                listOf(buttons[0], editor, buttons[1]).forEach { child ->
-                    child.placeRelative(x, (height - baselineHeight) / 2 + (baselineHeight - child.height) / 2)
-                    x += child.width + gap
-                }
+private fun MirrorComposerLayout(modifier: Modifier = Modifier, preferOneRail: Boolean, content: @Composable () -> Unit) {
+    Layout(content = content, modifier = modifier, measurePolicy = remember(preferOneRail) { mirrorRoomComposerMeasure(preferOneRail) })
+}
+
+internal fun mirrorRoomComposerMeasure(preferOneRail: Boolean) = MeasurePolicy { children, constraints ->
+    val width = if (constraints.hasBoundedWidth) constraints.maxWidth else constraints.constrainWidth(264.dp.roundToPx())
+    val gap = 4.dp.roundToPx()
+    val buttons = listOf(children[0], children[2]).map { child ->
+        child.measure(Constraints(maxWidth = width / 2, maxHeight = constraints.maxHeight))
+    }
+    val railHeight = buttons.maxOf { it.height }
+    val inlineEditorWidth = (width - buttons.sumOf { it.width } - 2 * gap).coerceAtLeast(0)
+    val separateRail = roomComposerUsesStack(inlineEditorWidth.toDp().value, 104f * fontScale.coerceAtLeast(1f), preferOneRail)
+    val editorWidth = if (separateRail) width else inlineEditorWidth
+    val editorMaxHeight = if (separateRail && constraints.hasBoundedHeight) {
+        (constraints.maxHeight - railHeight - gap).coerceAtLeast(0)
+    } else constraints.maxHeight
+    val editor = children[1].measure(Constraints(minWidth = editorWidth, maxWidth = editorWidth, maxHeight = editorMaxHeight))
+    val height = constraints.constrainHeight(if (separateRail) editor.height + gap + railHeight else maxOf(editor.height, railHeight))
+    layout(width, height) {
+        if (separateRail) {
+            editor.placeRelative(0, 0)
+            buttons.forEachIndexed { index, button ->
+                val slot = width / 2
+                button.placeRelative(index * slot + (slot - button.width) / 2, (height - button.height).coerceAtLeast(0))
+            }
+        } else {
+            var x = 0
+            val baselineHeight = maxOf(editor.height, railHeight)
+            listOf(buttons[0], editor, buttons[1]).forEach { child ->
+                child.placeRelative(x, (height - baselineHeight) / 2 + (baselineHeight - child.height) / 2)
+                x += child.width + gap
             }
         }
     }
@@ -5395,31 +5464,33 @@ private fun MirrorComposerLayout(modifier: Modifier = Modifier, content: @Compos
 
 /** Keep the same identity and action nodes when the call controls need their own row. */
 @Composable
-private fun MirrorChatHeaderLayout(modifier: Modifier, content: @Composable () -> Unit) {
-    Layout(content = content, modifier = modifier) { children, limits ->
-        val width = if (limits.hasBoundedWidth) limits.maxWidth else limits.constrainWidth(360.dp.roundToPx())
-        val gap = 4.dp.roundToPx()
-        val back = children[0].measure(Constraints(maxWidth = width, maxHeight = limits.maxHeight))
-        val actions = children[2].measure(Constraints(maxWidth = width, maxHeight = limits.maxHeight))
-        val inline = (width - back.width - actions.width - 2 * gap).coerceAtLeast(0)
-        val stacked = inline < (152f * fontScale.coerceAtLeast(1f)).dp.roundToPx()
-        val identityWidth = if (stacked) (width - back.width - gap).coerceAtLeast(0) else inline
-        val remainingHeight = if (stacked && limits.hasBoundedHeight) {
-            (limits.maxHeight - actions.height - gap).coerceAtLeast(0)
-        } else limits.maxHeight
-        val identity = children[1].measure(
-            Constraints(minWidth = identityWidth, maxWidth = identityWidth, maxHeight = remainingHeight)
-        )
-        val primaryHeight = maxOf(back.height, identity.height)
-        val naturalHeight = if (stacked) primaryHeight + gap + actions.height else maxOf(primaryHeight, actions.height)
-        val height = limits.constrainHeight(naturalHeight)
-        layout(width, height) {
-            val upper = if (stacked) primaryHeight else height
-            back.placeRelative(0, (upper - back.height).coerceAtLeast(0) / 2)
-            identity.placeRelative((back.width + gap).coerceAtMost(width), (upper - identity.height).coerceAtLeast(0) / 2)
-            actions.placeRelative(width - actions.width, if (stacked) (height - actions.height).coerceAtLeast(0)
-                else (height - actions.height).coerceAtLeast(0) / 2)
-        }
+private fun MirrorChatHeaderLayout(modifier: Modifier, preferOneLine: Boolean, content: @Composable () -> Unit) {
+    Layout(content = content, modifier = modifier, measurePolicy = remember(preferOneLine) { mirrorRoomHeaderMeasure(preferOneLine) })
+}
+
+internal fun mirrorRoomHeaderMeasure(preferOneLine: Boolean) = MeasurePolicy { children, limits ->
+    val width = if (limits.hasBoundedWidth) limits.maxWidth else limits.constrainWidth(360.dp.roundToPx())
+    val gap = 4.dp.roundToPx()
+    val back = children[0].measure(Constraints(maxWidth = width, maxHeight = limits.maxHeight))
+    val actions = children[2].measure(Constraints(maxWidth = width, maxHeight = limits.maxHeight))
+    val inline = (width - back.width - actions.width - 2 * gap).coerceAtLeast(0)
+    val stacked = roomHeaderUsesStack(inline.toDp().value, 152f * fontScale.coerceAtLeast(1f), preferOneLine)
+    val identityWidth = if (stacked) (width - back.width - gap).coerceAtLeast(0) else inline
+    val remainingHeight = if (stacked && limits.hasBoundedHeight) {
+        (limits.maxHeight - actions.height - gap).coerceAtLeast(0)
+    } else limits.maxHeight
+    val identity = children[1].measure(
+        Constraints(minWidth = identityWidth, maxWidth = identityWidth, maxHeight = remainingHeight)
+    )
+    val primaryHeight = maxOf(back.height, identity.height)
+    val naturalHeight = if (stacked) primaryHeight + gap + actions.height else maxOf(primaryHeight, actions.height)
+    val height = limits.constrainHeight(naturalHeight)
+    layout(width, height) {
+        val upper = if (stacked) primaryHeight else height
+        back.placeRelative(0, (upper - back.height).coerceAtLeast(0) / 2)
+        identity.placeRelative((back.width + gap).coerceAtMost(width), (upper - identity.height).coerceAtLeast(0) / 2)
+        actions.placeRelative(width - actions.width, if (stacked) (height - actions.height).coerceAtLeast(0)
+            else (height - actions.height).coerceAtLeast(0) / 2)
     }
 }
 
@@ -5454,6 +5525,8 @@ private fun MirrorRoomPhotoStack(
         .groupingBy { it.emoji }.fold(0) { count, chip -> count + chip.count }
     val policy = app.pulse.ui.media.LocalChatPhotoDownload.current
     val network = app.pulse.ui.media.LocalChatUnmetered.current
+    val boardWidth = if (photos.size == 2) 212.dp else ReferenceMeasure.albumWidth
+    val boardHeight = if (photos.size == 2) 160.dp else ReferenceMeasure.albumHeight
     Column(
         Modifier.fillMaxWidth().padding(top = if (showSender || mine) 8.dp else 3.dp, bottom = 2.dp),
         horizontalAlignment = if (mine) Alignment.End else Alignment.Start,
@@ -5478,8 +5551,8 @@ private fun MirrorRoomPhotoStack(
             }
             BoxWithConstraints(
                 Modifier.padding(start = if (!referenceRail && !mine && showSender) 30.dp else 0.dp)
-                    .widthIn(max = if (photos.size == 2) 212.dp else ReferenceMeasure.albumWidth).fillMaxWidth()
-                    .aspectRatio(if (photos.size == 2) 212f / 160f else ReferenceMeasure.albumWidth / ReferenceMeasure.albumHeight)
+                    .widthIn(max = boardWidth).fillMaxWidth()
+                    .aspectRatio(boardWidth / boardHeight)
                     .roomDeliveryInk(deliveryCue)
                     .clickable(role = Role.Button, onClickLabel = "Expand ${photos.size} photos", onClick = onExpand)
                     .semantics {
@@ -5491,8 +5564,8 @@ private fun MirrorRoomPhotoStack(
             ) {
                 val paired = photos.size == 2
                 val photoWidth = maxWidth * if (paired) .53f else .445f
-                val coverHeight = minOf(151.dp, maxWidth * .68f)
-                val corner = RoundedCornerShape(13.dp)
+                val coverHeight = NativePhoneDesign.albumCoverHeight(maxWidth, boardWidth)
+                val corner = RoundedCornerShape(NativePhoneDesign.albumCorner(maxWidth, boardWidth))
                 for (index in (0 until minOf(3, photos.size)).reversed()) {
                     val message = photos[index]
                     val alignment = when (index) {

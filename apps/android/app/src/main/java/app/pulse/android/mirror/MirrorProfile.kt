@@ -60,6 +60,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.pulse.domain.model.UserProfile
@@ -138,6 +139,7 @@ internal fun MirrorProfile(
     onOpenSaved: () -> Unit,
     onEditProfile: () -> Unit,
     showStoryCircles: Boolean = true,
+    dockFootprint: Dp? = null,
 ) {
     val context = LocalContext.current
     var worldScene by remember(viewerId){mutableStateOf("classic")}
@@ -301,7 +303,7 @@ internal fun MirrorProfile(
             !kebabOpen && !signOutOpen && !coverBusy && coverRemovalReview == null
     }
     val profileVerification = currentProfileVerification(repository, viewerId)
-    MirrorProfileSurface(content = { scroll ->
+    MirrorProfileSurfaceLayout(content = { scroll ->
                 if(profileFailed){
                     androidx.compose.material3.TextButton(enabled=!coverBusy,onClick={profileRetry++}){
                         Text("Couldn’t refresh profile · Retry",color=BotanicalChrome.accent)
@@ -516,7 +518,7 @@ internal fun MirrorProfile(
                 onDismiss = { signOutOpen = false },
             )
         }
-    })
+    }, viewport = Modifier.shellDestinationViewport(dockFootprint))
 }
 
 /** Shared production presentation. Child slots contain all actions and data ownership. */
@@ -524,6 +526,13 @@ internal fun MirrorProfile(
 internal fun MirrorProfileSurface(
     content: @Composable (androidx.compose.foundation.ScrollState) -> Unit,
     overlays: @Composable () -> Unit = {},
+) = MirrorProfileSurfaceLayout(content, overlays, viewport = null)
+
+@Composable
+private fun MirrorProfileSurfaceLayout(
+    content: @Composable (androidx.compose.foundation.ScrollState) -> Unit,
+    overlays: @Composable () -> Unit = {},
+    viewport: Modifier?,
 ) {
     val scroll = rememberScrollState()
     Box(Modifier.fillMaxSize().then(botanicalSurface(
@@ -534,12 +543,12 @@ internal fun MirrorProfileSurface(
                 .fillMaxSize()
                 // R60 - the profile starts below the status bar like the web's
                 // safe-area padding (the audited build tucked the cover under the clock).
-                .statusBarsPadding()
+                .then(viewport ?: Modifier.statusBarsPadding())
                 .verticalScroll(scroll)
-                .padding(bottom = 110.dp),
+                .padding(bottom = if (viewport == null) 110.dp else 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Column(Modifier.widthIn(max = 560.dp)) {
+            Column(Modifier.widthIn(max = NativePhoneDesign.stageMax)) {
                 content(scroll)
             }
         }

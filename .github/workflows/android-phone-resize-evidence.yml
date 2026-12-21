@@ -1,0 +1,91 @@
+name: Android phone resize screenshot evidence
+on:
+  push:
+    branches: [qa/android-phone-resize-20261221]
+    paths: [.github/workflows/android-phone-resize-evidence.yml]
+permissions:
+  contents: read
+concurrency:
+  group: exact-android-phone-resize-$GITHUB_SHA
+  cancel-in-progress: false
+jobs:
+  screenshot-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out exact QA commit without persistent credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify source pins, prepare isolated fixture and JDK 21
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/qa/android-phone-resize-20261221
+          test -x "$JAVA_HOME_21_X64/bin/java"
+          printf 'JAVA_HOME=%s\n' "$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          printf '%s\n' "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+          python3 qa/android-phone-resize/prepare.py
+      - name: Start disposable AOSP Android 14 emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -e /dev/kvm
+          sudo chmod 666 /dev/kvm
+          sdk="$ANDROID_SDK_ROOT"
+          sdkmanager="$(find "$sdk/cmdline-tools" -type f -path '*/bin/sdkmanager' | sort -V | tail -1)"
+          test -x "$sdkmanager"
+          avdmanager="$(dirname "$sdkmanager")/avdmanager"
+          "$sdkmanager" --install 'platform-tools' 'emulator' 'platforms;android-35' 'build-tools;35.0.0' 'system-images;android-34;default;x86_64'
+          printf 'no\n' | "$avdmanager" create avd -f -n exact-phone-qa -k 'system-images;android-34;default;x86_64'
+          printf '%s\n' "$sdk/platform-tools" >> "$GITHUB_PATH"
+          export PATH="$sdk/platform-tools:$PATH"
+          "$sdk/emulator/emulator" -accel-check
+          nohup "$sdk/emulator/emulator" -avd exact-phone-qa -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu lavapipe -cores 2 -memory 2304 -camera-back none -camera-front none > "$RUNNER_TEMP/android-phone-emulator.log" 2>&1 < /dev/null &
+          export ANDROID_SERIAL=emulator-5554
+          printf 'ANDROID_SERIAL=%s\n' "$ANDROID_SERIAL" >> "$GITHUB_ENV"
+          timeout 180 adb wait-for-device
+      - name: Build once, Internet-less demo DEBUG only
+        shell: bash
+        working-directory: apps/android
+        run: |
+          set -euo pipefail
+          bash gradlew :app:assembleDebug -PpulseOfflineDemo=true -PpulseReferenceQA=true -PpulseQuietAnims=true -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 --console=plain
+          apk="$PWD/app/build/outputs/apk/debug/app-debug.apk"
+          aapt="$ANDROID_SDK_ROOT/build-tools/35.0.0/aapt"
+          test -f "$apk" && test -x "$aapt"
+          "$aapt" dump badging "$apk" | grep -q "package: name='app.pulse.chat.demo.debug'"
+          if "$aapt" dump permissions "$apk" | grep -q 'android.permission.INTERNET'; then
+            echo 'Refusing to boot a network-enabled application.' >&2
+            exit 1
+          fi
+          sum="$(sha256sum "$apk" | cut -d ' ' -f1)"
+          printf 'PHONE_QA_APK=%s\nPHONE_QA_APK_SHA256=%s\n' "$apk" "$sum" >> "$GITHUB_ENV"
+      - name: Verify emulator and take four original same-build frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(adb get-serialno)" = emulator-5554
+          test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1
+          for i in {1..100}; do
+            if test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1; then break; fi
+            sleep 2
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          adb install "$PHONE_QA_APK"
+          python3 qa/android-phone-resize/capture.py --apk-sha256 "$PHONE_QA_APK_SHA256" --source "$RUNNER_TEMP/android-phone-source.json" --output "$RUNNER_TEMP/android-phone-pngs"
+          test "$(find "$RUNNER_TEMP/android-phone-pngs" -maxdepth 1 -name '*.png' -type f | wc -l)" = 4
+          test -f "$RUNNER_TEMP/android-phone-pngs/receipt.json"
+      - name: Upload only untouched PNGs and technical provenance
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Android-generic-AOSP-native-resize-PNGs-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/android-phone-pngs/compact-ime-open.png
+            ${{ runner.temp }}/android-phone-pngs/compact-ime-closed.png
+            ${{ runner.temp }}/android-phone-pngs/large-ime-open.png
+            ${{ runner.temp }}/android-phone-pngs/large-ime-closed.png
+            ${{ runner.temp }}/android-phone-pngs/receipt.json
+          if-no-files-found: error
+          retention-days: 3

@@ -213,6 +213,11 @@ data class UpdateThreadWindow(val root:String,val order:UpdateReplyOrder,val cur
 @Serializable data class UpdateThreadHeader(val id:String,val kind:String,val body:String,val hasMore:Boolean,val audience:String,val author:UpdateAuthor)
 internal fun UpdateThreadHeader.matchesRoot(root:String)=id==root && kind in setOf("post","quote") && audience in setOf("public","connections") && updateID.matches(author.id) &&
     body.codePointCount(0,body.length)<=360 && (!hasMore || body.codePointCount(0,body.length)==360)
+fun UpdateThreadHeader.confirms(full:UpdateNote):Boolean = matchesRoot(full.id) && full.kind==kind && full.audience==audience && full.author.id==author.id &&
+    (if(hasMore)full.body.codePointCount(0,full.body.length)>360 && full.body.startsWith(body) else full.body==body)
+fun UpdateNote.checkedAsDetail(root:String):UpdateNote {
+    require(updateID.matches(root) && id==root && kind in setOf("post","quote") && body.codePointCount(0,body.length)<=5000 && allowedProjection());return this
+}
 @Serializable data class UpdateThreadPage(val viewerId:String,val rootId:String,val order:String,val requestedCursor:String,
     val parent:UpdateThreadHeader,val items:List<UpdateNote>,val next:String?=null){
     fun checked(owner:String,r:UpdateThreadWindow):UpdateThreadPage{

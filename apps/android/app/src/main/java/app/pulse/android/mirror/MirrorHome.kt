@@ -29,19 +29,21 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -54,6 +56,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
@@ -65,6 +68,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -77,6 +81,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -91,6 +99,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
@@ -282,6 +291,9 @@ internal fun MirrorHome(
     repository: PulseRepository? = null,
     /** R76 - (conversationId, jumpMessageId?) - web jumpToMessage anchor. */
     onOpenConversationId: (String, String?) -> Unit = { _, _ -> },
+    dockFootprint: Dp? = null,
+    searchFocusGate: InboxSearchFocusGate? = null,
+    searchOwnsForeground: Boolean = true,
 ) {
     val actionRepository = repository?.boundToCurrentAccount()
     val actionScope = rememberCoroutineScope()
@@ -297,6 +309,16 @@ internal fun MirrorHome(
     val query = if (searching) searchQuery.trim() else ""
     val searchOwner = repository?.attachmentSessionKey()
     val searchViewer = repository?.viewerId
+    DisposableEffect(searchFocusGate, searching, searchOwner, searchViewer, searchFocusManager, searchKeyboard) {
+        val visit = if (searching) searchFocusGate?.bind {
+            requestSearchOnEntry = false
+            if (editorFocused) {
+                searchFocusManager.clearFocus(force = true)
+                searchKeyboard?.hide()
+            }
+        } else null
+        onDispose { if (visit != null) searchFocusGate?.unbind(visit) }
+    }
     val messageSearch = rememberMirrorHomeMessageSearch(repository, query, searchOwner, searchViewer)
     var pendingRows by remember { mutableStateOf(emptySet<String>()) }
     fun changeRow(id: String, work: suspend (PulseRepository) -> Result<Unit>) {
@@ -313,9 +335,8 @@ internal fun MirrorHome(
             } finally { pendingRows = pendingRows - id }
         }
     }
-    val maxW = 560.dp
+    val maxW = NativePhoneDesign.stageMax
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
-    val spaciousHeader = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp >= 620 && fontScale <= 1.15f
     val unreadTotal = conversations.sumOf { maxOf(it.unread, if (it.manualUnread) 1 else 0) }
 
     // Real filtering, exactly the web rails: All / Unread / Groups + folder.
@@ -328,12 +349,14 @@ internal fun MirrorHome(
         } }
         .filter { activeFolder == null || it.id in activeFolder.conversationIds }
 
-    // Web overlay parity: the list viewport runs EDGE-TO-EDGE so rows scroll
-    // BEHIND the floating glass dock and stay visible through its translucent
-    // panel, exactly like the web's absolute-positioned dock. A layout padding
-    // here was a hard clip line that amputated rows mid-glyph above the dock.
-    // The final row clears the floating dock and the system navigation inset.
-    val homeSurface = if (referenceMaterialActive()) {
+    // Keep the regular Inbox wash behind the dock. Search instead measures
+    // a non-overlapping viewport so the last result stays hittable above the IME.
+    val shellBars = mirrorViewportBars()
+    val nativeBottom = with(LocalDensity.current) { shellBars.getBottom(this).toDp() }
+    val resultsViewport = Modifier.windowInsetsPadding(shellBars.union(WindowInsets.ime))
+    val inboxViewport = Modifier.windowInsetsPadding(shellBars.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
+    val referenceHome = referenceMaterialActive()
+    val homeSurface = if (referenceHome) {
         Modifier.referenceScene(ReferenceScene.Inbox)
     } else Modifier
     val inboxList = rememberLazyListState()
@@ -346,18 +369,17 @@ internal fun MirrorHome(
         modifier = Modifier
             .fillMaxSize()
             .then(homeSurface)
-            .statusBarsPadding(),
+            .then(if (searching) resultsViewport else inboxViewport),
         contentPadding = PaddingValues(
-            bottom = (84 + 24 * (fontScale - 1f).coerceAtLeast(0f)).dp +
-                WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
+            bottom = if (searching) 12.dp else (dockFootprint ?: nativeBottom) + 12.dp,
         ),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         item {
             Column(Modifier.widthIn(max = maxW)) {
                 if (searching) {
-                    LaunchedEffect(searching) {
-                        if (requestSearchOnEntry) {
+                    LaunchedEffect(searching, searchOwnsForeground) {
+                        if (requestSearchOnEntry && searchOwnsForeground) {
                             requestSearchOnEntry = false
                             searchFocus.requestFocus()
                         }
@@ -390,7 +412,8 @@ internal fun MirrorHome(
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                                 keyboardActions = KeyboardActions(onSearch = { searchKeyboard?.hide(); searchFocusManager.clearFocus() }),
                                 modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                                    .focusRequester(searchFocus).onFocusChanged { editorFocused = it.isFocused }
+                                    .focusRequester(searchFocus).focusProperties { canFocus = searchOwnsForeground }
+                                    .onFocusChanged { editorFocused = it.isFocused }
                                     .semantics { contentDescription = "Search chats and messages" },
                                 decorationBox = { input ->
                                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
@@ -449,8 +472,7 @@ internal fun MirrorHome(
                         }
                     }
                     val headingBox = Modifier.fillMaxWidth().padding(
-                        start = 16.dp, end = 12.dp, top = if (spaciousHeader) 15.dp else 8.dp,
-                        bottom = if (spaciousHeader) 14.dp else 8.dp,
+                        start = 16.dp, end = 12.dp, top = 15.dp, bottom = 14.dp,
                     )
                     BoxWithConstraints(headingBox) {
                         if (maxWidth < (156f + 96f * fontScale).dp) {
@@ -474,11 +496,11 @@ internal fun MirrorHome(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         if (ownStory != null) item(key = "own-story") {
-                            MirrorStoryCardCell(ownStory, repository, onClick = { onStory(ownStory) })
+                            MirrorStoryCardCell(ownStory, repository, referenceCreationInk = referenceHome, onClick = { onStory(ownStory) })
                         }
                         // Keep compose and view separate full-size targets while a story is live.
                         if (ownStory?.hasActiveStory == true && onAddStory != null) item(key = "add-story") {
-                            MirrorAddStoryCell(onAddStory)
+                            MirrorAddStoryCell(onAddStory, referenceInk = referenceHome)
                         }
                         items(otherStories.size, key = { index ->
                             "peer-story:" + (otherStories[index].authorId ?: "slot-" + index)
@@ -542,7 +564,7 @@ internal fun MirrorHome(
         val shown = if (searching) conversations.filter { row ->
             query.isEmpty() || row.title.contains(query, ignoreCase = true) || row.preview.contains(query, ignoreCase = true)
         } else visible
-        item(key = "chat-list-label") {
+        if (searching || !referenceHome) item(key = "chat-list-label") {
             Text(if (searching) "Chats in your inbox" else "Conversations", color = BotanicalChrome.muted,
                 fontSize = if (searching) 15.sp else 13.sp, fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.widthIn(max = maxW).fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)
@@ -850,7 +872,8 @@ private fun MirrorHeaderIconButton(glyph: String, label: String, onClick: () -> 
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val focused by interaction.collectIsFocusedAsState()
-    val shape = RoundedCornerShape(14.dp)
+    val reference = referenceMaterialActive()
+    val shape = if (reference) CircleShape else RoundedCornerShape(14.dp)
     Box(
         Modifier
             .size(48.dp)
@@ -865,12 +888,18 @@ private fun MirrorHeaderIconButton(glyph: String, label: String, onClick: () -> 
             ),
         contentAlignment = Alignment.Center,
     ) {
-        MirrorLucideIcon(
-            glyph,
-            tint = if (pressed || focused) BotanicalChrome.accent else BotanicalChrome.text,
-            modifier = Modifier.size(20.dp),
-            description = label,
-        )
+        Box(
+            Modifier.size(40.dp).clip(shape)
+                .background(if (reference) Color(0x20FFF1E9) else Color.Transparent),
+            contentAlignment = Alignment.Center,
+        ) {
+            MirrorLucideIcon(
+                glyph,
+                tint = if (pressed || focused) BotanicalChrome.accent else BotanicalChrome.text,
+                modifier = Modifier.size(20.dp),
+                description = label,
+            )
+        }
     }
 }
 
@@ -881,7 +910,12 @@ private fun MirrorHeaderIconButton(glyph: String, label: String, onClick: () -> 
  * web renders when a story has no photo; red count badge top-right.
  */
 @Composable
-internal fun MirrorStoryCardCell(story: MirrorStoryCard, repository: PulseRepository? = null, onClick: () -> Unit) {
+internal fun MirrorStoryCardCell(
+    story: MirrorStoryCard,
+    repository: PulseRepository? = null,
+    referenceCreationInk: Boolean = false,
+    onClick: () -> Unit,
+) {
     val creationOnly = story.isYou && !story.hasActiveStory
     val actionLabel = when {
         creationOnly -> "Add story"
@@ -910,18 +944,24 @@ internal fun MirrorStoryCardCell(story: MirrorStoryCard, repository: PulseReposi
                     shape = RoundedCornerShape(9.dp),
                 )
                 .background(
-                    if (story.isYou) SolidColor(MirrorArt.Chip)
-                    else SolidColor(Color(0xFF17110C)),
+                    when {
+                        creationOnly && referenceCreationInk -> SolidColor(InboxEditorialInk.storyTile)
+                        story.isYou -> SolidColor(MirrorArt.Chip)
+                        else -> SolidColor(Color(0xFF17110C))
+                    },
                 ),
             contentAlignment = Alignment.Center,
         ) {
             when {
-                creationOnly -> MirrorLucideIcon(
-                    "LPlus",
-                    tint = MirrorArt.Dim,
-                    modifier = Modifier.size(20.dp),
-                    strokeWidth = 2.2f,
-                )
+                creationOnly -> {
+                    if (referenceCreationInk) InboxStoryAddInk()
+                    else MirrorLucideIcon(
+                        "LPlus",
+                        tint = MirrorArt.Dim,
+                        modifier = Modifier.size(20.dp),
+                        strokeWidth = 2.2f,
+                    )
+                }
                 else -> MirrorAvatar(
                     name = story.name,
                     color = story.color,
@@ -995,17 +1035,20 @@ internal fun MirrorStoryCardCell(story: MirrorStoryCard, repository: PulseReposi
 }
 
 @Composable
-private fun MirrorAddStoryCell(onAdd: () -> Unit) {
+private fun MirrorAddStoryCell(onAdd: () -> Unit, referenceInk: Boolean) {
     Column(
         Modifier.width(ReferenceMeasure.storyWidth).clip(RoundedCornerShape(12.dp))
             .clickable(onClickLabel = "Add story", role = androidx.compose.ui.semantics.Role.Button, onClick = onAdd),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
-            Modifier.size(width = ReferenceMeasure.storyWidth, height = ReferenceMeasure.storyHeight).clip(RoundedCornerShape(9.dp)).background(MirrorArt.Chip),
+            Modifier.size(width = ReferenceMeasure.storyWidth, height = ReferenceMeasure.storyHeight)
+                .clip(RoundedCornerShape(9.dp))
+                .background(if (referenceInk) InboxEditorialInk.storyTile else MirrorArt.Chip),
             contentAlignment = Alignment.Center,
         ) {
-            MirrorLucideIcon("LPlus", tint = MirrorArt.Text, modifier = Modifier.size(20.dp), strokeWidth = 2.2f)
+            if (referenceInk) InboxStoryAddInk()
+            else MirrorLucideIcon("LPlus", tint = MirrorArt.Text, modifier = Modifier.size(20.dp), strokeWidth = 2.2f)
         }
         Spacer(Modifier.height(4.dp))
         Text("Add story", color = MirrorArt.Dim, fontSize = 10.5.sp, lineHeight = 13.sp, maxLines = 2,
@@ -1013,17 +1056,64 @@ private fun MirrorAddStoryCell(onAdd: () -> Unit) {
     }
 }
 
-/** Artboard chip - web ART_CHIP_CLS: h-30 px-3.5 rounded-full 13sp medium. */
+/** Quiet painted cloth behind the native controls; no change to physical hit bounds. */
+internal object InboxEditorialInk {
+    val selectedChip = Color(0x2EFBEDE6)
+    val idleChip = Color(0x300D0706)
+    val selectedText = Color(0xFFFFF2EB)
+    val idleText = Color(0xFFE1CDC3)
+    val counter = Color(0x260D0706)
+    val storyTile = Color(0x20F5DED4)
+    val storyDisc = Color(0x30110B09)
+    val storyPlus = Color(0xFFF4E3DC)
+}
+
+/** Measurements are on the paint only; the parent Row is still at least 48dp tall. */
+internal fun inboxFilterPaintInset(heightPx: Float, requestedPx: Float): Float =
+    requestedPx.coerceIn(0f, (heightPx * .15f).coerceAtLeast(0f))
+
+private fun Modifier.inboxFilterPaint(editorial: Boolean, fill: Color): Modifier =
+    if (!editorial) background(fill) else drawWithCache {
+        val inset = inboxFilterPaintInset(size.height, 7.dp.toPx())
+        val height = size.height - 2f * inset
+        val radius = minOf(size.width, height) / 2f
+        onDrawBehind {
+            drawRoundRect(fill, Offset(0f, inset), Size(size.width, height), CornerRadius(radius, radius))
+        }
+    }
+
+@Composable
+private fun InboxStoryAddInk() {
+    Box(
+        Modifier.size(22.dp).clip(CircleShape).background(InboxEditorialInk.storyDisc),
+        contentAlignment = Alignment.Center,
+    ) {
+        MirrorLucideIcon("LPlus", tint = InboxEditorialInk.storyPlus, modifier = Modifier.size(15.dp), strokeWidth = 1.8f)
+    }
+}
+
+/** Native filter and folder chip: full-height controls, independent quiet coat. */
 @Composable
 private fun MirrorChip(label: String, active: Boolean, onClick: () -> Unit, count: Int = 0) {
-    val fill = if (active) BotanicalChrome.selectionLow else Color.Transparent
-    val ink = if (active) BotanicalChrome.accent else BotanicalChrome.muted
+    val editorial = referenceMaterialActive()
+    val fill = when {
+        editorial && active -> InboxEditorialInk.selectedChip
+        editorial -> InboxEditorialInk.idleChip
+        active -> BotanicalChrome.selectionLow
+        else -> Color.Transparent
+    }
+    val ink = when {
+        editorial && active -> InboxEditorialInk.selectedText
+        editorial -> InboxEditorialInk.idleText
+        active -> BotanicalChrome.accent
+        else -> BotanicalChrome.muted
+    }
 
     Row(
         Modifier
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(14.dp))
-            .background(fill)
+            .inboxFilterPaint(editorial, fill)
             .semantics { selected = active }
             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
             .padding(horizontal = 11.dp, vertical = 5.dp),
@@ -1037,7 +1127,7 @@ private fun MirrorChip(label: String, active: Boolean, onClick: () -> Unit, coun
                     .heightIn(min = 15.dp)
                     .widthIn(min = 15.dp)
                     .clip(CircleShape)
-                    .background(MirrorArt.White10)
+                    .background(if (editorial) InboxEditorialInk.counter else MirrorArt.White10)
                     .padding(horizontal = 4.dp),
                 contentAlignment = Alignment.Center,
             ) {
@@ -1062,14 +1152,25 @@ private fun MirrorChip(label: String, active: Boolean, onClick: () -> Unit, coun
 /** Folder chip - web: glyph 14 + name (max 96) + white count bubble. */
 @Composable
 private fun MirrorFolderChipCell(folder: MirrorFolderChip, active: Boolean, onClick: () -> Unit) {
-    val fill = if (active) BotanicalChrome.selectionLow else Color.Transparent
-    val ink = if (active) BotanicalChrome.accent else BotanicalChrome.muted
+    val editorial = referenceMaterialActive()
+    val fill = when {
+        editorial && active -> InboxEditorialInk.selectedChip
+        editorial -> InboxEditorialInk.idleChip
+        active -> BotanicalChrome.selectionLow
+        else -> Color.Transparent
+    }
+    val ink = when {
+        editorial && active -> InboxEditorialInk.selectedText
+        editorial -> InboxEditorialInk.idleText
+        active -> BotanicalChrome.accent
+        else -> BotanicalChrome.muted
+    }
 
     Row(
         Modifier
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(14.dp))
-            .background(fill)
+            .inboxFilterPaint(editorial, fill)
             .semantics { selected = active }
             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
             .padding(horizontal = 11.dp, vertical = 5.dp),
@@ -1092,7 +1193,7 @@ private fun MirrorFolderChipCell(folder: MirrorFolderChip, active: Boolean, onCl
                     .heightIn(min = 15.dp)
                     .widthIn(min = 15.dp)
                     .clip(CircleShape)
-                    .background(if (active) BotanicalChrome.selectionLow else MirrorArt.White7)
+                    .background(if (editorial) InboxEditorialInk.counter else if (active) BotanicalChrome.selectionLow else MirrorArt.White7)
                     .padding(horizontal = 4.dp),
                 contentAlignment = Alignment.Center,
             ) {
@@ -1109,14 +1210,9 @@ private fun MirrorFolderChipCell(folder: MirrorFolderChip, active: Boolean, onCl
 }
 
 /**
- * Artboard conversation row - web ArtConversationRow (R64 re-audit, exact):
- * px-1.5 wrapper + rounded-2xl px-2 py-2.5 gap-3 flat row, 50dp avatar,
- * L1 = name 15 semibold baseline + [streak chip] + time 11 tabular
- * (TextSoft semibold when unread, Faint otherwise); L2 = typing dots /
- * Draft line / preview 13 Dim, then the rotated FILLED pin (size-3), the
- * BellOff muted chip, and the FLAT signal-red 18dp art-badge (web R54-b
- * replaced the old gradient pill with var(--art-red)). Long-press opens
- * the web's ChatOptionsSheet rows; press opens the room.
+ * Reference-shaped conversation row. The content is a single signed room
+ * open target; the existing long press and swipe use the same option handlers.
+ * The native reading column independently fits the actual clock and status.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -1242,7 +1338,7 @@ private fun MirrorConversationRow(
                     }
                 }
                 .clip(RoundedCornerShape(16.dp))
-                .background(if (hasUnread) BotanicalChrome.groupSurface else Color.Transparent)
+                // Keep the inbox on one reading surface. Weight and the live badge carry unread state.
                 .combinedClickable(
                     onClick = {
                         if (swipeOpen) {
@@ -1260,8 +1356,8 @@ private fun MirrorConversationRow(
                     contentDescription = if (row.isGroup) "Open group ${row.title}" else "Open chat with ${row.title}"
                     if (hasUnread) stateDescription = if (row.unread > 0) "${row.unread} unread" else "Marked unread"
                 }
-                .heightIn(min = 68.dp)
-                .padding(horizontal = 8.dp, vertical = 9.dp),
+                .heightIn(min = 70.dp)
+                .padding(start = 2.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -1272,183 +1368,13 @@ private fun MirrorConversationRow(
                 groupId = row.id,
                 online = row.online,
                 showPresence = !row.isGroup,
-                sizeDp = 48,
-                cornerDp = 24,
+                sizeDp = 50,
+                cornerDp = 25,
                 photo = if (row.isGroup) row.groupPhoto else row.avatarPath,
                 avatarSubject = row.avatarSubject,
             )
-        Column(Modifier.weight(1f)) {
-            // L1 - BASELINE row: name ... streak chip + time (web items-baseline).
-            // The name OWNS all the free space (weight fill) so the chip + time
-            // right group sits flush at the row end on EVERY row - the web's
-            // justify-between. The old weight(fill=false) name + second weighted
-            // spacer split the free space 50/50 regardless of the name width,
-            // leaving the time floating at a name-length-dependent x (crooked
-            // column the user circled).
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        row.title,
-                        color = BotanicalChrome.text,
-                        fontSize = 16.sp,
-                        fontWeight = if (hasUnread) FontWeight.SemiBold else FontWeight.Medium,
-                        lineHeight = 20.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                    MirrorVerifiedMark(row.verificationBadge, Modifier.padding(start = 5.dp))
-                }
-                if (row.streak > 0) {
-                    // web streak chip: bg-white/[0.06] px-1.5 py-0.5 text-10 bold Dim ring hairline
-                    Row(
-                        Modifier
-                            .clip(CircleShape)
-                            .background(MirrorArt.Chip)
-                            .border(1.dp, MirrorArt.Hairline, CircleShape)
-                            .padding(horizontal = 6.dp, vertical = 2.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(2.dp),
-                    ) {
-                        MirrorLucideIcon("LFlame", tint = MirrorArt.Dim, modifier = Modifier.size(12.dp))
-                        Text("${row.streak}", color = MirrorArt.Dim, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                    }
-                    Spacer(Modifier.width(6.dp))
-                }
-                Text(
-                    row.time,
-                    color = if (hasUnread) MirrorArt.TextSoft else MirrorArt.Faint,
-                    fontSize = 11.sp,
-                    fontWeight = if (hasUnread) FontWeight.SemiBold else FontWeight.Normal,
-                    modifier = Modifier.alignByBaseline(),
-                )
-            }
-            Spacer(Modifier.height(2.dp))
-            // L2 - typing | Draft | preview ... rotated pin + muted chip + flat red badge
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Row(
-                    Modifier.weight(1f),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(0.dp),
-                ) {
-                    when {
-                        row.typing -> {
-                            // web: 3 bouncing accent dots + italic typing… (accent-2)
-                            MirrorTypingDotsSmall()
-                            Spacer(Modifier.width(6.dp))
-                            Text(
-                                "typing…",
-                                color = MirrorArt.Accent2,
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.Medium,
-                                fontStyle = FontStyle.Italic,
-                                maxLines = 1,
-                            )
-                        }
-                        !row.draft.isNullOrBlank() -> {
-                            MirrorLucideIcon("LPencilLine", tint = MirrorArt.Accent, modifier = Modifier.size(12.dp))
-                            Spacer(Modifier.width(4.dp))
-                            Text(
-                                "Draft:",
-                                color = MirrorArt.Accent2,
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                            Spacer(Modifier.width(4.dp))
-                            Text(
-                                row.draft!!, // captured for the smart-cast
-                                color = MirrorArt.Dim,
-                                fontSize = 13.sp,
-                                fontStyle = FontStyle.Italic,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                        else -> {
-                            if (row.previewPrefix.isNotEmpty()) {
-                                Text(
-                                    row.previewPrefix,
-                                    color = MirrorArt.Faint,
-                                    fontSize = 13.sp,
-                                    maxLines = 1,
-                                )
-                            }
-                            MirrorEmojiText(
-                                row.preview,
-                                color = MirrorArt.Dim,
-                                fontSize = 13.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                // web: deleted tombstones render italic
-                                fontStyle = if (row.previewDeleted) FontStyle.Italic else FontStyle.Normal,
-                            )
-                        }
-                    }
-                }
-                if (row.pinned) {
-                    // web: Pin size-3 rotate-45 fill art-faint (rotated + FILLED)
-                    MirrorLucideIcon(
-                        "LPin",
-                        tint = MirrorArt.Faint,
-                        modifier = Modifier.size(12.dp).graphicsLayer { rotationZ = 45f },
-                        filled = true,
-                    )
-                    Spacer(Modifier.width(6.dp))
-                }
-                if (row.muted) {
-                    // web muted chip: BellOff size-3 in a white/[0.08] pill, count when unread
-                    Row(
-                        Modifier
-                            .clip(CircleShape)
-                            .background(if (hasUnread) MirrorArt.White10 else Color.Transparent)
-                            .padding(horizontal = 4.dp, vertical = 2.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(2.dp),
-                    ) {
-                        MirrorLucideIcon("LBellOff", tint = MirrorArt.Faint, modifier = Modifier.size(12.dp))
-                        if (hasUnread) {
-                            Text(
-                                if (row.unread > 99) "99+" else row.unread.toString(),
-                                color = MirrorArt.TextSoft,
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold,
-                            )
-                        }
-                    }
-                    Spacer(Modifier.width(4.dp))
-                }
-                if (hasUnread && row.unread > 0) {
-                    // web R54-b art-badge: FLAT var(--art-red), h-18 min-w-18 px-1.5 text-11 bold
-                    Box(
-                        Modifier
-                            .heightIn(min = 18.dp)
-                            .widthIn(min = 18.dp)
-                            .clip(CircleShape)
-                            .background(BotanicalChrome.accent)
-                            .padding(horizontal = 6.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            if (row.unread > 99) "99+" else row.unread.toString(),
-                            color = BotanicalChrome.selectedInk,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            lineHeight = 18.sp,
-                        )
-                    }
-                } else if (hasUnread) {
-                    // manual mark-as-unread dot (web size-2.5 art-badge)
-                    Box(
-                        Modifier
-                            .padding(horizontal = 3.dp)
-                            .size(10.dp)
-                            .clip(CircleShape)
-                            .background(BotanicalChrome.accent),
-                    )
-                }
-            }
+            InboxConversationContent(row, Modifier.weight(1f))
         }
-    }
     }
 }
 

@@ -51,6 +51,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.pulse.domain.model.CallLogEntry
@@ -288,6 +289,7 @@ internal fun MirrorCallsPage(
     repository: PulseRepository,
     onOpenConversation: (String) -> Unit,
     onClose: () -> Unit,
+    dockFootprint: Dp? = null,
 ) {
     val epoch = repository.attachmentSessionKey()
     val owner = repository.viewerId
@@ -348,11 +350,11 @@ internal fun MirrorCallsPage(
 
     Column(
         Modifier.fillMaxSize().then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier))
-            .statusBarsPadding(),
+            .shellDestinationViewport(dockFootprint),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(
-            Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+            Modifier.widthIn(max = NativePhoneDesign.stageMax).fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -369,8 +371,8 @@ internal fun MirrorCallsPage(
         }
         val highContrast = app.pulse.ui.LocalPulseHighContrast.current
         LazyColumn(
-            Modifier.widthIn(max = 560.dp).fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 110.dp),
+            Modifier.widthIn(max = NativePhoneDesign.stageMax).fillMaxSize(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 12.dp),
         ) {
             when (stage) {
                 CallHistoryStage.Loading -> item(key = "loading-direct") {

@@ -9,8 +9,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -107,7 +106,7 @@ fun GroupCallOverlay(vm: GroupCallViewModel) {
     BoxWithConstraints(
         Modifier.fillMaxSize()
             .background(callSurface())
-            .statusBarsPadding().navigationBarsPadding()
+            .safeDrawingPadding()
             .semantics { contentDescription = "Group call" },
     ) {
         val auxiliaryHeight = (maxHeight * .40f).coerceIn(68.dp, 205.dp)
@@ -177,7 +176,8 @@ fun GroupCallOverlay(vm: GroupCallViewModel) {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Column(Modifier.fillMaxWidth().heightIn(max = auxiliaryHeight)
+                    // Measure Leave first on short windows; only the tool tray flexes.
+                    Column(Modifier.weight(1f, fill = false).fillMaxWidth().heightIn(max = auxiliaryHeight)
                         .verticalScroll(rememberScrollState())) {
                         CallControlRows {
                             CallButton(

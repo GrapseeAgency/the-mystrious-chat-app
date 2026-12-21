@@ -44,7 +44,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -408,9 +407,9 @@ internal fun MirrorSettingsScreen(
             .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(app.pulse.ui.seasonalModalBase(Color(0xFF09090B))))),
     ) {
         if (section == null) {
-            Column(Modifier.fillMaxSize().statusBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.fillMaxSize().shellDestinationViewport(dockFootprint = null), horizontalAlignment = Alignment.CenterHorizontally) {
                 Row(
-                    Modifier.widthIn(max = 560.dp).fillMaxWidth()
+                    Modifier.widthIn(max = NativePhoneDesign.stageMax).fillMaxWidth()
                         .padding(horizontal = 18.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -435,7 +434,7 @@ internal fun MirrorSettingsScreen(
                 }
                 Column(
                     Modifier
-                        .widthIn(max = 560.dp)
+                        .widthIn(max = NativePhoneDesign.stageMax)
                         .fillMaxSize()
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = 16.dp)
@@ -474,11 +473,11 @@ internal fun MirrorSettingsScreen(
             }
         } else {
             val def = section!!
-            Column(Modifier.fillMaxSize().statusBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.fillMaxSize().shellDestinationViewport(dockFootprint = null), horizontalAlignment = Alignment.CenterHorizontally) {
                 // Open heading; the back action stays independently reachable.
                 Row(
                     Modifier
-                        .widthIn(max = 560.dp)
+                        .widthIn(max = NativePhoneDesign.stageMax)
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -510,7 +509,7 @@ internal fun MirrorSettingsScreen(
                 }
                 Column(
                     Modifier
-                        .widthIn(max = 560.dp)
+                        .widthIn(max = NativePhoneDesign.stageMax)
                         .fillMaxSize()
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = 16.dp)

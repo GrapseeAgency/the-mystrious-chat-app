@@ -4,6 +4,9 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
@@ -115,8 +118,9 @@ private data class AcceptedInboxPair(
 private data class InboxConfirmation(val text: String, val accepted: AcceptedInboxPair? = null)
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 internal fun MirrorNotifications(repository:PulseRepository,owner:String,conversations:List<Conversation>,
-    inboxConfirmed:Boolean?,retryInbox:()->Unit,onOpenRoom:(String)->Unit,onOpenProfile:(String)->Unit){
+    inboxConfirmed:Boolean?,retryInbox:()->Unit,onOpenRoom:(String)->Unit,onOpenProfile:(String)->Unit,dockFootprint:Dp?=null){
     val epoch=repository.attachmentSessionKey()
     val bound=remember(repository,owner,epoch){repository.boundToCurrentAccount()}
     var page by remember(bound,epoch){mutableStateOf<AnuxeveConnectionsDto?>(null)}
@@ -200,8 +204,8 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
     LazyColumn(
         Modifier.fillMaxSize()
             .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(base)))
-            .statusBarsPadding(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 100.dp),
+            .shellDestinationViewport(dockFootprint).nativePhoneStage(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
@@ -212,7 +216,8 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
             Text("Spark and Flare requests", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
             ConnectionRecoveryControls(bound,null,current()&&lifecycle==androidx.lifecycle.Lifecycle.State.RESUMED&&!busy,
                 recoveryRevision,onOpenProfile){retry++}
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 listOf(false to "Received", true to "Sent").forEach { (sent, title) ->
                     FilterChip(
                         selected = outgoing == sent,

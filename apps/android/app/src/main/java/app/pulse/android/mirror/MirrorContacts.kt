@@ -15,8 +15,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.pulse.domain.model.User
@@ -59,6 +60,7 @@ internal fun MirrorContacts(
     onGoProfile: () -> Unit,
     onNewGroup: () -> Unit,
     onAdd: () -> Unit,
+    dockFootprint: Dp? = null,
 ) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -80,6 +82,20 @@ internal fun MirrorContacts(
     val conversations by repository.observeConversations().collectAsState(initial = emptyList())
 
     val requested = query.trim()
+    val showingMatches = requested.isNotEmpty()
+    val browseList = rememberLazyListState()
+    val matchesList = rememberLazyListState()
+    LaunchedEffect(requested) { if (showingMatches) matchesList.scrollToItem(0) }
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
+    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    val latestCanOpen by androidx.compose.runtime.rememberUpdatedState(canPresentExploreProfile)
+    fun stillOwnsResult(): Boolean = epoch != null && repository.viewerId == viewerId &&
+        repository.attachmentSessionKey() == epoch && directory.attachmentSessionKey() == epoch &&
+        query.trim() == loadedQuery && latestCanOpen()
+    fun departSearch() {
+        focus.clearFocus()
+        keyboard?.hide()
+    }
     LaunchedEffect(directory, viewerId, epoch, requested, loadRevision) {
         if (epoch == null || viewerId.isBlank()) return@LaunchedEffect
         loading = true
@@ -130,9 +146,11 @@ internal fun MirrorContacts(
         Modifier
             .fillMaxSize()
             .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(app.pulse.ui.seasonalModalBase(SubPageInk.Page))))
-            .statusBarsPadding(),
+            .shellDestinationViewport(dockFootprint).nativePhoneStage(),
     ) {
-        Row(
+        // Normalize into a focused reading surface for the entire keyboard transition.
+        // No size breakpoint can remount this field or jump the result list midway.
+        if (!mirrorViewportImeOpen()) Row(
             Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -142,25 +160,25 @@ internal fun MirrorContacts(
             ExploreHeaderAction("LUsersRound", "New group", onNewGroup)
             ExploreHeaderAction("LUserPlus", "Add contact", onAdd)
         }
-        Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 5.dp)) {
-            MirrorSheetInput(value = query, placeholder = "Find by name or @username", max = 64, onValue = { query = it })
-        }
-        if (loadError && !loading && others.isNotEmpty()) {
-            androidx.compose.material3.TextButton(onClick = { loadRevision++ },
-                modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp)) {
-                Text("Couldn't refresh people. Retry", color = accent)
-            }
-        }
+        // This field stays in the same slot when the compact heading disappears.
+        ExploreSearchField(query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 5.dp))
 
         LazyColumn(
             Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 92.dp),
+            state = if (showingMatches) matchesList else browseList,
+            contentPadding = PaddingValues(bottom = 12.dp),
         ) {
-            item(key = "anuxeve-explore") {
+            if (loadError && !loading && others.isNotEmpty()) item(key = "retry-directory") {
+                androidx.compose.material3.TextButton(onClick = { loadRevision++ },
+                    modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp)) {
+                    Text("Couldn't refresh people. Retry", color = accent)
+                }
+            }
+            if (!showingMatches) item(key = "anuxeve-explore") {
                 AnuxeveExplorePanel(repository, viewerId, canPresentExploreProfile,
                     canPresentGlobalChat, onOpenExploreProfile)
             }
-            item(key="anuxeve-global"){AnuxeveGlobalChatPanel(repository,viewerId,canPresentGlobalChat)}
+            if (!showingMatches) item(key="anuxeve-global"){AnuxeveGlobalChatPanel(repository,viewerId,canPresentGlobalChat)}
             if (others.isEmpty()) {
                 item(key = "empty") {
                     Column(
@@ -192,7 +210,7 @@ internal fun MirrorContacts(
                 }
             } else {
                 // You card - glass-deep rounded-3xl p-3, opens the profile
-                item(key = "you") {
+                if (!showingMatches) item(key = "you") {
                     Row(
                         Modifier
                             .fillMaxWidth()
@@ -233,47 +251,89 @@ internal fun MirrorContacts(
 
                 for ((letter, letterPeople) in sections) {
                     item(key = "sec-$letter") {
-                        Column {
-                            Text(letter, color = secondary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
-                                modifier = Modifier.fillMaxWidth().padding(start = 20.dp, top = 10.dp, bottom = 4.dp)
-                                    .semantics { heading() })
-                            for (person in letterPeople) {
-                                MirrorPersonRow(
-                                    person = person,
-                                    online = person.id in onlineIds,
-                                    sharesDm = dmByUserId.containsKey(person.id),
-                                    // row tap = profile page (web #/user/:id), Chat chip = DM
-                                    onProfile = { onOpenProfile(person.id) },
-                                    onPress = {
-                                        val existing = dmByUserId[person.id]
-                                        if (existing != null) {
-                                            onOpenConversation(existing)
-                                        } else {
-                                            if (openingUser == null) {
-                                                openingUser = person.id
-                                                scope.launch {
-                                                    try {
-                                                        val result = repository.createDm(person.id)
-                                                        coroutineContext.ensureActive()
-                                                        result.fold(
-                                                            onSuccess = { onOpenConversation(it.id) },
-                                                            onFailure = {
-                                                                android.widget.Toast.makeText(
-                                                                    context, it.message ?: "Could not open this chat. Try again.",
-                                                                    android.widget.Toast.LENGTH_SHORT,
-                                                                ).show()
-                                                            },
-                                                        )
-                                                    } finally { openingUser = null }
-                                                }
-                                            }
-                                        }
-                                    },
-                                )
-                            }
-                        }
+                        Text(letter, color = secondary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.fillMaxWidth().padding(start = 20.dp, top = 10.dp, bottom = 4.dp)
+                                .semantics { heading() })
+                    }
+                    items(letterPeople.size, key = { "person-" + letterPeople[it].id }) { i ->
+                        val person = letterPeople[i]
+                        MirrorPersonRow(
+                            person = person,
+                            online = person.id in onlineIds,
+                            sharesDm = dmByUserId.containsKey(person.id),
+                            onProfile = {
+                                if (stillOwnsResult()) {
+                                    departSearch()
+                                    onOpenProfile(person.id)
+                                }
+                            },
+                            onPress = openChat@{
+                                if (!stillOwnsResult()) return@openChat
+                                val existing = dmByUserId[person.id]
+                                if (existing != null) {
+                                    departSearch()
+                                    onOpenConversation(existing)
+                                } else if (openingUser == null) {
+                                    openingUser = person.id
+                                    scope.launch {
+                                        try {
+                                            val result = repository.createDm(person.id)
+                                            coroutineContext.ensureActive()
+                                            if (!stillOwnsResult()) return@launch
+                                            result.fold(
+                                                onSuccess = {
+                                                    departSearch()
+                                                    onOpenConversation(it.id)
+                                                },
+                                                onFailure = {
+                                                    android.widget.Toast.makeText(
+                                                        context, it.message ?: "Could not open this chat. Try again.",
+                                                        android.widget.Toast.LENGTH_SHORT,
+                                                    ).show()
+                                                },
+                                            )
+                                        } finally { openingUser = null }
+                                    }
+                                }
+                            },
+                        )
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExploreSearchField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(12.dp)
+    Row(
+        modifier.heightIn(min = 48.dp).clip(shape).background(BotanicalChrome.field)
+            .border(1.dp, BotanicalChrome.border, shape).padding(start = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        androidx.compose.foundation.text.BasicTextField(
+            value = value,
+            onValueChange = { if (it.length <= 64) onValueChange(it) },
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics {
+                contentDescription = "Find by name or @username"
+            },
+            singleLine = true,
+            textStyle = androidx.compose.ui.text.TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
+            cursorBrush = androidx.compose.ui.graphics.SolidColor(BotanicalChrome.accent),
+            decorationBox = { editor ->
+                Box(Modifier.fillMaxWidth().padding(end = if (value.isEmpty()) 12.dp else 4.dp),
+                    contentAlignment = Alignment.CenterStart) {
+                    if (value.isEmpty()) Text("Find by name or @username", color = BotanicalChrome.muted,
+                        fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    editor()
+                }
+            },
+        )
+        if (value.isNotEmpty()) {
+            Box(Modifier.size(48.dp).clickable(role = Role.Button) { onValueChange("") }
+                .semantics { contentDescription = "Clear search" }, contentAlignment = Alignment.Center) {
+                MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(18.dp))
             }
         }
     }

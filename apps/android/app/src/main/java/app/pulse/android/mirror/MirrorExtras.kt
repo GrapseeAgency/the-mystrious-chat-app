@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.imePadding
 import app.pulse.feature.stories.ComposerState
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -64,6 +63,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -1711,38 +1711,41 @@ internal fun MirrorMeasuredSheet(
     val shape = RoundedCornerShape(topStart = 23.dp, topEnd = 23.dp)
     Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = .36f * shown.value.coerceIn(0f, 1f)))) {
         Box(Modifier.matchParentSize().clickable(enabled = dismissEnabled, onClick = requestClose).clearAndSetSemantics {})
-        Column(
-            Modifier.align(Alignment.BottomCenter).widthIn(max = 620.dp).fillMaxWidth()
-                .graphicsLayer {
-                    translationY = if (reduce) 0f else (1f - shown.value) * 28.dp.toPx() + dragPx
-                    alpha = shown.value.coerceIn(0f, 1f)
-                }.clip(shape).background(BotanicalChrome.sheet)
-                .then(if (contrast) Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier)
-                .semantics { paneTitle = title }
-                .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
-                .padding(horizontal = 16.dp).navigationBarsPadding().imePadding().padding(bottom = 12.dp),
-        ) {
-            Column(Modifier.fillMaxWidth().draggable(
-                enabled = dismissEnabled && !leaving, orientation = Orientation.Vertical,
-                state = rememberDraggableState { delta -> dragPx = (dragPx + delta).coerceAtLeast(0f) },
-                onDragStopped = { if (dragPx > with(density) { 76.dp.toPx() }) requestClose() else dragPx = 0f },
-            )) {
-                Box(Modifier.fillMaxWidth().height(16.dp), contentAlignment = Alignment.Center) {
-                    Spacer(Modifier.size(width = 30.dp, height = 3.dp)
-                        .background(BotanicalChrome.muted.copy(alpha = .44f), CircleShape))
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(title, color = BotanicalChrome.text, fontSize = 19.sp, lineHeight = 24.sp,
-                        fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).semantics { heading() })
-                    Box(Modifier.size(48.dp).clip(CircleShape)
-                        .clickable(enabled = dismissEnabled, role = Role.Button, onClick = requestClose)
-                        .semantics { contentDescription = "Close " + title }, contentAlignment = Alignment.Center) {
-                        MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(18.dp))
+        Box(Modifier.matchParentSize().shellDestinationViewport(dockFootprint = null).clipToBounds()) {
+            Column(
+                Modifier.align(Alignment.BottomCenter).widthIn(max = 620.dp).fillMaxWidth()
+                    .graphicsLayer {
+                        translationY = if (reduce) 0f else (1f - shown.value) * 28.dp.toPx() + dragPx
+                        alpha = shown.value.coerceIn(0f, 1f)
+                    }.clip(shape).background(BotanicalChrome.sheet)
+                    .then(if (contrast) Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier)
+                    .semantics { paneTitle = title }
+                    .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
+                    .padding(horizontal = 16.dp).padding(bottom = 12.dp),
+            ) {
+                Column(Modifier.fillMaxWidth().draggable(
+                    enabled = dismissEnabled && !leaving, orientation = Orientation.Vertical,
+                    state = rememberDraggableState { delta -> dragPx = (dragPx + delta).coerceAtLeast(0f) },
+                    onDragStopped = { if (dragPx > with(density) { 76.dp.toPx() }) requestClose() else dragPx = 0f },
+                )) {
+                    Box(Modifier.fillMaxWidth().height(16.dp), contentAlignment = Alignment.Center) {
+                        Spacer(Modifier.size(width = 30.dp, height = 3.dp)
+                            .background(BotanicalChrome.muted.copy(alpha = .44f), CircleShape))
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(title, color = BotanicalChrome.text, fontSize = 19.sp, lineHeight = 24.sp,
+                            fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f).semantics { heading() })
+                        Box(Modifier.size(48.dp).clip(CircleShape)
+                            .clickable(enabled = dismissEnabled, role = Role.Button, onClick = requestClose)
+                            .semantics { contentDescription = "Close " + title }, contentAlignment = Alignment.Center) {
+                            MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(18.dp))
+                        }
                     }
                 }
+                Spacer(Modifier.height(6.dp))
+                content()
             }
-            Spacer(Modifier.height(6.dp))
-            content()
         }
     }
 }

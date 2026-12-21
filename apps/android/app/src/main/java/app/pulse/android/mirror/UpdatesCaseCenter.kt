@@ -26,6 +26,7 @@ private fun caseState(value:String)=when(value){
     "denied"->"Appeal not granted";else->"Case closed"
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun UpdatesCaseCenter(reader:PulseRepository,onClose:()->Unit){
     var filter by remember(reader){mutableStateOf(UpdateCaseScope.Active)}
@@ -53,9 +54,14 @@ internal fun UpdatesCaseCenter(reader:PulseRepository,onClose:()->Unit){
         AlertDialog(onDismissRequest=onClose,title={Text("My moderation cases")},text={
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(7.dp)){
                 Text("Only the status of your updates is shown, not reports or staff details.",style=MaterialTheme.typography.bodySmall)
-                Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){UpdateCaseScope.entries.forEach{v->
-                    FilterChip(selected=filter==v,onClick={if(filter!=v){filter=v;trail=listOf("")}},label={Text(v.label)})
-                }}
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    UpdateCaseScope.entries.forEach { v ->
+                        FilterChip(selected=filter==v,onClick={if(filter!=v){filter=v;trail=listOf("")}},label={Text(v.label)})
+                    }
+                }
                 if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
                 problem?.let{Text(it)}
                 page?.let{p->

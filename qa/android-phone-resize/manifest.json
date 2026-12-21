@@ -1,0 +1,104 @@
+{
+  "product_pins": {
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorNotifications.kt": "d8fc6bd55f07190068bcb0c03dbbc661708ee3c3",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesQuotedOriginal.kt": "bde6eef83832455878aee001e126929b081a679b",
+    "apps/android/app/src/main/java/app/pulse/android/MainActivity.kt": "62a5d6de00e2797560530c154f9e06e9a244d342",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoot.kt": "533fd3b31a51c1e19ea7465489c0ed302838cece",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/ShellDestinationViewport.kt": "222dd175b86e50bdb995b1d3435130afb0a11f8b",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorSubPages.kt": "41fd9a844b27a2caa4a77a17b4cc3ec1c771943d",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorContacts.kt": "73c7ea272e0cfb9014dac98010310d7685636a29",
+    "apps/android/feature-calls/src/main/kotlin/app/pulse/feature/calls/GroupCallOverlay.kt": "072bc732777be92188251fd012590118df838738",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesFollow.kt": "ceaec209d540a635f4a870cf2ef58923006a2bb7",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/InboxViewport.kt": "eb7585c8d1c824be21ca83f70a5d68d6ea2a9c1a",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorExtras.kt": "865cf7c826e9deac486f1bba3113b2880472c6a6",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesReaderViewport.kt": "6d04715147dddff26f47ca0e7fb7415b1f7fac89",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorProfileExtras.kt": "86f99ae22468da9aa9b2429450702c5872983047",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesManaged.kt": "ee9beb06e3aab5ba6416bcb2208471251494f46a",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/RoomLayoutRestore.kt": "5dd2e2aed0c99e64faefc1df483adc666616b10a",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/InboxRowGeometry.kt": "4797fc2b28efbd18d91db7b2a24758bd44578573",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesPostLabels.kt": "7f5e48bb9ccc1cb9a7a1433fc7679f46182f8a30",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/NativePhoneDesign.kt": "b15abd13edaa1f0931c72c781f344fd08139b4e2",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdateEmojiSheet.kt": "85a1f3c39549441eebbe98a5a9cf0a233569e3e7",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoom.kt": "1deb1986268c0f3191afe75e78cb4c28e837b0e4",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorSettings.kt": "f0b422c3752419ac8261f2d5dfcba927723d1899",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/RoomViewportPlan.kt": "6dda3dc1566a377bf816e931e1c083251c874860",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorDock.kt": "25c652e9052986828da67b8c5c02e7ce1abfd899",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorHome.kt": "b4dfee661e114740e33b2791a190003b8cfd4456",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesPanelMaterial.kt": "a2da1e7abb41e5a9d208681dbbc3fe41f3dc3d10",
+    "apps/android/protocol/src/main/kotlin/app/pulse/protocol/UpdateReader.kt": "67d0b16b01777dbece6f2fed5230b5e10d048d99",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesCaseCenter.kt": "b4e728347fcf68a331033ebf6cc6776426938965",
+    "apps/android/feature-stories/src/main/kotlin/app/pulse/feature/stories/StoryAudiencePrompt.kt": "3133373ea0e653fdac9d6fe749ec65162d2927b6",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/LiveStoryHistory.kt": "47542f5d27b8ab4a380aee5399e99d1a294d034f",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/InboxConversationContent.kt": "864eab57823fd413604455658ccfbb78c65f181c",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorProfile.kt": "c5124cbf7d9bc93c8cfff7c3a310cc081ffc67c7",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesRisingTopics.kt": "015eda55c2dd1c4023adf2b3fcd752c87bb3fe85",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesPublicSearch.kt": "92dc447b145dcc8956644af143479a79fb2a2db3",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesActivity.kt": "fb91329eeae8ebecabf9713f867ba0ee8e0a003e",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesSavedCopyReview.kt": "9428c1db198d7a9110497cf71f7f1e4346286eec",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdateThreadPlan.kt": "427c9e4ca5937056eb2ef12ca406b4b88252aa06",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdateMediaSelection.kt": "29b03387167be9ae908d2109d664bf5918239b08",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesReader.kt": "27fc8d9fd21dc0c0bd47b37ae51ebb849bd28658",
+    "apps/android/feature-calls/src/main/kotlin/app/pulse/feature/calls/CallOverlay.kt": "d367675b33c5895ac6edc90a85286098ca601831",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesRankControls.kt": "4b2376d9d030713a00bbd8b19663c3249d470ea5",
+    "apps/android/app/src/main/res/values/updates_public_search.xml": "2140fa9a9b8dea098ec43f7fcc60cc59640842d4",
+    "apps/android/app/src/main/res/values-bn/updates_public_search.xml": "123409c917eae3cb22dadf24be88f29f232973f9"
+  },
+  "locale_counts": {
+    "apps/android/app/src/main/res/values/updates_public_search.xml": 21,
+    "apps/android/app/src/main/res/values-bn/updates_public_search.xml": 21
+  },
+  "additive_stages": {
+    "Repo": {
+      "path": "apps/android/domain/src/main/kotlin/app/pulse/domain/repository/PulseRepository.kt",
+      "expectedBaseBlob": "059f294cbf404d24ea83881e97cc2c9ccf738dde",
+      "verifiedUpstreamAdditions": "6303df50499a7495aa9ec0f335b7496e9859975b",
+      "changes": [
+        [
+          "    suspend fun readUpdateThread(request:",
+          "    suspend fun readDiscussionPost(root:String):Result<app.pulse.protocol.UpdateNote> = Result.failure(IllegalStateException(\"Post detail unavailable.\"))\n    suspend fun readUpdateThread(request:"
+        ],
+        [
+          "    suspend fun stories(): Result<List<StoryGroup>>",
+          "    /** Updates explicitly requests a live feed; an offline rail snapshot is not a successful refresh. */\n    suspend fun liveUpdatesStories(): Result<List<StoryGroup>> = Result.failure(IllegalStateException(\"Live stories unavailable.\"))\n    suspend fun stories(): Result<List<StoryGroup>>"
+        ]
+      ]
+    },
+    "API": {
+      "path": "apps/android/data/src/main/kotlin/app/pulse/data/remote/PulseApi.kt",
+      "expectedBaseBlob": "6636546cbc5b995aeb66f28cdd44fbc57d1182a6",
+      "verifiedUpstreamAdditions": "6bb71a26f9e7885770b06de392e840f0ed7d2b88",
+      "changes": [
+        [
+          "import app.pulse.protocol.validateSavedState",
+          "import app.pulse.protocol.checkedAsDetail\nimport app.pulse.protocol.validateSavedState"
+        ],
+        [
+          "    suspend fun readUpdateThread(owner:",
+          "    suspend fun readDiscussionPost(root:String):PulseResult<app.pulse.protocol.UpdateNote> {\n        require(root.matches(Regex(\"[A-Za-z0-9_-]{1,128}\")))\n        return get(\"/api/v2/updates/posts/\"+root,fresh=true){raw->PulseJson.decodeFromString(app.pulse.protocol.UpdateNote.serializer(),raw).checkedAsDetail(root)}\n    }\n    suspend fun readUpdateThread(owner:"
+        ]
+      ]
+    },
+    "Impl": {
+      "path": "apps/android/data/src/main/kotlin/app/pulse/data/repository/PulseRepositoryImpl.kt",
+      "expectedBaseBlob": "fec4359761087fcee25bd13562ce8aa9dbded0dc",
+      "verifiedUpstreamAdditions": "2c5acbe3d1b111cfea7a583a91eea22766634f5b",
+      "changes": [
+        [
+          "    override suspend fun stories(): Result<List<StoryGroup>> {",
+          "    override suspend fun stories(): Result<List<StoryGroup>> = readStoriesPage(allowRetainedRail=true)\n    override suspend fun liveUpdatesStories(): Result<List<StoryGroup>> = readStoriesPage(allowRetainedRail=false)\n    private suspend fun readStoriesPage(allowRetainedRail:Boolean): Result<List<StoryGroup>> {"
+        ],
+        [
+          "                    storySnapshots.cached(ticket)",
+          "                    if(allowRetainedRail) storySnapshots.cached(ticket) else null"
+        ],
+        [
+          "            override suspend fun readUpdateThread(request:",
+          "            override suspend fun readDiscussionPost(root:String)=use{it.readDiscussionPost(root)}\n            override suspend fun readUpdateThread(request:"
+        ]
+      ]
+    }
+  },
+  "fixture_path": "apps/android/app/src/offlineDemo/java/app/pulse/android/ReferenceReview.kt",
+  "fixture_before": "aadead131c7678c186e0c2ae52b00282790dc346",
+  "fixture_after": "c431ab47c31622959082075693ccbf25e099f58a"
+}

@@ -53,6 +53,15 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.animation.AnimatedContent
@@ -90,7 +99,7 @@ internal enum class MirrorTab { Chats, Hub, Contacts, Profile }
 private data class MirrorTyper(val conversationId: String, val userId: String, val userName: String, val expiresAt: Long)
 
 /** A reader can survive a feed withdrawal, but the visit never retains story data. */
-private class MirrorStoryVisit(val author: String, val viewer: String, val epoch: String)
+private class MirrorStoryVisit(val author: String, val viewer: String, val epoch: String, val history: StoryHistoryTarget? = null)
 
 private class MirrorThemeComparison(val room: String, val owner: String, val epoch: String, val draft: MirrorThemeComparisonDraft) {
     var saving by mutableStateOf(false)
@@ -113,6 +122,7 @@ internal fun MirrorRoot(
     canReadGlobalChatNow: () -> Boolean = { false },
     onStartCall: ((Conversation, video: Boolean) -> Unit)? = null,
     onActiveCallRoomChanged: (Conversation?) -> Unit = {},
+    onUpdatesStatusInk: (Boolean?) -> Unit = {},
     onOpenLiveRoom: (String, app.pulse.feature.voice.VoiceRoomsEngine.RoomKind) -> Unit,
     // R76 - external entry points (the retired shells owned them): launcher
     // tab shortcuts land here as tab requests; pulse://room deep links as
@@ -204,7 +214,10 @@ internal fun MirrorRoot(
     var savedOpenRoomId by rememberSaveable { mutableStateOf<String?>(null) }
     var savedJumpMessageId by rememberSaveable { mutableStateOf<String?>(null) }
     var savedNavOwner by rememberSaveable { mutableStateOf<String?>(null) }
-    var restorationSettled by rememberSaveable { mutableStateOf(false) }
+    // The previous Activity settled its own restore, not this one.
+    // Persist only owner + IDs; a font/display-size recreation gets a fresh gate.
+    var restorationSettled by remember { mutableStateOf(false) }
+    var roomViewportAnchor by remember(viewerId, sparkEpoch) { mutableStateOf<MirrorRoomJump?>(null) }
 
     val storyFeedEpoch = repository.attachmentSessionKey()
     var stories by remember(repository, viewerId, storyFeedEpoch) { mutableStateOf<List<StoryGroup>>(emptyList()) }
@@ -244,6 +257,7 @@ internal fun MirrorRoot(
     }
     var activeFolderId by remember { mutableStateOf<String?>(null) }
     var searching by remember { mutableStateOf(false) }
+    val inboxSearchFocus = remember(viewerId, sparkEpoch) { InboxSearchFocusGate() }
     var searchQuery by remember { mutableStateOf("") }
     var kebabOpen by remember { mutableStateOf(false) }
     // R75 - the web SpotlightOverlay (shell-global search palette); the home
@@ -271,9 +285,25 @@ internal fun MirrorRoot(
     fun ownsStoryAccount(visit: MirrorStoryVisit): Boolean =
         viewerId == visit.viewer && repository.viewerId == visit.viewer && repository.attachmentSessionKey() == visit.epoch
     fun ownsStoryVisit(visit: MirrorStoryVisit): Boolean = viewingStory === visit && ownsStoryAccount(visit)
-    fun storyGroupFor(visit: MirrorStoryVisit): StoryGroup? =
-        stories.firstOrNull { it.user?.id == visit.author && it.stories.isNotEmpty() }
-            .takeIf { ownsStoryVisit(visit) }
+    var historyReturn by remember(repository, viewerId, storyFeedEpoch) { mutableStateOf<StoryHistoryLane?>(null) }
+    fun storyGroupFor(visit: MirrorStoryVisit): StoryGroup? {
+        if (!ownsStoryVisit(visit)) return null
+        // A missing or expired history item cannot silently open a different story by the same owner.
+        val exact = visit.history
+        if (exact != null) return exact.reviewed(stories, visit.viewer, System.currentTimeMillis())
+        return stories.firstOrNull { it.user?.id == visit.author && it.stories.isNotEmpty() }
+    }
+    fun openHistoryStory(target: StoryHistoryTarget): Boolean {
+        val owner = viewerId ?: return false
+        val epoch = storyFeedEpoch ?: return false
+        val visit = MirrorStoryVisit(target.author, owner, epoch, target)
+        if (!storyReading || viewingStory != null || !ownsStoryAccount(visit) ||
+            lifecycleOwner.lifecycle.currentState != Lifecycle.State.RESUMED ||
+            target.reviewed(stories, owner, System.currentTimeMillis()) == null) return false
+        historyReturn = target.lane
+        viewingStory = visit
+        return true
+    }
     fun openStoryGroup(group: StoryGroup) {
         val author = group.user?.id?.takeIf { it.isNotBlank() } ?: return
         val owner = viewerId ?: return
@@ -507,16 +537,18 @@ internal fun MirrorRoot(
     }
 
     fun openById(conversationId: String, jumpId: String? = null, callAlert:app.pulse.domain.model.NativeCallAlert?=null,
-        messageNotification: Boolean = false, groupedNotificationGateway: String? = null) {
+        messageNotification: Boolean = false, groupedNotificationGateway: String? = null, fromInboxSearch: Boolean = false) {
         if (conversationId.isBlank()) return
         roomOpenRequest = null
         pendingJump = null
         // Use the captured account's canonical cache, not an earlier Compose
         // list emission that may belong to the preceding account activation.
         roomOpenSequence++
-        roomOpenRequest = MirrorRoomOpenRequest(conversationId, roomOpenSequence, jumpId, tab, openRoom?.id,
+        val next = MirrorRoomOpenRequest(conversationId, roomOpenSequence, jumpId, tab, openRoom?.id,
             viewerId, repository.boundToCurrentAccount(), callAlert=callAlert, messageNotification=messageNotification,
             groupedNotificationGateway=groupedNotificationGateway)
+        inboxSearchFocus.arm(next, fromInboxSearch)
+        roomOpenRequest = next
     }
 
     fun openPersonalChat(peerId: String) {
@@ -549,32 +581,41 @@ internal fun MirrorRoot(
         onConsumePendingRoom()
         onConsumePendingJumpMessage()
     }
-    // Section 14 item 1 - the one-shot process-death restore. Declared BEFORE
-    // the sync effect below so the saved slots are settled (consumed or
-    // dropped) before anything overwrites them. Only the CURRENT owner's
-    // saved nav ever re-opens; a deep link, an in-flight request or an open
-    // room always wins (item 3 - newer intent yields nothing to the past).
-    LaunchedEffect(viewerId) {
+    // Rehydrate the current account before using any stored route. A pending deep
+    // link, call notification or tab shortcut never loses to a saved position.
+    val explicitRoomIntent = pendingRoomId != null || pendingNativeAlert != null ||
+        tabRequest != null || shortcutAction != null
+    LaunchedEffect(viewerId, sparkEpoch, readingEnabled, dockLifecycle, explicitRoomIntent) {
         if (restorationSettled) return@LaunchedEffect
-        if (viewerId.isNullOrBlank()) return@LaunchedEffect
-        restorationSettled = true
-        val nav = RoomNavRestoration.restore(
-            savedOpenRoomId?.let { SavedRoomNav(it, savedJumpMessageId, savedNavOwner) },
-            viewerId, openRoom?.id, roomOpenRequest != null,
-        )
-        val jump = savedJumpMessageId
-        savedOpenRoomId = null
-        savedJumpMessageId = null
-        savedNavOwner = null
-        if (nav != null) openById(nav, jump)
+        when (val decision = roomLayoutRestoreDecision(
+            savedOpenRoomId, savedJumpMessageId, savedNavOwner,
+            viewerId, repository.viewerId, sparkEpoch != null, readingEnabled,
+            dockLifecycle.isAtLeast(Lifecycle.State.RESUMED), openRoom?.id, explicitRoomIntent || roomOpenRequest != null,
+        )) {
+            RoomLayoutRestoreDecision.Wait -> Unit
+            RoomLayoutRestoreDecision.Discard -> {
+                savedOpenRoomId = null
+                savedJumpMessageId = null
+                savedNavOwner = null
+                restorationSettled = true
+            }
+            is RoomLayoutRestoreDecision.Open -> {
+                // Keep opaque save-state IDs while resolving. Another recreation
+                // before the signed request finishes can try them again, not lose them.
+                openById(decision.roomId, decision.messageId)
+                restorationSettled = true
+            }
+        }
     }
-    LaunchedEffect(openRoom?.id, pendingJump, viewerId) {
-        if (!restorationSettled) return@LaunchedEffect
-        if (roomOpenRequest != null) return@LaunchedEffect
-        val nav = RoomNavRestoration.capture(openRoom?.id, viewerId, pendingJump?.conversationId, pendingJump?.messageId)
-        savedOpenRoomId = nav?.roomId
-        savedJumpMessageId = nav?.jumpId
-        savedNavOwner = nav?.navOwner
+    androidx.compose.runtime.SideEffect {
+        if (restorationSettled && roomOpenRequest == null && viewerId == repository.viewerId &&
+            sparkEpoch == repository.attachmentSessionKey()) {
+            val anchored = pendingJump ?: roomViewportAnchor
+            val nav = RoomNavRestoration.capture(openRoom?.id, viewerId, anchored?.conversationId, anchored?.messageId)
+            savedOpenRoomId = nav?.roomId
+            savedJumpMessageId = nav?.jumpId
+            savedNavOwner = nav?.navOwner
+        }
     }
     LaunchedEffect(roomOpenRequest, closingRoomId) {
         val closing = closingRoomId ?: return@LaunchedEffect
@@ -686,8 +727,15 @@ internal fun MirrorRoot(
             currentCoroutineContext().ensureActive()
             if (currentAlert() && currentMessage() && (admittedUntil==null||admittedUntil>System.currentTimeMillis()) &&
                 request.stillCurrent(roomOpenRequest, viewerId, repository, tab, openRoom?.id)) {
+                val searchVisible = searching && tab == MirrorTab.Chats && openRoom == null &&
+                    !updatesOpen && !callsOpen && !spotlightOpen && viewingStory == null &&
+                    !kebabOpen && !newChatOpen && rowOptions == null && !settingsOpen
+                if (!inboxSearchFocus.commit(request, searchVisible)) return@LaunchedEffect
                 pendingJump = targetJump?.let { MirrorRoomJump(conversation.id, it) }
-                if (request.previousRoomId != conversation.id) roomVisitSequence = request.ticket
+                if (request.previousRoomId != conversation.id) {
+                    roomViewportAnchor = targetJump?.let { MirrorRoomJump(conversation.id, it) }
+                    roomVisitSequence = request.ticket
+                }
                 openRoom = conversation
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
@@ -703,7 +751,10 @@ internal fun MirrorRoot(
                     },
                     android.widget.Toast.LENGTH_LONG).show()
             }
-        } finally { if (roomOpenRequest == request) roomOpenRequest = null }
+        } finally {
+            inboxSearchFocus.cancel(request)
+            if (roomOpenRequest == request) roomOpenRequest = null
+        }
     }
 
     // A confirmed departure closes only the matching room and pending open, not a newer destination.
@@ -782,6 +833,35 @@ internal fun MirrorRoot(
     }
 
     val stillNavigation = app.pulse.ui.LocalPulseReducedMotion.current
+    val shellImeOpen = mirrorViewportImeOpen()
+    val shellDensity = LocalDensity.current
+    val navSafeBars = mirrorViewportBars()
+    val config = LocalConfiguration.current
+    val direction = LocalLayoutDirection.current
+    val barBottom = navSafeBars.getBottom(shellDensity)
+    val barLeft = navSafeBars.getLeft(shellDensity, direction)
+    val barRight = navSafeBars.getRight(shellDensity, direction)
+    // Reprobe at orientation, font, density, and navigation-mode changes
+    // without recreating the actual dock semantics or focus node.
+    val measuredDock = remember(config.screenWidthDp, config.screenHeightDp,
+        shellDensity.density, shellDensity.fontScale, barBottom, barLeft, barRight) { mutableIntStateOf(0) }
+    val observeDockSize = remember(measuredDock) {
+        { size:IntSize -> if (size.height > 0) measuredDock.intValue = size.height }
+    }
+    val fallbackDockFootprint = with(shellDensity) {
+        dockFirstMeasureBudgetDp(12.sp.toPx() / density, barBottom.toDp().value).dp
+    }
+    val dockEdgeBeforeIme = measuredDock.intValue.let {
+        if (it > 0) with(shellDensity) { it.toDp() } else fallbackDockFootprint
+    }
+    // A visible Inbox search immediately owns the viewport. Remove the
+    // dock before mounting its focused field, not after the IME animates.
+    val activeDockFootprint = if (mirrorDockIsVisible(
+            roomOpen = openRoom != null,
+            inboxSearchActive = tab == MirrorTab.Chats && searching && !updatesOpen && !callsOpen,
+            imeOpen = shellImeOpen,
+        )
+    ) dockEdgeBeforeIme else null
     val gentleNavigation = app.pulse.ui.LocalPulseGentleMotion.current
     MirrorRoomThemeComparisonHost(
         active = comparison != null,
@@ -910,7 +990,32 @@ internal fun MirrorRoot(
                 // R73 - web tab slide (main-shell.tsx:425-488): direction-aware
                 // ±24px slide + fade, 0.22s swift-out, AnimatePresence custom=dir.
                 if (updatesOpen) androidx.compose.runtime.key(viewerId, repository.attachmentSessionKey()) {
-                    UpdatesReader(repository, viewerId.orEmpty())
+                    val feedOwnsStatus = readingEnabled && openRoom == null && roomShown == null && roomOpenRequest == null &&
+                        !callsOpen && !channelsOpen && !composerOpen && !kebabOpen && !newChatOpen && !groupOpen &&
+                        !joinOpen && !archivedOpen && !mentionsOpen && !foldersOpen && rowOptions == null &&
+                        roomInfoFor == null && managerFor == null && userPageFor == null && !settingsOpen &&
+                        !profileEditOpen && !profileSavedOpen && !spotlightOpen && themeComparison == null
+                    UpdatesReader(
+                        repository, viewerId.orEmpty(),
+                        dockEdge = if (shellImeOpen) dockEdgeBeforeIme else activeDockFootprint,
+                        onStatusInk = onUpdatesStatusInk.takeIf { feedOwnsStatus },
+                        readStories = {
+                            val bound = repository.boundToCurrentAccount()
+                            val ticket = storyReads.beginRead()
+                            val result = bound.liveUpdatesStories()
+                            currentCoroutineContext().ensureActive()
+                            if (ticket != null && storyReads.isCurrent(ticket) && storyReading &&
+                                bound.viewerId == viewerId && bound.attachmentSessionKey() == storyFeedEpoch) {
+                                result.onSuccess { stories = it }
+                                result
+                            } else Result.failure(IllegalStateException("Stories changed; refresh."))
+                        },
+                        openStory = ::openStoryGroup,
+                        addStory = { openStoryComposer() },
+                        openHistoryStory = ::openHistoryStory,
+                        returningHistory = historyReturn,
+                        consumeHistoryReturn = { historyReturn = null },
+                    )
                 } else AnimatedContent(
                     targetState = tab,
                     transitionSpec = {
@@ -929,6 +1034,10 @@ internal fun MirrorRoot(
                     MirrorTab.Chats -> {
                         MirrorHome(
                             conversations = activeConversations.map { it.toRow(presence, viewerId) },
+                            dockFootprint = activeDockFootprint,
+                            searchFocusGate = inboxSearchFocus,
+                            searchOwnsForeground = !roomCoversShell && !contactCoversRoutes && tab == MirrorTab.Chats &&
+                                openRoom == null && !callsOpen && !updatesOpen,
                             firstLoad = inboxReview.availability == MirrorHomeInboxReview.Availability.Awaiting ||
                                 (inboxReview.waitingForProjection && activeConversations.isEmpty()),
                             inboxUnavailable = inboxReview.availability == MirrorHomeInboxReview.Availability.Unavailable,
@@ -959,7 +1068,7 @@ internal fun MirrorRoot(
                             repository = repository,
                             // R76 - hits anchor the room at the message (web jumpToMessage)
                             onOpenConversationId = { conversationId, jumpId ->
-                                openById(conversationId, jumpId)
+                                openById(conversationId, jumpId, fromInboxSearch = true)
                             },
                             filter = filter,
                             onFilter = {
@@ -977,18 +1086,22 @@ internal fun MirrorRoot(
                             onFolder = { activeFolderId = it },
                             onStory = ::openStoryCard,
                             onAddStory = if (storyComposeEpoch != null && readingEnabled) { { openStoryComposer() } } else null,
-                            onOpenConversation = { row -> openById(row.id) },
+                            onOpenConversation = { row -> openById(row.id, fromInboxSearch = searching) },
                             onRowOptions = { row -> conversations.firstOrNull { it.id == row.id }?.let { rowOptions = it } },
                             typingIds = typers.map { it.conversationId }.toSet(),
                         )
                     }
                     MirrorTab.Hub -> {
                         MirrorNotifications(repository,viewerId.orEmpty(),conversations,inboxReview.lastRefreshSucceeded,
-                            retryInbox={inboxRetry++},onOpenRoom={openById(it)},onOpenProfile={userPageFor=it})
+                            retryInbox={inboxRetry++},onOpenRoom={openById(it)},onOpenProfile={userPageFor=it},
+                            dockFootprint = activeDockFootprint)
                     }
                     MirrorTab.Contacts -> {
                         MirrorContacts(
                             repository = repository,
+                            // While the dock is hidden by the first IME frames, let the
+                            // growing keyboard replace (not suddenly free) its edge.
+                            dockFootprint = if (shellImeOpen) dockEdgeBeforeIme else activeDockFootprint,
                             viewerId = viewerId.orEmpty(),
                             onOpenConversation = { openById(it) },
                             onOpenProfile = { userPageFor = it },
@@ -1020,6 +1133,7 @@ internal fun MirrorRoot(
                             val profileRepository = remember(repository, viewerId, repository.attachmentSessionKey()) { repository.boundToCurrentAccount() }
                             MirrorProfile(
                                 viewerId = viewerId.orEmpty(),
+                                dockFootprint = activeDockFootprint,
                                 repository = profileRepository,
                                 onSignOut = session::signOutCurrent,
                                 onOpenHub = { tab = MirrorTab.Hub },
@@ -1037,6 +1151,7 @@ internal fun MirrorRoot(
                 if (callsOpen) {
                     MirrorCallsPage(
                         repository = repository,
+                        dockFootprint = activeDockFootprint,
                         onOpenConversation = {
                             callsOpen = false
                             openById(it)
@@ -1055,7 +1170,7 @@ internal fun MirrorRoot(
                     )
                 }
 
-                if (openRoom == null) MirrorDock(
+                if (activeDockFootprint != null) MirrorDock(
                     activeTab = tab,
                     unread = activeConversations.sumOf { it.badgeUnreadCount },
                     callsSelected = callsOpen,
@@ -1071,7 +1186,9 @@ internal fun MirrorRoot(
                     },
                     onCalls = { updatesOpen = false; channelsOpen = false; archivedOpen = false; mentionsOpen = false; callsOpen = true },
                     onUpdates = { callsOpen = false; channelsOpen = false; archivedOpen = false; mentionsOpen = false; updatesOpen = true },
-                    modifier = Modifier.align(Alignment.BottomCenter),
+                    modifier = Modifier.align(Alignment.BottomCenter)
+                        .onSizeChanged(observeDockSize)
+                        .windowInsetsPadding(navSafeBars.only(WindowInsetsSides.Horizontal)),
                 )
 
                 // R69 - the web mini chat window floats over everything
@@ -1303,6 +1420,12 @@ internal fun MirrorRoot(
                         jumpRequestId = roomJump?.deliveryId,
                         onJumpConsumed = {
                             if (pendingJump == roomJump && openRoom?.id == convo.id) pendingJump = null
+                        },
+                        onReadingAnchorChanged = { id ->
+                            if (openRoom?.id == convo.id && closingRoomId != convo.id && roomOpenRequest == null &&
+                                readingEnabled && viewerId == repository.viewerId &&
+                                sparkEpoch == repository.attachmentSessionKey())
+                                roomViewportAnchor = id?.let { MirrorRoomJump(convo.id, it) }
                         },
                         // R77 - search-hit jump: re-anchors THIS room through the
                         // proven open-request pipeline (same path as reminders).
@@ -1576,6 +1699,7 @@ private fun MirrorRoomScaffold(
     onJumpToMessage: (String) -> Unit = {},
     onOpenReminder: (MirrorReminderTarget) -> Unit,
     onJumpConsumed: () -> Unit = {},
+    onReadingAnchorChanged: (String?) -> Unit = {},
 ) {
     val repository = remember(accountRouter, viewerId, convo.id, accountRouter.attachmentSessionKey()) { accountRouter.boundToCurrentAccount() }
     // R77 - web chat-room.tsx:1412: the unread-divider anchor is the pre-open
@@ -1782,6 +1906,7 @@ private fun MirrorRoomScaffold(
                 unreadAnchorId = unreadAnchorAtOpen,
                 onOpenReminder = onOpenReminder,
                 onJumpConsumed = onJumpConsumed,
+                onReadingAnchorChanged = onReadingAnchorChanged,
                 // R72 - channel truth: broadcast rooms carry the Channel pill and the
                 // locked composer for non-admin viewers (web broadcastLocked parity)
                 isBroadcast = convo.kind == Conversation.Kind.CHANNEL,

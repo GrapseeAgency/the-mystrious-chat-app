@@ -698,7 +698,12 @@ fun PulseRoot(
     // forms use light paper. Match system icon ink to the actual visible
     // root rather than always painting a white clock on a light sign-in.
     val appLocked by appLock.locked.collectAsStateWithLifecycle()
-    val darkSystemIcons = !dark && (viewerId == null || appLocked)
+    val formInk = !dark && (viewerId == null || appLocked)
+    // Mirror's usual dark shell and light Updates canvas share one Activity. The
+    // active reader leases only the status icon ink; its dock remains unchanged.
+    val readerStatusInk = remember(viewerId, accountEpoch) { mutableStateOf<Boolean?>(null) }
+    val updateReaderInk: (Boolean?) -> Unit = remember(readerStatusInk) { { ink -> readerStatusInk.value = ink } }
+    val darkStatusIcons = if (viewerId != null && !appLocked) readerStatusInk.value ?: false else formInk
     val view = LocalView.current
     if (!view.isInEditMode) {
         val activity = remember(view) {
@@ -713,8 +718,8 @@ fun PulseRoot(
         SideEffect {
             val window = activity?.window ?: return@SideEffect
             WindowCompat.getInsetsController(window, view).apply {
-                isAppearanceLightStatusBars = darkSystemIcons
-                isAppearanceLightNavigationBars = darkSystemIcons
+                isAppearanceLightStatusBars = darkStatusIcons
+                isAppearanceLightNavigationBars = formInk
             }
         }
     }
@@ -867,6 +872,7 @@ fun PulseRoot(
                     }
                 }
                 app.pulse.android.mirror.MirrorRoot(
+                    onUpdatesStatusInk = updateReaderInk,
                     onOpenLiveRoom = { cid, kind ->
                         when (kind) {
                             app.pulse.feature.voice.VoiceRoomsEngine.RoomKind.VOICE -> roomsVm.openVoice(cid)
