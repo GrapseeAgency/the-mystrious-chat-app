@@ -178,6 +178,13 @@ jobs:
               return {"actual_rootstock":witness(BARK,40),"actual_owned_foliage":witness(LEAF,40),
                       "rig_helper_native_pixels":0}
           
+          def sequence_editor_is_structurally_empty(scene):
+              try:
+                  editor=scene.sequence_editor
+                  return editor is None or (len(editor.sequences)==0 and len(editor.sequences_all)==0)
+              except (AttributeError, ReferenceError, RuntimeError, TypeError, ValueError, OverflowError):
+                  return False
+          
           def run(out):
               src=Path(bpy.data.filepath)
               require(bpy.app.version==(4,3,2) and src.stat().st_size==89299148 and sha(src)==MASTER_SHA,
@@ -186,7 +193,7 @@ jobs:
               original=scene.camera; L=bpy.context.view_layer; r=scene.render
               require(original.name=="Profile | 390 × 844" and scene.frame_current==203 and
                       len(scene.view_layers)==1 and L.name=="ViewLayer" and not scene.use_nodes and
-                      scene.sequence_editor is None and not r.use_border and not r.film_transparent and
+                      sequence_editor_is_structurally_empty(scene) and not r.use_border and not r.film_transparent and
                       not any(m.camera for m in scene.timeline_markers) and r.engine=="CYCLES" and
                       (r.resolution_x,r.resolution_y,r.resolution_percentage,r.pixel_aspect_x,r.pixel_aspect_y)==(780,1688,50,1,1),
                       "Published authored camera/scene invariants differ")
@@ -197,7 +204,9 @@ jobs:
               require(helper.hide_render and len(helper.data.vertices)==42 and bark.type=="MESH" and
                       len([b for b in scene.objects["BirdAsset"].pose.bones if b.custom_shape==helper])==11,
                       "Cannot authenticate non-plant render helper")
-              scene.frame_set(FRAME);scene.camera=target;L.update()
+              scene.frame_set(FRAME)
+              require(sequence_editor_is_structurally_empty(scene),"f52 Sequencer is populated or structurally ambiguous")
+              scene.camera=target;L.update()
               dg=bpy.context.evaluated_depsgraph_get()
               e=target.evaluated_get(dg)
               require(helper.evaluated_get(dg).hide_render and bird.evaluated_get(dg).hide_render,
@@ -252,7 +261,7 @@ jobs:
               require(not sys.flags.optimize and len(sys.argv[sys.argv.index("--")+1:])==1,"Expected output folder only")
               run(Path(sys.argv[-1]))
           SOURCE_EXACT_F52
-          printf '%s  %s\n' 'edc372e36c09d9495fb5bc102a3c58cfc81f8736a1151dc089d454407ef4021f' "$base/input/render_yoshino_r11_f52.py" | sha256sum --check --strict
+          printf '%s  %s\n' '9f8f72488156427e25f54f6489baea81f86490d2cde55c8f31af9b280ff5f99c' "$base/input/render_yoshino_r11_f52.py" | sha256sum --check --strict
           docker build --platform linux/amd64 --tag exact-yoshino-r11-f52:trixie "$base/docker"
       - name: Render one untouched authored f52 pose and admit only real native witnesses
         timeout-minutes: 6
