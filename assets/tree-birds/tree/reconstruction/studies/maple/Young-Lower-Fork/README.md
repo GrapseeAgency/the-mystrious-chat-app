@@ -1,0 +1,5 @@
+# Maple young lower fork, frame 121
+
+This 35,212-byte GLB is an original-source four-piece lower fork from the [R11 Cortex master](https://github.com/GrapseeAgency/the-mystrious-chat-app/commit/5593abf167cb595431aa0c5a9ca3071004fd7b8c), before Breeze lattice evaluation. It includes the root-side wood, lower host, original lateral and original continuation at f121. The three authored junctions make geometry contact; the branch tips are approximately 85.5 mm apart. No welding, substitute foliage or added wood. Khronos validation reported zero errors, warnings, infos or hints, and an independent buffer decoder matched the authored geometry.
+
+Generate with `python3 -B maple-young-fork-source.py exact-pinned-R11.blend > result.glb 2> receipt.json` (NumPy and zstd). Validate with `node validate-young-fork.cjs < result.glb` after installing gltf-validator 2.0.0-dev.3.10. SHA-256 `7e909fceb820df95c3b8ef8864eb6e7e454ce180ffe3957fc1c8842486af28f1`. The neutral export is not a Blender-native evaluated render, adult crown, terrain-contact proof or app integration.

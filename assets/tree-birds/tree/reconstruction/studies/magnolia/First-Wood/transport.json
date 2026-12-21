@@ -1,0 +1,72 @@
+{
+  "filename": "Magnolia-First-Wood.blend",
+  "bytes": 14470074,
+  "sha256": "a9f9e207995b6667c2f696853e3d7883a9ed3949b9dfde57fb8eb861c3dae4f6",
+  "parts": [
+    {
+      "name": "Magnolia-First-Wood.blend.01.part",
+      "bytes": 1200000,
+      "sha256": "4a9601b312e01d3e9eda3f586062414873513e5d1d41ce7d2d82724ff1572588"
+    },
+    {
+      "name": "Magnolia-First-Wood.blend.02.part",
+      "bytes": 1200000,
+      "sha256": "c626027ef623f697b333173b2bea301a3bbb9107dcf6913b713f62762c968dad"
+    },
+    {
+      "name": "Magnolia-First-Wood.blend.03.part",
+      "bytes": 1200000,
+      "sha256": "2c77f219abaac5b04c99015fdc1632b311cad4644f0370e68c7d70a0c23284a2"
+    },
+    {
+      "name": "Magnolia-First-Wood.blend.04.part",
+      "bytes": 1200000,
+      "sha256": "657fd4d79705699682c22f800dd80a7b84f50791862b74a5abe00ef9189f8317"
+    },
+    {
+      "name": "Magnolia-First-Wood.blend.05.part",
+      "bytes": 1200000,
+      "sha256": "3f7232454bc1d3541a473b8c4367f38f69b5df88970223d1f019641078526bb1"
+    },
+    {
+      "name": "Magnolia-First-Wood.blend.06.part",
+      "bytes": 1200000,
+      "sha256": "f10b628fc985e55a1160f485d60a6f66ffe85d4b52106eaeeae0db11a825082d"
+    },
+    {
+      "name": "Magnolia-First-Wood.blend.07.part",
+      "bytes": 1200000,
+      "sha256": "ab9a08d3c684ce55f524680b673668c2a3c25620a642b7447c36687e4fa65406"
+    },
+    {
+      "name": "Magnolia-First-Wood.blend.08.part",
+      "bytes": 1200000,
+      "sha256": "5ddf4ee2b7b41bb3b316d9849775effa210e58dfcf37f8bb3176875af26289ef"
+    },
+    {
+      "name": "Magnolia-First-Wood.blend.09.part",
+      "bytes": 1200000,
+      "sha256": "88f02f51839b59723157284a7242da533b653a5ec46ba59521f108d0f85bbd1c"
+    },
+    {
+      "name": "Magnolia-First-Wood.blend.10.part",
+      "bytes": 1200000,
+      "sha256": "1babfd13a29b13c14e879d88457bc933302cbadf50c8cfae8a02622430599325"
+    },
+    {
+      "name": "Magnolia-First-Wood.blend.11.part",
+      "bytes": 1200000,
+      "sha256": "936ad31cea010804b38a460b03efa2bf1afb8a72b4a2dab278d135d827bda044"
+    },
+    {
+      "name": "Magnolia-First-Wood.blend.12.part",
+      "bytes": 1200000,
+      "sha256": "0d13de0d6049236aec88826a4df5769ae43520f806efdb52fd4b4c494985204e"
+    },
+    {
+      "name": "Magnolia-First-Wood.blend.13.part",
+      "bytes": 70074,
+      "sha256": "56b93a4b1f53711b7d31cc498e38fa3b9a3b8fc87ac9b11b8e56a630af8ff2eb"
+    }
+  ]
+}
