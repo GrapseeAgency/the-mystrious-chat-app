@@ -1,0 +1,31 @@
+{
+  "artifact": {
+    "bytes": 1829099,
+    "name": "Yoshino-R11-Mature-Wood-Saved-Endpoints-Editable.blend",
+    "sha256": "73e70229e725fa5e8b99528a5483be16b8530114406280e5f8d3ada35a1cddd7"
+  },
+  "authoring_blender_version": "4.3.2",
+  "authoring_executable_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "canonical_ply_sha256": "45b48925ac520e703c5589b9c5a746fd8d46e094130ea0ec729d5303133d0aa4",
+  "canonical_receipt_sha256": "dd34181bc60eb8f4b68cec39bbd74205138e844b8419e0fd6c7bcc4d9e13152f",
+  "editable_original_parts": 1503,
+  "group_scope": "Prefix-based editor organization only; no branch parenting or changed placements",
+  "name_family_editor_groups": {
+    "B01": 209,
+    "B02": 287,
+    "B03": 332,
+    "B04": 186,
+    "B05": 129,
+    "B06": 236,
+    "B07": 57,
+    "B08": 66,
+    "TRUNK": 1
+  },
+  "polygons": 108157,
+  "published_source_commit": "46bd11f602bcb2717f8701a71c013f18f5c17d5c",
+  "scene": "Yoshino R11 | mature stored wood endpoints",
+  "scope": "Stored final local endpoints only. No common native frame, full tree, foliage, physical seats, terrain, materials, render or app readiness.",
+  "source_master_opened": false,
+  "vertices": 116419,
+  "xyz_polygons_and_local_face_provenance_verified_presave": true
+}

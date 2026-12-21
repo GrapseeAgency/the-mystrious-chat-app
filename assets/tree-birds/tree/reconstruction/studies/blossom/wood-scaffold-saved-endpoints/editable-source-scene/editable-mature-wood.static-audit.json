@@ -1,0 +1,56 @@
+{
+  "artifact_sha256": "73e70229e725fa5e8b99528a5483be16b8530114406280e5f8d3ada35a1cddd7",
+  "decoded_blend_sha256": "37ddd29ddcc5c5d94048dde03e78859c91442443838911e067e32dda7bc5db5a",
+  "decoded_bytes": 17181184,
+  "decoded_header": "BLENDER-v403",
+  "no_blender_open_or_asset_edit": true,
+  "path_fields_full_serialized_bytes": {
+    "FileGlobal.filename": [
+      {
+        "inline_field_bytes": 1024,
+        "whole_field_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      }
+    ],
+    "FileSelectParams.dir": [
+      {
+        "benign_fill_bytes_after_nul": 1086,
+        "inline_field_bytes": 1090,
+        "value": "//",
+        "whole_field_sha256": "91f36fd9a17732f8e5c10f1dde56c81a4622f1372d0209fc634d5852ce0b7bc1"
+      }
+    ],
+    "Scene.r.pic": {
+      "Yoshino R11 | mature stored wood endpoints": {
+        "benign_fill_bytes_after_nul": 1020,
+        "inline_field_bytes": 1024,
+        "value": "//",
+        "whole_field_sha256": "175caf2af98b09b4f436c275f9acb1ef59afb0e42f56536734e8d8d3199e0178"
+      }
+    }
+  },
+  "scanned_managed_path_and_credential_patterns_absent": true,
+  "serialized_expected_scenes": [
+    "Yoshino R11 | mature stored wood endpoints"
+  ],
+  "serialized_geometry": {
+    "canonical_original_ply_sha256": "45b48925ac520e703c5589b9c5a746fd8d46e094130ea0ec729d5303133d0aa4",
+    "canonical_original_receipt_sha256": "dd34181bc60eb8f4b68cec39bbd74205138e844b8419e0fd6c7bcc4d9e13152f",
+    "editable_original_parts": 1503,
+    "editor_name_family_counts": {
+      "B01": 209,
+      "B02": 287,
+      "B03": 332,
+      "B04": 186,
+      "B05": 129,
+      "B06": 236,
+      "B07": 57,
+      "B08": 66,
+      "TRUNK": 1
+    },
+    "exact_saved_points_polygon_loops_and_face_part_roles": true,
+    "opened_with_blender": false,
+    "polygons": 108157,
+    "scene": "Yoshino R11 | mature stored wood endpoints",
+    "vertices": 116419
+  }
+}
