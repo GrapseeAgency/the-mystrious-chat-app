@@ -1,0 +1,27 @@
+{
+  "format": "GLB 2.0",
+  "glb_bytes": 292824,
+  "glb_sha256": "0fee92c1f0c9c864d673d74721343cd2d10d9d771089f3ba73ec895c6bf2d4a7",
+  "isolated_original_grade": true,
+  "new_shared_comparison_camera": true,
+  "no_morph_or_mount": true,
+  "raw_stage_records": [
+    {
+      "display_triangles": 2712,
+      "original_ply_sha256": "07548c6f06880dd49879299e36d9d7657b8f985b1172746667dc89d736f903ca",
+      "original_polygons": 1218,
+      "original_vertex_bytes_sha256": "48632a22b67f24be8b5a4b87a143da7e20f58eddc405280b7b8fb561aea2ae5e",
+      "scene": "Year 02 | Sapling source cage",
+      "vertex_count": 1380
+    },
+    {
+      "display_triangles": 20696,
+      "original_ply_sha256": "2dcb1426aa4fd933bf494d0092e3cec1ee087fad4d8dcc11de528ed45410d879",
+      "original_polygons": 9634,
+      "original_vertex_bytes_sha256": "9d3ae85933e5ebda161f5f26467ce586e1a8931b10d8c9fe098b1eb97a7b7458",
+      "scene": "Year 09 | Juvenile source cage",
+      "vertex_count": 10596
+    }
+  ],
+  "scene_count": 3
+}

@@ -1,0 +1,33 @@
+{
+  "app_imported": false,
+  "blend_load": false,
+  "components": [
+    {
+      "no_grade_or_verge": true,
+      "owners": 12,
+      "position_sha256": "48632a22b67f24be8b5a4b87a143da7e20f58eddc405280b7b8fb561aea2ae5e",
+      "scene": "Year 02 | Sapling source cage",
+      "triangles": 2712,
+      "vertices": 1380
+    },
+    {
+      "no_grade_or_verge": true,
+      "owners": 124,
+      "position_sha256": "9d3ae85933e5ebda161f5f26467ce586e1a8931b10d8c9fe098b1eb97a7b7458",
+      "scene": "Year 09 | Juvenile source cage",
+      "triangles": 20696,
+      "vertices": 10596
+    },
+    {
+      "no_wood_or_verge": true,
+      "scene": "Original grade only | separate reference",
+      "triangles": 2,
+      "vertices": 4
+    }
+  ],
+  "decoder": "pygltflib 1.16.5 serialized GLB2",
+  "glb_bytes": 292824,
+  "glb_sha256": "0fee92c1f0c9c864d673d74721343cd2d10d9d771089f3ba73ec895c6bf2d4a7",
+  "renderer_used": false,
+  "review_camera_is_author_added": true
+}
