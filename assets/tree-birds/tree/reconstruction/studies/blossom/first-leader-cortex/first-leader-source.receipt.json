@@ -1,0 +1,213 @@
+{
+  "actors": {
+    "Scion | extending apical tip": {
+      "author_stack": [
+        [
+          "First leader | seated heel",
+          57,
+          7,
+          "First leader | seat eleven scion heel vertices"
+        ],
+        [
+          "Crown field | rooted breeze",
+          2,
+          3,
+          null
+        ],
+        [
+          "Yoshino R9 | A Crown Open to the Sky",
+          57,
+          7,
+          "Yoshino R9 | A Crown Open to the Sky"
+        ]
+      ],
+      "edges": 121,
+      "faces": 56,
+      "vertices": 66
+    },
+    "TRUNK": {
+      "author_stack": [
+        [
+          "Rootflare | broad continuous collar",
+          57,
+          7,
+          "Rootflare | true root shoulder profile"
+        ],
+        [
+          "Rounded cambium \u2022 Catmull-Clark",
+          1,
+          7,
+          null
+        ],
+        [
+          "Uneven cambium",
+          14,
+          3,
+          null
+        ],
+        [
+          "Annual wood | spring and summer",
+          14,
+          3,
+          null
+        ],
+        [
+          "Crown field | rooted breeze",
+          2,
+          3,
+          null
+        ],
+        [
+          "Living Forks | host-side shoulder",
+          57,
+          7,
+          "Living Forks | parent wood meets each seat"
+        ],
+        [
+          "Yoshino R9 | A Crown Open to the Sky",
+          57,
+          7,
+          "Yoshino R9 | A Crown Open to the Sky"
+        ]
+      ],
+      "edges": 748,
+      "faces": 376,
+      "vertices": 374
+    },
+    "Yoshino | first leader integration": {
+      "author_stack": [
+        [
+          "Living Seam | quiet original ring taper",
+          57,
+          7,
+          "Living Seam | quiet original ring taper"
+        ],
+        [
+          "First leader | quiet bark radius",
+          1,
+          7,
+          null
+        ],
+        [
+          "Crown field | rooted breeze",
+          2,
+          3,
+          null
+        ],
+        [
+          "Living Seam | soft shoulders on evaluated wood",
+          57,
+          7,
+          "Living Seam | soft shoulders on evaluated wood"
+        ],
+        [
+          "Yoshino R9 | A Crown Open to the Sky",
+          57,
+          7,
+          "Yoshino R9 | A Crown Open to the Sky"
+        ]
+      ],
+      "edges": 330,
+      "faces": 156,
+      "vertices": 176
+    }
+  },
+  "anatomy": "Yoshino original first growing-leader living cortex seats on stored trunk and apical scion surfaces.",
+  "authored_raycast": {
+    "blur_iterations": 2,
+    "donors": [
+      "TRUNK",
+      "Scion | extending apical tip"
+    ],
+    "frame_activation_ramp": [
+      1,
+      6
+    ],
+    "gauntlet_m": 0.014
+  },
+  "graph_sha256": {
+    "First leader | seat eleven scion heel vertices": "4c1374e1ea88fe1695e2a21a91fa4d373d09c43a4cbb4276925ae79ebceb4dec",
+    "Living Seam | quiet original ring taper": "984139ee522bfdd86345127d36f46dc9abb4c1de35148a93c4f284bc9f143499",
+    "Living Seam | soft shoulders on evaluated wood": "c5016d12041e042dc2ecfab0e5b005d7818ac4014ab689a9353ba415c4716226"
+  },
+  "master_commit": "c1730ce0712c385bc1778e29a13493690ae19f9a",
+  "master_saved": false,
+  "master_sha256": "ebbbd3144909c9a2e656c332afa1f09de75bb9e6333f2da1fbd646edb5fd5053",
+  "native_launched": false,
+  "scion_heel": {
+    "authored_radial_scale": 0.5,
+    "predicted_after_first_modifier_m": [
+      0.0009155761364687716,
+      0.001045386886119435
+    ],
+    "selected_original_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "stored_radius_m": [
+      0.0018311522729375432,
+      0.00209077377223887
+    ]
+  },
+  "scope": "Actual original editable undistorted cages and exact authored modifier dependencies only. Not evaluated f52, final seam contact under movement, shade, render, continuous growth, or app evidence.",
+  "stored_collar": {
+    "connected_closed_edge_manifold": true,
+    "point_channels": {
+      "first_leader_rest_fibres": {
+        "count": 176,
+        "sha256_le_f32": "24d77a0e3bd782800bcc5014bd3a35073a40b2f0aa3dd44921f36ebf3bf26093"
+      },
+      "yd_cork_chart": {
+        "count": 176,
+        "sha256_le_f32": "994a58111d82cd00b6b5eff5985fb750694fa063ed764625b9dd675c200741aa"
+      },
+      "yd_cork_tissue": {
+        "count": 176,
+        "sha256_le_f32": "156acf5e6a8a438adb89fa8bff08f6023f66e631091cea0df357123897edaca6"
+      }
+    },
+    "rings": 8,
+    "taper_factors": [
+      0.9599999785423279,
+      0.8100000023841858,
+      0.8799999952316284,
+      0.9570000171661377,
+      0.949999988079071,
+      0.9660000205039978,
+      0.9819999933242798,
+      0.9800000190734863
+    ],
+    "vertices_per_ring": 22
+  },
+  "stored_transverse_sided_contacts": {
+    "Scion | extending apical tip": {
+      "course_range": [
+        0.0,
+        0.9570690989494324
+      ],
+      "distinct_donor_faces": 7,
+      "edge_face_pairs_sha256": "1de4bcd4e46ade1735c0a4d0631aba18cbd0b4fbe02147d7e83b2eb493955cfc",
+      "strict_stable_source_edge_count": 39,
+      "strict_stable_source_edge_face_pairs": 40
+    },
+    "TRUNK": {
+      "course_range": [
+        0.0886363759636879,
+        0.3356707990169525
+      ],
+      "distinct_donor_faces": 11,
+      "edge_face_pairs_sha256": "c7bfe23fa24fa7132dcbd907500ae5e8d0407e31073c1cd4f81c3cfb765a67de",
+      "strict_stable_source_edge_count": 37,
+      "strict_stable_source_edge_face_pairs": 38
+    }
+  }
+}

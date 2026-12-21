@@ -1,0 +1,51 @@
+{
+  "schema": "maple-r11-f006-diagnostic-outcome/1",
+  "run": {
+    "id": 50839349032,
+    "job_id": 156907069148,
+    "attempt": 1,
+    "event": "push",
+    "conclusion": "failure",
+    "source_staging": "success",
+    "signed_runtime_build": "success"
+  },
+  "result": {
+    "status": "HOLD",
+    "stage": "authored_context",
+    "exact_failing_predicate": null,
+    "main_frame_requested": 6,
+    "composite_frame_mapping": 173,
+    "native_pose_evaluated": false,
+    "evidence_artifact_produced": false,
+    "container_exit": 17,
+    "elapsed_s": 6.007,
+    "peak_cgroup_bytes": 2238812160,
+    "minimum_host_available_kib": 13195248,
+    "cgroup_memory_events": {
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0
+    }
+  },
+  "source": {
+    "workflow_commit": "c701c0e5fc38a08e876415323a1e4838eb7d2b3c",
+    "workflow_blob": "9754a1a8aeee67b2187fea4d66757d4535acd7c5",
+    "workflow_path": ".github/workflows/tree-r11-maple-f006-diagnostic-once.yml",
+    "embedded_diagnostic_sha256": "1e94b5b1b2f30023819f3184c0ef1dd0fb769337694244215510d5ac1b50dd95",
+    "embedded_watcher_sha256": "a17c95156f7f65deccddd8b6a9a8b84324f717f4e90d37fbffa53b7871de60cc",
+    "helpers_commit": "a85bba38b78a0817d73895d4fe51fdc424972672",
+    "source_dir": "assets/tree-birds/tree/reconstruction/r11/maple/Study/Early-F-Wood/Source",
+    "helpers_sha256": {
+      "maple_f_native.py": "875bbaf0eccc18ae346ce3bfa5f364fd0bebef61de44a0e3376855ba5845ebdf",
+      "maple_f_witness.py": "537ab5aa7c76a56e36428188e8482c3e0f70b9051ea1f310c9d9f33216cb772a"
+    },
+    "master_commit": "5593abf167cb595431aa0c5a9ca3071004fd7b8c",
+    "master_blob": "dfd0836dffa50cb7ebb8ff1be839072fd83966c5",
+    "master_size_bytes": 104056687,
+    "master_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+    "signed_recipe_blob": "0a8099dcdebbd979d68df66c19e1918063b63dbf",
+    "signed_recipe_sha256": "637b46a7c1ebb402c81da2b6a7919c989ee76ff8cdcdf1a89ec62599a8242747",
+    "blender_version": "4.3.2",
+    "blender_executable_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4"
+  }
+}

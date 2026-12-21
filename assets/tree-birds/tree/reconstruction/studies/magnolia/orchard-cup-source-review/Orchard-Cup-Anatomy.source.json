@@ -1,0 +1,672 @@
+{
+  "atlas": "Heel index • from 16 source flowers",
+  "atlas_point_bytes_sha256": {
+    "Hinge": "387dc37faf3ca84673d89b276dc5a2d0c7a1101d7e3455a00488e5cef339ea92",
+    "Identity": "df3eb081a49266ade9aa9c10a1338c1dffa7066fe11727c8b214e7918d44dd6e",
+    "Length": "b8b2bcece2be7d98f8b639c1739982aedd6a465cbff5c1f691a2f206451f5486",
+    "Natural angle": "d928588b9f50b5cb6983a8a8509706181718128e38514280df4d1773ca48bde8",
+    "Stamen seat": "1d2123abf04be56d9b83924e2c61df73daf56f4bfaa9a336561863eb075c1e68",
+    "Wheel": "4e46a814842b390f401aa6bcb39b86ddca28549ef809bdc2dc416b388adc56f6"
+  },
+  "atlas_rows": 144,
+  "candidates": [
+    {
+      "authored_heart_donor_reference": "Cup 03 • exposed heart",
+      "candidate": "main:50/ledger-1200",
+      "form": 3,
+      "stamen_sample_atlas_row": 27,
+      "stamen_seat_local": [
+        0.011293990537524223,
+        -0.0030618556775152683,
+        0.045999765396118164
+      ],
+      "tepals": [
+        {
+          "atlas_row": 27,
+          "authored_whorl_zero_based": 0,
+          "hinge_local": [
+            0.017134251073002815,
+            0.0008828528225421906,
+            0.04663187265396118
+          ],
+          "natural_angle_rad": 1.1760462522506714,
+          "part": 0,
+          "source_length": 0.12566660344600677,
+          "source_wheel": 0.5193603038787842
+        },
+        {
+          "atlas_row": 28,
+          "authored_whorl_zero_based": 0,
+          "hinge_local": [
+            0.013245545327663422,
+            0.0037602526135742664,
+            0.04663187265396118
+          ],
+          "natural_angle_rad": 0.8002634644508362,
+          "part": 1,
+          "source_length": 0.13644756376743317,
+          "source_wheel": 1.3577936887741089
+        },
+        {
+          "atlas_row": 29,
+          "authored_whorl_zero_based": 0,
+          "hinge_local": [
+            0.008648558519780636,
+            0.0028697748202830553,
+            0.04663187265396118
+          ],
+          "natural_angle_rad": 0.5574515461921692,
+          "part": 2,
+          "source_length": 0.11368034780025482,
+          "source_wheel": 2.228334903717041
+        },
+        {
+          "atlas_row": 30,
+          "authored_whorl_zero_based": 1,
+          "hinge_local": [
+            0.004944841377437115,
+            2.9904069378972054e-05,
+            0.0528879389166832
+          ],
+          "natural_angle_rad": 0.9617183804512024,
+          "part": 3,
+          "source_length": 0.14281897246837616,
+          "source_wheel": 2.6534957885742188
+        },
+        {
+          "atlas_row": 31,
+          "authored_whorl_zero_based": 1,
+          "hinge_local": [
+            0.004504540003836155,
+            -0.004759291186928749,
+            0.05283444747328758
+          ],
+          "natural_angle_rad": 0.6015479564666748,
+          "part": 4,
+          "source_length": 0.15503624081611633,
+          "source_wheel": -2.9586942195892334
+        },
+        {
+          "atlas_row": 32,
+          "authored_whorl_zero_based": 1,
+          "hinge_local": [
+            0.007393859326839447,
+            -0.008437057957053185,
+            0.0525338388979435
+          ],
+          "natural_angle_rad": 0.3768666982650757,
+          "part": 5,
+          "source_length": 0.14957642555236816,
+          "source_wheel": -1.90646231174469
+        },
+        {
+          "atlas_row": 33,
+          "authored_whorl_zero_based": 2,
+          "hinge_local": [
+            0.011684587225317955,
+            -0.00859677791595459,
+            0.056288234889507294
+          ],
+          "natural_angle_rad": 0.6963675618171692,
+          "part": 6,
+          "source_length": 0.12641039490699768,
+          "source_wheel": -1.5379717350006104
+        },
+        {
+          "atlas_row": 34,
+          "authored_whorl_zero_based": 2,
+          "hinge_local": [
+            0.01574169658124447,
+            -0.007661756128072739,
+            0.057487837970256805
+          ],
+          "natural_angle_rad": 0.485361784696579,
+          "part": 7,
+          "source_length": 0.1322227418422699,
+          "source_wheel": -0.9297946095466614
+        },
+        {
+          "atlas_row": 35,
+          "authored_whorl_zero_based": 2,
+          "hinge_local": [
+            0.0179438479244709,
+            -0.003756499383598566,
+            0.05787697061896324
+          ],
+          "natural_angle_rad": 0.42440682649612427,
+          "part": 8,
+          "source_length": 0.1233912855386734,
+          "source_wheel": -0.037799157202243805
+        }
+      ]
+    },
+    {
+      "authored_heart_donor_reference": "Cup 02 • exposed heart",
+      "candidate": "main:1157/ledger-27768",
+      "form": 2,
+      "stamen_sample_atlas_row": 18,
+      "stamen_seat_local": [
+        0.012797901406884193,
+        -0.006213085725903511,
+        0.046000003814697266
+      ],
+      "tepals": [
+        {
+          "atlas_row": 18,
+          "authored_whorl_zero_based": 0,
+          "hinge_local": [
+            0.018400821834802628,
+            -0.005644012708216906,
+            0.04663211107254028
+          ],
+          "natural_angle_rad": 1.141767144203186,
+          "part": 0,
+          "source_length": 0.12657228112220764,
+          "source_wheel": 0.018580224364995956
+        },
+        {
+          "atlas_row": 19,
+          "authored_whorl_zero_based": 0,
+          "hinge_local": [
+            0.016392726451158524,
+            -0.002516460604965687,
+            0.04663211107254028
+          ],
+          "natural_angle_rad": 1.2553472518920898,
+          "part": 1,
+          "source_length": 0.10672289878129959,
+          "source_wheel": 0.5960032939910889
+        },
+        {
+          "atlas_row": 20,
+          "authored_whorl_zero_based": 0,
+          "hinge_local": [
+            0.013181936927139759,
+            -0.0009850941132754087,
+            0.04663211107254028
+          ],
+          "natural_angle_rad": 0.7977235913276672,
+          "part": 2,
+          "source_length": 0.10552698373794556,
+          "source_wheel": 1.3856775760650635
+        },
+        {
+          "atlas_row": 21,
+          "authored_whorl_zero_based": 1,
+          "hinge_local": [
+            0.009850182570517063,
+            -0.002125880215317011,
+            0.05180139094591141
+          ],
+          "natural_angle_rad": 1.0384904146194458,
+          "part": 3,
+          "source_length": 0.10560527443885803,
+          "source_wheel": 2.3768036365509033
+        },
+        {
+          "atlas_row": 22,
+          "authored_whorl_zero_based": 1,
+          "hinge_local": [
+            0.008323213085532188,
+            -0.005080779083073139,
+            0.051387399435043335
+          ],
+          "natural_angle_rad": 1.0654178857803345,
+          "part": 4,
+          "source_length": 0.10679575800895691,
+          "source_wheel": 2.7275948524475098
+        },
+        {
+          "atlas_row": 23,
+          "authored_whorl_zero_based": 1,
+          "hinge_local": [
+            0.008554922416806221,
+            -0.008264119736850262,
+            0.05148214101791382
+          ],
+          "natural_angle_rad": 0.4768787622451782,
+          "part": 5,
+          "source_length": 0.11962081491947174,
+          "source_wheel": -2.8400862216949463
+        },
+        {
+          "atlas_row": 24,
+          "authored_whorl_zero_based": 2,
+          "hinge_local": [
+            0.010957401245832443,
+            -0.010308337397873402,
+            0.05565636605024338
+          ],
+          "natural_angle_rad": 0.8943058848381042,
+          "part": 6,
+          "source_length": 0.08655889332294464,
+          "source_wheel": -1.948385238647461
+        },
+        {
+          "atlas_row": 25,
+          "authored_whorl_zero_based": 2,
+          "hinge_local": [
+            0.014060474932193756,
+            -0.010675093159079552,
+            0.05590254068374634
+          ],
+          "natural_angle_rad": 0.7012609839439392,
+          "part": 7,
+          "source_length": 0.12154270708560944,
+          "source_wheel": -1.5014313459396362
+        },
+        {
+          "atlas_row": 26,
+          "authored_whorl_zero_based": 2,
+          "hinge_local": [
+            0.016823528334498405,
+            -0.008949031122028828,
+            0.05627961829304695
+          ],
+          "natural_angle_rad": 0.4309306740760803,
+          "part": 8,
+          "source_length": 0.11656251549720764,
+          "source_wheel": -0.7829633951187134
+        }
+      ]
+    },
+    {
+      "authored_heart_donor_reference": "Cup 14 • exposed heart",
+      "candidate": "side:100/ledger-45504",
+      "form": 14,
+      "stamen_sample_atlas_row": 126,
+      "stamen_seat_local": [
+        0.010916131548583508,
+        -0.01338481530547142,
+        0.04600003361701965
+      ],
+      "tepals": [
+        {
+          "atlas_row": 126,
+          "authored_whorl_zero_based": 0,
+          "hinge_local": [
+            0.01569412462413311,
+            -0.012271520681679249,
+            0.046632058918476105
+          ],
+          "natural_angle_rad": 1.2544136047363281,
+          "part": 0,
+          "source_length": 0.11401957273483276,
+          "source_wheel": 0.3474440276622772
+        },
+        {
+          "atlas_row": 127,
+          "authored_whorl_zero_based": 0,
+          "hinge_local": [
+            0.014242268167436123,
+            -0.008952182717621326,
+            0.046632058918476105
+          ],
+          "natural_angle_rad": 0.8454647064208984,
+          "part": 1,
+          "source_length": 0.1284741759300232,
+          "source_wheel": 0.8279845714569092
+        },
+        {
+          "atlas_row": 128,
+          "authored_whorl_zero_based": 0,
+          "hinge_local": [
+            0.010636210441589355,
+            -0.00824353564530611,
+            0.046632058918476105
+          ],
+          "natural_angle_rad": 0.8067622184753418,
+          "part": 2,
+          "source_length": 0.10231080651283264,
+          "source_wheel": 1.6757365465164185
+        },
+        {
+          "atlas_row": 129,
+          "authored_whorl_zero_based": 1,
+          "hinge_local": [
+            0.007796000689268112,
+            -0.010052444413304329,
+            0.050933610647916794
+          ],
+          "natural_angle_rad": 0.8807200789451599,
+          "part": 3,
+          "source_length": 0.12180782109498978,
+          "source_wheel": 2.375518321990967
+        },
+        {
+          "atlas_row": 130,
+          "authored_whorl_zero_based": 1,
+          "hinge_local": [
+            0.005945082753896713,
+            -0.012784721329808235,
+            0.05132632330060005
+          ],
+          "natural_angle_rad": 0.688572347164154,
+          "part": 4,
+          "source_length": 0.13251948356628418,
+          "source_wheel": 2.8717455863952637
+        },
+        {
+          "atlas_row": 131,
+          "authored_whorl_zero_based": 1,
+          "hinge_local": [
+            0.006829969584941864,
+            -0.016050191596150398,
+            0.051211994141340256
+          ],
+          "natural_angle_rad": 0.6697478294372559,
+          "part": 5,
+          "source_length": 0.1112038865685463,
+          "source_wheel": -2.6609504222869873
+        },
+        {
+          "atlas_row": 132,
+          "authored_whorl_zero_based": 2,
+          "hinge_local": [
+            0.009686512872576714,
+            -0.01743623986840248,
+            0.05453091859817505
+          ],
+          "natural_angle_rad": 0.682762086391449,
+          "part": 6,
+          "source_length": 0.09299153089523315,
+          "source_wheel": -1.9537618160247803
+        },
+        {
+          "atlas_row": 133,
+          "authored_whorl_zero_based": 2,
+          "hinge_local": [
+            0.012554684653878212,
+            -0.017223544418811798,
+            0.054434485733509064
+          ],
+          "natural_angle_rad": 0.8050665259361267,
+          "part": 7,
+          "source_length": 0.08809547871351242,
+          "source_wheel": -1.1176739931106567
+        },
+        {
+          "atlas_row": 134,
+          "authored_whorl_zero_based": 2,
+          "hinge_local": [
+            0.015047969296574593,
+            -0.015479546040296555,
+            0.055156055837869644
+          ],
+          "natural_angle_rad": 0.5273205637931824,
+          "part": 8,
+          "source_length": 0.10751824080944061,
+          "source_wheel": -0.6171874403953552
+        }
+      ]
+    }
+  ],
+  "donor_collection_counts": {
+    "Flower filaments": [
+      "Around the eye • separate filaments",
+      16
+    ],
+    "Nine × sixteen": [
+      "The nine tepals • single parts",
+      144
+    ],
+    "Source hearts": [
+      "Receptacles • anthers and carpels",
+      16
+    ]
+  },
+  "graph": "Flower • before leaves • When the Cup Leaves the Tree",
+  "master_sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+  "saved_clock_difference_is_not_output_aperture": true,
+  "saved_link_endpoints": [
+    [
+      "Living heart",
+      "Value",
+      "Rooted to the branch",
+      "Selection"
+    ],
+    [
+      "Source hearts",
+      "Instances",
+      "Rooted to the branch",
+      "Instance"
+    ],
+    [
+      "form",
+      "Attribute",
+      "Rooted to the branch",
+      "Instance Index"
+    ],
+    [
+      "Spring only",
+      "Value",
+      "Old or new wood",
+      "Selection"
+    ],
+    [
+      "Old or new wood",
+      "Selection",
+      "The nine parts",
+      "Geometry"
+    ],
+    [
+      "The nine parts",
+      "Duplicate Index",
+      "Whorl number",
+      "Value"
+    ],
+    [
+      "form",
+      "Attribute",
+      "Flower form",
+      "Value"
+    ],
+    [
+      "Flower form",
+      "Value",
+      "Tepal index",
+      "Value"
+    ],
+    [
+      "Whorl number.001",
+      "Attribute",
+      "Tepal index",
+      "Value_001"
+    ],
+    [
+      "Tepal index",
+      "Value",
+      "Read Hinge",
+      "Index"
+    ],
+    [
+      "Heel atlas",
+      "Geometry",
+      "Read Hinge",
+      "Geometry"
+    ],
+    [
+      "Tepal index",
+      "Value",
+      "Read Natural angle",
+      "Index"
+    ],
+    [
+      "Read Hinge",
+      "Value",
+      "From the flower centre",
+      "Vector"
+    ],
+    [
+      "Eligible base",
+      "Value",
+      "From the flower centre",
+      "Scale"
+    ],
+    [
+      "Current flower pose",
+      "Rotation",
+      "Heel anchored to cup",
+      "Rotation"
+    ],
+    [
+      "Canopy position",
+      "Position",
+      "Attached heel",
+      "Vector"
+    ],
+    [
+      "Heel anchored to cup",
+      "Vector",
+      "Attached heel",
+      "Vector_001"
+    ],
+    [
+      "Attached heel",
+      "Vector",
+      "Hinge at insertion",
+      "Value"
+    ],
+    [
+      "Petal lifts",
+      "Result",
+      "Folding into a cup",
+      "Value"
+    ],
+    [
+      "Free of the spur",
+      "Result",
+      "Lost contact",
+      "Value"
+    ],
+    [
+      "Days since release",
+      "Value",
+      "Free of the spur",
+      "Value"
+    ],
+    [
+      "Attached heel",
+      "Vector",
+      "Continuous flight",
+      "A_Vector"
+    ],
+    [
+      "Point on the floor",
+      "Vector",
+      "Continuous flight",
+      "B_Vector"
+    ],
+    [
+      "Free of the spur",
+      "Result",
+      "Continuous flight",
+      "Factor_Float"
+    ],
+    [
+      "Plant to floor",
+      "Vector",
+      "From mount to ground",
+      "Value"
+    ],
+    [
+      "From mount to ground.001",
+      "Attribute",
+      "Trajectory",
+      "Position"
+    ],
+    [
+      "Trajectory",
+      "Geometry",
+      "One instance from cup to ground",
+      "Points"
+    ],
+    [
+      "Heel atlas",
+      "Geometry",
+      "Read Stamen seat",
+      "Geometry"
+    ],
+    [
+      "Heart number",
+      "Value",
+      "Read Stamen seat",
+      "Index"
+    ],
+    [
+      "Read Stamen seat",
+      "Value",
+      "Insertion",
+      "Vector"
+    ],
+    [
+      "Receptacle size",
+      "Value",
+      "Insertion",
+      "Scale"
+    ],
+    [
+      "Current flower pose",
+      "Rotation",
+      "Stamen seat.001",
+      "Rotation"
+    ],
+    [
+      "Stamen seat.001",
+      "Vector",
+      "Seat in the heart",
+      "Offset"
+    ],
+    [
+      "Ledger row",
+      "Attribute",
+      "The same spot on the standing wood",
+      "Value_001"
+    ],
+    [
+      "The same spot on the standing wood",
+      "Value",
+      "Read Winter site",
+      "Index"
+    ],
+    [
+      "Read Winter site",
+      "Value",
+      "Prior height",
+      "Vector"
+    ],
+    [
+      "Read Winter site",
+      "Value",
+      "Landing XY",
+      "Vector"
+    ],
+    [
+      "Rooted to the branch",
+      "Instances",
+      "Flower parts",
+      "Geometry"
+    ],
+    [
+      "One instance from cup to ground",
+      "Instances",
+      "Flower parts",
+      "Geometry"
+    ],
+    [
+      "Slender filaments",
+      "Instances",
+      "Flower parts",
+      "Geometry"
+    ]
+  ],
+  "saved_open_lift_map_input_bounds": [
+    1.1299999952316284,
+    10.880000114440918
+  ],
+  "scene": "01 • Magnolia | Orchard",
+  "schema": "anuxeve.magnolia.orchard-cup-anatomy.source.v1",
+  "scope": "Saved graph and source mesh only. No activation, deposited heel, opening, attachment or visibility proof.",
+  "winter_site_input_object": "Last winter • individual flower sites",
+  "winter_site_scope": "Read Winter site drives Prior height and Landing XY, not live anatomical attachment."
+}

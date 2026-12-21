@@ -1,0 +1,225 @@
+{
+  "authored_clock_by_group": {
+    "Bud • winter casing • maturation • Two Winter Buds": {
+      "action": "Bud • winter casingAction",
+      "frame_to_day": {
+        "9564": 25.0,
+        "9615": 76.0
+      }
+    },
+    "Field / Spur casings • maturation • Two Winter Buds": {
+      "action": "Bud • winter casingAction",
+      "frame_to_day": {
+        "9564": 25.0,
+        "9615": 76.0
+      }
+    },
+    "Flower • before leaves • When the Cup Leaves the Tree": {
+      "action": "Flower • before leavesAction",
+      "frame_to_day": {
+        "9564": 25.0,
+        "9615": 76.0
+      }
+    }
+  },
+  "authored_clock_keys_near_transition": [
+    [
+      9539,
+      365,
+      0
+    ],
+    [
+      9540,
+      1,
+      1
+    ],
+    [
+      9577,
+      38,
+      1
+    ],
+    [
+      9631,
+      92,
+      1
+    ]
+  ],
+  "banks": [
+    {
+      "bank": "main",
+      "bud_owner_mesh_graph": [
+        "Bud • winter casing",
+        "Bud • winter casing • anchors",
+        "Bud • winter casing • maturation • Two Winter Buds"
+      ],
+      "candidates": [
+        {
+          "anchor_local_m": [
+            2.346296548843384,
+            2.4167287349700928,
+            6.181544303894043
+          ],
+          "authored_axis": [
+            -0.09168170392513275,
+            0.24955925345420837,
+            5.403293609619141
+          ],
+          "authored_casing_form_index": 1,
+          "authored_cup_form_index": 3,
+          "authored_day_bounds": [
+            54.0,
+            86.0
+          ],
+          "authored_first_spring": 15.963584899902344,
+          "authored_flower_number_field": 50,
+          "authored_last_spring": 31.0,
+          "authored_rest_mask": 0,
+          "authored_tip_year": 15.75,
+          "id": "main:50/ledger-1200",
+          "ledger_row_base": 1200,
+          "source_row_zero_based": 50
+        },
+        {
+          "anchor_local_m": [
+            -0.31066131591796875,
+            -1.4442048072814941,
+            6.554704666137695
+          ],
+          "authored_axis": [
+            0.8387399315834045,
+            -0.1116410344839096,
+            3.5436253547668457
+          ],
+          "authored_casing_form_index": 1,
+          "authored_cup_form_index": 2,
+          "authored_day_bounds": [
+            53.13278579711914,
+            89.17115783691406
+          ],
+          "authored_first_spring": 14.900466918945312,
+          "authored_flower_number_field": 1157,
+          "authored_last_spring": 31.0,
+          "authored_rest_mask": 0,
+          "authored_tip_year": 14.75,
+          "id": "main:1157/ledger-27768",
+          "ledger_row_base": 27768,
+          "source_row_zero_based": 1157
+        }
+      ],
+      "cup_owner_mesh_graph": [
+        "Flower • before leaves",
+        "Flower • before leaves • anchors",
+        "Flower • before leaves • When the Cup Leaves the Tree"
+      ],
+      "first_ledger_base": 0,
+      "last_ledger_base": 43080,
+      "ledger_stride": 24,
+      "pair_field_sha256": {
+        "axis": "16eb54e0b2d8682fa12538eac6352a52c3c74fcd6d7afab0c4a3927ac6c8f921",
+        "end": "dc4fd1aba395cb1cb75fe8bb1ad2399fe83f06817991b1fda2a56b4ba586d53f",
+        "position": "925469fed3ccdd289b3aa544ecbff3febecea06fb9d3fffa3f9d8cd3b2d72854",
+        "rest seasons": "681dd3cefa10c4754ce68d249028478cd61a39d16a131c5f66a7883b120aa8b9",
+        "start": "43d9fde8869dbc6736aeb84319c349a55b1c1abbdd46cf7720d228550a2d75d6"
+      },
+      "paired_points": 1796,
+      "point_plus_id_sha256": "9f5547934b839cba01cc0df0c160e260a99d33289ebc5c742cd428ba9337b591"
+    },
+    {
+      "bank": "side",
+      "bud_owner_mesh_graph": [
+        "Field / Spur casings",
+        "Field / Spur casings • stations",
+        "Field / Spur casings • maturation • Two Winter Buds"
+      ],
+      "candidates": [
+        {
+          "anchor_local_m": [
+            -0.5234115719795227,
+            -1.6078170537948608,
+            5.416638374328613
+          ],
+          "authored_axis": [
+            0.39295732975006104,
+            -0.31125882267951965,
+            2.912885904312134
+          ],
+          "authored_casing_form_index": 5,
+          "authored_cup_form_index": 14,
+          "authored_day_bounds": [
+            69.80742645263672,
+            97.58951568603516
+          ],
+          "authored_first_spring": 15.013811111450195,
+          "authored_flower_number_field": 100,
+          "authored_last_spring": 31.0,
+          "authored_rest_mask": 0,
+          "authored_tip_year": 14.760000228881836,
+          "id": "side:100/ledger-45504",
+          "ledger_row_base": 45504,
+          "source_row_zero_based": 100
+        }
+      ],
+      "cup_owner_mesh_graph": [
+        "Field / Side flowers",
+        "Field / Side flowers • stations",
+        "Flower • before leaves • When the Cup Leaves the Tree"
+      ],
+      "first_ledger_base": 43104,
+      "last_ledger_base": 175488,
+      "ledger_stride": 24,
+      "pair_field_sha256": {
+        "axis": "5729923366a24793f40fdf14178a0fef3174b4629fa04438cd3eb36750a20dc9",
+        "end": "dbf7173c63460640be9531e129707820d43e8fb3c9c7708a260a4be05a88eb14",
+        "position": "dbf6790fa50027a461151ea296623ffca3c787c13efc6b3b6ed5fec4c53759e1",
+        "rest seasons": "66156884fa700415977da6f220d5d23ae43a11ee463f1e4b6a35fa2033efdcad",
+        "start": "ae7eaa468bcdb4b1d50e9e41462460a2491200f025788dd24dd615f7fd9a1ab4"
+      },
+      "paired_points": 5517,
+      "point_plus_id_sha256": "3a2a20dd0b9cc12bf7395f092fdbd2d77d161e31265e0272448fe2350b3f3785"
+    }
+  ],
+  "frame_markers": {
+    "25 · Cup season": 9616,
+    "25 · Midwinter": 9540,
+    "Falling tepals": 9631,
+    "First leaves": 9651,
+    "Full cups": 9615,
+    "Opening flowers": 9607,
+    "Pink through the casing": 9596
+  },
+  "held": {
+    "aperture_or_visibility": "not evaluated",
+    "frame": 9615,
+    "native_attachment": "not proven in either candidate pose",
+    "site_activation": "not evaluated",
+    "visual_output": "none"
+  },
+  "pair_identity": "Unique byte-identical position+axis in same row per bank; start/end/rest seasons also bit-identical.",
+  "paired_bank_fingerprint_encoding": "SHA-256 of position bytes || axis bytes || cup Ledger row bytes || cup Flower number bytes, in authored row order.",
+  "paired_sites": 7313,
+  "parent": {
+    "bytes": 103964138,
+    "camera": "First Wood • orchard",
+    "commit": "e61e1e44f10e8cec011ff05e6fff7f66e6aea969",
+    "git_blob": "fe4bbe439e58b1a793a4e696d2ec31e64f81e1a4",
+    "scene": "01 • Magnolia | Orchard",
+    "sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7"
+  },
+  "prior_native_reference": {
+    "bud_parts": 6523,
+    "flower_parts": 0,
+    "frame": 9564,
+    "identity_caution": "Dense emitted persistent_id ranks (0..1793 and 0..4728) are not source row indices. No candidate is identified in the existing f9564 native table by rank.",
+    "live_leaf_parts": 0,
+    "main_bank_parts": 1794,
+    "native_bud_table_receipt_sha256": "3dc8f4572a1578765ae326ab0caa9aa19d422fc20dc2ff692da7d53f85577c39",
+    "native_bud_table_sha256": "676e1d88af2b123140ec0066ae3162d889fb7e2c764824f8b5a5cf6632cc8c81",
+    "native_closure_log_sha256": "5cea892b77864fbefb0e037a3f9e4d99a592fe3ad7690326c9edc94e98b494a3",
+    "scope": "Separate original Blender 4.3.2 VIEWPORT geometry capture; not replayed by this source verifier.",
+    "side_bank_parts": 4729,
+    "stage": "Dormant in the captured Orchard closure"
+  },
+  "schema": "anuxeve.magnolia.orchard-authored-station-ledger.v1",
+  "scope": "Authored POINT correspondence and calendar only. Not counts of flowers or evaluated flowering, contact, or visibility.",
+  "shared_subsequent_authored_group": "R9 Magnolia | orchard | protected collar"
+}
