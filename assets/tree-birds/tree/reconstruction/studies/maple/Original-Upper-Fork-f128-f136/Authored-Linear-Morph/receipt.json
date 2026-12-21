@@ -1,0 +1,45 @@
+{
+  "scope": "Four original Maple upper-fork wood actors, published f128-to-f136 pre-modifier shape keys. Original scene clock and saved LINEAR relative-key curves. No foliage, terrain, native modifier replay, evaluated contact, camera visibility, rendering, or application claim.",
+  "master_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "pair_sha256": "1248ccb3e5842591d09518a22859941f47ad4fc0efa496799be67e4c1e95e03f",
+  "f132_sha256": "2c8d7dfa110f73b1ccf1878e60ee866364f1245d25b7ef078c19124d77c59af2",
+  "fps": 18,
+  "frame_range": [
+    128,
+    136
+  ],
+  "duration_exact_rational_s": "4/9",
+  "duration_glb_f32_s": 0.4444444477558136,
+  "actors": [
+    {
+      "actor": "Where the Wing Fell | Inherited shaft 69992a4c7c551935773bc78c",
+      "vertices": 192,
+      "triangles": 380,
+      "endpoint_max_positional_rounding_um": 0.0,
+      "midpoint_max_positional_rounding_um": 0.029802322387695312
+    },
+    {
+      "actor": "Where the Wing Fell | Inherited shaft 21eb96442b45c2013317a22b",
+      "vertices": 192,
+      "triangles": 380,
+      "endpoint_max_positional_rounding_um": 0.0,
+      "midpoint_max_positional_rounding_um": 0.03003425057343598
+    },
+    {
+      "actor": "Where the Wing Fell | Inherited shaft 2a5dfea0f101c753481dac3d",
+      "vertices": 192,
+      "triangles": 380,
+      "endpoint_max_positional_rounding_um": 0.0,
+      "midpoint_max_positional_rounding_um": 0.030091953317455036
+    },
+    {
+      "actor": "Where the Wing Fell | Inherited shaft 2e31c1cfebe2b7ef5cd29819",
+      "vertices": 192,
+      "triangles": 380,
+      "endpoint_max_positional_rounding_um": 0.0,
+      "midpoint_max_positional_rounding_um": 0.030264401453122352
+    }
+  ],
+  "glb_bytes": 52836,
+  "glb_sha256": "08e8b3059b29c30f889e957aeeeeaab9aa7110084f6a8fd218ff38339e423c21"
+}
