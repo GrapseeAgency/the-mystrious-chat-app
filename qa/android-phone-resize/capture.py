@@ -175,6 +175,28 @@ def snap(q,out,tag,expected,shown):
             "dimensionsPx":expected,"composerBoundsPx":bounds,"ime":ime_after,
             "capturedAtUtc":datetime.now(timezone.utc).isoformat()}
 
+def prepare_fresh_offline_home(q,recovery):
+    if adb("shell","getprop","ro.kernel.qemu").strip()!="1" or not adb("get-serialno").strip().startswith("emulator-"):
+        raise RuntimeError("Fixture reset not allowed without disposable emulator.")
+    q.wait_boot()
+    entry="Enter demo as Anuxeve Demo"
+    ready="Open group Field Notes Crew"
+    for attempt in range(2):
+        assert adb("shell","pm","clear",PKG).strip()=="Success"
+        q.launch_native()
+        q.startup(entry,timeout=105)
+        q.tap(entry)
+        # Do not repeatedly detach and reattach UiAutomation during initial Room seeding.
+        time.sleep(12)
+        try:
+            q.startup(ready,timeout=150)
+            return
+        except AssertionError as error:
+            if attempt or recovery["used"] or "Startup did not reach "+ready not in str(error) or "Opening demo" not in str(error):
+                raise
+            recovery["used"]=True
+            print("Synthetic offline enrollment stayed on Opening demo; one bounded reset on disposable emulator.",flush=True)
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--apk-sha256",required=True)
     ap.add_argument("--source",type=pathlib.Path,required=True);ap.add_argument("--output",type=pathlib.Path,required=True)
@@ -206,12 +228,14 @@ def main():
         tmp=args.output/"receipt.tmp"
         tmp.write_text(json.dumps(manifest,indent=2)+"\n")
         tmp.replace(args.output/"receipt.json")
+    recovery={"used":False}
     for label,(width,height,density) in CASES.items():
         adb("shell","wm","size",f"{width}x{height}"); adb("shell","wm","density",str(density))
         adb("shell","settings","put","system","font_scale","1.0")
         adb("shell","settings","put","system","accelerometer_rotation","0")
         adb("shell","settings","put","system","user_rotation","0")
-        q.prepare_fresh_home()
+        print(f"{label}: enrolling the isolated offline fixture.",flush=True)
+        prepare_fresh_offline_home(q,recovery)
         wait_ime(False)
         q.tap("Open group Field Notes Crew")
         print(f"{label}: verifying native composer and restored unsent draft.",flush=True)
