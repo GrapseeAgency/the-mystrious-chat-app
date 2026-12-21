@@ -555,7 +555,10 @@ internal fun MirrorSpotlightOverlay(
                                                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                     var keep = false
                                                     when (row) {
-                                                        is RRecent -> query = row.text
+                                                        is RRecent -> {
+                                                            query = row.text
+                                                            keep = true
+                                                        }
                                                         is RAction -> {
                                                             keep = row.action.keepOpen
                                                             if (!keep && q.isNotBlank()) spotPushRecent(context, q)
