@@ -32,7 +32,7 @@ class ShareInActivity : ComponentActivity() {
         if (action == Intent.ACTION_SEND && type != null) {
             when {
                 type == "text/plain" ->
-                    text = intent.getStringExtra(Intent.EXTRA_TEXT)
+                    text = incomingPlainText(intent)
                 type.startsWith("image/") || type in DOCUMENT_MIMES ->
                     stream = if (Build.VERSION.SDK_INT >= 33) {
                         intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
@@ -59,6 +59,12 @@ class ShareInActivity : ComponentActivity() {
     }
 
     companion object {
+        /** Android sends EXTRA_TEXT as CharSequence, including styled selections. */
+        internal fun incomingPlainText(intent: Intent): String? {
+            if (intent.action != Intent.ACTION_SEND || intent.type != "text/plain") return null
+            return intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()
+        }
+
         internal fun forwardIntent(context: android.content.Context, text: String?, stream: Uri?): Intent =
             Intent(context, MainActivity::class.java).apply {
                 action = ACTION_SHARE_IN
