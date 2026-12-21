@@ -1,0 +1,45 @@
+{
+  "asset": "Wisteria-Mature-Cedar-Original-Shader-Graphs-On-Portable-Cages.blend",
+  "byte_length": 661028,
+  "sha256": "7c1077cabcae32fb372da82148f39ffa2e70bb03d8298e9b03ce43a928d181cf",
+  "input_glb_sha256": "d8c6724f261f56ef753c5298222eb9464b8823bb26dc243b106e75d8f5e4e1f6",
+  "original_ledger_sha256": "222e7d8e3ee4ec00507b9ade889e699826ec35f8f49cb01950de431f1e35575f",
+  "non_socket_controls_sha256": "4af62a1890ab158d2fc2625ac192a4633b45d26922bd391e8e89018c22cfbfe4",
+  "cedar_mesh_members": 32,
+  "role_counts": {
+    "Fujidana · rain-dark cedar": 26,
+    "Fujidana · split cedar end": 6
+  },
+  "roles": {
+    "Fujidana · rain-dark cedar": {
+      "nodes": 7,
+      "links": 7,
+      "exact_saved_socket_defaults": 51,
+      "exact_noise_mapping_and_enabled_controls": true
+    },
+    "Fujidana · split cedar end": {
+      "nodes": 7,
+      "links": 7,
+      "exact_saved_socket_defaults": 51,
+      "exact_noise_mapping_and_enabled_controls": true
+    }
+  },
+  "exact_portable_cage_positions_indices_transforms": true,
+  "serialized_path_fields": {
+    "render": {
+      "bytes": 1024,
+      "sha256": "175caf2af98b09b4f436c275f9acb1ef59afb0e42f56536734e8d8d3199e0178",
+      "benign_count": 1020
+    },
+    "file_browser": {
+      "bytes": 1090,
+      "sha256": "91f36fd9a17732f8e5c10f1dde56c81a4622f1372d0209fc634d5852ce0b7bc1",
+      "benign_count": 1086
+    }
+  },
+  "whole_file_private_pattern_scan": true,
+  "original_master_opened": false,
+  "rendered": false,
+  "cold_reopened": false,
+  "scope": "exact reconstructed shader controls on standalone portable cages, not original modifier/coordinate or render parity"
+}

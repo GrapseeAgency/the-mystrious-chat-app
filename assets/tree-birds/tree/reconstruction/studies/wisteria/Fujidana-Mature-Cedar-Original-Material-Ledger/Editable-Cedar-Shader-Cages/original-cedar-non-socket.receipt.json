@@ -1,0 +1,205 @@
+{
+  "source_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "exact_public_ledger_sha256": "222e7d8e3ee4ec00507b9ade889e699826ec35f8f49cb01950de431f1e35575f",
+  "cedar_non_socket_original_le_bits": {
+    "Fujidana · rain-dark cedar": {
+      "material_non_socket_bits": {
+        "flag": "0000",
+        "surface_render_method": "00",
+        "displacement_method": "00",
+        "thickness_mode": "00",
+        "blend_flag": "40",
+        "volume_intersection_method": "00",
+        "inflate_bounds": "00000000",
+        "alpha_threshold": "0000003f",
+        "refract_depth": "00000000"
+      },
+      "nodes": {
+        "ShaderNodeBsdfPrincipled": {
+          "flag": "03000100",
+          "custom1": "0400",
+          "custom2": "0400",
+          "custom3": "00000000",
+          "custom4": "00000000"
+        },
+        "ShaderNodeOutputMaterial": {
+          "flag": "53000100",
+          "custom1": "0000",
+          "custom2": "0000",
+          "custom3": "00000000",
+          "custom4": "00000000"
+        },
+        "ShaderNodeTexCoord": {
+          "flag": "03000100",
+          "custom1": "0000",
+          "custom2": "0000",
+          "custom3": "00000000",
+          "custom4": "00000000"
+        },
+        "ShaderNodeVectorMath": {
+          "flag": "03000100",
+          "custom1": "0200",
+          "custom2": "0000",
+          "custom3": "00000000",
+          "custom4": "00000000"
+        },
+        "ShaderNodeTexNoise": {
+          "flag": "03000100",
+          "custom1": "0000",
+          "custom2": "0000",
+          "custom3": "00000000",
+          "custom4": "00000000"
+        },
+        "ShaderNodeValToRGB": {
+          "flag": "03000100",
+          "custom1": "0000",
+          "custom2": "0000",
+          "custom3": "00000000",
+          "custom4": "00000000"
+        },
+        "ShaderNodeBump": {
+          "flag": "03000100",
+          "custom1": "0000",
+          "custom2": "0000",
+          "custom3": "00000000",
+          "custom4": "00000000"
+        }
+      },
+      "tree_flags_bits": {
+        "flag": "00000000",
+        "type": "00000000",
+        "execution_mode": "00000000",
+        "precision": "00000000"
+      },
+      "noise_control_bits": {
+        "dimensions": "03000000",
+        "type": "01",
+        "normalize": "01"
+      },
+      "noise_mapping_bits": {
+        "loc": "000000000000000000000000",
+        "rot": "000000000000000000000000",
+        "size": "0000803f0000803f0000803f",
+        "flag": "00000000",
+        "projx": "01",
+        "projy": "02",
+        "projz": "03",
+        "mapping": "00",
+        "type": "00000000",
+        "mat": "0000803f000000000000000000000000000000000000803f000000000000000000000000000000000000803f000000000000000000000000000000000000803f",
+        "min": "000000000000000000000000",
+        "max": "0000803f0000803f0000803f"
+      },
+      "noise_legacy_color_mapping_bits": {
+        "bright": "0000803f",
+        "contrast": "0000803f",
+        "saturation": "0000803f",
+        "flag": "00000000",
+        "blend_color": "cdcc4c3fcdcc4c3fcdcc4c3f",
+        "blend_factor": "00000000",
+        "blend_type": "00000000"
+      },
+      "noise_legacy_disabled_color_ramp_sha256": "676216ddb8bac5e6fff2a9aa632db7ee4500a088767e7b3020669b2b33e3343a"
+    },
+    "Fujidana · split cedar end": {
+      "material_non_socket_bits": {
+        "flag": "0000",
+        "surface_render_method": "00",
+        "displacement_method": "00",
+        "thickness_mode": "00",
+        "blend_flag": "40",
+        "volume_intersection_method": "00",
+        "inflate_bounds": "00000000",
+        "alpha_threshold": "0000003f",
+        "refract_depth": "00000000"
+      },
+      "nodes": {
+        "ShaderNodeBsdfPrincipled": {
+          "flag": "03000100",
+          "custom1": "0400",
+          "custom2": "0400",
+          "custom3": "00000000",
+          "custom4": "00000000"
+        },
+        "ShaderNodeOutputMaterial": {
+          "flag": "53000100",
+          "custom1": "0000",
+          "custom2": "0000",
+          "custom3": "00000000",
+          "custom4": "00000000"
+        },
+        "ShaderNodeTexCoord": {
+          "flag": "03000100",
+          "custom1": "0000",
+          "custom2": "0000",
+          "custom3": "00000000",
+          "custom4": "00000000"
+        },
+        "ShaderNodeVectorMath": {
+          "flag": "03000100",
+          "custom1": "0200",
+          "custom2": "0000",
+          "custom3": "00000000",
+          "custom4": "00000000"
+        },
+        "ShaderNodeTexNoise": {
+          "flag": "03000100",
+          "custom1": "0000",
+          "custom2": "0000",
+          "custom3": "00000000",
+          "custom4": "00000000"
+        },
+        "ShaderNodeValToRGB": {
+          "flag": "03000100",
+          "custom1": "0000",
+          "custom2": "0000",
+          "custom3": "00000000",
+          "custom4": "00000000"
+        },
+        "ShaderNodeBump": {
+          "flag": "03000100",
+          "custom1": "0000",
+          "custom2": "0000",
+          "custom3": "00000000",
+          "custom4": "00000000"
+        }
+      },
+      "tree_flags_bits": {
+        "flag": "00000000",
+        "type": "00000000",
+        "execution_mode": "00000000",
+        "precision": "00000000"
+      },
+      "noise_control_bits": {
+        "dimensions": "03000000",
+        "type": "01",
+        "normalize": "01"
+      },
+      "noise_mapping_bits": {
+        "loc": "000000000000000000000000",
+        "rot": "000000000000000000000000",
+        "size": "0000803f0000803f0000803f",
+        "flag": "00000000",
+        "projx": "01",
+        "projy": "02",
+        "projz": "03",
+        "mapping": "00",
+        "type": "00000000",
+        "mat": "0000803f000000000000000000000000000000000000803f000000000000000000000000000000000000803f000000000000000000000000000000000000803f",
+        "min": "000000000000000000000000",
+        "max": "0000803f0000803f0000803f"
+      },
+      "noise_legacy_color_mapping_bits": {
+        "bright": "0000803f",
+        "contrast": "0000803f",
+        "saturation": "0000803f",
+        "flag": "00000000",
+        "blend_color": "cdcc4c3fcdcc4c3fcdcc4c3f",
+        "blend_factor": "00000000",
+        "blend_type": "00000000"
+      },
+      "noise_legacy_disabled_color_ramp_sha256": "676216ddb8bac5e6fff2a9aa632db7ee4500a088767e7b3020669b2b33e3343a"
+    }
+  },
+  "statement": "static stored non-socket controls, not visual, runtime or complete scene parity"
+}
