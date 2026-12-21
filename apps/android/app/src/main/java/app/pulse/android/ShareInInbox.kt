@@ -62,8 +62,13 @@ object ShareInInbox {
         return entry
     }
 
-    fun load(context: Context): List<Entry> =
-        dir(context).listFiles { f -> f.name.endsWith(".json") }?.mapNotNull { f ->
+    // Materialize only the oldest pending entry. Each decoded payload can be large.
+    fun oldest(context: Context): Entry? = pending(context).minByOrNull { it.receivedAt }
+
+    fun load(context: Context): List<Entry> = pending(context).sortedBy { it.receivedAt }.toList()
+
+    private fun pending(context: Context): Sequence<Entry> =
+        dir(context).listFiles { f -> f.name.endsWith(".json") }.orEmpty().asSequence().mapNotNull { f ->
             try {
                 if (!f.isFile || f.length() !in 1L..MAX_ENTRY_BYTES) return@mapNotNull null
                 val json = JSONObject(f.readText())
@@ -82,7 +87,7 @@ object ShareInInbox {
                     fileSize = if (json.isNull("fileSize")) null else json.getLong("fileSize"),
                     receivedAt = json.getLong("receivedAt"))
             } catch (_: Exception) { null }
-        }?.sortedBy { it.receivedAt } ?: emptyList()
+        }
 
     /** Consumption: only a durable queue success or an explicit remove consumes an entry. */
     fun remove(context: Context, id: String) {

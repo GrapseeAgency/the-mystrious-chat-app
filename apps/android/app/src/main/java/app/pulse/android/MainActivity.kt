@@ -281,7 +281,10 @@ class MainActivity : FragmentActivity() {
     private val deepLinks = MutableStateFlow<ExternalLinkRequest?>(null)
 
     /** R10-a - the share-in payload forwarded by ShareInActivity (null = none). */
-    private val shareIn = MutableStateFlow<ShareInPayload?>(null)
+    private val shareInPresentation = ShareInPresentation(
+        idOf = ShareInPayload::id,
+        readOldest = { ShareInInbox.oldest(applicationContext)?.let(ShareInPayload::from) },
+    )
 
     /** R10-a - launcher-shortcut tab/action requests (null = none pending). */
     private val shortcutRequest = MutableStateFlow<ShortcutRequest?>(null)
@@ -404,11 +407,7 @@ class MainActivity : FragmentActivity() {
         if (savedInstanceState == null) handleIntent(intent)
         // R42 - a pending external share from a previous process death
         // re-opens its picker sheet (its bytes/text live in the inbox).
-        if (shareIn.value == null) {
-            ShareInInbox.load(this).firstOrNull()?.let { entry ->
-                shareIn.value = ShareInPayload.from(entry)
-            }
-        }
+        recoverPendingShare()
         // True edge-to-edge with NO system scrims: the app surface (ambient field)
         // shows behind the status bar AND the navigation bar - the default
         // enableEdgeToEdge() nav scrim is what painted a gray band over the dock.
@@ -432,17 +431,11 @@ class MainActivity : FragmentActivity() {
                 // R10-a - lock gate + share-in + shortcut requests.
                 appLock = appLock,
                 onRequestUnlock = { appLock.presentPrompt(this) },
-                shareInFlow = shareIn,
-                onConsumeShareIn = { id -> val current = shareIn.value; if (current?.id == id) shareIn.compareAndSet(current, null) },
+                shareInFlow = shareInPresentation.current,
+                onConsumeShareIn = { id -> shareInPresentation.dismiss(id) },
                 // R42 - only a durable queue success or an explicit remove consumes an inbox entry.
-                onShareConsumed = { id ->
-                    ShareInInbox.remove(this, id)
-                    shareIn.value = ShareInInbox.load(this).firstOrNull()?.let { ShareInPayload.from(it) }
-                },
-                onShareRemoved = { id ->
-                    ShareInInbox.remove(this, id)
-                    shareIn.value = ShareInInbox.load(this).firstOrNull()?.let { ShareInPayload.from(it) }
-                },
+                onShareConsumed = ::retireShareIn,
+                onShareRemoved = ::retireShareIn,
                 shortcutFlow = shortcutRequest,
                 onConsumeShortcut = { shortcutRequest.value = null },
             )
@@ -453,6 +446,17 @@ class MainActivity : FragmentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         handleIntent(intent)
+    }
+
+    private fun recoverPendingShare() {
+        lifecycleScope.launch { shareInPresentation.restore() }
+    }
+
+    private fun retireShareIn(id: String) {
+        // Preserve immediate consumption; only the expensive lookup is asynchronous.
+        ShareInInbox.remove(applicationContext, id)
+        shareInPresentation.dismiss(id)
+        recoverPendingShare()
     }
 
     /**
@@ -467,7 +471,7 @@ class MainActivity : FragmentActivity() {
             }
             // An arriving share must not replace the picker while another
             // entry is being sent. It remains in the durable inbox instead.
-            shareIn.compareAndSet(null, ShareInPayload.from(entry))
+            shareInPresentation.presentNew(ShareInPayload.from(entry))
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (_: Exception) {
