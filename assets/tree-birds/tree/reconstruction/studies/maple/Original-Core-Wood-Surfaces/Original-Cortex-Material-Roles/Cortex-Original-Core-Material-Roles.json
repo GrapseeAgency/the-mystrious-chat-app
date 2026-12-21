@@ -1,0 +1,738 @@
+{
+  "scope": "Original stored resident core material assignment and raw parameter ledger; no change to either source model. No baked shader, material parity, rendering, age evaluation or app claim.",
+  "source_archive_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "core_portable_commit": "9e6715de1425be14e092fb7f4b8a475b12bf4279",
+  "core_portable_sha256": "1922a0fe7c07aada99c63c5dc952f929152818625f6340b05f78fc038748d010",
+  "selector": {
+    "core_portable_default_scene": 0,
+    "node_index_range_inclusive": [
+      0,
+      2888
+    ],
+    "role_index": 0,
+    "source_actor_ids_sha256_ascii_nul_delimited_in_node_order": "712c7e4facfe99ad6091cf5c88e915ba76693561560a13e50695f032671ce357",
+    "actor_count": 2889,
+    "original_polygons": 476034,
+    "portable_fan_triangles": 1021404
+  },
+  "roles": [
+    {
+      "role": "Cortex | fine juvenile grain; no mature fissures",
+      "source_mesh_material_slot": 0,
+      "object_overrides": false,
+      "material_index_layer_present": false,
+      "absent_face_index_default": 0,
+      "saved_display_rgba": [
+        0.125,
+        0.0689999982714653,
+        0.041999999433755875,
+        1.0
+      ],
+      "saved_display_parameters": {
+        "roughness": 0.4000000059604645,
+        "metallic": 0.0,
+        "spec": 0.5
+      },
+      "node_shading_enabled": true,
+      "display_swatches_are_not_shader_base_color": true
+    }
+  ],
+  "raw_shader": {
+    "nodes": 157,
+    "links": 209,
+    "surface_output_link": [
+      "Principled BSDF",
+      "BSDF",
+      "Material Output",
+      "Surface"
+    ],
+    "principled_inputs": [
+      [
+        "A darker pore",
+        "Color",
+        "Principled BSDF",
+        "Base Color"
+      ],
+      [
+        "Submillimetre rim",
+        "Normal",
+        "Principled BSDF",
+        "Normal"
+      ]
+    ],
+    "ramps": [
+      {
+        "node": "Color Ramp",
+        "modes_native_integers": [
+          0,
+          0,
+          0
+        ],
+        "stops_position_rgba": [
+          [
+            0.0,
+            0.5,
+            0.47999998927116394,
+            0.4399999976158142,
+            1.0
+          ],
+          [
+            1.0,
+            1.350000023841858,
+            1.2799999713897705,
+            1.2000000476837158,
+            1.0
+          ]
+        ],
+        "incoming": [
+          [
+            "Noise Texture",
+            "Fac",
+            "Color Ramp",
+            "Fac"
+          ]
+        ],
+        "outgoing": [
+          [
+            "Color Ramp",
+            "Color",
+            "Mix (Legacy).001",
+            "Color2"
+          ]
+        ]
+      },
+      {
+        "node": "Cortex · field colours",
+        "modes_native_integers": [
+          1,
+          0,
+          0
+        ],
+        "stops_position_rgba": [
+          [
+            0.20999999344348907,
+            0.03200000151991844,
+            0.024000000208616257,
+            0.020999999716877937,
+            1.0
+          ],
+          [
+            0.3959999978542328,
+            0.06800000369548798,
+            0.0560000017285347,
+            0.04399999976158142,
+            1.0
+          ],
+          [
+            0.5049999952316284,
+            0.12700000405311584,
+            0.10599999874830246,
+            0.0860000029206276,
+            1.0
+          ],
+          [
+            0.6150000095367432,
+            0.17800000309944153,
+            0.1599999964237213,
+            0.1289999932050705,
+            1.0
+          ],
+          [
+            0.7900000214576721,
+            0.26100000739097595,
+            0.23499999940395355,
+            0.17499999701976776,
+            1.0
+          ]
+        ],
+        "incoming": [
+          [
+            "Cinnamon and pewter",
+            "Fac",
+            "Cortex · field colours",
+            "Fac"
+          ]
+        ],
+        "outgoing": [
+          [
+            "Cortex · field colours",
+            "Color",
+            "Pale leaf-green skin",
+            "Color1"
+          ]
+        ]
+      },
+      {
+        "node": "Lichen · isolated patches",
+        "modes_native_integers": [
+          1,
+          0,
+          0
+        ],
+        "stops_position_rgba": [
+          [
+            0.5860000252723694,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.6499999761581421,
+            0.4399999976158142,
+            0.4399999976158142,
+            0.4399999976158142,
+            1.0
+          ],
+          [
+            0.6690000295639038,
+            0.8100000023841858,
+            0.8100000023841858,
+            0.8100000023841858,
+            1.0
+          ]
+        ],
+        "incoming": [
+          [
+            "Dappled lichen",
+            "Fac",
+            "Lichen · isolated patches",
+            "Fac"
+          ]
+        ],
+        "outgoing": [
+          [
+            "Lichen · isolated patches",
+            "Color",
+            "Pale leaf-green skin",
+            "Fac"
+          ]
+        ]
+      },
+      {
+        "node": "Scattered lenticels",
+        "modes_native_integers": [
+          1,
+          0,
+          0
+        ],
+        "stops_position_rgba": [
+          [
+            0.6150000095367432,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.6700000166893005,
+            0.6600000262260437,
+            0.6600000262260437,
+            0.6600000262260437,
+            1.0
+          ],
+          [
+            0.7059999704360962,
+            0.7699999809265137,
+            0.7699999809265137,
+            0.7699999809265137,
+            1.0
+          ]
+        ],
+        "incoming": [
+          [
+            "Bark · pores",
+            "Fac",
+            "Scattered lenticels",
+            "Fac"
+          ]
+        ],
+        "outgoing": [
+          [
+            "Scattered lenticels",
+            "Color",
+            "Pale lips on older bark",
+            "Fac"
+          ],
+          [
+            "Scattered lenticels",
+            "Color",
+            "Raised pores",
+            "Height"
+          ]
+        ]
+      },
+      {
+        "node": "Polished spring shoots",
+        "modes_native_integers": [
+          0,
+          0,
+          0
+        ],
+        "stops_position_rgba": [
+          [
+            0.28999999165534973,
+            0.06700000166893005,
+            0.08699999749660492,
+            0.01899999938905239,
+            1.0
+          ],
+          [
+            0.5019999742507935,
+            0.1809999942779541,
+            0.08399999886751175,
+            0.03099999949336052,
+            1.0
+          ],
+          [
+            0.7099999785423279,
+            0.27900001406669617,
+            0.04600000008940697,
+            0.020999999716877937,
+            1.0
+          ]
+        ],
+        "incoming": [
+          [
+            "Copper and green on young bark",
+            "Fac",
+            "Polished spring shoots",
+            "Fac"
+          ]
+        ],
+        "outgoing": [
+          [
+            "Polished spring shoots",
+            "Color",
+            "Pores | young wood",
+            "Color1"
+          ]
+        ]
+      },
+      {
+        "node": "Soft scales",
+        "modes_native_integers": [
+          1,
+          0,
+          0
+        ],
+        "stops_position_rgba": [
+          [
+            0.25999999046325684,
+            0.017999999225139618,
+            0.013000000268220901,
+            0.009999999776482582,
+            1.0
+          ],
+          [
+            0.4399999976158142,
+            0.07699999958276749,
+            0.057999998331069946,
+            0.04600000008940697,
+            1.0
+          ],
+          [
+            0.5120000243186951,
+            0.1889999955892563,
+            0.16099999845027924,
+            0.11999999731779099,
+            1.0
+          ],
+          [
+            0.5839999914169312,
+            0.22300000488758087,
+            0.20000000298023224,
+            0.17900000512599945,
+            1.0
+          ],
+          [
+            0.7459999918937683,
+            0.34200000762939453,
+            0.3179999887943268,
+            0.22599999606609344,
+            1.0
+          ]
+        ],
+        "incoming": [
+          [
+            "Pewter and ash",
+            "Fac",
+            "Soft scales",
+            "Fac"
+          ]
+        ],
+        "outgoing": [
+          [
+            "Soft scales",
+            "Color",
+            "Weathering on the sleeves",
+            "Color1"
+          ]
+        ]
+      },
+      {
+        "node": "Silver on umber",
+        "modes_native_integers": [
+          1,
+          0,
+          0
+        ],
+        "stops_position_rgba": [
+          [
+            0.25,
+            0.03200000151991844,
+            0.04100000113248825,
+            0.01899999938905239,
+            1.0
+          ],
+          [
+            0.4699999988079071,
+            0.10499999672174454,
+            0.10999999940395355,
+            0.0820000022649765,
+            1.0
+          ],
+          [
+            0.5680000185966492,
+            0.2930000126361847,
+            0.29899999499320984,
+            0.20200000703334808,
+            1.0
+          ],
+          [
+            0.7200000286102295,
+            0.23100000619888306,
+            0.27000001072883606,
+            0.11800000071525574,
+            1.0
+          ]
+        ],
+        "incoming": [
+          [
+            "Cortex | flakes in the older skin",
+            "Fac",
+            "Silver on umber",
+            "Fac"
+          ]
+        ],
+        "outgoing": [
+          [
+            "Silver on umber",
+            "Color",
+            "Lichen follows the growing sleeve",
+            "Color2"
+          ]
+        ]
+      },
+      {
+        "node": "Silver-grey bark",
+        "modes_native_integers": [
+          1,
+          0,
+          0
+        ],
+        "stops_position_rgba": [
+          [
+            0.27300000190734863,
+            0.05999999865889549,
+            0.05000000074505806,
+            0.04399999976158142,
+            1.0
+          ],
+          [
+            0.414000004529953,
+            0.11500000208616257,
+            0.10700000077486038,
+            0.08799999952316284,
+            1.0
+          ],
+          [
+            0.5299999713897705,
+            0.16599999368190765,
+            0.1679999977350235,
+            0.1509999930858612,
+            1.0
+          ],
+          [
+            0.5889999866485596,
+            0.2150000035762787,
+            0.2070000022649765,
+            0.18799999356269836,
+            1.0
+          ],
+          [
+            0.7799999713897705,
+            0.24199999868869781,
+            0.22699999809265137,
+            0.19499999284744263,
+            1.0
+          ]
+        ],
+        "incoming": [
+          [
+            "Stem | folded skin",
+            "Fac",
+            "Silver-grey bark",
+            "Fac"
+          ]
+        ],
+        "outgoing": [
+          [
+            "Silver-grey bark",
+            "Color",
+            "Earth stains the collar",
+            "Color1"
+          ]
+        ]
+      },
+      {
+        "node": "Old low flutes",
+        "modes_native_integers": [
+          1,
+          0,
+          0
+        ],
+        "stops_position_rgba": [
+          [
+            0.23999999463558197,
+            0.03400000184774399,
+            0.04100000113248825,
+            0.017000000923871994,
+            1.0
+          ],
+          [
+            0.4650000035762787,
+            0.07100000232458115,
+            0.08900000154972076,
+            0.027000000700354576,
+            1.0
+          ],
+          [
+            0.5799999833106995,
+            0.14300000667572021,
+            0.14900000393390656,
+            0.050999999046325684,
+            1.0
+          ],
+          [
+            0.7900000214576721,
+            0.23999999463558197,
+            0.22100000083446503,
+            0.07800000160932541,
+            1.0
+          ]
+        ],
+        "incoming": [
+          [
+            "Stem | low moss",
+            "Fac",
+            "Old low flutes",
+            "Fac"
+          ]
+        ],
+        "outgoing": [
+          [
+            "Old low flutes",
+            "Color",
+            "Moss in the shade",
+            "Color2"
+          ]
+        ]
+      }
+    ],
+    "literal_RGB_nodes": [
+      {
+        "node": "RGB",
+        "rgba": [
+          0.10499999672174454,
+          0.0729999989271164,
+          0.04899999871850014,
+          1.0
+        ],
+        "outgoing": [
+          [
+            "RGB",
+            "Color",
+            "Mix (Legacy)",
+            "Color1"
+          ]
+        ]
+      },
+      {
+        "node": "RGB.001",
+        "rgba": [
+          0.09799999743700027,
+          0.12800000607967377,
+          0.05299999937415123,
+          1.0
+        ],
+        "outgoing": [
+          [
+            "RGB.001",
+            "Color",
+            "Mix (Legacy)",
+            "Color2"
+          ]
+        ]
+      }
+    ],
+    "geometry_attribute_nodes": [
+      {
+        "node": "outer_grain",
+        "attribute_name": "outer_grain",
+        "selector_native_integer": 0,
+        "outgoing": [
+          [
+            "outer_grain",
+            "Vector",
+            "Follow the grain",
+            "Vector"
+          ],
+          [
+            "outer_grain",
+            "Vector",
+            "A scatter of pale lichen",
+            "Vector"
+          ],
+          [
+            "outer_grain",
+            "Vector",
+            "Cortex | grey algae",
+            "Vector"
+          ],
+          [
+            "outer_grain",
+            "Vector",
+            "Cortex | flakes in the older skin",
+            "Vector"
+          ],
+          [
+            "outer_grain",
+            "Vector",
+            "Stem | the height of this bark",
+            "Vector"
+          ],
+          [
+            "outer_grain",
+            "Vector",
+            "Stem | rays along the grain",
+            "Vector"
+          ],
+          [
+            "outer_grain",
+            "Vector",
+            "Stem | low moss",
+            "Vector"
+          ],
+          [
+            "outer_grain",
+            "Vector",
+            "Slightly transverse",
+            "Vector"
+          ],
+          [
+            "outer_grain",
+            "Vector",
+            "Patches in still air",
+            "Vector"
+          ],
+          [
+            "outer_grain",
+            "Vector",
+            "Dusting",
+            "Vector"
+          ],
+          [
+            "outer_grain",
+            "Vector",
+            "A shorter axis along the branch",
+            "Vector"
+          ]
+        ]
+      },
+      {
+        "node": "old_arm",
+        "attribute_name": "old_arm",
+        "selector_native_integer": 0,
+        "outgoing": [
+          [
+            "old_arm",
+            "Fac",
+            "Wood and skin",
+            "Value"
+          ]
+        ]
+      },
+      {
+        "node": "Wood | this shoot reached length",
+        "attribute_name": "summer_age",
+        "selector_native_integer": 1,
+        "outgoing": [
+          [
+            "Wood | this shoot reached length",
+            "Fac",
+            "Wood | age of this shoot",
+            "Value_001"
+          ]
+        ]
+      },
+      {
+        "node": "bark_birth",
+        "attribute_name": "bark_birth",
+        "selector_native_integer": 0,
+        "outgoing": [
+          [
+            "bark_birth",
+            "Fac",
+            "Time since extension",
+            "Value_001"
+          ],
+          [
+            "bark_birth",
+            "Fac",
+            "Original stem",
+            "Value"
+          ]
+        ]
+      },
+      {
+        "node": "bark_light",
+        "attribute_name": "bark_light",
+        "selector_native_integer": 0,
+        "outgoing": [
+          [
+            "bark_light",
+            "Fac",
+            "Wine on the sunny side",
+            "Fac"
+          ]
+        ]
+      },
+      {
+        "node": "grey_branch",
+        "attribute_name": "grey_branch",
+        "selector_native_integer": 0,
+        "outgoing": [
+          [
+            "grey_branch",
+            "Fac",
+            "From the sheltered node",
+            "Value"
+          ]
+        ]
+      }
+    ]
+  },
+  "resident_source_point_field_census": {
+    "bark_birth": {
+      "points": 516480,
+      "min": 54.0,
+      "max": 1745.718017578125
+    },
+    "bark_light": {
+      "points": 516480,
+      "min": 0.19095377624034882,
+      "max": 0.9990209341049194
+    }
+  }
+}
