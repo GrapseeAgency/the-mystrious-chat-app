@@ -1,0 +1,89 @@
+{
+  "artifact": {
+    "bytes": 2853,
+    "name": "Yoshino-R11-original-closed-bud-0.ply",
+    "polygon_faces": 108,
+    "roundtrip_xyz_f32_polygon_loops_exact": true,
+    "sha256": "3d90c5a906addec4026738159d055fe157d1c318b405842e6a042841d03a4328",
+    "vertices": 135
+  },
+  "bloom": {
+    "collection": "C | Pedicel and flower templates",
+    "graph": "Yoshino • 03 • Axillary clusters",
+    "index": 8,
+    "owner": "Short shoots | axillary flowers",
+    "pick_instance": true,
+    "reset_children": true,
+    "separate_children": true,
+    "sorted_original_name_at_index": "Cluster 08 | 2 flowers",
+    "template": "Cluster 08 | 2 flowers"
+  },
+  "bud": {
+    "collection": "B | Rosy bud templates",
+    "graph": "Yoshino • 02 • Imbricate buds",
+    "index": 0,
+    "owner": "Short shoots | winter tips",
+    "pick_instance": true,
+    "reset_children": true,
+    "separate_children": true,
+    "sorted_original_name_at_index": "Closed bud 0",
+    "template": "Closed bud 0"
+  },
+  "limits": "Raw first_frame/last_frame are shared authoring fields, not visible bud-open dates. No applied station placement, evaluated occupancy, motion, rendering, or app claim.",
+  "linked_bloom_existing_commit": "01494476c77c58774d739ded7fe72719e7ca5741",
+  "linked_bloom_existing_ply_sha256": "cc78bb2516b1e76315ee97813c3263600e4303c72affeeff7a5c42a72f4769ef",
+  "matched_station": {
+    "internode": 5,
+    "raw_source_attributes": {
+      "first_frame": [
+        172.0
+      ],
+      "internode": [
+        5
+      ],
+      "last_frame": [
+        275.0
+      ],
+      "microclimate": [
+        -0.03178497403860092
+      ],
+      "natural_roll": [
+        0.8277482986450195,
+        0.7574403882026672,
+        -2.813284397125244
+      ],
+      "position": [
+        0.047795649617910385,
+        -0.036713045090436935,
+        0.5515652298927307
+      ],
+      "salt": [
+        0.8382803201675415
+      ],
+      "size_m": [
+        0.812139093875885
+      ],
+      "young_spur_index": [
+        43
+      ]
+    },
+    "young_spur_index": 43,
+    "zero_based_raw_row": 2
+  },
+  "scope": "Exact stored local closed bud and authored same original station as published bloom template; no evaluated time, pose, visibility or attachment",
+  "shared_raw_attributes_sha256": {
+    "first_frame": "1269bb0b59d504509ddf1773152c8ab5d2204793ae01c4e5bbbfe0d62fce2b2b",
+    "internode": "64ac92b230fd97204f10d9b428619460dede66840d172a0f3894ad7a8b42fbf3",
+    "last_frame": "67132d8183dcbb328e6900e50191d0edee9fa31a5f2d997b06cc9dd061c4cf42",
+    "microclimate": "23ece6e979dbc1070a83b438e97b16ca920b6abcfbf4c4ad13823d0044c82fc4",
+    "natural_roll": "a18c92b7d7d853a1933f5ad668081dc3bff90b5c4c04116e52d38b6aafe3f340",
+    "position": "ae5c3794c240c1bd121a41409967cc504dcee76abf32fa554867172923610321",
+    "salt": "5888189488a028c0506af13c796bac6408723c7590c0ae1f60b48c4e12635d09",
+    "size_m": "494ac4a257aae993735c0094556d6b08d2c5c7a49eaf4ec8b2aeb8f324134ef9",
+    "young_spur_index": "c09e5ac961db1e236f9acbbf45605c5ef26db400c0fe9c31ba4caa96fda05897"
+  },
+  "shared_raw_site_count": 11,
+  "source_master_commit": "c1730ce0712c385bc1778e29a13493690ae19f9a",
+  "source_master_sha256": "ebbbd3144909c9a2e656c332afa1f09de75bb9e6333f2da1fbd646edb5fd5053",
+  "stock_order_semantics": "Blender v4.3.2 Collection Info sorts direct entries by name; Instance on Points chooses the wired organ_index."
+}
