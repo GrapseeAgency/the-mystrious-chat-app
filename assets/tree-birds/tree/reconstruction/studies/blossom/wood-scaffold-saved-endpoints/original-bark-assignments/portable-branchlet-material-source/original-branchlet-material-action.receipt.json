@@ -1,0 +1,27 @@
+{
+  "archive": "original-branchlet-material-action.json.gz",
+  "archive_bytes": 34727,
+  "archive_sha256": "af2122140a502d66c369b0e6a0eb0ad293b870332351b251f34f9346cdc9f053",
+  "crucial_hold": "Not a proven cross-runtime material transplant: no stock RNA reconstruction/default parity or evaluated procedural output has been verified.",
+  "decoded_bytes": 1310390,
+  "decoded_sha256": "38107a99830247e8d1fccb104f321a9526c644e083328585f7b41ce1769a0648",
+  "geometry_included": false,
+  "graph_sizes": [
+    [
+      35,
+      43
+    ],
+    [
+      86,
+      120
+    ]
+  ],
+  "key_count": 30,
+  "original_master_sha256": "ebbbd3144909c9a2e656c332afa1f09de75bb9e6333f2da1fbd646edb5fd5053",
+  "reference_clock": [
+    1,
+    1702,
+    24,
+    1
+  ]
+}
