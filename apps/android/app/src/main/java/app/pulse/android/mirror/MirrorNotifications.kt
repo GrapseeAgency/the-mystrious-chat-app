@@ -178,16 +178,21 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
         }
     }
 
-    LaunchedEffect(bound,epoch,after,retry,busy,lifecycle,outgoing){
-        if(busy || lifecycle != androidx.lifecycle.Lifecycle.State.RESUMED)return@LaunchedEffect
+    val focused = noticeWindow.isWindowFocused
+    LaunchedEffect(bound, epoch, after, retry, busy, lifecycle, outgoing, focused, foregroundStamp) {
+        // Focus can change without a lifecycle transition. Start a fresh read
+        // when the window returns instead of polling with an obsolete stamp.
+        if (busy || !focused || lifecycle != androidx.lifecycle.Lifecycle.State.RESUMED) return@LaunchedEffect
         val cursor = after
         val sent = outgoing
         val stamp = foregroundStamp
-        bound.connectionRefreshes().takeWhile { current() && cursor == after && sent == outgoing }.collect {
+        fun ownsRead() = current() && cursor == after && sent == outgoing && pending == null &&
+            stamp == foregroundStamp && noticeWindow.isWindowFocused &&
+            lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+        bound.connectionRefreshes().takeWhile { ownsRead() }.collect {
             val result = if (sent) bound.anuxeveOutgoingSparks(cursor) else bound.anuxeveIncomingSparks(cursor)
             currentCoroutineContext().ensureActive()
-            if (!current() || cursor != after || sent != outgoing || pending != null || stamp != foregroundStamp ||
-                !lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) return@collect
+            if (!ownsRead()) return@collect
             result.fold(onSuccess={page=it;error=null},onFailure={error="Could not refresh connection requests."})
             loading=false
             delay(1500)
