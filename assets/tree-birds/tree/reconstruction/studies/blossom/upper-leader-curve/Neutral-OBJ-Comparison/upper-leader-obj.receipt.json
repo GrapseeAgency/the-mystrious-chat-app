@@ -1,0 +1,82 @@
+{
+  "changed_scion_vertex_ids_zero_based": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54
+  ],
+  "exact_delta_sha256": "8e6acd10028f3f0ad0f24a5b76de1e2dc0f788c8c9dfaaf28f78d62c66b3a524",
+  "files": {
+    "Yoshino-upper-leader-original.obj": {
+      "bytes": 35867,
+      "exact_roundtrip": [
+        {
+          "polygons": 376,
+          "source_object": "TRUNK",
+          "vertex_positions_sha256_f32": "86cc9c1299c999641f24e1b785354833d078cbfd25d1eea16cafe3362338b229",
+          "vertices": 374
+        },
+        {
+          "polygons": 156,
+          "source_object": "Yoshino | first leader integration",
+          "vertex_positions_sha256_f32": "bc7c42f3e7b9a5e261d966c5b48ef1e7d47534857b240c9ff4da432a91f1bcd3",
+          "vertices": 176
+        },
+        {
+          "polygons": 56,
+          "source_object": "Scion | extending apical tip",
+          "vertex_positions_sha256_f32": "b10332fde73bcb96371bfad46490714d664c1083707f0c94d0e2316340532ec1",
+          "vertices": 66
+        }
+      ],
+      "sha256": "a32a5f6dc564a48ec7dc7e3b9471ea71b75381ff4a32547bb87b40ddf0bb2a11"
+    },
+    "Yoshino-upper-leader-v1.obj": {
+      "bytes": 35882,
+      "exact_roundtrip": [
+        {
+          "polygons": 376,
+          "source_object": "TRUNK",
+          "vertex_positions_sha256_f32": "86cc9c1299c999641f24e1b785354833d078cbfd25d1eea16cafe3362338b229",
+          "vertices": 374
+        },
+        {
+          "polygons": 156,
+          "source_object": "Yoshino | first leader integration",
+          "vertex_positions_sha256_f32": "bc7c42f3e7b9a5e261d966c5b48ef1e7d47534857b240c9ff4da432a91f1bcd3",
+          "vertices": 176
+        },
+        {
+          "polygons": 56,
+          "source_object": "Scion | extending apical tip",
+          "vertex_positions_sha256_f32": "c4507c5f6716a16fd5be2bcf196431c413882ea415f30d37edfadb36f65bb3ed",
+          "vertices": 66
+        }
+      ],
+      "sha256": "f99dfbc94c09a539e85ad93eb29e67c8e213c7e79f3aff1c62733759d6792286"
+    }
+  },
+  "position_basis": "unchanged original Blender XYZ; no recentering/rotation/scale",
+  "published_delta_commit": "80c11379ce73337d03941226d0cef2ecec47e619",
+  "scope": "Stored wood cage comparison, not evaluated geometry or material appearance",
+  "source_master_commit": "c1730ce0712c385bc1778e29a13493690ae19f9a",
+  "source_master_sha256": "ebbbd3144909c9a2e656c332afa1f09de75bb9e6333f2da1fbd646edb5fd5053"
+}
