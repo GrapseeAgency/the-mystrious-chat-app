@@ -1,0 +1,5 @@
+# Wisteria: the same spray opens from base toward tip
+
+Two fixed-camera stills of the same original hanging spray: [partial opening, f699](Wisteria-R20-Same-Spray-Partial-Opening-f699.png) and [more open, f726](../One-Hanging-Spray/Wisteria-R20-One-Original-Hanging-Spray.png). Both editable scenes reopened with all 25 native mesh geometries and original per-face material identities. Their active camera, lights, world, settings and study shader inputs match exactly. They share the same intentionally isolated presentation rather than the original whole arbor view.
+
+Among 15 comparable original flowers, the base/middle/tip counts of open forms were 5/1/0 at f699 and 5/5/5 at f726. Native geometry measurements confirm that the base petals had nearly identical shapes while the later sections changed. These are two verified native stages, not continuous animation, a whole seasonal canopy or an app asset. The f726 scene remains unchanged. The f699 save discarded only the default unused zero-user material; the actual active appearance and every assigned face role matched on independent readback. Sources and exact validation are included.
