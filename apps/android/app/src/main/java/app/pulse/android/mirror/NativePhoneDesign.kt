@@ -1,5 +1,12 @@
 package app.pulse.android.mirror
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,6 +20,9 @@ import androidx.compose.ui.layout.LayoutModifier
 import androidx.compose.ui.layout.Measurable
 import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasureScope
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.TextUnitType
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.constrainHeight
@@ -31,10 +41,46 @@ internal object NativePhoneDesign {
     fun albumCorner(actualWidth: Dp, boardWidth: Dp): Dp = albumCornerAtFullSize.dp * (actualWidth / boardWidth)
 }
 
+/** Host module aliases; use on optical paint, not on actual interaction or content. */
+@Composable
+internal fun authoredChromeDp(authored: Float): Dp = app.pulse.ui.pulseAuthoredChromeDp(authored)
+
+@Composable
+internal fun authoredChromeSp(authored: Float): TextUnit = app.pulse.ui.pulseAuthoredChromeSp(authored)
+
+@Composable
+internal fun authoredChromeTextStyle(style: TextStyle): TextStyle = app.pulse.ui.pulseAuthoredChromeStyle(style)
+
+@Composable
+internal fun authoredChromeLineHeight(style: TextStyle): TextUnit =
+    if (style.lineHeight.type == TextUnitType.Sp) authoredChromeSp(style.lineHeight.value) else style.lineHeight
+
+/** A stable visible plate inside its real Android tap target. Modifiers paint only the inner box. */
+@Composable
+internal fun PhoneOpticalIconTarget(
+    authoredSize: Float,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    paint: Modifier = Modifier,
+    enabled: Boolean = true,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val inkSize = authoredChromeDp(authoredSize)
+    Box(
+        modifier.size(maxOf(48.dp, inkSize))
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(Modifier.size(inkSize).then(paint), contentAlignment = Alignment.Center, content = content)
+    }
+}
+
 /** The outer measured width and its background stay edge-to-edge. Only the content is centred. */
-internal object NativePhoneStageModifier : LayoutModifier {
+internal data class NativePhoneStageModifier(val authoredCap: Dp) : LayoutModifier {
     override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
-        val stage = minOf(constraints.maxWidth, NativePhoneDesign.stageMax.roundToPx())
+        val stage = minOf(constraints.maxWidth, authoredCap.roundToPx())
         val child = measurable.measure(
             constraints.copy(minWidth = if (constraints.hasBoundedWidth) stage else minOf(constraints.minWidth, stage),
                 maxWidth = stage),
@@ -45,7 +91,9 @@ internal object NativePhoneStageModifier : LayoutModifier {
     }
 }
 
-internal fun Modifier.nativePhoneStage(): Modifier = then(NativePhoneStageModifier)
+@Composable
+internal fun Modifier.nativePhoneStage(): Modifier =
+    then(NativePhoneStageModifier(authoredChromeDp(NativePhoneDesign.stageMax.value)))
 
 /** ContentScale.Fit uses this true bounding frame; even an extreme crop gets a real target.
  * No forced width before aspect math, so the child never measures past the available height. */

@@ -1,5 +1,6 @@
 package app.pulse.android.mirror
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.background
@@ -139,17 +140,19 @@ private fun MirrorRoomThemeComparisonControls(
             .focusProperties { exit = { FocusRequester.Cancel } }
             .focusGroup()
             .semantics { paneTitle = "Compare chat appearance" }
-            .statusBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp),
+            .shellDestinationViewport(dockFootprint = null).padding(horizontal = authoredChromeDp(12f), vertical = authoredChromeDp(8f)),
         contentAlignment = Alignment.TopCenter,
     ) {
-        val shape = RoundedCornerShape(18.dp)
+        val shape = RoundedCornerShape(authoredChromeDp(18f))
         Column(
-            Modifier.widthIn(max = 440.dp).fillMaxWidth().background(BotanicalChrome.panel, shape)
+            Modifier.widthIn(max = authoredChromeDp(440f)).fillMaxWidth().background(BotanicalChrome.panel, shape)
                 .border(1.dp, BotanicalChrome.border, shape).verticalScroll(rememberScrollState())
                 .padding(horizontal = 14.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Text("Compare chat appearance", color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
+            Text("Compare chat appearance", color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold,
+                style = authoredChromeTextStyle(androidx.compose.material3.LocalTextStyle.current),
+                softWrap = false, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             Text(when {
                 saving -> "Confirming your chat theme…"
                 !draftCanSave -> "Return to the editor to review the current choice."
@@ -162,9 +165,9 @@ private fun MirrorRoomThemeComparisonControls(
                 onValueChange = onFraction,
                 modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Saved to preview wallpaper" },
             )
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                TextButton(enabled = !saving, onClick = { onFraction(0f) }) { Text("Saved", color = BotanicalChrome.text) }
-                TextButton(enabled = !saving, onClick = { onFraction(1f) }) { Text("Preview", color = BotanicalChrome.text) }
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.SpaceBetween) {
+                TextButton(enabled = !saving, modifier = Modifier.heightIn(min = 48.dp), onClick = { onFraction(0f) }) { Text("Saved", color = BotanicalChrome.text) }
+                TextButton(enabled = !saving, modifier = Modifier.heightIn(min = 48.dp), onClick = { onFraction(1f) }) { Text("Preview", color = BotanicalChrome.text) }
             }
             Button(onClick = onSave, enabled = !saving && draftCanSave && fraction == 1f,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
@@ -172,7 +175,7 @@ private fun MirrorRoomThemeComparisonControls(
             }
             TextButton(onClick = onDiscard, enabled = !saving && draftCanDiscard,
                 modifier = Modifier.heightIn(min = 48.dp)) { Text("Discard preview") }
-            TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End).focusRequester(backFocus)) {
+            TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End).heightIn(min = 48.dp).focusRequester(backFocus)) {
                 Text("Back to theme editor", color = BotanicalChrome.text)
             }
         }

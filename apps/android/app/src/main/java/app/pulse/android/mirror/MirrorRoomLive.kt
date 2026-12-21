@@ -97,6 +97,19 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.MeasurePolicy
+
 // web tailwind tokens the sheets paint with (exact rgba alphas) ============
 
 private val LiveAmber300 = Color(0xFFFCD34D) // amber-300 text
@@ -1946,8 +1959,7 @@ internal fun MirrorSpaceSheet(
  * (season list, real player counts, Running/Finished chips, loading/error/
  * empty states) and the TournamentSheet composer (name 1..40, locked game
  * chip, live preview, Start tournament). Join rides the season card's real
- * "Join season" action. The web renders no finish control anywhere, so none
- * is drawn here.
+ * "Join season" action. Finishing uses the existing reviewed confirmation.
  */
 @Composable
 internal fun MirrorTournamentSheet(
@@ -2067,8 +2079,12 @@ private fun MirrorTournamentContent(
     closeReview?.let { reviewed ->
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { closeReview = null },
-            title = { Text("Finish this season?") },
-            text = { Text("Standings will stop changing. The final results stay in this room.") },
+            title = { Text("Finish this season?", maxLines = 2, overflow = TextOverflow.Ellipsis) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Text("Standings will stop changing. The final results stay in this room.")
+                }
+            },
             confirmButton = { androidx.compose.material3.TextButton(
                 enabled = !pending && seasons?.contains(reviewed) == true,
                 onClick = { closeReview = null; closeSeason(reviewed) },
@@ -2079,7 +2095,7 @@ private fun MirrorTournamentContent(
     if (standingsId != null) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { standingsId = null },
-            title = { Text(standings?.name ?: "Standings") },
+            title = { Text(standings?.name ?: "Standings", maxLines = 2, overflow = TextOverflow.Ellipsis) },
             text = {
                 val page = standings
                 when {
@@ -2106,6 +2122,7 @@ private fun MirrorTournamentContent(
                 Row(
                     Modifier
                         .fillMaxWidth()
+                        .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .clickable(enabled = !pending) {
                             composing = false
@@ -2115,7 +2132,7 @@ private fun MirrorTournamentContent(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    MirrorLucideIcon("LArrowLeft", tint = MirrorArt.Dim, modifier = Modifier.size(16.dp))
+                    MirrorLucideIcon("LArrowLeft", tint = MirrorArt.Dim, modifier = Modifier.size(authoredChromeDp(16f)))
                     Text("Tournament", color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                 }
                 Row(
@@ -2132,7 +2149,7 @@ private fun MirrorTournamentContent(
                             .background(Brush.linearGradient(listOf(LiveAmber400, LiveAmber600))),
                         contentAlignment = Alignment.Center,
                     ) {
-                        MirrorLucideIcon("LTrophy", tint = Color.White, modifier = Modifier.size(20.dp))
+                        MirrorLucideIcon("LTrophy", tint = Color.White, modifier = Modifier.size(authoredChromeDp(20f)))
                     }
                     Column(Modifier.weight(1f)) {
                         Text("Start tournament", color = MirrorArt.Text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
@@ -2141,21 +2158,22 @@ private fun MirrorTournamentContent(
                 }
 
                 // season name
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        "SEASON NAME",
-                        color = MirrorArt.Faint,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Text("${trimmed.length}/40", color = MirrorArt.Faint, fontSize = 12.sp)
-                }
+                MirrorTournamentBadgeRow(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                    gap = 6.dp,
+                    primaryReserve = with(LocalDensity.current) { 82.sp.toDp() },
+                    primary = {
+                        Text(
+                            "SEASON NAME",
+                            color = MirrorArt.Faint,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    },
+                    badge = {
+                        Text("${trimmed.length}/40", color = MirrorArt.Faint, fontSize = 12.sp)
+                    },
+                )
                 Spacer(Modifier.height(6.dp))
                 BasicTextField(
                     enabled = !pending,
@@ -2168,15 +2186,16 @@ private fun MirrorTournamentContent(
                         Box(
                             Modifier
                                 .fillMaxWidth()
-                                .height(48.dp)
+                                .heightIn(min = 48.dp)
                                 .clip(RoundedCornerShape(16.dp))
                                 .background(LiveWhite5)
                                 .border(1.dp, LiveWhite10, RoundedCornerShape(16.dp))
-                                .padding(horizontal = 14.dp),
+                                .padding(horizontal = 14.dp, vertical = 6.dp),
                             contentAlignment = Alignment.CenterStart,
                         ) {
                             if (name.isEmpty()) {
-                                Text("R24 Cup", color = MirrorArt.Faint, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text("R24 Cup", color = MirrorArt.Faint, fontSize = 15.sp, fontWeight = FontWeight.Bold,
+                                    maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                             inner()
                         }
@@ -2203,31 +2222,37 @@ private fun MirrorTournamentContent(
                     modifier = Modifier.padding(horizontal = 4.dp),
                 )
                 Spacer(Modifier.height(6.dp))
-                Row(
-                    Modifier
+                MirrorTournamentBadgeRow(
+                    modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp)
+                        .heightIn(min = authoredChromeDp(48f))
                         .clip(RoundedCornerShape(16.dp))
                         .background(LiveAmberTint10)
                         .border(1.dp, LiveAmberRing40, RoundedCornerShape(16.dp))
-                        .padding(horizontal = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    MirrorLucideIcon("LGamepad2", tint = LiveAmber300, modifier = Modifier.size(20.dp))
-                    Text("Tic-tac-toe", color = LiveAmber300, fontSize = 14.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                    Row(
-                        Modifier
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(LiveWhite10)
-                            .padding(horizontal = 8.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        MirrorLucideIcon("LShieldCheck", tint = MirrorArt.Dim, modifier = Modifier.size(12.dp))
-                        Text("ONLY GAME", color = MirrorArt.Dim, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                    }
-                }
+                        .padding(horizontal = 14.dp, vertical = 4.dp),
+                    gap = authoredChromeDp(10f),
+                    // An authored icon plus enough naturally scaled title ink.
+                    primaryReserve = authoredChromeDp(30f) + with(LocalDensity.current) { 74.sp.toDp() },
+                    primary = {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            MirrorLucideIcon("LGamepad2", tint = LiveAmber300, modifier = Modifier.size(authoredChromeDp(20f)))
+                            Text("Tic-tac-toe", color = LiveAmber300, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        }
+                    },
+                    badge = {
+                        Row(
+                            Modifier
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(LiveWhite10)
+                                .padding(horizontal = 8.dp, vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            MirrorLucideIcon("LShieldCheck", tint = MirrorArt.Dim, modifier = Modifier.size(authoredChromeDp(12f)))
+                            Text("ONLY GAME", color = MirrorArt.Dim, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        }
+                    },
+                )
 
                 Spacer(Modifier.height(14.dp))
                 Column(
@@ -2269,7 +2294,7 @@ private fun MirrorTournamentContent(
                 Box(
                     Modifier
                         .fillMaxWidth()
-                        .height(48.dp)
+                        .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(16.dp))
                         .background(
                             if (valid && !pending) {
@@ -2281,11 +2306,12 @@ private fun MirrorTournamentContent(
                         .clickable(enabled = valid && !pending && joiningId == null) { submit() },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (pending) {
-                            MirrorLucideIcon("LLoaderCircle", tint = MirrorArt.Faint, modifier = Modifier.size(18.dp))
+                            MirrorLucideIcon("LLoaderCircle", tint = MirrorArt.Faint, modifier = Modifier.size(authoredChromeDp(18f)))
                         } else {
-                            MirrorLucideIcon("LTrophy", tint = if (valid) Color.White else MirrorArt.Faint, modifier = Modifier.size(16.dp))
+                            MirrorLucideIcon("LTrophy", tint = if (valid) Color.White else MirrorArt.Faint, modifier = Modifier.size(authoredChromeDp(16f)))
                         }
                         Text(
                             "Start tournament",
@@ -2305,7 +2331,7 @@ private fun MirrorTournamentContent(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        MirrorLucideIcon("LTrophy", tint = MirrorArt.Faint, modifier = Modifier.size(14.dp))
+                        MirrorLucideIcon("LTrophy", tint = MirrorArt.Faint, modifier = Modifier.size(authoredChromeDp(14f)))
                         Text(
                             "TOURNAMENT",
                             color = MirrorArt.Faint,
@@ -2357,95 +2383,105 @@ private fun MirrorTournamentContent(
                                 val running = season.status == "running"
                                 val joined = season.joined == true || season.id in confirmedJoins
                                 Column(Modifier.fillMaxWidth()) {
-                                    Row(
-                                        Modifier
-                                            .fillMaxWidth()
+                                    MirrorTournamentBadgeRow(
+                                        modifier = Modifier.fillMaxWidth()
                                             .padding(horizontal = 8.dp, vertical = 6.dp)
-                                            .height(52.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                    ) {
-                                        Box(
-                                            Modifier
-                                                .size(32.dp)
-                                                .clip(RoundedCornerShape(12.dp))
-                                                .background(Brush.linearGradient(listOf(LiveAmber400, LiveAmber600))),
-                                            contentAlignment = Alignment.Center,
-                                        ) {
-                                            MirrorLucideIcon("LTrophy", tint = Color.White, modifier = Modifier.size(16.dp))
-                                        }
-                                        Column(Modifier.weight(1f)) {
-                                            Text(
-                                                season.name,
-                                                color = MirrorArt.Text,
-                                                fontSize = 14.sp,
-                                                fontWeight = FontWeight.SemiBold,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis,
-                                            )
-                                            Spacer(Modifier.height(2.dp))
-                                            val count = season.playerCount ?: 0
-                                            Text(
-                                                (if (season.game == "tictactoe") "Tic-tac-toe" else season.game) +
-                                                    " · $count " + (if (count == 1) "player" else "players") +
-                                                    " · " + mirrorSeasonStamp(season.createdAt),
-                                                color = MirrorArt.Faint,
-                                                fontSize = 11.sp,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis,
-                                            )
-                                        }
-                                        Row(
-                                            Modifier
-                                                .clip(RoundedCornerShape(999.dp))
-                                                .background(if (running) LiveAmberTint15 else LiveWhite10)
-                                                .padding(horizontal = 6.dp, vertical = 2.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                        ) {
-                                            Box(
-                                                Modifier
-                                                    .size(6.dp)
-                                                    .clip(CircleShape)
-                                                    .background(if (running) LiveAmber500 else MirrorArt.Faint),
-                                            )
-                                            Text(
-                                                if (running) "Running" else "Finished",
-                                                color = if (running) LiveAmber300 else MirrorArt.Dim,
-                                                fontSize = 9.5.sp,
-                                                fontWeight = FontWeight.Bold,
-                                            )
-                                        }
-                                    }
-                                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        androidx.compose.material3.TextButton(onClick = { if (current()) standingsId = season.id }) { Text("Standings") }
-                                        if (season.canFinish == true && running) {
-                                            androidx.compose.material3.TextButton(enabled = !pending, onClick = { if (current()) closeReview = season }) {
-                                                Text("Finish season")
+                                            .heightIn(min = authoredChromeDp(52f)),
+                                        gap = authoredChromeDp(12f),
+                                        // The two authored text rows stay separate. Move the status
+                                        // only when its actual width would starve the native labels.
+                                        primaryReserve = authoredChromeDp(44f) + with(LocalDensity.current) { 64.sp.toDp() },
+                                        primary = {
+                                            Row(verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                                Box(
+                                                    Modifier
+                                                        .size(32.dp)
+                                                        .clip(RoundedCornerShape(12.dp))
+                                                        .background(Brush.linearGradient(listOf(LiveAmber400, LiveAmber600))),
+                                                    contentAlignment = Alignment.Center,
+                                                ) {
+                                                    MirrorLucideIcon("LTrophy", tint = Color.White, modifier = Modifier.size(authoredChromeDp(16f)))
+                                                }
+                                                Column(Modifier.weight(1f)) {
+                                                    Text(
+                                                        season.name,
+                                                        color = MirrorArt.Text,
+                                                        fontSize = 14.sp,
+                                                        fontWeight = FontWeight.SemiBold,
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis,
+                                                    )
+                                                    Spacer(Modifier.height(2.dp))
+                                                    val count = season.playerCount ?: 0
+                                                    Text(
+                                                        (if (season.game == "tictactoe") "Tic-tac-toe" else season.game) +
+                                                            " · $count " + (if (count == 1) "player" else "players") +
+                                                            " · " + mirrorSeasonStamp(season.createdAt),
+                                                        color = MirrorArt.Faint,
+                                                        fontSize = 11.sp,
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis,
+                                                    )
+                                                }
                                             }
+                                        },
+                                        badge = {
+                                            Row(
+                                                Modifier
+                                                    .clip(RoundedCornerShape(999.dp))
+                                                    .background(if (running) LiveAmberTint15 else LiveWhite10)
+                                                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                            ) {
+                                                Box(
+                                                    Modifier
+                                                        .size(6.dp)
+                                                        .clip(CircleShape)
+                                                        .background(if (running) LiveAmber500 else MirrorArt.Faint),
+                                                )
+                                                Text(
+                                                    if (running) "Running" else "Finished",
+                                                    color = if (running) LiveAmber300 else MirrorArt.Dim,
+                                                    fontSize = 9.5.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                )
+                                            }
+                                        },
+                                    )
+                                    MirrorTournamentActions {
+                                        androidx.compose.material3.TextButton(
+                                            onClick = { if (current()) standingsId = season.id },
+                                            modifier = Modifier.widthIn(min = 48.dp).heightIn(min = 48.dp),
+                                        ) { Text("Standings") }
+                                        if (season.canFinish == true && running) {
+                                            androidx.compose.material3.TextButton(
+                                                enabled = !pending, onClick = { if (current()) closeReview = season },
+                                                modifier = Modifier.widthIn(min = 48.dp).heightIn(min = 48.dp),
+                                            ) { Text("Finish season") }
                                         }
                                     }
                                     // the season card's real join action (running seasons only;
                                     // the list payload carries no membership, server join is idempotent)
                                     if (running) {
-                                        Box(
-                                            Modifier
-                                                .fillMaxWidth()
-                                                .padding(start = 8.dp, end = 8.dp, bottom = 8.dp)
-                                                .height(40.dp)
-                                                .clip(RoundedCornerShape(12.dp))
-                                                .background(Brush.linearGradient(listOf(
-                                                    BotanicalChrome.control(Color(0xFF98501F), 0xFF9F416E, 0xFF467468),
-                                                    BotanicalChrome.control(Color(0xFF723A1B), 0xFF72365C, 0xFF35576A),
-                                                )))
-                                                .clickable(enabled = joiningId == null && !pending && !joined) { join(season.id, season.revision) },
-                                            contentAlignment = Alignment.Center,
+                                        MirrorTournamentTouchButton(
+                                            modifier = Modifier.fillMaxWidth()
+                                                .padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
+                                            visualHeight = authoredChromeDp(40f),
+                                            enabled = joiningId == null && !pending && !joined,
+                                            onClick = { join(season.id, season.revision) },
+                                            paint = Modifier
+                                                    .background(Brush.linearGradient(listOf(
+                                                        BotanicalChrome.control(Color(0xFF98501F), 0xFF9F416E, 0xFF467468),
+                                                        BotanicalChrome.control(Color(0xFF723A1B), 0xFF72365C, 0xFF35576A),
+                                                    ))),
                                         ) {
                                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                                 if (joiningId == season.id) {
-                                                    MirrorLucideIcon("LLoaderCircle", tint = Color.White, modifier = Modifier.size(16.dp))
+                                                    MirrorLucideIcon("LLoaderCircle", tint = Color.White, modifier = Modifier.size(authoredChromeDp(16f)))
                                                 } else {
-                                                    MirrorLucideIcon("LGamepad2", tint = Color.White, modifier = Modifier.size(16.dp))
+                                                    MirrorLucideIcon("LGamepad2", tint = Color.White, modifier = Modifier.size(authoredChromeDp(16f)))
                                                 }
                                                 Text(if (joined) "Joined" else "Join season", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                                             }
@@ -2469,26 +2505,90 @@ private fun MirrorTournamentContent(
 
                 Spacer(Modifier.height(10.dp))
                 // season composer launcher (web TournamentSection footer button)
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .height(44.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(LiveAmberTint10)
-                        .border(1.dp, LiveAmberRing40, RoundedCornerShape(12.dp))
-                        .clickable(enabled = joiningId == null && !pending) {
-                            name = ""
-                            actionError = ""
-                            composing = true
-                        },
-                    contentAlignment = Alignment.Center,
+                MirrorTournamentTouchButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    visualHeight = authoredChromeDp(44f),
+                    enabled = joiningId == null && !pending,
+                    onClick = {
+                        name = ""
+                        actionError = ""
+                        composing = true
+                    },
+                    paint = Modifier.background(LiveAmberTint10)
+                        .border(1.dp, LiveAmberRing40, RoundedCornerShape(12.dp)),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        MirrorLucideIcon("LPlus", tint = LiveAmber300, modifier = Modifier.size(16.dp))
+                        MirrorLucideIcon("LPlus", tint = LiveAmber300, modifier = Modifier.size(authoredChromeDp(16f)))
                         Text("Start tournament", color = LiveAmber300, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
+        }
+    }
+}
+
+/** Measures the existing badge first; no guessed English label width or duplicate node. */
+@Composable
+private fun MirrorTournamentBadgeRow(
+    modifier: Modifier,
+    gap: Dp,
+    primaryReserve: Dp,
+    primary: @Composable () -> Unit,
+    badge: @Composable () -> Unit,
+) {
+    val measure = remember(gap, primaryReserve) { mirrorTournamentBadgePolicy(gap, primaryReserve) }
+    Layout(
+        content = { Box { primary() }; Box { badge() } },
+        modifier = modifier,
+        measurePolicy = measure,
+    )
+}
+
+internal fun mirrorTournamentBadgePolicy(gap: Dp, primaryReserve: Dp) = MeasurePolicy { parts, incoming ->
+    val width = incoming.maxWidth
+    val separation = gap.roundToPx()
+    val badge = parts[1].measure(Constraints(maxWidth = width, maxHeight = incoming.maxHeight))
+    val remaining = width - badge.width - separation
+    val fits = remaining >= primaryReserve.roundToPx()
+    val mainWidth = if (fits) remaining else width
+    val belowGap = 4.dp.roundToPx()
+    val mainHeight = if (fits || !incoming.hasBoundedHeight) incoming.maxHeight
+        else (incoming.maxHeight - badge.height - belowGap).coerceAtLeast(0)
+    val main = parts[0].measure(Constraints(minWidth = mainWidth, maxWidth = mainWidth, maxHeight = mainHeight))
+    val height = incoming.constrainHeight(if (fits) maxOf(main.height, badge.height) else main.height + belowGap + badge.height)
+    layout(width, height) {
+        if (fits) {
+            main.placeRelative(0, (height - main.height) / 2)
+            badge.placeRelative(width - badge.width, (height - badge.height) / 2)
+        } else {
+            main.placeRelative(0, 0)
+            badge.placeRelative(width - badge.width, (height - badge.height).coerceAtLeast(0))
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MirrorTournamentActions(content: @Composable () -> Unit) {
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) { content() }
+}
+
+/** Keep the familiar paint height at ordinary type, but reserve a full native hit. */
+@Composable
+private fun MirrorTournamentTouchButton(
+    modifier: Modifier,
+    visualHeight: Dp,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    paint: Modifier,
+    content: @Composable () -> Unit,
+) {
+    val shape = RoundedCornerShape(12.dp)
+    Box(modifier.heightIn(min = 48.dp).clip(shape).clickable(enabled = enabled, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxWidth().heightIn(min = visualHeight).clip(shape).then(paint)
+            .padding(horizontal = 8.dp, vertical = 4.dp), contentAlignment = Alignment.Center) {
+            content()
         }
     }
 }

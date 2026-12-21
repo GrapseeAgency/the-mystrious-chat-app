@@ -17,16 +17,22 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -56,12 +62,15 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import app.pulse.ui.pulseAuthoredChromeDp
 import app.pulse.feature.stories.PhotoFilter
 import app.pulse.feature.stories.PhotoSticker
 import app.pulse.feature.stories.StickerPlacement
@@ -349,14 +358,13 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
         if (draft == null) close() else closingDraft = true
     }
 
-    Dialog(onDismissRequest = ::requestClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog(onDismissRequest = ::requestClose, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()
-                .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text("Local Stories", style = MaterialTheme.typography.headlineSmall)
-                    TextButton(onClick = ::requestClose, enabled = !working) { Text("Close") }
+            OfflineStudioViewport {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalArrangement = Arrangement.spacedBy(pulseAuthoredChromeDp(4f))) {
+                    Text("Local Stories", Modifier.align(Alignment.CenterVertically), style = MaterialTheme.typography.headlineSmall)
+                    TextButton(onClick = ::requestClose, enabled = !working, modifier = Modifier.align(Alignment.CenterVertically)) { Text("Close") }
                 }
                 Text("Only on this device. These photos are not posted, sent, or synced.",
                     style = MaterialTheme.typography.bodyMedium)
@@ -433,7 +441,7 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
                             OutlinedTextField(caption, { if (!working && it.length <= MAX_CAPTION) caption = it },
                                 modifier = Modifier.fillMaxWidth(), enabled = !working, label = { Text("Caption (optional)") },
                                 minLines = 2, maxLines = 5, supportingText = { Text("${caption.length} / $MAX_CAPTION") })
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Button(enabled = reviewed != null && !working && saved.size < MAX_LOCAL_STORIES, onClick = {
                                     if (working || reviewed == null || print !== reviewed || draft !== reviewed.draft || soundtrack != track) return@Button
                                     val chosenCaption = caption
@@ -520,9 +528,26 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
     }
 }
 
+/** All local studios use their real safe area and IME instead of a fixed keyboard spacer. */
+@Composable
+internal fun OfflineStudioViewport(
+    horizontalGutter: Float = 20f,
+    verticalGutter: Float = 12f,
+    itemGap: Float = 12f,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime)),
+        contentAlignment = Alignment.TopCenter) {
+        val side = minOf(pulseAuthoredChromeDp(horizontalGutter), maxWidth / 8)
+        Column(Modifier.widthIn(max = pulseAuthoredChromeDp(440f)).fillMaxWidth()
+            .verticalScroll(rememberScrollState()).padding(horizontal = side, vertical = pulseAuthoredChromeDp(verticalGutter)),
+            verticalArrangement = Arrangement.spacedBy(pulseAuthoredChromeDp(itemGap)), content = content)
+    }
+}
+
 @Composable
 private fun StoryPhoto(image: ImageBitmap, description: String) {
-    Image(image, contentDescription = description, modifier = Modifier.fillMaxWidth().heightIn(max = 392.dp),
+    Image(image, contentDescription = description, modifier = Modifier.fillMaxWidth().heightIn(max = pulseAuthoredChromeDp(392f)),
         contentScale = ContentScale.Fit)
 }
 
@@ -609,14 +634,15 @@ private fun LocalStarlinkStudio(store: LocalStoryStore, photos: List<LocalStory>
         }
     }
 
-    Dialog(onDismissRequest = ::requestBack, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog(onDismissRequest = ::requestBack, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()
-                .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text("Local Starlink", style = MaterialTheme.typography.headlineSmall)
-                    TextButton(onClick = ::requestBack, enabled = !busy) { Text(if (draft == null) "Back" else "Cancel editing") }
+            OfflineStudioViewport {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalArrangement = Arrangement.spacedBy(pulseAuthoredChromeDp(4f))) {
+                    Text("Local Starlink", Modifier.align(Alignment.CenterVertically), style = MaterialTheme.typography.headlineSmall)
+                    TextButton(onClick = ::requestBack, enabled = !busy, modifier = Modifier.align(Alignment.CenterVertically)) {
+                        Text(if (draft == null) "Back" else "Cancel editing")
+                    }
                 }
                 Text("Link photos you saved on this device. This constellation isn’t shared.")
                 notice?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
@@ -682,7 +708,7 @@ private fun LocalStarlinkStudio(store: LocalStoryStore, photos: List<LocalStory>
                             (selectedId ?: live.firstOrNull()?.id) == current.id && openPhoto === image &&
                                 draft == null && !busy && confirmRemove == null
                         }
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             TextButton(onClick = { live.getOrNull(index - 1)?.let { selectStar(it.id) } },
                                 enabled = !busy && index > 0) { Text("Previous star") }
                             TextButton(onClick = { live.getOrNull(index + 1)?.let { selectStar(it.id) } },
@@ -739,40 +765,51 @@ private fun ConstellationMap(
     val accent = MaterialTheme.colorScheme.primary
     val dawn = MaterialTheme.colorScheme.tertiaryContainer
     val night = MaterialTheme.colorScheme.surfaceContainerHigh
-    val shape = RoundedCornerShape(24.dp)
-    BoxWithConstraints(
-        Modifier.fillMaxWidth().height(155.dp).clip(shape).background(Brush.verticalGradient(listOf(night, dawn))),
-    ) {
-        val diameter = 48.dp
-        val span = (maxWidth - diameter).coerceAtLeast(0.dp)
+    val shape = RoundedCornerShape(pulseAuthoredChromeDp(24f))
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val diameter = 48.dp
+    val minWidth = if (stories.size <= 2) diameter else diameter + diameter * ((stories.size - 1) / 2f)
+    // Geometry is logical. The explicitly drawn connector still needs the same RTL transform as the hit boxes.
+    BoxWithConstraints(Modifier.fillMaxWidth().clip(shape)) {
+        val mapWidth = maxOf(maxWidth, minWidth)
+        val span = (mapWidth - diameter).coerceAtLeast(0.dp)
+        val mapHeight = maxOf(pulseAuthoredChromeDp(155f), 150.dp)
         fun x(index: Int) = span * (if (stories.size > 1) index.toFloat() / (stories.size - 1) else .5f)
-        Canvas(Modifier.fillMaxSize()) {
-            fun point(index: Int) = Offset((x(index) + diameter / 2).toPx(), heights[index].dp.toPx())
-            for (index in 1..stories.lastIndex) {
-                drawLine(line, point(index - 1), point(index), strokeWidth = 1.dp.toPx())
-            }
-            listOf(.16f to .20f, .33f to .72f, .58f to .24f, .81f to .74f, .89f to .21f).forEachIndexed { i, (hx, hy) ->
-                drawCircle(dim.copy(alpha = if (i % 2 == 0) .58f else .40f), (1 + i % 2).dp.toPx(), Offset(size.width * hx, size.height * hy))
-            }
-        }
-        stories.forEachIndexed { index, story ->
-            val selected = selectedId == story.id
-            val at = Modifier.offset(x(index), heights[index].dp - diameter / 2).size(diameter)
-            val label = "Star ${index + 1}, ${localStarLabel(story)}"
-            val labelColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
-            val fill = if (selected) accent else MaterialTheme.colorScheme.surface
-            if (onSelect == null) {
-                Surface(modifier = at, shape = CircleShape, color = fill) {
-                    Box(contentAlignment = Alignment.Center) { Text("${index + 1}", color = labelColor) }
+        fun y(index: Int) = mapHeight * (heights[index] / 155f)
+        Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+            Box(Modifier.width(mapWidth).height(mapHeight).background(Brush.verticalGradient(listOf(night, dawn)))) {
+                Canvas(Modifier.fillMaxSize()) {
+                    fun point(index: Int): Offset {
+                        val logicalX = (x(index) + diameter / 2).toPx()
+                        return Offset(if (rtl) size.width - logicalX else logicalX, y(index).toPx())
+                    }
+                    for (index in 1..stories.lastIndex) {
+                        drawLine(line, point(index - 1), point(index), strokeWidth = 1.dp.toPx())
+                    }
+                    listOf(.16f to .20f, .33f to .72f, .58f to .24f, .81f to .74f, .89f to .21f).forEachIndexed { i, (hx, hy) ->
+                        drawCircle(dim.copy(alpha = if (i % 2 == 0) .58f else .40f), (1 + i % 2).dp.toPx(), Offset(size.width * hx, size.height * hy))
+                    }
                 }
-            } else {
-                Surface(onClick = { onSelect(story.id) }, enabled = enabled, shape = CircleShape, color = fill,
-                    modifier = at.semantics {
-                        contentDescription = label
-                        this.selected = selected
-                    },
-                ) {
-                    Box(contentAlignment = Alignment.Center) { Text("${index + 1}", color = labelColor) }
+                stories.forEachIndexed { index, story ->
+                    val selected = selectedId == story.id
+                    val at = Modifier.offset(x(index), y(index) - diameter / 2).size(diameter)
+                    val label = "Star ${index + 1}, ${localStarLabel(story)}"
+                    val labelColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+                    val fill = if (selected) accent else MaterialTheme.colorScheme.surface
+                    if (onSelect == null) {
+                        Surface(modifier = at, shape = CircleShape, color = fill) {
+                            Box(contentAlignment = Alignment.Center) { Text("${index + 1}", color = labelColor) }
+                        }
+                    } else {
+                        Surface(onClick = { onSelect(story.id) }, enabled = enabled, shape = CircleShape, color = fill,
+                            modifier = at.semantics {
+                                contentDescription = label
+                                this.selected = selected
+                            },
+                        ) {
+                            Box(contentAlignment = Alignment.Center) { Text("${index + 1}", color = labelColor) }
+                        }
+                    }
                 }
             }
         }

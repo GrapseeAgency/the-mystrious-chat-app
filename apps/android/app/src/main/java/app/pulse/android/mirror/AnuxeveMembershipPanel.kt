@@ -12,6 +12,8 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -80,12 +82,13 @@ internal fun AnuxeveMembershipPanel(repository:PulseRepository,viewer:String,sub
   else Text("Loading membership…",style=MaterialTheme.typography.bodySmall,color=BotanicalChrome.muted)
   return
  }
- val shape = RoundedCornerShape(16.dp)
+ val shape = RoundedCornerShape(authoredChromeDp(16f))
  Column(
-  modifier.fillMaxWidth().background(BotanicalChrome.panel, shape).border(1.dp, BotanicalChrome.border, shape).padding(12.dp),
-  verticalArrangement=Arrangement.spacedBy(10.dp),
+  modifier.fillMaxWidth().background(BotanicalChrome.panel, shape).border(1.dp, BotanicalChrome.border, shape).padding(authoredChromeDp(12f)),
+  verticalArrangement=Arrangement.spacedBy(authoredChromeDp(10f)),
  ){
-  if(own)Text("Membership · "+value.tier.replaceFirstChar{it.uppercase()},style=MaterialTheme.typography.titleMedium,color=BotanicalChrome.text)
+  if(own)Text("Membership · "+value.tier.replaceFirstChar{it.uppercase()},style=authoredChromeTextStyle(MaterialTheme.typography.titleMedium),color=BotanicalChrome.text,
+   maxLines=1,softWrap=false,overflow=TextOverflow.Ellipsis,modifier=Modifier.semantics{heading()})
   if(value.badge!="none")Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
    MembershipGlyph(value.badge)
    Text(when(value.badge){"premium"->"Premium Verified";"community"->"Community Verified";else->"Standard Verified"},color=BotanicalChrome.text)
@@ -144,7 +147,7 @@ internal fun AnuxeveMembershipPanel(repository:PulseRepository,viewer:String,sub
 @Composable
 private fun MembershipGlyph(kind:String){
  val tint=when(kind){"premium"->Color(0xFF9B72F0);"community"->Color(0xFFFBC02D);else->Color(0xFF1DA1F2)}
- Canvas(Modifier.size(24.dp).semantics{contentDescription=kind+" verification"}){
+ Canvas(Modifier.size(authoredChromeDp(24f)).semantics{contentDescription=kind+" verification"}){
   val w=size.width;val h=size.height
   if(kind=="standard"){
    drawCircle(tint,w*.43f,Offset(w/2,h/2))
@@ -178,9 +181,7 @@ private fun AnuxeveAnalyticsPanel(repository:PulseRepository,owner:String,epoch:
   }
  }
  Text("Personal analytics",style=MaterialTheme.typography.titleSmall,color=BotanicalChrome.text)
- Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-  listOf(7,30).forEach{period->FilterChip(selected=days==period,onClick={data=null;days=period},label={Text("$period days")},colors=profileBotanicalChipColors())}
- }
+ MembershipPeriodBand(days){period->data=null;days=period}
  val receipt=data
  if(current()&&receipt!=null&&receipt.days==days&&receipt.ownerId==owner){
   val m=receipt.metrics
@@ -189,6 +190,19 @@ private fun AnuxeveAnalyticsPanel(repository:PulseRepository,owner:String,epoch:
   }
   Text("Only messages you can currently access are counted. View-once and masked messages are excluded.",style=MaterialTheme.typography.bodySmall,color=BotanicalChrome.muted)
  }else if(failed)TextButton(onClick={retry++}){Text("Analytics unavailable · Retry",color=BotanicalChrome.accent)}else CircularProgressIndicator(Modifier.size(20.dp),color=BotanicalChrome.accent)
+}
+
+@Composable
+private fun MembershipPeriodBand(days:Int,select:(Int)->Unit) {
+ Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+  horizontalArrangement=Arrangement.spacedBy(authoredChromeDp(8f)),verticalAlignment=Alignment.CenterVertically){
+  listOf(7,30).forEach{period->
+   FilterChip(selected=days==period,onClick={select(period)},label={
+    Text("$period days",style=authoredChromeTextStyle(MaterialTheme.typography.labelLarge),
+     maxLines=1,softWrap=false,overflow=TextOverflow.Ellipsis)
+   },colors=profileBotanicalChipColors())
+  }
+ }
 }
 
 private enum class SupportDestination(val title: String) {
@@ -634,9 +648,9 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
       else if(destination==SupportDestination.LegacyTeam)Text("Contact the authorized Anuxeve community team privately.",
           color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
      }
-     listOf("help","issue","account","billing").chunked(2).forEach{pair->Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){pair.forEach{item->FilterChip(selected=category==item,onClick={category=item},label={Text(item.replaceFirstChar{it.uppercase()})},enabled=!busy&&unresolved==null,colors=profileBotanicalChipColors())}}}
+     SupportCategoryRail(category, enabled = !busy && unresolved == null) { category = it }
      OutlinedTextField(value=subject,onValueChange={if(it.length<=120)subject=it},label={Text("Subject")},enabled=!busy&&unresolved==null,colors=fieldColors,modifier=Modifier.fillMaxWidth())
-     OutlinedTextField(value=requestBody,onValueChange={if(it.length<=2000)requestBody=it},label={Text("Details")},enabled=!busy&&unresolved==null,minLines=3,colors=fieldColors,modifier=Modifier.fillMaxWidth())
+     OutlinedTextField(value=requestBody,onValueChange={if(it.length<=2000)requestBody=it},label={Text("Details")},enabled=!busy&&unresolved==null,minLines=3,maxLines=6,colors=fieldColors,modifier=Modifier.fillMaxWidth())
      Button(enabled=!busy&&unresolved==null&&(category=="issue"||canConfirmMessages)&&
       phase.isAtLeast(Lifecycle.State.RESUMED)&&available(destination)&&subject.isNotBlank()&&requestBody.isNotBlank(),colors=actionColors,onClick={
       if(category=="issue")issueReview=SupportIssueReview(subject.trim(),requestBody.trim(),destination) else submit("create")
@@ -680,7 +694,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
       if(it.length<=2000&&current()&&data?.ticket?.id==ticket.id&&data?.ticket?.state=="open"&&!busy&&unresolved==null){
        if(it.isEmpty())replyDrafts.remove(ticket.id) else replyDrafts[ticket.id]=it
       }
-     },label={Text("Reply")},enabled=!busy&&unresolved==null&&canReplyHere,colors=fieldColors,modifier=Modifier.fillMaxWidth())
+     },label={Text("Reply")},enabled=!busy&&unresolved==null&&canReplyHere,maxLines=6,colors=fieldColors,modifier=Modifier.fillMaxWidth())
      if(!threadFull)Button(enabled=!busy&&canConfirmMessages&&canReplyHere&&reply.isNotBlank(),colors=actionColors,onClick={
       if(data?.ticket?.id==ticket.id)submit("reply")
      }){Text("Send reply")}
@@ -713,7 +727,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
     onDismissRequest={issueReview=null},containerColor=BotanicalChrome.sheet,
     title={Text("Review issue report")},
     text={
-     Column(Modifier.heightIn(max=280.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
+     Column(Modifier.heightIn(max=authoredChromeDp(280f)).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
       Text("This goes to " + report.destination.title + ". No logs or screenshots are attached.")
       if(!canConfirmMessages)Text("Reconnect and load support before sending.")
       Text(report.subject,style=MaterialTheme.typography.titleSmall)
@@ -728,7 +742,8 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
    AlertDialog(
     onDismissRequest={confirmForget=false},containerColor=BotanicalChrome.sheet,
     title={Text("Stop tracking this send?")},
-    text={Text("This does not cancel the request. It may still arrive, and sending again could create a duplicate.")},
+    text={Text("This does not cancel the request. It may still arrive, and sending again could create a duplicate.",
+     modifier = Modifier.verticalScroll(rememberScrollState()))},
     confirmButton={TextButton(enabled=!busy,onClick={confirmForget=false;forgetLastSend(reference)}){Text("Stop tracking")}},
     dismissButton={TextButton(onClick={confirmForget=false}){Text("Keep tracking")}},
    )
@@ -737,11 +752,35 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
    AlertDialog(
     onDismissRequest={closeReview=null},containerColor=BotanicalChrome.sheet,
     titleContentColor=BotanicalChrome.text,textContentColor=BotanicalChrome.muted,
-    title={Text("Close this request?")},text={Text("“"+review.subject+"” will remain readable, but you won’t be able to reply.")},
+    title={Text("Close this request?")},text={Text("“"+review.subject+"” will remain readable, but you won’t be able to reply.",
+     modifier = Modifier.verticalScroll(rememberScrollState()))},
     confirmButton={TextButton(enabled=!busy,onClick={closeReview=null;submitClose(review)}){
      Text("Close request",color=MaterialTheme.colorScheme.error)
     }},
     dismissButton={TextButton(onClick={closeReview=null}){Text("Cancel",color=BotanicalChrome.accent)}},
+   )
+  }
+ }
+}
+
+
+/** A short device wraps the whole control, not the category label or the hit target. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SupportCategoryRail(selected: String, enabled: Boolean, onSelect: (String) -> Unit) {
+ val gap = authoredChromeDp(6f)
+ FlowRow(
+  Modifier.fillMaxWidth(),
+  horizontalArrangement = Arrangement.spacedBy(gap),
+  verticalArrangement = Arrangement.spacedBy(gap),
+  maxItemsInEachRow = 2,
+ ) {
+  listOf("help", "issue", "account", "billing").forEach { item ->
+   FilterChip(
+    selected = selected == item, enabled = enabled, onClick = { onSelect(item) },
+    label = { Text(item.replaceFirstChar { it.uppercase() }) },
+    colors = profileBotanicalChipColors(),
+    modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
    )
   }
  }

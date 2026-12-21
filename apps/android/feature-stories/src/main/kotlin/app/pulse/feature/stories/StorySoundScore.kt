@@ -21,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import app.pulse.ui.pulseAuthoredChromeDp
 import kotlin.math.PI
 import kotlin.math.ln
 import kotlin.math.roundToInt
@@ -91,6 +92,7 @@ private fun DrawScope.readHead(motif: StoryMotif, ribbons: List<ScoreRibbon>, ti
     drawPath(pin,color)
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun StoryScoreControl(motif: StoryMotif, start: Int, readAt: Float, sounding: Boolean, enabled: Boolean,
                                choose: (Int) -> Unit) {
@@ -98,35 +100,45 @@ internal fun StoryScoreControl(motif: StoryMotif, start: Int, readAt: Float, sou
     val notes = remember(motif) { motif.names() }
     val pitchLabel = stringResource(R.string.story_score_pitches, notes.replace("♯", " sharp "))
     val ink = Color(0xFFEEF0EA)
-    Column(Modifier.fillMaxWidth().background(Color(0xFF152029),RoundedCornerShape(12.dp)).padding(12.dp)) {
+    // The composer can mount this as an item in an unbounded horizontal rail.
+    // Cap the plate before fillMaxWidth so the drawing still gets a real width.
+    Column(Modifier.widthIn(max = pulseAuthoredChromeDp(304f)).fillMaxWidth()
+        .background(Color(0xFF152029), RoundedCornerShape(pulseAuthoredChromeDp(12f)))
+        .padding(pulseAuthoredChromeDp(12f))) {
         Text(stringResource(R.string.story_score_title),color = ink)
         Text(notes,color = Color(0xFFB8CEC7), modifier = Modifier.clearAndSetSemantics { contentDescription = pitchLabel })
-        Canvas(Modifier.fillMaxWidth().height(68.dp).clearAndSetSemantics { }) {
-            withTransform({ scale(size.width/280f,size.height/68f, Offset.Zero) }) {
-                for (i in 0..10) {
-                    val x = 12f + i*25.6f
-                    drawLine(Color(0xFF45545A),Offset(x,62f),Offset(x,if(i%2==0) 65.5f else 63.7f),.8f)
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            // A narrow sheet reduces both axes equally; display zoom doesn't stretch the artwork.
+            Canvas(Modifier.fillMaxWidth().height(maxWidth * (68f / 280f)).clearAndSetSemantics { }) {
+                withTransform({ scale(size.width/280f,size.height/68f, Offset.Zero) }) {
+                    for (i in 0..10) {
+                        val x = 12f + i*25.6f
+                        drawLine(Color(0xFF45545A),Offset(x,62f),Offset(x,if(i%2==0) 65.5f else 63.7f),.8f)
+                    }
+                    for (voice in voices) {
+                        drawLine(Color(0xFF455B60),Offset(12f,voice.y),Offset(268f,voice.y),.55f)
+                        drawPath(voice.body,Color(0xFF86A8A1))
+                        drawPath(voice.crest,Color(0xFFE0D8B6),style = Stroke(.7f))
+                    }
+                    readHead(motif,voices,readAt,sounding)
                 }
-                for (voice in voices) {
-                    drawLine(Color(0xFF455B60),Offset(12f,voice.y),Offset(268f,voice.y),.55f)
-                    drawPath(voice.body,Color(0xFF86A8A1))
-                    drawPath(voice.crest,Color(0xFFE0D8B6),style = Stroke(.7f))
-                }
-                readHead(motif,voices,readAt,sounding)
             }
         }
         val cueReading = if (start == 0) stringResource(R.string.story_score_entry)
             else stringResource(R.string.story_score_dominant, start, motif.strongest(start.toDouble()).replace("♯"," sharp "))
         Text(cueReading, color = Color(0xFFB8CEC7), style = androidx.compose.material3.MaterialTheme.typography.bodySmall)
         Text(stringResource(R.string.story_score_preview_only),color = ink)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        val cueGap = pulseAuthoredChromeDp(8f)
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(cueGap),
+            verticalArrangement = Arrangement.spacedBy(cueGap)) {
             listOf(0,2,4).forEach { cue ->
                 val label = stringResource(R.string.story_score_cue_label, cue)
                 FilterChip(selected = cue == start, enabled = enabled, onClick = { choose(cue) },
                     colors = FilterChipDefaults.filterChipColors(labelColor = ink, selectedContainerColor = Color(0xFFE8B98A),
                         selectedLabelColor = Color(0xFF152029)),
                     label = { Text(stringResource(R.string.story_score_cue_short, cue)) },
-                    modifier = Modifier.semantics { contentDescription = label })
+                    modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                        .semantics { contentDescription = label })
             }
         }
     }

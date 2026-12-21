@@ -15,6 +15,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -24,10 +25,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -94,22 +93,28 @@ internal fun MirrorProfileMoreMenu(
     onOpenSaved: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    Box(
+    BoxWithConstraints(
         Modifier
             .fillMaxSize()
-            .clickable(onClick = onDismiss),
+            .clickable(onClick = onDismiss)
+            .shellDestinationViewport(dockFootprint = null),
     ) {
+        // Keep the existing top-end anchor when it fits. A short window keeps
+        // room for the three real targets before reserving decorative space.
+        val preferredTop = authoredChromeDp(62f)
+        val preferredWidth = authoredChromeDp(232f)
+        val rowsMinimum = NativePhoneDesign.minTarget * 3 + 13.dp
+        val top = minOf(preferredTop, (maxHeight - rowsMinimum).coerceAtLeast(0.dp))
         Column(
             Modifier
                 .align(Alignment.TopEnd)
-                .statusBarsPadding()
-                .padding(top = 62.dp, end = 12.dp)
-                // web ProfileMoreMenu GlassMenu w-[232px] - fixed card width,
-                // the fillMaxWidth rows must not stretch the menu edge to edge.
-                .width(232.dp)
+                .padding(top = top, start = 12.dp, end = 12.dp)
+                .widthIn(max = preferredWidth)
+                .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
                 .background(BotanicalChrome.sheet)
                 .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
+                .verticalScroll(rememberScrollState())
                 .padding(6.dp)
                 .clickable(enabled = false) {},
         ) {
@@ -142,9 +147,10 @@ private fun MirrorProfileMoreItem(glyph: String, label: String, onClick: () -> U
     Row(
         Modifier
             .fillMaxWidth()
+            .heightIn(min = NativePhoneDesign.minTarget)
             .clip(RoundedCornerShape(12.dp))
             .background(if (pressed) BotanicalChrome.accent.copy(alpha = 0.13f) else Color.Transparent)
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -229,18 +235,21 @@ internal fun MirrorSavedSheet(
         Modifier
             .fillMaxSize()
             .background(Color(0x66000000))
-            .clickable(onClick = onDismiss),
+            .clickable(onClick = onDismiss)
+            .shellDestinationViewport(dockFootprint = null),
     ) {
         Column(
             Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
+                .nativePhoneStage()
                 .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                 .background(app.pulse.ui.seasonalModalBase(Color(0xF21C1610)))
                 .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                 .clickable(enabled = false) {}
-                .padding(16.dp)
-                .navigationBarsPadding(),
+                .heightIn(max = 500.dp)
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
         ) {
             Row(
                 Modifier
@@ -264,11 +273,13 @@ internal fun MirrorSavedSheet(
             }
             syncStatus?.let { Text(it, color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7), fontSize = 12.sp, modifier = Modifier.padding(bottom = 8.dp)) }
             if (cachedPage) Text("Cached saved messages · reopen to refresh online", color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7), fontSize = 12.sp)
-            app.pulse.feature.chat.FeedPageButtons(previous.isNotEmpty(), next != null, loading,
-                onPrevious = { if (loading || previous.isEmpty()) return@FeedPageButtons; loading = true; selected = emptyList(); cursor = previous.last(); previous = previous.dropLast(1) },
-                onNext = { if (loading) return@FeedPageButtons; next?.let { value -> loading = true; selected = emptyList(); previous = previous + listOf(cursor); cursor = value } })
+            ProfileSavedPageButtons(previous.isNotEmpty(), next != null, loading,
+                onPrevious = { if (loading || previous.isEmpty()) return@ProfileSavedPageButtons; loading = true; selected = emptyList(); cursor = previous.last(); previous = previous.dropLast(1) },
+                onNext = { if (loading) return@ProfileSavedPageButtons; next?.let { value -> loading = true; selected = emptyList(); previous = previous + listOf(cursor); cursor = value } })
             if (error != null) {
-                androidx.compose.material3.TextButton(onClick = { retry++ }) {
+                androidx.compose.material3.TextButton(
+                    onClick = { retry++ }, modifier = Modifier.heightIn(min = NativePhoneDesign.minTarget),
+                ) {
                     Text("Could not refresh · Retry", color = BotanicalChrome.control(MirrorArt.Accent2, 0xFFF2AAC8, 0xFFB7D6C6))
                 }
             }
@@ -321,9 +332,7 @@ internal fun MirrorSavedSheet(
             } else {
                 Column(
                     Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 380.dp)
-                        .verticalScroll(rememberScrollState()),
+                        .fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     for (item in list) {
@@ -339,6 +348,23 @@ internal fun MirrorSavedSheet(
                 }
             }
         }
+    }
+}
+
+/** Keep paging in the Saved scroll, with readable controls at narrow widths. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ProfileSavedPageButtons(previous: Boolean, next: Boolean, loading: Boolean,
+    onPrevious: () -> Unit, onNext: () -> Unit,
+) {
+    if (previous || next) FlowRow(
+        Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        TextButton(onClick = onPrevious, enabled = previous && !loading,
+            modifier = Modifier.heightIn(min = NativePhoneDesign.minTarget)) { Text("Newer results") }
+        TextButton(onClick = onNext, enabled = next && !loading,
+            modifier = Modifier.heightIn(min = NativePhoneDesign.minTarget)) { Text("Search older history") }
     }
 }
 
@@ -808,26 +834,31 @@ internal fun MirrorEditProfilePage(
                     }
                 }
                 val palette = app.pulse.protocol.ProfileAvatarPalette
-                Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    for (choices in AVATAR_COLORS.chunked(4)) {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                            for (c in choices) {
-                                val hex = palette.choices.getValue(c)
-                                val selected = palette.selectedName(color) == c
-                                Box(
-                                    Modifier.size(48.dp)
-                                        .selectable(selected, enabled = !saving && !photoBusy, role = Role.RadioButton) { if (!selected) color = hex }
-                                        .semantics { contentDescription = c.replaceFirstChar { it.uppercase() } },
-                                    contentAlignment = Alignment.Center,
-                                ) {
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val target = NativePhoneDesign.minTarget
+                    val columns = if (maxWidth.value.isFinite())
+                        (maxWidth / target).toInt().coerceIn(1, 4) else 4
+                    Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        for (choices in AVATAR_COLORS.chunked(columns)) {
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                                for (c in choices) {
+                                    val hex = palette.choices.getValue(c)
+                                    val selected = palette.selectedName(color) == c
                                     Box(
-                                        Modifier.size(36.dp).clip(CircleShape)
-                                            .background(Brush.verticalGradient(MirrorArt.avatarGradient(hex)))
-                                            .border(2.dp, if (selected) MirrorArt.Accent else Color.Transparent, CircleShape),
+                                        Modifier.size(48.dp)
+                                            .selectable(selected, enabled = !saving && !photoBusy, role = Role.RadioButton) { if (!selected) color = hex }
+                                            .semantics { contentDescription = c.replaceFirstChar { it.uppercase() } },
                                         contentAlignment = Alignment.Center,
                                     ) {
-                                        if (selected) {
-                                            MirrorLucideIcon("LCheck", tint = Color.White, modifier = Modifier.size(16.dp))
+                                        Box(
+                                            Modifier.size(36.dp).clip(CircleShape)
+                                                .background(Brush.verticalGradient(MirrorArt.avatarGradient(hex)))
+                                                .border(2.dp, if (selected) MirrorArt.Accent else Color.Transparent, CircleShape),
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            if (selected) {
+                                                MirrorLucideIcon("LCheck", tint = Color.White, modifier = Modifier.size(16.dp))
+                                            }
                                         }
                                     }
                                 }
@@ -1032,16 +1063,20 @@ private fun MirrorHandleDialog(
         Modifier
             .fillMaxSize()
             .background(Color(0x66000000))
-            .clickable(onClick = onDismiss),
+            .clickable(onClick = onDismiss)
+            .shellDestinationViewport(dockFootprint = null)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) {
         Column(
             Modifier
                 .widthIn(max = 320.dp)
+                .fillMaxWidth()
                 .clip(RoundedCornerShape(18.dp))
                 .background(BotanicalChrome.sheet)
                 .border(1.dp, BotanicalChrome.border, RoundedCornerShape(18.dp))
                 .clickable(enabled = false) {}
+                .verticalScroll(rememberScrollState())
                 .padding(18.dp),
         ) {
             Text("Your handle", color = MirrorArt.Text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
@@ -1056,6 +1091,7 @@ private fun MirrorHandleDialog(
             Row(
                 Modifier
                     .fillMaxWidth()
+                    .heightIn(min = NativePhoneDesign.minTarget)
                     .clip(RoundedCornerShape(12.dp))
                     .background(BotanicalChrome.field)
                     .border(1.dp, BotanicalChrome.border, RoundedCornerShape(12.dp))
@@ -1074,7 +1110,8 @@ private fun MirrorHandleDialog(
                     cursorBrush = SolidColor(BotanicalChrome.accent),
                     modifier = Modifier
                         .weight(1f)
-                        .padding(vertical = 10.dp),
+                        .padding(vertical = 10.dp)
+                        .semantics { contentDescription = "Handle" },
                     decorationBox = { inner ->
                         Box {
                             if (handle.isBlank()) Text("yourname", color = MirrorArt.Faint, fontSize = 14.sp)
@@ -1096,21 +1133,22 @@ private fun MirrorHandleDialog(
                 Box(
                     Modifier
                         .weight(1f)
-                        .height(44.dp)
+                        .heightIn(min = NativePhoneDesign.minTarget)
                         .clip(RoundedCornerShape(12.dp))
                         .border(1.dp, BotanicalChrome.border, RoundedCornerShape(12.dp))
-                        .clickable(onClick = onDismiss),
+                        .clickable(role = Role.Button, onClick = onDismiss),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("Cancel", color = MirrorArt.TextSoft, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Cancel", color = MirrorArt.TextSoft, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                        textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp))
                 }
                 Box(
                     Modifier
                         .weight(1f)
-                        .height(44.dp)
+                        .heightIn(min = NativePhoneDesign.minTarget)
                         .clip(RoundedCornerShape(12.dp))
                         .background(if (handle.isNotBlank() && !busy) BotanicalChrome.accent else BotanicalChrome.field)
-                        .clickable(enabled = handle.isNotBlank() && !busy) {
+                        .clickable(enabled = handle.isNotBlank() && !busy, role = Role.Button) {
                             busy = true
                             val candidate = handle.trim()
                             scope.launch {
@@ -1137,6 +1175,7 @@ private fun MirrorHandleDialog(
                         color = if (handle.isNotBlank() && !busy) app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent) else BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp),
                     )
                 }
             }

@@ -1,5 +1,22 @@
 package app.pulse.android.mirror
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.AlertDialogDefaults
+import androidx.compose.material3.BasicAlertDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.ProvideTextStyle
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -121,10 +138,11 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
         onDispose { lifecycle.removeObserver(observer); confirming = null }
     }
     if (!current() || !phase.isAtLeast(Lifecycle.State.RESUMED)) return
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(authoredChromeDp(16f))
     Column(modifier.fillMaxWidth().background(BotanicalChrome.panel, shape).border(1.dp, BotanicalChrome.border, shape)
-        .padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Account security", color = BotanicalChrome.text, style = MaterialTheme.typography.titleMedium)
+        .padding(authoredChromeDp(12f)), verticalArrangement = Arrangement.spacedBy(authoredChromeDp(8f))) {
+        Text("Account security", color = BotanicalChrome.text, style = authoredChromeTextStyle(MaterialTheme.typography.titleMedium),
+            modifier = Modifier.semantics { heading() }, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
         if (busy) {
             LinearProgressIndicator(Modifier.fillMaxWidth(), color = BotanicalChrome.accent, trackColor = BotanicalChrome.field)
             Text("Updating session status…", color = BotanicalChrome.muted)
@@ -270,8 +288,8 @@ private fun NativePasswordChangePanel(
         val canSubmit = currentPassword.isNotEmpty() && nextPassword != currentPassword &&
             nextPassword == repeatedPassword && Character.codePointCount(nextPassword, 0, nextPassword.length) >= 15 &&
             nextPassword.toByteArray(Charsets.UTF_8).size <= 256
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TextButton(onClick = { clearFields(); open = false }, enabled = !loading) { Text("Cancel") }
+        SecurityControlBand(horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f))) {
+            TextButton(onClick = { clearFields(); open = false }, enabled = !loading) { SecurityActionLabel("Cancel") }
             TextButton(onClick = {
                 if (!current() || !canSubmit || loading) return@TextButton
                 val old = currentPassword
@@ -301,7 +319,7 @@ private fun NativePasswordChangePanel(
                         }
                     } finally { loading = false }
                 }
-            }, enabled = canSubmit && !loading) { Text("Change password and sign out others") }
+            }, enabled = canSubmit && !loading) { SecurityActionLabel("Change password and sign out others") }
         }
     }
     notice?.let { Text(it, color = BotanicalChrome.muted) }
@@ -406,14 +424,14 @@ private fun ReviewedSignIns(account: PulseRepository, sessionEpoch: String?, bul
                         enabled = ready) { Text("Review revocation") }
                 }
             }
-            if (previous.isNotEmpty() || signed.nextCursor != null) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (previous.isNotEmpty() || signed.nextCursor != null) SecurityControlBand(horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(10f))) {
                 if (previous.isNotEmpty()) TextButton(onClick = {
                     retirePage(); cursor = previous.last(); previous = previous.dropLast(1)
-                }, enabled = ready) { Text("Previous") }
+                }, enabled = ready) { SecurityActionLabel("Previous") }
                 signed.nextCursor?.let { next ->
                     TextButton(onClick = {
                         retirePage(); previous = (previous + listOf(cursor)).takeLast(100); cursor = next
-                    }, enabled = ready) { Text("Next") }
+                    }, enabled = ready) { SecurityActionLabel("Next") }
                 }
             }
         }
@@ -505,9 +523,9 @@ private fun NativeDeletionRequestPanel(account: PulseRepository, epoch: String?,
     else TextButton(onClick = { jobs.launch { refresh() } }) { Text("Check deletion request status") }
     notice?.let { Text(it, color = BotanicalChrome.muted) }
 
-    if (open && receipt?.state == "available") AlertDialog(
+    if (open && receipt?.state == "available") SecurityInputDialog(
         onDismissRequest = { open = false; password = "" },
-        title = { Text("Request account deletion?") },
+        title = "Request account deletion?",
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("This submits a request. It does not immediately delete your account or cancel a store subscription.")
@@ -544,8 +562,60 @@ private fun NativeDeletionRequestPanel(account: PulseRepository, epoch: String?,
                         }
                     } finally { busy = false }
                 }
-            }) { Text("Submit deletion request", color = MaterialTheme.colorScheme.error) }
+            }) { SecurityActionLabel("Submit deletion request", color = MaterialTheme.colorScheme.error) }
         },
-        dismissButton = { TextButton(onClick = { open = false; password = "" }) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = { open = false; password = "" }) { SecurityActionLabel("Cancel") } },
     )
+}
+
+/** Optics are authored, while Material interaction sizes and native field text stay live. */
+@Composable
+private fun SecurityActionLabel(text: String, color: Color = Color.Unspecified) {
+    Text(text, color = color, style = authoredChromeTextStyle(MaterialTheme.typography.labelLarge),
+        maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+}
+
+@Composable
+private fun SecurityControlBand(modifier: Modifier = Modifier,
+    horizontalArrangement: Arrangement.Horizontal = Arrangement.Start, content: @Composable () -> Unit) {
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val width = maxWidth
+        Row(Modifier.horizontalScroll(rememberScrollState()).widthIn(min = width),
+            horizontalArrangement = horizontalArrangement, verticalAlignment = Alignment.CenterVertically) { content() }
+    }
+}
+
+internal fun securityInputScrollsWithActions(usableWidth: Dp, usableHeight: Dp,
+    authoredWidthThreshold: Dp, authoredHeightThreshold: Dp): Boolean =
+    usableWidth < authoredWidthThreshold || usableHeight < maxOf(224.dp, authoredHeightThreshold)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SecurityInputDialog(onDismissRequest: () -> Unit, title: String, text: @Composable () -> Unit,
+    dismissButton: @Composable () -> Unit, confirmButton: @Composable () -> Unit) {
+    BasicAlertDialog(onDismissRequest = onDismissRequest, modifier = Modifier.shellDestinationViewport(dockFootprint = null)) {
+        Surface(shape = AlertDialogDefaults.shape, color = AlertDialogDefaults.containerColor,
+            tonalElevation = AlertDialogDefaults.TonalElevation) {
+            BoxWithConstraints {
+                val whole = securityInputScrollsWithActions(maxWidth, maxHeight, authoredChromeDp(240f), authoredChromeDp(284f))
+                val scroll = rememberScrollState()
+                val margin = authoredChromeDp(24f)
+                Column((if (whole) Modifier.verticalScroll(scroll) else Modifier).padding(margin)) {
+                    Text(title, color = AlertDialogDefaults.titleContentColor,
+                        modifier = Modifier.semantics { heading() }.padding(bottom = authoredChromeDp(16f)),
+                        style = authoredChromeTextStyle(MaterialTheme.typography.headlineSmall))
+                    val fields = if (whole) Modifier else Modifier.weight(1f, fill = false).verticalScroll(scroll)
+                    Column(fields.padding(bottom = margin)) {
+                        CompositionLocalProvider(LocalContentColor provides AlertDialogDefaults.textContentColor) {
+                            ProvideTextStyle(MaterialTheme.typography.bodyMedium, text)
+                        }
+                    }
+                    SecurityControlBand(horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f), Alignment.End)) {
+                        dismissButton()
+                        confirmButton()
+                    }
+                }
+            }
+        }
+    }
 }

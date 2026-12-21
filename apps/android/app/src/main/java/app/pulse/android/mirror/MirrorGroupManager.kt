@@ -36,6 +36,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -43,11 +51,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -69,6 +75,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Brush
@@ -76,6 +83,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -89,7 +98,12 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.SecureFlagPolicy
 import androidx.compose.ui.unit.sp
 import app.pulse.core.PulseEndpoints
 import app.pulse.domain.model.Conversation
@@ -294,107 +308,115 @@ internal fun MirrorGroupManagerSheet(
         }
     }
     val coveredByManagerOverlay = reviewedModalVisible || memberAction != null || leaderboardsOpen || tournamentOpen
-    Box(
-        Modifier
-            .fillMaxSize()
+    val managerScroll = rememberScrollState()
+    BoxWithConstraints(
+        Modifier.fillMaxSize()
             .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(MirrorArt.Bg)))
-            .statusBarsPadding()
-            .navigationBarsPadding()
-            .imePadding(),
+            .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime)),
     ) {
-        Column(Modifier.fillMaxSize().then(if (coveredByManagerOverlay) Modifier.clearAndSetSemantics {} else Modifier)
+        // Keep the existing header on ordinary screens; a short viewport can
+        // scroll the header and feedback away instead of leaving the body at 0px.
+        val scrollHeader = maxHeight < maxOf(authoredChromeDp(190f), with(LocalDensity.current) { 110.sp.toDp() })
+        val stage = Modifier.align(Alignment.TopCenter).widthIn(max = authoredChromeDp(NativePhoneDesign.stageMax.value)).fillMaxWidth()
+        Column(stage.then(if (scrollHeader) Modifier.verticalScroll(managerScroll) else Modifier.fillMaxHeight())
+            .then(if (coveredByManagerOverlay) Modifier.clearAndSetSemantics {} else Modifier)
             .semantics { paneTitle = if (isGroup) "Group manager" else "Chat info" }) {
-            // Header remains visible through directory failures and long rosters.
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 56.dp)
-                    .padding(horizontal = 8.dp),
+                    .heightIn(min = maxOf(48.dp, authoredChromeDp(56f)))
+                    .padding(horizontal = authoredChromeDp(8f)),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 MgrIconButton("Back to chat", onClick = { onDismiss() }) {
-                    MirrorLucideIcon("LChevronLeft", tint = MirrorArt.TextSoft, modifier = Modifier.size(22.dp))
+                    MirrorLucideIcon(if (LocalLayoutDirection.current == LayoutDirection.Rtl) "LChevronRight" else "LChevronLeft",
+                        tint = MirrorArt.TextSoft, modifier = Modifier.size(authoredChromeDp(22f)))
                 }
                 Text(
                     if (isGroup) "Group info" else "Chat info",
                     color = MirrorArt.Text,
-                    fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold,
+                    fontSize = authoredChromeSp(18f), lineHeight = authoredChromeSp(24f), fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.semantics { heading() },
                 )
             }
 
-            if (actionPending) {
-                Text("Updating group…", color = BotanicalChrome.muted, fontSize = 13.sp,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp).semantics { liveRegion = LiveRegionMode.Polite })
-            }
-            if (meta == null && !loadError) {
-                MgrSkeleton()
-            } else if (loadError && meta == null) {
-                MgrLoadError(onRetry = { refresh() })
-            } else if (!isGroup) {
-                MgrDmBody(members, directory, viewerId)
-            } else {
-                Column(
-                    Modifier
-                        .weight(1f)
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp),
-                ) {
-                    MgrHero(
-                        name = title.ifBlank { "Group" },
-                        memberCount = members.size,
-                        adminCount = members.count { it.role == "admin" },
-                        isChannel = isChannel,
-                        groupId = conversationId,
-                        photo = (meta?.photo ?: liveConvo?.avatar).takeIf { conversationId.startsWith("g_") },
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    MgrActionTiles(
-                        isAdmin = isAdmin, enabled = !actionPending && ownsRoster(), channel = isChannel,
-                        onAdd = { if (!actionPending) { actionError = ""; modal = MgrModal.Add } },
-                        onRename = { if (!actionPending) { actionError = ""; modal = MgrModal.Rename } },
-                        onLeave = { if (!actionPending) { actionError = ""; modal = MgrModal.Leave } },
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    MgrWebhooksSection(
-                        repository = repository,
-                        conversationId = conversationId,
-                        isAdmin = isAdmin,
-                        clipboard = clipboard,
-                        onNote = { note = it },
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    MgrLeaderboardSection(
-                        repository = repository,
-                        conversationId = conversationId,
-                        viewerId = viewerId,
-                        onOpenFull = { leaderboardsOpen = true },
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    MgrTournamentSection(
-                        repository = repository,
-                        conversationId = conversationId,
-                        onStart = { tournamentOpen = true },
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    MgrMembersCard(
-                        members = members,
-                        directory = directory,
-                        presence = presence,
-                        viewerId = viewerId,
-                        isAdmin = isAdmin,
-                        canManage = !actionPending && ownsRoster(),
-                        onManage = { if (!actionPending && ownsRoster()) { actionError = ""; memberAction = it } },
-                        onOpenUser = onOpenUser,
-                    )
-                    Spacer(Modifier.height(24.dp))
-                    if (note.isNotEmpty()) {
-                        Text(
-                            note,
-                            color = MirrorArt.Accent2,
-                            fontSize = 12.sp,
-                            modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
+            Column(Modifier.fillMaxWidth()
+                .then(if (scrollHeader) Modifier else Modifier.weight(1f).verticalScroll(managerScroll))
+            ) {
+                if (actionPending) {
+                    Text("Updating group…", color = BotanicalChrome.muted, fontSize = 13.sp,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp).semantics { liveRegion = LiveRegionMode.Polite })
+                }
+                if (actionError.isNotEmpty() && !reviewedModalVisible) {
+                    Text(actionError, color = MgrInk.Rose, fontSize = 12.sp,
+                        modifier = Modifier.padding(16.dp).semantics { liveRegion = LiveRegionMode.Polite })
+                }
+                if (meta == null && !loadError) {
+                    MgrSkeleton()
+                } else if (loadError && meta == null) {
+                    MgrLoadError(onRetry = { refresh() })
+                } else if (!isGroup) {
+                    MgrDmBody(members, directory, viewerId)
+                } else {
+                    Column(
+                        Modifier.fillMaxWidth().padding(horizontal = authoredChromeDp(16f)),
+                    ) {
+                        MgrHero(
+                            name = title.ifBlank { "Group" },
+                            memberCount = members.size,
+                            adminCount = members.count { it.role == "admin" },
+                            isChannel = isChannel,
+                            groupId = conversationId,
+                            photo = (meta?.photo ?: liveConvo?.avatar).takeIf { conversationId.startsWith("g_") },
                         )
+                        Spacer(Modifier.height(12.dp))
+                        MgrActionTiles(
+                            isAdmin = isAdmin, enabled = !actionPending && ownsRoster(), channel = isChannel,
+                            onAdd = { if (!actionPending) { actionError = ""; modal = MgrModal.Add } },
+                            onRename = { if (!actionPending) { actionError = ""; modal = MgrModal.Rename } },
+                            onLeave = { if (!actionPending) { actionError = ""; modal = MgrModal.Leave } },
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        MgrWebhooksSection(
+                            repository = repository,
+                            conversationId = conversationId,
+                            isAdmin = isAdmin,
+                            clipboard = clipboard,
+                            onNote = { note = it },
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        MgrLeaderboardSection(
+                            repository = repository,
+                            conversationId = conversationId,
+                            viewerId = viewerId,
+                            onOpenFull = { leaderboardsOpen = true },
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        MgrTournamentSection(
+                            repository = repository,
+                            conversationId = conversationId,
+                            onStart = { tournamentOpen = true },
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        MgrMembersCard(
+                            members = members,
+                            directory = directory,
+                            presence = presence,
+                            viewerId = viewerId,
+                            isAdmin = isAdmin,
+                            canManage = !actionPending && ownsRoster(),
+                            onManage = { if (!actionPending && ownsRoster()) { actionError = ""; memberAction = it } },
+                            onOpenUser = onOpenUser,
+                        )
+                        Spacer(Modifier.height(24.dp))
+                        if (note.isNotEmpty()) {
+                            Text(
+                                note,
+                                color = MirrorArt.Accent2,
+                                fontSize = 12.sp,
+                                modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
+                            )
+                        }
                     }
                 }
             }
@@ -514,17 +536,6 @@ internal fun MirrorGroupManagerSheet(
                 MgrModal.None -> Unit
             }
         }
-        if (actionError.isNotEmpty() && !reviewedModalVisible) {
-            Text(
-                actionError,
-                color = MgrInk.Rose,
-                fontSize = 12.sp,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(16.dp).semantics { liveRegion = LiveRegionMode.Polite },
-            )
-        }
-
         // member kebab actions ride the established sheet chrome (web dropdown parity)
         memberAction?.let { target ->
             val targetIsAdmin = target.role == "admin"
@@ -595,7 +606,7 @@ private fun MgrHero(
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(13.dp)) {
             MirrorAvatar(name = name, color = null, isGroup = true, groupId = groupId, online = false,
-                showPresence = false, sizeDp = 62, cornerDp = 20, photo = photo,
+                showPresence = false, sizeDp = 62, cornerDp = 20, photo = photo, opticalChrome = true,
                 modifier = Modifier.clearAndSetSemantics {})
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(name, color = BotanicalChrome.text, fontSize = 21.sp, lineHeight = 26.sp,
@@ -937,7 +948,7 @@ private fun MgrCreateWebhookModal(
             textAlign = TextAlign.End,
         )
         Spacer(Modifier.height(12.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MgrModalActions {
             MgrModalButton(label = "Cancel", destructive = false, enabled = !pending, pending = false, onClick = onClose, modifier = Modifier.weight(1f))
             MgrModalButton(
                 label = "Create",
@@ -1110,84 +1121,112 @@ private fun MgrLeaderboardDrawer(
         }
     }
 
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(MgrInk.Scrim)
-            .clickable(onClick = onDismiss),
-    ) {
-        Column(
-            Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                .background(BotanicalChrome.sheet)
-                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                .clickable(enabled = false) {}
-                .navigationBarsPadding()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-        ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Box(
-                Modifier
-                    .size(40.dp)
-                    .clip(RoundedCornerShape(14.dp))
+    MgrLeaderboardViewport(onDismiss = onDismiss, header = { showTrophy ->
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(10f))) {
+            if (showTrophy) Box(
+                Modifier.size(authoredChromeDp(40f)).clip(RoundedCornerShape(authoredChromeDp(14f)))
                     .background(accent.copy(alpha = 0.16f)),
                 contentAlignment = Alignment.Center,
             ) {
-                MirrorLucideIcon("LTrophy", tint = accent, modifier = Modifier.size(20.dp))
+                MirrorLucideIcon("LTrophy", tint = accent, modifier = Modifier.size(authoredChromeDp(20f)))
             }
             Column(Modifier.weight(1f)) {
-                Text("Leaderboard", color = MirrorArt.Text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                Text("Room points · wins · posts", color = secondaryInk, fontSize = 11.sp)
+                Text("Leaderboard", color = MirrorArt.Text, fontSize = 15.sp, fontWeight = FontWeight.Bold,
+                    maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })
+                Text("Room points · wins · posts", color = secondaryInk, fontSize = 11.sp,
+                    maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             MgrIconButton("Close leaderboard", onClick = onDismiss) {
-                MirrorLucideIcon("LX", tint = MirrorArt.Dim, modifier = Modifier.size(18.dp))
+                MirrorLucideIcon("LX", tint = MirrorArt.Dim, modifier = Modifier.size(authoredChromeDp(18f)))
             }
         }
-        Spacer(Modifier.height(12.dp))
+    }) {
         val rows = page?.rows
         when {
             page == null && !loadError -> Row(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 32.dp),
+                Modifier.fillMaxWidth().padding(vertical = authoredChromeDp(32f)),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                MirrorLucideIcon("LLoaderCircle", tint = accent, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text("Ranking the room…", color = secondaryInk, fontSize = 13.sp)
+                MirrorLucideIcon("LLoaderCircle", tint = accent, modifier = Modifier.size(authoredChromeDp(18f)))
+                Spacer(Modifier.width(authoredChromeDp(8f)))
+                Text("Ranking the room…", color = secondaryInk, fontSize = 13.sp, modifier = Modifier.weight(1f, fill = false))
             }
             loadError -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("Could not load the leaderboard.", color = MirrorArt.TextSoft, fontSize = 13.sp)
-                Spacer(Modifier.height(8.dp))
-                MgrPillButton(label = "Try again", amber = false) { load() }
+                Spacer(Modifier.height(authoredChromeDp(8f)))
+                Box(
+                    Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).clip(CircleShape)
+                        .clickable(role = Role.Button, onClick = { load() }),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("Try again", color = BotanicalChrome.text, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                        modifier = Modifier.clip(CircleShape).background(BotanicalChrome.field)
+                            .border(1.dp, BotanicalChrome.border, CircleShape)
+                            .padding(horizontal = authoredChromeDp(16f), vertical = authoredChromeDp(6f)))
+                }
             }
             rows != null && rows.isEmpty() -> Text(
                 "No members to rank yet.",
                 color = secondaryInk,
                 fontSize = 13.sp,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 32.dp),
+                modifier = Modifier.fillMaxWidth().padding(vertical = authoredChromeDp(32f)),
                 textAlign = TextAlign.Center,
             )
             rows != null -> {
-                val maxPosts = rows!!.maxOfOrNull { it.messageCount } ?: 0L
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 420.dp)
-                        .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    rows!!.forEachIndexed { index, row ->
+                val maxPosts = rows.maxOfOrNull { it.messageCount } ?: 0L
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(authoredChromeDp(4f))) {
+                    rows.forEachIndexed { index, row ->
                         MgrLeaderboardRow(row, index, maxPosts, viewerId)
                     }
                 }
             }
         }
+    }
+}
+
+/** Tall windows can keep the title anchored; in a short safe area or with larger
+ * text, the same title, Retry/empty state and ranks share one bounded scroll. */
+@Composable
+private fun MgrLeaderboardViewport(
+    onDismiss: () -> Unit,
+    header: @Composable (showTrophy: Boolean) -> Unit,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
+) {
+    val scroll = rememberScrollState()
+    val corner = authoredChromeDp(24f)
+    val shape = RoundedCornerShape(topStart = corner, topEnd = corner)
+    Box(Modifier.fillMaxSize().background(MgrInk.Scrim)) {
+        Box(Modifier.matchParentSize().clickable(onClick = onDismiss).clearAndSetSemantics {})
+        BoxWithConstraints(Modifier.matchParentSize()
+            .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime)).clipToBounds()) {
+            val side = minOf(authoredChromeDp(16f), maxWidth / 10)
+            val vertical = minOf(authoredChromeDp(12f), maxHeight / 10)
+            val bodyWindow = (maxHeight - vertical * 2).coerceAtLeast(0.dp)
+            val gap = authoredChromeDp(12f)
+            val headerBudget = maxOf(48.dp, with(LocalDensity.current) { 62.sp.toDp() })
+            val fixedTitle = bodyWindow >= headerBudget + gap + 48.dp
+            val showTrophy = maxWidth - side * 2 >= 48.dp + authoredChromeDp(112f)
+            Column(
+                Modifier.align(Alignment.BottomCenter).widthIn(max = authoredChromeDp(620f)).fillMaxWidth()
+                    .clip(shape).background(BotanicalChrome.sheet).border(1.dp, BotanicalChrome.border, shape)
+                    .semantics { paneTitle = "Leaderboard" }
+                    .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
+                    .padding(horizontal = side, vertical = vertical),
+            ) {
+                if (fixedTitle) {
+                    Box(Modifier.fillMaxWidth().heightIn(max = bodyWindow - gap - 48.dp)) { header(showTrophy) }
+                    Spacer(Modifier.height(gap))
+                    Column(Modifier.fillMaxWidth().heightIn(max = authoredChromeDp(420f))
+                        .verticalScroll(scroll), content = content)
+                } else {
+                    Column(Modifier.fillMaxWidth().heightIn(max = bodyWindow).verticalScroll(scroll)) {
+                        header(showTrophy)
+                        Spacer(Modifier.height(gap))
+                        content()
+                    }
+                }
+            }
         }
     }
 }
@@ -1598,9 +1637,8 @@ private fun MgrDmBody(
     val user = directory[other.id]
     Column(
         Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp),
+            .fillMaxWidth()
+            .padding(horizontal = authoredChromeDp(16f)),
     ) {
         Box(
             Modifier
@@ -1785,20 +1823,41 @@ private fun MgrTextField(
 @Composable
 private fun MgrModalShell(
     title: String, onClose: () -> Unit, dismissEnabled: Boolean = true,
-    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.(Dp) -> Unit,
 ) {
-    androidx.activity.compose.BackHandler { if (dismissEnabled) onClose() }
-    BoxWithConstraints(Modifier.fillMaxSize().background(MgrInk.Scrim)
-        .statusBarsPadding().navigationBarsPadding().imePadding(), contentAlignment = Alignment.Center) {
-        Box(Modifier.matchParentSize().clickable(enabled = dismissEnabled, onClick = onClose).clearAndSetSemantics {})
-        val shape = RoundedCornerShape(21.dp)
-        Column(Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
-            .widthIn(max = 420.dp).fillMaxWidth().heightIn(max = maxHeight)
-            .clip(shape).background(BotanicalChrome.sheet)
-            .then(if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier)
-            .semantics { paneTitle = title }
-            .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
-            .verticalScroll(rememberScrollState()).padding(15.dp), content = content)
+    // Webhook editors are mounted inside the group's scroll. A bounded
+    // window keeps the same modal reachable there as well as at the root.
+    Dialog(
+        onDismissRequest = { if (dismissEnabled) onClose() },
+        properties = DialogProperties(dismissOnBackPress = dismissEnabled, dismissOnClickOutside = false,
+            securePolicy = SecureFlagPolicy.Inherit, usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+    ) {
+        BoxWithConstraints(Modifier.fillMaxSize().background(MgrInk.Scrim)
+            .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime)), contentAlignment = Alignment.Center) {
+            Box(Modifier.matchParentSize().clickable(enabled = dismissEnabled, onClick = onClose).clearAndSetSemantics {})
+            val safeHeight = maxHeight
+            val shape = RoundedCornerShape(authoredChromeDp(21f))
+            Column(Modifier.padding(horizontal = minOf(authoredChromeDp(12f), maxWidth / 10),
+                vertical = minOf(authoredChromeDp(7f), safeHeight / 10))
+                .widthIn(max = authoredChromeDp(420f)).fillMaxWidth().heightIn(max = safeHeight)
+                .clip(shape).background(BotanicalChrome.sheet)
+                .then(if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier)
+                .semantics { paneTitle = title }
+                .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
+                .verticalScroll(rememberScrollState()).padding(authoredChromeDp(15f))) { content(safeHeight) }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MgrModalActions(content: @Composable RowScope.() -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val gap = authoredChromeDp(8f)
+        val minLane = maxOf(96.dp, with(LocalDensity.current) { 14.sp.toDp() * 7 })
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap),
+            verticalArrangement = Arrangement.spacedBy(gap),
+            maxItemsInEachRow = if (maxWidth < minLane * 2 + gap) 1 else 2) { content() }
     }
 }
 
@@ -1821,7 +1880,7 @@ private fun MgrConfirmModal(
         if (error.isNotBlank()) Text(error, color = Color(0xFFF9B3AE), fontSize = 13.sp, lineHeight = 18.sp,
             modifier = Modifier.padding(top = 6.dp).semantics { liveRegion = LiveRegionMode.Polite })
         Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MgrModalActions {
             MgrModalButton(label = "Cancel", destructive = false, enabled = !pending, pending = false, onClick = onClose, modifier = Modifier.weight(1f))
             MgrModalButton(label = confirmLabel, destructive = destructive, enabled = !pending, pending = pending, onClick = onConfirm, modifier = Modifier.weight(1f))
         }
@@ -1898,7 +1957,7 @@ private fun MgrAddModal(
         }
     }
 
-    MgrModalShell(title = "Add members", onClose = onClose, dismissEnabled = !pending) {
+    MgrModalShell(title = "Add members", onClose = onClose, dismissEnabled = !pending) { safeHeight ->
         Text("Add members", color = BotanicalChrome.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold,
             modifier = Modifier.semantics { heading() })
         Spacer(Modifier.height(4.dp))
@@ -1911,10 +1970,11 @@ private fun MgrAddModal(
         Spacer(Modifier.height(12.dp))
         MgrTextField(value = query, onValue = { if (it.length <= 40) query = it }, placeholder = "Search people…")
         Spacer(Modifier.height(8.dp))
+        val candidateHeight = minOf(authoredChromeDp(260f), maxOf(safeHeight * .55f, minOf(48.dp, safeHeight)))
         Column(
             Modifier
                 .fillMaxWidth()
-                .heightIn(min = 120.dp, max = 260.dp)
+                .heightIn(min = minOf(authoredChromeDp(120f), candidateHeight), max = candidateHeight)
                 .clip(RoundedCornerShape(12.dp))
                 .background(BotanicalChrome.control(MgrInk.Glass, 0x9E322438, 0x9E243535))
                 .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(12.dp))
@@ -2005,7 +2065,7 @@ private fun MgrAddModal(
             Text(error, color = MgrInk.Rose, fontSize = 12.sp)
         }
         Spacer(Modifier.height(12.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MgrModalActions {
             MgrModalButton(label = "Cancel", destructive = false, enabled = !pending, pending = false, onClick = onClose, modifier = Modifier.weight(1f))
             MgrModalButton(
                 label = if (selected.isEmpty()) "Add" else "Add ${selected.size}",
@@ -2053,7 +2113,7 @@ private fun MgrRenameModal(
         if (error.isNotBlank()) Text(error, color = Color(0xFFF9B3AE), fontSize = 13.sp, lineHeight = 18.sp,
             modifier = Modifier.padding(top = 6.dp).semantics { liveRegion = LiveRegionMode.Polite })
         Spacer(Modifier.height(12.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MgrModalActions {
             MgrModalButton(label = "Cancel", destructive = false, enabled = !pending, pending = false, onClick = onClose, modifier = Modifier.weight(1f))
             MgrModalButton(
                 label = "Save name",
@@ -2173,7 +2233,7 @@ private fun MgrLoadError(onRetry: () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = 32.dp, vertical = 64.dp),
+            .padding(horizontal = authoredChromeDp(32f), vertical = authoredChromeDp(64f)),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         MirrorLucideIcon("LUsersRound", tint = MirrorArt.Faint, modifier = Modifier.size(30.dp))

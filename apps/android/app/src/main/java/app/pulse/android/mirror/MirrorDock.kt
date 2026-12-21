@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -40,7 +39,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.pulse.ui.DockIconStyle
 
 private const val DockFrameReferenceDp = 334f // 263 capsule + 9 separation + 62 plus
@@ -51,19 +49,23 @@ internal data class MirrorDockInkFrame(
     val profileDp: Float,
     val gapDp: Float,
     val scroll: Boolean,
+    val profileInkDp: Float,
 )
 
 /** Optics adapt smoothly to real safe width; there is no font-driven silhouette switch. */
-internal fun mirrorDockInkFrame(safeWidthDp: Float): MirrorDockInkFrame {
-    val available = if (safeWidthDp.isFinite()) safeWidthDp.coerceAtLeast(0f) else DockFrameReferenceDp
-    val width = available.coerceIn(DockFrameSafeDp, DockFrameReferenceDp)
-    val scale = width / DockFrameReferenceDp
-    return MirrorDockInkFrame(
-        widthDp = width,
-        profileDp = maxOf(48f, 62f * scale),
-        gapDp = 9f * scale,
-        scroll = available < DockFrameSafeDp,
-    )
+internal fun mirrorDockInkFrame(safeWidthDp: Float, opticalRatio: Float = 1f): MirrorDockInkFrame {
+    val optics = opticalRatio.takeIf { it.isFinite() && it > 0f } ?: 1f
+    val lining = 3f * optics
+    val floor = 5f * 48f + (DockFrameSafeDp - 5f * 48f) * optics
+    val referenceWidth = maxOf(floor, DockFrameReferenceDp * optics)
+    val available = if (safeWidthDp.isFinite()) safeWidthDp.coerceAtLeast(0f) else referenceWidth
+    val width = available.coerceIn(floor, referenceWidth)
+    val fit = width / referenceWidth
+    val gap = 9f * optics * fit
+    val rawPortraitInk = maxOf(48f, 62f * fit) * optics
+    val spare = width - 4f * 48f - 2f * lining - gap
+    val portraitTarget = rawPortraitInk.coerceAtLeast(48f).coerceAtMost(spare.coerceAtLeast(48f))
+    return MirrorDockInkFrame(width, portraitTarget, gap, available < floor, minOf(portraitTarget, rawPortraitInk))
 }
 
 @Composable
@@ -81,15 +83,17 @@ internal fun MirrorDock(
     val onProfile = inCapsule && activeTab == MirrorTab.Profile
     val reference = referenceMaterialActive()
     val surface = if (reference) Color(0xF3292525) else BotanicalChrome.sheet
-    val dockShape = RoundedCornerShape(if (reference) 23.dp else 20.dp)
+    val dockShape = RoundedCornerShape(authoredChromeDp(if (reference) 23f else 20f))
+    val capsulePaintHeight = authoredChromeDp(58f)
+    val opticalRatio = authoredChromeDp(1f).value
     val highContrast = app.pulse.ui.LocalPulseHighContrast.current
-    val profileShape = if (reference) CircleShape else RoundedCornerShape(18.dp)
+    val profileShape = if (reference) CircleShape else RoundedCornerShape(authoredChromeDp(18f))
     BoxWithConstraints(
         modifier.windowInsetsPadding(mirrorViewportBars().only(WindowInsetsSides.Bottom))
-            .fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
+            .fillMaxWidth().padding(horizontal = authoredChromeDp(8f), vertical = authoredChromeDp(6f)),
         contentAlignment = Alignment.Center,
     ) {
-        val frame = mirrorDockInkFrame(maxWidth.value)
+        val frame = mirrorDockInkFrame(maxWidth.value, opticalRatio)
         val overflow = rememberScrollState()
         Row(
             Modifier.then(if (frame.scroll) Modifier.horizontalScroll(overflow) else Modifier)
@@ -97,12 +101,15 @@ internal fun MirrorDock(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(frame.gapDp.dp),
         ) {
-            Row(
-                Modifier.weight(1f).clip(dockShape).background(surface)
-                    .then(if (highContrast) Modifier.border(1.dp, BotanicalChrome.border, dockShape) else Modifier)
-                    .padding(3.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                Box(
+                    Modifier.fillMaxWidth().height(capsulePaintHeight).clip(dockShape).background(surface)
+                        .then(if (highContrast) Modifier.border(authoredChromeDp(1f), BotanicalChrome.border, dockShape) else Modifier),
+                )
+                Row(
+                    Modifier.fillMaxWidth().padding(authoredChromeDp(3f)),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                 MirrorDockItem(MirrorTab.Chats, "Instant Chat", inCapsule && activeTab == MirrorTab.Chats, unread,
                     onTab, Modifier.weight(1f), DockIconStyle.CLASSIC, glyph = "LInstantChat",
                     visibleLabel = "Chat")
@@ -112,20 +119,23 @@ internal fun MirrorDock(
                     Modifier.weight(1f), DockIconStyle.CLASSIC, glyph = "LUpdateHalo")
                 MirrorDockItem(MirrorTab.Contacts, "Explore", inCapsule && activeTab == MirrorTab.Contacts, 0,
                     onTab, Modifier.weight(1f), DockIconStyle.CLASSIC, glyph = "LCompass")
+                }
             }
             Box(
-                Modifier.size(frame.profileDp.dp).clip(profileShape)
-                    .background(if (onProfile) {
-                        if (reference) Color(0xFFF0E7E4) else BotanicalChrome.accent
-                    } else surface)
-                    .then(if (highContrast) Modifier.border(1.dp, BotanicalChrome.border, profileShape) else Modifier)
+                Modifier.size(frame.profileDp.dp)
                     .semantics { role = Role.Tab; contentDescription = "Profile"; selected = onProfile }
                     .mirrorPressClick(onClick = { onTab(MirrorTab.Profile) }),
                 contentAlignment = Alignment.Center,
             ) {
+                Box(Modifier.size(frame.profileInkDp.dp).clip(profileShape)
+                    .background(if (onProfile) {
+                        if (reference) Color(0xFFF0E7E4) else BotanicalChrome.accent
+                    } else surface)
+                    .then(if (highContrast) Modifier.border(authoredChromeDp(1f), BotanicalChrome.border, profileShape) else Modifier))
+
                 MirrorLucideIcon("LPlus", tint = if (onProfile && reference) Color(0xFF2C2526)
                     else if (onProfile) BotanicalChrome.selectedInk else BotanicalChrome.text,
-                    modifier = Modifier.size(24.dp))
+                    modifier = Modifier.size(authoredChromeDp(24f)))
             }
         }
     }
@@ -172,39 +182,40 @@ private fun MirrorDockItem(
         reference -> Color(0x12FFF1E9)
         else -> BotanicalChrome.selectionLow
     }
+    val tabPaint = authoredChromeDp(52f)
     Box(
         modifier
             .widthIn(min = 48.dp)
-            .heightIn(min = 52.dp)
-            .clip(RoundedCornerShape(15.dp))
-            .background(activeFloor)
+            .height(maxOf(48.dp, tabPaint))
             .semantics {
                 selected = active
                 role = Role.Tab
                 contentDescription = label
                 if (badge > 0) stateDescription = if (tab == MirrorTab.Hub) (if (badge == 1) "1 pending connection request" else "$badge pending connection requests") else "$badge unread chats"
             }
-            .mirrorPressClick(onClick = { onTab(tab) })
-            .padding(horizontal = 2.dp, vertical = 5.dp),
+            .mirrorPressClick(onClick = { onTab(tab) }),
         contentAlignment = Alignment.Center,
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.fillMaxWidth().height(tabPaint).clip(RoundedCornerShape(authoredChromeDp(15f))).background(activeFloor))
+        Column(Modifier.padding(horizontal = authoredChromeDp(2f), vertical = authoredChromeDp(5f)),
+            horizontalAlignment = Alignment.CenterHorizontally) {
             Box {
-                val art = Modifier.size(21.dp)
+                val art = Modifier.size(authoredChromeDp(21f))
                 when (glyph) {
                     "LInstantChat" -> MirrorLucideIcon(glyph, tint = tint, modifier = art, strokeWidth = 1.6f, filled = active)
                     "LPhone", "LUpdateHalo", "LCompass" -> MirrorLucideIcon(glyph, tint=tint, modifier=art, strokeWidth=1.6f)
                     else -> MirrorCapsuleNavigationGlyph(tab, iconStyle, tint, art)
                 }
                 if (badge > 0) {
-                    Box(Modifier.align(Alignment.TopEnd).offset(x = 2.dp, y = (-1).dp)
-                        .size(7.dp).clip(CircleShape)
+                    Box(Modifier.align(Alignment.TopEnd).offset(x = authoredChromeDp(2f), y = authoredChromeDp(-1f))
+                        .size(authoredChromeDp(7f)).clip(CircleShape)
                         .background(if (reference) Color(0xFFF3756F) else BotanicalChrome.accent))
                 }
             }
-            Spacer(Modifier.height(2.dp))
-            Text(visibleLabel, color = tint, fontSize = 10.sp, lineHeight = 12.sp, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2,
+            Spacer(Modifier.height(authoredChromeDp(2f)))
+            Text(visibleLabel, color = tint, fontSize = authoredChromeSp(10f), lineHeight = authoredChromeSp(12f),
+                fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center, softWrap = false, maxLines = 1,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics {})
         }
     }

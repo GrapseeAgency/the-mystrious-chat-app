@@ -13,6 +13,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -61,7 +66,11 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -71,6 +80,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.pulse.domain.repository.PulseRepository
@@ -448,14 +460,14 @@ private fun MirrorEventsContent(
     val statusLine = if (offline) "Could not open the calendar · retrying" else if (historyPath != null) "Event history" else "${upcoming.size} upcoming · live"
 
     MirrorSheet(title = "Events", onDismiss = onDismiss) {
-        BoardHeaderRow(
-            icon = "LCalendarDays",
-            statusDot = { BoardStatusDot(offline) },
-            statusLine = statusLine,
-        )
-        Spacer(Modifier.height(12.dp))
         MirrorSheetScroll {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            BoardHeaderRow(
+                icon = "LCalendarDays",
+                statusDot = { BoardStatusDot(offline) },
+                statusLine = statusLine,
+            )
+            Spacer(Modifier.height(authoredChromeDp(12f)))
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(4f))) {
                 val canNavigate = !creating && !deleteBusy && !rsvpBusy && !checkinBusy
                 androidx.compose.material3.TextButton(enabled = canNavigate,
                     onClick = { changeHistory(if (historyPath == null) listOf(null) else null) }) {
@@ -504,7 +516,7 @@ private fun MirrorEventsContent(
                     Modifier
                         .fillMaxWidth()
                         .graphicsLayer { alpha = if (canSubmit) 1f else 0.5f }
-                        .height(40.dp)
+                        .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(BotanicalChrome.accent)
                         .clickable(enabled = canSubmit) { submitCreate() },
@@ -1172,67 +1184,80 @@ private fun MirrorKanbanContent(
     }
 
     MirrorSheet(title = "Board", onDismiss = onDismiss) {
-        BoardHeaderRow(
-            icon = "LSquareKanban",
-            statusDot = {
-                if (offline) {
-                    MirrorLucideIcon("LCloudOff", tint = MirrorArt.Red, modifier = Modifier.size(12.dp))
-                } else {
-                    BoardStatusDot(offline = false)
+        MirrorSheetScroll {
+            BoardHeaderRow(
+                icon = "LSquareKanban",
+                statusDot = {
+                    if (offline) {
+                        MirrorLucideIcon("LCloudOff", tint = MirrorArt.Red, modifier = Modifier.size(12.dp))
+                    } else {
+                        BoardStatusDot(offline = false)
+                    }
+                },
+                statusLine = statusLine,
+            )
+            Spacer(Modifier.height(12.dp))
+            // Keep the three real lanes in order; the native rail scrolls if the
+            // measured viewport cannot preserve reading and touch width for each.
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val gap = authoredChromeDp(8f)
+                val readingMinimum = with(LocalDensity.current) { 12.sp.toDp() * 11 }
+                val lane = kanbanLaneWidth(maxWidth, gap, readingMinimum)
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    for (column in KANBAN_COLUMNS) {
+                        MirrorKanbanColumn(
+                            column = column,
+                            columnIndex = KANBAN_COLUMNS.indexOf(column),
+                            cards = grouped[column] ?: emptyList(),
+                            draft = drafts[column] ?: "",
+                            adding = addingIn == column,
+                            busyIds = busyIds,
+                            viewerId = viewerId,
+                            viewerIsAdmin = canModerate,
+                            canEdit = canEdit,
+                            onEdit = { card -> editing = card },
+                            onDraft = { value ->
+                                draftRevisions = draftRevisions + (column to ((draftRevisions[column] ?: 0L) + 1))
+                                drafts = drafts + (column to value)
+                            },
+                            onAdd = { addCard(column) },
+                            onMove = { card, direction -> moveCard(card, direction) },
+                            onDelete = { card -> deleting = card },
+                            modifier = Modifier.width(lane),
+                        )
+                    }
                 }
-            },
-            statusLine = statusLine,
-        )
-        Spacer(Modifier.height(12.dp))
-        // three-column board (web grid-cols-3) with per-column vertical card scroll
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (column in KANBAN_COLUMNS) {
-                MirrorKanbanColumn(
-                    column = column,
-                    columnIndex = KANBAN_COLUMNS.indexOf(column),
-                    cards = grouped[column] ?: emptyList(),
-                    draft = drafts[column] ?: "",
-                    adding = addingIn == column,
-                    busyIds = busyIds,
-                    viewerId = viewerId,
-                    viewerIsAdmin = canModerate,
-                    canEdit = canEdit,
-                    onEdit = { card -> editing = card },
-                    onDraft = { value ->
-                        draftRevisions = draftRevisions + (column to ((draftRevisions[column] ?: 0L) + 1))
-                        drafts = drafts + (column to value)
-                    },
-                    onAdd = { addCard(column) },
-                    onMove = { card, direction -> moveCard(card, direction) },
-                    onDelete = { card -> deleting = card },
-                    modifier = Modifier.weight(1f),
+            }
+            val currentNotice = notice
+            if (currentNotice != null) {
+                Text(
+                    currentNotice,
+                    color = MirrorArt.Red,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Medium,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 4.dp),
                 )
             }
-        }
-        val currentNotice = notice
-        if (currentNotice != null) {
             Text(
-                currentNotice,
-                color = MirrorArt.Red,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Medium,
+                if (canEdit) "Task changes sync to this room." else "This board is read-only.",
+                color = MirrorArt.Faint,
+                fontSize = 10.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 4.dp),
             )
         }
-        Text(
-            if (canEdit) "Task changes sync to this room." else "This board is read-only.",
-            color = MirrorArt.Faint,
-            fontSize = 10.sp,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 4.dp),
-        )
     }
 }
+
+/** A wide board shows all three lanes; a constrained one uses the same lanes and rows on a rail. */
+internal fun kanbanLaneWidth(width: Dp, gap: Dp, readingMinimum: Dp): Dp =
+    maxOf((width - gap * 2) / 3, maxOf(164.dp, readingMinimum).coerceAtMost(width))
 
 @Composable
 private fun MirrorKanbanColumn(
@@ -1334,15 +1359,15 @@ private fun MirrorKanbanColumn(
         Box(
             Modifier
                 .fillMaxWidth()
-                .height(32.dp)
+                .heightIn(min = 48.dp)
                 .clip(RoundedCornerShape(8.dp))
                 .background(BotanicalChrome.field)
                 .border(1.dp, BotanicalChrome.border, RoundedCornerShape(8.dp))
-                .padding(start = 8.dp, end = 18.dp),
+                .padding(start = authoredChromeDp(8f), end = authoredChromeDp(18f), vertical = authoredChromeDp(5f)),
             contentAlignment = Alignment.CenterStart,
         ) {
             if (draft.isEmpty()) {
-                Text("Add card…", color = MirrorArt.Faint, fontSize = 11.sp, maxLines = 1)
+                Text("Add card…", color = MirrorArt.Faint, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             BasicTextField(
                 value = draft,
@@ -1353,7 +1378,10 @@ private fun MirrorKanbanColumn(
                 cursorBrush = SolidColor(BotanicalChrome.accent),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { onAdd() }),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                decorationBox = { input ->
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) { input() }
+                },
             )
             if (adding) {
                 BoardSpinner(BotanicalChrome.accent, Modifier.align(Alignment.CenterEnd).size(12.dp))
@@ -1399,77 +1427,69 @@ private fun MirrorKanbanCard(
             textDecoration = if (done) TextDecoration.LineThrough else null,
         )
         if (canEdit) {
-            Text("Edit", Modifier.clickable(enabled = !busy) { onEdit(card) }.padding(vertical = 5.dp),
+            Text("Edit", Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                .clickable(enabled = !busy, role = Role.Button) { onEdit(card) }.wrapContentSize(Alignment.CenterStart),
                 color = MirrorArt.Accent2, fontSize = 11.sp)
         }
         if (card.sourceRevoked) Text("Linked message unavailable", color = MirrorArt.Faint, fontSize = 10.sp)
         Spacer(Modifier.height(6.dp))
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            if (card.assigneeId != null) {
-                Row(
-                    Modifier.weight(1f),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Box(
-                        Modifier
-                            .size(16.dp)
-                            .clip(CircleShape)
-                            .background(Brush.verticalGradient(MirrorArt.avatarGradient(null))),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            MirrorArt.initials(assigneeName ?: "?"),
-                            color = Color.White,
-                            fontSize = 7.sp,
-                            fontWeight = FontWeight.Bold,
-                        )
-                    }
-                    Text(
-                        assigneeName ?: "Unknown",
-                        color = MirrorArt.Dim,
-                        fontSize = 10.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+        val movesBack = canEdit && columnIndex > 0
+        val movesForward = canEdit && columnIndex < KANBAN_COLUMNS.size - 1
+        val canDeleteCard = canEdit && (card.createdById == viewerId || viewerIsAdmin)
+        val actions = @Composable {
+            if (movesBack) BoardKanbanAction(if (rtl) "LArrowRight" else "LArrowLeft",
+                "Move to " + kanbanColumnLabel(KANBAN_COLUMNS[columnIndex - 1]), !busy) { onMove(card, -1) }
+            if (movesForward) BoardKanbanAction(if (rtl) "LArrowLeft" else "LArrowRight",
+                "Move to " + kanbanColumnLabel(KANBAN_COLUMNS[columnIndex + 1]), !busy) { onMove(card, 1) }
+            if (canDeleteCard) BoardKanbanAction("LX", "Delete card", !busy) { onDelete(card) }
+        }
+        val assigned: @Composable (Modifier) -> Unit = { modifier ->
+            if (card.assigneeId != null) Row(modifier, verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(4f))) {
+                Box(Modifier.size(authoredChromeDp(16f)).clip(CircleShape)
+                    .background(Brush.verticalGradient(MirrorArt.avatarGradient(null))), contentAlignment = Alignment.Center) {
+                    Text(MirrorArt.initials(assigneeName ?: "?"), color = Color.White,
+                        fontSize = authoredChromeSp(7f), fontWeight = FontWeight.Bold)
                 }
-            } else {
-                Spacer(Modifier.weight(1f))
-            }
-            if (canEdit && columnIndex > 0) {
-                Box(
-                    Modifier
-                        .size(24.dp)
-                        .clip(RoundedCornerShape(6.dp))
-                        .clickable(enabled = !busy) { onMove(card, -1) },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    MirrorLucideIcon("LArrowLeft", tint = MirrorArt.Dim, modifier = Modifier.size(12.dp))
-                }
-            }
-            if (canEdit && columnIndex < KANBAN_COLUMNS.size - 1) {
-                Box(
-                    Modifier
-                        .size(24.dp)
-                        .clip(RoundedCornerShape(6.dp))
-                        .clickable(enabled = !busy) { onMove(card, 1) },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    MirrorLucideIcon("LArrowRight", tint = MirrorArt.Dim, modifier = Modifier.size(12.dp))
-                }
-            }
-            if (canEdit && (card.createdById == viewerId || viewerIsAdmin)) {
-                Box(
-                    Modifier
-                        .size(24.dp)
-                        .clip(RoundedCornerShape(6.dp))
-                        .clickable(enabled = !busy) { onDelete(card) },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    MirrorLucideIcon("LX", tint = MirrorArt.Dim, modifier = Modifier.size(12.dp))
-                }
+                Text(assigneeName ?: "Unknown", color = MirrorArt.Dim, fontSize = 10.sp,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
+        BoardKanbanFooter(
+            hasAssignee = card.assigneeId != null,
+            actionCount = listOf(movesBack, movesForward, canDeleteCard).count { it },
+            assigned = assigned, actions = actions,
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun BoardKanbanFooter(
+    hasAssignee: Boolean, actionCount: Int,
+    assigned: @Composable (Modifier) -> Unit, actions: @Composable () -> Unit,
+) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val assigneeWidth = if (hasAssignee) maxOf(56.dp, with(LocalDensity.current) { 10.sp.toDp() * 6 }) else 0.dp
+        if (maxWidth >= assigneeWidth + 48.dp * actionCount) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                if (hasAssignee) assigned(Modifier.weight(1f)) else Spacer(Modifier.weight(1f))
+                actions()
+            }
+        } else Column(Modifier.fillMaxWidth()) {
+            if (hasAssignee) assigned(Modifier.fillMaxWidth())
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { actions() }
+        }
+    }
+}
+
+@Composable
+private fun BoardKanbanAction(glyph: String, label: String, enabled: Boolean, onClick: () -> Unit) {
+    Box(Modifier.size(48.dp).clip(RoundedCornerShape(authoredChromeDp(6f)))
+        .semantics { contentDescription = label }.clickable(enabled = enabled, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center) {
+        MirrorLucideIcon(glyph, tint = MirrorArt.Dim, modifier = Modifier.size(authoredChromeDp(12f)))
     }
 }
 
@@ -1559,273 +1579,336 @@ internal fun MirrorWhiteboardSheet(
     }
 
     MirrorSheet(title = "Whiteboard", onDismiss = onDismiss) {
-        BoardHeaderRow(
-            icon = "LPresentation",
-            statusDot = { BoardStatusDot(offline) },
-            statusLine = statusLine,
-        )
-        Spacer(Modifier.height(12.dp))
-        // board: dot-grid backdrop + normalized-point strokes (web 22px radial grid)
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(300.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(MirrorArt.Bg),
-        ) {
-            Canvas(
-                Modifier
-                    .fillMaxSize()
-                    .pointerInput(board, color, width, drawing) {
-                        if (!drawing) return@pointerInput
-                        fun norm(o: Offset): Offset = Offset(
-                            (o.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f),
-                            (o.y / size.height.coerceAtLeast(1)).coerceIn(0f, 1f),
-                        )
-                        var active: MutableList<Offset>? = null
-                        detectDragGestures(
-                            onDragStart = { start ->
-                                if (active == null) {
-                                    val list = mutableListOf(norm(start))
-                                    active = list
-                                    livePoints = list.toList()
-                                }
-                            },
-                            onDrag = { change, _ ->
-                                val list = active ?: return@detectDragGestures
-                                val p = norm(change.position)
-                                val last = list.last()
-                                val dx = p.x - last.x
-                                val dy = p.y - last.y
-                                val jitter = 1.2.dp.toPx()
-                                if (dx * dx + dy * dy >= jitter * jitter) {
-                                    list.add(p)
-                                    livePoints = list.toList()
-                                }
-                            },
-                            onDragEnd = {
-                                val list = active
-                                active = null
-                                livePoints = emptyList()
-                                if (list != null && drawing) {
-                                    commitStroke(list.toList(), size.width.toFloat(), size.height.toFloat())
-                                }
-                            },
-                            onDragCancel = {
-                                active = null
-                                livePoints = emptyList()
-                            },
-                        )
-                    },
-            ) {
-                val gridStep = 22.dp.toPx()
-                val dotRadius = 1.dp.toPx() / 2f
-                var gx = gridStep / 2f
-                while (gx < size.width) {
-                    var gy = gridStep / 2f
-                    while (gy < size.height) {
-                        drawCircle(Color(0x17FFFFFF), radius = dotRadius, center = Offset(gx, gy))
-                        gy += gridStep
-                    }
-                    gx += gridStep
-                }
-                for (stroke in strokes) {
-                    drawBoardStroke(stroke)
-                }
-                if (livePoints.isNotEmpty()) {
-                    drawBoardStroke(
-                        BoardStroke(
-                            id = "live",
-                            userId = viewerId,
-                            color = color,
-                            width = width,
-                            points = livePoints.map { listOf(it.x.toDouble(), it.y.toDouble()) },
-                            pending = true,
-                        ),
-                    )
-                }
-            }
-            if (!synced) {
-                Column(
+        BoardWhiteboardViewport(
+            header = {
+                BoardHeaderRow(
+                    icon = "LPresentation",
+                    statusDot = { BoardStatusDot(offline) },
+                    statusLine = statusLine,
+                )
+                Spacer(Modifier.height(12.dp))
+            },
+            canvas = { canvasHeight ->
+                // board: dot-grid backdrop + normalized-point strokes (web 22px radial grid)
+                Box(
                     Modifier
                         .fillMaxSize()
-                        .padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(MirrorArt.Bg),
                 ) {
-                    BoardSpinner(MirrorArt.Accent2, Modifier.size(28.dp))
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        "Loading the board…",
-                        color = MirrorArt.Faint,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium,
-                    )
+                    Canvas(
+                        Modifier
+                            .fillMaxSize()
+                            .pointerInput(board, color, width, drawing) {
+                                if (!drawing) return@pointerInput
+                                fun norm(o: Offset): Offset = Offset(
+                                    (o.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f),
+                                    (o.y / size.height.coerceAtLeast(1)).coerceIn(0f, 1f),
+                                )
+                                var active: MutableList<Offset>? = null
+                                detectDragGestures(
+                                    onDragStart = { start ->
+                                        if (active == null) {
+                                            val list = mutableListOf(norm(start))
+                                            active = list
+                                            livePoints = list.toList()
+                                        }
+                                    },
+                                    onDrag = { change, _ ->
+                                        val list = active ?: return@detectDragGestures
+                                        val p = norm(change.position)
+                                        val last = list.last()
+                                        val dx = p.x - last.x
+                                        val dy = p.y - last.y
+                                        val jitter = 1.2.dp.toPx()
+                                        if (dx * dx + dy * dy >= jitter * jitter) {
+                                            list.add(p)
+                                            livePoints = list.toList()
+                                        }
+                                    },
+                                    onDragEnd = {
+                                        val list = active
+                                        active = null
+                                        livePoints = emptyList()
+                                        if (list != null && drawing) {
+                                            commitStroke(list.toList(), size.width.toFloat(), size.height.toFloat())
+                                        }
+                                    },
+                                    onDragCancel = {
+                                        active = null
+                                        livePoints = emptyList()
+                                    },
+                                )
+                            },
+                    ) {
+                        val gridStep = 22.dp.toPx()
+                        val dotRadius = 1.dp.toPx() / 2f
+                        var gx = gridStep / 2f
+                        while (gx < size.width) {
+                            var gy = gridStep / 2f
+                            while (gy < size.height) {
+                                drawCircle(Color(0x17FFFFFF), radius = dotRadius, center = Offset(gx, gy))
+                                gy += gridStep
+                            }
+                            gx += gridStep
+                        }
+                        for (stroke in strokes) {
+                            drawBoardStroke(stroke)
+                        }
+                        if (livePoints.isNotEmpty()) {
+                            drawBoardStroke(
+                                BoardStroke(
+                                    id = "live",
+                                    userId = viewerId,
+                                    color = color,
+                                    width = width,
+                                    points = livePoints.map { listOf(it.x.toDouble(), it.y.toDouble()) },
+                                    pending = true,
+                                ),
+                            )
+                        }
+                    }
+                    if (!synced) {
+                        Column(
+                            Modifier
+                                .fillMaxSize()
+                                .padding(minOf(authoredChromeDp(24f), canvasHeight / 8)),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center,
+                        ) {
+                            BoardSpinner(MirrorArt.Accent2, Modifier.size(28.dp))
+                            if (canvasHeight >= 80.dp) Spacer(Modifier.height(12.dp))
+                            if (canvasHeight >= 80.dp) Text(
+                                "Loading the board…",
+                                color = MirrorArt.Faint,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium,
+                            )
+                        }
+                    } else if (strokes.isEmpty() && canvasHeight >= 92.dp) {
+                        Column(
+                            Modifier
+                                .fillMaxWidth()
+                                .align(Alignment.BottomCenter)
+                                .padding(bottom = minOf(authoredChromeDp(56f), canvasHeight * .18f)),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Box(
+                                Modifier
+                                    .size(44.dp)
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .background(MirrorArt.White7),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                MirrorLucideIcon("LPencilLine", tint = MirrorArt.Faint, modifier = Modifier.size(20.dp))
+                            }
+                            Text(
+                                "The board is empty - draw something, everyone in this chat sees it live.",
+                                color = MirrorArt.Faint,
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.Medium,
+                                textAlign = TextAlign.Center,
+                                lineHeight = 18.sp,
+                                modifier = Modifier.widthIn(max = 240.dp),
+                            )
+                        }
+                    }
                 }
-            } else if (strokes.isEmpty()) {
+            },
+            controls = {
+                // toolbar: colors / widths / undo / clear (web toolbar anatomy)
                 Column(
                     Modifier
                         .fillMaxWidth()
-                        .align(Alignment.BottomCenter)
-                        .padding(bottom = 56.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                        .padding(top = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Box(
-                        Modifier
-                            .size(44.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(MirrorArt.White7),
-                        contentAlignment = Alignment.Center,
+                    Row(
+                        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        MirrorLucideIcon("LPencilLine", tint = MirrorArt.Faint, modifier = Modifier.size(20.dp))
-                    }
-                    Text(
-                        "The board is empty - draw something, everyone in this chat sees it live.",
-                        color = MirrorArt.Faint,
-                        fontSize = 12.5.sp,
-                        fontWeight = FontWeight.Medium,
-                        textAlign = TextAlign.Center,
-                        lineHeight = 18.sp,
-                        modifier = Modifier.widthIn(max = 240.dp),
-                    )
-                }
-            }
-        }
-        // toolbar: colors / widths / undo / clear (web toolbar anatomy)
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .padding(top = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Row(
-                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    for (hex in STROKE_COLORS) {
-                        val selected = color == hex
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            for (hex in STROKE_COLORS) {
+                                val selected = color == hex
+                                Box(
+                                    Modifier
+                                        .size(48.dp)
+                                        .clip(CircleShape)
+                                        .background(if (selected) BotanicalChrome.accent.copy(alpha = 0.15f) else Color.Transparent)
+                                        .border(
+                                            if (selected) 2.dp else 1.dp,
+                                            if (selected) BotanicalChrome.accent else BotanicalChrome.border,
+                                            CircleShape,
+                                        )
+                                        .semantics { this.selected = selected }
+                                        .clickable(role = Role.Button, onClickLabel = "Select ink $hex") { color = hex },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Box(
+                                        Modifier
+                                            .size(20.dp)
+                                            .clip(CircleShape)
+                                            .background(boardColor(hex)),
+                                    )
+                                }
+                            }
+                        }
                         Box(
                             Modifier
-                                .size(48.dp)
-                                .clip(CircleShape)
-                                .background(if (selected) BotanicalChrome.accent.copy(alpha = 0.15f) else Color.Transparent)
-                                .border(
-                                    if (selected) 2.dp else 1.dp,
-                                    if (selected) BotanicalChrome.accent else BotanicalChrome.border,
-                                    CircleShape,
-                                )
-                                .semantics { this.selected = selected }
-                                .clickable(role = Role.Button, onClickLabel = "Select ink $hex") { color = hex },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Box(
-                                Modifier
-                                    .size(20.dp)
-                                    .clip(CircleShape)
-                                    .background(boardColor(hex)),
-                            )
-                        }
-                    }
-                }
-                Box(
-                    Modifier
-                        .width(1.dp)
-                        .height(28.dp)
-                        .background(BotanicalChrome.border),
-                )
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    for (w in STROKE_WIDTHS) {
-                        val selected = width == w
-                        Box(
-                            Modifier
-                                .size(48.dp)
-                                .clip(CircleShape)
-                                .background(if (selected) BotanicalChrome.accent.copy(alpha = 0.15f) else Color.Transparent)
-                                .border(
-                                    if (selected) 2.dp else 1.dp,
-                                    if (selected) BotanicalChrome.accent else BotanicalChrome.border,
-                                    CircleShape,
-                                )
-                                .semantics { this.selected = selected }
-                                .clickable(role = Role.Button, onClickLabel = "Select stroke width $w") { width = w },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Box(
-                                Modifier
-                                    .size((w + 4).dp)
-                                    .clip(CircleShape)
-                                    .background(MirrorArt.Text),
-                            )
-                        }
-                    }
-                }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(
-                    Modifier
-                        .weight(1f)
-                        .height(44.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(BotanicalChrome.field)
-                        .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
-                        .clickable(enabled = synced && !undoBusy && state.pending.isEmpty()) { undoMine() },
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    MirrorLucideIcon("LArrowLeft", tint = MirrorArt.Text, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text("Undo", color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                }
-                Row(
-                    Modifier
-                        .weight(1f)
-                        .height(44.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(if (confirmClear) MirrorArt.Red else BotanicalChrome.field)
-                        .border(
-                            1.dp,
-                            if (confirmClear) Color.Transparent else BotanicalChrome.border,
-                            RoundedCornerShape(16.dp),
+                                .width(1.dp)
+                                .height(28.dp)
+                                .background(BotanicalChrome.border),
                         )
-                        .clickable(enabled = synced && !clearBusy) { clearBoard() },
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    MirrorLucideIcon(
-                        "LEraser",
-                        tint = if (confirmClear) Color.White else MirrorArt.Red,
-                        modifier = Modifier.size(16.dp),
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        if (confirmClear) "Tap again" else "Clear board",
-                        color = if (confirmClear) Color.White else MirrorArt.Red,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            for (w in STROKE_WIDTHS) {
+                                val selected = width == w
+                                Box(
+                                    Modifier
+                                        .size(48.dp)
+                                        .clip(CircleShape)
+                                        .background(if (selected) BotanicalChrome.accent.copy(alpha = 0.15f) else Color.Transparent)
+                                        .border(
+                                            if (selected) 2.dp else 1.dp,
+                                            if (selected) BotanicalChrome.accent else BotanicalChrome.border,
+                                            CircleShape,
+                                        )
+                                        .semantics { this.selected = selected }
+                                        .clickable(role = Role.Button, onClickLabel = "Select stroke width $w") { width = w },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Box(
+                                        Modifier
+                                            .size((w + 4).dp)
+                                            .clip(CircleShape)
+                                            .background(MirrorArt.Text),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    BoardWhiteboardActionRail {
+                        Row(
+                            Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(BotanicalChrome.field)
+                                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
+                                .clickable(enabled = synced && !undoBusy && state.pending.isEmpty(), role = Role.Button) { undoMine() }
+                                .padding(horizontal = authoredChromeDp(8f)),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            MirrorLucideIcon("LArrowLeft", tint = MirrorArt.Text, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Undo", color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                        }
+                        Row(
+                            Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(if (confirmClear) MirrorArt.Red else BotanicalChrome.field)
+                                .border(
+                                    1.dp,
+                                    if (confirmClear) Color.Transparent else BotanicalChrome.border,
+                                    RoundedCornerShape(16.dp),
+                                )
+                                .clickable(enabled = synced && !clearBusy, role = Role.Button) { clearBoard() }
+                                .padding(horizontal = authoredChromeDp(8f)),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            MirrorLucideIcon(
+                                "LEraser",
+                                tint = if (confirmClear) Color.White else MirrorArt.Red,
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                if (confirmClear) "Tap again" else "Clear board",
+                                color = if (confirmClear) Color.White else MirrorArt.Red,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                    }
+                    val currentNotice = notice
+                    if (currentNotice != null) {
+                        Text(
+                            currentNotice,
+                            color = if (noticeIsError) MirrorArt.Red else MirrorArt.TextSoft,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Medium,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
+            },
+        )
+    }
+}
+
+/** Keep the canvas outside the scrolling tool area whenever both can fit. In the
+ * shortest viewports the same content can scroll; no canvas takes the toolbar's space. */
+@Composable
+private fun BoardWhiteboardViewport(
+    header: @Composable () -> Unit, canvas: @Composable (Dp) -> Unit, controls: @Composable () -> Unit,
+) {
+    val cap = authoredChromeDp(300f)
+    val toolsState = rememberScrollState()
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxHeight < 96.dp) {
+            Column(Modifier.fillMaxWidth().verticalScroll(toolsState)) {
+                header()
+                Box(Modifier.fillMaxWidth().height(48.dp)) { canvas(48.dp) }
+                controls()
+            }
+        } else {
+            Layout(content = {
+                Column(Modifier.fillMaxWidth()) { header() }
+                BoxWithConstraints(Modifier.fillMaxSize()) { canvas(maxHeight) }
+                Column(Modifier.fillMaxWidth().verticalScroll(toolsState)) { controls() }
+            }, modifier = Modifier.fillMaxWidth()) { nodes, bounds ->
+                val target = 48.dp.roundToPx()
+                val headerSlot = nodes[0].measure(bounds.copy(minHeight = 0, maxHeight = (bounds.maxHeight - target * 2).coerceAtLeast(0)))
+                val remaining = bounds.maxHeight - headerSlot.height
+                val boardHeight = whiteboardCanvasHeight(remaining, cap.roundToPx(), target)
+                val boardSlot = nodes[1].measure(Constraints.fixed(bounds.maxWidth, boardHeight))
+                val toolsSlot = nodes[2].measure(bounds.copy(minHeight = 0, maxHeight = remaining - boardHeight))
+                layout(bounds.maxWidth, headerSlot.height + boardSlot.height + toolsSlot.height) {
+                    headerSlot.placeRelative(0, 0)
+                    boardSlot.placeRelative(0, headerSlot.height)
+                    toolsSlot.placeRelative(0, headerSlot.height + boardSlot.height)
                 }
             }
-            val currentNotice = notice
-            if (currentNotice != null) {
-                Text(
-                    currentNotice,
-                    color = if (noticeIsError) MirrorArt.Red else MirrorArt.TextSoft,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Medium,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
         }
+    }
+}
+
+internal fun whiteboardCanvasHeight(available: Int, preferred: Int, target: Int): Int {
+    val upper = (available - target).coerceAtLeast(0)
+    return minOf(preferred, (available * .68f).toInt()).coerceIn(minOf(target, upper), upper)
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun BoardWhiteboardActionRail(content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val gap = authoredChromeDp(8f)
+        val lane = maxOf(96.dp, with(LocalDensity.current) { 13.sp.toDp() * 8 })
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap),
+            verticalArrangement = Arrangement.spacedBy(gap),
+            maxItemsInEachRow = if (maxWidth < lane * 2 + gap) 1 else 2) { content() }
     }
 }
 

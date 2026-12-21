@@ -7,18 +7,12 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
@@ -35,6 +29,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -47,6 +42,7 @@ import app.pulse.feature.stories.StoryVideoStickerPositions
 import app.pulse.feature.stories.VideoStoryFilterSelector
 import app.pulse.feature.stories.storySoundtrackChoices
 import app.pulse.protocol.StoryVideoSticker
+import app.pulse.ui.pulseAuthoredChromeDp
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.File
@@ -233,14 +229,13 @@ internal fun OfflineVideoStoryStudio(back: () -> Unit) {
         }
     }
 
-    Dialog(onDismissRequest = ::requestBack, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog(onDismissRequest = ::requestBack, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()
-                .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Local Story videos", style = MaterialTheme.typography.headlineSmall)
-                    TextButton(onClick = ::requestBack, enabled = !busy && !pickerOpen) { Text("Back") }
+            OfflineStudioViewport {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalArrangement = Arrangement.spacedBy(pulseAuthoredChromeDp(4f))) {
+                    Text("Local Story videos", Modifier.align(Alignment.CenterVertically), style = MaterialTheme.typography.headlineSmall)
+                    TextButton(onClick = ::requestBack, enabled = !busy && !pickerOpen, modifier = Modifier.align(Alignment.CenterVertically)) { Text("Back") }
                 }
                 Text("Only on this device. Edits play here; no posting, syncing, or replacement of the gallery file.")
                 if (busy) Text("Working on this device…")
@@ -380,14 +375,16 @@ internal fun OfflineVideoStoryStudio(back: () -> Unit) {
 @Composable
 private fun LocalVideoPreview(visit: String, bytes: ByteArray, edit: LocalVideoEdit, owns: () -> Boolean) {
     key(visit, edit.filter, edit.sticker, edit.track) {
-        Surface(color = Color(0xff171923), shape = MaterialTheme.shapes.medium) {
-            StoryComposerVideoPreview(
-                // This existing API consumes the value only as a playback identity.
-                uploadedPath = "offline-clip-$visit", bytes = bytes,
-                filter = edit.filter, sticker = edit.sticker, soundtrack = edit.track,
-                enabled = true, owns = owns, soundPreviewAllowed = true,
-                modifier = Modifier.fillMaxWidth().height(319.dp),
-            )
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            Surface(color = Color(0xff171923), shape = MaterialTheme.shapes.medium) {
+                StoryComposerVideoPreview(
+                    // This existing API consumes the value only as a playback identity.
+                    uploadedPath = "offline-clip-$visit", bytes = bytes,
+                    filter = edit.filter, sticker = edit.sticker, soundtrack = edit.track,
+                    enabled = true, owns = owns, soundPreviewAllowed = true,
+                    modifier = Modifier.fillMaxWidth().height(minOf(pulseAuthoredChromeDp(319f), maxWidth)),
+                )
+            }
         }
     }
 }

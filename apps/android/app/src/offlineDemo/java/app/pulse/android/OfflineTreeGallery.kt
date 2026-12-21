@@ -7,17 +7,11 @@ import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -45,6 +39,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import app.pulse.ui.pulseAuthoredChromeDp
 import java.io.ByteArrayOutputStream
 import java.security.MessageDigest
 import kotlinx.coroutines.CancellationException
@@ -212,13 +207,9 @@ internal fun OfflineTreeGallery(onClose: () -> Unit) {
             TreeLoad.Unavailable
         }
     }
-    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Column(
-                Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()
-                    .verticalScroll(rememberScrollState()).padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
-            ) {
+            OfflineStudioViewport(verticalGutter = 20f, itemGap = 14f) {
                 TextButton(onClick = onClose) { Text("Back to profile") }
                 Text("Tree gallery", Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
                 Text("Six stills show early growth and four mature seasons for each tree. The views use the source cameras and may differ in scale. This is not live growth.",
@@ -297,7 +288,7 @@ private fun CurrentTreeImage(assets: AssetManager, decoder: Mutex, species: Tree
         TreeLoad.Unavailable -> TreeStatus("This selected tree still could not be verified.")
         is TreeLoad.Ready -> Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             Image(bitmap = result.value, contentDescription = "${species.specimen}: ${sample.label}",
-                modifier = Modifier.fillMaxWidth().heightIn(max = 480.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(max = pulseAuthoredChromeDp(480f)),
                 contentScale = ContentScale.Fit)
         }
     }

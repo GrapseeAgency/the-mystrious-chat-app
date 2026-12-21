@@ -428,35 +428,35 @@ internal fun MirrorSpotlightOverlay(
             ),
     ) {
         BoxWithConstraints(
-            Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth(),
+            Modifier.matchParentSize().shellDestinationViewport(dockFootprint = null),
         ) {
             // R75 CI fix - capture the overlay height OUTSIDE the card Column:
             // BoxWithConstraintsScope's maxHeight is not callable through the
             // Column content's implicit receiver chain.
             val overlayHeight = maxHeight
+            val top = overlayHeight * .07f
+            val resultsCap = minOf((overlayHeight - top).coerceAtLeast(0.dp), overlayHeight * .58f)
+            val actualWidth = minOf(maxWidth * .92f, authoredChromeDp(448f))
             Column(
                 Modifier
                     .align(Alignment.TopCenter)
-                    .padding(top = maxHeight * 0.07f) // web top-[7%]
-                    .fillMaxWidth(0.92f) // web w-[92%]
-                    .widthIn(max = 448.dp) // web max-w-md
-                    .clip(RoundedCornerShape(24.dp))
+                    .padding(top = top)
+                    .width(actualWidth)
+                    .clip(RoundedCornerShape(authoredChromeDp(24f)))
                     .background(BotanicalChrome.sheet)
-                    .border(1.dp, BotanicalChrome.border, RoundedCornerShape(24.dp)),
+                    .border(authoredChromeDp(1f), BotanicalChrome.border, RoundedCornerShape(authoredChromeDp(24f))),
             ) {
                 // input row (web spotlight.tsx:459-477): search glyph + borderless field
                 Row(
                     Modifier
                         .fillMaxWidth()
                         .background(BotanicalChrome.field)
-                        .height(48.dp)
-                        .padding(horizontal = 16.dp),
+                        .heightIn(min = 48.dp)
+                        .padding(horizontal = authoredChromeDp(16f), vertical = authoredChromeDp(3f)),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    MirrorLucideIcon("LSearch", tint = spotlightSecondary, modifier = Modifier.size(18.dp))
+                    MirrorLucideIcon("LSearch", tint = spotlightSecondary, modifier = Modifier.size(authoredChromeDp(18f)))
                     Box(Modifier.weight(1f)) {
                         if (query.isEmpty()) {
                             Text(
@@ -497,7 +497,7 @@ internal fun MirrorSpotlightOverlay(
                 Column(
                     Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 120.dp, max = overlayHeight * 0.58f)
+                        .heightIn(min = minOf(authoredChromeDp(120f), resultsCap), max = resultsCap)
                         .verticalScroll(rememberScrollState())
                         .padding(bottom = 8.dp),
                 ) {

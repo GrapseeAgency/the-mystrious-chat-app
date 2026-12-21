@@ -1,5 +1,12 @@
 package app.pulse.feature.voice.ui
 
+import app.pulse.ui.pulseAuthoredChromeDp
+import app.pulse.ui.pulseAuthoredChromeSp
+import app.pulse.ui.pulseAuthoredChromeStyle
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.text.style.TextOverflow
 import app.pulse.ui.PulseIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -62,16 +69,12 @@ fun StageScreen(
     conversationId: String,
     vm: VoiceRoomsViewModel,
     onClose: () -> Unit,
+    audioIssue: String? = null,
 ) {
     val state by vm.stageState.collectAsStateWithLifecycle()
     val relayConnected by vm.connected.collectAsStateWithLifecycle()
 
-    Column(
-        Modifier
-            .fillMaxSize()
-            .padding(horizontal = 20.dp)
-            .semantics { contentDescription = "Stage" },
-    ) {
+    VoiceSurfaceViewport("Stage", audioIssue) { scrollAll, _ ->
         Spacer(Modifier.height(12.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onClose) {
@@ -79,7 +82,8 @@ fun StageScreen(
             }
             Spacer(Modifier.width(6.dp))
             Column(Modifier.weight(1f)) {
-                Text("Stage", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text("Stage", style = pulseAuthoredChromeStyle(MaterialTheme.typography.titleMedium),
+                    softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
                 Text(
                     when {
                         !relayConnected -> "Reconnecting…"
@@ -88,7 +92,8 @@ fun StageScreen(
                         state.joined -> "Connected"
                         else -> "Standby"
                     },
-                    style = MaterialTheme.typography.labelMedium,
+                    style = pulseAuthoredChromeStyle(MaterialTheme.typography.labelMedium),
+                    softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     color = if (relayConnected) PulsePalette.Emerald else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -110,12 +115,12 @@ fun StageScreen(
 
         when {
             state.status == StageRoomStateMachine.Status.ENDED -> {
-                EndedPanel(onClose = onClose, modifier = Modifier.weight(1f))
+                EndedPanel(onClose = onClose, modifier = if (scrollAll) Modifier else Modifier.weight(1f))
             }
 
             !state.joined || !state.firstStateArrived -> {
                 Column(
-                    Modifier.fillMaxWidth().weight(1f),
+                    (if (scrollAll) Modifier else Modifier.weight(1f)).fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
@@ -137,14 +142,14 @@ fun StageScreen(
             }
 
             else -> {
-                StageRoster(state, vm, Modifier.weight(1f, fill = false))
+                StageRoster(state, vm, if (scrollAll) Modifier else Modifier.weight(1f, fill = false), internalScroll = !scrollAll)
                 Spacer(Modifier.height(16.dp))
                 StageControls(state, vm, conversationId, onClose)
                 Spacer(Modifier.height(12.dp))
             }
         }
 
-        Spacer(Modifier.weight(1f))
+        if (!scrollAll) Spacer(Modifier.weight(1f))
         Text(
             "Speakers stream in 250 ms chunks · everyone holds a voice seat · never recorded or stored",
             fontSize = 11.sp,
@@ -160,11 +165,12 @@ private fun StageRoster(
     state: StageRoomStateMachine.State,
     vm: VoiceRoomsViewModel,
     modifier: Modifier = Modifier,
+    internalScroll: Boolean = true,
 ) {
     Column(
         modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState()),
+            .then(if (internalScroll) Modifier.verticalScroll(rememberScrollState()) else Modifier),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (!state.firstStateArrived) {
@@ -215,7 +221,7 @@ private fun StageRoster(
                     {
                         IconButton(
                             onClick = { vm.demote(speaker) },
-                            modifier = Modifier.size(40.dp).semantics { contentDescription = "Move ${speaker.name} to listeners" },
+                            modifier = Modifier.size(48.dp).semantics { contentDescription = "Move ${speaker.name} to listeners" },
                         ) {
                             Icon(PulseIcons.MicOff, contentDescription = null, tint = PulsePalette.Rose, modifier = Modifier.size(18.dp))
                         }
@@ -253,13 +259,13 @@ private fun StageRoster(
                         Row {
                             IconButton(
                                 onClick = { vm.approveHand(hand) },
-                                modifier = Modifier.size(40.dp).semantics { contentDescription = "Approve ${hand.name} as speaker" },
+                                modifier = Modifier.size(48.dp).semantics { contentDescription = "Approve ${hand.name} as speaker" },
                             ) {
                                 Icon(PulseIcons.Check, contentDescription = null, tint = PulsePalette.Emerald, modifier = Modifier.size(18.dp))
                             }
                             IconButton(
                                 onClick = { vm.demote(hand) },
-                                modifier = Modifier.size(40.dp).semantics { contentDescription = "Dismiss ${hand.name}'s hand" },
+                                modifier = Modifier.size(48.dp).semantics { contentDescription = "Dismiss ${hand.name}'s hand" },
                             ) {
                                 Icon(PulseIcons.X, contentDescription = null, tint = PulsePalette.Rose, modifier = Modifier.size(18.dp))
                             }
@@ -316,7 +322,10 @@ private fun StageControls(
         }
     }
 
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val scrollActions = maxWidth < maxOf(200.dp, pulseAuthoredChromeDp(220f))
+        Row(Modifier.fillMaxWidth().then(if (scrollActions) Modifier.horizontalScroll(rememberScrollState()) else Modifier),
+            verticalAlignment = Alignment.CenterVertically) {
         when {
             state.canTransmit -> {
                 Box(
@@ -350,12 +359,12 @@ private fun StageControls(
                         tint = if (state.handRaised) PulsePalette.Violet else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text(if (state.handRaised) "Lower hand" else "Raise hand")
+                    Text(if (state.handRaised) "Lower hand" else "Raise hand", style = pulseAuthoredChromeStyle(MaterialTheme.typography.labelLarge), softWrap = false, maxLines = 1)
                 }
             }
         }
 
-        Spacer(Modifier.weight(1f))
+        Spacer(if (scrollActions) Modifier.width(pulseAuthoredChromeDp(10f)) else Modifier.weight(1f))
 
         if (state.isHost) {
             Button(
@@ -374,7 +383,7 @@ private fun StageControls(
                         contentDescription = if (endArmed) "Tap again to end the stage" else "End the stage for everyone"
                         stateDescription = if (endArmed) "Confirm required" else "First tap"
                     },
-            ) { Text(if (endingStage) "Ending…" else if (endArmed) "Tap again to end" else "End stage") }
+            ) { Text(if (endingStage) "Ending…" else if (endArmed) "Tap again to end" else "End stage", style = pulseAuthoredChromeStyle(MaterialTheme.typography.labelLarge), softWrap = false, maxLines = 1) }
         } else {
             OutlinedButton(
                 onClick = {
@@ -382,7 +391,8 @@ private fun StageControls(
                     onClose()
                 },
                 modifier = Modifier.height(48.dp).semantics { contentDescription = "Leave the stage" },
-            ) { Text("Leave stage") }
+            ) { Text("Leave stage", style = pulseAuthoredChromeStyle(MaterialTheme.typography.labelLarge), softWrap = false, maxLines = 1) }
+        }
         }
     }
 }

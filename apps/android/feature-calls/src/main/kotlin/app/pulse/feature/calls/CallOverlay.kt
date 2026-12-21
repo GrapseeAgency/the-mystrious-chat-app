@@ -1,5 +1,7 @@
 package app.pulse.feature.calls
 
+import app.pulse.ui.pulseAuthoredChromeDp
+import app.pulse.ui.pulseAuthoredChromeStyle
 import app.pulse.ui.PulseIcons
 import app.pulse.ui.LocalPulseUiTheme
 import app.pulse.ui.PulseUiTheme
@@ -23,9 +25,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -39,7 +40,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
@@ -50,6 +50,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.TextStyle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.pulse.domain.call.CallSnapshot
 import app.pulse.domain.model.CallDirection
@@ -112,20 +114,19 @@ fun CallOverlay(vm: CallViewModel) {
         ) {
             RemoteVideoSurface(vm.engine, Modifier.fillMaxSize())
         }
-        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
-            val compact = maxHeight < 480.dp || LocalDensity.current.fontScale >= 1.6f
+        Box(Modifier.fillMaxSize().safeDrawingPadding()) {
             Column(
                 Modifier.align(Alignment.Center).widthIn(max = 560.dp).fillMaxSize()
-                    .padding(horizontal = 12.dp, vertical = if (compact) 7.dp else 12.dp),
+                    .padding(horizontal = 12.dp, vertical = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Column(
                     Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
-                        .padding(horizontal = 5.dp, vertical = if (compact) 5.dp else 16.dp),
+                        .padding(horizontal = 5.dp, vertical = 16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(7.dp),
                 ) {
-                    PeerAvatar(snapshot.peer?.name, compact = compact)
+                    PeerAvatar(snapshot.peer?.name)
                     Column(
                         Modifier.background(Color(0xD9000000), RoundedCornerShape(15.dp))
                             .padding(horizontal = 12.dp, vertical = 8.dp),
@@ -244,35 +245,38 @@ internal fun formatDuration(totalSec: Long): String {
 }
 
 @Composable
-private fun PeerAvatar(name: String?, compact: Boolean) {
+private fun PeerAvatar(name: String?) {
     Box(
         modifier = Modifier
-            .size(if (compact) 66.dp else 92.dp)
+            .size(pulseAuthoredChromeDp(92f))
             .background(seasonalControlSurface(Color(0xFF30282E)), CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = initialsOf(name ?: "?").uppercase().take(2).ifBlank { "?" },
             color = seasonalCallSelection(Color(0xFFFFB86B)),
-            style = MaterialTheme.typography.headlineMedium,
+            style = authoredCallChromeStyle(MaterialTheme.typography.headlineMedium),
         )
     }
 }
 
 internal enum class CallTone { Neutral, Danger, Accept }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun CallControlRows(content: @Composable () -> Unit) {
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            maxItemsInEachRow = callControlsPerRow(maxWidth.value, LocalDensity.current.fontScale),
-            horizontalArrangement = Arrangement.spacedBy(9.dp, Alignment.CenterHorizontally),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+    // Keep the same authored order and spacing. A short or very narrow phone
+    // scrolls the real controls rather than creating a second control row.
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Row(
+            modifier = Modifier.horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(pulseAuthoredChromeDp(9f)),
         ) { content() }
     }
 }
+
+/** Only structure/controls use optical type sizes. Peer names and actual call state still scale in the body. */
+@Composable
+internal fun authoredCallChromeStyle(style: TextStyle): TextStyle = pulseAuthoredChromeStyle(style)
 
 @Composable
 internal fun CallButton(
@@ -291,33 +295,35 @@ internal fun CallButton(
         else -> seasonalControlSurface(Color(0xFF3B3339))
     }
     val ink = if (selected || tone == CallTone.Accept) pulseInkOnAccent(surface) else Color.White
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(pulseAuthoredChromeDp(16f))
     val raised = app.pulse.ui.LocalPulseHighContrast.current
     Column(
-        Modifier.widthIn(min = 76.dp, max = 142.dp).heightIn(min = 48.dp).clip(shape)
+        Modifier.widthIn(min = maxOf(48.dp, pulseAuthoredChromeDp(76f)),
+            max = maxOf(48.dp, pulseAuthoredChromeDp(142f))).heightIn(min = 48.dp).clip(shape)
             .clickable(role = Role.Button, enabled = enabled, onClick = onClick)
             .semantics(mergeDescendants = true) {
                 contentDescription = description
                 if (selected) this.selected = true
             }
-            .padding(horizontal = 4.dp, vertical = 3.dp),
+            .padding(horizontal = pulseAuthoredChromeDp(4f), vertical = pulseAuthoredChromeDp(3f)),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(pulseAuthoredChromeDp(4f)),
     ) {
         Box(
-            Modifier.size(if (tone == CallTone.Neutral) 52.dp else 60.dp)
+            Modifier.size(pulseAuthoredChromeDp(if (tone == CallTone.Neutral) 52f else 60f))
                 .background(surface, CircleShape)
                 .then(if (raised) Modifier.border(1.5.dp, ink.copy(alpha = 0.72f), CircleShape) else Modifier),
             contentAlignment = Alignment.Center,
         ) {
             Icon(icon, contentDescription = null, tint = if (enabled) ink else ink.copy(alpha = 0.68f),
-                modifier = Modifier.size(22.dp))
+                modifier = Modifier.size(pulseAuthoredChromeDp(22f)))
         }
+        val opticalLabel = authoredCallChromeStyle(MaterialTheme.typography.labelMedium)
         Text(
-            label, style = MaterialTheme.typography.labelMedium,
+            label, style = opticalLabel, softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis,
             color = Color.White.copy(alpha = if (enabled) 1f else 0.76f), textAlign = TextAlign.Center,
-            modifier = Modifier.background(Color(0xD9000000), RoundedCornerShape(7.dp))
-                .padding(horizontal = 5.dp, vertical = 3.dp).clearAndSetSemantics {},
+            modifier = Modifier.background(Color(0xD9000000), RoundedCornerShape(pulseAuthoredChromeDp(7f)))
+                .padding(horizontal = pulseAuthoredChromeDp(5f), vertical = pulseAuthoredChromeDp(3f)).clearAndSetSemantics {},
         )
     }
 }

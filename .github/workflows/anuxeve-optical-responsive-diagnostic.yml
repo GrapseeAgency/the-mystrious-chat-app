@@ -1,0 +1,207 @@
+name: Anuxeve independent optical diagnostic PNGs (QA only)
+on:
+  push:
+    branches: [qa/android-phone-resize-20261221]
+    paths: [.github/workflows/anuxeve-optical-responsive-diagnostic.yml]
+permissions:
+  contents: read
+concurrency:
+  group: anuxeve-native-optical-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 62
+    env:
+      ANUXEVE_QA_FINGERPRINT: 24a03721804b649636e572c0d36dc1fdf1f1e8c778a16ea76f14f4855fe8410d
+    steps:
+      - name: Exact sparse checkout without persistent credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            apps/android
+            apps/shared
+            services/anuxeve/emoji
+            qa/android-phone-resize
+            qa/anuxeve-optical-diagnostic
+      - name: Verify joined source pins and one existing synthetic offline fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -x "$JAVA_HOME_21_X64/bin/java"
+          printf 'JAVA_HOME=%s\n' "$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          printf '%s\n' "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+          python3 qa/anuxeve-optical-diagnostic/prepare.py
+      - name: Restore existing audited Gradle downloads cache
+        continue-on-error: true
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/wrapper/dists
+            ~/.gradle/caches/modules-2/files-2.1
+          key: android-phone-qa-downloads-v1-${{ runner.os }}-${{ hashFiles('apps/android/**/*gradle*', 'apps/android/gradle/wrapper/gradle-wrapper.properties') }}
+      - name: Provision official Android 14 tools and start ADB once
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -e /dev/kvm
+          sudo chmod 666 /dev/kvm
+          if ! test -r /usr/lib/x86_64-linux-gnu/libpulse.so.0; then
+            sudo apt-get update -qq
+            sudo apt-get install --yes --no-install-recommends libpulse0
+          fi
+          sdk="$ANDROID_SDK_ROOT"
+          mgr="$(find "$sdk/cmdline-tools" -type f -path '*/bin/sdkmanager' | sort -V | tail -1)"
+          test -x "$mgr"
+          "$mgr" --install 'platform-tools' 'emulator' 'platforms;android-35' 'build-tools;35.0.0' 'system-images;android-34;default;x86_64'
+          printf '%s\n' "$sdk/platform-tools" >> "$GITHUB_PATH"
+          "$sdk/emulator/emulator" -accel-check
+          "$sdk/platform-tools/adb" start-server
+      - name: Boot independent wide physical baseline first
+        id: wide-start
+        continue-on-error: true
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh start wide_base
+      - name: Build one ephemeral Internet-less native QA package (never an artifact)
+        id: build
+        working-directory: apps/android
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/anuxeve-ksp.init.gradle" <<'GRADLE_INIT'
+          settingsEvaluated { settings ->
+              settings.pluginManagement.repositories {
+                  exclusiveContent {
+                      forRepository { maven { name = "CanonicalKspCentral"; url = uri("https://repo.maven.apache.org/maven2/") } }
+                      filter { includeGroup("com.google.devtools.ksp") }
+                  }
+              }
+          }
+          GRADLE_INIT
+          bash gradlew --init-script "$RUNNER_TEMP/anuxeve-ksp.init.gradle" :app:assembleDebug -PpulseOfflineDemo=true -PpulseReferenceQA=true -PpulseQuietAnims=true -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 --console=plain
+          bash gradlew --stop
+          apk="$PWD/app/build/outputs/apk/debug/app-debug.apk"
+          aapt="$ANDROID_SDK_ROOT/build-tools/35.0.0/aapt"
+          test -f "$apk" && test -x "$aapt"
+          "$aapt" dump badging "$apk" > "$RUNNER_TEMP/anuxeve-aapt-badging.txt"
+          grep -q "package: name='app.pulse.chat.demo.debug'" "$RUNNER_TEMP/anuxeve-aapt-badging.txt"
+          "$aapt" dump permissions "$apk" > "$RUNNER_TEMP/anuxeve-aapt-permissions.txt"
+          if grep -q 'android.permission.INTERNET' "$RUNNER_TEMP/anuxeve-aapt-permissions.txt"; then exit 1; fi
+          sum="$(sha256sum "$apk" | cut -d ' ' -f1)"
+          printf 'PHONE_QA_APK=%s\nPHONE_QA_APK_SHA256=%s\n' "$apk" "$sum" >> "$GITHUB_ENV"
+      - name: Verify native Chat/Settings/Updates on wide_base
+        if: ${{ steps.wide-start.outcome == 'success' && steps.build.outcome == 'success' }}
+        continue-on-error: true
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh capture wide_base
+      - name: Classify only original verified wide_base PNGs
+        id: wide_base-proof
+        if: ${{ always() && !cancelled() && steps.build.outcome == 'success' }}
+        run: python3 qa/anuxeve-optical-diagnostic/classify.py wide_base
+      - name: Upload only verified unprotected wide_base originals and receipt
+        if: ${{ always() && !cancelled() && steps.wide_base-proof.outputs.kind != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Anuxeve-AOSP-wide_base-originals-${{ github.run_id }}-${{ steps.wide_base-proof.outputs.kind }}
+          path: |
+            ${{ runner.temp }}/anuxeve-archive-wide_base/*.png
+            ${{ runner.temp }}/anuxeve-archive-wide_base/receipt.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Stop and isolate wide_base
+        if: ${{ always() }}
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh stop wide_base
+      - name: Boot a fresh separate short_base AOSP AVD
+        id: short_base-boot
+        if: ${{ always() && !cancelled() && steps.build.outcome == 'success' }}
+        continue-on-error: true
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh start short_base
+      - name: Verify native Chat/Settings/Updates on short_base
+        if: ${{ steps.short_base-boot.outcome == 'success' && steps.build.outcome == 'success' }}
+        continue-on-error: true
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh capture short_base
+      - name: Classify only original verified short_base PNGs
+        id: short_base-proof
+        if: ${{ always() && !cancelled() && steps.build.outcome == 'success' }}
+        run: python3 qa/anuxeve-optical-diagnostic/classify.py short_base
+      - name: Upload only verified unprotected short_base originals and receipt
+        if: ${{ always() && !cancelled() && steps.short_base-proof.outputs.kind != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Anuxeve-AOSP-short_base-originals-${{ github.run_id }}-${{ steps.short_base-proof.outputs.kind }}
+          path: |
+            ${{ runner.temp }}/anuxeve-archive-short_base/*.png
+            ${{ runner.temp }}/anuxeve-archive-short_base/receipt.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Stop and isolate short_base
+        if: ${{ always() }}
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh stop short_base
+      - name: Boot a fresh separate short_font AOSP AVD
+        id: short_font-boot
+        if: ${{ always() && !cancelled() && steps.build.outcome == 'success' }}
+        continue-on-error: true
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh start short_font
+      - name: Verify native Chat/Settings/Updates on short_font
+        if: ${{ steps.short_font-boot.outcome == 'success' && steps.build.outcome == 'success' }}
+        continue-on-error: true
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh capture short_font
+      - name: Classify only original verified short_font PNGs
+        id: short_font-proof
+        if: ${{ always() && !cancelled() && steps.build.outcome == 'success' }}
+        run: python3 qa/anuxeve-optical-diagnostic/classify.py short_font
+      - name: Upload only verified unprotected short_font originals and receipt
+        if: ${{ always() && !cancelled() && steps.short_font-proof.outputs.kind != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Anuxeve-AOSP-short_font-originals-${{ github.run_id }}-${{ steps.short_font-proof.outputs.kind }}
+          path: |
+            ${{ runner.temp }}/anuxeve-archive-short_font/*.png
+            ${{ runner.temp }}/anuxeve-archive-short_font/receipt.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Stop and isolate short_font
+        if: ${{ always() }}
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh stop short_font
+      - name: Boot a fresh separate short_display AOSP AVD
+        id: short_display-boot
+        if: ${{ always() && !cancelled() && steps.build.outcome == 'success' }}
+        continue-on-error: true
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh start short_display
+      - name: Verify native Chat/Settings/Updates on short_display
+        if: ${{ steps.short_display-boot.outcome == 'success' && steps.build.outcome == 'success' }}
+        continue-on-error: true
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh capture short_display
+      - name: Classify only original verified short_display PNGs
+        id: short_display-proof
+        if: ${{ always() && !cancelled() && steps.build.outcome == 'success' }}
+        run: python3 qa/anuxeve-optical-diagnostic/classify.py short_display
+      - name: Upload only verified unprotected short_display originals and receipt
+        if: ${{ always() && !cancelled() && steps.short_display-proof.outputs.kind != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Anuxeve-AOSP-short_display-originals-${{ github.run_id }}-${{ steps.short_display-proof.outputs.kind }}
+          path: |
+            ${{ runner.temp }}/anuxeve-archive-short_display/*.png
+            ${{ runner.temp }}/anuxeve-archive-short_display/receipt.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Stop and isolate short_display
+        if: ${{ always() }}
+        run: bash qa/anuxeve-optical-diagnostic/avd.sh stop short_display
+      - name: Reject an incomplete independent matrix and remove the ephemeral package
+        if: ${{ always() && !cancelled() }}
+        shell: bash
+        env:
+          WIDE_BASE: ${{ steps.wide_base-proof.outputs.kind }}
+          SHORT_BASE: ${{ steps.short_base-proof.outputs.kind }}
+          SHORT_FONT: ${{ steps.short_font-proof.outputs.kind }}
+          SHORT_DISPLAY: ${{ steps.short_display-proof.outputs.kind }}
+        run: |
+          set -euo pipefail
+          case "${PHONE_QA_APK:-}" in "$GITHUB_WORKSPACE"/apps/android/app/build/outputs/apk/debug/app-debug.apk) rm -f -- "$PHONE_QA_APK";; esac
+          test "${WIDE_BASE:-none}" = complete
+          test "${SHORT_BASE:-none}" = complete
+          test "${SHORT_FONT:-none}" = complete
+          test "${SHORT_DISPLAY:-none}" = complete

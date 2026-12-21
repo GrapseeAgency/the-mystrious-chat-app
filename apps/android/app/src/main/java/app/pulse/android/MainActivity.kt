@@ -1,5 +1,10 @@
 package app.pulse.android
 
+import app.pulse.ui.pulseAuthoredChromeDp
+import app.pulse.ui.pulseAuthoredChromeSp
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.ui.text.style.TextOverflow
 import android.app.Activity
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -986,14 +991,13 @@ private fun StartupAccountPanel(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(pulseAuthoredChromeDp(24f))
     val reducedMotion = app.pulse.ui.LocalPulseReducedMotion.current
     Column(
         modifier
-            .statusBarsPadding()
-            .navigationBarsPadding()
-            .padding(horizontal = 20.dp, vertical = 12.dp)
-            .widthIn(max = 360.dp)
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .padding(horizontal = pulseAuthoredChromeDp(20f), vertical = pulseAuthoredChromeDp(12f))
+            .widthIn(max = pulseAuthoredChromeDp(360f))
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
             .clip(shape)
@@ -1001,10 +1005,10 @@ private fun StartupAccountPanel(
             .border(1.dp, colors.outlineVariant, shape)
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(pulseAuthoredChromeDp(10f)),
     ) {
         Box(
-            Modifier.size(48.dp).clip(CircleShape).background(colors.primary.copy(alpha = 0.13f)),
+            Modifier.size(pulseAuthoredChromeDp(48f)).clip(CircleShape).background(colors.primary.copy(alpha = 0.13f)),
             contentAlignment = Alignment.Center,
         ) {
             if (error == null && !reducedMotion) {
@@ -1081,21 +1085,26 @@ private fun AppLockGate(
         Modifier
             .fillMaxSize()
             .then(decoratedLock)
-            .statusBarsPadding()
-            .padding(28.dp),
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .padding(horizontal = pulseAuthoredChromeDp(28f)),
         contentAlignment = Alignment.Center,
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            modifier = Modifier.widthIn(max = pulseAuthoredChromeDp(360f)).fillMaxWidth()
+                .verticalScroll(rememberScrollState()).padding(vertical = pulseAuthoredChromeDp(28f)),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             Icon(
                 PulseIcons.Lock,
                 contentDescription = "Pulse is locked",
                 tint = if (theme.isSeasonal) theme.accent(dark) else PulsePalette.Emerald,
-                modifier = Modifier.size(44.dp),
+                modifier = Modifier.size(pulseAuthoredChromeDp(44f)),
             )
             Spacer(Modifier.height(16.dp))
             Text(
                 "Pulse is locked",
-                fontSize = 20.sp,
+                fontSize = pulseAuthoredChromeSp(20f), lineHeight = pulseAuthoredChromeSp(24f),
+                softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onBackground,
             )

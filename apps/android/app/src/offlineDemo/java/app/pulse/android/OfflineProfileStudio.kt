@@ -435,8 +435,9 @@ private fun LocalProfileChoices(
 
 @Composable
 private fun LocalProfileToggle(label: String, checked: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-        Text(label, style = MaterialTheme.typography.titleSmall)
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(app.pulse.ui.pulseAuthoredChromeDp(8f)),
+        verticalAlignment = Alignment.CenterVertically) {
+        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
         Switch(checked = checked, onCheckedChange = onChange, enabled = enabled,
             modifier = Modifier.semantics { contentDescription = label })
     }

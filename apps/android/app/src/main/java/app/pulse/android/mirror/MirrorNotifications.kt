@@ -1,5 +1,8 @@
 package app.pulse.android.mirror
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -209,15 +212,16 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("Notifications", style = MaterialTheme.typography.headlineMedium, color = BotanicalChrome.text)
+            Text("Notifications", style = authoredChromeTextStyle(MaterialTheme.typography.headlineMedium),
+                softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis, color = BotanicalChrome.text)
             Text("Unread conversations and pending requests", color = supporting)
         }
         item {
             Text("Spark and Flare requests", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
             ConnectionRecoveryControls(bound,null,current()&&lifecycle==androidx.lifecycle.Lifecycle.State.RESUMED&&!busy,
                 recoveryRevision,onOpenProfile){retry++}
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f))) {
                 listOf(false to "Received", true to "Sent").forEach { (sent, title) ->
                     FilterChip(
                         selected = outgoing == sent,
@@ -228,7 +232,8 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                                 actionError = null; confirmed = null; outgoing = sent
                             }
                         },
-                        label = { Text(title) },
+                        label = { Text(title, style = authoredChromeTextStyle(MaterialTheme.typography.labelLarge),
+                            softWrap = false, maxLines = 1) },
                         colors = profileBotanicalChipColors(),
                     )
                 }

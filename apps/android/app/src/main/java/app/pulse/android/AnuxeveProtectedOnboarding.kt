@@ -1,5 +1,15 @@
 package app.pulse.android
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
+import app.pulse.ui.pulseAuthoredChromeDp
+import app.pulse.ui.pulseAuthoredChromeSp
+import app.pulse.ui.pulseAuthoredChromeStyle
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.heightIn
 import android.os.SystemClock
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -237,14 +247,16 @@ internal fun AnuxeveProtectedOnboarding(vm:OnboardingViewModel){
     val raised = app.pulse.ui.LocalPulseHighContrast.current
     // Theme is local device chrome; it never participates in a verification challenge or avatar identity.
     Box(Modifier.fillMaxSize().then(if (theme.isSeasonal) Modifier.pulseTabBackdrop(theme, dark) else Modifier)
-        .statusBarsPadding().navigationBarsPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
-      Column(Modifier.widthIn(max = 536.dp).fillMaxWidth().verticalScroll(rememberScrollState())
-          .padding(12.dp).then(if (theme.isSeasonal) Modifier.background(MaterialTheme.colorScheme.surface,
-              RoundedCornerShape(18.dp)) else Modifier).padding(16.dp),
-          verticalArrangement=Arrangement.spacedBy(14.dp)){
-        Text("ANUXEVE",style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.primary)
+        .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime)), contentAlignment = Alignment.TopCenter) {
+      Column(Modifier.widthIn(max = pulseAuthoredChromeDp(536f)).fillMaxWidth().verticalScroll(rememberScrollState())
+          .padding(pulseAuthoredChromeDp(12f)).then(if (theme.isSeasonal) Modifier.background(MaterialTheme.colorScheme.surface,
+              RoundedCornerShape(pulseAuthoredChromeDp(18f))) else Modifier).padding(pulseAuthoredChromeDp(16f)),
+          verticalArrangement=Arrangement.spacedBy(pulseAuthoredChromeDp(14f))){
+        Text("ANUXEVE",style=pulseAuthoredChromeStyle(MaterialTheme.typography.headlineSmall),softWrap=false,maxLines=1,color=MaterialTheme.colorScheme.primary)
         val titles=mapOf("identity" to "1 · Your identity","credentials" to "2 · Your credentials","profile" to "3 · Make it yours","verify" to "4 · Verify your email","login" to "Welcome back","reset" to "Recover your account","resetVerify" to "Choose a new password")
-        Text(titles[step].orEmpty(),style=MaterialTheme.typography.titleLarge,modifier=Modifier.semantics { heading() })
+        Text(titles[step].orEmpty(),style=pulseAuthoredChromeStyle(MaterialTheme.typography.titleLarge),
+            softWrap=false,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            modifier=Modifier.semantics { heading() })
         if(step=="identity"){
             OutlinedTextField(name,{name=it.take(32)},label={Text("Display name")},singleLine=true,modifier=Modifier.fillMaxWidth())
             OutlinedTextField(username,{username=sanitizeHandleInput(it)},label={Text("Username")},singleLine=true,modifier=Modifier.fillMaxWidth())
@@ -258,8 +270,8 @@ internal fun AnuxeveProtectedOnboarding(vm:OnboardingViewModel){
         if(step=="profile"){
             Text("Profile photo (optional)")
             val selectedColor=app.pulse.protocol.ProfileAvatarPalette.choices.getValue(color)
-            Box(Modifier.size(76.dp)){
-                app.pulse.ui.PulseAvatar(name,selectedColor,size=76.dp)
+            Box(Modifier.size(pulseAuthoredChromeDp(76f))){
+                app.pulse.ui.PulseAvatar(name,selectedColor,size=pulseAuthoredChromeDp(76f))
                 avatarPreview?.let{uri->
                     coil.compose.AsyncImage(model=uri,contentDescription="Selected profile photo",
                         contentScale=androidx.compose.ui.layout.ContentScale.Crop,
@@ -268,13 +280,13 @@ internal fun AnuxeveProtectedOnboarding(vm:OnboardingViewModel){
             }
             Text(if(avatar!=null)"Photo selected. It saves after email verification."
                 else "Use a photo or keep your initials.",style=MaterialTheme.typography.bodySmall)
-            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-                TextButton(enabled=!busy&&avatarWork==null,onClick={
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement=Arrangement.spacedBy(pulseAuthoredChromeDp(8f))){
+                TextButton(modifier=Modifier.heightIn(min=48.dp),enabled=!busy&&avatarWork==null,onClick={
                     avatarPickerTicket=app.pulse.core.PulseEndpoints.gatewayHttpUrl
                     try{photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))}
                     catch(_:Exception){avatarPickerTicket=null;error="Photo picker is unavailable."}
                 }){Text(if(avatar==null)"Choose photo" else "Change photo")}
-                if(avatar!=null)TextButton(enabled=!busy&&avatarWork==null,onClick={avatar=null;avatarPreview=null}){Text("Remove")}
+                if(avatar!=null)TextButton(modifier=Modifier.heightIn(min=48.dp),enabled=!busy&&avatarWork==null,onClick={avatar=null;avatarPreview=null}){Text("Remove")}
             }
             if (avatarWork != null) {
                 if (!quiet && !raised) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -282,7 +294,11 @@ internal fun AnuxeveProtectedOnboarding(vm:OnboardingViewModel){
             }
             Text("Avatar color")
             listOf("emerald","rose","amber","violet","teal","orange","pink","cyan").chunked(2).forEach { palette ->
-                Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){palette.forEach{c->FilterChip(selected=color==c,onClick={color=c},label={Text(c)},enabled=!busy)}}
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(pulseAuthoredChromeDp(8f))){
+                    palette.forEach{c->FilterChip(selected=color==c,onClick={color=c},
+                        modifier=Modifier.heightIn(min=48.dp),
+                        label={Text(c,style=pulseAuthoredChromeStyle(MaterialTheme.typography.labelLarge),softWrap=false,maxLines=1)},enabled=!busy)}
+                }
             }
             Text("Choose your tree")
             listOf("oak","willow","pine").forEach { t->FilterChip(selected=tree==t,onClick={tree=t},label={Text(t.replaceFirstChar{it.uppercase()})},enabled=!busy) }

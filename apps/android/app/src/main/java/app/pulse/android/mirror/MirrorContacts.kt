@@ -151,11 +151,13 @@ internal fun MirrorContacts(
         // Normalize into a focused reading surface for the entire keyboard transition.
         // No size breakpoint can remount this field or jump the result list midway.
         if (!mirrorViewportImeOpen()) Row(
-            Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 9.dp),
+            Modifier.fillMaxWidth().padding(horizontal = authoredChromeDp(18f), vertical = authoredChromeDp(9f)),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f)),
         ) {
-            Text("Explore", color = BotanicalChrome.text, fontSize = 28.sp, fontWeight = FontWeight.SemiBold,
+            Text("Explore", color = BotanicalChrome.text, fontSize = authoredChromeSp(28f),
+                lineHeight = authoredChromeLineHeight(androidx.compose.material3.LocalTextStyle.current),
+                fontWeight = FontWeight.SemiBold, softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f).semantics { heading() })
             ExploreHeaderAction("LUsersRound", "New group", onNewGroup)
             ExploreHeaderAction("LUserPlus", "Add contact", onAdd)
@@ -341,14 +343,13 @@ private fun ExploreSearchField(value: String, onValueChange: (String) -> Unit, m
 
 @Composable
 private fun ExploreHeaderAction(icon: String, label: String, onClick: () -> Unit) {
-    Box(
-        Modifier.size(48.dp).clip(CircleShape).background(BotanicalChrome.field)
+    PhoneOpticalIconTarget(
+        48f, label, onClick,
+        paint = Modifier.clip(CircleShape).background(BotanicalChrome.field)
             .then(if (app.pulse.ui.LocalPulseHighContrast.current)
-                Modifier.border(1.dp, BotanicalChrome.border, CircleShape) else Modifier)
-            .clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label },
-        contentAlignment = Alignment.Center,
+                Modifier.border(authoredChromeDp(1f), BotanicalChrome.border, CircleShape) else Modifier),
     ) {
-        MirrorLucideIcon(icon, tint = BotanicalChrome.accent, modifier = Modifier.size(20.dp))
+        MirrorLucideIcon(icon, tint = BotanicalChrome.accent, modifier = Modifier.size(authoredChromeDp(20f)))
     }
 }
 

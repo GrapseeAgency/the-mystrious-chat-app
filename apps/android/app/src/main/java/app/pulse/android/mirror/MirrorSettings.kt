@@ -26,6 +26,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
@@ -44,6 +45,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -51,9 +53,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.DisposableEffect
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.runtime.LaunchedEffect
@@ -69,6 +74,8 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.MeasurePolicy
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -79,9 +86,17 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -121,6 +136,9 @@ import kotlinx.coroutines.delay
 
 private val SETTINGS_VERSION: String get() = app.pulse.android.BuildConfig.VERSION_NAME
 private const val GITHUB_URL = "https://github.com/GrapseeAgency/the-mystrious-chat-app"
+
+internal fun reviewedSettingsSectionId(saved: List<String>, owner: String): String? =
+    saved.takeIf { owner.isNotBlank() && it.size == 2 && it[0] == owner }?.get(1)
 
 private enum class SettingsSection(val label: String, val glyph: String) {
     Account("Account", "PUserCircle"),
@@ -330,7 +348,21 @@ internal fun MirrorSettingsScreen(
     val connected by repository.observeConnected().collectAsState(initial = false)
     val presence by repository.observePresence().collectAsState(initial = emptySet())
 
-    var section by remember(openRecovery) { mutableStateOf<SettingsSection?>(if (openRecovery) SettingsSection.Recovery else null) }
+    // Retain only the section ID for the same authenticated account, not
+    // picker/dialog state, pending writes, drafts, or authenticated data.
+    var savedSectionRoute by rememberSaveable(openRecovery) { mutableStateOf(arrayListOf<String>()) }
+    val storedSection = reviewedSettingsSectionId(savedSectionRoute, viewerId)
+    val section = if (openRecovery) SettingsSection.Recovery
+        else SettingsSection.entries.firstOrNull { it != SettingsSection.Recovery && it.name == storedSection }
+    fun selectSettingsSection(next: SettingsSection?) {
+        savedSectionRoute = if (viewerId.isNotBlank() && next != null && next != SettingsSection.Recovery)
+            arrayListOf(viewerId, next.name) else arrayListOf()
+    }
+    LaunchedEffect(viewerId) {
+        if (viewerId.isNotBlank() && savedSectionRoute.firstOrNull()?.let { it != viewerId } == true) {
+            savedSectionRoute = arrayListOf()
+        }
+    }
     val sectionPhase by recoveryLifecycle.currentStateFlow.collectAsState()
     val sectionMotion = sectionPhase == androidx.lifecycle.Lifecycle.State.RESUMED &&
         !app.pulse.ui.LocalPulseReducedMotion.current && !app.pulse.ui.PulseMotionGate.quiet
@@ -401,193 +433,136 @@ internal fun MirrorSettingsScreen(
         SettingsSection.About to "v$SETTINGS_VERSION",
     )
 
+    val stageCap = authoredChromeDp(NativePhoneDesign.stageMax.value)
+    val pageInset = authoredChromeDp(16f)
     Box(
         Modifier
             .fillMaxSize()
             .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(app.pulse.ui.seasonalModalBase(Color(0xFF09090B))))),
     ) {
         if (section == null) {
-            Column(Modifier.fillMaxSize().shellDestinationViewport(dockFootprint = null), horizontalAlignment = Alignment.CenterHorizontally) {
-                Row(
-                    Modifier.widthIn(max = NativePhoneDesign.stageMax).fillMaxWidth()
-                        .padding(horizontal = 18.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        "Settings",
-                        color = settingsTitleInk,
-                        modifier = Modifier.weight(1f).semantics { heading() },
-                        fontSize = 28.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Box(
-                        Modifier
-                            .size(48.dp)
-                            .clip(CircleShape)
-                            .background(BotanicalChrome.field)
-                            .clickable(role = Role.Button, onClick = onClose)
-                            .semantics { contentDescription = "Close settings" },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        MirrorLucideIcon("LX", tint = BotanicalChrome.accent, modifier = Modifier.size(20.dp))
-                    }
+            SettingsScreenFrame(stageCap, pageInset, root = true, header = {
+                SettingsChromeHeader(
+                    title = "Settings", font = 28f, line = 34f, stageCap = stageCap, leading = false,
+                    actionName = "Close settings", glyph = "LX", onAction = onClose,
+                )
+            }) {
+                pendingSettingsNotice()
+                SettingsGroup("Personal") {
+                    settingsRootRow(SettingsSection.Account, hints) { selectSettingsSection(SettingsSection.Account) }
+                    settingsRootRow(SettingsSection.Appearance, hints) { selectSettingsSection(SettingsSection.Appearance) }
+                    settingsRootRow(SettingsSection.Chat, hints) { selectSettingsSection(SettingsSection.Chat) }
+                    settingsRootRow(SettingsSection.Connections, hints) { selectSettingsSection(SettingsSection.Connections) }
+                    settingsRootRow(SettingsSection.Notifications, hints) { selectSettingsSection(SettingsSection.Notifications) }
                 }
-                Column(
-                    Modifier
-                        .widthIn(max = NativePhoneDesign.stageMax)
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp)
-                        .padding(bottom = 48.dp),
-                ) {
-                    pendingSettingsNotice()
-                    SettingsGroup("Personal") {
-                        settingsRootRow(SettingsSection.Account, hints) { section = SettingsSection.Account }
-                        settingsRootRow(SettingsSection.Appearance, hints) { section = SettingsSection.Appearance }
-                        settingsRootRow(SettingsSection.Chat, hints) { section = SettingsSection.Chat }
-                        settingsRootRow(SettingsSection.Connections, hints) { section = SettingsSection.Connections }
-                        settingsRootRow(SettingsSection.Notifications, hints) { section = SettingsSection.Notifications }
-                    }
-                    SettingsGroup("System") {
-                        settingsRootRow(SettingsSection.Privacy, hints) { section = SettingsSection.Privacy }
-                        settingsRootRow(SettingsSection.Realtime, hints) { section = SettingsSection.Realtime }
-                        settingsRootRow(SettingsSection.Accessibility, hints) { section = SettingsSection.Accessibility }
-                    }
-                    SettingsGroup("Data") {
-                        settingsRootRow(SettingsSection.Data, hints) { section = SettingsSection.Data }
-                    }
-                    SettingsGroup("About") {
-                        settingsRootRow(SettingsSection.Support, hints) { section = SettingsSection.Support }
-                        settingsRootRow(SettingsSection.About, hints) { section = SettingsSection.About }
-                    }
-                    Text(
-                        "Installed version · v$SETTINGS_VERSION",
-                        color = settingsSecondaryInk,
-                        fontSize = 11.sp,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 6.dp, bottom = 12.dp),
-                    )
+                SettingsGroup("System") {
+                    settingsRootRow(SettingsSection.Privacy, hints) { selectSettingsSection(SettingsSection.Privacy) }
+                    settingsRootRow(SettingsSection.Realtime, hints) { selectSettingsSection(SettingsSection.Realtime) }
+                    settingsRootRow(SettingsSection.Accessibility, hints) { selectSettingsSection(SettingsSection.Accessibility) }
                 }
+                SettingsGroup("Data") {
+                    settingsRootRow(SettingsSection.Data, hints) { selectSettingsSection(SettingsSection.Data) }
+                }
+                SettingsGroup("About") {
+                    settingsRootRow(SettingsSection.Support, hints) { selectSettingsSection(SettingsSection.Support) }
+                    settingsRootRow(SettingsSection.About, hints) { selectSettingsSection(SettingsSection.About) }
+                }
+                Text(
+                    "Installed version · v$SETTINGS_VERSION",
+                    color = settingsSecondaryInk,
+                    fontSize = 11.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 6.dp, bottom = 12.dp),
+                )
             }
         } else {
             val def = section!!
-            Column(Modifier.fillMaxSize().shellDestinationViewport(dockFootprint = null), horizontalAlignment = Alignment.CenterHorizontally) {
-                // Open heading; the back action stays independently reachable.
-                Row(
-                    Modifier
-                        .widthIn(max = NativePhoneDesign.stageMax)
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Box(
-                        Modifier
-                            .size(48.dp)
-                            .clip(CircleShape)
-                            .background(BotanicalChrome.field)
-                            .then(if (app.pulse.ui.LocalPulseHighContrast.current)
-                                Modifier.border(1.dp, settingsOutline, CircleShape) else Modifier)
-                            .clickable(role = Role.Button) { if (openRecovery && def == SettingsSection.Recovery) onClose() else section = null }
-                            .semantics { contentDescription = if (openRecovery && def == SettingsSection.Recovery) "Back to chat" else "Back to settings" },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.accent, modifier = Modifier.size(20.dp))
-                    }
-                    Text(
-                        def.label,
-                        modifier = Modifier.weight(1f).semantics { heading() },
-                        color = settingsTitleInk,
-                        fontSize = 23.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    if (androidx.compose.ui.platform.LocalDensity.current.fontScale < 1.3f) {
-                        SettingsSectionTrace(sectionCue, sectionMotion, BotanicalChrome.accent)
-                    }
+            SettingsScreenFrame(stageCap, pageInset, root = false, header = {
+                SettingsChromeHeader(
+                    title = def.label, font = 23f, line = 29f, stageCap = stageCap, leading = true,
+                    actionName = if (openRecovery && def == SettingsSection.Recovery) "Back to chat" else "Back to settings",
+                    glyph = "LChevronLeft",
+                    onAction = { if (openRecovery && def == SettingsSection.Recovery) onClose() else selectSettingsSection(null) },
+                )
+                Box(Modifier.widthIn(max = stageCap).fillMaxWidth().padding(end = pageInset),
+                    contentAlignment = Alignment.CenterEnd) {
+                    SettingsSectionTrace(sectionCue, sectionMotion, BotanicalChrome.accent)
                 }
-                Column(
-                    Modifier
-                        .widthIn(max = NativePhoneDesign.stageMax)
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp)
-                        .padding(bottom = 48.dp),
-                ) {
-                    pendingSettingsNotice()
-                    when (def) {
-                        SettingsSection.Account -> AccountSection(repository, viewerId, onEditProfile)
-                        SettingsSection.Appearance -> AppearanceSection(
-                            darkOverride = darkOverride,
-                            uiTheme = uiTheme,
-                            appearanceSaveFailed = appearanceSaveFailed,
-                            animationIntensity=animationIntensity,motionSaveFailed=motionSaveFailed,
-                            onIntensity=session::setAnimationIntensity,
-                            fxMode = prefs.fxWebglMode,
-                            onColorMode = { value -> session.setDarkOverride(value) },
-                            onFxMode = { savePrefs(WirePulsePrefs(fxWebglMode = it)) },
-                            onMenu = { pickerMenu = it },
-                            onRestoreAppearance = { session.setUiTheme(PulseUiTheme.GLASS.id) },
-                        )
-                        SettingsSection.Chat -> ChatSection(
-                            repository = repository,
-                            owner = viewerId,
-                            prefs = prefs,
-                            listFilter = listFilter,
-                            localRecovery = localRecovery,
-                            onPrefs = { savePrefs(it) },
-                            onListFilter = { value -> session.setChatsListFilter(value) },
-                        )
-                        SettingsSection.Notifications -> NotificationsSection(
-                            repository = repository,
-                            owner = viewerId,
-                            prefs = prefs,
-                            soundOn = soundOn,
-                            hapticsOn = hapticsOn,
-                            style = messageAlertStyle,
-                            saveFailed = messageAlertSaveFailed,
-                            onPack = session::setMessageSoundPack,
-                            onVibration = session::setMessageVibration,
-                            quietHoursOn = quietHoursOn,
-                            quietStart = quietStart,
-                            quietEnd = quietEnd,
-                            quietNow = quietNow,
-                            onSoundOn = { value -> session.setSoundOn(value) },
-                            onPrefs = { savePrefs(it) },
-                            onQuietOn = { value -> session.setQuietHoursOn(value) },
-                            onQuietStart = { value -> session.setQuietStart(value) },
-                            onQuietEnd = { value -> session.setQuietEnd(value) },
-                        )
-                        SettingsSection.Privacy -> PrivacySection(repository, prefs, viewerId, connected, openStoryAudience) { savePrefs(it) }
-                        SettingsSection.Connections -> ConnectionsSection(repository, openStoryAudience)
-                        SettingsSection.Realtime -> RealtimeSection(repository, connected, presence.size)
-                        SettingsSection.Accessibility -> AccessibilitySection(
-                            textSizeFloor=textSizeFloor,textSizeSaveFailed=textSizeSaveFailed,onTextSize=session::setTextSizeFloor,
-                            raisedContrast=raisedContrast,contrastSaveFailed=contrastSaveFailed,onContrast=session::setRaisedContrast,
-                            prefs = prefs,
-                            hapticsOn = hapticsOn,
-                            onPrefs = { savePrefs(it) },
-                            onHaptics = { value -> session.setHapticsOn(value) },
-                        )
-                        SettingsSection.Recovery -> localRecovery()
-                        SettingsSection.Data -> DataSection(
-                            photoDownload=chatPhotoDownload,photoDownloadSaveFailed=photoDownloadSaveFailed,
-                            onPhotoDownload=session::setChatPhotoDownload,
-                            photoQuality=chatPhotoQuality,photoQualityFailed=photoQualityFailed,onPhotoQuality=session::setChatPhotoQuality,
-                            readBackup = session::readDevicePreferenceBackup,
-                            restoreBackup = session::restoreDevicePreferenceBackup,
-                            repository = repository,
-                            viewerId = viewerId,
-                            localRecovery = localRecovery,
-                            onOpenHub = {
-                                section = null
-                                onOpenHub()
-                            },
-                        )
-                        SettingsSection.Support -> AnuxeveSupportPanel(repository, viewerId, Modifier.padding(horizontal = 12.dp))
-                        SettingsSection.About -> AboutSection()
-                    }
+            }) {
+                pendingSettingsNotice()
+                when (def) {
+                    SettingsSection.Account -> AccountSection(repository, viewerId, onEditProfile)
+                    SettingsSection.Appearance -> AppearanceSection(
+                        darkOverride = darkOverride,
+                        uiTheme = uiTheme,
+                        appearanceSaveFailed = appearanceSaveFailed,
+                        animationIntensity=animationIntensity,motionSaveFailed=motionSaveFailed,
+                        onIntensity=session::setAnimationIntensity,
+                        fxMode = prefs.fxWebglMode,
+                        onColorMode = { value -> session.setDarkOverride(value) },
+                        onFxMode = { savePrefs(WirePulsePrefs(fxWebglMode = it)) },
+                        onMenu = { pickerMenu = it },
+                        onRestoreAppearance = { session.setUiTheme(PulseUiTheme.GLASS.id) },
+                    )
+                    SettingsSection.Chat -> ChatSection(
+                        repository = repository,
+                        owner = viewerId,
+                        prefs = prefs,
+                        listFilter = listFilter,
+                        localRecovery = localRecovery,
+                        onPrefs = { savePrefs(it) },
+                        onListFilter = { value -> session.setChatsListFilter(value) },
+                    )
+                    SettingsSection.Notifications -> NotificationsSection(
+                        repository = repository,
+                        owner = viewerId,
+                        prefs = prefs,
+                        soundOn = soundOn,
+                        hapticsOn = hapticsOn,
+                        style = messageAlertStyle,
+                        saveFailed = messageAlertSaveFailed,
+                        onPack = session::setMessageSoundPack,
+                        onVibration = session::setMessageVibration,
+                        quietHoursOn = quietHoursOn,
+                        quietStart = quietStart,
+                        quietEnd = quietEnd,
+                        quietNow = quietNow,
+                        onSoundOn = { value -> session.setSoundOn(value) },
+                        onPrefs = { savePrefs(it) },
+                        onQuietOn = { value -> session.setQuietHoursOn(value) },
+                        onQuietStart = { value -> session.setQuietStart(value) },
+                        onQuietEnd = { value -> session.setQuietEnd(value) },
+                    )
+                    SettingsSection.Privacy -> PrivacySection(repository, prefs, viewerId, connected, openStoryAudience) { savePrefs(it) }
+                    SettingsSection.Connections -> ConnectionsSection(repository, openStoryAudience)
+                    SettingsSection.Realtime -> RealtimeSection(repository, connected, presence.size)
+                    SettingsSection.Accessibility -> AccessibilitySection(
+                        textSizeFloor=textSizeFloor,textSizeSaveFailed=textSizeSaveFailed,onTextSize=session::setTextSizeFloor,
+                        raisedContrast=raisedContrast,contrastSaveFailed=contrastSaveFailed,onContrast=session::setRaisedContrast,
+                        prefs = prefs,
+                        hapticsOn = hapticsOn,
+                        onPrefs = { savePrefs(it) },
+                        onHaptics = { value -> session.setHapticsOn(value) },
+                    )
+                    SettingsSection.Recovery -> localRecovery()
+                    SettingsSection.Data -> DataSection(
+                        photoDownload=chatPhotoDownload,photoDownloadSaveFailed=photoDownloadSaveFailed,
+                        onPhotoDownload=session::setChatPhotoDownload,
+                        photoQuality=chatPhotoQuality,photoQualityFailed=photoQualityFailed,onPhotoQuality=session::setChatPhotoQuality,
+                        readBackup = session::readDevicePreferenceBackup,
+                        restoreBackup = session::restoreDevicePreferenceBackup,
+                        repository = repository,
+                        viewerId = viewerId,
+                        localRecovery = localRecovery,
+                        onOpenHub = {
+                            selectSettingsSection(null)
+                            onOpenHub()
+                        },
+                    )
+                    SettingsSection.Support -> AnuxeveSupportPanel(repository, viewerId, Modifier.padding(horizontal = 12.dp))
+                    SettingsSection.About -> AboutSection()
                 }
             }
         }
@@ -616,30 +591,112 @@ internal fun MirrorSettingsScreen(
     }
 }
 
+/**
+ * Headings are authored navigation ink. Let a genuinely narrow lane pan the
+ * full heading instead of squeezing it, ellipsizing it, or wrapping chrome.
+ * Native accessible body controls and explanatory copy keep their own scale.
+ */
+@Composable
+private fun SettingsChromeHeading(title: String, font: Float, line: Float, modifier: Modifier = Modifier) {
+    val scroll = rememberScrollState()
+    Text(title, color = settingsTitleInk, fontSize = authoredChromeSp(font),
+        lineHeight = authoredChromeSp(line), fontWeight = FontWeight.SemiBold,
+        maxLines = 1, softWrap = false, modifier = modifier.semantics { heading() }.horizontalScroll(scroll))
+}
+
+internal fun settingsHeaderNeedsWholeScroll(available: Dp, header: Dp, nextTarget: Dp): Boolean =
+    available < header + nextTarget
+
+@Composable
+private fun SettingsScreenFrame(
+    stageCap: Dp,
+    pageInset: Dp,
+    root: Boolean,
+    header: @Composable () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    val headerHeight = maxOf(48.dp, authoredChromeDp(48f)) + authoredChromeDp(if (root) 24f else 20f)
+    val scroll = rememberScrollState()
+    val nextTarget = maxOf(48.dp, authoredChromeDp(56f))
+    BoxWithConstraints(Modifier.fillMaxSize().shellDestinationViewport(dockFootprint = null),
+        contentAlignment = Alignment.TopCenter) {
+        val scrollWhole = settingsHeaderNeedsWholeScroll(maxHeight, headerHeight, nextTarget)
+        Column(Modifier.fillMaxSize().then(if (scrollWhole) Modifier.verticalScroll(scroll) else Modifier),
+            horizontalAlignment = Alignment.CenterHorizontally) {
+            header()
+            Column(
+                Modifier.widthIn(max = stageCap).fillMaxWidth()
+                    .then(if (scrollWhole) Modifier else Modifier.weight(1f).verticalScroll(scroll))
+                    .padding(horizontal = pageInset)
+                    .padding(bottom = 48.dp),
+            ) { content() }
+        }
+    }
+}
+
+@Composable
+private fun SettingsChromeHeader(
+    title: String, font: Float, line: Float, stageCap: Dp, leading: Boolean,
+    actionName: String, glyph: String, onAction: () -> Unit,
+) {
+    val optical = authoredChromeDp(48f)
+    val actionSize = maxOf(48.dp, optical)
+    val action: @Composable () -> Unit = {
+        Box(
+            Modifier.size(actionSize).clip(CircleShape)
+                .clickable(role = Role.Button, onClick = onAction)
+                .semantics { contentDescription = actionName },
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(
+                Modifier.size(optical).clip(CircleShape).background(BotanicalChrome.field)
+                    .then(if (leading && app.pulse.ui.LocalPulseHighContrast.current)
+                        Modifier.border(authoredChromeDp(1f), settingsOutline, CircleShape) else Modifier),
+                contentAlignment = Alignment.Center,
+            ) {
+                MirrorLucideIcon(glyph, tint = BotanicalChrome.accent, modifier = Modifier.size(authoredChromeDp(20f)))
+            }
+        }
+    }
+    Row(
+        Modifier.widthIn(max = stageCap).fillMaxWidth()
+            .padding(horizontal = authoredChromeDp(if (leading) 16f else 18f),
+                vertical = authoredChromeDp(if (leading) 0f else 12f))
+            .padding(top = authoredChromeDp(if (leading) 8f else 0f)),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(if (leading) 8f else 0f)),
+    ) {
+        if (leading) action()
+        SettingsChromeHeading(title, font, line, Modifier.weight(1f))
+        if (!leading) action()
+    }
+}
+
 @Composable
 private fun SettingsSectionTrace(cue: androidx.compose.animation.core.Animatable<Float, *>, enabled: Boolean, ink: Color) {
-    androidx.compose.foundation.Canvas(Modifier.size(33.dp, 12.dp)) {
+    val unit = authoredChromeDp(1f)
+    androidx.compose.foundation.Canvas(Modifier.size(authoredChromeDp(33f), authoredChromeDp(12f))) {
         val y = size.height * .5f
         val x = size.width * .67f
         val points = listOf(
-            androidx.compose.ui.geometry.Offset(0f, y), androidx.compose.ui.geometry.Offset(x - 5.dp.toPx(), y),
-            androidx.compose.ui.geometry.Offset(x - 1.dp.toPx(), y - 4.dp.toPx()),
-            androidx.compose.ui.geometry.Offset(x + 3.dp.toPx(), y),
-            androidx.compose.ui.geometry.Offset(x - 1.dp.toPx(), y + 4.dp.toPx()),
-            androidx.compose.ui.geometry.Offset(x - 5.dp.toPx(), y), androidx.compose.ui.geometry.Offset(size.width, y),
+            androidx.compose.ui.geometry.Offset(0f, y), androidx.compose.ui.geometry.Offset(x - (unit * 5f).toPx(), y),
+            androidx.compose.ui.geometry.Offset(x - (unit * 1f).toPx(), y - (unit * 4f).toPx()),
+            androidx.compose.ui.geometry.Offset(x + (unit * 3f).toPx(), y),
+            androidx.compose.ui.geometry.Offset(x - (unit * 1f).toPx(), y + (unit * 4f).toPx()),
+            androidx.compose.ui.geometry.Offset(x - (unit * 5f).toPx(), y), androidx.compose.ui.geometry.Offset(size.width, y),
         )
         val trace = androidx.compose.ui.graphics.Path().apply {
             moveTo(points.first().x, points.first().y)
             points.drop(1).forEach { lineTo(it.x, it.y) }
         }
-        drawPath(trace, ink.copy(alpha = .30f), style = androidx.compose.ui.graphics.drawscope.Stroke(.8.dp.toPx()))
+        drawPath(trace, ink.copy(alpha = .30f), style = androidx.compose.ui.graphics.drawscope.Stroke((unit * .8f).toPx()))
         val t = if (enabled) cue.value else 1f
         if (t > 0f && t < 1f) {
             val length = androidx.compose.ui.graphics.PathMeasure().apply { setPath(trace, false) }
             val streak = androidx.compose.ui.graphics.Path()
             length.getSegment(length.length * (t - .40f).coerceAtLeast(0f), length.length * t, streak, true)
             drawPath(streak, ink.copy(alpha = (1f - kotlin.math.abs(t * 2f - 1f)) * .85f),
-                style = androidx.compose.ui.graphics.drawscope.Stroke(1.3.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
+                style = androidx.compose.ui.graphics.drawscope.Stroke((unit * 1.3f).toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
         }
     }
 }
@@ -657,15 +714,10 @@ private val settingsOutline: Color
 
 @Composable
 private fun SettingsGroup(label: String, content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(bottom = 18.dp)) {
-        Text(
-            label,
-            color = settingsTitleInk,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(start = 6.dp, bottom = 7.dp).semantics { heading() },
-        )
-        Column(Modifier.fillMaxWidth().profileSeasonalPanel().padding(4.dp)) { content() }
+    Column(Modifier.fillMaxWidth().padding(bottom = authoredChromeDp(18f))) {
+        SettingsChromeHeading(label, 16f, 20f,
+            Modifier.fillMaxWidth().padding(start = authoredChromeDp(6f), bottom = authoredChromeDp(7f)))
+        Column(Modifier.fillMaxWidth().profileSeasonalPanel().padding(authoredChromeDp(4f))) { content() }
     }
 }
 
@@ -676,43 +728,43 @@ private fun settingsRootRow(def: SettingsSection, hints: Map<SettingsSection, St
     Row(
         Modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .heightIn(min = maxOf(48.dp, authoredChromeDp(56f)))
+            .clip(RoundedCornerShape(authoredChromeDp(14f)))
             .background(if (pressed) BotanicalChrome.pressedSurface else Color.Transparent)
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onOpen)
-            .padding(horizontal = 10.dp, vertical = 9.dp),
+            .padding(horizontal = authoredChromeDp(10f), vertical = authoredChromeDp(9f)),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(11.dp),
+        horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(11f)),
     ) {
         SettingsIconTile(def.glyph, phosphor = true)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(authoredChromeDp(2f))) {
             Text(def.label, color = settingsTitleInk, fontSize = 16.sp, fontWeight = FontWeight.Medium)
             hints[def]?.takeIf(String::isNotBlank)?.let {
                 Text(it, color = settingsSecondaryInk, fontSize = 13.sp, lineHeight = 18.sp)
             }
         }
-        MirrorLucideIcon("LChevronRight", tint = settingsSecondaryInk, modifier = Modifier.size(16.dp))
+        MirrorLucideIcon("LChevronRight", tint = settingsSecondaryInk, modifier = Modifier.size(authoredChromeDp(16f)))
     }
 }
 
 @Composable
 private fun SettingsIconTile(glyph: String, phosphor: Boolean = false, connectionSignal: String? = null) {
     val facet = BotanicalChrome.accent
-    val shell = RoundedCornerShape(12.dp)
+    val shell = RoundedCornerShape(authoredChromeDp(12f))
     Box(
         Modifier
-            .size(36.dp)
+            .size(authoredChromeDp(36f))
             .clip(shell)
             .background(BotanicalChrome.field)
-            .then(if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.border(1.dp, settingsOutline, shell) else Modifier),
+            .then(if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.border(authoredChromeDp(1f), settingsOutline, shell) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
         if (connectionSignal != null) {
-            ConnectionSignalMark(connectionSignal, null, facet, Modifier.size(19.dp))
+            ConnectionSignalMark(connectionSignal, null, facet, Modifier.size(authoredChromeDp(19f)))
         } else if (phosphor) {
-            MirrorPhosphorIcon(glyph, tint = facet, modifier = Modifier.size(19.dp))
+            MirrorPhosphorIcon(glyph, tint = facet, modifier = Modifier.size(authoredChromeDp(19f)))
         } else {
-            MirrorLucideIcon(glyph, tint = facet, modifier = Modifier.size(19.dp))
+            MirrorLucideIcon(glyph, tint = facet, modifier = Modifier.size(authoredChromeDp(19f)))
         }
     }
 }
@@ -729,10 +781,97 @@ private fun SettingsStatusBadge(tone: String, text: String) {
         Modifier
             .clip(CircleShape)
             .background(bg)
-            .padding(horizontal = 10.dp, vertical = 5.dp),
+            .padding(horizontal = authoredChromeDp(10f), vertical = authoredChromeDp(5f)),
     ) {
         Text(text, color = fg, fontSize = 11.sp, fontWeight = FontWeight.Bold)
     }
+}
+
+/**
+ * One stable text lane for label and explanatory copy. A competing value,
+ * switch or action moves below the text only if the actual rendered title
+ * and rail cannot both fit; the OS still owns font scaling and line breaks.
+ */
+internal data class SettingsLaneChrome(val gap: Dp, val below: Dp, val band: Dp, val fallback: Dp)
+
+internal fun settingsControlMeasure(
+    titleWidthPx: Int,
+    hasRail: Boolean,
+    hasMarker: Boolean,
+    chrome: SettingsLaneChrome = SettingsLaneChrome(11.dp, 6.dp, 48.dp, 560.dp),
+) = MeasurePolicy { children, bounds ->
+    val width = if (bounds.hasBoundedWidth) bounds.maxWidth else bounds.constrainWidth(chrome.fallback.roundToPx())
+    val gap = chrome.gap.roundToPx()
+    val below = chrome.below.roundToPx()
+    val leading = children[0].measure(Constraints(maxWidth = width, maxHeight = bounds.maxHeight))
+    val trailing = if (hasMarker) children.last().measure(
+        Constraints(maxWidth = (width - leading.width).coerceAtLeast(0), maxHeight = bounds.maxHeight)
+    ) else null
+    val start = (leading.width + gap).coerceAtMost(width)
+    val end = ((trailing?.width ?: 0) + if (trailing != null) gap else 0).coerceAtMost(width - start)
+    val fullText = width - start - end
+    val rail = if (hasRail) children[2].measure(
+        Constraints(maxWidth = fullText, maxHeight = bounds.maxHeight)
+    ).takeIf { it.width > 0 && it.height > 0 } else null
+    val inlineSpace = (fullText - if (rail != null) rail.width + gap else 0).coerceAtLeast(0)
+    val stack = rail != null && inlineSpace < titleWidthPx
+    val contentWidth = if (stack) fullText else inlineSpace
+    val railReserve = if (stack) checkNotNull(rail).height + below else 0
+    val body = children[1].measure(Constraints(
+        minWidth = contentWidth,
+        maxWidth = contentWidth,
+        maxHeight = if (bounds.hasBoundedHeight) (bounds.maxHeight - railReserve).coerceAtLeast(0) else Constraints.Infinity,
+    ))
+    val top = maxOf(leading.height, body.height, trailing?.height ?: 0, if (stack) 0 else rail?.height ?: 0)
+    val firstBand = minOf(top, chrome.band.roundToPx())
+    val h = bounds.constrainHeight(if (stack) maxOf(top, body.height + railReserve) else top)
+    fun y(childHeight: Int) = ((firstBand - childHeight) / 2).coerceAtLeast(0)
+    layout(width, h) {
+        leading.placeRelative(0, y(leading.height))
+        val textY = if (stack) 0 else y(body.height)
+        body.placeRelative(start, textY)
+        trailing?.placeRelative(width - trailing.width, y(trailing.height))
+        rail?.placeRelative(if (stack) start else width - end - rail.width,
+            if (stack) textY + body.height + below else y(rail.height))
+    }
+}
+
+@Composable
+private fun settingsIntrinsicLine(label: String, size: androidx.compose.ui.unit.TextUnit, weight: FontWeight? = null): Int {
+    val style = LocalTextStyle.current.merge(TextStyle(fontSize = size, fontWeight = weight))
+    return rememberTextMeasurer().measure(AnnotatedString(label), style, softWrap = false, maxLines = 1).size.width
+}
+
+@Composable
+private fun SettingsControlLanes(
+    title: String,
+    caption: String,
+    modifier: Modifier,
+    titleSize: androidx.compose.ui.unit.TextUnit = 15.sp,
+    captionSize: androidx.compose.ui.unit.TextUnit = 13.sp,
+    captionLine: androidx.compose.ui.unit.TextUnit = 18.sp,
+    titleWeight: FontWeight = FontWeight.Medium,
+    icon: @Composable () -> Unit,
+    rail: @Composable (() -> Unit)? = null,
+    marker: @Composable (() -> Unit)? = null,
+) {
+    val titleStyle = LocalTextStyle.current.merge(TextStyle(fontSize = titleSize, fontWeight = titleWeight))
+    val text = rememberTextMeasurer()
+    val titleWidth = text.measure(AnnotatedString(title), titleStyle, softWrap = false, maxLines = 1).size.width
+    val chrome = SettingsLaneChrome(authoredChromeDp(11f), authoredChromeDp(6f),
+        authoredChromeDp(48f), authoredChromeDp(560f))
+    val policy = remember(titleWidth, rail != null, marker != null, chrome) {
+        settingsControlMeasure(titleWidth, rail != null, marker != null, chrome)
+    }
+    Layout(modifier = modifier, measurePolicy = policy, content = {
+        Box { icon() }
+        Column(verticalArrangement = Arrangement.spacedBy(authoredChromeDp(3f))) {
+            Text(title, color = settingsTitleInk, style = titleStyle)
+            if (caption.isNotBlank()) Text(caption, color = settingsSecondaryInk, fontSize = captionSize, lineHeight = captionLine)
+        }
+        if (rail != null) Box { rail() }
+        if (marker != null) Box { marker() }
+    })
 }
 
 @Composable
@@ -742,23 +881,11 @@ private fun SettingsStaticRow(
     caption: String,
     trailing: @Composable (() -> Unit)? = null,
 ) {
-    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp)) {
-        val stack = maxWidth < 285.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
-        Row(
-            verticalAlignment = if (stack) Alignment.Top else Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(11.dp),
-        ) {
-            SettingsIconTile(glyph)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(title, color = settingsTitleInk, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                if (caption.isNotBlank()) {
-                    Text(caption, color = settingsSecondaryInk, fontSize = 13.sp, lineHeight = 18.sp)
-                }
-                if (stack) trailing?.invoke()
-            }
-            if (!stack) trailing?.invoke()
-        }
-    }
+    SettingsControlLanes(title, caption,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = authoredChromeDp(12f), vertical = authoredChromeDp(10f)),
+        icon = { SettingsIconTile(glyph) },
+        rail = trailing,
+    )
 }
 
 @Composable
@@ -773,37 +900,36 @@ private fun SettingsToggleRow(
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(if (pressed) BotanicalChrome.pressedSurface else Color.Transparent)
-            .toggleable(
-                value = checked,
-                interactionSource = interaction,
-                indication = null,
-                enabled = enabled,
-                role = Role.Switch,
-                onValueChange = onCheckedChange,
-            )
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        SettingsIconTile(glyph, connectionSignal = connectionSignal)
-        Column(Modifier.weight(1f)) {
-            Text(title, color = settingsTitleInk, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-            Text(description, color = settingsSecondaryInk, fontSize = 13.sp, lineHeight = 18.sp)
-        }
-        SettingsSwitch(checked = checked, enabled = enabled)
-    }
+    SettingsControlLanes(title, description, modifier = Modifier
+        .fillMaxWidth()
+        .heightIn(min = 48.dp)
+        .clip(RoundedCornerShape(authoredChromeDp(16f)))
+        .background(if (pressed) BotanicalChrome.pressedSurface else Color.Transparent)
+        .toggleable(
+            value = checked,
+            interactionSource = interaction,
+            indication = null,
+            enabled = enabled,
+            role = Role.Switch,
+            onValueChange = onCheckedChange,
+        )
+        .padding(horizontal = authoredChromeDp(12f), vertical = authoredChromeDp(10f)),
+        icon = { SettingsIconTile(glyph, connectionSignal = connectionSignal) },
+        rail = { SettingsSwitch(checked = checked, enabled = enabled) },
+    )
 }
 
 /** Decorative jewel surface; the row retains the native switch semantics. */
 @Composable
 private fun SettingsSwitch(checked: Boolean, enabled: Boolean) {
-    app.pulse.ui.SettingsJewelSwitch(checked, enabled, BotanicalChrome.accent, BotanicalChrome.field,
-        BotanicalChrome.text, BotanicalChrome.border)
+    val live = LocalDensity.current
+    val optical = authoredChromeDp(1f)
+    val chromeDensity = Density(with(live) { optical.toPx() }, live.fontScale)
+    // This subtree is a Canvas only, not the parent native Switch target/semantics.
+    CompositionLocalProvider(LocalDensity provides chromeDensity) {
+        app.pulse.ui.SettingsJewelSwitch(checked, enabled, BotanicalChrome.accent, BotanicalChrome.field,
+            BotanicalChrome.text, BotanicalChrome.border)
+    }
 }
 
 @Composable
@@ -816,47 +942,19 @@ private fun SettingsPickerRow(
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-    val stackValue = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
-    val valueInk = BotanicalChrome.accent
-    val valueLabel: @Composable () -> Unit = {
-        Text(
-            value,
-            color = valueInk,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = if (stackValue) Int.MAX_VALUE else 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = if (stackValue) Modifier.padding(top = 3.dp) else Modifier.widthIn(max = 128.dp),
-        )
-    }
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(if (pressed) BotanicalChrome.pressedSurface else Color.Transparent)
-            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        SettingsIconTile(glyph)
-        Column(Modifier.weight(1f)) {
-            Text(title, color = settingsTitleInk, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-            if (caption.isNotBlank()) {
-                Text(
-                    caption,
-                    color = settingsSecondaryInk,
-                    fontSize = 12.sp,
-                    lineHeight = 16.sp,
-                    maxLines = if (stackValue) Int.MAX_VALUE else 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            if (stackValue) valueLabel()
-        }
-        if (!stackValue) valueLabel()
-        MirrorLucideIcon("LChevronRight", tint = BotanicalChrome.control(SubPageInk.Zinc600, 0xFFAA96A6, 0xFF8DA8A1), modifier = Modifier.size(16.dp))
-    }
+    SettingsControlLanes(title, caption, modifier = Modifier
+        .fillMaxWidth()
+        .heightIn(min = 48.dp)
+        .clip(RoundedCornerShape(authoredChromeDp(16f)))
+        .background(if (pressed) BotanicalChrome.pressedSurface else Color.Transparent)
+        .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
+        .padding(horizontal = authoredChromeDp(12f), vertical = authoredChromeDp(10f)),
+        captionSize = 12.sp,
+        captionLine = 16.sp,
+        icon = { SettingsIconTile(glyph) },
+        rail = { Text(value, color = BotanicalChrome.accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold) },
+        marker = { MirrorLucideIcon("LChevronRight", tint = BotanicalChrome.control(SubPageInk.Zinc600, 0xFFAA96A6, 0xFF8DA8A1), modifier = Modifier.size(authoredChromeDp(16f))) },
+    )
 }
 
 @Composable
@@ -866,13 +964,13 @@ private fun SettingsPickerBlock(
     caption: String,
     content: @Composable () -> Unit,
 ) {
-    Column(Modifier.padding(horizontal = 12.dp, vertical = 12.dp)) {
+    Column(Modifier.padding(horizontal = authoredChromeDp(12f), vertical = authoredChromeDp(12f))) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .padding(bottom = 10.dp),
+                .padding(bottom = authoredChromeDp(10f)),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(12f)),
         ) {
             SettingsIconTile(glyph)
             Column(Modifier.weight(1f)) {
@@ -893,26 +991,26 @@ private fun SettingsDockIconSwatches(
     onSelect: (app.pulse.ui.DockIconStyle) -> Unit,
 ) {
     val sampleTabs = remember { listOf(MirrorTab.Chats, MirrorTab.Contacts, MirrorTab.Hub, MirrorTab.Profile) }
-    val shape = RoundedCornerShape(14.dp)
-    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    val shape = RoundedCornerShape(authoredChromeDp(14f))
+    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(authoredChromeDp(6f))) {
         app.pulse.ui.DockIconStyle.entries.forEach { style ->
             val active = style == selected
             Row(
                 Modifier.fillMaxWidth().clip(shape)
                     .background(if (active) BotanicalChrome.selectionLow else Color.Transparent)
-                    .border(1.dp, if (active) BotanicalChrome.accent else BotanicalChrome.border, shape)
+                    .border(authoredChromeDp(1f), if (active) BotanicalChrome.accent else BotanicalChrome.border, shape)
                     .selectable(selected = active, role = Role.RadioButton, onClick = { if (!active) onSelect(style) })
-                    .heightIn(min = 52.dp)
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                    .heightIn(min = maxOf(48.dp, authoredChromeDp(52f)))
+                    .padding(horizontal = authoredChromeDp(10f), vertical = authoredChromeDp(8f)),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f)),
             ) {
                 Text(style.label, modifier = Modifier.weight(1f), color = BotanicalChrome.text, fontSize = 13.sp,
                     fontWeight = if (active) FontWeight.Bold else FontWeight.Medium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f))) {
                     sampleTabs.forEachIndexed { index, tab ->
                         val ink = if (index == 0) BotanicalChrome.text else BotanicalChrome.muted
-                        val glyphSize = Modifier.size(16.dp)
+                        val glyphSize = Modifier.size(authoredChromeDp(16f))
                         if (capsule) MirrorCapsuleNavigationGlyph(tab, style, ink, glyphSize)
                         else MirrorNavigationGlyph(tab, style, ink, glyphSize)
                     }
@@ -922,7 +1020,7 @@ private fun SettingsDockIconSwatches(
     }
     if (!capsule) {
         Text("Classic and Outline share symbols in this layout.", color = settingsSecondaryInk,
-            fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
+            fontSize = 12.sp, modifier = Modifier.padding(top = authoredChromeDp(6f)))
     }
 }
 
@@ -936,52 +1034,66 @@ private fun SettingsPillPicker(
     onChange: (String) -> Unit,
 ) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val scale = androidx.compose.ui.platform.LocalDensity.current.fontScale
-        val stacked = alwaysStack || options.size > 4 || scale >= 1.3f ||
-            (maxWidth < (96f * options.size * scale).dp && options.size >= 2)
+        val measurer = rememberTextMeasurer()
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val groupInset = authoredChromeDp(4f)
+        val optionGap = authoredChromeDp(4f)
+        val optionInset = authoredChromeDp(8f)
+        val glyphInk = authoredChromeDp(14f)
+        val glyphGap = authoredChromeDp(5f)
+        val boldLabel = LocalTextStyle.current.merge(TextStyle(fontSize = 12.5.sp, fontWeight = FontWeight.Bold))
+        val minCellPx = options.maxOfOrNull { (id, label) ->
+            val line = measurer.measure(AnnotatedString(label), boldLabel, softWrap = false, maxLines = 1).size.width
+            with(density) { maxOf(48.dp.roundToPx(), line + (optionInset * 2 + if (glyphFor(id) != null) glyphInk + glyphGap else 0.dp).roundToPx()) }
+        } ?: 0
+        // Equal cells: compare the actual widest label and its glyph with the available width.
+        val stacked = alwaysStack || options.size > 4 || with(density) {
+            val required = options.size * minCellPx + (groupInset * 2 + optionGap * (options.size - 1).coerceAtLeast(0)).roundToPx()
+            maxWidth.roundToPx() < required
+        }
         val stronger = app.pulse.ui.LocalPulseHighContrast.current
-        val shape = RoundedCornerShape(18.dp)
+        val shape = RoundedCornerShape(authoredChromeDp(18f))
         val group = Modifier.fillMaxWidth()
             .clip(shape)
             .background(if (stronger) BotanicalChrome.field else BotanicalChrome.composerField)
-            .border(if (stronger) 1.5.dp else 1.dp, settingsOutline, shape)
-            .padding(4.dp)
+            .border(authoredChromeDp(if (stronger) 1.5f else 1f), settingsOutline, shape)
+            .padding(groupInset)
             .selectableGroup()
 
         val option: @Composable (String, String, Modifier) -> Unit = { id, label, modifier ->
             val active = value == id
             val fg = if (active) BotanicalChrome.text else BotanicalChrome.muted
-            val optionShape = RoundedCornerShape(14.dp)
+            val optionShape = RoundedCornerShape(authoredChromeDp(14f))
             Row(
                 modifier
-                    .heightIn(min = 48.dp)
+                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                     .clip(optionShape)
                     .background(if (active) BotanicalChrome.selectionLow else Color.Transparent)
-                    .then(if (active && stronger) Modifier.border(1.5.dp, BotanicalChrome.text, optionShape) else Modifier)
+                    .then(if (active && stronger) Modifier.border(authoredChromeDp(1.5f), BotanicalChrome.text, optionShape) else Modifier)
                     .selectable(selected = active, role = Role.RadioButton) { if (!active) onChange(id) }
-                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                    .padding(horizontal = optionInset, vertical = optionInset),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = if (stacked) Arrangement.Start else Arrangement.Center,
             ) {
                 glyphFor(id)?.let { glyph ->
-                    MirrorLucideIcon(glyph, tint = if (active) BotanicalChrome.accent else fg, modifier = Modifier.size(14.dp))
-                    Spacer(Modifier.width(5.dp))
+                    MirrorLucideIcon(glyph, tint = if (active) BotanicalChrome.accent else fg, modifier = Modifier.size(glyphInk))
+                    Spacer(Modifier.width(glyphGap))
                 }
                 Text(label, color = fg, fontSize = 12.5.sp, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
                     modifier = if (stacked) Modifier.weight(1f) else Modifier)
                 if (stacked && active) {
-                    Spacer(Modifier.width(6.dp))
-                    MirrorLucideIcon("LCheck", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(authoredChromeDp(6f)))
+                    MirrorLucideIcon("LCheck", tint = BotanicalChrome.accent, modifier = Modifier.size(authoredChromeDp(16f)))
                 }
             }
         }
 
         if (stacked) {
-            Column(group, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(group, verticalArrangement = Arrangement.spacedBy(optionGap)) {
                 options.forEach { (id, label) -> option(id, label, Modifier.fillMaxWidth()) }
             }
         } else {
-            Row(group, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(group, horizontalArrangement = Arrangement.spacedBy(optionGap)) {
                 options.forEach { (id, label) -> option(id, label, Modifier.weight(1f)) }
             }
         }
@@ -997,34 +1109,26 @@ private fun SettingsActionRow(
     enabled: Boolean = true,
     onAction: () -> Unit,
 ) {
-    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp)) {
-        val stronger = app.pulse.ui.LocalPulseHighContrast.current
-        val stack = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f || maxWidth < 270.dp
-        val action: @Composable () -> Unit = {
-            val shape = RoundedCornerShape(18.dp)
+    val stronger = app.pulse.ui.LocalPulseHighContrast.current
+    SettingsControlLanes(title, caption,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = authoredChromeDp(12f), vertical = authoredChromeDp(10f)),
+        titleSize = 14.sp, titleWeight = FontWeight.SemiBold, captionSize = 12.sp, captionLine = 16.sp,
+        icon = { SettingsIconTile(glyph) },
+        rail = {
+            val shape = RoundedCornerShape(authoredChromeDp(18f))
             Box(
-                Modifier.heightIn(min = 48.dp).clip(shape)
-                    .border(1.dp, if (enabled && !stronger) Color(0x4DF43F5E) else settingsOutline, shape)
+                Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).clip(shape)
+                    .border(authoredChromeDp(1f), if (enabled && !stronger) Color(0x4DF43F5E) else settingsOutline, shape)
                     .clickable(enabled = enabled, role = Role.Button, onClick = onAction)
-                    .padding(horizontal = 14.dp, vertical = 6.dp),
+                    .padding(horizontal = authoredChromeDp(14f), vertical = authoredChromeDp(6f)),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(actionLabel,
                     color = if (stronger) settingsTitleInk else if (enabled) SubPageInk.Rose400 else settingsSecondaryInk,
                     fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             }
-        }
-        Row(verticalAlignment = if (stack) Alignment.Top else Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            SettingsIconTile(glyph)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(title, color = settingsTitleInk, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                Text(caption, color = settingsSecondaryInk, fontSize = 12.sp, lineHeight = 16.sp)
-                if (stack) action()
-            }
-            if (!stack) action()
-        }
-    }
+        },
+    )
 }
 
 @Composable
@@ -1036,7 +1140,7 @@ private fun SettingsFooterNote(text: String) {
         lineHeight = 17.sp,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 8.dp, end = 8.dp, bottom = 16.dp),
+            .padding(start = authoredChromeDp(8f), end = authoredChromeDp(8f), bottom = authoredChromeDp(16f)),
     )
 }
 
@@ -1049,19 +1153,19 @@ private data class MirrorSettingsMenuRow(
 
 @Composable
 private fun ThemeMaterialPreview(theme: PulseUiTheme) {
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(authoredChromeDp(8f))
     val base = Modifier.background(Brush.verticalGradient(listOf(theme.pageBaseDarkTop ?: theme.surface(true), theme.pageBaseDark)))
     Box(
-        Modifier.size(width = 46.dp, height = 34.dp)
+        Modifier.size(width = authoredChromeDp(46f), height = authoredChromeDp(34f))
             .clip(shape)
             .then(botanicalSurface(theme, base, dark = true, preview = true))
-            .border(1.dp, theme.accentDark.copy(alpha = 0.45f), shape),
+            .border(authoredChromeDp(1f), theme.accentDark.copy(alpha = 0.45f), shape),
     ) {
         if (theme.isSeasonal) {
             app.pulse.ui.PulseSeasonImprint(theme,
-                Modifier.align(Alignment.CenterEnd).padding(end = 3.dp).size(25.dp))
+                Modifier.align(Alignment.CenterEnd).padding(end = authoredChromeDp(3f)).size(authoredChromeDp(25f)))
         } else Box(
-            Modifier.align(Alignment.BottomStart).padding(5.dp).size(width = 14.dp, height = 4.dp)
+            Modifier.align(Alignment.BottomStart).padding(authoredChromeDp(5f)).size(width = authoredChromeDp(14f), height = authoredChromeDp(4f))
                 .clip(CircleShape)
                 .background(Brush.horizontalGradient(listOf(theme.accentDark, theme.accent2Dark))),
         )
@@ -1078,95 +1182,103 @@ private fun MirrorSettingsMenu(
     onPick: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val authoredWidth = authoredChromeDp(width.value)
+    val maxMenu = authoredChromeDp(480f)
     Dialog(onDismissRequest = onDismiss) {
-        Column(
-            Modifier
-                .width(width)
-                .heightIn(max = minOf(LocalConfiguration.current.screenHeightDp * 0.7f, 480f).dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(BotanicalChrome.sheet)
-                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
-                .verticalScroll(rememberScrollState())
-                .padding(6.dp)
-                .selectableGroup(),
-        ) {
-            Text(
-                title,
-                color = BotanicalChrome.muted,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.4.sp,
-                modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 4.dp),
-            )
-            for (row in rows) {
-                val interaction = remember { MutableInteractionSource() }
-                val pressed by interaction.collectIsPressedAsState()
-                val active = row.trailing == "check"
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .heightIn(min = 48.dp)
-                        .background(when {
-                            active -> BotanicalChrome.selectionLow
-                            pressed -> BotanicalChrome.accent.copy(alpha = 0.09f)
-                            else -> Color.Transparent
-                        })
-                        .selectable(
-                            selected = active,
-                            interactionSource = interaction,
-                            indication = null,
-                            role = Role.RadioButton,
-                            onClick = { onPick(row.id) },
-                        )
-                        .padding(horizontal = 12.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    if (row.appearance != null) {
-                        ThemeMaterialPreview(row.appearance)
-                    } else {
-                        MirrorLucideIcon(
-                            row.glyph,
-                            tint = if (active) BotanicalChrome.accent else BotanicalChrome.muted,
-                            modifier = Modifier.size(18.dp),
-                        )
-                    }
-                    Text(
-                        row.label,
-                        color = BotanicalChrome.text,
-                        fontSize = 13.5.sp,
-                        fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
-                        modifier = Modifier.weight(1f),
-                    )
-                    if (active) {
-                        MirrorLucideIcon("LCheck", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
-                    } else if (row.trailing.isNotEmpty()) {
+        BoxWithConstraints(Modifier.width(authoredWidth)) {
+            Column(
+                Modifier.fillMaxWidth()
+                    .heightIn(max = minOf(maxHeight, maxMenu, maxOf(maxHeight * .70f, minOf(maxHeight, 96.dp))))
+                    .clip(RoundedCornerShape(authoredChromeDp(16f)))
+                    .background(BotanicalChrome.sheet)
+                    .border(authoredChromeDp(1f), BotanicalChrome.border, RoundedCornerShape(authoredChromeDp(16f)))
+                    .verticalScroll(rememberScrollState())
+                    .padding(authoredChromeDp(6f))
+                    .selectableGroup(),
+            ) {
+                Text(
+                    title,
+                    color = BotanicalChrome.muted,
+                    fontSize = authoredChromeSp(12f),
+                    lineHeight = authoredChromeSp(17f),
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = authoredChromeSp(1.4f),
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier.padding(start = authoredChromeDp(12f), end = authoredChromeDp(12f),
+                        top = authoredChromeDp(10f), bottom = authoredChromeDp(4f))
+                        .semantics { heading() }.horizontalScroll(rememberScrollState()),
+                )
+                for (row in rows) {
+                    val interaction = remember { MutableInteractionSource() }
+                    val pressed by interaction.collectIsPressedAsState()
+                    val active = row.trailing == "check"
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(authoredChromeDp(12f)))
+                            .heightIn(min = 48.dp)
+                            .background(when {
+                                active -> BotanicalChrome.selectionLow
+                                pressed -> BotanicalChrome.accent.copy(alpha = 0.09f)
+                                else -> Color.Transparent
+                            })
+                            .selectable(
+                                selected = active,
+                                interactionSource = interaction,
+                                indication = null,
+                                role = Role.RadioButton,
+                                onClick = { onPick(row.id) },
+                            )
+                            .padding(horizontal = authoredChromeDp(12f), vertical = authoredChromeDp(10f)),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(12f)),
+                    ) {
+                        if (row.appearance != null) {
+                            ThemeMaterialPreview(row.appearance)
+                        } else {
+                            MirrorLucideIcon(
+                                row.glyph,
+                                tint = if (active) BotanicalChrome.accent else BotanicalChrome.muted,
+                                modifier = Modifier.size(authoredChromeDp(18f)),
+                            )
+                        }
                         Text(
-                            row.trailing.uppercase(),
-                            color = BotanicalChrome.faint,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            letterSpacing = 1.sp,
+                            row.label,
+                            color = BotanicalChrome.text,
+                            fontSize = 13.5.sp,
+                            fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+                            modifier = Modifier.weight(1f),
                         )
+                        if (active) {
+                            MirrorLucideIcon("LCheck", tint = BotanicalChrome.accent, modifier = Modifier.size(authoredChromeDp(16f)))
+                        } else if (row.trailing.isNotEmpty()) {
+                            Text(
+                                row.trailing.uppercase(),
+                                color = BotanicalChrome.faint,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                letterSpacing = 1.sp,
+                            )
+                        }
                     }
                 }
-            }
-            if (footnote != null) {
-                Spacer(
-                    Modifier
-                        .height(1.dp)
-                        .fillMaxWidth()
-                        .background(BotanicalChrome.border)
-                        .padding(top = 4.dp),
-                )
-                Text(
-                    footnote,
-                    color = BotanicalChrome.faint,
-                    fontSize = 11.sp,
-                    lineHeight = 15.sp,
-                    modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 6.dp),
-                )
+                if (footnote != null) {
+                    Spacer(
+                        Modifier
+                            .height(1.dp)
+                            .fillMaxWidth()
+                            .background(BotanicalChrome.border)
+                            .padding(top = 4.dp),
+                    )
+                    Text(
+                        footnote,
+                        color = BotanicalChrome.faint,
+                        fontSize = 11.sp,
+                        lineHeight = 15.sp,
+                        modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 6.dp),
+                    )
+                }
             }
         }
     }
@@ -1501,6 +1613,60 @@ private val WALLPAPERS = listOf(
 )
 
 @Composable
+private fun SettingsWallpaperRail(selectedId: String?, onSelect: (String) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val labelWidths = WALLPAPERS.map { settingsIntrinsicLine(it.label, 10.sp, FontWeight.SemiBold) }
+        val gap = authoredChromeDp(8f)
+        val artWidth = ((maxWidth - gap * (WALLPAPERS.size - 1)) / WALLPAPERS.size)
+            .coerceIn(authoredChromeDp(48f), authoredChromeDp(60f))
+        val cellWidth = with(density) { maxOf(48.dp, artWidth, (labelWidths.maxOrNull() ?: 0).toDp()) }
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = authoredChromeDp(6f)),
+            horizontalArrangement = Arrangement.spacedBy(gap),
+        ) {
+            for (w in WALLPAPERS) {
+                val selected = selectedId == w.id
+                Column(
+                    Modifier.width(cellWidth).heightIn(min = 48.dp).clickable { onSelect(w.id) },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                Box(
+                    Modifier
+                        .width(artWidth)
+                        .height(authoredChromeDp(52f))
+                        .clip(RoundedCornerShape(authoredChromeDp(10f)))
+                        .background(Brush.linearGradient(w.colors))
+                        .border(
+                            authoredChromeDp(1f),
+                            if (selected) BotanicalChrome.accent else BotanicalChrome.border,
+                            RoundedCornerShape(authoredChromeDp(10f)),
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (selected) {
+                        Box(
+                            Modifier.size(authoredChromeDp(24f)).clip(CircleShape).background(BotanicalChrome.accent),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            MirrorLucideIcon("LCheck", tint = app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent), modifier = Modifier.size(authoredChromeDp(14f)))
+                        }
+                    }
+                }
+                    Spacer(Modifier.height(authoredChromeDp(4f)))
+                    Text(
+                        w.label,
+                        color = if (selected) BotanicalChrome.accent else settingsSecondaryInk,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun ChatSection(
     repository: app.pulse.domain.repository.PulseRepository,
     owner: String?,
@@ -1521,50 +1687,7 @@ private fun ChatSection(
                 WALLPAPERS.firstOrNull { it.id == prefs.wallpaper }?.label ?: "None"
             }.",
         ) {
-            Row(
-                Modifier.fillMaxWidth().padding(bottom = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                for (w in WALLPAPERS) {
-                    val selected = prefs.wallpaper == w.id
-                    Column(
-                        Modifier
-                            .weight(1f)
-                            .clickable { onPrefs(WirePulsePrefs(wallpaper = w.id)) },
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Box(
-                            Modifier
-                                .fillMaxWidth()
-                                .height(52.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(Brush.linearGradient(w.colors))
-                                .border(
-                                    1.dp,
-                                    if (selected) BotanicalChrome.accent else BotanicalChrome.border,
-                                    RoundedCornerShape(10.dp),
-                                ),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            if (selected) {
-                                Box(
-                                    Modifier.size(24.dp).clip(CircleShape).background(BotanicalChrome.accent),
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    MirrorLucideIcon("LCheck", tint = app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent), modifier = Modifier.size(14.dp))
-                                }
-                            }
-                        }
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            w.label,
-                            color = if (selected) BotanicalChrome.accent else settingsSecondaryInk,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
-                }
-            }
+            SettingsWallpaperRail(selectedId = prefs.wallpaper) { onPrefs(WirePulsePrefs(wallpaper = it)) }
         }
         SettingsPickerBlock(glyph = "LMessagesSquare", title = "Bubble corners", caption = "Corner radius of message bubbles.") {
             SettingsPillPicker(
@@ -1706,19 +1829,7 @@ private fun NotificationsSection(
             onCheckedChange = onQuietOn,
         )
         if (quietHoursOn) {
-            BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
-                if (maxWidth < 265.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f) {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        QuietTimeField("From", quietStart, onQuietStart, Modifier.fillMaxWidth())
-                        QuietTimeField("Until", quietEnd, onQuietEnd, Modifier.fillMaxWidth())
-                    }
-                } else {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        QuietTimeField("From", quietStart, onQuietStart, Modifier.weight(1f))
-                        QuietTimeField("Until", quietEnd, onQuietEnd, Modifier.weight(1f))
-                    }
-                }
-            }
+            SettingsQuietTimePair(quietStart, quietEnd, onQuietStart, onQuietEnd)
             SettingsStaticRow(
                 glyph = "LMoonStar",
                 title = "Window status",
@@ -1904,19 +2015,47 @@ private fun RemotePushRow() {
 
 /** Native clock picker: only a confirmed, valid time reaches persisted preferences. */
 @Composable
+private fun SettingsQuietTimePair(quietStart: String, quietEnd: String, onQuietStart: (String) -> Unit, onQuietEnd: (String) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = authoredChromeDp(12f), vertical = authoredChromeDp(8f))) {
+        val fromLabel = settingsIntrinsicLine("From", 12.sp)
+        val untilLabel = settingsIntrinsicLine("Until", 12.sp)
+        val fromValue = settingsIntrinsicLine(quietStart, 14.sp, FontWeight.SemiBold)
+        val untilValue = settingsIntrinsicLine(quietEnd, 14.sp, FontWeight.SemiBold)
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val opticalOverhead = authoredChromeDp(48f)
+        val paintedGap = authoredChromeDp(12f)
+        val fit = with(density) {
+            val cell = maxOf(48.dp.roundToPx(), maxOf(fromLabel, untilLabel, fromValue, untilValue) + opticalOverhead.roundToPx())
+            maxWidth.roundToPx() >= cell * 2 + paintedGap.roundToPx()
+        }
+        if (!fit) {
+            Column(verticalArrangement = Arrangement.spacedBy(authoredChromeDp(8f))) {
+                QuietTimeField("From", quietStart, onQuietStart, Modifier.fillMaxWidth())
+                QuietTimeField("Until", quietEnd, onQuietEnd, Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(paintedGap)) {
+                QuietTimeField("From", quietStart, onQuietStart, Modifier.weight(1f))
+                QuietTimeField("Until", quietEnd, onQuietEnd, Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
 private fun QuietTimeField(label: String, value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     var dialog by remember(context) { mutableStateOf<android.app.TimePickerDialog?>(null) }
     DisposableEffect(context) {
         onDispose { dialog?.dismiss() }
     }
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(authoredChromeDp(12f))
     Row(
         modifier
             .heightIn(min = 48.dp)
             .clip(shape)
             .background(BotanicalChrome.composerField)
-            .border(1.dp, BotanicalChrome.composerRim, shape)
+            .border(authoredChromeDp(1f), BotanicalChrome.composerRim, shape)
             .clickable(role = Role.Button) {
                 if (dialog?.isShowing != true) {
                     val hour = value.substringBefore(':').toIntOrNull()?.coerceIn(0, 23) ?: 0
@@ -1929,15 +2068,15 @@ private fun QuietTimeField(label: String, value: String, onChange: (String) -> U
                     picker.show()
                 }
             }
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = authoredChromeDp(12f), vertical = authoredChromeDp(8f)),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f)),
     ) {
         Column(Modifier.weight(1f)) {
             Text(label, color = settingsSecondaryInk, fontSize = 12.sp)
             Text(value, color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
         }
-        MirrorLucideIcon("LChevronDown", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
+        MirrorLucideIcon("LChevronDown", tint = BotanicalChrome.accent, modifier = Modifier.size(authoredChromeDp(16f)))
     }
 }
 
@@ -2221,8 +2360,14 @@ private fun PrivacySection(
                         Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)
                             .profileSeasonalPanel().padding(horizontal = 10.dp, vertical = 6.dp),
                     ) {
-                        val large = maxWidth < 260.dp ||
-                            androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
+                        val nameWidth = settingsIntrinsicLine(account.name, 15.sp, FontWeight.SemiBold)
+                        val actionWidth = settingsIntrinsicLine(if (busyId == account.id) "Unblocking…" else "Unblock",
+                            14.sp, FontWeight.SemiBold)
+                        val density = androidx.compose.ui.platform.LocalDensity.current
+                        val large = with(density) {
+                            val action = maxOf(48.dp.roundToPx(), actionWidth + 20.dp.roundToPx())
+                            maxWidth.roundToPx() < nameWidth + action + 50.dp.roundToPx()
+                        }
                         val identity: @Composable (Modifier) -> Unit = { modifier ->
                             Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 verticalAlignment = Alignment.CenterVertically) {
@@ -2347,28 +2492,39 @@ private fun ConnectionsSection(repository: PulseRepository, onOpenStoryAudience:
 
 @Composable
 private fun StoryAudienceSettingsDialog(repository: PulseRepository, owner: String, onDismiss: () -> Unit) {
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(authoredChromeDp(20f))
+    val pad = authoredChromeDp(12f)
+    val hairline = authoredChromeDp(1f)
+    val maxCap = authoredChromeDp(480f)
+    val coreHeader = maxOf(48.dp, authoredChromeDp(48f))
     Dialog(onDismissRequest = onDismiss) {
-        Column(
-            Modifier.fillMaxWidth()
-                .heightIn(max = (LocalConfiguration.current.screenHeightDp * .80f).dp)
-                .clip(shape)
-                .background(BotanicalChrome.sheet)
-                .border(1.dp, BotanicalChrome.border, shape)
-                .padding(12.dp),
-        ) {
-            Row(
-                Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val preferred = minOf(maxHeight * .80f, maxCap)
+            val floor = coreHeader + 48.dp + pad * 2
+            val limit = minOf(maxHeight, maxOf(preferred, floor))
+            val scrollWhole = settingsHeaderNeedsWholeScroll(limit - pad * 2, coreHeader, 48.dp)
+            val scroll = rememberScrollState()
+            Column(
+                Modifier.fillMaxWidth()
+                    .heightIn(max = limit).clip(shape).background(BotanicalChrome.sheet)
+                    .border(hairline, BotanicalChrome.border, shape).padding(pad)
+                    .then(if (scrollWhole) Modifier.verticalScroll(scroll) else Modifier),
             ) {
-                SettingsIconTile("LUsersRound")
-                Text("Story audience & close friends", modifier = Modifier.weight(1f).semantics { heading() },
-                    color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
-                TextButton(onClick = onDismiss) { Text("Close", color = BotanicalChrome.accent) }
-            }
-            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                AnuxeveCirclesPanel(repository, owner, initiallyExpanded = true)
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = coreHeader),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f)),
+                ) {
+                    SettingsIconTile("LUsersRound")
+                    SettingsChromeHeading("Story audience & close friends", 16f, 20f, Modifier.weight(1f))
+                    TextButton(onClick = onDismiss, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) {
+                        Text("Close", color = BotanicalChrome.accent, fontSize = authoredChromeSp(14f),
+                            lineHeight = authoredChromeSp(19f), maxLines = 1, softWrap = false)
+                    }
+                }
+                Column(if (scrollWhole) Modifier else Modifier.weight(1f, fill = false).verticalScroll(scroll)) {
+                    AnuxeveCirclesPanel(repository, owner, initiallyExpanded = true)
+                }
             }
         }
     }

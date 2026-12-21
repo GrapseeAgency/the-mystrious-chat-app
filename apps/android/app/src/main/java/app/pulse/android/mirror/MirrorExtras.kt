@@ -1,6 +1,14 @@
 package app.pulse.android.mirror
 
 
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import app.pulse.protocol.StoryVideoSticker
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -42,6 +50,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import android.os.SystemClock
 import androidx.lifecycle.Lifecycle
@@ -74,12 +83,16 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -163,151 +176,162 @@ internal fun MirrorNewChatSheet(
     val inkOnAccent = app.pulse.ui.pulseInkOnAccent(accent)
     val secondary = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7)
     MirrorSheet(title = if (mode == "dm") "New chat" else "New channel", onDismiss = onDismiss) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .padding(bottom = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            for ((value, label) in listOf("dm" to "Direct message", "channel" to "Channel")) {
-                Box(
-                    Modifier
-                        .clip(CircleShape)
-                        .background(if (mode == value) accent.copy(alpha = 0.18f) else BotanicalChrome.field)
-                        .semantics { this.selected = mode == value }
-                        .border(1.dp, if (mode == value) MirrorArt.Hairline else Color.Transparent, CircleShape)
-                        .mirrorPressClick(onClick = { if (busy == null) mode = value })
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
-                ) {
-                    Text(
-                        label,
-                        color = if (mode == value) MirrorArt.Text else secondary,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                }
-            }
-        }
-        if (mode == "channel") {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("The name and description appear in the channel directory. Only subscribers can see posts.",
-                    color = secondary, fontSize = 12.sp)
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(BotanicalChrome.field)
-                        .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(12.dp))
-                        .padding(horizontal = 12.dp, vertical = 10.dp),
-                ) {
-                    Box(Modifier.weight(1f)) {
-                        if (channelName.isBlank()) Text("Channel name", color = secondary, fontSize = 13.sp)
-                        BasicTextField(
-                            value = channelName,
-                            onValueChange = { if (it.length <= 48) channelName = it },
-                            singleLine = true,
-                            textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
-                            cursorBrush = SolidColor(accent),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+        // The keyboard and safe edges can leave less than the old fixed results band.
+        // Put the real editor, feedback, and recipients in one bounded native list.
+        LazyColumn(Modifier.fillMaxWidth().heightIn(max = authoredChromeDp(380f))) {
+            item("picker-controls") {
+                Column {
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 8.dp).horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        for ((value, label) in listOf("dm" to "Direct message", "channel" to "Channel")) {
+                            Box(
+                                Modifier
+                                    .clip(CircleShape)
+                                    .background(if (mode == value) accent.copy(alpha = 0.18f) else BotanicalChrome.field)
+                                    .semantics { this.selected = mode == value }
+                                    .border(1.dp, if (mode == value) MirrorArt.Hairline else Color.Transparent, CircleShape)
+                                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                                    .mirrorPressClick(onClick = { if (busy == null) mode = value })
+                                    .wrapContentHeight(Alignment.CenterVertically)
+                                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                            ) {
+                                Text(
+                                    label,
+                                    color = if (mode == value) MirrorArt.Text else secondary,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    maxLines = 1, softWrap = false,
+                                )
+                            }
+                        }
                     }
-                }
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(BotanicalChrome.field)
-                        .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(12.dp))
-                        .padding(horizontal = 12.dp, vertical = 10.dp),
-                ) {
-                    Box(Modifier.weight(1f)) {
-                        if (channelDesc.isBlank()) Text("Purpose (optional)", color = secondary, fontSize = 13.sp)
-                        BasicTextField(
-                            value = channelDesc,
-                            onValueChange = { if (it.length <= 140) channelDesc = it },
-                            textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
-                            cursorBrush = SolidColor(accent),
-                            maxLines = 2,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    }
-                }
-                channelError?.let { Text(it, color = MirrorArt.Red, fontSize = 12.sp) }
-                Box(
-                    Modifier
-                        .align(Alignment.End)
-                        .clip(CircleShape)
-                        .background(accent)
-                        .mirrorPressClick(enabled = busy == null, onClick = {
-                            if (channelName.isBlank()) {
-                                channelError = "Give the channel a name"
-                            } else {
-                                busy = "channel"
-                                val name = channelName.trim()
-                                val description = channelDesc.trim().ifBlank { null }
-                                actionScope.launch {
-                                    try {
-                                        app.pulse.domain.sync.confirmedAction({ actionRepository.createChannel(name, description, null) }) {
-                                            onOpened(it.id)
-                                        }.getOrThrow()
-                                    } catch (cancelled: kotlinx.coroutines.CancellationException) {
-                                        throw cancelled
-                                    } catch (failure: Exception) {
-                                        channelError = failure.message ?: "Couldn't confirm channel creation. Check Channels before retrying."
-                                    } finally { busy = null }
+                    if (mode == "channel") {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("The name and description appear in the channel directory. Only subscribers can see posts.",
+                                color = secondary, fontSize = 12.sp)
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(BotanicalChrome.field)
+                                    .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(12.dp))
+                                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                            ) {
+                                Box(Modifier.weight(1f)) {
+                                    if (channelName.isBlank()) Text("Channel name", color = secondary, fontSize = 13.sp)
+                                    BasicTextField(
+                                        value = channelName,
+                                        onValueChange = { if (it.length <= 48) channelName = it },
+                                        singleLine = true,
+                                        textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
+                                        cursorBrush = SolidColor(accent),
+                                        modifier = Modifier.fillMaxWidth(),
+                                    )
                                 }
                             }
-                        })
-                        .padding(horizontal = 18.dp, vertical = 9.dp),
-                ) {
-                    Text(
-                        if (busy == "channel") "Creating..." else "Create channel",
-                        color = inkOnAccent,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(BotanicalChrome.field)
+                                    .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(12.dp))
+                                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                            ) {
+                                Box(Modifier.weight(1f)) {
+                                    if (channelDesc.isBlank()) Text("Purpose (optional)", color = secondary, fontSize = 13.sp)
+                                    BasicTextField(
+                                        value = channelDesc,
+                                        onValueChange = { if (it.length <= 140) channelDesc = it },
+                                        textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
+                                        cursorBrush = SolidColor(accent),
+                                        maxLines = 2,
+                                        modifier = Modifier.fillMaxWidth(),
+                                    )
+                                }
+                            }
+                            channelError?.let { Text(it, color = MirrorArt.Red, fontSize = 12.sp) }
+                            Box(
+                                Modifier
+                                    .align(Alignment.End)
+                                    .clip(CircleShape)
+                                    .background(accent)
+                                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                                    .mirrorPressClick(enabled = busy == null, onClick = {
+                                        if (channelName.isBlank()) {
+                                            channelError = "Give the channel a name"
+                                        } else {
+                                            busy = "channel"
+                                            val name = channelName.trim()
+                                            val description = channelDesc.trim().ifBlank { null }
+                                            actionScope.launch {
+                                                try {
+                                                    app.pulse.domain.sync.confirmedAction({ actionRepository.createChannel(name, description, null) }) {
+                                                        onOpened(it.id)
+                                                    }.getOrThrow()
+                                                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                                                    throw cancelled
+                                                } catch (failure: Exception) {
+                                                    channelError = failure.message ?: "Couldn't confirm channel creation. Check Channels before retrying."
+                                                } finally { busy = null }
+                                            }
+                                        }
+                                    })
+                                    .wrapContentHeight(Alignment.CenterVertically)
+                                    .padding(horizontal = 18.dp, vertical = 9.dp),
+                            ) {
+                                Text(
+                                    if (busy == "channel") "Creating..." else "Create channel",
+                                    color = inkOnAccent,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+                        }
+                    } else {
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .clip(CircleShape)
+                            .background(BotanicalChrome.field)
+                            .border(1.dp, MirrorArt.Hairline, CircleShape)
+                            .padding(horizontal = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        MirrorLucideIcon("LSearch", tint = secondary, modifier = Modifier.size(16.dp))
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                            if (query.isBlank()) Text("Search people…", color = secondary, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            BasicTextField(
+                                value = query,
+                                onValueChange = { query = it },
+                                singleLine = true,
+                                textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 14.sp),
+                                cursorBrush = SolidColor(accent),
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                                decorationBox = { field ->
+                                    Box(Modifier.fillMaxWidth().heightIn(min = 48.dp), contentAlignment = Alignment.CenterStart) { field() }
+                                },
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    if (directoryLoading) Text("Loading people…", color = secondary, fontSize = 12.sp)
+                    directoryError?.let { Text(it, color = accent, fontSize = 12.sp,
+                        modifier = Modifier.clickable { directoryRetry++ }.padding(8.dp)) }
+                    actionError?.let { Text(it, color = accent, fontSize = 12.sp, modifier = Modifier.padding(8.dp)) }
+                    if (users.isEmpty() && !directoryLoading && directoryError == null) {
+                        MirrorEmptyState("No people found", "Invite someone to Pulse and they will appear here.")
+                    }
+                    }
                 }
             }
-        } else {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .height(40.dp)
-                .clip(CircleShape)
-                .background(BotanicalChrome.field)
-                .border(1.dp, MirrorArt.Hairline, CircleShape)
-                .padding(horizontal = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            MirrorLucideIcon("LSearch", tint = secondary, modifier = Modifier.size(16.dp))
-            Box(Modifier.weight(1f)) {
-                if (query.isBlank()) Text("Search people…", color = secondary, fontSize = 14.sp)
-                BasicTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    singleLine = true,
-                    textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 14.sp),
-                    cursorBrush = SolidColor(accent),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        }
-        Spacer(Modifier.height(8.dp))
-        if (directoryLoading) Text("Loading people…", color = secondary, fontSize = 12.sp)
-        directoryError?.let { Text(it, color = accent, fontSize = 12.sp,
-            modifier = Modifier.clickable { directoryRetry++ }.padding(8.dp)) }
-        actionError?.let { Text(it, color = accent, fontSize = 12.sp, modifier = Modifier.padding(8.dp)) }
-        if (users.isEmpty() && !directoryLoading && directoryError == null) {
-            MirrorEmptyState("No people found", "Invite someone to Pulse and they will appear here.")
-        }
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .height(320.dp),
-        ) {
-            LazyColumn {
-                items(users, key = { it.id }) { user ->
+            if (mode == "dm") {
+                items(users, key = { "person:" + it.id }) { user ->
                     Row(
                         Modifier
                             .fillMaxWidth()
@@ -356,7 +380,6 @@ internal fun MirrorNewChatSheet(
                 }
             }
         }
-        }
     }
 }
 
@@ -396,27 +419,26 @@ internal fun MirrorKebabMenu(
     onAppearance: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    Box(
+    BoxWithConstraints(
         Modifier
             .fillMaxSize()
-            .clickable(onClick = onDismiss),
+            .clickable(onClick = onDismiss)
+            .windowInsetsPadding(mirrorViewportBars().union(WindowInsets.ime)),
     ) {
+        val opticalPad = authoredChromeDp(6f)
+        val verticalMenuPad = if (maxHeight >= 48.dp + opticalPad * 2) opticalPad else 0.dp
+        val anchor = roomHeaderMenuAnchor(maxHeight, verticalMenuPad, authoredChromeDp(62f))
         Column(
             Modifier
                 .align(Alignment.TopEnd)
-                .statusBarsPadding()
-                .padding(top = 62.dp, end = 12.dp)
-                // web KEBAB_CONTENT_CLS min-w-[240px] shrink-wraps to exactly
-                // 240px (content is narrower) - a FIXED 240dp card, never the
-                // fillMaxWidth blowout that stretched the menu edge to edge.
-                .width(240.dp)
-                // web KEBAB_CONTENT_CLS: max-h-[min(70vh,560px)] overflow-y-auto
-                .heightIn(max = minOf(LocalConfiguration.current.screenHeightDp * 0.7f, 560f).dp)
-                .clip(RoundedCornerShape(16.dp))
+                .padding(top = anchor, end = authoredChromeDp(12f))
+                .width(authoredChromeDp(240f))
+                .heightIn(max = minOf(maxHeight * .7f, authoredChromeDp(560f)).coerceAtLeast(minOf(maxHeight, 48.dp)))
+                .clip(RoundedCornerShape(authoredChromeDp(16f)))
                 .background(BotanicalChrome.sheet)
-                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
+                .border(authoredChromeDp(1f), BotanicalChrome.border, RoundedCornerShape(authoredChromeDp(16f)))
                 .verticalScroll(rememberScrollState())
-                .padding(6.dp)
+                .padding(horizontal = opticalPad, vertical = verticalMenuPad)
                 .clickable(enabled = false) {},
         ) {
             MirrorKebabLabel("Actions")
@@ -484,7 +506,7 @@ private fun MirrorKebabItem(
     val pressed by interaction.collectIsPressedAsState()
     Row(
         Modifier
-            .fillMaxWidth()
+            .fillMaxWidth().heightIn(min = 48.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(if (pressed) BotanicalChrome.accent.copy(alpha = 0.13f) else Color.Transparent)
             .clickable(interactionSource = interaction, indication = null, onClick = onClick)
@@ -860,8 +882,10 @@ private fun MirrorOwnedStoryViewer(
                     (videoPath.isNullOrBlank() || failedVideoAttempt == attempt ||
                         (slowVideoAttempt == attempt && mayWaitForVideo(attempt)))
                 Column(
-                    Modifier.align(Alignment.Center).padding(24.dp).widthIn(max = 320.dp)
-                        .background(Color.Black, RoundedCornerShape(18.dp)).padding(18.dp),
+                    Modifier.align(Alignment.Center).shellDestinationViewport(null)
+                        .padding(horizontal = authoredChromeDp(24f)).widthIn(max = authoredChromeDp(320f))
+                        .background(Color.Black, RoundedCornerShape(authoredChromeDp(18f)))
+                        .verticalScroll(rememberScrollState()).padding(authoredChromeDp(18f)),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
@@ -900,33 +924,8 @@ private fun MirrorOwnedStoryViewer(
             }
         }
         if (!needsPhoto && video == null) tapZones()
-        if (story != null && story.music != null && playbackReady &&
-            (!state.paused || listening || (state.linkFinished && video == null)) &&
-            (video == null || (!videoFailed && videoReadyId == story.id))) {
-            val author = state.current?.userId
-            val video = story.isVideo || story.kind == "video"
-            androidx.compose.runtime.key(story.id, author) {
-                fun stillHere(): Boolean {
-                    val current = machine.state.value.current
-                    return lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && ownsVideo() && access.currentNow() &&
-                        current?.story?.id == story.id && current?.userId == author
-                }
-                Box(Modifier.align(Alignment.BottomStart).padding(start = 20.dp, bottom = 106.dp)
-                    .background(Color.Black.copy(alpha = 0.66f), RoundedCornerShape(20.dp))) {
-                    app.pulse.feature.stories.StoryMusicPreview(story.music, mixWithVideo = video, audioPrivacy = audioPrivacy,
-                        playbackAllowed = { stillHere() },
-                        onListening = { engaged ->
-                            if (!engaged) listening = false
-                            else if (!video && stillHere()) {
-                                listening = true
-                                machine.on(StoryViewerInput.PlaybackBlocked(true, SystemClock.elapsedRealtime()))
-                            }
-                        },
-                        onAudible = { soundtrackAudible = it })
-                }
-            }
-        }
-        if (story != null && canPlay && (state.canReturnFromStarlink || state.linkFinished)) {
+        val starlinkActions: (@Composable () -> Unit)? =
+            if (story != null && canPlay && (state.canReturnFromStarlink || state.linkFinished)) {
             val visibleId = story.id
             val authorId = state.current?.userId
             fun stillShowingStar(): Boolean {
@@ -934,159 +933,219 @@ private fun MirrorOwnedStoryViewer(
                 return authorId != null && active != null && active.story.id == visibleId && active.userId == authorId &&
                     access.currentNow() && ownsVideo() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
             }
-            Column(Modifier.align(Alignment.TopStart).statusBarsPadding().padding(start = 12.dp, top = 62.dp)
-                .background(Color.Black.copy(alpha = 0.68f), RoundedCornerShape(20.dp))) {
-                if (state.canReturnFromStarlink && authorId != null) {
-                    androidx.compose.material3.TextButton(onClick = {
-                        if (stillShowingStar()) {
-                            machine.on(StoryViewerInput.ReturnFromStarlink(visibleId, authorId, System.currentTimeMillis()))
-                        }
-                    }) { Text("Return to starting story", color = Color.White) }
-                }
-                if (state.linkFinished) {
-                    androidx.compose.material3.TextButton(onClick = {
-                        if (stillShowingStar() && machine.state.value.linkFinished) machine.on(StoryViewerInput.TapNext)
-                    }) { Text("Continue in feed", color = Color.White) }
+            val actions: @Composable () -> Unit = {
+                Row(Modifier.fillMaxWidth().padding(start = authoredChromeDp(12f))
+                    .horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
+                    if (state.canReturnFromStarlink && authorId != null) {
+                        androidx.compose.material3.TextButton(onClick = {
+                            if (stillShowingStar()) {
+                                machine.on(StoryViewerInput.ReturnFromStarlink(visibleId, authorId, System.currentTimeMillis()))
+                            }
+                        }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Return to starting story", color = Color.White, softWrap = false, maxLines = 1) }
+                    }
+                    if (state.linkFinished) {
+                        androidx.compose.material3.TextButton(onClick = {
+                            if (stillShowingStar() && machine.state.value.linkFinished) machine.on(StoryViewerInput.TapNext)
+                        }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Continue in feed", color = Color.White, softWrap = false, maxLines = 1) }
+                    }
                 }
             }
-        }
-        // progress bars - one segment per story, the ACTIVE one fills with
-        // the real elapsed fraction (web rAF parity)
-        Row(
-            Modifier
-                .statusBarsPadding()
-                .padding(horizontal = 12.dp, vertical = 10.dp)
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            for (i in if(state.linkedOnly!=null) index..index else stories.indices) {
-                Box(Modifier.weight(1f).height(2.5.dp).clip(CircleShape).background(MirrorArt.Text.copy(alpha = 0.25f))) {
-                    if (i < index) {
-                        Box(
-                            Modifier
-                                .fillMaxWidth()
-                                .height(2.5.dp)
-                                .background(MirrorArt.Text.copy(alpha = 0.9f)),
-                        )
-                    } else if (i == index) {
-                        Box(
-                            Modifier
-                                .fillMaxWidth(if (state.linkFinished) 1f else if (video != null) videoProgress else state.progress)
-                                .height(2.5.dp)
-                                .background(MirrorArt.Text.copy(alpha = 0.9f)),
+            actions
+        } else null
+        BoxWithConstraints(Modifier.matchParentSize().shellDestinationViewport(null)) {
+            val chrome = storyChromeViewport(maxHeight, authoredChromeDp(44f),
+                authoredChromeDp(24f), starlinkActions != null)
+            val titleInset = chrome.titleInset
+            val titleRail = chrome.titleRail
+            val combineStoryActions = chrome.stackActionsInBody
+            if (!combineStoryActions && starlinkActions != null) {
+                Box(Modifier.align(Alignment.TopStart).padding(top = titleInset + titleRail)
+                    .background(Color.Black.copy(alpha = 0.68f), RoundedCornerShape(authoredChromeDp(20f)))) {
+                    starlinkActions()
+                }
+            }
+            // progress bars - one segment per story, the ACTIVE one fills with
+            // the real elapsed fraction (web rAF parity)
+            Row(
+                Modifier
+                    .padding(horizontal = authoredChromeDp(12f), vertical = minOf(authoredChromeDp(10f), titleInset * .5f))
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(4f)),
+            ) {
+                for (i in if(state.linkedOnly!=null) index..index else stories.indices) {
+                    Box(Modifier.weight(1f).height(authoredChromeDp(2.5f)).clip(CircleShape).background(MirrorArt.Text.copy(alpha = 0.25f))) {
+                        if (i < index) {
+                            Box(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .height(authoredChromeDp(2.5f))
+                                    .background(MirrorArt.Text.copy(alpha = 0.9f)),
+                            )
+                        } else if (i == index) {
+                            Box(
+                                Modifier
+                                    .fillMaxWidth(if (state.linkFinished) 1f else if (video != null) videoProgress else state.progress)
+                                    .height(authoredChromeDp(2.5f))
+                                    .background(MirrorArt.Text.copy(alpha = 0.9f)),
+                            )
+                        }
+                    }
+                }
+            }
+            // One paint row. Busy owner tools may scroll at small widths; Close never scrolls away.
+            Row(
+                Modifier
+                    .padding(start = authoredChromeDp(12f), top = titleInset, end = authoredChromeDp(12f))
+                    .fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(10f)),
+            ) {
+                BoxWithConstraints(Modifier.weight(1f)) {
+                    val hasConstellation = story != null && group.user?.id != null && owner != null && state.starlinkHop?.crossPair == null
+                    val hasOwnerActions = group.mine && group.user?.id == account.viewerId && story != null && state.starlinkHop?.crossPair == null
+                    val reserve = authoredChromeDp(112f) + (if (hasConstellation) maxOf(48.dp, authoredChromeDp(44f)) else 0.dp) +
+                        (if (hasOwnerActions) maxOf(48.dp, authoredChromeDp(56f)) * 2 else 0.dp)
+                    val overflow = maxWidth < reserve
+                    Row(Modifier.fillMaxWidth().then(if (overflow) Modifier.horizontalScroll(rememberScrollState()) else Modifier),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(10f))) {
+                MirrorAvatar(
+                    name = if (state.starlinkHop?.crossPair != null) state.current?.userName.orEmpty() else group.user?.name ?: "?",
+                    color = if (state.starlinkHop?.crossPair != null) state.current?.userColor else group.user?.color,
+                    isGroup = false,
+                    groupId = "",
+                    online = false,
+                    showPresence = false,
+                    sizeDp = 34,
+                    cornerDp = 17,
+                    opticalChrome = true,
+                )
+                Text(
+                    if (state.starlinkHop?.crossPair != null) state.current?.userName.orEmpty() else group.user?.name ?: "Story",
+                    color = MirrorArt.Text,
+                    fontSize = authoredChromeSp(15f), lineHeight = authoredChromeSp(19f), softWrap = false,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = if (overflow) Modifier.widthIn(max = authoredChromeDp(132f)) else Modifier.weight(1f),
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                )
+                if (story != null && group.user?.id != null && owner != null && state.starlinkHop?.crossPair == null) {
+                    PhoneOpticalIconTarget(44f, "Starlink constellation",
+                        onClick = { retireRemoval(); constellationFor = story.id }, enabled = canPlay,
+                        paint = Modifier.clip(CircleShape)) {
+                        MirrorLucideIcon("LSparkles", tint = MirrorArt.Text, modifier = Modifier.size(authoredChromeDp(20f)))
+                    }
+                }
+                if (group.mine && group.user?.id == account.viewerId && story != null && state.starlinkHop?.crossPair == null) {
+                    Text("Viewers", color = MirrorArt.Text, fontSize = authoredChromeSp(12f), lineHeight = authoredChromeSp(16f), softWrap = false, maxLines = 1,
+                        modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).clip(RoundedCornerShape(authoredChromeDp(8f))).clickable(enabled = !deleting) {
+                            retireRemoval(); viewersFor = story.id
+                        }.wrapContentHeight(Alignment.CenterVertically).padding(authoredChromeDp(8f)))
+                    Text(if (deleting) "Deleting…" else "Delete", color = MirrorArt.Accent, fontSize = authoredChromeSp(12f), lineHeight = authoredChromeSp(16f), softWrap = false, maxLines = 1,
+                        modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).clip(RoundedCornerShape(authoredChromeDp(8f))).clickable(enabled = canPlay && !deleting) {
+                            val reviewedAuthor = state.current?.userId ?: return@clickable
+                            val reviewed = MirrorStoryRemovalReview(story.id, reviewedAuthor, story.expiresAtEpochMs, hop, deleteFocus)
+                            if (confirmDelete == null && !deleting && canRemove(reviewed)) confirmDelete = reviewed
+                        }.wrapContentHeight(Alignment.CenterVertically).padding(authoredChromeDp(8f)))
+                }
+                    }
+                }
+                PhoneOpticalIconTarget(36f, "Close story", ::closeViewer,
+                    paint = Modifier.clip(CircleShape)) {
+                    MirrorLucideIcon("LX", tint = MirrorArt.Text, modifier = Modifier.size(authoredChromeDp(20f)))
+                }
+            }
+            val showSoundtrack = (story != null && story.music != null && playbackReady &&
+                (!state.paused || listening || (state.linkFinished && video == null)) &&
+                (video == null || (!videoFailed && videoReadyId == story.id)))
+            val caption = story?.caption.orEmpty()
+            val showCaption = caption.isNotBlank() && (video == null || (!videoFailed && videoReadyId == video.id))
+            if (showSoundtrack || showCaption || (combineStoryActions && starlinkActions != null)) {
+                // Sound and the full native caption use one actual lower viewport;
+                // a fixed 106dp overlay used to lose or cover the playback control.
+                Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
+                    val cap = chrome.lowerHeight
+                    // Keep the existing tall score anchor when it can coexist
+                    // with a complete native action. Tight bounds spend less.
+                    val oldTallAnchor = authoredChromeDp(106f)
+                    val outer = if (showSoundtrack && !showCaption && cap >= oldTallAnchor + 132.dp)
+                        oldTallAnchor else minOf(authoredChromeDp(24f), cap * .1f)
+                    Column(Modifier.fillMaxWidth().heightIn(max = cap).verticalScroll(rememberScrollState()).padding(bottom = outer),
+                        verticalArrangement = Arrangement.spacedBy(authoredChromeDp(8f))) {
+                        if (combineStoryActions && starlinkActions != null) {
+                            Box(Modifier.background(Color.Black.copy(alpha = 0.68f), RoundedCornerShape(authoredChromeDp(20f)))) {
+                                starlinkActions()
+                            }
+                        }
+                        if (showSoundtrack && story != null) {
+                            val author = state.current?.userId
+                            val video = story.isVideo || story.kind == "video"
+                            androidx.compose.runtime.key(story.id, author) {
+                                fun stillHere(): Boolean {
+                                    val current = machine.state.value.current
+                                    return lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && ownsVideo() && access.currentNow() &&
+                                        current?.story?.id == story.id && current?.userId == author
+                                }
+                                Box(Modifier.align(Alignment.Start).padding(horizontal = authoredChromeDp(20f))
+                                    .background(Color.Black.copy(alpha = 0.66f), RoundedCornerShape(authoredChromeDp(20f)))) {
+                                    app.pulse.feature.stories.StoryMusicPreview(story.music, mixWithVideo = video, audioPrivacy = audioPrivacy,
+                                        playbackAllowed = { stillHere() },
+                                        onListening = { engaged ->
+                                            if (!engaged) listening = false
+                                            else if (!video && stillHere()) {
+                                                listening = true
+                                                machine.on(StoryViewerInput.PlaybackBlocked(true, SystemClock.elapsedRealtime()))
+                                            }
+                                        },
+                                        onAudible = { soundtrackAudible = it })
+                                }
+                            }
+                        }
+                        if (showCaption) Text(
+                            caption, color = MirrorArt.Text, fontSize = 16.sp, lineHeight = 22.sp, textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = authoredChromeDp(24f))
+                                .clip(RoundedCornerShape(authoredChromeDp(16f))).background(Color(0x66000000))
+                                .padding(minOf(authoredChromeDp(14f), cap * .18f)),
                         )
                     }
                 }
             }
-        }
-        // header: avatar + name + close
-        Row(
-            Modifier
-                .statusBarsPadding()
-                .padding(start = 12.dp, top = 24.dp, end = 12.dp)
-                .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            MirrorAvatar(
-                name = if (state.starlinkHop?.crossPair != null) state.current?.userName.orEmpty() else group.user?.name ?: "?",
-                color = if (state.starlinkHop?.crossPair != null) state.current?.userColor else group.user?.color,
-                isGroup = false,
-                groupId = "",
-                online = false,
-                showPresence = false,
-                sizeDp = 34,
-                cornerDp = 17,
-            )
-            Text(
-                if (state.starlinkHop?.crossPair != null) state.current?.userName.orEmpty() else group.user?.name ?: "Story",
-                color = MirrorArt.Text,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.weight(1f),
-                maxLines = 1,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-            )
-            if (story != null && group.user?.id != null && owner != null && state.starlinkHop?.crossPair == null) {
-                Box(Modifier.size(44.dp).clip(CircleShape).clickable(
-                    enabled = canPlay, role = Role.Button,
-                ) { retireRemoval(); constellationFor = story.id }, contentAlignment = Alignment.Center) {
-                    MirrorLucideIcon("LSparkles", tint = MirrorArt.Text, modifier = Modifier.size(20.dp),
-                        description = "Starlink constellation")
-                }
-            }
-            if (group.mine && group.user?.id == account.viewerId && story != null && state.starlinkHop?.crossPair == null) {
-                Text("Viewers", color = MirrorArt.Text, fontSize = 12.sp,
-                    modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(enabled = !deleting) {
-                        retireRemoval(); viewersFor = story.id
-                    }.padding(8.dp))
-                Text(if (deleting) "Deleting…" else "Delete", color = MirrorArt.Accent, fontSize = 12.sp,
-                    modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(enabled = canPlay && !deleting) {
-                        val reviewedAuthor = state.current?.userId ?: return@clickable
-                        val reviewed = MirrorStoryRemovalReview(story.id, reviewedAuthor, story.expiresAtEpochMs, hop, deleteFocus)
-                        if (confirmDelete == null && !deleting && canRemove(reviewed)) confirmDelete = reviewed
-                    }.padding(8.dp))
-            }
-            Box(
-                Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-                    .clickable(onClick = ::closeViewer),
-                contentAlignment = Alignment.Center,
-            ) {
-                MirrorLucideIcon("LX", tint = MirrorArt.Text, modifier = Modifier.size(20.dp))
-            }
-        }
-        if (!story?.caption.isNullOrBlank() && (video == null || (!videoFailed && videoReadyId == video.id))) {
-            Text(
-                story?.caption.orEmpty(),
-                color = MirrorArt.Text,
-                fontSize = 16.sp,
-                lineHeight = 22.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .navigationBarsPadding()
-                    .padding(24.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(Color(0x66000000))
-                    .padding(14.dp)
-                    .fillMaxWidth(),
-            )
         }
     }
     confirmDelete?.let { reviewed ->
         if (canRemove(reviewed)) MirrorSheet(title = "Delete this status?", onDismiss = {
             if (confirmDelete === reviewed) confirmDelete = null
         }) {
-            Text("This removes the status for everyone. It stays here unless deletion is confirmed.", color = MirrorArt.Dim, fontSize = 13.sp)
-            Text("Delete status", color = MirrorArt.Accent,
-                modifier = Modifier.fillMaxWidth().clickable(enabled = !deleting, role = Role.Button) {
-                    if (confirmDelete !== reviewed || deleting || !canRemove(reviewed)) return@clickable
-                    confirmDelete = null
-                    deleting = true
-                    actionScope.launch {
-                        try {
-                            if (!canRemove(reviewed)) return@launch
-                            requireNotNull(videoAccount).deleteStory(reviewed.story).getOrThrow()
-                            kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                            if (repository.attachmentSessionKey() != owner) return@launch
-                            if (machine.state.value.linkedOnly?.story?.id == reviewed.story)
-                                machine.on(StoryViewerInput.LeaveOffFeedStory)
-                            deletedIds = deletedIds + reviewed.story
-                            onDeleted(reviewed.story)
-                        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled
-                        } catch (_: Exception) {
-                            if (canRemove(reviewed)) {
-                                actionError = "Deletion wasn’t confirmed. Check this status before trying again."
-                            }
-                        } finally { if (repository.attachmentSessionKey() == owner) deleting = false }
-                    }
-                }.padding(vertical = 16.dp))
+            MirrorSheetScroll {
+                Text("This removes the status for everyone. It stays here unless deletion is confirmed.", color = MirrorArt.Dim, fontSize = 13.sp)
+                Text("Delete status", color = MirrorArt.Accent,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(enabled = !deleting, role = Role.Button) {
+                        if (confirmDelete !== reviewed || deleting || !canRemove(reviewed)) return@clickable
+                        confirmDelete = null
+                        deleting = true
+                        actionScope.launch {
+                            try {
+                                if (!canRemove(reviewed)) return@launch
+                                requireNotNull(videoAccount).deleteStory(reviewed.story).getOrThrow()
+                                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                                if (repository.attachmentSessionKey() != owner) return@launch
+                                if (machine.state.value.linkedOnly?.story?.id == reviewed.story)
+                                    machine.on(StoryViewerInput.LeaveOffFeedStory)
+                                deletedIds = deletedIds + reviewed.story
+                                onDeleted(reviewed.story)
+                            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled
+                            } catch (_: Exception) {
+                                if (canRemove(reviewed)) {
+                                    actionError = "Deletion wasn’t confirmed. Check this status before trying again."
+                                }
+                            } finally { if (repository.attachmentSessionKey() == owner) deleting = false }
+                        }
+                    }.padding(vertical = 16.dp))
+            }
         }
     }
     if (actionError != null) MirrorSheet(title = "Status action", onDismiss = { actionError = null }) {
-        Text(actionError.orEmpty(), color = MirrorArt.Text, fontSize = 13.sp)
+        MirrorSheetScroll { Text(actionError.orEmpty(), color = MirrorArt.Text, fontSize = 13.sp) }
     }
     viewersFor?.let { id ->
         if (videoAccount != null) androidx.compose.runtime.key(owner, id) {
@@ -1699,6 +1758,7 @@ internal fun MirrorMeasuredSheet(
     var dragPx by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     val dismissNow by androidx.compose.runtime.rememberUpdatedState(onDismiss)
     val canDismissNow by androidx.compose.runtime.rememberUpdatedState(dismissEnabled)
+    val movableBody = rememberMirrorSheetBody(content)
     val requestClose: () -> Unit = { if (canDismissNow) leaving = true }
     LaunchedEffect(leaving, reduce, dismissEnabled) {
         val target = if (leaving && dismissEnabled) 0f else 1f
@@ -1708,44 +1768,112 @@ internal fun MirrorMeasuredSheet(
         if (leaving && canDismissNow) dismissNow() else if (!canDismissNow) { leaving = false; dragPx = 0f }
     }
     androidx.activity.compose.BackHandler { requestClose() }
-    val shape = RoundedCornerShape(topStart = 23.dp, topEnd = 23.dp)
+    val corner = authoredChromeDp(23f)
+    val shape = RoundedCornerShape(topStart = corner, topEnd = corner)
     Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = .36f * shown.value.coerceIn(0f, 1f)))) {
         Box(Modifier.matchParentSize().clickable(enabled = dismissEnabled, onClick = requestClose).clearAndSetSemantics {})
-        Box(Modifier.matchParentSize().shellDestinationViewport(dockFootprint = null).clipToBounds()) {
+        BoxWithConstraints(Modifier.matchParentSize().shellDestinationViewport(dockFootprint = null).clipToBounds()) {
+            val authoredPreferredDecoration = authoredChromeDp(34f)
+            val headerBudget = maxOf(48.dp, authoredChromeDp(48f))
+            // Put both native actions beside one another rather than pinning a
+            // whole title row over the only reachable action after the IME.
+            val plan = mirrorSheetChromePlan(maxHeight, maxWidth, headerBudget, authoredPreferredDecoration)
+            val keepDecoration = plan == MirrorSheetChromePlan.DecoratedTop
+            val fixedTop = keepDecoration || plan == MirrorSheetChromePlan.PlainTop
+            val shelfPad = if (keepDecoration) authoredChromeDp(12f) else 0.dp
             Column(
-                Modifier.align(Alignment.BottomCenter).widthIn(max = 620.dp).fillMaxWidth()
+                Modifier.align(Alignment.BottomCenter).widthIn(max = authoredChromeDp(620f)).fillMaxWidth()
                     .graphicsLayer {
                         translationY = if (reduce) 0f else (1f - shown.value) * 28.dp.toPx() + dragPx
                         alpha = shown.value.coerceIn(0f, 1f)
                     }.clip(shape).background(BotanicalChrome.sheet)
-                    .then(if (contrast) Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier)
-                    .semantics { paneTitle = title }
+                    .then(if (contrast) Modifier.border(authoredChromeDp(1f), BotanicalChrome.border, shape) else Modifier)
+                    .semantics {
+                        paneTitle = title
+                        if (dismissEnabled && plan == MirrorSheetChromePlan.BodyOnly) {
+                            customActions = listOf(CustomAccessibilityAction("Close " + title) {
+                                requestClose(); true
+                            })
+                        }
+                    }
                     .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
-                    .padding(horizontal = 16.dp).padding(bottom = 12.dp),
+                    .padding(horizontal = authoredChromeDp(16f)).padding(bottom = shelfPad),
             ) {
-                Column(Modifier.fillMaxWidth().draggable(
+                if (fixedTop) Column(Modifier.fillMaxWidth().draggable(
                     enabled = dismissEnabled && !leaving, orientation = Orientation.Vertical,
                     state = rememberDraggableState { delta -> dragPx = (dragPx + delta).coerceAtLeast(0f) },
                     onDragStopped = { if (dragPx > with(density) { 76.dp.toPx() }) requestClose() else dragPx = 0f },
                 )) {
-                    Box(Modifier.fillMaxWidth().height(16.dp), contentAlignment = Alignment.Center) {
-                        Spacer(Modifier.size(width = 30.dp, height = 3.dp)
+                    if (keepDecoration) Box(Modifier.fillMaxWidth().height(authoredChromeDp(16f)), contentAlignment = Alignment.Center) {
+                        Spacer(Modifier.size(width = authoredChromeDp(30f), height = authoredChromeDp(3f))
                             .background(BotanicalChrome.muted.copy(alpha = .44f), CircleShape))
                     }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(title, color = BotanicalChrome.text, fontSize = 19.sp, lineHeight = 24.sp,
+                    Row(Modifier.height(headerBudget), verticalAlignment = Alignment.CenterVertically) {
+                        Text(title, color = BotanicalChrome.text, fontSize = authoredChromeSp(19f), lineHeight = authoredChromeSp(24f),
                             fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f).semantics { heading() })
                         Box(Modifier.size(48.dp).clip(CircleShape)
                             .clickable(enabled = dismissEnabled, role = Role.Button, onClick = requestClose)
                             .semantics { contentDescription = "Close " + title }, contentAlignment = Alignment.Center) {
-                            MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(18.dp))
+                            MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(authoredChromeDp(18f)))
                         }
                     }
                 }
-                Spacer(Modifier.height(6.dp))
-                content()
+                if (keepDecoration) Spacer(Modifier.height(authoredChromeDp(6f)))
+                if (plan == MirrorSheetChromePlan.TrailingClose && dismissEnabled) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                        Column(Modifier.weight(1f)) { movableBody(this) }
+                        Box(Modifier.size(48.dp).clip(CircleShape).clickable(role = Role.Button, onClick = requestClose)
+                            .semantics { contentDescription = "Close " + title }, contentAlignment = Alignment.Center) {
+                            MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(authoredChromeDp(18f)))
+                        }
+                    }
+                } else {
+                    movableBody(this)
+                }
             }
+        }
+    }
+}
+
+internal data class StoryChromeViewport(
+    val titleRail: androidx.compose.ui.unit.Dp,
+    val titleInset: androidx.compose.ui.unit.Dp,
+    val stackActionsInBody: Boolean,
+    val lowerHeight: androidx.compose.ui.unit.Dp,
+)
+
+internal fun storyChromeViewport(height: androidx.compose.ui.unit.Dp, opticalRail: androidx.compose.ui.unit.Dp,
+    opticalTop: androidx.compose.ui.unit.Dp, hasLinkedAction: Boolean,
+): StoryChromeViewport {
+    val titleRail = maxOf(48.dp, opticalRail)
+    val top = minOf(opticalTop, (height - titleRail - 48.dp).coerceAtLeast(0.dp))
+    val merge = height < top + titleRail + 96.dp
+    val extra = if (!merge && hasLinkedAction) 48.dp else 0.dp
+    val bodyHeight = (height - top - titleRail - extra).coerceAtLeast(0.dp)
+    return StoryChromeViewport(titleRail,top,merge,minOf(bodyHeight, maxOf(48.dp,height * .50f)))
+}
+
+internal enum class MirrorSheetChromePlan { DecoratedTop, PlainTop, TrailingClose, BodyOnly }
+
+/** Budget with live logical targets, post-native-inset height and rounded optical header reserve. */
+internal fun mirrorSheetChromePlan(height: androidx.compose.ui.unit.Dp, width: androidx.compose.ui.unit.Dp,
+    topRail: androidx.compose.ui.unit.Dp, decoration: androidx.compose.ui.unit.Dp,
+): MirrorSheetChromePlan = when {
+    height >= topRail + 48.dp + decoration -> MirrorSheetChromePlan.DecoratedTop
+    height >= topRail + 48.dp -> MirrorSheetChromePlan.PlainTop
+    height >= 48.dp && width >= 224.dp -> MirrorSheetChromePlan.TrailingClose
+    else -> MirrorSheetChromePlan.BodyOnly
+}
+
+/** An IME-driven compact layout moves the same composition, never a new editor. */
+@Composable
+internal fun rememberMirrorSheetBody(content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit):
+    @Composable (androidx.compose.foundation.layout.ColumnScope) -> Unit {
+    val newest = androidx.compose.runtime.rememberUpdatedState(content)
+    return remember {
+        androidx.compose.runtime.movableContentOf<androidx.compose.foundation.layout.ColumnScope> { scope ->
+            newest.value.invoke(scope)
         }
     }
 }
@@ -1759,7 +1887,7 @@ private const val SHEET_MAX = 380
 internal fun MirrorSheetScroll(content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
     Column(
         Modifier
-            .heightIn(max = SHEET_MAX.dp)
+            .heightIn(max = authoredChromeDp(SHEET_MAX.toFloat()))
             .verticalScroll(rememberScrollState()),
         content = content,
     )
@@ -1825,38 +1953,38 @@ internal fun MirrorGroupSheet(
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (failure: Exception) { directoryError = "People couldn't be loaded. Tap to retry." } finally { directoryLoading = false }
     }
     MirrorSheet(title = "New group", onDismiss = onDismiss) {
-        MirrorSheetSearch(query, "Search people…", onQuery = { query = it })
-        Spacer(Modifier.height(10.dp))
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .height(40.dp)
-                .clip(CircleShape)
-                .background(MirrorArt.White7)
-                .border(1.dp, MirrorArt.Hairline, CircleShape)
-                .padding(horizontal = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            BasicTextField(
-                value = name,
-                onValueChange = { name = it },
-                readOnly = creating,
-                singleLine = true,
-                textStyle = TextStyle(color = MirrorArt.Text, fontSize = 14.sp),
-                cursorBrush = SolidColor(MirrorArt.Accent),
-                modifier = Modifier.fillMaxWidth(),
-                decorationBox = { inner ->
-                    if (name.isBlank()) Text("Group name", color = MirrorArt.Faint, fontSize = 14.sp)
-                    inner()
-                },
-            )
-        }
-        Spacer(Modifier.height(10.dp))
-        if (directoryLoading) Text("Loading people…", color = MirrorArt.TextSoft, fontSize = 12.sp)
-        directoryError?.let { Text(it, color = MirrorArt.Accent, fontSize = 12.sp,
-            modifier = Modifier.clickable { directoryRetry++ }.padding(8.dp)) }
-        errorText?.let { Text(it, color = MirrorArt.Accent, fontSize = 12.sp, modifier = Modifier.padding(8.dp)) }
         MirrorSheetScroll {
+            MirrorSheetSearch(query, "Search people…", onQuery = { query = it })
+            Spacer(Modifier.height(10.dp))
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .clip(CircleShape)
+                    .background(MirrorArt.White7)
+                    .border(1.dp, MirrorArt.Hairline, CircleShape)
+                    .padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                BasicTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    readOnly = creating,
+                    singleLine = true,
+                    textStyle = TextStyle(color = MirrorArt.Text, fontSize = 14.sp),
+                    cursorBrush = SolidColor(MirrorArt.Accent),
+                    modifier = Modifier.fillMaxWidth(),
+                    decorationBox = { inner ->
+                        if (name.isBlank()) Text("Group name", color = MirrorArt.Faint, fontSize = 14.sp)
+                        inner()
+                    },
+                )
+            }
+            Spacer(Modifier.height(10.dp))
+            if (directoryLoading) Text("Loading people…", color = MirrorArt.TextSoft, fontSize = 12.sp)
+            directoryError?.let { Text(it, color = MirrorArt.Accent, fontSize = 12.sp,
+                modifier = Modifier.clickable { directoryRetry++ }.padding(8.dp)) }
+            errorText?.let { Text(it, color = MirrorArt.Accent, fontSize = 12.sp, modifier = Modifier.padding(8.dp)) }
             for (user in users) {
                 val checked = user.id in picked.value
                 Row(
@@ -1893,38 +2021,38 @@ internal fun MirrorGroupSheet(
                     }
                 }
             }
-        }
-        Spacer(Modifier.height(8.dp))
-        val canCreate = name.isNotBlank() && picked.value.size >= 2 && !creating
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(44.dp)
-                .clip(CircleShape)
-                .background(if (canCreate) MirrorArt.Accent else MirrorArt.White7)
-                .clickable(enabled = canCreate) {
-                    creating = true
-                    errorText = null
-                    val submittedName = name.trim()
-                    val submittedMembers = picked.value.toList()
-                    actionScope.launch {
-                        try {
-                            app.pulse.domain.sync.confirmedAction({ actionRepository.createGroup(submittedName, submittedMembers) }) {
-                                onOpened(it.id)
-                            }.getOrThrow()
-                        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (failure: Exception) {
-                            errorText = failure.message ?: "Couldn't confirm creation. Retry the same name and people to recover the same group."
-                        } finally { creating = false }
-                    }
-                },
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                if (creating) "Creating…" else "Create group",
-                color = if (canCreate) Color.White else MirrorArt.Faint,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
+            Spacer(Modifier.height(8.dp))
+            val canCreate = name.isNotBlank() && picked.value.size >= 2 && !creating
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .clip(CircleShape)
+                    .background(if (canCreate) MirrorArt.Accent else MirrorArt.White7)
+                    .clickable(enabled = canCreate) {
+                        creating = true
+                        errorText = null
+                        val submittedName = name.trim()
+                        val submittedMembers = picked.value.toList()
+                        actionScope.launch {
+                            try {
+                                app.pulse.domain.sync.confirmedAction({ actionRepository.createGroup(submittedName, submittedMembers) }) {
+                                    onOpened(it.id)
+                                }.getOrThrow()
+                            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (failure: Exception) {
+                                errorText = failure.message ?: "Couldn't confirm creation. Retry the same name and people to recover the same group."
+                            } finally { creating = false }
+                        }
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    if (creating) "Creating…" else "Create group",
+                    color = if (canCreate) Color.White else MirrorArt.Faint,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
         }
     }
 }
@@ -1945,72 +2073,74 @@ internal fun MirrorJoinSheet(
     val accent = BotanicalChrome.accent
     val actionInk = app.pulse.ui.pulseInkOnAccent(accent)
     MirrorSheet(title = "Join with code", onDismiss = onDismiss) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .height(44.dp)
-                .clip(CircleShape)
-                .background(BotanicalChrome.field)
-                .border(1.dp, BotanicalChrome.border, CircleShape)
-                .padding(horizontal = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            BasicTextField(
-                value = code,
-                enabled = !busy,
-                onValueChange = { code = it },
-                singleLine = true,
-                textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 15.sp),
-                cursorBrush = SolidColor(accent),
-                modifier = Modifier.weight(1f),
-                decorationBox = { inner ->
-                    if (code.isBlank()) Text("Paste an invite code or link", color = BotanicalChrome.muted, fontSize = 14.sp)
-                    inner()
-                },
-            )
-        }
-        if (error.isNotEmpty()) {
-            Spacer(Modifier.height(8.dp))
-            Text(error, color = MirrorArt.Red, fontSize = 12.sp)
-        }
-        Spacer(Modifier.height(12.dp))
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(44.dp)
-                .clip(CircleShape)
-                .background(if (enabled) accent else BotanicalChrome.field)
-                .clickable(enabled = enabled) {
-                    val clean = app.pulse.core.link.PulseDeepLink.inviteCode(code)
-                    if (clean == null) {
-                        error = "Paste a valid invite code or invite link"
-                    } else {
-                        val target = actionRepository
-                        val owner = target.viewerId
-                        busy = true
-                        error = ""
-                        actionScope.launch {
-                            try {
-                                if (owner.isNullOrBlank() || target.viewerId != owner) return@launch
-                                app.pulse.domain.sync.confirmedAction({ target.joinInvite(clean) }) { outcome ->
-                                    if (target.viewerId == owner) onOpened(outcome.conversationId)
-                                }
-                            } catch (cancelled: kotlinx.coroutines.CancellationException) {
-                                throw cancelled
-                            } catch (failure: Exception) {
-                                error = failure.message ?: "Couldn't join. Check the connection and try again."
-                            } finally { busy = false }
+        MirrorSheetScroll {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .clip(CircleShape)
+                    .background(BotanicalChrome.field)
+                    .border(1.dp, BotanicalChrome.border, CircleShape)
+                    .padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                BasicTextField(
+                    value = code,
+                    enabled = !busy,
+                    onValueChange = { code = it },
+                    singleLine = true,
+                    textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 15.sp),
+                    cursorBrush = SolidColor(accent),
+                    modifier = Modifier.weight(1f),
+                    decorationBox = { inner ->
+                        if (code.isBlank()) Text("Paste an invite code or link", color = BotanicalChrome.muted, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        inner()
+                    },
+                )
+            }
+            if (error.isNotEmpty()) {
+                Spacer(Modifier.height(8.dp))
+                Text(error, color = MirrorArt.Red, fontSize = 12.sp)
+            }
+            Spacer(Modifier.height(12.dp))
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .clip(CircleShape)
+                    .background(if (enabled) accent else BotanicalChrome.field)
+                    .clickable(enabled = enabled) {
+                        val clean = app.pulse.core.link.PulseDeepLink.inviteCode(code)
+                        if (clean == null) {
+                            error = "Paste a valid invite code or invite link"
+                        } else {
+                            val target = actionRepository
+                            val owner = target.viewerId
+                            busy = true
+                            error = ""
+                            actionScope.launch {
+                                try {
+                                    if (owner.isNullOrBlank() || target.viewerId != owner) return@launch
+                                    app.pulse.domain.sync.confirmedAction({ target.joinInvite(clean) }) { outcome ->
+                                        if (target.viewerId == owner) onOpened(outcome.conversationId)
+                                    }
+                                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                                    throw cancelled
+                                } catch (failure: Exception) {
+                                    error = failure.message ?: "Couldn't join. Check the connection and try again."
+                                } finally { busy = false }
+                            }
                         }
-                    }
-                },
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                if (busy) "Joining…" else "Join",
-                color = if (enabled) actionInk else BotanicalChrome.muted,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    if (busy) "Joining…" else "Join",
+                    color = if (enabled) actionInk else BotanicalChrome.muted,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
         }
     }
 }
@@ -2460,37 +2590,25 @@ internal fun MirrorRowOptionsSheet(
                         letterSpacing = 1.2.sp,
                         modifier = Modifier.padding(8.dp),
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        for (choice in listOf("8h", "1w", "Always")) {
-                            Box(
-                                Modifier
-                                    .weight(1f)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(MirrorArt.White7)
-                                    .clickable {
-                                        act {
-                                            // R72 fix - the /mute route ONLY accepts the
-                                            // preset strings ("8h"|"1w"|"always"|null); the
-                                            // old ISO timestamps were a silent 400 and the
-                                            // mute never landed (same bug R70 fixed in the
-                                            // room kebab strip).
-                                            actionRepository.setMutedUntil(
-                                                conversationId,
-                                                when (choice) {
-                                                    "8h" -> "8h"
-                                                    "1w" -> "1w"
-                                                    else -> "always"
-                                                },
-                                            )
-                                        }
-                                    }
-                                    .padding(vertical = 10.dp),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Text(choice, color = MirrorArt.TextSoft, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                            }
+                    MirrorRoomOptionActionRail(listOf("8h", "1w", "Always").map { choice ->
+                        MirrorRoomOptionAction(choice, MirrorArt.White7, MirrorArt.TextSoft) {
+                        act {
+                            // R72 fix - the /mute route ONLY accepts the
+                            // preset strings ("8h"|"1w"|"always"|null); the
+                            // old ISO timestamps were a silent 400 and the
+                            // mute never landed (same bug R70 fixed in the
+                            // room kebab strip).
+                            actionRepository.setMutedUntil(
+                                conversationId,
+                                when (choice) {
+                                    "8h" -> "8h"
+                                    "1w" -> "1w"
+                                    else -> "always"
+                                },
+                            )
                         }
-                    }
+                        }
+                    })
                 }
                 confirmClear -> {
                     Text(
@@ -2507,33 +2625,14 @@ internal fun MirrorRowOptionsSheet(
                         modifier = Modifier.padding(horizontal = 8.dp),
                     )
                     Spacer(Modifier.height(10.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Box(
-                            Modifier
-                                .weight(1f)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(MirrorArt.White7)
-                                .clickable { confirmClear = false }
-                                .padding(vertical = 10.dp),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text("Keep", color = MirrorArt.TextSoft, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                        }
-                        Box(
-                            Modifier
-                                .weight(1f)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(MirrorArt.Red)
-                                .clickable {
-                                    act(close=false) {
-                                        actionRepository.clearMyMessagesWithOutcome(conversationId)
-                                    }
-                                },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text("Clear my messages", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                        }
-                    }
+                    MirrorRoomOptionActionRail(listOf(
+                        MirrorRoomOptionAction("Keep", MirrorArt.White7, MirrorArt.TextSoft) { confirmClear = false },
+                        MirrorRoomOptionAction("Clear my messages", MirrorArt.Red, Color.White, FontWeight.Bold) {
+                            act(close=false) {
+                                actionRepository.clearMyMessagesWithOutcome(conversationId)
+                            }
+                        },
+                    ))
                 }
                 else -> {
                     MirrorOptionRow("LPin", if (pinned) "Unpin from top" else "Pin to top") {
@@ -2573,6 +2672,64 @@ internal fun MirrorRowOptionsSheet(
             if (busy) Text("Updating…", color = MirrorArt.TextSoft, fontSize = 12.sp, modifier = Modifier.padding(8.dp))
             if (note.isNotEmpty()) {
                 Text(note, color = MirrorArt.Accent2, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
+            }
+        }
+    }
+}
+
+private data class MirrorRoomOptionAction(
+    val label: String,
+    val fill: Color,
+    val ink: Color,
+    val weight: FontWeight = FontWeight.SemiBold,
+    val onClick: () -> Unit,
+)
+
+/** Fit the old even row when each title fits. Otherwise distribute any spare
+ * room after measuring the labels, or let the actual one-line controls scroll. */
+internal fun mirrorRoomOptionRailWidths(available: Int, gap: Int, minimums: List<Int>): List<Int> {
+    if (minimums.isEmpty()) return emptyList()
+    val choices = minimums.size
+    val inside = (available - gap * (choices - 1)).coerceAtLeast(0)
+    val share = inside / choices
+    if (minimums.all { it <= share }) {
+        return List(choices) { share + if (it < inside % choices) 1 else 0 }
+    }
+    val extra = (inside - minimums.sum()).coerceAtLeast(0)
+    return minimums.mapIndexed { i, width -> width + extra / choices + if (i < extra % choices) 1 else 0 }
+}
+
+@Composable
+private fun MirrorRoomOptionActionRail(actions: List<MirrorRoomOptionAction>) {
+    val styles = actions.map { action ->
+        LocalTextStyle.current.copy(fontSize = authoredChromeSp(12f),
+            lineHeight = authoredChromeLineHeight(LocalTextStyle.current), fontWeight = action.weight)
+    }
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val gap = authoredChromeDp(6f)
+    val side = authoredChromeDp(10f)
+    val shape = RoundedCornerShape(authoredChromeDp(10f))
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val paddingPx = with(density) { side.roundToPx() }
+        val targetPx = with(density) { 48.dp.roundToPx() }
+        val minimums = actions.mapIndexed { index, action ->
+            val titlePixels = measurer.measure(AnnotatedString(action.label), styles[index],
+                softWrap = false, maxLines = 1).size.width
+            maxOf(targetPx, titlePixels + paddingPx * 2)
+        }
+        val widths = mirrorRoomOptionRailWidths(with(density) { maxWidth.roundToPx() },
+            with(density) { gap.roundToPx() }, minimums)
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(gap)) {
+            actions.forEachIndexed { index, action ->
+                Box(Modifier.width(with(density) { widths[index].toDp() }).heightIn(min = 48.dp)
+                    .clickable(role = Role.Button, onClick = action.onClick), contentAlignment = Alignment.Center) {
+                    Box(Modifier.fillMaxWidth().heightIn(min = authoredChromeDp(36f))
+                        .clip(shape).background(action.fill).padding(horizontal = side, vertical = authoredChromeDp(4f)),
+                        contentAlignment = Alignment.Center) {
+                        Text(action.label, color = action.ink, style = styles[index], softWrap = false, maxLines = 1)
+                    }
+                }
             }
         }
     }

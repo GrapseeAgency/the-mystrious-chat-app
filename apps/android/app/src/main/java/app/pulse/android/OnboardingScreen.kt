@@ -1,5 +1,13 @@
 package app.pulse.android
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
+import app.pulse.ui.pulseAuthoredChromeDp
+import app.pulse.ui.pulseAuthoredChromeSp
+import app.pulse.ui.pulseAuthoredChromeStyle
 import app.pulse.ui.PulseIcons
 import app.pulse.ui.pulseTabBackdrop
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -27,11 +35,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -146,13 +151,12 @@ fun OnboardingScreen(
         modifier = Modifier
             .fillMaxSize()
             .then(if (season.isSeasonal) Modifier.pulseTabBackdrop(season, dark) else Modifier)
+            .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime))
             .verticalScroll(rememberScrollState())
-            .statusBarsPadding()
-            .navigationBarsPadding()
-            .imePadding()
-            .padding(start = 24.dp, end = 24.dp, top = 32.dp, bottom = 24.dp),
+            .padding(start = pulseAuthoredChromeDp(24f), end = pulseAuthoredChromeDp(24f),
+                top = pulseAuthoredChromeDp(32f), bottom = pulseAuthoredChromeDp(24f)),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(pulseAuthoredChromeDp(20f), Alignment.CenterVertically),
     ) {
         OnboardingHero()
         Wordmark()
@@ -192,16 +196,19 @@ fun OnboardingScreen(
 
 @Composable
 private fun OnboardingHero() {
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(pulseAuthoredChromeDp(24f))
     // This is an opaque original bitmap. A perpetual glow behind it added a redraw
     // loop to the credential screen without adding visible detail to the image.
-    Image(
+    BoxWithConstraints {
+        val square = minOf(maxWidth, pulseAuthoredChromeDp(196f))
+        Image(
         painter = painterResource(R.drawable.onboarding_hero),
         contentDescription = null,
         contentScale = ContentScale.Crop,
-        modifier = Modifier.size(196.dp).shadow(8.dp, shape).clip(shape)
+        modifier = Modifier.size(square).shadow(pulseAuthoredChromeDp(8f), shape).clip(shape)
             .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = .38f), shape),
-    )
+        )
+    }
 }
 
 @Composable
@@ -212,14 +219,14 @@ private fun Wordmark() {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 "Pulse",
-                fontSize = 26.sp,
+                fontSize = pulseAuthoredChromeSp(26f), lineHeight = pulseAuthoredChromeSp(30f), softWrap = false, maxLines = 1,
                 fontWeight = FontWeight.Bold,
-                letterSpacing = (-0.5).sp,
+                letterSpacing = pulseAuthoredChromeSp(-.5f),
                 color = if (dark) Color(0xFFFAFAFA) else Color(0xFF18181B),
             )
             Box(
                 Modifier
-                    .size(8.dp)
+                    .size(pulseAuthoredChromeDp(8f))
                     .clip(CircleShape)
                     .background(Brush.linearGradient(
                         if (theme.isSeasonal)
@@ -835,7 +842,7 @@ private fun PulseGhostButton(text: String, enabled: Boolean, onClick: () -> Unit
         elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp, pressedElevation = 0.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .height(40.dp)
+            .heightIn(min = maxOf(48.dp, pulseAuthoredChromeDp(40f)))
             .pulsePress(interaction),
     ) {
         Text(text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)

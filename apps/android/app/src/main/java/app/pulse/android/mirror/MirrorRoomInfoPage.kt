@@ -102,12 +102,19 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.MeasureResult
+import androidx.compose.ui.layout.SubcomposeLayout
+import androidx.compose.ui.layout.SubcomposeMeasureScope
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -384,6 +391,40 @@ private fun InfoPressableRow(
     )
 }
 
+private data class InfoSheetGutters(val start: Dp, val end: Dp, val title: Dp)
+
+private fun infoSheetGutters(widthPx: Int, density: Density): InfoSheetGutters = with(density) {
+    val spare = (widthPx - 48.dp.roundToPx()).coerceAtLeast(0)
+    val start = minOf(14.dp.roundToPx(), spare / 2)
+    val end = minOf(10.dp.roundToPx(), spare - start)
+    val title = minOf(4.dp.roundToPx(), spare - start - end)
+    InfoSheetGutters(start.toDp(), end.toDp(), title.toDp())
+}
+
+private enum class InfoSheetSlot { Title, Body }
+
+private fun SubcomposeMeasureScope.measureInfoSheet(
+    bounds: Constraints,
+    title: @Composable () -> Unit,
+    body: @Composable (Boolean) -> Unit,
+): MeasureResult {
+    val width = bounds.maxWidth
+    val height = bounds.maxHeight
+    val topGap = 5.dp.roundToPx()
+    val minimumBody = 48.dp.roundToPx()
+    val naturalTitle = subcompose(InfoSheetSlot.Title, title).single()
+        .measure(Constraints(maxWidth = width))
+    val pinTitle = naturalTitle.height + topGap + minimumBody <= height
+    val bodyStart = if (pinTitle) naturalTitle.height + topGap else 0
+    val scroller = subcompose(InfoSheetSlot.Body) { body(!pinTitle) }.single()
+        .measure(Constraints(maxWidth = width, maxHeight = height - bodyStart))
+    val usedHeight = bodyStart + scroller.height
+    return layout(width, usedHeight.coerceIn(bounds.minHeight, height)) {
+        if (pinTitle) naturalTitle.placeRelative(0, topGap)
+        scroller.placeRelative(0, bodyStart)
+    }
+}
+
 /** Glass bottom-sheet chrome (scrim + panel + grab rail), MirrorSheet-consistent. */
 @Composable
 private fun InfoSheetPanel(
@@ -396,18 +437,12 @@ private fun InfoSheetPanel(
     // preview window or release the gallery's secure-window lease.
     androidx.activity.compose.BackHandler { if (canDismiss) onDismiss() }
     BoxWithConstraints(Modifier.fillMaxSize().background(Color(0x66000000))
-        .statusBarsPadding().navigationBarsPadding().imePadding()) {
+        .shellDestinationViewport(dockFootprint = null)) {
         Box(Modifier.matchParentSize().clickable(enabled = canDismiss, onClick = onDismiss).clearAndSetSemantics {})
         val shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
-        Column(
-            Modifier.align(Alignment.BottomCenter).widthIn(max = 560.dp).fillMaxWidth()
-                .heightIn(max = maxHeight).clip(shape).background(BotanicalChrome.sheet)
-                .then(if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier)
-                .semantics { paneTitle = title }
-                .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
-                .padding(start = 14.dp, end = 10.dp, top = 5.dp),
-        ) {
-            Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        val gutters = infoSheetGutters(constraints.maxWidth, LocalDensity.current)
+        val header: @Composable () -> Unit = {
+            Row(Modifier.fillMaxWidth().padding(start = gutters.title), verticalAlignment = Alignment.CenterVertically) {
                 Text(title, color = BotanicalChrome.text, fontSize = 19.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f).semantics { heading() })
                 Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
@@ -415,8 +450,25 @@ private fun InfoSheetPanel(
                     MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(19.dp), description = "Close $title")
                 }
             }
-            Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState())
-                .padding(top = 4.dp, bottom = 14.dp), content = content)
+        }
+        val bodyScroll = rememberScrollState()
+        SubcomposeLayout(
+            Modifier.align(Alignment.BottomCenter).widthIn(max = 560.dp).fillMaxWidth()
+                .heightIn(max = maxHeight).clip(shape).background(BotanicalChrome.sheet)
+                .then(if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier)
+                .semantics { paneTitle = title }
+                .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
+                .padding(start = gutters.start, end = gutters.end),
+        ) { bounds ->
+            measureInfoSheet(bounds, header) { titleInScroll ->
+                Column(Modifier.fillMaxWidth().verticalScroll(bodyScroll)) {
+                    if (titleInScroll) {
+                        Spacer(Modifier.height(5.dp))
+                        header()
+                    }
+                    Column(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 14.dp), content = content)
+                }
+            }
         }
     }
 }
@@ -1308,79 +1360,62 @@ internal fun MirrorRoomInfoPage(
         app.pulse.feature.chat.ImageLightbox(message = photo, secure = galleryProtected, onDismiss = { selectedPhotoId = null })
     }
     Box(Modifier.fillMaxSize()) {
-        Column(
-            Modifier
-                .fillMaxSize()
+        InfoRoomViewport(
+            modifier = Modifier.fillMaxSize()
                 .then(detailsGround)
                 .then(if (addOpen || safetyOpen || createOpen || editTarget != null) Modifier.clearAndSetSemantics {} else Modifier)
-                .statusBarsPadding()
-                .navigationBarsPadding(),
-        ) {
-            // header: back glass pill + title
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                val backInteraction = remember { MutableInteractionSource() }
-                val backPressed by backInteraction.collectIsPressedAsState()
-                val backFocused by backInteraction.collectIsFocusedAsState()
-                Box(
-                    Modifier
-                        .size(48.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(if (backPressed || backFocused) BotanicalChrome.pressedSurface else Color.Transparent)
-                        .then(if (backFocused) Modifier.border(1.dp, BotanicalChrome.accent, RoundedCornerShape(14.dp)) else Modifier)
-                        .clickable(interactionSource = backInteraction, indication = null, role = Role.Button, onClick = onDismiss),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    MirrorLucideIcon("LChevronLeft", tint = MirrorArt.TextSoft, modifier = Modifier.size(19.dp), description = "Back to conversation")
-                }
-                if (isGroup) {
-                    Text("Group info", color = BotanicalChrome.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.semantics { heading() })
-                } else if (peerId != null && peerId != viewerId) {
-                    Spacer(Modifier.weight(1f))
-                    Box {
-                        Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
-                            .clickable(role = Role.Button) { moreContact = true },
-                            contentAlignment = Alignment.Center) {
-                            MirrorLucideIcon("LKebab", tint = BotanicalChrome.text, modifier = Modifier.size(18.dp), description = "Contact options")
-                        }
-                        androidx.compose.material3.DropdownMenu(expanded = moreContact, onDismissRequest = { moreContact = false }) {
-                            androidx.compose.material3.DropdownMenuItem(text = { Text("Contact profile & safety") }, onClick = {
-                                moreContact = false; onOpenUser(peerId)
-                            })
-                            androidx.compose.material3.DropdownMenuItem(text = { Text("Bookmarked messages") }, onClick = {
-                                moreContact = false; onOpenBookmarks()
-                            })
+                .shellDestinationViewport(dockFootprint = null),
+            chrome = {
+                InfoRoomHeaderFrame(hasOptions = !isGroup && peerId != null && peerId != viewerId) { scrollHeader ->
+                    val backInteraction = remember { MutableInteractionSource() }
+                    val backPressed by backInteraction.collectIsPressedAsState()
+                    val backFocused by backInteraction.collectIsFocusedAsState()
+                    Box(
+                        Modifier
+                            .size(48.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(if (backPressed || backFocused) BotanicalChrome.pressedSurface else Color.Transparent)
+                            .then(if (backFocused) Modifier.border(1.dp, BotanicalChrome.accent, RoundedCornerShape(14.dp)) else Modifier)
+                            .clickable(interactionSource = backInteraction, indication = null, role = Role.Button, onClick = onDismiss),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        MirrorLucideIcon("LChevronLeft", tint = MirrorArt.TextSoft, modifier = Modifier.size(19.dp), description = "Back to conversation")
+                    }
+                    if (isGroup) {
+                        Text("Group info", color = BotanicalChrome.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f).padding(start = 6.dp).semantics { heading() })
+                    } else if (peerId != null && peerId != viewerId) {
+                        if (!scrollHeader) Spacer(Modifier.weight(1f))
+                        Box {
+                            Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
+                                .clickable(role = Role.Button) { moreContact = true },
+                                contentAlignment = Alignment.Center) {
+                                MirrorLucideIcon("LKebab", tint = BotanicalChrome.text, modifier = Modifier.size(18.dp), description = "Contact options")
+                            }
+                            androidx.compose.material3.DropdownMenu(expanded = moreContact, onDismissRequest = { moreContact = false }) {
+                                androidx.compose.material3.DropdownMenuItem(text = { Text("Contact profile & safety") }, onClick = {
+                                    moreContact = false; onOpenUser(peerId)
+                                })
+                                androidx.compose.material3.DropdownMenuItem(text = { Text("Bookmarked messages") }, onClick = {
+                                    moreContact = false; onOpenBookmarks()
+                                })
+                            }
                         }
                     }
                 }
-            }
-
-            // inline note rail (web toast parity)
-            if (note.isNotEmpty()) {
-                Text(
-                    note,
-                    color = if (noteIsError) InfoInk.Rose else MirrorArt.Accent2,
-                    fontSize = 11.5.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 2.dp).semantics { liveRegion = LiveRegionMode.Polite },
-                )
-            }
-
+            },
+            notice = if (note.isNotEmpty()) ({ InfoRoomNotice(note, noteIsError) }) else null,
+        ) { noticeInScroll ->
+            var photosViewportPx by remember { mutableStateOf(-1) }
             Column(
                 Modifier
-                    .weight(1f)
+                    .fillMaxSize()
+                    .onSizeChanged { photosViewportPx = it.height }
                     .verticalScroll(rememberScrollState())
                     .padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 32.dp),
             ) {
+                if (noticeInScroll) InfoRoomNotice(note, noteIsError, horizontalPadding = 2.dp)
                 Column(
                     Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(
                         top = if (isGroup || roomyContact) 8.dp else 14.dp, bottom = if (roomyContact) 2.dp else 6.dp),
@@ -1582,7 +1617,8 @@ internal fun MirrorRoomInfoPage(
                 }
 
                 Spacer(Modifier.height(if (roomyContact) 5.dp else 10.dp))
-                InfoSharedPhotos(sharedHistory?.photos, contact = !isGroup, roomyContact = roomyContact, onOpen = { selectedPhotoId = it.id })
+                InfoSharedPhotos(sharedHistory?.photos, contact = !isGroup, roomyContact = roomyContact,
+                    viewportHeightPx = photosViewportPx, onOpen = { selectedPhotoId = it.id })
                 Spacer(Modifier.height(10.dp))
 
                 // Personal quick actions remain available even when the server-only
@@ -2312,8 +2348,95 @@ private fun InfoReferenceAction(icon: String, title: String, subtitle: String, o
     }
 }
 
+/** Reserve a real reachable body before a scaled status notice can occupy the page. */
 @Composable
-private fun InfoSharedPhotos(photos: List<Message>?, contact: Boolean, roomyContact: Boolean, onOpen: (Message) -> Unit) {
+private fun InfoRoomViewport(
+    modifier: Modifier,
+    chrome: @Composable () -> Unit,
+    notice: (@Composable () -> Unit)?,
+    body: @Composable (Boolean) -> Unit,
+) {
+    SubcomposeLayout(modifier) { bounds -> measureInfoRoomViewport(bounds, chrome, notice, body) }
+}
+
+private enum class InfoRoomViewportSlot { Chrome, Notice, Body }
+
+private fun SubcomposeMeasureScope.measureInfoRoomViewport(
+    bounds: Constraints,
+    chrome: @Composable () -> Unit,
+    notice: (@Composable () -> Unit)?,
+    body: @Composable (Boolean) -> Unit,
+): MeasureResult {
+    val available = bounds.maxHeight
+    val width = bounds.maxWidth
+    val chromePlace = subcompose(InfoRoomViewportSlot.Chrome, chrome).single()
+        .measure(Constraints(maxWidth = width, maxHeight = available))
+    val remaining = available - chromePlace.height
+    val minimumBody = 48.dp.roundToPx()
+    val notePlace = if (remaining > minimumBody && notice != null) {
+        subcompose(InfoRoomViewportSlot.Notice, notice).single()
+            .measure(Constraints(maxWidth = width, maxHeight = remaining))
+    } else null
+    val pinned = notePlace?.takeIf { it.height <= remaining - minimumBody }
+    val noticeInScroll = notice != null && pinned == null
+    val bodyTop = chromePlace.height + (pinned?.height ?: 0)
+    val bodyPlace = subcompose(InfoRoomViewportSlot.Body) { body(noticeInScroll) }.single()
+        .measure(Constraints.fixed(width, available - bodyTop))
+    return layout(width, available) {
+        chromePlace.placeRelative(0, 0)
+        pinned?.placeRelative(0, chromePlace.height)
+        bodyPlace.placeRelative(0, bodyTop)
+    }
+}
+
+@Composable
+private fun InfoRoomHeaderFrame(hasOptions: Boolean, content: @Composable RowScope.(Boolean) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth().height(48.dp)) {
+        val targetPx = with(LocalDensity.current) { 48.dp.roundToPx() }
+        val required = targetPx * if (hasOptions) 2 else 1
+        val gutter = with(LocalDensity.current) {
+            minOf(8.dp.roundToPx(), (constraints.maxWidth - required).coerceAtLeast(0) / 2).toDp()
+        }
+        val scrollHeader = hasOptions && constraints.maxWidth < required
+        val scroll = if (scrollHeader) Modifier.horizontalScroll(rememberScrollState()) else Modifier
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = gutter).then(scroll),
+            verticalAlignment = Alignment.CenterVertically,
+        ) { content(scrollHeader) }
+    }
+}
+
+@Composable
+private fun InfoRoomNotice(note: String, error: Boolean, horizontalPadding: Dp = 14.dp) {
+    Text(
+        note,
+        color = if (error) InfoInk.Rose else MirrorArt.Accent2,
+        fontSize = 11.5.sp,
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = horizontalPadding, vertical = 2.dp)
+            .semantics { liveRegion = LiveRegionMode.Polite },
+    )
+}
+
+private data class InfoPhotoRailLayout(val gutter: Dp, val scrollPreview: Boolean)
+
+private fun infoPhotoRailLayout(widthPx: Int, density: Density): InfoPhotoRailLayout = with(density) {
+    val target = 48.dp.roundToPx()
+    val gutter = minOf(9.dp.roundToPx(), (widthPx - target).coerceAtLeast(0) / 2)
+    val content = widthPx - 2 * gutter
+    InfoPhotoRailLayout(gutter.toDp(), scrollPreview = content < 4 * target + 3 * 5.dp.roundToPx())
+}
+
+private fun infoPhotoHeight(viewportHeightPx: Int, normal: Dp, density: Density): Dp = with(density) {
+    if (viewportHeightPx < 0) normal else viewportHeightPx.toDp().coerceIn(48.dp, normal)
+}
+
+@Composable
+private fun InfoSharedPhotos(
+    photos: List<Message>?, contact: Boolean, roomyContact: Boolean,
+    viewportHeightPx: Int, onOpen: (Message) -> Unit,
+) {
+    val density = LocalDensity.current
     var expanded by remember { mutableStateOf(false) }
     val canExpand = (photos?.size ?: 0) > 4
     // Only compact a static title; an expandable gallery still has a full hit row.
@@ -2340,25 +2463,43 @@ private fun InfoSharedPhotos(photos: List<Message>?, contact: Boolean, roomyCont
             Text(if (photos == null) "Shared photos unavailable" else "No photos in loaded history",
                 color = BotanicalChrome.muted, fontSize = 12.sp,
                 modifier = Modifier.padding(start = 10.dp, end = 10.dp, bottom = 12.dp))
-        } else if (!expanded || !canExpand) {
-            Row(Modifier.fillMaxWidth().padding(start = 9.dp, end = 9.dp, bottom = 9.dp),
-                horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                photos.take(4).forEachIndexed { index, photo ->
-                    val remaining = if (index == 3 && canExpand) photos.size - index else 0
-                    InfoPhotoTile(photo, Modifier.weight(1f).height(if (contact) 110.dp else 80.dp), index, photos.size, remaining) {
-                        if (remaining > 0) expanded = true else onOpen(photo)
-                    }
-                }
-                repeat((4 - photos.size).coerceAtLeast(0)) { Spacer(Modifier.weight(1f)) }
-            }
         } else {
-            androidx.compose.foundation.lazy.LazyRow(
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 7.dp, end = 7.dp, bottom = 7.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                items(photos.size, key = { photos[it].id }) { index ->
-                    val photo = photos[index]
-                    InfoPhotoTile(photo, Modifier.size(80.dp), index, photos.size) { onOpen(photo) }
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                if (!expanded || !canExpand) {
+                    val rail = infoPhotoRailLayout(constraints.maxWidth, density)
+                    val photoHeight = infoPhotoHeight(viewportHeightPx, if (contact) 110.dp else 80.dp, density)
+                    val railScroll = if (rail.scrollPreview) Modifier.horizontalScroll(rememberScrollState()) else Modifier
+                    Row(
+                        Modifier.fillMaxWidth().padding(start = rail.gutter, end = rail.gutter, bottom = 9.dp)
+                            .then(railScroll),
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    ) {
+                        photos.take(4).forEachIndexed { index, photo ->
+                            val remaining = if (index == 3 && canExpand) photos.size - index else 0
+                            val tileWidth = if (rail.scrollPreview) Modifier.width(48.dp) else Modifier.weight(1f)
+                            InfoPhotoTile(photo, tileWidth.height(photoHeight), index, photos.size, remaining) {
+                                if (remaining > 0) expanded = true else onOpen(photo)
+                            }
+                        }
+                        if (!rail.scrollPreview) {
+                            repeat((4 - photos.size).coerceAtLeast(0)) { Spacer(Modifier.weight(1f)) }
+                        }
+                    }
+                } else {
+                    val height = infoPhotoHeight(viewportHeightPx, 80.dp, density)
+                    val gutter = with(density) {
+                        minOf(7.dp.roundToPx(), (constraints.maxWidth - 48.dp.roundToPx()).coerceAtLeast(0) / 2).toDp()
+                    }
+                    val width = (maxWidth - gutter * 2).coerceIn(48.dp, 80.dp)
+                    androidx.compose.foundation.lazy.LazyRow(
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(start = gutter, end = gutter, bottom = 7.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        items(photos.size, key = { photos[it].id }) { index ->
+                            val photo = photos[index]
+                            InfoPhotoTile(photo, Modifier.size(width, height), index, photos.size) { onOpen(photo) }
+                        }
+                    }
                 }
             }
         }

@@ -1,5 +1,8 @@
 package app.pulse.android.mirror
 
+
+
+
 import app.pulse.domain.model.allowsDetachedInteractionBody
 import app.pulse.domain.model.hasWhisperlineMarker
 import app.pulse.domain.model.unavailableInteraction
@@ -57,6 +60,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -67,6 +71,8 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -81,10 +87,12 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -130,7 +138,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.MeasurePolicy
@@ -147,6 +154,8 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
@@ -2917,6 +2926,8 @@ internal fun MirrorRoom(
     val warmCanvas = referenceMaterialActive()
     val plainWarmRoom = warmCanvas && roomWallpaper == "none" && roomTint == null && visualThemePreview == null
     val roomHeaderTapDp = 48
+    val roomOptionsFocus = androidx.compose.ui.platform.LocalFocusManager.current
+    val roomOptionsKeyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     val roomBars = WindowInsets.systemBars.union(WindowInsets.displayCutout)
 
     val backdrop = if (warmCanvas) Modifier.referenceScene(ReferenceScene.Room, nativeRoom = plainWarmRoom) else Modifier.background(MirrorArt.Bg)
@@ -2929,21 +2940,37 @@ internal fun MirrorRoom(
                 // without this base the shell tab content and the dock bleed
                 // through every surface of the room.
                 .then(if (warmCanvas) backdrop else botanicalSurface(appearance, backdrop))
-                .then(if (actionFor != null || forwardFor != null || outboxReviewOpen) Modifier.clearAndSetSemantics {} else Modifier)
+                .then(if (actionFor != null || forwardFor != null || outboxReviewOpen || menuOpen) Modifier.clearAndSetSemantics {} else Modifier)
                 .windowInsetsPadding(roomBars.union(WindowInsets.ime))
                 .nativePhoneStage(),
             measureTray = trayOpen && !recording && !broadcastLocked,
         ) { editorViewport, roomTrayHeight ->
             // Header: min-h-14, bg #0d0906/70, hairline bottom, px-1.5, gap-0.5
             val strongHeader = app.pulse.ui.LocalPulseHighContrast.current
-            Column(Modifier.background(if (strongHeader) BotanicalChrome.panel else BotanicalChrome.roomHeader)) {
-                MirrorChatHeaderLayout(
+            val headerTitleStyle = androidx.compose.material3.LocalTextStyle.current.copy(
+                fontSize = authoredChromeSp(14f), fontWeight = FontWeight.SemiBold,
+                letterSpacing = authoredChromeSp(-0.2f), lineHeight = authoredChromeSp(17f),
+            )
+            val headerPaintHeight = authoredChromeDp(if (isGroup && isBroadcast) 56f else 48f)
+            val headerGap = authoredChromeDp(4f)
+            val identityGap = authoredChromeDp(7f)
+            val avatarPlate = authoredChromeDp(32f)
+            val headerPaint = if (strongHeader) BotanicalChrome.panel else BotanicalChrome.roomHeader
+            Column {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Box(Modifier.fillMaxWidth().height(headerPaintHeight).background(headerPaint))
+                    MirrorChatHeaderLayout(
                     Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .padding(horizontal = 6.dp),
-                    preferOneLine = true,
-                ) {
+                        .padding(horizontal = authoredChromeDp(6f)),
+                    title = headerName,
+                    titleStyle = headerTitleStyle,
+                    canCall = !isNotebook,
+                    paintHeight = headerPaintHeight,
+                    itemGap = headerGap,
+                    avatarWidth = avatarPlate,
+                    avatarGap = identityGap,
+                ) { showInlineCalls ->
                     // Back stays visually compact while the roomy hit target is 48dp.
                     Box(
                         Modifier
@@ -2952,20 +2979,20 @@ internal fun MirrorRoom(
                             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onBack),
                         contentAlignment = Alignment.Center,
                     ) {
-                        MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.text, modifier = Modifier.size(19.dp), description = "Back to chats")
+                        MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.text, modifier = Modifier.size(authoredChromeDp(19f)), description = "Back to chats")
                     }
                     // ONE tap target: 40dp avatar + title + subtitle - room info
                     Row(
                         Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .clip(RoundedCornerShape(14.dp))
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .clip(RoundedCornerShape(authoredChromeDp(14f)))
                             .clickable(role = androidx.compose.ui.semantics.Role.Button,
                                 onClickLabel = "Open chat info", onClick = onRoomInfo)
                             .semantics { contentDescription = if (isGroup) "Open group information for $title" else "Open contact profile for $title" }
-                            .padding(vertical = 4.dp),
+                            .padding(vertical = authoredChromeDp(4f)),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                        horizontalArrangement = Arrangement.spacedBy(identityGap),
                     ) {
                         MirrorAvatar(
                             name = title,
@@ -2976,20 +3003,20 @@ internal fun MirrorRoom(
                             showPresence = !isGroup && subtitle == "Online",
                             sizeDp = 32,
                             cornerDp = 16,
+                            opticalChrome = true,
                             // R72 - the stored group/channel photo (DMs carry the
                             // peer's avatar in Conversation.avatar)
                             photo = avatarPath,
                         )
                         Column(Modifier.weight(1f)) {
                             // Keep the channel badge from taking the title’s line width.
-                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            // Title, channel badge and roster each keep their authored line.
+                            Column(verticalArrangement = Arrangement.spacedBy(authoredChromeDp(1f))) {
                                 Text(
                                     headerName,
                                     color = BotanicalChrome.text,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    letterSpacing = (-0.2).sp,
-                                    lineHeight = 17.sp,
+                                    style = headerTitleStyle,
+                                    softWrap = false,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
@@ -2997,44 +3024,53 @@ internal fun MirrorRoom(
                                     Row(
                                         Modifier.clip(RoundedCornerShape(50))
                                             .background(MirrorArt.Accent.copy(alpha = 0.15f))
-                                            .padding(horizontal = 6.dp, vertical = 2.dp),
+                                            .padding(horizontal = authoredChromeDp(6f), vertical = authoredChromeDp(2f)),
                                         verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(2.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(2f)),
                                     ) {
-                                        MirrorLucideIcon("LRadio", tint = MirrorArt.Accent2, modifier = Modifier.size(10.dp))
+                                        MirrorLucideIcon("LRadio", tint = MirrorArt.Accent2, modifier = Modifier.size(authoredChromeDp(10f)))
                                         Text(
                                             "Channel",
                                             color = if (strongHeader) BotanicalChrome.text else MirrorArt.Accent2,
-                                            fontSize = 10.sp,
+                                            fontSize = authoredChromeSp(10f),
+                                            lineHeight = authoredChromeSp(12f),
+                                            softWrap = false, maxLines = 1,
                                             fontWeight = FontWeight.Bold,
                                         )
                                     }
                                 }
                             }
                             val typing=typerLabel.isNotEmpty()&&readConnected&&foreground.isAtLeast(Lifecycle.State.RESUMED)
-                            Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)){
+                            Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(authoredChromeDp(5f))){
                                 if(typing)app.pulse.ui.RoomTypingBeats(BotanicalChrome.accent)
                                 if (typing || subtitle.isNotBlank()) Text(if(typing)typerLabel else subtitle,
                                     color=if(typing && !strongHeader)BotanicalChrome.accent else BotanicalChrome.muted,
-                                    fontSize=11.sp,lineHeight=14.sp,maxLines=2,overflow=TextOverflow.Ellipsis,
+                                    fontSize=authoredChromeSp(11f),lineHeight=authoredChromeSp(14f),softWrap=false,maxLines=1,overflow=TextOverflow.Ellipsis,
                                     fontStyle=if(typing)FontStyle.Italic else FontStyle.Normal)
                             }
                         }
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (!isNotebook) {
+                        if (showInlineCalls) {
                             MirrorRoomHeaderIcon("LVideo", "Video call", roomHeaderTapDp) { onCall(true) }
                             MirrorRoomHeaderIcon("LPhone", "Voice call", roomHeaderTapDp) { onCall(false) }
                         }
                         MirrorRoomHeaderIcon("LKebab", if (menuOpen) "Close chat options" else "Chat options", roomHeaderTapDp) {
+                            if (!menuOpen) {
+                                // Modal options own focus; keep the editor draft intact and
+                                // let the IME close instead of covering its scroller.
+                                roomOptionsFocus.clearFocus()
+                                roomOptionsKeyboard?.hide()
+                            }
                             menuOpen = !menuOpen
                         }
+                    }
                     }
                 }
                 Box(
                     Modifier
                         .fillMaxWidth()
-                        .height(1.dp)
+                        .height(authoredChromeDp(1f))
                         .background(if (strongHeader) BotanicalChrome.border else MirrorArt.Hairline),
                 )
             }
@@ -3984,21 +4020,24 @@ internal fun MirrorRoom(
                 }
             } else
             Column {
+                val optical = roomComposerChrome()
                 if (!trayOpen && mentionSuggestion.isNotEmpty()) {
                     // web mention popup: listbox, first-row highlight, avatars
                     Column(
                         Modifier
                             .padding(horizontal = 12.dp)
-                            .clip(RoundedCornerShape(14.dp))
+                            .clip(RoundedCornerShape(optical.corner14))
                             .background(BotanicalChrome.sheet)
-                            .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(14.dp))
-                            .padding(6.dp),
+                            .border(optical.rim, BotanicalChrome.composerRim, RoundedCornerShape(optical.corner14))
+                            .heightIn(max = minOf(optical.mentionCap, editorViewport.maxDraftHeightDp.dp))
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = 6.dp),
                     ) {
                         for ((index, name) in mentionSuggestion.withIndex()) {
                             Row(
                                 Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp))
                                     .background(if (index == 0) BotanicalChrome.selectionLow else Color.Transparent)
                                     .clickable { insertMention(name) }
                                     .padding(horizontal = 8.dp, vertical = 6.dp),
@@ -4025,29 +4064,32 @@ internal fun MirrorRoom(
                     Modifier
                         .fillMaxWidth()
                         .background(if (plainWarmRoom) ReferenceRoomInk.composerShelf else BotanicalChrome.roomHeader)
-                        .padding(start = 12.dp, end = 12.dp, top = editorViewport.shelfPaddingDp.dp, bottom = editorViewport.shelfPaddingDp.dp),
+                        .padding(horizontal = optical.gutter, vertical = optical.shelfPadding),
                     verticalAlignment = Alignment.Bottom,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(optical.shelfGap),
                 ) {
-                    val inputShape = RoundedCornerShape(if (plainWarmRoom) 24.dp else 18.dp)
+                    val inputShape = RoundedCornerShape(if (plainWarmRoom) optical.corner24 else optical.corner18)
                     MirrorComposerLayout(
                         Modifier
                             .weight(1f)
-                            .heightIn(min = ReferenceMeasure.composerHeight)
+                            .heightIn(min = maxOf(ReferenceMeasure.composerHeight, optical.face48))
                             .clip(inputShape)
-                            .then(if (plainWarmRoom) Modifier.mirrorRoomPillInk(ReferenceRoomInk.entry, 24.dp, 0.dp)
+                            .then(if (plainWarmRoom) Modifier.mirrorRoomPillInk(ReferenceRoomInk.entry, optical.corner24, optical.pillInset)
                                 else Modifier.background(BotanicalChrome.composerField))
                             .then(if (composerFocused || app.pulse.ui.LocalPulseHighContrast.current) {
-                                Modifier.border(1.dp, if (composerFocused) composerFocusColor else BotanicalChrome.composerRim, inputShape)
+                                Modifier.border(optical.rim, if (composerFocused) composerFocusColor else BotanicalChrome.composerRim, inputShape)
                             } else Modifier)
-                            .padding(horizontal = 2.dp),
+                            .padding(horizontal = optical.pillInset),
                         preferOneRail = true,
+                        itemGap = optical.itemGap,
                     ) {
                         Box(
                             Modifier
                                 .size(48.dp)
-                                .clip(RoundedCornerShape(14.dp))
-                                .background(if (trayOpen) BotanicalChrome.selectionLow else Color.Transparent)
+                                .clip(RoundedCornerShape(optical.corner14))
+                                .then(if (trayOpen) Modifier.mirrorRoomPillInk(
+                                    BotanicalChrome.selectionLow, optical.corner14, 0.dp, optical.face48,
+                                ) else Modifier)
                                 .semantics { stateDescription = if (trayOpen) "Open" else "Closed" }
                                 .clickable(enabled = !maskHoldsComposer(), role = Role.Button) {
                                     if (trayOpen) { trayOpen = false; trayEffectsOpen = false }
@@ -4060,11 +4102,12 @@ internal fun MirrorRoom(
                             contentAlignment = Alignment.Center,
                         ) {
                             MirrorLucideIcon("LMessageTools", tint = if (trayOpen) BotanicalChrome.accent else BotanicalChrome.text,
-                                modifier = Modifier.size(22.dp), description = if (trayOpen) "Close message tools" else "Open message tools")
+                                modifier = Modifier.size(optical.toolsGlyph), description = if (trayOpen) "Close message tools" else "Open message tools")
                         }
                         Box(Modifier.fillMaxWidth().padding(horizontal = 3.dp), contentAlignment = Alignment.CenterStart) {
                             if (draftValue.text.isEmpty()) {
-                                Text(if (editing == null) "Message" else "Edit message", color = BotanicalChrome.muted, fontSize = 15.sp, lineHeight = 21.sp,
+                                Text(if (editing == null) "Message" else "Edit message", color = BotanicalChrome.muted, fontSize = optical.prompt, lineHeight = optical.promptLine,
+                                    softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.clearAndSetSemantics {})
                             }
                             // The draft draws its emoji from the pack as well: a copy of the text with
@@ -4142,11 +4185,11 @@ internal fun MirrorRoom(
                         Box(
                             Modifier
                                 .size(48.dp)
-                                .clip(RoundedCornerShape(14.dp))
+                                .clip(RoundedCornerShape(optical.corner14))
                                 .clickable(role = Role.Button, onClickLabel = "Take photo", onClick = { startCamera() }),
                             contentAlignment = Alignment.Center,
                         ) {
-                            MirrorLucideIcon("LCamera", tint = BotanicalChrome.muted, modifier = Modifier.size(20.dp), description = "Camera")
+                            MirrorLucideIcon("LCamera", tint = BotanicalChrome.muted, modifier = Modifier.size(optical.cameraGlyph), description = "Camera")
                         }
                     }
                     // The action stays in one slot; label and color follow the real draft and work.
@@ -4169,13 +4212,13 @@ internal fun MirrorRoom(
                         label = "roomComposerAction",
                     )
                     val actionTint = app.pulse.ui.pulseInkOnAccent(actionFill)
-                    val actionShape = RoundedCornerShape(if (plainWarmRoom) 24.dp else 16.dp)
+                    val actionCorner = if (plainWarmRoom) optical.corner24 else optical.corner16
                     Box(
                         Modifier
                             .size(48.dp)
-                            .clip(actionShape)
-                            .then(if (plainWarmRoom) Modifier.mirrorRoomPillInk(actionFill, 24.dp, 2.dp)
-                                else Modifier.background(actionFill))
+                            .clip(RoundedCornerShape(actionCorner))
+                            .mirrorRoomPillInk(actionFill, actionCorner, 0.dp,
+                                if (plainWarmRoom) optical.face44 else optical.face48)
                             .semantics { role = Role.Button; contentDescription = actionLabel }
                             .mirrorPressClick(onClick = {
                                 when (slot.intent) {
@@ -4189,7 +4232,7 @@ internal fun MirrorRoom(
                         contentAlignment = Alignment.Center,
                     ) {
                         val glyph = if (actionBusy || cooling) "LClock" else slot.glyph
-                        MirrorLucideIcon(glyph, tint = actionTint, modifier = Modifier.size(21.dp))
+                        MirrorLucideIcon(glyph, tint = actionTint, modifier = Modifier.size(optical.actionGlyph))
                     }
                 }
             }
@@ -4218,30 +4261,54 @@ internal fun MirrorRoom(
     // with every row wired to a real action. Dark ember dropdown, scale-in.
     MirrorRoomContentBoundary {
         if (menuOpen) {
-            Box(
+            BoxWithConstraints(
                 Modifier
                     .fillMaxSize()
-                    .clickable(onClick = { menuOpen = false }),
+                    .clickable(role = Role.Button, onClickLabel = "Close chat options", onClick = { menuOpen = false })
+                    .semantics { contentDescription = "Close chat options" }
+                    .windowInsetsPadding(roomBars.union(WindowInsets.ime)),
             ) {
+                val fullRow = roomStructuralActionHeight()
+                val opticalPadding = authoredChromeDp(6f)
+                val preferredAnchor = authoredChromeDp(60f)
+                val preferredCap = authoredChromeDp(520f)
+                val availablePx = constraints.maxHeight
+                val viewport = with(LocalDensity.current) {
+                    val bounds = roomMenuViewport(availablePx, fullRow.roundToPx(), opticalPadding.roundToPx(),
+                        preferredAnchor.roundToPx(), preferredCap.roundToPx())
+                    Triple(bounds.anchorPx.toDp(), bounds.paddingPx.toDp(), bounds.viewportPx.toDp())
+                }
+                val (anchor, breathingRoom, menuHeight) = viewport
                 Column(
                     Modifier
                         .align(Alignment.TopEnd)
-                        .statusBarsPadding()
-                        .padding(top = 60.dp, end = 8.dp)
+                        .padding(top = anchor, end = authoredChromeDp(8f))
                         // web min-w-56 (224px) shrink-wraps to exactly 224px -
                         // FIXED width, the weighted row labels must not stretch
                         // the menu edge to edge.
-                        .width(224.dp)
-                        // web: max-h-[min(72vh,520px)] overflow-y-auto - 18 rows
-                        // must scroll, never clip
-                        .heightIn(max = minOf(LocalConfiguration.current.screenHeightDp * 0.72f, 520f).dp)
-                        .clip(RoundedCornerShape(16.dp))
+                        .width(authoredChromeDp(224f))
+                        // The optical cap follows the actual window after bars, cutout and IME.
+                        // If it fits, the first native row and both gutters keep their full pixels.
+                        .heightIn(max = menuHeight)
+                        .clip(RoundedCornerShape(authoredChromeDp(16f)))
                         .background(BotanicalChrome.sheet)
-                        .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
+                        .border(authoredChromeDp(1f), MirrorArt.Hairline, RoundedCornerShape(authoredChromeDp(16f)))
                         .verticalScroll(rememberScrollState())
-                        .padding(6.dp)
+                        .padding(horizontal = authoredChromeDp(6f), vertical = breathingRoom)
                         .clickable(enabled = false) {},
                 ) {
+                    // The very same call actions stay available in the existing scrollable
+                    // menu, including when the single-line title needs the visual rail space.
+                    if (!isNotebook) {
+                        MirrorRoomMenuItem("LVideo", "Video call", structural = true) {
+                            menuOpen = false
+                            onCall(true)
+                        }
+                        MirrorRoomMenuItem("LPhone", "Voice call", structural = true) {
+                            menuOpen = false
+                            onCall(false)
+                        }
+                    }
                     MirrorRoomMenuItem("LInfo", "Room info") {
                         menuOpen = false
                         onRoomInfo()
@@ -4923,14 +4990,30 @@ private fun <T> rememberMirrorRoomValue(key1: Any?, key2: Any?, key3: Any?, calc
 private fun <T> rememberMirrorRoomValue(vararg keys: Any?, calculation: @DisallowComposableCalls () -> T): T =
     remember(*keys, calculation = calculation)
 
-/** Draw a 44dp optical pill inside a 48dp ordinary hit, not a smaller control. */
-private fun Modifier.mirrorRoomPillInk(fill: Color, corner: Dp, side: Dp): Modifier = drawBehind {
-    val iy = 2.dp.toPx()
-    val ix = side.toPx()
-    val height = (size.height - 2 * iy).coerceAtLeast(0f)
-    val width = (size.width - 2 * ix).coerceAtLeast(0f)
+/** Optical geometry only; Android still owns actual hit targets, IME, and editable text size. */
+internal data class RoomComposerChrome(
+    val gutter: Dp, val shelfPadding: Dp, val shelfGap: Dp, val itemGap: Dp, val pillInset: Dp, val rim: Dp,
+    val corner14: Dp, val corner16: Dp, val corner18: Dp, val corner24: Dp,
+    val toolsGlyph: Dp, val cameraGlyph: Dp, val actionGlyph: Dp, val face44: Dp, val face48: Dp,
+    val prompt: androidx.compose.ui.unit.TextUnit, val promptLine: androidx.compose.ui.unit.TextUnit, val mentionCap: Dp,
+)
+@Composable
+internal fun roomComposerChrome(): RoomComposerChrome = RoomComposerChrome(
+    authoredChromeDp(12f), authoredChromeDp(5f), authoredChromeDp(8f), authoredChromeDp(4f), authoredChromeDp(2f), authoredChromeDp(1f),
+    authoredChromeDp(14f), authoredChromeDp(16f), authoredChromeDp(18f), authoredChromeDp(24f),
+    authoredChromeDp(22f), authoredChromeDp(20f), authoredChromeDp(21f), authoredChromeDp(44f), authoredChromeDp(48f),
+    authoredChromeSp(15f), authoredChromeSp(21f), authoredChromeDp(168f),
+)
+
+internal fun Modifier.mirrorRoomPillInk(fill: Color, corner: Dp, verticalInset: Dp, fixedFace: Dp? = null): Modifier = drawBehind {
+    val maxHeight = (size.height - 2 * verticalInset.toPx()).coerceAtLeast(0f)
+    val maxWidth = size.width.coerceAtLeast(0f)
+    val authoredSize = fixedFace?.toPx()
+    val height = if (authoredSize == null) maxHeight else minOf(maxHeight, authoredSize.coerceAtLeast(0f))
+    val width = if (authoredSize == null) maxWidth else minOf(maxWidth, authoredSize.coerceAtLeast(0f))
     val radius = minOf(corner.toPx(), width / 2, height / 2)
-    drawRoundRect(fill, Offset(ix, iy), Size(width, height), CornerRadius(radius, radius))
+    drawRoundRect(fill, Offset((size.width - width) / 2, (size.height - height) / 2),
+        Size(width, height), CornerRadius(radius, radius))
 }
 
 /**
@@ -5094,6 +5177,7 @@ private fun MirrorRoomMenuItem(
     enabled: Boolean = true,
     pillText: String = "",
     pillStyle: String = "neutral",
+    structural: Boolean = false,
     onClick: () -> Unit,
 ) {
     // web ROOM_MENU_ITEM active:bg-white/[0.10] - pressed tint, never a ripple
@@ -5102,6 +5186,7 @@ private fun MirrorRoomMenuItem(
     Row(
         Modifier
             .fillMaxWidth()
+            .then(if (structural) Modifier.height(roomStructuralActionHeight()) else Modifier)
             .clip(RoundedCornerShape(12.dp))
             .background(if (pressed) BotanicalChrome.accent.copy(alpha = 0.13f) else Color.Transparent)
             .clickable(
@@ -5124,7 +5209,12 @@ private fun MirrorRoomMenuItem(
         Text(
             label,
             color = BotanicalChrome.glyph(labelColor),
-            fontSize = 13.5.sp,
+            fontSize = if (structural) authoredChromeSp(13.5f) else 13.5.sp,
+            lineHeight = if (structural) authoredChromeLineHeight(androidx.compose.material3.LocalTextStyle.current)
+                else androidx.compose.ui.unit.TextUnit.Unspecified,
+            softWrap = !structural,
+            maxLines = if (structural) 1 else Int.MAX_VALUE,
+            overflow = if (structural) TextOverflow.Ellipsis else TextOverflow.Clip,
             fontWeight = FontWeight.Medium,
             modifier = Modifier.weight(1f),
         )
@@ -5239,33 +5329,42 @@ private fun MirrorRoomSearchSheet(
         Modifier.fillMaxSize().background(Color(0x8C000000)).clickable(onClick = onDismiss),
         contentAlignment = Alignment.BottomCenter,
     ) {
-        Column(
-            Modifier.padding(16.dp).clip(RoundedCornerShape(16.dp)).background(BotanicalChrome.sheet)
-                .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(16.dp))
-                .padding(10.dp).clickable(enabled = false) {},
-        ) {
-            Row(
-                Modifier.fillMaxWidth().height(44.dp).clip(CircleShape).background(BotanicalChrome.composerField)
-                    .border(1.dp, BotanicalChrome.composerRim, CircleShape).padding(horizontal = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+        BoxWithConstraints(Modifier.matchParentSize().shellDestinationViewport(null), contentAlignment = Alignment.BottomCenter) {
+            val opticalOuter = authoredChromeDp(8f)
+            val keepVerticalGutters = maxHeight >= 48.dp + (opticalOuter + 10.dp) * 2
+            LazyColumn(
+                Modifier.widthIn(max = authoredChromeDp(620f)).fillMaxWidth()
+                    .padding(horizontal = opticalOuter, vertical = if (keepVerticalGutters) opticalOuter else 0.dp).heightIn(max = authoredChromeDp(410f)).clip(RoundedCornerShape(16.dp)).background(BotanicalChrome.sheet)
+                    .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(16.dp))
+                    .padding(horizontal = 10.dp, vertical = if (keepVerticalGutters) 10.dp else 0.dp).clickable(enabled = false) {},
             ) {
-                MirrorLucideIcon("LSearch", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
-                Box(Modifier.weight(1f)) {
-                    if (query.isBlank()) {
-                        Text(if (topicId == null) "Search this conversation…" else "Search this topic…",
-                            color = BotanicalChrome.faint, fontSize = 14.sp)
+                item("room-search-input") {
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(CircleShape).background(BotanicalChrome.composerField)
+                            .border(1.dp, BotanicalChrome.composerRim, CircleShape).padding(horizontal = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        MirrorLucideIcon("LSearch", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                            if (query.isBlank()) {
+                                Text(if (topicId == null) "Search this conversation…" else "Search this topic…",
+                                    color = BotanicalChrome.faint, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                            BasicTextField(
+                                value = query, onValueChange = { query = it }, singleLine = true,
+                                textStyle = TextStyle(color = MirrorArt.Text, fontSize = 14.sp),
+                                cursorBrush = androidx.compose.ui.graphics.SolidColor(MirrorArt.Accent),
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                    .semantics { contentDescription = "Search this conversation" },
+                                decorationBox = { field ->
+                                    Box(Modifier.fillMaxWidth().heightIn(min = 48.dp), contentAlignment = Alignment.CenterStart) { field() }
+                                },
+                            )
+                        }
+                        if (busy) androidx.compose.material3.CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                     }
-                    BasicTextField(
-                        value = query, onValueChange = { query = it }, singleLine = true,
-                        textStyle = TextStyle(color = MirrorArt.Text, fontSize = 14.sp),
-                        cursorBrush = androidx.compose.ui.graphics.SolidColor(MirrorArt.Accent),
-                        modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Search this conversation" },
-                    )
                 }
-                if (busy) androidx.compose.material3.CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
-            }
-            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 340.dp).padding(top = 8.dp)) {
                 val hint = when {
                     !canRead -> "Reopen search from this chat."
                     submitted.isEmpty() -> "Enter words or a filename."
@@ -5275,9 +5374,9 @@ private fun MirrorRoomSearchSheet(
                     else -> null
                 }
                 if (hint != null) item { Text(hint, color = BotanicalChrome.muted, modifier = Modifier.padding(8.dp)) }
-                itemsIndexed(currentRows, key = { _, hit -> hit.id }) { _, hit ->
+                itemsIndexed(currentRows, key = { _, hit -> "message:" + hit.id }) { _, hit ->
                     Column(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+                        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp))
                             .clickable(onClickLabel = "Open search result") {
                                 if (repository?.attachmentSessionKey() != null && hit.isLiveRoomSearchHit() &&
                                     requests.any { pages[it]?.items?.contains(hit) == true }) onOpen(hit)
@@ -5339,78 +5438,80 @@ private fun MirrorPinnedSheet(
             .clickable(onClick = onDismiss),
         contentAlignment = Alignment.BottomCenter,
     ) {
-        Column(
-            Modifier
-                .padding(16.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(BotanicalChrome.sheet)
-                .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(16.dp))
-                .padding(10.dp)
-                .clickable(enabled = false) {},
-        ) {
-            Text(
-                "PINNED MESSAGES",
-                color = BotanicalChrome.faint,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.2.sp,
-                modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
-            )
-            error?.let { text ->
-                Text(text, color = MirrorArt.Accent, fontSize = 13.sp,
-                    modifier = Modifier.padding(8.dp).clickable(enabled = busy.isEmpty()) { retry++ })
-            }
-            val list = pinned?.let { reconcileMessageSelection(it, messages, now) { row -> row.pinnedAt != null && !row.viewOnce } }
-            when {
-                list == null && error == null -> Text("Loading pins…", color = BotanicalChrome.faint, fontSize = 13.sp, modifier = Modifier.padding(8.dp))
-                list == null -> Unit
-                list.isEmpty() -> Text("Nothing pinned yet", color = BotanicalChrome.faint, fontSize = 13.sp, modifier = Modifier.padding(8.dp))
-                else -> Column(
-                    Modifier
-                        .heightIn(max = 320.dp)
-                        .verticalScroll(rememberScrollState()),
-                ) {
-                    for (message in list) {
-                        Row(
-                            Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(Modifier.weight(1f).heightIn(min = 44.dp)
-                                .clickable(enabled = busy.isEmpty() && !message.anon && !message.hasUnrevealedMask,
-                                    role = Role.Button, onClickLabel = "Open pinned message") { onOpen(message) }) {
-                                Text(
-                                    message.interactionPreview ?: message.body.ifBlank { "Attachment" },
-                                    color = BotanicalChrome.glyph(MirrorArt.TextSoft),
-                                    fontSize = 13.sp,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                                Text(MirrorRoomStamp(message.createdAt), color = BotanicalChrome.faint, fontSize = 10.sp)
-                            }
-                            Box(
-                                Modifier
-                                    .size(44.dp)
-                                    .clip(CircleShape)
-                                    .clickable(enabled = busy.isEmpty(), role = Role.Button, onClickLabel = "Remove reviewed pin") {
-                                        busy = busy + message.id
-                                        scope.launch {
-                                            try {
-                                                onUnpin(message).getOrThrow()
-                                                // Refresh rather than deleting a newer replacement pin locally.
-                                                pinned = fetchPinned()
-                                                error = null
-                                            } catch (cancelled: kotlinx.coroutines.CancellationException) {
-                                                throw cancelled
-                                            } catch (_: Exception) {
-                                                error = "Couldn’t confirm the current pin. Refresh before trying again."
-                                            } finally {
-                                                busy = busy - message.id
-                                            }
-                                        }
-                                    },
-                                contentAlignment = Alignment.Center,
+        BoxWithConstraints(Modifier.matchParentSize().shellDestinationViewport(null), contentAlignment = Alignment.BottomCenter) {
+            val opticalOuter = authoredChromeDp(8f)
+            val keepVerticalGutters = maxHeight >= 48.dp + (opticalOuter + 10.dp) * 2
+            Column(
+                Modifier
+                    .widthIn(max = authoredChromeDp(620f)).fillMaxWidth()
+                    .padding(horizontal = opticalOuter, vertical = if (keepVerticalGutters) opticalOuter else 0.dp).heightIn(max = authoredChromeDp(380f))
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(BotanicalChrome.sheet)
+                    .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(16.dp))
+                    .padding(horizontal = 10.dp, vertical = if (keepVerticalGutters) 10.dp else 0.dp)
+                    .clickable(enabled = false) {}
+                    .verticalScroll(rememberScrollState()),
+            ) {
+                Text(
+                    "PINNED MESSAGES",
+                    color = BotanicalChrome.faint,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.2.sp,
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
+                )
+                error?.let { text ->
+                    Text(text, color = MirrorArt.Accent, fontSize = 13.sp,
+                        modifier = Modifier.padding(8.dp).clickable(enabled = busy.isEmpty()) { retry++ })
+                }
+                val list = pinned?.let { reconcileMessageSelection(it, messages, now) { row -> row.pinnedAt != null && !row.viewOnce } }
+                when {
+                    list == null && error == null -> Text("Loading pins…", color = BotanicalChrome.faint, fontSize = 13.sp, modifier = Modifier.padding(8.dp))
+                    list == null -> Unit
+                    list.isEmpty() -> Text("Nothing pinned yet", color = BotanicalChrome.faint, fontSize = 13.sp, modifier = Modifier.padding(8.dp))
+                    else -> Column {
+                        for (message in list) {
+                            Row(
+                                Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                MirrorLucideIcon("LPinOff", tint = MirrorArt.Dim, modifier = Modifier.size(16.dp))
+                                Column(Modifier.weight(1f).heightIn(min = 48.dp)
+                                    .clickable(enabled = busy.isEmpty() && !message.anon && !message.hasUnrevealedMask,
+                                        role = Role.Button, onClickLabel = "Open pinned message") { onOpen(message) }) {
+                                    Text(
+                                        message.interactionPreview ?: message.body.ifBlank { "Attachment" },
+                                        color = BotanicalChrome.glyph(MirrorArt.TextSoft),
+                                        fontSize = 13.sp,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                    Text(MirrorRoomStamp(message.createdAt), color = BotanicalChrome.faint, fontSize = 10.sp)
+                                }
+                                Box(
+                                    Modifier
+                                        .size(48.dp)
+                                        .clip(CircleShape)
+                                        .clickable(enabled = busy.isEmpty(), role = Role.Button, onClickLabel = "Remove reviewed pin") {
+                                            busy = busy + message.id
+                                            scope.launch {
+                                                try {
+                                                    onUnpin(message).getOrThrow()
+                                                    // Refresh rather than deleting a newer replacement pin locally.
+                                                    pinned = fetchPinned()
+                                                    error = null
+                                                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                                                    throw cancelled
+                                                } catch (_: Exception) {
+                                                    error = "Couldn’t confirm the current pin. Refresh before trying again."
+                                                } finally {
+                                                    busy = busy - message.id
+                                                }
+                                            }
+                                        },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    MirrorLucideIcon("LPinOff", tint = MirrorArt.Dim, modifier = Modifier.size(16.dp))
+                                }
                             }
                         }
                     }
@@ -5425,19 +5526,36 @@ internal fun MirrorRoomStamp(iso: String): String =
 
 /** Measure the editor and its two actions without changing composition or IME focus. */
 @Composable
-private fun MirrorComposerLayout(modifier: Modifier = Modifier, preferOneRail: Boolean, content: @Composable () -> Unit) {
-    Layout(content = content, modifier = modifier, measurePolicy = remember(preferOneRail) { mirrorRoomComposerMeasure(preferOneRail) })
+private fun MirrorComposerLayout(modifier: Modifier = Modifier, preferOneRail: Boolean, itemGap: Dp, content: @Composable () -> Unit) {
+    val panning = rememberScrollState()
+    BoxWithConstraints(modifier, propagateMinConstraints = true) {
+        val rail = shortRoomComposerRail(maxWidth, maxHeight, itemGap)
+        val frame = if (rail == null) Modifier.fillMaxWidth() else
+            Modifier.fillMaxWidth().horizontalScroll(panning).width(rail)
+        // Re-measure the same editable node. The real Send remains outside this rail.
+        Layout(content = content, modifier = frame,
+            measurePolicy = remember(preferOneRail, itemGap, rail != null) {
+                mirrorRoomComposerMeasure(preferOneRail, itemGap, canStack = rail == null)
+            })
+    }
 }
 
-internal fun mirrorRoomComposerMeasure(preferOneRail: Boolean) = MeasurePolicy { children, constraints ->
+/** If two vertical rows cannot fit, the existing controls use one native panning rail. */
+internal fun shortRoomComposerRail(width: Dp, height: Dp, gap: Dp): Dp? {
+    val twoRails = 96.dp + gap
+    val oneRail = 96.dp + 74.dp + gap * 2
+    return oneRail.takeIf { height < twoRails && width < oneRail }
+}
+
+internal fun mirrorRoomComposerMeasure(preferOneRail: Boolean, itemGap: Dp = 4.dp, canStack: Boolean = true) = MeasurePolicy { children, constraints ->
     val width = if (constraints.hasBoundedWidth) constraints.maxWidth else constraints.constrainWidth(264.dp.roundToPx())
-    val gap = 4.dp.roundToPx()
+    val gap = itemGap.roundToPx()
     val buttons = listOf(children[0], children[2]).map { child ->
         child.measure(Constraints(maxWidth = width / 2, maxHeight = constraints.maxHeight))
     }
     val railHeight = buttons.maxOf { it.height }
     val inlineEditorWidth = (width - buttons.sumOf { it.width } - 2 * gap).coerceAtLeast(0)
-    val separateRail = roomComposerUsesStack(inlineEditorWidth.toDp().value, 104f * fontScale.coerceAtLeast(1f), preferOneRail)
+    val separateRail = canStack && roomComposerUsesStack(inlineEditorWidth.toDp().value, 104f * fontScale.coerceAtLeast(1f), preferOneRail)
     val editorWidth = if (separateRail) width else inlineEditorWidth
     val editorMaxHeight = if (separateRail && constraints.hasBoundedHeight) {
         (constraints.maxHeight - railHeight - gap).coerceAtLeast(0)
@@ -5462,37 +5580,84 @@ internal fun mirrorRoomComposerMeasure(preferOneRail: Boolean) = MeasurePolicy {
     }
 }
 
-/** Keep the same identity and action nodes when the call controls need their own row. */
+/** One authored-height header; never add a second rail when a name needs more room. */
 @Composable
-private fun MirrorChatHeaderLayout(modifier: Modifier, preferOneLine: Boolean, content: @Composable () -> Unit) {
-    Layout(content = content, modifier = modifier, measurePolicy = remember(preferOneLine) { mirrorRoomHeaderMeasure(preferOneLine) })
-}
-
-internal fun mirrorRoomHeaderMeasure(preferOneLine: Boolean) = MeasurePolicy { children, limits ->
-    val width = if (limits.hasBoundedWidth) limits.maxWidth else limits.constrainWidth(360.dp.roundToPx())
-    val gap = 4.dp.roundToPx()
-    val back = children[0].measure(Constraints(maxWidth = width, maxHeight = limits.maxHeight))
-    val actions = children[2].measure(Constraints(maxWidth = width, maxHeight = limits.maxHeight))
-    val inline = (width - back.width - actions.width - 2 * gap).coerceAtLeast(0)
-    val stacked = roomHeaderUsesStack(inline.toDp().value, 152f * fontScale.coerceAtLeast(1f), preferOneLine)
-    val identityWidth = if (stacked) (width - back.width - gap).coerceAtLeast(0) else inline
-    val remainingHeight = if (stacked && limits.hasBoundedHeight) {
-        (limits.maxHeight - actions.height - gap).coerceAtLeast(0)
-    } else limits.maxHeight
-    val identity = children[1].measure(
-        Constraints(minWidth = identityWidth, maxWidth = identityWidth, maxHeight = remainingHeight)
-    )
-    val primaryHeight = maxOf(back.height, identity.height)
-    val naturalHeight = if (stacked) primaryHeight + gap + actions.height else maxOf(primaryHeight, actions.height)
-    val height = limits.constrainHeight(naturalHeight)
-    layout(width, height) {
-        val upper = if (stacked) primaryHeight else height
-        back.placeRelative(0, (upper - back.height).coerceAtLeast(0) / 2)
-        identity.placeRelative((back.width + gap).coerceAtMost(width), (upper - identity.height).coerceAtLeast(0) / 2)
-        actions.placeRelative(width - actions.width, if (stacked) (height - actions.height).coerceAtLeast(0)
-            else (height - actions.height).coerceAtLeast(0) / 2)
+private fun MirrorChatHeaderLayout(
+    modifier: Modifier,
+    title: String,
+    titleStyle: TextStyle,
+    canCall: Boolean,
+    paintHeight: Dp,
+    itemGap: Dp,
+    avatarWidth: Dp,
+    avatarGap: Dp,
+    content: @Composable RowScope.(showInlineCalls: Boolean) -> Unit,
+) {
+    val measurer = rememberTextMeasurer()
+    BoxWithConstraints(modifier.height(maxOf(48.dp, paintHeight))) {
+        val viewportWidth = maxWidth
+        val density = LocalDensity.current
+        val showCalls = canCall && roomHeaderAllowsInlineCalls(
+            innerWidthPx = with(density) { viewportWidth.roundToPx() },
+            touchPx = with(density) { 48.dp.roundToPx() },
+            itemGapPx = with(density) { itemGap.roundToPx() },
+            avatarWidthPx = with(density) { avatarWidth.roundToPx() },
+            avatarGapPx = with(density) { avatarGap.roundToPx() },
+        ) { widthPx ->
+            !measurer.measure(
+                text = title,
+                style = titleStyle,
+                softWrap = false,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                constraints = Constraints(maxWidth = widthPx),
+            ).hasVisualOverflow
+        }
+        Row(
+            Modifier.fillMaxSize(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(itemGap),
+        ) { content(showCalls) }
     }
 }
+
+internal fun roomHeaderAllowsInlineCalls(
+    innerWidthPx: Int,
+    touchPx: Int,
+    itemGapPx: Int,
+    avatarWidthPx: Int,
+    avatarGapPx: Int,
+    titleFits: (Int) -> Boolean,
+): Boolean {
+    // Three visible call/menu targets plus Back use native target widths; text
+    // begins after the same 32dp portrait and 7dp gap at every phone width.
+    val titleBudget = innerWidthPx - 4 * touchPx - 2 * itemGapPx - avatarWidthPx - avatarGapPx
+    return titleBudget > 0 && titleFits(titleBudget)
+}
+
+/** The measured menu and its structural action share exactly the same native target. */
+@Composable
+internal fun roomStructuralActionHeight(): Dp = maxOf(48.dp, authoredChromeDp(48f))
+
+internal data class RoomMenuViewport(val anchorPx: Int, val paddingPx: Int, val viewportPx: Int)
+
+/** Compose rounds the row, outer anchor and each gutter separately. Budget those real pixels. */
+internal fun roomMenuViewport(availablePx: Int, firstRowPx: Int, opticalPadPx: Int,
+    preferredAnchorPx: Int, preferredCapPx: Int): RoomMenuViewport {
+    val available = availablePx.coerceAtLeast(0)
+    val row = firstRowPx.coerceIn(0, available)
+    val opticalPad = opticalPadPx.coerceAtLeast(0)
+    val pad = if (row == firstRowPx && opticalPad <= (available - row) / 2) opticalPad else 0
+    val minimum = row + 2 * pad
+    val anchor = preferredAnchorPx.coerceIn(0, available - minimum)
+    val preferred = minOf((available * .72).toInt(), preferredCapPx.coerceAtLeast(0))
+    val viewport = minOf(available - anchor, maxOf(minimum, preferred))
+    return RoomMenuViewport(anchor, pad, viewport)
+}
+
+/** During IME animation a short window can show one complete real menu target. */
+internal fun roomHeaderMenuAnchor(available: Dp, verticalPad: Dp = 6.dp, preferred: Dp = 60.dp): Dp =
+    (available - 48.dp - verticalPad * 2).coerceIn(0.dp, preferred)
 
 @Composable
 private fun MirrorExpandedAlbumControl(count: Int, mine: Boolean, isGroup: Boolean, onCollapse: () -> Unit) {
@@ -5646,11 +5811,12 @@ private fun MirrorRoomHeaderIcon(glyph: String, description: String, targetDp: I
             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        MirrorLucideIcon(glyph, tint = BotanicalChrome.text, modifier = Modifier.size(17.dp), description = description)
+        MirrorLucideIcon(glyph, tint = BotanicalChrome.text, modifier = Modifier.size(authoredChromeDp(17f)), description = description)
     }
 }
 
-/** F-MS-29 manage sheet: the web popover's rows (list / X delete / add form). */
+/** Quick phrases remain one review; short native windows scroll the actual editor, not just its list. */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 private fun MirrorPhraseManager(
     phrases: List<QuickPhrase>,
@@ -5665,125 +5831,133 @@ private fun MirrorPhraseManager(
     var editing by remember { mutableStateOf<QuickPhrase?>(null) }
     var deleting by remember { mutableStateOf<QuickPhrase?>(null) }
     val canSave = !busy && draft.isNotBlank() && (editing != null || phrases.size < 12)
+    val editorVisibility = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    androidx.activity.compose.BackHandler(onBack = onDismiss)
+    LaunchedEffect(editing) { if (editing != null) editorVisibility.bringIntoView() }
+
     deleting?.let { phrase ->
         androidx.compose.material3.AlertDialog(
-            onDismissRequest = { deleting = null }, title = { Text("Delete phrase?") }, text = { Text(phrase.text) },
-            confirmButton = { androidx.compose.material3.TextButton(enabled = !busy, onClick = {
-                deleting = null; onDelete(phrase)
-            }) { Text("Delete") } },
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { deleting = null }) { Text("Cancel") } },
+            onDismissRequest = { deleting = null }, title = { Text("Delete phrase?") }, text = {
+                Box(Modifier.heightIn(max = authoredChromeDp(200f)).verticalScroll(rememberScrollState())) {
+                    Text(phrase.text)
+                }
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(enabled = !busy,
+                    modifier = Modifier.heightIn(min = 48.dp), onClick = { deleting = null; onDelete(phrase) }) { Text("Delete") }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(modifier = Modifier.heightIn(min = 48.dp),
+                    onClick = { deleting = null }) { Text("Cancel") }
+            },
         )
     }
     Box(
-        Modifier
-            .fillMaxSize()
-            .background(Color(0x8C000000))
-            .clickable(onClick = onDismiss),
+        Modifier.fillMaxSize().background(Color(0x8C000000)).clickable(onClick = onDismiss)
+            .clearAndSetSemantics { },
+    )
+    // The independent scrim must not erase the sheet's accessibility nodes.
+    BoxWithConstraints(
+        Modifier.fillMaxSize().shellDestinationViewport(null),
         contentAlignment = Alignment.BottomCenter,
     ) {
+        val outer = authoredChromeDp(16f)
+        val inner = authoredChromeDp(10f)
+        val spacing = roomPhraseVerticalSpacing(maxHeight, outer, inner)
+        val corner = RoundedCornerShape(authoredChromeDp(16f))
+        val paintedFieldHeight = authoredChromeDp(32f)
+        val touchHeight = maxOf(48.dp, paintedFieldHeight)
+        val inPlate = (touchHeight - paintedFieldHeight) * .5f
         Column(
-            Modifier
-                .padding(16.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(BotanicalChrome.sheet)
-                .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
-                .padding(10.dp)
-                .clickable(enabled = false) {},
+            Modifier.widthIn(max = authoredChromeDp(620f)).fillMaxWidth()
+                .padding(horizontal = outer, vertical = spacing.first)
+                .heightIn(max = authoredChromeDp(380f)).clip(corner)
+                .background(BotanicalChrome.sheet).border(authoredChromeDp(1f), MirrorArt.Hairline, corner)
+                .clickable(enabled = false) { }
+                .semantics {
+                    paneTitle = "Quick phrases"
+                    customActions = listOf(CustomAccessibilityAction("Close quick phrases") { onDismiss(); true })
+                }
+                .padding(horizontal = inner, vertical = spacing.second)
+                .verticalScroll(rememberScrollState()),
         ) {
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 6.dp),
+                Modifier.fillMaxWidth().padding(horizontal = authoredChromeDp(4f), vertical = authoredChromeDp(6f)),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    "QUICK PHRASES",
-                    color = BotanicalChrome.muted,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.2.sp,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    "${phrases.size}/12",
-                    color = BotanicalChrome.muted,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.SemiBold,
-                )
+                Text("QUICK PHRASES", color = BotanicalChrome.muted, fontSize = authoredChromeSp(10f),
+                    fontWeight = FontWeight.Bold, letterSpacing = authoredChromeSp(1.2f), softWrap = false,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                Text("${phrases.size}/12", color = BotanicalChrome.muted, fontSize = authoredChromeSp(10f),
+                    fontWeight = FontWeight.SemiBold, softWrap = false, maxLines = 1)
             }
-            Column(Modifier.heightIn(max = 208.dp).verticalScroll(rememberScrollState())) {
-                for (phrase in phrases) {
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(8.dp))
-                            .padding(horizontal = 6.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            phrase.text,
-                            color = MirrorArt.TextSoft,
-                            fontSize = 12.5.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f),
-                        )
-                        androidx.compose.material3.TextButton(enabled = !busy, onClick = { editing = phrase; draft = phrase.text }) {
-                            Text("Edit", color = accent, fontSize = 11.sp)
+            for (phrase in phrases) {
+                key(phrase.id) {
+                    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = authoredChromeDp(6f), vertical = authoredChromeDp(4f))) {
+                        val label: @Composable (Modifier) -> Unit = { modifier ->
+                            Text(phrase.text, color = MirrorArt.TextSoft, fontSize = 12.5.sp,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = modifier)
                         }
-                        Box(
-                            Modifier
-                                .size(24.dp)
-                                .clip(CircleShape)
-                                .clickable(enabled = !busy, role = Role.Button, onClickLabel = "Delete phrase") { deleting = phrase },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            MirrorLucideIcon("LX", tint = MirrorArt.Faint, modifier = Modifier.size(14.dp))
+                        val actions: @Composable () -> Unit = {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                androidx.compose.material3.TextButton(enabled = !busy,
+                                    modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
+                                    onClick = { editing = phrase; draft = phrase.text }) {
+                                    Text("Edit", color = accent, fontSize = authoredChromeSp(11f), softWrap = false, maxLines = 1)
+                                }
+                                PhoneOpticalIconTarget(24f, "Delete phrase", enabled = !busy,
+                                    onClick = { deleting = phrase }, paint = Modifier.clip(CircleShape)) {
+                                    MirrorLucideIcon("LX", tint = MirrorArt.Faint, modifier = Modifier.size(authoredChromeDp(14f)))
+                                }
+                            }
+                        }
+                        if (maxWidth >= maxOf(156.dp, authoredChromeDp(148f))) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                label(Modifier.weight(1f))
+                                actions()
+                            }
+                        } else {
+                            Column {
+                                label(Modifier.fillMaxWidth())
+                                Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) { actions() }
+                            }
                         }
                     }
                 }
-                if (phrases.isEmpty()) {
-                    Text(
-                        "No phrases yet - save the lines you send often, then tap them above the composer.",
-                        color = BotanicalChrome.muted,
-                        fontSize = 11.5.sp,
-                        lineHeight = 16.sp,
-                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),
-                    )
-                }
             }
-            if (editing != null) androidx.compose.material3.TextButton(enabled = !busy, onClick = {
-                editing = null; draft = ""
-            }) { Text("Cancel edit") }
-            Row(
-                Modifier.fillMaxWidth().padding(top = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
+            if (phrases.isEmpty()) Text(
+                "No phrases yet - save the lines you send often, then tap them above the composer.",
+                color = BotanicalChrome.muted, fontSize = 11.5.sp, lineHeight = 16.sp,
+                modifier = Modifier.padding(horizontal = authoredChromeDp(4f), vertical = authoredChromeDp(6f)),
+            )
+            if (editing != null) androidx.compose.material3.TextButton(enabled = !busy,
+                modifier = Modifier.heightIn(min = 48.dp), onClick = { editing = null; draft = "" }) {
+                Text("Cancel edit", fontSize = authoredChromeSp(12f), maxLines = 1, softWrap = false)
+            }
+
+            Row(Modifier.fillMaxWidth().padding(top = authoredChromeDp(4f)),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(6f))) {
+                BasicTextField(
+                    value = draft,
+                    onValueChange = { if (it.length <= 120) draft = it },
+                    textStyle = TextStyle(color = MirrorArt.Text, fontSize = 12.5.sp),
+                    cursorBrush = androidx.compose.ui.graphics.SolidColor(accent),
+                    modifier = Modifier.weight(1f).heightIn(min = touchHeight).bringIntoViewRequester(editorVisibility)
+                        .mirrorRoomPillInk(BotanicalChrome.field, authoredChromeDp(16f), inPlate)
+                        .semantics { contentDescription = "Phrase" },
+                    maxLines = 1,
+                    decorationBox = { field ->
+                        Box(Modifier.fillMaxWidth().heightIn(min = touchHeight).padding(horizontal = authoredChromeDp(12f)),
+                            contentAlignment = Alignment.CenterStart) {
+                            if (draft.isBlank()) Text("Add a phrase…", color = BotanicalChrome.muted, fontSize = authoredChromeSp(12.5f),
+                                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics {})
+                            field()
+                        }
+                    },
+                )
                 Box(
-                    Modifier
-                        .weight(1f)
-                        .height(32.dp)
-                        .clip(CircleShape)
-                        .background(BotanicalChrome.field)
-                        .padding(horizontal = 12.dp),
-                    contentAlignment = Alignment.CenterStart,
-                ) {
-                    if (draft.isBlank()) {
-                        Text("Add a phrase…", color = BotanicalChrome.muted, fontSize = 12.5.sp)
-                    }
-                    BasicTextField(
-                        value = draft,
-                        onValueChange = { if (it.length <= 120) draft = it },
-                        textStyle = TextStyle(color = MirrorArt.Text, fontSize = 12.5.sp),
-                        cursorBrush = androidx.compose.ui.graphics.SolidColor(accent),
-                        modifier = Modifier.fillMaxWidth(),
-                        maxLines = 1,
-                    )
-                }
-                Box(
-                    Modifier
-                        .height(32.dp)
-                        .clip(CircleShape)
-                        .background(if (canSave) accent else BotanicalChrome.field)
+                    Modifier.sizeIn(minWidth = 48.dp, minHeight = touchHeight)
+                        .mirrorRoomPillInk(if (canSave) accent else BotanicalChrome.field, authoredChromeDp(16f), inPlate)
                         .clickable(enabled = canSave, role = Role.Button) {
                             val text = draft.trim()
                             if (text.isNotEmpty()) {
@@ -5791,16 +5965,19 @@ private fun MirrorPhraseManager(
                                 val clear: () -> Unit = { if (draft.trim() == text && editing == selected) { draft = ""; editing = null } }
                                 if (selected == null) onAdd(text, clear) else onEdit(selected, text, clear)
                             }
-                        }
-                        .padding(horizontal = 14.dp),
+                        }.padding(horizontal = authoredChromeDp(14f)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(if (editing == null) "Save" else "Update", color = if (canSave) app.pulse.ui.pulseInkOnAccent(accent) else BotanicalChrome.muted, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
+                    Text(if (editing == null) "Save" else "Update", color = if (canSave) app.pulse.ui.pulseInkOnAccent(accent) else BotanicalChrome.muted,
+                        fontSize = authoredChromeSp(11.5f), fontWeight = FontWeight.SemiBold, softWrap = false, maxLines = 1)
                 }
             }
         }
     }
 }
+
+internal fun roomPhraseVerticalSpacing(height: Dp, opticalOuter: Dp, opticalInner: Dp): Pair<Dp,Dp> =
+    if (height >= 48.dp + (opticalOuter + opticalInner) * 2) opticalOuter to opticalInner else 0.dp to 0.dp
 
 /** Time and status are secondary and do not resize the content bubble or
  * shift its aligned edge as a queued transport row becomes canonical. */
@@ -7093,12 +7270,14 @@ private fun MirrorRoomSafetySheet(
                             .background(BotanicalChrome.field, RoundedCornerShape(12.dp))
                             .padding(vertical = 10.dp),
                     )
-                    Row(
-                        Modifier.fillMaxWidth().padding(top = 6.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
+                    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = authoredChromeDp(6f))) {
+                        val scroll = maxWidth < maxOf(180.dp, authoredChromeDp(224f))
+                        Row(Modifier.fillMaxWidth().then(if (scroll) Modifier.horizontalScroll(rememberScrollState()) else Modifier),
+                            horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f)),
+                        ) {
+                            val action = if (scroll) Modifier.widthIn(min = 48.dp) else Modifier.weight(1f)
                         Row(
-                            Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(14.dp))
+                            action.heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp))
                                 .background(if (loaded.verified) BotanicalChrome.field else actionFill)
                                 .clickable(enabled = !busy && !loaded.verified) { toggle(true) }
                                 .padding(horizontal = 10.dp),
@@ -7113,7 +7292,7 @@ private fun MirrorRoomSafetySheet(
                             )
                         }
                         Row(
-                            Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(14.dp))
+                            action.heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp))
                                 .background(BotanicalChrome.field)
                                 .clickable(enabled = !busy && loaded.verified) { toggle(false) }
                                 .padding(horizontal = 10.dp),
@@ -7122,6 +7301,7 @@ private fun MirrorRoomSafetySheet(
                         ) {
                             MirrorLucideIcon("LEyeOff", tint = BotanicalChrome.muted, modifier = Modifier.size(16.dp))
                             Text("Unverify", color = BotanicalChrome.text, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        }
                         }
                     }
                 }
@@ -7227,6 +7407,7 @@ private fun MirrorOwnedScheduleComposerSheet(
         MirrorSheetScroll {
             BasicTextField(
                 value = body,
+                maxLines = 5,
                 onValueChange = { if (!busy) body = it },
                 textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp, lineHeight = 18.sp),
                 cursorBrush = SolidColor(BotanicalChrome.accent),
@@ -7247,16 +7428,18 @@ private fun MirrorOwnedScheduleComposerSheet(
                 color = BotanicalChrome.muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp,
                 modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 4.dp),
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(6f))) {
                 for (preset in presets) {
                     Text(
                         preset.first,
-                        color = BotanicalChrome.text, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold,
+                        color = BotanicalChrome.text, fontSize = authoredChromeSp(11.5f), fontWeight = FontWeight.SemiBold, softWrap = false, maxLines = 1,
                         modifier = Modifier
+                            .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                             .clip(RoundedCornerShape(50))
                             .background(BotanicalChrome.field)
                             .border(1.dp, BotanicalChrome.border, RoundedCornerShape(50))
                             .clickable(enabled = !busy) { scheduleAt(preset.second) }
+                            .wrapContentHeight(Alignment.CenterVertically)
                             .padding(horizontal = 10.dp, vertical = 6.dp),
                     )
                 }
@@ -7288,7 +7471,7 @@ private fun MirrorOwnedScheduleComposerSheet(
                 Text(it, color = MirrorArt.Red, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
             }
             Row(
-                Modifier.fillMaxWidth().padding(top = 12.dp).height(46.dp)
+                Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 48.dp)
                     .clip(RoundedCornerShape(14.dp))
                     .background(actionFill)
                     .clickable(enabled = !busy) { scheduleAt(null) }
@@ -7416,6 +7599,7 @@ private fun MaskSealArtwork(sealed: Boolean, cue: MaskSealCue?, tint: Color) {
 }
 
 /** R73 - the photo caption sheet (web caption-sheet chat-room.tsx:5868-5945). */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun MirrorCaptionSheet(selection: MirrorMediaSelection, batchProgress: String?, destination: String, busy: Boolean, error: String?, onViewOnce: (Boolean) -> Unit, onEdit: (String, Boolean) -> Unit = { _, _ -> }, onDismiss: () -> Unit, onSend: (String) -> Unit) {
     val accent = BotanicalChrome.control(MirrorArt.Accent, 0xFFF2AAC8, 0xFFB7D6C6)
@@ -7440,126 +7624,137 @@ private fun MirrorCaptionSheet(selection: MirrorMediaSelection, batchProgress: S
         if (draft.kind == "image" && !gif) runCatching { Base64.decode(draft.dataUrl.substringAfter(','), Base64.NO_WRAP) }.getOrNull() else null
     }
     MirrorSheet(title = if (gif) "Review GIF" else "Add a caption", onDismiss = onDismiss) {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(destination, color = BotanicalChrome.muted, fontSize = 12.sp)
-            batchProgress?.let { Text(it, color = BotanicalChrome.text, fontSize = 13.sp) }
-            if (draft.replyToId != null) Text("Replying to the selected message", color = BotanicalChrome.muted, fontSize = 12.sp)
-            if (draft.kind == "file") {
-                Text(draft.fileName ?: "Document", color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
-                draft.fileSize?.let { bytes ->
-                    Text("$bytes bytes · review before sending", color = BotanicalChrome.muted, fontSize = 12.sp)
-                }
-            } else if (draft.kind == "audio") {
-                Text("Audio attachment",color=BotanicalChrome.text,fontWeight=FontWeight.SemiBold)
-                draft.durationMs?.let { Text("${(it+999)/1000} sec · review before sending",color=BotanicalChrome.muted,fontSize=12.sp) }
-            } else if (gif) {
-                app.pulse.ui.media.GifPreview(
-                    key = draft.selectionId,
-                    loadBytes = { app.pulse.core.media.AnuxeveGif.fromDataUrl(draft.dataUrl) },
-                )
-            } else if (preview == null || previewFailed) {
-                Text("Photo preview unavailable", color = BotanicalChrome.muted, fontSize = 12.sp,
-                    modifier = Modifier.fillMaxWidth().background(BotanicalChrome.field, RoundedCornerShape(14.dp))
-                        .padding(12.dp))
-            } else AsyncImage(
-                model = preview,
-                contentDescription = "Staged photo",
-                contentScale = ContentScale.Crop,
-                onError = { previewFailed = true },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 220.dp)
-                    .clip(RoundedCornerShape(14.dp)),
-            )
-            if (draft.kind == "image" && !gif) {
-                // Section-5 REVIEW "View-once guarantees": honest copy - the
-                // consumption receipt hides the photo after opening; it cannot
-                // stop screenshots or already-disclosed bytes.
-                Row(
-                    Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (draft.viewOnce) accent.copy(alpha = 0.12f) else BotanicalChrome.field)
-                        .toggleable(value = draft.viewOnce, enabled = !busy && !locked, role = Role.Switch, onValueChange = onViewOnce)
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Text("View once", color = BotanicalChrome.text, fontSize = 13.sp)
-                        Text("Hides after opening - can't stop screenshots", color = BotanicalChrome.muted, fontSize = 11.sp)
-                    }
-                    Text(if (draft.viewOnce) "On" else "Off", color = if (draft.viewOnce) accent else BotanicalChrome.text, fontSize = 13.sp)
-                }
-            }
-            if (draft.anon) Text("Sending anonymously", color = BotanicalChrome.accent, fontSize = 12.sp)
-            if (locked) Text("Send was attempted. This attachment may already be queued; retries use the same operation.", color = BotanicalChrome.muted, fontSize = 12.sp)
-            error?.let {
-                Row(
-                    Modifier.fillMaxWidth().background(BotanicalChrome.field, RoundedCornerShape(12.dp))
-                        .padding(horizontal = 12.dp, vertical = 9.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    MirrorLucideIcon("LTriangleAlert", tint = MirrorArt.Red, modifier = Modifier.size(16.dp))
-                    Text(it, color = BotanicalChrome.text, fontSize = 12.sp)
-                }
-            }
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(CircleShape)
-                    .background(BotanicalChrome.field)
-                    .border(1.dp, if (captionFocused && !busy && !locked) BotanicalChrome.composerFocus else BotanicalChrome.border, CircleShape)
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val previewCap = minOf(220.dp, maxHeight * .53f)
+            Column(
+                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Box(Modifier.weight(1f)) {
-                    if (caption.isBlank()) {
-                        Text("Add a caption...", color = BotanicalChrome.faint, fontSize = 13.sp)
+                Text(destination, color = BotanicalChrome.muted, fontSize = 12.sp)
+                batchProgress?.let { Text(it, color = BotanicalChrome.text, fontSize = 13.sp) }
+                if (draft.replyToId != null) Text("Replying to the selected message", color = BotanicalChrome.muted, fontSize = 12.sp)
+                if (draft.kind == "file") {
+                    Text(draft.fileName ?: "Document", color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
+                    draft.fileSize?.let { bytes ->
+                        Text("$bytes bytes · review before sending", color = BotanicalChrome.muted, fontSize = 12.sp)
                     }
-                    BasicTextField(
-                        value = caption,
-                        onValueChange = { if (!busy && !locked) { caption = it; editTouched = true } },
-                        readOnly = busy || locked,
-                        textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
-                        cursorBrush = SolidColor(accent),
-                        modifier = Modifier.onFocusChanged { captionFocused = it.isFocused },
-                        maxLines = 2,
+                } else if (draft.kind == "audio") {
+                    Text("Audio attachment",color=BotanicalChrome.text,fontWeight=FontWeight.SemiBold)
+                    draft.durationMs?.let { Text("${(it+999)/1000} sec · review before sending",color=BotanicalChrome.muted,fontSize=12.sp) }
+                } else if (gif) {
+                    app.pulse.ui.media.GifPreview(
+                        key = draft.selectionId,
+                        loadBytes = { app.pulse.core.media.AnuxeveGif.fromDataUrl(draft.dataUrl) },
                     )
+                } else if (preview == null || previewFailed) {
+                    Text("Photo preview unavailable", color = BotanicalChrome.muted, fontSize = 12.sp,
+                        modifier = Modifier.fillMaxWidth().background(BotanicalChrome.field, RoundedCornerShape(14.dp))
+                            .padding(12.dp))
+                } else AsyncImage(
+                    model = preview,
+                    contentDescription = "Staged photo",
+                    contentScale = ContentScale.Crop,
+                    onError = { previewFailed = true },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = previewCap)
+                        .clip(RoundedCornerShape(14.dp)),
+                )
+                if (draft.kind == "image" && !gif) {
+                    // Section-5 REVIEW "View-once guarantees": honest copy - the
+                    // consumption receipt hides the photo after opening; it cannot
+                    // stop screenshots or already-disclosed bytes.
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(if (draft.viewOnce) accent.copy(alpha = 0.12f) else BotanicalChrome.field)
+                            .toggleable(value = draft.viewOnce, enabled = !busy && !locked, role = Role.Switch, onValueChange = onViewOnce)
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text("View once", color = BotanicalChrome.text, fontSize = 13.sp)
+                            Text("Hides after opening - can't stop screenshots", color = BotanicalChrome.muted, fontSize = 11.sp)
+                        }
+                        Text(if (draft.viewOnce) "On" else "Off", color = if (draft.viewOnce) accent else BotanicalChrome.text, fontSize = 13.sp)
+                    }
                 }
-                if (caption.length > 1900) {
-                    Text(
-                        "$remaining",
-                        color = if (remaining < 0) MirrorArt.Red else BotanicalChrome.accent,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
+                if (draft.anon) Text("Sending anonymously", color = BotanicalChrome.accent, fontSize = 12.sp)
+                if (locked) Text("Send was attempted. This attachment may already be queued; retries use the same operation.", color = BotanicalChrome.muted, fontSize = 12.sp)
+                error?.let {
+                    Row(
+                        Modifier.fillMaxWidth().background(BotanicalChrome.field, RoundedCornerShape(12.dp))
+                            .padding(horizontal = 12.dp, vertical = 9.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        MirrorLucideIcon("LTriangleAlert", tint = MirrorArt.Red, modifier = Modifier.size(16.dp))
+                        Text(it, color = BotanicalChrome.text, fontSize = 12.sp)
+                    }
                 }
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-                Box(
+                Row(
                     Modifier
-                        .heightIn(min = 48.dp)
+                        .fillMaxWidth()
                         .clip(CircleShape)
-                        .clickable(enabled = !busy, role = Role.Button, onClick = onDismiss)
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                    contentAlignment = Alignment.Center,
+                        .background(BotanicalChrome.field)
+                        .border(1.dp, if (captionFocused && !busy && !locked) BotanicalChrome.composerFocus else BotanicalChrome.border, CircleShape)
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
                 ) {
-                    Text(if (locked) "Close" else "Cancel", color = BotanicalChrome.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Box(Modifier.weight(1f)) {
+                        if (caption.isBlank()) {
+                            Text("Add a caption...", color = BotanicalChrome.faint, fontSize = 13.sp)
+                        }
+                        BasicTextField(
+                            value = caption,
+                            onValueChange = { if (!busy && !locked) { caption = it; editTouched = true } },
+                            readOnly = busy || locked,
+                            textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 13.sp),
+                            cursorBrush = SolidColor(accent),
+                            modifier = Modifier.onFocusChanged { captionFocused = it.isFocused },
+                            maxLines = 2,
+                        )
+                    }
+                    if (caption.length > 1900) {
+                        Text(
+                            "$remaining",
+                            color = if (remaining < 0) MirrorArt.Red else BotanicalChrome.accent,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
                 }
-                Box(
-                    Modifier
-                        .heightIn(min = 48.dp)
-                        .clip(CircleShape)
-                        .background(if (canSend) accent else BotanicalChrome.field)
-                        .clickable(enabled = canSend, role = Role.Button, onClick = { onSend(caption.trim()) })
-                        .padding(horizontal = 18.dp, vertical = 8.dp),
-                    contentAlignment = Alignment.Center,
+                androidx.compose.foundation.layout.FlowRow(
+                    Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End,
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Text(
-                        if (busy) "Saving…" else if (locked) "Retry" else "Send",
-                        color = if (canSend) actionInk else BotanicalChrome.muted,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
+                    Box(
+                        Modifier
+                            .widthIn(min = NativePhoneDesign.minTarget)
+                            .heightIn(min = NativePhoneDesign.minTarget)
+                            .clip(CircleShape)
+                            .clickable(enabled = !busy, role = Role.Button, onClick = onDismiss)
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(if (locked) "Close" else "Cancel", color = BotanicalChrome.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                    Box(
+                        Modifier
+                            .widthIn(min = NativePhoneDesign.minTarget)
+                            .heightIn(min = NativePhoneDesign.minTarget)
+                            .clip(CircleShape)
+                            .background(if (canSend) accent else BotanicalChrome.field)
+                            .clickable(enabled = canSend, role = Role.Button, onClick = { onSend(caption.trim()) })
+                            .padding(horizontal = 18.dp, vertical = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            if (busy) "Saving…" else if (locked) "Retry" else "Send",
+                            color = if (canSend) actionInk else BotanicalChrome.muted,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                 }
             }
         }
@@ -7799,58 +7994,137 @@ private fun MirrorRetainedReplies(
             rows = null
         }
     }
-    androidx.compose.material3.AlertDialog(
+    val snapshot = rows
+    val showHistory = selectedAttachment == null && selected == null && !unavailable && snapshot != null
+    val history: (androidx.compose.foundation.lazy.LazyListScope.() -> Unit)? =
+        if (showHistory && snapshot != null) {
+            {
+                val visible = snapshot.filter { it.expiresAtMs?.let { end -> end > tick } != false }
+                if (visible.isEmpty()) item("retained-empty") { Text("No replies are available.") }
+                itemsIndexed(visible, key = { _, reply -> "retained:" + reply.id }) { _, reply ->
+                    if (reply.photo != null) {
+                        TextButton(onClick = { selected = reply }, modifier = Modifier.heightIn(min = 48.dp)) {
+                            Text("View protected photo")
+                        }
+                    } else if (reply.attachmentKind != null) {
+                        TextButton(onClick = { selectedAttachment = reply }, modifier = Modifier.heightIn(min = 48.dp)) {
+                            Text(if (reply.attachmentKind == "voice") "Play voice message" else "Preview document")
+                        }
+                    } else Text(reply.text)
+                }
+            }
+        } else null
+    RetainedRepliesViewport(secure, close, if (unavailable) ({ attempt++ }) else null, history) { photoCap ->
+        when {
+            selectedAttachment != null -> selectedAttachment?.let { reply ->
+                // The legacy authenticated viewer has its own document scroll.
+                // Keep that node finite inside the outer native review scroll.
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val minPreviewWidth = maxOf(180.dp, authoredChromeDp(180f))
+                    val width = if (maxWidth < minPreviewWidth)
+                        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).width(minPreviewWidth)
+                    else Modifier.fillMaxWidth()
+                    Box(width.heightIn(max = maxOf(460.dp, authoredChromeDp(460f)))) {
+                        RetainedReplyAttachment(repository, roomId, rootId, reply) { selectedAttachment = null }
+                    }
+                }
+            }
+            selected != null -> {
+                val image = picture
+                when {
+                    photoUnavailable -> Text("Photo unavailable. Check your connection and room access.")
+                    resumed && epoch != null && repository.attachmentSessionKey() == epoch &&
+                        image != null && android.os.SystemClock.elapsedRealtime() < pictureUntil -> {
+                        androidx.compose.foundation.Image(
+                            bitmap = image.asImageBitmap(),
+                            contentDescription = "Photo from a previous reply",
+                            modifier = Modifier.heightIn(max = photoCap),
+                        )
+                    }
+                    else -> androidx.compose.material3.CircularProgressIndicator()
+                }
+                TextButton(onClick = { selected = null; picture = null }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text("Back to replies")
+                }
+            }
+            unavailable -> Text("Replies are unavailable right now.")
+            snapshot == null -> androidx.compose.material3.CircularProgressIndicator()
+        }
+    }
+}
+
+/** A native modal with the same security policy and one outer viewport for title, content and actions. */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+private fun RetainedRepliesViewport(
+    secure: Boolean,
+    close: () -> Unit,
+    retry: (() -> Unit)?,
+    rows: (androidx.compose.foundation.lazy.LazyListScope.() -> Unit)?,
+    detail: @Composable ColumnScope.(Dp) -> Unit,
+) {
+    androidx.compose.material3.BasicAlertDialog(
         onDismissRequest = close,
         properties = androidx.compose.ui.window.DialogProperties(
             securePolicy = if (secure) androidx.compose.ui.window.SecureFlagPolicy.SecureOn
                            else androidx.compose.ui.window.SecureFlagPolicy.Inherit,
         ),
-        title = { Text("Previous replies") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    ) {
+        BoxWithConstraints(Modifier.shellDestinationViewport(null).fillMaxWidth()) {
+            val frame = retainedReplyFrame(maxHeight, authoredChromeDp(24f), authoredChromeDp(330f), authoredChromeDp(580f))
+            val palette = androidx.compose.material3.AlertDialogDefaults
+            val titleStyle = authoredChromeTextStyle(androidx.compose.material3.MaterialTheme.typography.headlineSmall)
+            val padding = androidx.compose.foundation.layout.PaddingValues(horizontal = authoredChromeDp(24f), vertical = frame.padding)
+            val frameModifier = Modifier.fillMaxWidth().heightIn(max = frame.bodyHeight)
+            val header: @Composable () -> Unit = {
+                Text("Previous replies", style = titleStyle, color = palette.titleContentColor,
+                    softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.semantics { heading() })
+            }
+            val notice: @Composable () -> Unit = {
                 Text("The original message was deleted. This thread is read-only.")
-                val snapshot = rows
-                when {
-                    selectedAttachment != null -> selectedAttachment?.let { reply ->
-                        RetainedReplyAttachment(repository, roomId, rootId, reply) { selectedAttachment = null }
+            }
+            val controls: @Composable () -> Unit = {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+                    Row(Modifier.horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f))) {
+                        if (retry != null) TextButton(onClick = retry, modifier = Modifier.heightIn(min = 48.dp)) { Text("Retry") }
+                        TextButton(onClick = close, modifier = Modifier.heightIn(min = 48.dp)) { Text("Done") }
                     }
-                    selected != null -> {
-                        val image = picture
-                        when {
-                            photoUnavailable -> Text("Photo unavailable. Check your connection and room access.")
-                            resumed && epoch != null && repository.attachmentSessionKey() == epoch &&
-                                image != null && android.os.SystemClock.elapsedRealtime() < pictureUntil -> {
-                                androidx.compose.foundation.Image(
-                                    bitmap = image.asImageBitmap(),
-                                    contentDescription = "Photo from a previous reply",
-                                    modifier = Modifier.heightIn(max = 330.dp),
-                                )
-                            }
-                            else -> androidx.compose.material3.CircularProgressIndicator()
+                }
+            }
+            androidx.compose.material3.Surface(shape = palette.shape, color = palette.containerColor,
+                tonalElevation = palette.TonalElevation, contentColor = palette.textContentColor) {
+                androidx.compose.material3.ProvideTextStyle(androidx.compose.material3.MaterialTheme.typography.bodyMedium) {
+                    val itemGap = Arrangement.spacedBy(authoredChromeDp(10f))
+                    if (rows != null) {
+                        LazyColumn(frameModifier, contentPadding = padding, verticalArrangement = itemGap) {
+                            item("retained-title") { header() }
+                            item("retained-notice") { notice() }
+                            rows()
+                            item("retained-controls") { controls() }
                         }
-                        androidx.compose.material3.TextButton(onClick = { selected = null; picture = null }) { Text("Back to replies") }
-                    }
-                    unavailable -> Text("Replies are unavailable right now.")
-                    snapshot == null -> androidx.compose.material3.CircularProgressIndicator()
-                    else -> LazyColumn(Modifier.heightIn(max = 330.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        val visible = snapshot.filter { it.expiresAtMs?.let { end -> end > tick } != false }
-                        if (visible.isEmpty()) item { Text("No replies are available.") }
-                        itemsIndexed(visible, key = { _, reply -> reply.id }) { _, reply ->
-                            if (reply.photo != null) {
-                                androidx.compose.material3.TextButton(onClick = { selected = reply }) { Text("View protected photo") }
-                            } else if (reply.attachmentKind != null) {
-                                androidx.compose.material3.TextButton(onClick = { selectedAttachment = reply }) {
-                                    Text(if (reply.attachmentKind == "voice") "Play voice message" else "Preview document")
-                                }
-                            } else Text(reply.text)
+                    } else {
+                        Column(frameModifier.verticalScroll(rememberScrollState()).padding(padding), verticalArrangement = itemGap) {
+                            header()
+                            notice()
+                            detail(frame.photoMax)
+                            controls()
                         }
                     }
                 }
             }
-        },
-        confirmButton = { androidx.compose.material3.TextButton(onClick = close) { Text("Done") } },
-        dismissButton = {
-            if (unavailable) androidx.compose.material3.TextButton(onClick = { attempt++ }) { Text("Retry") }
-        },
-    )
+        }
+    }
+}
+
+internal data class RetainedReplyFrame(val bodyHeight: Dp, val photoMax: Dp, val padding: Dp)
+
+internal fun retainedReplyFrame(height: Dp, preferredPadding: Dp, preferredPhoto: Dp, preferredBody: Dp): RetainedReplyFrame {
+    val body = minOf(height, preferredBody).coerceAtLeast(0.dp)
+    val padding = if (body >= 96.dp + preferredPadding * 2) preferredPadding else 0.dp
+    // Space the live photo with the same aspect, but scrolling controls must
+    // not be measured after a rigid 330dp image in a short native dialog.
+    val photo = minOf(preferredPhoto, maxOf(48.dp, body * .58f)).coerceAtLeast(0.dp)
+    return RetainedReplyFrame(body, photo, padding)
 }

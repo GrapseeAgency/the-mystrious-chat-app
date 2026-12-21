@@ -81,6 +81,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -91,6 +93,9 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextStyle
@@ -207,14 +212,19 @@ internal fun MirrorAvatar(
     /** Real uploaded photo path (bare filename or "/api/uploads/...") - null = initials. */
     photo: String? = null,
     avatarSubject: String? = null,
+    opticalChrome: Boolean = false,
 ) {
     val protectedGroup = isGroup && groupId.startsWith("g_")
     var photoLoaded by remember(photo, groupId) { mutableStateOf(false) }
-    Box(modifier = modifier.size(sizeDp.dp)) {
+    val tile = if (opticalChrome) authoredChromeDp(sizeDp.toFloat()) else sizeDp.dp
+    val corner = if (opticalChrome) authoredChromeDp(cornerDp.toFloat()) else cornerDp.dp
+    val initialsSize = sizeDp * if (isGroup) 0.34f else 0.36f
+    val presenceDot = (sizeDp * 0.26f).coerceAtLeast(9f)
+    Box(modifier = modifier.size(tile)) {
         Box(
             Modifier
                 .fillMaxSize()
-                .clip(RoundedCornerShape(cornerDp.dp))
+                .clip(RoundedCornerShape(corner))
                 .background(MirrorArt.avatarBrush(color, isGroup, groupId)),
         ) {
             if (protectedGroup || !photoLoaded) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -223,7 +233,7 @@ internal fun MirrorAvatar(
                 Text(
                     text = MirrorArt.initials(name),
                     color = Color.White,
-                    fontSize = (sizeDp * if (isGroup) 0.34f else 0.36f).sp,
+                    fontSize = if (opticalChrome) authoredChromeSp(initialsSize) else initialsSize.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
@@ -245,13 +255,12 @@ internal fun MirrorAvatar(
         }
         if (showPresence) {
             // web: dot = max(9, round(size*0.26)), ring-2 zinc-900, bottom-right
-            val dot = (sizeDp * 0.26f).coerceAtLeast(9f)
             Box(
                 Modifier
                     .align(Alignment.BottomEnd)
-                    .size(dot.dp)
+                    .size(if (opticalChrome) authoredChromeDp(presenceDot) else presenceDot.dp)
                     .clip(CircleShape)
-                    .border(2.dp, MirrorArt.PresenceRing, CircleShape)
+                    .border(if (opticalChrome) authoredChromeDp(2f) else 2.dp, MirrorArt.PresenceRing, CircleShape)
                     .background(if (online) MirrorArt.PresenceOnline else MirrorArt.PresenceOffline),
             )
         }
@@ -303,7 +312,6 @@ internal fun MirrorHome(
     val searchFocus = remember { FocusRequester() }
     var requestSearchOnEntry by remember(searching) { mutableStateOf(searching) }
     var editorFocused by remember(searching) { mutableStateOf(false) }
-    val largeSearchType = LocalDensity.current.fontScale >= 1.45f
     val searchKeyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     val searchFocusManager = androidx.compose.ui.platform.LocalFocusManager.current
     val query = if (searching) searchQuery.trim() else ""
@@ -335,8 +343,7 @@ internal fun MirrorHome(
             } finally { pendingRows = pendingRows - id }
         }
     }
-    val maxW = NativePhoneDesign.stageMax
-    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+    val maxW = authoredChromeDp(NativePhoneDesign.stageMax.value)
     val unreadTotal = conversations.sumOf { maxOf(it.unread, if (it.manualUnread) 1 else 0) }
 
     // Real filtering, exactly the web rails: All / Unread / Groups + folder.
@@ -384,8 +391,9 @@ internal fun MirrorHome(
                             searchFocus.requestFocus()
                         }
                     }
-                    Text("Search", color = BotanicalChrome.text, fontSize = 21.sp, lineHeight = 26.sp, fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.padding(start = 16.dp, top = 9.dp, end = 16.dp).semantics { heading() })
+                    Text("Search", color = BotanicalChrome.text, fontSize = authoredChromeSp(21f), lineHeight = authoredChromeSp(26f), fontWeight = FontWeight.SemiBold,
+                        softWrap = false, maxLines = 1,
+                        modifier = Modifier.padding(start = authoredChromeDp(16f), top = authoredChromeDp(9f), end = authoredChromeDp(16f)).semantics { heading() })
                     Row(
                         Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -398,11 +406,11 @@ internal fun MirrorHome(
                                 .then(if (editorFocused || app.pulse.ui.LocalPulseHighContrast.current)
                                     Modifier.border(1.dp, if (editorFocused) BotanicalChrome.accent else BotanicalChrome.border, fieldShape)
                                 else Modifier)
-                                .padding(start = if (largeSearchType) 10.dp else 14.dp, end = 4.dp),
+                                .padding(start = authoredChromeDp(14f), end = authoredChromeDp(4f)),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(if (largeSearchType) 2.dp else 8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f)),
                         ) {
-                            if (!largeSearchType) MirrorLucideIcon("LSearch", tint = BotanicalChrome.muted, modifier = Modifier.size(16.dp))
+                            MirrorLucideIcon("LSearch", tint = BotanicalChrome.muted, modifier = Modifier.size(authoredChromeDp(16f)))
                             BasicTextField(
                                 value = searchQuery,
                                 onValueChange = onSearchQuery,
@@ -417,7 +425,7 @@ internal fun MirrorHome(
                                     .semantics { contentDescription = "Search chats and messages" },
                                 decorationBox = { input ->
                                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
-                                        if (searchQuery.isEmpty()) Text(if (largeSearchType) "Find a chat or message" else "Search chats and messages…",
+                                        if (searchQuery.isEmpty()) Text("Search chats and messages…",
                                             color = BotanicalChrome.muted, fontSize = 15.sp, maxLines = 1,
                                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                                             modifier = Modifier.clearAndSetSemantics {})
@@ -445,20 +453,21 @@ internal fun MirrorHome(
                                 },
                             contentAlignment = Alignment.Center,
                         ) {
-                            if (largeSearchType) MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.accent, modifier = Modifier.size(18.dp))
-                            else Text("Cancel", color = BotanicalChrome.accent, fontSize = 14.sp,
+                            Text("Cancel", color = BotanicalChrome.accent, fontSize = authoredChromeSp(14f),
+                                lineHeight = authoredChromeLineHeight(androidx.compose.material3.LocalTextStyle.current),
+                                softWrap = false, maxLines = 1,
                                 fontWeight = FontWeight.Medium, modifier = Modifier.clearAndSetSemantics {})
                         }
                     }
                 } else {
                     val heading: @Composable (Modifier) -> Unit = { modifier ->
                         Text("Chats", color = BotanicalChrome.text,
-                            style = androidx.compose.material3.MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = modifier.semantics { heading() })
+                            style = authoredChromeTextStyle(androidx.compose.material3.MaterialTheme.typography.headlineMedium),
+                            fontWeight = FontWeight.SemiBold, softWrap = false, maxLines = 1,
+                            overflow = TextOverflow.Ellipsis, modifier = modifier.semantics { heading() })
                     }
                     val controls: @Composable () -> Unit = {
-                        Row(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(3f)), verticalAlignment = Alignment.CenterVertically) {
                             MirrorHeaderIconButton("LSearch", "Search chats and messages", onOpenSearch)
                             MirrorHeaderIconButton("LCamera", "Create photo update", onPhotoStory)
                             Box {
@@ -472,13 +481,18 @@ internal fun MirrorHome(
                         }
                     }
                     val headingBox = Modifier.fillMaxWidth().padding(
-                        start = 16.dp, end = 12.dp, top = 15.dp, bottom = 14.dp,
+                        start = authoredChromeDp(16f), end = authoredChromeDp(12f),
+                        top = authoredChromeDp(15f), bottom = authoredChromeDp(14f),
                     )
                     BoxWithConstraints(headingBox) {
-                        if (maxWidth < (156f + 96f * fontScale).dp) {
-                            Column(Modifier.fillMaxWidth()) {
-                                heading(Modifier.fillMaxWidth())
-                                Box(Modifier.align(Alignment.End)) { controls() }
+                        val headingInkReserve = authoredChromeDp(78f)
+                        val controlReserve = maxOf(48.dp, authoredChromeDp(48f)) * 3 + authoredChromeDp(6f)
+                        if (maxWidth < headingInkReserve + controlReserve) {
+                            // Same heading and three actual controls on one reachable rail, no alternate layout.
+                            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                                verticalAlignment = Alignment.CenterVertically) {
+                                heading(Modifier.width(headingInkReserve))
+                                controls()
                             }
                         } else {
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -492,8 +506,8 @@ internal fun MirrorHome(
                     val otherStories = stories.filterNot { it.isYou }
                     androidx.compose.foundation.lazy.LazyRow(
                         modifier = Modifier.fillMaxWidth(),
-                        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        contentPadding = PaddingValues(horizontal = authoredChromeDp(12f), vertical = authoredChromeDp(4f)),
+                        horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f)),
                     ) {
                         if (ownStory != null) item(key = "own-story") {
                             MirrorStoryCardCell(ownStory, repository, referenceCreationInk = referenceHome, onClick = { onStory(ownStory) })
@@ -515,8 +529,8 @@ internal fun MirrorHome(
                         Modifier
                             .fillMaxWidth()
                             .horizontalScroll(rememberScrollState())
-                            .padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            .padding(start = authoredChromeDp(12f), end = authoredChromeDp(12f), top = authoredChromeDp(6f), bottom = authoredChromeDp(8f)),
+                        horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(6f)),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         MirrorChip(
@@ -595,7 +609,7 @@ internal fun MirrorHome(
             Box(
                 Modifier
                     .widthIn(max = maxW)
-                    .padding(horizontal = 12.dp),
+                    .padding(horizontal = authoredChromeDp(12f)),
             ) {
                 MirrorConversationRow(
                     row = if (row.id in typingIds) row.copy(typing = true) else row,
@@ -862,7 +876,8 @@ private fun MirrorHomeSearchHit(hit: MessageHit, modifier: Modifier, onOpen: () 
             Text(displayContent, color = BotanicalChrome.text, fontSize = 14.sp, lineHeight = 19.sp, maxLines = 3,
                 overflow = TextOverflow.Ellipsis)
         }
-        MirrorLucideIcon("LChevronRight", tint = BotanicalChrome.muted, modifier = Modifier.size(15.dp))
+        MirrorLucideIcon(if (LocalLayoutDirection.current == LayoutDirection.Rtl) "LChevronLeft" else "LChevronRight",
+            tint = BotanicalChrome.muted, modifier = Modifier.size(authoredChromeDp(15f)))
     }
 }
 
@@ -873,10 +888,10 @@ private fun MirrorHeaderIconButton(glyph: String, label: String, onClick: () -> 
     val pressed by interaction.collectIsPressedAsState()
     val focused by interaction.collectIsFocusedAsState()
     val reference = referenceMaterialActive()
-    val shape = if (reference) CircleShape else RoundedCornerShape(14.dp)
+    val shape = if (reference) CircleShape else RoundedCornerShape(authoredChromeDp(14f))
     Box(
         Modifier
-            .size(48.dp)
+            .size(maxOf(48.dp, authoredChromeDp(48f)))
             .clip(shape)
             .background(if (pressed || focused) BotanicalChrome.selectionLow else Color.Transparent)
             .then(if (focused) Modifier.border(1.dp, BotanicalChrome.accent, shape) else Modifier)
@@ -889,14 +904,14 @@ private fun MirrorHeaderIconButton(glyph: String, label: String, onClick: () -> 
         contentAlignment = Alignment.Center,
     ) {
         Box(
-            Modifier.size(40.dp).clip(shape)
+            Modifier.size(authoredChromeDp(40f)).clip(shape)
                 .background(if (reference) Color(0x20FFF1E9) else Color.Transparent),
             contentAlignment = Alignment.Center,
         ) {
             MirrorLucideIcon(
                 glyph,
                 tint = if (pressed || focused) BotanicalChrome.accent else BotanicalChrome.text,
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(authoredChromeDp(20f)),
                 description = label,
             )
         }
@@ -923,17 +938,17 @@ internal fun MirrorStoryCardCell(
         else -> "View stories by " + story.label
     }
     Column(
-        Modifier.width(ReferenceMeasure.storyWidth).clip(RoundedCornerShape(12.dp))
+        Modifier.width(inboxStoryCellWidth()).heightIn(min = 48.dp).clip(RoundedCornerShape(authoredChromeDp(12f)))
             .clickable(onClickLabel = actionLabel, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
             .semantics { contentDescription = actionLabel; if (story.badge > 0) stateDescription = if (story.badge == 1) "1 new update" else "${story.badge} new updates" },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
             Modifier
-                .size(width = ReferenceMeasure.storyWidth, height = ReferenceMeasure.storyHeight)
-                .clip(RoundedCornerShape(9.dp))
+                .size(width = authoredChromeDp(ReferenceMeasure.storyWidth.value), height = authoredChromeDp(ReferenceMeasure.storyHeight.value))
+                .clip(RoundedCornerShape(authoredChromeDp(9f)))
                 .border(
-                    width = if (creationOnly) 0.dp else 1.dp,
+                    width = if (creationOnly) 0.dp else authoredChromeDp(1f),
                     brush = SolidColor(
                         when {
                             creationOnly -> Color.Transparent
@@ -941,7 +956,7 @@ internal fun MirrorStoryCardCell(
                             else -> MirrorArt.Hairline
                         },
                     ),
-                    shape = RoundedCornerShape(9.dp),
+                    shape = RoundedCornerShape(authoredChromeDp(9f)),
                 )
                 .background(
                     when {
@@ -958,7 +973,7 @@ internal fun MirrorStoryCardCell(
                     else MirrorLucideIcon(
                         "LPlus",
                         tint = MirrorArt.Dim,
-                        modifier = Modifier.size(20.dp),
+                        modifier = Modifier.size(authoredChromeDp(20f)),
                         strokeWidth = 2.2f,
                     )
                 }
@@ -972,7 +987,7 @@ internal fun MirrorStoryCardCell(
                     sizeDp = if (story.authorPhoto == null) 30 else 44,
                     cornerDp = if (story.authorPhoto == null) 15 else 9,
                     photo = story.authorPhoto,
-                    avatarSubject = story.authorId,
+                    avatarSubject = story.authorId, opticalChrome = true,
                 )
             }
             val photo = story.photoStory
@@ -1002,25 +1017,25 @@ internal fun MirrorStoryCardCell(
                 Box(
                     Modifier
                         .align(Alignment.TopEnd)
-                        .padding(end = 4.dp, top = 4.dp)
-                        .heightIn(min = 15.dp)
-                        .widthIn(min = 15.dp)
+                        .padding(end = authoredChromeDp(4f), top = authoredChromeDp(4f))
+                        .heightIn(min = authoredChromeDp(15f))
+                        .widthIn(min = authoredChromeDp(15f))
                         .clip(CircleShape)
                         .background(BotanicalChrome.accent)
-                        .padding(horizontal = 4.dp),
+                        .padding(horizontal = authoredChromeDp(4f)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         if (story.badge > 9) "9+" else story.badge.toString(),
                         color = Color.White,
-                        fontSize = 9.sp,
+                        fontSize = authoredChromeSp(9f), maxLines = 1, softWrap = false,
                         fontWeight = FontWeight.Bold,
-                        lineHeight = 15.sp,
+                        lineHeight = authoredChromeSp(15f),
                     )
                 }
             }
         }
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(authoredChromeDp(4f)))
         Text(
             story.label,
             color = MirrorArt.Dim,
@@ -1037,24 +1052,30 @@ internal fun MirrorStoryCardCell(
 @Composable
 private fun MirrorAddStoryCell(onAdd: () -> Unit, referenceInk: Boolean) {
     Column(
-        Modifier.width(ReferenceMeasure.storyWidth).clip(RoundedCornerShape(12.dp))
+        Modifier.width(inboxStoryCellWidth()).heightIn(min = 48.dp).clip(RoundedCornerShape(authoredChromeDp(12f)))
             .clickable(onClickLabel = "Add story", role = androidx.compose.ui.semantics.Role.Button, onClick = onAdd),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
-            Modifier.size(width = ReferenceMeasure.storyWidth, height = ReferenceMeasure.storyHeight)
-                .clip(RoundedCornerShape(9.dp))
+            Modifier.size(width = authoredChromeDp(ReferenceMeasure.storyWidth.value), height = authoredChromeDp(ReferenceMeasure.storyHeight.value))
+                .clip(RoundedCornerShape(authoredChromeDp(9f)))
                 .background(if (referenceInk) InboxEditorialInk.storyTile else MirrorArt.Chip),
             contentAlignment = Alignment.Center,
         ) {
             if (referenceInk) InboxStoryAddInk()
-            else MirrorLucideIcon("LPlus", tint = MirrorArt.Text, modifier = Modifier.size(20.dp), strokeWidth = 2.2f)
+            else MirrorLucideIcon("LPlus", tint = MirrorArt.Text, modifier = Modifier.size(authoredChromeDp(20f)), strokeWidth = 2.2f)
         }
-        Spacer(Modifier.height(4.dp))
-        Text("Add story", color = MirrorArt.Dim, fontSize = 10.5.sp, lineHeight = 13.sp, maxLines = 2,
+        Spacer(Modifier.height(authoredChromeDp(4f)))
+        Text("Add story", color = MirrorArt.Dim, fontSize = authoredChromeSp(10.5f), lineHeight = authoredChromeSp(13f), softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
     }
 }
+
+/** Content text follows the real font converter. Reserve a short name even when
+ * the stable-size story artwork is smaller than a native touch target. */
+@Composable
+private fun inboxStoryCellWidth(): Dp = maxOf(48.dp, authoredChromeDp(ReferenceMeasure.storyWidth.value),
+    with(LocalDensity.current) { 10.5.sp.toDp() * 4.5f })
 
 /** Quiet painted cloth behind the native controls; no change to physical hit bounds. */
 internal object InboxEditorialInk {
@@ -1072,9 +1093,9 @@ internal object InboxEditorialInk {
 internal fun inboxFilterPaintInset(heightPx: Float, requestedPx: Float): Float =
     requestedPx.coerceIn(0f, (heightPx * .15f).coerceAtLeast(0f))
 
-private fun Modifier.inboxFilterPaint(editorial: Boolean, fill: Color): Modifier =
+private fun Modifier.inboxFilterPaint(editorial: Boolean, fill: Color, insetAtRest: Dp): Modifier =
     if (!editorial) background(fill) else drawWithCache {
-        val inset = inboxFilterPaintInset(size.height, 7.dp.toPx())
+        val inset = inboxFilterPaintInset(size.height, insetAtRest.toPx())
         val height = size.height - 2f * inset
         val radius = minOf(size.width, height) / 2f
         onDrawBehind {
@@ -1085,10 +1106,28 @@ private fun Modifier.inboxFilterPaint(editorial: Boolean, fill: Color): Modifier
 @Composable
 private fun InboxStoryAddInk() {
     Box(
-        Modifier.size(22.dp).clip(CircleShape).background(InboxEditorialInk.storyDisc),
+        Modifier.size(authoredChromeDp(22f)).clip(CircleShape).background(InboxEditorialInk.storyDisc),
         contentAlignment = Alignment.Center,
     ) {
-        MirrorLucideIcon("LPlus", tint = InboxEditorialInk.storyPlus, modifier = Modifier.size(15.dp), strokeWidth = 1.8f)
+        MirrorLucideIcon("LPlus", tint = InboxEditorialInk.storyPlus, modifier = Modifier.size(authoredChromeDp(15f)), strokeWidth = 1.8f)
+    }
+}
+
+/** A short label still gets a real target. Its painted pill is independent of that target. */
+@Composable
+private fun InboxFilterControl(
+    active: Boolean, editorial: Boolean, fill: Color, onClick: () -> Unit,
+    content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit,
+) {
+    val shape = RoundedCornerShape(authoredChromeDp(14f))
+    Box(Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).clip(shape)
+        .semantics { selected = active }
+        .clickable(role = Role.Button, onClick = onClick), contentAlignment = Alignment.Center) {
+        Row(Modifier.heightIn(min = authoredChromeDp(48f)).clip(shape)
+            .inboxFilterPaint(editorial, fill, authoredChromeDp(7f))
+            .padding(horizontal = authoredChromeDp(11f), vertical = authoredChromeDp(5f)),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(6f)), content = content)
     }
 }
 
@@ -1109,41 +1148,32 @@ private fun MirrorChip(label: String, active: Boolean, onClick: () -> Unit, coun
         else -> BotanicalChrome.muted
     }
 
-    Row(
-        Modifier
-            .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .inboxFilterPaint(editorial, fill)
-            .semantics { selected = active }
-            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
-            .padding(horizontal = 11.dp, vertical = 5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
+    InboxFilterControl(active, editorial, fill, onClick) {
         if (count > 0) {
             // web idle count bubble: h-[15px] min-w-[15px] px-1 bg-white/10 text-[9px] bold TextSoft
             Box(
                 Modifier
-                    .heightIn(min = 15.dp)
-                    .widthIn(min = 15.dp)
+                    .heightIn(min = authoredChromeDp(15f))
+                    .widthIn(min = authoredChromeDp(15f))
                     .clip(CircleShape)
                     .background(if (editorial) InboxEditorialInk.counter else MirrorArt.White10)
-                    .padding(horizontal = 4.dp),
+                    .padding(horizontal = authoredChromeDp(4f)),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     if (count > 99) "99+" else count.toString(),
                     color = ink,
-                    fontSize = 9.sp,
+                    fontSize = authoredChromeSp(9f), softWrap = false, maxLines = 1,
                     fontWeight = FontWeight.Bold,
-                    lineHeight = 15.sp,
+                    lineHeight = authoredChromeSp(15f),
                 )
             }
         }
         Text(
             label,
             color = ink,
-            fontSize = 12.sp,
+            fontSize = authoredChromeSp(12f), lineHeight = authoredChromeLineHeight(androidx.compose.material3.LocalTextStyle.current),
+            maxLines = 1, softWrap = false,
             fontWeight = FontWeight.Medium,
         )
     }
@@ -1166,17 +1196,7 @@ private fun MirrorFolderChipCell(folder: MirrorFolderChip, active: Boolean, onCl
         else -> BotanicalChrome.muted
     }
 
-    Row(
-        Modifier
-            .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .inboxFilterPaint(editorial, fill)
-            .semantics { selected = active }
-            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
-            .padding(horizontal = 11.dp, vertical = 5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
+    InboxFilterControl(active, editorial, fill, onClick) {
         Text(folder.emoji, fontSize = 14.sp)
         Text(
             folder.name,
@@ -1190,19 +1210,19 @@ private fun MirrorFolderChipCell(folder: MirrorFolderChip, active: Boolean, onCl
         if (folder.count > 0) {
             Box(
                 Modifier
-                    .heightIn(min = 15.dp)
-                    .widthIn(min = 15.dp)
+                    .heightIn(min = authoredChromeDp(15f))
+                    .widthIn(min = authoredChromeDp(15f))
                     .clip(CircleShape)
                     .background(if (editorial) InboxEditorialInk.counter else if (active) BotanicalChrome.selectionLow else MirrorArt.White7)
-                    .padding(horizontal = 4.dp),
+                    .padding(horizontal = authoredChromeDp(4f)),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     if (folder.count > 99) "99+" else folder.count.toString(),
                     color = ink,
-                    fontSize = 9.sp,
+                    fontSize = authoredChromeSp(9f), softWrap = false, maxLines = 1,
                     fontWeight = FontWeight.Bold,
-                    lineHeight = 15.sp,
+                    lineHeight = authoredChromeSp(15f),
                 )
             }
         }
@@ -1227,62 +1247,68 @@ private fun MirrorConversationRow(
 ) {
     val haptics = LocalHapticFeedback.current
     val hasUnread = row.unread > 0 || row.manualUnread
-    // swipe state (web SWIPE_REVEAL_PX 112 / SWIPE_OPEN_THRESHOLD_PX 56).
-    // Plain offset state + a state-driven settle spring: no suspend calls
-    // inside the drag lambda (it is not a coroutine context).
-    val density = LocalDensity.current
-    val revealPx = with(density) { 112.dp.toPx() }
-    val openThresholdPx = with(density) { 56.dp.toPx() }
+    // Logical negative offset means "expose the trailing edge" in both directions.
+    // Settle the same offset the finger moved, not a spring that trails the finger.
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    var railWidthPx by remember(row.id) { androidx.compose.runtime.mutableIntStateOf(0) }
+    val revealPx = railWidthPx.toFloat()
     var dragOffsetPx by remember(row.id) { androidx.compose.runtime.mutableFloatStateOf(0f) }
     var dragging by remember(row.id) { mutableStateOf(false) }
     var swipeOpen by remember(row.id) { mutableStateOf(false) }
+    var settleRevision by remember(row.id) { androidx.compose.runtime.mutableIntStateOf(0) }
     val still = app.pulse.ui.LocalPulseReducedMotion.current
-    val settle by androidx.compose.animation.core.animateFloatAsState(
-        targetValue = when {
-            dragging -> dragOffsetPx
-            swipeOpen -> -revealPx
-            else -> 0f
-        },
-        animationSpec = if (still) androidx.compose.animation.core.snap() else MirrorMotion.snappy(),
-        label = "swipeSettle",
-    )
-    val dragX = if (dragging) dragOffsetPx else settle
-    val chipsVisible = swipeOpen && (onPin != null || onArchive != null)
+    LaunchedEffect(revealPx, dragging, swipeOpen, settleRevision, still) {
+        if (!dragging) {
+            val target = if (swipeOpen) -revealPx else 0f
+            if (still || dragOffsetPx == target) dragOffsetPx = target
+            else androidx.compose.animation.core.animate(dragOffsetPx, target, animationSpec = MirrorMotion.snappy()) { value, _ ->
+                if (!dragging) dragOffsetPx = value.coerceIn(-revealPx, 0f)
+            }
+        }
+    }
+    val chipsAvailable = swipeOpen && !dragging && revealPx > 0f &&
+        -dragOffsetPx >= revealPx - 1f && (onPin != null || onArchive != null)
     Box(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp)),
     ) {
-        // swipe-left glass action chips (web L230-296): Pin/Unpin + Archive
-        if (chipsVisible) {
+        // Measure the actual action labels even when closed. Paint only the strip the row exposes.
+        if (onPin != null || onArchive != null) {
             Row(
                 Modifier
                     .align(Alignment.CenterEnd)
-                    .padding(end = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    .onSizeChanged { railWidthPx = it.width }
+                    .drawWithContent {
+                        val exposed = (-dragOffsetPx).coerceIn(0f, size.width)
+                        if (exposed > 0f) clipRect(left = if (rtl) 0f else size.width - exposed,
+                            right = if (rtl) exposed else size.width) { this@drawWithContent.drawContent() }
+                    }
+                    .then(if (chipsAvailable) Modifier else Modifier.clearAndSetSemantics {})
+                    .padding(end = authoredChromeDp(8f)),
+                horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(6f)),
             ) {
                 if (onPin != null) {
                     Column(
                         Modifier
-                            .size(48.dp)
+                            .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                             .clip(RoundedCornerShape(14.dp))
                             .background(MirrorArt.Chip)
                             .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(14.dp))
-                            .clickable {
+                            .clickable(enabled = chipsAvailable) {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 swipeOpen = false
                                 dragging = false
-                                dragOffsetPx = 0f
                                 onPin()
                             },
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        MirrorLucideIcon(if (row.pinned) "LPinOff" else "LPin", tint = MirrorArt.Accent2, modifier = Modifier.size(17.dp))
+                        MirrorLucideIcon(if (row.pinned) "LPinOff" else "LPin", tint = MirrorArt.Accent2, modifier = Modifier.size(authoredChromeDp(17f)))
                         Text(
                             if (row.pinned) "Unpin" else "Pin",
                             color = MirrorArt.Dim,
-                            fontSize = 9.sp,
+                            fontSize = 9.sp, maxLines = 1, softWrap = false,
                             fontWeight = FontWeight.SemiBold,
                         )
                     }
@@ -1290,25 +1316,24 @@ private fun MirrorConversationRow(
                 if (onArchive != null) {
                     Column(
                         Modifier
-                            .size(48.dp)
+                            .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                             .clip(RoundedCornerShape(14.dp))
                             .background(MirrorArt.Chip)
                             .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(14.dp))
-                            .clickable {
+                            .clickable(enabled = chipsAvailable) {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 swipeOpen = false
                                 dragging = false
-                                dragOffsetPx = 0f
                                 onArchive()
                             },
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        MirrorLucideIcon("LArchive", tint = MirrorArt.Accent2, modifier = Modifier.size(17.dp))
+                        MirrorLucideIcon("LArchive", tint = MirrorArt.Accent2, modifier = Modifier.size(authoredChromeDp(17f)))
                         Text(
                             "Archive",
                             color = MirrorArt.Dim,
-                            fontSize = 9.sp,
+                            fontSize = 9.sp, maxLines = 1, softWrap = false,
                             fontWeight = FontWeight.SemiBold,
                         )
                     }
@@ -1318,23 +1343,25 @@ private fun MirrorConversationRow(
         Row(
             Modifier
                 .fillMaxWidth()
-                .offset { androidx.compose.ui.unit.IntOffset(dragX.roundToInt(), 0) }
-                .pointerInput(row.id) {
+                .offset { androidx.compose.ui.unit.IntOffset(dragOffsetPx.roundToInt(), 0) }
+                .pointerInput(row.id, rtl, railWidthPx) {
+                    if (revealPx <= 0f) return@pointerInput
                     detectHorizontalDragGestures(
+                        onDragStart = { dragging = true },
                         onDragEnd = {
-                            val opened = -dragOffsetPx >= openThresholdPx
-                            swipeOpen = opened
+                            swipeOpen = -dragOffsetPx >= revealPx / 2f
                             dragging = false
-                            dragOffsetPx = 0f
+                            settleRevision++
                         },
                         onDragCancel = {
                             dragging = false
-                            dragOffsetPx = 0f
+                            settleRevision++
                         },
                     ) { change, dragAmount ->
                         change.consume()
                         dragging = true
-                        dragOffsetPx = (dragOffsetPx + dragAmount).coerceIn(-revealPx, 0f)
+                        val towardEnd = if (rtl) -dragAmount else dragAmount
+                        dragOffsetPx = (dragOffsetPx + towardEnd).coerceIn(-revealPx, 0f)
                     }
                 }
                 .clip(RoundedCornerShape(16.dp))
@@ -1342,10 +1369,9 @@ private fun MirrorConversationRow(
                 .combinedClickable(
                     onClick = {
                         if (swipeOpen) {
-                            // web L193: a tap on an open row closes the tray
+                            // A tap on the shifted row closes the tray.
                             swipeOpen = false
                             dragging = false
-                            dragOffsetPx = 0f
                         } else {
                             onOpen()
                         }
@@ -1356,10 +1382,10 @@ private fun MirrorConversationRow(
                     contentDescription = if (row.isGroup) "Open group ${row.title}" else "Open chat with ${row.title}"
                     if (hasUnread) stateDescription = if (row.unread > 0) "${row.unread} unread" else "Marked unread"
                 }
-                .heightIn(min = 70.dp)
-                .padding(start = 2.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
+                .heightIn(min = maxOf(48.dp, authoredChromeDp(70f)))
+                .padding(start = authoredChromeDp(2f), end = authoredChromeDp(4f), top = authoredChromeDp(10f), bottom = authoredChromeDp(10f)),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(12f)),
         ) {
             MirrorAvatar(
                 name = row.title,
@@ -1371,7 +1397,7 @@ private fun MirrorConversationRow(
                 sizeDp = 50,
                 cornerDp = 25,
                 photo = if (row.isGroup) row.groupPhoto else row.avatarPath,
-                avatarSubject = row.avatarSubject,
+                avatarSubject = row.avatarSubject, opticalChrome = true,
             )
             InboxConversationContent(row, Modifier.weight(1f))
         }

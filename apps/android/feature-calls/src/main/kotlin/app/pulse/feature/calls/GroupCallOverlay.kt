@@ -1,5 +1,6 @@
 package app.pulse.feature.calls
 
+import app.pulse.ui.pulseAuthoredChromeDp
 import app.pulse.ui.PulseIcons
 import app.pulse.ui.pulseInkOnAccent
 import app.pulse.ui.seasonalCallSelection
@@ -44,7 +45,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.ui.platform.LocalDensity
 import app.pulse.ui.LocalPulseHighContrast
 import app.pulse.ui.LocalPulseUiTheme
 import androidx.compose.ui.Alignment
@@ -110,49 +110,43 @@ fun GroupCallOverlay(vm: GroupCallViewModel) {
             .semantics { contentDescription = "Group call" },
     ) {
         val auxiliaryHeight = (maxHeight * .40f).coerceIn(68.dp, 205.dp)
-        val compact = maxWidth < 330.dp || LocalDensity.current.fontScale >= 1.3f
         Column(Modifier.fillMaxSize()) {
             val headerCopy: @Composable (Modifier) -> Unit = { modifier ->
-                Column(modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Column(modifier, verticalArrangement = Arrangement.spacedBy(pulseAuthoredChromeDp(3f))) {
                     Text(snapshot.title.ifBlank { "Group call" }, color = Color.White,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = authoredCallChromeStyle(MaterialTheme.typography.titleMedium),
+                        softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.semantics { heading() })
                     Text(groupStatusLine(snapshot), color = Color(0xFFE0D9D8),
-                        style = MaterialTheme.typography.bodySmall)
+                        style = authoredCallChromeStyle(MaterialTheme.typography.bodySmall),
+                        softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             val memberCount: @Composable () -> Unit = {
                 val count = snapshot.members.size
                 Row(
-                    Modifier.clip(RoundedCornerShape(10.dp)).background(Color(0x1AFFFFFF))
-                        .padding(horizontal = 9.dp, vertical = 5.dp)
+                    Modifier.clip(RoundedCornerShape(pulseAuthoredChromeDp(10f))).background(Color(0x1AFFFFFF))
+                        .padding(horizontal = pulseAuthoredChromeDp(9f), vertical = pulseAuthoredChromeDp(5f))
                         .semantics { contentDescription = if (count > 0) "Participants: $count" else "Loading participants" },
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(5.dp),
                 ) {
                     Icon(PulseIcons.Users, contentDescription = null, tint = Color.White,
-                        modifier = Modifier.size(15.dp))
+                        modifier = Modifier.size(pulseAuthoredChromeDp(15f)))
                     Text(if (count > 0) count.toString() else "…", color = Color.White,
-                        style = MaterialTheme.typography.labelMedium,
+                        style = authoredCallChromeStyle(MaterialTheme.typography.labelMedium),
+                        softWrap = false, maxLines = 1,
                         modifier = Modifier.clearAndSetSemantics {})
                 }
             }
 
             Column(Modifier.weight(1f)) {
                 // Header and the grid retain real participant media; the grid independently scrolls.
-                if (compact) {
-                    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                        verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        headerCopy(Modifier.fillMaxWidth())
-                        memberCount()
-                    }
-                } else {
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically) {
-                        headerCopy(Modifier.weight(1f))
-                        memberCount()
-                    }
+                Row(Modifier.fillMaxWidth().padding(horizontal = pulseAuthoredChromeDp(16f), vertical = pulseAuthoredChromeDp(12f)),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    headerCopy(Modifier.weight(1f))
+                    memberCount()
                 }
                 Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 14.dp)) {
                     val error = snapshot.error
@@ -459,63 +453,45 @@ private fun BannerRow(
 ) {
     val scheme = MaterialTheme.colorScheme
     val signal = if (LocalPulseUiTheme.current.isSeasonal) scheme.primary else PulsePalette.Emerald
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(pulseAuthoredChromeDp(16f))
     val raised = LocalPulseHighContrast.current
     val ignore: @Composable () -> Unit = {
         TextButton(onClick = onIgnore, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(ignoreLabel, color = scheme.onSurface)
+            Text(ignoreLabel, color = scheme.onSurface,
+                style = authoredCallChromeStyle(MaterialTheme.typography.labelLarge), softWrap = false, maxLines = 1)
         }
     }
     val join: @Composable () -> Unit = {
         Button(onClick = onJoin,
             colors = ButtonDefaults.buttonColors(containerColor = signal, contentColor = pulseInkOnAccent(signal)),
             modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = joinDescription }) {
-            Text(actionLabel)
+            Text(actionLabel, style = authoredCallChromeStyle(MaterialTheme.typography.labelLarge),
+                softWrap = false, maxLines = 1)
         }
     }
-    Surface(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
+    Surface(modifier = Modifier.fillMaxWidth().padding(horizontal = pulseAuthoredChromeDp(12f), vertical = pulseAuthoredChromeDp(4f))
         .border(if (raised) 2.dp else 1.dp, scheme.outline, shape), shape = shape, color = scheme.surface) {
-        BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)) {
-            val fontScale = LocalDensity.current.fontScale
-            val availableWidth = maxWidth
-            val stack = availableWidth < 355.dp || fontScale > 1.15f
-            val stackActions = availableWidth < 240.dp || fontScale >= 1.6f
-            val copy: @Composable (Modifier) -> Unit = { layout ->
-                Row(layout, verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (fontScale <= 1.40f) {
-                        Box(Modifier.size(36.dp).background(scheme.primaryContainer, CircleShape),
-                            contentAlignment = Alignment.Center) {
-                            Icon(PulseIcons.Phone, null, tint = scheme.onPrimaryContainer, modifier = Modifier.size(18.dp))
-                        }
-                    }
-                    Column(Modifier.weight(1f)) {
-                        Text(headline, color = scheme.onSurface, style = MaterialTheme.typography.titleSmall,
-                            maxLines = 3, overflow = TextOverflow.Ellipsis)
-                        if (subtitle.isNotBlank()) {
-                            Text(subtitle, color = scheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall,
-                                maxLines = 3, overflow = TextOverflow.Ellipsis)
-                        }
+        Row(Modifier.fillMaxWidth().padding(horizontal = pulseAuthoredChromeDp(12f), vertical = pulseAuthoredChromeDp(4f)),
+            verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.size(pulseAuthoredChromeDp(36f)).background(scheme.primaryContainer, CircleShape),
+                    contentAlignment = Alignment.Center) {
+                    Icon(PulseIcons.Phone, null, tint = scheme.onPrimaryContainer, modifier = Modifier.size(pulseAuthoredChromeDp(18f)))
+                }
+                Column(Modifier.weight(1f)) {
+                    Text(headline, color = scheme.onSurface,
+                        style = authoredCallChromeStyle(MaterialTheme.typography.titleSmall),
+                        softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (subtitle.isNotBlank()) {
+                        Text(subtitle, color = scheme.onSurfaceVariant,
+                            style = authoredCallChromeStyle(MaterialTheme.typography.bodySmall),
+                            softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }
-            if (stack) {
-                Column(Modifier.fillMaxWidth()) {
-                    copy(Modifier.fillMaxWidth().padding(top = 7.dp))
-                    if (stackActions) {
-                        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) { ignore(); join() }
-                    } else {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.End) { ignore(); join() }
-                    }
-                }
-            } else {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    copy(Modifier.weight(1f))
-                    ignore()
-                    join()
-                }
-            }
+            ignore()
+            join()
         }
     }
 }

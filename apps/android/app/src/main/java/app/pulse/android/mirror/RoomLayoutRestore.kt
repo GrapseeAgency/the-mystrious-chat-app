@@ -29,3 +29,31 @@ internal fun roomLayoutRestoreDecision(
 /** Use the tail if already at the end. Never persist a feed index, which shifts with Dynamic Type. */
 internal fun roomVisibleReadingAnchor(tailReached: Boolean, visibleIds: List<String>, eligible: Set<String>): String? =
     if (tailReached) null else visibleIds.firstOrNull(eligible::contains)
+
+
+/** Only independent top-level overlays; no saved subroute data, callback or edit. */
+internal enum class SavedShellOverlay { Settings, Updates }
+
+internal sealed interface ShellOverlayRestoreDecision {
+    data object Wait : ShellOverlayRestoreDecision
+    data object Discard : ShellOverlayRestoreDecision
+    data class Open(val page: SavedShellOverlay) : ShellOverlayRestoreDecision
+}
+
+internal fun shellOverlayRestoreDecision(
+    savedPage: String?,
+    savedOwner: String?,
+    viewer: String?,
+    attachedViewer: String?,
+    accountAttached: Boolean,
+    readingEnabled: Boolean,
+    foreground: Boolean,
+    roomActive: Boolean,
+    newerIntent: Boolean,
+): ShellOverlayRestoreDecision {
+    if (viewer.isNullOrBlank() || viewer != attachedViewer || !accountAttached || !readingEnabled || !foreground)
+        return ShellOverlayRestoreDecision.Wait
+    if (roomActive || newerIntent || savedOwner != viewer) return ShellOverlayRestoreDecision.Discard
+    val page = SavedShellOverlay.entries.firstOrNull { it.name == savedPage } ?: return ShellOverlayRestoreDecision.Discard
+    return ShellOverlayRestoreDecision.Open(page)
+}

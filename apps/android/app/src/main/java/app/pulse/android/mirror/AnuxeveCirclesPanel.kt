@@ -1,9 +1,19 @@
 package app.pulse.android.mirror
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.MeasurePolicy
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -160,7 +170,8 @@ internal fun AnuxeveCirclesPanel(
                 onDismissRequest = { review = null },
                 title = { Text("Save story audience?") },
                 text = {
-                    Text("Default for new stories: $label. Adding ${(after - before).size} and removing ${(before - after).size} close friends. These membership changes also affect active close-friends stories.")
+                    Text("Default for new stories: $label. Adding ${(after - before).size} and removing ${(before - after).size} close friends. These membership changes also affect active close-friends stories.",
+                        modifier = Modifier.verticalScroll(rememberScrollState()))
                 },
                 confirmButton = { TextButton(onClick = { review = null; save(request) }) { Text("Save audience") } },
                 dismissButton = { TextButton(onClick = { review = null }) { Text("Keep editing") } },
@@ -190,9 +201,9 @@ internal fun AnuxeveCirclesPanel(
             }
             Text("Close friends · ${selected.size}/100", color = MirrorArt.Text)
             if (shown != null) selected.forEach { peer ->
-                Row {
-                    Text(peer.displayName(), modifier = Modifier.weight(1f).padding(top = 12.dp), color = MirrorArt.Text)
-                    TextButton(onClick = { selected = selected.filterNot { it.id == peer.id } }, enabled = editable) { Text("Remove") }
+                CirclePeerActionRow(peer.displayName()) {
+                    TextButton(onClick = { selected = selected.filterNot { it.id == peer.id } }, enabled = editable,
+                        modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) { Text("Remove") }
                 }
             }
             OutlinedTextField(value = search, onValueChange = {
@@ -201,12 +212,12 @@ internal fun AnuxeveCirclesPanel(
             TextButton(onClick = { startPage() }, enabled = !busy) { Text("Search") }
             if (shown != null) {
                 shown.candidates.filter { p -> selected.none { it.id == p.id } }.forEach { peer ->
-                    Row {
-                        Text(peer.displayName(), modifier = Modifier.weight(1f).padding(top = 12.dp), color = MirrorArt.Text)
+                    CirclePeerActionRow(peer.displayName()) {
                         TextButton(onClick = {
                             if (visible() && page === shown && !busy && selected.size < 100 &&
                                 selected.none { it.id == peer.id }) selected = selected + peer
-                        }, enabled = editable && selected.size < 100) { Text("Add") }
+                        }, enabled = editable && selected.size < 100,
+                            modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) { Text("Add") }
                     }
                 }
                 shown.nextCursor?.let { cursor ->
@@ -228,4 +239,39 @@ internal fun AnuxeveCirclesPanel(
             }, enabled = !busy) { Text("Discard draft and reload saved settings") }
         }
     }
+}
+
+
+/** Measured identity before a real member action; fit determines reflow, not a type/width guess. */
+internal fun circlePeerActionMeasure(labelPx: Int, gapDp: Dp) = MeasurePolicy { children, viewport ->
+    val width = if (viewport.hasBoundedWidth) viewport.maxWidth else viewport.constrainWidth(440.dp.roundToPx())
+    val gap = gapDp.roundToPx()
+    val action = children[1].measure(Constraints(maxWidth = width, maxHeight = viewport.maxHeight))
+    val inlineLabel = (width - action.width - gap).coerceAtLeast(0)
+    val below = labelPx > inlineLabel
+    val labelWidth = if (below) width else inlineLabel
+    val label = children[0].measure(Constraints(
+        minWidth = labelWidth, maxWidth = labelWidth,
+        maxHeight = if (below && viewport.hasBoundedHeight)
+            (viewport.maxHeight - action.height - gap).coerceAtLeast(0) else viewport.maxHeight,
+    ))
+    val h = viewport.constrainHeight(if (below) label.height + gap + action.height else maxOf(label.height, action.height))
+    layout(width, h) {
+        label.placeRelative(0, if (below) 0 else ((action.height - label.height) / 2).coerceAtLeast(0))
+        action.placeRelative(width - action.width,
+            if (below) minOf(label.height + gap, (h - action.height).coerceAtLeast(0))
+            else ((label.height - action.height) / 2).coerceAtLeast(0))
+    }
+}
+
+@Composable
+private fun CirclePeerActionRow(label: String, action: @Composable () -> Unit) {
+    val style = LocalTextStyle.current
+    val labelPx = rememberTextMeasurer().measure(AnnotatedString(label), style, softWrap = false, maxLines = 1).size.width
+    val gap = authoredChromeDp(6f)
+    val policy = remember(labelPx, gap) { circlePeerActionMeasure(labelPx, gap) }
+    Layout(modifier = Modifier.fillMaxWidth(), measurePolicy = policy, content = {
+        Text(label, style = style, color = MirrorArt.Text)
+        Box { action() }
+    })
 }

@@ -1,0 +1,507 @@
+{
+  "additive_stages": {
+    "API": {
+      "changes": [
+        [
+          "import app.pulse.protocol.validateSavedState",
+          "import app.pulse.protocol.checkedAsDetail\nimport app.pulse.protocol.validateSavedState"
+        ],
+        [
+          "    suspend fun readUpdateThread(owner:",
+          "    suspend fun readDiscussionPost(root:String):PulseResult<app.pulse.protocol.UpdateNote> {\n        require(root.matches(Regex(\"[A-Za-z0-9_-]{1,128}\")))\n        return get(\"/api/v2/updates/posts/\"+root,fresh=true){raw->PulseJson.decodeFromString(app.pulse.protocol.UpdateNote.serializer(),raw).checkedAsDetail(root)}\n    }\n    suspend fun readUpdateThread(owner:"
+        ]
+      ],
+      "expectedBaseBlob": "6636546cbc5b995aeb66f28cdd44fbc57d1182a6",
+      "path": "apps/android/data/src/main/kotlin/app/pulse/data/remote/PulseApi.kt",
+      "verifiedUpstreamAdditions": "6bb71a26f9e7885770b06de392e840f0ed7d2b88"
+    },
+    "Impl": {
+      "changes": [
+        [
+          "    override suspend fun stories(): Result<List<StoryGroup>> {",
+          "    override suspend fun stories(): Result<List<StoryGroup>> = readStoriesPage(allowRetainedRail=true)\n    override suspend fun liveUpdatesStories(): Result<List<StoryGroup>> = readStoriesPage(allowRetainedRail=false)\n    private suspend fun readStoriesPage(allowRetainedRail:Boolean): Result<List<StoryGroup>> {"
+        ],
+        [
+          "                    storySnapshots.cached(ticket)",
+          "                    if(allowRetainedRail) storySnapshots.cached(ticket) else null"
+        ],
+        [
+          "            override suspend fun readUpdateThread(request:",
+          "            override suspend fun readDiscussionPost(root:String)=use{it.readDiscussionPost(root)}\n            override suspend fun readUpdateThread(request:"
+        ]
+      ],
+      "expectedBaseBlob": "fec4359761087fcee25bd13562ce8aa9dbded0dc",
+      "path": "apps/android/data/src/main/kotlin/app/pulse/data/repository/PulseRepositoryImpl.kt",
+      "verifiedUpstreamAdditions": "2c5acbe3d1b111cfea7a583a91eea22766634f5b"
+    },
+    "Repo": {
+      "changes": [
+        [
+          "    suspend fun readUpdateThread(request:",
+          "    suspend fun readDiscussionPost(root:String):Result<app.pulse.protocol.UpdateNote> = Result.failure(IllegalStateException(\"Post detail unavailable.\"))\n    suspend fun readUpdateThread(request:"
+        ],
+        [
+          "    suspend fun stories(): Result<List<StoryGroup>>",
+          "    /** Updates explicitly requests a live feed; an offline rail snapshot is not a successful refresh. */\n    suspend fun liveUpdatesStories(): Result<List<StoryGroup>> = Result.failure(IllegalStateException(\"Live stories unavailable.\"))\n    suspend fun stories(): Result<List<StoryGroup>>"
+        ]
+      ],
+      "expectedBaseBlob": "059f294cbf404d24ea83881e97cc2c9ccf738dde",
+      "path": "apps/android/domain/src/main/kotlin/app/pulse/domain/repository/PulseRepository.kt",
+      "verifiedUpstreamAdditions": "6303df50499a7495aa9ec0f335b7496e9859975b"
+    }
+  },
+  "authorizationStatus": "APPROVED_CURRENT_EXACT_QA_SCOPE",
+  "candidateFingerprint": "24a03721804b649636e572c0d36dc1fdf1f1e8c778a16ea76f14f4855fe8410d",
+  "candidateParent": "44430a6a32a86829d581af6ac29a437230235325",
+  "changed_path_preimages": {
+    "apps/android/app/src/main/java/app/pulse/android/AnuxeveProtectedOnboarding.kt": "66e5fecd7fe2f2b4a04b26e91240e581d7c81c02",
+    "apps/android/app/src/main/java/app/pulse/android/MainActivity.kt": "62a5d6de00e2797560530c154f9e06e9a244d342",
+    "apps/android/app/src/main/java/app/pulse/android/OnboardingScreen.kt": "5446cd476123d4d67150dc65c647e5744a394e8e",
+    "apps/android/app/src/main/java/app/pulse/android/ShareInSheet.kt": "161a441643d2d5006ec6d074d6d8a27bb5f79bd1",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/AnuxeveCirclesPanel.kt": "ecfb08fe790a0f3061e64f9867edbf61564468fc",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/AnuxeveMembershipPanel.kt": "d1d69db6a388b344558ddee2785dc5e7f1046099",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/AnuxeveSecurityPanel.kt": "81a89c40ba761f2751031f1c0ae1d9153e177518",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorContacts.kt": "73c7ea272e0cfb9014dac98010310d7685636a29",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorDock.kt": "25c652e9052986828da67b8c5c02e7ce1abfd899",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorEmoji.kt": "7fd70adb03bcaed733c8670f95809be7dc4b413a",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorExtras.kt": "865cf7c826e9deac486f1bba3113b2880472c6a6",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorGroupManager.kt": "46c264748188d697adfa81b7d4dee50c06b80c41",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorHome.kt": "b4dfee661e114740e33b2791a190003b8cfd4456",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorNotifications.kt": "d8fc6bd55f07190068bcb0c03dbbc661708ee3c3",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorProfile.kt": "c5124cbf7d9bc93c8cfff7c3a310cc081ffc67c7",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorProfileExtras.kt": "86f99ae22468da9aa9b2429450702c5872983047",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoom.kt": "1deb1986268c0f3191afe75e78cb4c28e837b0e4",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomActions.kt": "9dcb6f43e223042d7a9b08be68c928f4dc59b882",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomBoard.kt": "1822f3fd8e0aaf2356a9ee6049e61a28b222b251",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomCards.kt": "93dd02f796ee2e0bcd9a6c124e35142b0fe6df14",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomInfoPage.kt": "a4a8a8e3f492db0db573d98deb7e95d56da31b76",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomLive.kt": "918264d724bac4fe5f537fa526cb306661dcac37",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomThemeComparison.kt": "9a047143dd31c3144f368a66aa8894099476ff8b",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomTools.kt": "a924eab64a67507d3ad2a4a10f77e311b4b184ef",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoot.kt": "533fd3b31a51c1e19ea7465489c0ed302838cece",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorSettings.kt": "f0b422c3752419ac8261f2d5dfcba927723d1899",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorSpotlight.kt": "c4944ba804c346d6a3f82b0523fd33189b637b1b",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorSubPages.kt": "41fd9a844b27a2caa4a77a17b4cc3ec1c771943d",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorUserPage.kt": "6be7151ad361432c7b7add33a5317c315636e964",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/NativePhoneDesign.kt": "b15abd13edaa1f0931c72c781f344fd08139b4e2",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/RoomLayoutRestore.kt": "5dd2e2aed0c99e64faefc1df483adc666616b10a",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesReader.kt": "27fc8d9fd21dc0c0bd47b37ae51ebb849bd28658",
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineDemoMode.kt": "2aa9e3696f8ab2aa592e79b77e7ff3f52842041f",
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineProfileStudio.kt": "83615217480a1e4c7b27884166b0dbe660744c4a",
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineStoryStudio.kt": "f727e26c0fb0eca7eacf6caba5474e5d7de844c1",
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineTreeGallery.kt": "0068f59cc2ebd14cb5272c33773983c24df07539",
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineVideoStoryStudio.kt": "3017d59be23ccdd1b9f430c448a2ebf22ea30b1a",
+    "apps/android/feature-calls/src/main/kotlin/app/pulse/feature/calls/CallOverlay.kt": "d367675b33c5895ac6edc90a85286098ca601831",
+    "apps/android/feature-calls/src/main/kotlin/app/pulse/feature/calls/GroupCallOverlay.kt": "072bc732777be92188251fd012590118df838738",
+    "apps/android/feature-chat/src/main/kotlin/app/pulse/feature/chat/Wave6Surfaces.kt": "ce3df3b45327eee343cb3ea1100c2a3b413ee5ca",
+    "apps/android/feature-stories/src/main/kotlin/app/pulse/feature/stories/StorySoundScore.kt": "2b0369105b6fae444991ebdc26964de2c102014c",
+    "apps/android/feature-voice/src/main/kotlin/app/pulse/feature/voice/ui/SpaceScreen.kt": "cddb7fd46c6e309add2468f6629e6e6173669536",
+    "apps/android/feature-voice/src/main/kotlin/app/pulse/feature/voice/ui/StageScreen.kt": "12181438671e830fe216d724797dc68488ed0e3b",
+    "apps/android/feature-voice/src/main/kotlin/app/pulse/feature/voice/ui/VoiceRoomScreen.kt": "b099e457d0939dfc032f5949ec2e5c9149ee9d6a",
+    "apps/android/feature-voice/src/main/kotlin/app/pulse/feature/voice/ui/VoiceRoomsOverlay.kt": "47c7603c8b68a16fbb9e7020b9e1e2d4d983dba5",
+    "apps/android/ui/src/main/kotlin/app/pulse/ui/PulsePhoneChrome.kt": null
+  },
+  "changed_paths": [
+    "apps/android/app/src/main/java/app/pulse/android/AnuxeveProtectedOnboarding.kt",
+    "apps/android/app/src/main/java/app/pulse/android/MainActivity.kt",
+    "apps/android/app/src/main/java/app/pulse/android/OnboardingScreen.kt",
+    "apps/android/app/src/main/java/app/pulse/android/ShareInSheet.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/AnuxeveCirclesPanel.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/AnuxeveMembershipPanel.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/AnuxeveSecurityPanel.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorContacts.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorDock.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorEmoji.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorExtras.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorGroupManager.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorHome.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorNotifications.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorProfile.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorProfileExtras.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoom.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomActions.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomBoard.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomCards.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomInfoPage.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomLive.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomThemeComparison.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomTools.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoot.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorSettings.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorSpotlight.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorSubPages.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorUserPage.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/NativePhoneDesign.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/RoomLayoutRestore.kt",
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesReader.kt",
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineDemoMode.kt",
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineProfileStudio.kt",
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineStoryStudio.kt",
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineTreeGallery.kt",
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineVideoStoryStudio.kt",
+    "apps/android/feature-calls/src/main/kotlin/app/pulse/feature/calls/CallOverlay.kt",
+    "apps/android/feature-calls/src/main/kotlin/app/pulse/feature/calls/GroupCallOverlay.kt",
+    "apps/android/feature-chat/src/main/kotlin/app/pulse/feature/chat/Wave6Surfaces.kt",
+    "apps/android/feature-stories/src/main/kotlin/app/pulse/feature/stories/StorySoundScore.kt",
+    "apps/android/feature-voice/src/main/kotlin/app/pulse/feature/voice/ui/SpaceScreen.kt",
+    "apps/android/feature-voice/src/main/kotlin/app/pulse/feature/voice/ui/StageScreen.kt",
+    "apps/android/feature-voice/src/main/kotlin/app/pulse/feature/voice/ui/VoiceRoomScreen.kt",
+    "apps/android/feature-voice/src/main/kotlin/app/pulse/feature/voice/ui/VoiceRoomsOverlay.kt",
+    "apps/android/ui/src/main/kotlin/app/pulse/ui/PulsePhoneChrome.kt"
+  ],
+  "fixture_after": "ce0cce0d19b1d586575ecc05abe5f7a1f7c7f089",
+  "fixture_before": "aadead131c7678c186e0c2ae52b00282790dc346",
+  "fixture_path": "apps/android/app/src/offlineDemo/java/app/pulse/android/ReferenceReview.kt",
+  "frozen_qa_blobs": {
+    "apps/android/ci/reference_review.py": "a2a899ea155a4c8c42d2c63aaf0293dfe1c57077",
+    "qa/android-phone-resize/ReferenceReview.kt": "ce0cce0d19b1d586575ecc05abe5f7a1f7c7f089",
+    "qa/android-phone-resize/capture.py": "6be022d70c192fe175fb6f8b45084d2ecc4e8b5b"
+  },
+  "locale_counts": {
+    "apps/android/app/src/main/res/values-bn/updates_public_search.xml": 21,
+    "apps/android/app/src/main/res/values/updates_public_search.xml": 21
+  },
+  "oldWorkflowUnchanged": {
+    "gitBlob": "d6e643bb936e9821a844f609f1d6e1888381bf56",
+    "path": ".github/workflows/android-phone-resize-evidence.yml"
+  },
+  "product_pins": {
+    "apps/android/app/src/main/java/app/pulse/android/AnuxeveProtectedOnboarding.kt": {
+      "gitBlob": "81ac19aa0df9f7334fbdb8466ae709635f3fa7fa",
+      "sha256": "3eec5d6205cc69a38a573c3d4d6a1511528f08d7298439c2cfae4621772777e5"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/MainActivity.kt": {
+      "gitBlob": "0a7657f4e9c57d40cb1db8e942de1563cdd3f14b",
+      "sha256": "3aff81dda27c258706e361ca8944d1b834f6c43e526b5afe5253342e7fc33fd7"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/OnboardingScreen.kt": {
+      "gitBlob": "8e7c6474aec8c6de6ac62ff3dc5783eb3595038b",
+      "sha256": "d54a8e2883c249fa9fcedbdf827beefd2b4218b3b8c4e6df7b7f4b94a25c9801"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/ShareInSheet.kt": {
+      "gitBlob": "6145a90a00b56d641fe8194e88ffd44baa394af8",
+      "sha256": "6c30eb3230612febdddef9f8156fbb025e8449d66b4599e09b82425bd72d0a0e"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/AnuxeveCirclesPanel.kt": {
+      "gitBlob": "27a9d2e2e4ebf7eb51e53cc7ea66e7830421bcf2",
+      "sha256": "577a0efa406dd5fa8ef31f07d5bf3e8cb7818ed9f649de1a4f3b9477d55e173a"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/AnuxeveMembershipPanel.kt": {
+      "gitBlob": "e013219b08ed16b1f5691c9816339942f080ad7b",
+      "sha256": "8b6fd268475dd5674a8229ad82ea180e96bd21a9c657fc719d45346320355179"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/AnuxeveSecurityPanel.kt": {
+      "gitBlob": "b5059cb24a8bb6d1fb0cb709a48b40d3d3f6ffae",
+      "sha256": "67a1d65d58f1e8ded0a2dda3012afb52fe50a7ece64f8e187e3ac141d5ab5216"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/InboxConversationContent.kt": {
+      "gitBlob": "864eab57823fd413604455658ccfbb78c65f181c",
+      "sha256": "633baa361f63a5cfe8807aedd994b84c460c6d0b2022b1c949c932ab3fad0a4d"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/InboxRowGeometry.kt": {
+      "gitBlob": "4797fc2b28efbd18d91db7b2a24758bd44578573",
+      "sha256": "152814e18a0eab4b128410ffdb67b97105c4149eded060a487180216ae9a86c8"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/InboxViewport.kt": {
+      "gitBlob": "eb7585c8d1c824be21ca83f70a5d68d6ea2a9c1a",
+      "sha256": "0ecdc7cdcdd83f2385bedfc373ade3fe61b920802b4342e988168a941ecc7505"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/LiveStoryHistory.kt": {
+      "gitBlob": "47542f5d27b8ab4a380aee5399e99d1a294d034f",
+      "sha256": "f010b38a049ab8135bd63f89bdea429f325899cbc16000ab4ed4fd22ae286bf1"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorContacts.kt": {
+      "gitBlob": "639e9026a957b56858f0f2c2d35e9279aea59ed7",
+      "sha256": "501d992e600b1d494aec95dae30cba78067f5ac132a73378dc6bb9e939190992"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorDock.kt": {
+      "gitBlob": "3a1ec6f565bc7b7f05c1920a422becf823f75768",
+      "sha256": "2a9f759c3e567b3f0bacb29f1298ee62937af01855ccdcb8d3fc69c64867828f"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorEmoji.kt": {
+      "gitBlob": "964aa978c2b5a93da4a9fb70b0d1de10d6769a6e",
+      "sha256": "895771c5bfe31dc89a388615781da7cd1946abe13ed626b1cad689655395ed15"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorExtras.kt": {
+      "gitBlob": "3f8894f8ad8ce0de30bdfefb28ad743cf7e3ea28",
+      "sha256": "310b4b9e38f22b34e273cbe03cd173dbf265b0f2f6ef1c5adc08d9c6afd38afb"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorGroupManager.kt": {
+      "gitBlob": "cea46045543983846e3c316b7786bb9250fe6b10",
+      "sha256": "a7a338a9af99754db68dcadd969d28af60361129e944500a6acb7129a02d2aa6"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorHome.kt": {
+      "gitBlob": "bb2940c00f0ea459d945efeb2bca383986a136a2",
+      "sha256": "668dfb24f1ad83dbc407787de7ae91ab19d5b37dced6180ac36b7c09ade7f2f4"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorNotifications.kt": {
+      "gitBlob": "5cb81a7f6c21faf94c26609498f6b84255144374",
+      "sha256": "269e873e51fab922297fba50b3f45a596f021335f95cb653e217d7009d0d78bc"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorProfile.kt": {
+      "gitBlob": "0eb0d3957ab053c29653969d669ccd7f25f18a5c",
+      "sha256": "67012a3bb9f3405e5066b276119ceca74e84ff2d22d0ff6c7d324999a1cdf1ab"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorProfileExtras.kt": {
+      "gitBlob": "f03a22749148a8ec3b0ae3768d9a0140c354bb3d",
+      "sha256": "63d4a78ac531d26563254995d64072793bee8cad003b6989606b2361feac65ff"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoom.kt": {
+      "gitBlob": "b953d9b9ef0ecebc8338fa68409b3c83bff354af",
+      "sha256": "5ba0d997b3b7b38b01a247a6394a2c44122c573375b1eb0a4297f09044576acb"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomActions.kt": {
+      "gitBlob": "37fcfa52967cef1239101fcac8537847f03c5739",
+      "sha256": "2322266c52eda2d729b24c4be0a31bbff86dcbef1db2ef400478b79c6881130b"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomBoard.kt": {
+      "gitBlob": "9661a72dd0dc0d1be68dfbdb153ae5f8d8af0600",
+      "sha256": "9477954efb60345208bb6bdb0f5aaad4fb10246dfd5fad3292d221185d0e8f46"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomCards.kt": {
+      "gitBlob": "1042197a46b1f525cdab59fbdabb02cbfb97ad20",
+      "sha256": "1cdc49c7aef9e3ad021cbee0909b814735b46005b43506289a1f416acca0dee4"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomInfoPage.kt": {
+      "gitBlob": "90177f4dd10241d7243b0f8464ff140b2c21aeca",
+      "sha256": "2958aa8fa181a15f2cd457b9c51ebe71f1e2518a9cd140b2cdd692adcc2a965c"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomLive.kt": {
+      "gitBlob": "ede1c53668cb205d87aef10e7d9c120f422498c4",
+      "sha256": "feded12222339c8d9e9f2e925c50564174ab0c82d0ac8e55d95a4f1c4bb698bd"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomThemeComparison.kt": {
+      "gitBlob": "abf8ddcfe1bf1f08239ae758697503be68adb7fe",
+      "sha256": "df529ee1f37f78de3b0b9f393dc8100c31e00965e5f7199996bba383859a55a2"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoomTools.kt": {
+      "gitBlob": "384216f3a64198e1a6e0ca13d57ff17b2bb379c2",
+      "sha256": "f3739a0e9d43ab0be1812cc29c6d063a7fbda77bbf3d9dd2d2d2c142095753ce"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoot.kt": {
+      "gitBlob": "b9858618077abaf81c17a6bded230226a330edb6",
+      "sha256": "2c7919a312d1412529f13f263c07f547b237a92ccba6657ef269905a20cb4e23"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorSettings.kt": {
+      "gitBlob": "1bcd226adf029ab15cd8bceb537090bbe779d174",
+      "sha256": "b0db29648e7d149468d3ac16b7dcc1cf8aa7c5b1a41fac92b3e78f1616812767"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorSpotlight.kt": {
+      "gitBlob": "f2193094562aa91e8f29225d6ba7b99aacd5c906",
+      "sha256": "7931c6a1009011ba2d9021557c20e6a1563cff5c8c0ef6ed9c630f8f186d204d"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorSubPages.kt": {
+      "gitBlob": "961d28e111a68d45d7bda5fa12dab9e6e5b9d13e",
+      "sha256": "06b7f1e49b606f41fe45192ac578d432afd9df9549df1ffac9376a62d1633f65"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorUserPage.kt": {
+      "gitBlob": "846388a8b4e15a778b6069a543781df4595cd743",
+      "sha256": "921e88f52c25d127ac28c34cd1d310eb0cf3954725123c4a6412c8bf50926c7b"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/NativePhoneDesign.kt": {
+      "gitBlob": "cc36ae78ddeb091d370f501edd2a15127a728e25",
+      "sha256": "6016f970cde12a9f6a23c6a546dcdecbc6fe2cabb52f8155e315b0ca408b4f34"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/RoomLayoutRestore.kt": {
+      "gitBlob": "83bfae7019c56e1c7771ed480974939e86da0b8e",
+      "sha256": "398a9481aa01f4834794678546ef0b32eb2be2506cf0fd1572f15b4cd70f8c07"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/RoomViewportPlan.kt": {
+      "gitBlob": "6dda3dc1566a377bf816e931e1c083251c874860",
+      "sha256": "adb4d10354ec5fc36a79c955c2e135403f195f903ef56f8dd069ba4146c89d8a"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/ShellDestinationViewport.kt": {
+      "gitBlob": "222dd175b86e50bdb995b1d3435130afb0a11f8b",
+      "sha256": "450ecdb370915d049aac36a75aac0e728997e66f522201f6c1824f386aa0ba51"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdateEmojiSheet.kt": {
+      "gitBlob": "85a1f3c39549441eebbe98a5a9cf0a233569e3e7",
+      "sha256": "b18541380def45021ec19eb3f8693d788248eff0794ead77143026bb3cf70aab"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdateMediaSelection.kt": {
+      "gitBlob": "29b03387167be9ae908d2109d664bf5918239b08",
+      "sha256": "4bb8e2e2ffb41ce1da904032b85e43295e52cfc4c5d20e5f48aa29a091782998"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdateThreadPlan.kt": {
+      "gitBlob": "427c9e4ca5937056eb2ef12ca406b4b88252aa06",
+      "sha256": "874a62d8d33c0f58a3387210b629a78255f3e0335212c0eeee5317dbf1e29e92"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesActivity.kt": {
+      "gitBlob": "fb91329eeae8ebecabf9713f867ba0ee8e0a003e",
+      "sha256": "018a20b2a8388745a8b4f731158471798432887d4ab4cf974bca100f18153f3a"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesCaseCenter.kt": {
+      "gitBlob": "b4e728347fcf68a331033ebf6cc6776426938965",
+      "sha256": "0410647b73a1ad9a6dca4966e7e76f1ded734b90983eda0fc47ee2393768840a"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesFollow.kt": {
+      "gitBlob": "ceaec209d540a635f4a870cf2ef58923006a2bb7",
+      "sha256": "05bcbdf18e5f1f68f4878873b0b49af6dec5270a7dcfd182e27d4e8ea2f91df2"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesManaged.kt": {
+      "gitBlob": "ee9beb06e3aab5ba6416bcb2208471251494f46a",
+      "sha256": "40bf51fc2fd32f999b694fa0a66ed649913ee6211185253112c2db66703b59de"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesPanelMaterial.kt": {
+      "gitBlob": "a2da1e7abb41e5a9d208681dbbc3fe41f3dc3d10",
+      "sha256": "4293982b501551373f0b113b63ddcc7055dd21978a59eca745c7cba4c889ea71"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesPostLabels.kt": {
+      "gitBlob": "7f5e48bb9ccc1cb9a7a1433fc7679f46182f8a30",
+      "sha256": "d8fe7f6b20335a2e2504a2a759c0c5151959b27e0b8d2bfd36e725867fb63c1d"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesPublicSearch.kt": {
+      "gitBlob": "92dc447b145dcc8956644af143479a79fb2a2db3",
+      "sha256": "8c35cbf7e57fc1f555716e0d3c3a07d6c22dda1e25dbd01376c645f905975e95"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesQuotedOriginal.kt": {
+      "gitBlob": "bde6eef83832455878aee001e126929b081a679b",
+      "sha256": "a326df438f20ed268877dc7688119ea60ec595628128b27d9b666363f18a401e"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesRankControls.kt": {
+      "gitBlob": "4b2376d9d030713a00bbd8b19663c3249d470ea5",
+      "sha256": "0c6879b9ad1744691b0a34c2b0a56d98bce3ed56b36121ed1a5b4d070dc6858b"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesReader.kt": {
+      "gitBlob": "697b2532afff2ac8656283788af0bc3fcb15613f",
+      "sha256": "fc6677bba13be3c6115a31e4bc5689115a19a410705bd89502ea5f6e093fa317"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesReaderViewport.kt": {
+      "gitBlob": "6d04715147dddff26f47ca0e7fb7415b1f7fac89",
+      "sha256": "9f6f31363a5a6014b96698cab9708cd3b1231f178ce9946087f7665f44f7c330"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesRisingTopics.kt": {
+      "gitBlob": "015eda55c2dd1c4023adf2b3fcd752c87bb3fe85",
+      "sha256": "40976272014192ff24db3b5e9f3b5706e4e92fba448b74ec338cfacaea4ad7b1"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesSavedCopyReview.kt": {
+      "gitBlob": "9428c1db198d7a9110497cf71f7f1e4346286eec",
+      "sha256": "f41b052987bd772ea78dfc139ec2f65234900316483cbb84a904eaef842fa4f0"
+    },
+    "apps/android/app/src/main/res/values-bn/updates_public_search.xml": {
+      "gitBlob": "123409c917eae3cb22dadf24be88f29f232973f9",
+      "sha256": "e914d54d8a528d330f92c09e2ccd2624343998cd449a02fced5bce09141ad54e"
+    },
+    "apps/android/app/src/main/res/values/updates_public_search.xml": {
+      "gitBlob": "2140fa9a9b8dea098ec43f7fcc60cc59640842d4",
+      "sha256": "d50049838bba7f4f0018a90b7d46e780bfdddcb235188f7cb98b232c86968531"
+    },
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineDemoMode.kt": {
+      "gitBlob": "35e93211ff5fee50e315d4ad0655b28f7b679e88",
+      "sha256": "bf3a156b08798c219faabec137d8d6a1bb93c110c0550c0f23cdb4d8c61d9729"
+    },
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineProfileStudio.kt": {
+      "gitBlob": "9c70a6352a1b2784e40545eee5ac8b266d011659",
+      "sha256": "c309082f535bc6443288f3de343c31885c85a2f1836febdfaac25803191e4382"
+    },
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineStoryStudio.kt": {
+      "gitBlob": "09c9704123978e3f32e966ffd55d5d4ef5c13ff8",
+      "sha256": "dbf59100c86c1ad3e19485823c32a355e25ae054d606575ab7e0c4c22720f18e"
+    },
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineTreeGallery.kt": {
+      "gitBlob": "fbbc7f4a291210f3ad16a452a9760bb731165a8e",
+      "sha256": "338cf8e077fea67ded85f0bb3cdcbc8b990a1baeccbb2cd29f1ac65dd990ed60"
+    },
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineVideoStoryStudio.kt": {
+      "gitBlob": "8c518c6e055c7d5c736d1f349701b1f8b50b0b94",
+      "sha256": "9099efc7bf993b0eab65b25d6e7cb9efe864b31948d1809ad2b99c8904f977fe"
+    },
+    "apps/android/feature-calls/src/main/kotlin/app/pulse/feature/calls/CallOverlay.kt": {
+      "gitBlob": "4d08aec165a7993169a935587455a30afb4dced8",
+      "sha256": "53f77788f194bcaa2847ee83fc0e16b7d7c3c36a1f1356a935e1119f536b3d4f"
+    },
+    "apps/android/feature-calls/src/main/kotlin/app/pulse/feature/calls/GroupCallOverlay.kt": {
+      "gitBlob": "03158195880ed3d651b015f47a117999ec2247e7",
+      "sha256": "60d2984071deac117e059614dc1ad37a3cd7ab5720914edd8c2e2bd60663522a"
+    },
+    "apps/android/feature-chat/src/main/kotlin/app/pulse/feature/chat/Wave6Surfaces.kt": {
+      "gitBlob": "449889e6f388ef8a77ac4e2a158d601983b5a150",
+      "sha256": "74a7205e9e09e39570fabc10db84bee7c5666a2c3405c0078f3a8c76f4e9ed26"
+    },
+    "apps/android/feature-stories/src/main/kotlin/app/pulse/feature/stories/StoryAudiencePrompt.kt": {
+      "gitBlob": "3133373ea0e653fdac9d6fe749ec65162d2927b6",
+      "sha256": "b5d603abfb6f91c48ce1f53afa1a82d942d1e5b325c74ed0bc6e91675d291813"
+    },
+    "apps/android/feature-stories/src/main/kotlin/app/pulse/feature/stories/StorySoundScore.kt": {
+      "gitBlob": "f16d1f6d29cfce21be0980e0fd4e392f579ff682",
+      "sha256": "e2a0d0b53839d1bdc2a35851e7d6c0f8f3338b53f5fb1f9442ebef4260205c3a"
+    },
+    "apps/android/feature-voice/src/main/kotlin/app/pulse/feature/voice/ui/SpaceScreen.kt": {
+      "gitBlob": "41850e7ba90186d621f102d88aabd7abeb8e5e15",
+      "sha256": "b149ba49a721115ef53427ef2f67282fb9639b01bf82b50c92d7224acfed0a72"
+    },
+    "apps/android/feature-voice/src/main/kotlin/app/pulse/feature/voice/ui/StageScreen.kt": {
+      "gitBlob": "1439bff137446d108b2601ab22a4b31fc8f3c82a",
+      "sha256": "360580d4a1a4afc46232cc12a69aba8b7d4a40f862eab61ccd441a10b6bb4f1e"
+    },
+    "apps/android/feature-voice/src/main/kotlin/app/pulse/feature/voice/ui/VoiceRoomScreen.kt": {
+      "gitBlob": "3f4034a02ca468db9ac977c53291e28f999d348b",
+      "sha256": "6281c70f732a8699ae7ef8d9b0b293636de3a43459280b964b807f1a561c36ee"
+    },
+    "apps/android/feature-voice/src/main/kotlin/app/pulse/feature/voice/ui/VoiceRoomsOverlay.kt": {
+      "gitBlob": "9631984c9c7e29dea7ddf9ecfbae500a82d31234",
+      "sha256": "55f5f6ac34c6b69de5b30734e23feb9db7fd3a6796508ef2c17b218ffcdcee29"
+    },
+    "apps/android/protocol/src/main/kotlin/app/pulse/protocol/UpdateReader.kt": {
+      "gitBlob": "67d0b16b01777dbece6f2fed5230b5e10d048d99",
+      "sha256": "709a7f65a300fb732556055eb577ec6bd9ac3839ebbb6343d6b8db2b4c25f68e"
+    },
+    "apps/android/ui/src/main/kotlin/app/pulse/ui/PulsePhoneChrome.kt": {
+      "gitBlob": "3830638e51211c2559da7357ad2d8f57de2775fe",
+      "sha256": "3a2d51c047c95d357e4df023924d2c40257af4e47374b6810ca95e6ad4bff3e5"
+    }
+  },
+  "profiles": {
+    "short_base": {
+      "axis": "compact physical baseline",
+      "base": 480,
+      "dpi": 480,
+      "font": 1.0,
+      "height": 1782,
+      "port": 5556,
+      "width": 1080
+    },
+    "short_display": {
+      "axis": "Display size only, same short frame and font setting",
+      "base": 480,
+      "dpi": 540,
+      "font": 1.0,
+      "height": 1782,
+      "port": 5560,
+      "width": 1080
+    },
+    "short_font": {
+      "axis": "Font size only, same short frame and unzoomed density",
+      "base": 480,
+      "dpi": 480,
+      "font": 1.5,
+      "height": 1782,
+      "port": 5558,
+      "width": 1080
+    },
+    "wide_base": {
+      "axis": "wide physical baseline",
+      "base": 480,
+      "dpi": 480,
+      "font": 1.0,
+      "height": 2820,
+      "port": 5554,
+      "width": 1320
+    }
+  },
+  "qa_files": [
+    ".github/workflows/anuxeve-optical-responsive-diagnostic.yml",
+    "qa/anuxeve-optical-diagnostic/avd.sh",
+    "qa/anuxeve-optical-diagnostic/capture.py",
+    "qa/anuxeve-optical-diagnostic/classify.py",
+    "qa/anuxeve-optical-diagnostic/pins.json",
+    "qa/anuxeve-optical-diagnostic/prepare.py"
+  ],
+  "roomBlob": "b953d9b9ef0ecebc8338fa68409b3c83bff354af",
+  "runtimeAcceptancePending": [
+    "Four real AOSP lifecycles and original PNG gates",
+    "Physical Galaxy and all-route acceptance not part of this bounded diagnostic",
+    "No protected capture"
+  ],
+  "unresolvedScopeGates": []
+}

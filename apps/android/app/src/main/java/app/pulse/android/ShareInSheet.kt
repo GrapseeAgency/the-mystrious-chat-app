@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,12 +15,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -32,7 +35,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -45,7 +54,7 @@ import app.pulse.domain.model.Conversation
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.ui.LocalPulseUiTheme
 import app.pulse.ui.PulseAvatar
-import app.pulse.ui.PulseUiTheme
+import app.pulse.ui.pulseAuthoredChromeDp
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
@@ -127,6 +136,23 @@ fun ShareInSheet(
     }
 }
 
+
+/** Keep Remove close when at least a recipient remains reachable; in a
+ * shorter window keep all controls in the same scroll, not behind the inset. */
+internal data class ShareSheetViewport(val pinRemove: Boolean, val bottomPaddingPx: Int)
+
+internal fun shareSheetViewport(
+    availablePx: Int,
+    removePx: Int,
+    recipientPx: Int,
+    normalBottomPx: Int,
+): ShareSheetViewport {
+    val remaining = availablePx.toLong() - removePx - recipientPx
+    return if (remaining >= 0) {
+        ShareSheetViewport(true, minOf(normalBottomPx.toLong(), remaining).toInt())
+    } else ShareSheetViewport(false, 0)
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun OwnedShareInSheet(payload: ShareInPayload, onDismiss: () -> Unit, onOpenRoom: (String) -> Unit, onConsumed: () -> Unit, onRemoved: () -> Unit, viewModel: ShareInViewModel) {
@@ -154,49 +180,71 @@ private fun OwnedShareInSheet(payload: ShareInPayload, onDismiss: () -> Unit, on
             },
         ),
     ) {
-        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 30.dp)) {
-            Text("Share to", fontWeight = FontWeight.Bold, fontSize = 17.sp)
-            Spacer(Modifier.height(4.dp))
-            Text(
-                when {
-                    payload.isImage -> "Photo"
-                    payload.isDocument -> payload.fileName ?: "Document"
-                    else -> payload.text.orEmpty().take(120)
-                },
-                fontSize = 12.5.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Spacer(Modifier.height(10.dp))
-            (progress as? ShareInViewModel.Progress.Failed)?.let { failure ->
-                Text(
-                    failure.message,
-                    fontSize = 12.5.sp,
-                    color = if (seasonal) colors.onErrorContainer else colors.error,
-                    modifier = if (seasonal) Modifier
-                        .padding(bottom = 8.dp)
-                        .fillMaxWidth()
-                        .background(colors.errorContainer, rowShape)
-                        .padding(12.dp)
-                    else Modifier.padding(bottom = 8.dp),
-                )
+        val heightCap = pulseAuthoredChromeDp(530f)
+        BoxWithConstraints(Modifier.fillMaxWidth().heightIn(max = heightCap).padding(horizontal = 20.dp)) {
+            val density = LocalDensity.current
+            val footerStyle = LocalTextStyle.current.merge(TextStyle(fontSize = 13.sp))
+            val footerCaption = "Remove this share"
+            val footerText = rememberTextMeasurer().measure(AnnotatedString(footerCaption), footerStyle,
+                constraints = Constraints(maxWidth = constraints.maxWidth)).size.height
+            val layout = with(density) {
+                shareSheetViewport(maxHeight.roundToPx(), maxOf(48.dp.roundToPx(), footerText + 2 * 12.dp.roundToPx()),
+                    58.dp.roundToPx(), 30.dp.roundToPx())
             }
-            if (conversations.isEmpty()) {
-                Text(
-                    "No conversations yet - create one from the Chats tab.",
-                    fontSize = 13.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = (if (seasonal) Modifier.fillMaxWidth().background(colors.surfaceContainer, rowShape)
-                        .border(1.dp, colors.outlineVariant, rowShape).padding(horizontal = 12.dp)
-                    else Modifier).padding(vertical = 18.dp),
-                )
-            } else {
+            val listState = remember { LazyListState() }
+            val removeInk = if (sending) colors.onSurfaceVariant else colors.error
+            Column(Modifier.fillMaxWidth().padding(bottom = with(density) { layout.bottomPaddingPx.toDp() })) {
                 LazyColumn(
-                    modifier = Modifier.weight(1f, fill = false).heightIn(max = 340.dp),
-                    verticalArrangement = Arrangement.spacedBy(if (seasonal) 6.dp else 0.dp),
+                    state = listState,
+                    modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
                 ) {
-                    items(conversations, key = { it.id }) { conversation ->
+                    item(key = "share-preview") {
+                        Column {
+                            Text("Share to", fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                when {
+                                    payload.isImage -> "Photo"
+                                    payload.isDocument -> payload.fileName ?: "Document"
+                                    else -> payload.text.orEmpty().take(120)
+                                },
+                                fontSize = 12.5.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Spacer(Modifier.height(10.dp))
+                        }
+                    }
+                    (progress as? ShareInViewModel.Progress.Failed)?.let { failure ->
+                        item(key = "share-delivery-error") {
+                            Text(
+                                failure.message,
+                                fontSize = 12.5.sp,
+                                color = if (seasonal) colors.onErrorContainer else colors.error,
+                                modifier = if (seasonal) Modifier
+                                    .padding(bottom = 8.dp)
+                                    .fillMaxWidth()
+                                    .background(colors.errorContainer, rowShape)
+                                    .padding(12.dp)
+                                else Modifier.padding(bottom = 8.dp),
+                            )
+                        }
+                    }
+                    if (conversations.isEmpty()) {
+                        item(key = "share-no-recipients") {
+                            Text(
+                                "No conversations yet - create one from the Chats tab.",
+                                fontSize = 13.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = (if (seasonal) Modifier.fillMaxWidth().background(colors.surfaceContainer, rowShape)
+                                    .border(1.dp, colors.outlineVariant, rowShape).padding(horizontal = 12.dp)
+                                else Modifier).padding(vertical = 18.dp),
+                            )
+                        }
+                    }
+                    itemsIndexed(conversations, key = { _, conversation -> "share-recipient:" + conversation.id }) { index, conversation ->
+                        if (seasonal && index > 0) Spacer(Modifier.height(6.dp))
                         val busy = sendingTo == conversation.id && sending
                         val rowFill = if (busy) colors.secondaryContainer else colors.surfaceContainer
                         val rowInk = if (busy) colors.onSecondaryContainer else colors.onSurface
@@ -270,21 +318,29 @@ private fun OwnedShareInSheet(payload: ShareInPayload, onDismiss: () -> Unit, on
                         }
                         if (!seasonal) HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.35f))
                     }
+                    if (!layout.pinRemove) {
+                        item(key = "share-remove") {
+                            ShareRemoveAction(footerCaption, footerStyle, removeInk, sending, onRemoved)
+                        }
+                    }
+                }
+                if (layout.pinRemove) {
+                    ShareRemoveAction(footerCaption, footerStyle, removeInk, sending, onRemoved)
                 }
             }
-            // R42 - explicit Remove is one of the only two ways an inbox entry
-            // is consumed (the other is a durable queue success).
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clickable(enabled = !sending, role = Role.Button) { onRemoved() }
-                    .padding(vertical = 12.dp),
-                horizontalArrangement = Arrangement.Center,
-            ) {
-                Text("Remove this share", fontSize = 13.sp,
-                    color = if (sending) colors.onSurfaceVariant else colors.error)
-            }
         }
+    }
+}
+
+// Explicit Remove still consumes the inbox entry only when the user taps it.
+@Composable
+private fun ShareRemoveAction(caption: String, style: TextStyle, ink: Color, sending: Boolean, onRemoved: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .clickable(enabled = !sending, role = Role.Button) { onRemoved() }
+            .padding(vertical = 12.dp),
+        horizontalArrangement = Arrangement.Center,
+    ) {
+        Text(caption, style = style, color = ink)
     }
 }

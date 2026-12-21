@@ -215,174 +215,285 @@ internal fun MirrorMessageActionPanel(
         }
     }
     androidx.activity.compose.BackHandler(onBack = back)
-    BoxWithConstraints(
-        Modifier.fillMaxSize().background(Color(0x66000000))
-            .statusBarsPadding().navigationBarsPadding().imePadding(),
-        contentAlignment = Alignment.Center,
-    ) {
-        Box(Modifier.matchParentSize().clickable(enabled = pendingOp == null, onClick = back).clearAndSetSemantics {})
-        val compactHeight = maxHeight < 440.dp
-        val shape = RoundedCornerShape(22.dp)
-        Column(
-            Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
-                .widthIn(max = 412.dp).fillMaxWidth()
-                .heightIn(max = if (compactHeight) maxHeight else 544.dp)
-                .clip(shape).background(BotanicalChrome.sheet)
-                .then(if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier)
-                .semantics { paneTitle = if (reviewDelete) "Review message deletion" else "Message actions" }
-                .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } },
-        ) {
-            Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 6.dp, top = 4.dp),
-                verticalAlignment = Alignment.CenterVertically) {
-                Text(if (reviewDelete) "Delete this message?" else "Message actions", color = BotanicalChrome.text, fontSize = 20.sp, lineHeight = 24.sp,
-                    fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).semantics { heading() })
-                Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
-                    .clickable(enabled = pendingOp == null, role = Role.Button, onClick = back)
-                    .semantics { contentDescription = if (reviewDelete) "Cancel deletion" else "Close message actions" }, contentAlignment = Alignment.Center) {
-                    MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(18.dp))
+    val status = note ?: when (pendingOp) {
+        "delete" -> "Waiting for deletion confirmation…"
+        "save" -> "Updating saved state…"
+        "pin" -> "Updating pin…"
+        null -> null
+        else -> "Confirming action…"
+    }
+    MirrorMessageActionViewport(reviewDelete, pendingOp == null, status, back) {
+        if (reviewDelete) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 8.dp)) {
+                Text("This removes your message from this chat for everyone. It cannot be undone.",
+                    color = BotanicalChrome.muted, fontSize = 15.sp, lineHeight = 21.sp,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp))
+                MirrorActionRow("LTrash2", "Delete for everyone", destructive = true, enabled = pendingOp == null) {
+                    op("delete") {
+                        val live = repository.observeMessage(conversationId, message.id).first()
+                        requireActionOwner()
+                        if (live == null || !live.matchesReviewedDeletion(message, viewerId, conversationId)) {
+                            reviewDelete = false
+                            "The message changed. Nothing was deleted."
+                        } else {
+                            val present = beginDeletePresentation(live.id)
+                            val fresh = repository.deleteMessageForPresentation(live.id, conversationId, live.topicId).getOrThrow()
+                            requireActionOwner()
+                            if (fresh) present()
+                            onDeleted()
+                            null
+                        }
+                    }
                 }
             }
-            if (note != null || pendingOp != null) {
-                val status = note ?: when (pendingOp) {
-                    "delete" -> "Waiting for deletion confirmation…"
-                    "save" -> "Updating saved state…"
-                    "pin" -> "Updating pin…"
-                    else -> "Confirming action…"
+        } else Column(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+            if (!deleted) {
+                MirrorActionHeading("React")
+                MirrorReactionShelf(message, viewerId, pendingOp == null) { emoji -> onDismiss(); onReaction(emoji) }
+            }
+            if (deleted) {
+                Text(
+                    "This message was deleted.",
+                    color = MirrorArt.Dim,
+                    fontSize = 12.sp,
+                    fontStyle = FontStyle.Italic,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                )
+            }
+            MirrorActionHeading("Respond")
+            MirrorActionRow(glyph = "LCornerDownRight", label = "Reply", enabled = !deleted && pendingOp == null) { onDismiss(); onReply() }
+            if (message.threadRootId == null && !deleted) {
+                MirrorActionRow(glyph = "LMessagesSquare", label = "Reply in thread", enabled = pendingOp == null) { onDismiss(); onThread() }
+            }
+            MirrorActionHeading("Message tools")
+            MirrorActionRow(glyph = "LCopy", label = "Copy text", enabled = pendingOp == null && !deleted && message.allowsDetachedInteractionBody && (!message.viewOnce || mine)) {
+                op("copy") {
+                    val live = repository.observeMessage(conversationId, message.id).first()
+                    requireActionOwner()
+                    if (live == null || !live.mayCopyReviewedBody(message, viewerId)) {
+                        "The original message is no longer available to copy."
+                    } else {
+                        app.pulse.ui.text.SensitiveClipboard.copy(clipboardContext, "message", live.body)
+                        onDismiss()
+                        null
+                    }
                 }
+            }
+            if (message.mayPrepareForward()) MirrorActionRow(glyph = "LExternalLink", label = "Forward to chat",
+                enabled = pendingOp == null && !deleted && !message.viewOnce && !message.hasUnrevealedMask) { onDismiss(); onForward() }
+            if (!deleted && (savedLocal || message.canUseSavedLibrary)) {
+                MirrorActionRow(
+                    glyph = "LStar",
+                    label = if (savedLocal) "Unsave" else "Save message",
+                    active = savedLocal,
+                    enabled = pendingOp == null,
+                ) {
+                    op("save") {
+                        val next = repository.setMessageSaved(message.id, !savedLocal).getOrThrow()
+                        requireActionOwner()
+                        savedLocal = next
+                        null
+                    }
+                }
+            }
+            if (message.threadRootId == null && !deleted && isTextKind) {
+                MirrorActionRow(
+                    glyph = "LListTodo",
+                    label = "Convert to task",
+                    enabled = pendingOp == null,
+                ) {
+                    op("task") {
+                        repository.createKanbanCard(
+                            conversationId = conversationId,
+                            title = if (message.allowsDetachedInteractionBody) message.body.take(80) else "Follow up on message",
+                            column = null,
+                            assigneeId = null,
+                            messageId = message.id,
+                        ).getOrThrow()
+                        requireActionOwner()
+                        onTaskCreated("Task added to the board")
+                        null
+                    }
+                }
+            }
+            if (!deleted) {
+                MirrorActionRow(glyph = "LBell", label = "Remind me", enabled = pendingOp == null) { onDismiss(); onRemind() }
+            }
+            if (!deleted) {
+                MirrorActionRow(
+                    glyph = if (pinnedLocal) "LPinOff" else "LPin",
+                    label = if (pinnedLocal) "Unpin" else "Pin",
+                    enabled = pendingOp == null && namedActionsAllowed,
+                ) {
+                    op("pin") {
+                        val reviewed = reviewedPinAt
+                        val next = if (reviewed != null) {
+                            repository.unpinReviewedMessage(message.copy(pinnedAt = reviewed)).getOrThrow()
+                            repository.observeMessage(conversationId, message.id).first().let { it?.pinnedAt }
+                        } else repository.pinMessage(message.id).getOrThrow().pinnedAt
+                        requireActionOwner()
+                        reviewedPinAt = next
+                        null
+                    }
+                }
+            }
+            if (mine && !deleted) {
+                MirrorActionRow(glyph = "LInfo", label = "Message info", enabled = pendingOp == null) { onDismiss(); onInfo() }
+            }
+            if (mine && !deleted && message.audioPath == null && message.filePath == null) {
+                MirrorActionRow(glyph = "LPencilLine", label = "Edit message", enabled = pendingOp == null) { onDismiss(); onEdit() }
+            }
+            if (mine && !deleted && !message.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) {
+                MirrorActionHeading("Manage")
+                MirrorActionRow("LTrash2", "Review deletion…", destructive = true, enabled = pendingOp == null) {
+                    reviewDelete = true
+                    note = null
+                }
+            }
+        }
+    }
+}
+
+internal enum class MessageActionHeaderMode { Top, Trailing, Scroll }
+
+internal fun messageActionHeaderMode(
+    bodyHeightPx: Int,
+    bodyWidthPx: Int,
+    headerPx: Int,
+    hitPx: Int,
+    trailingWidthPx: Int,
+): MessageActionHeaderMode = when {
+    bodyHeightPx >= headerPx + hitPx -> MessageActionHeaderMode.Top
+    bodyHeightPx >= hitPx && bodyWidthPx >= trailingWidthPx -> MessageActionHeaderMode.Trailing
+    else -> MessageActionHeaderMode.Scroll
+}
+
+internal data class MessageActionViewportBounds(
+    val width: Int, val height: Int, val xMargin: Int, val yMargin: Int, val mode: MessageActionHeaderMode,
+)
+
+internal fun messageActionViewportBounds(
+    safeWidth: Int, safeHeight: Int, widthCap: Int, heightCap: Int,
+    normalX: Int, normalY: Int, minGutterWidth: Int, header: Int, hit: Int, trailingWidth: Int,
+): MessageActionViewportBounds {
+    val x = if (safeWidth >= minGutterWidth + 2 * normalX) normalX else 0
+    val y = if (safeHeight >= header + hit + 2 * normalY) normalY else 0
+    val width = minOf(widthCap, (safeWidth - 2 * x).coerceAtLeast(0))
+    val height = minOf(heightCap, (safeHeight - 2 * y).coerceAtLeast(0))
+    return MessageActionViewportBounds(width, height, x, y, messageActionHeaderMode(height, width, header, hit, trailingWidth))
+}
+
+/** Status is in the same bounded native scroller as actions, so even a long
+ * result cannot consume the whole remaining render budget before Reply/Review. */
+@Composable
+private fun MirrorMessageActionViewport(
+    reviewDelete: Boolean,
+    canDismiss: Boolean,
+    status: String?,
+    back: () -> Unit,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
+) {
+    // Entering confirmation must start with its warning, not the old menu's offset.
+    val bodyScroll = remember(reviewDelete) { androidx.compose.foundation.ScrollState(0) }
+    val title = if (reviewDelete) "Delete this message?" else "Message actions"
+    val closeLabel = if (reviewDelete) "Cancel deletion" else "Close message actions"
+    val pane = if (reviewDelete) "Review message deletion" else "Message actions"
+    val headerTop = authoredChromeDp(4f)
+    val headerHeight = maxOf(48.dp, authoredChromeDp(48f)) + headerTop
+    val shape = RoundedCornerShape(authoredChromeDp(22f))
+    val titleStart = authoredChromeDp(16f)
+    val titleEnd = authoredChromeDp(6f)
+    val capWidth = authoredChromeDp(412f)
+    val capHeight = authoredChromeDp(544f)
+    val standardX = authoredChromeDp(14f)
+    val standardY = authoredChromeDp(10f)
+    val strongContrast = app.pulse.ui.LocalPulseHighContrast.current
+    val outline = authoredChromeDp(1f)
+    val renderBody: @Composable (MessageActionHeaderMode) -> Unit = { mode ->
+        Column(Modifier.fillMaxWidth().verticalScroll(bodyScroll)) {
+            if (mode == MessageActionHeaderMode.Trailing) {
+                Box(Modifier.fillMaxWidth().padding(start = titleStart, end = titleEnd, top = headerTop)) {
+                    MirrorMessageActionTitle(title)
+                }
+            } else if (mode == MessageActionHeaderMode.Scroll) {
+                MirrorMessageActionHeading(title, closeLabel, canDismiss, back, headerHeight, headerTop, titleStart, titleEnd)
+            }
+            if (status != null) {
                 Text(status, color = BotanicalChrome.text, fontSize = 13.sp, lineHeight = 18.sp,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 5.dp)
                         .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
             }
-            if (reviewDelete) {
-                Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 6.dp, vertical = 8.dp)) {
-                    Text("This removes your message from this chat for everyone. It cannot be undone.",
-                        color = BotanicalChrome.muted, fontSize = 15.sp, lineHeight = 21.sp,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp))
-                    MirrorActionRow("LTrash2", "Delete for everyone", destructive = true, enabled = pendingOp == null) {
-                        op("delete") {
-                            val live = repository.observeMessage(conversationId, message.id).first()
-                            requireActionOwner()
-                            if (live == null || !live.matchesReviewedDeletion(message, viewerId, conversationId)) {
-                                reviewDelete = false
-                                "The message changed. Nothing was deleted."
-                            } else {
-                                val present = beginDeletePresentation(live.id)
-                                val fresh = repository.deleteMessageForPresentation(live.id, conversationId, live.topicId).getOrThrow()
-                                requireActionOwner()
-                                if (fresh) present()
-                                onDeleted()
-                                null
-                            }
-                        }
-                    }
-                }
-            } else
-            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
-                if (!deleted) {
-                    MirrorActionHeading("React")
-                    MirrorReactionShelf(message, viewerId, pendingOp == null) { emoji -> onDismiss(); onReaction(emoji) }
-                }
-                if (deleted) {
-                    Text(
-                        "This message was deleted.",
-                        color = MirrorArt.Dim,
-                        fontSize = 12.sp,
-                        fontStyle = FontStyle.Italic,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
-                    )
-                }
-                MirrorActionHeading("Respond")
-                MirrorActionRow(glyph = "LCornerDownRight", label = "Reply", enabled = !deleted && pendingOp == null) { onDismiss(); onReply() }
-                if (message.threadRootId == null && !deleted) {
-                    MirrorActionRow(glyph = "LMessagesSquare", label = "Reply in thread", enabled = pendingOp == null) { onDismiss(); onThread() }
-                }
-                MirrorActionHeading("Message tools")
-                MirrorActionRow(glyph = "LCopy", label = "Copy text", enabled = pendingOp == null && !deleted && message.allowsDetachedInteractionBody && (!message.viewOnce || mine)) {
-                    op("copy") {
-                        val live = repository.observeMessage(conversationId, message.id).first()
-                        requireActionOwner()
-                        if (live == null || !live.mayCopyReviewedBody(message, viewerId)) {
-                            "The original message is no longer available to copy."
-                        } else {
-                            app.pulse.ui.text.SensitiveClipboard.copy(clipboardContext, "message", live.body)
-                            onDismiss()
-                            null
-                        }
-                    }
-                }
-                if (message.mayPrepareForward()) MirrorActionRow(glyph = "LExternalLink", label = "Forward to chat",
-                    enabled = pendingOp == null && !deleted && !message.viewOnce && !message.hasUnrevealedMask) { onDismiss(); onForward() }
-                if (!deleted && (savedLocal || message.canUseSavedLibrary)) {
-                    MirrorActionRow(
-                        glyph = "LStar",
-                        label = if (savedLocal) "Unsave" else "Save message",
-                        active = savedLocal,
-                        enabled = pendingOp == null,
-                    ) {
-                        op("save") {
-                            val next = repository.setMessageSaved(message.id, !savedLocal).getOrThrow()
-                            requireActionOwner()
-                            savedLocal = next
-                            null
-                        }
-                    }
-                }
-                if (message.threadRootId == null && !deleted && isTextKind) {
-                    MirrorActionRow(
-                        glyph = "LListTodo",
-                        label = "Convert to task",
-                        enabled = pendingOp == null,
-                    ) {
-                        op("task") {
-                            repository.createKanbanCard(
-                                conversationId = conversationId,
-                                title = if (message.allowsDetachedInteractionBody) message.body.take(80) else "Follow up on message",
-                                column = null,
-                                assigneeId = null,
-                                messageId = message.id,
-                            ).getOrThrow()
-                            requireActionOwner()
-                            onTaskCreated("Task added to the board")
-                            null
-                        }
-                    }
-                }
-                if (!deleted) {
-                    MirrorActionRow(glyph = "LBell", label = "Remind me", enabled = pendingOp == null) { onDismiss(); onRemind() }
-                }
-                if (!deleted) {
-                    MirrorActionRow(
-                        glyph = if (pinnedLocal) "LPinOff" else "LPin",
-                        label = if (pinnedLocal) "Unpin" else "Pin",
-                        enabled = pendingOp == null && namedActionsAllowed,
-                    ) {
-                        op("pin") {
-                            val reviewed = reviewedPinAt
-                            val next = if (reviewed != null) {
-                                repository.unpinReviewedMessage(message.copy(pinnedAt = reviewed)).getOrThrow()
-                                repository.observeMessage(conversationId, message.id).first().let { it?.pinnedAt }
-                            } else repository.pinMessage(message.id).getOrThrow().pinnedAt
-                            requireActionOwner()
-                            reviewedPinAt = next
-                            null
-                        }
-                    }
-                }
-                if (mine && !deleted) {
-                    MirrorActionRow(glyph = "LInfo", label = "Message info", enabled = pendingOp == null) { onDismiss(); onInfo() }
-                }
-                if (mine && !deleted && message.audioPath == null && message.filePath == null) {
-                    MirrorActionRow(glyph = "LPencilLine", label = "Edit message", enabled = pendingOp == null) { onDismiss(); onEdit() }
-                }
-                if (mine && !deleted && !message.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) {
-                    MirrorActionHeading("Manage")
-                    MirrorActionRow("LTrash2", "Review deletion…", destructive = true, enabled = pendingOp == null) {
-                        reviewDelete = true
-                        note = null
-                    }
-                }
-            } // scrollable actions, with stable header
+            content()
         }
+    }
+    val latestBody = androidx.compose.runtime.rememberUpdatedState(renderBody)
+    val movableBody = remember {
+        androidx.compose.runtime.movableContentOf<MessageActionHeaderMode> { mode -> latestBody.value.invoke(mode) }
+    }
+    Box(Modifier.fillMaxSize().background(Color(0x66000000))) {
+        Box(Modifier.matchParentSize().clickable(enabled = canDismiss, onClick = back).clearAndSetSemantics {})
+        BoxWithConstraints(Modifier.matchParentSize().shellDestinationViewport(dockFootprint = null),
+            contentAlignment = Alignment.Center) {
+            val density = androidx.compose.ui.platform.LocalDensity.current
+            val plan = with(density) {
+                messageActionViewportBounds(
+                    maxWidth.roundToPx(), maxHeight.roundToPx(), capWidth.roundToPx(), capHeight.roundToPx(),
+                    standardX.roundToPx(), standardY.roundToPx(), 160.dp.roundToPx(), headerHeight.roundToPx(),
+                    48.dp.roundToPx(), 224.dp.roundToPx(),
+                )
+            }
+            val mode = plan.mode
+            val panelSize = with(density) {
+                Modifier.padding(horizontal = plan.xMargin.toDp(), vertical = plan.yMargin.toDp())
+                    .widthIn(max = plan.width.toDp()).fillMaxWidth().heightIn(max = plan.height.toDp())
+            }
+            Column(panelSize
+                .clip(shape).background(BotanicalChrome.sheet)
+                .then(if (strongContrast) Modifier.border(outline, BotanicalChrome.border, shape) else Modifier)
+                .semantics { paneTitle = pane }
+                .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }) {
+                if (mode == MessageActionHeaderMode.Top) {
+                    MirrorMessageActionHeading(title, closeLabel, canDismiss, back, headerHeight, headerTop, titleStart, titleEnd)
+                }
+                if (mode == MessageActionHeaderMode.Trailing) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                        Column(Modifier.weight(1f)) { movableBody(mode) }
+                        MirrorMessageActionClose(closeLabel, canDismiss, back)
+                    }
+                } else {
+                    movableBody(mode)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MirrorMessageActionHeading(
+    title: String, closeLabel: String, canDismiss: Boolean, back: () -> Unit,
+    height: androidx.compose.ui.unit.Dp, top: androidx.compose.ui.unit.Dp,
+    start: androidx.compose.ui.unit.Dp, end: androidx.compose.ui.unit.Dp,
+) {
+    Row(Modifier.fillMaxWidth().height(height).padding(start = start, end = end, top = top),
+        verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.weight(1f)) { MirrorMessageActionTitle(title) }
+        MirrorMessageActionClose(closeLabel, canDismiss, back)
+    }
+}
+
+@Composable
+private fun MirrorMessageActionTitle(title: String) {
+    Text(title, color = BotanicalChrome.text, fontSize = authoredChromeSp(20f), lineHeight = authoredChromeSp(24f),
+        maxLines = 2, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.semantics { heading() })
+}
+
+@Composable
+private fun MirrorMessageActionClose(label: String, canDismiss: Boolean, back: () -> Unit) {
+    Box(Modifier.size(48.dp).clip(RoundedCornerShape(authoredChromeDp(14f)))
+        .clickable(enabled = canDismiss, role = Role.Button, onClick = back)
+        .semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
+        MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(authoredChromeDp(18f)))
     }
 }
 
@@ -494,59 +605,68 @@ internal fun MirrorForwardSheet(
             Text("Reopen the original message before forwarding.", color = BotanicalChrome.muted, fontSize = 13.sp)
             return@MirrorMeasuredSheet
         }
-        MirrorSheetSearchField(query = query, enabled = busyId == null, onQuery = { query = it; picked = null; error = null })
-        Spacer(Modifier.height(8.dp))
         val targets = conversations.orEmpty().filter { it.title.contains(query.trim(), ignoreCase = true) }
-        error?.let { message ->
-            Text(message, color = Color(0xFFF9ACA9), fontSize = 13.sp, lineHeight = 18.sp,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp)
-                    .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
-        }
-        if (selected != null) {
-            val heading = if (busyId == null) "Queue forward to " + selected.title else "Queuing forward…"
-            TextButton(enabled = busyId == null, onClick = {
-                val destination = selected
-                if (busyId == null) {
-                    busyId = destination.id; error = null
-                    actionScope.launch {
-                        try {
-                            currentCoroutineContext().ensureActive()
-                            val current = bound.observeConversations().first().firstOrNull {
-                                it.id == destination.id && it.title == destination.title
-                            }
-                            if (!canContinue() || owner == null || bound.viewerId != owner || bound.attachmentSessionKey() != epoch)
-                                throw CancellationException("Forward account changed")
-                            if (current == null) {
-                                picked = null; error = "That chat changed. Choose it again."
-                                return@launch
-                            }
-                            bound.forwardMessage(current.id, source).getOrThrow()
-                            currentCoroutineContext().ensureActive()
-                            if (!canContinue() || bound.viewerId != owner || bound.attachmentSessionKey() != epoch)
-                                throw CancellationException("Forward account changed")
-                            onForwarded(current.title); onDismiss()
-                        } catch (cancelled: CancellationException) {
-                            currentCoroutineContext().ensureActive()
-                            error = "Reopen the original message before forwarding."
-                        } catch (_: Exception) {
-                            error = "Forward wasn't queued. Check the chat before trying again."
-                        } finally { busyId = null }
-                    }
-                }
-            }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text(heading, color = BotanicalChrome.accent, fontSize = 15.sp, lineHeight = 20.sp,
-                    modifier = Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
+        // A picked recipient’s reviewed action is part of that same lazy
+        // item, not a fixed band that starves the actual recipient list.
+        val forwardError: @Composable () -> Unit = {
+            error?.let { message ->
+                Text(message, color = Color(0xFFF9ACA9), fontSize = 13.sp, lineHeight = 18.sp,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp)
+                        .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
             }
         }
-        LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false).heightIn(max = 380.dp).selectableGroup(),
+        val confirmForward: @Composable () -> Unit = {
+            if (selected != null) {
+                val heading = if (busyId == null) "Queue forward to " + selected.title else "Queuing forward…"
+                TextButton(enabled = busyId == null, onClick = {
+                    val destination = selected
+                    if (busyId == null) {
+                        busyId = destination.id; error = null
+                        actionScope.launch {
+                            try {
+                                currentCoroutineContext().ensureActive()
+                                val current = bound.observeConversations().first().firstOrNull {
+                                    it.id == destination.id && it.title == destination.title
+                                }
+                                if (!canContinue() || owner == null || bound.viewerId != owner || bound.attachmentSessionKey() != epoch)
+                                    throw CancellationException("Forward account changed")
+                                if (current == null) {
+                                    picked = null; error = "That chat changed. Choose it again."
+                                    return@launch
+                                }
+                                bound.forwardMessage(current.id, source).getOrThrow()
+                                currentCoroutineContext().ensureActive()
+                                if (!canContinue() || bound.viewerId != owner || bound.attachmentSessionKey() != epoch)
+                                    throw CancellationException("Forward account changed")
+                                onForwarded(current.title); onDismiss()
+                            } catch (cancelled: CancellationException) {
+                                currentCoroutineContext().ensureActive()
+                                error = "Reopen the original message before forwarding."
+                            } catch (_: Exception) {
+                                error = "Forward wasn't queued. Check the chat before trying again."
+                            } finally { busyId = null }
+                        }
+                    }
+                }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    Text(heading, color = BotanicalChrome.accent, fontSize = 15.sp, lineHeight = 20.sp,
+                        modifier = Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
+                }
+            }
+        }
+        LazyColumn(Modifier.fillMaxWidth().heightIn(max = authoredChromeDp(380f)).selectableGroup(),
             verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            item("forward-search") {
+                MirrorSheetSearchField(query = query, enabled = busyId == null, onQuery = { query = it; picked = null; error = null })
+                Spacer(Modifier.height(8.dp))
+            }
+            if (selected == null && error != null) item("forward-error") { forwardError() }
             if (targets.isEmpty()) item(key = "forward-empty") {
                 val label = if (conversations == null) "Loading chats…" else if (query.isBlank()) "No chats available to forward to"
                     else "No chats match your search"
                 Text(label, color = BotanicalChrome.muted, fontSize = 14.sp, lineHeight = 19.sp,
                     modifier = Modifier.padding(horizontal = 5.dp, vertical = 10.dp))
             }
-            items(targets, key = { it.id }) { convo ->
+            items(targets, key = { "recipient:" + it.id }) { convo ->
                 Row(
                     Modifier
                         .fillMaxWidth()
@@ -591,6 +711,10 @@ internal fun MirrorForwardSheet(
                         MirrorLucideIcon("LCheck", tint = BotanicalChrome.accent, modifier = Modifier.size(19.dp))
                     }
                 }
+                if (selected?.id == convo.id) {
+                    confirmForward()
+                    forwardError()
+                }
             }
         }
     }
@@ -616,14 +740,16 @@ internal fun MirrorRoomOutboxReview(
     val stamps = snapshot?.getOrNull()
     MirrorSheet(title = "Outbox for this chat", onDismiss = onDismiss) {
         if (!current || phase != androidx.lifecycle.Lifecycle.State.RESUMED) return@MirrorSheet
-        TextButton(onClick = {
-            if (lifecycle.currentState == androidx.lifecycle.Lifecycle.State.RESUMED &&
-                target.attachmentSessionKey() == expectedEpoch && repository.attachmentSessionKey() == expectedEpoch &&
-                target.viewerId == owner && repository.viewerId == owner) onManage()
-        }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text("Manage drafts and outbox for all chats", color = BotanicalChrome.accent, fontSize = 14.sp)
-        }
-        LazyColumn(Modifier.fillMaxWidth().heightIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        LazyColumn(Modifier.fillMaxWidth().heightIn(max = authoredChromeDp(320f)), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            item("outbox-manage") {
+                TextButton(onClick = {
+                    if (lifecycle.currentState == androidx.lifecycle.Lifecycle.State.RESUMED &&
+                        target.attachmentSessionKey() == expectedEpoch && repository.attachmentSessionKey() == expectedEpoch &&
+                        target.viewerId == owner && repository.viewerId == owner) onManage()
+                }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    Text("Manage drafts and outbox for all chats", color = BotanicalChrome.accent, fontSize = 14.sp)
+                }
+            }
             if (snapshot?.isFailure == true) item(key = "outbox-unavailable") {
                 Text("Couldn’t check this chat’s saved sends.", color = BotanicalChrome.text, fontSize = 14.sp)
                 TextButton(onClick = onRefresh, modifier = Modifier.heightIn(min = 48.dp)) { Text("Check again") }
@@ -977,9 +1103,12 @@ internal fun MirrorThreadSheet(
         androidx.compose.runtime.snapshotFlow {
             val rows = viewportReplies.value
             val visible = listState.layoutInfo.visibleItemsInfo
-            rows.firstOrNull { row -> visible.firstOrNull { item -> rows.any { it.id == item.key } }?.key == row.id } to
-                visible.any { it.key == rows.lastOrNull()?.id }
-        }.collect { (first, tail) ->
+            // A transient no-history viewport is not a new reading position.
+            if (visible.isEmpty()) null else
+                rows.firstOrNull { row -> visible.firstOrNull { item -> rows.any { it.id == item.key } }?.key == row.id } to
+                    visible.any { it.key == rows.lastOrNull()?.id }
+        }.collect { observation ->
+            val (first, tail) = observation ?: return@collect
             viewportCenter = first?.takeUnless { it.id.startsWith("local_") }?.let { app.pulse.domain.sync.MessageHistoryCursor(it.id, it.createdAt) }
             followTail = tail
         }
@@ -990,9 +1119,12 @@ internal fun MirrorThreadSheet(
             latestReadMembers.value.firstOrNull { it.id == viewerId }
         }
     }
+    val pollEpoch = threadRepository.attachmentSessionKey()
+    var threadPollComposer by remember(threadRepository, root.id, pollEpoch) { mutableStateOf(false) }
     app.pulse.feature.chat.ThreadReadReceipts(
         ownerKey = threadRepository,
-        enabled = readingEnabled && available && viewOnceGrant == null && photoTarget == null && discardConfirm == null,
+        enabled = readingEnabled && available && viewOnceGrant == null && photoTarget == null &&
+            discardConfirm == null && !threadPollComposer,
         connected = connected,
         root = currentRoot,
         replies = replies,
@@ -1016,7 +1148,6 @@ internal fun MirrorThreadSheet(
         }
     }
     LaunchedEffect(flashId) { if (flashId != null) { delay(1_700); flashId = null } }
-    val pollEpoch = threadRepository.attachmentSessionKey()
     val boundPolls = remember(threadRepository, root.id, pollEpoch) { threadRepository.boundPolls() }
     val threadLifecycle by revealLifecycle.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
     val pollingAllowed = available && validated && connected && threadWindow?.cachedOnly == false &&
@@ -1025,16 +1156,6 @@ internal fun MirrorThreadSheet(
     val stillVisible = androidx.compose.runtime.rememberUpdatedState(pollingAllowed)
     var pollJob by remember(threadRepository, root.id, pollEpoch) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var closingPoll by remember(threadRepository, root.id, pollEpoch) { mutableStateOf<Message?>(null) }
-    var threadPollComposer by remember(threadRepository, root.id, pollEpoch) { mutableStateOf(false) }
-    if (threadPollComposer && canPost) {
-        MirrorPollBuilderSheet(repository = threadRepository, conversationId = root.conversationId,
-            onDismiss = { threadPollComposer = false }, onPosted = { threadPollComposer = false },
-            postInThread = { question, options ->
-                val bound = boundPolls ?: error("Reopen the thread before posting a poll.")
-                check(stillVisible.value && bound.attachmentSessionKey() == pollEpoch) { "The thread is no longer available." }
-                bound.createThreadPoll(root.conversationId, root.id, question, options).getOrThrow()
-            })
-    }
     LaunchedEffect(pollingAllowed, pollEpoch, canPost) {
         if (!pollingAllowed) { pollJob?.cancel(); closingPoll = null }
         if (!canPost) threadPollComposer = false
@@ -1093,7 +1214,10 @@ internal fun MirrorThreadSheet(
             }) { Text("Discard", color = MirrorArt.Accent) } },
         )
     }
-    MirrorSheet(title = scopeUnread?.takeIf { it > 0 }?.let { "Thread · $it unread" } ?: "Thread", onDismiss = onDismiss) {
+    MirrorThreadSheetChrome(
+        title = scopeUnread?.takeIf { it > 0 }?.let { "Thread · $it unread" } ?: "Thread",
+        onDismiss = onDismiss, coveredByPoll = threadPollComposer,
+    ) {
         val window = androidx.compose.ui.platform.LocalWindowInfo.current
         val epoch = threadRepository.attachmentSessionKey()
         val room = root.conversationId
@@ -1183,28 +1307,49 @@ internal fun MirrorThreadSheet(
                 } finally { sending = false }
             }
         }
-        Column(Modifier.heightIn(max = 430.dp)) {
-            draftError?.let { Text(it, color = MirrorArt.Accent, fontSize = 12.sp) }
-            error?.let { text ->
-                Text(text, color = MirrorArt.Accent, fontSize = 12.sp,
-                    modifier = Modifier.clickable(enabled = !loading) { retry++ }.padding(vertical = 6.dp))
-            }
-            if (!available) {
-                Text(if (loading) "Loading thread…" else "This thread is unavailable. Your draft is saved on this device.",
-                    color = MirrorArt.Faint, fontSize = 12.sp, modifier = Modifier.padding(vertical = 10.dp))
-            } else {
-                if (canPost && pollingAllowed) TextButton(onClick = { threadPollComposer = true }) {
-                    Text("New poll in this thread")
+        MirrorResponsiveThreadBody(
+            readTimeline = available,
+            hasPrelude = draftError != null || error != null || !available ||
+                (canPost && pollingAllowed) || (available && threadWindow != null),
+            prelude = {
+                draftError?.let { Text(it, color = MirrorArt.Accent, fontSize = 12.sp) }
+                error?.let { text ->
+                    Text(text, color = MirrorArt.Accent, fontSize = 12.sp,
+                        modifier = Modifier.clickable(enabled = !loading) { retry++ }.padding(vertical = 6.dp))
                 }
-                threadWindow?.let { window ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        androidx.compose.material3.TextButton(enabled = !loading && window.hasOlder,
-                            onClick = { pageDirection = -1; pageTick++ }) { Text("Earlier replies", color = MirrorArt.Accent) }
-                        androidx.compose.material3.TextButton(enabled = !loading && window.hasNewer,
-                            onClick = { pageDirection = 1; pageTick++ }) { Text("Later replies", color = MirrorArt.Accent) }
+                if (!available) {
+                    Text(if (loading) "Loading thread…" else "This thread is unavailable. Your draft is saved on this device.",
+                        color = MirrorArt.Faint, fontSize = 12.sp, modifier = Modifier.padding(vertical = 10.dp))
+                } else {
+                    if (canPost && pollingAllowed) {
+                        val focus = androidx.compose.ui.platform.LocalFocusManager.current
+                        TextButton(onClick = { focus.clearFocus(); threadPollComposer = true }) {
+                            Text("New poll in this thread")
+                        }
+                    }
+                    threadWindow?.let { window ->
+                        Row(
+                            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            androidx.compose.material3.TextButton(
+                                enabled = !loading && window.hasOlder,
+                                onClick = { pageDirection = -1; pageTick++ },
+                                modifier = Modifier.widthIn(min = 48.dp).heightIn(min = 48.dp),
+                            ) { Text("Earlier replies", color = MirrorArt.Accent, maxLines = 1, softWrap = false) }
+                            Spacer(Modifier.width(8.dp))
+                            androidx.compose.material3.TextButton(
+                                enabled = !loading && window.hasNewer,
+                                onClick = { pageDirection = 1; pageTick++ },
+                                modifier = Modifier.widthIn(min = 48.dp).heightIn(min = 48.dp),
+                            ) { Text("Later replies", color = MirrorArt.Accent, maxLines = 1, softWrap = false) }
+                        }
                     }
                 }
-                LazyColumn(state = listState, modifier = Modifier.weight(1f, fill = false).heightIn(max = 340.dp)) {
+            },
+            history = {
+                if (available) LazyColumn(state = listState, modifier = Modifier.heightIn(max = 340.dp)) {
                     item(key = "thread-parent") {
                         currentRoot?.let { parent -> MirrorThreadTextBubble(parent, parent.authorId == viewerId, viewerId, privateConversationId, onViewOnce = { openViewOnce(parent) },
                                 mayOpen = mediaVisible(parent),
@@ -1239,135 +1384,270 @@ internal fun MirrorThreadSheet(
                             fontSize = 12.sp, modifier = Modifier.padding(vertical = 10.dp))
                     }
                 }
-            }
-            if (failedReplies.isNotEmpty()) {
-                Text("NOT SENT · SAVED ON THIS DEVICE", color = MirrorArt.Faint, fontSize = 10.sp)
-                LazyColumn(Modifier.heightIn(max = 150.dp)) {
-                    items(failedReplies, key = { "failed-" + it.clientId }) { entry ->
-                        Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
-                            Text(entry.content.ifBlank { "Saved attachment" }, color = MirrorArt.TextSoft, fontSize = 12.sp, maxLines = 3)
-                            Text(entry.failureReason.orEmpty(), color = MirrorArt.Faint, fontSize = 11.sp, maxLines = 2)
-                            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                                Text("Retry original", color = if (available) MirrorArt.Accent else MirrorArt.Faint, fontSize = 12.sp,
-                                    modifier = Modifier.clickable(enabled = available && !recoveryBusy) {
-                                        if (recoveryBusy || denied || !threadRootAvailable(currentRoot, root.conversationId, root.id)) return@clickable
-                                        recoveryBusy = true
-                                        scope.launch {
-                                            try {
-                                                threadRepository.retryThreadReply(root.conversationId, root.id, entry.clientId).getOrThrow()
-                                                error = null
-                                            } catch (cancelled: CancellationException) {
-                                                throw cancelled
-                                            } catch (failure: Exception) {
-                                                error = failure.message ?: "Couldn't retry this saved reply"
-                                            } finally { recoveryBusy = false }
-                                        }
-                                    })
-                                Text("Copy text", color = MirrorArt.Accent, fontSize = 12.sp,
-                                    modifier = Modifier.clickable(enabled = entry.content.isNotEmpty()) { app.pulse.ui.text.SensitiveClipboard.copy(recoveryClipboardContext, "failed reply", entry.content) })
-                                Text("Discard", color = MirrorArt.Accent, fontSize = 12.sp,
-                                    modifier = Modifier.clickable(enabled = !recoveryBusy) { discardConfirm = entry.clientId })
-                            }
-                        }
-                    }
-                }
-            }
-            Spacer(Modifier.height(8.dp))
-            if (!canPost) Text("This thread is read-only for you.", color = MirrorArt.TextSoft,
-                fontSize = 12.sp, modifier = Modifier.padding(vertical = 8.dp))
-            else {
-                val review = expressionReview
-                if (review == null) {
-                    val focus = androidx.compose.ui.platform.LocalFocusManager.current
-                    TextButton(enabled = mayOfferExpressions && !sending, onClick = {
-                        if (ownsThreadExpression() && !sending) {
-                            focus.clearFocus()
-                            expressionReview = ThreadExpressionReview(composer.revision, draftToken, draft.text.trim())
-                        }
-                    }) { Text("Reply effects") }
-                } else {
-                    val reviewHeight = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.4f).dp
-                    Column(Modifier.fillMaxWidth().heightIn(max = minOf(reviewHeight, 340.dp)).verticalScroll(rememberScrollState())
-                        .background(MirrorArt.White7, RoundedCornerShape(12.dp))
-                        .padding(horizontal = 10.dp, vertical = 4.dp)) {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text("Reply effects", color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                            TextButton(onClick = { expressionReview = null }) { Text("Close") }
-                        }
-                        val draftChanged = review.composerRevision != composer.revision || review.token != draftToken ||
-                            review.body != draft.text.trim()
-                        val canSendEffect = mayOfferExpressions && !sending && !draftChanged &&
-                            review.body.length in 1..SendMessageUseCase.MAX_LENGTH && ownsDraftAudition(review)
-                        if (draftChanged || (!sending && !canSendEffect && review.body.isNotBlank())) {
-                            Text("Reopen effects to review the current saved draft.", color = MirrorArt.TextSoft, fontSize = 12.sp)
-                        }
-                        if (canSendEffect) {
-                            ThreadDraftPreview(review, currentRoot?.expiresAtEpochMs, privateWhisperline) {
-                                ownsDraftAudition(review)
-                            }
-                            Text("Send once in this thread", color = MirrorArt.Text, fontSize = 13.sp,
-                                fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp))
-                        }
-                        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-                            ThreadReplyEffect.entries.filter { it != ThreadReplyEffect.WHISPER || privateWhisperline }.forEach { effect ->
-                                TextButton(enabled = canSendEffect, onClick = { sendThreadExpression(review, effect) }) {
-                                    Text("Send as ${effect.title}")
+            },
+            actions = { removeBottomPadding ->
+                if (failedReplies.isNotEmpty()) {
+                    Text("NOT SENT · SAVED ON THIS DEVICE", color = MirrorArt.Faint, fontSize = 10.sp)
+                    LazyColumn(Modifier.heightIn(max = 150.dp)) {
+                        items(failedReplies, key = { "failed-" + it.clientId }) { entry ->
+                            Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+                                Text(entry.content.ifBlank { "Saved attachment" }, color = MirrorArt.TextSoft, fontSize = 12.sp, maxLines = 3)
+                                Text(entry.failureReason.orEmpty(), color = MirrorArt.Faint, fontSize = 11.sp, maxLines = 2)
+                                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                                    Text("Retry original", color = if (available) MirrorArt.Accent else MirrorArt.Faint, fontSize = 12.sp,
+                                        modifier = Modifier.clickable(enabled = available && !recoveryBusy) {
+                                            if (recoveryBusy || denied || !threadRootAvailable(currentRoot, root.conversationId, root.id)) return@clickable
+                                            recoveryBusy = true
+                                            scope.launch {
+                                                try {
+                                                    threadRepository.retryThreadReply(root.conversationId, root.id, entry.clientId).getOrThrow()
+                                                    error = null
+                                                } catch (cancelled: CancellationException) {
+                                                    throw cancelled
+                                                } catch (failure: Exception) {
+                                                    error = failure.message ?: "Couldn't retry this saved reply"
+                                                } finally { recoveryBusy = false }
+                                            }
+                                        })
+                                    Text("Copy text", color = MirrorArt.Accent, fontSize = 12.sp,
+                                        modifier = Modifier.clickable(enabled = entry.content.isNotEmpty()) { app.pulse.ui.text.SensitiveClipboard.copy(recoveryClipboardContext, "failed reply", entry.content) })
+                                    Text("Discard", color = MirrorArt.Accent, fontSize = 12.sp,
+                                        modifier = Modifier.clickable(enabled = !recoveryBusy) { discardConfirm = entry.clientId })
                                 }
                             }
                         }
-                        app.pulse.ui.media.ExplosiveEmojiPicker(MirrorArt.TextSoft, mayOfferExpressions && !sending) { emoji ->
-                            sendThreadExpression(review, null, emoji)
-                        }
-                        Text("Explosive emoji sends separately. Your typed reply stays here.", color = MirrorArt.TextSoft, fontSize = 11.sp)
                     }
                 }
-                Row(Modifier.fillMaxWidth().clip(CircleShape).background(MirrorArt.White7)
-                    .border(1.dp, MirrorArt.Hairline, CircleShape)
-                    .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp).imePadding(),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    app.pulse.feature.chat.ThreadAttachmentControl(threadRepository, root.conversationId, root.id,
-                        valid = available, active = readingEnabled && viewOnceGrant == null && photoTarget == null &&
-                            discardConfirm == null && !threadPollComposer)
-                    androidx.compose.foundation.text.BasicTextField(
-                        value = draft,
-                        onValueChange = { if (it.text.length <= SendMessageUseCase.MAX_LENGTH) draft = it },
-                        textStyle = androidx.compose.ui.text.TextStyle(color = MirrorArt.Text, fontSize = 14.sp),
-                        cursorBrush = androidx.compose.ui.graphics.SolidColor(MirrorArt.Accent),
-                        modifier = Modifier.weight(1f).semantics { contentDescription = "Reply" }, maxLines = 3,
-                    )
-                    if (review == null && draft.text.isNotBlank()) {
-                        Box(Modifier.size(36.dp).clip(CircleShape).background(MirrorArt.Accent)
-                            .semantics {
-                                contentDescription = "Send reply"
-                                role = androidx.compose.ui.semantics.Role.Button
+                Spacer(Modifier.height(8.dp))
+                if (!canPost) Text("This thread is read-only for you.", color = MirrorArt.TextSoft,
+                    fontSize = 12.sp, modifier = Modifier.padding(vertical = 8.dp))
+                else {
+                    val review = expressionReview
+                    if (review == null) {
+                        val focus = androidx.compose.ui.platform.LocalFocusManager.current
+                        TextButton(enabled = mayOfferExpressions && !sending, onClick = {
+                            if (ownsThreadExpression() && !sending) {
+                                focus.clearFocus()
+                                expressionReview = ThreadExpressionReview(composer.revision, draftToken, draft.text.trim())
                             }
-                            .mirrorPressClick(enabled = !sending && available && expressionReview == null, onClick = {
-                                if (expressionReview != null || sending || denied ||
-                                    !threadRootAvailable(currentRoot, root.conversationId, root.id)) return@mirrorPressClick
-                                val body = draft.text
-                                val revision = composer.revision
-                                val token = draftToken
-                                if (token == null) { error = "Draft storage isn't ready. Try again."; return@mirrorPressClick }
-                                sending = true
-                                scope.launch {
-                                    try {
-                                        SendMessageUseCase(threadRepository)(root.conversationId, body, parentId = root.id, draftToken = token).getOrThrow()
-                                        composer.clearIfUnchanged(revision, notify = false)
-                                        error = null
-                                    } catch (cancelled: CancellationException) {
-                                        throw cancelled
-                                    } catch (failure: Exception) {
-                                        denied = denied || threadAccessDenied((failure as? PulseApiException)?.status)
-                                        error = "Reply wasn't confirmed. Check Outbox for recovery before retrying."
-                                    } finally { sending = false }
+                        }) { Text("Reply effects") }
+                    } else {
+                        val reviewHeight = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.4f).dp
+                        Column(Modifier.fillMaxWidth().heightIn(max = minOf(reviewHeight, 340.dp)).verticalScroll(rememberScrollState())
+                            .background(MirrorArt.White7, RoundedCornerShape(12.dp))
+                            .padding(horizontal = 10.dp, vertical = 4.dp)) {
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween) {
+                                Text("Reply effects", color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                TextButton(onClick = { expressionReview = null }) { Text("Close") }
+                            }
+                            val draftChanged = review.composerRevision != composer.revision || review.token != draftToken ||
+                                review.body != draft.text.trim()
+                            val canSendEffect = mayOfferExpressions && !sending && !draftChanged &&
+                                review.body.length in 1..SendMessageUseCase.MAX_LENGTH && ownsDraftAudition(review)
+                            if (draftChanged || (!sending && !canSendEffect && review.body.isNotBlank())) {
+                                Text("Reopen effects to review the current saved draft.", color = MirrorArt.TextSoft, fontSize = 12.sp)
+                            }
+                            if (canSendEffect) {
+                                ThreadDraftPreview(review, currentRoot?.expiresAtEpochMs, privateWhisperline) {
+                                    ownsDraftAudition(review)
                                 }
-                            }), contentAlignment = Alignment.Center) {
-                            MirrorLucideIcon("LSendHorizontal", tint = Color(0xFF20150C), modifier = Modifier.size(16.dp))
+                                Text("Send once in this thread", color = MirrorArt.Text, fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp))
+                            }
+                            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+                                ThreadReplyEffect.entries.filter { it != ThreadReplyEffect.WHISPER || privateWhisperline }.forEach { effect ->
+                                    TextButton(enabled = canSendEffect, onClick = { sendThreadExpression(review, effect) }) {
+                                        Text("Send as ${effect.title}")
+                                    }
+                                }
+                            }
+                            app.pulse.ui.media.ExplosiveEmojiPicker(MirrorArt.TextSoft, mayOfferExpressions && !sending) { emoji ->
+                                sendThreadExpression(review, null, emoji)
+                            }
+                            Text("Explosive emoji sends separately. Your typed reply stays here.", color = MirrorArt.TextSoft, fontSize = 11.sp)
+                        }
+                    }
+                    Row(Modifier.fillMaxWidth().clip(CircleShape).background(MirrorArt.White7)
+                        .border(1.dp, MirrorArt.Hairline, CircleShape)
+                        .padding(start = 14.dp, end = 4.dp, top = 4.dp,
+                            bottom = if (removeBottomPadding) 0.dp else 4.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.align(Alignment.Bottom)) {
+                            app.pulse.feature.chat.ThreadAttachmentControl(threadRepository, root.conversationId, root.id,
+                                valid = available, active = readingEnabled && viewOnceGrant == null && photoTarget == null &&
+                                    discardConfirm == null && !threadPollComposer)
+                        }
+                        androidx.compose.foundation.text.BasicTextField(
+                            value = draft,
+                            onValueChange = { if (it.text.length <= SendMessageUseCase.MAX_LENGTH) draft = it },
+                            textStyle = androidx.compose.ui.text.TextStyle(color = MirrorArt.Text, fontSize = 14.sp),
+                            cursorBrush = androidx.compose.ui.graphics.SolidColor(MirrorArt.Accent),
+                            modifier = Modifier.weight(1f).semantics { contentDescription = "Reply" },
+                            maxLines = 3,
+                            decorationBox = { inner ->
+                                Box(Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                                    contentAlignment = Alignment.CenterStart) { inner() }
+                            },
+                        )
+                        if (review == null && draft.text.isNotBlank()) {
+                            Box(Modifier.align(Alignment.Bottom).size(48.dp)
+                                .semantics {
+                                    contentDescription = "Send reply"
+                                    role = androidx.compose.ui.semantics.Role.Button
+                                }
+                                .mirrorPressClick(enabled = !sending && available && expressionReview == null, onClick = {
+                                    if (expressionReview != null || sending || denied ||
+                                        !threadRootAvailable(currentRoot, root.conversationId, root.id)) return@mirrorPressClick
+                                    val body = draft.text
+                                    val revision = composer.revision
+                                    val token = draftToken
+                                    if (token == null) { error = "Draft storage isn't ready. Try again."; return@mirrorPressClick }
+                                    sending = true
+                                    scope.launch {
+                                        try {
+                                            SendMessageUseCase(threadRepository)(root.conversationId, body, parentId = root.id, draftToken = token).getOrThrow()
+                                            composer.clearIfUnchanged(revision, notify = false)
+                                            error = null
+                                        } catch (cancelled: CancellationException) {
+                                            throw cancelled
+                                        } catch (failure: Exception) {
+                                            denied = denied || threadAccessDenied((failure as? PulseApiException)?.status)
+                                            error = "Reply wasn't confirmed. Check Outbox for recovery before retrying."
+                                        } finally { sending = false }
+                                    }
+                                }), contentAlignment = Alignment.Center) {
+                                Box(Modifier.size(36.dp).clip(CircleShape).background(MirrorArt.Accent),
+                                    contentAlignment = Alignment.Center) {
+                                    MirrorLucideIcon("LSendHorizontal", tint = Color(0xFF20150C), modifier = Modifier.size(16.dp))
+                                }
+                            }
                         }
                     }
                 }
-            }
+            },
+        )
+    }
+    // The form is the foreground sheet. Emit it after the thread so the
+    // full-size thread scrim and Back handler do not get in front of it.
+    if (threadPollComposer && canPost) {
+        MirrorPollBuilderSheet(repository = threadRepository, conversationId = root.conversationId,
+            onDismiss = { threadPollComposer = false }, onPosted = { threadPollComposer = false },
+            postInThread = { question, options ->
+                val bound = boundPolls ?: error("Reopen the thread before posting a poll.")
+                check(stillVisible.value && bound.attachmentSessionKey() == pollEpoch) { "The thread is no longer available." }
+                bound.createThreadPoll(root.conversationId, root.id, question, options).getOrThrow()
+            })
+    }
+}
+
+/** A same-window Poll is an actual modal over this thread. */
+@Composable
+private fun MirrorThreadSheetChrome(
+    title: String,
+    onDismiss: () -> Unit,
+    coveredByPoll: Boolean,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
+) {
+    Box(Modifier.fillMaxSize().then(if (coveredByPoll) Modifier.clearAndSetSemantics {} else Modifier)) {
+        MirrorSheet(title, onDismiss, content)
+    }
+}
+
+/** History must have its own real, unclipped LazyColumn viewport: its visible
+ * rows supply the signed read boundary. Scroll only the non-history controls. */
+@Composable
+private fun MirrorResponsiveThreadBody(
+    readTimeline: Boolean,
+    hasPrelude: Boolean,
+    prelude: @Composable () -> Unit,
+    history: @Composable () -> Unit,
+    actions: @Composable (removeBottomPadding: Boolean) -> Unit,
+) {
+    val latestPrelude = androidx.compose.runtime.rememberUpdatedState(prelude)
+    val movablePrelude = remember { androidx.compose.runtime.movableContentOf { latestPrelude.value.invoke() } }
+    val topScroll = rememberScrollState()
+    val actionScroll = rememberScrollState()
+    BoxWithConstraints(Modifier.fillMaxWidth().heightIn(max = 430.dp)) {
+        val mode = mirrorThreadBodyMode(maxHeight, maxWidth, readTimeline)
+        val removeBottomPadding = with(androidx.compose.ui.platform.LocalDensity.current) {
+            maxHeight.roundToPx() < 48.dp.roundToPx() + 4.dp.roundToPx()
+        }
+        val measure = remember(mode, maxHeight, readTimeline, hasPrelude) {
+            mirrorThreadBodyMeasurePolicy(mode, maxHeight, readTimeline, hasPrelude)
+        }
+        androidx.compose.ui.layout.Layout(
+            modifier = Modifier.fillMaxWidth(),
+            content = {
+                Column(Modifier.fillMaxWidth().verticalScroll(topScroll)) {
+                    if (mode == MirrorThreadBodyMode.Stacked) movablePrelude()
+                }
+                Box(Modifier.fillMaxWidth()) { history() }
+                // The editor is always composed and at the native scroll end;
+                // initial compact presentation does not park it past recovery.
+                Column(Modifier.fillMaxWidth().verticalScroll(actionScroll, reverseScrolling = true)) {
+                    if (mode != MirrorThreadBodyMode.Stacked) movablePrelude()
+                    actions(removeBottomPadding)
+                }
+            },
+            measurePolicy = measure,
+        )
+    }
+}
+
+internal enum class MirrorThreadBodyMode { Stacked, Joined, Side }
+
+internal fun mirrorThreadBodyMode(
+    height: androidx.compose.ui.unit.Dp,
+    width: androidx.compose.ui.unit.Dp,
+    timeline: Boolean,
+): MirrorThreadBodyMode = when {
+    height >= 152.dp || (!timeline && height >= 104.dp) -> MirrorThreadBodyMode.Stacked
+    timeline && height < 104.dp && width >= 264.dp -> MirrorThreadBodyMode.Side
+    else -> MirrorThreadBodyMode.Joined
+}
+
+internal fun mirrorThreadBodyMeasurePolicy(
+    mode: MirrorThreadBodyMode,
+    viewport: androidx.compose.ui.unit.Dp,
+    timeline: Boolean,
+    hasPrelude: Boolean,
+) = androidx.compose.ui.layout.MeasurePolicy { children, bounds ->
+    val width = bounds.maxWidth
+    val height = minOf(bounds.maxHeight, viewport.roundToPx(), 430.dp.roundToPx()).coerceAtLeast(0)
+    fun slot(w: Int, h: Int) = androidx.compose.ui.unit.Constraints(minWidth = w, maxWidth = w, maxHeight = h)
+    if (mode == MirrorThreadBodyMode.Side) {
+        val actionsWidth = maxOf(168.dp.roundToPx(), (width * 0.60f).toInt())
+            .coerceAtMost((width - 96.dp.roundToPx()).coerceAtLeast(0))
+        val historyWidth = width - actionsWidth
+        val top = children[0].measure(slot(width, 0))
+        val controls = children[2].measure(slot(actionsWidth, height))
+        val list = children[1].measure(slot(historyWidth, height))
+        layout(width, maxOf(list.height, controls.height).coerceAtLeast(bounds.minHeight)) {
+            top.placeRelative(0, 0)
+            list.placeRelative(0, 0)
+            controls.placeRelative(historyWidth, 0)
+        }
+    } else {
+        val target = 48.dp.roundToPx()
+        val shelfPad = 4.dp.roundToPx()
+        val visibleComposer = minOf(height, target + shelfPad)
+        // Keep both actual pixel targets when possible; only then reserve the
+        // optional top padding. In smaller bounds prioritize the real editor.
+        val timelineReserve = if (!timeline) 0 else minOf(target, height - visibleComposer)
+        val composerReserve = minOf(height - timelineReserve, target + 2 * shelfPad)
+        val topBudget = when {
+            !hasPrelude || mode != MirrorThreadBodyMode.Stacked -> 0
+            !timeline -> minOf(height, maxOf(48.dp.roundToPx(), height / 3))
+            else -> minOf(height - timelineReserve - composerReserve, maxOf(48.dp.roundToPx(), height / 3))
+        }
+        val top = children[0].measure(slot(width, topBudget))
+        val controls = children[2].measure(slot(width, height - top.height - timelineReserve))
+        val list = children[1].measure(slot(width, height - top.height - controls.height))
+        layout(width, (top.height + list.height + controls.height).coerceAtLeast(bounds.minHeight)) {
+            top.placeRelative(0, 0)
+            list.placeRelative(0, top.height)
+            controls.placeRelative(0, top.height + list.height)
         }
     }
 }
@@ -1468,7 +1748,10 @@ internal fun MirrorPollBuilderSheet(
     MirrorSheet(title = "New poll", onDismiss = onDismiss) {
         val accent = BotanicalChrome.accent
         val onAccent = app.pulse.ui.pulseInkOnAccent(accent)
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             MirrorSheetInput(value = question, placeholder = "Ask a question", max = 140, onValue = { if (!busy) question = it })
             for ((index, option) in options.withIndex()) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1483,10 +1766,13 @@ internal fun MirrorPollBuilderSheet(
                     if (options.size > 2) {
                         Box(
                             Modifier
-                                .size(30.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
                                 .mirrorPressClick(enabled = !busy, onClick = { options = options.filterIndexed { i, _ -> i != index } })
-                                .semantics { contentDescription = "Remove option ${index + 1}" },
+                                .semantics {
+                                    contentDescription = "Remove option ${index + 1}"
+                                    role = Role.Button
+                                },
                             contentAlignment = Alignment.Center,
                         ) {
                             MirrorLucideIcon("LX", tint = BotanicalChrome.muted, modifier = Modifier.size(14.dp))
@@ -1495,22 +1781,22 @@ internal fun MirrorPollBuilderSheet(
                 }
             }
             if (options.size < 6) {
-                Text(
-                    "+ Add another option",
-                    color = accent,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier
-                        .clickable(enabled = !busy) { options = options + "" }
-                        .padding(vertical = 4.dp),
-                )
+                TextButton(
+                    enabled = !busy, onClick = { options = options + "" },
+                    modifier = Modifier.widthIn(min = 48.dp).heightIn(min = 48.dp),
+                ) {
+                    Text("+ Add another option", color = accent, fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold)
+                }
             }
             error?.let { Text(it, color = MirrorArt.Red, fontSize = 12.sp) }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 Box(
                     Modifier
+                        .widthIn(min = 48.dp).heightIn(min = 48.dp)
                         .clip(CircleShape)
                         .background(if (busy) BotanicalChrome.field else accent)
+                        .semantics { role = Role.Button }
                         .mirrorPressClick(enabled = !busy, onClick = {
                             val clean = options.map { it.trim() }.filter { it.isNotEmpty() }
                             if (question.isBlank() || clean.size < 2) {
@@ -1532,6 +1818,7 @@ internal fun MirrorPollBuilderSheet(
                             }
                         })
                         .padding(horizontal = 18.dp, vertical = 9.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         if (busy) "Submitting…" else "Post poll",
@@ -1549,6 +1836,7 @@ internal fun MirrorPollBuilderSheet(
  * web sticker-picker.tsx - five packs of stamp tiles; a tap sends the REAL
  * kind:'sticker' row with the { emoji, pack } payload (chat-room.tsx:3227).
  */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 internal fun MirrorStickerSheet(
     destination: String, busy: Boolean, issue: String?,
@@ -1565,11 +1853,17 @@ internal fun MirrorStickerSheet(
     var pack by remember { mutableStateOf(packs.first().first) }
     MirrorSheet(title = "Stamps", onDismiss = onDismiss) {
         val accent = BotanicalChrome.accent
-        Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup(),
-                horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(9.dp),
+        ) {
+            androidx.compose.foundation.layout.FlowRow(
+                Modifier.fillMaxWidth().selectableGroup(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(5.dp),
+            ) {
                 for ((name, _) in packs) {
-                    Box(Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(13.dp))
+                    Box(Modifier.widthIn(min = 48.dp).heightIn(min = 48.dp).clip(RoundedCornerShape(13.dp))
                         .background(if (pack == name) BotanicalChrome.selectionLow else Color.Transparent)
                         .selectable(selected = pack == name, role = Role.Tab, onClick = { pack = name })
                         .padding(horizontal = 11.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
@@ -1632,45 +1926,47 @@ internal fun MirrorLocationSheet(
     fun requestPin() { if (latestReview() && !busy) location.request() }
     MirrorSheet(title = "Share location", onDismiss = onDismiss) {
         val accent = BotanicalChrome.accent
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            when {
-                !current -> Text("The original chat changed. Close this sheet and review a new pin.",
-                    color = BotanicalChrome.text, fontSize = 13.sp)
-                !allowed -> Text("Location sharing is off. You can turn it on in Anuxeve Settings → Privacy.",
-                    color = BotanicalChrome.text, fontSize = 13.sp)
-                location.status == ChatLocationRequest.Status.LOCATING ->
-                    Text("Finding an approximate position…", color = BotanicalChrome.text, fontSize = 13.sp)
-                pin != null -> {
-                    Text(String.format(java.util.Locale.US, "%.2f, %.2f", pin.lat, pin.lng),
+        MirrorSheetScroll {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                when {
+                    !current -> Text("The original chat changed. Close this sheet and review a new pin.",
                         color = BotanicalChrome.text, fontSize = 13.sp)
-                    Text("This approximate pin goes to $destination only after you send it.",
-                        color = BotanicalChrome.muted, fontSize = 12.sp)
-                    MirrorSheetInput(value = label, placeholder = "Label this place (optional)", max = 80, onValue = { label = it })
-                    TextButton(enabled = !busy, onClick = ::requestPin) { Text("Refresh location") }
-                    Box(Modifier.clip(CircleShape).background(accent).mirrorPressClick(enabled = !busy && current, onClick = {
-                        val confirmed = location.confirmedPin(context)
-                        if (confirmed == null || !latestReview()) { location.clear(); return@mirrorPressClick }
-                        val reviewedLabel = label.trim().ifEmpty { "Approximate location" }
-                        busy = true
-                        launch.launch {
-                            try {
-                                if (onSend(confirmed, reviewedLabel) { latestReview() && location.confirmedPin(context) === confirmed }) {
-                                    location.clear(); onDismiss()
-                                }
-                            } finally { busy = false }
+                    !allowed -> Text("Location sharing is off. You can turn it on in Anuxeve Settings → Privacy.",
+                        color = BotanicalChrome.text, fontSize = 13.sp)
+                    location.status == ChatLocationRequest.Status.LOCATING ->
+                        Text("Finding an approximate position…", color = BotanicalChrome.text, fontSize = 13.sp)
+                    pin != null -> {
+                        Text(String.format(java.util.Locale.US, "%.2f, %.2f", pin.lat, pin.lng),
+                            color = BotanicalChrome.text, fontSize = 13.sp)
+                        Text("This approximate pin goes to $destination only after you send it.",
+                            color = BotanicalChrome.muted, fontSize = 12.sp)
+                        MirrorSheetInput(value = label, placeholder = "Label this place (optional)", max = 80, onValue = { label = it })
+                        TextButton(enabled = !busy, onClick = ::requestPin) { Text("Refresh location") }
+                        Box(Modifier.clip(CircleShape).background(accent).mirrorPressClick(enabled = !busy && current, onClick = {
+                            val confirmed = location.confirmedPin(context)
+                            if (confirmed == null || !latestReview()) { location.clear(); return@mirrorPressClick }
+                            val reviewedLabel = label.trim().ifEmpty { "Approximate location" }
+                            busy = true
+                            launch.launch {
+                                try {
+                                    if (onSend(confirmed, reviewedLabel) { latestReview() && location.confirmedPin(context) === confirmed }) {
+                                        location.clear(); onDismiss()
+                                    }
+                                } finally { busy = false }
+                            }
+                        }).padding(horizontal = 18.dp, vertical = 9.dp)) {
+                            Text(if (busy) "Saving pin…" else "Send map pin", color = app.pulse.ui.pulseInkOnAccent(accent), fontWeight = FontWeight.Bold)
                         }
-                    }).padding(horizontal = 18.dp, vertical = 9.dp)) {
-                        Text(if (busy) "Saving pin…" else "Send map pin", color = app.pulse.ui.pulseInkOnAccent(accent), fontWeight = FontWeight.Bold)
                     }
-                }
-                else -> {
-                    val note = when (location.status) {
-                        ChatLocationRequest.Status.DENIED -> "Android location permission is off. Check Anuxeve’s permissions if retry does not open a request."
-                        ChatLocationRequest.Status.FAILED -> "Couldn’t find a recent position. Make sure Android location is on."
-                        else -> "Find an approximate position. Nothing is shared until you confirm."
+                    else -> {
+                        val note = when (location.status) {
+                            ChatLocationRequest.Status.DENIED -> "Android location permission is off. Check Anuxeve’s permissions if retry does not open a request."
+                            ChatLocationRequest.Status.FAILED -> "Couldn’t find a recent position. Make sure Android location is on."
+                            else -> "Find an approximate position. Nothing is shared until you confirm."
+                        }
+                        Text(note, color = BotanicalChrome.text, fontSize = 13.sp)
+                        TextButton(enabled = !busy, onClick = ::requestPin) { Text("Find approximate location") }
                     }
-                    Text(note, color = BotanicalChrome.text, fontSize = 13.sp)
-                    TextButton(enabled = !busy, onClick = ::requestPin) { Text("Find approximate location") }
                 }
             }
         }

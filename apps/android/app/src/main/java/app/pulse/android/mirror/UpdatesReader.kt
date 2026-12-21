@@ -5,6 +5,7 @@ package app.pulse.android.mirror
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.clickable
@@ -34,6 +35,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,6 +47,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -58,6 +62,18 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withContext
 import java.util.UUID
+
+/** Save only the stable owner's UI preference for the ordinary Following tab.
+ * Never save Saved, credentials, post IDs, ranked cursors, drafts or private subroutes. */
+internal fun readerLaneHintSaver(verifiedOwner:()->String?):Saver<UpdateLane,ArrayList<String>> =
+    Saver(
+        save={lane->verifiedOwner()?.takeIf{it.isNotBlank() && lane==UpdateLane.Following}
+            ?.let { arrayListOf(it,lane.wire) }},
+        restore={hint->UpdateLane.Following.takeIf{
+            hint.size==2 && hint[0].isNotBlank() && hint[0]==verifiedOwner() &&
+                hint[1]==UpdateLane.Following.wire
+        }},
+    )
 
 /** A voluntary reading place is not a save, a Nod or an impression. Store only opaque
  * pointers in memory; never persist the caption, media or an unvalidated old page. */
@@ -76,7 +92,13 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
     val focus=LocalFocusManager.current
     val keyboard=LocalSoftwareKeyboardController.current
     val accountEpoch=repository.attachmentSessionKey()
-    var lane by remember(viewer) { mutableStateOf(UpdateLane.ForYou) }
+    val laneHintSaver=readerLaneHintSaver {
+        viewer.takeIf{it.isNotBlank() && it==repository.viewerId &&
+            accountEpoch!=null && repository.attachmentSessionKey()==accountEpoch}
+    }
+    var lane by rememberSaveable(viewer,repository,accountEpoch,stateSaver=laneHintSaver) {
+        mutableStateOf(UpdateLane.ForYou)
+    }
     var savedReturn by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateWindow?>(null)}
     var restoring by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateWindow?>(null)}
     fun leaveSaved(){val prior=savedReturn;savedReturn=null;restoring=prior;lane=prior?.lane ?: UpdateLane.ForYou}
@@ -127,10 +149,11 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
     LaunchedEffect(Unit){if(initialHistory!=null)consumeHistoryReturn()}
     if (reader == null || reader.attachmentSessionKey() == null) {
         Column(
-            Modifier.fillMaxSize().background(readerFloor()).shellDestinationViewport(dockEdge).nativePhoneStage().padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            Modifier.fillMaxSize().background(readerFloor()).shellDestinationViewport(dockEdge).nativePhoneStage()
+                .verticalScroll(rememberScrollState()).padding(authoredChromeDp(20f)),
+            verticalArrangement = Arrangement.spacedBy(authoredChromeDp(10f)),
         ) {
-            Text("Updates", style = MaterialTheme.typography.headlineMedium,
+            ReaderChromeLabel("Updates", style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.semantics { heading() })
             Text("Updates needs a signed-in connection.", style = MaterialTheme.typography.bodyMedium,
@@ -180,33 +203,45 @@ private fun UpdatesStories(reader:PulseRepository, viewer:String, read:suspend (
         failed=result.isFailure
     }
     androidx.activity.compose.BackHandler(onBack=close)
-    Column(Modifier.fillMaxSize().background(readerFloor()).shellDestinationViewport(dockEdge).nativePhoneStage()){
-        Row(Modifier.fillMaxWidth().padding(horizontal=14.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically){
-            ReaderControl("Back to Updates",true,close){MirrorLucideIcon("LArrowLeft",readerAccent(),Modifier.size(20.dp))}
-            Text("Stories",Modifier.weight(1f).padding(horizontal=10.dp).semantics{heading()},style=MaterialTheme.typography.headlineMedium)
-            TextButton(onClick={history=StoryHistoryLane.Yours}) { Text("History") }
-            ReaderControl("Refresh stories",true,{refresh++}){MirrorLucideIcon("LRefreshCw",readerAccent(),Modifier.size(19.dp))}
+    BoxWithConstraints(Modifier.fillMaxSize().background(readerFloor()).shellDestinationViewport(dockEdge).nativePhoneStage()){
+        val short = readerScrollableHeader(maxHeight,authoredChromeDp(146f))
+        val header: @Composable () -> Unit = {
+            ReaderHorizontalRail(Modifier.padding(horizontal=authoredChromeDp(14f),vertical=authoredChromeDp(8f))){
+                val spacer=Modifier.padding(horizontal=authoredChromeDp(10f))
+                ReaderControl("Back to Updates",true,close){MirrorLucideIcon("LArrowLeft",readerAccent(),Modifier.size(authoredChromeDp(20f)))}
+                ReaderChromeLabel("Stories",spacer.semantics{heading()},style=MaterialTheme.typography.headlineMedium);Spacer(Modifier.weight(1f))
+                ReaderChromeTextButton(onClick={history=StoryHistoryLane.Yours}) { ReaderChromeLabel("History") }
+                ReaderControl("Refresh stories",true,{refresh++}){MirrorLucideIcon("LRefreshCw",readerAccent(),Modifier.size(authoredChromeDp(19f)))}
+            }
         }
-        LazyColumn(contentPadding=PaddingValues(horizontal=20.dp,vertical=4.dp)) {
-            item {
-                ListItem(headlineContent={Text("Add a story")},supportingContent={Text("Share text, a photo, or a video for 24 hours.")},
-                    leadingContent={MirrorLucideIcon("LPlus",readerAccent(),Modifier.size(25.dp))},
-                    colors=ListItemDefaults.colors(containerColor=Color.Transparent),
-                    modifier=Modifier.clip(RoundedCornerShape(16.dp)).clickable(role=Role.Button,onClick=add))
-                HorizontalDivider()
-            }
-            when {
-                failed -> item {Text("Stories couldn’t refresh.",Modifier.padding(top=16.dp));TextButton(onClick={refresh++}){Text("Try again")}}
-                groups==null -> item {LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical=16.dp))}
-                groups?.isEmpty()==true -> item {Text("No live stories yet.",Modifier.padding(vertical=20.dp))}
-            }
-            items(groups.orEmpty(),key={it.user!!.id}) { group ->
-                val name=if(group.mine)"Your story" else group.user?.name.orEmpty()
-                ListItem(headlineContent={Text(name)},supportingContent={Text(if(group.allSeen)"Viewed" else "New story")},
-                    leadingContent={Box(Modifier.size(42.dp).border(if(group.allSeen)1.dp else 2.dp,if(group.allSeen)MaterialTheme.colorScheme.outline else readerAccent(),CircleShape),contentAlignment=Alignment.Center){
-                        Text(name.take(1),style=MaterialTheme.typography.titleMedium)
-                    }},colors=ListItemDefaults.colors(containerColor=Color.Transparent),
-                    modifier=Modifier.clip(RoundedCornerShape(16.dp)).clickable(role=Role.Button,onClick={view(group)}))
+        Column(Modifier.fillMaxSize()) {
+            if(!short)header()
+            LazyColumn(Modifier.fillMaxWidth().weight(1f)){
+                if(short)item{header()}
+                item{Spacer(Modifier.height(4.dp))}
+                item { Column(Modifier.padding(horizontal=authoredChromeDp(20f))){
+                    ListItem(headlineContent={Text("Add a story")},supportingContent={Text("Share text, a photo, or a video for 24 hours.")},
+                        leadingContent={MirrorLucideIcon("LPlus",readerAccent(),Modifier.size(authoredChromeDp(25f)))},
+                        colors=ListItemDefaults.colors(containerColor=Color.Transparent),
+                        modifier=Modifier.clip(RoundedCornerShape(16.dp)).clickable(role=Role.Button,onClick=add))
+                    HorizontalDivider()
+                }}
+                when {
+                    failed -> item { Column(Modifier.padding(start=authoredChromeDp(20f),top=16.dp)){
+                        Text("Stories couldn’t refresh.")
+                        TextButton(onClick={refresh++}){Text("Try again")}
+                    }}
+                    groups==null -> item {LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal=authoredChromeDp(20f),vertical=16.dp))}
+                    groups?.isEmpty()==true -> item {Text("No live stories yet.",Modifier.padding(horizontal=authoredChromeDp(20f),vertical=20.dp))}
+                }
+                items(groups.orEmpty(),key={it.user!!.id}) { group ->
+                    val name=if(group.mine)"Your story" else group.user?.name.orEmpty()
+                    ListItem(headlineContent={Text(name)},supportingContent={Text(if(group.allSeen)"Viewed" else "New story")},
+                        leadingContent={Box(Modifier.size(authoredChromeDp(42f)).border(authoredChromeDp(if(group.allSeen)1f else 2f),if(group.allSeen)MaterialTheme.colorScheme.outline else readerAccent(),CircleShape),contentAlignment=Alignment.Center){
+                            ReaderChromeLabel(name.take(1),style=MaterialTheme.typography.titleMedium)
+                        }},colors=ListItemDefaults.colors(containerColor=Color.Transparent),
+                        modifier=Modifier.padding(horizontal=authoredChromeDp(20f)).clip(RoundedCornerShape(16.dp)).clickable(role=Role.Button,onClick={view(group)}))
+                }
             }
         }
     }
@@ -253,64 +288,110 @@ private fun UpdatesStoryHistory(reader:PulseRepository,viewer:String,read:suspen
     }
     LaunchedEffect(reader,viewer,lane,refresh) { delay(60_000);refresh++ }
     androidx.activity.compose.BackHandler(onBack=close)
-    Column(Modifier.fillMaxSize().background(readerFloor()).shellDestinationViewport(dockEdge).nativePhoneStage()) {
-        Row(Modifier.fillMaxWidth().padding(horizontal=14.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically) {
-            ReaderControl("Back to Stories",true,close){MirrorLucideIcon("LArrowLeft",readerAccent(),Modifier.size(20.dp))}
-            Text("Story history",Modifier.weight(1f).padding(horizontal=10.dp).semantics{heading()},style=MaterialTheme.typography.headlineMedium)
-            ReaderControl("Refresh history",true,{refresh++}){MirrorLucideIcon("LRefreshCw",readerAccent(),Modifier.size(19.dp))}
-        }
-        Row(Modifier.fillMaxWidth().padding(horizontal=20.dp),horizontalArrangement=Arrangement.spacedBy(10.dp)) {
-            StoryHistoryLane.entries.forEach { target -> FilterChip(selected=lane==target,onClick={lane=target},label={Text(target.title)}) }
-        }
-        LazyColumn(contentPadding=PaddingValues(horizontal=20.dp,vertical=12.dp)) {
-            item {Text(if(lane==StoryHistoryLane.Yours) "Your live stories, newest posts first. Expired stories aren’t archived."
-                else "Stories you viewed that are still live, sorted by when they were posted.",style=MaterialTheme.typography.bodyMedium,
-                color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(bottom=12.dp))}
-            when {
-                failed -> item { Text("History couldn’t refresh."); TextButton(onClick={refresh++}){Text("Try again")} }
-                rows==null -> item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
-                rows?.isEmpty()==true -> item { Text(if(lane==StoryHistoryLane.Yours) "No live stories of your own." else "No viewed stories are still live.") }
+    BoxWithConstraints(Modifier.fillMaxSize().background(readerFloor()).shellDestinationViewport(dockEdge).nativePhoneStage()){
+        val short = readerScrollableHeader(maxHeight,authoredChromeDp(146f))
+        val header: @Composable () -> Unit = {
+            ReaderHorizontalRail(Modifier.padding(horizontal=authoredChromeDp(14f),vertical=authoredChromeDp(8f))) {
+                ReaderControl("Back to Stories",true,close){MirrorLucideIcon("LArrowLeft",readerAccent(),Modifier.size(authoredChromeDp(20f)))}
+                ReaderChromeLabel("Story history",Modifier.padding(horizontal=authoredChromeDp(10f)).semantics{heading()},style=MaterialTheme.typography.headlineMedium);Spacer(Modifier.weight(1f))
+                ReaderControl("Refresh history",true,{refresh++}){MirrorLucideIcon("LRefreshCw",readerAccent(),Modifier.size(authoredChromeDp(19f)))}
             }
-            if(replayNotice!=null)item{Text(replayNotice!!,style=MaterialTheme.typography.bodySmall)}
-            items(rows.orEmpty(), key={it.id}) { story ->
-                val at=java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT,java.text.DateFormat.SHORT).format(java.util.Date(story.posted))
-                val select=if(replay==null)Modifier else Modifier.clickable(enabled=chosen==null,role=Role.Button,onClickLabel="Open this story"){
-                    replayNotice=null;chosen=StoryHistoryTarget(viewer,story.author,story.id,lane)
+        }
+        Column(Modifier.fillMaxSize()) {
+            if(!short)header()
+            LazyColumn(Modifier.fillMaxWidth().weight(1f)){
+                if(short)item{header()}
+                item {
+                    ReaderHorizontalRail(Modifier.padding(horizontal=authoredChromeDp(20f)),horizontalArrangement=Arrangement.spacedBy(authoredChromeDp(10f))) {
+                        StoryHistoryLane.entries.forEach { target -> FilterChip(selected=lane==target,onClick={lane=target},label={ReaderChromeLabel(target.title)}) }
+                    }
+                    Spacer(Modifier.height(authoredChromeDp(12f)))
                 }
-                Column(Modifier.fillMaxWidth().then(select).padding(vertical=12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
-                    Text(story.byline+" · "+story.kind,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold)
-                    if(story.caption.isNotEmpty()) Text(story.caption,style=MaterialTheme.typography.bodyMedium,maxLines=3,overflow=TextOverflow.Ellipsis)
-                    Text("Posted "+at,style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                item {Text(if(lane==StoryHistoryLane.Yours) "Your live stories, newest posts first. Expired stories aren’t archived."
+                    else "Stories you viewed that are still live, sorted by when they were posted.",style=MaterialTheme.typography.bodyMedium,
+                    color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(horizontal=authoredChromeDp(20f)).padding(bottom=12.dp))}
+                when {
+                    failed -> item { Column(Modifier.padding(horizontal=authoredChromeDp(20f))){
+                        Text("History couldn’t refresh.")
+                        TextButton(onClick={refresh++}){Text("Try again")}
+                    }}
+                    rows==null -> item { LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal=authoredChromeDp(20f))) }
+                    rows?.isEmpty()==true -> item {
+                        Text(if(lane==StoryHistoryLane.Yours) "No live stories of your own." else "No viewed stories are still live.",
+                            Modifier.padding(horizontal=authoredChromeDp(20f)))
+                    }
                 }
-                HorizontalDivider()
+                if(replayNotice!=null)item{
+                    Text(replayNotice!!,Modifier.padding(horizontal=authoredChromeDp(20f)),style=MaterialTheme.typography.bodySmall)
+                }
+                items(rows.orEmpty(), key={it.id}) { story ->
+                    val at=java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT,java.text.DateFormat.SHORT).format(java.util.Date(story.posted))
+                    val select=if(replay==null)Modifier else Modifier.clickable(enabled=chosen==null,role=Role.Button,onClickLabel="Open this story"){
+                        replayNotice=null;chosen=StoryHistoryTarget(viewer,story.author,story.id,lane)
+                    }
+                    Column(Modifier.fillMaxWidth().padding(horizontal=authoredChromeDp(20f)).then(select).padding(vertical=12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                        Text(story.byline+" · "+story.kind,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold)
+                        if(story.caption.isNotEmpty()) Text(story.caption,style=MaterialTheme.typography.bodyMedium,maxLines=3,overflow=TextOverflow.Ellipsis)
+                        Text("Posted "+at,style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    HorizontalDivider(Modifier.padding(horizontal=authoredChromeDp(20f)))
+                }
             }
         }
     }
 }
 
-/** Bounded native sheet content, edge-to-edge on phones; secure-window behavior
- * inherits the owning activity. The IME shrinks the body, not the submit row. */
+/** The native window and inset ownership stay unchanged. On short windows the caller
+ * can scroll the very same header with its body rather than reserving body-less chrome. */
 @Composable
-private fun ReaderSocialPage(onDismissRequest:()->Unit,title:@Composable ()->Unit,text:@Composable ()->Unit,
+private fun ReaderSocialPage(onDismissRequest:()->Unit,title:String,
+    text:@Composable (inlineHeader: (@Composable () -> Unit)?) ->Unit,
     dismissButton:@Composable ()->Unit,confirmButton:@Composable ()->Unit) {
     androidx.compose.ui.window.Dialog(onDismissRequest=onDismissRequest,
         properties=androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth=false)){
         Surface(Modifier.fillMaxSize(),color=readerFloor()) {
-            Column(Modifier.fillMaxSize().shellDestinationViewport(dockFootprint = null)) {
-                BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=6.dp)){
-                    if(maxWidth<290.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale>1.35f) {
-                        Column{ProvideTextStyle(MaterialTheme.typography.titleLarge){title()}
-                            FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){dismissButton();confirmButton()}}
-                    }else Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)){
-                        dismissButton();Box(Modifier.weight(1f),contentAlignment=Alignment.Center){ProvideTextStyle(MaterialTheme.typography.titleMedium){title()}}
-                        confirmButton()
-                    }
+            BoxWithConstraints(Modifier.fillMaxSize().shellDestinationViewport(dockFootprint = null)) {
+                val header:@Composable ()->Unit = { ReaderSocialHeader(title,dismissButton,confirmButton) }
+                val inline = readerScrollableHeader(maxHeight,authoredChromeDp(146f))
+                Column(Modifier.fillMaxSize()) {
+                    if(!inline)header()
+                    Box(Modifier.fillMaxWidth().weight(1f)){text(if(inline)header else null)}
                 }
-                HorizontalDivider()
-                Box(Modifier.fillMaxWidth().weight(1f)){text()}
             }
         }
     }
+}
+
+// The remaining budget after insets must leave at least two native target heights
+// for scrollable content before a band can be fixed.
+internal fun readerScrollableHeader(usableHeight:Dp, authoredThreshold:Dp):Boolean =
+    usableHeight < maxOf(authoredThreshold,120.dp)
+internal fun readerScrollablePager(usableHeight:Dp, authoredThreshold:Dp):Boolean =
+    usableHeight < maxOf(authoredThreshold,144.dp)
+
+internal fun readerScrollablePhoto(usableHeight:Dp,authoredThreshold:Dp):Boolean =
+    usableHeight < maxOf(authoredThreshold,168.dp)
+
+internal fun readerShortPhotoHeight(usableHeight:Dp,minimumPhoto:Dp,chromePadding:Dp):Dp =
+    maxOf(minimumPhoto,usableHeight-chromePadding)
+
+internal fun readerVideoHeight(width:Dp,height:Dp,edge:Dp,controls:Dp,minimumVideo:Dp,maximumVideo:Dp,short:Boolean):Dp {
+    val usable=height-edge*2f-controls
+    val cap=if(short)maxOf(minimumVideo,usable) else usable
+    return maxOf(0.dp,minOf(maximumVideo,(width-edge*2f)/.83f,cap))
+}
+
+@Composable
+private fun ReaderSocialHeader(title:String,dismissButton:@Composable ()->Unit,confirmButton:@Composable ()->Unit) {
+    ReaderHorizontalRail(Modifier.padding(horizontal=authoredChromeDp(12f),vertical=authoredChromeDp(6f)),
+        horizontalArrangement=Arrangement.spacedBy(authoredChromeDp(6f))) {
+        dismissButton()
+        Spacer(Modifier.weight(1f))
+        ReaderChromeLabel(title,Modifier.semantics{heading()},style=MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.weight(1f))
+        confirmButton()
+    }
+    HorizontalDivider()
 }
 private data class ReaderReportTarget(val id:String,val root:String?=null)
 private data class FeedFeedback(val id:String,val type:UpdateSignal?=null,val restoreEnabled:Boolean=false)
@@ -504,99 +585,102 @@ private fun ReaderLane(reader: PulseRepository,postBuffer:ReaderPostBuffer,canEd
     val accent = readerAccent()
     val ink = MaterialTheme.colorScheme.onSurface
     Box(Modifier.fillMaxSize().readerFeedCanvas()) {
-        val textInset = NativePhoneDesign.updatesGutter
+        val textInset = authoredChromeDp(NativePhoneDesign.updatesGutter.value)
         val mediaInset = textInset
         val writerOffscreen by remember(list) { derivedStateOf { list.firstVisibleItemIndex >= ReaderVisiblePost.LeadingSlot } }
         // Keep the shortcut out of the typing area. The same native sheet remains the post review entry.
         val showShortcut = lane != UpdateLane.Saved && writerOffscreen && !mirrorViewportImeOpen() && !editing
         UpdatesReaderViewport(list, dockEdge, showShortcut, header = {
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = textInset, end = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ReaderHorizontalRail(
+                Modifier.heightIn(min = authoredChromeDp(56f)).padding(start = textInset, end = authoredChromeDp(8f)),
             ) {
-                Text(
+                ReaderChromeLabel(
                     if (lane == UpdateLane.Saved) "Saved updates" else "Updates",
-                    modifier = Modifier.weight(1f).semantics { heading() },
+                    modifier = Modifier.semantics { heading() },
                     style = MaterialTheme.typography.headlineMedium.copy(letterSpacing = (-0.65).sp),
                     fontWeight = FontWeight.Medium,
                     color = ink,
                 )
-                if (lane != UpdateLane.Saved) ReaderControl("Stories", true, openStories) {
-                    MirrorLucideIcon("LUpdateHalo", accent, Modifier.size(20.dp))
-                }
-                if (lane != UpdateLane.Saved) ReaderControl("Feed preferences", !busy && !mutating, { interests = true }) {
-                    Canvas(Modifier.size(19.dp)) {
-                        val side = size.width
-                        val weight = 1.4.dp.toPx()
-                        for ((y, x) in listOf(.31f to .65f, .69f to .35f)) {
-                            drawLine(accent, Offset(0f, side * y), Offset(side * (x - .14f), side * y), weight)
-                            drawLine(accent, Offset(side * (x + .14f), side * y), Offset(side, side * y), weight)
-                            drawCircle(accent, side * .115f, Offset(side * x, side * y), style = Stroke(weight))
+                Spacer(Modifier.weight(1f))
+                if (lane != UpdateLane.Saved) Row(Modifier.padding(start=authoredChromeDp(10f)),
+                    horizontalArrangement=Arrangement.spacedBy(authoredChromeDp(10f))) {
+                    ReaderControl("Stories", true, openStories) {
+                        MirrorLucideIcon("LUpdateHalo", accent, Modifier.size(authoredChromeDp(20f)))
+                    }
+                    ReaderControl("Feed preferences", !busy && !mutating, { interests = true }) {
+                        val strokeWidth=authoredChromeDp(1.4f)
+                        Canvas(Modifier.size(authoredChromeDp(19f))) {
+                            val side = size.width
+                            val weight = strokeWidth.toPx()
+                            for ((y, x) in listOf(.31f to .65f, .69f to .35f)) {
+                                drawLine(accent, Offset(0f, side * y), Offset(side * (x - .14f), side * y), weight)
+                                drawLine(accent, Offset(side * (x + .14f), side * y), Offset(side, side * y), weight)
+                                drawCircle(accent, side * .115f, Offset(side * x, side * y), style = Stroke(weight))
+                            }
                         }
                     }
                 }
             }
             Row(
-                Modifier.fillMaxWidth().padding(start = textInset - 8.dp, end = 8.dp),
+                Modifier.fillMaxWidth().padding(start = textInset - authoredChromeDp(8f), end = authoredChromeDp(8f)),
                 verticalAlignment = Alignment.Top,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f)),
             ) {
                 if (lane == UpdateLane.Saved) {
                     TextButton(onClick = leaveSaved, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                        Text("Back to feed", color = accent)
+                        ReaderChromeLabel("Back to feed", color = accent)
                     }
                 } else {
-                    FlowRow(
-                        modifier = Modifier.weight(1f),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    Row(
+                        modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f)),
                     ) {
                         listOf(UpdateLane.ForYou, UpdateLane.Following).forEach { option ->
                             val active = option == lane
                             Column(
-                                Modifier.clip(RoundedCornerShape(12.dp))
+                                Modifier.clip(RoundedCornerShape(authoredChromeDp(12f)))
                                     .clickable(role = Role.Tab) { if (!active) switch(option) }
                                     .semantics { selected = active }
-                                    .heightIn(min = 48.dp).padding(horizontal = 8.dp, vertical = 7.dp),
+                                    .heightIn(min = 48.dp).padding(horizontal = authoredChromeDp(8f), vertical = authoredChromeDp(7f)),
                                 horizontalAlignment = Alignment.Start,
                                 verticalArrangement = Arrangement.Center,
                             ) {
-                                Text(if (option == UpdateLane.ForYou) "For You" else "Following",
+                                ReaderChromeLabel(if (option == UpdateLane.ForYou) "For You" else "Following",
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
                                     color = if (active) ink else quiet)
-                                Spacer(Modifier.padding(top = 4.dp).size(width = 18.dp, height = 2.dp)
+                                Spacer(Modifier.padding(top = authoredChromeDp(4f)).size(width = authoredChromeDp(18f), height = authoredChromeDp(2f))
                                     .background(if (active) accent else Color.Transparent, CircleShape))
                             }
                         }
                     }
                 }
                 ReaderControl("Refresh feed", !busy && !mutating, { load(UpdateWindow(lane), false) }) {
-                    MirrorLucideIcon("LRefreshCw", accent, Modifier.size(19.dp))
+                    MirrorLucideIcon("LRefreshCw", accent, Modifier.size(authoredChromeDp(19f)))
                 }
             }
             // The tabs and inline writer share the same canvas; no second toolbar border.
             if(showFreshness && (waiting?.count ?: 0)>0) Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.Center){
                 val n=waiting!!.count
                 TextButton(onClick={load(UpdateWindow(lane),false)},enabled=!busy&&!mutating){
-                    Text(if(waiting!!.hasMore) "99+ new posts" else if(n==1) "1 new post" else "$n new posts")
+                    ReaderChromeLabel(if(waiting!!.hasMore) "99+ new posts" else if(n==1) "1 new post" else "$n new posts")
                 }
             }
-            if (place != null) FlowRow(Modifier.padding(horizontal = textInset),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                TextButton(onClick = { load(place, false) }, enabled = !busy && !mutating) { Text("Return to my place") }
-                TextButton(onClick = { setPlace(null) }) { Text("Clear") }
+            if (place != null) ReaderHorizontalRail(Modifier.padding(horizontal = textInset),
+                horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(6f))) {
+                TextButton(onClick = { load(place, false) }, enabled = !busy && !mutating) { ReaderChromeLabel("Return to my place") }
+                TextButton(onClick = { setPlace(null) }) { ReaderChromeLabel("Clear") }
             }
             message?.let { notice ->
                 Column(Modifier.padding(horizontal = textInset, vertical = 10.dp)) {
                     Text(notice, color = quiet, style = MaterialTheme.typography.bodySmall)
-                    if (undo != null || lastFailed != null) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if (undo != null || lastFailed != null) ReaderHorizontalRail(horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(6f))) {
                         undo?.let { step ->
-                            TextButton(onClick = { undoFeedback(step) }, enabled = !busy && !mutating) { Text("Undo") }
+                            TextButton(onClick = { undoFeedback(step) }, enabled = !busy && !mutating) { ReaderChromeLabel("Undo") }
                         }
                         lastFailed?.let { failed ->
                             TextButton(onClick = { load(failed, rows.isNotEmpty() && failed == next) },
-                                enabled = !busy && !mutating) { Text("Retry") }
+                                enabled = !busy && !mutating) { ReaderChromeLabel("Retry") }
                         }
                     }
                 }
@@ -629,14 +713,14 @@ private fun ReaderLane(reader: PulseRepository,postBuffer:ReaderPostBuffer,canEd
         }) {
             FloatingActionButton(
             onClick = { compose(UpdateTarget()) },
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(authoredChromeDp(18f)),
             elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp),
             containerColor = accent,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 20.dp, bottom = 6.dp)
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = authoredChromeDp(20f), bottom = authoredChromeDp(6f))
                 .semantics { contentDescription = "Write an update" },
         ) {
             MirrorPhosphorIcon("PPencilSimpleBold", tint = app.pulse.ui.pulseInkOnAccent(accent),
-                modifier = Modifier.size(22.dp))
+                modifier = Modifier.size(authoredChromeDp(22f)))
         }
         }
     }
@@ -722,7 +806,8 @@ private fun Modifier.readerFeedCanvas(): Modifier {
         app.pulse.ui.LocalPulseHighContrast.current) return background(floor)
     // Local to the top edge: long feeds never get an opaque gradient card.
     val top = if (floor.luminance() < .35f) Color(0xFF302624) else Color(0xFFF2E5DB)
-    val depth = with(androidx.compose.ui.platform.LocalDensity.current) { 220.dp.toPx() }
+    val depthDp=authoredChromeDp(220f)
+    val depth = with(androidx.compose.ui.platform.LocalDensity.current) { depthDp.toPx() }
     return background(Brush.verticalGradient(listOf(top, floor), endY = depth))
 }
 
@@ -747,13 +832,54 @@ private fun readerAccent(): Color {
 private fun ReaderControl(label: String, enabled: Boolean, onClick: () -> Unit, content: @Composable () -> Unit) {
     val shape = CircleShape
     val contrast = app.pulse.ui.LocalPulseHighContrast.current
+    val opticalSize=authoredChromeDp(48f)
     Box(
-        Modifier.size(48.dp).clip(shape)
-            .then(if (contrast) Modifier.border(1.dp, MaterialTheme.colorScheme.outline, shape) else Modifier)
+        Modifier.size(maxOf(48.dp,opticalSize)).clip(shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
-    ) { content() }
+    ) {
+        Box(Modifier.size(opticalSize)
+            .then(if (contrast) Modifier.border(authoredChromeDp(1f), MaterialTheme.colorScheme.outline, shape) else Modifier),
+            contentAlignment=Alignment.Center) { content() }
+    }
+}
+
+/** Text remains in the native semantics tree in full, even if a bounded heading
+ * must ellipsize. Use only for structural chrome, not post text, names or drafts. */
+@Composable
+private fun ReaderChromeLabel(text:String,modifier:Modifier=Modifier,style:TextStyle=LocalTextStyle.current,
+    color:Color=Color.Unspecified,fontWeight:FontWeight?=null) {
+    Text(text,modifier=modifier,style=authoredChromeTextStyle(style),color=color,fontWeight=fontWeight,
+        maxLines=1,softWrap=false,overflow=TextOverflow.Ellipsis)
+}
+
+@Composable
+private fun ReaderChromeTextButton(onClick:()->Unit,enabled:Boolean=true,horizontalPadding:Float=12f,
+    content:@Composable RowScope.()->Unit) {
+    TextButton(onClick=onClick,enabled=enabled,
+        contentPadding=PaddingValues(horizontal=authoredChromeDp(horizontalPadding),vertical=authoredChromeDp(8f)),
+        content=content)
+}
+
+/** Native scroll owns the axis and focus if space runs out; the rail never stacks. */
+@Composable
+private fun ReaderHorizontalRail(modifier:Modifier=Modifier,
+    horizontalArrangement:Arrangement.Horizontal=Arrangement.Start, content:@Composable RowScope.()->Unit) {
+    BoxWithConstraints(modifier.fillMaxWidth()){
+        val laneWidth=maxWidth
+        Row(Modifier.horizontalScroll(rememberScrollState()).widthIn(min=laneWidth),
+            verticalAlignment=Alignment.CenterVertically,horizontalArrangement=horizontalArrangement,content=content)
+    }
+}
+
+@Composable
+private fun ReaderReachableRail(actions:@Composable ()->Unit,trailing:@Composable ()->Unit){
+    ReaderHorizontalRail {
+        Row(verticalAlignment=Alignment.CenterVertically){actions()}
+        Spacer(Modifier.weight(1f))
+        Box(Modifier.padding(start=authoredChromeDp(6f)),contentAlignment=Alignment.CenterEnd){trailing()}
+    }
 }
 
 @Composable
@@ -768,8 +894,8 @@ private fun ReaderPrivateLike(liked:Boolean,enabled:Boolean,change:()->Unit) {
         .semantics { stateDescription=if(liked)"Liked privately" else "Not liked" },contentAlignment=Alignment.Center) {
         Row(Modifier.background(fill,CircleShape)
             .then(if(app.pulse.ui.LocalPulseHighContrast.current)Modifier.border(1.dp,scheme.outline,CircleShape)else Modifier)
-            .padding(horizontal=13.dp,vertical=7.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)){
-            MirrorLucideIcon("LHeart",tint,Modifier.size(17.dp));Text(if(liked)"Liked" else "Like",style=MaterialTheme.typography.labelLarge,color=tint)
+            .padding(horizontal=authoredChromeDp(13f),vertical=authoredChromeDp(7f)),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(authoredChromeDp(5f))){
+            MirrorLucideIcon("LHeart",tint,Modifier.size(authoredChromeDp(17f)));ReaderChromeLabel(if(liked)"Liked" else "Like",style=MaterialTheme.typography.labelLarge,color=tint)
         }
     }
 }
@@ -782,13 +908,13 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
     // Separate posts with a quiet inset rule and whitespace rather than
     // drawing a container around the author, body, media and actions.
     ReaderHairline(Modifier.padding(start=textInset, end=textInset))
-    Column(Modifier.fillMaxWidth().padding(top=15.dp,bottom=9.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
+    Column(Modifier.fillMaxWidth().padding(top=authoredChromeDp(15f),bottom=authoredChromeDp(9f)),verticalArrangement=Arrangement.spacedBy(authoredChromeDp(7f))) {
         Column(Modifier.fillMaxWidth().padding(horizontal=textInset)) {
         if(accented) Text("Saved reading position",style=MaterialTheme.typography.labelSmall)
         if(n.kind=="repost") Text(n.author.name+" reposted",style=MaterialTheme.typography.labelSmall)
         Row(verticalAlignment=Alignment.CenterVertically) {
             val author=if(n.kind=="repost") n.original?.author ?: n.author else n.author
-            ReaderAvatar(reader,author);Spacer(Modifier.width(10.dp))
+            ReaderAvatar(reader,author);Spacer(Modifier.width(authoredChromeDp(10f)))
             val authorDate=if(n.kind=="repost")n.original?.createdAt else n.createdAt
             val authorAudience=if(n.kind=="repost")n.original?.audience else n.audience
             val published=remember(authorDate){runCatching { java.time.OffsetDateTime.parse(authorDate).toInstant() }.getOrNull()}
@@ -799,7 +925,7 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
                     style = MaterialTheme.typography.labelSmall, color = quiet)
             }
             Box { IconButton(onClick={menu=true},enabled=canAct,modifier=Modifier.semantics{contentDescription="More update actions"}){
-                MirrorLucideIcon("LEllipsis",quiet,Modifier.size(20.dp)) }
+                MirrorLucideIcon("LEllipsis",quiet,Modifier.size(authoredChromeDp(20f))) }
                 DropdownMenu(expanded=menu,onDismissRequest={menu=false}) {
                     DropdownMenuItem(text={Text("Keep my place")},onClick={menu=false;mark()})
                     DropdownMenuItem(text={Text(if(n.saved)"Unsave" else "Save privately")},onClick={menu=false;act(UpdateSignal.Save,!n.saved)})
@@ -841,14 +967,14 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
         val root=if(n.kind=="repost")n.original?.id else n.id
         var repostMenu by remember(n.id){mutableStateOf(false)}
         if(library && n.saved && n.kind=="reply")n.parentId?.let{UpdateSavedReplyTarget(it,n.id)}?.takeIf{it.valid()}?.let{t->
-            TextButton(onClick={savedContext(t)},enabled=canAct,contentPadding=PaddingValues(horizontal=5.dp)){Text("View conversation")}
+            ReaderChromeTextButton(onClick={savedContext(t)},enabled=canAct,horizontalPadding=5f){ReaderChromeLabel("View conversation")}
         }
         if(root!=null && n.kind!="reply"){
-            TextButton(onClick={reply(root)},enabled=canAct,contentPadding=PaddingValues(horizontal=5.dp)){
-                MirrorLucideIcon("LMessageCircle",quiet,Modifier.size(18.dp));Spacer(Modifier.width(5.dp));Text("Reply",color=quiet,style=MaterialTheme.typography.labelMedium)}
+            ReaderChromeTextButton(onClick={reply(root)},enabled=canAct,horizontalPadding=5f){
+                MirrorLucideIcon("LMessageCircle",quiet,Modifier.size(authoredChromeDp(18f)));Spacer(Modifier.width(authoredChromeDp(5f)));ReaderChromeLabel("Reply",color=quiet,style=MaterialTheme.typography.labelMedium)}
             if(n.kind!="quote")Box{
-                TextButton(onClick={repostMenu=true},enabled=canAct,contentPadding=PaddingValues(horizontal=5.dp)){
-                    MirrorLucideIcon("LRepeat",quiet,Modifier.size(18.dp));Spacer(Modifier.width(4.dp));Text("Repost",color=quiet,style=MaterialTheme.typography.labelMedium)}
+                ReaderChromeTextButton(onClick={repostMenu=true},enabled=canAct,horizontalPadding=5f){
+                    MirrorLucideIcon("LRepeat",quiet,Modifier.size(authoredChromeDp(18f)));Spacer(Modifier.width(authoredChromeDp(4f)));ReaderChromeLabel("Repost",color=quiet,style=MaterialTheme.typography.labelMedium)}
                 DropdownMenu(expanded=repostMenu,onDismissRequest={repostMenu=false}){
                     DropdownMenuItem(text={Text("Repost")},onClick={repostMenu=false;compose(UpdateTarget(UpdatePublicationKind.Repost,root))})
                     DropdownMenuItem(text={Text("Quote")},onClick={repostMenu=false;compose(UpdateTarget(UpdatePublicationKind.Quote,root))})
@@ -857,10 +983,10 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
         }
         }
         val like:@Composable ()->Unit = {ReaderPrivateLike(n.nodded,canAct){act(UpdateSignal.Nod,!n.nodded)}}
-        NativeUpdatesActionRail(actions = actions, reaction = like)
+        ReaderReachableRail(actions=actions,trailing=like)
         n.followedTarget(lane,snapshot)?.let { target->n.followedReply?.let{r->
             Row(Modifier.fillMaxWidth().heightIn(min=48.dp).clickable(enabled=canAct,role=Role.Button,onClickLabel="Open followed reply"){followedContext(target)}.padding(vertical=6.dp),verticalAlignment=Alignment.Top){
-                MirrorLucideIcon("LCornerDownRight",quiet,Modifier.padding(top=3.dp).size(13.dp));Spacer(Modifier.width(7.dp))
+                MirrorLucideIcon("LCornerDownRight",quiet,Modifier.padding(top=3.dp).size(authoredChromeDp(13f)));Spacer(Modifier.width(7.dp))
                 Column {
                     Row{Text(r.name,fontWeight=FontWeight.Bold,style=MaterialTheme.typography.labelMedium); Text(" replied",style=MaterialTheme.typography.labelMedium,color=quiet)}
                     Text(r.body.ifEmpty{if(r.mediaCount>0)"Media reply" else ""}+(if(r.hasMoreText)"…" else ""),style=MaterialTheme.typography.bodyMedium)
@@ -897,11 +1023,11 @@ internal fun ReaderMedia(reader:PulseRepository,items:List<UpdateAttachment>) {
         TextButton(onClick={viewing=true}){Text("Play video")}
         if(viewing) UpdateMovieDialog(reader,media.id,onClose={viewing=false})
     } else if(viewing) ReaderPhotoDialog(reader,items.filter{it.mime=="image/jpeg" || it.mime=="image/png"},media.id){viewing=false}
-    if(items.size>1) FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End) {
-        TextButton(enabled=index>0,onClick={items.getOrNull(index-1)?.let{selectedID=it.id}}){Text("Previous",style=MaterialTheme.typography.labelSmall)}
-        Text("%02d / %02d".format(index+1,items.size),Modifier.clip(RoundedCornerShape(5.dp))
-            .background(readerAccent().copy(alpha=.16f)).padding(horizontal=7.dp,vertical=3.dp),style=MaterialTheme.typography.labelSmall)
-        TextButton(enabled=index+1<items.size,onClick={items.getOrNull(index+1)?.let{selectedID=it.id}}){Text("Next",style=MaterialTheme.typography.labelSmall)}
+    if(items.size>1) ReaderHorizontalRail(horizontalArrangement=Arrangement.End) {
+        ReaderChromeTextButton(enabled=index>0,onClick={items.getOrNull(index-1)?.let{selectedID=it.id}}){ReaderChromeLabel("Previous",style=MaterialTheme.typography.labelSmall)}
+        ReaderChromeLabel("%02d / %02d".format(index+1,items.size),Modifier.clip(RoundedCornerShape(authoredChromeDp(5f)))
+            .background(readerAccent().copy(alpha=.16f)).padding(horizontal=authoredChromeDp(7f),vertical=authoredChromeDp(3f)),style=MaterialTheme.typography.labelSmall)
+        ReaderChromeTextButton(enabled=index+1<items.size,onClick={items.getOrNull(index+1)?.let{selectedID=it.id}}){ReaderChromeLabel("Next",style=MaterialTheme.typography.labelSmall)}
     }
 }
 
@@ -936,23 +1062,36 @@ private fun ReaderPhotoDialog(reader:PulseRepository,photos:List<UpdateAttachmen
             if(image==null){problem="This photo is unavailable.";return@LaunchedEffect}
             delay(60_000);bitmap=null;problem="Photo preview expired."
         }
-        if(active)ReaderSocialPage(onDismissRequest=close,title={Text("Photo")},dismissButton={TextButton(onClick=close){Text("Close")}},
-            confirmButton={},text={
-                Column(Modifier.fillMaxSize().padding(horizontal=12.dp,vertical=8.dp)){
-                    Box(Modifier.fillMaxWidth().weight(1f),contentAlignment=Alignment.Center){
-                        val image=bitmap
-                        if(asset==null || signedKey==null)Text("This photo is no longer available.")
-                        else if(image!=null)Image(image,contentDescription=asset.description.ifBlank{"Photo"},modifier=Modifier.fillMaxSize(),contentScale=ContentScale.Fit)
-                        else if(problem!=null)Column(horizontalAlignment=Alignment.CenterHorizontally){
-                            Text(problem.orEmpty());TextButton(onClick={attempt++}){Text("Check photo again")}
-                        }else CircularProgressIndicator(Modifier.semantics{contentDescription="Opening photo"})
-                    }
-                    if(asset!=null && bitmap!=null && asset.description.isNotBlank())Text(asset.description,modifier=Modifier.fillMaxWidth().heightIn(max=84.dp)
-                        .verticalScroll(rememberScrollState()).clearAndSetSemantics{},style=MaterialTheme.typography.bodyMedium)
-                    if(photos.size>1)FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
-                        TextButton(enabled=index>0,onClick={photos.getOrNull(index-1)?.let{selected=it.id}}){Text("Previous")}
-                        Text((index+1).toString()+" of "+photos.size,Modifier.padding(top=12.dp))
-                        TextButton(enabled=index>=0 && index+1<photos.size,onClick={photos.getOrNull(index+1)?.let{selected=it.id}}){Text("Next")}
+        if(active)ReaderSocialPage(onDismissRequest=close,title="Photo",dismissButton={ReaderChromeTextButton(onClick=close){ReaderChromeLabel("Close")}},
+            confirmButton={},text={inlineHeader->
+                BoxWithConstraints(Modifier.fillMaxSize()){
+                    val caption=asset?.description?.takeIf{bitmap!=null && it.isNotBlank()}
+                    val short=inlineHeader!=null || readerScrollablePhoto(maxHeight,authoredChromeDp(180f))
+                    val photoScroll=rememberScrollState()
+                    val previewHeight=readerShortPhotoHeight(maxHeight,authoredChromeDp(96f),authoredChromeDp(16f))
+                    val bodyModifier=if(short)Modifier.fillMaxSize().verticalScroll(photoScroll) else Modifier.fillMaxSize()
+                    Column(bodyModifier) {
+                        inlineHeader?.invoke()
+                        Column(Modifier.fillMaxWidth().then(if(short)Modifier else Modifier.weight(1f))
+                            .padding(horizontal=authoredChromeDp(12f),vertical=authoredChromeDp(8f))){
+                            Box(Modifier.fillMaxWidth().then(if(short)Modifier.heightIn(min=previewHeight) else Modifier.weight(1f)),contentAlignment=Alignment.Center){
+                                val image=bitmap
+                                if(asset==null || signedKey==null)Text("This photo is no longer available.")
+                                else if(image!=null)Image(image,contentDescription=asset.description.ifBlank{"Photo"},
+                                    modifier=if(short)Modifier.fillMaxWidth().height(previewHeight) else Modifier.fillMaxSize(),contentScale=ContentScale.Fit)
+                                else if(problem!=null)Column(horizontalAlignment=Alignment.CenterHorizontally){
+                                    Text(problem.orEmpty());TextButton(onClick={attempt++}){Text("Check photo again")}
+                                }else CircularProgressIndicator(Modifier.semantics{contentDescription="Opening photo"})
+                            }
+                            if(caption!=null)Text(caption,modifier=Modifier.fillMaxWidth()
+                                .then(if(short)Modifier else Modifier.heightIn(max=authoredChromeDp(84f)).verticalScroll(rememberScrollState()))
+                                .clearAndSetSemantics{},style=MaterialTheme.typography.bodyMedium)
+                            if(photos.size>1)ReaderHorizontalRail(horizontalArrangement=Arrangement.SpaceBetween){
+                                ReaderChromeTextButton(enabled=index>0,onClick={photos.getOrNull(index-1)?.let{selected=it.id}}){ReaderChromeLabel("Previous")}
+                                ReaderChromeLabel((index+1).toString()+" of "+photos.size,Modifier.padding(top=authoredChromeDp(12f)))
+                                ReaderChromeTextButton(enabled=index>=0 && index+1<photos.size,onClick={photos.getOrNull(index+1)?.let{selected=it.id}}){ReaderChromeLabel("Next")}
+                            }
+                        }
                     }
                 }
             })
@@ -983,23 +1122,35 @@ private object UpdateMovieFiles {
     }
     androidx.compose.ui.window.Dialog(onDismissRequest=onClose){
         Surface(shape=RoundedCornerShape(12.dp)){
-            Column(Modifier.fillMaxWidth().padding(12.dp)){
-                if(revoked) Text("This video is no longer available.")
-                else Box(Modifier.fillMaxWidth().heightIn(max=460.dp).aspectRatio(.83f)){
-                    app.pulse.feature.stories.VerifiedLocalVideoStage(identity="updates:"+id,paused=paused,
-                        owns={!revoked && reader.attachmentSessionKey()!=null},load={
-                            var temp:java.io.File?=null
-                            try{
-                                val bytes=reader.updateMovie(id).getOrThrow()
-                                withContext(Dispatchers.IO){
-                                    val file=UpdateMovieFiles.create(context.cacheDir)
-                                    temp=file;file.writeBytes(bytes);file.absolutePath
-                                }.also {check(reader.attachmentSessionKey()!=null && !revoked)}
-                            }catch(e:Exception){temp?.delete();throw e}
-                        },onFinish=onClose)
+            BoxWithConstraints(Modifier.fillMaxWidth().shellDestinationViewport(dockFootprint=null)){
+                val edge=authoredChromeDp(12f)
+                val short=readerScrollableHeader(maxHeight,authoredChromeDp(146f))
+                val controlBand=maxOf(48.dp,authoredChromeDp(48f))
+                val preview=readerVideoHeight(maxWidth,maxHeight,edge,controlBand,
+                    authoredChromeDp(96f),authoredChromeDp(460f),short)
+                val videoScroll=rememberScrollState()
+                val body=if(short)Modifier.verticalScroll(videoScroll) else Modifier
+                Column(Modifier.fillMaxWidth().then(body).padding(edge)){
+                    if(revoked) Text("This video is no longer available.")
+                    else Box(Modifier.fillMaxWidth().height(preview)){
+                        app.pulse.feature.stories.VerifiedLocalVideoStage(identity="updates:"+id,paused=paused,
+                            owns={!revoked && reader.attachmentSessionKey()!=null},load={
+                                var temp:java.io.File?=null
+                                try{
+                                    val bytes=reader.updateMovie(id).getOrThrow()
+                                    withContext(Dispatchers.IO){
+                                        val file=UpdateMovieFiles.create(context.cacheDir)
+                                        temp=file;file.writeBytes(bytes);file.absolutePath
+                                    }.also {check(reader.attachmentSessionKey()!=null && !revoked)}
+                                }catch(e:Exception){temp?.delete();throw e}
+                            },onFinish=onClose)
+                    }
+                    ReaderHorizontalRail {
+                        if(!revoked)ReaderChromeTextButton(onClick={paused=!paused}){ReaderChromeLabel(if(paused)"Resume" else "Pause")}
+                        Spacer(Modifier.weight(1f))
+                        ReaderChromeTextButton(onClick=onClose){ReaderChromeLabel("Close video")}
+                    }
                 }
-                Row { if(!revoked)TextButton(onClick={paused=!paused}){Text(if(paused)"Resume" else "Pause")}
-                    Spacer(Modifier.weight(1f));TextButton(onClick=onClose){Text("Close video")} }
             }
         }
     }
@@ -1020,9 +1171,9 @@ private fun ReaderAvatar(reader:PulseRepository,a:UpdateAuthor) {
         }
         if(reader.attachmentSessionKey()!=null)value=bm?.let{mediaKey to it}
     }
-    Box(Modifier.size(40.dp).clip(androidx.compose.foundation.shape.CircleShape).background(MaterialTheme.colorScheme.surfaceVariant),contentAlignment=Alignment.Center){
+    Box(Modifier.size(authoredChromeDp(40f)).clip(androidx.compose.foundation.shape.CircleShape).background(MaterialTheme.colorScheme.surfaceVariant),contentAlignment=Alignment.Center){
         current?.takeIf{it.first==mediaKey}?.second?.let{Image(it,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop)}
-            ?: Text(a.name.trim().take(1).uppercase(),style=MaterialTheme.typography.labelSmall)
+            ?: ReaderChromeLabel(a.name.trim().take(1).uppercase(),style=MaterialTheme.typography.labelSmall)
     }
 }
 
@@ -1073,19 +1224,37 @@ private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(Re
             }
             if(page!=null){delay(60_000);full=null;page=null;busy=true;refresh++} // Hide prior data before revalidating the same signed page.
         }
-        ReaderSocialPage(onDismissRequest=onClose,title={Text("Post")},text={
-            Column(Modifier.fillMaxSize().padding(horizontal=18.dp,vertical=8.dp)){
-                FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){
-                    UpdateReplyOrder.entries.forEach{o->FilterChip(selected=order==o,onClick={if(order!=o)changeOrder(o)},label={Text(o.label)})}
+        ReaderSocialPage(onDismissRequest=onClose,title="Post",text={inlineHeader->
+            BoxWithConstraints(Modifier.fillMaxSize()) {
+                val pagerInline=inlineHeader!=null || readerScrollablePager(maxHeight,authoredChromeDp(154f))
+                val pager:@Composable ()->Unit={
+                    ReaderHorizontalRail(Modifier.padding(horizontal=authoredChromeDp(18f)),horizontalArrangement=Arrangement.SpaceBetween){
+                        if(at.hasPrevious)ReaderChromeTextButton(enabled=!busy,onClick={move(at.previous())}){ReaderChromeLabel("Previous")}
+                        else if(at.clipped)ReaderChromeTextButton(enabled=!busy,onClick={changeOrder(order)}){ReaderChromeLabel("First page")}
+                        ReaderChromeTextButton(enabled=!busy,onClick={refresh++}){ReaderChromeLabel("Refresh")}
+                        page?.next?.let{n->ReaderChromeTextButton(onClick={move(at.next(n))}){ReaderChromeLabel("Next")}}
+                    }
                 }
-                saveNotice?.let{Text(it,style=MaterialTheme.typography.bodySmall)}
-                if(at.reportSent)Text("Reply report received.",style=MaterialTheme.typography.bodySmall)
-                if(at.published)Text(if(page!=null)"Reply published. Showing a fresh "+order.label+" page." else "Reply published.",style=MaterialTheme.typography.bodySmall)
-                if(order==UpdateReplyOrder.Relevant)Text("Thread author first, then people you follow, then your replies. Newest first in each group.",style=MaterialTheme.typography.bodySmall)
-                if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
-                problem?.let{Text(it);TextButton(onClick={changeOrder(order)}){Text("Open first page")}}
-                page?.let{p->
-                    LazyColumn(Modifier.weight(1f,fill=false)){item{
+                val bodyInset=authoredChromeDp(18f)
+                val bodyGap=authoredChromeDp(8f)
+                Column(Modifier.fillMaxSize()) {
+                    LazyColumn(Modifier.fillMaxWidth().weight(1f,fill=false)){
+                        if(inlineHeader!=null)item{inlineHeader()}
+                        item{
+                            Column(Modifier.fillMaxWidth().padding(horizontal=bodyInset).padding(top=bodyGap)){
+                                ReaderHorizontalRail(horizontalArrangement=Arrangement.spacedBy(authoredChromeDp(6f))){
+                                    UpdateReplyOrder.entries.forEach{o->FilterChip(selected=order==o,onClick={if(order!=o)changeOrder(o)},label={ReaderChromeLabel(o.label)})}
+                                }
+                                saveNotice?.let{Text(it,style=MaterialTheme.typography.bodySmall)}
+                                if(at.reportSent)Text("Reply report received.",style=MaterialTheme.typography.bodySmall)
+                                if(at.published)Text(if(page!=null)"Reply published. Showing a fresh "+order.label+" page." else "Reply published.",style=MaterialTheme.typography.bodySmall)
+                                if(order==UpdateReplyOrder.Relevant)Text("Thread author first, then people you follow, then your replies. Newest first in each group.",style=MaterialTheme.typography.bodySmall)
+                                if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
+                                problem?.let{Text(it);ReaderChromeTextButton(onClick={changeOrder(order)}){ReaderChromeLabel("Open first page")}}
+                            }
+                        }
+                        page?.let{p->
+                            item{Column(Modifier.fillMaxWidth().padding(horizontal=bodyInset)){
                         Row(Modifier.fillMaxWidth().padding(vertical=10.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
                             ReaderAvatar(reader,p.parent.author);Text(p.parent.author.name,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold)
                         }
@@ -1095,10 +1264,10 @@ private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(Re
                             if(verified.media.isNotEmpty())ReaderMedia(reader,verified.media)
                             if(verified.kind=="quote")Text(verified.original?.let{it.author.name+": "+it.body+(if(it.truncated)"…" else "")} ?: "Original unavailable",style=MaterialTheme.typography.bodyMedium)
                             var shareMenu by remember(verified.id){mutableStateOf(false)}
-                            FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
-                                TextButton(onClick=onReply){MirrorLucideIcon("LMessageCircle",readerAccent(),Modifier.size(18.dp));Spacer(Modifier.width(4.dp));Text("Reply")}
+                            ReaderHorizontalRail(horizontalArrangement=Arrangement.spacedBy(authoredChromeDp(8f))){
+                                ReaderChromeTextButton(onClick=onReply){MirrorLucideIcon("LMessageCircle",readerAccent(),Modifier.size(authoredChromeDp(18f)));Spacer(Modifier.width(authoredChromeDp(4f)));ReaderChromeLabel("Reply")}
                                 if(verified.kind=="post") Box{
-                                    TextButton(onClick={shareMenu=true}){MirrorLucideIcon("LRepeat",readerAccent(),Modifier.size(18.dp));Spacer(Modifier.width(4.dp));Text("Repost")}
+                                    ReaderChromeTextButton(onClick={shareMenu=true}){MirrorLucideIcon("LRepeat",readerAccent(),Modifier.size(authoredChromeDp(18f)));Spacer(Modifier.width(authoredChromeDp(4f)));ReaderChromeLabel("Repost")}
                                     DropdownMenu(shareMenu,onDismissRequest={shareMenu=false}){
                                         DropdownMenuItem(text={Text("Repost")},onClick={shareMenu=false;onShare(UpdatePublicationKind.Repost)})
                                         DropdownMenuItem(text={Text("Quote")},onClick={shareMenu=false;onShare(UpdatePublicationKind.Quote)})
@@ -1110,15 +1279,19 @@ private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(Re
                             if(p.parent.body.isNotEmpty())Text(p.parent.body+if(p.parent.hasMore)"…" else "")
                             Text("Full post unavailable. Showing the verified preview.",style=MaterialTheme.typography.bodySmall)
                         }
-                        Text("Replies",Modifier.padding(vertical=12.dp).semantics{heading()},style=MaterialTheme.typography.titleMedium)
+                        ReaderChromeLabel("Replies",Modifier.padding(vertical=authoredChromeDp(12f)).semantics{heading()},style=MaterialTheme.typography.titleMedium)
                         HorizontalDivider()
-                    };if(p.items.isEmpty())item{Text("No replies you can see on this page.")}
-                    items(p.items,key={it.id}){note->Column(Modifier.fillMaxWidth().padding(vertical=8.dp)){
+                    }};if(p.items.isEmpty())item{Text("No replies you can see on this page.",Modifier.padding(horizontal=bodyInset))}
+                    items(p.items,key={it.id}){note->Column(Modifier.fillMaxWidth().padding(horizontal=bodyInset,vertical=bodyGap)){
                         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){ReaderAvatar(reader,note.author);Text(note.author.name,fontWeight=FontWeight.SemiBold)};if(note.body.isNotEmpty())Text(note.body)
                         if(note.media.isNotEmpty())ReaderMedia(reader,note.media)
                         var options by remember(note.id){mutableStateOf(false)}
-                        TextButton(onClick=onReply){MirrorLucideIcon("LReply",readerAccent(),Modifier.size(17.dp));Spacer(Modifier.width(6.dp));Text("Reply to original post")}
-                        TextButton(onClick={options=!options}){Text(if(options)"Hide reply actions" else "Reply actions")}
+                        ReaderHorizontalRail {
+                            ReaderChromeTextButton(onClick=onReply){MirrorLucideIcon("LReply",readerAccent(),Modifier.size(authoredChromeDp(17f)));Spacer(Modifier.width(authoredChromeDp(6f)));ReaderChromeLabel("Reply to original post")}
+                        }
+                        ReaderHorizontalRail {
+                            ReaderChromeTextButton(onClick={options=!options}){ReaderChromeLabel(if(options)"Hide reply actions" else "Reply actions")}
+                        }
                         if(options){
                         Text("Replies go to the original post. Replies to individual replies aren’t supported.",
                             style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
@@ -1126,16 +1299,52 @@ private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(Re
                         if(note.author.id==reader.viewerId)TextButton(onClick={onManage(note)}){Text("Manage your reply")}
                         else TextButton(onClick={onReport(note.id)}){Text("Report reply")}}
                         HorizontalDivider()
-                    }}}
-                }
-                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
-                    if(at.hasPrevious)TextButton(enabled=!busy,onClick={move(at.previous())}){Text("Previous")}
-                    else if(at.clipped)TextButton(enabled=!busy,onClick={changeOrder(order)}){Text("First page")}
-                    TextButton(enabled=!busy,onClick={refresh++}){Text("Refresh")}
-                    page?.next?.let{n->TextButton(onClick={move(at.next(n))}){Text("Next")}}
+                    }}
+                        }
+                        if(pagerInline)item{pager()}
+                    }
+                    if(!pagerInline)pager()
                 }
             }
-        },dismissButton={TextButton(onClick=onClose){Text("Close")}},confirmButton={TextButton(enabled=page!=null,onClick=onReply){Text("Write a reply")}})
+        },dismissButton={ReaderChromeTextButton(onClick=onClose){ReaderChromeLabel("Close")}},
+            confirmButton={ReaderChromeTextButton(enabled=page!=null,onClick=onReply){ReaderChromeLabel("Write a reply")}})
+    }
+}
+
+/** The editable Material alert and its native focus stay mounted through IME changes.
+ * Only compact windows scroll the heading and actions with the editable fields. */
+internal fun readerFormScrollsWithControls(availableHeight:Dp,authoredThreshold:Dp):Boolean =
+    availableHeight < maxOf(authoredThreshold,190.dp)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ReaderKeyboardForm(onDismissRequest:()->Unit,title:String,fields:@Composable ()->Unit,
+    dismissButton:@Composable ()->Unit,confirmButton:@Composable ()->Unit) {
+    BasicAlertDialog(onDismissRequest=onDismissRequest,modifier=Modifier.shellDestinationViewport(dockFootprint=null)) {
+        Surface(shape=AlertDialogDefaults.shape, color=AlertDialogDefaults.containerColor, tonalElevation=AlertDialogDefaults.TonalElevation) {
+            BoxWithConstraints {
+                val inline=readerFormScrollsWithControls(maxHeight,authoredChromeDp(224f))
+                val padding=authoredChromeDp(24f)
+                val formScroll=rememberScrollState()
+                val outer=if(inline)Modifier.verticalScroll(formScroll) else Modifier
+                Column(outer.padding(padding)){
+                    ReaderHorizontalRail(Modifier.padding(bottom=authoredChromeDp(16f))){
+                        ReaderChromeLabel(title,Modifier.semantics{heading()},style=MaterialTheme.typography.headlineSmall,
+                            color=AlertDialogDefaults.titleContentColor)
+                    }
+                    val fieldModifier=if(inline)Modifier else Modifier.weight(1f,fill=false).verticalScroll(formScroll)
+                    Column(fieldModifier.padding(bottom=padding)){
+                        CompositionLocalProvider(LocalContentColor provides AlertDialogDefaults.textContentColor){
+                            ProvideTextStyle(MaterialTheme.typography.bodyMedium){fields()}
+                        }
+                    }
+                    ReaderHorizontalRail(horizontalArrangement=Arrangement.spacedBy(authoredChromeDp(8f),Alignment.End)){
+                        dismissButton()
+                        confirmButton()
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -1184,8 +1393,7 @@ private fun ReaderOwnerEditor(reader:PulseRepository,target:OwnerTarget,onClose:
         }){Text(when(c){OwnerConfirm.Discard->"Discard";OwnerConfirm.Reload->"Load current version";OwnerConfirm.Restrict->"Limit audience";OwnerConfirm.Delete->"Delete"})}})
         return
     }
-    AlertDialog(onDismissRequest={if(!busy)close()},title={Text(if(target.kind=="repost")"Your repost" else "Your update")},text={
-        Column(Modifier.verticalScroll(rememberScrollState())){
+    ReaderKeyboardForm(onDismissRequest={if(!busy)close()},title=if(target.kind=="repost")"Your repost" else "Your update",fields={
             if(busy) LinearProgressIndicator()
             if(target.kind!="repost"){
                 if(state!=null){
@@ -1198,9 +1406,8 @@ private fun ReaderOwnerEditor(reader:PulseRepository,target:OwnerTarget,onClose:
             if(target.isPublic)TextButton(enabled=!busy,onClick={confirm=OwnerConfirm.Restrict}){Text("Limit to Connections")}
             TextButton(enabled=!busy,onClick={confirm=OwnerConfirm.Delete}){Text(if(target.kind=="repost")"Delete repost" else "Delete update")}
             problem?.let{Text(it)}
-        }
-    },dismissButton={TextButton(enabled=!busy,onClick={close()}){Text("Close")}},
-    confirmButton={if(target.kind!="repost")TextButton(enabled=!busy && dirty && (body.isNotBlank() || media.isNotEmpty()) && UpdateDraftData(body=body,media=media).valid(),onClick={commit(null)}){Text("Save changes")}})
+    },dismissButton={ReaderChromeTextButton(enabled=!busy,onClick={close()}){ReaderChromeLabel("Close")}},
+    confirmButton={if(target.kind!="repost")ReaderChromeTextButton(enabled=!busy && dirty && (body.isNotBlank() || media.isNotEmpty()) && UpdateDraftData(body=body,media=media).valid(),onClick={commit(null)}){ReaderChromeLabel("Save changes")}})
 }
 
 @Composable
@@ -1209,17 +1416,15 @@ private fun ReaderReport(reader:PulseRepository,target:ReaderReportTarget,onClos
     var value by remember{mutableStateOf("")};var details by remember{mutableStateOf("")}
     var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf<String?>(null)}
     val count=details.codePointCount(0,details.length)
-    AlertDialog(onDismissRequest={if(!busy)onClose()},title={Text(if(target.root==null)"Report update" else "Report reply")},text={
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())){
+    ReaderKeyboardForm(onDismissRequest={if(!busy)onClose()},title=if(target.root==null)"Report update" else "Report reply",fields={
             listOf("spam","harassment","inappropriate","scam","other").forEach{reason->Row(verticalAlignment=Alignment.CenterVertically){
                 RadioButton(selected=value==reason,onClick={value=reason},enabled=!busy);Text(reason.replaceFirstChar(Char::uppercase))
             }}
             OutlinedTextField(value=details,onValueChange={details=it},enabled=!busy,maxLines=4,
                 label={Text("Details (optional)")},supportingText={Text("$count / 500")},isError=count>500)
             error?.let{Text(it)}
-        }
-    },dismissButton={TextButton(onClick=onClose,enabled=!busy){Text("Cancel")}},confirmButton={
-        TextButton(enabled=!busy && value.isNotEmpty() && count<=500 && '\u0000' !in details,onClick={
+    },dismissButton={ReaderChromeTextButton(onClick=onClose,enabled=!busy){ReaderChromeLabel("Cancel")}},confirmButton={
+        ReaderChromeTextButton(enabled=!busy && value.isNotEmpty() && count<=500 && '\u0000' !in details,onClick={
             if(reader.attachmentSessionKey()!=null){
                 busy=true
                 scope.launch{
@@ -1235,7 +1440,7 @@ private fun ReaderReport(reader:PulseRepository,target:ReaderReportTarget,onClos
                     }
                 }
             }
-        }){Text("Send report")}
+        }){ReaderChromeLabel("Send report")}
     })
 }
 
@@ -1341,14 +1546,14 @@ private class ReaderPostBuffer(owner:String?){
     var problem by remember(epoch,state.field){mutableStateOf(false)}
     val scheme=MaterialTheme.colorScheme
     val highContrast=app.pulse.ui.LocalPulseHighContrast.current
-    val plane=RoundedCornerShape(19.dp)
-    Column(Modifier.fillMaxWidth().padding(horizontal=inset).padding(top=5.dp,bottom=12.dp)){
+    val plane=RoundedCornerShape(authoredChromeDp(19f))
+    Column(Modifier.fillMaxWidth().padding(horizontal=inset).padding(top=authoredChromeDp(5f),bottom=authoredChromeDp(12f))){
         Row(Modifier.fillMaxWidth().clip(plane)
             .background(if(highContrast) scheme.surface else scheme.onSurface.copy(alpha=.055f))
             .then(if(highContrast) Modifier.border(1.dp,scheme.outline,plane) else Modifier)
-            .padding(horizontal=2.dp,vertical=3.dp),
-            verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(2.dp)){
-            ReaderControl("Open full update editor",visible,open){MirrorPhosphorIcon("PPencilSimpleBold",accent,Modifier.size(19.dp))}
+            .padding(horizontal=authoredChromeDp(2f),vertical=authoredChromeDp(3f)),
+            verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(authoredChromeDp(2f))){
+            ReaderControl("Open full update editor",visible,open){MirrorPhosphorIcon("PPencilSimpleBold",accent,Modifier.size(authoredChromeDp(19f)))}
             androidx.compose.foundation.text.BasicTextField(value=if(visible)state.text else "",enabled=visible,onValueChange={input->
                 val live=buffer.state
                 if(available() && reader.attachmentSessionKey()==epoch && live.key==state.key && live.field==state.field){
@@ -1359,15 +1564,18 @@ private class ReaderPostBuffer(owner:String?){
                 textStyle=MaterialTheme.typography.bodyLarge.copy(color=MaterialTheme.colorScheme.onSurface),
                 cursorBrush=androidx.compose.ui.graphics.SolidColor(accent),minLines=1,maxLines=5,
                 decorationBox={input->Box(Modifier.fillMaxWidth().heightIn(min=48.dp),contentAlignment=Alignment.CenterStart){
-                    if(state.text.isEmpty() || !visible)Text("What’s happening?",style=MaterialTheme.typography.bodyLarge,color=quiet);input()
+                    if(state.text.isEmpty() || !visible)Text("What’s happening?",style=MaterialTheme.typography.bodyLarge,color=quiet,maxLines=1,softWrap=false,overflow=TextOverflow.Ellipsis);input()
                 }})
-            ReaderControl("Add photos or video to an update",visible,media){MirrorLucideIcon("LImage",quiet,Modifier.size(20.dp))}
+            ReaderControl("Add photos or video to an update",visible,media){MirrorLucideIcon("LImage",quiet,Modifier.size(authoredChromeDp(20f)))}
         }
         if(visible && problem)Text("A post can contain up to 5,000 characters and no null character.",style=MaterialTheme.typography.bodySmall,color=quiet)
-        if(visible && state.text.isNotEmpty())Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
-            Text("Not posted.",Modifier.weight(1f),style=MaterialTheme.typography.bodySmall,color=quiet)
-            Button(onClick=open,shape=CircleShape,colors=ButtonDefaults.buttonColors(containerColor=accent,contentColor=app.pulse.ui.pulseInkOnAccent(accent))){Text("Review post")}
-        }
+        if(visible && state.text.isNotEmpty())ReaderReachableRail(actions={
+            ReaderChromeLabel("Not posted.",style=MaterialTheme.typography.bodySmall,color=quiet)
+        },trailing={
+            Button(onClick=open,shape=CircleShape,contentPadding=PaddingValues(horizontal=authoredChromeDp(24f),vertical=authoredChromeDp(8f)),colors=ButtonDefaults.buttonColors(containerColor=accent,contentColor=app.pulse.ui.pulseInkOnAccent(accent))){
+                ReaderChromeLabel("Review post")
+            }
+        })
     }
 }
 private data class ReaderComposeEntry(val target:UpdateTarget,val mediaEpoch:String?=null)
@@ -1690,8 +1898,10 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
         text={Text("Your unsaved changes will be replaced only if the saved draft is retrieved successfully.")},
         dismissButton={TextButton(onClick={confirmRestore=false}){Text("Keep editing")}},
         confirmButton={TextButton(onClick={confirmRestore=false;restoreDraft()}){Text("Load saved draft")}})
-    ReaderSocialPage(onDismissRequest={closeEditor()},title={Text(if(plan.active)"Write a thread" else when(target.kind){UpdatePublicationKind.Post->"Write an update";UpdatePublicationKind.Reply->"Reply";UpdatePublicationKind.Repost->"Repost";UpdatePublicationKind.Quote->"Quote update"})},text={
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement=Arrangement.spacedBy(14.dp)){
+    ReaderSocialPage(onDismissRequest={closeEditor()},title=if(plan.active)"Write a thread" else when(target.kind){UpdatePublicationKind.Post->"Write an update";UpdatePublicationKind.Reply->"Reply";UpdatePublicationKind.Repost->"Repost";UpdatePublicationKind.Quote->"Quote update"},text={inlineHeader->
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+            inlineHeader?.invoke()
+            Column(Modifier.fillMaxWidth().padding(authoredChromeDp(20f)), verticalArrangement=Arrangement.spacedBy(authoredChromeDp(14f))){
             receiptNote?.let{note->Text(note)
                 TextButton(enabled=!working,onClick={probe++}){Text("Check send status")}
                 if(canRecoverRoot)TextButton(enabled=!working,onClick={send(true)}){Text("Recover thread link")} else if(receiptKey!=null && receiptState in setOf(UpdateSendState.Committed,UpdateSendState.Cancelled))TextButton(enabled=!working,onClick={resolveReceipt()}){Text("Acknowledge receipt")}
@@ -1700,7 +1910,7 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
             if(plan.active)Text("Part "+plan.current+" of "+plan.total,style=MaterialTheme.typography.labelLarge,color=readerAccent())
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp),verticalAlignment=Alignment.Top) {
                 Box(Modifier.size(36.dp).background(MaterialTheme.colorScheme.surfaceContainerHigh,CircleShape),contentAlignment=Alignment.Center){
-                    MirrorLucideIcon("LUserRound",readerAccent(),Modifier.size(20.dp))
+                    MirrorLucideIcon("LUserRound",readerAccent(),Modifier.size(authoredChromeDp(20f)))
                 }
                 Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(6.dp)){
                     Text("You",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold)
@@ -1723,10 +1933,10 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
             }
             if(target.kind!=UpdatePublicationKind.Repost){
                 HorizontalDivider()
-                FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                ReaderHorizontalRail(horizontalArrangement=Arrangement.spacedBy(authoredChromeDp(8f))){
                     if(!showsFeedMediaEntry)Box {
                         ReaderControl("Add photos or video",journalReady && receiptKey==null && !working && !frozen && queue.isEmpty() && media.size<8,
-                            {mediaChoices=true}){MirrorLucideIcon("LImage",readerAccent(),Modifier.size(21.dp))}
+                            {mediaChoices=true}){MirrorLucideIcon("LImage",readerAccent(),Modifier.size(authoredChromeDp(21f)))}
                         DropdownMenu(expanded=mediaChoices,onDismissRequest={mediaChoices=false}){
                             Text("Selected items upload privately before you post. JPEG, PNG, or MP4, up to 10 MiB each.",
                                 modifier=Modifier.widthIn(max=260.dp).padding(12.dp),style=MaterialTheme.typography.bodySmall)
@@ -1739,11 +1949,11 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
                         }
                     }
                     ReaderControl("Append emoji",!working&&!frozen&&queue.isEmpty(),{openEmoji(null)}){
-                        MirrorLucideIcon("LSmile",readerAccent(),Modifier.size(21.dp))}
+                        MirrorLucideIcon("LSmile",readerAccent(),Modifier.size(authoredChromeDp(21f)))}
                     ReaderControl("Add language or topics",!working&&!frozen&&queue.isEmpty(),{editingLabels=true}){
-                        MirrorLucideIcon("LSettings",readerAccent(),Modifier.size(21.dp))}
-                    if(target.kind==UpdatePublicationKind.Post && plan.total<8)TextButton(enabled=!working&&!frozen&&queue.isEmpty(),onClick={plan=plan.add()}){
-                        MirrorLucideIcon("LPlus",readerAccent(),Modifier.size(18.dp));Spacer(Modifier.width(6.dp));Text("Add part")}
+                        MirrorLucideIcon("LSettings",readerAccent(),Modifier.size(authoredChromeDp(21f)))}
+                    if(target.kind==UpdatePublicationKind.Post && plan.total<8)ReaderChromeTextButton(enabled=!working&&!frozen&&queue.isEmpty(),onClick={plan=plan.add()}){
+                        MirrorLucideIcon("LPlus",readerAccent(),Modifier.size(authoredChromeDp(18f)));Spacer(Modifier.width(authoredChromeDp(6f)));ReaderChromeLabel("Add part")}
                 }
                 if(showsFeedMediaEntry){
                     Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerHigh,RoundedCornerShape(16.dp)).padding(14.dp),
@@ -1764,7 +1974,7 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
                             Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
                                 Text(label,Modifier.weight(1f),fontWeight=FontWeight.SemiBold)
                                 ReaderControl("Append emoji to "+label,!working&&!frozen&&queue.isEmpty(),{openEmoji(part.id)}){
-                                    MirrorLucideIcon("LSmile",readerAccent(),Modifier.size(19.dp))}
+                                    MirrorLucideIcon("LSmile",readerAccent(),Modifier.size(authoredChromeDp(19f)))}
                                 TextButton(enabled=!working&&!frozen,onClick={plan=plan.copy(waiting=plan.waiting.filterNot{it.id==part.id})}){Text("Remove")}
                             }
                             OutlinedTextField(part.text,{value->plan=plan.copy(waiting=plan.waiting.map{if(it.id==part.id)it.copy(text=value)else it})},
@@ -1794,10 +2004,12 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
             if(draftLanguage!=null || draftTopics.isNotEmpty())Text("Labels: "+(listOfNotNull(draftLanguage)+draftTopics).joinToString(),style=MaterialTheme.typography.bodySmall)
             ReaderAudienceOptions(actualTarget.kind, audience, enabled=!frozen&&!working&&plan.root==null) { audience=it }
             error?.let{Text(it)}
+            }
         }
-    },dismissButton={TextButton(onClick={closeEditor()},enabled=!working){Text("Close")}},confirmButton={
-        Button(enabled=canSend,onClick={send()},shape=CircleShape){
-            Text(if(frozen)"Retry" else if(plan.active)"Post part "+plan.current else when(target.kind){
+    },dismissButton={ReaderChromeTextButton(onClick={closeEditor()},enabled=!working){ReaderChromeLabel("Close")}},confirmButton={
+        Button(enabled=canSend,onClick={send()},shape=CircleShape,
+            contentPadding=PaddingValues(horizontal=authoredChromeDp(24f),vertical=authoredChromeDp(8f))){
+            ReaderChromeLabel(if(frozen)"Retry" else if(plan.active)"Post part "+plan.current else when(target.kind){
                 UpdatePublicationKind.Repost->"Repost";UpdatePublicationKind.Reply->"Reply";else->"Post"})
         }
     })

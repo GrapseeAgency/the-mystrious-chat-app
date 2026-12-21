@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -823,89 +824,91 @@ internal fun MirrorRecapSheet(
     }
 
     MirrorSheet(title = "AI recap", onDismiss = onDismiss) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Box(
-                Modifier
-                    .size(28.dp)
-                    .clip(CircleShape)
-                    .background(BotanicalChrome.accent.copy(alpha = 0.12f)),
-                contentAlignment = Alignment.Center,
+        MirrorSheetScroll {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                MirrorLucideIcon("LSparkles", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
-            }
-            val loadedHead = recap
-            Text(
-                when {
-                    loading -> "Summarizing the latest messages"
-                    loadedHead != null -> "Based on ${loadedHead.basedOn} messages"
-                    else -> ""
-                },
-                color = BotanicalChrome.muted,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.weight(1f),
-            )
-            val loadedForCopy = recap
-            if (!loading && loadedForCopy != null) {
-                Row(
+                Box(
                     Modifier
+                        .size(28.dp)
                         .clip(CircleShape)
-                        .background(BotanicalChrome.field)
-                        .border(1.dp, BotanicalChrome.border, CircleShape)
-                        .clickable {
-                            val text = loadedForCopy.recap
-                            if (text.isNotEmpty()) {
-                                app.pulse.ui.text.SensitiveClipboard.copy(clipboardContext, "recap", text)
-                                copied = true
-                            }
-                        }
-                        .padding(horizontal = 10.dp, vertical = 5.dp),
+                        .background(BotanicalChrome.accent.copy(alpha = 0.12f)),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Text("Copy", color = BotanicalChrome.accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    MirrorLucideIcon("LSparkles", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
                 }
-            }
-        }
-        if (copied) {
-            Text(
-                "Recap copied",
-                color = BotanicalChrome.accent,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.padding(top = 6.dp),
-            )
-        }
-        Spacer(Modifier.height(8.dp))
-        val loadedBody = recap
-        when {
-            loading -> {
-                Row(
-                    Modifier.padding(top = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    ToolsSpinner(BotanicalChrome.muted, Modifier.size(14.dp))
-                    Text(
-                        "Reading the room…",
-                        color = BotanicalChrome.muted,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
-                    )
-                }
-            }
-            loadedBody != null -> {
+                val loadedHead = recap
                 Text(
-                    loadedBody.recap,
-                    color = BotanicalChrome.text,
-                    fontSize = 12.5.sp,
-                    lineHeight = 20.sp,
-                    modifier = Modifier.fillMaxWidth(),
+                    when {
+                        loading -> "Summarizing the latest messages"
+                        loadedHead != null -> "Based on ${loadedHead.basedOn} messages"
+                        else -> ""
+                    },
+                    color = BotanicalChrome.muted,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.weight(1f),
+                )
+                val loadedForCopy = recap
+                if (!loading && loadedForCopy != null) {
+                    Box(
+                        Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).clip(CircleShape)
+                            .clickable(role = androidx.compose.ui.semantics.Role.Button) {
+                                val text = loadedForCopy.recap
+                                if (text.isNotEmpty()) {
+                                    app.pulse.ui.text.SensitiveClipboard.copy(clipboardContext, "recap", text)
+                                    copied = true
+                                }
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("Copy", color = BotanicalChrome.accent, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                            modifier = Modifier.clip(CircleShape).background(BotanicalChrome.field)
+                                .border(1.dp, BotanicalChrome.border, CircleShape)
+                                .padding(horizontal = authoredChromeDp(10f), vertical = authoredChromeDp(5f)))
+                    }
+                }
+            }
+            if (copied) {
+                Text(
+                    "Recap copied",
+                    color = BotanicalChrome.accent,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.padding(top = 6.dp),
                 )
             }
-            failed -> {
-                ToolsLoadError(message = "Recap is unavailable right now", onRetry = { reloadKey++ })
+            Spacer(Modifier.height(8.dp))
+            val loadedBody = recap
+            when {
+                loading -> {
+                    Row(
+                        Modifier.padding(top = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        ToolsSpinner(BotanicalChrome.muted, Modifier.size(14.dp))
+                        Text(
+                            "Reading the room…",
+                            color = BotanicalChrome.muted,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                        )
+                    }
+                }
+                loadedBody != null -> {
+                    Text(
+                        loadedBody.recap,
+                        color = BotanicalChrome.text,
+                        fontSize = 12.5.sp,
+                        lineHeight = 20.sp,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                failed -> {
+                    ToolsLoadError(message = "Recap is unavailable right now", onRetry = { reloadKey++ })
+                }
             }
         }
     }

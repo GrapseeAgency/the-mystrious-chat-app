@@ -1,5 +1,6 @@
 package app.pulse.android.mirror
 
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.background
 import app.pulse.feature.settings.ProtectedProfileCover
 import androidx.compose.foundation.border
@@ -317,11 +318,13 @@ internal fun MirrorUserPage(
         app.pulse.ui.LocalPulseUiTheme.current,
         Modifier.background(app.pulse.ui.seasonalModalBase(MirrorArt.Bg)),
     ))) {
+        Box(Modifier.fillMaxSize().shellDestinationViewport(dockFootprint = null).nativePhoneStage()) {
         when {
             // not found - web UserX state
             loadFailed -> {
                 Column(
-                    Modifier.fillMaxSize().padding(32.dp),
+                    Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                        .padding(authoredChromeDp(32f)),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
@@ -377,7 +380,8 @@ internal fun MirrorUserPage(
                 Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
                     // cover: photo over the palette gradient (web h-44)
                     Box(Modifier.fillMaxWidth().height(when(coverStyle?.layout) {
-                        "immersive" -> 214.dp; "dynamic" -> 190.dp; else -> 176.dp
+                        "immersive" -> authoredChromeDp(214f); "dynamic" -> authoredChromeDp(190f)
+                        else -> authoredChromeDp(176f)
                     }).clipToBounds()) {
                         Box(Modifier.fillMaxSize().background(MirrorArt.avatarBrush(user.color, false, user.id))
                             .graphicsLayer {
@@ -662,7 +666,7 @@ internal fun MirrorUserPage(
                         if (!isSelf) {
                             val blockLabel = if (blockBusy) "Checking…" else if (!blockKnown) "Retry block status" else if (blocked) "Unblock $firstName" else "Block $firstName"
                             Row(
-                                Modifier.fillMaxWidth().padding(top = 8.dp).height(44.dp)
+                                Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 48.dp)
                                     .clip(RoundedCornerShape(16.dp))
                                     .border(1.dp, Color(0x40F43F5E), RoundedCornerShape(16.dp))
                                     .background(Color(0x0FF43F5E))
@@ -682,7 +686,7 @@ internal fun MirrorUserPage(
                                 )
                             }
                             Row(
-                                Modifier.fillMaxWidth().padding(top = 8.dp).height(44.dp)
+                                Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 48.dp)
                                     .clip(RoundedCornerShape(16.dp))
                                     .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
                                     .background(BotanicalChrome.field)
@@ -751,7 +755,7 @@ internal fun MirrorUserPage(
                                             modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
                                         )
                                         Row(
-                                            Modifier.fillMaxWidth().padding(top = 8.dp).height(40.dp)
+                                            Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 48.dp)
                                                 .clip(RoundedCornerShape(12.dp))
                                                 .background(if (canSubmitReport) accent else BotanicalChrome.field)
                                                 .clickable(enabled = canSubmitReport) {
@@ -797,25 +801,20 @@ internal fun MirrorUserPage(
                 // floating back - glass pill over the cover
                 MirrorUserBackButton(
                     onDismiss,
-                    Modifier.align(Alignment.TopStart).statusBarsPadding().padding(start = 12.dp, top = 12.dp),
+                    Modifier.align(Alignment.TopStart).padding(start = authoredChromeDp(12f), top = authoredChromeDp(12f)),
                 )
             }
+        }
         }
     }
 }
 
 @Composable
 private fun MirrorUserBackButton(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
-    Box(
-        modifier
-            .size(48.dp)
-            .clip(CircleShape)
-            .background(BotanicalChrome.sheet)
-            .border(1.dp, BotanicalChrome.border, CircleShape)
-            .clickable(onClickLabel = "Back", onClick = onDismiss),
-        contentAlignment = Alignment.Center,
-    ) {
-        MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.accent, modifier = Modifier.size(18.dp))
+    PhoneOpticalIconTarget(48f, "Back", onDismiss, modifier,
+        paint = Modifier.clip(CircleShape).background(BotanicalChrome.sheet)
+            .border(authoredChromeDp(1f), BotanicalChrome.border, CircleShape)) {
+        MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.accent, modifier = Modifier.size(authoredChromeDp(18f)))
     }
 }
 

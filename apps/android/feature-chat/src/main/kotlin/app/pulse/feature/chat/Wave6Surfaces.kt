@@ -3,10 +3,13 @@ package app.pulse.feature.chat
 import app.pulse.ui.LocalPulseUiTheme
 import app.pulse.ui.isPulseDarkTheme
 import app.pulse.ui.pulseTabBackdrop
+import app.pulse.ui.pulseAuthoredChromeDp
 import app.pulse.ui.PulseIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +18,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -1135,13 +1140,19 @@ fun JoinInviteSheet(
     }
 
     val sheetState = rememberModalBottomSheetState()
+    val scroll = remember(code) { ScrollState(0) }
+    val viewportCap = pulseAuthoredChromeDp(460f)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
-        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 30.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            Modifier.fillMaxWidth().heightIn(max = viewportCap).verticalScroll(scroll)
+                .padding(horizontal = 20.dp).padding(bottom = 30.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             when {
                 state.code != code || state.loading -> CircularProgressIndicator(Modifier.size(24.dp))
                 state.invalid -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -1160,12 +1171,12 @@ fun JoinInviteSheet(
                         fontSize = 13.sp,
                     )
                     Spacer(Modifier.height(12.dp))
-                    TextButton(onClick = onDismiss) { Text("Not now") }
+                    TextButton(onClick = onDismiss, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) { Text("Not now") }
                 }
                 state.preview == null -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(state.error ?: "Couldn't load this invite", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    TextButton(onClick = { viewModel.load(code) }) { Text("Retry") }
-                    TextButton(onClick = onDismiss) { Text("Not now") }
+                    TextButton(onClick = { viewModel.load(code) }, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) { Text("Retry") }
+                    TextButton(onClick = onDismiss, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) { Text("Not now") }
                 }
                 else -> {
                     val preview = state.preview
@@ -1193,7 +1204,7 @@ fun JoinInviteSheet(
                             viewModel.join(code)
                         },
                         enabled = !state.joining,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) {
                         if (state.joining) {
                             CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
@@ -1203,9 +1214,9 @@ fun JoinInviteSheet(
                     }
                     state.error?.let {
                         Text(it, color = MaterialTheme.colorScheme.error, fontSize = 12.sp)
-                        TextButton(enabled = !state.joining, onClick = { viewModel.load(code) }) { Text("Refresh invite") }
+                        TextButton(enabled = !state.joining, onClick = { viewModel.load(code) }, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) { Text("Refresh invite") }
                     }
-                    TextButton(onClick = onDismiss) { Text("Not now") }
+                    TextButton(onClick = onDismiss, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) { Text("Not now") }
                 }
             }
         }

@@ -2,12 +2,20 @@ package app.pulse.android
 
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -24,6 +32,7 @@ import app.pulse.data.local.AccountStorageKey
 import app.pulse.data.local.ConversationEntity
 import app.pulse.data.local.MessageEntity
 import app.pulse.data.local.PulseDatabase
+import app.pulse.ui.pulseAuthoredChromeDp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -95,18 +104,27 @@ internal object OfflineDemoMode {
     fun Entry(session: SessionViewModel) {
         val working by session.demoOpening.collectAsStateWithLifecycle()
         val error by session.demoOpenError.collectAsStateWithLifecycle()
-        Column(
-            Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+        BoxWithConstraints(
+            Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime)),
+            contentAlignment = Alignment.TopCenter,
         ) {
-            Text("Anuxeve Offline Demo", style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-            Text("Use the local demo account to explore the app and its settings. Live messaging, calls, posting and discovery need a server.",
-                style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
-            Button(onClick = session::enterOfflineDemo, enabled = !working, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text(if (working) "Opening demo…" else "Enter demo as Anuxeve Demo")
+            val viewportHeight = maxHeight
+            val horizontalGutter = minOf(pulseAuthoredChromeDp(24f), maxWidth / 8)
+            Column(
+                Modifier.widthIn(max = pulseAuthoredChromeDp(440f)).fillMaxWidth()
+                    .verticalScroll(rememberScrollState()).heightIn(min = viewportHeight)
+                    .padding(horizontal = horizontalGutter, vertical = pulseAuthoredChromeDp(24f)),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(pulseAuthoredChromeDp(16f), Alignment.CenterVertically),
+            ) {
+                Text("Anuxeve Offline Demo", style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+                Text("Use the local demo account to explore the app and its settings. Live messaging, calls, posting and discovery need a server.",
+                    style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                Button(onClick = session::enterOfflineDemo, enabled = !working, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(if (working) "Opening demo…" else "Enter demo as Anuxeve Demo")
+                }
+                error?.let { Text(it, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center) }
             }
-            error?.let { Text(it, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center) }
         }
     }
 }

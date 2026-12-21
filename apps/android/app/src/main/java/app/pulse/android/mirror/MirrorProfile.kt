@@ -1,5 +1,7 @@
 package app.pulse.android.mirror
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.sizeIn
 import android.content.Intent
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -310,15 +312,16 @@ internal fun MirrorProfile(
                     }
                 }
                 Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
+                    Modifier.fillMaxWidth().padding(horizontal = authoredChromeDp(20f), vertical = authoredChromeDp(10f)),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Profile", color = BotanicalChrome.text, fontSize = 28.sp, fontWeight = FontWeight.SemiBold,
+                    Text("Profile", color = BotanicalChrome.text, fontSize = authoredChromeSp(28f), fontWeight = FontWeight.SemiBold,
+                        lineHeight = authoredChromeLineHeight(androidx.compose.material3.LocalTextStyle.current),
+                        softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f).semantics { heading() })
-                    Box(Modifier.size(48.dp).clip(CircleShape).background(BotanicalChrome.field)
-                        .clickable(role = Role.Button, onClick = onOpenSettings)
-                        .semantics { contentDescription = "Settings" }, contentAlignment = Alignment.Center) {
-                        MirrorLucideIcon("LSettings", tint = BotanicalChrome.accent, modifier = Modifier.size(20.dp))
+                    PhoneOpticalIconTarget(48f, "Settings", onOpenSettings,
+                        paint = Modifier.clip(CircleShape).background(BotanicalChrome.field)) {
+                        MirrorLucideIcon("LSettings", tint = BotanicalChrome.accent, modifier = Modifier.size(authoredChromeDp(20f)))
                     }
                 }
                 MirrorCoverHeader(
@@ -521,12 +524,21 @@ internal fun MirrorProfile(
     }, viewport = Modifier.shellDestinationViewport(dockFootprint))
 }
 
+/** Scoped to the root’s installed offline profile slot; no sizing override for user text. */
+internal data class MirrorProfileViewport(val dockFootprint: Dp?)
+internal val LocalMirrorProfileViewport =
+    androidx.compose.runtime.staticCompositionLocalOf<MirrorProfileViewport?> { null }
+
 /** Shared production presentation. Child slots contain all actions and data ownership. */
 @Composable
 internal fun MirrorProfileSurface(
     content: @Composable (androidx.compose.foundation.ScrollState) -> Unit,
     overlays: @Composable () -> Unit = {},
-) = MirrorProfileSurfaceLayout(content, overlays, viewport = null)
+) {
+    val active = LocalMirrorProfileViewport.current
+    val viewport = active?.let { Modifier.shellDestinationViewport(it.dockFootprint) }
+    MirrorProfileSurfaceLayout(content, overlays, viewport = viewport)
+}
 
 @Composable
 private fun MirrorProfileSurfaceLayout(
@@ -543,12 +555,12 @@ private fun MirrorProfileSurfaceLayout(
                 .fillMaxSize()
                 // R60 - the profile starts below the status bar like the web's
                 // safe-area padding (the audited build tucked the cover under the clock).
-                .then(viewport ?: Modifier.statusBarsPadding())
+                .then(viewport ?: Modifier.shellDestinationViewport(dockFootprint = null))
                 .verticalScroll(scroll)
                 .padding(bottom = if (viewport == null) 110.dp else 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Column(Modifier.widthIn(max = NativePhoneDesign.stageMax)) {
+            Column(Modifier.widthIn(max = authoredChromeDp(NativePhoneDesign.stageMax.value))) {
                 content(scroll)
             }
         }
@@ -578,12 +590,12 @@ internal fun MirrorProfileIdentity(
     actions: @Composable () -> Unit,
 ) {
     Box(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(horizontal = 20.dp)) {
+        Column(Modifier.padding(horizontal = authoredChromeDp(20f))) {
             // overlapping avatar: gradient ring + carbon gap + 84dp disc
             Box(
                 Modifier
-                    .offset(y = (-44).dp)
-                    .size(92.dp),
+                    .offset(y = authoredChromeDp(-44f))
+                    .size(authoredChromeDp(92f)),
             ) {
                 Box(
                     Modifier
@@ -594,14 +606,14 @@ internal fun MirrorProfileIdentity(
                                 MirrorArt.avatarGradient(color),
                             ),
                         )
-                        .padding(2.5.dp),
+                        .padding(authoredChromeDp(2.5f)),
                 ) {
                     Box(
                         Modifier
                             .fillMaxSize()
                             .clip(CircleShape)
                             .background(BotanicalChrome.control(Color(0xFF1E1610), 0xFF211824, 0xFF172425))
-                            .padding(2.5.dp),
+                            .padding(authoredChromeDp(2.5f)),
                     ) {
                         MirrorAvatar(
                             name = avatarName,
@@ -613,6 +625,7 @@ internal fun MirrorProfileIdentity(
                             modifier = if (presenceLabel == null) Modifier else Modifier.semantics { stateDescription = presenceLabel },
                             sizeDp = 84,
                             cornerDp = 42,
+                            opticalChrome = true,
                             // R72 - the uploaded avatar photo renders
                             // (web UserAvatar avatar={me.avatar})
                             photo = photo,
@@ -651,17 +664,17 @@ internal fun MirrorProfileIdentity(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun MirrorProfileActions(
     onEditProfile: (() -> Unit)?,
     onShare: (() -> Unit)? = null,
 ) {
     if (onEditProfile == null && onShare == null) return
-    Spacer(Modifier.height(14.dp))
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(7.dp),
+    Spacer(Modifier.height(authoredChromeDp(14f)))
+    Row(
+        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f)),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         onEditProfile?.let { ProfileAction("PEdit", "Edit profile", true, it) }
         onShare?.let { ProfileAction("PShare", "Share profile", false, it) }
@@ -670,20 +683,29 @@ internal fun MirrorProfileActions(
 
 @Composable
 private fun ProfileAction(icon: String, label: String, primary: Boolean, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(authoredChromeDp(14f))
     val ink = if (primary) BotanicalChrome.selectedInk else BotanicalChrome.text
-    Row(
-        Modifier.heightIn(min = 48.dp).clip(shape)
-            .background(if (primary) BotanicalChrome.accent else BotanicalChrome.groupSurface)
-            .then(if (app.pulse.ui.LocalPulseHighContrast.current)
-                Modifier.border(1.dp, BotanicalChrome.border, shape) else Modifier)
+    Box(
+        Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 13.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
     ) {
-        MirrorPhosphorIcon(icon, tint = ink, modifier = Modifier.size(17.dp))
-        Text(label, color = ink, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        Row(
+            Modifier.heightIn(min = authoredChromeDp(48f)).clip(shape)
+                .background(if (primary) BotanicalChrome.accent else BotanicalChrome.groupSurface)
+                .then(if (app.pulse.ui.LocalPulseHighContrast.current)
+                    Modifier.border(authoredChromeDp(1f), BotanicalChrome.border, shape) else Modifier)
+                .padding(horizontal = authoredChromeDp(13f), vertical = authoredChromeDp(8f)),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f)),
+        ) {
+            MirrorPhosphorIcon(icon, tint = ink, modifier = Modifier.size(authoredChromeDp(17f)))
+            Text(label, color = ink, fontSize = authoredChromeSp(14f),
+                lineHeight = authoredChromeLineHeight(androidx.compose.material3.LocalTextStyle.current),
+                softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                fontWeight = FontWeight.SemiBold)
+        }
     }
 }
 
@@ -708,7 +730,7 @@ internal fun MirrorCoverHeader(
     Box(
         Modifier
             .fillMaxWidth()
-            .height(when(layoutStyle){"immersive"->204.dp;"dynamic"->164.dp;else->132.dp})
+            .height(authoredChromeDp(when(layoutStyle){"immersive"->204f;"dynamic"->164f;else->132f}))
             .clipToBounds(),
     ) {
         Canvas(Modifier.fillMaxSize()) {
@@ -750,70 +772,58 @@ internal fun MirrorCoverHeader(
                     ),
                 ),
         )
-        if (onKebab != null) Row(
-            Modifier
-                .align(Alignment.TopEnd)
-                .padding(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            // corner kebab (three dots) - 40dp glass circle (web ProfileMoreMenu trigger)
-            Box(
-                Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
-                    .background(MirrorArt.Chip)
-                    .border(1.dp, MirrorArt.Hairline, CircleShape)
-                    .clickable(onClick = onKebab)
-                    .then(if (kebabDescription == null) Modifier else Modifier.semantics {
-                        contentDescription = kebabDescription
-                    }),
-                contentAlignment = Alignment.Center,
+        if (onKebab != null) {
+            PhoneOpticalIconTarget(
+                authoredSize = 40f, label = kebabDescription ?: "Profile options", onClick = onKebab,
+                modifier = Modifier.align(Alignment.TopEnd).padding(authoredChromeDp(12f)),
+                paint = Modifier.clip(CircleShape).background(MirrorArt.Chip)
+                    .border(authoredChromeDp(1f), MirrorArt.Hairline, CircleShape),
             ) {
-                MirrorLucideIcon("LKebab", tint = MirrorArt.Text, modifier = Modifier.size(20.dp))
+                MirrorLucideIcon("LKebab", tint = MirrorArt.Text, modifier = Modifier.size(authoredChromeDp(20f)))
             }
         }
         if (onAddCover != null) Row(
             Modifier
                 .align(Alignment.CenterEnd)
-                .padding(end = 16.dp)
-                .offset(y = (-8).dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                .padding(end = authoredChromeDp(16f))
+                .offset(y = authoredChromeDp(-8f))
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(6f)),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                Modifier
-                    .clip(CircleShape)
-                    .background(Color(0x59000000))
-                    .border(1.dp, Color(0x40FFFFFF), CircleShape)
-                    .clickable(enabled = !coverBusy, onClick = onAddCover)
-                    .padding(horizontal = 10.dp, vertical = 5.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            val addLabel = if (hasCover) "Change" else "Add cover"
+            Box(
+                Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                    .clickable(enabled = !coverBusy, role = Role.Button, onClick = onAddCover)
+                    .semantics { contentDescription = addLabel },
+                contentAlignment = Alignment.Center,
             ) {
-                if (coverBusy) {
-                    MirrorLucideIcon("LLoaderCircle", tint = Color.White, modifier = Modifier.size(14.dp))
-                } else {
-                    MirrorPhosphorIcon("PPhoto", tint = Color.White, modifier = Modifier.size(14.dp))
+                Row(
+                    Modifier.clip(CircleShape)
+                        .background(Color(0x59000000))
+                        .border(authoredChromeDp(1f), Color(0x40FFFFFF), CircleShape)
+                        .padding(horizontal = authoredChromeDp(10f), vertical = authoredChromeDp(5f)),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(6f)),
+                ) {
+                    if (coverBusy) {
+                        MirrorLucideIcon("LLoaderCircle", tint = Color.White, modifier = Modifier.size(authoredChromeDp(14f)))
+                    } else {
+                        MirrorPhosphorIcon("PPhoto", tint = Color.White, modifier = Modifier.size(authoredChromeDp(14f)))
+                    }
+                    Text(addLabel, color = Color.White, fontSize = authoredChromeSp(11f),
+                        lineHeight = authoredChromeLineHeight(androidx.compose.material3.LocalTextStyle.current),
+                        softWrap = false, maxLines = 1, fontWeight = FontWeight.Medium)
                 }
-                Text(
-                    if (hasCover) "Change" else "Add cover",
-                    color = Color.White,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Medium,
-                )
             }
             if (hasCover && onRemoveCover != null) {
-                Box(
-                    Modifier
-                        .clip(CircleShape)
-                        .background(Color(0x59000000))
-                        .border(1.dp, Color(0x40FFFFFF), CircleShape)
-                        .clickable(enabled = !coverBusy, onClick = onRemoveCover)
-                        .then(if (removeCoverLabel == null) Modifier else Modifier.semantics {
-                            contentDescription = removeCoverLabel
-                        })
-                        .padding(5.dp),
+                PhoneOpticalIconTarget(
+                    authoredSize = 23f, label = removeCoverLabel ?: "Remove cover", onClick = onRemoveCover,
+                    enabled = !coverBusy,
+                    paint = Modifier.clip(CircleShape).background(Color(0x59000000))
+                        .border(authoredChromeDp(1f), Color(0x40FFFFFF), CircleShape),
                 ) {
-                    MirrorLucideIcon("LTrash2", tint = Color.White, modifier = Modifier.size(13.dp))
+                    MirrorLucideIcon("LTrash2", tint = Color.White, modifier = Modifier.size(authoredChromeDp(13f)))
                 }
             }
         }

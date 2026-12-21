@@ -144,232 +144,230 @@ private fun MirrorRedPacketSheetContent(
     val avg = if (totalValid && countFitsTotal) floor(total.toDouble() / count).toLong() else 0L
 
     MirrorSheet(title = "Send a red packet", onDismiss = onDismiss) {
-        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            // header: gradient gift chip + subtitle (web L161-185)
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(
+        MirrorSheetScroll {
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                // header: gradient gift chip + subtitle (web L161-185)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Box(
+                        Modifier
+                            .size(40.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(RP_GRADIENT[1].copy(alpha = 0.25f)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        MirrorLucideIcon("LGift", tint = RP_ROSE, modifier = Modifier.size(20.dp))
+                    }
+                    Column {
+                        Text("Red packet", color = MirrorArt.Text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                        Text(
+                            "Random split - every grab wins at least 1 PC",
+                            color = MirrorArt.Dim,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Medium,
+                        )
+                    }
+                }
+    
+                // amount
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("TOTAL (PC)", color = MirrorArt.Dim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(BotanicalChrome.field)
+                            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                    ) {
+                        BasicTextField(
+                            enabled = !pending,
+                            value = amountRaw,
+                            onValueChange = { amountRaw = it.take(6).filter { ch -> ch.isDigit() } },
+                            singleLine = true,
+                            textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 16.sp, fontWeight = FontWeight.Bold),
+                            cursorBrush = SolidColor(BotanicalChrome.accent),
+                            decorationBox = { inner ->
+                                Box {
+                                    if (amountRaw.isEmpty()) Text("30", color = MirrorArt.Faint, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                                    inner()
+                                    Text(
+                                        "PC",
+                                        color = MirrorArt.Dim,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.align(Alignment.CenterEnd),
+                                    )
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                    if (amountRaw.isNotEmpty() && !totalValid) {
+                        SheetError("Enter a whole number between $RP_TOTAL_MIN and $RP_TOTAL_MAX PC.")
+                    } else if (!countFitsTotal && totalValid) {
+                        SheetError("Total must be at least $count PC so every grab wins 1 PC.")
+                    } else if (!affordable) {
+                        SheetError("Insufficient PC - your balance is $balance.")
+                    }
+                }
+    
+                // count stepper (web L232-275)
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("GRABS", color = MirrorArt.Dim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        PhoneOpticalIconTarget(44f, "Decrease grab count",
+                            enabled = !pending && count > RP_COUNT_MIN,
+                            paint = Modifier.clip(RoundedCornerShape(authoredChromeDp(14f)))
+                                .background(BotanicalChrome.field)
+                                .border(authoredChromeDp(1f), BotanicalChrome.border, RoundedCornerShape(authoredChromeDp(14f))),
+                            onClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                count = (count - 1).coerceAtLeast(RP_COUNT_MIN)
+                            },
+                        ) {
+                            MirrorLucideIcon("LMinus", tint = MirrorArt.Text, modifier = Modifier.size(authoredChromeDp(16f)))
+                        }
+                        Box(
+                            Modifier
+                                .weight(1f)
+                                .heightIn(min = 44.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(BotanicalChrome.field)
+                                .border(1.dp, BotanicalChrome.border, RoundedCornerShape(14.dp))
+                                .padding(vertical = 11.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text("$count", color = MirrorArt.Text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                        }
+                        PhoneOpticalIconTarget(44f, "Increase grab count",
+                            enabled = !pending && count < RP_COUNT_MAX,
+                            paint = Modifier.clip(RoundedCornerShape(authoredChromeDp(14f)))
+                                .background(BotanicalChrome.field)
+                                .border(authoredChromeDp(1f), BotanicalChrome.border, RoundedCornerShape(authoredChromeDp(14f))),
+                            onClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                count = (count + 1).coerceAtMost(RP_COUNT_MAX)
+                            },
+                        ) {
+                            MirrorLucideIcon("LPlus", tint = MirrorArt.Text, modifier = Modifier.size(authoredChromeDp(16f)))
+                        }
+                    }
+                }
+    
+                // note with the live counter (web L278-297)
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row {
+                        Text("NOTE", color = MirrorArt.Dim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                        Text("${note.length}/$RP_NOTE_MAX", color = MirrorArt.Faint, fontSize = 12.sp)
+                    }
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 44.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(BotanicalChrome.field)
+                            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(14.dp))
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                    ) {
+                        BasicTextField(
+                            enabled = !pending,
+                            value = note,
+                            onValueChange = { note = it.take(RP_NOTE_MAX) },
+                            singleLine = true,
+                            textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.Medium),
+                            cursorBrush = SolidColor(BotanicalChrome.accent),
+                            decorationBox = { inner ->
+                                Box {
+                                    if (note.isEmpty()) Text("Lucky money, on me!", color = MirrorArt.Faint, fontSize = 14.sp)
+                                    inner()
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
+    
+                // live preview + balance (web L300-320)
+                Column(
                     Modifier
-                        .size(40.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(RP_GRADIENT[1].copy(alpha = 0.25f)),
-                    contentAlignment = Alignment.Center,
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(BotanicalChrome.field)
+                        .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
                 ) {
-                    MirrorLucideIcon("LGift", tint = RP_ROSE, modifier = Modifier.size(20.dp))
-                }
-                Column {
-                    Text("Red packet", color = MirrorArt.Text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                     Text(
-                        "Random split - every grab wins at least 1 PC",
-                        color = MirrorArt.Dim,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Medium,
+                        buildString {
+                            append(if (totalValid) "$total PC" else "- PC")
+                            append(" - $count grab" + if (count == 1) "" else "s")
+                            if (totalValid && countFitsTotal) append(" - about $avg PC each")
+                        },
+                        color = MirrorArt.TextSoft,
+                        fontSize = 12.5.sp,
+                        fontWeight = FontWeight.SemiBold,
                     )
+                    if (balance != null) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            MirrorLucideIcon(
+                                "LWallet",
+                                tint = if (affordable) MirrorArt.Dim else RP_ROSE,
+                                modifier = Modifier.size(14.dp),
+                            )
+                            Text(
+                                "Balance $balance PC",
+                                color = if (affordable) MirrorArt.Dim else RP_ROSE,
+                                fontSize = 11.5.sp,
+                                fontWeight = FontWeight.Medium,
+                            )
+                        }
+                    }
                 }
-            }
-
-            // amount
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("TOTAL (PC)", color = MirrorArt.Dim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+    
+                // submit (web L323-338: amber-rose gradient, disabled = zinc)
+                val sheetError = errorNote
+                if (sheetError != null) SheetError(sheetError)
                 Box(
                     Modifier
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(BotanicalChrome.field)
-                        .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
-                        .padding(horizontal = 14.dp, vertical = 12.dp),
-                ) {
-                    BasicTextField(
-                        enabled = !pending,
-                        value = amountRaw,
-                        onValueChange = { amountRaw = it.take(6).filter { ch -> ch.isDigit() } },
-                        singleLine = true,
-                        textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 16.sp, fontWeight = FontWeight.Bold),
-                        cursorBrush = SolidColor(BotanicalChrome.accent),
-                        decorationBox = { inner ->
-                            Box {
-                                if (amountRaw.isEmpty()) Text("30", color = MirrorArt.Faint, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                                inner()
-                                Text(
-                                    "PC",
-                                    color = MirrorArt.Dim,
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.align(Alignment.CenterEnd),
+                        .background(
+                            if (valid && !pending) {
+                                androidx.compose.ui.graphics.Brush.linearGradient(RP_GRADIENT)
+                            } else {
+                                androidx.compose.ui.graphics.Brush.linearGradient(
+                                    listOf(MirrorArt.Chip, MirrorArt.Chip),
                                 )
+                            },
+                        )
+                        .clickable(enabled = valid && !pending) {
+                            val sentTotal = total ?: return@clickable
+                            val sentCount = count
+                            val sentNote = note.trim().take(RP_NOTE_MAX).ifBlank { null }
+                            pending = true
+                            errorNote = null
+                            scope.launch {
+                                try {
+                                    val outcome = roomRequest { repository.createRedPacket(conversationId, sentTotal, sentCount, sentNote) }
+                                    outcome.onSuccess { onSent() }.onFailure { failure ->
+                                        errorNote = failure.message ?: "Could not send the red packet."
+                                    }
+                                } finally { pending = false }
                             }
                         },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-                if (amountRaw.isNotEmpty() && !totalValid) {
-                    SheetError("Enter a whole number between $RP_TOTAL_MIN and $RP_TOTAL_MAX PC.")
-                } else if (!countFitsTotal && totalValid) {
-                    SheetError("Total must be at least $count PC so every grab wins 1 PC.")
-                } else if (!affordable) {
-                    SheetError("Insufficient PC - your balance is $balance.")
-                }
-            }
-
-            // count stepper (web L232-275)
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("GRABS", color = MirrorArt.Dim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Box(
-                        Modifier
-                            .size(44.dp)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(BotanicalChrome.field)
-                            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(14.dp))
-                            .clickable(enabled = !pending && count > RP_COUNT_MIN) {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                count = (count - 1).coerceAtLeast(RP_COUNT_MIN)
-                            },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        MirrorLucideIcon("LMinus", tint = MirrorArt.Text, modifier = Modifier.size(16.dp))
-                    }
-                    Box(
-                        Modifier
-                            .weight(1f)
-                            .heightIn(min = 44.dp)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(BotanicalChrome.field)
-                            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(14.dp))
-                            .padding(vertical = 11.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text("$count", color = MirrorArt.Text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                    }
-                    Box(
-                        Modifier
-                            .size(44.dp)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(BotanicalChrome.field)
-                            .border(1.dp, BotanicalChrome.border, RoundedCornerShape(14.dp))
-                            .clickable(enabled = !pending && count < RP_COUNT_MAX) {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                count = (count + 1).coerceAtMost(RP_COUNT_MAX)
-                            },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        MirrorLucideIcon("LPlus", tint = MirrorArt.Text, modifier = Modifier.size(16.dp))
-                    }
-                }
-            }
-
-            // note with the live counter (web L278-297)
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Row {
-                    Text("NOTE", color = MirrorArt.Dim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                    Text("${note.length}/$RP_NOTE_MAX", color = MirrorArt.Faint, fontSize = 12.sp)
-                }
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 44.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(BotanicalChrome.field)
-                        .border(1.dp, BotanicalChrome.border, RoundedCornerShape(14.dp))
-                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    BasicTextField(
-                        enabled = !pending,
-                        value = note,
-                        onValueChange = { note = it.take(RP_NOTE_MAX) },
-                        singleLine = true,
-                        textStyle = TextStyle(color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.Medium),
-                        cursorBrush = SolidColor(BotanicalChrome.accent),
-                        decorationBox = { inner ->
-                            Box {
-                                if (note.isEmpty()) Text("Lucky money, on me!", color = MirrorArt.Faint, fontSize = 14.sp)
-                                inner()
-                            }
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-            }
-
-            // live preview + balance (web L300-320)
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(BotanicalChrome.field)
-                    .border(1.dp, BotanicalChrome.border, RoundedCornerShape(16.dp))
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
-            ) {
-                Text(
-                    buildString {
-                        append(if (totalValid) "$total PC" else "- PC")
-                        append(" - $count grab" + if (count == 1) "" else "s")
-                        if (totalValid && countFitsTotal) append(" - about $avg PC each")
-                    },
-                    color = MirrorArt.TextSoft,
-                    fontSize = 12.5.sp,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                if (balance != null) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        MirrorLucideIcon(
-                            "LWallet",
-                            tint = if (affordable) MirrorArt.Dim else RP_ROSE,
-                            modifier = Modifier.size(14.dp),
-                        )
+                    if (pending) {
+                        MirrorLucideIcon("LLoaderCircle", tint = MirrorArt.Text, modifier = Modifier.size(20.dp))
+                    } else {
                         Text(
-                            "Balance $balance PC",
-                            color = if (affordable) MirrorArt.Dim else RP_ROSE,
-                            fontSize = 11.5.sp,
-                            fontWeight = FontWeight.Medium,
+                            if (totalValid) "Send $total PC" else "Send red packet",
+                            color = if (valid) MirrorArt.Text else BotanicalChrome.muted,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
                         )
                     }
-                }
-            }
-
-            // submit (web L323-338: amber-rose gradient, disabled = zinc)
-            val sheetError = errorNote
-            if (sheetError != null) SheetError(sheetError)
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(
-                        if (valid && !pending) {
-                            androidx.compose.ui.graphics.Brush.linearGradient(RP_GRADIENT)
-                        } else {
-                            androidx.compose.ui.graphics.Brush.linearGradient(
-                                listOf(MirrorArt.Chip, MirrorArt.Chip),
-                            )
-                        },
-                    )
-                    .clickable(enabled = valid && !pending) {
-                        val sentTotal = total ?: return@clickable
-                        val sentCount = count
-                        val sentNote = note.trim().take(RP_NOTE_MAX).ifBlank { null }
-                        pending = true
-                        errorNote = null
-                        scope.launch {
-                            try {
-                                val outcome = roomRequest { repository.createRedPacket(conversationId, sentTotal, sentCount, sentNote) }
-                                outcome.onSuccess { onSent() }.onFailure { failure ->
-                                    errorNote = failure.message ?: "Could not send the red packet."
-                                }
-                            } finally { pending = false }
-                        }
-                    },
-                contentAlignment = Alignment.Center,
-            ) {
-                if (pending) {
-                    MirrorLucideIcon("LLoaderCircle", tint = MirrorArt.Text, modifier = Modifier.size(20.dp))
-                } else {
-                    Text(
-                        if (totalValid) "Send $total PC" else "Send red packet",
-                        color = if (valid) MirrorArt.Text else BotanicalChrome.muted,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
                 }
             }
         }

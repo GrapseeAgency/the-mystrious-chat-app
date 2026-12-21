@@ -13,6 +13,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,7 +23,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -267,7 +270,13 @@ internal fun MirrorRoot(
     // the open room (web startPipChat/closePipChat).
     var pipFor by remember(viewerId, sparkEpoch) { mutableStateOf<Conversation?>(null) }
     var callsOpen by remember { mutableStateOf(false) }
-    var updatesOpen by rememberSaveable(viewerId) { mutableStateOf(false) }
+    var updatesOpen by remember(viewerId, sparkEpoch) { mutableStateOf(false) }
+    var settingsOpen by remember(viewerId, sparkEpoch) { mutableStateOf(false) }
+    // Only two public shell destinations and their opaque account owner are
+    // save-state, not loaded data, auth material, drafts or a write operation.
+    var savedShellPage by rememberSaveable { mutableStateOf<String?>(null) }
+    var savedShellOwner by rememberSaveable { mutableStateOf<String?>(null) }
+    var shellRestorationSettled by remember { mutableStateOf(false) }
     LaunchedEffect(tabRequest) {
         val request = tabRequest ?: return@LaunchedEffect
         roomOpenRequest = null
@@ -376,7 +385,6 @@ internal fun MirrorRoot(
     }
 
     // R71 - the web SettingsScreen + profile sub-surfaces (profile-tab.tsx)
-    var settingsOpen by remember { mutableStateOf(false) }
     var recoveryFromChat by remember(viewerId, sparkEpoch) { mutableStateOf(false) }
     LaunchedEffect(settingsOpen) { if (!settingsOpen) recoveryFromChat = false }
 
@@ -617,6 +625,47 @@ internal fun MirrorRoot(
             savedNavOwner = nav?.navOwner
         }
     }
+    // Restoring Settings/Updates needs the live, same-owner repository and a
+    // resumed window. A launcher route, new room, or user-chosen destination
+    // wins over the old overlay; no reload is issued before the normal scene.
+    val explicitShellIntent = explicitRoomIntent || pendingUserId != null || pendingMessageNotification
+    LaunchedEffect(viewerId, sparkEpoch, readingEnabled, dockLifecycle, explicitShellIntent,
+        roomOpenRequest, openRoom?.id, settingsOpen, updatesOpen) {
+        if (shellRestorationSettled) return@LaunchedEffect
+        when (val plan = shellOverlayRestoreDecision(
+            savedPage = savedShellPage, savedOwner = savedShellOwner,
+            viewer = viewerId, attachedViewer = repository.viewerId,
+            accountAttached = sparkEpoch != null && sparkEpoch == repository.attachmentSessionKey(),
+            readingEnabled = readingEnabled, foreground = dockLifecycle.isAtLeast(Lifecycle.State.RESUMED),
+            roomActive = openRoom != null || roomOpenRequest != null || savedOpenRoomId != null,
+            newerIntent = explicitShellIntent || settingsOpen || updatesOpen,
+        )) {
+            ShellOverlayRestoreDecision.Wait -> Unit
+            ShellOverlayRestoreDecision.Discard -> {
+                savedShellPage = null
+                savedShellOwner = null
+                shellRestorationSettled = true
+            }
+            is ShellOverlayRestoreDecision.Open -> {
+                if (plan.page == SavedShellOverlay.Settings) settingsOpen = true else updatesOpen = true
+                shellRestorationSettled = true
+            }
+        }
+    }
+    androidx.compose.runtime.SideEffect {
+        if (shellRestorationSettled && !viewerId.isNullOrBlank() && viewerId == repository.viewerId &&
+            sparkEpoch != null && sparkEpoch == repository.attachmentSessionKey() && readingEnabled) {
+            val localPage = when {
+                recoveryFromChat || openRoom != null || roomOpenRequest != null -> null
+                settingsOpen -> SavedShellOverlay.Settings
+                updatesOpen -> SavedShellOverlay.Updates
+                else -> null
+            }
+            savedShellPage = localPage?.name
+            savedShellOwner = viewerId.takeIf { localPage != null }
+        }
+    }
+
     LaunchedEffect(roomOpenRequest, closingRoomId) {
         val closing = closingRoomId ?: return@LaunchedEffect
         if (roomOpenRequest == null) {
@@ -848,9 +897,8 @@ internal fun MirrorRoot(
     val observeDockSize = remember(measuredDock) {
         { size:IntSize -> if (size.height > 0) measuredDock.intValue = size.height }
     }
-    val fallbackDockFootprint = with(shellDensity) {
-        dockFirstMeasureBudgetDp(12.sp.toPx() / density, barBottom.toDp().value).dp
-    }
+    val authoredDockBudget = maxOf(48.dp + authoredChromeDp(18f), authoredChromeDp(76f))
+    val fallbackDockFootprint = with(shellDensity) { authoredDockBudget + barBottom.toDp() }
     val dockEdgeBeforeIme = measuredDock.intValue.let {
         if (it > 0) with(shellDensity) { it.toDp() } else fallbackDockFootprint
     }
@@ -1119,15 +1167,19 @@ internal fun MirrorRoot(
                     }
                     MirrorTab.Profile -> {
                         if ((app.pulse.android.OfflineDemoMode.enabled && !app.pulse.android.BuildConfig.PULSE_REFERENCE_QA)) {
-                            app.pulse.android.OfflineDemoMode.LocalProfile(
-                                active = readingEnabled && !settingsOpen && !profileEditOpen && !profileSavedOpen &&
-                                    !callsOpen && !channelsOpen && !composerOpen && viewingStory == null && userPageFor == null &&
-                                    !kebabOpen && !newChatOpen && !groupOpen,
-                                openSettings = { settingsOpen = true },
-                                leaveDemo = session::signOutCurrent,
-                                editRequested = offlineProfileEditRequested,
-                                onEditRequestConsumed = { offlineProfileEditRequested = false },
-                            )
+                            androidx.compose.runtime.CompositionLocalProvider(
+                                LocalMirrorProfileViewport provides MirrorProfileViewport(activeDockFootprint),
+                            ) {
+                                app.pulse.android.OfflineDemoMode.LocalProfile(
+                                    active = readingEnabled && !settingsOpen && !profileEditOpen && !profileSavedOpen &&
+                                        !callsOpen && !channelsOpen && !composerOpen && viewingStory == null && userPageFor == null &&
+                                        !kebabOpen && !newChatOpen && !groupOpen,
+                                    openSettings = { settingsOpen = true },
+                                    leaveDemo = session::signOutCurrent,
+                                    editRequested = offlineProfileEditRequested,
+                                    onEditRequestConsumed = { offlineProfileEditRequested = false },
+                                )
+                            }
                         } else
                         androidx.compose.runtime.key(viewerId, repository.attachmentSessionKey(), profileRefresh) {
                             val profileRepository = remember(repository, viewerId, repository.attachmentSessionKey()) { repository.boundToCurrentAccount() }
@@ -1193,7 +1245,11 @@ internal fun MirrorRoot(
 
                 // R69 - the web mini chat window floats over everything
                 pipFor?.let { pipConvo ->
-                    MirrorPipChat(
+                    // The real keyboard/dock occlusion is taken once from the
+                    // current viewport, not guessed by a fixed bottom spacer.
+                    BoxWithConstraints(Modifier.matchParentSize().shellDestinationViewport(activeDockFootprint)) {
+                        val bottomGap = minOf(authoredChromeDp(12f), (maxHeight - 96.dp).coerceAtLeast(0.dp))
+                        MirrorPipChat(
                         convo = pipConvo,
                         repository = repository,
                         viewerId = viewerId.orEmpty(),
@@ -1204,8 +1260,9 @@ internal fun MirrorRoot(
                         onClose = { if (pipFor?.id == pipConvo.id) pipFor = null },
                         modifier = Modifier
                             .align(Alignment.BottomStart)
-                            .padding(start = 12.dp, bottom = 116.dp),
-                    )
+                            .padding(start = authoredChromeDp(12f), bottom = bottomGap),
+                        )
+                    }
                 }
 
 
@@ -2013,8 +2070,8 @@ private fun MirrorPipChat(
         convo.members.none { it.id == viewerId && it.role == "admin" }
     Column(
         modifier
-            .width(272.dp)
-            .heightIn(max = 336.dp)
+            .width(authoredChromeDp(272f))
+            .heightIn(max = authoredChromeDp(336f))
             .clip(RoundedCornerShape(18.dp))
             .background(BotanicalChrome.sheet)
             .border(1.dp, BotanicalChrome.border, RoundedCornerShape(18.dp)),
@@ -2023,13 +2080,13 @@ private fun MirrorPipChat(
             Modifier
                 .fillMaxWidth()
                 .background(BotanicalChrome.panel)
-                .padding(horizontal = 12.dp, vertical = 8.dp),
+                .padding(horizontal = authoredChromeDp(12f), vertical = authoredChromeDp(4f)),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 convo.title,
                 color = MirrorArt.Text,
-                fontSize = 12.5.sp,
+                fontSize = authoredChromeSp(12.5f), lineHeight = authoredChromeSp(16f), softWrap = false,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -2038,30 +2095,37 @@ private fun MirrorPipChat(
             Text(
                 "Expand",
                 color = BotanicalChrome.accent,
-                fontSize = 11.sp,
+                fontSize = authoredChromeSp(11f), lineHeight = authoredChromeSp(14f), softWrap = false, maxLines = 1,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(8.dp))
+                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                    .clip(RoundedCornerShape(authoredChromeDp(8f)))
                     .clickable(onClick = onOpen)
-                    .padding(horizontal = 6.dp, vertical = 4.dp),
+                    .wrapContentHeight(Alignment.CenterVertically)
+                    .padding(horizontal = authoredChromeDp(6f)),
             )
             Text(
                 "Close",
                 color = MirrorArt.Faint,
-                fontSize = 11.sp,
+                fontSize = authoredChromeSp(11f), lineHeight = authoredChromeSp(14f), softWrap = false, maxLines = 1,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(8.dp))
+                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                    .clip(RoundedCornerShape(authoredChromeDp(8f)))
                     .clickable(onClick = onClose)
-                    .padding(horizontal = 6.dp, vertical = 4.dp),
+                    .wrapContentHeight(Alignment.CenterVertically)
+                    .padding(horizontal = authoredChromeDp(6f)),
             )
         }
         LazyColumn(
             Modifier
                 .fillMaxWidth()
                 .weight(1f, fill = false)
-                .heightIn(max = 240.dp),
+                .heightIn(max = authoredChromeDp(240f)),
         ) {
+            if (sendError != null) item(key = "pip-send-status") {
+                Text(sendError.orEmpty(), color = MirrorArt.Dim, fontSize = 11.sp, modifier = Modifier.padding(horizontal = 10.dp))
+            }
             items(messages.asReversed().asSequence().mapNotNull { message ->
                 message.miniChatPreview(convo.id)?.let { message to it }
             }.take(10).toList().asReversed()) { (message, line) ->
@@ -2086,7 +2150,6 @@ private fun MirrorPipChat(
                 }
             }
         }
-        sendError?.let { Text(it,color=MirrorArt.Dim,fontSize=11.sp,modifier=Modifier.padding(horizontal=10.dp)) }
         Row(
             Modifier
                 .fillMaxWidth()
@@ -2131,10 +2194,11 @@ private fun MirrorPipChat(
             Text(
                 "Send",
                 color = if (draft.isNotBlank()) MirrorArt.Accent2 else MirrorArt.Faint,
-                fontSize = 12.sp,
+                fontSize = authoredChromeSp(12f), lineHeight = authoredChromeSp(16f), softWrap = false, maxLines = 1,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
+                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                    .clip(RoundedCornerShape(authoredChromeDp(10f)))
                     .clickable(enabled = draft.isNotBlank() && !sending) {
                         if (!owns()) return@clickable
                         val text = draft.trim()

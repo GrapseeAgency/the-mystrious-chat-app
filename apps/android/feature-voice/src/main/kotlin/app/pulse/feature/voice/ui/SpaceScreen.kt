@@ -1,5 +1,12 @@
 package app.pulse.feature.voice.ui
 
+import app.pulse.ui.pulseAuthoredChromeDp
+import app.pulse.ui.pulseAuthoredChromeSp
+import app.pulse.ui.pulseAuthoredChromeStyle
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.ui.text.style.TextOverflow
 import app.pulse.ui.PulseIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -15,7 +22,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -30,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -62,15 +70,11 @@ fun SpaceScreen(
     conversationId: String,
     vm: VoiceRoomsViewModel,
     onClose: () -> Unit,
+    audioIssue: String? = null,
 ) {
     val state by vm.spaceState.collectAsStateWithLifecycle()
 
-    Column(
-        Modifier
-            .fillMaxSize()
-            .padding(horizontal = 20.dp)
-            .semantics { contentDescription = "Space" },
-    ) {
+    VoiceSurfaceViewport("Space", audioIssue) { scrollAll, viewportHeight ->
         Spacer(Modifier.height(12.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onClose) {
@@ -78,14 +82,16 @@ fun SpaceScreen(
             }
             Spacer(Modifier.width(6.dp))
             Column(Modifier.weight(1f)) {
-                Text("Space", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text("Space", style = pulseAuthoredChromeStyle(MaterialTheme.typography.titleMedium),
+                    softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
                 Text(
                     when (state.status) {
                         SpaceBoardStateMachine.Status.CONNECTED -> "Connected - tap or drag to move"
                         SpaceBoardStateMachine.Status.ERROR -> "Disconnected"
                         else -> "Connecting to the room…"
                     },
-                    style = MaterialTheme.typography.labelMedium,
+                    style = pulseAuthoredChromeStyle(MaterialTheme.typography.labelMedium),
+                    softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     color = when (state.status) {
                         SpaceBoardStateMachine.Status.CONNECTED -> PulsePalette.Emerald
                         SpaceBoardStateMachine.Status.ERROR -> MaterialTheme.colorScheme.error
@@ -114,7 +120,7 @@ fun SpaceScreen(
         when (state.status) {
             SpaceBoardStateMachine.Status.ERROR -> {
                 Column(
-                    Modifier.fillMaxWidth().weight(1f),
+                    (if (scrollAll) Modifier else Modifier.weight(1f)).fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
@@ -139,7 +145,13 @@ fun SpaceScreen(
             }
 
             else -> {
-                SpaceMap(state, vm, Modifier.weight(1f))
+                if (scrollAll) {
+                    BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        val cap = minOf(pulseAuthoredChromeDp(220f), viewportHeight.coerceAtLeast(48.dp))
+                        val boardWidth = minOf(maxWidth, cap * (4f / 3.4f))
+                        SpaceMap(state, vm, Modifier.width(boardWidth))
+                    }
+                } else SpaceMap(state, vm, Modifier.weight(1f))
                 Spacer(Modifier.height(14.dp))
                 NearbyRail(state)
                 Spacer(Modifier.height(10.dp))
@@ -152,7 +164,7 @@ fun SpaceScreen(
                 )
             }
         }
-        Spacer(Modifier.weight(1f))
+        if (!scrollAll) Spacer(Modifier.weight(1f))
     }
 }
 
@@ -197,16 +209,22 @@ private fun SpaceMap(
         val w = maxWidth
         val h = maxHeight
 
-        fun at(x: Double, y: Double): Modifier = Modifier.offset {
-            IntOffset((x * w.toPx()).roundToInt(), (y * h.toPx()).roundToInt())
-        }
+        fun at(x: Double, y: Double, diameter: androidx.compose.ui.unit.Dp): Modifier =
+            Modifier.align(AbsoluteAlignment.TopLeft).absoluteOffset {
+                IntOffset(spaceMarkerOffset(x, w.toPx(), diameter.toPx()),
+                    spaceMarkerOffset(y, h.toPx(), diameter.toPx()))
+            }
+
+        val peerDot = pulseAuthoredChromeDp(18f)
+        val targetRing = pulseAuthoredChromeDp(26f)
+        val selfRing = pulseAuthoredChromeDp(44f)
 
         // Server-truth dots - everyone but me renders directly.
         for (player in state.players.values) {
             if (player.id == state.selfId) continue
             val nearby = player.id in state.nearbyIds
             Box(
-                at(player.x, player.y).size(18.dp).semantics {
+                at(player.x, player.y, peerDot).size(peerDot).semantics {
                     contentDescription = "${player.name} at ${(player.x * 100).roundToInt()}%, ${(player.y * 100).roundToInt()}%" +
                         if (nearby) " - nearby" else ""
                 },
@@ -231,8 +249,8 @@ private fun SpaceMap(
         // My optimistic target - the ghost dot under the finger (FIX #4).
         state.myTarget?.let { target ->
             Box(
-                at(target.x, target.y)
-                    .size(26.dp)
+                at(target.x, target.y, targetRing)
+                    .size(targetRing)
                     .border(2.dp, PulsePalette.TealLight.copy(alpha = 0.7f), CircleShape)
                     .semantics { contentDescription = "Your target position" },
             )
@@ -243,7 +261,7 @@ private fun SpaceMap(
         val selfPos = self?.let { SpaceBoardStateMachine.Point(it.x, it.y) } ?: state.myTarget
         selfPos?.let { pos ->
             Box(
-                at(pos.x, pos.y).size(44.dp).semantics { contentDescription = "You are here" },
+                at(pos.x, pos.y, selfRing).size(selfRing).semantics { contentDescription = "You are here" },
                 contentAlignment = Alignment.Center,
             ) {
                 Box(
@@ -272,11 +290,16 @@ private fun SpaceMap(
     }
 }
 
+/** Native tap/drag still use the original 0–1 coordinates; only drawable extents are clamped. */
+internal fun spaceMarkerOffset(fraction: Double, extent: Float, diameter: Float): Int =
+    ((fraction.coerceIn(0.0, 1.0) * extent) - diameter / 2.0)
+        .coerceIn(0.0, (extent - diameter).coerceAtLeast(0f).toDouble()).roundToInt()
+
 @Composable
 private fun NearbyRail(state: SpaceBoardStateMachine.State) {
     val nearby = state.players.values.filter { it.id in state.nearbyIds }
     Row(
-        Modifier.fillMaxWidth(),
+        Modifier.fillMaxWidth().then(if (nearby.isNotEmpty()) Modifier.horizontalScroll(rememberScrollState()) else Modifier),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {

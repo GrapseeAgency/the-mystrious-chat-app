@@ -115,65 +115,59 @@ internal fun MirrorSubPageScaffold(
     val chrome = BotanicalChrome.control(Color(0xEE2A2019), 0xEE2E2231, 0xEE243332)
     val outline = BotanicalChrome.control(Color(0x3CB89070), 0x3EC9A6BF, 0x43AAC8BE)
     val accent = BotanicalChrome.control(MirrorArt.Accent2, 0xFFF2AAC8, 0xFFB7D6C6)
+    val structuralLine = authoredChromeLineHeight(androidx.compose.material3.LocalTextStyle.current)
     Column(
         Modifier
             .fillMaxSize()
             .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(app.pulse.ui.seasonalModalBase(SubPageInk.Page))))
-            .statusBarsPadding(),
+            .shellDestinationViewport(dockFootprint = null),
     ) {
         // header: glass-deep glass-sheen, border-b white/10, px-3 py-2.5
         Column(
             Modifier
                 .fillMaxWidth()
                 .background(chrome)
-                .border(1.dp, outline),
+                .border(authoredChromeDp(1f), outline),
         ) {
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                    .padding(horizontal = authoredChromeDp(12f), vertical = authoredChromeDp(10f)),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f)),
             ) {
-                // 40dp glass back pill, ArrowLeft 20dp zinc-300
-                Box(
-                    Modifier
-                        .size(40.dp)
-                        .clip(CircleShape)
-                        .background(accent.copy(alpha = 0.09f))
-                        .border(1.dp, outline, CircleShape)
-                        .clickable(role = Role.Button, onClickLabel = "Go back", onClick = onClose),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    MirrorLucideIcon("LArrowLeft", tint = accent, modifier = Modifier.size(20.dp))
+                PhoneOpticalIconTarget(40f, "Go back", onClose,
+                    paint = Modifier.clip(CircleShape).background(accent.copy(alpha = 0.09f))
+                        .border(authoredChromeDp(1f), outline, CircleShape)) {
+                    MirrorLucideIcon("LArrowLeft", tint = accent, modifier = Modifier.size(authoredChromeDp(20f)))
                 }
                 Column(Modifier.weight(1f)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(8f))) {
                         Text(
                             title,
                             color = SubPageInk.Zinc50,
-                            fontSize = 17.sp,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
+                            fontSize = authoredChromeSp(17f), lineHeight = structuralLine,
+                            fontWeight = FontWeight.Bold, softWrap = false, maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false),
                         )
                         if (countChip != null && countChip > 0) {
                             // amber-500/15 chip, 10sp bold amber-400
                             Box(
                                 Modifier
-                                    .heightIn(min = 18.dp)
-                                    .widthIn(min = 18.dp)
+                                    .heightIn(min = authoredChromeDp(18f))
+                                    .widthIn(min = authoredChromeDp(18f))
                                     .clip(CircleShape)
                                     .background(accent.copy(alpha = 0.15f))
-                                    .padding(horizontal = 6.dp),
+                                    .padding(horizontal = authoredChromeDp(6f)),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
                                     if (countChip > 99) "99+" else countChip.toString(),
                                     color = accent,
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    lineHeight = 18.sp,
+                                    fontSize = authoredChromeSp(10f),
+                                    fontWeight = FontWeight.Bold, softWrap = false, maxLines = 1,
+                                    lineHeight = authoredChromeSp(18f),
                                 )
                             }
                         }
@@ -181,29 +175,21 @@ internal fun MirrorSubPageScaffold(
                     Text(
                         subtitle,
                         color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
-                        fontSize = 11.sp,
-                        maxLines = 1,
+                        fontSize = authoredChromeSp(11f), lineHeight = structuralLine,
+                        softWrap = false, maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                if (onRefresh != null) {
-                    Box(
-                        Modifier
-                            .size(40.dp)
-                            .clip(CircleShape)
-                            .background(accent.copy(alpha = 0.09f))
-                            .border(1.dp, outline, CircleShape)
-                            .clickable(role = Role.Button, onClickLabel = "Refresh", onClick = onRefresh),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        MirrorLucideIcon("LRefreshCw", tint = accent, modifier = Modifier.size(16.dp))
-                    }
+                if (onRefresh != null) PhoneOpticalIconTarget(40f, "Refresh", onRefresh,
+                    paint = Modifier.clip(CircleShape).background(accent.copy(alpha = 0.09f))
+                        .border(authoredChromeDp(1f), outline, CircleShape)) {
+                    MirrorLucideIcon("LRefreshCw", tint = accent, modifier = Modifier.size(authoredChromeDp(16f)))
                 }
             }
             Box(
                 Modifier
                     .fillMaxWidth()
-                    .height(1.dp)
+                    .height(authoredChromeDp(1f))
                     .background(outline),
             )
         }
@@ -218,9 +204,11 @@ internal fun MirrorSectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
         color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
-        fontSize = 10.sp,
+        fontSize = authoredChromeSp(10f),
+        lineHeight = authoredChromeLineHeight(androidx.compose.material3.LocalTextStyle.current),
+        softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis,
         fontWeight = FontWeight.Bold,
-        letterSpacing = 1.4.sp,
+        letterSpacing = authoredChromeSp(1.4f),
         modifier = modifier
             .fillMaxWidth()
             .padding(start = 12.dp, end = 12.dp, bottom = 6.dp, top = 16.dp),
@@ -354,7 +342,7 @@ internal fun MirrorCallsPage(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(
-            Modifier.widthIn(max = NativePhoneDesign.stageMax).fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+            Modifier.widthIn(max = authoredChromeDp(NativePhoneDesign.stageMax.value)).fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -371,7 +359,7 @@ internal fun MirrorCallsPage(
         }
         val highContrast = app.pulse.ui.LocalPulseHighContrast.current
         LazyColumn(
-            Modifier.widthIn(max = NativePhoneDesign.stageMax).fillMaxSize(),
+            Modifier.widthIn(max = authoredChromeDp(NativePhoneDesign.stageMax.value)).fillMaxSize(),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 12.dp),
         ) {
             when (stage) {

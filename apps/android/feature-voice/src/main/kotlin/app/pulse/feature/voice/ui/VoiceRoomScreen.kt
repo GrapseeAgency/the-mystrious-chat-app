@@ -1,5 +1,12 @@
 package app.pulse.feature.voice.ui
 
+import app.pulse.ui.pulseAuthoredChromeDp
+import app.pulse.ui.pulseAuthoredChromeSp
+import app.pulse.ui.pulseAuthoredChromeStyle
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.text.style.TextOverflow
 import app.pulse.ui.PulseIcons
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -61,6 +68,7 @@ fun VoiceRoomScreen(
     conversationId: String,
     vm: VoiceRoomsViewModel,
     onClose: () -> Unit,
+    audioIssue: String? = null,
 ) {
     val state by vm.voiceState.collectAsStateWithLifecycle()
     val captions by vm.captions.collectAsStateWithLifecycle()
@@ -71,12 +79,7 @@ fun VoiceRoomScreen(
     val stage by vm.stageState.collectAsStateWithLifecycle()
     val maySpeak = !stage.joined || stage.canTransmit
 
-    Column(
-        Modifier
-            .fillMaxSize()
-            .padding(horizontal = 20.dp)
-            .semantics { contentDescription = "Voice room" },
-    ) {
+    VoiceSurfaceViewport("Voice room", audioIssue) { scrollAll, _ ->
         Spacer(Modifier.height(12.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onClose) {
@@ -84,10 +87,12 @@ fun VoiceRoomScreen(
             }
             Spacer(Modifier.width(6.dp))
             Column(Modifier.weight(1f)) {
-                Text("Voice room", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text("Voice room", style = pulseAuthoredChromeStyle(MaterialTheme.typography.titleMedium),
+                    softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
                 Text(
                     connectionLine(state, relayConnected),
-                    style = MaterialTheme.typography.labelMedium,
+                    style = pulseAuthoredChromeStyle(MaterialTheme.typography.labelMedium),
+                    softWrap = false, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     color = if (relayConnected) PulsePalette.Emerald else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -99,13 +104,13 @@ fun VoiceRoomScreen(
                 ErrorPanel(
                     message = state.error ?: "The room is unreachable right now.",
                     onRetry = { vm.joinVoice(conversationId) },
-                    modifier = Modifier.weight(1f),
+                    modifier = if (scrollAll) Modifier else Modifier.weight(1f),
                 )
             }
 
             !state.joined || state.status == VoiceRoomStateMachine.Status.JOINING -> {
                 Column(
-                    Modifier.fillMaxWidth().weight(1f),
+                    (if (scrollAll) Modifier else Modifier.weight(1f)).fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
@@ -150,7 +155,7 @@ fun VoiceRoomScreen(
                     Spacer(Modifier.height(12.dp))
                 }
 
-                RosterList(state, Modifier.weight(1f, fill = false))
+                RosterList(state, if (scrollAll) Modifier else Modifier.weight(1f, fill = false), internalScroll = !scrollAll)
 
                 if (captionsOn) {
                     Spacer(Modifier.height(12.dp))
@@ -185,7 +190,7 @@ fun VoiceRoomScreen(
             }
         }
 
-        Spacer(Modifier.weight(1f))
+        if (!scrollAll) Spacer(Modifier.weight(1f))
         Text(
             "Hold to talk · tap to latch · audio is streamed live and not saved",
             fontSize = 11.sp,
@@ -197,11 +202,11 @@ fun VoiceRoomScreen(
 }
 
 @Composable
-private fun RosterList(state: VoiceRoomStateMachine.State, modifier: Modifier = Modifier) {
+private fun RosterList(state: VoiceRoomStateMachine.State, modifier: Modifier = Modifier, internalScroll: Boolean = true) {
     Column(
         modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState()),
+            .then(if (internalScroll) Modifier.verticalScroll(rememberScrollState()) else Modifier),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (state.roster.isEmpty()) {
@@ -303,7 +308,11 @@ private fun ControlsRow(
     onPttUp: (Long) -> Unit,
     onPttCancel: () -> Unit,
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val button = maxOf(48.dp, pulseAuthoredChromeDp(112f))
+        val scroll = maxWidth < 96.dp + button
+        Row(Modifier.fillMaxWidth().then(if (scroll) Modifier.horizontalScroll(rememberScrollState()) else Modifier),
+            verticalAlignment = Alignment.CenterVertically) {
         IconButton(
             onClick = onToggleMute,
             modifier = Modifier
@@ -318,9 +327,9 @@ private fun ControlsRow(
                 tint = if (state.micMuted) PulsePalette.Rose else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Spacer(Modifier.weight(1f))
+        Spacer(if (scroll) Modifier.width(pulseAuthoredChromeDp(4f)) else Modifier.weight(1f))
         PttButton(state = state, enabled = state.pttEnabled && pttAllowed, onDown = onPttDown, onUp = onPttUp, onCancel = onPttCancel)
-        Spacer(Modifier.weight(1f))
+        Spacer(if (scroll) Modifier.width(pulseAuthoredChromeDp(4f)) else Modifier.weight(1f))
         Surface(
             shape = RoundedCornerShape(999.dp),
             color = if (captionsOn) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
@@ -336,6 +345,7 @@ private fun ControlsRow(
             Box(contentAlignment = Alignment.Center) {
                 Text("CC", fontSize = 13.sp, fontWeight = FontWeight.Bold)
             }
+        }
         }
     }
 }
@@ -360,7 +370,7 @@ private fun PttButton(
     }
     Box(
         modifier = Modifier
-            .size(112.dp)
+            .size(maxOf(48.dp, pulseAuthoredChromeDp(112f)))
             .clip(CircleShape)
             .background(if (state.transmitting) PulsePalette.Rose else PulsePalette.EmeraldDeep)
             .then(Modifier.pttHoldGesture(enabled, onDown, onUp, onCancel))
@@ -375,10 +385,10 @@ private fun PttButton(
                 PulseIcons.Waveform,
                 contentDescription = null,
                 tint = Color.White,
-                modifier = Modifier.size(28.dp),
+                modifier = Modifier.size(pulseAuthoredChromeDp(28f)),
             )
             Spacer(Modifier.height(4.dp))
-            Text(label, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center)
+            Text(label, color = Color.White, fontSize = pulseAuthoredChromeSp(12f), lineHeight = pulseAuthoredChromeSp(16f), fontWeight = FontWeight.Medium, textAlign = TextAlign.Center)
         }
     }
 }
