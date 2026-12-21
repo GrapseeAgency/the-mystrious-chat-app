@@ -1,0 +1,104 @@
+{
+  "actors": [
+    {
+      "actor": "Where the Wing Fell | True leaf 04",
+      "authored_matrix": [
+        [
+          -0.029357011320143275,
+          -0.048997584683764,
+          -0.02811829553058697,
+          0.017397763207554817
+        ],
+        [
+          0.048192847929425395,
+          -0.03825551492025802,
+          0.01634627570123706,
+          -0.01513702142983675
+        ],
+        [
+          -0.029476273423333605,
+          -0.013747313270345278,
+          0.054730212198388056,
+          0.24750283360481262
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "changed_vertices": 1540,
+      "local_amplitude_z": 0.054,
+      "local_blend_start_y": 0.57,
+      "max_world_move_mm": 3.0634,
+      "minimum_triangle_normal_dot": 0.99108276,
+      "petiole_and_hair_vertices": 284,
+      "position_accessor": 9,
+      "protected_vertices": 2425,
+      "source_position_sha256": "5333018bb6cbe8255484ba992b8b9f2abe4251fc01acfbf61da55273778f157f",
+      "source_variant": "Leaf \u00b7 seven lobes \u00b7 18",
+      "triangle_area_ratio_range": [
+        0.95750817,
+        1.09988708
+      ],
+      "unchanged_index_sha256": [
+        "83c69667d96ab4a31b7d04a7aff73d83b909a9b160a0e21a710da46765d68488",
+        "e95daf3120304236524eab2d9df76b0b530d381586de43e1db89a018a5d11fbe",
+        "e7bbbd71cc0b13bb5b39fe7eadc64438664c4022120b1adebf7e683750123083"
+      ]
+    },
+    {
+      "actor": "Where the Wing Fell | True leaf 05",
+      "authored_matrix": [
+        [
+          0.039473116171825195,
+          0.042618691821437626,
+          0.0025089629612698484,
+          0.017680011689662933
+        ],
+        [
+          -0.042560032780680976,
+          0.03901368661140522,
+          0.006881176292549846,
+          -0.01499155443161726
+        ],
+        [
+          0.0033603022143402408,
+          -0.006507983772672956,
+          0.05768127084295918,
+          0.24746987223625183
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "changed_vertices": 1707,
+      "local_amplitude_z": 0.045,
+      "local_blend_start_y": 0.43,
+      "max_world_move_mm": 2.28077,
+      "minimum_triangle_normal_dot": 0.99267584,
+      "petiole_and_hair_vertices": 284,
+      "position_accessor": 25,
+      "protected_vertices": 2258,
+      "source_position_sha256": "1b4be2b4ff2d76392df65e78d7e84f3a9f93d8dc3de62fb2ca572d2185f7650f",
+      "source_variant": "Leaf \u00b7 seven lobes \u00b7 02",
+      "triangle_area_ratio_range": [
+        0.9510319,
+        1.11392952
+      ],
+      "unchanged_index_sha256": [
+        "83c69667d96ab4a31b7d04a7aff73d83b909a9b160a0e21a710da46765d68488",
+        "e95daf3120304236524eab2d9df76b0b530d381586de43e1db89a018a5d11fbe",
+        "e7bbbd71cc0b13bb5b39fe7eadc64438664c4022120b1adebf7e683750123083"
+      ]
+    }
+  ],
+  "delta_bytes": 31768,
+  "delta_sha256": "4f7823311ea9a60898c2f0a3139b3c4ec86bc18a59b5b628692bcc5a5a2178bf",
+  "schema": "maple-f160-distal-lamina-artist-variant/1",
+  "source_glb_sha256": "e8c212d77c370a6b2cd89782438cc9ac79ce55b9a709e8d78392dfd2a18d1bc7"
+}
