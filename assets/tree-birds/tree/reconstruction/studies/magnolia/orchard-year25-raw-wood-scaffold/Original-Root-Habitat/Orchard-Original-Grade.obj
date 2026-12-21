@@ -1,0 +1,9 @@
+# Original Magnolia Orchard grade Plane.001, complete world-space object. Z up metres.
+# Original material/UV not exported. No evaluated plant footing or image claim.
+# Bind raw wood using its own specimen-to-world matrix before contextualizing grade.
+o Original_Orchard_Grade
+v -900 -900 -0.0020000000949949026
+v 900 -900 -0.0020000000949949026
+v -900 900 -0.0020000000949949026
+v 900 900 -0.0020000000949949026
+f 1 2 4 3

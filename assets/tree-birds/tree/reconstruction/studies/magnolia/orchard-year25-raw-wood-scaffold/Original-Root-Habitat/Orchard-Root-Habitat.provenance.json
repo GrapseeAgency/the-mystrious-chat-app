@@ -1,0 +1,85 @@
+{
+  "coordinate_system": "Orchard original world, Z up metres. Align prior wood using its separate specimen-to-world matrix.",
+  "grade": {
+    "mesh": "Plane.001",
+    "obj_sha256": "7008235fc5dcae2307b856a2ac7b165959b6afed6a8165add39ff447f037118f",
+    "object": "Orchard floor • 01 only",
+    "source_buffers_sha256": {
+      "e": "b76d3b6400a4f6a225b69a9789af0a5fa7a712d07d3c9e7e40109498e47350c9",
+      "l": "9e97865f268fbcc4190687a97d459d7ac09dfaded381b251528e2041ffe51739",
+      "o": "1b03ab083d0fb41e44d480f48d5bba181c623c0594bda1aa8ea71a3b67dbf3b1",
+      "v": "f69cbb67088dc9a345cdb801e2d5ecfdca2581181cb7cf0748038cb79debda84"
+    },
+    "source_face": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "world_loc_m": [
+      0.0,
+      0.0,
+      -0.0020000000949949026
+    ],
+    "world_scale": [
+      9.0,
+      9.0,
+      1.0
+    ],
+    "world_vertices_m": [
+      [
+        -900.0,
+        -900.0,
+        -0.0020000000949949026
+      ],
+      [
+        900.0,
+        -900.0,
+        -0.0020000000949949026
+      ],
+      [
+        -900.0,
+        900.0,
+        -0.0020000000949949026
+      ],
+      [
+        900.0,
+        900.0,
+        -0.0020000000949949026
+      ]
+    ]
+  },
+  "master_sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+  "prior_wood_world_matrix_sha256": "c4bb000bdb3e23e42194d7c4690bd05a1132cb19dbbd9621a162d9744f5110df",
+  "scene": "01 • Magnolia | Orchard",
+  "schema": "magnolia.orchard.root-habitat.raw.v1",
+  "scope": "Original complete grade; unchanged raw pre-breeze verge components subset, not evaluated pose or footing.",
+  "verge": {
+    "excluded_modifier": "Grass • travelling breeze",
+    "gzip_bytes": 759076,
+    "mesh": "Verge • tapered leaves",
+    "object": "Hummocks • 01 only",
+    "original_buffers_sha256": {
+      "e": "0818e3a63d7f790b127aaa78501631e54ba26732255ec1109fd5bc42e3fc7479",
+      "l": "c12565f825166f9f117d57514fd1aac4bf7bd5368afef9f9698fc80c9981abba",
+      "o": "bdadd4ef7c5c62164f25edc0524ca86595532b04f3c80f95d22a3574b78a2d6f",
+      "v": "19d5905c9c4188d6640d6b9bf10ea71929909ea208e62c4ff966547ec928d4b1"
+    },
+    "ply_bytes": 1152811,
+    "pre_modifier": true,
+    "scope_radius_world_m": 1.25,
+    "selected_complete_components": 11760,
+    "selected_faces": 23520,
+    "selected_vertices": 58800,
+    "selection": "all 5 vertices satisfy X²+Y² <= radius², root origin (0,0); no cut polygons",
+    "sha256_decoded_ply": "7c19058edba3580966fb86c7ff9025faff35e0ab0a0426510714ceab5646a6b6",
+    "sha256_gzip": "7f476cb745be2c42cdee934289e86ebb9c2355fb902db17aa66b0d46d96b28db",
+    "source_total_components": 126828,
+    "terminal_delta_scale_key": [
+      1145,
+      1,
+      1,
+      1
+    ]
+  }
+}
