@@ -1,0 +1,1088 @@
+{
+  "source_master_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "published_cage_receipt_sha256": "a787921934c9d19bd45eca74732520252778efb67cde89281a475e32b8ce542a",
+  "published_cage_glb_sha256": "d8c6724f261f56ef753c5298222eb9464b8823bb26dc243b106e75d8f5e4e1f6",
+  "role_counts": {
+    "Fujidana · rain-dark cedar": 26,
+    "Fujidana · split cedar end": 6
+  },
+  "original_mesh_material_bindings": {
+    "Fujidana · cedar upright 1.1": {
+      "saved_mesh": "Fujidana · cedar upright 1.1",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · cedar upright 1.2": {
+      "saved_mesh": "Fujidana · cedar upright 1.2",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · cedar upright 2.1": {
+      "saved_mesh": "Fujidana · cedar upright 2.1",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · cedar upright 2.2": {
+      "saved_mesh": "Fujidana · cedar upright 2.2",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · long mortised header 1": {
+      "saved_mesh": "Fujidana · long mortised header 1",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · long mortised header 2": {
+      "saved_mesh": "Fujidana · long mortised header 2",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · raised bearing 1.1": {
+      "saved_mesh": "Fujidana · raised bearing 1.1",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · raised bearing 1.2": {
+      "saved_mesh": "Fujidana · raised bearing 1.2",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · raised bearing 2.1": {
+      "saved_mesh": "Fujidana · raised bearing 2.1",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · raised bearing 2.2": {
+      "saved_mesh": "Fujidana · raised bearing 2.2",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · raised bearing 3.1": {
+      "saved_mesh": "Fujidana · raised bearing 3.1",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · raised bearing 3.2": {
+      "saved_mesh": "Fujidana · raised bearing 3.2",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · raised bearing 4.1": {
+      "saved_mesh": "Fujidana · raised bearing 4.1",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · raised bearing 4.2": {
+      "saved_mesh": "Fujidana · raised bearing 4.2",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · raised bearing 6.1": {
+      "saved_mesh": "Fujidana · raised bearing 6.1",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · raised bearing 6.2": {
+      "saved_mesh": "Fujidana · raised bearing 6.2",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · seated knee 1.1.0.1": {
+      "saved_mesh": "Fujidana · seated knee 1.1.0.1",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · seated knee 1.1.1.0": {
+      "saved_mesh": "Fujidana · seated knee 1.1.1.0",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · seated knee 1.2.0.-1": {
+      "saved_mesh": "Fujidana · seated knee 1.2.0.-1",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · seated knee 1.2.1.0": {
+      "saved_mesh": "Fujidana · seated knee 1.2.1.0",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · seated knee 2.1.-1.0": {
+      "saved_mesh": "Fujidana · seated knee 2.1.-1.0",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · seated knee 2.1.0.1": {
+      "saved_mesh": "Fujidana · seated knee 2.1.0.1",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · seated knee 2.2.-1.0": {
+      "saved_mesh": "Fujidana · seated knee 2.2.-1.0",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · seated knee 2.2.0.-1": {
+      "saved_mesh": "Fujidana · seated knee 2.2.0.-1",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · upper batten 1": {
+      "saved_mesh": "Fujidana · upper batten 1",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · split cedar end"
+    },
+    "Fujidana · upper batten 2": {
+      "saved_mesh": "Fujidana · upper batten 2",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · split cedar end"
+    },
+    "Fujidana · upper batten 3": {
+      "saved_mesh": "Fujidana · upper batten 3",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · split cedar end"
+    },
+    "Fujidana · upper batten 4": {
+      "saved_mesh": "Fujidana · upper batten 4",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · split cedar end"
+    },
+    "Fujidana · upper batten 5": {
+      "saved_mesh": "Fujidana · upper batten 5",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · split cedar end"
+    },
+    "Fujidana · upper batten 6": {
+      "saved_mesh": "Fujidana · upper batten 6",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · split cedar end"
+    },
+    "Fujidana · upright cross head 1": {
+      "saved_mesh": "Fujidana · upright cross head 1",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    },
+    "Fujidana · upright cross head 2": {
+      "saved_mesh": "Fujidana · upright cross head 2",
+      "mesh_slot_index": 0,
+      "material": "Fujidana · rain-dark cedar"
+    }
+  },
+  "exact_saved_shader_controls": {
+    "Fujidana · rain-dark cedar": {
+      "saved_nodes": {
+        "Principled BSDF": {
+          "type": "ShaderNodeBsdfPrincipled",
+          "authored_defaults": {
+            "Base Color": {
+              "stored_value": [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ],
+              "connected": true
+            },
+            "Metallic": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Roughness": {
+              "stored_value": 0.6899999976158142,
+              "connected": false
+            },
+            "IOR": {
+              "stored_value": 1.4700000286102295,
+              "connected": false
+            },
+            "Alpha": {
+              "stored_value": 1.0,
+              "connected": false
+            },
+            "Normal": {
+              "stored_value": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "connected": true
+            },
+            "Weight": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Diffuse Roughness": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Subsurface Weight": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Subsurface Radius": {
+              "stored_value": [
+                1.0,
+                0.20000000298023224,
+                0.10000000149011612
+              ],
+              "connected": false
+            },
+            "Subsurface Scale": {
+              "stored_value": 0.05000000074505806,
+              "connected": false
+            },
+            "Subsurface IOR": {
+              "stored_value": 1.399999976158142,
+              "connected": false
+            },
+            "Subsurface Anisotropy": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Specular IOR Level": {
+              "stored_value": 0.5,
+              "connected": false
+            },
+            "Specular Tint": {
+              "stored_value": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "connected": false
+            },
+            "Anisotropic": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Anisotropic Rotation": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Tangent": {
+              "stored_value": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "connected": false
+            },
+            "Transmission Weight": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Coat Weight": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Coat Roughness": {
+              "stored_value": 0.029999999329447746,
+              "connected": false
+            },
+            "Coat IOR": {
+              "stored_value": 1.5,
+              "connected": false
+            },
+            "Coat Tint": {
+              "stored_value": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "connected": false
+            },
+            "Coat Normal": {
+              "stored_value": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "connected": false
+            },
+            "Sheen Weight": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Sheen Roughness": {
+              "stored_value": 0.5,
+              "connected": false
+            },
+            "Sheen Tint": {
+              "stored_value": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "connected": false
+            },
+            "Emission Color": {
+              "stored_value": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "connected": false
+            },
+            "Emission Strength": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Thin Film Thickness": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Thin Film IOR": {
+              "stored_value": 1.3300000429153442,
+              "connected": false
+            }
+          },
+          "links_from": {
+            "Base Color": [
+              "Color Ramp",
+              "Color"
+            ],
+            "Normal": [
+              "Bump",
+              "Normal"
+            ]
+          }
+        },
+        "Material Output": {
+          "type": "ShaderNodeOutputMaterial",
+          "authored_defaults": {
+            "Displacement": {
+              "stored_value": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "connected": false
+            },
+            "Thickness": {
+              "stored_value": 0.0,
+              "connected": false
+            }
+          },
+          "links_from": {
+            "Surface": [
+              "Principled BSDF",
+              "BSDF"
+            ]
+          },
+          "raw_output_target_and_flags": [
+            0,
+            65619
+          ]
+        },
+        "Texture Coordinate": {
+          "type": "ShaderNodeTexCoord",
+          "authored_defaults": {},
+          "links_from": {}
+        },
+        "Vector Math": {
+          "type": "ShaderNodeVectorMath",
+          "authored_defaults": {
+            "Vector": {
+              "stored_value": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "connected": true
+            },
+            "Vector_001": {
+              "stored_value": [
+                6.900000095367432,
+                6.900000095367432,
+                0.3799999952316284
+              ],
+              "connected": false
+            },
+            "Vector_002": {
+              "stored_value": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "connected": false
+            },
+            "Scale": {
+              "stored_value": 1.0,
+              "connected": false
+            }
+          },
+          "links_from": {
+            "Vector": [
+              "Texture Coordinate",
+              "Generated"
+            ]
+          },
+          "raw_operation_code": 2
+        },
+        "Noise Texture": {
+          "type": "ShaderNodeTexNoise",
+          "authored_defaults": {
+            "Vector": {
+              "stored_value": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "connected": true
+            },
+            "W": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Scale": {
+              "stored_value": 8.100000381469727,
+              "connected": false
+            },
+            "Detail": {
+              "stored_value": 4.0,
+              "connected": false
+            },
+            "Roughness": {
+              "stored_value": 0.6800000071525574,
+              "connected": false
+            },
+            "Lacunarity": {
+              "stored_value": 2.0,
+              "connected": false
+            },
+            "Offset": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Gain": {
+              "stored_value": 1.0,
+              "connected": false
+            },
+            "Distortion": {
+              "stored_value": 0.0,
+              "connected": false
+            }
+          },
+          "links_from": {
+            "Vector": [
+              "Vector Math",
+              "Vector"
+            ]
+          },
+          "noise_raw_enum_and_flag_fields": {
+            "dimensions": 3,
+            "type": 1,
+            "normalize": 1
+          },
+          "texture_mapping": {
+            "loc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "size": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "Color Ramp": {
+          "type": "ShaderNodeValToRGB",
+          "authored_defaults": {
+            "Fac": {
+              "stored_value": 0.5,
+              "connected": true
+            }
+          },
+          "links_from": {
+            "Fac": [
+              "Noise Texture",
+              "Fac"
+            ]
+          },
+          "saved_ramp": {
+            "enum_fields": {
+              "ipotype": 0,
+              "ipotype_hue": 0,
+              "color_mode": 0
+            },
+            "stops": [
+              {
+                "pos": 0.28999999165534973,
+                "r": 0.0689999982714653,
+                "g": 0.03400000184774399,
+                "b": 0.017000000923871994,
+                "a": 1.0
+              },
+              {
+                "pos": 0.5600000023841858,
+                "r": 0.20319999754428864,
+                "g": 0.10824999958276749,
+                "b": 0.051100000739097595,
+                "a": 1.0
+              },
+              {
+                "pos": 0.7699999809265137,
+                "r": 0.31299999356269836,
+                "g": 0.16899999976158142,
+                "b": 0.07900000363588333,
+                "a": 1.0
+              }
+            ]
+          }
+        },
+        "Bump": {
+          "type": "ShaderNodeBump",
+          "authored_defaults": {
+            "Strength": {
+              "stored_value": 0.28999999165534973,
+              "connected": false
+            },
+            "Distance": {
+              "stored_value": 0.007000000216066837,
+              "connected": false
+            },
+            "Height": {
+              "stored_value": 1.0,
+              "connected": true
+            },
+            "Normal": {
+              "stored_value": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "connected": false
+            }
+          },
+          "links_from": {
+            "Height": [
+              "Noise Texture",
+              "Fac"
+            ]
+          }
+        }
+      },
+      "saved_links_with_raw_flags": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface",
+          2
+        ],
+        [
+          "Texture Coordinate",
+          "Generated",
+          "Vector Math",
+          "Vector",
+          2
+        ],
+        [
+          "Vector Math",
+          "Vector",
+          "Noise Texture",
+          "Vector",
+          2
+        ],
+        [
+          "Noise Texture",
+          "Fac",
+          "Color Ramp",
+          "Fac",
+          2
+        ],
+        [
+          "Color Ramp",
+          "Color",
+          "Principled BSDF",
+          "Base Color",
+          2
+        ],
+        [
+          "Noise Texture",
+          "Fac",
+          "Bump",
+          "Height",
+          2
+        ],
+        [
+          "Bump",
+          "Normal",
+          "Principled BSDF",
+          "Normal",
+          2
+        ]
+      ],
+      "image_or_node_group_links": 0
+    },
+    "Fujidana · split cedar end": {
+      "saved_nodes": {
+        "Principled BSDF": {
+          "type": "ShaderNodeBsdfPrincipled",
+          "authored_defaults": {
+            "Base Color": {
+              "stored_value": [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ],
+              "connected": true
+            },
+            "Metallic": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Roughness": {
+              "stored_value": 0.6899999976158142,
+              "connected": false
+            },
+            "IOR": {
+              "stored_value": 1.4700000286102295,
+              "connected": false
+            },
+            "Alpha": {
+              "stored_value": 1.0,
+              "connected": false
+            },
+            "Normal": {
+              "stored_value": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "connected": true
+            },
+            "Weight": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Diffuse Roughness": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Subsurface Weight": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Subsurface Radius": {
+              "stored_value": [
+                1.0,
+                0.20000000298023224,
+                0.10000000149011612
+              ],
+              "connected": false
+            },
+            "Subsurface Scale": {
+              "stored_value": 0.05000000074505806,
+              "connected": false
+            },
+            "Subsurface IOR": {
+              "stored_value": 1.399999976158142,
+              "connected": false
+            },
+            "Subsurface Anisotropy": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Specular IOR Level": {
+              "stored_value": 0.5,
+              "connected": false
+            },
+            "Specular Tint": {
+              "stored_value": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "connected": false
+            },
+            "Anisotropic": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Anisotropic Rotation": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Tangent": {
+              "stored_value": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "connected": false
+            },
+            "Transmission Weight": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Coat Weight": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Coat Roughness": {
+              "stored_value": 0.029999999329447746,
+              "connected": false
+            },
+            "Coat IOR": {
+              "stored_value": 1.5,
+              "connected": false
+            },
+            "Coat Tint": {
+              "stored_value": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "connected": false
+            },
+            "Coat Normal": {
+              "stored_value": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "connected": false
+            },
+            "Sheen Weight": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Sheen Roughness": {
+              "stored_value": 0.5,
+              "connected": false
+            },
+            "Sheen Tint": {
+              "stored_value": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "connected": false
+            },
+            "Emission Color": {
+              "stored_value": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "connected": false
+            },
+            "Emission Strength": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Thin Film Thickness": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Thin Film IOR": {
+              "stored_value": 1.3300000429153442,
+              "connected": false
+            }
+          },
+          "links_from": {
+            "Base Color": [
+              "Color Ramp",
+              "Color"
+            ],
+            "Normal": [
+              "Bump",
+              "Normal"
+            ]
+          }
+        },
+        "Material Output": {
+          "type": "ShaderNodeOutputMaterial",
+          "authored_defaults": {
+            "Displacement": {
+              "stored_value": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "connected": false
+            },
+            "Thickness": {
+              "stored_value": 0.0,
+              "connected": false
+            }
+          },
+          "links_from": {
+            "Surface": [
+              "Principled BSDF",
+              "BSDF"
+            ]
+          },
+          "raw_output_target_and_flags": [
+            0,
+            65619
+          ]
+        },
+        "Texture Coordinate": {
+          "type": "ShaderNodeTexCoord",
+          "authored_defaults": {},
+          "links_from": {}
+        },
+        "Vector Math": {
+          "type": "ShaderNodeVectorMath",
+          "authored_defaults": {
+            "Vector": {
+              "stored_value": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "connected": true
+            },
+            "Vector_001": {
+              "stored_value": [
+                6.900000095367432,
+                6.900000095367432,
+                0.3799999952316284
+              ],
+              "connected": false
+            },
+            "Vector_002": {
+              "stored_value": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "connected": false
+            },
+            "Scale": {
+              "stored_value": 1.0,
+              "connected": false
+            }
+          },
+          "links_from": {
+            "Vector": [
+              "Texture Coordinate",
+              "Generated"
+            ]
+          },
+          "raw_operation_code": 2
+        },
+        "Noise Texture": {
+          "type": "ShaderNodeTexNoise",
+          "authored_defaults": {
+            "Vector": {
+              "stored_value": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "connected": true
+            },
+            "W": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Scale": {
+              "stored_value": 8.100000381469727,
+              "connected": false
+            },
+            "Detail": {
+              "stored_value": 4.0,
+              "connected": false
+            },
+            "Roughness": {
+              "stored_value": 0.6800000071525574,
+              "connected": false
+            },
+            "Lacunarity": {
+              "stored_value": 2.0,
+              "connected": false
+            },
+            "Offset": {
+              "stored_value": 0.0,
+              "connected": false
+            },
+            "Gain": {
+              "stored_value": 1.0,
+              "connected": false
+            },
+            "Distortion": {
+              "stored_value": 0.0,
+              "connected": false
+            }
+          },
+          "links_from": {
+            "Vector": [
+              "Vector Math",
+              "Vector"
+            ]
+          },
+          "noise_raw_enum_and_flag_fields": {
+            "dimensions": 3,
+            "type": 1,
+            "normalize": 1
+          },
+          "texture_mapping": {
+            "loc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "size": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "Color Ramp": {
+          "type": "ShaderNodeValToRGB",
+          "authored_defaults": {
+            "Fac": {
+              "stored_value": 0.5,
+              "connected": true
+            }
+          },
+          "links_from": {
+            "Fac": [
+              "Noise Texture",
+              "Fac"
+            ]
+          },
+          "saved_ramp": {
+            "enum_fields": {
+              "ipotype": 0,
+              "ipotype_hue": 0,
+              "color_mode": 0
+            },
+            "stops": [
+              {
+                "pos": 0.28999999165534973,
+                "r": 0.08799999952316284,
+                "g": 0.04100000113248825,
+                "b": 0.020999999716877937,
+                "a": 1.0
+              },
+              {
+                "pos": 0.5600000023841858,
+                "r": 0.24310000240802765,
+                "g": 0.13779999315738678,
+                "b": 0.06610000133514404,
+                "a": 1.0
+              },
+              {
+                "pos": 0.7699999809265137,
+                "r": 0.3700000047683716,
+                "g": 0.21699999272823334,
+                "b": 0.10300000011920929,
+                "a": 1.0
+              }
+            ]
+          }
+        },
+        "Bump": {
+          "type": "ShaderNodeBump",
+          "authored_defaults": {
+            "Strength": {
+              "stored_value": 0.28999999165534973,
+              "connected": false
+            },
+            "Distance": {
+              "stored_value": 0.007000000216066837,
+              "connected": false
+            },
+            "Height": {
+              "stored_value": 1.0,
+              "connected": true
+            },
+            "Normal": {
+              "stored_value": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "connected": false
+            }
+          },
+          "links_from": {
+            "Height": [
+              "Noise Texture",
+              "Fac"
+            ]
+          }
+        }
+      },
+      "saved_links_with_raw_flags": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface",
+          2
+        ],
+        [
+          "Texture Coordinate",
+          "Generated",
+          "Vector Math",
+          "Vector",
+          2
+        ],
+        [
+          "Vector Math",
+          "Vector",
+          "Noise Texture",
+          "Vector",
+          2
+        ],
+        [
+          "Noise Texture",
+          "Fac",
+          "Color Ramp",
+          "Fac",
+          2
+        ],
+        [
+          "Color Ramp",
+          "Color",
+          "Principled BSDF",
+          "Base Color",
+          2
+        ],
+        [
+          "Noise Texture",
+          "Fac",
+          "Bump",
+          "Height",
+          2
+        ],
+        [
+          "Bump",
+          "Normal",
+          "Principled BSDF",
+          "Normal",
+          2
+        ]
+      ],
+      "image_or_node_group_links": 0
+    }
+  },
+  "scope": "static Blender SDNA only; not neutral GLB shading, rendered/material parity, or native evaluation"
+}
