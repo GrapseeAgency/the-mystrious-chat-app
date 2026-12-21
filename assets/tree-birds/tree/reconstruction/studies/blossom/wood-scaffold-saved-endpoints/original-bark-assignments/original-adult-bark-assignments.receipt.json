@@ -1,0 +1,221 @@
+{
+  "artifact": "original-adult-bark-assignments.ydfields.gz",
+  "compressed_bytes": 911873,
+  "compressed_sha256": "47db183ef9fbc02d25484a94647f57ec564644a367218af8370653ea687e231f",
+  "decoded_bytes": 3897027,
+  "decoded_sha256": "d7c0f3da5f898ce4fed740073408ece316470b38293cb193d42ca83a3af05434",
+  "exact_original_endpoint_xyz_and_face_order_join": true,
+  "field_object_counts": {
+    "Yoshino bark arc-length": 10,
+    "rest_bole": 1,
+    "yd_cork_chart": 1503,
+    "yd_cork_tissue": 1503,
+    "yd_union_reference": 9
+  },
+  "held": "yd_union_wood_blend is read in native material groups but is not a stored source mesh field. No material cloning, evaluated shader closure, color, texture, or visible lenticels are produced.",
+  "object_counts_by_original_slot": {
+    "Cherry warm gray bark": 214,
+    "Fine reddish cherry branchlet": 1288,
+    "Stem | scars of the first shoots": 1
+  },
+  "original_material_group_walks": {
+    "Cherry warm gray bark": [
+      {
+        "authored_lenticel_node_types_and_labels": [
+          [
+            "ShaderNodeTexVoronoi",
+            "Uneven lenticels in the existing skin"
+          ],
+          [
+            "ShaderNodeMapRange",
+            "Lenticel contrast"
+          ],
+          [
+            "ShaderNodeMapRange",
+            "Break the lenticel belt"
+          ],
+          [
+            "ShaderNodeMixRGB",
+            "Muted open lenticels"
+          ]
+        ],
+        "geometry_attribute_names": [
+          "yd_cork_chart",
+          "yd_cork_tissue"
+        ],
+        "node_tree_path": [
+          "Shader Nodetree",
+          "Yoshino | cork lines"
+        ]
+      },
+      {
+        "authored_lenticel_node_types_and_labels": [],
+        "geometry_attribute_names": [
+          "yd_union_reference",
+          "yd_union_wood_blend"
+        ],
+        "node_tree_path": [
+          "Shader Nodetree",
+          "Living Forks | shared wood at the union"
+        ]
+      },
+      {
+        "authored_lenticel_node_types_and_labels": [
+          [
+            "ShaderNodeValToRGB",
+            "Horizontal, lightly darkened lenticels"
+          ],
+          [
+            "ShaderNodeMixRGB",
+            "Lenticel lips"
+          ]
+        ],
+        "geometry_attribute_names": [],
+        "node_tree_path": [
+          "Shader Nodetree"
+        ]
+      }
+    ],
+    "Fine reddish cherry branchlet": [
+      {
+        "authored_lenticel_node_types_and_labels": [
+          [
+            "ShaderNodeTexVoronoi",
+            "Uneven lenticels in the existing skin"
+          ],
+          [
+            "ShaderNodeMapRange",
+            "Lenticel contrast"
+          ],
+          [
+            "ShaderNodeMapRange",
+            "Break the lenticel belt"
+          ],
+          [
+            "ShaderNodeMixRGB",
+            "Muted open lenticels"
+          ]
+        ],
+        "geometry_attribute_names": [
+          "yd_cork_chart",
+          "yd_cork_tissue"
+        ],
+        "node_tree_path": [
+          "Shader Nodetree",
+          "Yoshino | cork lines"
+        ]
+      },
+      {
+        "authored_lenticel_node_types_and_labels": [
+          [
+            "ShaderNodeMixRGB",
+            "Lenticel lips"
+          ]
+        ],
+        "geometry_attribute_names": [],
+        "node_tree_path": [
+          "Shader Nodetree"
+        ]
+      }
+    ],
+    "Stem | scars of the first shoots": [
+      {
+        "authored_lenticel_node_types_and_labels": [
+          [
+            "ShaderNodeTexVoronoi",
+            "Uneven lenticels in the existing skin"
+          ],
+          [
+            "ShaderNodeMapRange",
+            "Lenticel contrast"
+          ],
+          [
+            "ShaderNodeMapRange",
+            "Break the lenticel belt"
+          ],
+          [
+            "ShaderNodeMixRGB",
+            "Muted open lenticels"
+          ]
+        ],
+        "geometry_attribute_names": [
+          "yd_cork_chart",
+          "yd_cork_tissue"
+        ],
+        "node_tree_path": [
+          "Shader Nodetree",
+          "Yoshino | cork lines"
+        ]
+      },
+      {
+        "authored_lenticel_node_types_and_labels": [],
+        "geometry_attribute_names": [
+          "yd_union_reference",
+          "yd_union_wood_blend"
+        ],
+        "node_tree_path": [
+          "Shader Nodetree",
+          "Living Forks | shared wood at the union"
+        ]
+      },
+      {
+        "authored_lenticel_node_types_and_labels": [
+          [
+            "ShaderNodeValToRGB",
+            "Horizontal, lightly darkened lenticels"
+          ],
+          [
+            "ShaderNodeTexNoise",
+            "Short horizontal Yoshino lenticel grain, native 3D scale"
+          ],
+          [
+            "ShaderNodeMapRange",
+            "Subtle only some shallow lenticels"
+          ],
+          [
+            "ShaderNodeMixRGB",
+            "Short shallow dark lenticels, not painted bands"
+          ],
+          [
+            "ShaderNodeMixRGB",
+            "Lenticel lips"
+          ],
+          [
+            "ShaderNodeVectorMath",
+            "Horizontal lenticels"
+          ],
+          [
+            "ShaderNodeMixRGB",
+            "Pale lenticels"
+          ],
+          [
+            "ShaderNodeValToRGB",
+            "Old cut, rolled edge and lenticel"
+          ],
+          [
+            "ShaderNodeTexVoronoi",
+            "Separated lenticels"
+          ],
+          [
+            "ShaderNodeMixRGB",
+            "Unequal lenticels"
+          ],
+          [
+            "ShaderNodeMixRGB",
+            "Unequal lenticels"
+          ]
+        ],
+        "geometry_attribute_names": [
+          "rest_bole"
+        ],
+        "node_tree_path": [
+          "Shader Nodetree"
+        ]
+      }
+    ]
+  },
+  "source_master_sha256": "ebbbd3144909c9a2e656c332afa1f09de75bb9e6333f2da1fbd646edb5fd5053",
+  "source_wood_ply_sha256": "45b48925ac520e703c5589b9c5a746fd8d46e094130ea0ec729d5303133d0aa4",
+  "source_wood_scaffold_commit": "46bd11f602bcb2717f8701a71c013f18f5c17d5c",
+  "stored_original_float_byte_order": "little endian"
+}
