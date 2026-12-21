@@ -115,16 +115,43 @@ def scope(q):
         time.sleep(.4)
     raise RuntimeError("Actual native composer did not expose the verified, unsent local synthetic draft.")
 
-def assert_window():
-    dump=adb("shell","dumpsys","window","windows")
-    ident=re.search(r"(?m)^\s*mCurrentFocus=Window\{[^\n]*\s"+re.escape(PKG)+r"/[^\n]*\}",dump)
-    if ident is None:
-        raise RuntimeError("Offline demo app is not the actual focused window.")
-    # Refuse any focused app window whose attrs explicitly request secure capture.
-    for block in re.split(r"(?m)^\s*Window #\d+",dump):
-        if PKG+"/app.pulse.android.MainActivity" not in block:continue
-        if re.search(r"(?m)\b(?:fl|flags)=[^\n}]*\b(?:FLAG_)?SECURE\b",block):
+APP_COMPONENT=PKG+"/app.pulse.android.MainActivity"
+
+def is_qa_component(value):
+    return re.search(r"(?<![\w.])"+re.escape(APP_COMPONENT)+r"(?=[\s}:]|$)",value) is not None
+
+def verify_focused_unprotected(displays, windows, activities):
+    # Android 14 reports current window/app focus in each DisplayContent dump,
+    # not in the separate WindowManagerService window list.
+    focus_lines=re.findall(r"(?m)^[ \t]*mCurrentFocus=[ \t]*(Window\{[^}\r\n]+\})[ \t]*$",displays)
+    app_windows=[line for line in focus_lines if is_qa_component(line) and " EXITING}" not in line]
+    if len(app_windows)!=1:
+        raise RuntimeError(f"Offline QA window is not unambiguously focused on a display ({len(focus_lines)} focus record(s)).")
+    focused=app_windows[0]
+    resumed=re.findall(r"(?m)^[ \t]*(?:topResumedActivity|mResumedActivity)=[ \t]*(ActivityRecord\{[^}\r\n]+\})",activities)
+    if not any(is_qa_component(record) for record in resumed):
+        raise RuntimeError(f"Exact QA Activity was not resumed ({len(resumed)} native resume record(s)).")
+    sections=re.split(r"(?m)^[ \t]*Window #\d+[ \t]+",windows)[1:]
+    blocks=[section for section in sections if section.startswith(focused+":")]
+    if len(blocks)!=1:
+        raise RuntimeError("Focused QA window could not be corroborated in the detailed WindowState list.")
+    # Validate every QA Activity window in this snapshot, even inactive children.
+    # Missing attrs fail closed; Android still enforces secure surfaces itself.
+    app_blocks=[section for section in sections if is_qa_component(section.splitlines()[0])]
+    assert blocks[0] in app_blocks
+    for section in app_blocks:
+        attrs=re.search(r"(?ms)^[ \t]*mAttrs=\{(.*?)\r?\n(?=[ \t]*Requested w=)",section)
+        flags=re.search(r"(?m)^[ \t]*fl=([^\r\n}]*)",attrs.group(1)) if attrs else None
+        if flags is None:
+            raise RuntimeError("Window flags missing; cannot establish capture is permitted.")
+        value=flags.group(1).strip()
+        if re.search(r"\b(?:FLAG_)?SECURE\b",value) or re.fullmatch(r"0x[0-9a-fA-F]+",value) and int(value,16)&0x2000:
             raise RuntimeError("Protected app window; do not take screenshots.")
+
+def assert_window():
+    verify_focused_unprotected(adb("shell","dumpsys","window","displays"),
+                               adb("shell","dumpsys","window","-a","windows"),
+                               adb("shell","dumpsys","activity","activities"))
 
 def snap(q,out,tag,expected,shown):
     ime_before=wait_ime(shown)

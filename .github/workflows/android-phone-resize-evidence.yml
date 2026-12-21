@@ -16,7 +16,7 @@ jobs:
       - name: Check out exact QA commit without persistent credentials
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 8
+          fetch-depth: 9
           persist-credentials: false
           sparse-checkout: |
             apps/android
@@ -32,6 +32,15 @@ jobs:
           printf 'JAVA_HOME=%s\n' "$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
           printf '%s\n' "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
           python3 qa/android-phone-resize/prepare.py
+      - name: Restore official Gradle distribution and external dependencies only
+        id: deps-cache
+        continue-on-error: true
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/wrapper/dists
+            ~/.gradle/caches/modules-2/files-2.1
+          key: android-phone-qa-downloads-v1-${{ runner.os }}-${{ hashFiles('apps/android/**/*gradle*', 'apps/android/gradle/wrapper/gradle-wrapper.properties') }}
       - name: Start disposable AOSP Android 14 emulator
         shell: bash
         run: |
@@ -165,3 +174,22 @@ jobs:
             ${{ runner.temp }}/android-phone-pngs/receipt.json
           if-no-files-found: error
           retention-days: 3
+      - name: Confirm only external dependencies are eligible for the cache
+        id: cache-audit
+        if: ${{ always() && !cancelled() && env.PHONE_QA_APK_SHA256 != '' && steps.deps-cache.outputs.cache-hit != 'true' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d ~/.gradle/wrapper/dists
+          test -d ~/.gradle/caches/modules-2/files-2.1
+          test -z "$(find ~/.gradle/wrapper/dists ~/.gradle/caches/modules-2/files-2.1 -iname '*.apk' -print -quit)"
+          printf 'safe=true\n' >> "$GITHUB_OUTPUT"
+      - name: Save official distribution and external dependencies only
+        if: ${{ always() && !cancelled() && steps.cache-audit.outputs.safe == 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/wrapper/dists
+            ~/.gradle/caches/modules-2/files-2.1
+          key: ${{ steps.deps-cache.outputs.cache-primary-key }}
