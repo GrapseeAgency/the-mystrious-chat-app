@@ -1328,12 +1328,17 @@ internal fun MirrorRoomInfoPage(
                 val backInteraction = remember { MutableInteractionSource() }
                 val backPressed by backInteraction.collectIsPressedAsState()
                 val backFocused by backInteraction.collectIsFocusedAsState()
+                val backShape = if (isGroup) RoundedCornerShape(14.dp) else CircleShape
                 Box(
                     Modifier
                         .size(48.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(if (backPressed || backFocused) BotanicalChrome.pressedSurface else Color.Transparent)
-                        .then(if (backFocused) Modifier.border(1.dp, BotanicalChrome.accent, RoundedCornerShape(14.dp)) else Modifier)
+                        .clip(backShape)
+                        .background(when {
+                            backPressed || backFocused -> BotanicalChrome.pressedSurface
+                            isGroup -> Color.Transparent
+                            else -> BotanicalChrome.groupSurface
+                        })
+                        .then(if (backFocused) Modifier.border(1.dp, BotanicalChrome.accent, backShape) else Modifier)
                         .clickable(interactionSource = backInteraction, indication = null, role = Role.Button, onClick = onDismiss),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -1345,9 +1350,11 @@ internal fun MirrorRoomInfoPage(
                 } else if (peerId != null && peerId != viewerId) {
                     Spacer(Modifier.weight(1f))
                     Box {
-                        Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
-                            .clickable(role = Role.Button) { moreContact = true },
-                            contentAlignment = Alignment.Center) {
+                        Box(
+                            Modifier.size(48.dp).clip(CircleShape).background(BotanicalChrome.groupSurface)
+                                .clickable(role = Role.Button) { moreContact = true },
+                            contentAlignment = Alignment.Center,
+                        ) {
                             MirrorLucideIcon("LKebab", tint = BotanicalChrome.text, modifier = Modifier.size(18.dp), description = "Contact options")
                         }
                         androidx.compose.material3.DropdownMenu(expanded = moreContact, onDismissRequest = { moreContact = false }) {
@@ -1561,14 +1568,30 @@ internal fun MirrorRoomInfoPage(
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
                     val scale = androidx.compose.ui.platform.LocalDensity.current.fontScale
                     val stackStats = maxWidth < (270 * scale).dp
-                    InfoGlassCard(Modifier.fillMaxWidth()) {
+                    if (!isGroup) {
                         if (stackStats) {
-                            Column(Modifier.padding(vertical = 4.dp)) {
-                                stats.forEach { (label, value) -> InfoStatTile(label, value, Modifier.fillMaxWidth(), horizontal = true) }
+                            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                                stats.forEach { (label, value) ->
+                                    InfoContactStatTile(label, value, Modifier.fillMaxWidth())
+                                }
                             }
                         } else {
-                            Row(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
-                                stats.forEach { (label, value) -> InfoStatTile(label, value, Modifier.weight(1f)) }
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                                stats.forEach { (label, value) ->
+                                    InfoContactStatTile(label, value, Modifier.weight(1f))
+                                }
+                            }
+                        }
+                    } else {
+                        InfoGlassCard(Modifier.fillMaxWidth()) {
+                            if (stackStats) {
+                                Column(Modifier.padding(vertical = 4.dp)) {
+                                    stats.forEach { (label, value) -> InfoStatTile(label, value, Modifier.fillMaxWidth(), horizontal = true) }
+                                }
+                            } else {
+                                Row(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+                                    stats.forEach { (label, value) -> InfoStatTile(label, value, Modifier.weight(1f)) }
+                                }
                             }
                         }
                     }
@@ -2300,9 +2323,8 @@ private fun InfoReferenceAction(icon: String, title: String, subtitle: String, o
         .heightIn(min = 52.dp).padding(horizontal = 13.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Box(Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(BotanicalChrome.pressedSurface),
-            contentAlignment = Alignment.Center) {
-            MirrorLucideIcon(icon, tint = BotanicalChrome.accent, modifier = Modifier.size(18.dp))
+        Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
+            MirrorLucideIcon(icon, tint = BotanicalChrome.text, modifier = Modifier.size(18.dp))
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, color = BotanicalChrome.text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
@@ -2393,6 +2415,25 @@ private fun InfoPhotoTile(message: Message, modifier: Modifier, index: Int, tota
                 Text("+$remaining", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.clearAndSetSemantics {})
             }
+        }
+    }
+}
+
+/** Direct contacts use a quiet label over the actual value, including the unavailable state. */
+@Composable
+private fun InfoContactStatTile(label: String, value: Int?, modifier: Modifier) {
+    val number = value?.toString()
+    InfoGlassCard(
+        modifier.clearAndSetSemantics { contentDescription = "$label: ${number ?: "not available"}" },
+        cornerRadius = 13.dp,
+    ) {
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = 11.dp, vertical = 9.dp),
+            verticalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
+            Text(label, color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 15.sp)
+            Text(number ?: "—", color = BotanicalChrome.text, fontSize = 18.sp, lineHeight = 22.sp,
+                fontWeight = FontWeight.SemiBold)
         }
     }
 }
