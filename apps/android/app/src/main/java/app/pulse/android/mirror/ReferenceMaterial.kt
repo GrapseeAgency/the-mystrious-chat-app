@@ -3,14 +3,17 @@ package app.pulse.android.mirror
 import androidx.compose.foundation.background
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.unit.dp
 
 /** Shared layout contract for native surfaces; system bars are always real. */
 internal object ReferenceMeasure {
-    val storyWidth = 60.dp
-    val storyHeight = 72.dp
+    // Artwork footprints for the genuine Inbox rail, not button/touch overrides.
+    val storyWidth = 54.dp
+    val storyHeight = 68.dp
     val dockHeight = 60.dp
     val dockGap = 9.dp
     val albumWidth = 248.dp
@@ -36,23 +39,53 @@ internal enum class ReferenceScene { Inbox, Room, Contact, Shell }
  * physical display insets and burn-in-prone artificial highlights. */
 internal fun Modifier.referenceScene(s: ReferenceScene, nativeRoom: Boolean = true): Modifier {
     if (s == ReferenceScene.Room && nativeRoom) return drawWithCache {
-        // One cached field, relative to the visible room. No bitmap, blur
-        // sampler, motion, or paint over authored wallpaper and previews.
-        val dusk = Brush.linearGradient(
-            0f to Color(0xFF3A2F30), .26f to Color(0xFF69554F),
-            .47f to Color(0xFF71554B), .71f to Color(0xFF39292A), 1f to MirrorArt.Bg,
-            start = androidx.compose.ui.geometry.Offset.Zero,
-            end = androidx.compose.ui.geometry.Offset(size.width.coerceAtLeast(1f), size.height.coerceAtLeast(1f)),
+        // Cool upper room, a localized ember field, and a quieter reading edge.
+        // Both brushes are cached and resolution-independent. No photo/asset,
+        // blur sampler, motion, or paint over authored wallpaper and previews.
+        val w = size.width.coerceAtLeast(1f)
+        val h = size.height.coerceAtLeast(1f)
+        val dusk = Brush.verticalGradient(
+            0f to Color(0xFF47393C), .13f to Color(0xFF725B5D),
+            .28f to Color(0xFF685250), .4f to Color(0xFF59403E),
+            .54f to Color(0xFF4D3430), .69f to Color(0xFF2B1D1F),
+            .8f to Color(0xFF362728), .92f to Color(0xFF322425), 1f to MirrorArt.Bg,
+            endY = h,
         )
-        onDrawBehind { drawRect(dusk) }
+        val ember = Brush.radialGradient(
+            0f to Color(0x75DD6A31), .42f to Color(0x52DD6A31),
+            .75f to Color(0x23DD6A31), 1f to Color(0x00DD6A31),
+            center = Offset.Zero, radius = 1f,
+        )
+        onDrawBehind {
+            drawRect(dusk)
+            withTransform({
+                translate(w * .77f, h * .49f)
+                scale(w * .82f, h * .27f, pivot = Offset.Zero)
+            }) {
+                drawCircle(ember, radius = 1f, center = Offset.Zero)
+            }
+        }
     }
-    val top = when (s) {
-        ReferenceScene.Inbox -> Color(0xFF352A2B)
-        ReferenceScene.Room -> Color(0xFF302526)
-        ReferenceScene.Contact -> Color(0xFF382D30)
-        ReferenceScene.Shell -> Color(0xFF332827)
+    return when (s) {
+        ReferenceScene.Inbox -> drawWithCache {
+            // Rose-brown chrome recedes before the signed rows, as in the inbox
+            // reference. One cached native wash: never a photo, blur, or motion.
+            val inboxDusk = Brush.verticalGradient(
+                0f to Color(0xFF7A5B55),
+                .10f to Color(0xFF654842),
+                .23f to Color(0xFF4E372F),
+                .38f to Color(0xFF302019),
+                .62f to Color(0xFF170E0C),
+                .81f to Color(0xFF100A0B),
+                1f to Color(0xFF100C0E),
+                endY = size.height.coerceAtLeast(1f),
+            )
+            onDrawBehind { drawRect(inboxDusk) }
+        }
+        ReferenceScene.Room -> mirrorGround(Color(0xFF302526), MirrorArt.Bg)
+        ReferenceScene.Contact -> mirrorGround(Color(0xFF382D30), MirrorArt.Bg)
+        ReferenceScene.Shell -> mirrorGround(Color(0xFF332827), MirrorArt.Bg)
     }
-    return mirrorGround(top, MirrorArt.Bg)
 }
 
 internal fun Modifier.mirrorGround(top: Color, base: Color): Modifier = drawWithCache {
