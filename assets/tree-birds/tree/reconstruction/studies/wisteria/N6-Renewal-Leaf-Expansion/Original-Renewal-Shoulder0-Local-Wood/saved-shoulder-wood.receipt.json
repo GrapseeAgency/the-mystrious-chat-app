@@ -1,0 +1,123 @@
+{
+  "asset": "Wisteria-Shoulder0-Wood-Whip-and-Renewal-Cages.glb",
+  "bytes": 80844,
+  "sha256": "fc258197003190add23bd9b086163f4384647fe26c1e496e9ac5608e67f4ed11",
+  "master": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "parent_Whip_GLBSHA256": "264996bfff571f663c4e192bf0faf65f2e4a9466619ff3ddb30e155cc345f8b1",
+  "authored_channel_reference": 1090.0,
+  "static_scope": "same original Shoulder local frame; no evaluated graph, cedar, ground, wood interconnection or live seat claims",
+  "original_Whip_leaf_payload_bytes_unchanged": 52632,
+  "authoring_Shoulder_fork_Euler_bracket_not_exported": [
+    [
+      [
+        1081.0,
+        -0.10348128527402878,
+        2
+      ],
+      [
+        1092.0,
+        -0.11151488125324249,
+        2
+      ]
+    ],
+    [
+      [
+        1081.0,
+        0.5346042513847351,
+        2
+      ],
+      [
+        1092.0,
+        0.5290006995201111,
+        2
+      ]
+    ],
+    [
+      [
+        1081.0,
+        0.27850791811943054,
+        2
+      ],
+      [
+        1092.0,
+        0.26926520466804504,
+        2
+      ]
+    ]
+  ],
+  "why_not_world_orientation": "Original Shoulder Euler f1090 is between saved keys f1081 and f1092 under Fork 0; not replaced by interpolation in this asset.",
+  "independent_saved_axes": {
+    "A · arm0": {
+      "native_mesh": "arm0.001",
+      "reference_key": "Full form",
+      "reference_sha256": "a0116af62381dd386fe81131047134cb019a26b1474ac69705583a3eeee37328",
+      "vertices": 304,
+      "original_polygons": 298,
+      "material_role": "Kihada · green arm becomes grey bark",
+      "material_link": "Object",
+      "unused_mesh_material_fallback": "01 · Fibrous grey bark",
+      "held_both_show_from_frame": 341.3999938964844,
+      "native_has_other_shape_keys": true,
+      "source_parent": "Shoulder 0 · support pivot",
+      "authored_local_translation_only_parentinv": [
+        0.12770399451255798,
+        -0.012488000094890594,
+        -1.7119200229644775
+      ],
+      "triangles": 604,
+      "encoded_Shoulder_local_translation": [
+        0.12770399451255798,
+        -1.7119200229644775,
+        0.012488000094890594
+      ]
+    },
+    "A · arm0.side0": {
+      "native_mesh": "arm0.side0.001",
+      "reference_key": "Full form",
+      "reference_sha256": "803b1468fdcb86b12beb5986365315075340c47e92051a74f01d001931060b87",
+      "vertices": 304,
+      "original_polygons": 298,
+      "material_role": "Kihada · green sidewood becomes cinnamon",
+      "material_link": "Object",
+      "unused_mesh_material_fallback": "03 · Cinnamon spur",
+      "held_both_show_from_frame": 380.95556640625,
+      "native_has_other_shape_keys": true,
+      "source_parent": "Shoulder 0 · support pivot",
+      "authored_local_translation_only_parentinv": [
+        0.12770399451255798,
+        -0.012488000094890594,
+        -1.7119200229644775
+      ],
+      "triangles": 604,
+      "encoded_Shoulder_local_translation": [
+        0.12770399451255798,
+        -1.7119200229644775,
+        0.012488000094890594
+      ]
+    },
+    "A · arm0.side0.shoot0": {
+      "native_mesh": "arm0.side0.shoot0.001",
+      "reference_key": "Full form",
+      "reference_sha256": "3b4b6a615d34b36c76df4e04583fb587113767913a2406183bae5a3a9aa17cd5",
+      "vertices": 288,
+      "original_polygons": 282,
+      "material_role": "Kihada · green sidewood becomes cinnamon",
+      "material_link": "Object",
+      "unused_mesh_material_fallback": "03 · Cinnamon spur",
+      "held_both_show_from_frame": 431.98309326171875,
+      "native_has_other_shape_keys": true,
+      "source_parent": "Shoulder 0 · support pivot",
+      "authored_local_translation_only_parentinv": [
+        0.12770399451255798,
+        -0.012488000094890594,
+        -1.7119200229644775
+      ],
+      "triangles": 572,
+      "encoded_Shoulder_local_translation": [
+        0.12770399451255798,
+        -1.7119200229644775,
+        0.012488000094890594
+      ]
+    }
+  }
+}
