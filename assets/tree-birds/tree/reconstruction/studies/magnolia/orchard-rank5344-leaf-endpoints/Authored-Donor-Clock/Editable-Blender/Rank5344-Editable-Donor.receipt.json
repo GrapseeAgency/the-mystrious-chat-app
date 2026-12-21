@@ -1,0 +1,111 @@
+{
+  "artifact": "Magnolia-Orchard-Rank5344-Editable-Donor.blend",
+  "author_blender": "4.3.2",
+  "native_reopen": false,
+  "original_master_opened": false,
+  "published_authored_clock_commit": "1a586e6fd811de14fc11f4f7f69728d9ea7fac76",
+  "published_shape_obj_commit": "2b5d3e67b30f44366a1594b4580b281ced8e169e",
+  "rank": 5344,
+  "rendered": false,
+  "schema": "magnolia.orchard.editable-rank5344-donor.v1",
+  "scope": "Isolated donor with neutral material stand-ins; not an evaluated Orchard instance or seasonal visibility.",
+  "source_scripts_sha256": {
+    "audit_rank5344_blend_paths.py": "f9e0d9c57bf48e75d4bb22a7521c2802dfb940dfcf5111123ca2644ee65f1fe9",
+    "audit_rank5344_saved_geometry_clock.py": "9468c6053ae79ca3060dd577dca2433560e119a31f016a81a4cf17b23ea109ef",
+    "build_rank5344_editable_donor.py": "a603ab84f214e6d685341d5df7a11a57692c6e44207706bd80f7cb7f963fa185"
+  },
+  "static_file": {
+    "blend_bytes": 101317,
+    "blend_sha256": "7af1691c7da6977c1185bcd0a8b24ab8b922eb554676fd2afc8acd18ba4c48c3",
+    "decoded_blend_bytes": 440336,
+    "decoded_blend_header": "BLENDER-v403",
+    "decoded_blend_sha256": "335f5f2361df90c92f39b99cdea6cabb048ea26f7e68779a73cdad807e486f6a",
+    "serialized_private_path_and_tmp_patterns_absent": true,
+    "static_whole_field_scan": {
+      "FileSelectParams": [
+        {
+          "benign_fill_bytes": 1086,
+          "field": "dir",
+          "neutral_prefix": "//",
+          "sha256": "91f36fd9a17732f8e5c10f1dde56c81a4622f1372d0209fc634d5852ce0b7bc1",
+          "whole_field_bytes": 1090
+        }
+      ],
+      "Scene": [
+        {
+          "benign_fill_bytes": 1020,
+          "field": "r.pic",
+          "neutral_prefix": "//",
+          "sha256": "175caf2af98b09b4f436c275f9acb1ef59afb0e42f56536734e8d8d3199e0178",
+          "whole_field_bytes": 1024
+        }
+      ]
+    }
+  },
+  "static_geometry_clock": {
+    "blend_sha256": "7af1691c7da6977c1185bcd0a8b24ab8b922eb554676fd2afc8acd18ba4c48c3",
+    "native_reopen": false,
+    "neutral_slot_names": [
+      "Neutral slot 0 | Blade 10 • chlorophyll to ochre",
+      "Neutral slot 1 | Midrib • pale sap",
+      "Neutral slot 2 | Petioles • olive"
+    ],
+    "polygon_count": 211,
+    "serialized_curve_knots": {
+      "key_blocks[\"Drying margins\"].value": [
+        [
+          9635.0,
+          0.0
+        ],
+        [
+          9665.599609375,
+          0.0
+        ],
+        [
+          9690.599609375,
+          0.0
+        ],
+        [
+          9822.5,
+          0.0
+        ],
+        [
+          9845.5,
+          1.0
+        ]
+      ],
+      "key_blocks[\"Opening blade\"].value": [
+        [
+          9635.0,
+          1.0
+        ],
+        [
+          9665.599609375,
+          1.0
+        ],
+        [
+          9690.599609375,
+          0.0
+        ],
+        [
+          9822.5,
+          0.0
+        ],
+        [
+          9845.5,
+          0.0
+        ]
+      ]
+    },
+    "serialized_original_scene_fps": 30,
+    "source_corner_sha256": "2b42a918703d3f0dda6ac1708650e38cd17a353e3eb15115019bb69a2d485911",
+    "source_face_material_index_sha256": "c2073de02b31e19b62580f9ff1926ceab5f996aa444017262fe5ad95fab5dca6",
+    "source_polygon_offset_sha256": "7ad6ddec017f90ef95e4ddb544c19e13b1f3c7f6323257b19fa2637003935a59",
+    "source_shape_sha256": {
+      "Drying margins": "ba632627db639f4fe93ad8fcd7c1e81907fa9b8cf14a40b53c31f26aa115fa3a",
+      "Opening blade": "cf7e1b08324145667aba57e6d06885902d82fa3d98e49977b04dfa93aaea081d",
+      "Summer spread": "027ac61c754b895d057e17ba383ade5b9a87ab285d8a4855314ba94f0190ec09"
+    },
+    "vertex_count": 343
+  }
+}
