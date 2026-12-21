@@ -1,0 +1,42 @@
+{
+  "scope": "Static source: raw R11 resident core wood meshes, not date-specific or evaluated. No laterals, annual extensions, root meshes, foliage, terrain, materials, welding, render, or app.",
+  "source_commit": "5593abf167cb595431aa0c5a9ca3071004fd7b8c",
+  "original_archive_sha256": "9c0b5d037dc1d7a6a229dc44f33240a4216f2dd2f1afd3ac8c645877a1af68e1",
+  "source_ordered_point_translation_offsets_corner_sha256": "d1350743d6589cae1c8f629d6de73caf60b77a9c1ab2376d993e1e86502571a4",
+  "actors": 2889,
+  "root_organ_id": "1c73bbb2b483902c68e1709e",
+  "fully_collapsed_actors": 0,
+  "face_templates": 11,
+  "vertices": 516480,
+  "edges": 986736,
+  "polygons": 476034,
+  "quads": 470256,
+  "caps": 5778,
+  "corners": 1973472,
+  "triangles": 1021404,
+  "zero_triangles": 26901,
+  "actors_with_zero_triangles": 848,
+  "zero_terminal_rings": 757,
+  "nonzero_area_triangles": 994503,
+  "authored_bounds_blender_m": [
+    [
+      -2.0998549461364746,
+      -2.4867403507232666,
+      -0.008342325687408447
+    ],
+    [
+      1.9656332731246948,
+      2.0652854442596436,
+      3.7986631393432617
+    ]
+  ],
+  "largest_cap_planarity_deviation_m": 6.145561129961333e-07,
+  "glb_bytes": 7955620,
+  "glb_sha256": "1922a0fe7c07aada99c63c5dc952f929152818625f6340b05f78fc038748d010",
+  "gzip_bytes": 5897673,
+  "gzip_sha256": "cb2010c849f85871431cc3a6ae4d47397c5ec6322e15ee60854893b2351ba694",
+  "source_positions_translations_triangle_indices_roundtrip": "exact",
+  "surface_welding_checked": false,
+  "rendered": false,
+  "native_evaluated": false
+}
