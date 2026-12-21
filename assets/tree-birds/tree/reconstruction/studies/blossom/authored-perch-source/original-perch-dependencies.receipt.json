@@ -1,0 +1,245 @@
+{
+  "hold": "No same-frame stored final feather/foot and evaluated bark mesh pair. Authentic perch evidence needs a common-frame final rig/NLA + seat grip drivers and the B04-driven bark-attachment surface. Never use the custom Icosphere or B04 endpoint itself as the perch.",
+  "master_commit": "c1730ce0712c385bc1778e29a13493690ae19f9a",
+  "master_sha256": "ebbbd3144909c9a2e656c332afa1f09de75bb9e6333f2da1fbd646edb5fd5053",
+  "no_native_geometry_render_or_app": true,
+  "original_motion_inputs": {
+    "Articulated Common chaffinch": {
+      "legacy_action_channels": [
+        [
+          "hide_render",
+          0
+        ],
+        [
+          "hide_viewport",
+          0
+        ]
+      ],
+      "raw_driver_targets_not_run": [],
+      "raw_nla_not_evaluated": [],
+      "saved_action": "Articulated Common chaffinchAction"
+    },
+    "BirdAsset": {
+      "legacy_action_channels": [],
+      "raw_driver_targets_not_run": [],
+      "raw_nla_not_evaluated": [
+        {
+          "action": "depart_BirdAsset",
+          "name": "depart_BirdAsset",
+          "saved_span": [
+            1.0,
+            28.599998474121094
+          ],
+          "strip_flags": 514,
+          "track_flags": 65558
+        },
+        {
+          "action": "perch_idle_BirdAsset",
+          "name": "perch_idle_BirdAsset",
+          "saved_span": [
+            1.0,
+            135.39999389648438
+          ],
+          "strip_flags": 514,
+          "track_flags": 65558
+        },
+        {
+          "action": "arrive_BirdAsset",
+          "name": "arrive_BirdAsset",
+          "saved_span": [
+            1.0,
+            38.19999694824219
+          ],
+          "strip_flags": 514,
+          "track_flags": 65558
+        },
+        {
+          "action": "perch_idle_BirdAsset",
+          "name": "perch_idle_BirdAsset.001",
+          "saved_span": [
+            1374.0,
+            1508.4000244140625
+          ],
+          "strip_flags": 514,
+          "track_flags": 65539
+        }
+      ],
+      "saved_action": null
+    },
+    "Ordinary chaffinch | verified Yoshino branch seat": {
+      "legacy_action_channels": [
+        [
+          "location",
+          0
+        ],
+        [
+          "location",
+          1
+        ],
+        [
+          "location",
+          2
+        ],
+        [
+          "rotation_quaternion",
+          0
+        ],
+        [
+          "rotation_quaternion",
+          1
+        ],
+        [
+          "rotation_quaternion",
+          2
+        ],
+        [
+          "rotation_quaternion",
+          3
+        ],
+        [
+          "[\"grip_narrow\"]",
+          0
+        ],
+        [
+          "[\"grip_wide\"]",
+          0
+        ]
+      ],
+      "raw_driver_targets_not_run": [],
+      "raw_nla_not_evaluated": [],
+      "saved_action": "Ordinary chaffinch | verified Yoshino branch seatAction"
+    },
+    "Yoshino R9 | Living outer lateral": {
+      "legacy_action_channels": [
+        [
+          "hide_render",
+          0
+        ],
+        [
+          "hide_viewport",
+          0
+        ]
+      ],
+      "raw_driver_targets_not_run": [],
+      "raw_nla_not_evaluated": [],
+      "saved_action": "Yoshino R9 | Living outer lateralAction"
+    }
+  },
+  "original_object_parent_pointers": {
+    "Articulated Common chaffinch": "BirdAsset",
+    "B04": null,
+    "BirdAsset": "Ordinary chaffinch | verified Yoshino branch seat",
+    "EditableBird": "BirdAsset",
+    "Icosphere": "Ordinary chaffinch | verified Yoshino branch seat",
+    "Ordinary chaffinch | verified Yoshino branch seat": null,
+    "Yoshino R9 | Living outer lateral": null
+  },
+  "original_skin": {
+    "armature_modifier_target": "BirdAsset",
+    "original_shape_keys": [
+      "Basis",
+      "wing_spread.L",
+      "wing_spread.R",
+      "toes_open.L",
+      "toes_open.R",
+      "blink.L",
+      "blink.R",
+      "tail_spread",
+      "grip_narrow",
+      "grip_wide",
+      "call"
+    ],
+    "polygons": 5944,
+    "source_unposed_xyz_sha256": "7f7930fcbe52757944d3ead5e12d79e82bae3653c8d25e3f98ee5e299389af84",
+    "vertices": 3893
+  },
+  "original_skin_key_motion_inputs": {
+    "legacy_action_channels": [],
+    "raw_driver_targets_not_run": [
+      {
+        "driven": "key_blocks[\"grip_narrow\"].value",
+        "real_source_id": "Ordinary chaffinch | verified Yoshino branch seat",
+        "source_path": "[\"grip_narrow\"]"
+      },
+      {
+        "driven": "key_blocks[\"grip_wide\"].value",
+        "real_source_id": "Ordinary chaffinch | verified Yoshino branch seat",
+        "source_path": "[\"grip_wide\"]"
+      }
+    ],
+    "raw_nla_not_evaluated": [
+      {
+        "action": "depart_Articulated Common chaffinch",
+        "name": "depart_Articulated Common chaffinch",
+        "saved_span": [
+          1.0,
+          28.599998474121094
+        ],
+        "strip_flags": 514,
+        "track_flags": 65558
+      },
+      {
+        "action": "perch_idle_Articulated Common chaffinch",
+        "name": "perch_idle_Articulated Common chaffinch",
+        "saved_span": [
+          1.0,
+          135.39999389648438
+        ],
+        "strip_flags": 514,
+        "track_flags": 65558
+      },
+      {
+        "action": "arrive_Articulated Common chaffinch",
+        "name": "arrive_Articulated Common chaffinch",
+        "saved_span": [
+          1.0,
+          38.19999694824219
+        ],
+        "strip_flags": 514,
+        "track_flags": 65558
+      },
+      {
+        "action": "perch_idle_Articulated Common chaffinch",
+        "name": "perch_idle_Articulated Common chaffinch.001",
+        "saved_span": [
+          1374.0,
+          1508.4000244140625
+        ],
+        "strip_flags": 514,
+        "track_flags": 65539
+      }
+    ],
+    "saved_action": null
+  },
+  "perch_association": {
+    "association_type": "original custom native_branch string; no hard Blender parent link from seat to wood",
+    "authored_native_branch_name": "Yoshino R9 | Living outer lateral",
+    "seat_label_window_authored_only": "1374-1397",
+    "seat_original_datablock": "Ordinary chaffinch | verified Yoshino branch seat",
+    "source_bird_asset_sha256": "4fa568674d48026db591533bd174a4aedf2792d30285f54015fe82fe54059f08"
+  },
+  "rig_custom_shape_objects": {
+    "Foot.L": "Icosphere",
+    "Foot.R": "Icosphere",
+    "Head": "Icosphere",
+    "Mount": "Icosphere",
+    "Tail": "Icosphere",
+    "TailTip": "Icosphere",
+    "Torso": "Icosphere",
+    "Wing.L": "Icosphere",
+    "Wing.R": "Icosphere",
+    "Wrist.L": "Icosphere",
+    "Wrist.R": "Icosphere"
+  },
+  "scope": "Exact stored dependency inventory of the current original Yoshino perch, no geometry exported or pose evaluated",
+  "wood_bridge": {
+    "actual_Object_Info_target": "B04",
+    "actual_branch_gn": "Yoshino R9 | Native bark attachment",
+    "authored_lateral_stored_faces": 626,
+    "authored_lateral_stored_vertices": 636,
+    "perch_lateral_is_not_in_wood_scaffold": true,
+    "wood_scaffold_B04_source_part_zero_based": 52,
+    "wood_scaffold_B04_xyz_sha256": "107cdc9d7a3d6d163531168b62360b082ce0894be49d295ef7889b9eaca9b43f",
+    "wood_scaffold_linked_commit": "46bd11f602bcb2717f8701a71c013f18f5c17d5c"
+  }
+}

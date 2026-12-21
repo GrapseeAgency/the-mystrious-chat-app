@@ -1,0 +1,59 @@
+{
+  "artifact": {
+    "bytes": 317071,
+    "name": "Yoshino-R11-original-weathered-litter-scene-basis.ply",
+    "polygon_corners": 28800,
+    "polygon_faces": 7200,
+    "scene_xyz_bounds_max": [
+      0.574041506921955,
+      0.5494147074997098,
+      0.024605231807795967
+    ],
+    "scene_xyz_bounds_min": [
+      -1.4333959120487811,
+      -2.697021528748108,
+      -0.08067948129354852
+    ],
+    "scene_xyz_f64le_sha256": "298e7dd52b241cd8b2b8bf10edd7bc1a68f7e0010e08ce9e608dd764806a3ae5",
+    "sha256": "0fcef83e3b65bcf34531e8b578a06f6dfa40ca24f46a9520bde6ef9a15ba90f8",
+    "vertices": 10500
+  },
+  "geometry_scope": "no evaluated frame, visibility, living leaf or season, material or shading, soil contact, other habitat, whole-tree or app integration claim",
+  "scene_basis_mapping": "column-vector Rz(saved rot.z) * uniform saved scale * local + saved translation; binary64 from original serialized binary32 inputs, not an evaluated Blender matrix",
+  "scope": "Exact original stored static habitat litter topology and source geometry transformed into authored scene basis; not living Yoshino foliage or soil contact",
+  "source_actor_local_trs_and_parent_inverse": "identity",
+  "source_collection_path": [
+    "Scene Collection",
+    "VERGE  /  Root-collar origin",
+    "03    Feeder roots  +  litter"
+  ],
+  "source_face_corner_ids_i32le_sha256": "7a5f4f8669579ac74e581ba20ce885b03475433e7157a3e74ff7a4cc820577f7",
+  "source_face_offsets_i32le_sha256": "f6571046e7e83f145be71eaae4e15bb0b88719774901a0328db099beaf1f2f8a",
+  "source_local_xyz_f32le_sha256": "3f047c9a5fc82232646ab95eed1a35a535f14cd7c061d1d911d87f7dc912176b",
+  "source_master_commit": "c1730ce0712c385bc1778e29a13493690ae19f9a",
+  "source_master_sha256": "ebbbd3144909c9a2e656c332afa1f09de75bb9e6333f2da1fbd646edb5fd5053",
+  "source_object_and_mesh": "14   /   Weathered leaf litter",
+  "source_parent_object": "Verge | placement only",
+  "source_parent_saved_scale": [
+    0.49170616269111633,
+    0.49170616269111633,
+    0.49170616269111633
+  ],
+  "source_parent_saved_translation": [
+    0.0,
+    0.0,
+    0.02288658730685711
+  ],
+  "source_parent_saved_xyz_euler_radians": [
+    0.0,
+    0.0,
+    1.1519173383712769
+  ],
+  "source_parent_trs_original_f32_bytes_little_endian_hex": {
+    "loc": "0000000000000000a77cbb3c",
+    "rot": "00000000000000000772933f",
+    "size": "e9c0fb3ee9c0fb3ee9c0fb3e"
+  },
+  "source_reader_sha256": "6da83c65b8a51899390d22fe9359759983420f75cd4201e7fce17c3e9c166235",
+  "source_scene": "Fork / Portrait"
+}
