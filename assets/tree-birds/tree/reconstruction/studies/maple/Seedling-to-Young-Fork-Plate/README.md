@@ -1,0 +1,5 @@
+# Maple: two original stages at the same scale
+
+The [fixed-scale plate](Maple-R11-Fixed-Scale-f075-f121.png) shows the published [cotyledon-stage specimen](../Cotyledon-Seedling) and [young lower fork](../Young-Lower-Fork) at the same angle, same geometric scale and an authored zero reference (not ground). Neutral colors are for comparison; warm brown identifies the same original stem. The common stem has identical authored vertex correspondences and topology with genuinely different shape, not a uniform resize.
+
+This uses only the already-published, exact-hash GLBs and generates no new editable geometry. To regenerate, run `python3 -B render-maple-plate.py ../Cotyledon-Seedling/Maple-R11-Cotyledon-f075.glb ../Young-Lower-Fork/Maple-R11-Young-Lower-Fork-f121.glb > result.png 2> technical.receipt.json` with NumPy 2.3.5, Pillow 13.0.0 and the verified DejaVu fonts. The expected 82,604-byte PNG has SHA-256 `88fb85219b3e76d76b13f05deb9daf45f3f23f7340e512d72808213a0066c680`. These are separate source snapshots, not a growth animation, native material render, terrain or an app result.

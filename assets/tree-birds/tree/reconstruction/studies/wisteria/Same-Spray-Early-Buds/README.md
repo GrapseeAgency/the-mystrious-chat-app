@@ -1,0 +1,5 @@
+# The same Wisteria spray at three authored stages
+
+[Early buds, f683](Wisteria-Same-Spray-Early-Buds-f683.png) → [partly open, f699](../Same-Spray-Opening-Comparison/Wisteria-R20-Same-Spray-Partial-Opening-f699.png) → [more open, f726](../One-Hanging-Spray/Wisteria-R20-One-Original-Hanging-Spray.png). The same original spray is kept in frame with matching active shot, lights and display palette. At f683 several upper flowers are already open while many lower buds remain folded; the entire spike fits, not every bud is individually visible. The earlier editable file reopened with all 25 original evaluated meshes and face-role assignments intact. Later versions are unchanged.
+
+The working render filenames in the source and receipt say “Closed-Buds”; the public image and Blender file have clearer early-bud names and identical bytes. New isolated lighting and display palette are held constant across all three shots. No timing between sampled poses, full canopy, native pigment parity, animation or app integration is claimed. Source and exact f683 geometry are included.
