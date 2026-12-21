@@ -1,0 +1,144 @@
+{
+  "artifact": {
+    "bytes": 25660,
+    "name": "Yoshino-R11-root-shoulder-05.obj",
+    "sha256": "37b3dd6757f1898f280baaf6568c1b8ad5d62aaefdf5a0352524455eaecc5fac"
+  },
+  "coordinates": "original Blender XYZ, no offsets, reorientation or scaling",
+  "excluded_other_shoulders": "00–04 intentionally not included; no independently witnessed stored contact in this study",
+  "master_commit": "c1730ce0712c385bc1778e29a13493690ae19f9a",
+  "master_sha256": "ebbbd3144909c9a2e656c332afa1f09de75bb9e6333f2da1fbd646edb5fd5053",
+  "native_render_app_claim": false,
+  "objects": {
+    "Collar tongue 05": {
+      "bbox_scene_units": [
+        [
+          0.00285793468,
+          -0.40081656,
+          -0.0508799255
+        ],
+        [
+          0.401825577,
+          -0.0156913288,
+          0.417360544
+        ]
+      ],
+      "faces": 58,
+      "obj_group": "Collar_tongue_05",
+      "points": 64,
+      "positions_f32_sha256": "073703d3f8b2dc92b3953bc70b812291ecab59c8929af72cd28b98f7bd461df8"
+    },
+    "TRUNK": {
+      "bbox_scene_units": [
+        [
+          -0.00297876401,
+          -0.0386795141,
+          0.0
+        ],
+        [
+          0.0498404764,
+          0.00444226619,
+          0.551675558
+        ]
+      ],
+      "faces": 376,
+      "obj_group": "TRUNK",
+      "points": 374,
+      "positions_f32_sha256": "86cc9c1299c999641f24e1b785354833d078cbfd25d1eea16cafe3362338b229"
+    }
+  },
+  "scope": "SELECTED original stored pre-modifier wood root detail, not evaluated, posed or all-six root flare",
+  "source_modifier_graphs": [
+    {
+      "canonical_graph_sha256": "0d9a69d145e13e0ce6da8fe7ba41af64d019d7f45edb235032780a3de2ddf1d4",
+      "links": 30,
+      "nodes": 25,
+      "original_group": "Rootflare | seat the six original shoulders",
+      "source_field_names": [
+        "yd_flare_root_guide",
+        "yd_flare_tongue_delta"
+      ]
+    },
+    {
+      "canonical_graph_sha256": "1e281da9fcba4306714237abe5c2cabf335dc28bc119a08615155bf7b064b7b7",
+      "links": 55,
+      "nodes": 40,
+      "original_group": "Rootflare | true root shoulder profile",
+      "source_field_names": [
+        "crease_edge",
+        "yd_flare_cuff",
+        "yd_flare_edge_relax",
+        "yd_flare_lift",
+        "yd_flare_slot_a",
+        "yd_flare_slot_b",
+        "yd_flare_span"
+      ]
+    }
+  ],
+  "strict_tri_quad_contact_both_diagonal_results": {
+    "TRUNK_edges_to_root_faces": [
+      [
+        55,
+        6,
+        0.5616799370929118,
+        0.5617703783375252
+      ],
+      [
+        56,
+        6,
+        0.559778685612243,
+        0.5598779401922296
+      ],
+      [
+        58,
+        6,
+        0.5631500854771709,
+        0.5632419362161735
+      ],
+      [
+        60,
+        6,
+        0.5707173054433461,
+        0.5707889493219723
+      ],
+      [
+        62,
+        6,
+        0.58305383591822,
+        0.5830897210178354
+      ],
+      [
+        64,
+        6,
+        0.5929358903764946,
+        0.5929418515963637
+      ],
+      [
+        72,
+        6,
+        0.5838047418643498,
+        0.5838284145575096
+      ],
+      [
+        74,
+        6,
+        0.5720513838155694,
+        0.572109171490142
+      ]
+    ],
+    "root_edges_to_TRUNK_faces": [
+      [
+        19,
+        27,
+        0.46753749237257464,
+        0.4670974615689242
+      ],
+      [
+        19,
+        30,
+        0.31522284681956864,
+        0.3154401684036653
+      ]
+    ]
+  }
+}
