@@ -1,0 +1,449 @@
+{
+  "schema": "anuxeve.magnolia-existing-image-card-fit.v1",
+  "provenance": {
+    "revision": "4709bc67335c366592a1f4e52416114308c2dc71",
+    "repository": "GrapseeAgency/the-mystrious-chat-app",
+    "base": "assets/tree-birds/tree/reconstruction/r11/magnolia/Visual/",
+    "master_sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+    "inputs": [
+      [
+        9564,
+        "dormant-Profile-f9564.native.png",
+        93325,
+        "581a37573d8064d4ce9f380fe038c473de284b96cbd86f85df6dc183a8e62a66",
+        15.145233154296875,
+        [
+          [
+            133,
+            331
+          ],
+          [
+            136,
+            320
+          ],
+          [
+            154,
+            307
+          ],
+          [
+            141,
+            296
+          ],
+          [
+            147,
+            285
+          ],
+          [
+            151,
+            273
+          ],
+          [
+            153,
+            264
+          ],
+          [
+            144,
+            256
+          ]
+        ]
+      ],
+      [
+        9615,
+        "full-cups-Profile-f9615.native.png",
+        100031,
+        "7f267d7ec86fe7b4ff807c971edf9c2cc167ebfa275cd5fb2e91b8dfdbd1b893",
+        15.159977912902832,
+        [
+          [
+            132,
+            331
+          ],
+          [
+            135,
+            320
+          ],
+          [
+            153,
+            307
+          ],
+          [
+            140,
+            296
+          ],
+          [
+            147,
+            285
+          ],
+          [
+            150,
+            273
+          ],
+          [
+            152,
+            264
+          ],
+          [
+            144,
+            256
+          ]
+        ]
+      ],
+      [
+        9721,
+        "summer-Profile-f9721.native.png",
+        93593,
+        "d771b31e35361d7e48210abf711b0edf78041f20bf78e8ac6ecd6d048e672771",
+        15.15999984741211,
+        [
+          [
+            132,
+            331
+          ],
+          [
+            136,
+            319
+          ],
+          [
+            154,
+            308
+          ],
+          [
+            141,
+            296
+          ],
+          [
+            147,
+            285
+          ],
+          [
+            150,
+            273
+          ],
+          [
+            153,
+            264
+          ],
+          [
+            136,
+            246
+          ]
+        ]
+      ]
+    ]
+  },
+  "paired_published_receipts": [
+    "Magnolia-Profile-adult-season-native-appearances.receipt.json",
+    "Magnolia-Profile-adult-foliage-native-appearances.receipt.json"
+  ],
+  "source_format": "203x400 exact hash-matched 8-bit RGBA, untagged; sRGB interpretation assumed for diagnostic only",
+  "camera_scope": "Same original Grove • full profile authored camera and orientation, small native per-frame position/shift/ortho-scale differences; not locked optics",
+  "fit_policy": {
+    "card_reference_wh": [
+      360,
+      168
+    ],
+    "contain_scale": 0.42,
+    "fit_width": 85.26,
+    "top_left": [
+      137.37,
+      0
+    ],
+    "method": "One centered area sampling; linear-light premultiplied calculation, no per-frame pan/zoom/crop; Android Canvas dark/ground colors sampled with source quadratic at pixel centers; no Canvas marks or device screenshot.",
+    "source_rgb_top": [
+      24,
+      44,
+      44
+    ],
+    "source_rgb_ground": [
+      41,
+      73,
+      62
+    ],
+    "witness_columns": [
+      "card_x",
+      "card_y",
+      "center_alpha",
+      "max_alpha_within_3x3",
+      "peak_abs_encoded_luma_delta_within_3x3"
+    ]
+  },
+  "result": "Numerical pose separation and stem-witness contrast. HOLD full-canopy framing because bloom and summer have alpha>=0.5 at one or both source borders. Source border activity is not missing canopies proven, true ground or device clipping.",
+  "exclusions": "No image generated, edited or written by the diagnostic; no Blender rerender, held clip, appearance calibration, human legibility, app, renderer, model export, or device verification.",
+  "per_frame": [
+    {
+      "frame": 9564,
+      "source_alpha_zero_partial_opaque": [
+        68013,
+        9093,
+        4094
+      ],
+      "source_left_right_rows_alpha50": [
+        0,
+        0
+      ],
+      "card_alpha50_pixels": 1296,
+      "card_alpha_area": 1397.904,
+      "card_alpha50_bbox_xyxy_inclusive": [
+        147,
+        75,
+        213,
+        157
+      ],
+      "witnesses": [
+        [
+          193,
+          139,
+          1,
+          1,
+          47.6
+        ],
+        [
+          194,
+          134,
+          0.544,
+          1,
+          34.9
+        ],
+        [
+          202,
+          129,
+          0.118,
+          1,
+          121.3
+        ],
+        [
+          196,
+          124,
+          1,
+          1,
+          37.3
+        ],
+        [
+          199,
+          119,
+          1,
+          1,
+          114.5
+        ],
+        [
+          201,
+          114,
+          1,
+          1,
+          113.2
+        ],
+        [
+          201,
+          111,
+          1,
+          1,
+          118.5
+        ],
+        [
+          198,
+          107,
+          1,
+          1,
+          116.1
+        ]
+      ]
+    },
+    {
+      "frame": 9615,
+      "source_alpha_zero_partial_opaque": [
+        64961,
+        6689,
+        9550
+      ],
+      "source_left_right_rows_alpha50": [
+        4,
+        0
+      ],
+      "card_alpha50_pixels": 2306,
+      "card_alpha_area": 2298.212,
+      "card_alpha50_bbox_xyxy_inclusive": [
+        137,
+        70,
+        220,
+        157
+      ],
+      "witnesses": [
+        [
+          193,
+          139,
+          1,
+          1,
+          53.6
+        ],
+        [
+          194,
+          134,
+          0.835,
+          1,
+          31.6
+        ],
+        [
+          201,
+          129,
+          0.641,
+          1,
+          123.5
+        ],
+        [
+          196,
+          124,
+          1,
+          1,
+          51.6
+        ],
+        [
+          199,
+          119,
+          1,
+          1,
+          113.4
+        ],
+        [
+          200,
+          114,
+          1,
+          1,
+          123.5
+        ],
+        [
+          201,
+          111,
+          1,
+          1,
+          122.2
+        ],
+        [
+          198,
+          107,
+          1,
+          1,
+          115.3
+        ]
+      ]
+    },
+    {
+      "frame": 9721,
+      "source_alpha_zero_partial_opaque": [
+        65021,
+        4118,
+        12061
+      ],
+      "source_left_right_rows_alpha50": [
+        9,
+        6
+      ],
+      "card_alpha50_pixels": 2567,
+      "card_alpha_area": 2531.173,
+      "card_alpha50_bbox_xyxy_inclusive": [
+        137,
+        72,
+        222,
+        155
+      ],
+      "witnesses": [
+        [
+          193,
+          139,
+          1,
+          1,
+          42
+        ],
+        [
+          194,
+          134,
+          0.835,
+          1,
+          28.6
+        ],
+        [
+          202,
+          129,
+          0.1,
+          1,
+          122.9
+        ],
+        [
+          196,
+          124,
+          1,
+          1,
+          35.1
+        ],
+        [
+          199,
+          119,
+          1,
+          1,
+          113.2
+        ],
+        [
+          200,
+          114,
+          1,
+          1,
+          102.6
+        ],
+        [
+          201,
+          111,
+          1,
+          1,
+          114.5
+        ],
+        [
+          194,
+          103,
+          1,
+          1,
+          28.5
+        ]
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "frames": [
+        9564,
+        9615
+      ],
+      "alpha50_iou": 0.5459,
+      "union_alpha25_pixels": 2680,
+      "delta12_pixels": 2214,
+      "mean_max_encoded_rgb_delta": 67.96
+    },
+    {
+      "frames": [
+        9615,
+        9721
+      ],
+      "alpha50_iou": 0.7733,
+      "union_alpha25_pixels": 3007,
+      "delta12_pixels": 2614,
+      "mean_max_encoded_rgb_delta": 81.25
+    },
+    {
+      "frames": [
+        9564,
+        9721
+      ],
+      "alpha50_iou": 0.5002,
+      "union_alpha25_pixels": 2804,
+      "delta12_pixels": 2410,
+      "mean_max_encoded_rgb_delta": 43.64
+    }
+  ],
+  "reproducer_verification": {
+    "node": "24.24.0",
+    "mode": "same exported decode and measure functions with independently fetched exact PNG bytes fed via stdin in memory; no source images written and CLI syntax checked",
+    "result": "all numeric outputs equal byte-for-byte in JSON encoding to original fixed-fit in-memory audit"
+  },
+  "panels": {
+    "android_canvas": "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorProfile.kt#L1253-L1309",
+    "ios_canvas": "apps/ios/Pulse/Features/Profile/ProfileView.swift#L1906-L1974"
+  }
+}
