@@ -1,0 +1,87 @@
+{
+  "artifact": {
+    "byte_position_and_face_roundtrip_exact": true,
+    "bytes": 115057,
+    "name": "Yoshino-R11-original-stored-two-flower-corymb.ply",
+    "ordered_polygon_loops_sha256": "ff4b7f70a32b7198760f927ef730b51f0229688a2cff6a81c80dfd37cfda35f4",
+    "polygon_faces": 5024,
+    "sha256": "cc78bb2516b1e76315ee97813c3263600e4303c72affeeff7a5c42a72f4769ef",
+    "vertex_f32_sha256": "9ba8be7d7158cc204ba5f8ab623a84d1c492f6c28bb836924c60bdf79dba7f85",
+    "vertices": 5707
+  },
+  "material_roles_source_only_faces": {
+    "Cherry | pedicel": 36,
+    "Falling | Blush from within": 640,
+    "Falling | Bronze dust": 1024,
+    "Falling | Deepening receptacle": 72,
+    "Falling | Fading pollen": 1088,
+    "Flower | broad stigma": 74,
+    "Flower | central style": 120,
+    "Flower | fine filament": 1600,
+    "Flower | pointed sepals": 100,
+    "Flower | russet hypanthium": 170,
+    "Flower | sepal midline": 100
+  },
+  "no_attachment_appearance_or_app_claim": true,
+  "pedicel_role_face_count": 36,
+  "scope": "neutral stored original local flower/pedicel template only, not placed growth pose or evaluated seat",
+  "source_collection_feed": [
+    {
+      "collection_info_next_node_types": [
+        "GeometryNodeInstanceOnPoints"
+      ],
+      "group": "Yoshino • 03 • Axillary clusters"
+    }
+  ],
+  "source_master_commit": "c1730ce0712c385bc1778e29a13493690ae19f9a",
+  "source_master_sha256": "ebbbd3144909c9a2e656c332afa1f09de75bb9e6333f2da1fbd646edb5fd5053",
+  "source_mesh": "Cherry / open throat 08",
+  "source_object": "Cluster 08 | 2 flowers",
+  "source_template_collection": "C | Pedicel and flower templates",
+  "source_young_family_emitter": "Short shoots | axillary flowers",
+  "source_young_family_owner_collection": "11 | Spurs in the young crown",
+  "stock_modifiers_not_applied": [
+    [
+      "Macro • petal edges",
+      1,
+      7,
+      null
+    ],
+    [
+      "Yoshino | the same flower stalk extends",
+      57,
+      7,
+      "Yoshino | the same flower stalk extends"
+    ],
+    [
+      "Yoshino | r8 recreated corymb wind",
+      57,
+      7,
+      "Yoshino | r8 recreated corymb wind"
+    ]
+  ],
+  "stored_transform": "original local XYZ, original unparented identity object placement, no recenter, rotation or scale",
+  "unchanged_source_field_fingerprints": {
+    "floral_vertex": {
+      "domain": "vdata",
+      "f32_or_i32le_sha256": "13e737c2864cec1ef0748588745bc47bff027e2145e2e0a8b2703be8c6e01300",
+      "scalar_count": 5707
+    },
+    "floral_zone": {
+      "domain": "pdata",
+      "f32_or_i32le_sha256": "44c50cfd635f8a5b03933ef8b8ee971aa50327c66bcf73a12ee32736a6ff4b17",
+      "scalar_count": 5024
+    },
+    "yoshino_corymb_pedicel_phase_lag": {
+      "domain": "vdata",
+      "f32_or_i32le_sha256": "53d37687ff3f49ca4e69ede0ec12cf848dec5f9ab5abf96fce4660d0e6c93fc4",
+      "scalar_count": 5707
+    },
+    "yoshino_pedicel_retracted_rest": {
+      "domain": "vdata",
+      "f32_or_i32le_sha256": "8771521e7df1f89095733a737d91b0f05e01b72bd761817918ae7863bad227de",
+      "scalar_count": 17121
+    }
+  },
+  "young_family_membership_not_specific_native_occurrence": true
+}
