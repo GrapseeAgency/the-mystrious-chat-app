@@ -1,0 +1,56 @@
+{
+  "authored_address": {
+    "raw_index": 5344
+  },
+  "branch_owner": null,
+  "carrier": "Leaf • living calendar",
+  "evaluated_pose": null,
+  "master_sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+  "mesh": "Leaf • living calendar • anchors",
+  "original_point_count": 23643,
+  "original_row_f32_values": {
+    "Parent knot": 5.164727687835693,
+    "axis": [
+      0.17422795295715332,
+      0.2278331071138382,
+      3.1514925956726074
+    ],
+    "born": 21.66756248474121,
+    "end": 305.558349609375,
+    "form": 10.0,
+    "position": [
+      -2.5667004585266113,
+      3.794724702835083,
+      6.683224678039551
+    ],
+    "retire": 40.0,
+    "start": 125.13204193115234
+  },
+  "raw_point_in_world_metres_using_original_basis": [
+    2.566700790271981,
+    -3.7947244784470024,
+    6.683224678039551
+  ],
+  "scene": "01 • Magnolia | Orchard",
+  "schema": "magnolia.orchard.raw-leaf-index.v1",
+  "scope": "Original unevaluated carrier data only; no leaf instance, contact, season or branch assignment.",
+  "shared_original_local_to_world_f32_row_major": [
+    -1.0,
+    8.742277657347586e-08,
+    0.0,
+    0.0,
+    -8.742277657347586e-08,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "wood_habitat_reference_sha256": "7df61959f5b06ee7dd8a9f96d919c95120d53b581a4922789ac737fe92443079"
+}
