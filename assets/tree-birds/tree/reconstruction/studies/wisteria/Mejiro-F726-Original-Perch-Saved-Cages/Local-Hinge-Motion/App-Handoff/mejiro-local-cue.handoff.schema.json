@@ -1,0 +1,543 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Wisteria Mejiro local cue handoff v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contractVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "intendedUse": {
+      "type": "string",
+      "const": "Offline asset handoff metadata only; no playback, app integration or runtime validation."
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "const": "Wisteria-Mejiro-Saved-Body-and-Wing-Hinge-Motion.glb"
+        },
+        "bytes": {
+          "type": "integer",
+          "const": 82432
+        },
+        "sha256": {
+          "type": "string",
+          "const": "8e5d37d6e5a582a84a3c7d032079f9e0f7eae52e121c2f2578d888d2a86d7a16"
+        },
+        "gitBlobSha": {
+          "type": "string",
+          "const": "7ce1a4d041dbeca6c18b8c9238f7da5a85084a73"
+        },
+        "publishedCommit": {
+          "type": "string",
+          "const": "0897ddb49e2a14f73c42560d6b8b895c5c956e62"
+        }
+      },
+      "required": [
+        "file",
+        "bytes",
+        "sha256",
+        "gitBlobSha",
+        "publishedCommit"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "masterSha256": {
+          "type": "string",
+          "const": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5"
+        },
+        "authoringFrameStart": {
+          "type": "integer",
+          "const": 720
+        },
+        "authoringFrameEnd": {
+          "type": "integer",
+          "const": 749
+        },
+        "authoringFps": {
+          "type": "integer",
+          "const": 30
+        },
+        "portableConversion": {
+          "type": "string",
+          "const": "(x,z,-y) from original Z-up positions to glTF Y-up"
+        },
+        "predecessorGlbSha256": {
+          "type": "string",
+          "const": "4038e218707bd3c5df67a18136bc88a4a7b804cf836648d2dd6f548cf62bc365"
+        }
+      },
+      "required": [
+        "masterSha256",
+        "authoringFrameStart",
+        "authoringFrameEnd",
+        "authoringFps",
+        "portableConversion",
+        "predecessorGlbSha256"
+      ]
+    },
+    "animation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "type": "integer",
+          "const": 0
+        },
+        "name": {
+          "type": "string",
+          "const": "Mejiro | original saved local body and wing cues, f720-f749"
+        },
+        "clockUnit": {
+          "type": "string",
+          "const": "seconds from start of this cue"
+        },
+        "encodedDurationSeconds": {
+          "type": "number",
+          "const": 0.9666666388511658
+        },
+        "timeInputAccessor": {
+          "type": "integer",
+          "const": 21
+        },
+        "timeInputType": {
+          "type": "string",
+          "const": "SCALAR/FLOAT32"
+        },
+        "timeBytesSha256": {
+          "type": "string",
+          "const": "12a7a7eed94e1bc606ed08698bc244b2dcef06c7ac0ccbfb0fef9edeb47f6e93"
+        },
+        "keysPerChannel": {
+          "type": "integer",
+          "const": 813
+        },
+        "encodedInterpolation": {
+          "type": "string",
+          "const": "LINEAR"
+        },
+        "rotationInterpolation": {
+          "type": "string",
+          "const": "normalize and use shortest-path spherical interpolation"
+        },
+        "componentOrder": {
+          "type": "string",
+          "const": "x,y,z,w"
+        },
+        "channels": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "targetNode": {
+                  "type": "integer",
+                  "const": 8
+                },
+                "targetName": {
+                  "type": "string",
+                  "const": "Fujidana · Mejiro · small feathered body"
+                },
+                "targetPath": {
+                  "type": "string",
+                  "const": "/nodes/8/rotation"
+                },
+                "samplerIndex": {
+                  "type": "integer",
+                  "const": 0
+                },
+                "outputAccessor": {
+                  "type": "integer",
+                  "const": 22
+                },
+                "outputType": {
+                  "type": "string",
+                  "const": "VEC4/FLOAT32"
+                },
+                "outputBytesSha256": {
+                  "type": "string",
+                  "const": "1f37fb98287d06386dc819d87954cd79a86c2767d8e4e05045fa9aa013b7c4ef"
+                }
+              },
+              "required": [
+                "targetNode",
+                "targetName",
+                "targetPath",
+                "samplerIndex",
+                "outputAccessor",
+                "outputType",
+                "outputBytesSha256"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "targetNode": {
+                  "type": "integer",
+                  "const": 9
+                },
+                "targetName": {
+                  "type": "string",
+                  "const": "Fujidana · Mejiro · wing hinge -1"
+                },
+                "targetPath": {
+                  "type": "string",
+                  "const": "/nodes/9/rotation"
+                },
+                "samplerIndex": {
+                  "type": "integer",
+                  "const": 1
+                },
+                "outputAccessor": {
+                  "type": "integer",
+                  "const": 23
+                },
+                "outputType": {
+                  "type": "string",
+                  "const": "VEC4/FLOAT32"
+                },
+                "outputBytesSha256": {
+                  "type": "string",
+                  "const": "73e9ac9fa3ad7703bf792f9f5287dbb9cfa8aacd7dd8b76b9751d9c92711e442"
+                }
+              },
+              "required": [
+                "targetNode",
+                "targetName",
+                "targetPath",
+                "samplerIndex",
+                "outputAccessor",
+                "outputType",
+                "outputBytesSha256"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "targetNode": {
+                  "type": "integer",
+                  "const": 10
+                },
+                "targetName": {
+                  "type": "string",
+                  "const": "Fujidana · Mejiro · wing hinge +1"
+                },
+                "targetPath": {
+                  "type": "string",
+                  "const": "/nodes/10/rotation"
+                },
+                "samplerIndex": {
+                  "type": "integer",
+                  "const": 2
+                },
+                "outputAccessor": {
+                  "type": "integer",
+                  "const": 24
+                },
+                "outputType": {
+                  "type": "string",
+                  "const": "VEC4/FLOAT32"
+                },
+                "outputBytesSha256": {
+                  "type": "string",
+                  "const": "2ffc58296e836c4b0b9f8e0784e1f99af75d57ec39908efeb2ff31c38c0f1c5a"
+                }
+              },
+              "required": [
+                "targetNode",
+                "targetName",
+                "targetPath",
+                "samplerIndex",
+                "outputAccessor",
+                "outputType",
+                "outputBytesSha256"
+              ]
+            }
+          ],
+          "items": false
+        }
+      },
+      "required": [
+        "index",
+        "name",
+        "clockUnit",
+        "encodedDurationSeconds",
+        "timeInputAccessor",
+        "timeInputType",
+        "timeBytesSha256",
+        "keysPerChannel",
+        "encodedInterpolation",
+        "rotationInterpolation",
+        "componentOrder",
+        "channels"
+      ]
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sceneIndex": {
+          "type": "integer",
+          "const": 0
+        },
+        "anchorParentNode": {
+          "type": "integer",
+          "const": 0
+        },
+        "anchorNode": {
+          "type": "integer",
+          "const": 7
+        },
+        "anchorChildBodyNode": {
+          "type": "integer",
+          "const": 8
+        },
+        "matrixColumnMajor": {
+          "type": "array",
+          "minItems": 16,
+          "maxItems": 16,
+          "items": {
+            "type": "number"
+          }
+        },
+        "transformMeaning": {
+          "type": "string",
+          "const": "Static Y-up local matrix in metres relative to original branch cage node 0; not a world pose."
+        },
+        "anchorIsAnimated": {
+          "type": "boolean",
+          "const": false
+        }
+      },
+      "required": [
+        "sceneIndex",
+        "anchorParentNode",
+        "anchorNode",
+        "anchorChildBodyNode",
+        "matrixColumnMajor",
+        "transformMeaning",
+        "anchorIsAnimated"
+      ]
+    },
+    "portableMidpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time64Hex": {
+          "type": "string",
+          "const": "0x1.eeeeee0000000p-2"
+        },
+        "timeSeconds": {
+          "type": "number",
+          "const": 0.4833333194255829
+        },
+        "definition": {
+          "type": "string",
+          "const": "One half of the last stored binary32 time, not a native sample."
+        },
+        "approximateSourceFrame": {
+          "type": "number",
+          "const": 734.4999995827675
+        },
+        "lowerSampleIndex": {
+          "type": "integer",
+          "const": 566
+        },
+        "upperSampleIndex": {
+          "type": "integer",
+          "const": 567
+        },
+        "lowerTimeSeconds": {
+          "type": "number",
+          "const": 0.48298755288124084
+        },
+        "upperTimeSeconds": {
+          "type": "number",
+          "const": 0.4834024906158447
+        },
+        "slerpFraction": {
+          "type": "number",
+          "const": 0.8332974215327157
+        },
+        "quaternionsByTargetNode": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "8": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "lowerKeyQuaternionXyzw": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "upperKeyQuaternionXyzw": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "slerpQuaternionXyzw": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "required": [
+                "lowerKeyQuaternionXyzw",
+                "upperKeyQuaternionXyzw",
+                "slerpQuaternionXyzw"
+              ]
+            },
+            "9": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "lowerKeyQuaternionXyzw": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "upperKeyQuaternionXyzw": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "slerpQuaternionXyzw": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "required": [
+                "lowerKeyQuaternionXyzw",
+                "upperKeyQuaternionXyzw",
+                "slerpQuaternionXyzw"
+              ]
+            },
+            "10": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "lowerKeyQuaternionXyzw": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "upperKeyQuaternionXyzw": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "slerpQuaternionXyzw": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "required": [
+                "lowerKeyQuaternionXyzw",
+                "upperKeyQuaternionXyzw",
+                "slerpQuaternionXyzw"
+              ]
+            }
+          },
+          "required": [
+            "8",
+            "9",
+            "10"
+          ]
+        }
+      },
+      "required": [
+        "time64Hex",
+        "timeSeconds",
+        "definition",
+        "approximateSourceFrame",
+        "lowerSampleIndex",
+        "upperSampleIndex",
+        "lowerTimeSeconds",
+        "upperTimeSeconds",
+        "slerpFraction",
+        "quaternionsByTargetNode"
+      ]
+    },
+    "omitted": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "root": {
+          "type": "string",
+          "const": "Static branch-local anchor only; no encoded root translation or motion track."
+        },
+        "feet": {
+          "type": "string",
+          "const": "No feet, toe, grip curve or measured physical seat."
+        },
+        "flight": {
+          "type": "string",
+          "const": "No approach, takeoff, landing, branch movement or world trajectory."
+        },
+        "validation": {
+          "type": "string",
+          "const": "No viewer, render, native playback, app, or performance result."
+        }
+      },
+      "required": [
+        "root",
+        "feet",
+        "flight",
+        "validation"
+      ]
+    }
+  },
+  "required": [
+    "contractVersion",
+    "intendedUse",
+    "asset",
+    "source",
+    "animation",
+    "placement",
+    "portableMidpoint",
+    "omitted"
+  ]
+}

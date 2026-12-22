@@ -1,0 +1,166 @@
+{
+  "contractVersion": 1,
+  "intendedUse": "Offline asset handoff metadata only; no playback, app integration or runtime validation.",
+  "asset": {
+    "file": "Wisteria-Mejiro-Saved-Body-and-Wing-Hinge-Motion.glb",
+    "bytes": 82432,
+    "sha256": "8e5d37d6e5a582a84a3c7d032079f9e0f7eae52e121c2f2578d888d2a86d7a16",
+    "gitBlobSha": "7ce1a4d041dbeca6c18b8c9238f7da5a85084a73",
+    "publishedCommit": "0897ddb49e2a14f73c42560d6b8b895c5c956e62"
+  },
+  "source": {
+    "masterSha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+    "authoringFrameStart": 720,
+    "authoringFrameEnd": 749,
+    "authoringFps": 30,
+    "portableConversion": "(x,z,-y) from original Z-up positions to glTF Y-up",
+    "predecessorGlbSha256": "4038e218707bd3c5df67a18136bc88a4a7b804cf836648d2dd6f548cf62bc365"
+  },
+  "animation": {
+    "index": 0,
+    "name": "Mejiro | original saved local body and wing cues, f720-f749",
+    "clockUnit": "seconds from start of this cue",
+    "encodedDurationSeconds": 0.9666666388511658,
+    "timeInputAccessor": 21,
+    "timeInputType": "SCALAR/FLOAT32",
+    "timeBytesSha256": "12a7a7eed94e1bc606ed08698bc244b2dcef06c7ac0ccbfb0fef9edeb47f6e93",
+    "keysPerChannel": 813,
+    "encodedInterpolation": "LINEAR",
+    "rotationInterpolation": "normalize and use shortest-path spherical interpolation",
+    "componentOrder": "x,y,z,w",
+    "channels": [
+      {
+        "targetNode": 8,
+        "targetName": "Fujidana · Mejiro · small feathered body",
+        "targetPath": "/nodes/8/rotation",
+        "samplerIndex": 0,
+        "outputAccessor": 22,
+        "outputType": "VEC4/FLOAT32",
+        "outputBytesSha256": "1f37fb98287d06386dc819d87954cd79a86c2767d8e4e05045fa9aa013b7c4ef"
+      },
+      {
+        "targetNode": 9,
+        "targetName": "Fujidana · Mejiro · wing hinge -1",
+        "targetPath": "/nodes/9/rotation",
+        "samplerIndex": 1,
+        "outputAccessor": 23,
+        "outputType": "VEC4/FLOAT32",
+        "outputBytesSha256": "73e9ac9fa3ad7703bf792f9f5287dbb9cfa8aacd7dd8b76b9751d9c92711e442"
+      },
+      {
+        "targetNode": 10,
+        "targetName": "Fujidana · Mejiro · wing hinge +1",
+        "targetPath": "/nodes/10/rotation",
+        "samplerIndex": 2,
+        "outputAccessor": 24,
+        "outputType": "VEC4/FLOAT32",
+        "outputBytesSha256": "2ffc58296e836c4b0b9f8e0784e1f99af75d57ec39908efeb2ff31c38c0f1c5a"
+      }
+    ]
+  },
+  "placement": {
+    "sceneIndex": 0,
+    "anchorParentNode": 0,
+    "anchorNode": 7,
+    "anchorChildBodyNode": 8,
+    "matrixColumnMajor": [
+      -0.9479897661504948,
+      0.3039545563231954,
+      0.09448101096412034,
+      0.0,
+      0.315237971454102,
+      0.9376301685520657,
+      0.14654186685504333,
+      0.0,
+      -0.04404623196948626,
+      0.16870420556105659,
+      -0.9846820588231068,
+      0.0,
+      -0.4242350267718784,
+      2.448977452091519,
+      -0.40157512870947754,
+      1.0
+    ],
+    "transformMeaning": "Static Y-up local matrix in metres relative to original branch cage node 0; not a world pose.",
+    "anchorIsAnimated": false
+  },
+  "portableMidpoint": {
+    "time64Hex": "0x1.eeeeee0000000p-2",
+    "timeSeconds": 0.4833333194255829,
+    "definition": "One half of the last stored binary32 time, not a native sample.",
+    "approximateSourceFrame": 734.4999995827675,
+    "lowerSampleIndex": 566,
+    "upperSampleIndex": 567,
+    "lowerTimeSeconds": 0.48298755288124084,
+    "upperTimeSeconds": 0.4834024906158447,
+    "slerpFraction": 0.8332974215327157,
+    "quaternionsByTargetNode": {
+      "8": {
+        "lowerKeyQuaternionXyzw": [
+          4.832229933526833e-06,
+          0.001804926316253841,
+          0.0026772310957312584,
+          0.9999948143959045
+        ],
+        "upperKeyQuaternionXyzw": [
+          4.779548817168688e-06,
+          0.0017700744792819023,
+          0.0027001823764294386,
+          0.9999948143959045
+        ],
+        "slerpQuaternionXyzw": [
+          4.7883307683415146e-06,
+          0.0017758843233559413,
+          0.0026963562673806636,
+          0.9999947879238278
+        ]
+      },
+      "9": {
+        "lowerKeyQuaternionXyzw": [
+          -5.777682758889569e-07,
+          -0.0003848966443911195,
+          0.0015010979259386659,
+          0.9999988079071045
+        ],
+        "upperKeyQuaternionXyzw": [
+          -5.26700944192271e-07,
+          -0.0003674932522699237,
+          0.0014332246500998735,
+          0.999998927116394
+        ],
+        "slerpQuaternionXyzw": [
+          -5.352139898887698e-07,
+          -0.00037039443553658354,
+          0.0014445392726025218,
+          0.9999988880563646
+        ]
+      },
+      "10": {
+        "lowerKeyQuaternionXyzw": [
+          -5.777682758889569e-07,
+          0.0003848966443911195,
+          -0.0015010979259386659,
+          0.9999988079071045
+        ],
+        "upperKeyQuaternionXyzw": [
+          -5.26700944192271e-07,
+          0.0003674932522699237,
+          -0.0014332246500998735,
+          0.999998927116394
+        ],
+        "slerpQuaternionXyzw": [
+          -5.352139898887698e-07,
+          0.00037039443553658354,
+          -0.0014445392726025218,
+          0.9999988880563646
+        ]
+      }
+    }
+  },
+  "omitted": {
+    "root": "Static branch-local anchor only; no encoded root translation or motion track.",
+    "feet": "No feet, toe, grip curve or measured physical seat.",
+    "flight": "No approach, takeoff, landing, branch movement or world trajectory.",
+    "validation": "No viewer, render, native playback, app, or performance result."
+  }
+}
