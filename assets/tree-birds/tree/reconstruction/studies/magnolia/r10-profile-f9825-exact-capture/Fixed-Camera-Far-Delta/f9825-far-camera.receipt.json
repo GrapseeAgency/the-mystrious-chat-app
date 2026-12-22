@@ -1,0 +1,467 @@
+{
+  "all_other_archive_members_from_exact_base": true,
+  "all_other_header_fields_unchanged": true,
+  "base_archive_sha256": "ab3eea6da68bef15e0dde66340800b04938c87976405d41250892fde2ea30351",
+  "delta": {
+    "bytes": 141483,
+    "name": "f9825-far-camera.delta.zip",
+    "sha256": "c446a4a995f77ad0ac1da0a25f7939e3edabc74051df48f625c22b9299852117"
+  },
+  "frame": 9825,
+  "original_camera_preserved": true,
+  "presentation_lod": {
+    "camera": "Grove • full profile",
+    "canonical_archive_sha256": "ab3eea6da68bef15e0dde66340800b04938c87976405d41250892fde2ea30351",
+    "coordinate_basis": "Blender/native XYZ z-up",
+    "device_pixel_ratio_max": 2,
+    "distant_omissions": "fine hairs and branching secondary veins; exact canonical ZIP is near-mode authority",
+    "draw_triangle_count": 5879031,
+    "exact_actors": 29177,
+    "exact_leaf_placements": 24719,
+    "exact_nonleaf_triangles": 4198139,
+    "fit_height_max_css_px": 168,
+    "full_source_geometry_unchanged": true,
+    "limits": {
+      "sample_root_gap_change_device_px": 0.1,
+      "sampled_support_device_px": 0.23,
+      "source_node_proxy_device_px": 0.35
+    },
+    "material_face_scope": "coarse triangle face index is a source role alias only, not original polygon identity",
+    "measured": {
+      "sample_root_gap_change_device_px": 0.003947034940379173,
+      "sampled_support_device_px": 0.20285892294842534,
+      "source_node_proxy_device_px": 0.2294949238623289
+    },
+    "mode": "fixed-camera-autumn-source-sampled-leaf-geometry-v1",
+    "prototypes": [
+      {
+        "actors": 1,
+        "baseline_same_metric_gap_mm": 0.0027772572830281382,
+        "candidate_same_metric_gap_mm": 0.026356003567553382,
+        "donor": "Blade flex 04.25.5348 | original tissue",
+        "i": 1027,
+        "lamina_grid_interpolation_upper_device_px": 0.16149804284314806,
+        "legacy_signed_sample_gap_delta_px": -0.002189192774859933,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 07 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.14410660648430354,
+        "support_max_device_px": 0.052877680553700346,
+        "symmetric_abs_sample_gap_delta_px": 0.0005627979313551332
+      },
+      {
+        "actors": 1262,
+        "baseline_same_metric_gap_mm": 0.0024185180096734367,
+        "candidate_same_metric_gap_mm": 0.02495746658663553,
+        "donor": "Blade 03 • lamina and veins",
+        "i": 1028,
+        "lamina_grid_interpolation_upper_device_px": 0.19439039195889646,
+        "legacy_signed_sample_gap_delta_px": -0.0037676156487462392,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 03 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.19335873120643407,
+        "support_max_device_px": 0.12230414167594994,
+        "symmetric_abs_sample_gap_delta_px": 0.0006776053367039993
+      },
+      {
+        "actors": 1819,
+        "baseline_same_metric_gap_mm": 0.006427939760417256,
+        "candidate_same_metric_gap_mm": 0.06417370218804926,
+        "donor": "Blade 05 • lamina and veins",
+        "i": 1029,
+        "lamina_grid_interpolation_upper_device_px": 0.16916648943194734,
+        "legacy_signed_sample_gap_delta_px": -0.001621653593618717,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 05 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.1389280183027455,
+        "support_max_device_px": 0.12098339115346413,
+        "symmetric_abs_sample_gap_delta_px": 0.001762704736299973
+      },
+      {
+        "actors": 861,
+        "baseline_same_metric_gap_mm": 0.00927921168216191,
+        "candidate_same_metric_gap_mm": 0.08484646636727954,
+        "donor": "Blade 02 • lamina and veins",
+        "i": 1030,
+        "lamina_grid_interpolation_upper_device_px": 0.19299000642796282,
+        "legacy_signed_sample_gap_delta_px": -0.0014510322191999111,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 02 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.13135552813139145,
+        "support_max_device_px": 0.1047742047655742,
+        "symmetric_abs_sample_gap_delta_px": 0.0022529894712729048
+      },
+      {
+        "actors": 1863,
+        "baseline_same_metric_gap_mm": 0.002158405409482809,
+        "candidate_same_metric_gap_mm": 0.06163878622260706,
+        "donor": "Blade 06 • lamina and veins",
+        "i": 1031,
+        "lamina_grid_interpolation_upper_device_px": 0.18821904126164504,
+        "legacy_signed_sample_gap_delta_px": -0.00251948879060794,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 06 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.13089949087835773,
+        "support_max_device_px": 0.09248010631168047,
+        "symmetric_abs_sample_gap_delta_px": 0.0018002713126879803
+      },
+      {
+        "actors": 1786,
+        "baseline_same_metric_gap_mm": 0.0027772572830281382,
+        "candidate_same_metric_gap_mm": 0.026356003567553382,
+        "donor": "Blade 07 • lamina and veins",
+        "i": 1032,
+        "lamina_grid_interpolation_upper_device_px": 0.20253817015402592,
+        "legacy_signed_sample_gap_delta_px": -0.002768498241536512,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 07 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.18101806329800973,
+        "support_max_device_px": 0.16579930269632093,
+        "symmetric_abs_sample_gap_delta_px": 0.0007117258476228811
+      },
+      {
+        "actors": 1500,
+        "baseline_same_metric_gap_mm": 0.012572368387278121,
+        "candidate_same_metric_gap_mm": 0.04680195215237035,
+        "donor": "Blade 04 • lamina and veins",
+        "i": 1033,
+        "lamina_grid_interpolation_upper_device_px": 0.16843559279898218,
+        "legacy_signed_sample_gap_delta_px": -0.0019618872205673142,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 04 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.14052608641607278,
+        "support_max_device_px": 0.11936813379093947,
+        "symmetric_abs_sample_gap_delta_px": 0.001051732292619001
+      },
+      {
+        "actors": 1808,
+        "baseline_same_metric_gap_mm": 0.00218376123061148,
+        "candidate_same_metric_gap_mm": 0.052617368132857355,
+        "donor": "Blade 09 • lamina and veins",
+        "i": 1034,
+        "lamina_grid_interpolation_upper_device_px": 0.21336186683381303,
+        "legacy_signed_sample_gap_delta_px": -0.0017732498249996868,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 09 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.15414057844177226,
+        "support_max_device_px": 0.1341460250756198,
+        "symmetric_abs_sample_gap_delta_px": 0.001546193926736299
+      },
+      {
+        "actors": 1875,
+        "baseline_same_metric_gap_mm": 0.0017042595986837914,
+        "candidate_same_metric_gap_mm": 0.12085819819675495,
+        "donor": "Blade 11 • lamina and veins",
+        "i": 1035,
+        "lamina_grid_interpolation_upper_device_px": 0.2360155684777952,
+        "legacy_signed_sample_gap_delta_px": -0.0004003611206769425,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 11 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.15047411800680763,
+        "support_max_device_px": 0.1361544423016139,
+        "symmetric_abs_sample_gap_delta_px": 0.0036287704710606687
+      },
+      {
+        "actors": 1820,
+        "baseline_same_metric_gap_mm": 0.0013691266536924164,
+        "candidate_same_metric_gap_mm": 0.05081676676713344,
+        "donor": "Blade 10 • lamina and veins",
+        "i": 1036,
+        "lamina_grid_interpolation_upper_device_px": 0.22666385839401948,
+        "legacy_signed_sample_gap_delta_px": -0.0017759003255996152,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 10 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.15189495496719277,
+        "support_max_device_px": 0.140711333314822,
+        "symmetric_abs_sample_gap_delta_px": 0.0014776528784155518
+      },
+      {
+        "actors": 283,
+        "baseline_same_metric_gap_mm": 0.012568469447751581,
+        "candidate_same_metric_gap_mm": 0.15161315720858654,
+        "donor": "Blade 00 • lamina and veins",
+        "i": 1037,
+        "lamina_grid_interpolation_upper_device_px": 0.22950082304127506,
+        "legacy_signed_sample_gap_delta_px": 0.0009482430285398861,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 00 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.2294949238623289,
+        "support_max_device_px": 0.20285892294842534,
+        "symmetric_abs_sample_gap_delta_px": 0.003947034940379173
+      },
+      {
+        "actors": 1828,
+        "baseline_same_metric_gap_mm": 0.0017707541781985853,
+        "candidate_same_metric_gap_mm": 0.07775405204866608,
+        "donor": "Blade 08 • lamina and veins",
+        "i": 1038,
+        "lamina_grid_interpolation_upper_device_px": 0.22984577264087055,
+        "legacy_signed_sample_gap_delta_px": -0.0015471513652213517,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 08 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.19745396733935486,
+        "support_max_device_px": 0.18490341136396315,
+        "symmetric_abs_sample_gap_delta_px": 0.0023129013875531437
+      },
+      {
+        "actors": 1871,
+        "baseline_same_metric_gap_mm": 0.008690775918776308,
+        "candidate_same_metric_gap_mm": 0.041844147861085014,
+        "donor": "Blade 15 • lamina and veins",
+        "i": 1039,
+        "lamina_grid_interpolation_upper_device_px": 0.20860550492969768,
+        "legacy_signed_sample_gap_delta_px": -0.0020544809883075426,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 15 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.20763800502829327,
+        "support_max_device_px": 0.1895183548172894,
+        "symmetric_abs_sample_gap_delta_px": 0.0010007847805635981
+      },
+      {
+        "actors": 1848,
+        "baseline_same_metric_gap_mm": 0.0002742103969147438,
+        "candidate_same_metric_gap_mm": 0.08923020914521307,
+        "donor": "Blade 13 • lamina and veins",
+        "i": 1040,
+        "lamina_grid_interpolation_upper_device_px": 0.2228714213821751,
+        "legacy_signed_sample_gap_delta_px": -0.002038289651098686,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 13 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.14877515493430868,
+        "support_max_device_px": 0.14470917966532548,
+        "symmetric_abs_sample_gap_delta_px": 0.002680144740951054
+      },
+      {
+        "actors": 613,
+        "baseline_same_metric_gap_mm": 0.0009268946122398641,
+        "candidate_same_metric_gap_mm": 0.11564815379587953,
+        "donor": "Blade 01 • lamina and veins",
+        "i": 1041,
+        "lamina_grid_interpolation_upper_device_px": 0.22436750550900042,
+        "legacy_signed_sample_gap_delta_px": -0.00011993206189302786,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 01 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.16106763999688153,
+        "support_max_device_px": 0.11557550800938898,
+        "symmetric_abs_sample_gap_delta_px": 0.0034305725995830544
+      },
+      {
+        "actors": 1763,
+        "baseline_same_metric_gap_mm": 0.00175977331474288,
+        "candidate_same_metric_gap_mm": 0.09804105540504676,
+        "donor": "Blade 14 • lamina and veins",
+        "i": 1042,
+        "lamina_grid_interpolation_upper_device_px": 0.22293214686338012,
+        "legacy_signed_sample_gap_delta_px": -0.00030255689140613174,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 14 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.1282352822411151,
+        "support_max_device_px": 0.1065785888681946,
+        "symmetric_abs_sample_gap_delta_px": 0.002962872797437288
+      },
+      {
+        "actors": 1918,
+        "baseline_same_metric_gap_mm": 0.0006734961803329818,
+        "candidate_same_metric_gap_mm": 0.10675544738669458,
+        "donor": "Blade 12 • lamina and veins",
+        "i": 1043,
+        "lamina_grid_interpolation_upper_device_px": 0.19602029269861646,
+        "legacy_signed_sample_gap_delta_px": -0.0004590648917533148,
+        "omitted_original_role_label_still_in_source_slots": "Unfurl • indumentum",
+        "original_cap_vertex_ids": [
+          2719,
+          2730
+        ],
+        "retained_exact_role_aliases": [
+          "Blade 12 • chlorophyll to ochre",
+          "Petioles • olive",
+          "Midrib • pale sap"
+        ],
+        "source_node_proxy_upper_device_px": 0.15890020031069715,
+        "support_max_device_px": 0.14880831013887086,
+        "symmetric_abs_sample_gap_delta_px": 0.003201925738693879
+      }
+    ],
+    "render_color_or_shader": "none specified; original slots preserved only as identifiers",
+    "requires_exact_source_projection_and_rotation": true,
+    "unchanged_actor_bytes": "802a9f2cf151f706e7cc25b348696eeeb615433d9a6abd7c4172178230962e13",
+    "zoom_yaw_prohibited": true
+  },
+  "producer": {
+    "name": "make_f9825_autumn_far_delta.py",
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0",
+    "sha256": "c9a855263cb717cd04a023535946ba5345212ac32ffd1b5cdd10b470fccc13ce",
+    "zlib": "1.4"
+  },
+  "schema": "magnolia-profile-f9825-far-overlay-receipt-v1",
+  "scope": "static role/geometry presentation overlay; no rendered color, continuous surface, device or app result",
+  "source_commit": "5ec474c9de5c5de06da991272fffe43ef329b4bb",
+  "total_triangles": 5879031,
+  "verified_overlay_members": [
+    "mesh/1027/triangle_corner.i32",
+    "mesh/1027/triangle_face.i32",
+    "mesh/1028/triangle_corner.i32",
+    "mesh/1028/triangle_face.i32",
+    "mesh/1029/triangle_corner.i32",
+    "mesh/1029/triangle_face.i32",
+    "mesh/1030/triangle_corner.i32",
+    "mesh/1030/triangle_face.i32",
+    "mesh/1031/triangle_corner.i32",
+    "mesh/1031/triangle_face.i32",
+    "mesh/1032/triangle_corner.i32",
+    "mesh/1032/triangle_face.i32",
+    "mesh/1033/triangle_corner.i32",
+    "mesh/1033/triangle_face.i32",
+    "mesh/1034/triangle_corner.i32",
+    "mesh/1034/triangle_face.i32",
+    "mesh/1035/triangle_corner.i32",
+    "mesh/1035/triangle_face.i32",
+    "mesh/1036/triangle_corner.i32",
+    "mesh/1036/triangle_face.i32",
+    "mesh/1037/triangle_corner.i32",
+    "mesh/1037/triangle_face.i32",
+    "mesh/1038/triangle_corner.i32",
+    "mesh/1038/triangle_face.i32",
+    "mesh/1039/triangle_corner.i32",
+    "mesh/1039/triangle_face.i32",
+    "mesh/1040/triangle_corner.i32",
+    "mesh/1040/triangle_face.i32",
+    "mesh/1041/triangle_corner.i32",
+    "mesh/1041/triangle_face.i32",
+    "mesh/1042/triangle_corner.i32",
+    "mesh/1042/triangle_face.i32",
+    "mesh/1043/triangle_corner.i32",
+    "mesh/1043/triangle_face.i32",
+    "stage.json"
+  ],
+  "verified_unchanged_original_actor_bytes": "802a9f2cf151f706e7cc25b348696eeeb615433d9a6abd7c4172178230962e13"
+}
