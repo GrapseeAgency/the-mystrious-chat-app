@@ -1,0 +1,250 @@
+{
+  "camera_verification": {
+    "exact_prior_camera_world_optics_and_diagnostic_projection_match": true,
+    "original_full_camera": {
+      "name": "Grove • full profile",
+      "projection_matrix": [
+        0.527251660823822,
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        0.26753929257392883,
+        0.0,
+        -0.0,
+        0.0,
+        0.0,
+        -0.0020001998636871576,
+        -1.0001999139785767,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "raster": [
+        752,
+        1482
+      ],
+      "type": "ORTHO",
+      "world_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.8173850178718567,
+        0.0,
+        0.2756374478340149,
+        -0.9612616896629333,
+        -22.783672332763672,
+        0.0,
+        0.9612616896629333,
+        0.2756374478340149,
+        9.747594833374023,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "same_native_camera_historical_check": {
+      "authoritative_full_original_projection_source": "camera.projection_matrix; native calc at actual scene raster",
+      "authoritative_full_original_raster": [
+        752,
+        1482
+      ],
+      "historical_same_master_native_receipt_git_blob": "982d3ffcf2142b4df9f9d83d3a09b03d88d81169",
+      "original_optics": {
+        "clip_end": 1000.0,
+        "clip_start": 0.10000000149011612,
+        "lens": 50.0,
+        "ortho_scale": 7.4755377769470215,
+        "sensor_fit": "VERTICAL",
+        "sensor_height": 24.0,
+        "sensor_width": 36.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "type": "ORTHO"
+      },
+      "pixel_aspect": [
+        1.0,
+        1.0
+      ],
+      "separate_historical_diagnostic_projection_matrix": [
+        0.5271710157394409,
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        0.26753929257392883,
+        0.0,
+        -0.0,
+        0.0,
+        0.0,
+        -0.0020001998636871576,
+        -1.0001999139785767,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "separate_historical_diagnostic_raster": [
+        203,
+        400
+      ]
+    }
+  },
+  "complete_output": {
+    "bytes": 17684382,
+    "decoded_zip_bytes": 52256885,
+    "name": "f3770-R10-Profile.meshzip",
+    "sha256": "4ae3a0f15f1bf8cb93f76e0ce44aa0bb3905ac95624648f4fb4f56a624bac8b0"
+  },
+  "cross_stage": {
+    "no_age_interpolation_or_stage_reparenting": true,
+    "original_authored_camera": true,
+    "same_exact_root_world_matrix_and_coordinates_with_other_profile_stages": true
+  },
+  "exact_existing_capture_recipe": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/8edb1578aaafd81307c5b563ef94f032fca29319/assets/tree-birds/tree/reconstruction/studies/magnolia/r10-profile-f6250-exact-capture/capture_profile.py",
+  "native_capture": {
+    "elapsed_seconds": 41.8,
+    "engine": "Blender 4.3.2",
+    "min_host_available_kib": 4750172,
+    "original_bytes_and_metadata_unchanged": true,
+    "peak_rss_kib": 4077620,
+    "source_autoexecute": false
+  },
+  "original_f3770_camera_receipt": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/4709bc67335c366592a1f4e52416114308c2dc71/assets/tree-birds/tree/reconstruction/r11/magnolia/Visual/Profile-f3770.native.receipt.json",
+  "parts": [
+    {
+      "bytes": 1228800,
+      "name": "00-c55c9c7c00ac181e364869e65680261d6f215dd0c2aef59059b2ffbb2a6ad334.part",
+      "offset": 0,
+      "sha256": "c55c9c7c00ac181e364869e65680261d6f215dd0c2aef59059b2ffbb2a6ad334"
+    },
+    {
+      "bytes": 1228800,
+      "name": "01-10802db216497423c31ecc3f41262a8d7c71380a22b740531ff87ec7f78b0869.part",
+      "offset": 1228800,
+      "sha256": "10802db216497423c31ecc3f41262a8d7c71380a22b740531ff87ec7f78b0869"
+    },
+    {
+      "bytes": 1228800,
+      "name": "02-791e119c17dd1a028caa4254de75713af2c5aaa94a9136292146758c823f7e60.part",
+      "offset": 2457600,
+      "sha256": "791e119c17dd1a028caa4254de75713af2c5aaa94a9136292146758c823f7e60"
+    },
+    {
+      "bytes": 1228800,
+      "name": "03-817e72d82a88c2a77a6f980c4299c84a1ec81b15b791ae9c6c7214136989e951.part",
+      "offset": 3686400,
+      "sha256": "817e72d82a88c2a77a6f980c4299c84a1ec81b15b791ae9c6c7214136989e951"
+    },
+    {
+      "bytes": 1228800,
+      "name": "04-e35112a761cc89018d21c8c43993adb5c1ae5b6395f887bba9b597347baca202.part",
+      "offset": 4915200,
+      "sha256": "e35112a761cc89018d21c8c43993adb5c1ae5b6395f887bba9b597347baca202"
+    },
+    {
+      "bytes": 1228800,
+      "name": "05-6f8906aef03cef5dacdb7a4d0c64fc958f12a4d2943de833aeae00e26f71d93a.part",
+      "offset": 6144000,
+      "sha256": "6f8906aef03cef5dacdb7a4d0c64fc958f12a4d2943de833aeae00e26f71d93a"
+    },
+    {
+      "bytes": 1228800,
+      "name": "06-54f093d802cc63d14371301a5f490a3f2da2f5444d575c238d1af45d3d40be45.part",
+      "offset": 7372800,
+      "sha256": "54f093d802cc63d14371301a5f490a3f2da2f5444d575c238d1af45d3d40be45"
+    },
+    {
+      "bytes": 1228800,
+      "name": "07-2717ac7c54edf4a7388ae8abb660048a1fbc5fcaf4760f9c6660610b8d427c13.part",
+      "offset": 8601600,
+      "sha256": "2717ac7c54edf4a7388ae8abb660048a1fbc5fcaf4760f9c6660610b8d427c13"
+    },
+    {
+      "bytes": 1228800,
+      "name": "08-ac98fb43b955073c8923bbaa919846324b439af06361539bdc277c4d1b551535.part",
+      "offset": 9830400,
+      "sha256": "ac98fb43b955073c8923bbaa919846324b439af06361539bdc277c4d1b551535"
+    },
+    {
+      "bytes": 1228800,
+      "name": "09-97fa00563baf7bce0805a63e6aeba0fa68e3a228a55754b75ceb5f7976593092.part",
+      "offset": 11059200,
+      "sha256": "97fa00563baf7bce0805a63e6aeba0fa68e3a228a55754b75ceb5f7976593092"
+    },
+    {
+      "bytes": 1228800,
+      "name": "10-d0a7d1c62acce1691c977e256984b6d737aae147233ffcbf736e8b3c6244cd1d.part",
+      "offset": 12288000,
+      "sha256": "d0a7d1c62acce1691c977e256984b6d737aae147233ffcbf736e8b3c6244cd1d"
+    },
+    {
+      "bytes": 1228800,
+      "name": "11-9c00515f4e7a6ef097fe8ac9478b853027144c52b314464f56d22b2057b1a49d.part",
+      "offset": 13516800,
+      "sha256": "9c00515f4e7a6ef097fe8ac9478b853027144c52b314464f56d22b2057b1a49d"
+    },
+    {
+      "bytes": 1228800,
+      "name": "12-0cd8209fc85618efc143dd0329c18583bf754366d47934657aa9b89d644a8e53.part",
+      "offset": 14745600,
+      "sha256": "0cd8209fc85618efc143dd0329c18583bf754366d47934657aa9b89d644a8e53"
+    },
+    {
+      "bytes": 1228800,
+      "name": "13-702f3745b6d2a50c195f0b0f3c75817847d97cec6565141d5db26f75384eef11.part",
+      "offset": 15974400,
+      "sha256": "702f3745b6d2a50c195f0b0f3c75817847d97cec6565141d5db26f75384eef11"
+    },
+    {
+      "bytes": 481182,
+      "name": "14-4bae61690fc80d94e34a8e85e03416e220e454186fdbe0db8d41ded89a27873e.part",
+      "offset": 17203200,
+      "sha256": "4bae61690fc80d94e34a8e85e03416e220e454186fdbe0db8d41ded89a27873e"
+    }
+  ],
+  "schema": "magnolia-profile-exact-capture-parts-v1",
+  "scope": "Exact original Profile f3770 first-boughs viewport geometry. Native early floral parts are not whole-flower count. No authored camera change, LOD, native shader, render, app/device performance or growth playback.",
+  "source": {
+    "bytes": 103964138,
+    "camera": "Grove • full profile",
+    "commit": "e61e1e44f10e8cec011ff05e6fff7f66e6aea969",
+    "depsgraph": "VIEWPORT",
+    "frame": 3770,
+    "git_blob": "fe4bbe439e58b1a793a4e696d2ec31e64f81e1a4",
+    "scene": "04 • Anuxeve | Light-trained form",
+    "sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+    "stage": "juvenile"
+  },
+  "source_geometry": {
+    "counts_per_native_carrier": {
+      "(direct)": 1028,
+      "04 · Afterlight / annual floor record": 103,
+      "Profile / Early cups": 1034,
+      "Profile / Nursery flush": 2684,
+      "Profile / Young tips": 66
+    },
+    "direct_meshes": 1028,
+    "expanded_triangles": 35797968,
+    "expanded_triangles_per_native_carrier": {
+      "(direct)": 230880,
+      "04 · Afterlight / annual floor record": 1538202,
+      "Profile / Early cups": 1143792,
+      "Profile / Nursery flush": 32811900,
+      "Profile / Young tips": 73194
+    },
+    "native_instance_meshes": 3887,
+    "native_wood_owner_slots": 1016,
+    "original_early_floral_part_counts": {
+      "cup": 94,
+      "stamen": 94,
+      "tepal": 846
+    },
+    "original_uv_streams": 170,
+    "prototype_triangles": 674607,
+    "source_material_names": 96,
+    "unique_prototypes": 1209
+  }
+}
