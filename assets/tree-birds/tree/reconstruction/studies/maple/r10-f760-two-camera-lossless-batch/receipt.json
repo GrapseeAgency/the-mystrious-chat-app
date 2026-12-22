@@ -1,0 +1,63 @@
+{
+  "actor_count": 2189,
+  "original_prototypes": 880,
+  "instance_occurrences": 1349,
+  "prototype_vertices": 753172,
+  "instanced_or_direct_triangles": 5775518,
+  "unbatched_GLTF_per_occurrence_slot_draws": 4163,
+  "all_prototypes_instanced_draw_model_without_direct_batching": 1292,
+  "batched_draw_records": 549,
+  "draws_by_kind": {
+    "unbatched-original-prototype": 436,
+    "shared-instance-prototype": 110,
+    "batched-direct-cortex": 3
+  },
+  "direct_actors_in_cortex_batches": 746,
+  "exact_original_role_draws_audited": 4163,
+  "camera_pair_sha256": "9493d41fa17dbcd4a60b2d3a3d6c5e3f9e96aa6e4450cdc9cb3779f77819d82a",
+  "admitted_original_material_labels": 23,
+  "raw_packet_bytes": 31842605,
+  "raw_packet_sha256": "dc1b98783d6e6d70a8772cd3ef3c6ae285c48663270557c198b1bb43349135cc",
+  "gzip_bytes": 11787749,
+  "gzip_sha256": "6dfaf989c4ea48da7890c8276f1db11210baab2644cb65f3068263eecc8f389e",
+  "source_expansion_size": 78755797,
+  "sealed_source_bytes": 19823495,
+  "ordinary_GLTF_bytes_reference": 32362408,
+  "emitted_to_disk": false,
+  "not_a_renderer_bench_or_app_result": true,
+  "comparison_same_codec": {
+    "ordinary_glb_raw_bytes": 32362408,
+    "ordinary_glb_gzip_level_6_bytes": 11250185,
+    "ordinary_glb_gzip_level_6_sha256": "d36981a15bd556a99f6bc847afcc91bebf8f90ddd73088f823877657cf289a6d",
+    "reason": "same compression codec, level and source geometry; no baseline binary retained",
+    "measured_gpu_runtime": false
+  },
+  "hotspots": {
+    "reference_unique_proto_positions_normals_and_indices_bytes": 30055848,
+    "source_prototype_dominants": [
+      {
+        "source_name": "Acer | annual wood 4",
+        "native_role": "plant-wood",
+        "prototype_index": 728,
+        "normal_split_vertices": 222520,
+        "triangles": 425084,
+        "body_without_json_bytes": 10441488
+      },
+      {
+        "source_name": "Acer | annual wood 3",
+        "native_role": "plant-wood",
+        "prototype_index": 727,
+        "normal_split_vertices": 104840,
+        "triangles": 200616,
+        "body_without_json_bytes": 4923552
+      }
+    ],
+    "two_largest_share_of_reference_body": 0.5112163196992479
+  },
+  "durable_input": {
+    "repository": "GrapseeAgency/the-mystrious-chat-app",
+    "commit": "5ea358ea4032cbf1ee4624eb4f0b4992099045dc",
+    "path": "assets/tree-birds/tree/reconstruction/studies/maple/r10-pl-f760-established-archive",
+    "sealed_archive_sha256": "80971dc883ff1d15622cfad423a3d51f741cea1618dea7a69c1fedb33014d6c2"
+  }
+}
