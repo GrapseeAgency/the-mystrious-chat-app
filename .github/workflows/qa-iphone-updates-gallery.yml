@@ -1,0 +1,131 @@
+name: Check sequential Updates photos on the exact iPhone review build
+on:
+  push:
+    branches: ['qa/iphone-updates-gallery-20261222']
+    paths: ['.github/workflows/qa-iphone-updates-gallery.yml']
+permissions:
+  contents: read
+concurrency:
+  group: qa-iphone-updates-gallery-20261222
+  cancel-in-progress: false
+jobs:
+  photos:
+    if: ${{ github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/qa/iphone-updates-gallery-20261222' && github.run_attempt == 1 }}
+    runs-on: macos-15-intel
+    timeout-minutes: 70
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+      BASE: 3e81125a05e88ba2c90c3c3b0742c9642b372f40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Read only the specific launcher and synthetic QA inputs
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: launcher
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            qa/iphone-gallery-20261222
+      - name: Read the detached published iPhone review source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 3e81125a05e88ba2c90c3c3b0742c9642b372f40
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            apps/ios
+            apps/shared
+            services/anuxeve/emoji
+      - name: Check ancestry, scoped files and exact product trees
+        run: |
+          set -euo pipefail
+          test "$GITHUB_EVENT_NAME" = push
+          test "$(git -C launcher rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C launcher rev-parse HEAD^)" = "$BASE"
+          test "$(git -C source rev-parse HEAD)" = "$BASE"
+          test "$(git -C source rev-parse HEAD:apps/ios)" = f39205c37c92a4e65b56768ea111e188ffa2f6f0
+          test "$(git -C source rev-parse HEAD:apps/shared)" = ee52f87859a2358f2245f4de32f4ee42d266f4fb
+          test "$(git -C source rev-parse HEAD:services/anuxeve/emoji)" = aa733629d027cad23a579cbb4370fd9265d676f6
+          test -z "$(git -C launcher status --porcelain)" && test -z "$(git -C source status --porcelain)"
+          python3 - <<'PY'
+          import subprocess,pathlib
+          q='qa/iphone-gallery-20261222'
+          expected={'SequentialUpdatesPhotoTests.swift','seed_updates_inventory.py','prepare_updates_photo_simulator.py','extract.py','run-one.sh','capsule.sha256'}
+          files={p.name for p in pathlib.Path('launcher',q).iterdir() if p.is_file() and not p.is_symlink()}
+          assert files==expected
+          names=set(subprocess.check_output(['git','-C','launcher','diff','--name-only','HEAD^','HEAD'],text=True).splitlines())
+          assert names=={'.github/workflows/qa-iphone-updates-gallery.yml'}|{q+'/'+s for s in files},names
+          PY
+          C="$GITHUB_WORKSPACE/launcher/qa/iphone-gallery-20261222"
+          ( cd "$C"; printf '%s  capsule.sha256\n' '71e801610e6b15c0352bbd65064abf4dd8da04d1c4bece3c6a49eee19cf06c88' | shasum -a 256 -c -; shasum -a 256 -c capsule.sha256 )
+          test "$(git -C source hash-object apps/ios/Pulse/Features/Updates/UpdatesReaderView.swift)" = ffd8d1f78d48d534b4d169792c10c4e947c30621
+          test ! -e source/apps/ios/PulseReferenceUITests/SequentialUpdatesPhotoTests.swift
+          cp "$C/SequentialUpdatesPhotoTests.swift" source/apps/ios/PulseReferenceUITests/
+          (cd source; python3 "$C/seed_updates_inventory.py")
+          test "$(git -C source diff --name-only)" = apps/ios/Pulse/Core/Support/PulseUpdatesFixture.swift
+          test "$(git -C source hash-object apps/ios/Pulse/Core/Support/PulseUpdatesFixture.swift)" = dabf625cc28ef1df3c0f95bb1dba4740c08f246d
+          test "$(git -C source ls-files --others --exclude-standard)" = apps/ios/PulseReferenceUITests/SequentialUpdatesPhotoTests.swift
+          test "$(xcrun --sdk iphonesimulator --show-sdk-version)" = 18.5
+          xcodebuild -version
+      - name: Generate project and build only the Debug app and its UI test target
+        working-directory: source/apps/ios
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 'https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.artifactbundle.zip' -o "$RUNNER_TEMP/xcodegen.zip"
+          echo "ff0f326038509375ba0406181d6c3c395250c0a451e0a4cf4e7f918a6ee27529  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen"
+          "$RUNNER_TEMP/xcodegen/xcodegen.artifactbundle/xcodegen-2.49.1-macosx/bin/xcodegen" generate
+          if ! xcodebuild -project Pulse.xcodeproj -scheme PulseReferenceEvidence -configuration Debug \
+              -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/Derived" \
+              -parallel-testing-enabled NO SWIFT_COMPILATION_MODE=singlefile COMPILER_INDEX_STORE_ENABLE=NO \
+              CODE_SIGNING_ALLOWED=NO build-for-testing > "$RUNNER_TEMP/gallery-build.log" 2>&1; then
+            echo "::error::The exact iPhone review target or its test bundle failed to build"
+            grep -m 12 -E ':[0-9]+:[0-9]+: error:' "$RUNNER_TEMP/gallery-build.log" || true
+            exit 1
+          fi
+      - name: Prove both inline decoded photos on their own post
+        id: inline
+        continue-on-error: true
+        run: bash launcher/qa/iphone-gallery-20261222/run-one.sh inline
+      - name: Prove both full-screen decoded photos independently
+        id: full
+        continue-on-error: true
+        run: bash launcher/qa/iphone-gallery-20261222/run-one.sh full
+      - name: Allow only successful native screenshot pairs
+        id: select
+        if: ${{ always() && (steps.inline.outcome == 'success' || steps.full.outcome == 'success') }}
+        env:
+          INLINE: ${{ steps.inline.outcome }}
+          FULL: ${{ steps.full.outcome }}
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/evidence"; out="$RUNNER_TEMP/approved-gallery"; mkdir -m 700 "$out"
+          if [[ "$INLINE" = success ]]; then
+            cp "$d/inline-13a-inline-indigo.png" "$d/inline-13b-inline-rose.png" "$out/"
+          fi
+          if [[ "$FULL" = success ]]; then
+            cp "$d/full-14a-full-indigo.png" "$d/full-14b-full-rose.png" "$out/"
+          fi
+          shasum -a 256 "$out"/*.png
+      - name: Upload only unmodified named emulator originals
+        if: ${{ always() && steps.select.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: iphone16-18.5-qa-gallery-${{ github.run_id }}
+          path: ${{ runner.temp }}/approved-gallery/*.png
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 0
+      - name: Report any missing route even if another route produced PNGs
+        if: ${{ always() }}
+        env:
+          INLINE: ${{ steps.inline.outcome }}
+          FULL: ${{ steps.full.outcome }}
+        run: |
+          printf 'iPhone 16 / iOS 18.5 simulator; inline=%s full=%s\n' "$INLINE" "$FULL"
+          test "$INLINE" = success && test "$FULL" = success
