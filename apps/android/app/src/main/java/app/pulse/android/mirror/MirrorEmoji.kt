@@ -353,12 +353,19 @@ internal fun MirrorEmojiText(
     lineHeight: TextUnit = TextUnit.Unspecified,
     fontWeight: FontWeight? = null,
     fontStyle: androidx.compose.ui.text.font.FontStyle? = null,
+    style: androidx.compose.ui.text.TextStyle? = null,
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,
 ) {
     val annotated = remember(text) { buildAnnotatedString { appendMirrorEmoji(text) } }
+    val size = when {
+        !fontSize.isUnspecified -> fontSize
+        style != null && !style.fontSize.isUnspecified -> style.fontSize
+        else -> 14.sp
+    }
     Text(annotated, modifier, color = color, fontSize = fontSize, lineHeight = lineHeight, fontWeight = fontWeight,
-        fontStyle = fontStyle, maxLines = maxLines, overflow = overflow, inlineContent = rememberMirrorEmojiInline(if (fontSize.isUnspecified) 14.sp else fontSize))
+        fontStyle = fontStyle, style = style, maxLines = maxLines, overflow = overflow,
+        inlineContent = rememberMirrorEmojiInline(size))
 }
 
 /** A message that is only emoji, sent large like every chat app does. */

@@ -717,7 +717,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
       Text("This goes to " + report.destination.title + ". No logs or screenshots are attached.")
       if(!canConfirmMessages)Text("Reconnect and load support before sending.")
       Text(report.subject,style=MaterialTheme.typography.titleSmall)
-      Text(report.body,style=MaterialTheme.typography.bodyMedium)
+      MirrorEmojiText(report.body,style=MaterialTheme.typography.bodyMedium)
      }
     },
     confirmButton={TextButton(enabled=!busy&&canConfirmMessages&&available(report.destination),onClick={issueReview=null;submit("create",report)}){Text("Send issue report")}},

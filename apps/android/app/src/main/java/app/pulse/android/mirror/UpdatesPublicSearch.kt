@@ -76,9 +76,9 @@ internal fun UpdatesPublicSearch(reader:PulseRepository,onClose:()->Unit) {
                 TextButton(onClick={fetch(intent,trail)}){Text("Back to results")}
                 val note=page?.items?.singleOrNull()
                 if(note!=null){LazyColumn(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(10.dp)){item{Text(note.author.name,fontWeight=FontWeight.SemiBold)}
-                    if(note.body.isNotEmpty())item{Text(note.body)}
+                    if(note.body.isNotEmpty())item{MirrorEmojiText(note.body)}
                     if(note.media.isNotEmpty())item{ReaderMedia(reader,note.media)}
-                    note.original?.let{o->item{Text("Quoted · "+o.author.name,fontWeight=FontWeight.SemiBold);Text(o.body)}}
+                    note.original?.let{o->item{Text("Quoted · "+o.author.name,fontWeight=FontWeight.SemiBold);MirrorEmojiText(o.body)}}
                     if(note.originalUnavailable)item{Text("Original update unavailable.",style=MaterialTheme.typography.bodySmall)}
                 }}
                 if(!busy && note==null)TextButton(onClick={fetch(intent,trail,opened)}){Text("Check again")}
@@ -88,7 +88,7 @@ internal fun UpdatesPublicSearch(reader:PulseRepository,onClose:()->Unit) {
                 LazyColumn(Modifier.weight(1f)){items(rows?.items.orEmpty(),key={it.id}){note->
                     TextButton(onClick={fetch(intent,trail,note.id)},modifier=Modifier.fillMaxWidth(),contentPadding=PaddingValues(vertical=8.dp)){
                         Column(Modifier.fillMaxWidth()){Text(note.author.name,fontWeight=FontWeight.SemiBold)
-                            Text(note.body.ifEmpty{if(note.kind=="quote")"Quoted update" else "Media update"},maxLines=3,overflow=TextOverflow.Ellipsis)}
+                            MirrorEmojiText(note.body.ifEmpty{if(note.kind=="quote")"Quoted update" else "Media update"},maxLines=3,overflow=TextOverflow.Ellipsis)}
                     };HorizontalDivider()
                 }}
                 Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){

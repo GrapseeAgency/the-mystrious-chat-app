@@ -431,7 +431,7 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
                     items(queue?.cases.orEmpty(), key = { it.messageId }) { report ->
                         Column {
                             Text(report.name, style = MaterialTheme.typography.titleSmall)
-                            Text(report.body)
+                            MirrorEmojiText(report.body)
                             Text(report.reasons.joinToString(", ") { communityReportLabel(it) },
                                 style = MaterialTheme.typography.labelSmall, color = BotanicalChrome.muted)
                             if (report.recommendation.isNotEmpty()) {
@@ -470,7 +470,7 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
                             Text(mention.name, style = MaterialTheme.typography.labelMedium)
                             if (mention.priority) Text("Priority mention", style = MaterialTheme.typography.labelSmall,
                                 color = BotanicalChrome.accent)
-                            Text(mention.body)
+                            MirrorEmojiText(mention.body)
                         }
                     }
                     if (!page?.next.isNullOrEmpty()) item {
@@ -550,7 +550,7 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
                     items(chat.asReversed(), key = { it.id }) { message ->
                         Column {
                             Text(message.name, style = MaterialTheme.typography.labelMedium)
-                            Text(message.body)
+                            MirrorEmojiText(message.body)
                             if (signed.reportsAvailable && message.senderId != signed.ownerId) {
                                 TextButton(enabled = !busy, onClick = { reportReason = "spam"; reportTarget = message.id }) {
                                     Text("Report message")

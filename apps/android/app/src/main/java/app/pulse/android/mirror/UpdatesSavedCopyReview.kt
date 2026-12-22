@@ -38,7 +38,7 @@ internal fun UpdatesSavedCopyReview(reader:PulseRepository,onClose:()->Unit,onAb
             if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
             if(entry!=null){
                 Text(if(entry.audience=="public")"Audience: Public" else "Audience: Connections",style=MaterialTheme.typography.labelMedium)
-                Text(entry.body.ifEmpty{"No draft text"})
+                MirrorEmojiText(entry.body.ifEmpty{"No draft text"})
                 if(!entry.language.isNullOrEmpty())Text("Language: "+entry.language)
                 if(!entry.topics.isNullOrEmpty())Text("Topics: "+entry.topics.orEmpty().joinToString())
                 entry.media.orEmpty().forEachIndexed{i,m->

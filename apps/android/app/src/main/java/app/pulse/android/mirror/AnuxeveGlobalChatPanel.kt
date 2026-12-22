@@ -468,7 +468,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String,canP
         if(stamp!=null)Text(stamp,style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         if(m.id==confirmedPost && m.authorId==owner)
          Text("Your confirmed post",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary)
-        Text(m.content,style=MaterialTheme.typography.bodyMedium)
+        MirrorEmojiText(m.content,style=MaterialTheme.typography.bodyMedium)
         if(m.authorId!=owner)TextButton(onClick={
          val live=freshPage()
          if(working==null&&live!=null&&live.joined&&!live.suspended&&live.messages.any { it.id==m.id&&it.authorId!=owner })

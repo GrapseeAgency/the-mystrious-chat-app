@@ -70,9 +70,9 @@ internal fun UpdatesFocusedReplyView(reader:PulseRepository,target:UpdateSavedRe
                 message?.let{v->item{Text(v)}}
                 proof?.let{c->
                     item{Text("In reply to "+c.parent.author.name,fontWeight=FontWeight.SemiBold)
-                        if(c.parent.body.isNotEmpty())Text(c.parent.body+if(c.parent.hasMore)"…" else "",style=MaterialTheme.typography.bodySmall);HorizontalDivider()}
+                        if(c.parent.body.isNotEmpty())MirrorEmojiText(c.parent.body+if(c.parent.hasMore)"…" else "",style=MaterialTheme.typography.bodySmall);HorizontalDivider()}
                     item{Text(if(isSaved)"Saved reply" else "From someone you follow",style=MaterialTheme.typography.labelSmall);Text(c.reply.author.name,fontWeight=FontWeight.SemiBold)
-                        if(c.reply.body.isNotEmpty())Text(c.reply.body)}
+                        if(c.reply.body.isNotEmpty())MirrorEmojiText(c.reply.body)}
                     if(c.reply.media.isNotEmpty())item{ReaderMedia(reader,c.reply.media)}
                     item{TextButton(onClick=all){Text("All replies")}}
                 }

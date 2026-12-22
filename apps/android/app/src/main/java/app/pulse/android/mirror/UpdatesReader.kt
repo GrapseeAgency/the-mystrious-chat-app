@@ -466,12 +466,12 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
         Column(Modifier.fillMaxWidth().padding(horizontal=textInset)) {
         val body = if(n.kind=="repost") n.original?.body.orEmpty() else n.body
         val end = if(body.codePointCount(0,body.length)>220) body.offsetByCodePoints(0,220) else body.length
-        if(body.isNotEmpty()) Text(if(!more && end<body.length) body.substring(0,end)+"…" else body,style=MaterialTheme.typography.bodyLarge)
+        if(body.isNotEmpty()) MirrorEmojiText(if(!more && end<body.length) body.substring(0,end)+"…" else body,style=MaterialTheme.typography.bodyLarge)
         if(end<body.length) TextButton(onClick={more=!more}){Text(if(more)"Show less" else "Read more")}
         if(n.kind=="quote") {
             n.original?.let { original->
                 Text(original.author.name,fontWeight=FontWeight.Bold)
-                if(original.body.isNotEmpty())Text(original.body+if(original.truncated)"…" else "")
+                if(original.body.isNotEmpty())MirrorEmojiText(original.body+if(original.truncated)"…" else "")
                 TextButton(onClick={quote(UpdateQuoteTarget(n.id,original.id,library))},enabled=canAct){Text("Open original")}
             }
                 ?: Text("Original unavailable",style=MaterialTheme.typography.bodySmall)
@@ -507,7 +507,7 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
                 MirrorLucideIcon("LCornerDownRight",quiet,Modifier.padding(top=3.dp).size(13.dp));Spacer(Modifier.width(7.dp))
                 Column {
                     Row{Text(r.name,fontWeight=FontWeight.Bold,style=MaterialTheme.typography.labelMedium); Text(" replied",style=MaterialTheme.typography.labelMedium,color=quiet)}
-                    Text(r.body.ifEmpty{if(r.mediaCount>0)"Media reply" else ""}+(if(r.hasMoreText)"…" else ""),style=MaterialTheme.typography.bodyMedium)
+                    MirrorEmojiText(r.body.ifEmpty{if(r.mediaCount>0)"Media reply" else ""}+(if(r.hasMoreText)"…" else ""),style=MaterialTheme.typography.bodyMedium)
                 }
             }
         }}
@@ -669,11 +669,11 @@ private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(Re
                 page?.let{p->
                     LazyColumn(Modifier.weight(1f,fill=false)){item{
                         Text("In reply to "+p.parent.author.name,style=MaterialTheme.typography.labelLarge,fontWeight=FontWeight.SemiBold)
-                        if(p.parent.body.isNotEmpty())Text(p.parent.body+if(p.parent.hasMore)"…" else "",style=MaterialTheme.typography.bodySmall)
+                        if(p.parent.body.isNotEmpty())MirrorEmojiText(p.parent.body+if(p.parent.hasMore)"…" else "",style=MaterialTheme.typography.bodySmall)
                         HorizontalDivider()
                     };if(p.items.isEmpty())item{Text("No replies you can see on this page.")}
                     items(p.items,key={it.id}){note->Column(Modifier.fillMaxWidth().padding(vertical=8.dp)){
-                        Text(note.author.name,fontWeight=FontWeight.Bold);if(note.body.isNotEmpty())Text(note.body)
+                        Text(note.author.name,fontWeight=FontWeight.Bold);if(note.body.isNotEmpty())MirrorEmojiText(note.body)
                         if(note.media.isNotEmpty())ReaderMedia(reader,note.media)
                         ReplyLibraryControl(reader,UpdateSavedReplyTarget(root,note.id),note.saved){status->saveNotice=status;refresh++}
                         if(note.author.id==reader.viewerId)TextButton(onClick={onManage(note)}){Text("Manage your reply")}

@@ -35,7 +35,7 @@ internal fun UpdatesQuotedOriginal(reader:PulseRepository,target:UpdateQuoteTarg
                 if(current!=null){
                     Text(current.author.name,fontWeight=FontWeight.Bold)
                     Text(if(current.audience=="public")"Public" else "Connections",style=MaterialTheme.typography.labelSmall)
-                    if(current.body.isNotEmpty())Text(current.body)
+                    if(current.body.isNotEmpty())MirrorEmojiText(current.body)
                     if(current.media.isNotEmpty())ReaderMedia(reader,current.media)
                 }else if(failed){Text("The original could not be confirmed. No saved copy is shown.")
                     TextButton(onClick={retry++}){Text("Check again")}}

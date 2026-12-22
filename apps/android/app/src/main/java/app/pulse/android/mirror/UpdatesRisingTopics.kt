@@ -83,13 +83,13 @@ internal fun UpdatesRisingTopics(reader:PulseRepository,onBack:()->Unit){
                         items(p.items,key={it.id}){v->
                             TextButton(onClick={opened=v.id},modifier=Modifier.fillMaxWidth(),contentPadding=PaddingValues(vertical=8.dp)){
                                 Column(Modifier.fillMaxWidth()){Text(v.author.name,fontWeight=FontWeight.SemiBold)
-                                    Text(v.body.ifEmpty{"Media update"},maxLines=3,overflow=TextOverflow.Ellipsis)}
+                                    MirrorEmojiText(v.body.ifEmpty{"Media update"},maxLines=3,overflow=TextOverflow.Ellipsis)}
                             };HorizontalDivider()
                         }
                         p.next?.let{next->item{TextButton(onClick={trail=(trail+next).takeLast(32)}){Text("Older updates")}}}
                     }else p.items.singleOrNull()?.let{v->
                         item{Text(v.author.name,fontWeight=FontWeight.SemiBold)}
-                        if(v.body.isNotEmpty())item{Text(v.body)}
+                        if(v.body.isNotEmpty())item{MirrorEmojiText(v.body)}
                         if(v.media.isNotEmpty())item{ReaderMedia(reader,v.media)}
                     }
                 }

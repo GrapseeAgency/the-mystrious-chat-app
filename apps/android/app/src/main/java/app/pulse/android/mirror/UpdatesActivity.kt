@@ -136,12 +136,12 @@ private fun ActivityEvidence(reader:PulseRepository,row:UpdateActivityEvent,back
 @Composable
 private fun ActivityContent(reader:PulseRepository,note:UpdateNote,showQuote:Boolean){
     Column(Modifier.fillMaxWidth().padding(vertical=6.dp),verticalArrangement=Arrangement.spacedBy(5.dp)){
-        if(note.body.isNotEmpty())Text(note.body)
+        if(note.body.isNotEmpty())MirrorEmojiText(note.body)
         if(note.media.isNotEmpty())ReaderMedia(reader,note.media)
         if(showQuote && note.kind=="quote"){
             val original=note.original
             if(original==null)Text("Original unavailable.",style=MaterialTheme.typography.bodySmall)
-            else {Text(original.author.name,fontWeight=FontWeight.Bold);if(original.body.isNotEmpty())Text(original.body)}
+            else {Text(original.author.name,fontWeight=FontWeight.Bold);if(original.body.isNotEmpty())MirrorEmojiText(original.body)}
         }
     }
 }
