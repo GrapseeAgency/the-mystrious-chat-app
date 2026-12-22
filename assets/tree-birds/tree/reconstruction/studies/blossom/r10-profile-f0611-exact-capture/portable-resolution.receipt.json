@@ -1,0 +1,60 @@
+{
+  "schema": "yoshino-f0611-portable-resolution-receipt-v1",
+  "scope": "Verified exact eligible evaluated viewport mesh data at an original R10 sample; no render, native material appearance, topology weld, interpolation, animation, or app.",
+  "original_r10": {
+    "git_commit": "466d4ace97822c9538bf83e893dc6c7911159b8d",
+    "sha256": "8261639dea8499390d9a2de2b04109e5b2cb45891a07164632e462376375f203",
+    "unchanged": true,
+    "scene": "Fork / Portrait",
+    "view_layer": "ViewLayer",
+    "frame": 611,
+    "subframe": 0,
+    "is_timeline_marker": false,
+    "prior_phase_anchor": [606, "Season 07 • bud break"],
+    "following_marker": [652, "Season 07 • leaf crown"]
+  },
+  "published_exact_f1": {
+    "git_commit": "a8185018a4140b3b8b73adbbbca7e8da0434d332",
+    "manifest_git_blob": "486e72a6fc5f8bc02cf07748b761c666530c6068",
+    "manifest_sha256": "f5ee9631a99e1987b93295e782260085db3aec035de1d8a710921f23a380fe1f",
+    "archive_sha256": "a4a5c87cebc0c3dc6493072483e45ac3e3e8f82d5ad5d9e8cf47de7762fa3eef",
+    "part_count": 37
+  },
+  "camera": {
+    "name": "Profile | 390 × 844",
+    "effective_pixels": [390, 844],
+    "exactly_equal_f1_f611_including_world_and_projection_matrices": true,
+    "original_metric_scale_length": 1.0,
+    "same_identity_trunk_transform": true
+  },
+  "component_manifest_sha256": "41f22993651676da0fd257025994cff322ab07e88bd71acc4c1fe5af8ea35378",
+  "component_manifest_bytes": 1641706,
+  "packed_pool_sha256": "07ccaadd59c93f7c45ad12f0e07b13354b1d94563f881b883a2dd92675518e4c",
+  "ordered_logical_sha256": "3ccb5734b587a8b4c6b6eea2e5a04b7aac15cacc7c603e64746780e6d83a5a5d",
+  "new_part_count": 17,
+  "new_physical_part_bytes": 20844086,
+  "new_decoded_bytes": 60656094,
+  "resolved_logical_bytes": 175592430,
+  "logical_member_count": 9826,
+  "predecessor_f1_references": 536,
+  "previous_f611_references": 7794,
+  "novel_component_entries": 1496,
+  "roster": {"direct_mesh": 2024, "native_instance_mesh": 402, "distinct_mesh_prototypes": 1632},
+  "source_roles_nonexclusive": {
+    "original bird/rig named actor; not visibility evidence": 1,
+    "original nursery forks": 1,
+    "original trunk": 1,
+    "original woody collection": 1503,
+    "original young-crown actor/carrier": 12,
+    "unclassified original scene source; no role inferred": 910
+  },
+  "direct_growth_witnesses": {
+    "Nurse wood | annual extension and release": {"mesh": 1593, "positive_evaluated_local_polygon": 0, "area": 2.742791139098699e-06},
+    "Scion | extending apical tip": {"mesh": 1503, "positive_evaluated_local_polygon": 0, "area": 2.3439512006007135e-05},
+    "TRUNK": {"mesh": 0, "positive_evaluated_local_polygon": 0, "area": 4.6702552936039865e-05},
+    "Yoshino | first leader integration": {"mesh": 1504, "positive_evaluated_local_polygon": 0, "area": 1.152418462879723e-06}
+  },
+  "retained_helper": {"original_object": "Icosphere", "occurrence": "direct", "raster_visibility_verified": false},
+  "resolver_sha256": "04adf26fe5a2156249b1f7785d200269eb9a5806fe409ca2ae8c9bd422aaed45",
+  "portable_verify_only_passed": true
+}
