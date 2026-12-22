@@ -1,0 +1,28 @@
+{
+  "artifact": "Yoshino-R11-Detached-Closed-Bud-and-Corymb.glb",
+  "bytes": 201068,
+  "no_cameras_materials_or_animations": true,
+  "original_editable_donor_sha256": "2ec7dd06b154f0d3cb705c2e6d74857ec69c2670f9d2c3542895303a97014fd9",
+  "original_local_xyz_and_polygon_rings_exact_after_binary_decode": true,
+  "scenes": [
+    {
+      "bank": "B | Rosy bud templates",
+      "draw_triangles": 222,
+      "index": 0,
+      "original_polygons": 108,
+      "original_vertices": 135,
+      "template": "Closed bud 0"
+    },
+    {
+      "bank": "C | Pedicel and flower templates",
+      "draw_triangles": 10598,
+      "index": 8,
+      "original_polygons": 5024,
+      "original_vertices": 5707,
+      "template": "Cluster 08 | 2 flowers"
+    }
+  ],
+  "scope": "Detached geometry transport. No host seat, evaluated pose, physical unit calibration, visual or native shader parity.",
+  "sha256": "1071cf7c271644dd5a78329c33dee79c349be289d8ef95a604d37fec9b49c85d",
+  "validation_scope": "Direct GLB container/accessor/scene/ring roundtrip; not an external viewer or Khronos validation run."
+}
