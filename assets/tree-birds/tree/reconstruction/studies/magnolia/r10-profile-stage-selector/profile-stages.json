@@ -332,16 +332,96 @@
       "status": "exact-source-published"
     },
     "first-boughs": {
-      "evidence_only": {
-        "commit": "4709bc67335c366592a1f4e52416114308c2dc71",
-        "git_blob": "982d3ffcf2142b4df9f9d83d3a09b03d88d81169",
-        "path": "assets/tree-birds/tree/reconstruction/r11/magnolia/Visual/Profile-f3770.native.receipt.json",
-        "scope": "Previously rendered original Profile camera frame; do not substitute this receipt, image, or Orchard slice for evaluated Profile geometry."
+      "absolute_age_years": null,
+      "archive": {
+        "actor_rows_sha256": "20a271d658b508c42b6dcd5fd979e375eaac11a7dcf76042aef1f541a2d3e1ae",
+        "bytes": 17684382,
+        "commit": "d67271c5caa92878af6646f9ed4c08c8661db50e",
+        "decoded_zip_bytes": 52256885,
+        "manifest_git_blob": "c73def3137d891b0ba24805031c1cd0a757bfda5",
+        "name": "f3770-R10-Profile.meshzip",
+        "path": "assets/tree-birds/tree/reconstruction/studies/magnolia/r10-profile-f3770-exact-capture",
+        "sha256": "4ae3a0f15f1bf8cb93f76e0ce44aa0bb3905ac95624648f4fb4f56a624bac8b0"
       },
+      "authored_reference_day": null,
+      "camera": {
+        "name": "Grove • full profile",
+        "projection_matrix": [
+          0.527251660823822,
+          0.0,
+          0.0,
+          -0.0,
+          0.0,
+          0.26753929257392883,
+          0.0,
+          -0.0,
+          0.0,
+          0.0,
+          -0.0020001998636871576,
+          -1.0001999139785767,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "raster": [
+          752,
+          1482
+        ],
+        "type": "ORTHO",
+        "world_matrix": [
+          1.0,
+          0.0,
+          0.0,
+          -0.8173850178718567,
+          0.0,
+          0.2756374478340149,
+          -0.9612616896629333,
+          -22.783672332763672,
+          0.0,
+          0.9612616896629333,
+          0.2756374478340149,
+          9.747594833374023,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "camera_sha256": "ddf632fb08b7dac1efd5a57a4623f3af76c2a9fcd3a3453c0adc80a551735b7f",
+      "exact_actor_count": 4915,
+      "expanded_source_triangles": 35797968,
+      "fixed_view_source_geometry_admission": "canonical-offline-only-exceeds-6500000",
       "frame": 3770,
       "label": "Juvenile first boughs",
-      "next": "One exact same-master Profile f3770 offline evaluation and immutable geometry/camera/ownership archive, only with a separate run grant.",
-      "status": "unavailable-exact-stage-geometry"
+      "optional_far_overlay": {
+        "allowed_members": [
+          "mesh/1028/triangle_corner.i32",
+          "mesh/1028/triangle_face.i32",
+          "mesh/1029/triangle_corner.i32",
+          "mesh/1029/triangle_face.i32",
+          "stage.json"
+        ],
+        "archive": {
+          "bytes": 101976,
+          "commit": "30c31701f9b13bb3b3672472e22d1d1665dd4e56",
+          "path": "assets/tree-birds/tree/reconstruction/studies/magnolia/r10-profile-f3770-exact-capture/Fixed-Camera-Far-Delta/f3770-far-camera.delta.zip",
+          "receipt_git_blob": "7065ae58f5bb07cf11b8170abc9f76fb10ef4798",
+          "sha256": "b7f016bd79ab8bf6f0e2f5dc8f00a6ea7f0b47d420902811640bd96d081f5bac"
+        },
+        "camera_locked": true,
+        "expanded_triangles": 4949414,
+        "is_not_automatic_fallback": true,
+        "max_css_height": 168,
+        "max_device_pixel_ratio": 2,
+        "mode": "f3770-fixed-camera-stipule-index-delta-v1",
+        "omissions": "Only two exact-source stipule prototypes simplified; original roles, basal geometry, early cups, wood, actors and terrain are retained.",
+        "requires_canonical_archive_sha256": "4ae3a0f15f1bf8cb93f76e0ce44aa0bb3905ac95624648f4fb4f56a624bac8b0",
+        "yaw_zoom_pan_disabled": true
+      },
+      "phase": "authored growth sample",
+      "source_root_sha256": "e64f66502dc6238d0919695e1fe8382d9089564dbb6c173f16f068019a04c500",
+      "status": "exact-source-published"
     },
     "first-wood": {
       "absolute_age_years": null,

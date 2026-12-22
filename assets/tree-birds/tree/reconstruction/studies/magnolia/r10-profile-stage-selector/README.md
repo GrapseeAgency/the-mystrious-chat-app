@@ -5,7 +5,7 @@ Use this catalog to select a real separate geometry sample of the **same** origi
 | Track | Choice | Geometry status |
 |---|---|---|
 | Growth | First-wood sapling f1258 | Canonical original; below triangle ceiling |
-| Growth | First boughs f3770 | Original evidence exists; exact stage geometry not captured |
+| Growth | First boughs f3770 | Canonical original, optional published fixed-camera far overlay |
 | Growth | Growing crown f6250 | Canonical original, optional published fixed-camera far overlay |
 | Adult season | Dormant adult f9564 | Canonical original; below triangle ceiling |
 | Adult season | Spring bloom f9615 | Prior appearance evidence only here; exact public geometry publication held |
@@ -23,4 +23,4 @@ python3 select_profile_stage.py adult-autumn --mode fixed-overlay --base f9825-R
   --overlay f9825-far-camera.delta.zip --bind-original-fixed-view --height-css 168 --dpr 2
 ```
 
-The selector validates or describes, never draws, downloads, or changes the app. The trusted catalog schema and immutable file SHA are pinned in its source. The next missing genuine early deliverable is f3770 on the same original Profile scene, not another Orchard sample; only a separately approved exact source capture can make that a geometry choice.
+The selector validates or describes, never draws, downloads, or changes the app. The trusted catalog schema and immutable file SHA are pinned in its source. First boughs f3770 uses the same original Profile scene, not Orchard. The optional published far overlay changes only two verified stipule index streams and requires the original f3770 camera. Exact early cups and actor positions remain. Spring is still unavailable as exact public geometry.
