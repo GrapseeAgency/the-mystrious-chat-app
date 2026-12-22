@@ -30,7 +30,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           path: launcher
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
           sparse-checkout: |
             .github/workflows
@@ -53,7 +53,9 @@ jobs:
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
           test "$(git -C launcher rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git -C launcher rev-parse HEAD^)" = 541d51c15580b53bba964b7094edba1f9832deb1
+          test "$(git -C launcher rev-parse HEAD^)" = 9bbcce1cbfa39976bdbb6e2a6012ac94f9781522
+          test "$(git -C launcher rev-parse HEAD~2)" = 541d51c15580b53bba964b7094edba1f9832deb1
+          test "$(git -C launcher diff --name-only HEAD^ HEAD)" = .github/workflows/anuxeve-enriched-demo.yml
           test "$(git -C source rev-parse 'HEAD^{tree}')" = c8e3cdaa7df198a5f74f4def68b52a1f97617e9b
           test -z "$(git -C launcher status --porcelain)"
           input="$GITHUB_WORKSPACE/launcher/qa/anuxeve-enriched-preview"
@@ -65,7 +67,7 @@ jobs:
           names=set(p.name for p in d.iterdir())
           expected={"AndroidManifest.xml","Probe.java","WindowProof.java","entry-accounts.patch","enriched-fixture.patch","responsive-preview.patch","run-proof.sh","sealed-dependencies.json","source-lock.json","stage.py","capsule.sha256"}
           assert names==expected, (names^expected)
-          changes=set(subprocess.check_output(["git","-C","launcher","diff","--name-only","HEAD^","HEAD"],text=True).splitlines())
+          changes=set(subprocess.check_output(["git","-C","launcher","diff","--name-only","HEAD~2","HEAD"],text=True).splitlines())
           assert changes=={".github/workflows/anuxeve-enriched-demo.yml"}|{"qa/anuxeve-enriched-preview/"+f for f in expected}, changes
           PY
           (
@@ -93,6 +95,12 @@ jobs:
           "$mgr" --install 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0'
           cat > "$RUNNER_TEMP/anuxeve-ksp.init.gradle" <<'GRADLE_INIT'
           settingsEvaluated { settings ->
+              settings.pluginManagement.resolutionStrategy.eachPlugin { details ->
+                  if (details.requested.id.id == "com.google.devtools.ksp" &&
+                      details.requested.version == "2.0.21-1.0.28") {
+                      details.useModule("com.google.devtools.ksp:symbol-processing-gradle-plugin:2.0.21-1.0.28")
+                  }
+              }
               settings.pluginManagement.repositories {
                   exclusiveContent {
                       forRepository { maven { name = "CanonicalKspCentral"; url = uri("https://repo.maven.apache.org/maven2/") } }
