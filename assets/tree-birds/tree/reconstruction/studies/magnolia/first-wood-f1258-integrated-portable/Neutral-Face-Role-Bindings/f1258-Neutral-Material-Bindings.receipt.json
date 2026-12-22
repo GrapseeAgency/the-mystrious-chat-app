@@ -1,0 +1,72 @@
+{
+  "derived_glb_bytes": 1444548,
+  "derived_glb_sha256": "acfa4be95e35bed1a5a59f1325b9d104d5e4bd9bd9dd33b9346bfcfa0c201140",
+  "native_shader_transferred": false,
+  "new_vertex_count": 0,
+  "original_face_roles": {
+    "half_a": {
+      "index_role_offsets_bytes": [
+        0,
+        31968,
+        48924,
+        64746
+      ],
+      "native_role_faces": [
+        2664,
+        1884,
+        1758,
+        900
+      ],
+      "portable_role_triangles": [
+        5328,
+        2826,
+        2637,
+        1350
+      ],
+      "primitive_source_roles": [
+        "Velvet / tawny stipule",
+        "Velvet / honey",
+        "Velvet / silver",
+        "Velvet / dusk"
+      ],
+      "source_role_sha256": "2416218f5a0607250e35f70af169f10e8e3089c1d9af9435aa1ef35b01ad4fb5"
+    },
+    "half_b": {
+      "index_role_offsets_bytes": [
+        0,
+        31968,
+        49194,
+        65574
+      ],
+      "native_role_faces": [
+        2664,
+        1914,
+        1820,
+        920
+      ],
+      "portable_role_triangles": [
+        5328,
+        2871,
+        2730,
+        1380
+      ],
+      "primitive_source_roles": [
+        "Velvet / tawny stipule",
+        "Velvet / honey",
+        "Velvet / silver",
+        "Velvet / dusk"
+      ],
+      "source_role_sha256": "8892d2b515705d9052f672b25b8f81d968bfbbc66ba0714f29268e058df5b228"
+    }
+  },
+  "primitive_counts_stem_halfA_halfB_grade": [
+    1,
+    4,
+    4,
+    1
+  ],
+  "scope": "Uniform neutral placeholder materials; actual archived role mapping. No viewer, render, runtime or framing changes.",
+  "source_binary_buffer_and_derivative_bytes": 1431976,
+  "source_integrated_glb_sha256": "88b2478237be08421d35c5c3021205138ff30141470729c1395f4f468d74c342",
+  "synthetic_color_claim": false
+}
