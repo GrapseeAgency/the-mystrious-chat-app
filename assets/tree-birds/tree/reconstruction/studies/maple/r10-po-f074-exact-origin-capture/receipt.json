@@ -1,0 +1,175 @@
+{
+  "scope": "Original R10 PO f74 portrait-selected evaluated living seedling meshes plus separately identified subgrade roots, no render or application claim.",
+  "original": {
+    "repository": "GrapseeAgency/the-mystrious-chat-app",
+    "commit": "c18a4c6a02b887535bb15e695cc252eaa9f68a58",
+    "path": "assets/tree-birds/tree/reconstruction/r10/maple/Master/Maple-Where-the-Toes-Hold-R10-Rebuilt.blend",
+    "bytes": 104018052,
+    "git_blob_sha1": "b4e754d25074a98c1b771c52f695ebe97e05486c",
+    "sha256": "6f0cb704f9a9e36c4ec14cfac36fa57bee022b578bcfd5ada8077f1d9c0304c3",
+    "decoded_sha256": "857ad1d7c23b806a9f525d31c26477829df9764e84c37cb5e7a26a5a52385953",
+    "unchanged_before_after_native": true
+  },
+  "author_authority": {
+    "guide": "Still Under the Sky | Start here",
+    "guide_sha256": "28d70d4528b481c73ee867d7048d435e5e7667e7c34e8c76cd448eb6347ad4d0",
+    "ledger": "Still Under the Sky | Witness ledger",
+    "ledger_sha256": "9be4d9716ad7dacd6a5ffa4a7e19c72fcbcd1a9fc2581c584aa64928d008bd8f",
+    "applied_opt_in_in_process_only": true,
+    "native_camera_neighbors_in_author_ledger": [
+      66,
+      89
+    ]
+  },
+  "pose": {
+    "scene": "Maple | Where the Wing Fell · origin",
+    "view_layer": "Whole origin portrait",
+    "frame": 74,
+    "timeline_marker": "Cotyledons in the light",
+    "depsgraph": "VIEWPORT",
+    "camera": {
+      "name": "Still Under the Sky | PO · From the seed in portrait · 390 ×",
+      "projection_matrix": [
+        23.88582992553711,
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        11.037290573120117,
+        0.0,
+        -0.0,
+        0.0,
+        0.0,
+        -0.007142908405512571,
+        -1.0000144243240356,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "raster": [
+        390,
+        844
+      ],
+      "type": "ORTHO",
+      "world_matrix": [
+        0.9986295104026794,
+        -0.026945073157548904,
+        0.0448666475713253,
+        0.09298648685216904,
+        0.052335962653160095,
+        0.5141423940658569,
+        -0.856106698513031,
+        -1.7233699560165405,
+        7.608690566485166e-09,
+        0.8572815656661987,
+        0.514847993850708,
+        1.081571340560913,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "coordinates": {
+      "basis": "Blender/native XYZ z-up",
+      "matrix_layout": "row-major",
+      "origin": "shared exact Blender origin-scene world zero, not a newly inferred root collar",
+      "renderer_basis_adapter": "(x,y,z)->(x,z,-y); do not rescale individual stages",
+      "units": "m"
+    }
+  },
+  "native_run": {
+    "blender": "4.3.2",
+    "blender_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "elapsed_s": 27.96,
+    "peak_VmHWM_kib": 2245292,
+    "minimum_host_MemAvailable_kib": 6341124,
+    "fresh_host_MemAvailable_kib": 8866896
+  },
+  "mesh": {
+    "direct_original_actors": 12,
+    "distinct_evaluated_mesh_buffers": 12,
+    "instanced_actors": 0,
+    "vertices": 1474,
+    "triangles": 2900,
+    "roles": {
+      "foliage": 2,
+      "growing-tip": 1,
+      "inherited-shaft": 1,
+      "subgrade-root": 8
+    },
+    "named_actors": [
+      "Where the Wing Fell | Inherited shaft 1c73bbb2b483902c68e1709e",
+      "Where the Wing Fell | Seed leaf on the left",
+      "Where the Wing Fell | Seed leaf on the right",
+      "Where the Wing Fell | The primary root",
+      "Where the Wing Fell | Side root 00",
+      "Where the Wing Fell | Side root 01",
+      "Where the Wing Fell | Side root 02",
+      "Where the Wing Fell | Side root 03",
+      "Where the Wing Fell | Side root 04",
+      "Where the Wing Fell | Side root 05",
+      "Where the Wing Fell | Side root 06",
+      "The Living Tip | Actual plumule above the early shoot"
+    ],
+    "original_material_slot_labels": [
+      "The Living Tip | Green tip with red tender margins",
+      "Where the Wing Fell | Cortex | fine juvenile grain; no mature f",
+      "Where the Wing Fell | Pale new root with reddish collar",
+      "Where the Wing Fell | Seed leaves from green to ochre"
+    ],
+    "above_grade_bounds_m": [
+      [
+        -0.017989490181207657,
+        -0.007623670622706413,
+        1.1549790542630944e-05
+      ],
+      [
+        0.019091609865427017,
+        0.007753247395157814,
+        0.08886323869228363
+      ]
+    ],
+    "above_grade_conservative_camera_ndc": [
+      [
+        -0.5022872090339661,
+        -0.4350050985813141,
+        -0.9858002066612244
+      ],
+      [
+        0.40143436193466187,
+        0.41312649846076965,
+        -0.9854609370231628
+      ]
+    ],
+    "zip_members": 74,
+    "expanded_bytes": 186780,
+    "offline_readback": "CRC, full membership, declared stream SHA256, stream widths, topology indices, face slot bounds and actor rows passed.",
+    "phenology": "No true-leaf blade or stalk was present in the selected frame iterator; the plumule was."
+  },
+  "files": {
+    "f074-R10-PO-Origin.meshzip": {
+      "bytes": 75255,
+      "sha256": "b372ce16ae31647adf5bc1883cd5b530763039b6e5874daa3533a970de7d63e7",
+      "git_blob_sha1": "270caac92b5ecd61a8efe3cdb3cd75b1ed57e399"
+    },
+    "capture_maple_r10_po_f074.py": {
+      "bytes": 17974,
+      "sha256": "5882ae0bb9df75ce73c3908eab22434b808334379b7b21868c657597b19d96d2",
+      "git_blob_sha1": "5a11692bd4e1523379fb06cae051c032efbec9d1"
+    },
+    "guard_maple_r10_po_f074.py": {
+      "bytes": 5018,
+      "sha256": "1ef70a1f30691e6f557c9a9de9649c4297984885c5a3f4f7d2844bcce0ddefe3",
+      "git_blob_sha1": "9b1076357a7f526c0000bd64e215d84ac48fdd66"
+    }
+  },
+  "not_established": [
+    "render, pixel occlusion or application integration",
+    "soil or roots contact",
+    "measured mounted mesh intersections",
+    "render-level or shader parity",
+    "inter-study growth continuity"
+  ]
+}
