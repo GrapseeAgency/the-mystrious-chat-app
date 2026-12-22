@@ -1,0 +1,121 @@
+{
+  "application_scope": "Exact full viewport capture at this stage is a source artifact, not an accepted mobile geometry budget. No interpolation, app integration or seasonal mount claim.",
+  "complete_output": {
+    "bytes": 15546949,
+    "decoded_zip_bytes": 44108324,
+    "name": "f6250-R10-Profile.meshzip",
+    "sha256": "28db0287a3d520e91961e70ceb408c0bb9c11c0f97def452f102c1895e6293ac"
+  },
+  "material_scope": "Actual per-face material indices and effective object/data original slot names. No native shader graph, textures, lights or rendering.",
+  "observed_capture": {
+    "blender": "4.3.2",
+    "direct_meshes": 1029,
+    "native_instance_meshes": 5262,
+    "original_slot_names": 87,
+    "original_source_autoexec": false,
+    "original_source_unchanged": true,
+    "original_wood_owners": 1016,
+    "prototype_triangles": 560307,
+    "render_triangles_with_all_instances": 61144119,
+    "triangles_per_native_carrier": {
+      "(direct)": 269780,
+      "04 · Afterlight / annual floor record": 2135562,
+      "P / Bud • winter casing": 184094,
+      "Profile / Nursery flush": 58353954,
+      "Profile / Young tips": 200729
+    },
+    "unique_prototypes": 1059
+  },
+  "parts": [
+    {
+      "bytes": 1228800,
+      "name": "00-9f28780573e5768972f6178aea1ad4dc93c5c5e77f14d31af884519a89dcfd0e.part",
+      "offset": 0,
+      "sha256": "9f28780573e5768972f6178aea1ad4dc93c5c5e77f14d31af884519a89dcfd0e"
+    },
+    {
+      "bytes": 1228800,
+      "name": "01-3fba9e22496f4663012517f4e4704573fc027806aaad2ef79ddb2ee391e77438.part",
+      "offset": 1228800,
+      "sha256": "3fba9e22496f4663012517f4e4704573fc027806aaad2ef79ddb2ee391e77438"
+    },
+    {
+      "bytes": 1228800,
+      "name": "02-7a60bdc403721882c362d803b723a1570290ccafa1fc6ee63cfcb230f389b956.part",
+      "offset": 2457600,
+      "sha256": "7a60bdc403721882c362d803b723a1570290ccafa1fc6ee63cfcb230f389b956"
+    },
+    {
+      "bytes": 1228800,
+      "name": "03-b0b6a5c08e1432e89a26db824b2e00f53e00d89a8357861684bc08236d4dc30d.part",
+      "offset": 3686400,
+      "sha256": "b0b6a5c08e1432e89a26db824b2e00f53e00d89a8357861684bc08236d4dc30d"
+    },
+    {
+      "bytes": 1228800,
+      "name": "04-c23b069d07ad4a8fb4507ccec4e3db72bb274c622eb0412b27d60ce5e53ec7dc.part",
+      "offset": 4915200,
+      "sha256": "c23b069d07ad4a8fb4507ccec4e3db72bb274c622eb0412b27d60ce5e53ec7dc"
+    },
+    {
+      "bytes": 1228800,
+      "name": "05-d59b2358244af84790f712f0f9e714c0a2b8dacb975151b12614b5fd3f2119e8.part",
+      "offset": 6144000,
+      "sha256": "d59b2358244af84790f712f0f9e714c0a2b8dacb975151b12614b5fd3f2119e8"
+    },
+    {
+      "bytes": 1228800,
+      "name": "06-ba261b698f4aced97acea4547c7625178df14f985e66aae8550c30183b77876a.part",
+      "offset": 7372800,
+      "sha256": "ba261b698f4aced97acea4547c7625178df14f985e66aae8550c30183b77876a"
+    },
+    {
+      "bytes": 1228800,
+      "name": "07-c94f14c50b796a7cee517702a92b1b3752b8bd864e275c4417e130dd4052fbf9.part",
+      "offset": 8601600,
+      "sha256": "c94f14c50b796a7cee517702a92b1b3752b8bd864e275c4417e130dd4052fbf9"
+    },
+    {
+      "bytes": 1228800,
+      "name": "08-d7315eeda2e81ee55178ff495cbe15e63dcabbfbd449b85d09dd0f10e89c7a2e.part",
+      "offset": 9830400,
+      "sha256": "d7315eeda2e81ee55178ff495cbe15e63dcabbfbd449b85d09dd0f10e89c7a2e"
+    },
+    {
+      "bytes": 1228800,
+      "name": "09-a379c4924040714952ed0b422d574418d0752b636a5c373af51ec78351023ea0.part",
+      "offset": 11059200,
+      "sha256": "a379c4924040714952ed0b422d574418d0752b636a5c373af51ec78351023ea0"
+    },
+    {
+      "bytes": 1228800,
+      "name": "10-a23b7d9a1fcc4ab7b52da2c495fe8361512299ef7163af81fa61f99db4aca825.part",
+      "offset": 12288000,
+      "sha256": "a23b7d9a1fcc4ab7b52da2c495fe8361512299ef7163af81fa61f99db4aca825"
+    },
+    {
+      "bytes": 1228800,
+      "name": "11-67932287b246cef8b6d2c7bdd93c5ccc7570fffb5f7c25c27895af68338fc09a.part",
+      "offset": 13516800,
+      "sha256": "67932287b246cef8b6d2c7bdd93c5ccc7570fffb5f7c25c27895af68338fc09a"
+    },
+    {
+      "bytes": 801349,
+      "name": "12-98f60d235b2a11ead9f518afe415b1672429307f979c0cfba72d3a8ee0ba5345.part",
+      "offset": 14745600,
+      "sha256": "98f60d235b2a11ead9f518afe415b1672429307f979c0cfba72d3a8ee0ba5345"
+    }
+  ],
+  "schema": "magnolia-profile-exact-capture-parts-v1",
+  "source": {
+    "bytes": 103964138,
+    "camera": "Grove • full profile",
+    "commit": "e61e1e44f10e8cec011ff05e6fff7f66e6aea969",
+    "depsgraph": "VIEWPORT",
+    "frame": 6250,
+    "git_blob": "fe4bbe439e58b1a793a4e696d2ec31e64f81e1a4",
+    "scene": "04 • Anuxeve | Light-trained form",
+    "sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+    "stage": "growing-crown"
+  }
+}
