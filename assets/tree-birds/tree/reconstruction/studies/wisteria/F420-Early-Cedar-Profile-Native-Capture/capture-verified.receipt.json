@@ -1,0 +1,87 @@
+{
+  "air_gap_m": 0.031909234943011455,
+  "authored_curve_self_mesh_pairs": 8,
+  "decoded_bytes": 30603119,
+  "exact_source_counts": {
+    "c": 1045646,
+    "f": 261961,
+    "t": 521724,
+    "v": 302505
+  },
+  "frame": 420,
+  "inspection_camera": "Fujidana · matched front",
+  "native_margin_px_left_bottom_right_top": [
+    26.177945137023926,
+    53.3155632019043,
+    56.09270095825195,
+    37.766571044921875
+  ],
+  "per_placement_used_slot_buckets": 837,
+  "raster": [
+    390,
+    640
+  ],
+  "scope": "Exact captured f420 evaluated viewport geometry, not a GLB/render/app. Triangle-slot buckets are payload partitions, not renderer draw calls. Zero-area original evaluated rows (if any) stay present. Studio sweep rays are contextual only; no field soil, attachment/contact, authored-material renderer parity or new guide.",
+  "source_first_hits": {
+    "A · arm4": 3,
+    "A · stem": 16,
+    "Fujidana · cedar upright 1.1": 283,
+    "Fujidana · cedar upright 2.1": 278,
+    "Fujidana · long mortised header 1": 178,
+    "Fujidana · long mortised header 2": 43
+  },
+  "source_leaf_hits_by_shoulder": {
+    "0": 36,
+    "1": 40,
+    "2": 11,
+    "3": 30,
+    "4": 27
+  },
+  "source_master_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "source_recipe_sha256": {
+    "capture_wisteria_whole_profile_f420_self_component_exact.py": "1f287cf883ff8776dbf17eb58da959ebbd033227d72e2a3b1cef3caa924617cc",
+    "f420-authored-carrier-closure.json": "a6f6d32e8926d4414e96d4568fc6c33d831017183f2054194044f3895e12c980",
+    "f420-exact-fibre-source-witness.json": "3e7093e5776e0f56b91c89eb69a8685de38e1a2363b002fdf56be881c36fc9e1",
+    "f420-exact-scene-role-manifest.json": "085d75ad3a5ae4c7c14f3d1cbcb873aadac4d543adeea7a4c0d7adcd68712342"
+  },
+  "studio_sweep_first_hits": 6851,
+  "triangle_rows_by_original_material": {
+    "01 · Fibrous grey bark": 2568,
+    "02 · Raised cord": 5290,
+    "03 · Cinnamon spur": 7396,
+    "05 · Bud scales": 9386,
+    "06 · Chlorophyll → straw · individual timing": 158032,
+    "07 · Leaf midrib": 128822,
+    "Fujidana · grey wet fieldstone": 1016,
+    "Fujidana · rain-dark cedar": 2808,
+    "Fujidana · soft weathered palm fibre": 480,
+    "Fujidana · split cedar end": 648,
+    "Fushi · Cinnamon over living wood": 47712,
+    "Fuyume • Bundle centres": 495,
+    "Fuyume • Exposed pad": 590,
+    "Fuyume • Fine red seam": 660,
+    "Fuyume • Lower scale": 420,
+    "Fuyume • New green": 795,
+    "Fuyume • Outer scale": 840,
+    "Fuyume • Pale fold": 245,
+    "Fuyume • Rolled margin": 270,
+    "Fuyume • Shoulder": 525,
+    "Fuyume • Three interrupted veins": 210,
+    "Fuyume • sap through silvered grain": 1612,
+    "Fuyume • tender cane aging into wood": 1856,
+    "Kihada · green arm becomes grey bark": 3656,
+    "Kihada · green sidewood becomes cinnamon": 8424,
+    "Kioku • exposed growth": 928,
+    "Kioku • late band": 464,
+    "Kioku • pith": 1144,
+    "Kioku • sap through silvered grain": 119512,
+    "Nebari • pale growing ends, older rootwood": 14920
+  },
+  "unique_evaluated_mesh_banks": 477,
+  "unique_source_placements": 477,
+  "used_material_roles": 30,
+  "zero_area_evaluated_triangle_rows_retained": 85,
+  "zip_bytes": 11933091,
+  "zip_members": 2872,
+  "zip_sha256": "523ad49c40d19ecb848be7f825a208d865e69e69d8284d1389e92d3361b4c1fb"
+}

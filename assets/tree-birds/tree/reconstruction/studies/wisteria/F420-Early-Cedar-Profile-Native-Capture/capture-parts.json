@@ -1,0 +1,58 @@
+{
+  "archive": "Wisteria-f420-Early-Cedar-Profile.meshzip",
+  "bytes": 11933091,
+  "maximum_part_bytes": 1228800,
+  "parts": [
+    {
+      "bytes": 1228800,
+      "path": "f420-meshzip.part00",
+      "sha256": "7d8abda8f3c647fcebe5d48a2832d8fa87620ea0fffd068ed9e15e69133c6eb2"
+    },
+    {
+      "bytes": 1228800,
+      "path": "f420-meshzip.part01",
+      "sha256": "ef48a5927aff5f6d15a3a92c83b9648024c9f889c6c79b047ea2ea3a025ae0d8"
+    },
+    {
+      "bytes": 1228800,
+      "path": "f420-meshzip.part02",
+      "sha256": "3754c690a3ccb60be131dbeee9a9a64ffb0e421ac0a94819fbb4917aa26aad3e"
+    },
+    {
+      "bytes": 1228800,
+      "path": "f420-meshzip.part03",
+      "sha256": "e4093a1a95ebc0ad802abb70940e58095098e12ac02f9a37a6880d3a529792c9"
+    },
+    {
+      "bytes": 1228800,
+      "path": "f420-meshzip.part04",
+      "sha256": "355fcc3a3db07282c184a5bebac5cf972b1f79363bbd88d0ef9a245672457397"
+    },
+    {
+      "bytes": 1228800,
+      "path": "f420-meshzip.part05",
+      "sha256": "0818427f735b30c71afa7acdfdf35dc586c9e41a459a365e3c4635286606d709"
+    },
+    {
+      "bytes": 1228800,
+      "path": "f420-meshzip.part06",
+      "sha256": "5a4b27dbe6f224c0055d18f5d1352f324fd4b7c3e7e4948d198c7337312bcf77"
+    },
+    {
+      "bytes": 1228800,
+      "path": "f420-meshzip.part07",
+      "sha256": "163cfd8a31f2fdb7347d65d0a3db352749f897e99d01352e4eb205836defd9a7"
+    },
+    {
+      "bytes": 1228800,
+      "path": "f420-meshzip.part08",
+      "sha256": "a1ad8290aee4d20e66c69176f5c16b3a99cd055ccd2373702758104b5da6c85b"
+    },
+    {
+      "bytes": 873891,
+      "path": "f420-meshzip.part09",
+      "sha256": "593b10d55b4eccd72d26e6448d91b59177d2fdc1e482873fb34ba1577ed1058a"
+    }
+  ],
+  "sha256": "523ad49c40d19ecb848be7f825a208d865e69e69d8284d1389e92d3361b4c1fb"
+}
