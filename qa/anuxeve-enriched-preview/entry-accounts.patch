@@ -1,0 +1,513 @@
+--- a/apps/android/app/src/main/java/app/pulse/android/MainActivity.kt
++++ b/apps/android/app/src/main/java/app/pulse/android/MainActivity.kt
+@@ -614,7 +614,10 @@
+     val accountFlow = remember(repository) { repository.observeAccountRepository() }
+     val boundAccount by accountFlow.collectAsStateWithLifecycle(initialValue = repository.boundToCurrentAccount())
+     val accountEpoch = boundAccount.attachmentSessionKey()
+-    val accountReady = !viewerId.isNullOrBlank() && boundAccount.viewerId == viewerId && accountEpoch != null
++    val referenceQaDemo = session.referenceQaDemo
++    val demoOpenError by session.demoOpenError.collectAsStateWithLifecycle()
++    val accountReady = !viewerId.isNullOrBlank() && boundAccount.viewerId == viewerId && accountEpoch != null &&
++        (!referenceQaDemo || viewerId?.let(OfflineDemoMode::referenceAccount) != null)
+     // Cold-start race guard (R54): PulseApplication applies the stored gateway
+     // asynchronously - if composition lands first, re-apply the persisted base
+     // here so the native mirror mounts with the gateway on the very first launch.
+@@ -797,6 +800,18 @@
+                     // the session (PulseEndpoints + prefs persistence).
+                     onApplyServerBase = { base -> session.setServerBase(base) },
+                 )
++            } else if (!accountReady && referenceQaDemo) {
++                val shownDemoOwner = viewerId
++                StartupAccountPanel(
++                    modifier = Modifier.align(Alignment.Center),
++                    loadingTitle = "Opening your demo account…",
++                    errorTitle = "Couldn't open your demo account",
++                    error = demoOpenError,
++                    actionLabel = "Retry",
++                    onAction = session::retryReferenceQaAccount,
++                    alternateActionLabel = "Back to demo accounts",
++                    onAlternateAction = { session.leaveShownReferenceQaAccount(shownDemoOwner, accountEpoch) },
++                )
+             } else if (!accountReady) {
+                 StartupAccountPanel(
+                     modifier = Modifier.align(Alignment.Center),
+@@ -989,6 +1004,8 @@
+     actionLabel: String,
+     onAction: () -> Unit,
+     modifier: Modifier = Modifier,
++    alternateActionLabel: String? = null,
++    onAlternateAction: (() -> Unit)? = null,
+ ) {
+     val colors = MaterialTheme.colorScheme
+     val shape = RoundedCornerShape(pulseAuthoredChromeDp(24f))
+@@ -1042,6 +1059,10 @@
+                 onClick = onAction,
+                 modifier = Modifier.heightIn(min = 48.dp),
+             ) { Text(actionLabel, color = colors.primary) }
++            if (alternateActionLabel != null && onAlternateAction != null) {
++                androidx.compose.material3.TextButton(onClick = onAlternateAction,
++                    modifier = Modifier.heightIn(min = 48.dp)) { Text(alternateActionLabel) }
++            }
+         }
+     }
+ }
+--- a/apps/android/app/src/main/java/app/pulse/android/SessionViewModel.kt
++++ b/apps/android/app/src/main/java/app/pulse/android/SessionViewModel.kt
+@@ -55,7 +55,9 @@
+                 else if (!userBase.isNullOrBlank()) PulseEndpoints.applyBase(userBase)
+                 else manifestEndpoints.applyPersisted()
+                 sessionTokenStore.load()
+-                secureSessionStore.load()?.let { vaultJson ->
++                // The opt-in demo has one atomic claim and checks the exact
++                // sealed viewer at attachment. Do not run legacy reconstruction.
++                if (!referenceQaDemo) secureSessionStore.load()?.let { vaultJson ->
+                     val vault = PulseJson.decodeFromString(SessionVault.serializer(), vaultJson)
+                     if (vault.viewerId != null && prefs.viewerId.first() == null) {
+                         prefs.setViewer(vault.viewerId, vault.viewerName, vault.viewerColor)
+@@ -190,27 +192,46 @@
+     private val _demoOpenError = MutableStateFlow<String?>(null)
+     internal val demoOpenError = _demoOpenError.asStateFlow()
+ 
+-    internal fun enterOfflineDemo() {
+-        if (!OfflineDemoMode.enabled || !hydrated.value || _demoOpening.value || viewerId.value != null) return
++    internal val referenceQaDemo: Boolean
++        get() = OfflineDemoMode.enabled && BuildConfig.DEBUG && BuildConfig.PULSE_REFERENCE_QA &&
++            appContext.packageName == "app.pulse.chat.demo.debug" &&
++            appContext.checkCallingOrSelfPermission(android.Manifest.permission.INTERNET) ==
++                android.content.pm.PackageManager.PERMISSION_DENIED
++
++    internal fun enterOfflineDemo(selectedId: String? = null) {
++        if (!OfflineDemoMode.enabled || !hydrated.value || _demoOpening.value || signingOut ||
++            viewerId.value != null || (BuildConfig.PULSE_REFERENCE_QA && !referenceQaDemo)) return
+         _demoOpening.value = true
+         _demoOpenError.value = null
+         viewModelScope.launch {
+             try {
+-                if (prefs.viewerId.first() != null) return@launch
+-                val person = OfflineDemoMode.prepare(appContext)
+-                if (BuildConfig.PULSE_REFERENCE_QA) {
+-                    // In the opt-in, INTERNET-less demo package only. Install a
+-                    // synthetic local identity before the mirror keys; otherwise
+-                    // first draft-worker endpoint lookup migrates away those keys.
+-                    // Refuse any occupied vault, including an unreadable one.
+-                    check(secureSessionStore.saveIfUnclaimed(PulseJson.encodeToString(SessionVault.serializer(),
+-                        SessionVault(viewerId = person.id, viewerName = person.name, viewerColor = person.color))))
++                if (prefs.viewerId.first() != null) {
++                    _demoOpenError.value = "A local account is already selected. Reopen the demo to continue."
++                    return@launch
+                 }
+-                sessionTokenStore.clear()
+-                PulseEndpoints.applyBase(null)
+-                prefs.setServerBase(null)
+-                prefs.setViewer(person.id, person.name, person.color)
+-                repo.start(person.id)
++                val person = try {
++                    OfflineDemoMode.prepare(appContext, selectedId)
++                } catch (cancelled: CancellationException) {
++                    throw cancelled
++                } catch (_: Exception) {
++                    _demoOpenError.value = "Could not load the offline sample data. Try again."
++                    return@launch
++                }
++                if (referenceQaDemo) {
++                    check(PulseEndpoints.gatewayHttpUrl.isBlank() && sessionTokenStore.cached == null &&
++                        !sessionTokenStore.invalidated.value)
++                    if (!secureSessionStore.claimUnclaimedOfflineReviewIdentity(person.id, person.name, person.color)) {
++                        _demoOpenError.value = "The demo cannot replace a saved account. Reopen the demo to continue it."
++                        return@launch
++                    }
++                    openReferenceQaAccount(person.id)
++                } else {
++                    sessionTokenStore.clear()
++                    PulseEndpoints.applyBase(null)
++                    prefs.setServerBase(null)
++                    prefs.setViewer(person.id, person.name, person.color)
++                    repo.start(person.id)
++                }
+             } catch (cancelled: CancellationException) {
+                 throw cancelled
+             } catch (_: Exception) {
+@@ -221,6 +242,71 @@
+         }
+     }
+ 
++    /** Entry and cold boot use the same checked operation. No network sign-in or push. */
++    private suspend fun openReferenceQaAccount(owner: String) {
++        check(referenceQaDemo && OfflineDemoMode.referenceAccount(owner) != null &&
++            PulseEndpoints.gatewayHttpUrl.isBlank() && sessionTokenStore.cached == null &&
++            !sessionTokenStore.invalidated.value && prefs.viewerId.first() == owner &&
++            secureSessionStore.ownsOfflineReviewIdentity(owner))
++        repo.start(owner)
++        val bound = repo.boundToCurrentAccount()
++        check(bound.viewerId == owner && bound.attachmentSessionKey() != null)
++    }
++
++    private fun startSavedReferenceQaAccount(owner: String) {
++        if (!referenceQaDemo || signingOut || _demoOpening.value) return
++        _demoOpenError.value = null
++        _demoOpening.value = true
++        viewModelScope.launch {
++            try {
++                openReferenceQaAccount(owner)
++            } catch (cancelled: CancellationException) {
++                throw cancelled
++            } catch (_: Exception) {
++                _demoOpenError.value = "Could not attach the selected demo account. Retry without deleting your sample data."
++            } finally {
++                _demoOpening.value = false
++            }
++        }
++    }
++
++    internal fun retryReferenceQaAccount() {
++        viewerId.value?.let(::startSavedReferenceQaAccount)
++    }
++
++    /** A deliberate exit keeps that identity's separate Room file and never opens another identity. */
++    internal fun leaveShownReferenceQaAccount(owner: String?, shownEpoch: String?) {
++        if (owner == null || viewerId.value != owner || !referenceQaDemo || signingOut ||
++            _demoOpening.value || OfflineDemoMode.referenceAccount(owner) == null) return
++        val original = repo.boundToCurrentAccount()
++        if (original.attachmentSessionKey() != shownEpoch) return
++        signingOut = true
++        viewModelScope.launch {
++            try {
++                check(PulseEndpoints.gatewayHttpUrl.isBlank() && sessionTokenStore.cached == null &&
++                    prefs.viewerId.first() == owner && secureSessionStore.ownsOfflineReviewIdentity(owner))
++                val current = repo.boundToCurrentAccount()
++                check(current.viewerId == original.viewerId && current.attachmentSessionKey() == shownEpoch)
++                // Retire atomically by exact owner and null credential. A refusal
++                // must not stop a valid binding. Then detach on this same dispatcher
++                // while chooser/retry actions are held by signingOut.
++                check(sessionTokenStore.forgetIdentity(owner, null))
++                repo.stop()
++                OutboxWorker.cancel(appContext)
++                _demoOpenError.value = null
++                _sessionNotice.value = null
++            } catch (cancelled: CancellationException) {
++                throw cancelled
++            } catch (_: Exception) {
++                val reason = "Could not leave this demo account. No other account was opened."
++                _demoOpenError.value = reason
++                _sessionNotice.value = reason
++            } finally {
++                signingOut = false
++            }
++        }
++    }
++
+     fun chooseViewer(id: String, name: String, color: String? = null) {
+         viewModelScope.launch {
+             // Identity switch - the old identity's credential must not ride along.
+@@ -237,10 +323,14 @@
+ 
+     /** Explicit sign-out: try the exact server credential before clearing this
+      * device. No bearer is kept around as an offline retirement job. */
+-    fun signOutCurrent() = retireViewer(tryRemote = true)
++    fun signOutCurrent() {
++        if (!referenceQaDemo) retireViewer(tryRemote = true)
++    }
+ 
+     /** A confirmed-invalid credential needs only local cleanup. */
+-    fun forgetViewer() = retireViewer(tryRemote = false)
++    fun forgetViewer() {
++        if (!referenceQaDemo) retireViewer(tryRemote = false)
++    }
+ 
+     private fun retireViewer(tryRemote: Boolean) {
+         if (signingOut) return
+@@ -281,6 +371,13 @@
+     }
+ 
+     fun bootstrap(viewerId: String?) {
++        if (referenceQaDemo) {
++            if (viewerId == null) {
++                // Initial/off-boarding composition may lag behind the atomic viewer claim.
++                if (!_demoOpening.value && !signingOut && this.viewerId.value == null) repo.stop()
++            } else startSavedReferenceQaAccount(viewerId)
++            return
++        }
+         if (viewerId == null) repo.stop() else {
+             repo.start(viewerId)
+             // Every UI boot binds the stored FCM token to the signed-in
+--- a/apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineDemoMode.kt
++++ b/apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineDemoMode.kt
+@@ -45,10 +45,20 @@
+     private const val PEER_NAME = "Demo contact"
+     private const val CREATED = "2026-01-01T12:00:00Z"
+ 
+-    suspend fun prepare(context: Context): DemoIdentity = withContext(Dispatchers.IO) {
++    fun referenceAccount(id: String): DemoIdentity? =
++        if (BuildConfig.PULSE_REFERENCE_QA) ReferenceReview.demoAccount(id) else null
++
++    suspend fun prepare(context: Context, selectedId: String? = null): DemoIdentity = withContext(Dispatchers.IO) {
+         check(context.packageName == "app.pulse.chat.demo" || context.packageName == "app.pulse.chat.demo.debug")
+         check(context.checkCallingOrSelfPermission(android.Manifest.permission.INTERNET) ==
+             android.content.pm.PackageManager.PERMISSION_DENIED) { "Demo cannot have Internet permission" }
++        val account = if (BuildConfig.PULSE_REFERENCE_QA) {
++            check(BuildConfig.DEBUG && context.packageName == "app.pulse.chat.demo.debug")
++            requireNotNull(referenceAccount(selectedId ?: OfflineDemoMode.account.id)) { "Unknown offline demo account" }
++        } else {
++            require(selectedId == null)
++            OfflineDemoMode.account
++        }
+         val db = Room.databaseBuilder(context, PulseDatabase::class.java, AccountStorageKey.databaseName("", account.id)).build()
+         try {
+             db.withTransaction {
+@@ -118,12 +128,25 @@
+                 verticalArrangement = Arrangement.spacedBy(pulseAuthoredChromeDp(16f), Alignment.CenterVertically),
+             ) {
+                 Text("Anuxeve Offline Demo", style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+-                Text("Use the local demo account to explore the app and its settings. Live messaging, calls, posting and discovery need a server.",
+-                    style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+-                Button(onClick = session::enterOfflineDemo, enabled = !working, modifier = Modifier.heightIn(min = 48.dp)) {
+-                    Text(if (working) "Opening demo…" else "Enter demo as Anuxeve Demo")
++                if (BuildConfig.PULSE_REFERENCE_QA) {
++                    Text("Choose a practice account. Profile › Sign out returns here. This build is offline; nothing is sent to a server.",
++                        style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
++                    error?.let { Text(it, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center) }
++                    if (working) Text("Opening demo…", style = MaterialTheme.typography.bodyMedium)
++                    for (demo in ReferenceReview.demoAccounts()) {
++                        Button(onClick = { session.enterOfflineDemo(demo.id) }, enabled = !working,
++                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
++                            Text("Enter demo as ${demo.name}", textAlign = TextAlign.Center)
++                        }
++                    }
++                } else {
++                    Text("Use the local demo account to explore the app and its settings. Live messaging, calls, posting and discovery need a server.",
++                        style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
++                    Button(onClick = { session.enterOfflineDemo() }, enabled = !working, modifier = Modifier.heightIn(min = 48.dp)) {
++                        Text(if (working) "Opening demo…" else "Enter demo as Anuxeve Demo")
++                    }
++                    error?.let { Text(it, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center) }
+                 }
+-                error?.let { Text(it, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center) }
+             }
+         }
+     }
+--- a/apps/android/app/src/connected/java/app/pulse/android/OfflineDemoMode.kt
++++ b/apps/android/app/src/connected/java/app/pulse/android/OfflineDemoMode.kt
+@@ -7,7 +7,8 @@
+ internal object OfflineDemoMode {
+     fun reviewRepository(context: Context, base: app.pulse.domain.repository.PulseRepository): app.pulse.domain.repository.PulseRepository = base
+     const val enabled = false
+-    suspend fun prepare(context: Context): DemoIdentity = error("Offline demo route is not available")
++    fun referenceAccount(id: String): DemoIdentity? = null
++    suspend fun prepare(context: Context, selectedId: String? = null): DemoIdentity = error("Offline demo route is not available")
+     @Composable fun Entry(session: SessionViewModel) = Unit
+     @Composable fun LocalStories(close: () -> Unit) = Unit
+     @Composable fun LocalProfile(
+--- a/apps/android/data/src/main/kotlin/app/pulse/data/local/SecureSessionStore.kt
++++ b/apps/android/data/src/main/kotlin/app/pulse/data/local/SecureSessionStore.kt
+@@ -70,6 +70,38 @@
+     suspend fun saveIfUnclaimed(json: String): Boolean =
+         claimLocalReviewVault(context.pulsePrefs, Keys.VAULT, Keys.LEGACY_VIEWER_ID) { encrypt(json) }
+ 
++    /** Called only by the opt-in offline demo chooser; never replace a stored identity. */
++    suspend fun claimUnclaimedOfflineReviewIdentity(viewerId: String, viewerName: String, viewerColor: String): Boolean {
++        check(isOfflineReviewPackage())
++        require(viewerId.isNotBlank() && viewerName.isNotBlank() && viewerColor.isNotBlank())
++        return claimLocalReviewIdentity(context.pulsePrefs, Keys.VAULT, Keys.LEGACY_VIEWER_ID,
++            Keys.LEGACY_VIEWER_NAME, Keys.LEGACY_VIEWER_COLOR, viewerId, viewerName, viewerColor) {
++            encrypt(PulseJson.encodeToString(SessionVault.serializer(),
++                SessionVault(viewerId = viewerId, viewerName = viewerName, viewerColor = viewerColor)))
++        }
++    }
++
++    /** Strict read-only check for this opted-in demo. Never perform legacy migration here. */
++    suspend fun ownsOfflineReviewIdentity(viewerId: String): Boolean {
++        if (!isOfflineReviewPackage() || viewerId.isBlank()) return false
++        val stored = context.pulsePrefs.data.first()
++        if (stored[Keys.LEGACY_VIEWER_ID] != viewerId ||
++            stored[stringPreferencesKey("session.token.enc")] != null ||
++            stored[stringPreferencesKey("net.serverBase")] != null) return false
++        val encoded = stored[Keys.VAULT] ?: return false
++        val json = decryptOrNull(encoded) ?: return false
++        val vault = PulseJson.decodeFromString(SessionVault.serializer(), json)
++        // Display name/color can legitimately change in Profile; ownership is the
++        // sealed viewer ID, not mutable presentation fields.
++        return vault.viewerId == viewerId &&
++            vault.gatewayOverride == null && vault.socketOverride == null && vault.iceOverride == null
++    }
++
++    private fun isOfflineReviewPackage(): Boolean = context.packageName == "app.pulse.chat.demo.debug" &&
++        (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0 &&
++        context.checkCallingOrSelfPermission(android.Manifest.permission.INTERNET) ==
++            android.content.pm.PackageManager.PERMISSION_DENIED
++
+     suspend fun load(): String? {
+         val prefs = context.pulsePrefs.data.first()
+         prefs[Keys.VAULT]?.let { stored -> return decryptOrNull(stored) }
+--- a/apps/android/data/src/main/kotlin/app/pulse/data/local/LocalReviewVaultClaim.kt
++++ b/apps/android/data/src/main/kotlin/app/pulse/data/local/LocalReviewVaultClaim.kt
+@@ -3,6 +3,7 @@
+ import androidx.datastore.core.DataStore
+ import androidx.datastore.preferences.core.Preferences
+ import androidx.datastore.preferences.core.edit
++import androidx.datastore.preferences.core.stringPreferencesKey
+ 
+ /** QA enrollment only. Existing opaque bytes are never decrypted or replaced.
+  * DataStore serializes both occupancy checks and the single encrypted write. */
+@@ -18,3 +19,25 @@
+     }
+     return won
+ }
++
++/** Offline QA enrollment; the vault and its exact viewer mirror become visible together. */
++internal suspend fun claimLocalReviewIdentity(
++    storage: DataStore<Preferences>, vaultKey: Preferences.Key<String>,
++    viewerKey: Preferences.Key<String>, nameKey: Preferences.Key<String>,
++    colorKey: Preferences.Key<String>, viewerId: String, name: String, color: String,
++    encrypted: () -> String,
++): Boolean {
++    val tokenKey = stringPreferencesKey("session.token.enc")
++    val gatewayKey = stringPreferencesKey("net.serverBase")
++    var won = false
++    storage.edit { prefs ->
++        if (prefs[vaultKey] != null || prefs[viewerKey] != null || prefs[nameKey] != null ||
++            prefs[colorKey] != null || prefs[tokenKey] != null || prefs[gatewayKey] != null) return@edit
++        prefs[vaultKey] = encrypted()
++        prefs[viewerKey] = viewerId
++        prefs[nameKey] = name
++        prefs[colorKey] = color
++        won = true
++    }
++    return won
++}
+--- a/apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoot.kt
++++ b/apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoot.kt
+@@ -1183,11 +1183,16 @@
+                         } else
+                         androidx.compose.runtime.key(viewerId, repository.attachmentSessionKey(), profileRefresh) {
+                             val profileRepository = remember(repository, viewerId, repository.attachmentSessionKey()) { repository.boundToCurrentAccount() }
++                            val shownDemoEpoch = profileRepository.attachmentSessionKey()
++                            val leaveDemo: (() -> Unit)? = if (session.referenceQaDemo) {
++                                { session.leaveShownReferenceQaAccount(viewerId, shownDemoEpoch) }
++                            } else null
+                             MirrorProfile(
+                                 viewerId = viewerId.orEmpty(),
+                                 dockFootprint = activeDockFootprint,
+                                 repository = profileRepository,
+-                                onSignOut = session::signOutCurrent,
++                                onSignOut = leaveDemo ?: session::signOutCurrent,
++                                onDemoAccountExit = leaveDemo,
+                                 onOpenHub = { tab = MirrorTab.Hub },
+                                 onOpenSettings = { settingsOpen = true },
+                                 onOpenSaved = { profileSavedOpen = true },
+--- a/apps/android/app/src/main/java/app/pulse/android/OutboxWorker.kt
++++ b/apps/android/app/src/main/java/app/pulse/android/OutboxWorker.kt
+@@ -32,6 +32,9 @@
+ ) : CoroutineWorker(context, params) {
+ 
+     override suspend fun doWork(): Result {
++        // The separate reference-demo APK has no server session. Don't let an
++        // old queued wake reload or migrate its synthetic offline identity.
++        if (BuildConfig.PULSE_REFERENCE_QA && OfflineDemoMode.enabled) return Result.success()
+         val graph = EntryPointAccessors.fromApplication(applicationContext, OutboxWorkerEntryPoint::class.java)
+         return try {
+             val prefs = graph.prefs()
+@@ -124,6 +127,7 @@
+          * worker completes. Failed/cancelled chains are replaced safely.
+          */
+         fun enqueue(context: Context, recipientUserId: String? = null, readStateRoom: String? = null) {
++            if (BuildConfig.PULSE_REFERENCE_QA && OfflineDemoMode.enabled) return
+             val request = OneTimeWorkRequestBuilder<OutboxWorker>()
+                 .setInputData(androidx.work.workDataOf("recipientUserId" to recipientUserId, "readStateRoom" to readStateRoom))
+                 .setConstraints(
+--- a/apps/android/data/src/test/kotlin/app/pulse/data/local/LocalReviewVaultClaimTest.kt
++++ b/apps/android/data/src/test/kotlin/app/pulse/data/local/LocalReviewVaultClaimTest.kt
+@@ -52,4 +52,49 @@
+             assertNull(store.data.first()[vault]); assertNull(store.data.first()[viewer])
+         }
+     }
++
++    @Test fun exactlyOneOfflineIdentityWinsAndAllFieldsBelongToTheSameOwner() = runBlocking {
++        withStore { store ->
++            val name = stringPreferencesKey("test.name")
++            val color = stringPreferencesKey("test.color")
++            val encryptions = AtomicInteger()
++            val ids = (0..7).map { "demo-$it" }
++            val results = coroutineScope { ids.map { id ->
++                async(Dispatchers.Default) {
++                    id to claimLocalReviewIdentity(store, vault, viewer, name, color, id, "$id name", "$id color") {
++                        encryptions.incrementAndGet()
++                        "$id sealed" // test sentinel, not a real vault
++                    }
++                }
++            }.awaitAll() }
++            val winner = results.single { it.second }.first
++            val current = store.data.first()
++            assertEquals(1, encryptions.get())
++            assertEquals("$winner sealed", current[vault])
++            assertEquals(winner, current[viewer])
++            assertEquals("$winner name", current[name])
++            assertEquals("$winner color", current[color])
++        }
++    }
++
++    @Test fun offlineIdentityRefusesExistingVaultViewerTokenAndGatewayAndDoesNotHalfCommit() = runBlocking {
++        withStore { store ->
++            val name = stringPreferencesKey("test.name")
++            val color = stringPreferencesKey("test.color")
++            val blockers = listOf(vault, viewer, name, color, stringPreferencesKey("session.token.enc"),
++                stringPreferencesKey("net.serverBase"))
++            for (blocked in blockers) {
++                store.edit { it[blocked] = "opaque occupied" }
++                assertFalse(claimLocalReviewIdentity(store, vault, viewer, name, color, "B", "B", "ink") {
++                    error("must not encrypt")
++                })
++                assertEquals("opaque occupied", store.data.first()[blocked])
++                store.edit { it.remove(blocked) }
++            }
++            assertTrue(runCatching {
++                claimLocalReviewIdentity(store, vault, viewer, name, color, "B", "B", "ink") { error("synthetic key failure") }
++            }.isFailure)
++            for (field in listOf(vault, viewer, name, color)) assertNull(store.data.first()[field])
++        }
++    }
+ }
+--- a/apps/android/app/src/main/java/app/pulse/android/mirror/MirrorProfile.kt
++++ b/apps/android/app/src/main/java/app/pulse/android/mirror/MirrorProfile.kt
+@@ -142,6 +142,7 @@
+     onEditProfile: () -> Unit,
+     showStoryCircles: Boolean = true,
+     dockFootprint: Dp? = null,
++    onDemoAccountExit: (() -> Unit)? = null,
+ ) {
+     val context = LocalContext.current
+     var worldScene by remember(viewerId){mutableStateOf("classic")}
+@@ -296,6 +297,11 @@
+                         Text("Open settings", color = BotanicalChrome.accent)
+                     }
+                 }
++                onDemoAccountExit?.let { leave ->
++                    androidx.compose.material3.TextButton(onClick = leave, modifier = Modifier.heightIn(min = 48.dp)) {
++                        Text("Back to demo accounts", color = BotanicalChrome.accent)
++                    }
++                }
+             }
+         }
+         return
+--- a/apps/android/app/src/main/java/app/pulse/android/MainActivity.kt
++++ b/apps/android/app/src/main/java/app/pulse/android/MainActivity.kt
+@@ -913,7 +913,7 @@
+                         readCallState.state == app.pulse.domain.model.CallState.IDLE &&
+                         readGroupCallState.phase == app.pulse.feature.calls.GroupCallEngine.UiPhase.IDLE &&
+                         readGroupCallState.ring == null && pendingCallPermission == null && readShareIn == null && pendingInvite == null,
+-                    repository = repository,
++                    repository = if (referenceQaDemo) boundAccount else repository,
+                     onActiveCallRoomChanged = { convo ->
+                         activeCallRoomId = convo?.id
+                         groupCallVm.setActiveConversation(convo?.takeIf { it.isGroupish }?.id, convo?.title)
+--- a/apps/android/app/src/main/java/app/pulse/android/SessionViewModel.kt
++++ b/apps/android/app/src/main/java/app/pulse/android/SessionViewModel.kt
+@@ -50,7 +50,8 @@
+         viewModelScope.launch {
+             _startupError.value = null
+             try {
+-                val userBase = prefs.serverBase.first()
++                check(!BuildConfig.PULSE_REFERENCE_QA || referenceQaDemo)
++                val userBase = prefs.serverBase.first()
+                 if (OfflineDemoMode.enabled) PulseEndpoints.applyBase(null)
+                 else if (!userBase.isNullOrBlank()) PulseEndpoints.applyBase(userBase)
+                 else manifestEndpoints.applyPersisted()

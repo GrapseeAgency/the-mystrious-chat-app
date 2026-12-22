@@ -1,0 +1,191 @@
+--- a/apps/android/app/src/main/java/app/pulse/android/mirror/MirrorProfile.kt
++++ b/apps/android/app/src/main/java/app/pulse/android/mirror/MirrorProfile.kt
+@@ -727,10 +727,18 @@
+     onRemoveCover: (() -> Unit)? = null,
+     removeCoverLabel: String? = null,
+ ) {
++    val preferredCover = authoredChromeDp(when (layoutStyle) { "immersive" -> 204f; "dynamic" -> 164f; else -> 132f })
++    val bothTools = onKebab != null && onAddCover != null
++    val menuTarget = maxOf(48.dp, authoredChromeDp(40f))
++    val toolsFloor = authoredChromeDp(12f) + menuTarget + authoredChromeDp(4f)
++    val toolsBand = maxOf(48.dp, authoredChromeDp(48f))
++    val coverHeight = if (bothTools) maxOf(preferredCover, toolsFloor + toolsBand) else preferredCover
++    // Keep the existing centered cover tools only where they clear the options hit target.
++    val toolsTop = maxOf(toolsFloor, (coverHeight - toolsBand) / 2 - authoredChromeDp(8f))
+     Box(
+         Modifier
+             .fillMaxWidth()
+-            .height(authoredChromeDp(when(layoutStyle){"immersive"->204f;"dynamic"->164f;else->132f}))
++            .height(coverHeight)
+             .clipToBounds(),
+     ) {
+         Canvas(Modifier.fillMaxSize()) {
+@@ -783,10 +791,9 @@
+             }
+         }
+         if (onAddCover != null) Row(
+-            Modifier
+-                .align(Alignment.CenterEnd)
++            (if (bothTools) Modifier.align(Alignment.TopEnd).padding(top = toolsTop)
++             else Modifier.align(Alignment.CenterEnd).offset(y = authoredChromeDp(-8f)))
+                 .padding(end = authoredChromeDp(16f))
+-                .offset(y = authoredChromeDp(-8f))
+                 .horizontalScroll(rememberScrollState()),
+             horizontalArrangement = Arrangement.spacedBy(authoredChromeDp(6f)),
+             verticalAlignment = Alignment.CenterVertically,
+--- a/apps/android/app/src/main/java/app/pulse/android/mirror/MirrorSettings.kt
++++ b/apps/android/app/src/main/java/app/pulse/android/mirror/MirrorSettings.kt
+@@ -738,7 +738,16 @@
+     ) {
+         SettingsIconTile(def.glyph, phosphor = true)
+         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(authoredChromeDp(2f))) {
+-            Text(def.label, color = settingsTitleInk, fontSize = 16.sp, fontWeight = FontWeight.Medium)
++            // This route name is navigation chrome, unlike the dynamic hint below it.
++            // Let a physically narrow lane wrap the full name; never truncate it.
++            Text(
++                def.label,
++                color = settingsTitleInk,
++                style = authoredChromeTextStyle(
++                    LocalTextStyle.current.merge(TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Medium)),
++                ),
++                softWrap = true,
++            )
+             hints[def]?.takeIf(String::isNotBlank)?.let {
+                 Text(it, color = settingsSecondaryInk, fontSize = 13.sp, lineHeight = 18.sp)
+             }
+@@ -1041,14 +1050,26 @@
+         val optionInset = authoredChromeDp(8f)
+         val glyphInk = authoredChromeDp(14f)
+         val glyphGap = authoredChromeDp(5f)
+-        val boldLabel = LocalTextStyle.current.merge(TextStyle(fontSize = 12.5.sp, fontWeight = FontWeight.Bold))
+-        val minCellPx = options.maxOfOrNull { (id, label) ->
+-            val line = measurer.measure(AnnotatedString(label), boldLabel, softWrap = false, maxLines = 1).size.width
+-            with(density) { maxOf(48.dp.roundToPx(), line + (optionInset * 2 + if (glyphFor(id) != null) glyphInk + glyphGap else 0.dp).roundToPx()) }
++        // These names choose a setting. Readable instructions outside the options still
++        // inherit native type. The fit test and the painted labels must use the same ink.
++        val labelStyle = authoredChromeTextStyle(LocalTextStyle.current.merge(TextStyle(fontSize = 12.5.sp)))
++        val boldLabel = labelStyle.copy(fontWeight = FontWeight.Bold)
++        val normalLabel = labelStyle.copy(fontWeight = FontWeight.Medium)
++        val forceColumn = alwaysStack || options.size > 4
++        val minCellPx = if (forceColumn) 0 else options.maxOfOrNull { (id, label) ->
++            val text = AnnotatedString(label)
++            val line = maxOf(
++                measurer.measure(text, boldLabel, softWrap = false, maxLines = 1).size.width,
++                measurer.measure(text, normalLabel, softWrap = false, maxLines = 1).size.width,
++            )
++            with(density) {
++                val iconAndGap = if (glyphFor(id) != null) glyphInk.roundToPx() + glyphGap.roundToPx() else 0
++                maxOf(48.dp.roundToPx(), line + 2 * optionInset.roundToPx() + iconAndGap)
++            }
+         } ?: 0
+         // Equal cells: compare the actual widest label and its glyph with the available width.
+-        val stacked = alwaysStack || options.size > 4 || with(density) {
+-            val required = options.size * minCellPx + (groupInset * 2 + optionGap * (options.size - 1).coerceAtLeast(0)).roundToPx()
++        val stacked = forceColumn || with(density) {
++            val required = options.size * minCellPx + 2 * groupInset.roundToPx() + optionGap.roundToPx() * (options.size - 1).coerceAtLeast(0)
+             maxWidth.roundToPx() < required
+         }
+         val stronger = app.pulse.ui.LocalPulseHighContrast.current
+@@ -1079,7 +1100,7 @@
+                     MirrorLucideIcon(glyph, tint = if (active) BotanicalChrome.accent else fg, modifier = Modifier.size(glyphInk))
+                     Spacer(Modifier.width(glyphGap))
+                 }
+-                Text(label, color = fg, fontSize = 12.5.sp, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
++                Text(label, color = fg, style = if (active) boldLabel else normalLabel,
+                     modifier = if (stacked) Modifier.weight(1f) else Modifier)
+                 if (stacked && active) {
+                     Spacer(Modifier.width(authoredChromeDp(6f)))
+--- a/apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesReader.kt
++++ b/apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesReader.kt
+@@ -1039,6 +1039,26 @@
+     while(maxOf(bounds.outWidth,bounds.outHeight)/step>maxSide)step*=2
+     return BitmapFactory.decodeByteArray(bytes,0,bytes.size,BitmapFactory.Options().apply{inSampleSize=step})?.asImageBitmap()
+ }
++/** The caption and pager take their measured space. When insufficient space remains for
++ * a readable photo, let the existing page scroll rather than shrinking the preview. */
++internal fun readerPhotoBodyMeasure(viewport: Dp, edge: Dp, minimum: Dp, imageReady: Boolean) =
++    androidx.compose.ui.layout.MeasurePolicy { slots, bounds ->
++        val width = bounds.maxWidth // fullscreen finite-width dialog; the outer scroll owns vertical overflow
++        val natural = androidx.compose.ui.unit.Constraints(minWidth = width, maxWidth = width)
++        val caption = slots[1].measure(natural)
++        val pager = slots[2].measure(natural)
++        val preview = maxOf(minimum.roundToPx(),
++            viewport.roundToPx() - 2 * edge.roundToPx() - caption.height - pager.height)
++        // Status/retry copy may legitimately be taller than the photo's minimum at large type.
++        val photo = slots[0].measure(natural.copy(minHeight = preview,
++            maxHeight = if (imageReady) preview else androidx.compose.ui.unit.Constraints.Infinity))
++        layout(width, photo.height + caption.height + pager.height) {
++            photo.placeRelative(0, 0)
++            caption.placeRelative(0, photo.height)
++            pager.placeRelative(0, photo.height + caption.height)
++        }
++    }
++
+ @Composable
+ private fun ReaderPhotoDialog(reader:PulseRepository,photos:List<UpdateAttachment>,initial:String,close:()->Unit) {
+     var selected by remember(reader,initial){mutableStateOf(initial)}
+@@ -1068,30 +1088,41 @@
+                     val caption=asset?.description?.takeIf{bitmap!=null && it.isNotBlank()}
+                     val short=inlineHeader!=null || readerScrollablePhoto(maxHeight,authoredChromeDp(180f))
+                     val photoScroll=rememberScrollState()
+-                    val previewHeight=readerShortPhotoHeight(maxHeight,authoredChromeDp(96f),authoredChromeDp(16f))
+-                    val bodyModifier=if(short)Modifier.fillMaxSize().verticalScroll(photoScroll) else Modifier.fillMaxSize()
+-                    Column(bodyModifier) {
++                    val edge=authoredChromeDp(8f)
++                    val minimum=authoredChromeDp(96f)
++                    val imageReady=asset!=null && signedKey!=null && bitmap!=null
++                    val viewport=maxHeight
++                    Column(Modifier.fillMaxSize().verticalScroll(photoScroll)) {
+                         inlineHeader?.invoke()
+-                        Column(Modifier.fillMaxWidth().then(if(short)Modifier else Modifier.weight(1f))
+-                            .padding(horizontal=authoredChromeDp(12f),vertical=authoredChromeDp(8f))){
+-                            Box(Modifier.fillMaxWidth().then(if(short)Modifier.heightIn(min=previewHeight) else Modifier.weight(1f)),contentAlignment=Alignment.Center){
+-                                val image=bitmap
+-                                if(asset==null || signedKey==null)Text("This photo is no longer available.")
+-                                else if(image!=null)Image(image,contentDescription=asset.description.ifBlank{"Photo"},
+-                                    modifier=if(short)Modifier.fillMaxWidth().height(previewHeight) else Modifier.fillMaxSize(),contentScale=ContentScale.Fit)
+-                                else if(problem!=null)Column(horizontalAlignment=Alignment.CenterHorizontally){
+-                                    Text(problem.orEmpty());TextButton(onClick={attempt++}){Text("Check photo again")}
+-                                }else CircularProgressIndicator(Modifier.semantics{contentDescription="Opening photo"})
+-                            }
+-                            if(caption!=null)Text(caption,modifier=Modifier.fillMaxWidth()
+-                                .then(if(short)Modifier else Modifier.heightIn(max=authoredChromeDp(84f)).verticalScroll(rememberScrollState()))
+-                                .clearAndSetSemantics{},style=MaterialTheme.typography.bodyMedium)
+-                            if(photos.size>1)ReaderHorizontalRail(horizontalArrangement=Arrangement.SpaceBetween){
+-                                ReaderChromeTextButton(enabled=index>0,onClick={photos.getOrNull(index-1)?.let{selected=it.id}}){ReaderChromeLabel("Previous")}
+-                                ReaderChromeLabel((index+1).toString()+" of "+photos.size,Modifier.padding(top=authoredChromeDp(12f)))
+-                                ReaderChromeTextButton(enabled=index>=0 && index+1<photos.size,onClick={photos.getOrNull(index+1)?.let{selected=it.id}}){ReaderChromeLabel("Next")}
+-                            }
+-                        }
++                        androidx.compose.ui.layout.Layout(
++                            modifier=Modifier.fillMaxWidth().padding(horizontal=authoredChromeDp(12f),vertical=edge),
++                            measurePolicy=remember(viewport,edge,minimum,imageReady) {
++                                readerPhotoBodyMeasure(viewport,edge,minimum,imageReady)
++                            },
++                            content={
++                                Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.Center) {
++                                    val image=bitmap
++                                    if(asset==null || signedKey==null)Text("This photo is no longer available.")
++                                    else if(image!=null)Image(image,contentDescription=asset.description.ifBlank{"Photo"},
++                                        modifier=Modifier.fillMaxSize(),contentScale=ContentScale.Fit)
++                                    else if(problem!=null)Column(horizontalAlignment=Alignment.CenterHorizontally){
++                                        Text(problem.orEmpty());TextButton(onClick={attempt++}){Text("Check photo again")}
++                                    }else CircularProgressIndicator(Modifier.semantics{contentDescription="Opening photo"})
++                                }
++                                Box {
++                                    if(caption!=null)Text(caption,modifier=Modifier.fillMaxWidth()
++                                        .then(if(short)Modifier else Modifier.heightIn(max=authoredChromeDp(84f)).verticalScroll(rememberScrollState()))
++                                        .clearAndSetSemantics{},style=MaterialTheme.typography.bodyMedium)
++                                }
++                                Box {
++                                    if(photos.size>1)ReaderHorizontalRail(horizontalArrangement=Arrangement.SpaceBetween){
++                                        ReaderChromeTextButton(enabled=index>0,onClick={photos.getOrNull(index-1)?.let{selected=it.id}}){ReaderChromeLabel("Previous")}
++                                        ReaderChromeLabel((index+1).toString()+" of "+photos.size,Modifier.padding(top=authoredChromeDp(12f)))
++                                        ReaderChromeTextButton(enabled=index>=0 && index+1<photos.size,onClick={photos.getOrNull(index+1)?.let{selected=it.id}}){ReaderChromeLabel("Next")}
++                                    }
++                                }
++                            },
++                        )
+                     }
+                 }
+             })

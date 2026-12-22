@@ -1,0 +1,45 @@
+{
+  "apps/android/data/src/main/kotlin/app/pulse/data/remote/PulseApi.kt": {
+    "base": "6636546cbc5b995aeb66f28cdd44fbc57d1182a6",
+    "changes": [
+      [
+        "import app.pulse.protocol.validateSavedState",
+        "import app.pulse.protocol.checkedAsDetail\nimport app.pulse.protocol.validateSavedState"
+      ],
+      [
+        "    suspend fun readUpdateThread(owner:",
+        "    suspend fun readDiscussionPost(root:String):PulseResult<app.pulse.protocol.UpdateNote> {\n        require(root.matches(Regex(\"[A-Za-z0-9_-]{1,128}\")))\n        return get(\"/api/v2/updates/posts/\"+root,fresh=true){raw->PulseJson.decodeFromString(app.pulse.protocol.UpdateNote.serializer(),raw).checkedAsDetail(root)}\n    }\n    suspend fun readUpdateThread(owner:"
+      ]
+    ]
+  },
+  "apps/android/data/src/main/kotlin/app/pulse/data/repository/PulseRepositoryImpl.kt": {
+    "base": "fec4359761087fcee25bd13562ce8aa9dbded0dc",
+    "changes": [
+      [
+        "    override suspend fun stories(): Result<List<StoryGroup>> {",
+        "    override suspend fun stories(): Result<List<StoryGroup>> = readStoriesPage(allowRetainedRail=true)\n    override suspend fun liveUpdatesStories(): Result<List<StoryGroup>> = readStoriesPage(allowRetainedRail=false)\n    private suspend fun readStoriesPage(allowRetainedRail:Boolean): Result<List<StoryGroup>> {"
+      ],
+      [
+        "                    storySnapshots.cached(ticket)",
+        "                    if(allowRetainedRail) storySnapshots.cached(ticket) else null"
+      ],
+      [
+        "            override suspend fun readUpdateThread(request:",
+        "            override suspend fun readDiscussionPost(root:String)=use{it.readDiscussionPost(root)}\n            override suspend fun readUpdateThread(request:"
+      ]
+    ]
+  },
+  "apps/android/domain/src/main/kotlin/app/pulse/domain/repository/PulseRepository.kt": {
+    "base": "059f294cbf404d24ea83881e97cc2c9ccf738dde",
+    "changes": [
+      [
+        "    suspend fun readUpdateThread(request:",
+        "    suspend fun readDiscussionPost(root:String):Result<app.pulse.protocol.UpdateNote> = Result.failure(IllegalStateException(\"Post detail unavailable.\"))\n    suspend fun readUpdateThread(request:"
+      ],
+      [
+        "    suspend fun stories(): Result<List<StoryGroup>>",
+        "    /** Updates explicitly requests a live feed; an offline rail snapshot is not a successful refresh. */\n    suspend fun liveUpdatesStories(): Result<List<StoryGroup>> = Result.failure(IllegalStateException(\"Live stories unavailable.\"))\n    suspend fun stories(): Result<List<StoryGroup>>"
+      ]
+    ]
+  }
+}

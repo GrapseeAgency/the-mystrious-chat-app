@@ -1,0 +1,352 @@
+name: Anuxeve enriched Android offline Debug prerelease
+on:
+  push:
+    branches: [qa/android-enriched-demo-20261222]
+    paths: [.github/workflows/anuxeve-enriched-demo.yml]
+permissions:
+  contents: read
+concurrency:
+  group: anuxeve-enriched-android-demo-20261222
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: ${{ github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/qa/android-enriched-demo-20261222' && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    outputs:
+      artifact_id: ${{ steps.transfer.outputs.artifact-id }}
+      apk_sha: ${{ steps.native.outputs.apk_sha }}
+      apk_bytes: ${{ steps.native.outputs.apk_bytes }}
+      signer_sha: ${{ steps.native.outputs.signer_sha }}
+      runtime: ${{ steps.verdict.outputs.runtime }}
+      feed: ${{ steps.verdict.outputs.feed }}
+      eligible: ${{ steps.verdict.outputs.eligible }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Read only the selected CI launcher and inputs
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: launcher
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            qa/anuxeve-enriched-preview
+      - name: Read immutable application source in a separate detached checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 541d51c15580b53bba964b7094edba1f9832deb1
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            apps/android
+            apps/shared
+            services/anuxeve/emoji
+            qa/android-phone-resize
+      - name: Check exact launcher ancestry and approved staging inputs
+        id: stage
+        run: |
+          set -euo pipefail
+          test "$GITHUB_EVENT_NAME" = push
+          test "$(git -C launcher rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C launcher rev-parse HEAD^)" = 541d51c15580b53bba964b7094edba1f9832deb1
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = c8e3cdaa7df198a5f74f4def68b52a1f97617e9b
+          test -z "$(git -C launcher status --porcelain)"
+          input="$GITHUB_WORKSPACE/launcher/qa/anuxeve-enriched-preview"
+          out="$RUNNER_TEMP/anuxeve-enriched-private"
+          install -d -m700 "$out"
+          python3 - "$input" <<'PY'
+          import pathlib, subprocess, sys
+          d=pathlib.Path(sys.argv[1])
+          names=set(p.name for p in d.iterdir())
+          expected={"AndroidManifest.xml","Probe.java","WindowProof.java","entry-accounts.patch","enriched-fixture.patch","responsive-preview.patch","run-proof.sh","sealed-dependencies.json","source-lock.json","stage.py","capsule.sha256"}
+          assert names==expected, (names^expected)
+          changes=set(subprocess.check_output(["git","-C","launcher","diff","--name-only","HEAD^","HEAD"],text=True).splitlines())
+          assert changes=={".github/workflows/anuxeve-enriched-demo.yml"}|{"qa/anuxeve-enriched-preview/"+f for f in expected}, changes
+          PY
+          (
+            cd "$input"
+            printf '%s  %s\n' '23aa724dcc806b5f9087595dd46eaac38cd57fad323ab8b0b9e99c7ca67c2ac2' capsule.sha256 | sha256sum -c -
+            sha256sum -c capsule.sha256
+          )
+          python3 "$input/stage.py" "$GITHUB_WORKSPACE/source" "$input" "$out/source-receipt.json" --apply
+          test -x "$JAVA_HOME_21_X64/bin/javac"
+          printf 'JAVA_HOME=%s\nINPUT=%s\nOUT=%s\n' "$JAVA_HOME_21_X64" "$input" "$out" >> "$GITHUB_ENV"
+          printf '%s\n' "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+      - name: Restore Gradle dependencies only
+        continue-on-error: true
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/wrapper/dists
+            ~/.gradle/caches/modules-2/files-2.1
+          key: android-phone-qa-downloads-v1-${{ runner.os }}-${{ hashFiles('source/apps/android/**/*gradle*', 'source/apps/android/gradle/wrapper/gradle-wrapper.properties') }}
+      - name: Build exact app once and validate native Debug contents
+        id: native
+        run: |
+          set -euo pipefail
+          mgr="$(find "$ANDROID_SDK_ROOT/cmdline-tools" -type f -path '*/bin/sdkmanager' | sort -V | tail -1)"
+          "$mgr" --install 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0'
+          cat > "$RUNNER_TEMP/anuxeve-ksp.init.gradle" <<'GRADLE_INIT'
+          settingsEvaluated { settings ->
+              settings.pluginManagement.repositories {
+                  exclusiveContent {
+                      forRepository { maven { name = "CanonicalKspCentral"; url = uri("https://repo.maven.apache.org/maven2/") } }
+                      filter { includeGroup("com.google.devtools.ksp") }
+                  }
+              }
+          }
+          GRADLE_INIT
+          ANUXEVE_GRADLE_INIT="$RUNNER_TEMP/anuxeve-ksp.init.gradle" bash "$INPUT/run-proof.sh" "$GITHUB_WORKSPACE/source" "$OUT" --build-only "$OUT/source-receipt.json"
+          apk="$GITHUB_WORKSPACE/source/apps/android/app/build/outputs/apk/debug/app-debug.apk"
+          sha256sum --check "$OUT/debug-apk.sha256"
+          printf 'APK_SHA256=%s\nAPK_BYTES=%s\n' "$(sha256sum "$apk" | cut -d' ' -f1)" "$(stat -c %s "$apk")"
+          grep 'certificate SHA-256 digest:' "$OUT/debug-apk-signature.txt"
+          bt="$ANDROID_SDK_ROOT/build-tools/35.0.0"
+          "$bt/apksigner" verify --verbose --print-certs "$apk" > "$OUT/debug-apk-signature.txt"
+          "$bt/aapt" dump permissions "$apk" > "$OUT/release-manifest-permissions.txt"
+          if grep -Eq 'android\.permission\.(INTERNET|REQUEST_INSTALL_PACKAGES)([^A-Z_]|$)' "$OUT/release-manifest-permissions.txt"; then
+            printf '%s\n' 'Not an eligible offline demo: network or installer permission present.' >&2
+            exit 1
+          fi
+          apk_sha="$(sha256sum "$apk" | cut -d' ' -f1)"
+          apk_bytes="$(stat -c %s "$apk")"
+          signer_sha="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$OUT/debug-apk-signature.txt")"
+          [[ "$apk_sha" =~ ^[0-9a-f]{64}$ && "$signer_sha" =~ ^[0-9a-f]{64}$ && "$apk_bytes" =~ ^[0-9]+$ ]]
+          printf 'apk_sha=%s\napk_bytes=%s\nsigner_sha=%s\n' "$apk_sha" "$apk_bytes" "$signer_sha" >> "$GITHUB_OUTPUT"
+      - name: Verify native Settings and account switching on one dedicated Android 14 AOSP phone
+        id: runtime
+        continue-on-error: true
+        timeout-minutes: 14
+        run: |
+          set -euo pipefail
+          umask 077
+          exec > "$OUT/aosp-run.log" 2>&1
+          test -c /dev/kvm
+          sudo chgrp "$(id -gn)" /dev/kvm
+          sudo chmod g+rw /dev/kvm
+          mgr="$(find "$ANDROID_SDK_ROOT/cmdline-tools" -type f -path '*/bin/sdkmanager' | sort -V | tail -1)"
+          "$mgr" --install emulator 'system-images;android-34;default;x86_64'
+          mgrdir="$(dirname -- "$mgr")"
+          adb="$ANDROID_SDK_ROOT/platform-tools/adb"
+          emu="$ANDROID_SDK_ROOT/emulator/emulator"
+          "$emu" -accel-check
+          export ANDROID_AVD_HOME="$OUT/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | "$mgrdir/avdmanager" create avd --name anuxeve_enriched_aosp_phone \
+            --package 'system-images;android-34;default;x86_64' --device pixel_6
+          "$emu" -avd anuxeve_enriched_aosp_phone -port 5580 -no-window -no-audio -no-snapshot \
+            -no-boot-anim -no-metrics -gpu swiftshader_indirect -accel on > "$OUT/emulator.log" 2>&1 &
+          printf '%s\n' "$!" > "$OUT/emulator.pid"
+          export ANDROID_SERIAL=emulator-5580
+          timeout 120 "$adb" wait-for-device
+          booted=no
+          for _ in {1..60}; do
+            if [[ "$("$adb" shell getprop sys.boot_completed | tr -d '\r')" = 1 ]]; then booted=yes; break; fi
+            sleep 2
+          done
+          test "$booted" = yes
+          bash "$INPUT/run-proof.sh" "$GITHUB_WORKSPACE/source" "$OUT" 'Mira Sen' "$OUT/source-receipt.json" --reuse-built
+      - name: Classify AOSP evidence without exposing device logs
+        id: verdict
+        if: ${{ always() && steps.native.outcome == 'success' }}
+        env:
+          OBSERVER: ${{ steps.runtime.outcome }}
+        run: |
+          set -euo pipefail
+          umask 077
+          app=app.pulse.chat.demo.debug
+          runtime=inconclusive
+          feed=inconclusive
+          eligible=true
+          if [[ -s "$OUT/emulator.pid" ]]; then
+            read -r pid < "$OUT/emulator.pid"
+            [[ "$pid" =~ ^[0-9]+$ ]]
+            trap 'kill "$pid" 2>/dev/null || true' EXIT
+            adb="$ANDROID_SDK_ROOT/platform-tools/adb"
+            export ANDROID_SERIAL=emulator-5580
+            if [[ "$(timeout 8 "$adb" get-state 2>/dev/null || true)" = device ]]; then
+              timeout 8 "$adb" logcat -b crash -d -v brief > "$OUT/crash-private.txt" 2>/dev/null || true
+              timeout 8 "$adb" shell dumpsys activity exit-info "$app" > "$OUT/exit-private.txt" 2>/dev/null || true
+              if [[ "$OBSERVER" != success ]]; then
+                timeout 8 "$adb" shell dumpsys window displays > "$OUT/focus-private.txt" 2>/dev/null || true
+                if timeout 12 "$adb" shell uiautomator dump /sdcard/anuxeve-private-error-probe.xml \
+                    > "$OUT/hierarchy-observer-private.txt" 2>&1; then
+                  timeout 8 "$adb" exec-out cat /sdcard/anuxeve-private-error-probe.xml > "$OUT/entry-private.xml" 2>/dev/null || true
+                fi
+              fi
+            fi
+          fi
+          state="$(python3 - "$OUT" "$OBSERVER" <<'PY'
+          import pathlib, re, sys, xml.etree.ElementTree as ET
+          out=pathlib.Path(sys.argv[1])
+          app="app.pulse.chat.demo.debug"
+          exact=re.escape(app)
+          def text(name):
+              f=out/name
+              return f.read_text(errors="replace")[:2_000_000] if f.is_file() else ""
+          log=text("crash-private.txt")
+          crashes=re.finditer(r"(?ms)FATAL EXCEPTION:[^\n]*\n(.*?)(?=^[^\n]*FATAL EXCEPTION:|\Z)", log)
+          if any(re.search(r"(?m)\bProcess: "+exact+r", PID:\s*\d+",m[1]) for m in crashes):
+              print("confirmed-fatal-crash;inconclusive"); raise SystemExit
+          exits=re.split(r"(?m)^\s*ApplicationExitInfo\s*#",text("exit-private.txt"))
+          if any(re.search(r"(?m)\bprocess="+exact+r"(?=[\s,}]|$)",b) and
+                 re.search(r"(?im)\breason\s*=\s*[45]\s*\(\s*CRASH(?:[ _-]NATIVE)?\s*\)",b) for b in exits[1:]):
+              print("confirmed-fatal-crash;inconclusive"); raise SystemExit
+          focus=text("focus-private.txt")
+          windows=re.findall(r"(?m)^[ \t]*mCurrentFocus=[ \t]*(Window\{[^}\r\n]+\})[ \t]*$",focus)
+          entry_errors={
+              "Couldn't open your demo account",
+              "Could not load the offline sample data. Try again.",
+              "The demo cannot replace a saved account. Reopen the demo to continue it.",
+              "Could not open the offline demo. Try again.",
+              "Could not attach the selected demo account. Retry without deleting your sample data.",
+              "A local account is already selected. Reopen the demo to continue.",
+              "Could not leave this demo account. No other account was opened.",
+          }
+          if len(windows)==1 and re.search(r"(?<![\w.])"+exact+r"/app\.pulse\.android\.MainActivity(?=[\s}:])",windows[0]):
+              try:
+                  tree=ET.fromstring(text("entry-private.xml"))
+                  for n in tree.iter("node"):
+                      numbers=[int(x) for x in re.findall(r"-?\d+",n.get("bounds",""))]
+                      visible=len(numbers)==4 and numbers[0]<numbers[2] and numbers[1]<numbers[3] and n.get("visible-to-user")!="false"
+                      if visible and n.get("package")==app and (n.get("text") in entry_errors or n.get("content-desc") in entry_errors):
+                          print("confirmed-demo-entry-error;inconclusive"); raise SystemExit
+              except ET.ParseError:
+                  pass
+          probe=text("probe.log")
+          if sys.argv[2]=="success" and re.search(r"(?m)^INSTRUMENTATION_RESULT: QA_PASS=A-B-A;native-Settings-Appearance;Settings-Account-B-exact\b",probe):
+              print("verified;verified" if re.search(r"(?m)^INSTRUMENTATION_RESULT: QA_FEED=genuine-native-For-You-synthetic-anchor\b",probe) else "verified;inconclusive")
+          else:
+              print("inconclusive;inconclusive")
+          PY
+          )"
+          IFS=';' read -r runtime feed <<< "$state"
+          case "$runtime" in
+            verified|inconclusive) ;;
+            confirmed-fatal-crash|confirmed-demo-entry-error) eligible=false ;;
+            *) exit 1 ;;
+          esac
+          case "$feed" in verified|inconclusive) ;; *) exit 1 ;; esac
+          printf 'runtime=%s\nfeed=%s\neligible=%s\n' "$runtime" "$feed" "$eligible" >> "$GITHUB_OUTPUT"
+          printf 'Android 14 AOSP Settings and A→B→A: %s\nFor You: %s\n' "$runtime" "$feed" >> "$GITHUB_STEP_SUMMARY"
+      - name: Prepare one checked APK for the same-run publication job
+        if: ${{ steps.verdict.outputs.eligible == 'true' }}
+        run: |
+          set -euo pipefail
+          sha256sum --check "$OUT/debug-apk.sha256"
+          apk="$GITHUB_WORKSPACE/source/apps/android/app/build/outputs/apk/debug/app-debug.apk"
+          install -D -m600 "$apk" "$OUT/release-transfer/Anuxeve-Android-Demo-Debug.apk"
+      - name: Hand off only the APK, no visual files or logs
+        id: transfer
+        if: ${{ steps.verdict.outputs.eligible == 'true' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Anuxeve-verified-release-APK-${{ github.run_id }}
+          path: ${{ runner.temp }}/anuxeve-enriched-private/release-transfer/Anuxeve-Android-Demo-Debug.apk
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Confirm that a proven broken preview is not packaged for release
+        if: ${{ steps.verdict.outputs.eligible == 'false' }}
+        run: exit 1
+  publish:
+    name: Publish only the new non-latest GitHub prerelease
+    needs: preview
+    if: ${{ needs.preview.result == 'success' && needs.preview.outputs.eligible == 'true' && github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/qa/android-enriched-demo-20261222' && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download only the exact checked artifact of this run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.preview.outputs.artifact_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/release-input
+      - name: Verify APK, create and verify a new prerelease without overwriting
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APK_SHA: ${{ needs.preview.outputs.apk_sha }}
+          APK_BYTES: ${{ needs.preview.outputs.apk_bytes }}
+          SIGNER_SHA: ${{ needs.preview.outputs.signer_sha }}
+          DEVICE_RESULT: ${{ needs.preview.outputs.runtime }}
+          FEED_RESULT: ${{ needs.preview.outputs.feed }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          readonly TAG=anuxeve-android-demo-20261222 REPO=GrapseeAgency/the-mystrious-chat-app
+          test "$GITHUB_REPOSITORY" = "$REPO" && test "$GITHUB_REF" = 'refs/heads/qa/android-enriched-demo-20261222'
+          test "$GITHUB_EVENT_NAME" = push && test "$GITHUB_RUN_ATTEMPT" = 1
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ && "$APK_SHA" =~ ^[0-9a-f]{64}$ &&
+             "$SIGNER_SHA" =~ ^[0-9a-f]{64}$ && "$APK_BYTES" =~ ^[0-9]+$ ]]
+          case "$DEVICE_RESULT" in verified|inconclusive) ;; *) exit 1 ;; esac
+          case "$FEED_RESULT" in verified|inconclusive) ;; *) exit 1 ;; esac
+          cd "$RUNNER_TEMP/release-input"
+          readonly APK=Anuxeve-Android-Demo-Debug.apk
+          test "$(find . -mindepth 1 -maxdepth 1 -printf '%f\n')" = "$APK"
+          test -f "$APK" && test ! -L "$APK"
+          test "$(stat -c %s "$APK")" = "$APK_BYTES"
+          printf '%s  %s\n' "$APK_SHA" "$APK" > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          work="$(mktemp -d "$RUNNER_TEMP/publish-check.XXXXXXXX")"
+          gh api "repos/$REPO/commits/$GITHUB_SHA" | jq -e --arg sha "$GITHUB_SHA" '.sha == $sha' >/dev/null
+          cat > "$work/notes.md" <<EOF
+          ## Anuxeve Android demo preview
+
+          Signed offline Debug APK for Android, using synthetic demo accounts and sample content. This is not a production or stable release.
+
+          - Package: app.pulse.chat.demo.debug
+          - INTERNET and REQUEST_INSTALL_PACKAGES permissions: absent in the APK
+          - APK SHA-256: $APK_SHA
+          - Debug signer certificate SHA-256: $SIGNER_SHA
+          - Launch commit: $GITHUB_SHA
+          - Android 14 AOSP emulator Settings / A→B→A: **$DEVICE_RESULT**
+          - Native For You sample-content witness: **$FEED_RESULT**
+
+          An inconclusive result means that runtime behavior remains unverified. This does not represent a Galaxy hardware test. This Debug build may have a different signer from another installed demo with the same package, so Android may reject an in-place update; these notes do not require removal of existing app data.
+          EOF
+          matching_releases() {
+            gh api --paginate "repos/$REPO/releases?per_page=100" |
+              jq -r --arg tag "$TAG" '.[] | select(.tag_name == $tag) | .id'
+          }
+          matches="$(matching_releases)"
+          test -z "$matches" || { echo 'Refusing existing release or draft.' >&2; exit 1; }
+          if gh api --include "repos/$REPO/git/ref/tags/$TAG" > "$work/ref-http" 2>"$work/ref-error"; then
+            echo 'Refusing existing tag.' >&2; exit 1
+          fi
+          grep -Eq '^HTTP/[0-9.]+ 404([[:space:]]|$)' "$work/ref-http" ||
+            { echo 'Could not prove the tag is absent.' >&2; exit 1; }
+          gh release create "$TAG" "$APK" SHA256SUMS --draft --prerelease --latest=false --target "$GITHUB_SHA" \
+            --repo "$REPO" --title 'Anuxeve Android Demo (Debug) · 2026-12-22' --notes-file "$work/notes.md"
+          rid="$(matching_releases)"
+          [[ "$rid" =~ ^[0-9]+$ ]]
+          gh api "repos/$REPO/releases/$rid" > "$work/draft.json"
+          jq -e --arg tag "$TAG" --arg sha "$GITHUB_SHA" --arg apk "$APK" --arg digest "sha256:$APK_SHA" \
+            --argjson size "$APK_BYTES" --arg checksums_digest "sha256:$(sha256sum SHA256SUMS | cut -d' ' -f1)" \
+            '.tag_name==$tag and .target_commitish==$sha and .draft==true and .prerelease==true and
+              (.assets|length)==2 and
+              ([.assets[] | select(.name==$apk and .state=="uploaded" and .digest==$digest and .size==$size)]|length)==1 and
+              ([.assets[] | select(.name=="SHA256SUMS" and .state=="uploaded" and .digest==$checksums_digest)]|length)==1' \
+            "$work/draft.json" >/dev/null
+          # Do not retarget a tag created concurrently. An exact ref from draft creation is safe.
+          if gh api --include "repos/$REPO/git/ref/tags/$TAG" > "$work/second-ref" 2>"$work/second-ref-error"; then
+            gh api "repos/$REPO/git/ref/tags/$TAG" |
+              jq -e --arg sha "$GITHUB_SHA" '.object.type=="commit" and .object.sha==$sha' >/dev/null
+          else
+            grep -Eq '^HTTP/[0-9.]+ 404([[:space:]]|$)' "$work/second-ref"
+          fi
+          gh api --method PATCH "repos/$REPO/releases/$rid" -F draft=false -F prerelease=true -f make_latest=false > "$work/release.json"
+          jq -e --arg tag "$TAG" --arg sha "$GITHUB_SHA" --arg apk "$APK" --arg digest "sha256:$APK_SHA" --argjson size "$APK_BYTES" \
+            '.tag_name==$tag and .target_commitish==$sha and .draft==false and .prerelease==true and
+              ([.assets[] | select(.name==$apk and .state=="uploaded" and .digest==$digest and .size==$size)]|length)==1' \
+            "$work/release.json" >/dev/null
+          gh api "repos/$REPO/git/ref/tags/$TAG" |
+            jq -e --arg sha "$GITHUB_SHA" '.object.type=="commit" and .object.sha==$sha' >/dev/null
+          jq -r '.html_url' "$work/release.json"

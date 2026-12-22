@@ -1,0 +1,109 @@
+{
+  "base": "541d51c15580b53bba964b7094edba1f9832deb1",
+  "description": "Enriched offline reference debug retains exact cover + Settings optical labels/pickers + measured photo. Newer separate Updates preferences is excluded.",
+  "patches": [
+    {
+      "name": "responsive-preview.patch",
+      "sha256": "668d754c531233c807bb1e53b7a5a8f1ec2558014454734a082416b704382406",
+      "paths": [
+        "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorProfile.kt",
+        "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorSettings.kt",
+        "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesReader.kt"
+      ]
+    },
+    {
+      "name": "entry-accounts.patch",
+      "sha256": "861597a6271affa828496afdf1e8dbd0c685b5258426c1d511973e41ba71ed95",
+      "paths": [
+        "apps/android/app/src/connected/java/app/pulse/android/OfflineDemoMode.kt",
+        "apps/android/app/src/main/java/app/pulse/android/MainActivity.kt",
+        "apps/android/app/src/main/java/app/pulse/android/OutboxWorker.kt",
+        "apps/android/app/src/main/java/app/pulse/android/SessionViewModel.kt",
+        "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorProfile.kt",
+        "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoot.kt",
+        "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineDemoMode.kt",
+        "apps/android/data/src/main/kotlin/app/pulse/data/local/LocalReviewVaultClaim.kt",
+        "apps/android/data/src/main/kotlin/app/pulse/data/local/SecureSessionStore.kt",
+        "apps/android/data/src/test/kotlin/app/pulse/data/local/LocalReviewVaultClaimTest.kt"
+      ]
+    },
+    {
+      "name": "enriched-fixture.patch",
+      "sha256": "6e5147e5ef8aaefb99ad9cf3f1ae04388d6743e641dfe5570daf5dc38dda9af4",
+      "paths": [
+        "qa/android-phone-resize/ReferenceReview.kt"
+      ]
+    }
+  ],
+  "sealedDependencySha256": "97ee0cc2a148547a868c51391122265102bc14bca62edab887ecabd33345cc3f",
+  "files": {
+    "apps/android/app/src/connected/java/app/pulse/android/OfflineDemoMode.kt": {
+      "base": "7791b18f270c3740ff7b9972c7cbfeaf919d7c25",
+      "combined": "2423545f0587b3a3c1aa838de26ae9d66b289d0c"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/MainActivity.kt": {
+      "base": "0a7657f4e9c57d40cb1db8e942de1563cdd3f14b",
+      "combined": "ed91403ca59ec54cb1658de03bbfbd60811af04e"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/OutboxWorker.kt": {
+      "base": "2c51fb581412bad5e49a05f758957d56fa47daf4",
+      "combined": "f682104ab141921f096f8e427f78e2178662d21a"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/SessionViewModel.kt": {
+      "base": "0c0eca1638ae2c3c7226f94a2477bdfcb50eef18",
+      "combined": "78bd3869c1f80bc061d84c59937a75c00a5541b4"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorProfile.kt": {
+      "base": "0eb0d3957ab053c29653969d669ccd7f25f18a5c",
+      "combined": "9e1cb4f8a49be63ef158ad32834099ea5aad9764"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorRoot.kt": {
+      "base": "b9858618077abaf81c17a6bded230226a330edb6",
+      "combined": "b0b55307fbaab2b63817246d13f5f10dfc9ffb73"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/MirrorSettings.kt": {
+      "base": "1bcd226adf029ab15cd8bceb537090bbe779d174",
+      "combined": "4a2ddd6e47b033a0e0a85ab700c167fe179144ec"
+    },
+    "apps/android/app/src/main/java/app/pulse/android/mirror/UpdatesReader.kt": {
+      "base": "697b2532afff2ac8656283788af0bc3fcb15613f",
+      "combined": "d550eeb21143f4e95ddd28759adb9320801b3ab3"
+    },
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/OfflineDemoMode.kt": {
+      "base": "35e93211ff5fee50e315d4ad0655b28f7b679e88",
+      "combined": "870190770d13f477b3e181ff4ed15ea6b1ff3444"
+    },
+    "apps/android/app/src/offlineDemo/java/app/pulse/android/ReferenceReview.kt": {
+      "base": "aadead131c7678c186e0c2ae52b00282790dc346",
+      "combined": "b3f7dab1357b8642bb8e918941e249be1829aa24"
+    },
+    "apps/android/data/src/main/kotlin/app/pulse/data/local/LocalReviewVaultClaim.kt": {
+      "base": "a847e0b704b9b98d791cb645769395cada8660d9",
+      "combined": "7b62411999767e2c066256fd4653dfdea7ed7130"
+    },
+    "apps/android/data/src/main/kotlin/app/pulse/data/local/SecureSessionStore.kt": {
+      "base": "b468cdbd6dd42f72302765723c3a38f723b4dbe7",
+      "combined": "c65b1b56f3a0167e1f95215336b4362e2fd078bb"
+    },
+    "apps/android/data/src/main/kotlin/app/pulse/data/remote/PulseApi.kt": {
+      "base": "6636546cbc5b995aeb66f28cdd44fbc57d1182a6",
+      "combined": "6bb71a26f9e7885770b06de392e840f0ed7d2b88"
+    },
+    "apps/android/data/src/main/kotlin/app/pulse/data/repository/PulseRepositoryImpl.kt": {
+      "base": "fec4359761087fcee25bd13562ce8aa9dbded0dc",
+      "combined": "5c556f9fc1dbd285e55ba6016bbded7508781d05"
+    },
+    "apps/android/data/src/test/kotlin/app/pulse/data/local/LocalReviewVaultClaimTest.kt": {
+      "base": "a97b33ff22fff8e81f3c1cce1e9a7694e9cf4547",
+      "combined": "1f08569f7f7b8e90cb382409a70483f1680ce5cc"
+    },
+    "apps/android/domain/src/main/kotlin/app/pulse/domain/repository/PulseRepository.kt": {
+      "base": "059f294cbf404d24ea83881e97cc2c9ccf738dde",
+      "combined": "17c23033dcf8cf924266f861e14fbe608483313a"
+    },
+    "qa/android-phone-resize/ReferenceReview.kt": {
+      "base": "ce0cce0d19b1d586575ecc05abe5f7a1f7c7f089",
+      "combined": "b3f7dab1357b8642bb8e918941e249be1829aa24"
+    }
+  }
+}

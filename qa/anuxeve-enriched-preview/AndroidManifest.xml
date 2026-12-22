@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.pulse.previewproof">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
+  <application android:debuggable="true" android:allowBackup="false" android:label="Synthetic QA witness"/>
+  <instrumentation android:name=".Probe" android:targetPackage="app.pulse.previewproof"
+                   android:functionalTest="true"/>
+</manifest>
