@@ -1,0 +1,419 @@
+{
+  "schema": "anuxeve.wisteria.profile.nursery-handoff.v1",
+  "substance": "Captured eight original nursery-stage actors. Original geometry only by default; no field soil, attachment force, foliage, animation, mature vine or runtime verification.",
+  "source": {
+    "frame": 217,
+    "scene": "Ochiba • Japanese wisteria",
+    "master_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+    "capture_uri": "../../f217-native.json",
+    "capture_sha256": "c0cfea0bcb315e53b7ed086f0157743d10f9780106c5b9a610867cae66a5e58d",
+    "alternate_original_camera_evidence_uri": "../../../../../r12/wisteria/Audit/Wisteria-R12-Training-Studio-Stage.native.receipt.json",
+    "alternate_original_camera_role": "Separate native evidence only; never select it from this consumer payload."
+  },
+  "asset": {
+    "uri": "../Wisteria-f217-Full-Scale-Nursery-With-Optional-Grade.glb",
+    "published_commit": "698ecdffd4fc7bc9f2b944c92054dadd74a4bbc4",
+    "mime": "model/gltf-binary",
+    "byte_length": 111340,
+    "sha256": "cf10a4e69b549bb32a416d8487cb93fb0d4e5640a8926eaee40dfa889bffbd72",
+    "git_blob_sha1": "144eac2851a2716d288e27979f9f64c7b397a826",
+    "default_scene": 0,
+    "extensions_used": [
+      "KHR_materials_unlit"
+    ],
+    "metres_per_unit": 1,
+    "source_placement_to_gltf_xyz": [
+      "x",
+      "z",
+      "-y"
+    ]
+  },
+  "nodes": [
+    {
+      "node": 0,
+      "mesh": 0,
+      "owner": "A · stem",
+      "role": "living_stem",
+      "native_actor": true,
+      "positions": 1464,
+      "triangles": 2924,
+      "bounds_m": {
+        "min": [
+          -0.14844520390033722,
+          -0.05633053928613663,
+          -0.1563868373632431
+        ],
+        "max": [
+          0.15174157917499542,
+          2.331019878387451,
+          0.10094404220581055
+        ]
+      },
+      "display_material": "Kioku • sap through silvered grain | neutral portable display",
+      "original_material": "Kioku • sap through silvered grain",
+      "original_mesh_sha256": "43564a660388d72b1ba77217f65fc616a8123643868b4cf7306b8ab30c10cd1b"
+    },
+    {
+      "node": 1,
+      "mesh": 1,
+      "owner": "Fujidana · first split stake",
+      "role": "first_split_cedar_stake",
+      "native_actor": true,
+      "positions": 56,
+      "triangles": 108,
+      "bounds_m": {
+        "min": [
+          0.16601596772670746,
+          -0.13009895384311676,
+          -0.1229737177491188
+        ],
+        "max": [
+          0.241984024643898,
+          2.1600992679595947,
+          -0.04702628031373024
+        ]
+      },
+      "display_material": "Fujidana · split cedar end | neutral portable display",
+      "original_material": "Fujidana · split cedar end",
+      "original_mesh_sha256": "c58c21539acdfc00141443a715b2c0aee9e62b044a42728ce0ba9a28acf83978"
+    },
+    {
+      "node": 2,
+      "mesh": 2,
+      "owner": "A · root0",
+      "role": "living_root",
+      "native_actor": true,
+      "positions": 864,
+      "triangles": 1724,
+      "bounds_m": {
+        "min": [
+          -0.22367464005947113,
+          -0.010536281391978264,
+          -0.008274124935269356
+        ],
+        "max": [
+          0.01638759858906269,
+          0.020058372989296913,
+          0.06513725966215134
+        ]
+      },
+      "display_material": "Kioku • sap through silvered grain | neutral portable display",
+      "original_material": "Kioku • sap through silvered grain",
+      "original_mesh_sha256": "d0578b4b16cd0d27768c678601d59d8a226ae59a5aedd7c54addd390b72c16ac"
+    },
+    {
+      "node": 3,
+      "mesh": 3,
+      "owner": "A · root1",
+      "role": "living_root",
+      "native_actor": true,
+      "positions": 864,
+      "triangles": 1724,
+      "bounds_m": {
+        "min": [
+          0.011957366950809956,
+          0.007133318576961756,
+          -0.04891463741660118
+        ],
+        "max": [
+          0.12701986730098724,
+          0.018554482609033585,
+          0.0023080450482666492
+        ]
+      },
+      "display_material": "Kioku • sap through silvered grain | neutral portable display",
+      "original_material": "Kioku • sap through silvered grain",
+      "original_mesh_sha256": "2fa5ff1774ed70820b367bcf05fab4fcf37fb032f0ad90fe44c4ed7c26a783a7"
+    },
+    {
+      "node": 4,
+      "mesh": 4,
+      "owner": "A · root2",
+      "role": "living_root",
+      "native_actor": true,
+      "positions": 864,
+      "triangles": 1724,
+      "bounds_m": {
+        "min": [
+          0.009606457315385342,
+          0.007711479905992746,
+          -0.0314803384244442
+        ],
+        "max": [
+          0.01804838888347149,
+          0.01763860322535038,
+          -0.0008481826516799629
+        ]
+      },
+      "display_material": "Kioku • sap through silvered grain | neutral portable display",
+      "original_material": "Kioku • sap through silvered grain",
+      "original_mesh_sha256": "f60585ef233ab8df31da9b3327aaec24a8e75ab3d5249703984772fb0bf605b0"
+    },
+    {
+      "node": 5,
+      "mesh": 5,
+      "owner": "Fujidana · loose young loop 1",
+      "role": "loose_training_loop",
+      "native_actor": true,
+      "positions": 56,
+      "triangles": 76,
+      "bounds_m": {
+        "min": [
+          0.13068163394927979,
+          0.501343846321106,
+          -0.11383090168237686
+        ],
+        "max": [
+          0.1867639571428299,
+          0.5221107602119446,
+          -0.012863678857684135
+        ]
+      },
+      "display_material": "Fujidana · soft weathered palm fibre | neutral portable display",
+      "original_material": "Fujidana · soft weathered palm fibre",
+      "original_mesh_sha256": "aecd56a94968729b30727f8c7f99c05ce4dd320816fa6809ca198d1d335568d2"
+    },
+    {
+      "node": 6,
+      "mesh": 6,
+      "owner": "Fujidana · loose young loop 2",
+      "role": "loose_training_loop",
+      "native_actor": true,
+      "positions": 56,
+      "triangles": 76,
+      "bounds_m": {
+        "min": [
+          0.09011411666870117,
+          1.0219835042953491,
+          -0.13285037875175476
+        ],
+        "max": [
+          0.18684007227420807,
+          1.0429456233978271,
+          -0.050487373024225235
+        ]
+      },
+      "display_material": "Fujidana · soft weathered palm fibre | neutral portable display",
+      "original_material": "Fujidana · soft weathered palm fibre",
+      "original_mesh_sha256": "ae26cd3d9d23987edec4f3190b7148c4db0e0e5ba91f7761783b3898801df5ef"
+    },
+    {
+      "node": 7,
+      "mesh": 7,
+      "owner": "Fujidana · loose young loop 3",
+      "role": "loose_training_loop",
+      "native_actor": true,
+      "positions": 56,
+      "triangles": 76,
+      "bounds_m": {
+        "min": [
+          -0.11881820857524872,
+          1.7215266227722168,
+          -0.113237664103508
+        ],
+        "max": [
+          0.18671397864818573,
+          1.7425216436386108,
+          0.01787787303328514
+        ]
+      },
+      "display_material": "Fujidana · soft weathered palm fibre | neutral portable display",
+      "original_material": "Fujidana · soft weathered palm fibre",
+      "original_mesh_sha256": "608782ead1aab99b11023d21447226caf6f7f8cbb4ffcee796b1b0775788e00c"
+    },
+    {
+      "node": 8,
+      "mesh": 8,
+      "owner": "OPTIONAL NEW ART | low nursery grade disk",
+      "role": "optional_authored_grade",
+      "native_actor": false,
+      "positions": 50,
+      "triangles": 96,
+      "bounds_m": {
+        "min": [
+          -0.41508930921554565,
+          -0.15509895980358124,
+          -0.24493569135665894
+        ],
+        "max": [
+          0.43339869379997253,
+          0.008999999612569809,
+          0.19506430625915527
+        ]
+      },
+      "display_material": "Optional authored grade • neutral loam",
+      "original_material": null,
+      "original_mesh_sha256": null
+    }
+  ],
+  "selection": {
+    "default": "geometry_only",
+    "explicit_opt_in_only": "optional_authored_grade",
+    "unsupported_scene_selection_fallback": "geometry_only",
+    "do_not_instantiate_both_scene_roots": true
+  },
+  "review_camera": {
+    "kind": "new_orthographic_consumer_framing",
+    "authored_native_camera": false,
+    "reference_pixels": [
+      390,
+      640
+    ],
+    "viewport_aspect_range": [
+      0.45,
+      0.9
+    ],
+    "required_containment_fraction": 0.84,
+    "clip_m": [
+      0.1,
+      10
+    ],
+    "orbit_front_vector_xyz": [
+      -0.18,
+      0.085,
+      1
+    ],
+    "world_up_xyz": [
+      0,
+      1,
+      0
+    ],
+    "height_formula": "max(projected_height / 0.84, projected_width / (0.84 * width_px / height_px))",
+    "world_placement_changed": false
+  },
+  "scenes": [
+    {
+      "id": 0,
+      "key": "geometry_only",
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "visible_original_actors": 8,
+      "bounds_m": {
+        "min": [
+          -0.22367464005947113,
+          -0.13009895384311676,
+          -0.1563868373632431
+        ],
+        "max": [
+          0.241984024643898,
+          2.331019878387451,
+          0.10094404220581055
+        ]
+      },
+      "review_camera_m": {
+        "axes_camera_to_world": {
+          "right": [
+            0.9841833239736953,
+            0,
+            0.17715299831526515
+          ],
+          "up": [
+            0.014768251362409814,
+            0.9965191311471823,
+            -0.08204584090227675
+          ],
+          "back": [
+            -0.17653635196124629,
+            0.08336438842614409,
+            0.9807575108958126
+          ]
+        },
+        "target": [
+          0.008512646074490477,
+          1.109079776993932,
+          -0.02408327919270556
+        ],
+        "eye": [
+          -0.6976327617704947,
+          1.4425373306985083,
+          3.898946764390545
+        ],
+        "height_390x640": 2.930135442203412,
+        "horizontal_vertical_depth_spans_m": [
+          0.45142843194844096,
+          2.461313771450866,
+          0.5043930800421347
+        ],
+        "source_corner_depth_m": [
+          3.7478034599789325,
+          4.2521965400210675
+        ]
+      }
+    },
+    {
+      "id": 1,
+      "key": "optional_authored_grade",
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "visible_original_actors": 8,
+      "bounds_m": {
+        "min": [
+          -0.41508930921554565,
+          -0.15509895980358124,
+          -0.24493569135665894
+        ],
+        "max": [
+          0.43339869379997253,
+          2.331019878387451,
+          0.19506430625915527
+        ]
+      },
+      "review_camera_m": {
+        "axes_camera_to_world": {
+          "right": [
+            0.9841833239736953,
+            0,
+            0.17715299831526515
+          ],
+          "up": [
+            0.014768251362409814,
+            0.9965191311471823,
+            -0.08204584090227675
+          ],
+          "back": [
+            -0.17653635196124629,
+            0.08336438842614409,
+            0.9807575108958126
+          ]
+        },
+        "target": [
+          0.0213732849830259,
+          1.0764582908662723,
+          -0.09281676305326539
+        ],
+        "eye": [
+          -0.6847721228619592,
+          1.4099158445708486,
+          3.830213280529985
+        ],
+        "height_390x640": 2.9936561788298404,
+        "horizontal_vertical_depth_spans_m": [
+          0.9130150619959665,
+          2.514671190217066,
+          0.649194522169471
+        ],
+        "source_corner_depth_m": [
+          3.6754027389152646,
+          4.324597261084736
+        ]
+      }
+    }
+  ]
+}
