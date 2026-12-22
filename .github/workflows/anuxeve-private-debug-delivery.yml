@@ -1,0 +1,158 @@
+name: Private transport of pinned Anuxeve offline Debug APK
+on:
+  push:
+    branches: [qa/android-debug-apk-20261222]
+    paths: [.github/workflows/anuxeve-private-debug-delivery.yml]
+permissions:
+  contents: read
+concurrency:
+  group: anuxeve-android-debug-delivery-20261222
+  cancel-in-progress: false
+jobs:
+  debug-apk:
+    if: ${{ github.repository == 'GrapseeAgency/the-mystrious-chat-app' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Read exact original application tree, not the delivery branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 541d51c15580b53bba964b7094edba1f9832deb1
+          fetch-depth: 6
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            apps/android
+            apps/shared
+            services/anuxeve/emoji
+            qa/android-phone-resize
+            qa/anuxeve-optical-diagnostic
+      - name: Reconstruct only the previously installed synthetic QA source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 541d51c15580b53bba964b7094edba1f9832deb1
+          test "$(git rev-parse 'HEAD^{tree}')" = c8e3cdaa7df198a5f74f4def68b52a1f97617e9b
+          test "$(git rev-parse HEAD^)" = b128cea152af35fd8a3821d32c3bb9b78033ea6c
+          test "$(git rev-parse HEAD~5)" = 44430a6a32a86829d581af6ac29a437230235325
+          test -z "$(git status --porcelain)"
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          from xml.etree import ElementTree
+          def git(*args): return subprocess.check_output(["git",*args],text=True).strip()
+          def digest(b): return hashlib.sha256(b).hexdigest()
+          def blob(b): return hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()
+          def content(p): return pathlib.Path(p).read_bytes()
+          pinfile=content("qa/anuxeve-optical-diagnostic/pins.json")
+          assert digest(pinfile)=="ef435bb2023ab49a2caa044dc7922faae2def4c0dabcce2a6a4227e094b6aa6c"
+          p=json.loads(pinfile); source=git("rev-parse","HEAD")
+          assert p["authorizationStatus"]=="APPROVED_CURRENT_EXACT_QA_SCOPE" and not p["unresolvedScopeGates"]
+          assert p["candidateFingerprint"]=="02b67b3ba636601d393a4a433c94f0fb961181e730ecc96abeaf1531b5c7166a"
+          assert p["roomBlob"]=="b953d9b9ef0ecebc8338fa68409b3c83bff354af"
+          assert len(p["product_pins"])==71 and len(p["changed_paths"])==46 and len(p["qa_files"])==6
+          assert set(git("diff","--name-only","HEAD~5","HEAD").splitlines())==set(p["changed_paths"])|set(p["qa_files"])
+          for f,d in p["product_pins"].items():
+              b=content(f);assert blob(b)==d["gitBlob"] and digest(b)==d["sha256"],f
+          for f,b in p["frozen_qa_blobs"].items():assert blob(content(f))==b,f
+          assert blob(content(p["oldWorkflowUnchanged"]["path"]))==p["oldWorkflowUnchanged"]["gitBlob"]
+          for f,n in p["locale_counts"].items():assert len(ElementTree.parse(f).getroot())==n,f
+          expected={"API":"6bb71a26f9e7885770b06de392e840f0ed7d2b88","Impl":"5c556f9fc1dbd285e55ba6016bbded7508781d05","Repo":"17c23033dcf8cf924266f861e14fbe608483313a"}
+          ds={}
+          for k,e in p["additive_stages"].items():
+              f=pathlib.Path(e["path"]);b=f.read_bytes();assert blob(b)==e["expectedBaseBlob"]
+              s=b.decode()
+              for old,new in e["changes"]:
+                  assert s.count(old)==1;s=s.replace(old,new)
+              b=s.encode();assert blob(b)==expected[k];f.write_bytes(b);ds[e["path"]]=blob(b)
+          f=pathlib.Path(p["fixture_path"]);assert blob(f.read_bytes())==p["fixture_before"]
+          b=content("qa/android-phone-resize/ReferenceReview.kt");assert blob(b)==p["fixture_after"] and b"QA draft keep this unsent" in b;f.write_bytes(b)
+          assert set(git("diff","--name-only").splitlines())==set(ds)|{str(f)}
+          receipt={"candidateCommit":source,"candidateFingerprint":p["candidateFingerprint"],"roomBlob":p["roomBlob"],"productPins":p["product_pins"],"fixtureBlob":blob(b),"runtimeDependencyPins":ds}
+          assert digest(json.dumps(receipt,sort_keys=True).encode())=="9c20714be33479db9a3d744b3240a95f26f9e0a232da20b304fa45acc7aab7aa"
+          print("Verified application, offline fixture, and exact runtime source fingerprint of prior run 50862884168.")
+          PY
+          test -x "$JAVA_HOME_21_X64/bin/java"
+          printf 'JAVA_HOME=%s\n' "$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          printf '%s\n' "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+      - name: Restore Gradle dependencies, never build outputs or private keys
+        continue-on-error: true
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/wrapper/dists
+            ~/.gradle/caches/modules-2/files-2.1
+          key: android-phone-qa-downloads-v1-${{ runner.os }}-${{ hashFiles('apps/android/**/*gradle*', 'apps/android/gradle/wrapper/gradle-wrapper.properties') }}
+      - name: Build the same native Android Debug variant
+        working-directory: apps/android
+        run: |
+          set -euo pipefail
+          mgr="$(find "$ANDROID_SDK_ROOT/cmdline-tools" -type f -path '*/bin/sdkmanager' | sort -V | tail -1)"
+          "$mgr" --install 'platforms;android-35' 'build-tools;35.0.0'
+          cat > "$RUNNER_TEMP/anuxeve-ksp.init.gradle" <<'GRADLE_INIT'
+          settingsEvaluated { settings ->
+              settings.pluginManagement.repositories {
+                  exclusiveContent {
+                      forRepository { maven { name = "CanonicalKspCentral"; url = uri("https://repo.maven.apache.org/maven2/") } }
+                      filter { includeGroup("com.google.devtools.ksp") }
+                  }
+              }
+          }
+          GRADLE_INIT
+          bash gradlew --init-script "$RUNNER_TEMP/anuxeve-ksp.init.gradle" :app:assembleDebug -PpulseOfflineDemo=true -PpulseReferenceQA=true -PpulseQuietAnims=true -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 --console=plain
+          bash gradlew --stop
+      - name: Inspect debug signature and manifest, seal privately before transfer
+        run: |
+          set -euo pipefail
+          umask 077
+          apk="$PWD/apps/android/app/build/outputs/apk/debug/app-debug.apk"
+          bt="$ANDROID_SDK_ROOT/build-tools/35.0.0"
+          "$bt/aapt" dump badging "$apk" > "$RUNNER_TEMP/qa-badging.txt"
+          grep -E "^package: name='app.pulse.chat.demo.debug' " "$RUNNER_TEMP/qa-badging.txt"
+          grep -qx 'application-debuggable' "$RUNNER_TEMP/qa-badging.txt"
+          grep -E '^sdkVersion:|^targetSdkVersion:|^application-debuggable' "$RUNNER_TEMP/qa-badging.txt"
+          "$bt/aapt" dump permissions "$apk" > "$RUNNER_TEMP/qa-permissions.txt"
+          ! grep -Fq 'android.permission.INTERNET' "$RUNNER_TEMP/qa-permissions.txt" || exit 1
+          "$bt/apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/qa-signature.txt"
+          grep 'certificate SHA-256 digest:' "$RUNNER_TEMP/qa-signature.txt"
+          cat > "$RUNNER_TEMP/recipient.pem" <<'PUBLIC_CERTIFICATE'
+          -----BEGIN CERTIFICATE-----
+          MIIESzCCArOgAwIBAgIULWgjIPWVYqY8+1Uz2l+A4oG0L2wwDQYJKoZIhvcNAQEL
+          BQAwLTErMCkGA1UEAwwiQW51eGV2ZSB0ZW1wb3JhcnkgUUEgQVBLIHJlY2lwaWVu
+          dDAeFw0yNjEyMjIwMzM2MTFaFw0yNjEyMjQwMzM2MTFaMC0xKzApBgNVBAMMIkFu
+          dXhldmUgdGVtcG9yYXJ5IFFBIEFQSyByZWNpcGllbnQwggGiMA0GCSqGSIb3DQEB
+          AQUAA4IBjwAwggGKAoIBgQDGbaU645Th/W05NCD90x9S6PG2svroy6rINvNY5JzI
+          ONXn46YZsrSQHYqJfiFGpJXQFaIaOrQEeDCgtmzvHy3G+ARO4zjMWNAqHNBOHvuB
+          pkQHORDVTyCoHdfGLVLZPtCipgXFfyWiZhf10A+4cZBUAG86qN7/qHiIDkfVulhH
+          wnHtApWR5rnWZOHKex0+nXrHTgWnh4vdZQ4hv4q0X+AHaJo3h0JRE30fAeuNy8Gs
+          vJnra0iU8l3XO+XKKrqzrGjauU1QWfQWWr3zMbNYfsPzrFtbvQXQqAymFqviMp0h
+          kUpgfTZu/LOoLiXbYIF8B4sWv5BfYJZveG8htF72gGuGF3NZTTBSfe3ANA3zsj2T
+          I6JcMfGF0zjc4ghaTAbKtdjSdOS33Ly8WHf6vs5UTqI3bMl9lZDQ7EbCll+d0XRc
+          RZw0Mr7HROE4iV+aa0QL7hJ875iszVZDP6mq1Y89Emp4IoUnoRfswCI8FYwUgd5g
+          spiwxbuJDV3qALKuxopVOLMCAwEAAaNjMGEwHQYDVR0OBBYEFLlfVuvzV4B+xOsw
+          WFa0mnfNAIpYMB8GA1UdIwQYMBaAFLlfVuvzV4B+xOswWFa0mnfNAIpYMA8GA1Ud
+          EwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgUgMA0GCSqGSIb3DQEBCwUAA4IBgQAw
+          VOD0n/+f4DszXRScoepGBlez4gsIaM0Y95ps/fKIPHFG4fhmJvXO7vyP2Xl4oo2E
+          i0LEZxSedc+XfVAOyXZE9FYF9Xid4LDit/jRizMGTxHecIfspbx1apOPH+0eFHmJ
+          YaxPRn0CdT9gRSC6ZpS0808fsv0wgnBE/vnrWqhvA60HOLQOq+J56zGkx6Jc1uGy
+          8mZqfuyjpLO3HT7nZin6I1Bg0JqCSP3238akZwzUjC+hpAtPZ34a+a+93THm7aAt
+          5/g1+uUm+k+xj3Zx1mq+GjiaWHIPxJKBhs6FeinVU5Nm2hw4wNnBiIYw4/3GI7JA
+          tJOcRJ5P+5u4o/3jc3aQQEntXSLnVIFwt47hiCpKHGhPmCRO0UyWr9/zilY6sI/6
+          fC2UUdYYU3ezzzIYvYtmFIYS4tRjD3liUH++AXFNUhnPcZpYea1RBbenYnAjno3s
+          U08VAMmT2OwkscyHfk+iGjHmVgYOayN2KkDKumD3P4qmxI/A0/Y9o/joEHSpPu0=
+          -----END CERTIFICATE-----
+          PUBLIC_CERTIFICATE
+          openssl x509 -in "$RUNNER_TEMP/recipient.pem" -checkend 60 -noout
+          echo "APK_SHA256=$(sha256sum "$apk" | cut -d' ' -f1)"
+          echo "APK_BYTES=$(stat -c %s "$apk")"
+          openssl cms -encrypt -binary -aes-256-gcm -outform DER -in "$apk" -out "$RUNNER_TEMP/Anuxeve-Debug.apk.cms" -recip "$RUNNER_TEMP/recipient.pem" -keyopt rsa_padding_mode:oaep -keyopt rsa_oaep_md:sha256
+          echo "CIPHERTEXT_SHA256=$(sha256sum "$RUNNER_TEMP/Anuxeve-Debug.apk.cms" | cut -d' ' -f1)"
+      - name: Transfer sealed payload only; no public installable APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Anuxeve-sealed-Debug-${{ github.run_id }}
+          path: ${{ runner.temp }}/Anuxeve-Debug.apk.cms
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
