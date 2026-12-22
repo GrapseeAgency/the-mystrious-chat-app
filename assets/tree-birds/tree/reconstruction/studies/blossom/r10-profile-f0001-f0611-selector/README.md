@@ -50,3 +50,29 @@ member hashes and witness/source identity are validated against both
 canonical captures. Source-only checks exercised indexed draw inputs for
 all four witnesses at both dates, original and artist modes, and the
 missing-f611 failure. They did not render, interpolate or run an app.
+
+## Offline archival reference: f1567 Winter outline
+
+The [published winter archive](https://github.com/GrapseeAgency/the-mystrious-chat-app/tree/5c383b3c8fab5c5703016aec9c054badcf902240/assets/tree-birds/tree/reconstruction/studies/blossom/r10-profile-f1567-archival-capture)
+is intentionally **not** a third viewer stage. Its original camera and
+root are unchanged, but an actual indexed vertex of direct original
+`B01.2` is outside the right clip plane (normalized camera x ≈1.2964).
+The archive preserves all 37,597 eligible occurrences; it is neither a
+fitted winter portrait nor an interpolation endpoint that the viewer
+accepts. The f1/f611 selector and its default original helper policy
+remain unchanged.
+
+For offline, verify-only reference, keep the winter data parts and both
+manifest pieces together and use the same pinned f1 base plus the
+published winter portable resolver:
+
+```sh
+python winter_archive.py F1_PARTS WINTER_PARTS PINNED_RESOLVE_F1567_ARCHIVE.py
+```
+
+This entry refuses preview/draw or original-Profile-fit use. It returns
+only the verified archival identity, occurrence count, digest and
+clipping witness; it does not extract geometry or create a preview.
+Optional pressure-aware draw staging for the original f1/f611 selector
+is a separate concern and is not needed by this offline entry. No
+binary component or draw adapter is duplicated here.

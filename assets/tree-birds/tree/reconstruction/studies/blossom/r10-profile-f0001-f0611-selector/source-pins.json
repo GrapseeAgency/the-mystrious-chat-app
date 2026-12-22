@@ -33,5 +33,26 @@
   },
   "selector_sha256": "f74c0499e7c51a4e97a8b10f43bcf9aa49fa9954cb91d0d7425f6ef38148553b",
   "stages_default": "original source roles, helper unchanged",
-  "optional_artist_mode": "exclude only the positively authenticated original direct Icosphere occurrence at either stage; presentation only, never raw source"
+  "optional_artist_mode": "exclude only the positively authenticated original direct Icosphere occurrence at either stage; presentation only, never raw source",
+  "winter_archival_reference": {
+    "stage": 1567,
+    "mode": "offline_verify_only",
+    "git_commit": "5c383b3c8fab5c5703016aec9c054badcf902240",
+    "path": "assets/tree-birds/tree/reconstruction/studies/blossom/r10-profile-f1567-archival-capture",
+    "canonical_f1_predecessor": "a8185018a4140b3b8b73adbbbca7e8da0434d332",
+    "resolver_git_blob": "bfc89f19715f9a853307a68975c125aa9b5d6f2d",
+    "resolver_sha256": "0708b872b887bddb7a99319d9676def700ef9b9b3324f273692d668d807f3568",
+    "canonical_manifest_sha256": "3b004c960dc2e33938fcd8d4f72790e96566beba0bd7b5fd9f0275a12d662381",
+    "ordered_logical_sha256": "fb39db9167db4880ce237f0728fe617aa4730683817dd3d39726d4cd9deae4e1",
+    "actor_count": 37597,
+    "preview_enabled": false,
+    "original_profile_fit": false,
+    "exact_original_clip": {
+      "owner": "B01.2",
+      "corner": 716,
+      "vertex": 47,
+      "triangle": 359,
+      "ndc_x": "1316781461942582676995389183/1015745677404284277807085052"
+    }
+  }
 }
