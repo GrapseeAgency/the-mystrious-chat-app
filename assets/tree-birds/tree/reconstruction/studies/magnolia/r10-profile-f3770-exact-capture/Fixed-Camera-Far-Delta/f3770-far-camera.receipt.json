@@ -1,0 +1,106 @@
+{
+  "actor_roster_world_bytes_exact": true,
+  "actual_juvenile_camera_exact": true,
+  "all_non_overlay_fields_equal_original": true,
+  "base_capture_pin": {
+    "bytes": 17684382,
+    "sha256": "4ae3a0f15f1bf8cb93f76e0ce44aa0bb3905ac95624648f4fb4f56a624bac8b0"
+  },
+  "delta": {
+    "bytes": 101976,
+    "name": "f3770-far-camera.delta.zip",
+    "sha256": "b7f016bd79ab8bf6f0e2f5dc8f00a6ea7f0b47d420902811640bd96d081f5bac"
+  },
+  "frame": 3770,
+  "original_non_stipule_geometry_unchanged": true,
+  "presentation_lod": {
+    "camera": "Grove • full profile",
+    "camera_raster": [
+      752,
+      1482
+    ],
+    "device_pixel_ratio_max": 2,
+    "draw_triangle_count": 4949414,
+    "fit_height_max_css_px": 168,
+    "mode": "f3770-fixed-camera-stipule-index-delta-v1",
+    "not_original_geometry": true,
+    "optical_caps": {
+      "maximum_aabb_side_px": 0.5,
+      "maximum_sampled_64_direction_convex_support_loss_px": 0.025
+    },
+    "prior_validated_indices_sha256": "45538edd7a2fba4726acbd297441bc3d00d6034c6ea488992166fc88da0410f9",
+    "prior_verified_same_donor_archive_sha256": "28db0287a3d520e91961e70ceb408c0bb9c11c0f97def452f102c1895e6293ac",
+    "prototypes": {
+      "1028": {
+        "exact_basal_skin_indexed_triangle_edges": 914,
+        "exact_basal_skin_triangles": 588,
+        "kept_triangles_per_role": {
+          "0": 715,
+          "1": 8,
+          "2": 11,
+          "3": 5
+        },
+        "max_64_direction_convex_support_loss_device_px": 0.0201474845775563,
+        "max_original_aabb_side_device_px": 0.48709864920557655,
+        "native_world_position_seat_stream_delta_m": 0.0,
+        "original_role_names": [
+          "Velvet / tawny stipule",
+          "Velvet / honey",
+          "Velvet / silver",
+          "Velvet / dusk"
+        ],
+        "same_exact_original_streams_as_f6250_prototype": 1035,
+        "source_actor_rows": 1342
+      },
+      "1029": {
+        "exact_basal_skin_indexed_triangle_edges": 896,
+        "exact_basal_skin_triangles": 576,
+        "kept_triangles_per_role": {
+          "0": 700,
+          "1": 14,
+          "2": 6,
+          "3": 4
+        },
+        "max_64_direction_convex_support_loss_device_px": 0.015694076497007603,
+        "max_original_aabb_side_device_px": 0.489179963949957,
+        "native_world_position_seat_stream_delta_m": 0.0,
+        "original_role_names": [
+          "Velvet / tawny stipule",
+          "Velvet / honey",
+          "Velvet / silver",
+          "Velvet / dusk"
+        ],
+        "same_exact_original_streams_as_f6250_prototype": 1037,
+        "source_actor_rows": 1342
+      }
+    },
+    "requires_exact_source_projection_and_rotation": true,
+    "scope": "Only two genuine stipule index streams approximated; original early cups, young-tip parts, entire wood and environment stay exact. No original material or pigment reproduction.",
+    "seat_scope": "Preserves exact original basal skin triangles and transformed world points, not a proven twig weld or substrate contact.",
+    "source_archive_sha256": "4ae3a0f15f1bf8cb93f76e0ce44aa0bb3905ac95624648f4fb4f56a624bac8b0",
+    "unchanged_actor_bytes": "20a271d658b508c42b6dcd5fd979e375eaac11a7dcf76042aef1f541a2d3e1ae",
+    "zoom_yaw_pan_prohibited": true
+  },
+  "prior_original_f6250": {
+    "archive_sha256": "28db0287a3d520e91961e70ceb408c0bb9c11c0f97def452f102c1895e6293ac",
+    "commit": "8edb1578aaafd81307c5b563ef94f032fca29319"
+  },
+  "prior_validated_indices": {
+    "commit": "4a6e191c5b52ba5f7285388a7ee90cf419fefc78",
+    "delta_sha256": "45538edd7a2fba4726acbd297441bc3d00d6034c6ea488992166fc88da0410f9"
+  },
+  "scene": "04 • Anuxeve | Light-trained form",
+  "schema": "magnolia-profile-f3770-far-overlay-receipt-v1",
+  "scope": "Source-only fixed-view geometry overlay, not color, renderer, app or device behavior.",
+  "source_producer": {
+    "name": "make_f3770_far_delta.py",
+    "sha256": "aaaf539b7593d84240d5065c62f049948619561c065b98761e80b9f5f8ac5013"
+  },
+  "verified_overlay_members": [
+    "mesh/1028/triangle_corner.i32",
+    "mesh/1028/triangle_face.i32",
+    "mesh/1029/triangle_corner.i32",
+    "mesh/1029/triangle_face.i32",
+    "stage.json"
+  ]
+}
