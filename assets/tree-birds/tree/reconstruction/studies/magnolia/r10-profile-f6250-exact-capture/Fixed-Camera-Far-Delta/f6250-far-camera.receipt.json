@@ -1,0 +1,76 @@
+{
+  "all_actor_rows_exact": 6291,
+  "base_archive_sha256": "28db0287a3d520e91961e70ceb408c0bb9c11c0f97def452f102c1895e6293ac",
+  "camera_exact": true,
+  "capture_commit": "8edb1578aaafd81307c5b563ef94f032fca29319",
+  "delta_archive": {
+    "bytes": 85958,
+    "filename": "f6250-far-camera.delta.zip",
+    "sha256": "45538edd7a2fba4726acbd297441bc3d00d6034c6ea488992166fc88da0410f9"
+  },
+  "exact_non_overlay_manifest_fields": true,
+  "exact_overlay_members": [
+    "mesh/1035/triangle_corner.i32",
+    "mesh/1035/triangle_face.i32",
+    "mesh/1037/triangle_corner.i32",
+    "mesh/1037/triangle_face.i32",
+    "stage.json"
+  ],
+  "exact_wood_terrain_annual_floor_streams": true,
+  "frame": 6250,
+  "near_exact_file_remains_separate": true,
+  "presentation_lod": {
+    "approximation_scope": "only indexed surface triangles of two repeated stipule prototypes; source points, normals, slots and native actor transforms unmodified",
+    "camera": "Grove • full profile",
+    "device_pixel_ratio_max": 3,
+    "draw_triangle_count": 6366098,
+    "fit_height_max_css_px": 168,
+    "mode": "fixed-camera-distant-geometry-proxy",
+    "not_original_geometry": true,
+    "not_valid_for": "near inspection, changed camera, high DPR or native appearance claims",
+    "prototypes": {
+      "1035": {
+        "actor_rows_preserved": 2383,
+        "exact_basal_skin_faces": 588,
+        "footprint_screen_directions": 64,
+        "max_sampled_conservative_hull_support_loss_device_px": 0.01894914550135185,
+        "retained_original_basal_skin_edges": 914,
+        "triangles_by_source_material_slot": [
+          715,
+          8,
+          11,
+          5
+        ]
+      },
+      "1037": {
+        "actor_rows_preserved": 2383,
+        "exact_basal_skin_faces": 576,
+        "footprint_screen_directions": 64,
+        "max_sampled_conservative_hull_support_loss_device_px": 0.014012490229632593,
+        "retained_original_basal_skin_edges": 896,
+        "triangles_by_source_material_slot": [
+          700,
+          14,
+          6,
+          4
+        ]
+      }
+    },
+    "requires_exact_source_projection_and_rotation": true,
+    "source_archive_sha256": "28db0287a3d520e91961e70ceb408c0bb9c11c0f97def452f102c1895e6293ac",
+    "unchanged_actor_bytes": "71816eea29f81d8a5fde94c988f6cfede09ea8ce8aaabdd571194044b76da780",
+    "zoom_yaw_prohibited": true
+  },
+  "producer": {
+    "filename": "make_f6250_far_delta.py",
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "same_managed_runtime_reproduction_byte_identical": true,
+    "scipy": "1.17.0",
+    "sha256": "6516b9831b24cbce1fb3445c7153df6573a4475697b51be061cddabf34c9738e",
+    "zlib_runtime": "1.4"
+  },
+  "receipt_scope": "Static overlay structure, source-geometry provenance, bounded projection-envelope measurements and expanded triangle counts. No app, rendered-image, device or material appearance result.",
+  "scene": "04 • Anuxeve | Light-trained form",
+  "schema": "magnolia-profile-f6250-far-overlay-receipt-v1"
+}

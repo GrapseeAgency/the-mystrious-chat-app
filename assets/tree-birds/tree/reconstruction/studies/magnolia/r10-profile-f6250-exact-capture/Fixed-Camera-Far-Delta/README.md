@@ -1,0 +1,11 @@
+# Magnolia R10 f6250 — fixed-camera distant geometry delta
+
+This opt-in delta overlays the [whole-stage f6250 source capture](https://github.com/GrapseeAgency/the-mystrious-chat-app/tree/8edb1578aaafd81307c5b563ef94f032fca29319/assets/tree-birds/tree/reconstruction/studies/magnolia/r10-profile-f6250-exact-capture). Prefer a separate exact capture for near inspection. Nothing changes the original R10 master or replaces the exact capture.
+
+Read these ZIP members first from the delta and then fall back to the exact source ZIP for all other paths: `stage.json`, `mesh/{1035,1037}/triangle_corner.i32`, and `mesh/{1035,1037}/triangle_face.i32`. There is no duplicate whole-stage ZIP, copied full mesh, new actor or mounting change. The host must reject the distant delta if it cannot check the fixed authored Grove orthographic camera and its projection, maximum 168 CSS-pixel image height, maximum device-pixel ratio 3, and no zoom or camera rotation.
+
+Only the repeated folded stipule halves’ triangle indices are simplified. All other geometry, root and wood/ground assets, all 6,291 actor rows, and all source points, normals, UVs and original role slot IDs stay exact. The two proxies retain 1,164 exact original basal skin triangles and 1,810 exact original basal skin edges in total. Their four original material roles remain addressable. This is not proof of live plant contact or native material/colour fidelity.
+
+The resulting triangle-count envelope is 6,366,098 after expansion of all instances versus 61,144,119 for the exact source. At the fixed camera and bound above, source-to-proxy convex-envelope support loss was sampled across all 4,766 affected instances and 64 screen directions; worst cases were 0.019 and 0.014 physical pixels. This is a distance-specific numeric proxy check, not equality of rendered silhouettes, a performance guarantee, a mobile integration result or a seasonal animation.
+
+To regenerate the delta from the joined authentic source archive, run `python3 make_f6250_far_delta.py EXACT_CAPTURE.meshzip NEW_DELTA.zip` with NumPy/SciPy. No Blender or network is used by the producer; neither input ZIP is edited. The delivered ZIP is authenticated by the accompanying receipt.
