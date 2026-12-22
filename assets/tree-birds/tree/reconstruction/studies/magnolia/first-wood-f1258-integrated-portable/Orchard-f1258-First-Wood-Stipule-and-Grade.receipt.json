@@ -1,0 +1,91 @@
+{
+  "exact_same_stem_across_published_sources": true,
+  "full_original_grade_static_crossings": 112,
+  "glb_bytes": 1441916,
+  "glb_sha256": "88b2478237be08421d35c5c3021205138ff30141470729c1395f4f468d74c342",
+  "live_contact_render_or_app_verified": false,
+  "no_geometry_copied_twice": true,
+  "original_skin_edges_crossing_under_both_quad_diagonals": {
+    "half_a": [
+      92,
+      93,
+      96,
+      97,
+      100,
+      101,
+      248,
+      251,
+      252,
+      255,
+      257,
+      258,
+      378,
+      381,
+      383,
+      384,
+      506
+    ],
+    "half_b": [
+      71,
+      72,
+      75,
+      76,
+      78,
+      81,
+      84,
+      87,
+      90,
+      92,
+      97,
+      245,
+      246,
+      249,
+      250,
+      253,
+      254,
+      256,
+      259,
+      379,
+      380,
+      383,
+      385,
+      386,
+      506,
+      509,
+      511,
+      512,
+      5315
+    ]
+  },
+  "publishable_original_input_sha256": {
+    "grade": "7b6a2b3bd4127d9c0a8f940064773062ca905f04715cb29f8dd559e99d50059a",
+    "stipule": "8a89f2fb74dced9d088942ed6a4acc402b944eafc74a73e6051933d37b9b60b5"
+  },
+  "review_camera_new": true,
+  "unique_mesh_counts": {
+    "grade": {
+      "exact_world_matrix_float32_sha256": "beaff7c26e656903ad392925f6b9262522d2107a051f0be8cbbe4fa315c5a455",
+      "polygons": 1,
+      "position_sha256": "f69cbb67088dc9a345cdb801e2d5ecfdca2581181cb7cf0748038cb79debda84",
+      "vertices": 4
+    },
+    "half_a": {
+      "exact_world_matrix_float32_sha256": "0f97124f530a5a9fd273b253a764552a584e69d6ffa5340b24baf3ed1500a29d",
+      "polygons": 7206,
+      "position_sha256": "049f35c77189b664127e3de0daf1eb7c686ba0b5d27089a0983ba247be94d147",
+      "vertices": 14021
+    },
+    "half_b": {
+      "exact_world_matrix_float32_sha256": "ab075ed2fe833968323b58dce65c8cf9998a4ff30df5819d3e8ad5b4842d51a1",
+      "polygons": 7318,
+      "position_sha256": "1cef4b603a2aec7f3ca0e4e2db2c9617e3e25ab317bb7b94154a80a58ab681c3",
+      "vertices": 14301
+    },
+    "stem": {
+      "exact_world_matrix_float32_sha256": "0d9904dedee0996dd2c86f22017c40fc801179d49831967c782a1a57720410ff",
+      "polygons": 5152,
+      "position_sha256": "cbf390c05ab0bcbef4649623ece4ce39898da2e6c63ba262732becdc77c22e4e",
+      "vertices": 5154
+    }
+  }
+}
