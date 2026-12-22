@@ -1354,6 +1354,7 @@ private fun AnuxeveSocialPanel(repository: PulseRepository, owner: String, modif
         tree?.let {
             Text("Your living tree",color=MirrorArt.Text,fontWeight=FontWeight.Bold,fontSize=16.sp)
             AnuxeveLivingTree(it)
+            MagnoliaSpecimenOption()
         }
         page?.let { loaded ->
             Text("Connections",color=MirrorArt.Text,fontWeight=FontWeight.Bold,fontSize=16.sp)

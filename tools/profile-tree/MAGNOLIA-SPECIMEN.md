@@ -1,0 +1,13 @@
+# Magnolia sapling: one authored 3D specimen
+
+The existing connected Android and normal iOS **own** Profile cards keep their current Living Tree and growth data. This optional public view shows the exact R10 Profile sapling at authoring frame 1258; it is not the person's tree or a new screen. The original Grove camera is letterboxed, capped at 168 CSS pixels tall and DPR 2. The body is one exact fixed older sapling pose with a neutral lighting control. It is not an animation or proof of seasonal or personal growth. No R10 growing crown or adult asset is bundled.
+
+The approved later build consumes magnolia-sapling.html, the local style and renderer, the sapling manifest and 109 ordered parts under apps/shared/profile-tree-preview/magnolia. No service route, remote assets, native browser bridge, personal IDs, legacy Canvas changes, release flags or consent changes. Missing parts leave the option hidden. An unsupported browser or invalid pack cannot replace the existing Living Tree.
+
+## Input and reproducibility
+
+The exact Profile capture is f1258-R10-Profile.meshzip (SHA-256 91311af17204b834faeabeacb8c3aab7edffeeda3d6c15541b33285ef8a4fc34). It is not the earlier Orchard asset. In private scratch, use pack-magnolia-specimen.py, then bundle-magnolia-gpu.py to generate the exact instanced comparator, and batch-magnolia-sapling.py --cutoff 512 to produce the approved binary. Source-space position and split-normal bytes, matrix columns, material values and original triangle/draw ordering are retained; large repeated meshes stay instanced. The resulting hybrid has 59 draws and 17 mesh buffers, and preserves 516,748 triangles. An independent readback verified all source corner, matrix and material mappings. Device GPU behavior is not verified.
+
+Use pack-magnolia-parts.py with the reviewed hybrid gzip to regenerate the app-owned manifest and script parts into an empty directory. The packer pins the shard input by SHA-256; don't retain the raw audit envelope, gzip binary, or comparator alongside the generated assets. Script resources are bounded below 66 KB each. Only one payload is included. At runtime the local loader verifies part lengths, CRCs and order and limits both total decompressed bytes and GPU allocations. The approved source hash and every resource hash are included in the independent transfer manifest.
+
+Pushing this native change into main would start the configured Android CI, iOS CI and iOS composer regression workflows. This handoff does not authorize running them or replacing their policy. No build, signed install, native screenshot or release is implied.

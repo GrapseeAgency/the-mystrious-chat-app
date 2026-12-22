@@ -35,6 +35,7 @@ android {
     // One Unicode qualification table shared by the gateway and both composers.
     sourceSets.getByName("main").assets.srcDir(project.file("../../../services/anuxeve/emoji"))
     sourceSets.getByName("main").assets.srcDir(project.file("../../shared/message-effects"))
+    sourceSets.getByName("main").assets.srcDir(project.file("../../shared/profile-tree-preview"))
     // The app's own emoji artwork; absent until `bun run emoji:pack` (see docs/emoji-pipeline.md).
     if (project.file("../../shared/emoji-pack/emoji-pack.json").exists()) {
         sourceSets.getByName("main").assets.srcDir(project.file("../../shared/emoji-pack"))

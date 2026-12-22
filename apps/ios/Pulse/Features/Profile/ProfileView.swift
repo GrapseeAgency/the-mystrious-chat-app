@@ -103,7 +103,7 @@ struct ProfileView: View {
                         }
                         if let owner=session.viewer?.id{NativeActivityPresencePanel(session:session,subject:owner).id(session.sessionGeneration)}
                         if let owner=session.viewer?.id{AnuxeveExpressionPanel(session:session,subject:owner,onStyle:{coverStyle=$0}).id(session.sessionGeneration)}
-                        AnuxeveSocialPanel(session: session).id(session.sessionGeneration)
+                        AnuxeveSocialPanel(session: session, exposesMagnoliaSpecimen: true).id(session.sessionGeneration)
                         actionCapsules
                         savedCard
                         accountCard
@@ -1976,6 +1976,7 @@ private struct AnuxeveTreeCanvas: View {
 
 struct AnuxeveSocialPanel: View {
     @ObservedObject var session: PulseSession
+    var exposesMagnoliaSpecimen = false
     @State private var page: AnuxeveConnections?
     @State private var tree: AnuxeveTree?
     @State private var socialRead = UUID()
@@ -2000,6 +2001,7 @@ struct AnuxeveSocialPanel: View {
                 AnuxeveTreeCanvas(treeStyle:tree.treeStyle ?? "oak",stage:tree.stage,blossoms:tree.blossoms,birds:tree.birds,foliage:tree.foliage)
                 Text("Growth stage \(tree.stage+1) of 6 · \(tree.friends) connections · \(tree.stories) active stories").font(.subheadline)
                 Text("\(tree.recentMessages) messages this week. Only visible to you.").font(.caption).foregroundStyle(.secondary)
+                if exposesMagnoliaSpecimen { MagnoliaSpecimenOption() }
             }
             if let page {
                 Text("Connections").font(.headline)

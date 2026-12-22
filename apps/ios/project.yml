@@ -38,6 +38,9 @@ targets:
         buildPhase: resources
       - path: ../shared/message-effects
         buildPhase: resources
+      - path: ../shared/profile-tree-preview/magnolia
+        type: folder
+        buildPhase: resources
       - path: Shared/CinderMotion
         buildPhase: resources
       - path: ../shared/emoji-pack
