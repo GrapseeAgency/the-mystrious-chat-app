@@ -1,0 +1,37 @@
+{
+  "schema": "yoshino-r10-two-selectable-source-stage-pins-v1",
+  "source_sha256": "8261639dea8499390d9a2de2b04109e5b2cb45891a07164632e462376375f203",
+  "original_view": {"scene": "Fork / Portrait", "view_layer": "ViewLayer", "camera": "Profile | 390 × 844", "same_camera_world_and_projection_exact": true, "native_metric_scale_length": 1.0, "same_original_identity_trunk_basis": true},
+  "stage_1": {
+    "git_commit": "a8185018a4140b3b8b73adbbbca7e8da0434d332",
+    "path": "assets/tree-birds/tree/reconstruction/studies/blossom/r10-profile-f0001-exact-capture",
+    "timeline_marker": "Two side shoots",
+    "manifest_git_blob": "486e72a6fc5f8bc02cf07748b761c666530c6068",
+    "manifest_sha256": "f5ee9631a99e1987b93295e782260085db3aec035de1d8a710921f23a380fe1f",
+    "ordered_archive_sha256": "a4a5c87cebc0c3dc6493072483e45ac3e3e8f82d5ad5d9e8cf47de7762fa3eef",
+    "parts": 37,
+    "direct_mesh": 2024,
+    "instance_mesh": 25,
+    "mesh_prototypes": 1612,
+    "role_counts_nonexclusive": {"woody_collection": 1503, "trunk": 1, "nursery_forks": 1, "young_crown": 1, "unclassified": 544, "rig_named": 1}
+  },
+  "stage_611": {
+    "git_commit": "bd7e97f50994d37fc499a38f2e6b91388ce169ad",
+    "path": "assets/tree-birds/tree/reconstruction/studies/blossom/r10-profile-f0611-exact-capture",
+    "preceding_authored_marker": [606, "Season 07 • bud break"],
+    "sample_is_a_timeline_marker": false,
+    "manifest_git_blob": "da928c4701b1a625e08e9e631c6313e4a37a67ab",
+    "manifest_sha256": "41f22993651676da0fd257025994cff322ab07e88bd71acc4c1fe5af8ea35378",
+    "ordered_resolved_sha256": "3ccb5734b587a8b4c6b6eea2e5a04b7aac15cacc7c603e64746780e6d83a5a5d",
+    "resolver_git_blob": "a82ff8654370e766481afc5a79c46dc0fbbcb8a3",
+    "resolver_sha256": "04adf26fe5a2156249b1f7785d200269eb9a5806fe409ca2ae8c9bd422aaed45",
+    "new_parts": 17,
+    "direct_mesh": 2024,
+    "instance_mesh": 402,
+    "mesh_prototypes": 1632,
+    "role_counts_nonexclusive": {"woody_collection": 1503, "trunk": 1, "nursery_forks": 1, "young_crown": 12, "unclassified": 910, "rig_named": 1}
+  },
+  "selector_sha256": "f74c0499e7c51a4e97a8b10f43bcf9aa49fa9954cb91d0d7425f6ef38148553b",
+  "stages_default": "original source roles, helper unchanged",
+  "optional_artist_mode": "exclude only the positively authenticated original direct Icosphere occurrence at either stage; presentation only, never raw source"
+}
