@@ -1,0 +1,108 @@
+{
+  "complete_output": {
+    "bytes": 8990156,
+    "decoded_zip_bytes": 27585415,
+    "name": "f1258-R10-Profile.meshzip",
+    "sha256": "91311af17204b834faeabeacb8c3aab7edffeeda3d6c15541b33285ef8a4fc34"
+  },
+  "cross_stage": {
+    "exact_trunk_world_matrix_and_coordinate_contract_match_f6250": true,
+    "independent_original_authored_f1258_camera_projection": true,
+    "no_live_interpolation_or_stage_reparenting": true
+  },
+  "exact_existing_capture_recipe": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/8edb1578aaafd81307c5b563ef94f032fca29319/assets/tree-birds/tree/reconstruction/studies/magnolia/r10-profile-f6250-exact-capture/capture_profile.py",
+  "native_capture": {
+    "autoexecute_source": false,
+    "blender": "4.3.2",
+    "min_host_available_kib": 5429628,
+    "original_bytes_and_metadata_unchanged": true,
+    "peak_rss_kib": 4073036,
+    "wall_elapsed_s": 52.34
+  },
+  "parts": [
+    {
+      "bytes": 1228800,
+      "name": "00-5e0b3e5f9ce9255b289b47710ce459efd2d0ea156d9a296087d4f91446981d8c.part",
+      "offset": 0,
+      "sha256": "5e0b3e5f9ce9255b289b47710ce459efd2d0ea156d9a296087d4f91446981d8c"
+    },
+    {
+      "bytes": 1228800,
+      "name": "01-d9effdb88b3ebf27248a7d6cbb739f72c9797ab52b3bd65e0f805cd8bff3e802.part",
+      "offset": 1228800,
+      "sha256": "d9effdb88b3ebf27248a7d6cbb739f72c9797ab52b3bd65e0f805cd8bff3e802"
+    },
+    {
+      "bytes": 1228800,
+      "name": "02-737f4ab318c782a1528f394245ce2c7ca421a96d36e446f3bb5d44033dd7e563.part",
+      "offset": 2457600,
+      "sha256": "737f4ab318c782a1528f394245ce2c7ca421a96d36e446f3bb5d44033dd7e563"
+    },
+    {
+      "bytes": 1228800,
+      "name": "03-5b83dc5f71699e738a68f573da289ed6b5e8b517ae3154058f07a08374ca3fd3.part",
+      "offset": 3686400,
+      "sha256": "5b83dc5f71699e738a68f573da289ed6b5e8b517ae3154058f07a08374ca3fd3"
+    },
+    {
+      "bytes": 1228800,
+      "name": "04-0712bf9ffbe0089a7fe94091386e517e185da6d1c0b8b3de7aab154cd002064d.part",
+      "offset": 4915200,
+      "sha256": "0712bf9ffbe0089a7fe94091386e517e185da6d1c0b8b3de7aab154cd002064d"
+    },
+    {
+      "bytes": 1228800,
+      "name": "05-79644582e22ca69e94cb2cea85283e4292087f34c1d80893dbed6b6499e4dbad.part",
+      "offset": 6144000,
+      "sha256": "79644582e22ca69e94cb2cea85283e4292087f34c1d80893dbed6b6499e4dbad"
+    },
+    {
+      "bytes": 1228800,
+      "name": "06-c51af648dc5f5b86e8585b300d360c6d35725979b01a66f0bdc7ba0621dd20d8.part",
+      "offset": 7372800,
+      "sha256": "c51af648dc5f5b86e8585b300d360c6d35725979b01a66f0bdc7ba0621dd20d8"
+    },
+    {
+      "bytes": 388556,
+      "name": "07-5c9eb4aa2d45594351ac9fc33ea8c15383512441d5286871ab0a8ea50dbbebb6.part",
+      "offset": 8601600,
+      "sha256": "5c9eb4aa2d45594351ac9fc33ea8c15383512441d5286871ab0a8ea50dbbebb6"
+    }
+  ],
+  "schema": "magnolia-profile-exact-capture-parts-v1",
+  "scope": "Original viewport evaluated whole Profile scene at one f1258 frame. Preserves geometry and source slots, not native surface appearance, device QA or demonstrated live age morph.",
+  "source": {
+    "bytes": 103964138,
+    "camera": "Grove • full profile",
+    "commit": "e61e1e44f10e8cec011ff05e6fff7f66e6aea969",
+    "depsgraph": "VIEWPORT",
+    "frame": 1258,
+    "git_blob": "fe4bbe439e58b1a793a4e696d2ec31e64f81e1a4",
+    "scene": "04 • Anuxeve | Light-trained form",
+    "sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+    "stage": "sapling"
+  },
+  "source_geometry": {
+    "direct_meshes": 1037,
+    "expanded_triangles": 516748,
+    "native_instance_meshes": 18,
+    "native_wood_owner_slots": 1016,
+    "original_uv_streams": 11,
+    "prototype_triangles": 378455,
+    "source_material_names": 59,
+    "triangles_by_source_carrier": {
+      "(direct)": 308094,
+      "Profile / Nursery flush": 206436,
+      "Profile / Young tips": 2218
+    },
+    "trunk_orthographic_ndc_y_range": [
+      -0.9110531357678937,
+      -0.18272454556759454
+    ],
+    "trunk_raw_world_z_m": [
+      -0.0788671225309372,
+      0.2803877592086792
+    ],
+    "unique_prototypes": 1043
+  }
+}
