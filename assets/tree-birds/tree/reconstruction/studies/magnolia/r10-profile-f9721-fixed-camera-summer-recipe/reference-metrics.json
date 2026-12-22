@@ -1,0 +1,797 @@
+{
+  "frame": 9721,
+  "original_source": "682611e7b9a6d717dd1f9ecd6dccfdc6999f8bd0ea67d9e8cf9a48e8738b1165",
+  "author_master": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+  "canonical_rows_sha256": "ef2e35b96a70025be8baefee0d2d9f737353491621c230b99a37256d8cbc0a39",
+  "all_source_actor_rows": 34044,
+  "all_leaf_placements": 29570,
+  "original_full_triangles": 446035413,
+  "candidate_whole_mesh_triangles": 6447793,
+  "max_sampled_direction_support_px": 0.20385217430049207,
+  "max_node_motion_upper_px": 0.2076380053537359,
+  "max_proxy_seat_gap_delta_px": -0.00025300219608021267,
+  "diagnostics": [
+    {
+      "prototype": 1027,
+      "actors": 1,
+      "source_shape": [
+        "Young lamina / trunk-0-0-0:n2-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.09134553280087511,
+      "source_node_proxy_max_upper_px": 0.13306563082517417,
+      "lamina_parameter_node_upper_px": 0.16275647934621865,
+      "petiole_proxy_max_upper_px": 0.02274354093812166,
+      "fine_omitted_role_max_upper_px": 0.13216646201550655,
+      "actor_linear_upper_px_per_m": 23.868867191278134,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.12362882103218238,
+      "low_mesh_sampled_seat_gap_mm": 0.010387273505330086,
+      "low_mesh_seat_gap_delta_upper_px": -0.0027029474584532483,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982222596183419,
+          -2.7284841053187847e-11,
+          -2.795443288050592e-05
+        ],
+        [
+          0.038406480103731155,
+          -0.0005855725612491369,
+          0.0042724874801933765
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 07 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    },
+    {
+      "prototype": 1028,
+      "actors": 1892,
+      "source_shape": [
+        "Young lamina / trunk-0-0:n0-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.18064614816070268,
+      "source_node_proxy_max_upper_px": 0.1957022804979993,
+      "lamina_parameter_node_upper_px": 0.19806711921894057,
+      "petiole_proxy_max_upper_px": 0.03217470426886355,
+      "fine_omitted_role_max_upper_px": 0.18822936423916206,
+      "actor_linear_upper_px_per_m": 30.502087752561643,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.1158374306871391,
+      "low_mesh_sampled_seat_gap_mm": 0.1075428444892168,
+      "low_mesh_seat_gap_delta_upper_px": -0.00025300219608021267,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982222596183419,
+          -2.7284841053187847e-11,
+          -1.8570863176137209e-06
+        ],
+        [
+          0.038406483829021454,
+          0.00024715057224966586,
+          0.004538857843726873
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 00 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    },
+    {
+      "prototype": 1029,
+      "actors": 1850,
+      "source_shape": [
+        "Young lamina / trunk-0-0:n3-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.1428340714629871,
+      "source_node_proxy_max_upper_px": 0.1512980445415821,
+      "lamina_parameter_node_upper_px": 0.2057026584023896,
+      "petiole_proxy_max_upper_px": 0.03403268064468153,
+      "fine_omitted_role_max_upper_px": 0.1457395576308605,
+      "actor_linear_upper_px_per_m": 30.06375059995808,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.15262509478684158,
+      "low_mesh_sampled_seat_gap_mm": 0.026278430595993996,
+      "low_mesh_seat_gap_delta_upper_px": -0.003798454601370296,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982222596183419,
+          -2.7284841053187847e-11,
+          0.00011576194083318114
+        ],
+        [
+          0.038406483829021454,
+          0.0006078365258872509,
+          0.0047430419363081455
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 03 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    },
+    {
+      "prototype": 1030,
+      "actors": 1933,
+      "source_shape": [
+        "Young lamina / trunk-0-0-0:n0-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.10580365427999716,
+      "source_node_proxy_max_upper_px": 0.1340749424513341,
+      "lamina_parameter_node_upper_px": 0.1758441007575483,
+      "petiole_proxy_max_upper_px": 0.028966029143727357,
+      "fine_omitted_role_max_upper_px": 0.12990703064743062,
+      "actor_linear_upper_px_per_m": 30.5252655943409,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.12666326723018786,
+      "low_mesh_sampled_seat_gap_mm": 0.036634039133787155,
+      "low_mesh_seat_gap_delta_upper_px": -0.0027481660988961302,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982221432030201,
+          -2.546585164964199e-11,
+          5.523254367290065e-05
+        ],
+        [
+          0.038406480103731155,
+          5.441267057904042e-05,
+          0.004301160573959351
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 05 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    },
+    {
+      "prototype": 1031,
+      "actors": 1797,
+      "source_shape": [
+        "Young lamina / trunk-0-0:n2-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.1385120143699865,
+      "source_node_proxy_max_upper_px": 0.15450595712204918,
+      "lamina_parameter_node_upper_px": 0.16910093632384152,
+      "petiole_proxy_max_upper_px": 0.03178582286252588,
+      "fine_omitted_role_max_upper_px": 0.14560567296945012,
+      "actor_linear_upper_px_per_m": 29.84780840791479,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.11678756823307826,
+      "low_mesh_sampled_seat_gap_mm": 0.04419614560902119,
+      "low_mesh_seat_gap_delta_upper_px": -0.0021666948745408267,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982222596183419,
+          -2.546585164964199e-11,
+          9.334168862551451e-05
+        ],
+        [
+          0.038406480103731155,
+          0.0006890753866173327,
+          0.004479662980884314
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 02 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    },
+    {
+      "prototype": 1032,
+      "actors": 1888,
+      "source_shape": [
+        "Young lamina / trunk-0-0-0:n1-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.07982968513955768,
+      "source_node_proxy_max_upper_px": 0.15489024813341573,
+      "lamina_parameter_node_upper_px": 0.19958860340635046,
+      "petiole_proxy_max_upper_px": 0.029387519740428625,
+      "fine_omitted_role_max_upper_px": 0.15422499153491506,
+      "actor_linear_upper_px_per_m": 30.266641255036525,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.15087700013064723,
+      "low_mesh_sampled_seat_gap_mm": 0.0409628264605999,
+      "low_mesh_seat_gap_delta_upper_px": -0.003326732863315104,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982222596183419,
+          -2.7284841053187847e-11,
+          5.206784408073872e-06
+        ],
+        [
+          0.038406483829021454,
+          -0.00029274154803715646,
+          0.004368120804429054
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 06 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    },
+    {
+      "prototype": 1033,
+      "actors": 1788,
+      "source_shape": [
+        "Young lamina / trunk-0-0-0:n2-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.15076635746781009,
+      "source_node_proxy_max_upper_px": 0.17033606694542178,
+      "lamina_parameter_node_upper_px": 0.20234864980343764,
+      "petiole_proxy_max_upper_px": 0.028761940915635966,
+      "fine_omitted_role_max_upper_px": 0.16916349691930777,
+      "actor_linear_upper_px_per_m": 30.18505120845098,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.12362882103218238,
+      "low_mesh_sampled_seat_gap_mm": 0.010387273505330086,
+      "low_mesh_seat_gap_delta_upper_px": -0.0034182019110222716,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982222596183419,
+          -2.7284841053187847e-11,
+          -2.795443288050592e-05
+        ],
+        [
+          0.038406480103731155,
+          -0.0005855725612491369,
+          0.0042741489596664906
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 07 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    },
+    {
+      "prototype": 1034,
+      "actors": 1842,
+      "source_shape": [
+        "Young lamina / trunk-0-0:n4-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.09154621915115646,
+      "source_node_proxy_max_upper_px": 0.1073725065464376,
+      "lamina_parameter_node_upper_px": 0.18301109884679473,
+      "petiole_proxy_max_upper_px": 0.029214172332059692,
+      "fine_omitted_role_max_upper_px": 0.09897044704701767,
+      "actor_linear_upper_px_per_m": 30.72582672121961,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.10705202166803011,
+      "low_mesh_sampled_seat_gap_mm": 0.017882324755191803,
+      "low_mesh_seat_gap_delta_upper_px": -0.002739812656127541,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982221432030201,
+          -2.546585164964199e-11,
+          0.00010013979044742882
+        ],
+        [
+          0.038406480103731155,
+          0.00036968960193917155,
+          0.004189242143183947
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 04 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    },
+    {
+      "prototype": 1035,
+      "actors": 1808,
+      "source_shape": [
+        "Young lamina / trunk-0-0-0:n4-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.1320232796552372,
+      "source_node_proxy_max_upper_px": 0.18298103542433883,
+      "lamina_parameter_node_upper_px": 0.22084410886856692,
+      "petiole_proxy_max_upper_px": 0.0292717392310053,
+      "fine_omitted_role_max_upper_px": 0.18298103542433883,
+      "actor_linear_upper_px_per_m": 30.658006719559637,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.11248427859145402,
+      "low_mesh_sampled_seat_gap_mm": 0.04310440272092819,
+      "low_mesh_seat_gap_delta_upper_px": -0.002127048700640794,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982222596183419,
+          -3.092281986027956e-11,
+          -3.537115844665095e-05
+        ],
+        [
+          0.03840648755431175,
+          -0.0006246319971978664,
+          0.004310433752834797
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 09 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    },
+    {
+      "prototype": 1036,
+      "actors": 1875,
+      "source_shape": [
+        "Young lamina / trunk-0-0-0-0:n1-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.14303133519683087,
+      "source_node_proxy_max_upper_px": 0.15024364255623956,
+      "lamina_parameter_node_upper_px": 0.23623935870818213,
+      "petiole_proxy_max_upper_px": 0.03634314726161811,
+      "fine_omitted_role_max_upper_px": 0.14336113339139095,
+      "actor_linear_upper_px_per_m": 30.454472085628886,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.13428538671608162,
+      "low_mesh_sampled_seat_gap_mm": 0.12033258099108934,
+      "low_mesh_seat_gap_delta_upper_px": -0.0004249253324679802,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982221432030201,
+          -2.546585164964199e-11,
+          -2.4695655156392604e-05
+        ],
+        [
+          0.038406483829021454,
+          0.00010628070594975725,
+          0.004804900847375393
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 11 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    },
+    {
+      "prototype": 1037,
+      "actors": 1820,
+      "source_shape": [
+        "Young lamina / trunk-0-0-0-0:n0-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.14486275360524026,
+      "source_node_proxy_max_upper_px": 0.1542518201971576,
+      "lamina_parameter_node_upper_px": 0.226000780888695,
+      "petiole_proxy_max_upper_px": 0.030463090536749875,
+      "fine_omitted_role_max_upper_px": 0.1428065492416743,
+      "actor_linear_upper_px_per_m": 29.8831845036599,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.11040706845739419,
+      "low_mesh_sampled_seat_gap_mm": 0.04695705138146877,
+      "low_mesh_seat_gap_delta_upper_px": -0.0018960885670402505,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982222596183419,
+          -3.092281986027956e-11,
+          -3.0400158721022308e-05
+        ],
+        [
+          0.038406480103731155,
+          -0.0002936583769042045,
+          0.004473739303648472
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 10 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    },
+    {
+      "prototype": 1038,
+      "actors": 1828,
+      "source_shape": [
+        "Young lamina / trunk-0-0-0:n3-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.19192571342472364,
+      "source_node_proxy_max_upper_px": 0.20110375497490682,
+      "lamina_parameter_node_upper_px": 0.23146851261819487,
+      "petiole_proxy_max_upper_px": 0.028836652081322876,
+      "fine_omitted_role_max_upper_px": 0.20110375497490682,
+      "actor_linear_upper_px_per_m": 30.439609440280215,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.1345439778567469,
+      "low_mesh_sampled_seat_gap_mm": 0.0669348519295454,
+      "low_mesh_seat_gap_delta_upper_px": -0.0020579953878227366,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982221432030201,
+          -2.7284841053187847e-11,
+          -3.8362370105460286e-05
+        ],
+        [
+          0.038406480103731155,
+          -0.0007224941509775817,
+          0.004348547197878361
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 08 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    },
+    {
+      "prototype": 1039,
+      "actors": 1871,
+      "source_shape": [
+        "Young lamina / trunk-0-0-0-1:n2-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.20385217430049207,
+      "source_node_proxy_max_upper_px": 0.2076380053537359,
+      "lamina_parameter_node_upper_px": 0.20860550525665672,
+      "petiole_proxy_max_upper_px": 0.028987972680354093,
+      "fine_omitted_role_max_upper_px": 0.17740679780435925,
+      "actor_linear_upper_px_per_m": 30.18651568454886,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.10990370839457327,
+      "low_mesh_sampled_seat_gap_mm": 0.04184420686215162,
+      "low_mesh_seat_gap_delta_upper_px": -0.0020544792104910227,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982221432030201,
+          -2.7284841053187847e-11,
+          8.961883577285334e-05
+        ],
+        [
+          0.03840648755431175,
+          0.0005204089102335274,
+          0.004106850828975439
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 15 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    },
+    {
+      "prototype": 1040,
+      "actors": 1848,
+      "source_shape": [
+        "Young lamina / trunk-0-0-0-1:n0-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.14516654192788048,
+      "source_node_proxy_max_upper_px": 0.14877516332240606,
+      "lamina_parameter_node_upper_px": 0.22287143394789677,
+      "petiole_proxy_max_upper_px": 0.033761789292055304,
+      "fine_omitted_role_max_upper_px": 0.13979031325386082,
+      "actor_linear_upper_px_per_m": 30.12888315316297,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.15688255973709309,
+      "low_mesh_sampled_seat_gap_mm": 0.08923036511987448,
+      "low_mesh_seat_gap_delta_upper_px": -0.00203828506667722,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982222596183419,
+          -3.092281986027956e-11,
+          2.129739004885778e-05
+        ],
+        [
+          0.038406480103731155,
+          0.0006176782771945,
+          0.004692242480814457
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 13 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    },
+    {
+      "prototype": 1041,
+      "actors": 1848,
+      "source_shape": [
+        "Young lamina / trunk-0-0:n1-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.11123868852161767,
+      "source_node_proxy_max_upper_px": 0.1322593855974729,
+      "lamina_parameter_node_upper_px": 0.23568882247517814,
+      "petiole_proxy_max_upper_px": 0.03479423182331027,
+      "fine_omitted_role_max_upper_px": 0.13027357687814345,
+      "actor_linear_upper_px_per_m": 30.36768782204871,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.1267586591596874,
+      "low_mesh_sampled_seat_gap_mm": 0.058799865655601025,
+      "low_mesh_seat_gap_delta_upper_px": -0.0020637514258951667,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982222596183419,
+          -2.7284841053187847e-11,
+          4.591994365910068e-05
+        ],
+        [
+          0.038406480103731155,
+          0.0005805750843137503,
+          0.004751215223222971
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 01 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    },
+    {
+      "prototype": 1042,
+      "actors": 1763,
+      "source_shape": [
+        "Young lamina / trunk-0-0-0-1:n1-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.1052255081306428,
+      "source_node_proxy_max_upper_px": 0.1282352791361147,
+      "lamina_parameter_node_upper_px": 0.22293214146545534,
+      "petiole_proxy_max_upper_px": 0.029502782166730294,
+      "fine_omitted_role_max_upper_px": 0.1282352791361147,
+      "actor_linear_upper_px_per_m": 30.77309173051317,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.10787292042302372,
+      "low_mesh_sampled_seat_gap_mm": 0.09804102592170238,
+      "low_mesh_seat_gap_delta_upper_px": -0.0003025577913738897,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982222596183419,
+          -3.092281986027956e-11,
+          6.091954855946824e-05
+        ],
+        [
+          0.038406480103731155,
+          0.0006554137216880918,
+          0.004175704903900623
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 14 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    },
+    {
+      "prototype": 1043,
+      "actors": 1918,
+      "source_shape": [
+        "Young lamina / trunk-0-0-0-0:n2-leaf",
+        null
+      ],
+      "triangles": 68,
+      "source_triangles": 14934,
+      "observed_projected_support_max_px": 0.14445628040789993,
+      "source_node_proxy_max_upper_px": 0.15890019838320987,
+      "lamina_parameter_node_upper_px": 0.19602029032085594,
+      "petiole_proxy_max_upper_px": 0.03415510437422982,
+      "fine_omitted_role_max_upper_px": 0.13276373910282066,
+      "actor_linear_upper_px_per_m": 30.183510610822392,
+      "native_stalk_tip_ids": [
+        2719,
+        2730
+      ],
+      "original_sampled_seat_gap_mm": 0.1219645757118861,
+      "low_mesh_sampled_seat_gap_mm": 0.10675552766770124,
+      "low_mesh_seat_gap_delta_upper_px": -0.000459062463022161,
+      "native_stalk_tip_positions": [
+        [
+          -0.0007982222596183419,
+          -2.7284841053187847e-11,
+          -9.624534868635237e-06
+        ],
+        [
+          0.038406483829021454,
+          0.0004418766184244305,
+          0.004469532519578934
+        ]
+      ],
+      "exact_retained_source_xyz_samples": 56,
+      "source_material_roles": [
+        [
+          "Blade 12 \u2022 chlorophyll to ochre",
+          "Petioles \u2022 olive",
+          "Midrib \u2022 pale sap",
+          "Unfurl \u2022 indumentum"
+        ]
+      ]
+    }
+  ],
+  "admission": "bounded offline whole mesh; not native performance/appearance proof",
+  "geometry_sha256": "6eb51d1745ffa7c0c9fe0c3b4f38465dd725421efb7bd83bb9bb5f9e90c49b9f",
+  "geometry_bytes": 18624672,
+  "GPU_bytes": 18610676,
+  "gzip_sha256": "1f02bce9e2e600ca9aa14791c4eae9bdc604092cbc868f4301ec2600d6eccf95",
+  "gzip_bytes": 12922073,
+  "baseline_draws": 1153,
+  "draws": 134,
+  "mesh_count": 48,
+  "source_nonleaf_triangles": 4437033,
+  "fixed_camera": {
+    "clip": [
+      0.25999268889427185,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.12681552437546983,
+      -0.0005513299855846726,
+      0.0,
+      0.0,
+      -0.036363778834090255,
+      -0.001922715500631486,
+      0.0,
+      0.4434736311173424,
+      -0.8256204634803013,
+      -0.9510192543812529,
+      1.0
+    ],
+    "aspect": 0.5074224021592443,
+    "height_css": 168,
+    "max_dpr": 2
+  },
+  "source_positions_and_matrices": "same capture actors and exact nonleaf streams"
+}

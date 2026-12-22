@@ -1,0 +1,113 @@
+{
+  "schema": "anuxeve.magnolia.f9721.optical-recipe.v1",
+  "canonical": {
+    "repo": "GrapseeAgency/the-mystrious-chat-app",
+    "commit": "18943811b48d9dd4bb0edf412852df697ad63c46",
+    "archive_directory": "assets/tree-birds/tree/reconstruction/studies/magnolia/r10-profile-f9721-exact-capture",
+    "canonical_split_manifest_sha256": "5b91806518881bd0df7dc3fe509706404bf20e8c484c9333cc0eb4c66d50515b",
+    "canonical_join_script_sha256": "2538291504eb46198b0cfae3a6cef2241a03f40f5a9df69877788159d7cccd44",
+    "frame": 9721,
+    "archive_bytes": 24557019,
+    "archive_sha256": "682611e7b9a6d717dd1f9ecd6dccfdc6999f8bd0ea67d9e8cf9a48e8738b1165",
+    "reference_provenance_name": "f9721-R10-Profile-instrumented.meshzip",
+    "author_master_sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+    "actor_rows_sha256": "ef2e35b96a70025be8baefee0d2d9f737353491621c230b99a37256d8cbc0a39",
+    "actor_rows": 34044,
+    "leaf_placement_rows": 29570,
+    "leaf_carrier_counts": {
+      "main_living_calendar": 22759,
+      "soft_terminal": 6811
+    },
+    "leaf_prototype_ids": [
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043
+    ],
+    "source_triangles": 446035413,
+    "exact_nonleaf_triangles": 4437033
+  },
+  "reference_environment": {
+    "Python": "3.12.16",
+    "NumPy": "2.3.5",
+    "SciPy": "1.17.0",
+    "zlib": "1.4",
+    "CPU": "Linux x86_64",
+    "OPENBLAS_NUM_THREADS": 1
+  },
+  "reference_output": {
+    "gzip_bytes": 12922073,
+    "gzip_sha256": "1f02bce9e2e600ca9aa14791c4eae9bdc604092cbc868f4301ec2600d6eccf95",
+    "decoded_bytes": 18624672,
+    "decoded_sha256": "6eb51d1745ffa7c0c9fe0c3b4f38465dd725421efb7bd83bb9bb5f9e90c49b9f",
+    "GPU_input_bytes": 18610676,
+    "draws": 134,
+    "draw_instances": 102509,
+    "triangles": 6447793
+  },
+  "fit": {
+    "visual_scope": "authored Grove orthographic fixed camera only",
+    "source_raster": [
+      752,
+      1482
+    ],
+    "height_css_max": 168,
+    "DPR_max": 2,
+    "camera_exact": {
+      "clip": [
+        0.25999268889427185,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.12681552437546983,
+        -0.0005513299855846726,
+        0.0,
+        0.0,
+        -0.036363778834090255,
+        -0.001922715500631486,
+        0.0,
+        0.4434736311173424,
+        -0.8256204634803013,
+        -0.9510192543812529,
+        1.0
+      ],
+      "aspect": 0.5074224021592443,
+      "height_css": 168,
+      "max_dpr": 2
+    },
+    "screen_support_accepted_max_device_px": 0.23,
+    "source_vertex_accepted_max_device_px": 0.35,
+    "seat_gap_accepted_max_device_px": 0.1,
+    "role_geometry": "36 original-point lamina triangles, 20 original-point petiole triangles, 12 original-point central midrib ribbon triangles per variety"
+  },
+  "original_profile_tools_source_commit": "31b3246a0b5e13675be1e1c1d108c3ffea49750a",
+  "extracted_primitives_from": [
+    {
+      "path": "tools/profile-tree/pack-magnolia-specimen.py",
+      "sha256": "a05525d654bc4f88d16a6ed821db9283eb9b6a6b79855b64a098b4f673ec8b1d"
+    },
+    {
+      "path": "tools/profile-tree/bundle-magnolia-gpu.py",
+      "sha256": "12c29b47a55f7782c1cf8e70caab94f4b83f9c236388a2c979636507b6352a34"
+    },
+    {
+      "path": "tools/profile-tree/batch-magnolia-sapling.py",
+      "sha256": "b289c1d8558fa6ace06122685f3d75b032bb998eddc1c5f8ceb2ab8f68225908"
+    }
+  ],
+  "stage": "optical approximation only; no app adoption, no tested mobile, no release"
+}

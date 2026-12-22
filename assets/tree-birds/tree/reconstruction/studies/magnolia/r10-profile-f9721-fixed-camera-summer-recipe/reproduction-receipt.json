@@ -1,0 +1,31 @@
+{
+  "status": "Portable source replayed byte-for-byte and bounded binary read back; not app- or device-accepted.",
+  "canonical_part_count": 20,
+  "fetched_canonical_manifest_git_blob": "1f8fb786dab28d90ac085a771a67c7034711ce93",
+  "fetched_canonical_join_script_git_blob": "0e350270149bcc5ad3e81776a8bf155b0dfa563b",
+  "canonical_archive_sha256": "682611e7b9a6d717dd1f9ecd6dccfdc6999f8bd0ea67d9e8cf9a48e8738b1165",
+  "canonical_archive_bytes": 24557019,
+  "evidence_reference": "source-and-output-pins.json",
+  "proof": {
+    "frame": 9721,
+    "binary": "magnolia-summer-profile.meshbin.gz",
+    "bytes": 12922073,
+    "gzip_sha256": "1f02bce9e2e600ca9aa14791c4eae9bdc604092cbc868f4301ec2600d6eccf95",
+    "decoded_bytes": 18624672,
+    "decoded_sha256": "6eb51d1745ffa7c0c9fe0c3b4f38465dd725421efb7bd83bb9bb5f9e90c49b9f",
+    "GPU_buffer_bytes": 18610676,
+    "draws": 134,
+    "draw_instances": 102509,
+    "total_triangles": 6447793,
+    "still_below_mobile_guard_by": 52207,
+    "source_triangles": 446035413,
+    "optical_cap": "authored Grove ortho, 168 CSS px, DPR 2, no zoom/orbit",
+    "sampled_seat_abs_delta_px": 0.003798454601370296,
+    "sampled_support_direction_px": 0.20385217430049207,
+    "source_vertex_nearest_proxy_upper_px": 0.2076380053537359,
+    "likely_transport_chunks_at_48KiB": 263,
+    "renderer_status": "scratch intermediate only; existing app does not admit summer and no renderer was started",
+    "producer_sha256": "6b691f719742e2db4e856dba3c1b22951ee05654555f2067d53b4693bf176520",
+    "geometry_receipt_sha256": "b31b0dae823cb6598530931a3f94287b15c3fd3c2d6878eb1606ca9195e3ea90"
+  }
+}
