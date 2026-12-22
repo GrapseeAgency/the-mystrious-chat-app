@@ -1,0 +1,14 @@
+{
+  "gzip_bytes": 337238,
+  "gzip_sha256": "f27a0fde72446f2ae781670d66a8de7ca2f03f6b66b63e1e569443b6a96da285",
+  "decoded_bytes": 453281,
+  "decoded_sha256": "19deeb56661e5106baf9157b1b5bfb84452666ebf7116e27bc950f4ae73e380b",
+  "payload_bytes": 450188,
+  "header_bytes": 3077,
+  "triangles": 24035,
+  "mesh_draws": 6,
+  "species": "yoshino",
+  "original_fixed_view_sha256": "227413bea882c73deb5d620a1fc19db9b613ca768ef5d0c2cd294471be399672",
+  "review_view_explicitly_optional": true,
+  "not_app_admitted": true
+}

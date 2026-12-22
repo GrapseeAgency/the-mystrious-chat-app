@@ -1,0 +1,120 @@
+{
+  "original_scope": "R11 origin f160, seven original stored wood shafts and two original contact-verified leaves only. No root, terrain or full crown/pose closure.",
+  "actors": 9,
+  "meshes": 9,
+  "draws": 13,
+  "vertices": 9226,
+  "triangles": 16576,
+  "exact_duplicate_lower_wood_positions_and_indices": 3,
+  "native_scene_evaluation": false,
+  "camera": {
+    "name": "Derived separate f160 shoot review, not original PO",
+    "azimuth_deg": 270,
+    "elevation_deg": 30,
+    "world_column_major": [
+      -1.8369701987210297e-16,
+      0.0,
+      1.0,
+      0.0,
+      0.49999999999999994,
+      0.8660254037844387,
+      9.184850993605147e-17,
+      0.0,
+      -0.8660254037844387,
+      0.49999999999999994,
+      -1.5908628580873602e-16,
+      0.0,
+      -1.7126051395211135,
+      1.205987519186024,
+      0.016853922978043234,
+      1.0
+    ],
+    "xmag": 0.10056272099407759,
+    "ymag": 0.2176280423564141,
+    "znear": 0.01,
+    "zfar": 4.0,
+    "bounds_ndc": [
+      [
+        -0.6886210424244248,
+        -0.8699999540500396
+      ],
+      [
+        0.6886210424244248,
+        0.8699999540500388
+      ]
+    ],
+    "raster": [
+      390,
+      844
+    ]
+  },
+  "preserved_original_seats": [
+    {
+      "organ": "Where the Wing Fell | True leaf 04",
+      "support": "Where the Wing Fell | Inherited shaft 69992a4c7c551935773bc78c",
+      "edges": [
+        10,
+        7
+      ],
+      "strict": [
+        10,
+        8
+      ],
+      "petiole_material_only": {
+        "Where the Wing Fell | Between the Lobes | Living petiole cuticl": 10
+      },
+      "original_leaf_edge_ids": [
+        0,
+        2,
+        5,
+        8,
+        12,
+        23,
+        31,
+        33,
+        35,
+        37
+      ]
+    },
+    {
+      "organ": "Where the Wing Fell | True leaf 05",
+      "support": "Where the Wing Fell | Inherited shaft 69992a4c7c551935773bc78c",
+      "edges": [
+        8,
+        6
+      ],
+      "strict": [
+        8,
+        6
+      ],
+      "petiole_material_only": {
+        "Where the Wing Fell | Between the Lobes | Living petiole cuticl": 8
+      },
+      "original_leaf_edge_ids": [
+        24,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37
+      ]
+    }
+  ],
+  "glb_bytes": 340420,
+  "glb_sha256": "e4be9c304b96e90e0c2bb17abad7455d5f96e06ebb455de181c2b9202f41725c",
+  "raster": {
+    "bytes": 62187,
+    "sha256": "aa1163369d8985082316e5dbdb974832069e86240d6418ff975e83b6d21a404b",
+    "alpha_nonzero": 23545,
+    "alpha_half_coverage_pixels": 18078,
+    "alpha_bbox": [
+      60,
+      52,
+      331,
+      792
+    ],
+    "kind": "neutral software raster of original draw geometry, derived camera; no source shaders"
+  }
+}

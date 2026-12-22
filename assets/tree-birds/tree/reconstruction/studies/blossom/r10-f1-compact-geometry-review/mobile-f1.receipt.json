@@ -1,0 +1,402 @@
+{
+  "file": "Yoshino-f1-native-basis-excerpt.glb",
+  "bytes": 304728,
+  "sha256": "80dd9676929cbebfea452caf946d214f8cb6c3ef79d8f54f6a2f4a36339f9d34",
+  "original_camera": {
+    "clip": [
+      0.10000000149011612,
+      1000.0
+    ],
+    "name": "Profile | 390 × 844",
+    "ortho_scale": 6.639999866485596,
+    "pixel_aspect": [
+      1.0,
+      1.0
+    ],
+    "projection_matrix": [
+      0.6518381237983704,
+      0.0,
+      0.0,
+      -0.0,
+      0.0,
+      0.3012048602104187,
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.0020001998636871576,
+      -1.0001999139785767,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "raster_effective": [
+      390,
+      844
+    ],
+    "raster_nominal": [
+      780,
+      1688
+    ],
+    "resolution_percent": 50,
+    "type": "ORTHO",
+    "world_matrix": [
+      0.406736820936203,
+      -0.25180724263191223,
+      0.8781561851501465,
+      14.635178565979004,
+      0.9135453701019287,
+      0.11211192607879639,
+      -0.3909805119037628,
+      -7.745254039764404,
+      -4.923992946714861e-08,
+      0.9612616896629333,
+      0.2756373882293701,
+      7.690479278564453,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "woody_owners": 4,
+  "excluded_dormant_dust": [
+    {
+      "source_owner": "B01",
+      "world_bbox_diagonal_m": 1.708053726777041e-06
+    },
+    {
+      "source_owner": "B01.1",
+      "world_bbox_diagonal_m": 2.7314279645418166e-07
+    },
+    {
+      "source_owner": "B01.2",
+      "world_bbox_diagonal_m": 5.092623081992585e-07
+    },
+    {
+      "source_owner": "B01.4",
+      "world_bbox_diagonal_m": 5.990192664337689e-07
+    },
+    {
+      "source_owner": "B02",
+      "world_bbox_diagonal_m": 7.353179521678082e-07
+    },
+    {
+      "source_owner": "B02.1",
+      "world_bbox_diagonal_m": 5.127385417844431e-07
+    },
+    {
+      "source_owner": "B02.2",
+      "world_bbox_diagonal_m": 4.951133646320149e-07
+    },
+    {
+      "source_owner": "B02.3",
+      "world_bbox_diagonal_m": 5.031211082975308e-07
+    },
+    {
+      "source_owner": "B02.4",
+      "world_bbox_diagonal_m": 9.870824314164636e-07
+    },
+    {
+      "source_owner": "B03",
+      "world_bbox_diagonal_m": 9.620197052698715e-07
+    },
+    {
+      "source_owner": "B03.1",
+      "world_bbox_diagonal_m": 9.95259253948721e-07
+    },
+    {
+      "source_owner": "B03.2",
+      "world_bbox_diagonal_m": 1.073736978930126e-06
+    },
+    {
+      "source_owner": "B03.3",
+      "world_bbox_diagonal_m": 1.474918598512589e-06
+    },
+    {
+      "source_owner": "B03.4",
+      "world_bbox_diagonal_m": 1.0431078924463589e-06
+    },
+    {
+      "source_owner": "B04",
+      "world_bbox_diagonal_m": 1.4410278086348274e-06
+    },
+    {
+      "source_owner": "B04.1",
+      "world_bbox_diagonal_m": 9.731496493372735e-07
+    },
+    {
+      "source_owner": "B04.3",
+      "world_bbox_diagonal_m": 9.844075208185216e-07
+    },
+    {
+      "source_owner": "B04.4",
+      "world_bbox_diagonal_m": 1.0186783161514533e-06
+    },
+    {
+      "source_owner": "B05",
+      "world_bbox_diagonal_m": 2.4088776765344154e-06
+    },
+    {
+      "source_owner": "B05.1",
+      "world_bbox_diagonal_m": 9.805371687628092e-07
+    },
+    {
+      "source_owner": "B05.2",
+      "world_bbox_diagonal_m": 9.607494068035406e-07
+    },
+    {
+      "source_owner": "B05.3",
+      "world_bbox_diagonal_m": 5.4322857062692e-07
+    },
+    {
+      "source_owner": "B05.4",
+      "world_bbox_diagonal_m": 9.848303581391754e-07
+    },
+    {
+      "source_owner": "B06",
+      "world_bbox_diagonal_m": 9.705221347769368e-07
+    },
+    {
+      "source_owner": "B06.1",
+      "world_bbox_diagonal_m": 2.882209700812082e-06
+    },
+    {
+      "source_owner": "B06.2",
+      "world_bbox_diagonal_m": 5.092623081992585e-07
+    },
+    {
+      "source_owner": "B06.3",
+      "world_bbox_diagonal_m": 2.582032002682009e-07
+    },
+    {
+      "source_owner": "B06.4",
+      "world_bbox_diagonal_m": 1.0107557703323139e-06
+    },
+    {
+      "source_owner": "B07",
+      "world_bbox_diagonal_m": 1.649676995388011e-07
+    },
+    {
+      "source_owner": "B07.1",
+      "world_bbox_diagonal_m": 1.4360885385461758e-06
+    },
+    {
+      "source_owner": "B07.2",
+      "world_bbox_diagonal_m": 1.4772455372087633e-06
+    },
+    {
+      "source_owner": "B07.3",
+      "world_bbox_diagonal_m": 1.944244674479972e-06
+    },
+    {
+      "source_owner": "B07.4",
+      "world_bbox_diagonal_m": 1.944244674479972e-06
+    },
+    {
+      "source_owner": "B08",
+      "world_bbox_diagonal_m": 9.898412483926442e-07
+    },
+    {
+      "source_owner": "B08.1",
+      "world_bbox_diagonal_m": 7.450580596923828e-08
+    },
+    {
+      "source_owner": "B08.2",
+      "world_bbox_diagonal_m": 9.555351461101412e-07
+    },
+    {
+      "source_owner": "B08.3",
+      "world_bbox_diagonal_m": 5.719018299101438e-07
+    },
+    {
+      "source_owner": "B08.4",
+      "world_bbox_diagonal_m": 9.840409148394499e-07
+    },
+    {
+      "source_owner": "B01.A1",
+      "world_bbox_diagonal_m": 9.702933189928356e-07
+    },
+    {
+      "source_owner": "B02.A1",
+      "world_bbox_diagonal_m": 5.136039239053156e-07
+    },
+    {
+      "source_owner": "B02.A2",
+      "world_bbox_diagonal_m": 5.755784486480941e-07
+    },
+    {
+      "source_owner": "B03.A1",
+      "world_bbox_diagonal_m": 5.829692492967088e-07
+    },
+    {
+      "source_owner": "B03.A2",
+      "world_bbox_diagonal_m": 4.915124923727108e-07
+    },
+    {
+      "source_owner": "B04.A1",
+      "world_bbox_diagonal_m": 5.364418029785156e-07
+    },
+    {
+      "source_owner": "B04.A2",
+      "world_bbox_diagonal_m": 5.998064447217802e-07
+    },
+    {
+      "source_owner": "B05.A1",
+      "world_bbox_diagonal_m": 9.693775157505627e-07
+    },
+    {
+      "source_owner": "B05.A2",
+      "world_bbox_diagonal_m": 1.4631240672213094e-06
+    },
+    {
+      "source_owner": "B06.A2",
+      "world_bbox_diagonal_m": 1.4564312928692599e-06
+    },
+    {
+      "source_owner": "B07.A1",
+      "world_bbox_diagonal_m": 1.5522976688272259e-06
+    },
+    {
+      "source_owner": "B07.A2",
+      "world_bbox_diagonal_m": 9.684608464999152e-07
+    },
+    {
+      "source_owner": "B08.A1",
+      "world_bbox_diagonal_m": 2.4208311088934626e-06
+    },
+    {
+      "source_owner": "B08.A2",
+      "world_bbox_diagonal_m": 4.814712530792806e-07
+    },
+    {
+      "source_owner": "B03.YC1",
+      "world_bbox_diagonal_m": 2.4035976017274055e-06
+    },
+    {
+      "source_owner": "B02.YC1",
+      "world_bbox_diagonal_m": 9.744037821454892e-07
+    },
+    {
+      "source_owner": "B04.YC1",
+      "world_bbox_diagonal_m": 1.2417236957549846e-06
+    },
+    {
+      "source_owner": "B05.YC1",
+      "world_bbox_diagonal_m": 2.431584615008027e-06
+    }
+  ],
+  "dropped_zero_area_wood_triangles": 414065,
+  "parts": [
+    {
+      "name": "TRUNK",
+      "vertices": 5983,
+      "triangles": 11526,
+      "source_mesh": 0,
+      "source_xyz_sha256": "3c7c9c923f29fd398148bd958330e724be0afac501aa2e4c97771088eb2e927e",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Stem | scars of the first shoots",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "0410d0d2401124b031e853b555dd6a1894b159a5bb17da33dab5d24974765d65"
+    },
+    {
+      "name": "Scion | extending apical tip",
+      "vertices": 66,
+      "triangles": 119,
+      "source_mesh": 1510,
+      "source_xyz_sha256": "c3f4b7f7338582648b6de659e5537f4cff946579069a1eebd6f71a49b19fb45d",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Yoshino | first leader, older wood to fresh tip",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "fd9cf1c12ba8f283966549fad41258aed88f597b78281526339c13067653de1e"
+    },
+    {
+      "name": "Yoshino | first leader integration",
+      "vertices": 662,
+      "triangles": 1320,
+      "source_mesh": 1514,
+      "source_xyz_sha256": "7ec86264a79fc14572381daf562a3bc1dadf5b3a8e3fc4e95eb3f90e1f3469f4",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Yoshino | first leader joining tissue",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "63fb40c59b3a3da3d4a9ddbb87f19c53f28e293d3ac6ea93fd738458323d5ebb"
+    },
+    {
+      "name": "Neutral matte ground",
+      "vertices": 4,
+      "triangles": 2,
+      "source_mesh": 1515,
+      "source_xyz_sha256": "f69cbb67088dc9a345cdb801e2d5ecfdca2581181cb7cf0748038cb79debda84",
+      "rule": "derived square subset of the original horizontal matte plane at native z=0; not original face vertices",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Earth • camera sweep",
+            null
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "01   /   Loam · closed bank",
+      "vertices": 4718,
+      "triangles": 9120,
+      "source_mesh": 1539,
+      "source_xyz_sha256": "8cd01b47492153ab2139fcd56e294b5e70c08afbc090383cb7a13a03f9aa598f",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "01   /   Humus · clay · sandy silt",
+            null
+          ]
+        ]
+      ],
+      "rule": "original loam faces wholly within root-centered +/-0.27m XY and z>=-0.08m; whole selected faces unchanged",
+      "source_face_triangle_order_sha256": "d588909fa428168ac7472fc19f8a0eb14b6eb1d9b0662c4f9468403d292ebd52"
+    },
+    {
+      "name": "Nurse wood | annual extension and release",
+      "vertices": 1300,
+      "triangles": 1948,
+      "source_mesh": 1603,
+      "source_xyz_sha256": "aa6ac3c2ad901a458feb94f1eed8036d66f77ba53b89a13629d0ea9904532ed5",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Nurse | Copper to silver",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "483334e73d99cc28914dbdec7b767535ca96990811689559971f55cc807a1d79"
+    }
+  ],
+  "total_triangles": 24035,
+  "scene_scope": "tree/root and local ground excerpt; excludes remaining habitat/UI/rig; neutral colors, no shader parity"
+}

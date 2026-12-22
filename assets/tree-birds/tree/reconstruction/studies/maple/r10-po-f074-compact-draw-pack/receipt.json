@@ -1,0 +1,103 @@
+{
+  "schema": "anuxeve.maple.f074.source-handoff.receipt.v1",
+  "canonical_published_ref": "5ea358ea4032cbf1ee4624eb4f0b4992099045dc",
+  "canonical_published_path": "assets/tree-birds/tree/reconstruction/studies/maple/r10-po-f074-portable-specimen/",
+  "canonical_glb_sha256": "3f635a4e68d8dc54a14f7930e464dbcc3b1b9574271e9a542d67a83b84dc8c8d",
+  "source_manifest_sha256": "c183bee6c5dd97596f8dc1204899f7b58b6b6859b87421ee6b74a795cad37bd4",
+  "exact_native_archive_sha256": "b372ce16ae31647adf5bc1883cd5b530763039b6e5874daa3533a970de7d63e7",
+  "fixed_view": {
+    "clip": [
+      23.85309579365197,
+      -0.2974005544867331,
+      -0.0003204783502558988,
+      0.0,
+      1.2500878596197647,
+      5.674738422122398,
+      0.006115090843225922,
+      0.0,
+      2.872526548883024e-07,
+      9.462064530772041,
+      -0.003677511432558892,
+      0.0,
+      -0.06365202943446147,
+      -0.42656988133292456,
+      -0.9854685693605649,
+      1.0
+    ],
+    "aspect": 0.46208530805687204,
+    "height_css": 168,
+    "max_dpr": 2,
+    "name": "Still Under the Sky | PO · From the seed in portrait · 390 ×",
+    "raster": [
+      390,
+      844
+    ],
+    "projection_native_row_major": [
+      23.88582992553711,
+      0.0,
+      0.0,
+      -0.0,
+      0.0,
+      11.037290573120117,
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.007142908405512571,
+      -1.0000144243240356,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "world_native_row_major": [
+      0.9986295104026794,
+      -0.026945073157548904,
+      0.0448666475713253,
+      0.09298648685216904,
+      0.052335962653160095,
+      0.5141423940658569,
+      -0.856106698513031,
+      -1.7233699560165405,
+      7.608690566485166e-09,
+      0.8572815656661987,
+      0.514847993850708,
+      1.081571340560913,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "geometry": {
+    "file": "Maple-R10-PO-f074.anxmgpu.gz",
+    "gzip_bytes": 42277,
+    "gzip_sha256": "5a4e460a7167d0ed22464175b6b955c2365f0c049c8684de08435383ef67f262",
+    "raw_bytes": 58679,
+    "raw_sha256": "c9ea4abee478e6927b2470447cc4893dcb0d11cd19b94e2ffe5a83ad70547995",
+    "native_local_vertex_rows": 1474,
+    "indexed_triangles": 2900,
+    "actors": 12,
+    "source_species": "maple",
+    "source_frame": 74,
+    "lossless_typed_streams": "independently compared every ordered local XYZ/normal/index byte and all original float32 column matrices against exact public GLB"
+  },
+  "optional_still": {
+    "file": "Maple-R10-PO-f074-authored-PO-neutral-still.png",
+    "bytes": 18559,
+    "sha256": "2f417d201011e9f61eb5302a1419669a78c797ebfa54515e1eebe607c0842344",
+    "raster": [
+      390,
+      844
+    ],
+    "encoding": "RGBA PNG; transparent clear; neutral appearance; twelve original geometry draws from exact public GLB; no soil",
+    "alpha_bounds_top_left": [
+      48,
+      249,
+      273,
+      844
+    ],
+    "renderer": "offscreen OpenGL ES 3.2 Mesa llvmpipe; exact native PO camera; neutral shader; no browser test, Blender render or native device verification",
+    "scope": "Static only. Entire above-grade framing with visible root portion; unchanged author view can crop the lowest roots."
+  }
+}
