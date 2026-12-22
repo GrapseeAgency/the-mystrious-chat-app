@@ -1,0 +1,296 @@
+{
+  "schema": "maple-r10-pl-f760-archival-geometry-receipt-v1",
+  "scope": "Single observed original evaluated f760 plant geometry, archival only. Authored PL fails unchanged horizontal margin with real native triangle surfaces.",
+  "source": {
+    "repository": "GrapseeAgency/the-mystrious-chat-app",
+    "ref": "c18a4c6a02b887535bb15e695cc252eaa9f68a58",
+    "path": "assets/tree-birds/tree/reconstruction/r10/maple/Master/Maple-Where-the-Toes-Hold-R10-Rebuilt.blend",
+    "bytes": 104018052,
+    "sha256": "6f0cb704f9a9e36c4ec14cfac36fa57bee022b578bcfd5ada8077f1d9c0304c3",
+    "git_blob_sha1": "b4e754d25074a98c1b771c52f695ebe97e05486c",
+    "unchanged_before_and_after_capture": true
+  },
+  "pose": {
+    "frame": 760,
+    "scene": "Maple | Between the Lobes",
+    "view_layer": "Whole maple portrait",
+    "depsgraph": "VIEWPORT",
+    "camera": {
+      "name": "Still Under the Sky | PL \u00b7 The whole maple in portrait \u00b7 390 ",
+      "projection_matrix": [
+        0.6545800566673279,
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        0.3024718165397644,
+        0.0,
+        -0.0,
+        0.0,
+        0.0,
+        -0.007142908405512571,
+        -1.0000144243240356,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "raster": [
+        390,
+        844
+      ],
+      "type": "ORTHO",
+      "world_matrix": [
+        0.9986295104026794,
+        -0.006831214763224125,
+        0.05188821628689766,
+        1.889282464981079,
+        0.0523359589278698,
+        0.13034723699092865,
+        -0.9900861978530884,
+        -33.37883758544922,
+        1.3490022432449678e-09,
+        0.9914449453353882,
+        0.1305261105298996,
+        6.138343811035156,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world_to_camera_matrix": [
+        0.9986295700073242,
+        0.0523359552025795,
+        5.587935003603661e-09,
+        -0.1397799849510193,
+        -0.0068312096409499645,
+        0.13034720718860626,
+        0.9914448261260986,
+        -1.722084641456604,
+        0.05188821628689766,
+        -0.9900860786437988,
+        0.1305261105298996,
+        -33.94717025756836,
+        -0.0,
+        0.0,
+        -0.0,
+        1.0
+      ]
+    },
+    "coordinates": {
+      "basis": "Blender/native XYZ z-up",
+      "matrix_layout": "row-major",
+      "origin": "shared exact Blender main-scene world zero, not a newly inferred root collar",
+      "renderer_basis_adapter": "(x,y,z)->(x,z,-y); do not rescale individual stages",
+      "units": "m"
+    },
+    "author_lens_ortho_key": 3.0553941757876206,
+    "authority_text_sha256": [
+      "28d70d4528b481c73ee867d7048d435e5e7667e7c34e8c76cd448eb6347ad4d0",
+      "9be4d9716ad7dacd6a5ffa4a7e19c72fcbcd1a9fc2581c584aa64928d008bd8f"
+    ]
+  },
+  "execution": {
+    "mode": "archival-geometry",
+    "blender": "4.3.2",
+    "exe_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "wall_s": 62.51,
+    "peak_VmHWM_kib": 4552476,
+    "fresh_host_available_kib": 8635072,
+    "minimum_host_available_kib": 4204736
+  },
+  "decoded_geometry": {
+    "original_occurrences": 2189,
+    "direct_occurrences": 840,
+    "instance_occurrences": 1349,
+    "distinct_evaluated_prototypes": 880,
+    "shared_instance_prototypes": 40,
+    "prototype_vertices": 730132,
+    "prototype_triangles": 1370920,
+    "occurrence_expanded_vertex_count_not_materialized": 3341829,
+    "occurrence_expanded_triangle_count_not_materialized": 5775518,
+    "original_role_counts": {
+      "plant-wood": 753,
+      "living-foliage-station": 818,
+      "plant-reproductive": 1,
+      "living-foliage": 532,
+      "bud-tissue": 85
+    },
+    "original_material_slot_labels": [
+      "Bark | shoot flush 1",
+      "Bark | shoot flush 2",
+      "Bark | shoot flush 3",
+      "Bark | shoot flush 4",
+      "Between the Lobes | Dried petiole cuticle",
+      "Cortex | fine juvenile grain; no mature fissures",
+      "Dormant scale | blush",
+      "Dormant scale | carmine",
+      "Dormant scale | ochre at the fold",
+      "Dormant scale | plum",
+      "Dormant scale | young heart",
+      "First green | cherry and olive scales",
+      "First green | the tawny fringe",
+      "Kaede | nutlet",
+      "Kaede | papery samara",
+      "Kaede | wing margin",
+      "Maple | At the Leaf Seat \u00b7 Herbaceous stalk cuticle",
+      "Maple | At the Leaf Seat \u00b7 Lamina at the vascular fan",
+      "Natural bud | enclosed copper scales",
+      "Petiole \u2022 brick green",
+      "Side Veins | short tawny hairs",
+      "Windrows | a winter on the lawn",
+      "Windrows | faded petiole"
+    ],
+    "uv_streams": 0,
+    "archive_entries": 5282,
+    "archive_uncompressed_bytes": 78755797,
+    "validated_offline": "all member CRCs, names, full member checksum readback, declared stream dimensions, exact actor IDs/matrices/roles, metadata privacy, no raw log or master included"
+  },
+  "authored_camera_observed": {
+    "bounds": {
+      "abovegrade_organ_label_advisory": {
+        "actor_rows": 2188,
+        "nominal_ndc": [
+          [
+            -2.338571227106099,
+            -0.5355399151366474,
+            -0.7836869345567187
+          ],
+          [
+            2.0248711840402978,
+            0.8229244348803659,
+            -0.7389021918329896
+          ]
+        ],
+        "outward_ndc": [
+          [
+            -2.3385712271070997,
+            -0.5355399151376475,
+            -0.7836869345577188
+          ],
+          [
+            2.0248711840412983,
+            0.822924434881366,
+            -0.7389021918319895
+          ]
+        ]
+      },
+      "all_admitted_triangle_surfaces": {
+        "actor_rows": 2189,
+        "nominal_ndc": [
+          [
+            -2.338571227106099,
+            -0.5355399151366474,
+            -0.7836869345567187
+          ],
+          [
+            2.0248711840402978,
+            0.8229244348803659,
+            -0.7389021918329896
+          ]
+        ],
+        "outward_ndc": [
+          [
+            -2.3385712271070997,
+            -0.5355399151376475,
+            -0.7836869345577188
+          ],
+          [
+            2.0248711840412983,
+            0.822924434881366,
+            -0.7389021918319895
+          ]
+        ]
+      },
+      "reference_aabb_from_same_native_stream": {
+        "actor_rows": 2189,
+        "nominal_ndc": [
+          [
+            -2.4654008986274536,
+            -0.5360758012091358,
+            -0.7858612734226325
+          ],
+          [
+            2.1071727726566096,
+            0.8701827541821299,
+            -0.7373006941194816
+          ]
+        ],
+        "outward_ndc": [
+          [
+            -2.465400898628454,
+            -0.5360758012101359,
+            -0.7858612734236325
+          ],
+          [
+            2.10717277265761,
+            0.87018275418313,
+            -0.7373006941184815
+          ]
+        ]
+      }
+    },
+    "evaluated_indexed_points": 3341829,
+    "limit_xy": 0.96,
+    "limit_z": 1.0,
+    "named_buried_tip_rows": 1,
+    "within_original_gate": false
+  },
+  "future_independent_preview_geometry_only": {
+    "native_camera_horizontal_span_m": 3.055394034127203,
+    "measured_triangle_horizontal_span_m": 6.666017955640217,
+    "analytical_centered_width_lower_bound_m_same_facing_and_margin": 6.943768703791893,
+    "analytical_recenter_along_camera_x_m": -0.2396193100221741,
+    "status": "Not authored, not rendered, and not a modification of the original camera. A separately labeled custom preview must opt in explicitly and recheck full projected bounds."
+  },
+  "files": {
+    "capture_maple_r10_pl_f760_envelope.py": {
+      "bytes": 24785,
+      "sha256": "33dc368dc791338e535d097d7613039d3e13c2a4cadb212d62e515a91273dc14",
+      "git_blob_sha1": "49c4f2f2e90b8669bbe37e6eb8891c2ded96f575"
+    },
+    "guard_maple_r10_pl_f760_envelope.py": {
+      "bytes": 6573,
+      "sha256": "290d4a994c7efc1ca37527c0033405871738c33a42a25e19086c4cbbc9c51713",
+      "git_blob_sha1": "834f15ffb28e61ed49d3ad5e5cdb65237bbf4eb9"
+    }
+  },
+  "not_established": [
+    "Profile framing acceptance",
+    "rendered view/occlusion",
+    "all scenery or all aux tissues",
+    "attachment or soil contact",
+    "renderer visual parity",
+    "mobile integration/performance",
+    "growth continuity"
+  ],
+  "archive_identity": {
+    "logical_basename": "f760-R10-Established-Geometry-Not-Profile.meshzip",
+    "distribution": "exact segmented bytes; no monolithic blob in this package",
+    "bytes": 19823495,
+    "sha256": "80971dc883ff1d15622cfad423a3d51f741cea1618dea7a69c1fedb33014d6c2",
+    "git_blob_sha1": "c63ced9282fe47cbc2746c3cff1d7cb4a5325a4c"
+  },
+  "segmented_publication": {
+    "manifest": {
+      "path": "archive-parts.json",
+      "bytes": 5043,
+      "sha256": "e0aa8b5098303dac05adac2fe6111c3683d94c71c40d00113cdf78821b56249b",
+      "git_blob_sha1": "b1397f8f540e8bf75faef8949169441464a85ea4"
+    },
+    "assembler": {
+      "path": "assemble_archive.py",
+      "bytes": 3598,
+      "sha256": "36c1a0c8ec31fb10e39f5fe23e27fae1534976d308dac223fa42d7989ec3b21a",
+      "git_blob_sha1": "6222c5781da6bd5077b65558c135d723204de0f9"
+    },
+    "detached_proof": {
+      "path": "rejoin-proof.json",
+      "bytes": 1123,
+      "sha256": "f59eb8429f451f525e1cdaf32eb3f187dfd3311a53205fb9a45648f008f68a53",
+      "git_blob_sha1": "ba033956fe36d6d638299178e4308a6784b3a749"
+    },
+    "count": 17,
+    "component_cap_bytes": 1228800
+  }
+}

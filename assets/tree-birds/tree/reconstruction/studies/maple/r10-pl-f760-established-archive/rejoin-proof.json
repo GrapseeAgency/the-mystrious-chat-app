@@ -1,0 +1,28 @@
+{
+  "schema": "maple-f760-segmented-publication-detached-rejoin-v1",
+  "result": "fresh full archive rejoined from only the numbered publication segments, byte-for-byte equal to the original archived output",
+  "mode": "offline file readback and exact comparison; no Blender, Git, or camera execution",
+  "manifest": {
+    "path": "archive-parts.json",
+    "bytes": 5043,
+    "sha256": "e0aa8b5098303dac05adac2fe6111c3683d94c71c40d00113cdf78821b56249b",
+    "git_blob_sha1": "b1397f8f540e8bf75faef8949169441464a85ea4"
+  },
+  "assembler": {
+    "path": "assemble_archive.py",
+    "bytes": 3598,
+    "sha256": "36c1a0c8ec31fb10e39f5fe23e27fae1534976d308dac223fa42d7989ec3b21a",
+    "git_blob_sha1": "6222c5781da6bd5077b65558c135d723204de0f9"
+  },
+  "archive": {
+    "bytes": 19823495,
+    "sha256": "80971dc883ff1d15622cfad423a3d51f741cea1618dea7a69c1fedb33014d6c2",
+    "git_blob_sha1": "c63ced9282fe47cbc2746c3cff1d7cb4a5325a4c"
+  },
+  "part_count": 17,
+  "largest_part_bytes": 1228800,
+  "zip_every_member_crc_ok": true,
+  "zip_member_count": 5282,
+  "zip_expanded_bytes": 78755797,
+  "original_archive_unchanged": true
+}

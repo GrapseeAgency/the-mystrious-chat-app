@@ -1,0 +1,17 @@
+# Maple R10 PO f74: whole seedling, portable source
+
+Open **Maple-R10-PO-f074-Whole-Seedling.glb** to load the whole captured living specimen at the original R10 Cotyledons in the light marker. The model comes directly from the already published [PO f74 viewport geometry](https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/260fef64c10743447618822fd74638a457e363fe/assets/tree-birds/tree/reconstruction/studies/maple/r10-po-f074-exact-origin-capture/f074-R10-PO-Origin.meshzip), not the earlier detached cotyledon study and not the wider f760 archive.
+
+The file contains 12 meshes/12 draws and all 2,900 original evaluated ordered triangles. All 8,700 corner position/normal comparisons matched the capture byte-for-byte. Splitting only where native corner normals differ leaves the source geometry and draw ordering unchanged. The four above-grade actors are the inherited shaft, both cotyledons and actual plumule. The other eight original root actors are kept as a separately addressable group, not hidden or deleted. All four original effective material labels and the triangle assignments survive. The gray preview is neutral; neither original shaders nor sidedness are asserted. No soil, litter, butterflies, lights, environmental geometry or textures are in this pack. The canonical capture retains the original face/corner source table; the GLB is its exact draw geometry, not an editable Blender scene or n-gon archival substitute.
+
+The attached orthographic camera is the original PO at 390 × 844, with its original world transform and numerically equivalent standard glTF projection. Its exact native matrix is also carried in metadata. The local mesh bytes remain in Blender metre coordinates; one exact node maps (x,y,z) to (x,z,−y) for standard glTF Y up. Native root ID, original actor names, region group, exact matrices, slot labels, source hashes and per-stage limits are in Maple-R10-PO-f074.renderer.json. The original portrait's established framing was for the above-grade plant; with no soil in this pack a viewer may also show some roots. No original rendered appearance, branch or soil contact, time interpolation or growth is implied.
+
+## For a future consumer
+
+This is a standalone source pack, not a replacement for the hard-pinned Magnolia f1258 loader and not an in-app change. Use a distinct Maple R10 PO f74 species/frame key and require the exact GLB and manifest SHA recorded at delivery. Use a local glTF 2.0 loader, preserve both separate original actor groups, and keep the 390:844 camera aspect letterboxed if presenting the authored optic. Do not silently rotate, pan, refit, or swap species when claiming that view. Optional KHR_materials_unlit simply carries the neutral display choice; any renderer fallback appearance is not original. Fail closed on missing, unsupported or mismatched bytes and leave the existing Living Tree untouched. A real app owner still needs an explicit allowed entry point, local asset custody and native rendering validation before this can be called integrated. No viewer JS, runtime, build, deploy or performance claim is included.
+
+## Reproduce
+
+Use pack_maple_po_f074.py with the exact published viewport archive and a new output directory. It validates the canonical archive bytes, stage, source camera, root and actor stream, then encodes and independently decodes the GLB before writing. It never runs Blender or imports app code.
+
+    python3 -I -B pack_maple_po_f074.py f074-R10-PO-Origin.meshzip new-output-folder
