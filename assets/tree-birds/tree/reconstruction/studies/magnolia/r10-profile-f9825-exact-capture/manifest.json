@@ -1,0 +1,179 @@
+{
+  "complete_output": {
+    "bytes": 21911410,
+    "decoded_zip_bytes": 65274396,
+    "name": "f9825-R10-Profile.meshzip",
+    "sha256": "ab3eea6da68bef15e0dde66340800b04938c87976405d41250892fde2ea30351"
+  },
+  "cross_stage": {
+    "exact_f9721_authored_world_and_projection_camera": true,
+    "no_age_interpolation_or_stage_reparenting": true,
+    "same_exact_root_world_matrix_and_coordinates_as_1258_6250_9564_9615_9721": true
+  },
+  "exact_existing_capture_recipe": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/8edb1578aaafd81307c5b563ef94f032fca29319/assets/tree-birds/tree/reconstruction/studies/magnolia/r10-profile-f6250-exact-capture/capture_profile.py",
+  "native_capture": {
+    "elapsed_seconds": 40.82,
+    "engine": "Blender 4.3.2",
+    "min_host_available_kib": 5248168,
+    "original_bytes_and_metadata_unchanged": true,
+    "peak_rss_kib": 4141716,
+    "source_autoexecute": false
+  },
+  "parts": [
+    {
+      "bytes": 1228800,
+      "name": "00-db4ef6a8e08f603b9026fb5bd391a604da3a4d7b7ee9a77cda81c687cbfb360f.part",
+      "offset": 0,
+      "sha256": "db4ef6a8e08f603b9026fb5bd391a604da3a4d7b7ee9a77cda81c687cbfb360f"
+    },
+    {
+      "bytes": 1228800,
+      "name": "01-33e6ca7322b8701d2647266ca7a9721774ed568b8e8267cb578472f2c703f24b.part",
+      "offset": 1228800,
+      "sha256": "33e6ca7322b8701d2647266ca7a9721774ed568b8e8267cb578472f2c703f24b"
+    },
+    {
+      "bytes": 1228800,
+      "name": "02-317fc706af0b1fb631321f36a257a978a47e63904a8e4663aef175473c4828d7.part",
+      "offset": 2457600,
+      "sha256": "317fc706af0b1fb631321f36a257a978a47e63904a8e4663aef175473c4828d7"
+    },
+    {
+      "bytes": 1228800,
+      "name": "03-5556a65eed731d03e4c4aa51687b13d9a4c42d15b655b92618f3bc69e7210020.part",
+      "offset": 3686400,
+      "sha256": "5556a65eed731d03e4c4aa51687b13d9a4c42d15b655b92618f3bc69e7210020"
+    },
+    {
+      "bytes": 1228800,
+      "name": "04-7cae43d55a7233d47fa6b45c99597c6b1b511a92ef388302821279456cf7480e.part",
+      "offset": 4915200,
+      "sha256": "7cae43d55a7233d47fa6b45c99597c6b1b511a92ef388302821279456cf7480e"
+    },
+    {
+      "bytes": 1228800,
+      "name": "05-d887d40ed997f1782f3eb2046e5f31c271209f0a38add4f5bbd7594548b29224.part",
+      "offset": 6144000,
+      "sha256": "d887d40ed997f1782f3eb2046e5f31c271209f0a38add4f5bbd7594548b29224"
+    },
+    {
+      "bytes": 1228800,
+      "name": "06-5a24c17a12c0f14ec0c4a77f614093b78205cded731c7528af5bde1e66f86f65.part",
+      "offset": 7372800,
+      "sha256": "5a24c17a12c0f14ec0c4a77f614093b78205cded731c7528af5bde1e66f86f65"
+    },
+    {
+      "bytes": 1228800,
+      "name": "07-14a4eccf1ca7ff55a2d4ee31ca47cac79b4c75d3fb35cb6d3449fd867d7b0d37.part",
+      "offset": 8601600,
+      "sha256": "14a4eccf1ca7ff55a2d4ee31ca47cac79b4c75d3fb35cb6d3449fd867d7b0d37"
+    },
+    {
+      "bytes": 1228800,
+      "name": "08-950941379226f1c182b6f352306abdccf88a2e3d8a1746801512245794a2d135.part",
+      "offset": 9830400,
+      "sha256": "950941379226f1c182b6f352306abdccf88a2e3d8a1746801512245794a2d135"
+    },
+    {
+      "bytes": 1228800,
+      "name": "09-4ae6d0569a4d2954444f3b1aa33439f3ad782c73f85491409342aa6d021ecad7.part",
+      "offset": 11059200,
+      "sha256": "4ae6d0569a4d2954444f3b1aa33439f3ad782c73f85491409342aa6d021ecad7"
+    },
+    {
+      "bytes": 1228800,
+      "name": "10-f56d88b3f91fd122e599c05ea04bbda67bf1fb19ff2263942c675cee90c69ab3.part",
+      "offset": 12288000,
+      "sha256": "f56d88b3f91fd122e599c05ea04bbda67bf1fb19ff2263942c675cee90c69ab3"
+    },
+    {
+      "bytes": 1228800,
+      "name": "11-08950207f7a54577beca0059b6d18a5729da0bbf472e286c56e30951f9d9a981.part",
+      "offset": 13516800,
+      "sha256": "08950207f7a54577beca0059b6d18a5729da0bbf472e286c56e30951f9d9a981"
+    },
+    {
+      "bytes": 1228800,
+      "name": "12-6ff25b09a11d4a59b472edb7bdc4005161d72e5eebed312f75f734d6612e7908.part",
+      "offset": 14745600,
+      "sha256": "6ff25b09a11d4a59b472edb7bdc4005161d72e5eebed312f75f734d6612e7908"
+    },
+    {
+      "bytes": 1228800,
+      "name": "13-be5f7d8eaba88afdc48e2dff274ec00da4a4a1e46be0150bbda00dc06d826dd3.part",
+      "offset": 15974400,
+      "sha256": "be5f7d8eaba88afdc48e2dff274ec00da4a4a1e46be0150bbda00dc06d826dd3"
+    },
+    {
+      "bytes": 1228800,
+      "name": "14-1db625583b794fd1b427e88113c20dbd99efc3cbf7e8f0a297f922558ed5ace2.part",
+      "offset": 17203200,
+      "sha256": "1db625583b794fd1b427e88113c20dbd99efc3cbf7e8f0a297f922558ed5ace2"
+    },
+    {
+      "bytes": 1228800,
+      "name": "15-1e4305cbd11badba8b925d437e641dfcac6971950a2344f0a2f7237a7866040f.part",
+      "offset": 18432000,
+      "sha256": "1e4305cbd11badba8b925d437e641dfcac6971950a2344f0a2f7237a7866040f"
+    },
+    {
+      "bytes": 1228800,
+      "name": "16-b822eebb37cc4987c2e736985fc83eec7f75eee908e71201e053dc46d9d7a678.part",
+      "offset": 19660800,
+      "sha256": "b822eebb37cc4987c2e736985fc83eec7f75eee908e71201e053dc46d9d7a678"
+    },
+    {
+      "bytes": 1021810,
+      "name": "17-17f0e8509a5d472c249a339da26ee60c38b822b4829283fdc64f78f21f7709aa.part",
+      "offset": 20889600,
+      "sha256": "17f0e8509a5d472c249a339da26ee60c38b822b4829283fdc64f78f21f7709aa"
+    }
+  ],
+  "schema": "magnolia-profile-exact-capture-parts-v1",
+  "scope": "Exact original Profile f9825 mature autumn viewport geometry. No camera modification, falling animation or litter inference, newly captured pigment/appearance, native shader, render, app/device performance or growth playback.",
+  "source": {
+    "bytes": 103964138,
+    "camera": "Grove • full profile",
+    "commit": "e61e1e44f10e8cec011ff05e6fff7f66e6aea969",
+    "depsgraph": "VIEWPORT",
+    "frame": 9825,
+    "git_blob": "fe4bbe439e58b1a793a4e696d2ec31e64f81e1a4",
+    "scene": "04 • Anuxeve | Light-trained form",
+    "sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+    "stage": "adult-autumn"
+  },
+  "source_geometry": {
+    "counts_per_source_carrier": {
+      "(direct)": 1028,
+      "P / Bud • winter casing": 1796,
+      "P / Leaf • living calendar": 19019,
+      "Profile / Fruit set": 5,
+      "Profile / Soft terminal leaves": 5700,
+      "Profile / Spur casings": 1629
+    },
+    "direct_meshes": 1028,
+    "expanded_triangles": 373351685,
+    "expanded_triangles_per_native_carrier": {
+      "(direct)": 358228,
+      "P / Bud • winter casing": 1991764,
+      "P / Leaf • living calendar": 284029746,
+      "Profile / Fruit set": 41586,
+      "Profile / Soft terminal leaves": 85123800,
+      "Profile / Spur casings": 1806561
+    },
+    "native_instance_meshes": 28149,
+    "native_wood_owner_slots": 1016,
+    "original_uv_streams": 17,
+    "prototype_triangles": 647958,
+    "separate_native_annual_floor_or_falling_leaf_instances": 0,
+    "source_material_names": 40,
+    "unique_prototypes": 1058
+  },
+  "stage_reference": {
+    "earlier_native_field_evidence_only": true,
+    "native_day": 286.0,
+    "not_exported_pigment_or_rendered_color": true,
+    "prior_native_sample_warm_cover_over_point9_count": 22858,
+    "same_frame_original_native_autumn_proof": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/4709bc67335c366592a1f4e52416114308c2dc71/assets/tree-birds/tree/reconstruction/r11/magnolia/Visual/Magnolia-Profile-adult-foliage-native-appearances.receipt.json"
+  }
+}
