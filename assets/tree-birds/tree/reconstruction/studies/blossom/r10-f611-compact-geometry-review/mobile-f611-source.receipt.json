@@ -1,0 +1,894 @@
+{
+  "file": "Yoshino-f611-native-basis-excerpt.glb",
+  "bytes": 1816032,
+  "sha256": "c95183a51bf8faae43c6bedcc4220ab72c409908311a2b56da51c9e51dfae950",
+  "original_camera": {
+    "clip": [
+      0.10000000149011612,
+      1000.0
+    ],
+    "name": "Profile | 390 × 844",
+    "ortho_scale": 6.639999866485596,
+    "pixel_aspect": [
+      1.0,
+      1.0
+    ],
+    "projection_matrix": [
+      0.6518381237983704,
+      0.0,
+      0.0,
+      -0.0,
+      0.0,
+      0.3012048602104187,
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.0020001998636871576,
+      -1.0001999139785767,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "raster_effective": [
+      390,
+      844
+    ],
+    "raster_nominal": [
+      780,
+      1688
+    ],
+    "resolution_percent": 50,
+    "type": "ORTHO",
+    "world_matrix": [
+      0.406736820936203,
+      -0.25180724263191223,
+      0.8781561851501465,
+      14.635178565979004,
+      0.9135453701019287,
+      0.11211192607879639,
+      -0.3909805119037628,
+      -7.745254039764404,
+      -4.923992946714861e-08,
+      0.9612616896629333,
+      0.2756373882293701,
+      7.690479278564453,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "woody_owners": 28,
+  "excluded_dormant_dust": [
+    {
+      "source_owner": "B02.4",
+      "world_bbox_diagonal_m": 9.684608464999152e-07
+    },
+    {
+      "source_owner": "B03.4",
+      "world_bbox_diagonal_m": 1.4649440626182378e-06
+    },
+    {
+      "source_owner": "B04.3",
+      "world_bbox_diagonal_m": 6.371444490491842e-07
+    },
+    {
+      "source_owner": "B04.4",
+      "world_bbox_diagonal_m": 1.0666567187412548e-06
+    },
+    {
+      "source_owner": "B05.2",
+      "world_bbox_diagonal_m": 9.684608464999152e-07
+    },
+    {
+      "source_owner": "B05.3",
+      "world_bbox_diagonal_m": 2.0701354726329154e-07
+    },
+    {
+      "source_owner": "B05.4",
+      "world_bbox_diagonal_m": 9.848303581391754e-07
+    },
+    {
+      "source_owner": "B06.1",
+      "world_bbox_diagonal_m": 2.4163899607182313e-06
+    },
+    {
+      "source_owner": "B06.2",
+      "world_bbox_diagonal_m": 9.924665573445984e-07
+    },
+    {
+      "source_owner": "B06.3",
+      "world_bbox_diagonal_m": 5.158148387274437e-07
+    },
+    {
+      "source_owner": "B06.4",
+      "world_bbox_diagonal_m": 1.4637309837950507e-06
+    },
+    {
+      "source_owner": "B07.1",
+      "world_bbox_diagonal_m": 1.4772455372087633e-06
+    },
+    {
+      "source_owner": "B07.2",
+      "world_bbox_diagonal_m": 1.5105397579043134e-06
+    },
+    {
+      "source_owner": "B07.3",
+      "world_bbox_diagonal_m": 1.0254770835688861e-06
+    },
+    {
+      "source_owner": "B07.4",
+      "world_bbox_diagonal_m": 1.0254770835688861e-06
+    },
+    {
+      "source_owner": "B08.1",
+      "world_bbox_diagonal_m": 9.996002811937585e-08
+    },
+    {
+      "source_owner": "B08.2",
+      "world_bbox_diagonal_m": 9.62135103783484e-07
+    },
+    {
+      "source_owner": "B08.3",
+      "world_bbox_diagonal_m": 1.020267174757939e-06
+    },
+    {
+      "source_owner": "B08.4",
+      "world_bbox_diagonal_m": 1.0224411963467862e-06
+    },
+    {
+      "source_owner": "B01.A1",
+      "world_bbox_diagonal_m": 2.9950963321688443e-07
+    },
+    {
+      "source_owner": "B02.A1",
+      "world_bbox_diagonal_m": 4.951133646320149e-07
+    },
+    {
+      "source_owner": "B02.A2",
+      "world_bbox_diagonal_m": 7.275674114068569e-07
+    },
+    {
+      "source_owner": "B03.A1",
+      "world_bbox_diagonal_m": 1.468880830940169e-06
+    },
+    {
+      "source_owner": "B03.A2",
+      "world_bbox_diagonal_m": 4.915124923727108e-07
+    },
+    {
+      "source_owner": "B04.A1",
+      "world_bbox_diagonal_m": 1.0102064166473325e-06
+    },
+    {
+      "source_owner": "B05.A1",
+      "world_bbox_diagonal_m": 1.999200562387517e-07
+    },
+    {
+      "source_owner": "B05.A2",
+      "world_bbox_diagonal_m": 1.057142609389898e-06
+    },
+    {
+      "source_owner": "B06.A2",
+      "world_bbox_diagonal_m": 1.4688040650310048e-06
+    },
+    {
+      "source_owner": "B07.A1",
+      "world_bbox_diagonal_m": 1.1281665105073273e-06
+    },
+    {
+      "source_owner": "B07.A2",
+      "world_bbox_diagonal_m": 9.684608464999152e-07
+    },
+    {
+      "source_owner": "B08.A1",
+      "world_bbox_diagonal_m": 2.3879081754696524e-06
+    },
+    {
+      "source_owner": "B08.A2",
+      "world_bbox_diagonal_m": 4.805480091749757e-07
+    },
+    {
+      "source_owner": "B03.YC1",
+      "world_bbox_diagonal_m": 9.921099234808815e-07
+    },
+    {
+      "source_owner": "B02.YC1",
+      "world_bbox_diagonal_m": 9.816687757969263e-07
+    },
+    {
+      "source_owner": "B04.YC1",
+      "world_bbox_diagonal_m": 1.6911997386587215e-06
+    },
+    {
+      "source_owner": "B05.YC1",
+      "world_bbox_diagonal_m": 2.894087860168918e-06
+    }
+  ],
+  "dropped_zero_area_wood_triangles": 328027,
+  "parts": [
+    {
+      "name": "TRUNK",
+      "vertices": 5986,
+      "triangles": 11968,
+      "source_owner": "TRUNK",
+      "source_mesh": 0,
+      "source_xyz_sha256": "79c2867dd04f5f19e7e8c75826212da1b62ac3f112e46a75ffada54968a45d67",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Stem | scars of the first shoots",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "db6771fb1e840b5c128fec3bcb7bc5962f9cb1f5f9539712f24c0ab70d92397e"
+    },
+    {
+      "name": "B01",
+      "vertices": 948,
+      "triangles": 1769,
+      "source_owner": "B01",
+      "source_mesh": 1,
+      "source_xyz_sha256": "9fd95f253c67bc94f55ce51fe4b85ad623834f888262e463763789e9f3b4689a",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Cherry warm gray bark",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "416ab64b22baf239d2c7c0b845a3814f9f4b6bcb37ebb2fac7c864b35301d3eb"
+    },
+    {
+      "name": "B01.1",
+      "vertices": 182,
+      "triangles": 360,
+      "source_owner": "B01.1",
+      "source_mesh": 2,
+      "source_xyz_sha256": "8309efcb0cf00ecf6f32dc3baa1aa76de0afd8ce56040bac7c05d402acbe572f",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Fine reddish cherry branchlet",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "816212256ef266fb21e81021809957c8ec7803c1fa970e61e631cdb16d21d85e"
+    },
+    {
+      "name": "B01.1.1",
+      "vertices": 42,
+      "triangles": 68,
+      "source_owner": "B01.1.1",
+      "source_mesh": 3,
+      "source_xyz_sha256": "735c8885fcf9985c3025a4bdaeac06c9e2b06a89949ae7bc800315fce865665f",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Fine reddish cherry branchlet",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "6ab035527a0f0619ef0fc139ff37a0ff388366b5cae3f836a383f4b31f0c41ae"
+    },
+    {
+      "name": "B01.2",
+      "vertices": 182,
+      "triangles": 360,
+      "source_owner": "B01.2",
+      "source_mesh": 6,
+      "source_xyz_sha256": "bac94a6743b626e1031750c66fd816174ffc64e1f9dcd4b73a8e354601a50727",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Fine reddish cherry branchlet",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "816212256ef266fb21e81021809957c8ec7803c1fa970e61e631cdb16d21d85e"
+    },
+    {
+      "name": "B01.2.1",
+      "vertices": 36,
+      "triangles": 56,
+      "source_owner": "B01.2.1",
+      "source_mesh": 7,
+      "source_xyz_sha256": "7b7d4c0f402858f61663222eedd3c0ddc25ae8e1646a9d978206fe3bb6d1701d",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Fine reddish cherry branchlet",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "3c3eeb5a7583dd178bfc3a90b7105d5a8bb05defba210c7fb9b5378b142da5be"
+    },
+    {
+      "name": "B01.3",
+      "vertices": 68,
+      "triangles": 111,
+      "source_owner": "B01.3",
+      "source_mesh": 10,
+      "source_xyz_sha256": "71b16e4da08903f7f7a4f03d4d7f872ab009923619c4f2dcff9fa85f4b42d4f0",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Fine reddish cherry branchlet",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "ed72d56546d088899b59ef431456ae0e4aeef186d35a6a0425ccd06be526faa9"
+    },
+    {
+      "name": "B01.4",
+      "vertices": 182,
+      "triangles": 348,
+      "source_owner": "B01.4",
+      "source_mesh": 14,
+      "source_xyz_sha256": "c5a0b8be42da76294ecdf32d1c85ebca3eb09a4a46ea887384dee86db7b82148",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Fine reddish cherry branchlet",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "887c6b6ec7945028bf30dd7cbe066eb0d86b7e03e288262b42ef378e1743b53c"
+    },
+    {
+      "name": "B02",
+      "vertices": 722,
+      "triangles": 1440,
+      "source_owner": "B02",
+      "source_mesh": 18,
+      "source_xyz_sha256": "d335367cac72e8dea4cb5dc09962bb23f181944e13bfe55a8f8d00fc8a6c859a",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Cherry warm gray bark",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "0c5e3d82358f9107c093e5e7ce9ffc4407b39b9829f4ca96711562957dfca8f8"
+    },
+    {
+      "name": "B02.1",
+      "vertices": 182,
+      "triangles": 356,
+      "source_owner": "B02.1",
+      "source_mesh": 19,
+      "source_xyz_sha256": "29cc53109ac6fa01e5f2432670dcb2fc30d1088083785274542a10501452ea29",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Fine reddish cherry branchlet",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "cb826103157af978a63c80752d2db495ba54dbf174957d2aa9df90a5163abdb1"
+    },
+    {
+      "name": "B02.2",
+      "vertices": 182,
+      "triangles": 336,
+      "source_owner": "B02.2",
+      "source_mesh": 23,
+      "source_xyz_sha256": "b4921c9973efea16c83ff2557850b82504f6af75915ce23c381dcfba7b108c55",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Fine reddish cherry branchlet",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "add60581a86ce2f7e12fe6ff1fb343589f2ed6ff40949ad84fc12635639fd47e"
+    },
+    {
+      "name": "B02.3",
+      "vertices": 182,
+      "triangles": 344,
+      "source_owner": "B02.3",
+      "source_mesh": 27,
+      "source_xyz_sha256": "d94fefcffd620425cd4f67aaf3a83bac88be383355859a106ec42366be489b69",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Fine reddish cherry branchlet",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "9741e17d4b76849f88952cab7508908e04917608f9e4dbc1c74b9ea9ff63edda"
+    },
+    {
+      "name": "B03",
+      "vertices": 722,
+      "triangles": 1440,
+      "source_owner": "B03",
+      "source_mesh": 35,
+      "source_xyz_sha256": "159a2639754db5ad53acec2c8e7eeb5249997f6baab373c119ea529cc921f5c7",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Cherry warm gray bark",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "0c5e3d82358f9107c093e5e7ce9ffc4407b39b9829f4ca96711562957dfca8f8"
+    },
+    {
+      "name": "B03.1",
+      "vertices": 182,
+      "triangles": 360,
+      "source_owner": "B03.1",
+      "source_mesh": 36,
+      "source_xyz_sha256": "fd968cdcc0962558e18b7c7d5f86fcb91656c5080e5eb3894bc0117d44fb4364",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Fine reddish cherry branchlet",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "816212256ef266fb21e81021809957c8ec7803c1fa970e61e631cdb16d21d85e"
+    },
+    {
+      "name": "B03.2",
+      "vertices": 182,
+      "triangles": 352,
+      "source_owner": "B03.2",
+      "source_mesh": 40,
+      "source_xyz_sha256": "d4bcdb53b3ec79694ab46c6b5860ca1d05c6311be5f00a5a7691034afefd8782",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Fine reddish cherry branchlet",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "d628ea4e00209a7656508eccea273d5d3f194b62b60c1325c8533bf1b41ba408"
+    },
+    {
+      "name": "B03.3",
+      "vertices": 182,
+      "triangles": 344,
+      "source_owner": "B03.3",
+      "source_mesh": 44,
+      "source_xyz_sha256": "dfd7095163806d5bd450a0568d58f1f9d7d78c7e703a1acac7120591aeec038b",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Fine reddish cherry branchlet",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "f298609df0abc1c29942f3b605f1ad4ab292ca5b6825d98472c605e770adf9a7"
+    },
+    {
+      "name": "B04",
+      "vertices": 722,
+      "triangles": 1440,
+      "source_owner": "B04",
+      "source_mesh": 52,
+      "source_xyz_sha256": "a397d069dc9570a7a34ceb010726247d57b0eb044a991efbfe2727f5b2894942",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Cherry warm gray bark",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "0c5e3d82358f9107c093e5e7ce9ffc4407b39b9829f4ca96711562957dfca8f8"
+    },
+    {
+      "name": "B04.1",
+      "vertices": 182,
+      "triangles": 336,
+      "source_owner": "B04.1",
+      "source_mesh": 53,
+      "source_xyz_sha256": "4cadefea255b14be863740350b3bf2ecd1431562111d5fd7d07a267c9e9b7853",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Fine reddish cherry branchlet",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "9735e54205619ec966795f3df690d58e3bd03ce1b32c31716929ad08935bb798"
+    },
+    {
+      "name": "B05",
+      "vertices": 722,
+      "triangles": 1440,
+      "source_owner": "B05",
+      "source_mesh": 69,
+      "source_xyz_sha256": "106cbb7c18318a97fed7dd747505ee06ab52b9b239337b257e744c39d062a211",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Cherry warm gray bark",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "0c5e3d82358f9107c093e5e7ce9ffc4407b39b9829f4ca96711562957dfca8f8"
+    },
+    {
+      "name": "B05.1",
+      "vertices": 182,
+      "triangles": 312,
+      "source_owner": "B05.1",
+      "source_mesh": 70,
+      "source_xyz_sha256": "858ba06e06f18b6d86448eefcdba516e3c7827a95d3f92d460761b5fb9608cba",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Fine reddish cherry branchlet",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "260a9922e007ffbbfd79cb619821315d79158d6109a1f44ee79ff8c80683c4e4"
+    },
+    {
+      "name": "B06",
+      "vertices": 722,
+      "triangles": 1440,
+      "source_owner": "B06",
+      "source_mesh": 86,
+      "source_xyz_sha256": "1a41b078c8004d658fad975760e69d01fad5cb81104f2d2fb325fa0bf12dbfa8",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Cherry warm gray bark",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "0c5e3d82358f9107c093e5e7ce9ffc4407b39b9829f4ca96711562957dfca8f8"
+    },
+    {
+      "name": "B07",
+      "vertices": 722,
+      "triangles": 1440,
+      "source_owner": "B07",
+      "source_mesh": 103,
+      "source_xyz_sha256": "b0bcdf2b7c2a6e07448cc1d0e679a9742199f11e9976b1dab4a55c7ffadba167",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Cherry warm gray bark",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "0c5e3d82358f9107c093e5e7ce9ffc4407b39b9829f4ca96711562957dfca8f8"
+    },
+    {
+      "name": "B08",
+      "vertices": 722,
+      "triangles": 1426,
+      "source_owner": "B08",
+      "source_mesh": 120,
+      "source_xyz_sha256": "9f7f2fc56aa2c9dc0457f7672857784234f72a64d16fa194e3a6a87cb46689b8",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Cherry warm gray bark",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "82a7c4f5e79e69318c0383dd64918fed4a5ba134de6ed1e30f094eea7871fa4e"
+    },
+    {
+      "name": "Scion | extending apical tip",
+      "vertices": 66,
+      "triangles": 119,
+      "source_owner": "Scion | extending apical tip",
+      "source_mesh": 1503,
+      "source_xyz_sha256": "2b08c20e078c75bfb19122e8edeb0ecb62a9988cfb91b3c3f3c130870cea432d",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Yoshino | first leader, older wood to fresh tip",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "fd9cf1c12ba8f283966549fad41258aed88f597b78281526339c13067653de1e"
+    },
+    {
+      "name": "Yoshino | first leader integration",
+      "vertices": 662,
+      "triangles": 1320,
+      "source_owner": "Yoshino | first leader integration",
+      "source_mesh": 1504,
+      "source_xyz_sha256": "3f377fdc63178751581c61e9010cce9d60458751e83ea8726f313a6bc7da706f",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Yoshino | first leader joining tissue",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "63fb40c59b3a3da3d4a9ddbb87f19c53f28e293d3ac6ea93fd738458323d5ebb"
+    },
+    {
+      "name": "Neutral matte ground",
+      "vertices": 4,
+      "triangles": 2,
+      "source_mesh": 1505,
+      "source_xyz_sha256": "f69cbb67088dc9a345cdb801e2d5ecfdca2581181cb7cf0748038cb79debda84",
+      "rule": "derived square subset of the original horizontal matte plane at native z=0; not original face vertices",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Earth • camera sweep",
+            null
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "01   /   Loam · closed bank",
+      "vertices": 4718,
+      "triangles": 9120,
+      "source_owner": "01   /   Loam · closed bank",
+      "source_mesh": 1529,
+      "source_xyz_sha256": "8cd01b47492153ab2139fcd56e294b5e70c08afbc090383cb7a13a03f9aa598f",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "01   /   Humus · clay · sandy silt",
+            null
+          ]
+        ]
+      ],
+      "rule": "original loam faces wholly within root-centered +/-0.27m XY and z>=-0.08m; whole selected faces unchanged",
+      "source_face_triangle_order_sha256": "d588909fa428168ac7472fc19f8a0eb14b6eb1d9b0662c4f9468403d292ebd52"
+    },
+    {
+      "name": "Nurse wood | annual extension and release | source triangle batch 1",
+      "vertices": 11098,
+      "triangles": 20000,
+      "source_owner": "Nurse wood | annual extension and release",
+      "source_mesh": 1593,
+      "source_xyz_sha256": "1cf113320da89474fa0997c3d5f83589dc93e79dab198f9a07c6dcca80e008c6",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Nurse | Copper to silver",
+            null
+          ]
+        ],
+        [
+          "DATA",
+          [
+            "Nurse | Folded scales",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "bc995f75a4732ad808f5e637dda6107583b0303ec454d6f55042f5f69609c659"
+    },
+    {
+      "name": "Nurse wood | annual extension and release | source triangle batch 2",
+      "vertices": 11316,
+      "triangles": 20000,
+      "source_owner": "Nurse wood | annual extension and release",
+      "source_mesh": 1593,
+      "source_xyz_sha256": "1cf113320da89474fa0997c3d5f83589dc93e79dab198f9a07c6dcca80e008c6",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Nurse | Copper to silver",
+            null
+          ]
+        ],
+        [
+          "DATA",
+          [
+            "Nurse | Folded scales",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "d2285e11c247975acdcc7fb995460ccd1c804c1b142f48d459c1472634382410"
+    },
+    {
+      "name": "Nurse wood | annual extension and release | source triangle batch 3",
+      "vertices": 10902,
+      "triangles": 20000,
+      "source_owner": "Nurse wood | annual extension and release",
+      "source_mesh": 1593,
+      "source_xyz_sha256": "1cf113320da89474fa0997c3d5f83589dc93e79dab198f9a07c6dcca80e008c6",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Nurse | Copper to silver",
+            null
+          ]
+        ],
+        [
+          "DATA",
+          [
+            "Nurse | Folded scales",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "9eb6f34f49c0f688325b520d64e4589b816de02713ed5f619295bf5da45b1e3d"
+    },
+    {
+      "name": "Nurse wood | annual extension and release | source triangle batch 4",
+      "vertices": 11193,
+      "triangles": 20000,
+      "source_owner": "Nurse wood | annual extension and release",
+      "source_mesh": 1593,
+      "source_xyz_sha256": "1cf113320da89474fa0997c3d5f83589dc93e79dab198f9a07c6dcca80e008c6",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Nurse | Copper to silver",
+            null
+          ]
+        ],
+        [
+          "DATA",
+          [
+            "Nurse | Folded scales",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "34ec5fd071e6e75b481c65b1628b11411ca38ee96c2e52b94c12bcd013db25d6"
+    },
+    {
+      "name": "Nurse wood | annual extension and release | source triangle batch 5",
+      "vertices": 8480,
+      "triangles": 14986,
+      "source_owner": "Nurse wood | annual extension and release",
+      "source_mesh": 1593,
+      "source_xyz_sha256": "1cf113320da89474fa0997c3d5f83589dc93e79dab198f9a07c6dcca80e008c6",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Nurse | Copper to silver",
+            null
+          ]
+        ],
+        [
+          "DATA",
+          [
+            "Nurse | Folded scales",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "a2a337cb904ffa9f70eb47b79b0d6f56f3a0d5d3ca15e039888ef2ade1ead540"
+    },
+    {
+      "name": "Short shoots | nursery forks",
+      "vertices": 1375,
+      "triangles": 2414,
+      "source_owner": "Short shoots | nursery forks",
+      "source_mesh": 1598,
+      "source_xyz_sha256": "ae14cd3d9e14ae947d8203bb15e053c28d863ae295df3317614c67213212b903",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "One-year wood | cinnamon",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "21b5beb148855f1890f09906f00d7d5a61c7e8b4d092cfa0d42cbb5f1efc273f"
+    },
+    {
+      "name": "Bole | living branch collars",
+      "vertices": 3283,
+      "triangles": 6279,
+      "source_owner": "Bole | living branch collars",
+      "source_mesh": 1608,
+      "source_xyz_sha256": "a10e5cddcc8f68cea89202cc2d0c0aad2d196dd27925796f400eb5fdda380f18",
+      "source_slots": [
+        [
+          "DATA",
+          [
+            "Bark | the cut closes inwards",
+            null
+          ]
+        ]
+      ],
+      "rule": "all nonzero exact source triangles of eligible woody owner; zero-area triangles omitted",
+      "source_face_triangle_order_sha256": "30c9a5566211721dfe680f9c0dc33228cf1edfef5ad9c29659aff4be595c76dc"
+    }
+  ],
+  "total_triangles": 142086,
+  "scene_scope": "tree/root and local ground excerpt; excludes remaining habitat/UI/rig; neutral colors, no shader parity"
+}

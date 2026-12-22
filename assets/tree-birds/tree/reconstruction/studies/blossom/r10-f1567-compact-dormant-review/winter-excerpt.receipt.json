@@ -1,0 +1,27 @@
+{
+  "gzip_bytes": 5128495,
+  "gzip_sha256": "e49e5acb084708cd7a9c91e10612c33586bfc9942ba49dcdab32e73be876804d",
+  "decoded_bytes": 7750648,
+  "decoded_sha256": "d76b8fb9e124da6d355ffe8c588385268877f6e3c54f00decdcd82f9ab3a9123",
+  "draws": 1512,
+  "triangle_instances": 5753590,
+  "coverage": {
+    "wood_owners_or_instances": 1506,
+    "wood_triangle_instances": 300583,
+    "bud_owners_or_instances": 24497,
+    "bud_triangle_instances": 5438334,
+    "loam_owners_or_instances": 1,
+    "loam_triangle_instances": 14673
+  },
+  "omitted": {
+    "collapsed_or_dust_wood_owners": 1
+  },
+  "bounds": [
+    -3.5444085597991943,
+    -0.0710475742816925,
+    -3.0180718898773193,
+    3.746790885925293,
+    7.793776035308838,
+    3.6706666946411133
+  ]
+}

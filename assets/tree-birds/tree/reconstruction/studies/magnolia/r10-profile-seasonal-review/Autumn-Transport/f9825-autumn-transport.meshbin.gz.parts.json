@@ -1,0 +1,53 @@
+{
+  "schema": "ordered-gzip-parts-v1",
+  "name": "f9825-autumn-transport.meshbin.gz",
+  "bytes": 10650086,
+  "sha256": "3c6c6bebae1a07b0b589868648e359584711f48a2300a0e48dff673a0322f714",
+  "parts": [
+    {
+      "file": "f9825-autumn-transport.meshbin.gz.part00",
+      "bytes": 1228800,
+      "sha256": "6fdccf563c21192eed8b206caeea74b651ff1166909b5cf4cd2f7d0b251fbd50"
+    },
+    {
+      "file": "f9825-autumn-transport.meshbin.gz.part01",
+      "bytes": 1228800,
+      "sha256": "18f98a8092e0b6ec13976d075288d96e15930299f71bed5b12643a248dd93734"
+    },
+    {
+      "file": "f9825-autumn-transport.meshbin.gz.part02",
+      "bytes": 1228800,
+      "sha256": "bd8dde956999735e8d2729130e4fb6ca438f8f342e33bdd212952a97d4910bb8"
+    },
+    {
+      "file": "f9825-autumn-transport.meshbin.gz.part03",
+      "bytes": 1228800,
+      "sha256": "7ec853f737ba872afd8f71fb780508322d3aa034ac720d7b44ba4e303e81e50f"
+    },
+    {
+      "file": "f9825-autumn-transport.meshbin.gz.part04",
+      "bytes": 1228800,
+      "sha256": "59a554e7f6157e7e89b06e62e55b2e765561f9bfdddf040bb2c71289fc80efb8"
+    },
+    {
+      "file": "f9825-autumn-transport.meshbin.gz.part05",
+      "bytes": 1228800,
+      "sha256": "13f58cd6d5ef2d81b15d537e216bb5eafaee3f6f1f9445efdc91e50dbf8f8977"
+    },
+    {
+      "file": "f9825-autumn-transport.meshbin.gz.part06",
+      "bytes": 1228800,
+      "sha256": "eb1a8d17a19d2ae872745894419f3909280e26caf8d7406cc132d87cde76c7da"
+    },
+    {
+      "file": "f9825-autumn-transport.meshbin.gz.part07",
+      "bytes": 1228800,
+      "sha256": "1325ad995b73f0e9e12392240a46c2a2f12554fd24a91aa9a805ccb949e5b970"
+    },
+    {
+      "file": "f9825-autumn-transport.meshbin.gz.part08",
+      "bytes": 819686,
+      "sha256": "3579189eab38930b3fdf3263250d491149f4f949d02acf7969b46c444ac042e2"
+    }
+  ]
+}

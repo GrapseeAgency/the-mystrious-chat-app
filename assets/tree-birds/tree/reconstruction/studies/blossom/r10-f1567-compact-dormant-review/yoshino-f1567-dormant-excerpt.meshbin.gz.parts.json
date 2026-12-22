@@ -1,0 +1,33 @@
+{
+  "schema": "ordered-gzip-parts-v1",
+  "name": "yoshino-f1567-dormant-excerpt.meshbin.gz",
+  "bytes": 5128495,
+  "sha256": "e49e5acb084708cd7a9c91e10612c33586bfc9942ba49dcdab32e73be876804d",
+  "parts": [
+    {
+      "file": "yoshino-f1567-dormant-excerpt.meshbin.gz.part00",
+      "bytes": 1228800,
+      "sha256": "9f94374b3f8a43af7c2d9a1440b31a87f1e852a18264263546d55f723ff33340"
+    },
+    {
+      "file": "yoshino-f1567-dormant-excerpt.meshbin.gz.part01",
+      "bytes": 1228800,
+      "sha256": "f9a44ce924478d53bb5115c2a41a1a5a7fc033bbf6b8bcdc1c29b15272010b8d"
+    },
+    {
+      "file": "yoshino-f1567-dormant-excerpt.meshbin.gz.part02",
+      "bytes": 1228800,
+      "sha256": "54575d9d0be21e8d76da565eeac9e59c240020745787a96f172c415656aebc0a"
+    },
+    {
+      "file": "yoshino-f1567-dormant-excerpt.meshbin.gz.part03",
+      "bytes": 1228800,
+      "sha256": "fec9454831d51d93552aeb079f51ba6e7e651e2ab859aae840699a9a7da37c81"
+    },
+    {
+      "file": "yoshino-f1567-dormant-excerpt.meshbin.gz.part04",
+      "bytes": 213295,
+      "sha256": "b1d03ff1a86f157d013e80af9baef6d49a173c1b2f87a8a82c9e820a34654e35"
+    }
+  ]
+}

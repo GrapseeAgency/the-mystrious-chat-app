@@ -1,0 +1,227 @@
+{
+  "part_max_bytes": 1228800,
+  "schema": "anuxeve.wisteria.shared-render-inputs.v1",
+  "scope": "Distinct fixed-camera input stages; no growth playback, whole bloom, field soil or app/device verification.",
+  "species": "wisteria",
+  "stages": [
+    {
+      "camera_clip_column_major_sha256": "e744a0640a9071cdf31b560fc40596fddcced0930b5050fe5a099d865598e4b1",
+      "camera_name": "Fujidana · matched front",
+      "camera_raster": [
+        390,
+        640
+      ],
+      "decoded_bytes": 159794,
+      "decoded_header_bytes": 6402,
+      "decoded_payload_bytes": 153376,
+      "decoded_sha256": "ce450551480bf259bbac42c8ac3551b59875715f98029524a52cf39adee88338",
+      "draws": 8,
+      "fixed_camera_only": true,
+      "frame": 217,
+      "grade_included": false,
+      "gzip_bytes": 113812,
+      "gzip_sha256": "cb164304deaa49d0bcbd0c9a4a92bb9695ea49b5e8fa0891e97e5b1ed4cd6180",
+      "mode": "original stage subset",
+      "parts": [
+        {
+          "bytes": 113812,
+          "file": "wisteria-f217.meshbin.gz",
+          "sha256": "cb164304deaa49d0bcbd0c9a4a92bb9695ea49b5e8fa0891e97e5b1ed4cd6180"
+        }
+      ],
+      "provenance": {
+        "camera_cross_reference_frame": 420,
+        "default_GLTF_scene": 0,
+        "generated_area_weighted_display_normals": true,
+        "optional_grade_excluded": true,
+        "original_camera_witness_git_blob": "78404f761da5bfaa4f2f55aa55bb3e27b467d31c",
+        "original_camera_witness_sha256": "3b3424ba702575afe80eb74b5ca236585bcffe08df291ee97a30048e72431d8a",
+        "original_placements": 8
+      },
+      "source_artifact_sha256": "cf10a4e69b549bb32a416d8487cb93fb0d4e5640a8926eaee40dfa889bffbd72",
+      "source_commit": "698ecdffd4fc7bc9f2b944c92054dadd74a4bbc4",
+      "source_study": "Nursery-Collar/Full-Scale-Portable",
+      "triangle_instances": 8432
+    },
+    {
+      "camera_clip_column_major_sha256": "e744a0640a9071cdf31b560fc40596fddcced0930b5050fe5a099d865598e4b1",
+      "camera_name": "Fujidana · matched front",
+      "camera_raster": [
+        390,
+        640
+      ],
+      "decoded_bytes": 15046906,
+      "decoded_header_bytes": 203798,
+      "decoded_payload_bytes": 14843092,
+      "decoded_sha256": "afa90b3c5d72e9641e7ada8e2d8657ede4affe68bb20ca886510f42df0fefbd3",
+      "draws": 30,
+      "fixed_camera_only": true,
+      "frame": 420,
+      "grade_included": false,
+      "gzip_bytes": 8662178,
+      "gzip_sha256": "9f68f2dae7a01d7046bc9e68ee15a902e8e06984518c411fad87288556fb7b31",
+      "mode": "lossless whole captured studio geometry",
+      "parts": [
+        {
+          "bytes": 1228800,
+          "file": "wisteria-f420.meshbin.gz.part00",
+          "sha256": "c2b3f6ee3018a1345e49ebeae0d6e9c89af8f8e675e6283dfb2aea147106c357"
+        },
+        {
+          "bytes": 1228800,
+          "file": "wisteria-f420.meshbin.gz.part01",
+          "sha256": "505a26475518895bef94bcd1e0c93a3c64aef68a8c785ad3d900f91407886b71"
+        },
+        {
+          "bytes": 1228800,
+          "file": "wisteria-f420.meshbin.gz.part02",
+          "sha256": "75d45f51e77b015b25beb2f36e9e359440cd1f60a6f71bf1d42d89bbf615ede8"
+        },
+        {
+          "bytes": 1228800,
+          "file": "wisteria-f420.meshbin.gz.part03",
+          "sha256": "4f9c0758057a22d6488e0ef365ea4bca7398070ca945321a3b02e90c7450f24d"
+        },
+        {
+          "bytes": 1228800,
+          "file": "wisteria-f420.meshbin.gz.part04",
+          "sha256": "e9ad8a4cd9bcb90cb00c006fd38d0885df015a7112ea049f2feb1cde357375c8"
+        },
+        {
+          "bytes": 1228800,
+          "file": "wisteria-f420.meshbin.gz.part05",
+          "sha256": "38bcc79cec9bee52abaebaaf78e6f5c049c62abb9d869a5fe08c4a5b56e70694"
+        },
+        {
+          "bytes": 1228800,
+          "file": "wisteria-f420.meshbin.gz.part06",
+          "sha256": "b2ef72ac15ff4191caff5e8b547164bb4f9c7cee84c1699ec67056fe22df1c7c"
+        },
+        {
+          "bytes": 60578,
+          "file": "wisteria-f420.meshbin.gz.part07",
+          "sha256": "29222674245b6736303649df8b22e262f0acadc13bfbb28d5983bd4a0af6a6ba"
+        }
+      ],
+      "provenance": {
+        "lossless_original_vertices_indices_matrices": true,
+        "original_draw_pack_sha256": "1099c5a7c2b82a327e811be61fc4ca4d1552353016695f25e099d7f9d47c98f1",
+        "original_placements": 477,
+        "render_role_slots": 30,
+        "same_provenance_fibre_pairs": 8
+      },
+      "source_artifact_sha256": "523ad49c40d19ecb848be7f825a208d865e69e69d8284d1389e92d3361b4c1fb",
+      "source_commit": "58d2bb89260c61795f6282c0e208ab64b556a639",
+      "source_study": "F420-Early-Cedar-Profile-Native-Capture",
+      "triangle_instances": 521724
+    },
+    {
+      "camera_clip_column_major_sha256": "31d74017bed752d4ec52dd25b0d8e76332b80958c5e6c8fa07d2db12ee64dd6e",
+      "camera_name": "20 · Wisteria | full specimen",
+      "camera_raster": [
+        768,
+        1366
+      ],
+      "decoded_bytes": 10441919,
+      "decoded_header_bytes": 131011,
+      "decoded_payload_bytes": 10310892,
+      "decoded_sha256": "50fe69593eb6b09a81ae450e225e428f593714fec905cdb09dda00f05571c4cd",
+      "draws": 33,
+      "fixed_camera_only": true,
+      "frame": 832,
+      "grade_included": false,
+      "gzip_bytes": 6612447,
+      "gzip_sha256": "53b40fe6a72cef58d04ec204c7660943079d624a5d0e9ea44b4101da6f70d5aa",
+      "mode": "fixed-view original-triangle subset",
+      "parts": [
+        {
+          "bytes": 1228800,
+          "file": "wisteria-f832.meshbin.gz.part00",
+          "sha256": "28b7c321b4f0e4288502f2121f617d02ae231b2ac4c74640cc24276f3b99a444"
+        },
+        {
+          "bytes": 1228800,
+          "file": "wisteria-f832.meshbin.gz.part01",
+          "sha256": "e8619306af47aa97b445f9d3f435ca7cae944c9a8986d8d6ad86bb6df4ef876b"
+        },
+        {
+          "bytes": 1228800,
+          "file": "wisteria-f832.meshbin.gz.part02",
+          "sha256": "2fce90e54b30e3d730a7fbcc770d0942b1231b163340397ba0fbeb288237dd39"
+        },
+        {
+          "bytes": 1228800,
+          "file": "wisteria-f832.meshbin.gz.part03",
+          "sha256": "b07f8bcee6392b059db08e48106b48e8bcf2014ed32980e0fa889644b0c778fe"
+        },
+        {
+          "bytes": 1228800,
+          "file": "wisteria-f832.meshbin.gz.part04",
+          "sha256": "b52451599acc8b89e5680bf53d4ef97f7c6ce691d9cc70801abd4ed4e2c94a49"
+        },
+        {
+          "bytes": 468447,
+          "file": "wisteria-f832.meshbin.gz.part05",
+          "sha256": "8b30827fff690357665f2fc2a048f1bfeccc454e705d0ee632e2df1b85a9ac5d"
+        }
+      ],
+      "provenance": {
+        "exact_protected_owners": {
+          "braid": 3,
+          "cedar": 32,
+          "cedar_tether": 4,
+          "fieldstone_support": 4,
+          "nebari_healed_cut": 1,
+          "nebari_root": 24
+        },
+        "original_triangles": 2605443,
+        "reference_card_grid_comparisons": {
+          "168": {
+            "changed_rgb_pixels": 0,
+            "png_sha256": "0d8f0eeb4873163c12fe869d9de214c92cbaebe31612bb8283087fc7a1d7e5f8",
+            "raster": [
+              94,
+              168
+            ]
+          },
+          "336": {
+            "changed_rgb_pixels": 0,
+            "png_sha256": "9e80f35888ba6ff9a9972ba00d9c5ecf59a66821958f0494630cd5d41130ec9c",
+            "raster": [
+              188,
+              336
+            ]
+          }
+        },
+        "reference_foreground_pixels": 230640,
+        "retained_triangles": 219604,
+        "same_camera_raster_rgb_differences": 0,
+        "sample_grids": [
+          [
+            768,
+            1366
+          ],
+          [
+            1536,
+            2732
+          ],
+          [
+            94,
+            168
+          ],
+          [
+            188,
+            336
+          ]
+        ],
+        "visible_owner_rows": 1422
+      },
+      "source_artifact_sha256": "f93dccfd49524b32db0e90e7526805738f7f526c9afdf1315bdc44ad866323e8",
+      "source_commit": "ca5bc04aba84326f748a6f7c27c0770e8294919d",
+      "source_study": "F832-Mature-Cedar-Profile-Native-Components",
+      "triangle_instances": 219604
+    }
+  ],
+  "transport": "ANXMGPU1",
+  "transport_schema": "anuxeve.magnolia.specimen.gpu.v1"
+}

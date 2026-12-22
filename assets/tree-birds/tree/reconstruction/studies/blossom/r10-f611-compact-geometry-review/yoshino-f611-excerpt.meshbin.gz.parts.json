@@ -1,0 +1,18 @@
+{
+  "schema": "ordered-gzip-parts-v1",
+  "name": "yoshino-f611-excerpt.meshbin.gz",
+  "bytes": 2070492,
+  "sha256": "2a8fbb4db873571a6085988d3231da0042c5ce6c5f7d319793aa717dd6cce7fd",
+  "parts": [
+    {
+      "file": "yoshino-f611-excerpt.meshbin.gz.part00",
+      "bytes": 1228800,
+      "sha256": "4d5fb9267802921815fa625b12f1cb6f8dab82cf1bb93aadf438542558b90305"
+    },
+    {
+      "file": "yoshino-f611-excerpt.meshbin.gz.part01",
+      "bytes": 841692,
+      "sha256": "acb8bef353f7972230beaae52cb12814404e24f85dc91525cb1291fb54203667"
+    }
+  ]
+}

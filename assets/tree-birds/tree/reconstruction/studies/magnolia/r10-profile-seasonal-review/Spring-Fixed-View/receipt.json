@@ -1,0 +1,52 @@
+{
+  "samples": [
+    {
+      "raster": [
+        85,
+        168
+      ],
+      "identified_visible_pixels": 2277,
+      "visible_triangles": 2271,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "raster": [
+        170,
+        336
+      ],
+      "identified_visible_pixels": 9140,
+      "visible_triangles": 8967,
+      "changed_rgba_pixels": 0
+    }
+  ],
+  "union_triangles": 11124,
+  "draws": 1,
+  "packed_bytes": 918581,
+  "packed_sha256": "1340582d3a36b18d5e7528113dff689fa06c0c4565b2fe928621db23655472a5",
+  "geometry_sha256": "dcda84090d378be41e97df28f37f8faca4c853488f0da1cc459324d439d20b8a",
+  "gpu_bytes": 1532896,
+  "retained_distinct_matrices": 5178,
+  "retained_neutral_swatches": 7,
+  "source_triangles": 40419037,
+  "source_actor_population": 36386,
+  "source_asset_sha256": "d7bcafe0f4809748dde9a17fa31728ff1cfb74348a615cb62de697e7b727cc74",
+  "original_camera": [
+    0.2599930763244629,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.12681571058636987,
+    -0.0005513299855846726,
+    0.0,
+    0.0,
+    -0.03636383222922479,
+    -0.001922715500631486,
+    0.0,
+    0.4434743848037215,
+    -0.8256206478435991,
+    -0.9510192554328314,
+    1.0
+  ],
+  "scope": "Exact checked only at 85\u00d7168 or 170\u00d7336 original fixed camera; no orbit/zoom, no other raster, native shader or phone guarantee. Hidden triangles not copied."
+}
