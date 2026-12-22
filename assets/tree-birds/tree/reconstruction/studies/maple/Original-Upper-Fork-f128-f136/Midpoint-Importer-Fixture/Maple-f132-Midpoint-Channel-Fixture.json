@@ -1,0 +1,242 @@
+{
+  "scope": "Optional importer midpoint scalar reference, not runtime, natural intermediate render or evaluated scene.",
+  "published_morph": {
+    "path_within_upper_fork_study": "Authored-Linear-Morph/Maple-Upper-Fork-f128-f136-Morph.glb",
+    "commit": "e853bda26318757c1a1b2a1f5d6b35c76bc0f62c",
+    "git_blob": "c257ba7961060b98889aae7cfd0d9333af1f151d",
+    "bytes": 52836,
+    "sha256": "08e8b3059b29c30f889e957aeeeeaab9aa7110084f6a8fd218ff38339e423c21"
+  },
+  "independent_published_midpoint": {
+    "path_within_upper_fork_study": "Authored-f132-Midpoint/Maple-Upper-Fork-f132.glb",
+    "commit": "298092a3f606cf5ded27dbdc60f3caf1748d26cb",
+    "git_blob": "72128fbc10c98e7124eae690ba371fd04fdb138b",
+    "bytes": 33688,
+    "sha256": "2c8d7dfa110f73b1ccf1878e60ee866364f1245d25b7ef078c19124d77c59af2"
+  },
+  "glTF_contract": "One relative POSITION/NORMAL target per TRIANGLES mesh, four LINEAR SCALAR weight channels; no node transforms.",
+  "frames": [
+    128,
+    132,
+    136
+  ],
+  "fps": 18,
+  "clip_seconds_rational": [
+    "0",
+    "2/9",
+    "4/9"
+  ],
+  "encoded_sampler_times_s": [
+    0.0,
+    0.4444444477558136
+  ],
+  "sample_half_of_encoded_duration_s": 0.2222222238779068,
+  "encoded_weights": [
+    0.0,
+    1.0
+  ],
+  "expected_midpoint_weight": 0.5,
+  "canonical_reference": "Accessor order xyz LE float32 using float32(base + float32(0.5*delta)); NORMAL values precede normalization. Hashes pin this scalar reference, not mandatory GPU bytes. Study position comparison tolerance 1.2e-7 m L2.",
+  "actors": [
+    {
+      "source_organ_id": "69992a4c7c551935773bc78c",
+      "mesh": 0,
+      "weight_target_node": 0,
+      "vertices": 192,
+      "triangles": 380,
+      "index_bytes_sha256": "1cdd300c2b4291da11dfe8cb4afadffdb3db71d76973a1762a3073de4f16453d",
+      "exact_f132_position_sha256": "df732f54e55ae039b838de2f132004c7fd9985d24c35f7fb0297c9f72792a8df",
+      "midpoint_position_f32_sha256": "a10e782ef30bfb0dd8e3496acc1dc652fe8b684328ed0ab90e235044c1e10ef4",
+      "midpoint_pre_normalization_normal_f32_sha256": "b51cb4e34e4bf77995e1857ff9116f7c411be4f46570f27c4b2384d63d0c03f6",
+      "max_L2_source_position_difference_m": 2.9802322387695312e-08,
+      "probes": [
+        {
+          "local_vertex": 3,
+          "position_m": [
+            0.006998991593718529,
+            0.19431069493293762,
+            0.005855388939380646
+          ],
+          "normal_before_normalization": [
+            0.31256425380706787,
+            -0.04570236802101135,
+            -0.9487935304641724
+          ],
+          "exact_f132_position_m": [
+            0.006998991593718529,
+            0.19431070983409882,
+            0.005855388939380646
+          ]
+        },
+        {
+          "local_vertex": 176,
+          "position_m": [
+            0.02329329028725624,
+            0.26646095514297485,
+            0.017836453393101692
+          ],
+          "normal_before_normalization": [
+            0.8548873662948608,
+            0.5020668506622314,
+            0.13032439351081848
+          ],
+          "exact_f132_position_m": [
+            0.02329329028725624,
+            0.26646095514297485,
+            0.017836453393101692
+          ]
+        }
+      ]
+    },
+    {
+      "source_organ_id": "21eb96442b45c2013317a22b",
+      "mesh": 1,
+      "weight_target_node": 1,
+      "vertices": 192,
+      "triangles": 380,
+      "index_bytes_sha256": "1cdd300c2b4291da11dfe8cb4afadffdb3db71d76973a1762a3073de4f16453d",
+      "exact_f132_position_sha256": "98e05759a40446fb33f82c6794da44f938e6b4df3df588bddee54d8e99231e27",
+      "midpoint_position_f32_sha256": "698d28c8642f29d007f7ecc130b8b885d6535de6f1be99f5abbfd48a067f0755",
+      "midpoint_pre_normalization_normal_f32_sha256": "ee5e73bc021540f9f64e77936468d19dc4efff273cb528421eeb2f87174523e2",
+      "max_L2_source_position_difference_m": 3.003425057343598e-08,
+      "probes": [
+        {
+          "local_vertex": 15,
+          "position_m": [
+            0.023112595081329346,
+            0.2664106488227844,
+            0.018431102856993675
+          ],
+          "normal_before_normalization": [
+            0.6119959950447083,
+            -0.7759621143341064,
+            0.15239456295967102
+          ],
+          "exact_f132_position_m": [
+            0.023112595081329346,
+            0.2664106488227844,
+            0.018431104719638824
+          ]
+        },
+        {
+          "local_vertex": 130,
+          "position_m": [
+            0.027014438062906265,
+            0.3204403519630432,
+            0.028423238545656204
+          ],
+          "normal_before_normalization": [
+            0.7550215721130371,
+            0.07969080656766891,
+            -0.6508393287658691
+          ],
+          "exact_f132_position_m": [
+            0.027014438062906265,
+            0.3204403817653656,
+            0.028423238545656204
+          ]
+        }
+      ]
+    },
+    {
+      "source_organ_id": "2a5dfea0f101c753481dac3d",
+      "mesh": 2,
+      "weight_target_node": 2,
+      "vertices": 192,
+      "triangles": 380,
+      "index_bytes_sha256": "1cdd300c2b4291da11dfe8cb4afadffdb3db71d76973a1762a3073de4f16453d",
+      "exact_f132_position_sha256": "fa123b22f033fd918fbec94d57d2e7a39518ccdd6cdda56518f61ed34a2940c2",
+      "midpoint_position_f32_sha256": "0eaf49bc142681968d0497817a0279453863df8c9555dfef5aae1faf5f952962",
+      "midpoint_pre_normalization_normal_f32_sha256": "2463687636ee3baf845bae9e340ca2479a127d2927d38f9d1a185c5be1940965",
+      "max_L2_source_position_difference_m": 3.0091953317455035e-08,
+      "probes": [
+        {
+          "local_vertex": 12,
+          "position_m": [
+            0.025914445519447327,
+            0.3202452063560486,
+            0.029913492500782013
+          ],
+          "normal_before_normalization": [
+            0.07475269585847855,
+            -0.1320570707321167,
+            0.9884190559387207
+          ],
+          "exact_f132_position_m": [
+            0.025914443656802177,
+            0.3202452063560486,
+            0.029913492500782013
+          ]
+        },
+        {
+          "local_vertex": 15,
+          "position_m": [
+            0.026139967143535614,
+            0.31996822357177734,
+            0.029624473303556442
+          ],
+          "normal_before_normalization": [
+            0.2100023478269577,
+            -0.9523476958274841,
+            0.2210526466369629
+          ],
+          "exact_f132_position_m": [
+            0.026139967143535614,
+            0.31996822357177734,
+            0.029624473303556442
+          ]
+        }
+      ]
+    },
+    {
+      "source_organ_id": "2e31c1cfebe2b7ef5cd29819",
+      "mesh": 3,
+      "weight_target_node": 3,
+      "vertices": 192,
+      "triangles": 380,
+      "index_bytes_sha256": "1cdd300c2b4291da11dfe8cb4afadffdb3db71d76973a1762a3073de4f16453d",
+      "exact_f132_position_sha256": "5955ddbc57438949081613f361476ac60c60f91104fa32172f31c4145b90b85e",
+      "midpoint_position_f32_sha256": "b950c6cb69709fe48a14c22859f53ee3ff77c0f001471c30504971e6ff515025",
+      "midpoint_pre_normalization_normal_f32_sha256": "a91a7990441ddd8118e4af8535dfbf8457c83313b63bae6cf46a068bb3e54066",
+      "max_L2_source_position_difference_m": 3.026440145312235e-08,
+      "probes": [
+        {
+          "local_vertex": 176,
+          "position_m": [
+            0.04035770520567894,
+            0.39747124910354614,
+            0.04510044679045677
+          ],
+          "normal_before_normalization": [
+            0.8201344609260559,
+            0.536584734916687,
+            0.1666768193244934
+          ],
+          "exact_f132_position_m": [
+            0.04035770520567894,
+            0.39747124910354614,
+            0.04510044679045677
+          ]
+        },
+        {
+          "local_vertex": 184,
+          "position_m": [
+            0.03769718483090401,
+            0.39786314964294434,
+            0.04514263570308685
+          ],
+          "normal_before_normalization": [
+            -0.903391420841217,
+            0.4264947175979614,
+            -0.005188921466469765
+          ],
+          "exact_f132_position_m": [
+            0.03769718483090401,
+            0.39786314964294434,
+            0.045142631977796555
+          ]
+        }
+      ]
+    }
+  ]
+}
