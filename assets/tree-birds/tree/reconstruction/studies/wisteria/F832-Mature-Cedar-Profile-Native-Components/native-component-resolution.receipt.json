@@ -1,0 +1,65 @@
+{
+  "banks": 1733,
+  "cedar_actors": 32,
+  "direct_placements": 1733,
+  "distinct_bound_source_material_roles": 42,
+  "exact_f420_zip_sha256": "523ad49c40d19ecb848be7f825a208d865e69e69d8284d1389e92d3361b4c1fb",
+  "f420_refs": 6395,
+  "frame": 832,
+  "independently_instanced_placements": 0,
+  "independently_projected_margins_px": [
+    52.06405220884757,
+    28.97435741462862,
+    14.87478648058459,
+    93.0484629752403
+  ],
+  "live_leaf_actors": 668,
+  "logical_bytes": 152391572,
+  "manifest_sha256": "9d7f49cc4fa06e4b54836ef59ee00c948368d741a7600283be6fde27be2aecb7",
+  "master_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "mesh_counts": {
+    "c": 5234529,
+    "f": 1314543,
+    "t": 2605443,
+    "v": 1540484
+  },
+  "native_fibre_pairs": 8,
+  "native_margins_px": [
+    52.06402587890625,
+    28.97430509328842,
+    14.874801635742188,
+    93.04838198423386
+  ],
+  "novel_components": 3137,
+  "novel_decoded_bytes": 95378328,
+  "ordered_logical_sha256": "f93dccfd49524b32db0e90e7526805738f7f526c9afdf1315bdc44ad866323e8",
+  "original_camera": "20 · Wisteria | full specimen",
+  "packed_bytes": 40907192,
+  "packed_sha256": "4835d4d07000218c35bd59bb424b2bb8bddd07602669d9628ad785a7059fdebe",
+  "part_count": 34,
+  "placements": 1733,
+  "raster": [
+    768,
+    1366
+  ],
+  "root_braid_cedar_firsthits": {
+    "A · Wisteria | Root collar": 13,
+    "Fujidana · cedar upright 1.1": 359,
+    "Fujidana · cedar upright 2.1": 226,
+    "Fujidana · long mortised header 1": 206,
+    "Fujidana · long mortised header 2": 83,
+    "Mature twin · 0": 57,
+    "Mature twin · 1": 26
+  },
+  "same_stage_refs": 876,
+  "scope": "Only archived f832 evaluated viewport mesh and geometric screen evidence. Studio sweep stayed out of exported meshes. No field soil, physical support clearance or f420-gap carryover, shader parity, rendering or app/device use.",
+  "six_shoulder_leaf_firsthits": {
+    "0": 68,
+    "1": 137,
+    "2": 139,
+    "3": 163,
+    "4": 50,
+    "5": 51
+  },
+  "studio_sweep_geometric_firsthits": 8130
+}
