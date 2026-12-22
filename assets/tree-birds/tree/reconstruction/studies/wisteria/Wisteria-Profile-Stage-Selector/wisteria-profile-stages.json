@@ -1,0 +1,59 @@
+{
+  "schema": "anuxeve.wisteria.independent-profile-stage-selector.v1",
+  "default_stage": "nursery-f217",
+  "selection_model": "discrete independent authored captures; no interpolation, seasonal timeline, physical fit or field soil",
+  "stages": [
+    {
+      "id": "nursery-f217",
+      "frame": 217,
+      "asset": "Nursery-Collar/Full-Scale-Portable/Wisteria-f217-Full-Scale-Nursery-With-Optional-Grade.glb",
+      "asset_sha256": "cf10a4e69b549bb32a416d8487cb93fb0d4e5640a8926eaee40dfa889bffbd72",
+      "handoff": "Nursery-Collar/Full-Scale-Portable/Profile-Handoff",
+      "resolver_sha256": "78eef311680d8374b62db22912092bdd85bc5c7847af7c760c2d7eaec0c30913",
+      "handoff_manifest_sha256": "ef54feb1a6c52b592a021e24da4f4c89fdbbc8439c87e4865422d359108ff984",
+      "published_source_commit": "4121b363a773fe8f8f482868cd185d5b29eae382",
+      "camera_policy": "new consumer review camera only",
+      "original_actors": 8,
+      "default_original_geometry_only": true,
+      "optional_authored_grade": true
+    },
+    {
+      "id": "cedar-training-f420",
+      "frame": 420,
+      "release": "F420-Early-Cedar-Profile-Native-Capture",
+      "resolver_sha256": "dcadf44057f8a4e5a8425d5c63b4a8d00688b3a97dffe0dc46f521484f6bf842",
+      "native_zip_sha256": "523ad49c40d19ecb848be7f825a208d865e69e69d8284d1389e92d3361b4c1fb",
+      "native_commit": "58d2bb89260c61795f6282c0e208ab64b556a639",
+      "draw_source": "F420-Early-Cedar-Profile-Draw-Pack",
+      "draw_source_commit": "4121b363a773fe8f8f482868cd185d5b29eae382",
+      "draw_zip_sha256": "1099c5a7c2b82a327e811be61fc4ca4d1552353016695f25e099d7f9d47c98f1",
+      "camera": "Fujidana · matched front",
+      "raster_px": [
+        390,
+        640
+      ],
+      "viewport_policy": "contain native aperture without cropping",
+      "original_placements": 477,
+      "optional_authored_grade": false
+    },
+    {
+      "id": "mature-green-f832",
+      "frame": 832,
+      "release": "F832-Mature-Cedar-Profile-Native-Components",
+      "resolver_sha256": "79cc8ac4dfd0a3a922444ea98733d475bc809b2cd139e167a707ff719fc02587",
+      "component_manifest_sha256": "9d7f49cc4fa06e4b54836ef59ee00c948368d741a7600283be6fde27be2aecb7",
+      "component_pool_sha256": "4835d4d07000218c35bd59bb424b2bb8bddd07602669d9628ad785a7059fdebe",
+      "resolved_logical_sha256": "f93dccfd49524b32db0e90e7526805738f7f526c9afdf1315bdc44ad866323e8",
+      "native_commit": "ca5bc04aba84326f748a6f7c27c0770e8294919d",
+      "requires_f420_native_zip_sha256": "523ad49c40d19ecb848be7f825a208d865e69e69d8284d1389e92d3361b4c1fb",
+      "camera": "20 · Wisteria | full specimen",
+      "raster_px": [
+        768,
+        1366
+      ],
+      "viewport_policy": "contain native aperture without cropping",
+      "original_placements": 1733,
+      "optional_authored_grade": false
+    }
+  ]
+}
