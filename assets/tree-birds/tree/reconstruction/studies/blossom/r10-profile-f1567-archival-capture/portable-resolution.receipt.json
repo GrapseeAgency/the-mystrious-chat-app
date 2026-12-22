@@ -1,0 +1,62 @@
+{
+  "schema": "yoshino-f1567-archival-portable-resolution-v1",
+  "scope": "Exact original eligible evaluated winter viewport geometry. Archival framing only; a verified original indexed vertex is outside the unchanged Profile aperture.",
+  "original": {
+    "source_commit": "466d4ace97822c9538bf83e893dc6c7911159b8d",
+    "source_sha256": "8261639dea8499390d9a2de2b04109e5b2cb45891a07164632e462376375f203",
+    "frame": 1567,
+    "subframe": 0,
+    "native_markers": ["Winter / dormant terminal", "Winter outline", "Young wood retained", "The marks stay over winter"],
+    "scene": "Fork / Portrait",
+    "view_layer": "ViewLayer",
+    "camera": "Profile | 390 × 844",
+    "camera_and_identity_trunk_exactly_equal_published_f1": true,
+    "source_modified": false
+  },
+  "published_f1_predecessor": {
+    "commit": "a8185018a4140b3b8b73adbbbca7e8da0434d332",
+    "manifest_git_blob": "486e72a6fc5f8bc02cf07748b761c666530c6068",
+    "manifest_sha256": "f5ee9631a99e1987b93295e782260085db3aec035de1d8a710921f23a380fe1f",
+    "archive_sha256": "a4a5c87cebc0c3dc6493072483e45ac3e3e8f82d5ad5d9e8cf47de7762fa3eef"
+  },
+  "roster": {"eligible_meshes": 37597, "direct_meshes": 2025, "actual_mesh_instances": 35572, "unique_evaluated_meshes": 1656},
+  "source_roles_nonexclusive": {
+    "original bird/rig named actor; not visibility evidence": 1,
+    "original dormant bud instance": 24497,
+    "original nursery forks": 1,
+    "original trunk": 1,
+    "original woody collection": 1503,
+    "original young-crown actor/carrier": 1,
+    "unclassified original scene source; no role inferred": 11595
+  },
+  "positive_direct_winter_models": ["TRUNK", "B04", "Renewal | wood retained over winter"],
+  "indexed_source_outside_witness": {
+    "original_direct_actor": "B01.2",
+    "prototype": 6,
+    "triangle": 359,
+    "corner": 716,
+    "vertex": 47,
+    "positive_actual_triangle_area": true,
+    "normalized_exact_x": "1316781461942582676995389183/1015745677404284277807085052",
+    "outside_plane": "+X",
+    "raster_visibility_claim": false
+  },
+  "logical_members": 10006,
+  "actor_shards": 8,
+  "actor_bytes": 30813346,
+  "geometry_stream_bytes": 127628716,
+  "new_decoded_bytes": 61638849,
+  "new_packed_pool_parts": 13,
+  "new_packed_pool_bytes": 14874610,
+  "pool_sha256": "ec474e8c6b881e617bc31be0c5e7047e71b88884d2edf34ad58c77fa103f99f9",
+  "resolved_logical_bytes": 160759241,
+  "ordered_logical_sha256": "fb39db9167db4880ce237f0728fe617aa4730683817dd3d39726d4cd9deae4e1",
+  "canonical_manifest_bytes": 1640636,
+  "canonical_manifest_sha256": "3b004c960dc2e33938fcd8d4f72790e96566beba0bd7b5fd9f0275a12d662381",
+  "ordered_manifest_parts": [
+    {"file": "components-manifest-00.part", "bytes": 820318, "sha256": "2425015af17f41a3548eede1519f594b8274d5dca6b7371e45c2ed7bb1bbfe9f"},
+    {"file": "components-manifest-01.part", "bytes": 820318, "sha256": "959e7810d4827488f32c6b40afdbda95841edfac791952a460e84d3faa002bba"}
+  ],
+  "resolver_sha256": "0708b872b887bddb7a99319d9676def700ef9b9b3324f273692d668d807f3568",
+  "portable_split_manifest_verify_only_passed": true
+}
