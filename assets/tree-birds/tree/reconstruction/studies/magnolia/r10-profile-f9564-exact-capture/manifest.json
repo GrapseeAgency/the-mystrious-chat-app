@@ -1,0 +1,131 @@
+{
+  "authored_camera_note": {
+    "keep_source_crops_explicit": true,
+    "native_casing_ndc_x_min_max": [
+      -1.0928239146212733,
+      1.0259593045679722
+    ],
+    "native_wood_ndc_x_min_max": [
+      -1.09005623561416,
+      0.9755984840646752
+    ],
+    "ortho_projection_changed_across_source_ages": true
+  },
+  "complete_output": {
+    "bytes": 11792098,
+    "decoded_zip_bytes": 31083906,
+    "name": "f9564-R10-Profile.meshzip",
+    "sha256": "8ca78321ff5570749bfe400ebf8f9361d30e4e5e346176dc2e14cdad6f9e89d9"
+  },
+  "cross_stage": {
+    "authored_frame_once_no_interpolation": true,
+    "f1258_f6250_trunk_world_matrix_and_coordinate_contract_exactly_equal": true
+  },
+  "exact_existing_capture_recipe": "https://github.com/GrapseeAgency/the-mystrious-chat-app/blob/8edb1578aaafd81307c5b563ef94f032fca29319/assets/tree-birds/tree/reconstruction/studies/magnolia/r10-profile-f6250-exact-capture/capture_profile.py",
+  "native_capture": {
+    "elapsed_seconds": 48.84,
+    "engine": "Blender 4.3.2",
+    "minimum_host_available_kib": 5372336,
+    "original_bytes_and_metadata_unchanged": true,
+    "peak_rss_kib": 4077524,
+    "source_autoexecute": false
+  },
+  "parts": [
+    {
+      "bytes": 1228800,
+      "name": "00-0dfb1a09452a16076b67d8e91a35bc16fdcc6c12c49bc142cce4a486b9612260.part",
+      "offset": 0,
+      "sha256": "0dfb1a09452a16076b67d8e91a35bc16fdcc6c12c49bc142cce4a486b9612260"
+    },
+    {
+      "bytes": 1228800,
+      "name": "01-96005df601daf2d984dfa5232ba96be7871f68c864a34cd0cecf07f28d65e7fd.part",
+      "offset": 1228800,
+      "sha256": "96005df601daf2d984dfa5232ba96be7871f68c864a34cd0cecf07f28d65e7fd"
+    },
+    {
+      "bytes": 1228800,
+      "name": "02-77878083711227c4f8068f4e2b8881715881022a3ddcb89d973433c1da013500.part",
+      "offset": 2457600,
+      "sha256": "77878083711227c4f8068f4e2b8881715881022a3ddcb89d973433c1da013500"
+    },
+    {
+      "bytes": 1228800,
+      "name": "03-fa59cb57eb3e0adfa91ea76021602a3f7cc869b8587113a511aa222d88b8d287.part",
+      "offset": 3686400,
+      "sha256": "fa59cb57eb3e0adfa91ea76021602a3f7cc869b8587113a511aa222d88b8d287"
+    },
+    {
+      "bytes": 1228800,
+      "name": "04-d721d97294140d972932eb5f170dd961fda8918d200e2451281852af061a58b2.part",
+      "offset": 4915200,
+      "sha256": "d721d97294140d972932eb5f170dd961fda8918d200e2451281852af061a58b2"
+    },
+    {
+      "bytes": 1228800,
+      "name": "05-2b70a95cd28eee7761d84afefb8b8f3bb32b99371ac7a30173d73549b88244d4.part",
+      "offset": 6144000,
+      "sha256": "2b70a95cd28eee7761d84afefb8b8f3bb32b99371ac7a30173d73549b88244d4"
+    },
+    {
+      "bytes": 1228800,
+      "name": "06-e4636cc89e233552a5a97a95579063ba42db01e18923e84e413a14aeba40cdee.part",
+      "offset": 7372800,
+      "sha256": "e4636cc89e233552a5a97a95579063ba42db01e18923e84e413a14aeba40cdee"
+    },
+    {
+      "bytes": 1228800,
+      "name": "07-ff4d83cbc5e13eed904a6e7e1b5820b4d72f0db7b520b5fafa545d9b0a32ef81.part",
+      "offset": 8601600,
+      "sha256": "ff4d83cbc5e13eed904a6e7e1b5820b4d72f0db7b520b5fafa545d9b0a32ef81"
+    },
+    {
+      "bytes": 1228800,
+      "name": "08-db9e268a5729f0a7056bcc5a5ee54aab661752f685b401ca70a499168e196b0b.part",
+      "offset": 9830400,
+      "sha256": "db9e268a5729f0a7056bcc5a5ee54aab661752f685b401ca70a499168e196b0b"
+    },
+    {
+      "bytes": 732898,
+      "name": "09-81be409d349c06526517e43e646ae14f67a86b9cdb4e2dd5d48b7b8d209d6fea.part",
+      "offset": 11059200,
+      "sha256": "81be409d349c06526517e43e646ae14f67a86b9cdb4e2dd5d48b7b8d209d6fea"
+    }
+  ],
+  "schema": "magnolia-profile-exact-capture-parts-v1",
+  "scope": "Exact dormant adult VIEWPORT capture, closed casings plus separate original annual floor dressing. No living leaf or bloom claim, modified camera, LOD, native shader, app/device or seasonal playback.",
+  "source": {
+    "bytes": 103964138,
+    "camera": "Grove • full profile",
+    "commit": "e61e1e44f10e8cec011ff05e6fff7f66e6aea969",
+    "depsgraph": "VIEWPORT",
+    "frame": 9564,
+    "git_blob": "fe4bbe439e58b1a793a4e696d2ec31e64f81e1a4",
+    "scene": "04 • Anuxeve | Light-trained form",
+    "sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+    "stage": "adult-dormant"
+  },
+  "source_geometry": {
+    "direct_meshes": 1030,
+    "expanded_triangles": 5013391,
+    "expanded_triangles_per_native_carrier": {
+      "(direct)": 369156,
+      "04 · Afterlight / annual floor record": 985644,
+      "P / Bud • winter casing": 1991764,
+      "Profile / Spur casings": 1666827
+    },
+    "native_casing_actor_parts": 3299,
+    "native_instance_meshes": 3365,
+    "native_wood_owner_slots": 1016,
+    "original_rows_per_native_carrier": {
+      "(direct)": 1030,
+      "04 · Afterlight / annual floor record": 66,
+      "P / Bud • winter casing": 1796,
+      "Profile / Spur casings": 1503
+    },
+    "original_uv_streams": 5,
+    "prototype_triangles": 439982,
+    "source_material_names": 39,
+    "unique_prototypes": 1044
+  }
+}
