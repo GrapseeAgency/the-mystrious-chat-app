@@ -7,7 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 HERE=Path(__file__).resolve().parent
-CATALOG_SHA='2ae37e0bfaa682049ec8f132d91669ff5b97652b4032df77d6d1c4ffa0e2c83b'
+CATALOG_SHA='d245c3db061eb9e329efed098470cc50cfac420161600104036959eb769ea813'
 
 
 def require(condition, message):

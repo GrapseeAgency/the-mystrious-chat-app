@@ -252,17 +252,77 @@
       "status": "exact-source-published"
     },
     "adult-spring-bloom": {
-      "evidence_only": {
+      "absolute_age_years": null,
+      "archive": {
+        "actor_rows_sha256": "b02b1201495c5cee994676c2a577df31642c709d84486189dc3cccff8e3a16c9",
+        "bytes": 20832595,
+        "commit": "f90d7752f4c635d9f0fde2b2d179f4593a9862d7",
+        "decoded_zip_bytes": 71867186,
+        "manifest_git_blob": "b6cb3ac458fd1bdf44a2bff5f48d1459e6a44a13",
+        "name": "f9615-R10-Profile.meshzip",
+        "path": "assets/tree-birds/tree/reconstruction/studies/magnolia/r10-profile-f9615-exact-capture",
+        "sha256": "d7bcafe0f4809748dde9a17fa31728ff1cfb74348a615cb62de697e7b727cc74"
+      },
+      "authored_reference_day": null,
+      "camera": {
+        "name": "Grove • full profile",
+        "projection_matrix": [
+          0.2599930763244629,
+          0.0,
+          0.0,
+          -0.011824178509414196,
+          0.0,
+          0.13192631304264069,
+          0.0,
+          -0.03299925476312637,
+          0.0,
+          0.0,
+          -0.0020001998636871576,
+          -1.0001999139785767,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "raster": [
+          752,
+          1482
+        ],
+        "type": "ORTHO",
+        "world_matrix": [
+          1.0,
+          0.0,
+          0.0,
+          -1.751194953918457,
+          0.0,
+          0.2756374478340149,
+          -0.9612616896629333,
+          -21.979331970214844,
+          0.0,
+          0.9612616896629333,
+          0.2756374478340149,
+          12.552657127380371,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "camera_sha256": "4e5c3283f63141af83b6dc6a692b0283a64d57c6d6572f2c78a32b8a481b4597",
+      "exact_actor_count": 36386,
+      "expanded_source_triangles": 40419037,
+      "fixed_view_source_geometry_admission": "canonical-offline-only-exceeds-6500000",
+      "frame": 9615,
+      "label": "Adult spring bloom (full cups)",
+      "phase": "spring",
+      "prior_native_appearance_reference": {
         "commit": "4709bc67335c366592a1f4e52416114308c2dc71",
         "git_blob": "e9abd9bbcd5227c469f9428ce44e3373d34eae51",
         "path": "assets/tree-birds/tree/reconstruction/r11/magnolia/Visual/Magnolia-Profile-adult-season-native-appearances.receipt.json",
-        "scope": "Previously published native appearance evidence is not durable stage geometry."
+        "scope": "Independent previously published full-cups appearance evidence; not part of the geometry archive or a native shader/color reproduction."
       },
-      "frame": 9615,
-      "label": "Adult spring bloom",
-      "next": "The exact captured geometry has no public archive reference at this time. Do not use an orphan object, substitute a neutral cup, or silently show another stage.",
-      "phase": "spring",
-      "status": "unavailable-public-geometry-publication-held"
+      "source_root_sha256": "e64f66502dc6238d0919695e1fe8382d9089564dbb6c173f16f068019a04c500",
+      "status": "exact-source-published"
     },
     "adult-summer": {
       "absolute_age_years": null,

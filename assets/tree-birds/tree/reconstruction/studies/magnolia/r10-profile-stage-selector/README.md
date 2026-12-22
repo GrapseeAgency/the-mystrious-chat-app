@@ -8,7 +8,7 @@ Use this catalog to select a real separate geometry sample of the **same** origi
 | Growth | First boughs f3770 | Canonical original, optional published fixed-camera far overlay |
 | Growth | Growing crown f6250 | Canonical original, optional published fixed-camera far overlay |
 | Adult season | Dormant adult f9564 | Canonical original; below triangle ceiling |
-| Adult season | Spring bloom f9615 | Prior appearance evidence only here; exact public geometry publication held |
+| Adult season | Spring bloom f9615 (full cups) | Canonical original; offline only, no mobile preview or overlay |
 | Adult season | Summer f9721 | Canonical original; not within mobile triangle ceiling |
 | Adult season | Autumn f9825 | Canonical original, optional published fixed-camera far overlay |
 
@@ -23,4 +23,4 @@ python3 select_profile_stage.py adult-autumn --mode fixed-overlay --base f9825-R
   --overlay f9825-far-camera.delta.zip --bind-original-fixed-view --height-css 168 --dpr 2
 ```
 
-The selector validates or describes, never draws, downloads, or changes the app. The trusted catalog schema and immutable file SHA are pinned in its source. First boughs f3770 uses the same original Profile scene, not Orchard. The optional published far overlay changes only two verified stipule index streams and requires the original f3770 camera. Exact early cups and actor positions remain. Spring is still unavailable as exact public geometry.
+The selector validates or describes, never draws, downloads, or changes the app. The trusted catalog schema and immutable file SHA are pinned in its source. First boughs f3770 uses the same original Profile scene, not Orchard. The optional published far overlay changes only two verified stipule index streams and requires the original f3770 camera. Exact early cups and actor positions remain. Spring f9615 preserves the whole authored Profile pose and original Grove camera. Its 40,419,037 expanded triangles exceed the mobile budget, and fixed-overlay mode rejects this stage because no reviewed overlay is available. The previous native appearance is a separate reference; this archive does not reproduce native shaders or color.
