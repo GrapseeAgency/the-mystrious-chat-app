@@ -1,0 +1,23 @@
+{
+  "exactEditedNativeSHA256": "fa6e7577c2dbee879c33df303e52ade27421a4b1420ea6a1d421bdf47702fa38",
+  "frames": 336,
+  "independentPNGHashes": 336,
+  "raster": [
+    360,
+    640
+  ],
+  "fps": 16,
+  "durationSeconds": 21.0,
+  "canEncodeAtTruthfulCadence": true,
+  "mappingSHA256": "6cd45f79ebc8fff9b925a42c2bb46db69f03af9bc9a30f7a817caa47427e846c",
+  "videoSHA256": "7758eb376781033782ee21297883d03b14eefad41290872c0d1e6be635df4332",
+  "videoBytes": 1394440,
+  "decodedStream": {
+    "codec_name": "h264",
+    "width": 360,
+    "height": 640,
+    "avg_frame_rate": "16/1",
+    "duration": "21.000000",
+    "nb_read_frames": "336"
+  }
+}
