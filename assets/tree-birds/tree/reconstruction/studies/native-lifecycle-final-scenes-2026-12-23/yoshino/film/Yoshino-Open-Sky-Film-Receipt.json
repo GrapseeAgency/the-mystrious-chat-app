@@ -1,0 +1,2622 @@
+{
+  "bytes": 3360260,
+  "decoded_by_ffprobe": {
+    "format": {
+      "duration": "18.000000"
+    },
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "avg_frame_rate": "16/1",
+        "codec_name": "h264",
+        "codec_type": "video",
+        "height": 682,
+        "nb_read_frames": "288",
+        "r_frame_rate": "16/1",
+        "width": 384
+      }
+    ]
+  },
+  "editable_sha256": "3c33c4705187983fd3234402b8681ebc28913912bcb534e31a788e897d9a3463",
+  "file": "Yoshino-One-Root-Many-Springs-Open-Sky.mp4",
+  "native_count": 288,
+  "native_frames": [
+    {
+      "bytes": 293679,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0000.png",
+      "film_index": 0,
+      "frame": 1,
+      "sha256": "51b7977c3bdd5920ca1a4d3f3dbf03efb6bfc253b2869973bbb216af932b4897",
+      "wall_s": 19.175
+    },
+    {
+      "bytes": 299770,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0001.png",
+      "film_index": 1,
+      "frame": 7,
+      "sha256": "d25d5dbc20379c7cd5ffb77af01c9637a90655153514b71a1db9c55b40fff207",
+      "wall_s": 17.627
+    },
+    {
+      "bytes": 306687,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0002.png",
+      "film_index": 2,
+      "frame": 12,
+      "sha256": "8d9833710b7077a6ee56abbcde11f42e9360829d373f2854fe52c12682cd8055",
+      "wall_s": 15.591
+    },
+    {
+      "bytes": 309239,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0003.png",
+      "film_index": 3,
+      "frame": 18,
+      "sha256": "4bdf26a3453aff2e0e213e223c9950e800ee14ffd446f09cb39c7dcffb26b3ee",
+      "wall_s": 15.572
+    },
+    {
+      "bytes": 309244,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0004.png",
+      "film_index": 4,
+      "frame": 23,
+      "sha256": "b60712703f2d7e04b41ecbe652e83784cd1bdd42ecefec03005c4e95d32973e7",
+      "wall_s": 16.84
+    },
+    {
+      "bytes": 308679,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0005.png",
+      "film_index": 5,
+      "frame": 29,
+      "sha256": "d3843704f59bbae97181a17095cd84b7e46881525dde99b0595d4980e80b458d",
+      "wall_s": 16.686
+    },
+    {
+      "bytes": 309797,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0006.png",
+      "film_index": 6,
+      "frame": 35,
+      "sha256": "8724146fee48c6eb40335e4f88d3c42123bfe77b55304b8ab06521a1dcdf8799",
+      "wall_s": 15.312
+    },
+    {
+      "bytes": 310693,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0007.png",
+      "film_index": 7,
+      "frame": 40,
+      "sha256": "850762d2813645d4aabe381c0b230c8f06a807af59277e08129b98b7c5731928",
+      "wall_s": 16.476
+    },
+    {
+      "bytes": 310982,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0008.png",
+      "film_index": 8,
+      "frame": 46,
+      "sha256": "e2e42a08b1a668eb929a4ebb91b3965faa15a6aaadf004a0d17310bf55a13815",
+      "wall_s": 16.484
+    },
+    {
+      "bytes": 310913,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0009.png",
+      "film_index": 9,
+      "frame": 52,
+      "sha256": "ecdc35ae38db2bb5f741a86f430a42b6c33805adef62421df4de2c32ca95ec74",
+      "wall_s": 16.564
+    },
+    {
+      "bytes": 309858,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0010.png",
+      "film_index": 10,
+      "frame": 57,
+      "sha256": "a1dd3af28efb24173fcdc984e70f973961f6971912cab83090a8a27a3e645763",
+      "wall_s": 16.486
+    },
+    {
+      "bytes": 309816,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0011.png",
+      "film_index": 11,
+      "frame": 63,
+      "sha256": "de7d535bc6adbccf4dae949bdf13b75abc2a51d4e11c17fdcbf89b52524c9a1e",
+      "wall_s": 16.825
+    },
+    {
+      "bytes": 309693,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0012.png",
+      "film_index": 12,
+      "frame": 68,
+      "sha256": "1fb5b9529358f7da7a5cbce30e3fc274bac08569f313c6b87b6316bf8fa03239",
+      "wall_s": 17.131
+    },
+    {
+      "bytes": 309887,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0013.png",
+      "film_index": 13,
+      "frame": 74,
+      "sha256": "0f0855e6d2e1545691192213f20649fa689e391abd856597abd7a1086ae7ede5",
+      "wall_s": 16.315
+    },
+    {
+      "bytes": 309139,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0014.png",
+      "film_index": 14,
+      "frame": 80,
+      "sha256": "e9aef14df17e6de788f24c8b0b2b2d8d1259767c1c6f818e28ff0f80eec449e3",
+      "wall_s": 16.83
+    },
+    {
+      "bytes": 310133,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0015.png",
+      "film_index": 15,
+      "frame": 85,
+      "sha256": "72d223d5ce241bda373ec78d620d98235701ea892cbff239cb4e7460053dbddd",
+      "wall_s": 16.862
+    },
+    {
+      "bytes": 309672,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0016.png",
+      "film_index": 16,
+      "frame": 91,
+      "sha256": "910896bf06e45170ebbdb0ab7cae206046bf3aa70cc291c2b19f3463ab7b27e7",
+      "wall_s": 16.223
+    },
+    {
+      "bytes": 308934,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0017.png",
+      "film_index": 17,
+      "frame": 97,
+      "sha256": "c4f535f8c81f8c01b54e6cd9228a82378b9dc2ba2b21398e1b435f53c455d09c",
+      "wall_s": 16.846
+    },
+    {
+      "bytes": 309004,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0018.png",
+      "film_index": 18,
+      "frame": 102,
+      "sha256": "4edd051f5a90ecb1a6e655ea3c537012bb9b2e2f838969cb9485d001f56a965b",
+      "wall_s": 17.567
+    },
+    {
+      "bytes": 307446,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0019.png",
+      "film_index": 19,
+      "frame": 108,
+      "sha256": "41449d20bc3e09e44aa60c5ffa7e05a09ab9eb185f3b25573813601ed98c3082",
+      "wall_s": 15.902
+    },
+    {
+      "bytes": 307354,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0020.png",
+      "film_index": 20,
+      "frame": 113,
+      "sha256": "588470d8bd768e46dc0433259bbd45e4f5dfd10e4d3bdfb7ae8f31eb3e0adc02",
+      "wall_s": 16.101
+    },
+    {
+      "bytes": 306288,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0021.png",
+      "film_index": 21,
+      "frame": 119,
+      "sha256": "f660a3d0739290f5ea1d3d809ec1a10daeacd5dc314db7bb7649f44bedb75874",
+      "wall_s": 16.272
+    },
+    {
+      "bytes": 304873,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0022.png",
+      "film_index": 22,
+      "frame": 125,
+      "sha256": "3380c694402ad5a5dacf97c97ffab8980484884aa7a1155b96ef395ef9447253",
+      "wall_s": 15.981
+    },
+    {
+      "bytes": 303971,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0023.png",
+      "film_index": 23,
+      "frame": 130,
+      "sha256": "88b0a9672a4425dd056ffcb3c002be44b322b95eebc0728824b6c4bdb8beeb8f",
+      "wall_s": 16.43
+    },
+    {
+      "bytes": 303323,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0024.png",
+      "film_index": 24,
+      "frame": 136,
+      "sha256": "5d63c0c5e7a7cf46a278653d33884e7ab23662fa70be01a1eceb3a26379bad28",
+      "wall_s": 16.127
+    },
+    {
+      "bytes": 299966,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0025.png",
+      "film_index": 25,
+      "frame": 141,
+      "sha256": "35d3485038b153cc738490cebe378a4267d2e44dc1ee0917eb173a78815f0ccf",
+      "wall_s": 15.193
+    },
+    {
+      "bytes": 299454,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0026.png",
+      "film_index": 26,
+      "frame": 147,
+      "sha256": "45f3a30a30218f0eb30f64bdf0b5b6df8caed034d33ceae2d8badd5d428b5e3f",
+      "wall_s": 15.233
+    },
+    {
+      "bytes": 296355,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0027.png",
+      "film_index": 27,
+      "frame": 153,
+      "sha256": "e75def34138139dd0c9ee747f187daac287867dc089ddeb7e25e30e68e2739ce",
+      "wall_s": 15.685
+    },
+    {
+      "bytes": 295309,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0028.png",
+      "film_index": 28,
+      "frame": 158,
+      "sha256": "515a39a0967d8a5cc7b9b39ab635dc24de78b4a63ef7c39c63b0aa72c0adcab8",
+      "wall_s": 15.496
+    },
+    {
+      "bytes": 293510,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0029.png",
+      "film_index": 29,
+      "frame": 164,
+      "sha256": "b2dca5eec153f92f0f27ae6c608ca4701e157fea379b137e0aabf521ac491ee7",
+      "wall_s": 15.135
+    },
+    {
+      "bytes": 293418,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0030.png",
+      "film_index": 30,
+      "frame": 170,
+      "sha256": "73ebd9e6ce6367fd34095b441e227d0bdc335a74605b77a6311bbe70b67474a6",
+      "wall_s": 15.031
+    },
+    {
+      "bytes": 293353,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0031.png",
+      "film_index": 31,
+      "frame": 175,
+      "sha256": "b1799b2d9a4524219851f03a06e633c40450c787bd241a2da1858dab92ad0432",
+      "wall_s": 14.143
+    },
+    {
+      "bytes": 292815,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0032.png",
+      "film_index": 32,
+      "frame": 181,
+      "sha256": "53fc5f3927856bb4db832c65225cff3461e4d407006111144819142fb326313b",
+      "wall_s": 15.354
+    },
+    {
+      "bytes": 293013,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0033.png",
+      "film_index": 33,
+      "frame": 186,
+      "sha256": "d1fbd5574b8bfa6c5c4e19e51cd3629a8d96c51f22e36123ebcbeaa12b054d41",
+      "wall_s": 14.939
+    },
+    {
+      "bytes": 292431,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0034.png",
+      "film_index": 34,
+      "frame": 192,
+      "sha256": "b762ea7c3c671e5f9e6d493a0efc7cce713e44e54869976fefc9892f3ed241d2",
+      "wall_s": 14.814
+    },
+    {
+      "bytes": 293574,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0035.png",
+      "film_index": 35,
+      "frame": 198,
+      "sha256": "0b5428380f12efdbb145fe6dadfaec9f6a099b0239557750ae04b8506845dffe",
+      "wall_s": 15.31
+    },
+    {
+      "bytes": 292983,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0036.png",
+      "film_index": 36,
+      "frame": 203,
+      "sha256": "fde733ccdbdd65a48eb084f6d1f043062a97416ce8c25d4b6aefaab5ebed687f",
+      "wall_s": 15.479
+    },
+    {
+      "bytes": 293189,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0037.png",
+      "film_index": 37,
+      "frame": 209,
+      "sha256": "ace11f3c77eee2bdfa044f01e3c180178ea9adb1422fd0f138439a75a2a3ff81",
+      "wall_s": 15.733
+    },
+    {
+      "bytes": 294141,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0038.png",
+      "film_index": 38,
+      "frame": 215,
+      "sha256": "9d6c24d80a35eb01dbfbab6dcaa7406207c3ce8316e877b4bd7901fadcb710c0",
+      "wall_s": 15.858
+    },
+    {
+      "bytes": 294807,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0039.png",
+      "film_index": 39,
+      "frame": 220,
+      "sha256": "b8196b360b86f05c73e76d4f196d4e2d89730e809af06e160cc446b21c71e09e",
+      "wall_s": 15.413
+    },
+    {
+      "bytes": 297672,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0040.png",
+      "film_index": 40,
+      "frame": 226,
+      "sha256": "4b290e1957fe8a1aefc6a9f4469706941f89809a15414cffeb2c9c3c0d92d3cb",
+      "wall_s": 15.67
+    },
+    {
+      "bytes": 298722,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0041.png",
+      "film_index": 41,
+      "frame": 231,
+      "sha256": "4c1acc6e31ba66dc20a4211ce538db84f633ad3da8a85a6d1ebc07d866c91c56",
+      "wall_s": 16.09
+    },
+    {
+      "bytes": 302626,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0042.png",
+      "film_index": 42,
+      "frame": 237,
+      "sha256": "6d4353c4ccb92225d0de7fba4c011847342dd9e1a7baf640c7f75ee81a095180",
+      "wall_s": 15.545
+    },
+    {
+      "bytes": 304573,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0043.png",
+      "film_index": 43,
+      "frame": 243,
+      "sha256": "6d7a9ab09460049466c21e9dd66a85582f5ae4371b56f9a0c93ed73faca8073a",
+      "wall_s": 14.326
+    },
+    {
+      "bytes": 305420,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0044.png",
+      "film_index": 44,
+      "frame": 248,
+      "sha256": "8b7f22474501299c2067abe91ce39d272704515cf52ae0489cfa84c5534dfcde",
+      "wall_s": 14.565
+    },
+    {
+      "bytes": 310822,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0045.png",
+      "film_index": 45,
+      "frame": 254,
+      "sha256": "d42c99d1c6052ba9caf747e51c2d812de912ce19de4d9bd5545d6f5023874f0c",
+      "wall_s": 14.554
+    },
+    {
+      "bytes": 318499,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0046.png",
+      "film_index": 46,
+      "frame": 260,
+      "sha256": "0c288ebe2517e1b3859f96efadf52f653ea0f588d35bc6e144dc372c914c3c46",
+      "wall_s": 15.27
+    },
+    {
+      "bytes": 322114,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0047.png",
+      "film_index": 47,
+      "frame": 265,
+      "sha256": "fc04ac8eabc577b3d4fb4ab04abc22d9bf2405b9e1f1d8191c753022853644e5",
+      "wall_s": 14.464
+    },
+    {
+      "bytes": 329793,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0048.png",
+      "film_index": 48,
+      "frame": 271,
+      "sha256": "1fa1dbef5a9eb0b5638429c93aa91a73bf7a739fa3a93bd6b440478fa3ac7d36",
+      "wall_s": 16.326
+    },
+    {
+      "bytes": 333131,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0049.png",
+      "film_index": 49,
+      "frame": 276,
+      "sha256": "f5feb1d2565247112d98b34094f7727ce22aba00bc9e716a88252e2fdf86be8a",
+      "wall_s": 16.447
+    },
+    {
+      "bytes": 334247,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0050.png",
+      "film_index": 50,
+      "frame": 282,
+      "sha256": "cce315d2abfdf6077a0364cfbf5dc9ef3e2c963581f1b8bfdfbafd0e982fb621",
+      "wall_s": 16.629
+    },
+    {
+      "bytes": 337960,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0051.png",
+      "film_index": 51,
+      "frame": 288,
+      "sha256": "323c0d4c350c4e583d8c335d279f7666fbf404be605bcb104bb2175d09618138",
+      "wall_s": 16.634
+    },
+    {
+      "bytes": 341769,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0052.png",
+      "film_index": 52,
+      "frame": 293,
+      "sha256": "5cf8274b02ea871643986200530944d11ca91b988b25f14472c8afb3afe1b169",
+      "wall_s": 17.191
+    },
+    {
+      "bytes": 342056,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0053.png",
+      "film_index": 53,
+      "frame": 299,
+      "sha256": "873e95cfac9e63b298a7c9655ae740592a47a8459849f3ddecfcfcf7830d5c13",
+      "wall_s": 16.986
+    },
+    {
+      "bytes": 341494,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0054.png",
+      "film_index": 54,
+      "frame": 304,
+      "sha256": "1385ca0bcfcf4cedfb157d4adb48c479498f9e5102ee6d1c885b14286465371c",
+      "wall_s": 16.013
+    },
+    {
+      "bytes": 343259,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0055.png",
+      "film_index": 55,
+      "frame": 310,
+      "sha256": "f8cb2768e7ee3202cffb65932f08302ed481de526f28e4f06ba66930a522d421",
+      "wall_s": 15.503
+    },
+    {
+      "bytes": 344072,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0056.png",
+      "film_index": 56,
+      "frame": 316,
+      "sha256": "307c59c32887c80222110240b1ac3c2628dc6d2ed5f9e835d6b8a0b77ba0cdcd",
+      "wall_s": 16.512
+    },
+    {
+      "bytes": 342543,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0057.png",
+      "film_index": 57,
+      "frame": 321,
+      "sha256": "53081518495edf9a84ef14cabf1765a1b2ccab2325c503b32075c4f73cfb60ee",
+      "wall_s": 14.862
+    },
+    {
+      "bytes": 345881,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0058.png",
+      "film_index": 58,
+      "frame": 327,
+      "sha256": "d41af132dc9947da82facee1d41caddb8ab1f7f87e9ccfbcc4b5a698428e3e89",
+      "wall_s": 16.386
+    },
+    {
+      "bytes": 358847,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0059.png",
+      "film_index": 59,
+      "frame": 333,
+      "sha256": "666a84fbb2025fc8cd57b91723ab263256516e9cc789177d89a62a2cf284ad55",
+      "wall_s": 18.367
+    },
+    {
+      "bytes": 359768,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0060.png",
+      "film_index": 60,
+      "frame": 338,
+      "sha256": "5f582240560dad5cf7bcfb98980b9ba78c72487235a53d59e5f520341d88bcba",
+      "wall_s": 18.665
+    },
+    {
+      "bytes": 357596,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0061.png",
+      "film_index": 61,
+      "frame": 344,
+      "sha256": "485269b9e017978a60c7de2c160518445f48c161a1c0b844407bf592d918b57b",
+      "wall_s": 17.25
+    },
+    {
+      "bytes": 357871,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0062.png",
+      "film_index": 62,
+      "frame": 349,
+      "sha256": "e53da7b8bfe915c11236a92accfa7d9b367e51e3a40e358c5abea60a142b2163",
+      "wall_s": 16.72
+    },
+    {
+      "bytes": 356571,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0063.png",
+      "film_index": 63,
+      "frame": 355,
+      "sha256": "756cffa45ef8668a436e1015703226146ae1f993bdc6cf3fed81451d979425d8",
+      "wall_s": 16.794
+    },
+    {
+      "bytes": 350829,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0064.png",
+      "film_index": 64,
+      "frame": 361,
+      "sha256": "f878a17765c040d8fa436cc84defcb3504e292f951c765ead9094a47476459f3",
+      "wall_s": 16.151
+    },
+    {
+      "bytes": 347101,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0065.png",
+      "film_index": 65,
+      "frame": 366,
+      "sha256": "02dcd89fdff91bfa0ea24e027fb06601e6f0879fb9ea94cea23d84bf5c3a5f94",
+      "wall_s": 16.711
+    },
+    {
+      "bytes": 336187,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0066.png",
+      "film_index": 66,
+      "frame": 372,
+      "sha256": "c278965cdc66a106f040f85887f09ebf024722a25c88bbfa07e9ffb57e87852c",
+      "wall_s": 16.05
+    },
+    {
+      "bytes": 321334,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0067.png",
+      "film_index": 67,
+      "frame": 378,
+      "sha256": "51add78ff6f45adbd6fd01ebb5123b87e3ca07b0ff8bb5a5d0161c308973ebf7",
+      "wall_s": 14.623
+    },
+    {
+      "bytes": 312283,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0068.png",
+      "film_index": 68,
+      "frame": 383,
+      "sha256": "6d29d686e2de52f8cb20a4699052fa38e78c8ac9c7eb2685c328dc125d8b62a1",
+      "wall_s": 13.287
+    },
+    {
+      "bytes": 313442,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0069.png",
+      "film_index": 69,
+      "frame": 389,
+      "sha256": "a4f743ae7b3d1c75ef452604393022f8cdcbc729cb3c277cd435ae5d8a1abb23",
+      "wall_s": 12.618
+    },
+    {
+      "bytes": 312344,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0070.png",
+      "film_index": 70,
+      "frame": 394,
+      "sha256": "5809ddfe5d4c19b46b5d02990c5aebe2f93464a89f2d5720960eda0caedf4ef9",
+      "wall_s": 14.012
+    },
+    {
+      "bytes": 312742,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0071.png",
+      "film_index": 71,
+      "frame": 400,
+      "sha256": "5398a53d28033dd5e45fb35de19fdbbcd3f93e903ede581b88805e281ef63652",
+      "wall_s": 13.23
+    },
+    {
+      "bytes": 312901,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0072.png",
+      "film_index": 72,
+      "frame": 401,
+      "sha256": "efb89dd07f18476da63f3e3afc7484686dbb897923ee5ffdca444ce505440454",
+      "wall_s": 15.477
+    },
+    {
+      "bytes": 311473,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0073.png",
+      "film_index": 73,
+      "frame": 404,
+      "sha256": "1115c2a56111488ce5b97114946de7bd5f67b1288ac1a8909fed45d253f35610",
+      "wall_s": 15.825
+    },
+    {
+      "bytes": 312312,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0074.png",
+      "film_index": 74,
+      "frame": 407,
+      "sha256": "d561974ee186e847dd4700e75f1270666f06c6cd4046b59a14fee556cd659b42",
+      "wall_s": 16.034
+    },
+    {
+      "bytes": 312202,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0075.png",
+      "film_index": 75,
+      "frame": 410,
+      "sha256": "162aa3e5d08597aaf28a1f9fbeec1f2a05dcea453fad374d711803311ddf8e62",
+      "wall_s": 14.5
+    },
+    {
+      "bytes": 313553,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0076.png",
+      "film_index": 76,
+      "frame": 413,
+      "sha256": "a7224845729926ececb01e7ec296beec11b3fb578bbac113468a109714c9f854",
+      "wall_s": 15.836
+    },
+    {
+      "bytes": 313217,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0077.png",
+      "film_index": 77,
+      "frame": 416,
+      "sha256": "ba74b1649d000c91fada3f87951d00460d6373391a3475d4bd5e70c9aa7df579",
+      "wall_s": 15.847
+    },
+    {
+      "bytes": 312944,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0078.png",
+      "film_index": 78,
+      "frame": 419,
+      "sha256": "1b35ea42a0986f6da63f327f81dfd2a8617d0a1720e997c152da1642add8f711",
+      "wall_s": 15.443
+    },
+    {
+      "bytes": 313024,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0079.png",
+      "film_index": 79,
+      "frame": 422,
+      "sha256": "a8ee9c2decb21a00ec4d4edba3109172e736bfaedc26176f66c4bd30dbf8573d",
+      "wall_s": 13.764
+    },
+    {
+      "bytes": 313623,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0080.png",
+      "film_index": 80,
+      "frame": 425,
+      "sha256": "1ea5637a84bc28765305042b1bacb5e8bc323d0093c3fe8ca9e3059db7829666",
+      "wall_s": 14.674
+    },
+    {
+      "bytes": 313692,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0081.png",
+      "film_index": 81,
+      "frame": 429,
+      "sha256": "781b9d730ca996c1ff3831d7e1d56597816471bb0c5d7d84511d434ef07f3885",
+      "wall_s": 14.062
+    },
+    {
+      "bytes": 313448,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0082.png",
+      "film_index": 82,
+      "frame": 432,
+      "sha256": "8aabcbd3495191391aebeb5240a6ddf7fe43d768f427a5e42fed94253db2fab5",
+      "wall_s": 14.623
+    },
+    {
+      "bytes": 314053,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0083.png",
+      "film_index": 83,
+      "frame": 435,
+      "sha256": "81d7bf7fa115177395d01d3fbf4d349d8f737b7e52641467831ffd15b992f6b8",
+      "wall_s": 14.338
+    },
+    {
+      "bytes": 314574,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0084.png",
+      "film_index": 84,
+      "frame": 438,
+      "sha256": "cb295b36d8e20fcbf47d9d1a23c08264414e3ecc954cf0ed44db03b767784302",
+      "wall_s": 14.039
+    },
+    {
+      "bytes": 315328,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0085.png",
+      "film_index": 85,
+      "frame": 441,
+      "sha256": "bf5e23ddffdda46621b0616b16e908286ec4b13320e870372abf4f657aeb2064",
+      "wall_s": 14.005
+    },
+    {
+      "bytes": 316194,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0086.png",
+      "film_index": 86,
+      "frame": 444,
+      "sha256": "8c490b4ad9095681448dcaccac6bd75d836b159667eb06bcde9dbc6f29cc35a3",
+      "wall_s": 15.561
+    },
+    {
+      "bytes": 316945,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0087.png",
+      "film_index": 87,
+      "frame": 447,
+      "sha256": "abdd9325c6eb44e60b9c8f7947750d6d9293347fed766e236ec1caf9e87343ef",
+      "wall_s": 16.821
+    },
+    {
+      "bytes": 319598,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0088.png",
+      "film_index": 88,
+      "frame": 450,
+      "sha256": "18ecae31406b476de7e761df88d347f5d5c6a7cb5df682d922525826bb69c981",
+      "wall_s": 15.794
+    },
+    {
+      "bytes": 322867,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0089.png",
+      "film_index": 89,
+      "frame": 453,
+      "sha256": "f8ba73216a319f312b43a8fd39cd051adb32beb3027b2d81c4d78c0ece2af392",
+      "wall_s": 16.837
+    },
+    {
+      "bytes": 324785,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0090.png",
+      "film_index": 90,
+      "frame": 456,
+      "sha256": "ff3ad8e2f015fe17067eaecf74e8fab01d50b2c1f9b47dc24c5b5b4990725168",
+      "wall_s": 15.396
+    },
+    {
+      "bytes": 326505,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0091.png",
+      "film_index": 91,
+      "frame": 459,
+      "sha256": "61a4218a916fb2700c4d0b8beb695379588f12c869bf9e6f691451a22cf8528b",
+      "wall_s": 14.424
+    },
+    {
+      "bytes": 327012,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0092.png",
+      "film_index": 92,
+      "frame": 462,
+      "sha256": "200fece4a4da57069eab28f9004c2f4efc2e0fd65679f45603c7560e056c5527",
+      "wall_s": 13.715
+    },
+    {
+      "bytes": 326782,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0093.png",
+      "film_index": 93,
+      "frame": 465,
+      "sha256": "3fad0c36451add41404c43fc2d8ba9a9890e3ec1e77f54762ad85afde234575b",
+      "wall_s": 15.029
+    },
+    {
+      "bytes": 326635,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0094.png",
+      "film_index": 94,
+      "frame": 468,
+      "sha256": "e2f2003f81614161a442da9e2ef072d5fb3f09485a613ee2a50e40423421dacd",
+      "wall_s": 16.107
+    },
+    {
+      "bytes": 326264,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0095.png",
+      "film_index": 95,
+      "frame": 471,
+      "sha256": "e1d6cfb3197cb846656fcd0880c930487d42568c4435bf711d21506c212cd711",
+      "wall_s": 16.647
+    },
+    {
+      "bytes": 325843,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0096.png",
+      "film_index": 96,
+      "frame": 474,
+      "sha256": "3074021c58de0e05757c5c430838f246e94629385a311360863a8fbae7fc588e",
+      "wall_s": 16.869
+    },
+    {
+      "bytes": 325917,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0097.png",
+      "film_index": 97,
+      "frame": 477,
+      "sha256": "4cdc4f6318370852987578e28239587015cfffa560c3422d709d30bce39f19d9",
+      "wall_s": 14.029
+    },
+    {
+      "bytes": 326988,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0098.png",
+      "film_index": 98,
+      "frame": 480,
+      "sha256": "5654fd9a73b483532a353e4cb2ff2130e81c494141bd37a896eaa92a7ee3ee54",
+      "wall_s": 16.046
+    },
+    {
+      "bytes": 329816,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0099.png",
+      "film_index": 99,
+      "frame": 484,
+      "sha256": "6bea7b4dcba86ef1d346d271149c94098567fe1273b19e0fa031dc305a79114b",
+      "wall_s": 16.959
+    },
+    {
+      "bytes": 331573,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0100.png",
+      "film_index": 100,
+      "frame": 487,
+      "sha256": "c0a7d3e71d4599e1db6a07239438f472c8d74aff559b97d6b4cc2c6e1c03c8e8",
+      "wall_s": 17.814
+    },
+    {
+      "bytes": 332944,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0101.png",
+      "film_index": 101,
+      "frame": 490,
+      "sha256": "0215d4e38ad307ab9c1768a42c4d15c6771b0dcbec63afca141476199e3c9e47",
+      "wall_s": 16.956
+    },
+    {
+      "bytes": 334664,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0102.png",
+      "film_index": 102,
+      "frame": 493,
+      "sha256": "d002296d8599ede6ceaea8ed8d342bff43ae9ec38947b0688c8b47f973a38ffa",
+      "wall_s": 18.598
+    },
+    {
+      "bytes": 335251,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0103.png",
+      "film_index": 103,
+      "frame": 496,
+      "sha256": "d93e601db8189da0e4427a10659f636040778799e93e4aac5872c658c76ebcfd",
+      "wall_s": 18.289
+    },
+    {
+      "bytes": 335908,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0104.png",
+      "film_index": 104,
+      "frame": 499,
+      "sha256": "4ab1e982c8d4a7d461c2cf882a696ac68e4df55612128463701aaae6e65f897f",
+      "wall_s": 16.64
+    },
+    {
+      "bytes": 335883,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0105.png",
+      "film_index": 105,
+      "frame": 502,
+      "sha256": "2f67e8eeb1ce68c61f5242f648e987ec77df098063cb72424a121011a5461e83",
+      "wall_s": 17.26
+    },
+    {
+      "bytes": 335825,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0106.png",
+      "film_index": 106,
+      "frame": 505,
+      "sha256": "58736d6cac74730be70db9bc399df2c38e489411bf213a592d2eae868fae4a6f",
+      "wall_s": 17.806
+    },
+    {
+      "bytes": 335426,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0107.png",
+      "film_index": 107,
+      "frame": 508,
+      "sha256": "5b3223cd546d98bbd744fc0b18a3869640e28423d2e2f86508ee89a872b3a6ef",
+      "wall_s": 19.131
+    },
+    {
+      "bytes": 433313,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0108.png",
+      "film_index": 108,
+      "frame": 509,
+      "sha256": "1430fcb34bcc09f7f5559627d4ff711d724661ed768ab9142573e17325dd650d",
+      "wall_s": 33.47
+    },
+    {
+      "bytes": 433166,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0109.png",
+      "film_index": 109,
+      "frame": 510,
+      "sha256": "cf461ba4f07ae3a62e8b1e76e796556b08ab859f4d8066f72df8c5d05dc78a89",
+      "wall_s": 34.0
+    },
+    {
+      "bytes": 434527,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0110.png",
+      "film_index": 110,
+      "frame": 511,
+      "sha256": "a135158fc063cc9f0d570fc9f04be6a5564a75c8605d4a9169d24415bbd116a2",
+      "wall_s": 32.652
+    },
+    {
+      "bytes": 434013,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0111.png",
+      "film_index": 111,
+      "frame": 512,
+      "sha256": "166c29bd56b5bfea4c7168ed673b06bee616cfbb5f1d8e0a6caa9d7928637ce1",
+      "wall_s": 32.826
+    },
+    {
+      "bytes": 433905,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0112.png",
+      "film_index": 112,
+      "frame": 513,
+      "sha256": "78ec0e51a2942ed701ff1a9d3537336dc22b074f5d50f7b79b42e9903b94f9e3",
+      "wall_s": 32.474
+    },
+    {
+      "bytes": 433896,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0113.png",
+      "film_index": 113,
+      "frame": 514,
+      "sha256": "7e1d897f47e8cf559824b6efbfd22695bf852473587395602b6581110052d25c",
+      "wall_s": 33.908
+    },
+    {
+      "bytes": 434376,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0114.png",
+      "film_index": 114,
+      "frame": 515,
+      "sha256": "2abb7698a04b33a137dabe4975f3c688a7b0edfc198ef791d45e9b46d938ffe9",
+      "wall_s": 31.03
+    },
+    {
+      "bytes": 434391,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0115.png",
+      "film_index": 115,
+      "frame": 516,
+      "sha256": "551d4508322e4cb416fda10c08dc8e9492e72a4dc5ac57aaac678440df6cf46d",
+      "wall_s": 30.429
+    },
+    {
+      "bytes": 434398,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0116.png",
+      "film_index": 116,
+      "frame": 517,
+      "sha256": "dd16b2949dc7368a1bc1caa4c69c4799c6ba39d4b16ac246ab41b47cde8a68ce",
+      "wall_s": 30.01
+    },
+    {
+      "bytes": 434675,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0117.png",
+      "film_index": 117,
+      "frame": 518,
+      "sha256": "457661dfb7b726a015c45015896e60cd4e766ad1b8261c27a45928620c765233",
+      "wall_s": 27.947
+    },
+    {
+      "bytes": 434738,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0118.png",
+      "film_index": 118,
+      "frame": 519,
+      "sha256": "e76e3c156c079389bea263cf0706dfdfc02b15ffe9a9c1c24a17ab471dff5db3",
+      "wall_s": 33.107
+    },
+    {
+      "bytes": 434476,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0119.png",
+      "film_index": 119,
+      "frame": 520,
+      "sha256": "1bac93249126c1ff37d893eaa2707cca73a52d69be614cc9e4136c89b34845e8",
+      "wall_s": 31.76
+    },
+    {
+      "bytes": 433906,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0120.png",
+      "film_index": 120,
+      "frame": 521,
+      "sha256": "c222b35817c0b78cbe12d2b28eab047a35ce6a7d0603cdb37f59d93219cf9df4",
+      "wall_s": 28.809
+    },
+    {
+      "bytes": 433696,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0121.png",
+      "film_index": 121,
+      "frame": 522,
+      "sha256": "b967c0467d23ffe664482330762ad9b46147cace482d4d686b1f87002def32e8",
+      "wall_s": 27.733
+    },
+    {
+      "bytes": 433724,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0122.png",
+      "film_index": 122,
+      "frame": 523,
+      "sha256": "72ecd98f3344b1d3ad0e7c6a2383e986316e819ba7c968a4d6197c61a1fdf8ee",
+      "wall_s": 28.053
+    },
+    {
+      "bytes": 433550,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0123.png",
+      "film_index": 123,
+      "frame": 524,
+      "sha256": "c0561591317b4d25f10df0d0c1b1029431d448e031c0a68ba9a302be29f52b5b",
+      "wall_s": 33.617
+    },
+    {
+      "bytes": 433078,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0124.png",
+      "film_index": 124,
+      "frame": 525,
+      "sha256": "266d6b5ceae55ad8b9bc67430b6765226a21053378e37d6203ffeaf184618b59",
+      "wall_s": 29.219
+    },
+    {
+      "bytes": 432649,
+      "camera": "Yoshino III | A living corymb",
+      "file": "Yoshino-Open-Sky-0125.png",
+      "film_index": 125,
+      "frame": 526,
+      "sha256": "e9d0b23e20b0e19fb3bcd508e1a1f58dbeee9ac98e4696a1aa55ccc45b94dcc8",
+      "wall_s": 30.389
+    },
+    {
+      "bytes": 334786,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0126.png",
+      "film_index": 126,
+      "frame": 527,
+      "sha256": "276d586df726197d4873c267d2d43001200ca1601495cef46c13f0cf7a56c610",
+      "wall_s": 17.309
+    },
+    {
+      "bytes": 334460,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0127.png",
+      "film_index": 127,
+      "frame": 530,
+      "sha256": "1ab9451e1a95b3e8b2f97860ae5469f60477608fa492abd9cbb12f33c2438988",
+      "wall_s": 16.268
+    },
+    {
+      "bytes": 332365,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0128.png",
+      "film_index": 128,
+      "frame": 533,
+      "sha256": "7a2bedd1d2b1f35e6018b09796e8fc1cd87280b54cc8ef8015ff13bad62a10d9",
+      "wall_s": 15.06
+    },
+    {
+      "bytes": 331803,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0129.png",
+      "film_index": 129,
+      "frame": 537,
+      "sha256": "ffff8da20ac4eb60f5d0e2f1233c5de58852b94ff46f54e5c281b914b8686f6b",
+      "wall_s": 13.057
+    },
+    {
+      "bytes": 332183,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0130.png",
+      "film_index": 130,
+      "frame": 540,
+      "sha256": "7dbbade776185e16fc36436943d3b7012e80c04cbc45281b5cbac5dd7000ded0",
+      "wall_s": 16.883
+    },
+    {
+      "bytes": 332933,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0131.png",
+      "film_index": 131,
+      "frame": 543,
+      "sha256": "6c0598efecc3efd3139200ed097b39337f34f2c21038cf5f3ce1545ad1812b46",
+      "wall_s": 13.909
+    },
+    {
+      "bytes": 335160,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0132.png",
+      "film_index": 132,
+      "frame": 546,
+      "sha256": "1c741139f1bef8fab91d36c4a0614ae6b418d004c5a1a4bab6a15c01c71c3b1c",
+      "wall_s": 16.152
+    },
+    {
+      "bytes": 337872,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0133.png",
+      "film_index": 133,
+      "frame": 549,
+      "sha256": "8cb61cc5708fc51fa6aff887c2c63ddd2230d5579e2b11ce5be59def69d6cfdc",
+      "wall_s": 16.969
+    },
+    {
+      "bytes": 341182,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0134.png",
+      "film_index": 134,
+      "frame": 553,
+      "sha256": "1f94dd3aea7f86a7d48190e7e530c52a5eacd436a51f2d018f5658651f52adc7",
+      "wall_s": 16.753
+    },
+    {
+      "bytes": 342197,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0135.png",
+      "film_index": 135,
+      "frame": 556,
+      "sha256": "7d2b0d98aaa0347651ceb59664e104a9a8645f3a41e2d3f818d0d26bdca2e260",
+      "wall_s": 16.78
+    },
+    {
+      "bytes": 344674,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0136.png",
+      "film_index": 136,
+      "frame": 559,
+      "sha256": "6d8d58cfd17af92907a8d710a41248084bacc00fc549b8daf776eb8790baeda5",
+      "wall_s": 17.161
+    },
+    {
+      "bytes": 345348,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0137.png",
+      "film_index": 137,
+      "frame": 562,
+      "sha256": "05261c1f723605a9babfb32db848661832b5e8fe5c393b8d1919663655690601",
+      "wall_s": 18.875
+    },
+    {
+      "bytes": 346715,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0138.png",
+      "film_index": 138,
+      "frame": 565,
+      "sha256": "2782a18b20b4fcfbafbbc560601701e54d0ab5615be2fc8b6433927e902e7454",
+      "wall_s": 18.18
+    },
+    {
+      "bytes": 348054,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0139.png",
+      "film_index": 139,
+      "frame": 569,
+      "sha256": "aefc03a1a0b4876f7f6dec732be35de70627bbad7fdf5ea34a3aed66704df791",
+      "wall_s": 17.818
+    },
+    {
+      "bytes": 348077,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0140.png",
+      "film_index": 140,
+      "frame": 572,
+      "sha256": "4ffb6d232a67b5430321d231c1fe1ded7456b3ec34ee6a5ad64869508694e2eb",
+      "wall_s": 15.786
+    },
+    {
+      "bytes": 347925,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0141.png",
+      "film_index": 141,
+      "frame": 575,
+      "sha256": "dc9ab214558308af39b0826c577198cbef35f5470e3e53fe40ab88351e652aa6",
+      "wall_s": 19.117
+    },
+    {
+      "bytes": 347669,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0142.png",
+      "film_index": 142,
+      "frame": 578,
+      "sha256": "a7168d35a1c7a2bd1426a9bea9572500b1608135f0b29da08c2de13ab7fe216f",
+      "wall_s": 18.72
+    },
+    {
+      "bytes": 347654,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0143.png",
+      "film_index": 143,
+      "frame": 581,
+      "sha256": "e5a4276b7e6cb77c2ba2f1b072174150b56d6a42593ee2058ee9a067ea6ebd0c",
+      "wall_s": 17.929
+    },
+    {
+      "bytes": 347841,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0144.png",
+      "film_index": 144,
+      "frame": 585,
+      "sha256": "fed4f30ffdd2abe6dd170d9027e98d7475a3c17b0a15ca7c9e9783b92e0b102b",
+      "wall_s": 18.155
+    },
+    {
+      "bytes": 348083,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0145.png",
+      "film_index": 145,
+      "frame": 588,
+      "sha256": "669e846189ddcc9e6f96e0196e8ce665d7a95fd0362c9be8a38d9f08cb6761c4",
+      "wall_s": 15.739
+    },
+    {
+      "bytes": 347793,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0146.png",
+      "film_index": 146,
+      "frame": 591,
+      "sha256": "1e5da52bed48326f04cec256a525763957eab8c41e949879ff494c27c5415694",
+      "wall_s": 17.659
+    },
+    {
+      "bytes": 347550,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0147.png",
+      "film_index": 147,
+      "frame": 594,
+      "sha256": "e9c7d9abefcf224695f55ef8a22b06727479e2006eda292613edd94de69939ec",
+      "wall_s": 16.114
+    },
+    {
+      "bytes": 347433,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0148.png",
+      "film_index": 148,
+      "frame": 597,
+      "sha256": "6f083db209cb583e55a6ab34055152ebe8b83f481b315a0b7c81837f5f28735d",
+      "wall_s": 14.564
+    },
+    {
+      "bytes": 347390,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0149.png",
+      "film_index": 149,
+      "frame": 600,
+      "sha256": "1fd03827e98783dd93af9bcf6d79509ba02e580fcb67eca3f9448f304718cd23",
+      "wall_s": 16.339
+    },
+    {
+      "bytes": 347549,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0150.png",
+      "film_index": 150,
+      "frame": 604,
+      "sha256": "06ec4a23c8143f9442ad3670e6342bed674e332cbacd371205579016d8199f99",
+      "wall_s": 16.057
+    },
+    {
+      "bytes": 347343,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0151.png",
+      "film_index": 151,
+      "frame": 607,
+      "sha256": "a06ea8a06acc8f3925bbf3ed12d59bad039c6c0a9b00864aa84a9b379c6129d5",
+      "wall_s": 14.731
+    },
+    {
+      "bytes": 346932,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0152.png",
+      "film_index": 152,
+      "frame": 610,
+      "sha256": "ca136571b4309a0c9db915ef8b88ad6f4219a86040d3814c41fc4d173d7fe01f",
+      "wall_s": 14.373
+    },
+    {
+      "bytes": 346510,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0153.png",
+      "film_index": 153,
+      "frame": 613,
+      "sha256": "ad5c6791b619df854a71e1395bd871be351da5ef5af376fbfccdfd476b3f7f02",
+      "wall_s": 17.48
+    },
+    {
+      "bytes": 346214,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0154.png",
+      "film_index": 154,
+      "frame": 616,
+      "sha256": "db20a7a67698dea997c4f93abeb553109fd9602b933ff284297104b6def9c63d",
+      "wall_s": 18.608
+    },
+    {
+      "bytes": 346418,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0155.png",
+      "film_index": 155,
+      "frame": 620,
+      "sha256": "55fc1e3b160dfe9c928673dd6ce181f106763310da31e08263dd00f16d687bf0",
+      "wall_s": 18.641
+    },
+    {
+      "bytes": 346192,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0156.png",
+      "film_index": 156,
+      "frame": 623,
+      "sha256": "d027d7b01784dbb1c4ab747c502c1ee46c8e0ed88cb26b50531515aec7dee83d",
+      "wall_s": 18.116
+    },
+    {
+      "bytes": 346153,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0157.png",
+      "film_index": 157,
+      "frame": 626,
+      "sha256": "f1eb410fa73bee3aa199faa0b330de10ca2db0318d059340605ff8ce639b816a",
+      "wall_s": 19.285
+    },
+    {
+      "bytes": 346165,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0158.png",
+      "film_index": 158,
+      "frame": 629,
+      "sha256": "388a487f84efaad7951342e50458bc47feda04ee2b7411804a72d02c85bb3fd7",
+      "wall_s": 17.598
+    },
+    {
+      "bytes": 345985,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0159.png",
+      "film_index": 159,
+      "frame": 632,
+      "sha256": "30c6a47158374b025980ad7816e2c5f7a687de8e0d2e7a005fa0811ff767c0f0",
+      "wall_s": 16.972
+    },
+    {
+      "bytes": 345976,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0160.png",
+      "film_index": 160,
+      "frame": 636,
+      "sha256": "ec1e83133f01161681064c10cd03ca98fbca5ed34f4dccf721581022d6d1dc40",
+      "wall_s": 17.673
+    },
+    {
+      "bytes": 345661,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0161.png",
+      "film_index": 161,
+      "frame": 639,
+      "sha256": "a289c84a5d26240ea1e13eacb985b18127ebd9db7a46b697060d9f8b81bb32ae",
+      "wall_s": 17.779
+    },
+    {
+      "bytes": 345447,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0162.png",
+      "film_index": 162,
+      "frame": 642,
+      "sha256": "90a71a3c908ace9dc5f252966bb1984e72784dfbbb553fa4bb8fc0e80d70e1ce",
+      "wall_s": 18.714
+    },
+    {
+      "bytes": 345880,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0163.png",
+      "film_index": 163,
+      "frame": 645,
+      "sha256": "fe5719117e4d3c80f8c043580c8ab5ccf158a3fe401d5f4d890999442b7764a1",
+      "wall_s": 18.305
+    },
+    {
+      "bytes": 346176,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0164.png",
+      "film_index": 164,
+      "frame": 648,
+      "sha256": "93039e8d3e982b4544aa1dd73f75848e238d7fe2313925586fc08c5531bdd6f7",
+      "wall_s": 17.206
+    },
+    {
+      "bytes": 346390,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0165.png",
+      "film_index": 165,
+      "frame": 652,
+      "sha256": "41024d717a26fccd0d4552bb6f97f3e5e57c2bece6bbbbd7da0207969eb3f3f8",
+      "wall_s": 16.203
+    },
+    {
+      "bytes": 346000,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0166.png",
+      "film_index": 166,
+      "frame": 655,
+      "sha256": "4323f478c87df1a66d5737fc8835bffad31aefd78e2c9d93fc686d08c5f9aa05",
+      "wall_s": 16.367
+    },
+    {
+      "bytes": 346077,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0167.png",
+      "film_index": 167,
+      "frame": 658,
+      "sha256": "2679fd815358bbb5ab88956e3b2cc2cc64bdc4e03e6df977223cdf326223861f",
+      "wall_s": 16.549
+    },
+    {
+      "bytes": 346045,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0168.png",
+      "film_index": 168,
+      "frame": 659,
+      "sha256": "dc7f70c0effc77f2708c7217a12beb2332ac8f85d1ff6ea4db2e8230afb19b62",
+      "wall_s": 18.008
+    },
+    {
+      "bytes": 345806,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0169.png",
+      "film_index": 169,
+      "frame": 662,
+      "sha256": "ddaf53a8d627a6a90d393953541550013dd6b03b07230e8c1216cf0b2b5cf30a",
+      "wall_s": 18.06
+    },
+    {
+      "bytes": 345871,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0170.png",
+      "film_index": 170,
+      "frame": 665,
+      "sha256": "afcfab7cc2c19db1efff0c0b96633ab985949a5b5828d1a12ddbfafb8bd28f50",
+      "wall_s": 17.885
+    },
+    {
+      "bytes": 345452,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0171.png",
+      "film_index": 171,
+      "frame": 668,
+      "sha256": "f29e37e810e9a15db15f94554afff2465b76cfe166b90bc45c0e0ff1117237ce",
+      "wall_s": 18.053
+    },
+    {
+      "bytes": 345258,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0172.png",
+      "film_index": 172,
+      "frame": 670,
+      "sha256": "09b0ced009517236ed8fee79caaf4e9199606275e06c6ad2386bc0b721a5b43b",
+      "wall_s": 17.747
+    },
+    {
+      "bytes": 345183,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0173.png",
+      "film_index": 173,
+      "frame": 673,
+      "sha256": "c424e792bf6facffa4bd159829935da51864b45df4b3783cc768289f2fe3c7d2",
+      "wall_s": 17.9
+    },
+    {
+      "bytes": 344744,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0174.png",
+      "film_index": 174,
+      "frame": 676,
+      "sha256": "8bb9ed680aa8ac45accd03f7d7bdf3455011d8b79d92680a4bab2445f5b9569f",
+      "wall_s": 18.74
+    },
+    {
+      "bytes": 344894,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0175.png",
+      "film_index": 175,
+      "frame": 679,
+      "sha256": "cad6ca24402265b4e920d469d5a6e58e0c858fd57d871f52f417ba0e48c5b2a4",
+      "wall_s": 18.704
+    },
+    {
+      "bytes": 345074,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0176.png",
+      "film_index": 176,
+      "frame": 682,
+      "sha256": "02ef9a8dd2315e6fa0e77c1b270e36a30691c1f060c55b340278d82b998b5f0d",
+      "wall_s": 17.861
+    },
+    {
+      "bytes": 345333,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0177.png",
+      "film_index": 177,
+      "frame": 685,
+      "sha256": "f795df9752de63c236ef7a5d95a99cfe35f13d7593fe168cc048bac3ed7d2e4e",
+      "wall_s": 18.531
+    },
+    {
+      "bytes": 345287,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0178.png",
+      "film_index": 178,
+      "frame": 688,
+      "sha256": "cee6863b4f1637ce7b25b0e433cb2a0410feb01a68f22678bd55fe1ed077ab4b",
+      "wall_s": 16.747
+    },
+    {
+      "bytes": 345342,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0179.png",
+      "film_index": 179,
+      "frame": 690,
+      "sha256": "9aaf11027b4b57f57bfa4bcedfabc350be99c0752ffc1a4becc56f055da0251c",
+      "wall_s": 14.464
+    },
+    {
+      "bytes": 345480,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0180.png",
+      "film_index": 180,
+      "frame": 693,
+      "sha256": "bb6b1b5729095a57697c64ffc622f72b65b92b291ee1a9934d9f732ea4c20773",
+      "wall_s": 14.73
+    },
+    {
+      "bytes": 345619,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0181.png",
+      "film_index": 181,
+      "frame": 696,
+      "sha256": "3475a568c913950223a2c5d5a09dab27200ed590c7d07719ad55234862253071",
+      "wall_s": 16.272
+    },
+    {
+      "bytes": 346869,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0182.png",
+      "film_index": 182,
+      "frame": 699,
+      "sha256": "6c3d2241e9c0976b7e8d247922e291201c82fc6a5882604740b2537691df785f",
+      "wall_s": 15.145
+    },
+    {
+      "bytes": 346611,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0183.png",
+      "film_index": 183,
+      "frame": 702,
+      "sha256": "5f200665a52dfa7002d1e894fdfc9ee440b575795f8240c22b6eab489e244766",
+      "wall_s": 13.84
+    },
+    {
+      "bytes": 346706,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0184.png",
+      "film_index": 184,
+      "frame": 705,
+      "sha256": "876039d474dd0e96a235da80efa2032e7cc08ba1a34be9c35793eea1e6ca8e37",
+      "wall_s": 16.79
+    },
+    {
+      "bytes": 346820,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0185.png",
+      "film_index": 185,
+      "frame": 707,
+      "sha256": "f53936cf8005783ef40ba76ac0033e5f0ef07d1cc6fc59f3ad215e67bb8b85d9",
+      "wall_s": 16.412
+    },
+    {
+      "bytes": 347090,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0186.png",
+      "film_index": 186,
+      "frame": 710,
+      "sha256": "2b9ae7678271213c0de92f1be9f146636f6951dc33f3dd418e0d2414f5573167",
+      "wall_s": 17.433
+    },
+    {
+      "bytes": 347696,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0187.png",
+      "film_index": 187,
+      "frame": 713,
+      "sha256": "908d4a17bd6397a58688abc5b6ae081b335d1ca80dd3abe0b5bb0e3002ae1435",
+      "wall_s": 15.647
+    },
+    {
+      "bytes": 350746,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0188.png",
+      "film_index": 188,
+      "frame": 716,
+      "sha256": "a498fd6e72e1c7c2192b0110aefb869e76835bdf9ea6af93bba687314f1d4146",
+      "wall_s": 15.988
+    },
+    {
+      "bytes": 353457,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0189.png",
+      "film_index": 189,
+      "frame": 719,
+      "sha256": "be8c6d3304f53ba7b8b082dd8d46f25aadb5f4f086406e58b805e7e6e96cb38f",
+      "wall_s": 15.478
+    },
+    {
+      "bytes": 361522,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0190.png",
+      "film_index": 190,
+      "frame": 722,
+      "sha256": "655c901c956eef4895b3b97b3b11877cf3a9a5030f3599d13ebcc23419df2ac9",
+      "wall_s": 15.173
+    },
+    {
+      "bytes": 366312,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0191.png",
+      "film_index": 191,
+      "frame": 725,
+      "sha256": "30d9ee213f2cb3a1393751bb76efcf6ec457c1d693e43fd3fe1f392f8597ef21",
+      "wall_s": 14.54
+    },
+    {
+      "bytes": 366508,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0192.png",
+      "film_index": 192,
+      "frame": 727,
+      "sha256": "3c1981fdc2c1ae9721d77818679bc3cf6b2ebdd73a958bb4eda157a07cf9765a",
+      "wall_s": 17.303
+    },
+    {
+      "bytes": 367154,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0193.png",
+      "film_index": 193,
+      "frame": 730,
+      "sha256": "ad5971332639cbbd161b73bdb4c614c21589c8c04a9968467deb016d05de949f",
+      "wall_s": 16.794
+    },
+    {
+      "bytes": 367860,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0194.png",
+      "film_index": 194,
+      "frame": 733,
+      "sha256": "2a01628500d32c6e21c6eef90fb6ed7ac6ab0c3c77e87cbafd6cc11c733ce8a0",
+      "wall_s": 16.383
+    },
+    {
+      "bytes": 367696,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0195.png",
+      "film_index": 195,
+      "frame": 736,
+      "sha256": "4ee9209f2bfb368361269b45fbece959a6ce3b541251570410b991440fc6a9d7",
+      "wall_s": 14.908
+    },
+    {
+      "bytes": 367788,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0196.png",
+      "film_index": 196,
+      "frame": 739,
+      "sha256": "324a381011cd730ff51aa40fd93c69f2fe16c82ed70b8e8656960dac00394004",
+      "wall_s": 13.579
+    },
+    {
+      "bytes": 367720,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0197.png",
+      "film_index": 197,
+      "frame": 742,
+      "sha256": "949f3b0bb959da84134322e88ee3e4e813ccb9fb0ecc383a2b70445204801001",
+      "wall_s": 15.606
+    },
+    {
+      "bytes": 366801,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0198.png",
+      "film_index": 198,
+      "frame": 745,
+      "sha256": "2c4e360a35202a051f9b6792408b8b1b5dc02892c3a176f0d538f0c7f8ca271f",
+      "wall_s": 16.132
+    },
+    {
+      "bytes": 365542,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0199.png",
+      "film_index": 199,
+      "frame": 747,
+      "sha256": "389819f5e2f33b6757bd480e80229f8c73b7792219595435e536645a5ddc5b61",
+      "wall_s": 16.301
+    },
+    {
+      "bytes": 367490,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0200.png",
+      "film_index": 200,
+      "frame": 750,
+      "sha256": "d33911088638114361cc40cf9bfdd05b5959e6fec0df4a715462374da330f91a",
+      "wall_s": 17.791
+    },
+    {
+      "bytes": 364984,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0201.png",
+      "film_index": 201,
+      "frame": 753,
+      "sha256": "a00a40c226f6d6a1f854806c1c14ddfa4fea35953cee0d2ca9e5c6ab21ec7389",
+      "wall_s": 15.663
+    },
+    {
+      "bytes": 363878,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0202.png",
+      "film_index": 202,
+      "frame": 756,
+      "sha256": "00e9e5b0344e38c2b8951cc9133911528c6ba65d467882f7331730b7431487df",
+      "wall_s": 16.136
+    },
+    {
+      "bytes": 364597,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0203.png",
+      "film_index": 203,
+      "frame": 759,
+      "sha256": "7696d6c593ed6ef08e97b67d78c40e4a99c15fd8d69fe3650c5fcd2a036812eb",
+      "wall_s": 14.983
+    },
+    {
+      "bytes": 360565,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0204.png",
+      "film_index": 204,
+      "frame": 762,
+      "sha256": "d732f6a031ce5e8dd4b44588dc9c018ee0e22240d4e3839408a1effaac7c9102",
+      "wall_s": 16.01
+    },
+    {
+      "bytes": 358539,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0205.png",
+      "film_index": 205,
+      "frame": 764,
+      "sha256": "40d045da721f41b2bef3a63fd59f51157fc7534d2afe255c2bfac803aa17cfa9",
+      "wall_s": 14.507
+    },
+    {
+      "bytes": 356260,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0206.png",
+      "film_index": 206,
+      "frame": 767,
+      "sha256": "f126126cb81404034ecdc537dbda1a001086bd76dfe783088ff1eef0a7d7844c",
+      "wall_s": 16.53
+    },
+    {
+      "bytes": 355100,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0207.png",
+      "film_index": 207,
+      "frame": 770,
+      "sha256": "ec2a34dbc8aec82ef120ec41df6bdfd8e0701c706d6e036336155a00fc7a5e2b",
+      "wall_s": 14.969
+    },
+    {
+      "bytes": 353720,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0208.png",
+      "film_index": 208,
+      "frame": 773,
+      "sha256": "cf7e24909f6f3bd0804fda97defe67e794f02ebed010816d9674b1bb348f73b9",
+      "wall_s": 13.574
+    },
+    {
+      "bytes": 349572,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0209.png",
+      "film_index": 209,
+      "frame": 776,
+      "sha256": "588775ce983d847e2e149d8676dc86c58281fe6f5f42cf300ba8504b989dad5b",
+      "wall_s": 14.203
+    },
+    {
+      "bytes": 345447,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0210.png",
+      "film_index": 210,
+      "frame": 779,
+      "sha256": "ba72878e48c18305d9fae67fce2709f3509b95cd166fde3677023cb05a2f94e0",
+      "wall_s": 15.347
+    },
+    {
+      "bytes": 341382,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0211.png",
+      "film_index": 211,
+      "frame": 782,
+      "sha256": "616df4d2d3b88f712697cb4e2cf98fa137e042ea5d3a60ec34dbb0183e7ff1b8",
+      "wall_s": 13.788
+    },
+    {
+      "bytes": 338263,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0212.png",
+      "film_index": 212,
+      "frame": 784,
+      "sha256": "7db03e199f5d87f75444b754e7f92acbc836cb3910fe16858364fba91979cb7d",
+      "wall_s": 15.749
+    },
+    {
+      "bytes": 333354,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0213.png",
+      "film_index": 213,
+      "frame": 787,
+      "sha256": "b59277f5b0be4ff2d96ea8718532a28e5a4b6aa8525312ab1bdb5b4efea74113",
+      "wall_s": 15.044
+    },
+    {
+      "bytes": 329086,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0214.png",
+      "film_index": 214,
+      "frame": 790,
+      "sha256": "cb1ce4a8b93f955b593a96703fe4eb58e32e6ff051416e507c71226fbff222f9",
+      "wall_s": 16.696
+    },
+    {
+      "bytes": 325448,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0215.png",
+      "film_index": 215,
+      "frame": 793,
+      "sha256": "82fa6d04cc0121d5b1b6546d3030c9c82835a75d170b6da1ffb5746f7f3ac9e5",
+      "wall_s": 14.771
+    },
+    {
+      "bytes": 323960,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0216.png",
+      "film_index": 216,
+      "frame": 794,
+      "sha256": "cef7ee6acdf6b4a6a3b5c7908b920c651fcace991681c1a6aaf0120d062b2f81",
+      "wall_s": 14.351
+    },
+    {
+      "bytes": 322258,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0217.png",
+      "film_index": 217,
+      "frame": 796,
+      "sha256": "adaa9f952f71de3923eb884cc49e53fdaa02e22a917c74a48f467b5c67ab32c6",
+      "wall_s": 16.387
+    },
+    {
+      "bytes": 320239,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0218.png",
+      "film_index": 218,
+      "frame": 798,
+      "sha256": "9ebf4cb1d25d6335a59ef785dd46eb3352ecd680219764b57e545584eb10bb7e",
+      "wall_s": 16.117
+    },
+    {
+      "bytes": 318299,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0219.png",
+      "film_index": 219,
+      "frame": 800,
+      "sha256": "90ccd1244b4c976b4b408e8f009bfed13e0fe6d5c1e9f830e632e0c57d9c9647",
+      "wall_s": 15.756
+    },
+    {
+      "bytes": 317990,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0220.png",
+      "film_index": 220,
+      "frame": 802,
+      "sha256": "47b525becf9285a1872231966c73a2c526657e74c90f5882d53d00d2482f458c",
+      "wall_s": 15.856
+    },
+    {
+      "bytes": 316581,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0221.png",
+      "film_index": 221,
+      "frame": 804,
+      "sha256": "3c385c2de114eec514fae61b05d45842c590dc1d561094dd7fec44dae9f5a4d3",
+      "wall_s": 16.059
+    },
+    {
+      "bytes": 315538,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0222.png",
+      "film_index": 222,
+      "frame": 806,
+      "sha256": "fe9574fc20f676d98d63e7cd73f6640131dae703dc7cb8d5c9ec66dbb6cfcb28",
+      "wall_s": 16.312
+    },
+    {
+      "bytes": 315358,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0223.png",
+      "film_index": 223,
+      "frame": 808,
+      "sha256": "5df83bff103cbc414bc1c4738665d88da51c814402293752aa96d4393a27ec73",
+      "wall_s": 15.4
+    },
+    {
+      "bytes": 314907,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0224.png",
+      "film_index": 224,
+      "frame": 810,
+      "sha256": "1d6fe3a506203377fe975e8d5fb4eb4a42510acc9f9619cc40e03a0bfb14dfe2",
+      "wall_s": 13.675
+    },
+    {
+      "bytes": 314849,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0225.png",
+      "film_index": 225,
+      "frame": 812,
+      "sha256": "f247e9a678949e887973582cfeb7711c54a115df75d1970beeaed44b5ff3c8f1",
+      "wall_s": 14.424
+    },
+    {
+      "bytes": 314903,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0226.png",
+      "film_index": 226,
+      "frame": 814,
+      "sha256": "6bd9487fc09a321f3b6cbeba52290fcde4741d3150d1954b20b86e473e12b75d",
+      "wall_s": 13.275
+    },
+    {
+      "bytes": 314821,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0227.png",
+      "film_index": 227,
+      "frame": 816,
+      "sha256": "84ae678eb62c315751f713c0ca7b1070a3a1f3ab75af269d9bf327b48b8bf88c",
+      "wall_s": 14.564
+    },
+    {
+      "bytes": 314827,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0228.png",
+      "film_index": 228,
+      "frame": 818,
+      "sha256": "cc497b55eca69e05392055db265fbece2e70a03545e2a8144ee78430ceb30360",
+      "wall_s": 18.321
+    },
+    {
+      "bytes": 314707,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0229.png",
+      "film_index": 229,
+      "frame": 820,
+      "sha256": "3f2ef87d655f40c23f9d09d654933ad10d2cb3bb6024a54eab47f08a97f78f1f",
+      "wall_s": 17.325
+    },
+    {
+      "bytes": 314798,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0230.png",
+      "film_index": 230,
+      "frame": 822,
+      "sha256": "0e2dc800562673beda07e1102c8b40f1bedefe0f23b0febfbc4ffcba66434349",
+      "wall_s": 16.607
+    },
+    {
+      "bytes": 314906,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0231.png",
+      "film_index": 231,
+      "frame": 824,
+      "sha256": "47ad70c0e5ea5669166ec87b615d30a94ae5d1485dcf70d0d89d27e5993324c7",
+      "wall_s": 16.474
+    },
+    {
+      "bytes": 314901,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0232.png",
+      "film_index": 232,
+      "frame": 826,
+      "sha256": "52d690b5aaf87ce20e1126a46f782b87e02fc849faf44cded3c48c725e6ff84b",
+      "wall_s": 16.142
+    },
+    {
+      "bytes": 315088,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0233.png",
+      "film_index": 233,
+      "frame": 828,
+      "sha256": "a9aecb14eaa60174d1c14a982ee93e402eecb4a3f113d386a797e02616ed98d6",
+      "wall_s": 17.462
+    },
+    {
+      "bytes": 314902,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0234.png",
+      "film_index": 234,
+      "frame": 831,
+      "sha256": "fdf43eecf0c41dee1af6be50bec970ff095d5d2b6f997ca28a8a169e5f07854f",
+      "wall_s": 16.778
+    },
+    {
+      "bytes": 314840,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0235.png",
+      "film_index": 235,
+      "frame": 833,
+      "sha256": "9a997621831078d8db710c2284f4a09693eed1a28d20b3ac4df7acc778832f0f",
+      "wall_s": 16.613
+    },
+    {
+      "bytes": 314962,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0236.png",
+      "film_index": 236,
+      "frame": 835,
+      "sha256": "9ff366ca2dd9b75c2b83df2a3d8c34952b9e63812cddc754a9f668b993088dae",
+      "wall_s": 17.322
+    },
+    {
+      "bytes": 314851,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0237.png",
+      "film_index": 237,
+      "frame": 837,
+      "sha256": "884750b8008aee02078d54c7d780c7f4a6ccad7e55e30112771e4ecee6dc6f54",
+      "wall_s": 17.788
+    },
+    {
+      "bytes": 314589,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0238.png",
+      "film_index": 238,
+      "frame": 839,
+      "sha256": "b566129211e09b215fea2b3889e681ef3b52847238c339677a9331e69aac88d7",
+      "wall_s": 18.251
+    },
+    {
+      "bytes": 314564,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0239.png",
+      "film_index": 239,
+      "frame": 841,
+      "sha256": "a9b8e40accb39219bf61c632a883f5eef88e6a91b2b097a41459edaa12a3a168",
+      "wall_s": 18.375
+    },
+    {
+      "bytes": 314585,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0240.png",
+      "film_index": 240,
+      "frame": 843,
+      "sha256": "ba68d1635be9e1ecd6abc098b71d899eb1b1d938080fc2bb1834cee0b986bacc",
+      "wall_s": 19.251
+    },
+    {
+      "bytes": 314798,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0241.png",
+      "film_index": 241,
+      "frame": 845,
+      "sha256": "227aadd197d86cea07b6ace9711c6c683b550f3bc6307501a28094178130ea92",
+      "wall_s": 17.936
+    },
+    {
+      "bytes": 315097,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0242.png",
+      "film_index": 242,
+      "frame": 847,
+      "sha256": "60d6f2f08a25ff5020b23ba87e29500693b523cd5e20b70ef9f5c527e3285768",
+      "wall_s": 17.367
+    },
+    {
+      "bytes": 315222,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0243.png",
+      "film_index": 243,
+      "frame": 849,
+      "sha256": "7cf532f7e8e6c0c918993dad69a8ffc8533bfa740bbeac98e2317aa5858d02a4",
+      "wall_s": 17.373
+    },
+    {
+      "bytes": 315301,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0244.png",
+      "film_index": 244,
+      "frame": 851,
+      "sha256": "b1d3fe022d3583586981c887e985598ae587db541922eb9a18f2005959bb2967",
+      "wall_s": 17.643
+    },
+    {
+      "bytes": 315188,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0245.png",
+      "film_index": 245,
+      "frame": 853,
+      "sha256": "468115453ed98262cbcc011fd5568e473b8a21991130c36e8644ba712a181e2e",
+      "wall_s": 17.007
+    },
+    {
+      "bytes": 315380,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0246.png",
+      "film_index": 246,
+      "frame": 855,
+      "sha256": "c2ca8df92143e0ac05a6b1a44a4b48122c91b14b202bf61263e32785ae7f1623",
+      "wall_s": 18.033
+    },
+    {
+      "bytes": 315803,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0247.png",
+      "film_index": 247,
+      "frame": 857,
+      "sha256": "4d0033092ae381a8026457e90d36cd80d030b39bb5a65967fea093d984b3e664",
+      "wall_s": 17.548
+    },
+    {
+      "bytes": 315543,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0248.png",
+      "film_index": 248,
+      "frame": 859,
+      "sha256": "b5d91c2f6c4db41f79e1a0e9a4e929c7cd0b6d94c05f5b426d8bf4a447e69965",
+      "wall_s": 17.15
+    },
+    {
+      "bytes": 316107,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0249.png",
+      "film_index": 249,
+      "frame": 861,
+      "sha256": "90b0bee1a379fb4ead506fe4e64754865a1ab8cdbb8a0218d8ad20e7a2d97cce",
+      "wall_s": 16.798
+    },
+    {
+      "bytes": 315830,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0250.png",
+      "film_index": 250,
+      "frame": 863,
+      "sha256": "ec45e5b7bff64753da3fe44c9b5ed9b3f61d4d0531b9155bbc75af4c55fb413b",
+      "wall_s": 16.965
+    },
+    {
+      "bytes": 315816,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0251.png",
+      "film_index": 251,
+      "frame": 865,
+      "sha256": "8469c526346e3cd641c5b773de38b7f6bd2658124c3c4ac36600f35871013e96",
+      "wall_s": 17.613
+    },
+    {
+      "bytes": 316528,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0252.png",
+      "film_index": 252,
+      "frame": 866,
+      "sha256": "63dd5893ecdc6d003e8b4fb4bb77d9718ad4db26741fe46968ae2f524e59e07f",
+      "wall_s": 17.977
+    },
+    {
+      "bytes": 321573,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0253.png",
+      "film_index": 253,
+      "frame": 869,
+      "sha256": "3a23a8699c118c77a5562fa21fa8655c77cddf3f85c56cf366e598543715fd44",
+      "wall_s": 17.014
+    },
+    {
+      "bytes": 324735,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0254.png",
+      "film_index": 254,
+      "frame": 871,
+      "sha256": "0eef1f07647961c97e49439f9741676ee055e5459774a2102cc560822378fb58",
+      "wall_s": 17.054
+    },
+    {
+      "bytes": 327326,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0255.png",
+      "film_index": 255,
+      "frame": 874,
+      "sha256": "5ed48158b6699fd4294571c35af40ab844413a721ccd80ba5172a5fac142b9f2",
+      "wall_s": 17.825
+    },
+    {
+      "bytes": 327113,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0256.png",
+      "film_index": 256,
+      "frame": 877,
+      "sha256": "b4136267fd8cf590a01d0ef0335691900670c0292136ca0d5776d7e8364e144b",
+      "wall_s": 17.353
+    },
+    {
+      "bytes": 326978,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0257.png",
+      "film_index": 257,
+      "frame": 879,
+      "sha256": "296da9a13b777198cba9575605e10a697311f67c6f0ef4b6af7c55cba9430aef",
+      "wall_s": 16.753
+    },
+    {
+      "bytes": 326017,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0258.png",
+      "film_index": 258,
+      "frame": 882,
+      "sha256": "d240d65b3630c9dc120d3a1f54872708322620ed9084d5929007057586bad0c3",
+      "wall_s": 17.661
+    },
+    {
+      "bytes": 327482,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0259.png",
+      "film_index": 259,
+      "frame": 885,
+      "sha256": "9bf50e4b683d36b976016bfcc39d9f3e7fc1841237d9b7e1b3bf8104dff8048a",
+      "wall_s": 16.171
+    },
+    {
+      "bytes": 329054,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0260.png",
+      "film_index": 260,
+      "frame": 887,
+      "sha256": "e029193fb16f7438040f3ecdcf9d561b80cfd7fb19f45739dbed4783be735a25",
+      "wall_s": 16.865
+    },
+    {
+      "bytes": 331985,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0261.png",
+      "film_index": 261,
+      "frame": 890,
+      "sha256": "c886cb60eb6b804f77c77cdc2b20c9dba95a619343b0645ff7d3239e80536d56",
+      "wall_s": 17.231
+    },
+    {
+      "bytes": 334462,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0262.png",
+      "film_index": 262,
+      "frame": 893,
+      "sha256": "ccfcd9523a6fb0bf01373896401d57e2845bec3d43f5365e0379f71b048fbb74",
+      "wall_s": 17.89
+    },
+    {
+      "bytes": 335521,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0263.png",
+      "film_index": 263,
+      "frame": 896,
+      "sha256": "3755de5300339e0c7b2b9e1a61479932d9bb88e20318e8e8349d56fc5fb9c29e",
+      "wall_s": 17.204
+    },
+    {
+      "bytes": 336012,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0264.png",
+      "film_index": 264,
+      "frame": 898,
+      "sha256": "8c00a935968ad6c495a7c732c934e3ea9833bfb6af7b732bc249a1a57cef36dc",
+      "wall_s": 19.58
+    },
+    {
+      "bytes": 336324,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0265.png",
+      "film_index": 265,
+      "frame": 901,
+      "sha256": "29001aeaae2f2e33925b186d16ad2afd4fa100da2fc483c0773600668235011a",
+      "wall_s": 19.947
+    },
+    {
+      "bytes": 336235,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0266.png",
+      "film_index": 266,
+      "frame": 904,
+      "sha256": "2a06a639f8b7360bf0fa8845d894d353b4b188114399a38f6732df105ec1e231",
+      "wall_s": 19.399
+    },
+    {
+      "bytes": 336237,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0267.png",
+      "film_index": 267,
+      "frame": 906,
+      "sha256": "196b4e19284ba4d5508a96b854494069d6fd41611eca7aea3760507c67fe6bec",
+      "wall_s": 18.393
+    },
+    {
+      "bytes": 335855,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0268.png",
+      "film_index": 268,
+      "frame": 909,
+      "sha256": "2476e882ad6a980fa7d99071108343602d7e861cb3ee671ae8c37d6b762b7810",
+      "wall_s": 20.337
+    },
+    {
+      "bytes": 335637,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0269.png",
+      "film_index": 269,
+      "frame": 912,
+      "sha256": "d5c00f1593d0d1fbc3caf134a48295d85ac9a457fcf63d27b1d64088493ec8c8",
+      "wall_s": 21.175
+    },
+    {
+      "bytes": 336073,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0270.png",
+      "film_index": 270,
+      "frame": 914,
+      "sha256": "26deb663c64cd97ab0fac33f526705fcc14127ce915a22c91b7f3034c9c92b66",
+      "wall_s": 20.071
+    },
+    {
+      "bytes": 335711,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0271.png",
+      "film_index": 271,
+      "frame": 917,
+      "sha256": "4306556267b533b742d45b183779012b10eac7141b1a3e8d908cd79b1493ce28",
+      "wall_s": 20.159
+    },
+    {
+      "bytes": 335437,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0272.png",
+      "film_index": 272,
+      "frame": 920,
+      "sha256": "6d91f0bc13c8cfd3cf7fa3fa7fa57a875e4d3ba993c5d18b8d19b74996351d7a",
+      "wall_s": 20.562
+    },
+    {
+      "bytes": 335324,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0273.png",
+      "film_index": 273,
+      "frame": 922,
+      "sha256": "3bca086e4f8017635e5c64ec989e9813693da282ac96547e7aa81031adfc9790",
+      "wall_s": 20.188
+    },
+    {
+      "bytes": 335446,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0274.png",
+      "film_index": 274,
+      "frame": 925,
+      "sha256": "9aa1518d7956ec2522a2e6bb7382508aa78a76bba00ffed09def9ad219d1691b",
+      "wall_s": 19.843
+    },
+    {
+      "bytes": 335095,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0275.png",
+      "film_index": 275,
+      "frame": 928,
+      "sha256": "3d1406219d15b3956298a6dbaa99f8c4fae36740b2a551136260d597cf24ee81",
+      "wall_s": 20.14
+    },
+    {
+      "bytes": 334496,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0276.png",
+      "film_index": 276,
+      "frame": 930,
+      "sha256": "fec0f023e00d2d5d0236baeea77eb6c05f46863d0957acaf316e02c82a59d9cf",
+      "wall_s": 17.007
+    },
+    {
+      "bytes": 333661,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0277.png",
+      "film_index": 277,
+      "frame": 933,
+      "sha256": "0b7f3c224e872351e0efa3673d34e4ca3ff8675a0fccb11ef33022793d024140",
+      "wall_s": 16.887
+    },
+    {
+      "bytes": 333452,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0278.png",
+      "film_index": 278,
+      "frame": 936,
+      "sha256": "cd29009c95207b92ddda363794aa8894b4c920c5accd02948f57491cbce1d832",
+      "wall_s": 17.3
+    },
+    {
+      "bytes": 332833,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0279.png",
+      "film_index": 279,
+      "frame": 939,
+      "sha256": "b7a8b8518ba1dc0ea4d0c4e6d63151c39ae21d0569cf8786938d6d1315ece4c6",
+      "wall_s": 16.739
+    },
+    {
+      "bytes": 332507,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0280.png",
+      "film_index": 280,
+      "frame": 941,
+      "sha256": "615ae42a14de05ab84ea17a6f985e3c3eb96c972a336546ccac17ef5db44516e",
+      "wall_s": 17.29
+    },
+    {
+      "bytes": 332089,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0281.png",
+      "film_index": 281,
+      "frame": 944,
+      "sha256": "4ec3e4735d65981f41b9df469cd8e1397fdd4f2231c9b98155934e25a3edc0cb",
+      "wall_s": 17.013
+    },
+    {
+      "bytes": 331834,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0282.png",
+      "film_index": 282,
+      "frame": 947,
+      "sha256": "8debbff887258a964c8e37faf0a568e9231fd436253875dba74d2a3138312dc8",
+      "wall_s": 16.971
+    },
+    {
+      "bytes": 331726,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0283.png",
+      "film_index": 283,
+      "frame": 949,
+      "sha256": "9d93d138fe5a2b0179450c20e2b80cbdc334f2600a5a1d0444be3615630c68cc",
+      "wall_s": 15.628
+    },
+    {
+      "bytes": 331465,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0284.png",
+      "film_index": 284,
+      "frame": 952,
+      "sha256": "31dd257d62e5077264b2f28e200f5bf18270cd2024c51a84ea607ce18dddac09",
+      "wall_s": 17.039
+    },
+    {
+      "bytes": 331925,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0285.png",
+      "film_index": 285,
+      "frame": 955,
+      "sha256": "d2e6c0a1e9be4da939c1eb0894175d2ecbf1e7d5c8f2185f4c90db67dfc699cf",
+      "wall_s": 16.252
+    },
+    {
+      "bytes": 332104,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0286.png",
+      "film_index": 286,
+      "frame": 957,
+      "sha256": "a087e638873a4a9c408370e49030f372a172fe00207b27faa23d763bfbf00e42",
+      "wall_s": 16.922
+    },
+    {
+      "bytes": 332003,
+      "camera": "Yoshino II | Rooted garden perspective",
+      "file": "Yoshino-Open-Sky-0287.png",
+      "film_index": 287,
+      "frame": 960,
+      "sha256": "786ce0d42fc114e7d87a28ca4b4a4b611b349ae9ef46b5f26c4a914d4e111b2f",
+      "wall_s": 16.723
+    }
+  ],
+  "schema": "anuxeve.yoshino.open-sky-native-film.v3",
+  "scope": "One 18-second native editorial cut, 288 unique Blender-evaluated PNGs; no frame duplication/interpolation.",
+  "sha256": "a6def7efa02acd692a1483b1ad58a16e2d95983fbbe77ba06efcc433b74c1a0e",
+  "verified_batch_count": 48
+}
