@@ -1,0 +1,45 @@
+{
+  "approved_f484_idat_sha256": "03ca525c16c4c9b086fd69b68e4516c68207b9e7014354ca6647cf936697d545",
+  "approved_f484_sha256": "d33b6f3363ea0ab3437048fcdc483d6b485258a67d03dfab0d12319627bfac68",
+  "duration_s": 22.5,
+  "encoder_binary_sha256": {
+    "ffmpeg": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+    "ffprobe": "026397cbb06826b42acfaf121526b77b4b08645ef4dd394a43ac0d0b8233f5b1"
+  },
+  "fps": 16,
+  "guard_sha256": "37e059d1993e4891229a226e34496acda5d814b6bad858c668f0c3c5cbb7adc0",
+  "ordered_original_png_sha256": "2c6fd0f3245626657f2fffeaa97fe2e3b41a5d050c103a3e9937ad64c5c66bbe",
+  "output_bytes": 2288483,
+  "output_sha256": "7bd53fa87bb63f99cd27110093fdb77d3112f763284cf2534d2d29c97001898e",
+  "queue_sha256": "45fcf46e343bc351e348cad109728d1ab2cdbf8c9a550080462583e8ac16d04c",
+  "render_source_sha256": "5896cd4e1cbb6a35608199c02d84f713da7ff5d9db8b386e687e66530099ce69",
+  "scene_sha256": "fb6bb918c1dc1f1ceffcc068078d0830ee2fa83c31fea318b7ebc754a7d72012",
+  "schema": "anuxeve-maple-v5-native-film.v1",
+  "scope": "Additive authored native Blender scene playback. Exact samples, no frame interpolation, no original master or app claim.",
+  "size_px": [
+    312,
+    676
+  ],
+  "source_frame_range": [
+    1,
+    719,
+    2
+  ],
+  "unique_original_frames": 360,
+  "verification": {
+    "encode": {
+      "hold": null,
+      "min_host_kib": 8519656,
+      "peak_rss_kib": 108560,
+      "rc": 0,
+      "seconds": 3.909
+    },
+    "full_h264_decode": {
+      "hold": null,
+      "min_host_kib": 8609540,
+      "peak_rss_kib": 43268,
+      "rc": 0,
+      "seconds": 0.607
+    }
+  }
+}
