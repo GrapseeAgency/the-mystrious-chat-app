@@ -1,0 +1,50 @@
+{
+  "renderer": "Offline Skia Canvas2D from the exact embedded player engine, genuine authored 2.5D motion. No Blender launch or native retry, PC, device, app change or Git action.",
+  "format": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "pix_fmt": "yuvj420p",
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "672",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "28.000000"
+    }
+  },
+  "treeAreaOnly": [
+    502,
+    520,
+    19,
+    287
+  ],
+  "distinctTreeAreaDecodedFrames": 672,
+  "sourceFreshReplayHTMLByteIdentical": true,
+  "deliverables": [
+    {
+      "file": "Magnolia-A-Living-Profile.mp4",
+      "bytes": 3658904,
+      "sha256": "dae243241d59b96ae50a5ccbc082f3a3e723094317e46227ea1f75f90b19fab9"
+    },
+    {
+      "file": "Magnolia-A-Living-Profile.html",
+      "bytes": 591428,
+      "sha256": "2fb762e6af97eba1dd8e643ed42e30538eb66dc33b25e4287557a570c240202f"
+    },
+    {
+      "file": "Magnolia-A-Living-Profile-SOURCE.zip",
+      "bytes": 429172,
+      "sha256": "86a24f4d76af1c2b66a800ea01a7837ce7757622ef052f87429386a9c1e17db4"
+    }
+  ],
+  "masterUnchangedSHA256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7"
+}

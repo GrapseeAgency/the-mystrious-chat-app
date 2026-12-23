@@ -1,0 +1,2 @@
+# Wisteria 3D lifecycle study
+Reassemble the exact offline viewer in lexicographic order: `cat Wisteria-3D-Lifecycle-Offline-Viewer.zip.part-* > Wisteria-3D-Lifecycle-Offline-Viewer.zip`. SHA-256 `80ea0fa7f1a0ff974e3aaf8dfdeb2d474fec04f0afa2e0c43f6031c38dbe11a9` (15,537,505 bytes). Unzip and open index.html offline. Included archive README specifies exact published source pins. The recorder and original donor JSON are included separately. Discrete nursery/training/mature age cuts, continuous authored mature seasons, no native f726 full canopy or production claim.
