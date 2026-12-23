@@ -1,0 +1,14 @@
+{
+  "frame": 1382,
+  "source_sha256": "8261639dea8499390d9a2de2b04109e5b2cb45891a07164632e462376375f203",
+  "exact_archive_sha256": "d09c9958de19ba4842e87d24b9b72fe12c700fae1dacc66d70bdd464ef8e28bf",
+  "counts": {
+    "original_direct": 2027,
+    "original_instanced": 30126,
+    "evaluated_original_prototypes": 1682,
+    "original_triangle_instances": 1491889746,
+    "indexed_original_bloom_occurrences": 24307
+  },
+  "scope": "Native viewport archive custody against supplied trusted digest only; no matched render or device proof",
+  "preview_draw_available": false
+}
