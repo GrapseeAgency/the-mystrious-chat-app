@@ -1,0 +1,2 @@
+# Magnolia native editable checkpoint v2b
+`cat Magnolia-Native-Living-Wood-v2b.blend.part-* > Magnolia-Native-Living-Wood-v2b.blend` in lexical order. Exact bytes 33,204,875; SHA256 6f94bcfe777788893ce60296ad89d47912f8b7e2cd4b62fdbb17a262bf5e890b. Verified native author and 11-date reopen; actual f357 rendered, art review requires fuller flowers and more natural garden. Source ZIP contains exact author/guard/inputs. Not final; original R10 is untouched.

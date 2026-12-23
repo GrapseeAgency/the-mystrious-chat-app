@@ -1,0 +1,76 @@
+{
+  "blender_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "guards": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 90000000,
+    "socket_eperm_proofs": 3
+  },
+  "mode": "author",
+  "native_wall_seconds": 20.808,
+  "outputs": {
+    "Yoshino-One-Root-Many-Springs-Garden-Light.blend": {
+      "bytes": 13835426,
+      "sha256": "04e5c04c32d94966ad3c625e76d1721eca5401344bffda96653df6a5fa4eeb0f"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 426680,
+  "raw_native_log_bytes": 6903,
+  "result": "success",
+  "rss_early_stop_kib": 2424832,
+  "schema": "anuxeve.yoshino.native-slot.v2",
+  "scope": "Garden Light V2b only (IDProperty label fix). No estimate of original R11 parity or native app. Separate visual gate.",
+  "source_scripts": {
+    "yoshino_author.py": "95c8ae285e980869ef1ce3a1ac5a200b0c5924c0b2da2e9c56576e949c9fb094",
+    "yoshino_beauty.py": "324d98fc5a4d2575e4645501a905f26efb3b903ec2ab0f9f31710e1ac1c9fe40",
+    "yoshino_garden_v2.py": "22853cb4e276abb15c18872270880c3c745a0549d8c0878c7669373ee75726a7",
+    "yoshino_inputs.py": "a8c8e2aac0e93d32640d848a1925a406e5ef6a3107145692b03e1f8f351cd5a3",
+    "yoshino_nodes.py": "8305100c3f0e8c414223e824839b41aae07ee0486c13f93e28e295f5fbd1a9cd"
+  },
+  "source_unchanged": true,
+  "verified_inputs": {
+    "Yoshino-Compiled.gz": {
+      "bytes": 2953138,
+      "sha256": "a02c9f9b3f23b84537725bea7940d99b1e5db75984b018c80270434df73b2420"
+    },
+    "Yoshino-R10-Profile-f1382.meshzip": {
+      "bytes": 86794357,
+      "sha256": "d09c9958de19ba4842e87d24b9b72fe12c700fae1dacc66d70bdd464ef8e28bf"
+    },
+    "Yoshino-R11-Detached-Closed-Bud-and-Corymb.glb": {
+      "bytes": 201068,
+      "sha256": "1071cf7c271644dd5a78329c33dee79c349be289d8ef95a604d37fec9b49c85d"
+    },
+    "Yoshino-R11-saved-adult-station-columns.bin.gz": {
+      "bytes": 2385711,
+      "sha256": "f72a912221d10ab5e078155118bdb32e04ea655c749e0b0d0bb50b4e8a75a1a0"
+    },
+    "yoshino_author.py": {
+      "bytes": 26585,
+      "sha256": "95c8ae285e980869ef1ce3a1ac5a200b0c5924c0b2da2e9c56576e949c9fb094"
+    },
+    "yoshino_beauty.py": {
+      "bytes": 5066,
+      "sha256": "324d98fc5a4d2575e4645501a905f26efb3b903ec2ab0f9f31710e1ac1c9fe40"
+    },
+    "yoshino_garden_v2.py": {
+      "bytes": 17283,
+      "sha256": "22853cb4e276abb15c18872270880c3c745a0549d8c0878c7669373ee75726a7"
+    },
+    "yoshino_inputs.py": {
+      "bytes": 5455,
+      "sha256": "a8c8e2aac0e93d32640d848a1925a406e5ef6a3107145692b03e1f8f351cd5a3"
+    },
+    "yoshino_nodes.py": {
+      "bytes": 8804,
+      "sha256": "8305100c3f0e8c414223e824839b41aae07ee0486c13f93e28e295f5fbd1a9cd"
+    }
+  },
+  "version": "4.3.2 SHA-pinned signed Debian Blender"
+}

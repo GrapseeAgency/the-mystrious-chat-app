@@ -1,0 +1,201 @@
+{
+  "schema": "anuxeve.magnolia.native-edition.authoring.v1",
+  "original_unchanged_master_expected_sha256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+  "scaffold_sha256": "c6336687ddac7988ac688f22480ff7727225f5a58bef43ed8c1ea30ed38fc26b",
+  "nativeRuntime": "4.3.2",
+  "nativeBuildHash": "32f5fdce0a0a",
+  "authoredScene": "Magnolia \u00d7 soulangeana \u2013 Living wood | Native edition",
+  "activeCamera": "CAM \u2022 Grove portrait / original-view orientation and continuo",
+  "scaffold": {
+    "growthKeyframes": [
+      1,
+      13,
+      27,
+      40,
+      57,
+      77,
+      98,
+      121,
+      142,
+      163,
+      186,
+      211,
+      229,
+      249,
+      263,
+      281
+    ],
+    "centerline3DSeatMaximumErrorMeters": 0,
+    "axisCount": 805,
+    "sourceAxes": 114,
+    "heightMetersByKeyframe": {
+      "1": 0.10363,
+      "13": 0.13593,
+      "27": 0.20963,
+      "40": 0.24673,
+      "57": 0.32654,
+      "77": 0.96147,
+      "98": 2.38956,
+      "121": 4.20452,
+      "142": 4.99666,
+      "163": 5.44587,
+      "186": 6.3953,
+      "211": 7.48982,
+      "229": 8.10047,
+      "249": 8.36094,
+      "263": 8.36222,
+      "281": 8.36222
+    },
+    "matureBounds": [
+      [
+        -5.090400693251263,
+        -3.8997908202815177,
+        0.0
+      ],
+      [
+        2.9646692612995387,
+        1.6476866435906752,
+        8.36221923726976
+      ]
+    ],
+    "woodVertices": 40159,
+    "organPointsByType": {
+      "first laminae": 4,
+      "young foliage": 35,
+      "mature foliage 0": 1402,
+      "mature foliage 1": 1408,
+      "crown-age flush": 72,
+      "resting spring flower bud": 450,
+      "flower cohort 1": 112,
+      "next winter flower buds": 558,
+      "mature foliage 2": 1407,
+      "flower cohort 0": 112,
+      "released tepals": 224,
+      "flower cohort 2": 114,
+      "flower cohort 3": 112,
+      "aggregate follicles": 22,
+      "vegetative bud pair": 150
+    },
+    "totalOrganPoints": 6182,
+    "shapeKeyCoordinateBytes": 8897472
+  },
+  "organGroups": [
+    {
+      "group": "first laminae",
+      "stations": 4,
+      "prototype": "First nursery blade \u2022 actual thickness and midrib",
+      "prototypeFaces": 616,
+      "dropMotion": true
+    },
+    {
+      "group": "young foliage",
+      "stations": 35,
+      "prototype": "First nursery blade \u2022 actual thickness and midrib",
+      "prototypeFaces": 616,
+      "dropMotion": true
+    },
+    {
+      "group": "mature foliage 0",
+      "stations": 1402,
+      "prototype": "Leaf 1 \u2022 alternate obovate blade with folded-release shape",
+      "prototypeFaces": 616,
+      "dropMotion": true
+    },
+    {
+      "group": "mature foliage 1",
+      "stations": 1408,
+      "prototype": "Leaf 2 \u2022 alternate obovate blade with folded-release shape",
+      "prototypeFaces": 616,
+      "dropMotion": true
+    },
+    {
+      "group": "crown-age flush",
+      "stations": 72,
+      "prototype": "First nursery blade \u2022 actual thickness and midrib",
+      "prototypeFaces": 616,
+      "dropMotion": true
+    },
+    {
+      "group": "resting spring flower bud",
+      "stations": 450,
+      "prototype": "Terminal flower bud \u2022 fuzzy winter casing",
+      "prototypeFaces": 652,
+      "dropMotion": false
+    },
+    {
+      "group": "flower cohort 1",
+      "stations": 112,
+      "prototype": "Saucer cohort 2 \u2022 nine individually curved tepals",
+      "prototypeFaces": 2812,
+      "dropMotion": false
+    },
+    {
+      "group": "next winter flower buds",
+      "stations": 558,
+      "prototype": "Terminal flower bud \u2022 fuzzy winter casing",
+      "prototypeFaces": 652,
+      "dropMotion": false
+    },
+    {
+      "group": "mature foliage 2",
+      "stations": 1407,
+      "prototype": "Leaf 3 \u2022 alternate obovate blade with folded-release shape",
+      "prototypeFaces": 616,
+      "dropMotion": true
+    },
+    {
+      "group": "flower cohort 0",
+      "stations": 112,
+      "prototype": "Saucer cohort 1 \u2022 nine individually curved tepals",
+      "prototypeFaces": 2812,
+      "dropMotion": false
+    },
+    {
+      "group": "released tepals",
+      "stations": 224,
+      "prototype": "Dropped fleshy tepal \u2022 true 3D curved mesh",
+      "prototypeFaces": 54,
+      "dropMotion": true
+    },
+    {
+      "group": "flower cohort 2",
+      "stations": 114,
+      "prototype": "Saucer cohort 3 \u2022 nine individually curved tepals",
+      "prototypeFaces": 2812,
+      "dropMotion": false
+    },
+    {
+      "group": "flower cohort 3",
+      "stations": 112,
+      "prototype": "Saucer cohort 4 \u2022 nine individually curved tepals",
+      "prototypeFaces": 2812,
+      "dropMotion": false
+    },
+    {
+      "group": "aggregate follicles",
+      "stations": 22,
+      "prototype": "Maturing aggregate \u2022 small joined follicles",
+      "prototypeFaces": 1716,
+      "dropMotion": false
+    },
+    {
+      "group": "vegetative bud pair",
+      "stations": 150,
+      "prototype": "Vegetative eye \u2022 small and pointed",
+      "prototypeFaces": 317,
+      "dropMotion": false
+    }
+  ],
+  "meshes": 33,
+  "objects": 40,
+  "nodeGroups": 16,
+  "meshVertices": 224730,
+  "meshFaces": 182290,
+  "textureImagesExternal": 0,
+  "blenderAuthorPeakRssKiBBeforeSave": 403552,
+  "rendered": false,
+  "nativeBlendBytes": 33204875,
+  "nativeBlendSHA256": "6f94bcfe777788893ce60296ad89d47912f8b7e2cd4b62fdbb17a262bf5e890b",
+  "authorPeakRssKiB": 403808,
+  "elapsedSeconds": 30.787
+}

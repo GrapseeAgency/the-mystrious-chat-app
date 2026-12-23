@@ -1,0 +1,2 @@
+# Yoshino Garden Light v2b editable native checkpoint
+Concatenate the ordered parts: `cat Yoshino-One-Root-Many-Springs-Garden-Light-v2b.blend.part-* > Yoshino-One-Root-Many-Springs-Garden-Light-v2b.blend`. Exact 13,835,426 bytes, SHA256 04e5c04c32d94966ad3c625e76d1721eca5401344bffda96653df6a5fa4eeb0f. Source ZIP includes additive author code; actual 3 native beauty frames rendered. Art refinement remains open, not final movie. Original master unchanged.

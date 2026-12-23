@@ -1,0 +1,280 @@
+{
+  "inputSHA256": "6f94bcfe777788893ce60296ad89d47912f8b7e2cd4b62fdbb17a262bf5e890b",
+  "camera": "CAM \u2022 Grove portrait / original-view orientation and continuo",
+  "checkedFrames": [
+    {
+      "sceneFrame": 40,
+      "woodHeightM": 0.246963,
+      "woodLowestM": -0.003098,
+      "woodVertices": 3266,
+      "originalSupportOrdinalsPresent": true,
+      "woodViewportNDC": [
+        0.489782,
+        0.24964,
+        0.606634,
+        0.657966
+      ],
+      "stageOrganInstances": {
+        "first laminae": 4
+      },
+      "aboveGroundInstances": {}
+    },
+    {
+      "sceneFrame": 142,
+      "woodHeightM": 4.996535,
+      "woodLowestM": -0.022942,
+      "woodVertices": 9149,
+      "originalSupportOrdinalsPresent": true,
+      "woodViewportNDC": [
+        0.396064,
+        0.202334,
+        0.639274,
+        0.872398
+      ],
+      "stageOrganInstances": {
+        "young foliage": 35,
+        "crown-age flush": 4
+      },
+      "aboveGroundInstances": {
+        "young foliage": 35,
+        "crown-age flush": 4
+      }
+    },
+    {
+      "sceneFrame": 242,
+      "woodHeightM": 8.276923,
+      "woodLowestM": -0.076388,
+      "woodVertices": 40159,
+      "originalSupportOrdinalsPresent": true,
+      "woodViewportNDC": [
+        0.319532,
+        0.27003,
+        0.794731,
+        0.772353
+      ],
+      "stageOrganInstances": {
+        "crown-age flush": 72,
+        "resting spring flower bud": 334
+      },
+      "aboveGroundInstances": {
+        "crown-age flush": 68,
+        "resting spring flower bud": 334
+      }
+    },
+    {
+      "sceneFrame": 278,
+      "woodHeightM": 8.368545,
+      "woodLowestM": -0.078064,
+      "woodVertices": 40159,
+      "originalSupportOrdinalsPresent": true,
+      "woodViewportNDC": [
+        0.171592,
+        0.281552,
+        0.899198,
+        0.752809
+      ],
+      "stageOrganInstances": {
+        "resting spring flower bud": 450
+      },
+      "aboveGroundInstances": {
+        "resting spring flower bud": 450
+      }
+    },
+    {
+      "sceneFrame": 324,
+      "woodHeightM": 8.370224,
+      "woodLowestM": -0.078064,
+      "woodVertices": 40159,
+      "originalSupportOrdinalsPresent": true,
+      "woodViewportNDC": [
+        0.14015,
+        0.282866,
+        0.896152,
+        0.748802
+      ],
+      "stageOrganInstances": {
+        "resting spring flower bud": 338,
+        "flower cohort 1": 112,
+        "flower cohort 0": 112,
+        "flower cohort 2": 114,
+        "flower cohort 3": 112
+      },
+      "aboveGroundInstances": {
+        "resting spring flower bud": 338,
+        "flower cohort 1": 112,
+        "flower cohort 0": 112,
+        "flower cohort 2": 114,
+        "flower cohort 3": 112
+      }
+    },
+    {
+      "sceneFrame": 357,
+      "woodHeightM": 8.367182,
+      "woodLowestM": -0.078064,
+      "woodVertices": 40159,
+      "originalSupportOrdinalsPresent": true,
+      "woodViewportNDC": [
+        0.149299,
+        0.283373,
+        0.895815,
+        0.746818
+      ],
+      "stageOrganInstances": {
+        "flower cohort 1": 112,
+        "flower cohort 0": 112,
+        "flower cohort 2": 114,
+        "flower cohort 3": 112
+      },
+      "aboveGroundInstances": {
+        "flower cohort 1": 112,
+        "flower cohort 0": 112,
+        "flower cohort 2": 114,
+        "flower cohort 3": 112
+      }
+    },
+    {
+      "sceneFrame": 406,
+      "woodHeightM": 8.369813,
+      "woodLowestM": -0.078064,
+      "woodVertices": 40159,
+      "originalSupportOrdinalsPresent": true,
+      "woodViewportNDC": [
+        0.138877,
+        0.284001,
+        0.888173,
+        0.745137
+      ],
+      "stageOrganInstances": {
+        "mature foliage 0": 357,
+        "mature foliage 1": 317,
+        "flower cohort 1": 59,
+        "mature foliage 2": 336,
+        "released tepals": 224,
+        "flower cohort 2": 114,
+        "flower cohort 3": 112,
+        "aggregate follicles": 22
+      },
+      "aboveGroundInstances": {
+        "mature foliage 0": 357,
+        "mature foliage 1": 317,
+        "flower cohort 1": 59,
+        "mature foliage 2": 336,
+        "released tepals": 153,
+        "flower cohort 2": 114,
+        "flower cohort 3": 112,
+        "aggregate follicles": 22
+      }
+    },
+    {
+      "sceneFrame": 473,
+      "woodHeightM": 8.361099,
+      "woodLowestM": -0.078064,
+      "woodVertices": 40159,
+      "originalSupportOrdinalsPresent": true,
+      "woodViewportNDC": [
+        0.140284,
+        0.284658,
+        0.886725,
+        0.743459
+      ],
+      "stageOrganInstances": {
+        "mature foliage 0": 1402,
+        "mature foliage 1": 1408,
+        "mature foliage 2": 1407,
+        "released tepals": 5,
+        "aggregate follicles": 22
+      },
+      "aboveGroundInstances": {
+        "mature foliage 0": 1402,
+        "mature foliage 1": 1408,
+        "mature foliage 2": 1407,
+        "aggregate follicles": 22
+      }
+    },
+    {
+      "sceneFrame": 553,
+      "woodHeightM": 8.360096,
+      "woodLowestM": -0.078064,
+      "woodVertices": 40159,
+      "originalSupportOrdinalsPresent": true,
+      "woodViewportNDC": [
+        0.146379,
+        0.285177,
+        0.891222,
+        0.743231
+      ],
+      "stageOrganInstances": {
+        "mature foliage 0": 1402,
+        "mature foliage 1": 1408,
+        "next winter flower buds": 558,
+        "mature foliage 2": 1407,
+        "aggregate follicles": 22,
+        "vegetative bud pair": 150
+      },
+      "aboveGroundInstances": {
+        "mature foliage 0": 1402,
+        "mature foliage 1": 1408,
+        "next winter flower buds": 558,
+        "mature foliage 2": 1407,
+        "aggregate follicles": 22,
+        "vegetative bud pair": 150
+      }
+    },
+    {
+      "sceneFrame": 603,
+      "woodHeightM": 8.369755,
+      "woodLowestM": -0.078064,
+      "woodVertices": 40159,
+      "originalSupportOrdinalsPresent": true,
+      "woodViewportNDC": [
+        0.154017,
+        0.285365,
+        0.899536,
+        0.743977
+      ],
+      "stageOrganInstances": {
+        "mature foliage 0": 1402,
+        "mature foliage 1": 1406,
+        "next winter flower buds": 558,
+        "mature foliage 2": 1407,
+        "vegetative bud pair": 150
+      },
+      "aboveGroundInstances": {
+        "mature foliage 0": 1255,
+        "mature foliage 1": 1239,
+        "next winter flower buds": 558,
+        "mature foliage 2": 1255,
+        "vegetative bud pair": 150
+      }
+    },
+    {
+      "sceneFrame": 655,
+      "woodHeightM": 8.364002,
+      "woodLowestM": -0.078064,
+      "woodVertices": 40159,
+      "originalSupportOrdinalsPresent": true,
+      "woodViewportNDC": [
+        0.139198,
+        0.285453,
+        0.896311,
+        0.743844
+      ],
+      "stageOrganInstances": {
+        "mature foliage 0": 729,
+        "mature foliage 1": 754,
+        "next winter flower buds": 558,
+        "mature foliage 2": 738,
+        "vegetative bud pair": 150
+      },
+      "aboveGroundInstances": {
+        "next winter flower buds": 558,
+        "vegetative bud pair": 150
+      }
+    }
+  ],
+  "noSave": true,
+  "noRender": true,
+  "allNodeInstancesAreNative": true,
+  "RSSPeakKiB": 327988,
+  "elapsedSec": 1.712
+}
