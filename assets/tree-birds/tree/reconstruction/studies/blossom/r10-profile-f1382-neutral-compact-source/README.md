@@ -1,0 +1,6 @@
+# Yoshino f1382 fixed-view neutral source checkpoint
+Derived only from the immutable [original geometry archive](../r10-profile-f1382-exact-capture) published at 723777515ec925d702f39690f84da8d1012b0792. Run `python join_packets.py NEW_DIRECTORY` to reconstruct the two exact packets from the adjacent parts. The compact packet holds 39,898 original triangles and 12,580 occurrences; 3,149,876 bytes. The fixed-view stream is 1,533,738 bytes and preserves original IDs and material slot links.
+ 
+The independent neutral software raster comparison at a fitted 390×844 lens matched all 329,160 source ID/D24 depth samples, 19,199 covered centers and zero differences. Digest e3cf761beeb6456b2bcbac3626511cb9556ecf22ac7879094c04b94f726deac9. This is a two-sided opaque fixed-view study, not native shading, motion, orbit, production app integration or device verification. No original tree source replaced.
+ 
+Reproduce with the published original joined archive and the included Python sources: `f1382_compact_selection.py`, `f1382_neutral_id_depth.py`, `f1382_window_stream.py`. The receipts describe the actual materialized packets. The target gallery remains disabled pending renderer-specific comparison.

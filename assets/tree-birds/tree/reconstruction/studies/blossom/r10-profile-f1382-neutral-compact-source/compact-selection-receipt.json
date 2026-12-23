@@ -1,0 +1,20 @@
+{
+  "previous_exact_nearest_source_controls_retained": 4,
+  "raw_baseline_living_triangle_instances": 1489119180,
+  "retained_original_triangles": 39898,
+  "retained_original_actors": 12580,
+  "all_model_depth_bound_samples_match": true,
+  "model_guaranteed_covered_samples": 18216,
+  "draw_source_pack_sha256": "6f8a3c6cd87ee645d3c8239e8bc9d37f81fe25c44462cc6373749e9128651d8a",
+  "draw_source_pack_bytes": 3149876,
+  "compressed_encoding": "gzip6/mtime0/zlib 1.4",
+  "work": {
+    "barrier_triangle_envelopes": 32705091,
+    "barrier_find_sample_pairs": 838711,
+    "retain_triangle_envelopes": 32705091,
+    "retain_find_sample_pairs": 838711
+  },
+  "no_image_or_viewer_output": true,
+  "app_preview_eligible": false,
+  "archive_sha256": "d09c9958de19ba4842e87d24b9b72fe12c700fae1dacc66d70bdd464ef8e28bf"
+}

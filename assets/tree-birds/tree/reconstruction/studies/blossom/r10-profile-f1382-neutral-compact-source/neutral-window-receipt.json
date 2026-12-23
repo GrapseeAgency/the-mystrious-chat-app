@@ -1,0 +1,17 @@
+{
+  "frame": 1382,
+  "raster": [
+    390,
+    844
+  ],
+  "triangles": 39898,
+  "native_material_slot_links": 15484,
+  "prepared_source_bytes": 1533738,
+  "prepared_source_sha256": "42ba0fe9d072445c4bb202c30f522c5defce1fbb1b585326c12a19a4777798a9",
+  "reference_implementation_sha256": "81505f81787d4f67de1843b57b0063659b411d326c8b13df1cc0ba53b5a22c7a",
+  "original_compact_sha256": "6f8a3c6cd87ee645d3c8239e8bc9d37f81fe25c44462cc6373749e9128651d8a",
+  "readback_ID_depth_sha256": "e3cf761beeb6456b2bcbac3626511cb9556ecf22ac7879094c04b94f726deac9",
+  "bytes_written": true,
+  "production_preview_eligible": false,
+  "colors_or_native_app_verified": false
+}

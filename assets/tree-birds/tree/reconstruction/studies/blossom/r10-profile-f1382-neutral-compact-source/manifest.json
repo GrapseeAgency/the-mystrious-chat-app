@@ -1,0 +1,52 @@
+{
+  "schema": "yoshino-f1382-neutral-source-parts-v1",
+  "frame": 1382,
+  "canonical_archive_sha256": "d09c9958de19ba4842e87d24b9b72fe12c700fae1dacc66d70bdd464ef8e28bf",
+  "canonical_capture_commit": "723777515ec925d702f39690f84da8d1012b0792",
+  "packets": [
+    {
+      "name": "Yoshino-f1382-conservative-opaque-source.pack",
+      "sha256": "6f8a3c6cd87ee645d3c8239e8bc9d37f81fe25c44462cc6373749e9128651d8a",
+      "bytes": 3149876,
+      "parts": [
+        {
+          "name": "Yoshino-f1382-conservative-opaque-source.pack.00-31c68a506bb83e406561248f8beb7e24a7110f490d9d9eedd7aa87f53ea43722.part",
+          "offset": 0,
+          "sha256": "31c68a506bb83e406561248f8beb7e24a7110f490d9d9eedd7aa87f53ea43722",
+          "bytes": 1228800
+        },
+        {
+          "name": "Yoshino-f1382-conservative-opaque-source.pack.01-5c43048f99111331786a1b084a199b4ac6bf7954c782d84dd09f160c46bcb7fe.part",
+          "offset": 1228800,
+          "sha256": "5c43048f99111331786a1b084a199b4ac6bf7954c782d84dd09f160c46bcb7fe",
+          "bytes": 1228800
+        },
+        {
+          "name": "Yoshino-f1382-conservative-opaque-source.pack.02-26dfe6f252c21171f63294824fa56bb8be45bb8ae9f5937e7be9cf89eb5238c7.part",
+          "offset": 2457600,
+          "sha256": "26dfe6f252c21171f63294824fa56bb8be45bb8ae9f5937e7be9cf89eb5238c7",
+          "bytes": 692276
+        }
+      ]
+    },
+    {
+      "name": "Yoshino-f1382-neutral-window.pack",
+      "sha256": "42ba0fe9d072445c4bb202c30f522c5defce1fbb1b585326c12a19a4777798a9",
+      "bytes": 1533738,
+      "parts": [
+        {
+          "name": "Yoshino-f1382-neutral-window.pack.00-3cc99ac8f4325ff7cf4f8e85df0c88467e282c26cd72e161ed2ed2bace9b4de1.part",
+          "offset": 0,
+          "sha256": "3cc99ac8f4325ff7cf4f8e85df0c88467e282c26cd72e161ed2ed2bace9b4de1",
+          "bytes": 1228800
+        },
+        {
+          "name": "Yoshino-f1382-neutral-window.pack.01-cf95b5a988f1cbf73dad57aad7496f5bd4ae32fc64a3c555c2d6a905e7313f39.part",
+          "offset": 1228800,
+          "sha256": "cf95b5a988f1cbf73dad57aad7496f5bd4ae32fc64a3c555c2d6a905e7313f39",
+          "bytes": 304938
+        }
+      ]
+    }
+  ]
+}
