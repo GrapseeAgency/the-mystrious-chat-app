@@ -1,0 +1,76 @@
+{
+  "schema": "wisteria.f726-fixed-original-camera-witness.v1",
+  "master_sha256": "89393149a79ca64866d43ec2093e9635107fb79ef039792d911e3398063335a5",
+  "frame": 726,
+  "scene": "Ochiba • Japanese wisteria",
+  "original_markers": [
+    "Bloom",
+    "Noda canopy"
+  ],
+  "original_camera": "20 · Wisteria | full specimen",
+  "stored_camera": {
+    "cam_ortho_scale": 6.3379998207092285,
+    "cam_type": 1,
+    "clip_start": 0.10000000149011612,
+    "clip_end": 200.0,
+    "shift_xy": [
+      0.0,
+      0.0
+    ]
+  },
+  "stored_camera_loc": [
+    -1.1239999532699585,
+    -14.473104476928711,
+    4.79796028137207
+  ],
+  "stored_camera_euler": [
+    1.4311699867248535,
+    -0.0,
+    0.0
+  ],
+  "stored_raster": [
+    768,
+    1366
+  ],
+  "stored_pixel_aspect": [
+    1.0,
+    1.0
+  ],
+  "matching_evaluated_f832_projection_reference": [
+    0.5612640976905823,
+    0.0,
+    0.0,
+    -0.0,
+    0.0,
+    0.31555694341659546,
+    0.0,
+    -0.0,
+    0.0,
+    0.0,
+    -0.010005002841353416,
+    -1.0010005235671997,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "matching_evaluated_f832_world_reference": [
+    1.0,
+    0.0,
+    0.0,
+    -1.1239999532699585,
+    0.0,
+    0.13917310535907745,
+    -0.9902680516242981,
+    -14.473104476928711,
+    0.0,
+    0.9902680516242981,
+    0.13917310535907745,
+    4.79796028137207,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "scope": "Static original camera only. No f726 live geometry, full framing or lighting claim."
+}

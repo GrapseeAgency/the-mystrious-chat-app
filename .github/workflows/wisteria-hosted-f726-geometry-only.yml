@@ -1,0 +1,57 @@
+name: Wisteria original f726 geometry only
+
+'on':
+  workflow_dispatch:
+    inputs:
+      confirm_geometry_only:
+        description: Export only original f726 geometry; no rendering or other frames.
+        required: true
+        default: false
+        type: boolean
+      approved_capture_reference:
+        description: Non-sensitive root review reference for this single capture.
+        required: true
+        type: string
+      approved_permit_expiry_epoch:
+        description: Exact independently approved permit expiration in Unix seconds.
+        required: true
+        type: string
+      approved_permit_sha256:
+        description: Independently reviewed literal fixed permit SHA-256.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  geometry:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.run_attempt == '1' && inputs.confirm_geometry_only }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Read only the pinned capture source kit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: tools/tree-preview/wisteria-f726-hosted
+      - name: Prepare signed runtime, verify isolation, capture and independently audit
+        shell: bash
+        env:
+          CONFIRM_F726_ONLY: ${{ inputs.confirm_geometry_only }}
+          RUN_F726_APPROVAL_REF: ${{ inputs.approved_capture_reference }}
+          RUN_F726_PERMIT_EXPIRY: ${{ inputs.approved_permit_expiry_epoch }}
+          RUN_F726_EXPECTED_SHA: ${{ inputs.approved_permit_sha256 }}
+        run: bash tools/tree-preview/wisteria-f726-hosted/run_hosted_f726_once.sh
+      - name: Retain only the audited geometry package and receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wisteria-r10-f726-original-geometry
+          path: |
+            ${{ runner.temp }}/wisteria-f726-audited/Wisteria-R10-f726-exact-source.zip
+            ${{ runner.temp }}/wisteria-f726-audited/receipt.json
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
