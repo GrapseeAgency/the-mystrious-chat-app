@@ -1,0 +1,74 @@
+{
+  "exactV3ParentSHA256": "a4e63323d0e58881860d38b6d11a89f646c1f945c1e9a5aeeb465f356b1c2e86",
+  "exactOriginalR10ExpectedSHA256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7",
+  "preservedWoodAndStationRigCount": 16,
+  "preservedWoodAndStationRigBeforeAfterSHA256": "48cbe6c11a415aa5b41276be393b18923df4c275dfb66024fe1fa2f630df0390",
+  "editedCupPrototypes": [
+    {
+      "prototype": "Saucer cohort 1 \u2022 nine individually curved tepals",
+      "existingVertices": 3103,
+      "petalVerticesRetargeted": 2106,
+      "topologyChanged": false,
+      "closedBasisUnchanged": true
+    },
+    {
+      "prototype": "Saucer cohort 2 \u2022 nine individually curved tepals",
+      "existingVertices": 3103,
+      "petalVerticesRetargeted": 2106,
+      "topologyChanged": false,
+      "closedBasisUnchanged": true
+    },
+    {
+      "prototype": "Saucer cohort 3 \u2022 nine individually curved tepals",
+      "existingVertices": 3103,
+      "petalVerticesRetargeted": 2106,
+      "topologyChanged": false,
+      "closedBasisUnchanged": true
+    },
+    {
+      "prototype": "Saucer cohort 4 \u2022 nine individually curved tepals",
+      "existingVertices": 3103,
+      "petalVerticesRetargeted": 2106,
+      "topologyChanged": false,
+      "closedBasisUnchanged": true
+    }
+  ],
+  "closeShot": {
+    "cameraName": "CAM \u2022 Actual terminal cup and peduncle",
+    "profileCameraName": "CAM \u2022 Grove portrait / original-view orientation and continuo",
+    "actualFlowerCarrier": "Station cloud \u2022 flower cohort 1",
+    "actualStationPointIndex": 189,
+    "fullAgeSeatMeters": [
+      -4.705563545227051,
+      -3.7437193393707275,
+      7.57020378112793
+    ],
+    "isolatedNearestOtherCupMeters": 0.31388047337532043,
+    "bloomStartsAtNativeFrame": 308.2283935546875,
+    "lensMm": 58.0,
+    "focusMeterCoordinates": [
+      -4.699240207672119,
+      -3.760228157043457,
+      7.660489082336426
+    ],
+    "shots": [
+      {
+        "fromCanonicalFrame": 1,
+        "camera": "CAM \u2022 Grove portrait / original-view orientation and continuo"
+      },
+      {
+        "fromCanonicalFrame": 337,
+        "camera": "CAM \u2022 Actual terminal cup and peduncle"
+      },
+      {
+        "fromCanonicalFrame": 387,
+        "camera": "CAM \u2022 Grove portrait / original-view orientation and continuo"
+      }
+    ]
+  },
+  "newEditableSHA256": "fa6e7577c2dbee879c33df303e52ade27421a4b1420ea6a1d421bdf47702fa38",
+  "nativeBlendBytes": 57619831,
+  "wallElapsedSeconds": 1.933,
+  "authorPeakRSSKiB": 348572,
+  "rendered": false
+}

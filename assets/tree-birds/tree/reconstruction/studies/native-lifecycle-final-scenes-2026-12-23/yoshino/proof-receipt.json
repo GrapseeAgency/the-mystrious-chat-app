@@ -1,0 +1,48 @@
+{
+  "editable_sha256": "3c33c4705187983fd3234402b8681ebc28913912bcb534e31a788e897d9a3463",
+  "frames": [
+    510
+  ],
+  "guards": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "proof",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 4000000,
+    "socket_eperm_proofs": 3
+  },
+  "indices": [
+    -1
+  ],
+  "mode": "proof",
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "native_libpins": {
+    "blender": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "lib/libOpenImageDenoise.so.2.3.0": "008de166cfbaa56740891569fb61b22c8561aa8ff2ef9ec603647b54e13c2be8",
+    "lib/libOpenImageDenoise_core.so.2.3.0": "09b308ca836ffc8dfc8500cc72702d147ed161da587ac6934c7dff94f5d1db64",
+    "lib/libOpenImageDenoise_device_cpu.so.2.3.0": "5ef78fa226bddb5c961f345cea7581aaa53807e4c7dbad9950dcd30e57a28d3c"
+  },
+  "native_wall_seconds": 24.292,
+  "outputs": {
+    "Yoshino-Open-Sky-Native-Frames.json": {
+      "bytes": 611,
+      "sha256": "c0e7d879eeea96cb0205e2dca1ee0201c3942f57a20409ae3aed6249c3454b17"
+    },
+    "Yoshino-Open-Sky-Proof-f0510.png": {
+      "bytes": 335396,
+      "sha256": "9d38a7170eb0285672e8e5a1da08628f2e581f82db5de3760eed1336a8655868"
+    }
+  },
+  "parent_sha256": "04e5c04c32d94966ad3c625e76d1721eca5401344bffda96653df6a5fa4eeb0f",
+  "peak_sampled_descendant_rss_kib": 927060,
+  "raw_native_log_bytes": 15580,
+  "result": "success",
+  "schema": "anuxeve.yoshino.open-sky-native-slot.v3",
+  "scope": "Open Sky only. Genuine 4.3.2 Cycles CPU/OIDN; no original, prior approvals, app or V2b mutation.",
+  "source_script_sha256": "519cd77dcfbd6f7e1d4cc3d0f08db04f15471b146f669bc25864e9d4caa5d47f",
+  "source_unchanged": true
+}

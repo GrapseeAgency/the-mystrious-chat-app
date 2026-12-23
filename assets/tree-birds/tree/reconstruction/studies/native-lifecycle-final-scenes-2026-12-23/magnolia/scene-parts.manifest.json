@@ -1,0 +1,70 @@
+{
+  "schema": "anuxeve.magnolia.native.v4.blend-parts.v1",
+  "repository": "GrapseeAgency/the-mystrious-chat-app",
+  "sourcePath": "assets/tree-birds/tree/reconstruction/studies/native-lifecycle-final-scenes-2026-12-23/magnolia",
+  "sceneBytes": 57619831,
+  "sceneSHA256": "fa6e7577c2dbee879c33df303e52ade27421a4b1420ea6a1d421bdf47702fa38",
+  "nativeFilename": "Magnolia-Native-Living-Wood-v4.blend",
+  "partBytesMax": 8388608,
+  "orderedParts": [
+    {
+      "path": "blend-parts/Magnolia-Native-Living-Wood-v4.blend.part-00",
+      "index": 0,
+      "bytes": 8388608,
+      "sha256": "f55bec68fae306ee43874120da5ab34b52d09127449e1f4b533faa086048592b"
+    },
+    {
+      "path": "blend-parts/Magnolia-Native-Living-Wood-v4.blend.part-01",
+      "index": 1,
+      "bytes": 8388608,
+      "sha256": "695e8aa54a3c1d561afd84db6bf868c268a8b32a971d09d16fae768f2876b541"
+    },
+    {
+      "path": "blend-parts/Magnolia-Native-Living-Wood-v4.blend.part-02",
+      "index": 2,
+      "bytes": 8388608,
+      "sha256": "51a145f1bf9dc582d6f7e0648f96447da6b6e1f565b2c3b8ec2db66451ba8b4c"
+    },
+    {
+      "path": "blend-parts/Magnolia-Native-Living-Wood-v4.blend.part-03",
+      "index": 3,
+      "bytes": 8388608,
+      "sha256": "7dca43ef3c3ec9effa675de665d3ea04e9191c51d0fa1dd1bd1192c773505d42"
+    },
+    {
+      "path": "blend-parts/Magnolia-Native-Living-Wood-v4.blend.part-04",
+      "index": 4,
+      "bytes": 8388608,
+      "sha256": "488ba2ece1858be938af14dc5eaabb2ae285ee325026c610f3f81a5d59e86084"
+    },
+    {
+      "path": "blend-parts/Magnolia-Native-Living-Wood-v4.blend.part-05",
+      "index": 5,
+      "bytes": 8388608,
+      "sha256": "24a925bc9a5ac74cddb7c6a4121cec93713d589770f8d232ff02061263e97d8c"
+    },
+    {
+      "path": "blend-parts/Magnolia-Native-Living-Wood-v4.blend.part-06",
+      "index": 6,
+      "bytes": 7288183,
+      "sha256": "a9fb81831a6217183302b6d62af999ff828e5b11f1b2e7bc9033e81d8662e271"
+    }
+  ],
+  "byteExactSupport": {
+    "film/offline_blender_child.py": {
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7",
+      "bytes": 4900
+    },
+    "film/render_saucer_v4.py": {
+      "sha256": "766071815f662cd42137e87a58ec6d06430a0d6cc764b3e60c61e9d08cef55c5",
+      "bytes": 6126
+    },
+    "film/FILM-16FPS-EXACT.json": {
+      "sha256": "6cd45f79ebc8fff9b925a42c2bb46db69f03af9bc9a30f7a817caa47427e846c",
+      "bytes": 25109
+    }
+  },
+  "partFormat": "raw consecutive binary ranges; no compression, no newline, no labels in bytes",
+  "editOfV3SHA256": "a4e63323d0e58881860d38b6d11a89f646c1f945c1e9a5aeeb465f356b1c2e86",
+  "originalUnchangedMasterSHA256": "9f25761bc645c631be460fcfbd079863273f24b2512f6dea591a36654ef557b7"
+}

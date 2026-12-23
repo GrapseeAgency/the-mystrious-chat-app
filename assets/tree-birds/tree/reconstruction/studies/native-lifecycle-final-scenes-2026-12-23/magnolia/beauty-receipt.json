@@ -1,0 +1,22 @@
+{
+  "exactEditedNativeSHA256": "fa6e7577c2dbee879c33df303e52ade27421a4b1420ea6a1d421bdf47702fa38",
+  "outputs": [
+    {
+      "sourceFrame": 357,
+      "shot": "spring-cup",
+      "camera": "CAM \u2022 Actual terminal cup and peduncle",
+      "name": "Magnolia-Native-Living-Wood-v4.f0357.spring-cup.png",
+      "sha256": "7ebdef72c94fda6c5e59eae0f3a0db0dcd7fb41a509d8cb42f4a9cb04250f5dc",
+      "bytes": 357395,
+      "raster": [
+        432,
+        768
+      ],
+      "renderer": "Cycles CPU",
+      "OIDN": "CPU; RGB_ALBEDO_NORMAL",
+      "sppMax": 20,
+      "renderSeconds": 45.123,
+      "processPeakRSSKiB": 870512
+    }
+  ]
+}

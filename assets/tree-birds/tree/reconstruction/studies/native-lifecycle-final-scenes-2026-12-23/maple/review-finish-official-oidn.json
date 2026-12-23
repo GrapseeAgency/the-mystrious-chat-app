@@ -1,0 +1,16 @@
+{
+  "blender_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "inputs": {
+    "finish_maple.py": "dd4caf23351dc6be2092476c7f34a1fbbb94996140cf308239adc4ef66bc6a7d"
+  },
+  "mode": "finish-summer-review-r3",
+  "official_oidn_cpu_lib_sha256": {
+    "libOpenImageDenoise.so.2.3.0": "008de166cfbaa56740891569fb61b22c8561aa8ff2ef9ec603647b54e13c2be8",
+    "libOpenImageDenoise_core.so.2.3.0": "09b308ca836ffc8dfc8500cc72702d147ed161da587ac6934c7dff94f5d1db64",
+    "libOpenImageDenoise_device_cpu.so.2.3.0": "5ef78fa226bddb5c961f345cea7581aaa53807e4c7dbad9950dcd30e57a28d3c"
+  },
+  "rss_kib": 2621440,
+  "scope": "maple-native-v4-finish-one-proof-habitat-cap-r3",
+  "source_sha256": "f841eb1d308f0e8efd068b33db32a73961bcd6cd7500ed42cfb6d821cf19b4e8",
+  "threads": 2
+}
