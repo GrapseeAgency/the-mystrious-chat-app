@@ -1,0 +1,17 @@
+{
+  "artEvidenceAcceptanceCreated": false,
+  "decodedSHA256": "ffcaf1b3c751abfad11319846a88fdf06665dad305ce97777debe9b890f15ac3",
+  "evidenceFrame": 470,
+  "evidenceIndex": 234,
+  "filmRunnerSHA256": "5dd09fd849638c19364103b250da4227858f1f9a81d5710811d4de5dde382a85",
+  "filmSourceManifestSHA256": "b95009e15d2b2b06b817ab135b2edbae0260a6221c785b618b39684f83085dfc",
+  "fps": 16,
+  "nativeStarted": false,
+  "sampleCount": 336,
+  "sceneSHA256": "5e9427f31676ac796670911e879bd733b7edb346e38193d005ec377da19fc708",
+  "seconds": 21,
+  "sourceManifestSHA256": "7132dabc0f5e40b236cb499560645da1344c6cc54b4aef3d21c3283613faf855",
+  "sourceOnly": true,
+  "springReceiptSHA256": "0c4fc01e796973062544ab8b6993339f8f6fa5b0fbb8aea6beec7c0dc4e8c946",
+  "springScoutSHA256": "7e6b75f33dbb1fedc5737a691df40599d1216ac8335c4ae087bc163261be315c"
+}

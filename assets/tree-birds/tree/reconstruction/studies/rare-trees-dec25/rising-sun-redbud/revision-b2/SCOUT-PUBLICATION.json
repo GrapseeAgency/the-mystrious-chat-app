@@ -1,0 +1,21 @@
+{
+  "actualNativeSourceFrame": 347,
+  "exactCompactSceneSHA256": "5e9427f31676ac796670911e879bd733b7edb346e38193d005ec377da19fc708",
+  "exactDecodedCleanSHA256": "ffcaf1b3c751abfad11319846a88fdf06665dad305ce97777debe9b890f15ac3",
+  "exactPortablePartsReceiptSHA256": "a079e8864d321fe68a9014227774d10d5fe8fc21fa7f3334c4886635cca02da0",
+  "exactSourceManifestSHA256": "7132dabc0f5e40b236cb499560645da1344c6cc54b4aef3d21c3283613faf855",
+  "files": {
+    "scout-b2/Rising-Sun-Redbud-Crown-Continuity-B2.portable.f0347.whole.json": {
+      "bytes": 841,
+      "sha256": "0c4fc01e796973062544ab8b6993339f8f6fa5b0fbb8aea6beec7c0dc4e8c946"
+    },
+    "scout-b2/Rising-Sun-Redbud-Crown-Continuity-B2.portable.f0347.whole.png": {
+      "bytes": 297076,
+      "sha256": "7e6b75f33dbb1fedc5737a691df40599d1216ac8335c4ae087bc163261be315c"
+    }
+  },
+  "onlySanitizedNativePNGAndPublicSafeReceipt": true,
+  "privateRawRenderLogExcluded": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-b2/",
+  "springArtAcceptedByRoot": true
+}

@@ -1,0 +1,75 @@
+{
+  "source": {
+    "master_name": "cerrado-jacaranda-native-v2-dry-living-crown.blend",
+    "master_sha256": "99de668b649a7b37f149dc301c6acaae73b92b2a52477fc4821f5ce01a94afa7",
+    "author_receipt_sha256": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+    "identity_byte_proof_sha256": "d13609d639b20ea4113fc0583e5069ec0b6f434259168ef423a1c5393a18c924",
+    "species": "Jacaranda cuspidifolia Mart.",
+    "full_profile_camera": "01 | Portrait from seedling through standing seasons",
+    "receipt_gate": "No prior V1 or placeholder receipt accepted. Fresh future independent clean V2 native-reopen.json and actual-live-taper-and-bed.json SHA256 are explicitly supplied by root and both files must prove the exact current master and actual scene evidence. Describe mode intentionally cannot launch Blender."
+  },
+  "official_runtime": {
+    "binary_path": "/workspace/shared/magnolia-r10-f9645-f9671-native/runtime/blender-4.3.2-linux-x64/blender",
+    "binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "official_release_archive_sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "official_reference_checksum_file_sha256": "eee745a32c28b3e6ae90d246474dacfde6d2e05291c118b153d8ef72cff45c7f",
+    "pinned_oidn_libraries": {
+      "lib/libOpenImageDenoise.so.2.3.0": "008de166cfbaa56740891569fb61b22c8561aa8ff2ef9ec603647b54e13c2be8",
+      "lib/libOpenImageDenoise_core.so.2.3.0": "09b308ca836ffc8dfc8500cc72702d147ed161da587ac6934c7dff94f5d1db64",
+      "lib/libOpenImageDenoise_device_cpu.so.2.3.0": "5ef78fa226bddb5c961f345cea7581aaa53807e4c7dbad9950dcd30e57a28d3c"
+    },
+    "elf_needed_oidn": "libOpenImageDenoise.so.2",
+    "elf_runpath": "$ORIGIN/lib",
+    "verified_archive_members_exact": true,
+    "prior_retained_stock_binary_receipt": "The installed binary and three pinned OIDN libraries were each independently streamed from the retained verified official archive and exactly matched; no new executable launch was used to establish these checks.",
+    "stock_version": "4.3.2",
+    "cpu_denoiser": "OPENIMAGEDENOISE",
+    "gpu_denoising": false,
+    "limitation": "A previous unrelated much larger native tree attempt under a different 5 GiB virtual-memory cap failed before rendering. Current proposed guard preserves the existing authorized 7 GiB virtual cap; no claim of a successful scout yet."
+  },
+  "guard_limits": {
+    "stock_blender": "4.3.2",
+    "shared_native_lock": true,
+    "blender_threads_max": 4,
+    "blas_threads_max": 1,
+    "wall_timeout_s": 155,
+    "hard_kill_grace_s": 9,
+    "vmemory_limit_bytes": 7516192768,
+    "output_file_limit_bytes": 536870912,
+    "file_descriptor_limit": 512,
+    "CPU_hard_limit_seconds": 300,
+    "no_autoexec": true,
+    "no_network_seccomp": true,
+    "minimum_free_disk_bytes": 4294967296,
+    "run_policy": "Root assigns each bounded slot. No native job in source-preparation or describe. Stop on denial/cap, preserve partial evidence; no independent retry or unauthorized looping.",
+    "root_only_slot_policy": "Only after independent current clean V2 two-receipt actual native reopen; fresh root-assigned 3-image scout only. No film or retry."
+  },
+  "scout": {
+    "width": 360,
+    "height": 612,
+    "samples": 16,
+    "max_images_per_single_native_slot": 3,
+    "three_shots_only": true,
+    "native_denoiser": "OPENIMAGEDENOISE"
+  },
+  "shots": [
+    {
+      "id": "young",
+      "frame": 30,
+      "camera": "01 | Portrait from seedling through standing seasons"
+    },
+    {
+      "id": "bloom",
+      "frame": 510,
+      "camera": "01 | Portrait from seedling through standing seasons"
+    },
+    {
+      "id": "late-rest",
+      "frame": 774,
+      "camera": "01 | Portrait from seedling through standing seasons"
+    }
+  ],
+  "native_renderer_sha256": "99eced7510a86c5ad2e2b90dc509d6983b1aef91d037b2918646f11a7cab3314",
+  "no_network_guard_sha256": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd",
+  "scope": "Provisional Jacaranda cuspidifolia reference interpretation pending taxon verification. Direct actual before/after juvenile growth, visible clustered tubular violet bloom and seasonal dry/return posture, fuller crown, plausible warm seamless planted ground. No visual approval or film prior to actual reviewed native scout; unclaimed production realism."
+}
