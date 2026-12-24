@@ -1,0 +1,37 @@
+{
+  "species": "camellia-japonica",
+  "mode": "author",
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 29.853,
+    "peak_rss_kib": 631252,
+    "min_host_kib": 8352784,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "source_pins": {
+    "plant_graph.py": "ab3f51aa606da7c2291c073e21373a9ec8db8d8e32983ed11ad1a4910035df31",
+    "organs.py": "80044379d4eb091365f9f2f7d30f1cf3754641066b76e71dda74746dadc1e1a1",
+    "author.py": "b42571e679d301ecaee06062a62b98cddc5eaaf3df302f8368e04cefe5e66f9b",
+    "verify_native.py": "d75363c559d6c2dbcac5e5e3f33167bf4c8a550939a9b8aa0fca328dc008d2c0"
+  },
+  "output_files": {
+    "native-source-receipt.json": {
+      "bytes": 1272,
+      "sha256": "d715fdc1f49220b6bcd97b9cdef489204edb25f76553e56cb2647f74ef735fba"
+    },
+    "Camellia-Japonica-Winter-Rose-v1d.blend": {
+      "bytes": 8134741,
+      "sha256": "e1fa594e61313d06cbf8b5d2f28b5c56c1961b267a2b30ef7840648350efb358"
+    }
+  }
+}

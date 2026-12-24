@@ -1,0 +1,37 @@
+{
+  "species": "Rhododendron arboreum Sm.",
+  "height_m": 7.4,
+  "axes": 803,
+  "terminal_sites": 547,
+  "pioneer_sites": 472,
+  "flower_sites": 310,
+  "max_birth": 352,
+  "max_wood_end": 350,
+  "evergreen": true,
+  "attachment_check": "exact arc station and temporal ordering",
+  "root_anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "blender_version": "4.3.2",
+  "scene": "Rhododendron arboreum Sm. | Evergreen living years",
+  "editable_axes": 803,
+  "editable_organs": 547,
+  "pioneer_leaf_instances": 472,
+  "open_flower_instances": 310,
+  "bud_instances": 310,
+  "fruit_instances": 310,
+  "total_objects": 5019,
+  "complete_frames": "Odd-source f1..719 at 16 fps; not yet rendered",
+  "source_sha256": {
+    "plant_graph.py": "ab3f51aa606da7c2291c073e21373a9ec8db8d8e32983ed11ad1a4910035df31",
+    "organs.py": "80044379d4eb091365f9f2f7d30f1cf3754641066b76e71dda74746dadc1e1a1",
+    "author.py": "b42571e679d301ecaee06062a62b98cddc5eaaf3df302f8368e04cefe5e66f9b"
+  },
+  "file": "Rhododendron-Arboreum-Crimson-Corymb-v1d.blend",
+  "size_bytes": 13492269,
+  "sha256": "373ee7c19cd19b8a26335333bd2728c9c4f630635eaf55d24b5301ac5341fee2",
+  "scope": "Native scene built, structural checks only; not advertised as render, photorealism or application integration",
+  "external_image_count": 0
+}

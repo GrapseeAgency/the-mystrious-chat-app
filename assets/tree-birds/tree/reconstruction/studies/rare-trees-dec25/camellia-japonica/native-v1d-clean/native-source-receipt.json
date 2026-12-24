@@ -1,0 +1,37 @@
+{
+  "species": "Camellia japonica L.",
+  "height_m": 4.8,
+  "axes": 997,
+  "terminal_sites": 682,
+  "pioneer_sites": 591,
+  "flower_sites": 403,
+  "max_birth": 352,
+  "max_wood_end": 350,
+  "evergreen": true,
+  "attachment_check": "exact arc station and temporal ordering",
+  "root_anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "blender_version": "4.3.2",
+  "scene": "Camellia japonica L. | Evergreen living years",
+  "editable_axes": 997,
+  "editable_organs": 682,
+  "pioneer_leaf_instances": 591,
+  "open_flower_instances": 403,
+  "bud_instances": 403,
+  "fruit_instances": 403,
+  "total_objects": 6332,
+  "complete_frames": "Odd-source f1..719 at 16 fps; not yet rendered",
+  "source_sha256": {
+    "plant_graph.py": "ab3f51aa606da7c2291c073e21373a9ec8db8d8e32983ed11ad1a4910035df31",
+    "organs.py": "80044379d4eb091365f9f2f7d30f1cf3754641066b76e71dda74746dadc1e1a1",
+    "author.py": "b42571e679d301ecaee06062a62b98cddc5eaaf3df302f8368e04cefe5e66f9b"
+  },
+  "file": "Camellia-Japonica-Winter-Rose-v1d.blend",
+  "size_bytes": 8134741,
+  "sha256": "e1fa594e61313d06cbf8b5d2f28b5c56c1961b267a2b30ef7840648350efb358",
+  "scope": "Native scene built, structural checks only; not advertised as render, photorealism or application integration",
+  "external_image_count": 0
+}

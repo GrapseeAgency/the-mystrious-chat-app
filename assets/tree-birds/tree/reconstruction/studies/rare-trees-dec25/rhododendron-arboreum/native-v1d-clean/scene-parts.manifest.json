@@ -1,0 +1,19 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "Rhododendron-Arboreum-Crimson-Corymb-v1d.blend",
+  "bytes": 9708410,
+  "sha256": "cc2a02eba4c6c01fd300bd55dd258490c989222eba0fd23baaf0475f17f98501",
+  "scope": "Editable author save, metadata-neutralized; independent reopen of this portable derivative and rendered acceptance pending.",
+  "parts": [
+    {
+      "path": "Rhododendron-Arboreum-Crimson-Corymb-v1d.blend.part-000",
+      "bytes": 6291456,
+      "sha256": "5ab2564741051b46e642d6b0494088784682202044df38450b75c9065171ddb9"
+    },
+    {
+      "path": "Rhododendron-Arboreum-Crimson-Corymb-v1d.blend.part-001",
+      "bytes": 3416954,
+      "sha256": "47538c8b5ffee930bfc48cc710398f3040cdfdf91480819e69cc0c725c6cad17"
+    }
+  ]
+}

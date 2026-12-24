@@ -1,0 +1,19 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "Colorado-Blue-Spruce-Native-B.blend",
+  "bytes": 12192085,
+  "sha256": "87c320bf73be026e9f8f0e2ef68d13020a186b5a78de0599a4345ba7d9e49415",
+  "scope": "Editable author save, metadata-neutralized; independent reopen of portable derivative and rendered acceptance pending.",
+  "parts": [
+    {
+      "path": "Colorado-Blue-Spruce-Native-B.blend.part-000",
+      "bytes": 6291456,
+      "sha256": "1fa23728623755cc399d8014024be8a3c4b2d3ff364a132776a5e29be44bb5cd"
+    },
+    {
+      "path": "Colorado-Blue-Spruce-Native-B.blend.part-001",
+      "bytes": 5900629,
+      "sha256": "104f5c16fe0823a3ab277d4554506a4158f56f6de89a2010017b1e97edbad8d6"
+    }
+  ]
+}

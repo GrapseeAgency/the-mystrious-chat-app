@@ -1,0 +1,19 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "Camellia-Japonica-Winter-Rose-v1d.blend",
+  "bytes": 7441543,
+  "sha256": "d24dd81b6d16ab2447a862d14a99c1610fbc5681a510601d2a754c5d5aafef00",
+  "scope": "Editable author save, metadata-neutralized; independent reopen of this portable derivative and rendered acceptance pending.",
+  "parts": [
+    {
+      "path": "Camellia-Japonica-Winter-Rose-v1d.blend.part-000",
+      "bytes": 6291456,
+      "sha256": "b8ddcbedddcd1c3e8b628afa406934c981acd74cd30b741518b3bfc8b3fd524c"
+    },
+    {
+      "path": "Camellia-Japonica-Winter-Rose-v1d.blend.part-001",
+      "bytes": 1150087,
+      "sha256": "12f9635bea063ebe81a60d130a1206e0daabf2d970ee795dc3eaf7a63d13cd07"
+    }
+  ]
+}
