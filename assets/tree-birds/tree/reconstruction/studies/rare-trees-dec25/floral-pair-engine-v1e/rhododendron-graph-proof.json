@@ -1,0 +1,18 @@
+{
+  "species": "Rhododendron arboreum Sm.",
+  "height_m": 7.4,
+  "axes": 2762,
+  "terminal_sites": 2293,
+  "woody_leafy_spurs": 846,
+  "pioneer_sites": 1641,
+  "flower_sites": 503,
+  "max_birth": 315,
+  "max_wood_end": 313,
+  "evergreen": true,
+  "attachment_check": "exact arc station and temporal ordering",
+  "root_anchor": [
+    0.0,
+    0.0,
+    0.0
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "species": "Camellia japonica L.",
+  "height_m": 4.8,
+  "axes": 2608,
+  "terminal_sites": 2166,
+  "woody_leafy_spurs": 799,
+  "pioneer_sites": 1573,
+  "flower_sites": 559,
+  "max_birth": 317,
+  "max_wood_end": 315,
+  "evergreen": true,
+  "attachment_check": "exact arc station and temporal ordering",
+  "root_anchor": [
+    0.0,
+    0.0,
+    0.0
+  ]
+}

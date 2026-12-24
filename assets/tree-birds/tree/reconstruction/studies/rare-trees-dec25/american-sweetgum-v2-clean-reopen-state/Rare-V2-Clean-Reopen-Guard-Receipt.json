@@ -1,0 +1,41 @@
+{
+  "blender_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "clean_master_sha256": "aadb96b13b43b2a48e194db3951fa2b77177e5069884aa9baa15191da700cc5a",
+  "guard_effective": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "reopen",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 1000000,
+    "socket_eperm_proofs": 3
+  },
+  "mode": "reopen",
+  "native_wall_seconds": 7.161,
+  "original_author_sha256": "633ee9b9b3bd330d7279c07120fbbbe07ad7f2341573c11cbf3cec689c4513cb",
+  "original_guarded_author_receipt_sha256": "b3d8df009bb29ed0b08a8ca8beb6a27a3195e0f4c6f7d7ca3133590e30bb9fc3",
+  "outputs": {
+    "Native-Lifecycle-Readback.json": {
+      "bytes": 17763,
+      "sha256": "4ce2a741a31dc2cf6e1514ab9fc1490200198086602705472eefda717940a5f4"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 291180,
+  "result": "success",
+  "schema": "anuxeve.rare-trees.v2.clean-native-reopen",
+  "scope": "Exact independently proved portable clean master reopened at ten native evaluated ages/seasons; no save or shaded render.",
+  "source_manifest_sha256": "85d6519ef5cbcb5ac85b8572141e4707e8127dfe423def95d821157ad70be7f6",
+  "source_pins": {
+    "author_rare_tree.py": "13bc5c78b01764a6172df8993e5c05317346faece15375e9ac5760ec8dcf96cc",
+    "botanical_geometry.py": "7d78c63ab0beeb5a8d7f075f013af7812f02d3294b0898e82388d4b31bb62edd",
+    "botanical_nodes.py": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937",
+    "botanical_presets.py": "d2771fe0fa0e4ed547d1946434d5ce3f8719f35d82b391d0baf44ad6c3c4d007",
+    "reopen_rare_tree.py": "a617a45620c5ca765925f83a68e1989607eadc40bf25458de4392e1c9d28471f"
+  },
+  "source_unchanged": true,
+  "species": "sweetgum",
+  "ui_only_metadata_receipt_sha256": "8215f77ddd2261451c9c5d66d191d2cb5ee5f02f660db04b873386910a3c79a6"
+}

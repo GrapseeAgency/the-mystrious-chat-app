@@ -1,0 +1,46 @@
+{
+  "art_reviewed_proof_sha256": null,
+  "frames": [
+    [
+      -1,
+      572,
+      "autumn"
+    ]
+  ],
+  "guards": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "proof",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 4000000,
+    "socket_eperm_proofs": 3
+  },
+  "mode": "proof",
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "native_wall_seconds": 23.827,
+  "outputs": {
+    "Rare-V2-Native-Frames.json": {
+      "bytes": 1324,
+      "sha256": "8407523ee15f9260e5b91d3418f5e5bc31de0c6bf341e1b8d672c014c159928b"
+    },
+    "Rare-V2-ginkgo-Proof-autumn-f0572.png": {
+      "bytes": 318008,
+      "sha256": "093fe42bc6e24d0dea12f4413f8d0bef3a52ddf0090a36e2fdfd3a11fe754f81"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 787500,
+  "renderer_sha256": "6e9a248308bd5a0a0c7825f046251d8fc60293ecdac70317e9820e6a8db4b77f",
+  "result": "success",
+  "schema": "anuxeve.rare-trees.v2.guarded-native-frames",
+  "scope": "True native evaluated frames only; source unchanged; raw metadata removed with exact IDAT/CRC/raster preservation. No app, music or interpolation.",
+  "source_readback_sha256": "bb21f9f8806a5ab11aae62c390cbdd6a758fa7d692b05d0a19188315e220af34",
+  "source_reopen_receipt_sha256": "6de0281d32c953726b0416040a94db05e5755827669ca40965ff7250c929ae68",
+  "source_sha256": "11ae721aea6f60b776340352f0126bd4071457360a7b4f468abbb793f8fb743a",
+  "source_unchanged": true,
+  "species": "ginkgo",
+  "time_map_sha256": "5f6cc89da62b12cc1b0bec3f4649bb35fb0ad1d652fa73e7fe3e2656aad53f9f"
+}

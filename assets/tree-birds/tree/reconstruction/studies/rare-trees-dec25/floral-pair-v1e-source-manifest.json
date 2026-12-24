@@ -1,0 +1,56 @@
+{
+  "revision": "floral-pair-engine-v1e",
+  "scope": "Additive source response to six actual V1d scout views. Existing V1d assets unchanged; no new Blender author/reopen/render executed.",
+  "entries": [
+    {
+      "path": "floral-pair-engine-v1e/plant_graph.py",
+      "size_bytes": 9695,
+      "sha256": "9f103cdecfee76ecb709f51295ff12d3a366be392dd24257f2aec71f2220e152"
+    },
+    {
+      "path": "floral-pair-engine-v1e/organs.py",
+      "size_bytes": 14662,
+      "sha256": "b96291079e257a5f11397f0d6da7323efd6c82ed6255e76aa94e4bed032525c4"
+    },
+    {
+      "path": "floral-pair-engine-v1e/author.py",
+      "size_bytes": 30033,
+      "sha256": "129c5e22857cc560da178223ed49a85853411f8ace7825904026f219c73b4b1e"
+    },
+    {
+      "path": "floral-pair-engine-v1e/verify_native.py",
+      "size_bytes": 5138,
+      "sha256": "c90b46d463e8061352e170ab2f824c20c7a58cb21bd82a34b5774c14ee015bf5"
+    },
+    {
+      "path": "floral-pair-engine-v1e/guard_native_author.py",
+      "size_bytes": 10055,
+      "sha256": "00c6a263b99a866afc1dff4046514195a3230408f68d9d251d99d320f7383d37"
+    },
+    {
+      "path": "floral-pair-engine-v1e/check_camera_math.py",
+      "size_bytes": 1930,
+      "sha256": "8059b1916ce9e6fbac549b120e2d5ea9011a778318a80baf4bbf541dfa6a6c67"
+    },
+    {
+      "path": "floral-pair-engine-v1e/camellia-graph-proof.json",
+      "size_bytes": 356,
+      "sha256": "003eb2a607853f966cb534792dce44d2f1ba6d0ac1a67f1a51c46c7124f55a74"
+    },
+    {
+      "path": "floral-pair-engine-v1e/rhododendron-graph-proof.json",
+      "size_bytes": 361,
+      "sha256": "569321d3c04dcf10b5cee684efba9db72b4c545a0ba6c3dd840be8f0b0ead22d"
+    },
+    {
+      "path": "floral-pair-engine-v1e/camera-fit-proof.json",
+      "size_bytes": 1348,
+      "sha256": "10f34800cd15feb516d5a80778c526347e03c37792acd2737d552a16a9248fcb"
+    },
+    {
+      "path": "floral-pair-engine-v1e/REVISION.md",
+      "size_bytes": 4383,
+      "sha256": "7288ab25a8bf77c69782cd4931e0e5d09e7aedb4aaad721d68765c920d860e79"
+    }
+  ]
+}
