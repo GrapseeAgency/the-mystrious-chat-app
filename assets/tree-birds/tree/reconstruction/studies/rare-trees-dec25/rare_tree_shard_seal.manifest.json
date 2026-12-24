@@ -1,0 +1,86 @@
+{
+  "schema": "anuxeve.rare-trees.local-shard-tool-source.v1",
+  "file": "rare_tree_shard_seal.py",
+  "bytes": 14099,
+  "sha256": "c23ced963958a204b9be84844e631027d8a6a5b627fa6c11d1252392cf842bbd",
+  "dependencies": {
+    "sweetgum": {
+      "plan": {
+        "file": "rare_v3_frame_plan.py",
+        "bytes": 2042,
+        "sha256": "21a8c137a401d88d08371b3a3fdb60f90370ffe6149c44c42d157abd6e0f35f4"
+      },
+      "assembler": {
+        "file": "rare_v3_film_assemble.py",
+        "bytes": 11938,
+        "sha256": "50b3e72350ca89e3a1820d305084f5de0d030b76e55570c6323549616fff11f8"
+      }
+    },
+    "ginkgo": {
+      "plan": {
+        "file": "rare_v4_frame_plan.py",
+        "bytes": 1595,
+        "sha256": "110104e091f762ba83b08d0d11e98b1850c6c65b2e6afb3c3c3f4611af755557"
+      },
+      "assembler": {
+        "file": "rare_v4_film_assemble.py",
+        "bytes": 11774,
+        "sha256": "b50cd4a14b1819a839a82021b9d42371a5f60bc2beddb31d1c25919fe9091d02"
+      }
+    }
+  },
+  "same_archives_verified": [
+    {
+      "species": "sweetgum",
+      "start": 0,
+      "bytes": 1010160,
+      "sha256": "0f808e2d31ecfe452ced2afb05890129a6b624d21dcb74f5c5688e942a943571"
+    },
+    {
+      "species": "sweetgum",
+      "start": 4,
+      "bytes": 1015792,
+      "sha256": "a8009cc79059856783d476517ed954dcea745afcb3d67a380041859bde47d347"
+    },
+    {
+      "species": "sweetgum",
+      "start": 8,
+      "bytes": 1032996,
+      "sha256": "b0564a2ec3e37f3b407b0298c472a677b16a5196a04b9cd9995bbebd2d555f36"
+    },
+    {
+      "species": "sweetgum",
+      "start": 12,
+      "bytes": 1042418,
+      "sha256": "d4fec5a42cf66167bc5da05568f5212af12d6f812593a5ea7e2d0e11d3010e1a"
+    },
+    {
+      "species": "sweetgum",
+      "start": 16,
+      "bytes": 1045173,
+      "sha256": "166375cb7b9d3dc17e434f0b3d3ca29f7a73beef682f3d90c989cb4557480f0e"
+    },
+    {
+      "species": "sweetgum",
+      "start": 20,
+      "bytes": 1054308,
+      "sha256": "787514b04b4e5292faf85ae9a83be5a2fd73d8ba2aa9031b719b2fbf4781dd09"
+    },
+    {
+      "species": "ginkgo",
+      "start": 0,
+      "bytes": 998814,
+      "sha256": "ad3a14efde3c50b65d6381f9e076763e507545402bb411dd582bfaded793d8fe"
+    }
+  ],
+  "negative_in_memory_checks": [
+    "wrong zip hash",
+    "wrong native guard hash",
+    "wrong chunk source map",
+    "added ZIP bytes",
+    "corrupt sanitized PNG",
+    "unexpected private member",
+    "existing alias restore"
+  ],
+  "scope": "Actual seven existing native shard ZIPs byte-for-byte regenerated and independently verified in memory with full local raw-to-sanitized CRC/raster checks. No actual new ZIP or alias written from read-only worker; future restore requires root independent published SHA, byte length and guard receipt SHA. No renderer, source or Git operation."
+}
