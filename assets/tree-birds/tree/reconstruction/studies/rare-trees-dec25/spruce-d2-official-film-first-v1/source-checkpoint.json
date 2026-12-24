@@ -1,0 +1,60 @@
+{
+  "scope": "Exact source-only Spruce D2 first official production index203, no native run",
+  "entries": [
+    {
+      "path": "spruce-d2-official-film-first-v1/README.md",
+      "bytes": 357,
+      "sha256": "e67eec30d6a1ac12007978b1066d961c22bb3ef637269af059e9ef6251fea53f"
+    },
+    {
+      "path": "spruce-d2-official-film-first-v1/archive_native_slot.py",
+      "bytes": 3919,
+      "sha256": "f8494d54f5c80c1d9909f51cc83ec36fb51b32bf6fd8bf7f3773ecf71707fce1"
+    },
+    {
+      "path": "spruce-d2-official-film-first-v1/film-plan.json",
+      "bytes": 7519,
+      "sha256": "4ccb7c92973d0b49da962774c66d755816e95bb0a7971de186f36f650470709e"
+    },
+    {
+      "path": "spruce-d2-official-film-first-v1/guarded_one_slot.sh",
+      "bytes": 3817,
+      "sha256": "defcd289b7a243a69576241c4fe64e1603755bed127236f851de9f69e41a886f"
+    },
+    {
+      "path": "spruce-d2-official-film-first-v1/provenance/clean-native-reopen.json",
+      "bytes": 2154,
+      "sha256": "2b8f3060da8cdee3b30c1d9e2d6f8757157c615f642667fe99aa821fc7c4212a"
+    },
+    {
+      "path": "spruce-d2-official-film-first-v1/provenance/metadata-derivative-receipt.json",
+      "bytes": 1837,
+      "sha256": "aa82ba6b69ec470aea8b0dbd252cac2016354610948fcd79453611171a706d20"
+    },
+    {
+      "path": "spruce-d2-official-film-first-v1/provenance/stock-scout-f423-clean.png",
+      "bytes": 195090,
+      "sha256": "1bc000a19878054c0a0ccc74d2870c6663756b8855c7729fcec64b0b9ee82776"
+    },
+    {
+      "path": "spruce-d2-official-film-first-v1/provenance/stock-scout-f423-pixel-proof.json",
+      "bytes": 874,
+      "sha256": "f6e21fb7d9a0d6998a0b62a2a417cabb45b4ab8eb30d0bf007843d184d217041"
+    },
+    {
+      "path": "spruce-d2-official-film-first-v1/provenance/stock-scout-native-exposure.jsonl",
+      "bytes": 973,
+      "sha256": "18e0d4f232a3004d5e510ec14f5fb7aa7b8784b9fce04d1e06bd947b7c30dc66"
+    },
+    {
+      "path": "spruce-d2-official-film-first-v1/render_native_oidn.py",
+      "bytes": 6754,
+      "sha256": "b945f948a665a571bdb699980ae2447bd76987b2a386acbcf6f63077694bc1be"
+    },
+    {
+      "path": "spruce-d2-official-film-first-v1/safe_native_png.py",
+      "bytes": 2559,
+      "sha256": "62540db74358b35f309fe482b312f3aabd97227b8ca94632120982a4f6dc9941"
+    }
+  ]
+}

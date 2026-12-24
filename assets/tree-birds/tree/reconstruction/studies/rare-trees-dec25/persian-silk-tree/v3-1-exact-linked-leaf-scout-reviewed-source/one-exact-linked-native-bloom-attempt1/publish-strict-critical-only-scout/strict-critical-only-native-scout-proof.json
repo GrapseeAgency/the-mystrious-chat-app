@@ -1,0 +1,41 @@
+{
+  "source_master_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+  "native_scout_receipt_sha256": "ccf399f0ad7be339f434a7148589f4128edb03cc6607c1326a5d339ec80c8526",
+  "native_exact_linked_geometry_proof_sha256": "6b0ef5575a5710790d0f376a787550c5637ed4409ee844271226eaede2f48393",
+  "strict_chunk_whitelist": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+  ],
+  "all_ancillary_metadata_removed": true,
+  "originals_preserved": true,
+  "render_scope": "Actual native Blender renders; no image editing or recompression. Drop all ancillary metadata, keep critical chunks including IDAT encoded stream byte-identical and CRC-valid, verify decoded RGB and orientation byte-identical. Actual Persian Silk mature bloom f534 after independently verified exact evaluated linked mesh instancing. No botanical photorealism or mature seasonal visual claim.",
+  "frames": [
+    {
+      "shot": "bloom",
+      "raw_native_png_sha256": "f2b0b46b7962e94746e4d650b3ab0c99df93d7257c2ee757163853b90c623178",
+      "raw_native_receipt_sha256": "fc5b66ed5f2230e7671edb45a19c3e74a73eebb31b66f87f5c3727a50cace845",
+      "strict_png_sha256": "d0aed6441dc147390bc5b96fbc31d364363a1e75b5b17039dbb8863bca6c4bd2",
+      "strict_png_bytes": 229193,
+      "dimensions": [
+        360,
+        612
+      ],
+      "removed_ancillary_chunk_counts": {
+        "eXIf": 1,
+        "oFFs": 1,
+        "pHYs": 1,
+        "tEXt": 11
+      },
+      "removed_ancillary_concat_sha256": "3b0957d368dc9237163cb6dac8ca7ba5b3e664f2db996d86c235a72dc0f3e9e6",
+      "all_retained_chunks_crc_and_bytes_exact": true,
+      "IDAT_payload_sha256": "1e81fe9a21888cc96f02c6e4949874187e8d12955c8e8943b60c6fc8c593d78c",
+      "original_exif_orientation": 1,
+      "strict_default_orientation": 1,
+      "decoded_RGB_sha256": "86bdccc4386d7d67a0a3d4bc90a601b43353792b5fee0015f2fa02d02caf9dfd",
+      "oriented_RGB_byte_equal": true,
+      "decoded_RGB_byte_equal": true,
+      "remaining_metadata_chunks": 0
+    }
+  ]
+}

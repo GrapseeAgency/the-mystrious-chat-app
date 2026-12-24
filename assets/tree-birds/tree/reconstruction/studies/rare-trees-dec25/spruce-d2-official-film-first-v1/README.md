@@ -1,0 +1,1 @@
+Spruce D2 exact linked editable, native driver/reopen and noisy matched stock pilot verified. First actual official 432x832 OIDN 16spp production sample index203=f423 (no duplicate scout). Native source camera already grounded; check before/after, no camera or model edits. Existing 2CPU/7GiB/120s/no network caps. Source-only staging, no native execution.

@@ -1,0 +1,41 @@
+{
+  "source_master_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+  "native_scout_receipt_sha256": "698883109b52f0aaf730a4f4b0bb94f5f8de90d666c85f6430126b8817f8cc8a",
+  "native_exact_linked_geometry_proof_sha256": "2e17820f712a507402a9c9c4fcad0449e5a8da1dae88871d86a1c2425ac822bc",
+  "strict_chunk_whitelist": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+  ],
+  "all_ancillary_metadata_removed": true,
+  "originals_preserved": true,
+  "render_scope": "Actual native Blender renders; no image editing or recompression. Drop all ancillary metadata, keep critical chunks including IDAT encoded stream byte-identical and CRC-valid, verify decoded RGB and orientation byte-identical. Actual Persian Silk late-rest f738 after independently verified exact evaluated linked mesh instancing. No botanical photorealism or mature seasonal visual claim.",
+  "frames": [
+    {
+      "shot": "late-rest",
+      "raw_native_png_sha256": "930697cddb43a044cf13ca601cb54eb37fd7abcf615187a06011aac345b4f325",
+      "raw_native_receipt_sha256": "9a78f677d37333998cf70d9f270f0ad44b450154ff16e73f4b18a5b4dba7b251",
+      "strict_png_sha256": "2a0766e072331575a59e921162cb882b4dd7433d680744ea1ee459d901ed048d",
+      "strict_png_bytes": 219155,
+      "dimensions": [
+        360,
+        612
+      ],
+      "removed_ancillary_chunk_counts": {
+        "eXIf": 1,
+        "oFFs": 1,
+        "pHYs": 1,
+        "tEXt": 11
+      },
+      "removed_ancillary_concat_sha256": "c82d399b6623b7d56cc0b6af30d01ad3b6063bfad42adf309d699a2d8b08a564",
+      "all_retained_chunks_crc_and_bytes_exact": true,
+      "IDAT_payload_sha256": "ce7d90dcb8134a236d6a55fded186cdbaa801d2401702e01feb6ba97f6a92926",
+      "original_exif_orientation": 1,
+      "strict_default_orientation": 1,
+      "decoded_RGB_sha256": "8a05df2d721dfc72b0a052129a2fad722a8cbed2d7dbb5219ecc7125464eb6d8",
+      "oriented_RGB_byte_equal": true,
+      "decoded_RGB_byte_equal": true,
+      "remaining_metadata_chunks": 0
+    }
+  ]
+}
