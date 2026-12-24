@@ -1,0 +1,39 @@
+{
+  "authorReceiptSHA256": "e0ba95f37254b59380e686e3501342b804163a2580ff70f4f0fea1339a33ebc7",
+  "cleanRawBytes": 38238348,
+  "cleanRawSHA256": "938d290e5ae8742ab5e5ba85a45ab6ec394f34502a55b0ee3853c78131665f56",
+  "completePartReassemblyAndDecodedBytesExact": true,
+  "compressedBytes": 9679198,
+  "compressedSHA256": "78dfb413472d2e9dfabb76b9a226e0c4521643e7ea0db7fcbc55cc153d391bde",
+  "encoder": "zstandard 0.25.0 level12 checksum/content size; native seek table descriptor 0",
+  "everythingOutsideFileBrowserPathFieldByteIdentical": true,
+  "maximumPartSizeBytes": 6291456,
+  "metadataOnlyReceiptSHA256": "914c89edac456c1f519ef8ab6102b66b6557fb8d5621b52e83541f3e3e1f3ec0",
+  "nativeReopenPerformed": false,
+  "originalDecodedSHA256": "e3f4cfa8b536384b6c664c321e5fc2565bb12a6610ac28867fc1b0fcb8ca28a4",
+  "originalNativeSHA256": "b5f1f829bc3e4fb3257cc7b05768638444060085dee85de8751846d0b858d74d",
+  "originalPreserved": true,
+  "partCount": 2,
+  "parts": [
+    {
+      "bytes": 6291456,
+      "name": "Rising-Sun-Redbud-Crown-Continuity-B1.portable.blend.part01",
+      "offset": 0,
+      "sha256": "3e4fa2e832d0aac053b7f4f24d66399608822eb54b4edae55389b0c3c2944928"
+    },
+    {
+      "bytes": 3387742,
+      "name": "Rising-Sun-Redbud-Crown-Continuity-B1.portable.blend.part02",
+      "offset": 6291456,
+      "sha256": "a31e5cb933125f85b45a8daa6b35d6661d970ff7f5f5417a7ad7a9872d3fa27c"
+    }
+  ],
+  "seekRows": [
+    [
+      9679173,
+      38238348
+    ]
+  ],
+  "sourceManifestSHA256": "be3ec9b9435f6c3941c0689c02b34e1a9a887acfb88ee8a0d420fdeda27f3773",
+  "uiBytesChanged": 92
+}
