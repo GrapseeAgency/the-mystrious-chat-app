@@ -1,0 +1,19 @@
+{
+  "approvedFoliageFrame": 470,
+  "approvedFoliageIndex": 234,
+  "approvedFoliageNativePNG_SHA256": "37406f2c957a0e758c15460aaac9f203448002a76120a158c0ba2f9a9eca84d8",
+  "approvedFoliageReceiptSHA256": "1ba23b8de18ff5801cec243a50f52962c8cb7279e5bb86e98ca8a1a22b646a3b",
+  "approvedForFilm": true,
+  "approvedSpringScoutPNG_SHA256": "7e6b75f33dbb1fedc5737a691df40599d1216ac8335c4ae087bc163261be315c",
+  "approvedSpringScoutReceiptSHA256": "0c4fc01e796973062544ab8b6993339f8f6fa5b0fbb8aea6beec7c0dc4e8c946",
+  "decodedCleanSHA256": "ffcaf1b3c751abfad11319846a88fdf06665dad305ce97777debe9b890f15ac3",
+  "filmFPS": 16,
+  "filmSampleCount": 336,
+  "filmSeconds": 21,
+  "firstFrame": 1,
+  "lastFrame": 672,
+  "nativeFPS": 24,
+  "sourceManifestSHA256": "7132dabc0f5e40b236cb499560645da1344c6cc54b4aef3d21c3283613faf855",
+  "sourceSHA256": "5e9427f31676ac796670911e879bd733b7edb346e38193d005ec377da19fc708",
+  "species": "rising-sun-redbud"
+}

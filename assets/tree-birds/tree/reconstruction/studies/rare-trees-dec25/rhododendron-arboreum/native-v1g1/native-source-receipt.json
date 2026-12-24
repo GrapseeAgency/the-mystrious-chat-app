@@ -1,0 +1,69 @@
+{
+  "species": "Rhododendron arboreum Sm.",
+  "height_m": 7.4,
+  "axes": 3446,
+  "terminal_sites": 2977,
+  "woody_leafy_spurs": 1530,
+  "inner_leafy_spurs": 684,
+  "pioneer_sites": 1641,
+  "flower_sites": 524,
+  "max_birth": 315,
+  "max_wood_end": 313,
+  "evergreen": true,
+  "attachment_check": "exact arc station and temporal ordering",
+  "root_anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "blender_version": "4.3.2",
+  "scene": "Rhododendron arboreum Sm. | Evergreen living years",
+  "editable_axes": 3446,
+  "editable_organs": 2977,
+  "pioneer_leaf_instances": 1641,
+  "open_flower_instances": 524,
+  "bud_instances": 524,
+  "fruit_instances": 524,
+  "total_objects": 15521,
+  "complete_frames": "Odd-source f1..719 at 16 fps; not yet rendered",
+  "source_sha256": {
+    "plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "organs.py": "452fcc5c09a79b6dbf1a58981002bb1b1204b1e528473d98c32895eca0f524b4",
+    "animation_plan.py": "56ca5fffe6a9d49fa57dadeb14138421026cae1997d0c47b2d8280181330c5c3",
+    "graph_text_codec.py": "ea30576407114c906cee57b059875f73a959fc6d38c47beafcb891f2f848ae60",
+    "author.py": "ef22a01bae9c0e7ec70a324c4c52fd34b9889e2c79d9b6efffd4e89c37d534c6"
+  },
+  "file": "Rhododendron-Arboreum-Crimson-Corymb-v1g1.blend",
+  "size_bytes": 19853944,
+  "sha256": "ee1e7c0337f8646234eec466aaeb660a3cb7e581a1a79580f45b77a8b7e348e1",
+  "stored_axial_graph_text_proof": {
+    "axis_count": 3446,
+    "site_count": 4618,
+    "compact_json_bytes": 3175113,
+    "bounded_json_bytes": 3183182,
+    "bounded_lines": 8069,
+    "max_line_chars": 2367,
+    "canonical_graph_sha256": "1d1a42103efcda68f8527848ed59aabf34f1073288ec991fc2ac864f1978b18c",
+    "decoded_compact_equals_bounded": true
+  },
+  "actual_terminal_spray_leaf_counts": [
+    20,
+    25,
+    20,
+    25,
+    19,
+    25,
+    21,
+    26
+  ],
+  "mature_leaf_blade_geometry_instances": 67105,
+  "animation_templates": {
+    "wood": 662,
+    "organ": 1508,
+    "wind": 48,
+    "written_key_components": 72322,
+    "scene_objects": 15521
+  },
+  "scope": "Native scene built, structural checks only; not advertised as render, photorealism or application integration",
+  "external_image_count": 0
+}

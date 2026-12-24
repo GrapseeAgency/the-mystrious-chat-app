@@ -1,0 +1,31 @@
+{
+  "artAcceptanceSHA256": null,
+  "decodedCleanSHA256": "ffcaf1b3c751abfad11319846a88fdf06665dad305ce97777debe9b890f15ac3",
+  "processRSSPeakKiB": 796356,
+  "role": "foliage-evidence-first",
+  "samples": [
+    {
+      "actualNativeRender": true,
+      "artAcceptanceSHA256": null,
+      "decodedCleanSHA256": "ffcaf1b3c751abfad11319846a88fdf06665dad305ce97777debe9b890f15ac3",
+      "exactIDAT_SHA256": "401b3db1c5a1d3c3a5eb39f5b832978a4ad061478bfc5c924174d326efcea007",
+      "filteredRasterSHA256": "6a44c8b12030ee8d54ce3c7dc253833b5eb13125218230eedcd3914fc4909c06",
+      "index": 234,
+      "rawNativePNG_SHA256": "a37555f2167a22cf3b98a3ccbdaa440e8856dbd6a2eb556416620025dd469156",
+      "renderSeconds": 13.336,
+      "renderer": "Cycles CPU OIDN",
+      "resolution": [
+        360,
+        640
+      ],
+      "role": "foliage-evidence-first",
+      "samples": 16,
+      "sanitizedPNG_SHA256": "37406f2c957a0e758c15460aaac9f203448002a76120a158c0ba2f9a9eca84d8",
+      "sourceFrame": 470,
+      "sourceSHA256": "5e9427f31676ac796670911e879bd733b7edb346e38193d005ec377da19fc708",
+      "springAcceptedScoutSHA256": "7e6b75f33dbb1fedc5737a691df40599d1216ac8335c4ae087bc163261be315c"
+    }
+  ],
+  "sourceSHA256": "5e9427f31676ac796670911e879bd733b7edb346e38193d005ec377da19fc708",
+  "wallSeconds": 13.376
+}

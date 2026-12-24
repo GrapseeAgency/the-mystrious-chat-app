@@ -1,0 +1,40 @@
+{
+  "scope": "Rhododendron V1g1 exact metadata-clean editable native source transport, successful author and guard receipts, independent native reopen pending. Original UI-bearing file retained separately.",
+  "entries": [
+    {
+      "path": "rhododendron-arboreum/native-v1g1/native-source-receipt.json",
+      "size_bytes": 2205,
+      "sha256": "cd091ed01e4ea06e4b2edb4db800bbb8434fc1c7056826a1f57edd397370105e"
+    },
+    {
+      "path": "rhododendron-arboreum/native-v1g1/guard-receipt.json",
+      "size_bytes": 1368,
+      "sha256": "743179ba307951234bbce0ec347f863f16a5aa2a6c60b67776ecf7a78b6d7f81"
+    },
+    {
+      "path": "rhododendron-arboreum/native-v1g1-clean/metadata-neutralization-receipt.json",
+      "size_bytes": 1195,
+      "sha256": "89548de35388d97555c888687055b0769fd06bddc6397967650491ea75f272b7"
+    },
+    {
+      "path": "rhododendron-arboreum/native-v1g1-clean-parts/Rhododendron-Arboreum-Crimson-Corymb-v1g1.blend.part-001",
+      "size_bytes": 6291456,
+      "sha256": "b77b4a8cb24b8d2465739fc7c9c31cd8635ddcc0f4077a62364c92259d2d8c35"
+    },
+    {
+      "path": "rhododendron-arboreum/native-v1g1-clean-parts/Rhododendron-Arboreum-Crimson-Corymb-v1g1.blend.part-002",
+      "size_bytes": 6291456,
+      "sha256": "ae1234d244d9d0c02b00d3e8716be7ca1f2ac8b244f3f345ee01739d0ab8bffa"
+    },
+    {
+      "path": "rhododendron-arboreum/native-v1g1-clean-parts/Rhododendron-Arboreum-Crimson-Corymb-v1g1.blend.part-003",
+      "size_bytes": 2822703,
+      "sha256": "ef4fc5919835e2293768a9b09ab06d6a85deed74b380544bebb596ba28fc0eb2"
+    },
+    {
+      "path": "rhododendron-arboreum/native-v1g1-clean-parts/scene-parts.manifest.json",
+      "size_bytes": 1090,
+      "sha256": "7a0e014646f8f148fe0aa1cdc5cf5e53fc869455b3eaa11816c484d6159c82e4"
+    }
+  ]
+}
