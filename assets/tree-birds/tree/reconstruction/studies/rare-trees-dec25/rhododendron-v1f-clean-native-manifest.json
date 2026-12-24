@@ -1,0 +1,50 @@
+{
+  "scope": "Exact metadata-clean source transport parts, safe author and metadata receipts; V1f scout source and queue. Original UI-containing native source retained separately and not for publish. No native reopen or render yet.",
+  "entries": [
+    {
+      "path": "rhododendron-arboreum/native-v1f/native-source-receipt.json",
+      "size_bytes": 1566,
+      "sha256": "1a4a1d5b865cc7142523bb69871fd44d582f4975f9a133f5b859eb78a209e922"
+    },
+    {
+      "path": "rhododendron-arboreum/native-v1f/guard-receipt.json",
+      "size_bytes": 1272,
+      "sha256": "7ec6d48d04382679d772e916f9aadcbbd60d00f9ac1a575d00eb1398201f42b2"
+    },
+    {
+      "path": "rhododendron-arboreum/native-v1f-clean/metadata-neutralization-receipt.json",
+      "size_bytes": 1193,
+      "sha256": "7788e899cdda9a595c07825cc981df7d5ff72dfa37602959800da209fb271e90"
+    },
+    {
+      "path": "rhododendron-arboreum/native-v1f-clean-parts/Rhododendron-Arboreum-Crimson-Corymb-v1f.blend.part-001",
+      "size_bytes": 6291456,
+      "sha256": "1962c4d8d77595c44b52ae66017ecc2e1346abda7a55a1fefc08e9e6c526e232"
+    },
+    {
+      "path": "rhododendron-arboreum/native-v1f-clean-parts/Rhododendron-Arboreum-Crimson-Corymb-v1f.blend.part-002",
+      "size_bytes": 4786359,
+      "sha256": "ac506e3a19d133f50a93cfcb2ecf6ae4e11fd2dbe0b67ed43005896e9960d8ec"
+    },
+    {
+      "path": "rhododendron-arboreum/native-v1f-clean-parts/scene-parts.manifest.json",
+      "size_bytes": 888,
+      "sha256": "93fa97063d3f2357271e57d62f1d22d3110f925e296b7eba87e4407302d331d2"
+    },
+    {
+      "path": "floral-pair-engine-v1f/render_native.py",
+      "size_bytes": 2326,
+      "sha256": "31d1191779d6bcbba2398d1a7340fb460c796e41b170692ca38f65147e226da3"
+    },
+    {
+      "path": "floral-pair-engine-v1f/guard_rhododendron_scout_v1f.py",
+      "size_bytes": 8246,
+      "sha256": "ad161454f43162bc6ae1d462fb1d5b0e9fc5123670f0b8569972f88763e232e4"
+    },
+    {
+      "path": "floral-pair-engine-v1f/SCOUT-QUEUE.md",
+      "size_bytes": 3196,
+      "sha256": "0b60c18508b51dbc22bed860fb5a6af3076d7dbf50d4916e6f4c2902e53dba53"
+    }
+  ]
+}

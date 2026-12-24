@@ -1,0 +1,38 @@
+{
+  "species": "rhododendron-arboreum",
+  "mode": "author",
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 205.311,
+    "peak_rss_kib": 915960,
+    "min_host_kib": 8241180,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "source_pins": {
+    "animation_plan.py": "56ca5fffe6a9d49fa57dadeb14138421026cae1997d0c47b2d8280181330c5c3",
+    "plant_graph.py": "9f103cdecfee76ecb709f51295ff12d3a366be392dd24257f2aec71f2220e152",
+    "organs.py": "b96291079e257a5f11397f0d6da7323efd6c82ed6255e76aa94e4bed032525c4",
+    "author.py": "57782b671e0eb6a50b0166361e1697b80a19844d8ad5d33ee693c0fd46b3e7e6",
+    "verify_native.py": "c96eea10130e604277338fd95dd826c817e271824d93d48442bad18d9b71a1ac"
+  },
+  "output_files": {
+    "native-source-receipt.json": {
+      "bytes": 1566,
+      "sha256": "1a4a1d5b865cc7142523bb69871fd44d582f4975f9a133f5b859eb78a209e922"
+    },
+    "Rhododendron-Arboreum-Crimson-Corymb-v1f.blend": {
+      "bytes": 15097127,
+      "sha256": "289a0cc8fa49ddda5b656d9cabcfadc0cbfbb09202b906ee5debd68e3a85bec8"
+    }
+  }
+}

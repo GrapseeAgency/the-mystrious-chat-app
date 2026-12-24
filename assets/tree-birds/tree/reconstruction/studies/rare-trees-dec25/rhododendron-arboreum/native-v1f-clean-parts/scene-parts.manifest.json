@@ -1,0 +1,21 @@
+{
+  "species": "rhododendron-arboreum",
+  "format": "consecutive raw bytes; concatenate in numeric order without decoding",
+  "file": "Rhododendron-Arboreum-Crimson-Corymb-v1f.blend",
+  "size_bytes": 11077815,
+  "sha256": "95d8069808d23639aa27834feac15619ffbe0e5689924b36a67c842c01550a78",
+  "parts": [
+    {
+      "file": "Rhododendron-Arboreum-Crimson-Corymb-v1f.blend.part-001",
+      "size_bytes": 6291456,
+      "sha256": "1962c4d8d77595c44b52ae66017ecc2e1346abda7a55a1fefc08e9e6c526e232"
+    },
+    {
+      "file": "Rhododendron-Arboreum-Crimson-Corymb-v1f.blend.part-002",
+      "size_bytes": 4786359,
+      "sha256": "ac506e3a19d133f50a93cfcb2ecf6ae4e11fd2dbe0b67ed43005896e9960d8ec"
+    }
+  ],
+  "local_reassembly_sha256": "95d8069808d23639aa27834feac15619ffbe0e5689924b36a67c842c01550a78",
+  "scope": "Byte-neutral clean editable Blender file; separate native reopen pending"
+}

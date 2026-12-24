@@ -1,0 +1,50 @@
+{
+  "art_reviewed_proof_sha256": null,
+  "author_receipt_sha256": "b5aa283520e717e45fe15734f226fd4a74c08204a4ecdc55df28391bd3b6a993",
+  "frames": [
+    [
+      -1,
+      566,
+      "autumn"
+    ]
+  ],
+  "guards": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "proof",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 4000000,
+    "socket_eperm_proofs": 3
+  },
+  "metadata_receipt_sha256": "a3f3fd98d55bc51edd95c1fca5355ed5c486100596aba27b6362d16f9cc13cb5",
+  "mode": "proof",
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "native_wall_seconds": 27.396,
+  "outputs": {
+    "Rare-V3-Native-Frames.json": {
+      "bytes": 1371,
+      "sha256": "f661d2b1a4d464d1f5cc7f53eb358ef1cb2d3a6b4380d292cbe57086e181540e"
+    },
+    "Rare-V3-sweetgum-Proof-autumn-f0566.png": {
+      "bytes": 336900,
+      "sha256": "7e83d767ce2e0380f1b29cd6e5067713e221f82e93e70948ca97a83e1e173e8b"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 901356,
+  "renderer_sha256": "4fbf665a4fc5056ae1fc4270aa27907d5fe080f773afd21fee8558efc5567c58",
+  "result": "success",
+  "schema": "anuxeve.rare-trees.v3.guarded-native-frames",
+  "scope": "Only genuine V3 source-native evaluation, immutable authored/clean source, strict privacy-safe raster copies, no app or interpolation.",
+  "source_kind": "portable-clean",
+  "source_manifest_sha256": "09f47530968479b546fae8179371614eef92239f7f7dc409d5892f8e52e0f1a9",
+  "source_readback_sha256": "a67b1f0a9378cb542b4a76559bb7b7e29366659feb788dcee3e391e2f7091ca3",
+  "source_reopen_receipt_sha256": "aadb71dc1a39a454d4c07ca169ae399d6224779cd9357b1ee10aaebc988bb3af",
+  "source_sha256": "e94e70db790881a9f11fdbbaf236f1853e7a4af7a0a0e0569d870332d6a36e99",
+  "source_unchanged": true,
+  "species": "sweetgum",
+  "time_map_sha256": "21a8c137a401d88d08371b3a3fdb60f90370ffe6149c44c42d157abd6e0f35f4"
+}

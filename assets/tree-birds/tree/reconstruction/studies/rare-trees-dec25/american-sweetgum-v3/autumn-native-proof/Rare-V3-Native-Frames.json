@@ -1,0 +1,49 @@
+{
+  "denoiser": "OPENIMAGEDENOISE",
+  "fps": 16,
+  "frames": [
+    {
+      "camera": "Portrait | tracking one same rooted specimen",
+      "file": "Rare-V3-sweetgum-Proof-autumn-f0566.png",
+      "film_index": -1,
+      "macro": null,
+      "native_peak_leaf_instances": 48985,
+      "original": {
+        "bytes": 337534,
+        "sha256": "b0433db923a0b65840abb01891e4a755516555684a2f7f922cf038231c3781e2"
+      },
+      "original_idat_chunks_crc_sha256": "d3a5f88c667112212af0c854c73bbe49a1b162265e93f191a3b07b4c57541767",
+      "removed_chunks": [
+        "eXIf",
+        "oFFs",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt"
+      ],
+      "same_filtered_scanline_sha256": "3a956398ec8e1b120768634f99b3dc5a36a17e469a5e0672facb83d91da95fd1",
+      "sanitized": {
+        "bytes": 336900,
+        "sha256": "7e83d767ce2e0380f1b29cd6e5067713e221f82e93e70948ca97a83e1e173e8b"
+      },
+      "seconds": 25.066,
+      "source_frame": 566,
+      "view": "autumn"
+    }
+  ],
+  "height": 682,
+  "mode": "proof",
+  "samples": 16,
+  "schema": "anuxeve.rare-trees.v3.native-sanitized-frames",
+  "source_sha256": "e94e70db790881a9f11fdbbaf236f1853e7a4af7a0a0e0569d870332d6a36e99",
+  "source_unchanged": true,
+  "species": "sweetgum",
+  "width": 384
+}
