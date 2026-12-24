@@ -1,0 +1,58 @@
+{
+ "scope": "additive source-only visual correction after exact native pilot failure; native not started",
+ "phase": "revision-d",
+ "species": "rainbow-eucalyptus",
+ "parent_source_sha": "b2c647654524b3031780f252d009b825d74e1a1c49fbd07566b0070906ed4a51",
+ "paths": [
+  {
+   "path": "README.md",
+   "bytes": 3765,
+   "sha256": "000636e5f362650ca64707dea00045065ab154fc657c5f1b7ca3653a1642c14d"
+  },
+  {
+   "path": "Source/architecture.py",
+   "bytes": 8335,
+   "sha256": "be4eb041789a91b42dd2a0ea8a29197630368ff754147605872a5f1cbb1eb30d"
+  },
+  {
+   "path": "Source/build_tree.py",
+   "bytes": 35529,
+   "sha256": "9f786cc33dd498dad85e9aaeb245532dc7c700ec7eccd9fa5725e492a838cf5c"
+  },
+  {
+   "path": "Source/check_bark_driver_math.py",
+   "bytes": 1984,
+   "sha256": "8ac29fac65c469ff9031faeae08676f59a201f5a4a3a4e86020dc45cdc443772"
+  },
+  {
+   "path": "Source/crown_modules.py",
+   "bytes": 7463,
+   "sha256": "36d5b275e19472d3f967622fbc037621898295ac797c266174e6e0549e736cbb"
+  },
+  {
+   "path": "Source/reopen_native.py",
+   "bytes": 5985,
+   "sha256": "02f33f5f08f2924d6495d876078113f617c110e32de70a3fae6ee931847dcb99"
+  },
+  {
+   "path": "author_once.sh",
+   "bytes": 1405,
+   "sha256": "cd72a3babd4102f0b69f0bb88aef920c4d88a00b52db8af42ca280245ca8026f"
+  },
+  {
+   "path": "checks/bark-driver-source-test.json",
+   "bytes": 822,
+   "sha256": "8c694fd2ba12695b7ca12c651d580154be9edbb39e38d1d391941ea9569021dd"
+  },
+  {
+   "path": "checks/distal-geometry-ledger.json",
+   "bytes": 1342,
+   "sha256": "0408ad8c65454a32101db0a8ccb54f0fcc691156c4a795c05776fc4cd9cbaf75"
+  },
+  {
+   "path": "checks/wood-genome-final.json",
+   "bytes": 726979,
+   "sha256": "20e5f8dd31cea229713ea3fe053c0c670e5c8bcd31fcba625f08189b597c63b1"
+  }
+ ]
+}

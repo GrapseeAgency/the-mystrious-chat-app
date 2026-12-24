@@ -1,0 +1,48 @@
+{
+ "scope": "additive source-only visual correction after exact native pilot failure; native not started",
+ "phase": "revision-c",
+ "species": "colorado-blue-spruce",
+ "parent_source_sha": "3a0e439e96cae1c76f892459e850a5e2f6a0c855f6d315587e0fe995b00b057b",
+ "paths": [
+  {
+   "path": "README.md",
+   "bytes": 2977,
+   "sha256": "1e0a9eacf0720e135cb985e4a8dd4a3084cfef5c218b9a427c6d8ad8982e116b"
+  },
+  {
+   "path": "Source/architecture.py",
+   "bytes": 8335,
+   "sha256": "be4eb041789a91b42dd2a0ea8a29197630368ff754147605872a5f1cbb1eb30d"
+  },
+  {
+   "path": "Source/build_tree.py",
+   "bytes": 35344,
+   "sha256": "751c55b0c174f7de0b7cea0fde2cefee83968e64e5401e72760f43f6f13839b2"
+  },
+  {
+   "path": "Source/crown_modules.py",
+   "bytes": 7463,
+   "sha256": "36d5b275e19472d3f967622fbc037621898295ac797c266174e6e0549e736cbb"
+  },
+  {
+   "path": "Source/reopen_native.py",
+   "bytes": 4532,
+   "sha256": "a1ce0d38b7286d8a34e90ad25f199f1160a600808718cdddc6fbaf620adbca34"
+  },
+  {
+   "path": "author_once.sh",
+   "bytes": 1405,
+   "sha256": "cd72a3babd4102f0b69f0bb88aef920c4d88a00b52db8af42ca280245ca8026f"
+  },
+  {
+   "path": "checks/distal-geometry-ledger.json",
+   "bytes": 1364,
+   "sha256": "d8586bb0fccc9f1d2c6c1c889e73f5ebf9a8773a784281a30d89c724cd25607c"
+  },
+  {
+   "path": "checks/wood-genome-final.json",
+   "bytes": 1654226,
+   "sha256": "2598a22507c6caba65811210866b9c63cbbcb9af3ae215894a3bd5abc0ae341c"
+  }
+ ]
+}

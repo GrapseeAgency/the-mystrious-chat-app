@@ -1,0 +1,59 @@
+{
+  "scope": "deterministic source geometry and rooted station ledger; no native or artistic proof",
+  "unchanged_parent_genome": 1336,
+  "templates": [
+    {
+      "connected_woody_axes": 11,
+      "individual_organ_meshes": 90,
+      "physical_organ_lengths_m": [
+        0.08706608695696556,
+        0.13982806072505322
+      ],
+      "vertices": 5304,
+      "faces": 4000
+    },
+    {
+      "connected_woody_axes": 11,
+      "individual_organ_meshes": 90,
+      "physical_organ_lengths_m": [
+        0.08600288315162859,
+        0.14021753616617622
+      ],
+      "vertices": 5304,
+      "faces": 4000
+    }
+  ],
+  "total_parented_module_stations": 2137,
+  "ages": [
+    {
+      "age": 0.85,
+      "module_stations": 0,
+      "individual_template_needles_or_blades": 0
+    },
+    {
+      "age": 2.8,
+      "module_stations": 0,
+      "individual_template_needles_or_blades": 0
+    },
+    {
+      "age": 5.3,
+      "module_stations": 0,
+      "individual_template_needles_or_blades": 0
+    },
+    {
+      "age": 10.5,
+      "module_stations": 0,
+      "individual_template_needles_or_blades": 0
+    },
+    {
+      "age": 17.1,
+      "module_stations": 520,
+      "individual_template_needles_or_blades": 46800
+    },
+    {
+      "age": 27.5,
+      "module_stations": 2055,
+      "individual_template_needles_or_blades": 184950
+    }
+  ]
+}
