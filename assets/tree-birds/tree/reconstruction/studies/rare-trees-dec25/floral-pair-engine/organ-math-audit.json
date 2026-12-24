@@ -1,0 +1,1129 @@
+{
+  "scope": "pure Python vector/mesh input audit; no native Blender or render",
+  "cases": 80,
+  "total_vertices": 470597,
+  "total_fan_triangles": 893590,
+  "degenerate_fan_triangles": 7488,
+  "results": [
+    {
+      "vertices": 10981,
+      "polygons": 10170,
+      "fan_triangles": 20402,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.20901027193628308,
+        0.2598712114648867,
+        0.07679969422888891
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 0,
+      "organ": "foliage"
+    },
+    {
+      "vertices": 3767,
+      "polygons": 3484,
+      "fan_triangles": 6986,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.2082797852491661,
+        0.13513874063264167,
+        0.04024995085484606
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 0,
+      "organ": "new_flush"
+    },
+    {
+      "vertices": 23826,
+      "polygons": 23959,
+      "fan_triangles": 45429,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.11836471452916639,
+        0.12202555249893315,
+        0.06318017534907966
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 0,
+      "organ": "flower"
+    },
+    {
+      "vertices": 1518,
+      "polygons": 1514,
+      "fan_triangles": 2996,
+      "degenerate_fan_triangles": 360,
+      "extent_m": [
+        0.035026895413314454,
+        0.03556724173441824,
+        0.0332
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 0,
+      "organ": "bud"
+    },
+    {
+      "vertices": 756,
+      "polygons": 765,
+      "fan_triangles": 1404,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.04520726467599115,
+        0.04587890268835198,
+        0.029033060161564993
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 0,
+      "organ": "fruit"
+    },
+    {
+      "vertices": 8747,
+      "polygons": 8090,
+      "fan_triangles": 16230,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.247393228390268,
+        0.24266384004310698,
+        0.11529868883437024
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 1,
+      "organ": "foliage"
+    },
+    {
+      "vertices": 3639,
+      "polygons": 3372,
+      "fan_triangles": 6762,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.21812135109556363,
+        0.12571191937351933,
+        0.0616119353942718
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 1,
+      "organ": "new_flush"
+    },
+    {
+      "vertices": 23826,
+      "polygons": 23959,
+      "fan_triangles": 45429,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.11769545261896025,
+        0.12084530881650225,
+        0.06610885225016584
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 1,
+      "organ": "flower"
+    },
+    {
+      "vertices": 1518,
+      "polygons": 1514,
+      "fan_triangles": 2996,
+      "degenerate_fan_triangles": 360,
+      "extent_m": [
+        0.035026895413314454,
+        0.03556724173441824,
+        0.0332
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 1,
+      "organ": "bud"
+    },
+    {
+      "vertices": 756,
+      "polygons": 765,
+      "fan_triangles": 1404,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.04520726467599115,
+        0.04587890268835198,
+        0.029033060161564993
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 1,
+      "organ": "fruit"
+    },
+    {
+      "vertices": 12130,
+      "polygons": 11238,
+      "fan_triangles": 22544,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.2614095044892534,
+        0.25219392548486075,
+        0.09133045658721821
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 2,
+      "organ": "foliage"
+    },
+    {
+      "vertices": 3671,
+      "polygons": 3400,
+      "fan_triangles": 6818,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.10729474181472637,
+        0.16924779098793255,
+        0.08168059599386071
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 2,
+      "organ": "new_flush"
+    },
+    {
+      "vertices": 23826,
+      "polygons": 23959,
+      "fan_triangles": 45429,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.12000231754927553,
+        0.11452988433399405,
+        0.06523587242954858
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 2,
+      "organ": "flower"
+    },
+    {
+      "vertices": 1518,
+      "polygons": 1514,
+      "fan_triangles": 2996,
+      "degenerate_fan_triangles": 360,
+      "extent_m": [
+        0.035026895413314454,
+        0.03556724173441824,
+        0.0332
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 2,
+      "organ": "bud"
+    },
+    {
+      "vertices": 756,
+      "polygons": 765,
+      "fan_triangles": 1404,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.04520726467599115,
+        0.04587890268835198,
+        0.029033060161564993
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 2,
+      "organ": "fruit"
+    },
+    {
+      "vertices": 9608,
+      "polygons": 8906,
+      "fan_triangles": 17868,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.26399128201913413,
+        0.2098566360767198,
+        0.0979607583935603
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 3,
+      "organ": "foliage"
+    },
+    {
+      "vertices": 3639,
+      "polygons": 3372,
+      "fan_triangles": 6762,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.10087243171818666,
+        0.18757281526324776,
+        0.058388411708447344
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 3,
+      "organ": "new_flush"
+    },
+    {
+      "vertices": 23826,
+      "polygons": 23959,
+      "fan_triangles": 45429,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.12263979921710483,
+        0.11898691481413413,
+        0.06281854361762249
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 3,
+      "organ": "flower"
+    },
+    {
+      "vertices": 1518,
+      "polygons": 1514,
+      "fan_triangles": 2996,
+      "degenerate_fan_triangles": 360,
+      "extent_m": [
+        0.035026895413314454,
+        0.03556724173441824,
+        0.0332
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 3,
+      "organ": "bud"
+    },
+    {
+      "vertices": 756,
+      "polygons": 765,
+      "fan_triangles": 1404,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.04520726467599115,
+        0.04587890268835198,
+        0.029033060161564993
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 3,
+      "organ": "fruit"
+    },
+    {
+      "vertices": 12290,
+      "polygons": 11378,
+      "fan_triangles": 22824,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.19974126119100338,
+        0.22772984121984186,
+        0.10783640746534508
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 4,
+      "organ": "foliage"
+    },
+    {
+      "vertices": 3607,
+      "polygons": 3344,
+      "fan_triangles": 6706,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.21961526124066552,
+        0.16921625748105024,
+        0.06851241211631168
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 4,
+      "organ": "new_flush"
+    },
+    {
+      "vertices": 23826,
+      "polygons": 23959,
+      "fan_triangles": 45429,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.12143334186481727,
+        0.12364823663864463,
+        0.06749392584162348
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 4,
+      "organ": "flower"
+    },
+    {
+      "vertices": 1518,
+      "polygons": 1514,
+      "fan_triangles": 2996,
+      "degenerate_fan_triangles": 360,
+      "extent_m": [
+        0.035026895413314454,
+        0.03556724173441824,
+        0.0332
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 4,
+      "organ": "bud"
+    },
+    {
+      "vertices": 756,
+      "polygons": 765,
+      "fan_triangles": 1404,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.04520726467599115,
+        0.04587890268835198,
+        0.029033060161564993
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 4,
+      "organ": "fruit"
+    },
+    {
+      "vertices": 8523,
+      "polygons": 7894,
+      "fan_triangles": 15838,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.19647519080821757,
+        0.21646249734986464,
+        0.10396635530912188
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 5,
+      "organ": "foliage"
+    },
+    {
+      "vertices": 3639,
+      "polygons": 3372,
+      "fan_triangles": 6762,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.16195255889720786,
+        0.13589282206912812,
+        0.05549806706457794
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 5,
+      "organ": "new_flush"
+    },
+    {
+      "vertices": 23826,
+      "polygons": 23959,
+      "fan_triangles": 45429,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.1251723262413339,
+        0.11920259275878331,
+        0.06388143387735157
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 5,
+      "organ": "flower"
+    },
+    {
+      "vertices": 1518,
+      "polygons": 1514,
+      "fan_triangles": 2996,
+      "degenerate_fan_triangles": 360,
+      "extent_m": [
+        0.035026895413314454,
+        0.03556724173441824,
+        0.0332
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 5,
+      "organ": "bud"
+    },
+    {
+      "vertices": 756,
+      "polygons": 765,
+      "fan_triangles": 1404,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.04520726467599115,
+        0.04587890268835198,
+        0.029033060161564993
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 5,
+      "organ": "fruit"
+    },
+    {
+      "vertices": 12194,
+      "polygons": 11294,
+      "fan_triangles": 22656,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.243478861649192,
+        0.23886583184829036,
+        0.09013221181435425
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 6,
+      "organ": "foliage"
+    },
+    {
+      "vertices": 3767,
+      "polygons": 3484,
+      "fan_triangles": 6986,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.2055357142760087,
+        0.14420632895951646,
+        0.06793514176815851
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 6,
+      "organ": "new_flush"
+    },
+    {
+      "vertices": 23826,
+      "polygons": 23959,
+      "fan_triangles": 45429,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.11713888113459399,
+        0.1223295087360496,
+        0.06308279411867375
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 6,
+      "organ": "flower"
+    },
+    {
+      "vertices": 1518,
+      "polygons": 1514,
+      "fan_triangles": 2996,
+      "degenerate_fan_triangles": 360,
+      "extent_m": [
+        0.035026895413314454,
+        0.03556724173441824,
+        0.0332
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 6,
+      "organ": "bud"
+    },
+    {
+      "vertices": 756,
+      "polygons": 765,
+      "fan_triangles": 1404,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.04520726467599115,
+        0.04587890268835198,
+        0.029033060161564993
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 6,
+      "organ": "fruit"
+    },
+    {
+      "vertices": 12290,
+      "polygons": 11378,
+      "fan_triangles": 22824,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.2777672418423973,
+        0.22882111404471864,
+        0.0993728055824894
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 7,
+      "organ": "foliage"
+    },
+    {
+      "vertices": 3671,
+      "polygons": 3400,
+      "fan_triangles": 6818,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.12449295312404147,
+        0.22027867388449857,
+        0.050378551257284236
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 7,
+      "organ": "new_flush"
+    },
+    {
+      "vertices": 23826,
+      "polygons": 23959,
+      "fan_triangles": 45429,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.11910287456097648,
+        0.11570083485525964,
+        0.06395963163847174
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 7,
+      "organ": "flower"
+    },
+    {
+      "vertices": 1518,
+      "polygons": 1514,
+      "fan_triangles": 2996,
+      "degenerate_fan_triangles": 360,
+      "extent_m": [
+        0.035026895413314454,
+        0.03556724173441824,
+        0.0332
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 7,
+      "organ": "bud"
+    },
+    {
+      "vertices": 756,
+      "polygons": 765,
+      "fan_triangles": 1404,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.04520726467599115,
+        0.04587890268835198,
+        0.029033060161564993
+      ],
+      "species": "rhododendron-arboreum",
+      "variant": 7,
+      "organ": "fruit"
+    },
+    {
+      "vertices": 7207,
+      "polygons": 6914,
+      "fan_triangles": 13878,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.14919655221615136,
+        0.14438543217260447,
+        0.10419674960939922
+      ],
+      "species": "camellia-japonica",
+      "variant": 0,
+      "organ": "foliage"
+    },
+    {
+      "vertices": 3075,
+      "polygons": 2952,
+      "fan_triangles": 5922,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.1214076282296904,
+        0.09371002579874563,
+        0.05738724199593659
+      ],
+      "species": "camellia-japonica",
+      "variant": 0,
+      "organ": "new_flush"
+    },
+    {
+      "vertices": 5079,
+      "polygons": 5145,
+      "fan_triangles": 9550,
+      "degenerate_fan_triangles": 216,
+      "extent_m": [
+        0.09124222920003508,
+        0.0858934688887216,
+        0.029717748004119856
+      ],
+      "species": "camellia-japonica",
+      "variant": 0,
+      "organ": "flower"
+    },
+    {
+      "vertices": 1100,
+      "polygons": 1098,
+      "fan_triangles": 2160,
+      "degenerate_fan_triangles": 360,
+      "extent_m": [
+        0.023293223366809907,
+        0.02365255888325765,
+        0.026
+      ],
+      "species": "camellia-japonica",
+      "variant": 0,
+      "organ": "bud"
+    },
+    {
+      "vertices": 338,
+      "polygons": 368,
+      "fan_triangles": 668,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.028,
+        0.028470792139582934,
+        0.032
+      ],
+      "species": "camellia-japonica",
+      "variant": 0,
+      "organ": "fruit"
+    },
+    {
+      "vertices": 7143,
+      "polygons": 6858,
+      "fan_triangles": 13766,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.1628621466814353,
+        0.1651322358572498,
+        0.11582592726095269
+      ],
+      "species": "camellia-japonica",
+      "variant": 1,
+      "organ": "foliage"
+    },
+    {
+      "vertices": 3011,
+      "polygons": 2896,
+      "fan_triangles": 5810,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.12691548454920407,
+        0.10940606579205607,
+        0.06410862867297193
+      ],
+      "species": "camellia-japonica",
+      "variant": 1,
+      "organ": "new_flush"
+    },
+    {
+      "vertices": 5367,
+      "polygons": 5431,
+      "fan_triangles": 10122,
+      "degenerate_fan_triangles": 216,
+      "extent_m": [
+        0.0847102887375025,
+        0.08863448802236717,
+        0.029563097645566548
+      ],
+      "species": "camellia-japonica",
+      "variant": 1,
+      "organ": "flower"
+    },
+    {
+      "vertices": 1100,
+      "polygons": 1098,
+      "fan_triangles": 2160,
+      "degenerate_fan_triangles": 360,
+      "extent_m": [
+        0.023293223366809907,
+        0.02365255888325765,
+        0.026
+      ],
+      "species": "camellia-japonica",
+      "variant": 1,
+      "organ": "bud"
+    },
+    {
+      "vertices": 338,
+      "polygons": 368,
+      "fan_triangles": 668,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.028,
+        0.028470792139582934,
+        0.032
+      ],
+      "species": "camellia-japonica",
+      "variant": 1,
+      "organ": "fruit"
+    },
+    {
+      "vertices": 8136,
+      "polygons": 7814,
+      "fan_triangles": 15684,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.16832637341962098,
+        0.14395533721654052,
+        0.09074900711128234
+      ],
+      "species": "camellia-japonica",
+      "variant": 2,
+      "organ": "foliage"
+    },
+    {
+      "vertices": 3043,
+      "polygons": 2924,
+      "fan_triangles": 5866,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.0831534507577451,
+        0.13529599307539053,
+        0.05670633993541704
+      ],
+      "species": "camellia-japonica",
+      "variant": 2,
+      "organ": "new_flush"
+    },
+    {
+      "vertices": 5079,
+      "polygons": 5145,
+      "fan_triangles": 9550,
+      "degenerate_fan_triangles": 216,
+      "extent_m": [
+        0.08295553586533269,
+        0.07898017632670334,
+        0.03003323584560561
+      ],
+      "species": "camellia-japonica",
+      "variant": 2,
+      "organ": "flower"
+    },
+    {
+      "vertices": 1100,
+      "polygons": 1098,
+      "fan_triangles": 2160,
+      "degenerate_fan_triangles": 360,
+      "extent_m": [
+        0.023293223366809907,
+        0.02365255888325765,
+        0.026
+      ],
+      "species": "camellia-japonica",
+      "variant": 2,
+      "organ": "bud"
+    },
+    {
+      "vertices": 338,
+      "polygons": 368,
+      "fan_triangles": 668,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.028,
+        0.028470792139582934,
+        0.032
+      ],
+      "species": "camellia-japonica",
+      "variant": 2,
+      "organ": "fruit"
+    },
+    {
+      "vertices": 9385,
+      "polygons": 8994,
+      "fan_triangles": 18050,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.17008951873856187,
+        0.1655439204089511,
+        0.12419271018643482
+      ],
+      "species": "camellia-japonica",
+      "variant": 3,
+      "organ": "foliage"
+    },
+    {
+      "vertices": 3075,
+      "polygons": 2952,
+      "fan_triangles": 5922,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.09191720913914098,
+        0.10907289822650976,
+        0.04235686841497098
+      ],
+      "species": "camellia-japonica",
+      "variant": 3,
+      "organ": "new_flush"
+    },
+    {
+      "vertices": 5367,
+      "polygons": 5431,
+      "fan_triangles": 10122,
+      "degenerate_fan_triangles": 216,
+      "extent_m": [
+        0.0815750278235201,
+        0.0827714571260704,
+        0.03014482963536263
+      ],
+      "species": "camellia-japonica",
+      "variant": 3,
+      "organ": "flower"
+    },
+    {
+      "vertices": 1100,
+      "polygons": 1098,
+      "fan_triangles": 2160,
+      "degenerate_fan_triangles": 360,
+      "extent_m": [
+        0.023293223366809907,
+        0.02365255888325765,
+        0.026
+      ],
+      "species": "camellia-japonica",
+      "variant": 3,
+      "organ": "bud"
+    },
+    {
+      "vertices": 338,
+      "polygons": 368,
+      "fan_triangles": 668,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.028,
+        0.028470792139582934,
+        0.032
+      ],
+      "species": "camellia-japonica",
+      "variant": 3,
+      "organ": "fruit"
+    },
+    {
+      "vertices": 9129,
+      "polygons": 8770,
+      "fan_triangles": 17602,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.18042675938813238,
+        0.15970959849172528,
+        0.12092217895802923
+      ],
+      "species": "camellia-japonica",
+      "variant": 4,
+      "organ": "foliage"
+    },
+    {
+      "vertices": 3043,
+      "polygons": 2924,
+      "fan_triangles": 5866,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.13503561628959673,
+        0.11502903159230515,
+        0.059723112307862355
+      ],
+      "species": "camellia-japonica",
+      "variant": 4,
+      "organ": "new_flush"
+    },
+    {
+      "vertices": 5079,
+      "polygons": 5145,
+      "fan_triangles": 9550,
+      "degenerate_fan_triangles": 216,
+      "extent_m": [
+        0.08352204208092195,
+        0.08916776849358238,
+        0.02967383657269899
+      ],
+      "species": "camellia-japonica",
+      "variant": 4,
+      "organ": "flower"
+    },
+    {
+      "vertices": 1100,
+      "polygons": 1098,
+      "fan_triangles": 2160,
+      "degenerate_fan_triangles": 360,
+      "extent_m": [
+        0.023293223366809907,
+        0.02365255888325765,
+        0.026
+      ],
+      "species": "camellia-japonica",
+      "variant": 4,
+      "organ": "bud"
+    },
+    {
+      "vertices": 338,
+      "polygons": 368,
+      "fan_triangles": 668,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.028,
+        0.028470792139582934,
+        0.032
+      ],
+      "species": "camellia-japonica",
+      "variant": 4,
+      "organ": "fruit"
+    },
+    {
+      "vertices": 8264,
+      "polygons": 7926,
+      "fan_triangles": 15908,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.16872635537039243,
+        0.15391357848063592,
+        0.1339907269713902
+      ],
+      "species": "camellia-japonica",
+      "variant": 5,
+      "organ": "foliage"
+    },
+    {
+      "vertices": 3075,
+      "polygons": 2952,
+      "fan_triangles": 5922,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.15273576343788559,
+        0.11611093161719915,
+        0.03802858847080296
+      ],
+      "species": "camellia-japonica",
+      "variant": 5,
+      "organ": "new_flush"
+    },
+    {
+      "vertices": 5367,
+      "polygons": 5431,
+      "fan_triangles": 10122,
+      "degenerate_fan_triangles": 216,
+      "extent_m": [
+        0.0828249929783865,
+        0.08731939898288918,
+        0.0296204028081749
+      ],
+      "species": "camellia-japonica",
+      "variant": 5,
+      "organ": "flower"
+    },
+    {
+      "vertices": 1100,
+      "polygons": 1098,
+      "fan_triangles": 2160,
+      "degenerate_fan_triangles": 360,
+      "extent_m": [
+        0.023293223366809907,
+        0.02365255888325765,
+        0.026
+      ],
+      "species": "camellia-japonica",
+      "variant": 5,
+      "organ": "bud"
+    },
+    {
+      "vertices": 338,
+      "polygons": 368,
+      "fan_triangles": 668,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.028,
+        0.028470792139582934,
+        0.032
+      ],
+      "species": "camellia-japonica",
+      "variant": 5,
+      "organ": "fruit"
+    },
+    {
+      "vertices": 9321,
+      "polygons": 8938,
+      "fan_triangles": 17938,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.17175038778986434,
+        0.1534172977077316,
+        0.11911788549211313
+      ],
+      "species": "camellia-japonica",
+      "variant": 6,
+      "organ": "foliage"
+    },
+    {
+      "vertices": 3107,
+      "polygons": 2980,
+      "fan_triangles": 5978,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.15627194553725182,
+        0.08684263108622421,
+        0.05316428760241856
+      ],
+      "species": "camellia-japonica",
+      "variant": 6,
+      "organ": "new_flush"
+    },
+    {
+      "vertices": 5079,
+      "polygons": 5145,
+      "fan_triangles": 9550,
+      "degenerate_fan_triangles": 216,
+      "extent_m": [
+        0.08472380986488526,
+        0.08728824392524141,
+        0.030155882975685375
+      ],
+      "species": "camellia-japonica",
+      "variant": 6,
+      "organ": "flower"
+    },
+    {
+      "vertices": 1100,
+      "polygons": 1098,
+      "fan_triangles": 2160,
+      "degenerate_fan_triangles": 360,
+      "extent_m": [
+        0.023293223366809907,
+        0.02365255888325765,
+        0.026
+      ],
+      "species": "camellia-japonica",
+      "variant": 6,
+      "organ": "bud"
+    },
+    {
+      "vertices": 338,
+      "polygons": 368,
+      "fan_triangles": 668,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.028,
+        0.028470792139582934,
+        0.032
+      ],
+      "species": "camellia-japonica",
+      "variant": 6,
+      "organ": "fruit"
+    },
+    {
+      "vertices": 9193,
+      "polygons": 8826,
+      "fan_triangles": 17714,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.15792518163152408,
+        0.178504517382507,
+        0.11602307276076393
+      ],
+      "species": "camellia-japonica",
+      "variant": 7,
+      "organ": "foliage"
+    },
+    {
+      "vertices": 3139,
+      "polygons": 3008,
+      "fan_triangles": 6034,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.11208698231137626,
+        0.117265375377748,
+        0.034185576924299056
+      ],
+      "species": "camellia-japonica",
+      "variant": 7,
+      "organ": "new_flush"
+    },
+    {
+      "vertices": 5367,
+      "polygons": 5431,
+      "fan_triangles": 10122,
+      "degenerate_fan_triangles": 216,
+      "extent_m": [
+        0.09005767857118237,
+        0.08014227523750492,
+        0.030113746349274096
+      ],
+      "species": "camellia-japonica",
+      "variant": 7,
+      "organ": "flower"
+    },
+    {
+      "vertices": 1100,
+      "polygons": 1098,
+      "fan_triangles": 2160,
+      "degenerate_fan_triangles": 360,
+      "extent_m": [
+        0.023293223366809907,
+        0.02365255888325765,
+        0.026
+      ],
+      "species": "camellia-japonica",
+      "variant": 7,
+      "organ": "bud"
+    },
+    {
+      "vertices": 338,
+      "polygons": 368,
+      "fan_triangles": 668,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.028,
+        0.028470792139582934,
+        0.032
+      ],
+      "species": "camellia-japonica",
+      "variant": 7,
+      "organ": "fruit"
+    }
+  ]
+}

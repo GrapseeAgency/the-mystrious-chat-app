@@ -1,0 +1,64 @@
+{
+  "taxon": "Fagus sylvatica 'Purpurea' (Purple-leaved Group)",
+  "axisCount": 1096,
+  "majorBoughs": 12,
+  "persistentRootAndBranchSeatMaxErrorM": 0.0,
+  "heightAtFirstPoseMeters": 0.10432592566015088,
+  "matureTerminalBoundsM": [
+    [
+      -9.982519456991875,
+      -7.588676494156077,
+      10.023892017117953
+    ],
+    [
+      7.389653236933528,
+      7.731434956977132,
+      21.802630688025864
+    ]
+  ],
+  "woodVertices": 37342,
+  "woodPolygons": 33809,
+  "organStationCount": 10565,
+  "groups": {
+    "nursery leaf": 4,
+    "juvenile leaf": 7,
+    "young spray": 1319,
+    "adult spray 3": 2082,
+    "adult spray 0": 2082,
+    "adult spray 1": 2082,
+    "adult spray 2": 2082,
+    "age-fill leaf": 60,
+    "dormant bud": 335,
+    "next-year bud": 335,
+    "male catkins": 59,
+    "paired female florets": 59,
+    "four-valved nut cupule": 59
+  },
+  "keyFrames": [
+    1,
+    18,
+    38,
+    58,
+    82,
+    106,
+    132,
+    161,
+    193,
+    226,
+    254,
+    282
+  ],
+  "seasons": {
+    "Smooth gray wood and pencil buds": 290,
+    "Purple bronze leaf burst and inconspicuous catkins": 365,
+    "Deep purple summer crown": 470,
+    "Opening four-valved beech mast": 548,
+    "Copper senescence": 583,
+    "Dormancy with a few lower retained leaves": 651
+  },
+  "references": [
+    "https://www.rhs.org.uk/plants/7138/fagus-sylvatica-f-purpurea/details",
+    "https://plants.ces.ncsu.edu/plants/fagus-sylvatica/",
+    "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/common-beech"
+  ]
+}

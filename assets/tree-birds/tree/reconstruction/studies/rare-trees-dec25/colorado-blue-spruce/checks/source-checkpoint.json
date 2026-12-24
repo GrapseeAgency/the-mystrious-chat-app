@@ -1,0 +1,36 @@
+{
+  "scope": "exact source only, no native process run",
+  "species": "colorado-blue-spruce",
+  "paths": [
+    {
+      "path": "README.md",
+      "bytes": 1960,
+      "sha256": "5293f7144c2e7e35362d0f8885298974863ee1d91c4dce42173a94ee92cce5f2"
+    },
+    {
+      "path": "Source/architecture.py",
+      "bytes": 8305,
+      "sha256": "7970d6f07bb353e9fa4b34091de8bf984d041bd7616591b0d764256c73f9e1ba"
+    },
+    {
+      "path": "Source/build_tree.py",
+      "bytes": 30892,
+      "sha256": "c544c19aa4f0695f2b44212968d69086b871dd50d95361c528e6d612c9bab19b"
+    },
+    {
+      "path": "Source/reopen_native.py",
+      "bytes": 3285,
+      "sha256": "31c8ae073ce10d45e514829ba02d2b78a24c1a5234c4cf70d98d94250899091b"
+    },
+    {
+      "path": "author_once.sh",
+      "bytes": 1405,
+      "sha256": "cd72a3babd4102f0b69f0bb88aef920c4d88a00b52db8af42ca280245ca8026f"
+    },
+    {
+      "path": "checks/wood-genome-final.json",
+      "bytes": 1654226,
+      "sha256": "2598a22507c6caba65811210866b9c63cbbcb9af3ae215894a3bd5abc0ae341c"
+    }
+  ]
+}

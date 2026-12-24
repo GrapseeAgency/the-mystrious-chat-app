@@ -1,0 +1,15 @@
+# Tree Rhododendron — *Rhododendron arboreum* Sm.
+
+Source plate: crimson terminal trusses and evergreen dark green foliage in the user's species photo comparison. The authored specimen is a well-defined rooted tree, 7.4 m, narrow ovoid/spreading crown, not a globally maximal adult. Use the tree form, not a stock deciduous flowering cherry.
+
+### Primary botanical references and implemented traits
+
+- [Flora of China, Ericaceae taxon 200016337](https://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200016337): taxonomic description supports a well-defined trunk, typically 5–20 m or taller; irregular flaking gray-brown bark; leathery oblong-lanceolate leaf blades approximately 6–15 cm by 2–4.5 cm, rolled margins and felted pale/fawn lower sides. The authoring engine uses a gray-brown rough bark shader, clustered distal leaves in the documented size range, actual blade shells with pale/fawn underside, entire curled margins, petioles and 18–22 paired subtle lateral veins. Exact truss model uses 19 individually constructed bell corollas on spatially connected pedicels; corolla approximately 3.8 cm long, five fused lobes, basal pouches, dark throat markings, five sepals, ten unequal stamens and a distinct style. Variation in size/orientation is retained. Capsule shape is a simplified authored immature slender capsule.
+- [Royal Horticultural Society species profile](https://www.rhs.org.uk/plants/14886/rhododendron-arboreum/details): evergreen tree, dark foliage with pale/cinnamon underside and rounded early-spring flowers. Select the documented crimson family of flower colours, not a single registered cultivar. Evergreen throughout autumn and winter; spring leaf flush and subsequent capsule phase do not reset woody age.
+- [Kew POWO](https://powo.science.kew.org/taxon/331945-1): accepted species and native range/temperate tree habit. The [Kew garden account](https://www.kew.org/read-and-watch/national-flowers-at-kew-gardens) confirms exceptional mature stature and variable red, pink or white bell blooms; the authoring specimen's 7.4 m is an authored small mature individual.
+
+### Timing and scope
+
+Initial scene has real small woody seedling with true leaves; new primary, secondary and twig paths appear at proven parent arc stations as the length and trunk diameter increase. At maturity an illustrative seasonal sequence shows resting buds, crimson spring bloom, leaf flush and developing capsules, evergreen autumn/winter foliage, then opening again. Not meant to claim calendar timing across all sites. No autumn whole-crown leaf-off or false winter death. Visible movement is wind at distal seats and individual dropped corollas with retained woody structure, not full tree elastic dynamics. The camera fixed on the rooted portrait can compare scale, while a separate macro camera compares organ shape.
+
+Reproducible source: ../floral-pair-engine/ with species key `rhododendron-arboreum`. Native file and render receipts are separate deliverables. No app integration or production-quality claim based on source alone.

@@ -1,0 +1,9 @@
+# Colorado Blue Spruce · Picea pungens
+
+**Source-only checkpoint.** Includes a deterministic woody graph, native Blender authoring and an independent reopen runner; no render, native Blender compilation, app integration or device verification is represented by this checkpoint.
+
+The same seeded tree carries one main leader. Its lower whorls branch low, with unequal reach and irregular branchlets. Five progressively born segments build older arms over multiple years instead of making a young tree wider than its adult framework. A live site is individually anchored to the preceding axis long before forming another child. The original global tree remains cold-season evergreen. Single spirally distributed, sharp, four-sided needles are in the native author source, as are subdued wax variants, short upright pollen strobili and the older upper crown's pendant seed cones, with first-season maturation and fall-to-winter dispersal cues. Local needle attrition is a partial age effect, not maple-style defoliation. Needle residence and site-year timing are explicitly stylized, not measured simulations.
+
+Authoring is deterministic from the recorded seed. The generated math ledger records six witnesses: 0.117 m at 0.85 modeled years through 13.800 m at 34.2, with one persistent source root. The app's activity clock is not connected; age, local day and wind are designed as independent Blender controls. The native runner creates a fresh master only in a coordinator-approved shared slot and does not render.
+
+Biology: [USDA Silvics](https://research.fs.usda.gov/silvics/blue-spruce), [USDA Forest Service species account](https://research.fs.usda.gov/feis/species-reviews/picpun), [Oregon State University](https://landscapeplants.oregonstate.edu/plants/picea-pungens-var-glauca). The attached user reference is the blue conifer on the right of the Japanese maple/spruce side-by-side; the underlying reference file is not included or republished here.
