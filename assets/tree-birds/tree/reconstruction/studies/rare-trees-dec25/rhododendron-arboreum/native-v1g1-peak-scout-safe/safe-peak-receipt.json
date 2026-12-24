@@ -1,0 +1,32 @@
+{
+  "species": "rhododendron-arboreum",
+  "frame": 407,
+  "source_sha256": "3e740cb754e7294efaa39e05876290d996555db73eef5b728b9bcc675407804a",
+  "native_frame_sha256": "d4d4445234c95dad6f593d22d5f37f25503751d755f35db5b1efc654b6a64fb1",
+  "native_frame_bytes": 435492,
+  "native_frame_receipt_sha256": "02b1ddaeb1e2bf5c710bd19bbca4090edd5e28f8b4e156acec34f1cc23b785c3",
+  "native_guard_receipt_sha256": "aef347ba95becd8c70dfbeacdc534129f0e4a3cfb0497af59220f46a51d9c18f",
+  "safe_png_sha256": "8152d4ffc8c73e18b7479058cb7710384e39c6c712344a87bee18e0407fd5493",
+  "safe_png_bytes": 434866,
+  "safe_file": "frame-0407.png",
+  "png_ihdr_sha256": "5bd3f34711c1eb283d297b56512c3440ff6806960021c738edb1e010e35bf5d2",
+  "idat_sha256": "a692a6a470bab2170ae3277982d115feb8981af4bfabb633dd37396aab24293f",
+  "filtered_pixel_sha256": "5b8d5f02b11c5657c06d3aa0f13906db7c90c834a3cd6cbd047115989d64c534",
+  "filtered_pixel_bytes": 922240,
+  "removed_metadata_chunk_types": [
+    "eXIf",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt"
+  ],
+  "decoded_filtered_pixel_bytes_identical": true,
+  "scope": "Actual native peak portrait, non-pixel metadata only removed, no visual alteration."
+}

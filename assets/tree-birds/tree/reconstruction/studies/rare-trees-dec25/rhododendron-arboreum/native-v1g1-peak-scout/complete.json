@@ -1,0 +1,17 @@
+{
+  "scene_sha256": "3e740cb754e7294efaa39e05876290d996555db73eef5b728b9bcc675407804a",
+  "species": "Rhododendron arboreum Sm.",
+  "camera": "Main fixed root portrait",
+  "samples": 24,
+  "width": 360,
+  "height": 640,
+  "outputs": [
+    {
+      "frame": 407,
+      "file": "frame-0407.png",
+      "size_bytes": 435492,
+      "sha256": "d4d4445234c95dad6f593d22d5f37f25503751d755f35db5b1efc654b6a64fb1"
+    }
+  ],
+  "scope": "actual native rendered frames; not complete film unless all intended samples accounted for"
+}
