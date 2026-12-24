@@ -1,0 +1,65 @@
+{
+  "scope": "Exact accepted Rhododendron V1g1 native film plan/source closure and safe actual peak proof. 359 new actual renders plus exact accepted actual f407 reused once, 360 timeline samples. No film run.",
+  "entries": [
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/guard_rhododendron_film_v1g1.py",
+      "size_bytes": 14001,
+      "sha256": "962148bde1c98ffcb034f37c19647ec38cfe1cff73ad2e34d5ea10d77b1b1e27"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/rhododendron_film_receipts.py",
+      "size_bytes": 10840,
+      "sha256": "a824f09602a16905cca5fb37acfab62570a46375f9e1875a0396eecbff1529ae"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/seal_rhododendron_film_chunk.py",
+      "size_bytes": 5840,
+      "sha256": "a040334a79ac38fc6cc161a21bfad93fb105382fd4c24718f550095ab8dc1397"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/restore_rhododendron_film_chunk.py",
+      "size_bytes": 1777,
+      "sha256": "b53a270f3ea2d1295205b01799097a6fb35237f1743eddb74ac594d72511e6f4"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/assemble_rhododendron_film_v1g1.py",
+      "size_bytes": 4155,
+      "sha256": "4435e87b8f14a0832bd59bd5f5041befb9523cf8773efe996849a9072b3fecf0"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/rhododendron-v1g1-film-queue.json",
+      "size_bytes": 24547,
+      "sha256": "2e5db222c4f09955bfc685dbe2c97a8318831242185f2f67d20457c62b8f93e4"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/Rhododendron-Crimson-Corymb-Chapter-Cues.srt",
+      "size_bytes": 1058,
+      "sha256": "9efd1afe647a9ab127ec8c410737480842bdff2cda5a3cb8129cd87cf4c6cf6c"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/RHODODENDRON-V1G1-FILM.md",
+      "size_bytes": 7473,
+      "sha256": "d8f4fa98ed0d528ae25547025577f1e2619143351aacf1291e9193d821c3b229"
+    },
+    {
+      "path": "rhododendron-arboreum/native-v1g1-peak-scout/complete.json",
+      "size_bytes": 521,
+      "sha256": "02b1ddaeb1e2bf5c710bd19bbca4090edd5e28f8b4e156acec34f1cc23b785c3"
+    },
+    {
+      "path": "rhododendron-arboreum/native-v1g1-peak-scout-state/render-guard-receipt.json",
+      "size_bytes": 994,
+      "sha256": "aef347ba95becd8c70dfbeacdc534129f0e4a3cfb0497af59220f46a51d9c18f"
+    },
+    {
+      "path": "rhododendron-arboreum/native-v1g1-peak-scout-safe/frame-0407.png",
+      "size_bytes": 434866,
+      "sha256": "8152d4ffc8c73e18b7479058cb7710384e39c6c712344a87bee18e0407fd5493"
+    },
+    {
+      "path": "rhododendron-arboreum/native-v1g1-peak-scout-safe/safe-peak-receipt.json",
+      "size_bytes": 1256,
+      "sha256": "15abd9e9eee6eda8a5a598615ca2695e8b10404843d198251c83a45be5f2fec3"
+    }
+  ]
+}

@@ -1,0 +1,1392 @@
+{
+  "species": "Rhododendron arboreum Sm.",
+  "film_title": "Crimson Corymb — Living Years",
+  "clean_scene_sha256": "3e740cb754e7294efaa39e05876290d996555db73eef5b728b9bcc675407804a",
+  "independent_reopen_sha256": "b0570d0975249bd20ae065cc868f9b2c1075a1ec44c16f725581d634f8846720",
+  "independent_reopen_guard_sha256": "b0a3a96353ffc7ce1867aa27f3529dd2192803cf455d82b0a8c372c9aba0dc45",
+  "accepted_peak_scout_sha256": "02b1ddaeb1e2bf5c710bd19bbca4090edd5e28f8b4e156acec34f1cc23b785c3",
+  "accepted_peak_scout_guard_sha256": "aef347ba95becd8c70dfbeacdc534129f0e4a3cfb0497af59220f46a51d9c18f",
+  "accepted_peak_safe_receipt_sha256": "15abd9e9eee6eda8a5a598615ca2695e8b10404843d198251c83a45be5f2fec3",
+  "accepted_actual_peak_frame": {
+    "frame": 407,
+    "file": "frame-0407.png",
+    "original_native_sha256": "d4d4445234c95dad6f593d22d5f37f25503751d755f35db5b1efc654b6a64fb1",
+    "original_native_bytes": 435492,
+    "clean_sha256": "8152d4ffc8c73e18b7479058cb7710384e39c6c712344a87bee18e0407fd5493",
+    "clean_bytes": 434866,
+    "png_ihdr_sha256": "5bd3f34711c1eb283d297b56512c3440ff6806960021c738edb1e010e35bf5d2",
+    "idat_sha256": "a692a6a470bab2170ae3277982d115feb8981af4bfabb633dd37396aab24293f",
+    "filtered_pixel_sha256": "5b8d5f02b11c5657c06d3aa0f13906db7c90c834a3cd6cbd047115989d64c534",
+    "filtered_pixel_bytes": 922240,
+    "removed_metadata_chunk_types": [
+      "eXIf",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt"
+    ],
+    "decoded_filtered_pixel_stream_identical": true,
+    "provenance": "accepted_exact_native_peak_scout_reused",
+    "accepted_scout_receipt_sha256": "02b1ddaeb1e2bf5c710bd19bbca4090edd5e28f8b4e156acec34f1cc23b785c3",
+    "accepted_scout_safe_receipt_sha256": "15abd9e9eee6eda8a5a598615ca2695e8b10404843d198251c83a45be5f2fec3"
+  },
+  "source_fps": 32,
+  "output_fps": 16,
+  "duration_s": 22.5,
+  "raster": [
+    360,
+    640
+  ],
+  "samples": 24,
+  "native_unique_source_frame_count": 360,
+  "new_native_render_count": 359,
+  "reused_identical_accepted_native_scout_count": 1,
+  "camera": "Main fixed root portrait",
+  "source_timeline_markers": [
+    {
+      "authored_marker_frame": 1,
+      "display_first_native_sample": 1,
+      "seconds_from_start": 0.0,
+      "title": "Rhododendron arboreum",
+      "description": "Crimson tree rhododendron • tiny rooted seedling"
+    },
+    {
+      "authored_marker_frame": 85,
+      "display_first_native_sample": 85,
+      "seconds_from_start": 2.625,
+      "title": "Juvenile",
+      "description": "First laterals and developing leaves"
+    },
+    {
+      "authored_marker_frame": 180,
+      "display_first_native_sample": 181,
+      "seconds_from_start": 5.625,
+      "title": "Growing scaffold",
+      "description": "Persistent woody structure and attached young foliage"
+    },
+    {
+      "authored_marker_frame": 280,
+      "display_first_native_sample": 281,
+      "seconds_from_start": 8.75,
+      "title": "Growing adult",
+      "description": "Broader crown, new branches and true terminal leaves"
+    },
+    {
+      "authored_marker_frame": 365,
+      "display_first_native_sample": 365,
+      "seconds_from_start": 11.375,
+      "title": "Mature evergreen",
+      "description": "Dormant flower buds; living foliage retained"
+    },
+    {
+      "authored_marker_frame": 404,
+      "display_first_native_sample": 405,
+      "seconds_from_start": 12.625,
+      "title": "Spring flowering",
+      "description": "Crimson terminal trusses; fully open peak at frame 407"
+    },
+    {
+      "authored_marker_frame": 462,
+      "display_first_native_sample": 463,
+      "seconds_from_start": 14.4375,
+      "title": "After flowering",
+      "description": "New vegetative leaf flush; older evergreen leaves remain"
+    },
+    {
+      "authored_marker_frame": 533,
+      "display_first_native_sample": 533,
+      "seconds_from_start": 16.625,
+      "title": "Developing fruit",
+      "description": "Capsules and mature foliage"
+    },
+    {
+      "authored_marker_frame": 594,
+      "display_first_native_sample": 595,
+      "seconds_from_start": 18.5625,
+      "title": "Autumn",
+      "description": "The evergreen crown persists; no false deciduous leaf-off"
+    },
+    {
+      "authored_marker_frame": 648,
+      "display_first_native_sample": 649,
+      "seconds_from_start": 20.25,
+      "title": "Winter",
+      "description": "Living foliage and dormant flower buds"
+    },
+    {
+      "authored_marker_frame": 708,
+      "display_first_native_sample": 709,
+      "seconds_from_start": 22.125,
+      "title": "Return to bloom",
+      "description": "One continuous rooted tree; the annual cycle begins again"
+    }
+  ],
+  "chunks": [
+    {
+      "chunk": 0,
+      "directory": "chunk-00",
+      "timeline_frames": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "new_native_frames": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 1,
+      "directory": "chunk-01",
+      "timeline_frames": [
+        13,
+        15,
+        17,
+        19,
+        21,
+        23
+      ],
+      "new_native_frames": [
+        13,
+        15,
+        17,
+        19,
+        21,
+        23
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 2,
+      "directory": "chunk-02",
+      "timeline_frames": [
+        25,
+        27,
+        29,
+        31,
+        33,
+        35
+      ],
+      "new_native_frames": [
+        25,
+        27,
+        29,
+        31,
+        33,
+        35
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 3,
+      "directory": "chunk-03",
+      "timeline_frames": [
+        37,
+        39,
+        41,
+        43,
+        45,
+        47
+      ],
+      "new_native_frames": [
+        37,
+        39,
+        41,
+        43,
+        45,
+        47
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 4,
+      "directory": "chunk-04",
+      "timeline_frames": [
+        49,
+        51,
+        53,
+        55,
+        57,
+        59
+      ],
+      "new_native_frames": [
+        49,
+        51,
+        53,
+        55,
+        57,
+        59
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 5,
+      "directory": "chunk-05",
+      "timeline_frames": [
+        61,
+        63,
+        65,
+        67,
+        69,
+        71
+      ],
+      "new_native_frames": [
+        61,
+        63,
+        65,
+        67,
+        69,
+        71
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 6,
+      "directory": "chunk-06",
+      "timeline_frames": [
+        73,
+        75,
+        77,
+        79,
+        81,
+        83
+      ],
+      "new_native_frames": [
+        73,
+        75,
+        77,
+        79,
+        81,
+        83
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 7,
+      "directory": "chunk-07",
+      "timeline_frames": [
+        85,
+        87,
+        89,
+        91,
+        93,
+        95
+      ],
+      "new_native_frames": [
+        85,
+        87,
+        89,
+        91,
+        93,
+        95
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 8,
+      "directory": "chunk-08",
+      "timeline_frames": [
+        97,
+        99,
+        101,
+        103,
+        105,
+        107
+      ],
+      "new_native_frames": [
+        97,
+        99,
+        101,
+        103,
+        105,
+        107
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 9,
+      "directory": "chunk-09",
+      "timeline_frames": [
+        109,
+        111,
+        113,
+        115,
+        117,
+        119
+      ],
+      "new_native_frames": [
+        109,
+        111,
+        113,
+        115,
+        117,
+        119
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 10,
+      "directory": "chunk-10",
+      "timeline_frames": [
+        121,
+        123,
+        125,
+        127,
+        129,
+        131
+      ],
+      "new_native_frames": [
+        121,
+        123,
+        125,
+        127,
+        129,
+        131
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 11,
+      "directory": "chunk-11",
+      "timeline_frames": [
+        133,
+        135,
+        137,
+        139,
+        141,
+        143
+      ],
+      "new_native_frames": [
+        133,
+        135,
+        137,
+        139,
+        141,
+        143
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 12,
+      "directory": "chunk-12",
+      "timeline_frames": [
+        145,
+        147,
+        149,
+        151,
+        153,
+        155
+      ],
+      "new_native_frames": [
+        145,
+        147,
+        149,
+        151,
+        153,
+        155
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 13,
+      "directory": "chunk-13",
+      "timeline_frames": [
+        157,
+        159,
+        161,
+        163,
+        165,
+        167
+      ],
+      "new_native_frames": [
+        157,
+        159,
+        161,
+        163,
+        165,
+        167
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 14,
+      "directory": "chunk-14",
+      "timeline_frames": [
+        169,
+        171,
+        173,
+        175,
+        177,
+        179
+      ],
+      "new_native_frames": [
+        169,
+        171,
+        173,
+        175,
+        177,
+        179
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 15,
+      "directory": "chunk-15",
+      "timeline_frames": [
+        181,
+        183,
+        185,
+        187,
+        189,
+        191
+      ],
+      "new_native_frames": [
+        181,
+        183,
+        185,
+        187,
+        189,
+        191
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 16,
+      "directory": "chunk-16",
+      "timeline_frames": [
+        193,
+        195,
+        197,
+        199,
+        201,
+        203
+      ],
+      "new_native_frames": [
+        193,
+        195,
+        197,
+        199,
+        201,
+        203
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 17,
+      "directory": "chunk-17",
+      "timeline_frames": [
+        205,
+        207,
+        209,
+        211,
+        213,
+        215
+      ],
+      "new_native_frames": [
+        205,
+        207,
+        209,
+        211,
+        213,
+        215
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 18,
+      "directory": "chunk-18",
+      "timeline_frames": [
+        217,
+        219,
+        221,
+        223,
+        225,
+        227
+      ],
+      "new_native_frames": [
+        217,
+        219,
+        221,
+        223,
+        225,
+        227
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 19,
+      "directory": "chunk-19",
+      "timeline_frames": [
+        229,
+        231,
+        233,
+        235,
+        237,
+        239
+      ],
+      "new_native_frames": [
+        229,
+        231,
+        233,
+        235,
+        237,
+        239
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 20,
+      "directory": "chunk-20",
+      "timeline_frames": [
+        241,
+        243,
+        245,
+        247,
+        249,
+        251
+      ],
+      "new_native_frames": [
+        241,
+        243,
+        245,
+        247,
+        249,
+        251
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 21,
+      "directory": "chunk-21",
+      "timeline_frames": [
+        253,
+        255,
+        257,
+        259,
+        261,
+        263
+      ],
+      "new_native_frames": [
+        253,
+        255,
+        257,
+        259,
+        261,
+        263
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 22,
+      "directory": "chunk-22",
+      "timeline_frames": [
+        265,
+        267,
+        269,
+        271,
+        273,
+        275
+      ],
+      "new_native_frames": [
+        265,
+        267,
+        269,
+        271,
+        273,
+        275
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 23,
+      "directory": "chunk-23",
+      "timeline_frames": [
+        277,
+        279,
+        281,
+        283,
+        285,
+        287
+      ],
+      "new_native_frames": [
+        277,
+        279,
+        281,
+        283,
+        285,
+        287
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 24,
+      "directory": "chunk-24",
+      "timeline_frames": [
+        289,
+        291,
+        293,
+        295,
+        297,
+        299
+      ],
+      "new_native_frames": [
+        289,
+        291,
+        293,
+        295,
+        297,
+        299
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 25,
+      "directory": "chunk-25",
+      "timeline_frames": [
+        301,
+        303,
+        305,
+        307,
+        309,
+        311
+      ],
+      "new_native_frames": [
+        301,
+        303,
+        305,
+        307,
+        309,
+        311
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 26,
+      "directory": "chunk-26",
+      "timeline_frames": [
+        313,
+        315,
+        317,
+        319,
+        321,
+        323
+      ],
+      "new_native_frames": [
+        313,
+        315,
+        317,
+        319,
+        321,
+        323
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 27,
+      "directory": "chunk-27",
+      "timeline_frames": [
+        325,
+        327,
+        329,
+        331,
+        333,
+        335
+      ],
+      "new_native_frames": [
+        325,
+        327,
+        329,
+        331,
+        333,
+        335
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 28,
+      "directory": "chunk-28",
+      "timeline_frames": [
+        337,
+        339,
+        341,
+        343,
+        345,
+        347
+      ],
+      "new_native_frames": [
+        337,
+        339,
+        341,
+        343,
+        345,
+        347
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 29,
+      "directory": "chunk-29",
+      "timeline_frames": [
+        349,
+        351,
+        353,
+        355,
+        357,
+        359
+      ],
+      "new_native_frames": [
+        349,
+        351,
+        353,
+        355,
+        357,
+        359
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 30,
+      "directory": "chunk-30",
+      "timeline_frames": [
+        361,
+        363,
+        365,
+        367,
+        369,
+        371
+      ],
+      "new_native_frames": [
+        361,
+        363,
+        365,
+        367,
+        369,
+        371
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 31,
+      "directory": "chunk-31",
+      "timeline_frames": [
+        373,
+        375,
+        377,
+        379,
+        381,
+        383
+      ],
+      "new_native_frames": [
+        373,
+        375,
+        377,
+        379,
+        381,
+        383
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 32,
+      "directory": "chunk-32",
+      "timeline_frames": [
+        385,
+        387,
+        389,
+        391,
+        393,
+        395
+      ],
+      "new_native_frames": [
+        385,
+        387,
+        389,
+        391,
+        393,
+        395
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 33,
+      "directory": "chunk-33",
+      "timeline_frames": [
+        397,
+        399,
+        401,
+        403,
+        405,
+        407
+      ],
+      "new_native_frames": [
+        397,
+        399,
+        401,
+        403,
+        405
+      ],
+      "reuse_accepted_scout_frame": 407
+    },
+    {
+      "chunk": 34,
+      "directory": "chunk-34",
+      "timeline_frames": [
+        409,
+        411,
+        413,
+        415,
+        417,
+        419
+      ],
+      "new_native_frames": [
+        409,
+        411,
+        413,
+        415,
+        417,
+        419
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 35,
+      "directory": "chunk-35",
+      "timeline_frames": [
+        421,
+        423,
+        425,
+        427,
+        429,
+        431
+      ],
+      "new_native_frames": [
+        421,
+        423,
+        425,
+        427,
+        429,
+        431
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 36,
+      "directory": "chunk-36",
+      "timeline_frames": [
+        433,
+        435,
+        437,
+        439,
+        441,
+        443
+      ],
+      "new_native_frames": [
+        433,
+        435,
+        437,
+        439,
+        441,
+        443
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 37,
+      "directory": "chunk-37",
+      "timeline_frames": [
+        445,
+        447,
+        449,
+        451,
+        453,
+        455
+      ],
+      "new_native_frames": [
+        445,
+        447,
+        449,
+        451,
+        453,
+        455
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 38,
+      "directory": "chunk-38",
+      "timeline_frames": [
+        457,
+        459,
+        461,
+        463,
+        465,
+        467
+      ],
+      "new_native_frames": [
+        457,
+        459,
+        461,
+        463,
+        465,
+        467
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 39,
+      "directory": "chunk-39",
+      "timeline_frames": [
+        469,
+        471,
+        473,
+        475,
+        477,
+        479
+      ],
+      "new_native_frames": [
+        469,
+        471,
+        473,
+        475,
+        477,
+        479
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 40,
+      "directory": "chunk-40",
+      "timeline_frames": [
+        481,
+        483,
+        485,
+        487,
+        489,
+        491
+      ],
+      "new_native_frames": [
+        481,
+        483,
+        485,
+        487,
+        489,
+        491
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 41,
+      "directory": "chunk-41",
+      "timeline_frames": [
+        493,
+        495,
+        497,
+        499,
+        501,
+        503
+      ],
+      "new_native_frames": [
+        493,
+        495,
+        497,
+        499,
+        501,
+        503
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 42,
+      "directory": "chunk-42",
+      "timeline_frames": [
+        505,
+        507,
+        509,
+        511,
+        513,
+        515
+      ],
+      "new_native_frames": [
+        505,
+        507,
+        509,
+        511,
+        513,
+        515
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 43,
+      "directory": "chunk-43",
+      "timeline_frames": [
+        517,
+        519,
+        521,
+        523,
+        525,
+        527
+      ],
+      "new_native_frames": [
+        517,
+        519,
+        521,
+        523,
+        525,
+        527
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 44,
+      "directory": "chunk-44",
+      "timeline_frames": [
+        529,
+        531,
+        533,
+        535,
+        537,
+        539
+      ],
+      "new_native_frames": [
+        529,
+        531,
+        533,
+        535,
+        537,
+        539
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 45,
+      "directory": "chunk-45",
+      "timeline_frames": [
+        541,
+        543,
+        545,
+        547,
+        549,
+        551
+      ],
+      "new_native_frames": [
+        541,
+        543,
+        545,
+        547,
+        549,
+        551
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 46,
+      "directory": "chunk-46",
+      "timeline_frames": [
+        553,
+        555,
+        557,
+        559,
+        561,
+        563
+      ],
+      "new_native_frames": [
+        553,
+        555,
+        557,
+        559,
+        561,
+        563
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 47,
+      "directory": "chunk-47",
+      "timeline_frames": [
+        565,
+        567,
+        569,
+        571,
+        573,
+        575
+      ],
+      "new_native_frames": [
+        565,
+        567,
+        569,
+        571,
+        573,
+        575
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 48,
+      "directory": "chunk-48",
+      "timeline_frames": [
+        577,
+        579,
+        581,
+        583,
+        585,
+        587
+      ],
+      "new_native_frames": [
+        577,
+        579,
+        581,
+        583,
+        585,
+        587
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 49,
+      "directory": "chunk-49",
+      "timeline_frames": [
+        589,
+        591,
+        593,
+        595,
+        597,
+        599
+      ],
+      "new_native_frames": [
+        589,
+        591,
+        593,
+        595,
+        597,
+        599
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 50,
+      "directory": "chunk-50",
+      "timeline_frames": [
+        601,
+        603,
+        605,
+        607,
+        609,
+        611
+      ],
+      "new_native_frames": [
+        601,
+        603,
+        605,
+        607,
+        609,
+        611
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 51,
+      "directory": "chunk-51",
+      "timeline_frames": [
+        613,
+        615,
+        617,
+        619,
+        621,
+        623
+      ],
+      "new_native_frames": [
+        613,
+        615,
+        617,
+        619,
+        621,
+        623
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 52,
+      "directory": "chunk-52",
+      "timeline_frames": [
+        625,
+        627,
+        629,
+        631,
+        633,
+        635
+      ],
+      "new_native_frames": [
+        625,
+        627,
+        629,
+        631,
+        633,
+        635
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 53,
+      "directory": "chunk-53",
+      "timeline_frames": [
+        637,
+        639,
+        641,
+        643,
+        645,
+        647
+      ],
+      "new_native_frames": [
+        637,
+        639,
+        641,
+        643,
+        645,
+        647
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 54,
+      "directory": "chunk-54",
+      "timeline_frames": [
+        649,
+        651,
+        653,
+        655,
+        657,
+        659
+      ],
+      "new_native_frames": [
+        649,
+        651,
+        653,
+        655,
+        657,
+        659
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 55,
+      "directory": "chunk-55",
+      "timeline_frames": [
+        661,
+        663,
+        665,
+        667,
+        669,
+        671
+      ],
+      "new_native_frames": [
+        661,
+        663,
+        665,
+        667,
+        669,
+        671
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 56,
+      "directory": "chunk-56",
+      "timeline_frames": [
+        673,
+        675,
+        677,
+        679,
+        681,
+        683
+      ],
+      "new_native_frames": [
+        673,
+        675,
+        677,
+        679,
+        681,
+        683
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 57,
+      "directory": "chunk-57",
+      "timeline_frames": [
+        685,
+        687,
+        689,
+        691,
+        693,
+        695
+      ],
+      "new_native_frames": [
+        685,
+        687,
+        689,
+        691,
+        693,
+        695
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 58,
+      "directory": "chunk-58",
+      "timeline_frames": [
+        697,
+        699,
+        701,
+        703,
+        705,
+        707
+      ],
+      "new_native_frames": [
+        697,
+        699,
+        701,
+        703,
+        705,
+        707
+      ],
+      "reuse_accepted_scout_frame": null
+    },
+    {
+      "chunk": 59,
+      "directory": "chunk-59",
+      "timeline_frames": [
+        709,
+        711,
+        713,
+        715,
+        717,
+        719
+      ],
+      "new_native_frames": [
+        709,
+        711,
+        713,
+        715,
+        717,
+        719
+      ],
+      "reuse_accepted_scout_frame": null
+    }
+  ]
+}
