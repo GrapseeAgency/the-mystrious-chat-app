@@ -1,0 +1,19 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "Rising-Sun-Redbud-Living-Tree-v1.portable.blend",
+  "bytes": 6665804,
+  "sha256": "2d1e6837f84c9cd867e5cf07d0e62e39cdc4100a5fc972fdd3c61b2f7d49c71a",
+  "scope": "Editable metadata-only cleaned scene ZSTD compressed with exact decoded scene equality; portable compressed native reopen and visual acceptance pending.",
+  "parts": [
+    {
+      "path": "Rising-Sun-Redbud-Living-Tree-v1.portable.blend.part-000",
+      "bytes": 6291456,
+      "sha256": "cfcd73bcfea9d5120bc02cf993e2a36ce7ed78f26f80304f80d6c32170b6ac7a"
+    },
+    {
+      "path": "Rising-Sun-Redbud-Living-Tree-v1.portable.blend.part-001",
+      "bytes": 374348,
+      "sha256": "88c00eab467f0b02e7d2d89418acd6dedd19c542f0d2d7d1f3cfa8d8b7fbf1d6"
+    }
+  ]
+}

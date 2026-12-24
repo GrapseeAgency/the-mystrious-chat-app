@@ -1,0 +1,29 @@
+{
+  "completeDecodedBytesEqualSanitizedOriginal": true,
+  "compressedBytes": 9020738,
+  "compressedSHA256": "3bf16a6886337185c7cdf9b1667090011d558d47efe578e8d69c28fded6a8890",
+  "decodedBytes": 32508947,
+  "decodedSHA256": "28acab06e1ef3eed8d6f514253b6ceb9e04453fcceb1d168f41c999a3e20192d",
+  "encoder": "Python zstandard 0.25.0",
+  "filmSourceManifestSHA256": "7f57f9c5dcce8a45618ec68748b737f8d3f0d3d8790179bfa5eede6a8f83744a",
+  "format": "Blender raw 4.3.2 LE64 inside standard ZSTD v1 seekable container; one standard frame and 25-byte seek table",
+  "metadataOnlyReceiptSHA256": "80fe4fbdd0993e013d9a988746ed9c2bbdcf59abb3040f9b1214a081ecdf1308",
+  "nativeReopenPerformed": false,
+  "originalNativeAuthorSHA256": "d06949f6eb8e1d6af15746613f49655b6a05f865eb2f693de824ceefc6395341",
+  "privateNativeAndRawSanitizedPreserved": true,
+  "publicFilename": "Copper-Beech-Living-Tree-v1.portable.blend",
+  "rawSanitizedSHA256": "28acab06e1ef3eed8d6f514253b6ceb9e04453fcceb1d168f41c999a3e20192d",
+  "sceneGeometryOrAnimationEdited": false,
+  "seekEntries": [
+    [
+      9020713,
+      32508947
+    ]
+  ],
+  "seekTableDescriptor": 0,
+  "species": "copper-beech",
+  "zstdContentSize": true,
+  "zstdFrameChecksum": true,
+  "zstdLevel": 12,
+  "zstdWorkerThreads": 0
+}

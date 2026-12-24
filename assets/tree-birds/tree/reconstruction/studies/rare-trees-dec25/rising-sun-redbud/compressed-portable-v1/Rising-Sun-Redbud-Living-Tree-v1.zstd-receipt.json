@@ -1,0 +1,29 @@
+{
+  "completeDecodedBytesEqualSanitizedOriginal": true,
+  "compressedBytes": 6665804,
+  "compressedSHA256": "2d1e6837f84c9cd867e5cf07d0e62e39cdc4100a5fc972fdd3c61b2f7d49c71a",
+  "decodedBytes": 25397508,
+  "decodedSHA256": "abe78ee5e3f1f5f98d3ea796870fc1d2432b53da09ba0e44dc63834b9a102112",
+  "encoder": "Python zstandard 0.25.0",
+  "filmSourceManifestSHA256": "7f57f9c5dcce8a45618ec68748b737f8d3f0d3d8790179bfa5eede6a8f83744a",
+  "format": "Blender raw 4.3.2 LE64 inside standard ZSTD v1 seekable container; one standard frame and 25-byte seek table",
+  "metadataOnlyReceiptSHA256": "0ffb0876216ff1fd057acb4d9de6f5ad12236f43d4748b02f29c4af9ed100e85",
+  "nativeReopenPerformed": false,
+  "originalNativeAuthorSHA256": "8213be219914728bbac9749debe988affaf5d87d104aec16c103a7fe0b5fb657",
+  "privateNativeAndRawSanitizedPreserved": true,
+  "publicFilename": "Rising-Sun-Redbud-Living-Tree-v1.portable.blend",
+  "rawSanitizedSHA256": "abe78ee5e3f1f5f98d3ea796870fc1d2432b53da09ba0e44dc63834b9a102112",
+  "sceneGeometryOrAnimationEdited": false,
+  "seekEntries": [
+    [
+      6665779,
+      25397508
+    ]
+  ],
+  "seekTableDescriptor": 0,
+  "species": "rising-sun-redbud",
+  "zstdContentSize": true,
+  "zstdFrameChecksum": true,
+  "zstdLevel": 12,
+  "zstdWorkerThreads": 0
+}

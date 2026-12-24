@@ -1,0 +1,19 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "Copper-Beech-Living-Tree-v1.portable.blend",
+  "bytes": 9020738,
+  "sha256": "3bf16a6886337185c7cdf9b1667090011d558d47efe578e8d69c28fded6a8890",
+  "scope": "Editable metadata-only cleaned scene ZSTD compressed with exact decoded scene equality; portable compressed native reopen and visual acceptance pending.",
+  "parts": [
+    {
+      "path": "Copper-Beech-Living-Tree-v1.portable.blend.part-000",
+      "bytes": 6291456,
+      "sha256": "0193f141dac171e0cae2839306bb93a12407f2a6490bd159c17fe808e41a09d4"
+    },
+    {
+      "path": "Copper-Beech-Living-Tree-v1.portable.blend.part-001",
+      "bytes": 2729282,
+      "sha256": "4aa023616da5ff79796603ee3128b6d89480e82c02f00968faacf1aac4e0af55"
+    }
+  ]
+}
