@@ -1,0 +1,49 @@
+{
+  "denoiser": "OPENIMAGEDENOISE",
+  "fps": 16,
+  "frames": [
+    {
+      "camera": "Portrait | tracking one same rooted specimen",
+      "file": "Rare-V4-ginkgo-Proof-autumn-f0572.png",
+      "film_index": -1,
+      "macro": null,
+      "native_peak_leaf_instances": 78312,
+      "original": {
+        "bytes": 321114,
+        "sha256": "6905debc43d2af1e2bd7d0edc926d3a06bb70fa78e5bbf1cfd9e3b24168ea9b5"
+      },
+      "original_idat_chunks_crc_sha256": "a6ced2a1d191a414d5d400716eab844753100f5653818a9683a4a236ad201154",
+      "removed_chunks": [
+        "eXIf",
+        "oFFs",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt"
+      ],
+      "same_filtered_scanline_sha256": "6e3a91d631639c4f05e27e927b08b7ebe2f29c8d1a9d06bd52dc865f3e4ea200",
+      "sanitized": {
+        "bytes": 320467,
+        "sha256": "1680efaeb11c3d3b58ca928c7d21eacc48d36beb153942a4af1316e9abf60d56"
+      },
+      "seconds": 23.81,
+      "source_frame": 572,
+      "view": "autumn"
+    }
+  ],
+  "height": 682,
+  "mode": "proof",
+  "samples": 16,
+  "schema": "anuxeve.rare-trees.v4.native-sanitized-frames",
+  "source_sha256": "32fb53689ea155515115936ab19ac6156122c9a748dbef430824cfdd4a83fc4c",
+  "source_unchanged": true,
+  "species": "ginkgo",
+  "width": 384
+}

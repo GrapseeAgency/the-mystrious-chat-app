@@ -1,0 +1,23 @@
+{
+  "scene_sha256": "cd355595f40f6b191d0d751334ecaaacbcc5da047be235ddf1ca13790e96209b",
+  "species": "Camellia japonica L.",
+  "camera": "Main fixed root portrait",
+  "samples": 24,
+  "width": 360,
+  "height": 640,
+  "outputs": [
+    {
+      "frame": 180,
+      "file": "frame-0180.png",
+      "size_bytes": 358763,
+      "sha256": "6e24db02ffd982207e8255e2f615e38f8c5f3943e1b67aaf59c004f8069c01aa"
+    },
+    {
+      "frame": 390,
+      "file": "frame-0390.png",
+      "size_bytes": 443382,
+      "sha256": "9592bf97c9fe2dd88fb776a0287598217da85ba5b19dcae89f88b1150ca03c01"
+    }
+  ],
+  "scope": "actual native rendered frames; not complete film unless all intended samples accounted for"
+}

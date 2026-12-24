@@ -1,0 +1,49 @@
+{
+  "scope": "in-memory PNG metadata-only proof on actual accepted native scout images; no file pixels changed or native run",
+  "frames": [
+    {
+      "file": "frame-0180.png",
+      "actual_original_sha256": "6e24db02ffd982207e8255e2f615e38f8c5f3943e1b67aaf59c004f8069c01aa",
+      "metadata_neutralized_in_memory_sha256": "a599497c71b253f33a5bd61173427ba56ae6d1fc09cf4ee9bdc105f95ea71ccb",
+      "pixel_sha256": "165cbc010b2b9a6dcea8fe7d9135ff424d809f959d708e461230c9482504bfdf",
+      "idat_sha256": "45bedabd2a3acfe0a839b0daa80566ff1ce78a43a8d57254177ec6c1e2658f0f",
+      "removed_chunk_types": [
+        "eXIf",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt"
+      ],
+      "exact_filtered_pixel_bytes_unchanged": true
+    },
+    {
+      "file": "frame-0390.png",
+      "actual_original_sha256": "9592bf97c9fe2dd88fb776a0287598217da85ba5b19dcae89f88b1150ca03c01",
+      "metadata_neutralized_in_memory_sha256": "7d09bac2cfba8b638b2d2f8876bfb0854578828c68cab2b16276847b06f7a471",
+      "pixel_sha256": "e8eadcada7e45adfa96793c49e809370c434041a8da0c36acf6f4e76f6b382ad",
+      "idat_sha256": "65fe0ba93be788d691f847bf85caf975e35ff5ee1711a21bd2b72b179195a32b",
+      "removed_chunk_types": [
+        "eXIf",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt"
+      ],
+      "exact_filtered_pixel_bytes_unchanged": true
+    }
+  ]
+}

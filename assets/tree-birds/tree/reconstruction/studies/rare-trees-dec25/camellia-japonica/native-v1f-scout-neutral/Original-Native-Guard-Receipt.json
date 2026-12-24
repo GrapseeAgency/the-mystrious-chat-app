@@ -1,0 +1,32 @@
+{
+  "species": "camellia-japonica",
+  "mode": "scout",
+  "source_sha256": "cd355595f40f6b191d0d751334ecaaacbcc5da047be235ddf1ca13790e96209b",
+  "reopen_receipt_sha256": "1f73c3796f87a34d8602e13777fa96d18d5002cd9f48cd615779af4e6c29b4a4",
+  "reopen_guard_receipt_sha256": "599f39b42eb2ada8d6ee1f1e0c13327cb5b920e9f499b1c0ab57b773ad0d19a8",
+  "frame_receipt_sha256": "38cce84e7685bddc0d1c4f4e09f1b3e3c6318bd6b5f2f4b9e4744d45d81d82c2",
+  "frames": [
+    180,
+    390
+  ],
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 60.847,
+    "peak_rss_kib": 1576916,
+    "min_host_kib": 7151888,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "bytes": 802145,
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "samples": 24,
+  "scope": "V1f actual native early/peak scout only, no complete film or app parity"
+}

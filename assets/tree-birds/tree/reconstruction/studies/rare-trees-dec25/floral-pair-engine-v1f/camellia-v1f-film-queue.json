@@ -1,0 +1,786 @@
+{
+  "species": "Camellia japonica L.",
+  "clean_scene_sha256": "cd355595f40f6b191d0d751334ecaaacbcc5da047be235ddf1ca13790e96209b",
+  "independent_reopen_sha256": "1f73c3796f87a34d8602e13777fa96d18d5002cd9f48cd615779af4e6c29b4a4",
+  "independent_reopen_guard_sha256": "599f39b42eb2ada8d6ee1f1e0c13327cb5b920e9f499b1c0ab57b773ad0d19a8",
+  "accepted_actual_scout_sha256": "38cce84e7685bddc0d1c4f4e09f1b3e3c6318bd6b5f2f4b9e4744d45d81d82c2",
+  "accepted_scout_guard_sha256": "c9900949f062bff6de4ab892e9a9668311f4f4d3dc382f1a28a02ed8cb510009",
+  "authored_source_fps": 32,
+  "output_fps": 16,
+  "duration_s": 22.5,
+  "raster": [
+    360,
+    640
+  ],
+  "samples": 24,
+  "native_frame_count": 360,
+  "camera": "Main fixed root portrait",
+  "authored_source_markers": [
+    {
+      "frame": 1,
+      "phase": "Tiny rooted seedling"
+    },
+    {
+      "frame": 85,
+      "phase": "Juvenile first laterals"
+    },
+    {
+      "frame": 180,
+      "phase": "Increasing persistent scaffold"
+    },
+    {
+      "frame": 280,
+      "phase": "Growing adult scaffold"
+    },
+    {
+      "frame": 365,
+      "phase": "Mature evergreen winter buds"
+    },
+    {
+      "frame": 390,
+      "phase": "Pink early flowering"
+    },
+    {
+      "frame": 462,
+      "phase": "Post bloom new leaves; old retained"
+    },
+    {
+      "frame": 533,
+      "phase": "Developing fruit and mature leaves"
+    },
+    {
+      "frame": 594,
+      "phase": "Mature autumn foliage retained"
+    },
+    {
+      "frame": 648,
+      "phase": "Winter dormant flower buds"
+    },
+    {
+      "frame": 708,
+      "phase": "Return to bloom"
+    }
+  ],
+  "chunks": [
+    {
+      "chunk": 0,
+      "directory": "chunk-00",
+      "frames": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11
+      ]
+    },
+    {
+      "chunk": 1,
+      "directory": "chunk-01",
+      "frames": [
+        13,
+        15,
+        17,
+        19,
+        21,
+        23
+      ]
+    },
+    {
+      "chunk": 2,
+      "directory": "chunk-02",
+      "frames": [
+        25,
+        27,
+        29,
+        31,
+        33,
+        35
+      ]
+    },
+    {
+      "chunk": 3,
+      "directory": "chunk-03",
+      "frames": [
+        37,
+        39,
+        41,
+        43,
+        45,
+        47
+      ]
+    },
+    {
+      "chunk": 4,
+      "directory": "chunk-04",
+      "frames": [
+        49,
+        51,
+        53,
+        55,
+        57,
+        59
+      ]
+    },
+    {
+      "chunk": 5,
+      "directory": "chunk-05",
+      "frames": [
+        61,
+        63,
+        65,
+        67,
+        69,
+        71
+      ]
+    },
+    {
+      "chunk": 6,
+      "directory": "chunk-06",
+      "frames": [
+        73,
+        75,
+        77,
+        79,
+        81,
+        83
+      ]
+    },
+    {
+      "chunk": 7,
+      "directory": "chunk-07",
+      "frames": [
+        85,
+        87,
+        89,
+        91,
+        93,
+        95
+      ]
+    },
+    {
+      "chunk": 8,
+      "directory": "chunk-08",
+      "frames": [
+        97,
+        99,
+        101,
+        103,
+        105,
+        107
+      ]
+    },
+    {
+      "chunk": 9,
+      "directory": "chunk-09",
+      "frames": [
+        109,
+        111,
+        113,
+        115,
+        117,
+        119
+      ]
+    },
+    {
+      "chunk": 10,
+      "directory": "chunk-10",
+      "frames": [
+        121,
+        123,
+        125,
+        127,
+        129,
+        131
+      ]
+    },
+    {
+      "chunk": 11,
+      "directory": "chunk-11",
+      "frames": [
+        133,
+        135,
+        137,
+        139,
+        141,
+        143
+      ]
+    },
+    {
+      "chunk": 12,
+      "directory": "chunk-12",
+      "frames": [
+        145,
+        147,
+        149,
+        151,
+        153,
+        155
+      ]
+    },
+    {
+      "chunk": 13,
+      "directory": "chunk-13",
+      "frames": [
+        157,
+        159,
+        161,
+        163,
+        165,
+        167
+      ]
+    },
+    {
+      "chunk": 14,
+      "directory": "chunk-14",
+      "frames": [
+        169,
+        171,
+        173,
+        175,
+        177,
+        179
+      ]
+    },
+    {
+      "chunk": 15,
+      "directory": "chunk-15",
+      "frames": [
+        181,
+        183,
+        185,
+        187,
+        189,
+        191
+      ]
+    },
+    {
+      "chunk": 16,
+      "directory": "chunk-16",
+      "frames": [
+        193,
+        195,
+        197,
+        199,
+        201,
+        203
+      ]
+    },
+    {
+      "chunk": 17,
+      "directory": "chunk-17",
+      "frames": [
+        205,
+        207,
+        209,
+        211,
+        213,
+        215
+      ]
+    },
+    {
+      "chunk": 18,
+      "directory": "chunk-18",
+      "frames": [
+        217,
+        219,
+        221,
+        223,
+        225,
+        227
+      ]
+    },
+    {
+      "chunk": 19,
+      "directory": "chunk-19",
+      "frames": [
+        229,
+        231,
+        233,
+        235,
+        237,
+        239
+      ]
+    },
+    {
+      "chunk": 20,
+      "directory": "chunk-20",
+      "frames": [
+        241,
+        243,
+        245,
+        247,
+        249,
+        251
+      ]
+    },
+    {
+      "chunk": 21,
+      "directory": "chunk-21",
+      "frames": [
+        253,
+        255,
+        257,
+        259,
+        261,
+        263
+      ]
+    },
+    {
+      "chunk": 22,
+      "directory": "chunk-22",
+      "frames": [
+        265,
+        267,
+        269,
+        271,
+        273,
+        275
+      ]
+    },
+    {
+      "chunk": 23,
+      "directory": "chunk-23",
+      "frames": [
+        277,
+        279,
+        281,
+        283,
+        285,
+        287
+      ]
+    },
+    {
+      "chunk": 24,
+      "directory": "chunk-24",
+      "frames": [
+        289,
+        291,
+        293,
+        295,
+        297,
+        299
+      ]
+    },
+    {
+      "chunk": 25,
+      "directory": "chunk-25",
+      "frames": [
+        301,
+        303,
+        305,
+        307,
+        309,
+        311
+      ]
+    },
+    {
+      "chunk": 26,
+      "directory": "chunk-26",
+      "frames": [
+        313,
+        315,
+        317,
+        319,
+        321,
+        323
+      ]
+    },
+    {
+      "chunk": 27,
+      "directory": "chunk-27",
+      "frames": [
+        325,
+        327,
+        329,
+        331,
+        333,
+        335
+      ]
+    },
+    {
+      "chunk": 28,
+      "directory": "chunk-28",
+      "frames": [
+        337,
+        339,
+        341,
+        343,
+        345,
+        347
+      ]
+    },
+    {
+      "chunk": 29,
+      "directory": "chunk-29",
+      "frames": [
+        349,
+        351,
+        353,
+        355,
+        357,
+        359
+      ]
+    },
+    {
+      "chunk": 30,
+      "directory": "chunk-30",
+      "frames": [
+        361,
+        363,
+        365,
+        367,
+        369,
+        371
+      ]
+    },
+    {
+      "chunk": 31,
+      "directory": "chunk-31",
+      "frames": [
+        373,
+        375,
+        377,
+        379,
+        381,
+        383
+      ]
+    },
+    {
+      "chunk": 32,
+      "directory": "chunk-32",
+      "frames": [
+        385,
+        387,
+        389,
+        391,
+        393,
+        395
+      ]
+    },
+    {
+      "chunk": 33,
+      "directory": "chunk-33",
+      "frames": [
+        397,
+        399,
+        401,
+        403,
+        405,
+        407
+      ]
+    },
+    {
+      "chunk": 34,
+      "directory": "chunk-34",
+      "frames": [
+        409,
+        411,
+        413,
+        415,
+        417,
+        419
+      ]
+    },
+    {
+      "chunk": 35,
+      "directory": "chunk-35",
+      "frames": [
+        421,
+        423,
+        425,
+        427,
+        429,
+        431
+      ]
+    },
+    {
+      "chunk": 36,
+      "directory": "chunk-36",
+      "frames": [
+        433,
+        435,
+        437,
+        439,
+        441,
+        443
+      ]
+    },
+    {
+      "chunk": 37,
+      "directory": "chunk-37",
+      "frames": [
+        445,
+        447,
+        449,
+        451,
+        453,
+        455
+      ]
+    },
+    {
+      "chunk": 38,
+      "directory": "chunk-38",
+      "frames": [
+        457,
+        459,
+        461,
+        463,
+        465,
+        467
+      ]
+    },
+    {
+      "chunk": 39,
+      "directory": "chunk-39",
+      "frames": [
+        469,
+        471,
+        473,
+        475,
+        477,
+        479
+      ]
+    },
+    {
+      "chunk": 40,
+      "directory": "chunk-40",
+      "frames": [
+        481,
+        483,
+        485,
+        487,
+        489,
+        491
+      ]
+    },
+    {
+      "chunk": 41,
+      "directory": "chunk-41",
+      "frames": [
+        493,
+        495,
+        497,
+        499,
+        501,
+        503
+      ]
+    },
+    {
+      "chunk": 42,
+      "directory": "chunk-42",
+      "frames": [
+        505,
+        507,
+        509,
+        511,
+        513,
+        515
+      ]
+    },
+    {
+      "chunk": 43,
+      "directory": "chunk-43",
+      "frames": [
+        517,
+        519,
+        521,
+        523,
+        525,
+        527
+      ]
+    },
+    {
+      "chunk": 44,
+      "directory": "chunk-44",
+      "frames": [
+        529,
+        531,
+        533,
+        535,
+        537,
+        539
+      ]
+    },
+    {
+      "chunk": 45,
+      "directory": "chunk-45",
+      "frames": [
+        541,
+        543,
+        545,
+        547,
+        549,
+        551
+      ]
+    },
+    {
+      "chunk": 46,
+      "directory": "chunk-46",
+      "frames": [
+        553,
+        555,
+        557,
+        559,
+        561,
+        563
+      ]
+    },
+    {
+      "chunk": 47,
+      "directory": "chunk-47",
+      "frames": [
+        565,
+        567,
+        569,
+        571,
+        573,
+        575
+      ]
+    },
+    {
+      "chunk": 48,
+      "directory": "chunk-48",
+      "frames": [
+        577,
+        579,
+        581,
+        583,
+        585,
+        587
+      ]
+    },
+    {
+      "chunk": 49,
+      "directory": "chunk-49",
+      "frames": [
+        589,
+        591,
+        593,
+        595,
+        597,
+        599
+      ]
+    },
+    {
+      "chunk": 50,
+      "directory": "chunk-50",
+      "frames": [
+        601,
+        603,
+        605,
+        607,
+        609,
+        611
+      ]
+    },
+    {
+      "chunk": 51,
+      "directory": "chunk-51",
+      "frames": [
+        613,
+        615,
+        617,
+        619,
+        621,
+        623
+      ]
+    },
+    {
+      "chunk": 52,
+      "directory": "chunk-52",
+      "frames": [
+        625,
+        627,
+        629,
+        631,
+        633,
+        635
+      ]
+    },
+    {
+      "chunk": 53,
+      "directory": "chunk-53",
+      "frames": [
+        637,
+        639,
+        641,
+        643,
+        645,
+        647
+      ]
+    },
+    {
+      "chunk": 54,
+      "directory": "chunk-54",
+      "frames": [
+        649,
+        651,
+        653,
+        655,
+        657,
+        659
+      ]
+    },
+    {
+      "chunk": 55,
+      "directory": "chunk-55",
+      "frames": [
+        661,
+        663,
+        665,
+        667,
+        669,
+        671
+      ]
+    },
+    {
+      "chunk": 56,
+      "directory": "chunk-56",
+      "frames": [
+        673,
+        675,
+        677,
+        679,
+        681,
+        683
+      ]
+    },
+    {
+      "chunk": 57,
+      "directory": "chunk-57",
+      "frames": [
+        685,
+        687,
+        689,
+        691,
+        693,
+        695
+      ]
+    },
+    {
+      "chunk": 58,
+      "directory": "chunk-58",
+      "frames": [
+        697,
+        699,
+        701,
+        703,
+        705,
+        707
+      ]
+    },
+    {
+      "chunk": 59,
+      "directory": "chunk-59",
+      "frames": [
+        709,
+        711,
+        713,
+        715,
+        717,
+        719
+      ]
+    }
+  ]
+}

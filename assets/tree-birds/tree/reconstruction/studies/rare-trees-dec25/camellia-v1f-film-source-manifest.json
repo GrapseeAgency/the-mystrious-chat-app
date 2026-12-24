@@ -1,0 +1,55 @@
+{
+  "scope": "Exact accepted Camellia V1f silent lifecycle film source closure/queue and metadata-safe scout receipts. No native film job run.",
+  "entries": [
+    {
+      "path": "floral-pair-engine-v1f/guard_camellia_film_v1f.py",
+      "size_bytes": 12660,
+      "sha256": "e1c83d7a96108cd32ae4441211a6b71ca85ff0d6d6a527c3c6c11c28a2414626"
+    },
+    {
+      "path": "floral-pair-engine-v1f/camellia_film_receipts.py",
+      "size_bytes": 4593,
+      "sha256": "91dde71e4038cfdc56f1cc96fe49ea6481578cc234a7ef648c681da57877111d"
+    },
+    {
+      "path": "floral-pair-engine-v1f/seal_camellia_film_chunk.py",
+      "size_bytes": 4537,
+      "sha256": "8cb4a58957a37daba2ba879576831f7ceb10d809e6986a636932e4fa201e39b3"
+    },
+    {
+      "path": "floral-pair-engine-v1f/restore_camellia_film_chunk.py",
+      "size_bytes": 2762,
+      "sha256": "27244929c936205c81b3d9eb4ba6861eacac63ef8941a40123c093e0347f32c5"
+    },
+    {
+      "path": "floral-pair-engine-v1f/assemble_camellia_film_v1f.py",
+      "size_bytes": 5614,
+      "sha256": "17c0ad641a2759b1f8599e4d298563b36ad3ce87babeca50352591cf336032a8"
+    },
+    {
+      "path": "floral-pair-engine-v1f/camellia-v1f-film-queue.json",
+      "size_bytes": 11521,
+      "sha256": "b81d35f53ba58e9cbe7024ea200d88a93629623a0f3029c57b2955f96cf40abd"
+    },
+    {
+      "path": "floral-pair-engine-v1f/camellia-png-neutral-audit.json",
+      "size_bytes": 1588,
+      "sha256": "5a1d81f8b2be647be506eebf3d0bd679be29cf256659bffe8aa95f69a0512e8f"
+    },
+    {
+      "path": "floral-pair-engine-v1f/CAMELLIA-V1F-FILM.md",
+      "size_bytes": 6519,
+      "sha256": "696f47f93773fe1ba7768a76a1bf6ad03e75b896c6a4fe04186fe7523c3ad866"
+    },
+    {
+      "path": "camellia-japonica/native-v1f-scout-early-peak/complete.json",
+      "size_bytes": 692,
+      "sha256": "38cce84e7685bddc0d1c4f4e09f1b3e3c6318bd6b5f2f4b9e4744d45d81d82c2"
+    },
+    {
+      "path": "camellia-japonica/native-v1f-scout-early-peak-state/render-guard-receipt.json",
+      "size_bytes": 992,
+      "sha256": "c9900949f062bff6de4ab892e9a9668311f4f4d3dc382f1a28a02ed8cb510009"
+    }
+  ]
+}
