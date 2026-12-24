@@ -1,0 +1,70 @@
+{
+  "schema": "anuxeve.rare-trees.v3.crown-source-closure",
+  "edition": "native-v3",
+  "species": "Ginkgo biloba 'Autumn Gold'",
+  "folder": "autumn-gold-ginkgo-v3",
+  "expected_native": "Autumn-Gold-Ginkgo-A-Canopy-of-Gold-v3.blend",
+  "v2_portable_predecessor_sha256": "11ae721aea6f60b776340352f0126bd4071457360a7b4f468abbb793f8fb743a",
+  "actual_v2_autumn_proof_sha256": "093fe42bc6e24d0dea12f4413f8d0bef3a52ddf0090a36e2fdfd3a11fe754f81",
+  "structure": {
+    "axes": 12961,
+    "wood_vertices": 286217,
+    "wood_faces": 223744,
+    "leaf_seats": 58914,
+    "male_pollen_sites": 754,
+    "fine_long_sprays": 2090,
+    "true_woody_short_shoots": 9441,
+    "source_projected_v2_fraction": 0.203,
+    "source_projected_v3_trial_fraction": 0.434
+  },
+  "frames": [
+    1,
+    640,
+    24
+  ],
+  "peak_autumn_frame": 572,
+  "required_peak_attachment_fraction_of_summer": 0.95,
+  "files": {
+    "botanical_geometry.py": {
+      "bytes": 20342,
+      "sha256": "4d12be5cea5d0bc1bec3e729ded8db468b2602d60f1641e8d15dd7f3463ce3a6"
+    },
+    "botanical_presets.py": {
+      "bytes": 5828,
+      "sha256": "19d7ce6f05d92295d12731f5a2c9f7f00c2a2c5356f577f186eb2d9116d7ca4e"
+    },
+    "botanical_nodes.py": {
+      "bytes": 8002,
+      "sha256": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937"
+    },
+    "author_rare_tree.py": {
+      "bytes": 23583,
+      "sha256": "f3639671bb639e6ac266802890d2ff78b00e69f348cdbf31461896ee6b08838f"
+    },
+    "reopen_rare_tree.py": {
+      "bytes": 10926,
+      "sha256": "ca267e497a794783a84555bce299abc733baca1a746bf44bf8df7f13d879397a"
+    },
+    "rare_tree_native_guard.py": {
+      "bytes": 16623,
+      "sha256": "70b089e2418787cebb8d99172c71f400b6e49db177c250033afbcb0fcd9ce099"
+    },
+    "README.md": {
+      "bytes": 3146,
+      "sha256": "4d11e7434af8c8621048ed416480913fd8a55f6a3124518bb3e83c7cd0da88cf"
+    }
+  },
+  "author_runtime": {
+    "stock_blender_version": "4.3.2",
+    "stock_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "token": "rare-sweetgum-ginkgo-native-no-render-v3",
+    "cpu": 2,
+    "author_as_bytes": 5368709120,
+    "author_wall_seconds": 210,
+    "reopen_as_bytes": 6442450944,
+    "reopen_wall_seconds": 135,
+    "peak_rss_stop_kib": 2424832
+  },
+  "prior_lineage_preserved": "Old IDs, parent/birth, donor geometry and leaf identity metadata. V3 reorganizes scaffold positions and adds genuine supported shoots at real dimensions, in a new immutable lineage.",
+  "verification": "Pure source math and exact previous identity/donor comparisons. Actual V3 native master, native visual acceptance and finished recording not yet established."
+}

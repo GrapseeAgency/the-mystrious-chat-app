@@ -1,0 +1,40 @@
+# Cercis canadensis 'JN2' — Crown Continuity B
+Source-only corrective artwork, not a new verified native scene.
+Previous exact raw scene and real scout preserved: abe78ee5e3f1f5f98d3ea796870fc1d2432b53da09ba0e44dc63834b9a102112,
+frame 347 (PNG SHA-256 a10670c76f3fe44ec3dc9dcefee0cd280711c9b18a99cf3e9d732c81d57f2ea4).
+
+The real V1 scout looked bare and thin, with upright major arms,
+insufficient subordinate wood and foliage/bloom visibility, plus an
+unconvincing sparse wireframe background. V2 uses broad uneven main forks,
+distributed curved secondary supports and real fine terminal wood.
+The whole new branch graph persists through growth, not separate tree
+mesh swaps. This material revision is a new authored branch graph, not
+a claim that every V1 support remains byte-identical.
+
+* 463 prior woody axes → **2099** V2 authored axes.
+* Prior tissue: 1,127 actual pea fascicles; 3,216 adult heart leaves. B: 8,356 actual
+  adult blade meshes (beech 10 normal-size alternate leaves per native
+  shoot), and 2,779 actual redbud old-wood fascicle stations where
+  appropriate. Leaf size remains in normal species-scale centimeters.
+* The new broad crown has richer secondary fans; redbud flower anatomy
+  is 5-part peas of approximately centimeter size, not painted points.
+  A beech shoot stays attached and thins through senescence; a representative
+  set of single leaf meshes separates at real support seats, falls and
+  settles on actual grade, not falling twig models. This does not claim
+  simulation of the identity of every individual beech detached leaf.
+* Disturbed grade, physically rooted grasses, shared detailed native
+  shrub/woodland canopy prototypes, subtle natural shadows/depth and
+  full portrait dolly. No borrowed original tree, cards, outside photos,
+  leaf spheres, external image, app edit or device test.
+
+All counts and camera plans are authoring-model evidence until Blender
+author and real matched optical scouts. Exact prior masters/raw/compressed
+copies are untouched. New execution wrapper uses existing stock Blender
+4.3.2, 2.5 GiB AS, two-CPU, clean environment/offline seccomp and sole
+native lock. First author only on root-granted slot:
+```sh
+/usr/bin/python3 -I -B src/bounded_native_entry.py author \
+ --blender /absolute/pinned/stock/blender \
+ --permit ROOT_GRANTED_RARE_TREE_CROWN_B_AUTHOR_OR_ONE_BEAUTY
+```
+No film from this edition until a genuine acceptable paired scene scout.

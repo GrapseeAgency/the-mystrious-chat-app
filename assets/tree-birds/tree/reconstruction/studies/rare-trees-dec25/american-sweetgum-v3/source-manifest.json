@@ -1,0 +1,69 @@
+{
+  "schema": "anuxeve.rare-trees.v3.crown-source-closure",
+  "edition": "native-v3",
+  "species": "Liquidambar styraciflua",
+  "folder": "american-sweetgum-v3",
+  "expected_native": "American-Sweetgum-Crown-of-Embers-v3.blend",
+  "v2_portable_predecessor_sha256": "aadb96b13b43b2a48e194db3951fa2b77177e5069884aa9baa15191da700cc5a",
+  "actual_v2_autumn_proof_sha256": "9e621c55a917e8b6e303dcb5efd76fa81d6662b6054057a27af944baa0a99c1e",
+  "structure": {
+    "axes": 5865,
+    "wood_vertices": 174179,
+    "wood_faces": 149126,
+    "leaf_seats": 49737,
+    "repro_sites": 396,
+    "fine_terminal_sprays": 3833,
+    "source_projected_v2_fraction": 0.22,
+    "source_projected_v3_trial_fraction": 0.524
+  },
+  "frames": [
+    1,
+    640,
+    24
+  ],
+  "peak_autumn_frame": 566,
+  "required_peak_attachment_fraction_of_summer": 0.95,
+  "files": {
+    "botanical_geometry.py": {
+      "bytes": 19121,
+      "sha256": "f8a2cccd8f3057bb600c48934014ccfccf306254149ea4a5575ce2bb68e58dcf"
+    },
+    "botanical_presets.py": {
+      "bytes": 5283,
+      "sha256": "857d9d0ba8be609e428f0e7b53b145c8c76be55ffea6fd9bd1e078d9d45e2748"
+    },
+    "botanical_nodes.py": {
+      "bytes": 8002,
+      "sha256": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937"
+    },
+    "author_rare_tree.py": {
+      "bytes": 23970,
+      "sha256": "8b5a473cbc9cb0c83ce7dc77a81e0223a21ab24c0e10bb483d0a516853b27a1d"
+    },
+    "reopen_rare_tree.py": {
+      "bytes": 10926,
+      "sha256": "ca267e497a794783a84555bce299abc733baca1a746bf44bf8df7f13d879397a"
+    },
+    "rare_tree_native_guard.py": {
+      "bytes": 16623,
+      "sha256": "70b089e2418787cebb8d99172c71f400b6e49db177c250033afbcb0fcd9ce099"
+    },
+    "README.md": {
+      "bytes": 2883,
+      "sha256": "0f2f0618b9a5e1191c29dd8279dd56e7400e6ca70ca6a0ce78c4924e3c9d6b24"
+    }
+  },
+  "author_runtime": {
+    "stock_blender_version": "4.3.2",
+    "stock_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "token": "rare-sweetgum-ginkgo-native-no-render-v3",
+    "cpu": 2,
+    "author_as_bytes": 5368709120,
+    "author_wall_seconds": 210,
+    "reopen_as_bytes": 6442450944,
+    "reopen_wall_seconds": 135,
+    "peak_rss_stop_kib": 2424832
+  },
+  "prior_lineage_preserved": "Old IDs, parent/birth, donor geometry and leaf identity metadata. V3 reorganizes scaffold positions and adds genuine supported shoots at real dimensions, in a new immutable lineage.",
+  "verification": "Pure source math and exact previous identity/donor comparisons. Actual V3 native master, native visual acceptance and finished recording not yet established."
+}

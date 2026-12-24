@@ -1,0 +1,54 @@
+{
+  "editableNativeOutputProduced": false,
+  "files": {
+    "EXECUTION-PINS.json": {
+      "bytes": 582,
+      "sha256": "635fa34e8153ba192b7debe12b53384f2fe1dcc097605296be8012697f479459"
+    },
+    "README-B.md": {
+      "bytes": 2434,
+      "sha256": "55b112f95d66b18b4ded535193434efbdafd859b76b19d748cca3cfb737c9005"
+    },
+    "proof/MODEL.json": {
+      "bytes": 1591,
+      "sha256": "e9519bc3acfe11d42c57cc3c1052b7ae4f192c6e2ba7e1fdbf6a116f90f850eb"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 7467,
+      "sha256": "94f18b23725148c47ac1cb18255ee53909e49e0a52f891da5fb3c29688395a8a"
+    },
+    "src/build_species.py": {
+      "bytes": 32159,
+      "sha256": "d59daa6e903e6894747ddb48f893af73fffcd37ffe6915d29e6405b16829d9da"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/plant_model.py": {
+      "bytes": 18619,
+      "sha256": "a23b33071914b481a7a69cddfc7543afb1846baec66f3db44f16c6c132e3b0e3"
+    },
+    "src/probe_species.py": {
+      "bytes": 3853,
+      "sha256": "ba31e3092e138cfe706a520972974de3b36175b68bed349a3a7e690633f73a87"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 14527,
+      "sha256": "14013b0aa59b5f6cbd12e559cc86ab5b9cbdb4a47309429238b7443747e9b844"
+    }
+  },
+  "priorOpticalEvidence": {
+    "priorAdultTissue": "1,127 actual pea fascicles; 3,216 adult heart leaves",
+    "priorAxes": 463,
+    "scoutFrame": 347,
+    "scoutSHA256": "a10670c76f3fe44ec3dc9dcefee0cd280711c9b18a99cf3e9d732c81d57f2ea4",
+    "sourceSceneSHA256": "abe78ee5e3f1f5f98d3ea796870fc1d2432b53da09ba0e44dc63834b9a102112"
+  },
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-b/",
+  "sourceOnly": true
+}
