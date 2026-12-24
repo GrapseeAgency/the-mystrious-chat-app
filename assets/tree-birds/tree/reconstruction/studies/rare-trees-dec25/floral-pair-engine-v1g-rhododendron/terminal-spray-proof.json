@@ -1,0 +1,129 @@
+{
+  "scope": "Restricted pure Python vector mesh input audit; not native or visual evidence",
+  "prototype_leaf_counts": [
+    20,
+    25,
+    20,
+    25,
+    19,
+    25,
+    21,
+    26
+  ],
+  "mature_leaf_geometry_instances": 67105,
+  "declared_conservative_reach_m": 0.42,
+  "results": [
+    {
+      "vertices": 24356,
+      "polygons": 22560,
+      "fan_triangles": 45256,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.27901486380000295,
+        0.26111224934829924,
+        0.2582891312209705
+      ],
+      "variant": 0,
+      "actual_leaf_blades": 20,
+      "radial_reach_m": 0.23460784853223973
+    },
+    {
+      "vertices": 30645,
+      "polygons": 28374,
+      "fan_triangles": 56922,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.2694055552328345,
+        0.2880323651617397,
+        0.2899994482228052
+      ],
+      "variant": 1,
+      "actual_leaf_blades": 25,
+      "radial_reach_m": 0.2462235265058575
+    },
+    {
+      "vertices": 24548,
+      "polygons": 22728,
+      "fan_triangles": 45592,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.27066448531663945,
+        0.26863182705963784,
+        0.28784060904524317
+      ],
+      "variant": 2,
+      "actual_leaf_blades": 20,
+      "radial_reach_m": 0.2118941636214651
+    },
+    {
+      "vertices": 30421,
+      "polygons": 28178,
+      "fan_triangles": 56530,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.2907882759296544,
+        0.32128772222761576,
+        0.23775270590861539
+      ],
+      "variant": 3,
+      "actual_leaf_blades": 25,
+      "radial_reach_m": 0.20980075468505613
+    },
+    {
+      "vertices": 23399,
+      "polygons": 21660,
+      "fan_triangles": 43450,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.23216554180057125,
+        0.30084531476081017,
+        0.26493233279775624
+      ],
+      "variant": 4,
+      "actual_leaf_blades": 19,
+      "radial_reach_m": 0.1922890397822274
+    },
+    {
+      "vertices": 30389,
+      "polygons": 28150,
+      "fan_triangles": 56474,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.3340756370366868,
+        0.2677941336090207,
+        0.27511057359126945
+      ],
+      "variant": 5,
+      "actual_leaf_blades": 25,
+      "radial_reach_m": 0.23152924934227087
+    },
+    {
+      "vertices": 25729,
+      "polygons": 23824,
+      "fan_triangles": 47790,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.2842574151635268,
+        0.287580508245093,
+        0.25097285229986344
+      ],
+      "variant": 6,
+      "actual_leaf_blades": 21,
+      "radial_reach_m": 0.2070995660673948
+    },
+    {
+      "vertices": 31730,
+      "polygons": 29386,
+      "fan_triangles": 58952,
+      "degenerate_fan_triangles": 0,
+      "extent_m": [
+        0.2640031099861401,
+        0.27164158435690344,
+        0.2615300091202123
+      ],
+      "variant": 7,
+      "actual_leaf_blades": 26,
+      "radial_reach_m": 0.20302638051041935
+    }
+  ]
+}

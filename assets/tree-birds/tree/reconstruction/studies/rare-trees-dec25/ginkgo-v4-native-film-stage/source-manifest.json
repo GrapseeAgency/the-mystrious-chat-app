@@ -1,0 +1,42 @@
+{
+  "schema": "anuxeve.rare-trees.ginkgo.v4.native-film-source",
+  "source_manifest_sha256": "b523399e6ea3d95a45892fd934907b48185d8ade4d25b070e7e9c4c850240b8f",
+  "master_name": "Autumn-Gold-Ginkgo-Sun-Through-the-Fans-v4.blend",
+  "files": {
+    "rare_v4_frame_plan.py": {
+      "bytes": 1595,
+      "sha256": "110104e091f762ba83b08d0d11e98b1850c6c65b2e6afb3c3c3f4611af755557"
+    },
+    "rare_v4_native_film.py": {
+      "bytes": 9400,
+      "sha256": "7143618c4c4d95867d5cf412756686617fcb1704418c2783faa90b38f67fddac"
+    },
+    "rare_v4_film_guard.py": {
+      "bytes": 24918,
+      "sha256": "a39ae8b8856f30c15b522ec5d66f44b091eb7527561225e2002a9fd770900146"
+    },
+    "rare_v4_film_assemble.py": {
+      "bytes": 11774,
+      "sha256": "b50cd4a14b1819a839a82021b9d42371a5f60bc2beddb31d1c25919fe9091d02"
+    }
+  },
+  "source_dates": [
+    1,
+    640
+  ],
+  "rendered_frames": 288,
+  "output_fps": 16,
+  "width": 384,
+  "height": 682,
+  "film_duration_seconds": 18,
+  "native_runtime_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "limits": {
+    "cpu": 2,
+    "address_space": 6442450944,
+    "peak_rss_kib": 2424832,
+    "proof_wall_seconds": 150,
+    "four_frames_wall_seconds": 330,
+    "per_png": 4000000
+  },
+  "scope": "V4 author/reopen/art gate must have real receipt and SHA. Exact native whole tree and 16-frame actual macro insert; silent film, no interpolation or substituted frames. PNG privacy: source IDAT and CRC scanlines exact. No native author or render asserted at source checkpoint."
+}

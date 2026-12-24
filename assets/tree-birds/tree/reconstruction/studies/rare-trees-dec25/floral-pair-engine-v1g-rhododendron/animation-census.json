@@ -1,0 +1,40 @@
+[
+  {
+    "species": "rhododendron-arboreum",
+    "axes": 3446,
+    "sites": 4618,
+    "scale_owners": 7434,
+    "scale_templates": 1507,
+    "branch_owners": 3438,
+    "branch_templates": 662,
+    "wind_owners": 4618,
+    "wind_templates": 48,
+    "previous_wind_key_components": 623430,
+    "shared_quaternion_key_components": 8640,
+    "scale_components_without_sharing": 210496,
+    "scale_components_with_sharing": 54218,
+    "branch_components_without_sharing": 37818,
+    "branch_components_with_sharing": 7282,
+    "removed_redundant_wind_empty_objects": 4618,
+    "phase_quantization_max_cycles": 0.010638297872340425
+  },
+  {
+    "species": "camellia-japonica",
+    "axes": 2608,
+    "sites": 3739,
+    "scale_owners": 6330,
+    "scale_templates": 1565,
+    "branch_owners": 2601,
+    "branch_templates": 685,
+    "wind_owners": 3739,
+    "wind_templates": 48,
+    "previous_wind_key_components": 504765,
+    "shared_quaternion_key_components": 8640,
+    "scale_components_without_sharing": 183172,
+    "scale_components_with_sharing": 56440,
+    "branch_components_without_sharing": 28611,
+    "branch_components_with_sharing": 7535,
+    "removed_redundant_wind_empty_objects": 3739,
+    "phase_quantization_max_cycles": 0.010638297872340425
+  }
+]

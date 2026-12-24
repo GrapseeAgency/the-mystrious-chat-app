@@ -1,0 +1,84 @@
+{
+  "schema": "anuxeve.rare-trees.ginkgo.v4.shoulder-source-closure",
+  "edition": "native-v4",
+  "species": "Ginkgo biloba 'Autumn Gold'",
+  "folder": "autumn-gold-ginkgo-v4",
+  "expected_native": "Autumn-Gold-Ginkgo-Sun-Through-the-Fans-v4.blend",
+  "v3_portable_predecessor_sha256": "968567e0b7fc955be6bff4a5c8ec81352755e20d779d9c0ac43cc2cd40d8850f",
+  "actual_v3_autumn_proof_sha256": "1259af165053c68c22aa45c70dd3bd92cf3f77e51c9b0ac59c42acfcad82f8c1",
+  "structure": {
+    "axes": 19092,
+    "wood_vertices": 418591,
+    "wood_faces": 326331,
+    "leaf_seats": 82374,
+    "male_pollen_sites": 754,
+    "short_shoot_axes": 14440,
+    "added_shoulder_laterals": 132,
+    "added_fine_long_shoots": 1000,
+    "added_short_shoots": 4999,
+    "v3_preserved_axes": 12961,
+    "v3_leaf_ids_preserved": 58914
+  },
+  "source_only_silhouette": {
+    "raster": [
+      768,
+      1364
+    ],
+    "fixed_same_v3_adult_camera": true,
+    "v3_covered": 121284,
+    "v4_covered": 153511,
+    "new_covered": 32227,
+    "prior_pixels_preserved": true,
+    "central_shoulder_fraction_v3": 0.4800022512856952,
+    "central_shoulder_fraction_v4": 0.6241267473846392
+  },
+  "frames": [
+    1,
+    640,
+    24
+  ],
+  "peak_autumn_frame": 572,
+  "required_peak_attachment_fraction_of_summer": 0.95,
+  "files": {
+    "botanical_geometry.py": {
+      "bytes": 23491,
+      "sha256": "28a00283b473f557006f3e994c641035f9fd81fb9d8f79e711765611333d0dc4"
+    },
+    "botanical_presets.py": {
+      "bytes": 5832,
+      "sha256": "5e93cdef93fb6f8a27ba070d703ded6cf38a36e5465bd84d9999993d8fef4d74"
+    },
+    "author_rare_tree.py": {
+      "bytes": 24704,
+      "sha256": "18008512f7175fd674360855f7c4f1e00da32aa99c2b6212614b992223074b06"
+    },
+    "reopen_rare_tree.py": {
+      "bytes": 11657,
+      "sha256": "6d2128bc9064fe7ac6280375ff83da689bfb9f6b4aea7e02350318ad036203ec"
+    },
+    "rare_tree_native_guard.py": {
+      "bytes": 15990,
+      "sha256": "a670d1750016d4cc51180469ac25713216c8ae078418917460f675aef1d7fcfc"
+    },
+    "README.md": {
+      "bytes": 3206,
+      "sha256": "ae38f8c8383efef9b89efe2e2feeacdc1bbad59c4860ed51e538b984e0ffd2d2"
+    },
+    "botanical_nodes.py": {
+      "bytes": 8002,
+      "sha256": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937"
+    }
+  },
+  "author_runtime": {
+    "stock_blender_version": "4.3.2",
+    "stock_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "token": "rare-ginkgo-native-no-render-v4",
+    "cpu": 2,
+    "author_as_bytes": 5368709120,
+    "author_wall_seconds": 210,
+    "reopen_as_bytes": 6442450944,
+    "reopen_wall_seconds": 135,
+    "peak_rss_stop_kib": 2424832
+  },
+  "verification": "Actual V3 autumn art feedback; V4 exact preserved axis, face, donor and organ record equality plus pure leaf-outline projection. V4 native author, reopen, scout and film not yet executed."
+}

@@ -1,0 +1,80 @@
+{
+  "scope": "Rhododendron only, additive fuller botanical crown source revision; preserves exact V1f graph prefix/native snapshots and Camellia V1f; no native launch.",
+  "entries": [
+    {
+      "path": "floral-pair-engine-v1g-rhododendron/plant_graph.py",
+      "size_bytes": 10733,
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    {
+      "path": "floral-pair-engine-v1g-rhododendron/organs.py",
+      "size_bytes": 17244,
+      "sha256": "452fcc5c09a79b6dbf1a58981002bb1b1204b1e528473d98c32895eca0f524b4"
+    },
+    {
+      "path": "floral-pair-engine-v1g-rhododendron/animation_plan.py",
+      "size_bytes": 4633,
+      "sha256": "56ca5fffe6a9d49fa57dadeb14138421026cae1997d0c47b2d8280181330c5c3"
+    },
+    {
+      "path": "floral-pair-engine-v1g-rhododendron/author.py",
+      "size_bytes": 33643,
+      "sha256": "4697daea1a1e64dd5966b6a74da6b37a3dd4b6f9a5479bc087a8b506af988d4e"
+    },
+    {
+      "path": "floral-pair-engine-v1g-rhododendron/verify_native.py",
+      "size_bytes": 6970,
+      "sha256": "a709ca26125f0f2af83360130f1117838df1218444d448a3f616a16d9690d92f"
+    },
+    {
+      "path": "floral-pair-engine-v1g-rhododendron/guard_native_author.py",
+      "size_bytes": 10095,
+      "sha256": "23b4dbd00e4e7626324b23ce770310d7ea3e6977045b0bfbe11c027868816cc6"
+    },
+    {
+      "path": "floral-pair-engine-v1g-rhododendron/neutralize_factory_dir_v2.py",
+      "size_bytes": 5650,
+      "sha256": "c6736a8eb8de637d6f362ef3a5f1fe322d491ccae29755c6084da1663ef78203"
+    },
+    {
+      "path": "floral-pair-engine-v1g-rhododendron/check_camera_math.py",
+      "size_bytes": 1961,
+      "sha256": "08c7d718639be23f7c90fa7d92672010252732b0ff1136f8a664b9f708df8f82"
+    },
+    {
+      "path": "floral-pair-engine-v1g-rhododendron/audit_terminal_sprays.py",
+      "size_bytes": 3010,
+      "sha256": "68cb339b8fcccc7012e0a28fa66eab976315caf73ec2683bb697976821d6f5de"
+    },
+    {
+      "path": "floral-pair-engine-v1g-rhododendron/rhododendron-graph-proof.json",
+      "size_bytes": 390,
+      "sha256": "1e03d60802bea938a443c64e523ff87eb0e5584f6fd8efc73ecd31748481e041"
+    },
+    {
+      "path": "floral-pair-engine-v1g-rhododendron/camera-fit-proof.json",
+      "size_bytes": 726,
+      "sha256": "661fe425392907fbeaed24189d3ffdc838063651a5d8b25c099ebf358cf9c4d1"
+    },
+    {
+      "path": "floral-pair-engine-v1g-rhododendron/terminal-spray-proof.json",
+      "size_bytes": 3007,
+      "sha256": "ac156350cb2177e299008733f1cd7294a204d833ac286b578c6cf34bdb9dc5a1"
+    },
+    {
+      "path": "floral-pair-engine-v1g-rhododendron/v1f-prefix-proof.json",
+      "size_bytes": 563,
+      "sha256": "ef8b28c985eb2903c02cecb69ed5f0df5224e2815f8100f66304b5dd6d46ce03"
+    },
+    {
+      "path": "floral-pair-engine-v1g-rhododendron/animation-census.json",
+      "size_bytes": 1259,
+      "sha256": "80a30fb678a4cd8a4366aa5c9c6ad19be4064e4608e6392c3544731851bbf333"
+    },
+    {
+      "path": "floral-pair-engine-v1g-rhododendron/CROWN-REVISION.md",
+      "size_bytes": 5006,
+      "sha256": "7ea97596fcb6feba50ae18fed21d1e199232e3ae64f1d5813e2f0cf00adc720c"
+    }
+  ]
+}

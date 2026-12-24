@@ -1,0 +1,14 @@
+{
+  "species": "rhododendron-arboreum",
+  "old_axis_count": 2762,
+  "preserved_axis_prefix_hash": "04000284f1351fab30f4b52530116ffa4993325403b2b3c930dbfc91cff06d05",
+  "new_axis_count": 3446,
+  "old_site_count": 3934,
+  "new_site_count": 4618,
+  "old_flower_sites": 503,
+  "new_flower_sites": 524,
+  "identical_complete_prior_metric_axes_and_sites_prefix": true,
+  "added_inner_woody_supports": 684,
+  "new_prefix_hash": "04000284f1351fab30f4b52530116ffa4993325403b2b3c930dbfc91cff06d05",
+  "scope": "Exact graph equality only; native scene source has not run"
+}
