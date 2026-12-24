@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Exact new-source native author/reopen supervisor, not a render lane.
+Run only with explicit root coordination. Restricts CPU, address space, file size,
+network syscalls, host and process memory, time, output scope, and source pins.
+Failure stops exact owned process group; no retry or guard substitution.
+"""
+import argparse,hashlib,json,os,re,resource,selectors,shutil,signal,socket,subprocess,sys,time,ctypes as C,errno
+from pathlib import Path
+NATIVE=Path("/workspace/shared/magnolia-r10-f9645-f9671-native/runtime/blender-4.3.2-linux-x64/blender")
+NATIVE_SHA="23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4"
+PINS={"animation_plan.py":"56ca5fffe6a9d49fa57dadeb14138421026cae1997d0c47b2d8280181330c5c3",
+ "plant_graph.py":"9f103cdecfee76ecb709f51295ff12d3a366be392dd24257f2aec71f2220e152",
+ "organs.py":"b96291079e257a5f11397f0d6da7323efd6c82ed6255e76aa94e4bed032525c4",
+ "author.py":"57782b671e0eb6a50b0166361e1697b80a19844d8ad5d33ee693c0fd46b3e7e6",
+ "verify_native.py":"75e8d3a962f0d9d16bd2d950f32312e2c21f84775703ae9b66f326fb068cf8eb"}
+NAME={"rhododendron-arboreum":"Rhododendron-Arboreum-Crimson-Corymb-v1f.blend","camellia-japonica":"Camellia-Japonica-Winter-Rose-v1f.blend"}
+AS=6*1024**3;FILE=96*1024**2;RSS=2800*1024;FLOOR=4608*1024;WALL={"author":240,"reopen":150};RAW=8*1024**2
+def need(x,msg):
+ if not x:raise RuntimeError(msg)
+def sha(p):
+ with Path(p).open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+def host():
+ return int(re.search(r"^MemAvailable:\s+(\d+)",Path("/proc/meminfo").read_text(),re.M).group(1))
+def pins(base):
+ for n,h in PINS.items():
+  p=base/n;need(p.is_file() and not p.is_symlink() and sha(p)==h,"Source hash changed: "+n)
+ need(NATIVE.is_file() and sha(NATIVE)==NATIVE_SHA,"Blender binary mismatch")
+def no_net():
+ lib=C.CDLL("libseccomp.so.2",use_errno=True); libc=C.CDLL(None,use_errno=True)
+ libc.prctl.argtypes=[C.c_int,C.c_ulong,C.c_ulong,C.c_ulong,C.c_ulong];libc.prctl.restype=C.c_int
+ need(libc.prctl(38,1,0,0,0)==0,"PR_SET_NO_NEW_PRIVS not supported")
+ lib.seccomp_init.argtypes=[C.c_uint32];lib.seccomp_init.restype=C.c_void_p
+ lib.seccomp_syscall_resolve_name.argtypes=[C.c_char_p];lib.seccomp_syscall_resolve_name.restype=C.c_int
+ lib.seccomp_rule_add.argtypes=[C.c_void_p,C.c_uint32,C.c_int,C.c_uint];lib.seccomp_rule_add.restype=C.c_int
+ lib.seccomp_load.argtypes=[C.c_void_p];lib.seccomp_load.restype=C.c_int;lib.seccomp_release.argtypes=[C.c_void_p];lib.seccomp_release.restype=None
+ names=("socket","socketpair","connect","bind","listen","accept","accept4","sendto","sendmsg","sendmmsg","recvfrom","recvmsg","recvmmsg","getpeername","getsockname","shutdown","setsockopt","getsockopt","io_uring_setup","io_uring_enter","io_uring_register")
+ ctx=lib.seccomp_init(0x7fff0000);need(ctx,"no seccomp context")
+ try:
+  for n in names:
+   syscall=lib.seccomp_syscall_resolve_name(n.encode());need(syscall>=0 and lib.seccomp_rule_add(ctx,0x00050000|errno.EPERM,syscall,0)==0,"no seccomp rule: "+n)
+  need(lib.seccomp_load(ctx)==0,"seccomp load failed")
+ finally:lib.seccomp_release(ctx)
+ for family in (socket.AF_INET,socket.AF_INET6,socket.AF_UNIX):
+  try:
+   with socket.socket(family,socket.SOCK_STREAM):pass
+  except OSError as e:need(e.errno==errno.EPERM,"socket blocked for wrong reason")
+  else:raise RuntimeError("socket allowed, native launch stopped")
+ return len(names)
+def worker(cpus,cmd):
+ need(len(cpus)==2 and set(cpus)<=os.sched_getaffinity(0),"two coordinated CPUs required")
+ os.sched_setaffinity(0,cpus)
+ for k,v in ((resource.RLIMIT_CORE,0),(resource.RLIMIT_AS,AS),(resource.RLIMIT_FSIZE,FILE),(resource.RLIMIT_NOFILE,256)):
+  resource.setrlimit(k,(v,v));need(resource.getrlimit(k)==(v,v),"effective RLIMIT check failed")
+ n=no_net()
+ need(cmd[0]==str(NATIVE) and sha(NATIVE)==NATIVE_SHA,"exec non-approved binary blocked")
+ print("GUARD_NATIVE_AUTHOR "+json.dumps(dict(cpus=sorted(os.sched_getaffinity(0)),as_bytes=AS,file_bytes=FILE,blocked_syscalls=n,socket_eperm_proofs=3)),flush=True)
+ os.execve(cmd[0],cmd,os.environ)
+def rss_kb(pid):
+ acc=0;ids=[pid];seen=set()
+ while ids:
+  p=ids.pop()
+  if p in seen:continue
+  seen.add(p)
+  try:
+   s=Path(f"/proc/{p}/status").read_text();r=re.search(r"^VmRSS:\s+(\d+)",s,re.M);h=re.search(r"^VmHWM:\s+(\d+)",s,re.M);acc+=max(int(r.group(1)) if r else 0,int(h.group(1)) if h else 0)
+   ids.extend(int(k) for k in Path(f"/proc/{p}/task/{p}/children").read_text().split())
+  except (FileNotFoundError,ProcessLookupError):pass
+ return acc
+def stop(p):
+ try:os.killpg(p.pid,signal.SIGTERM)
+ except ProcessLookupError:pass
+ try:p.wait(timeout=3)
+ except subprocess.TimeoutExpired:
+  try:os.killpg(p.pid,signal.SIGKILL)
+  except ProcessLookupError:pass
+  p.wait(timeout=5)
+def run(cmd,mode,state):
+ cpus=sorted(os.sched_getaffinity(0))[:2];need(len(cpus)==2,"two CPUs unavailable")
+ env=dict(PATH="/usr/bin:/bin",LANG="C.UTF-8",LC_ALL="C.UTF-8",TZ="UTC",PYTHONNOUSERSITE="1",PYTHONDONTWRITEBYTECODE="1",OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="2",MKL_NUM_THREADS="1",MALLOC_ARENA_MAX="2")
+ for var,n in dict(HOME="home",TMPDIR="tmp",XDG_CACHE_HOME="cache",XDG_CONFIG_HOME="config",XDG_DATA_HOME="data",BLENDER_USER_CONFIG="blender-config",BLENDER_USER_SCRIPTS="blender-scripts").items():
+  q=state/n;q.mkdir(mode=0o700);env[var]=str(q)
+ launcher=[str(Path(sys.executable).resolve()),"-I","-B",str(Path(__file__).resolve()),"--_worker",",".join(map(str,cpus))]+cmd
+ buf=bytearray();t=time.monotonic();minhost=host();peak=0;failure=None
+ p=subprocess.Popen(launcher,env=env,cwd=state,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,close_fds=True,start_new_session=True)
+ with selectors.DefaultSelector() as sel:
+  sel.register(p.stdout,selectors.EVENT_READ);os.set_blocking(p.stdout.fileno(),False);eof=False
+  try:
+   while not eof or p.poll() is None:
+    peak=max(peak,rss_kb(p.pid));minhost=min(minhost,host())
+    need(peak<RSS,"RSS exceeded conservative cap; no retry")
+    need(minhost>=FLOOR,"host memory floor crossed; no retry")
+    need(time.monotonic()-t<WALL[mode],"wall-clock cap crossed; no retry")
+    for key,_ in sel.select(.08):
+     try:b=os.read(key.fd,32768)
+     except BlockingIOError:continue
+     if b:buf.extend(b);need(len(buf)<=RAW,"bounded native log limit")
+     else:sel.unregister(key.fileobj);eof=True
+    if eof and p.poll() is None:time.sleep(.08)
+  except BaseException as e:
+   failure=e;stop(p)
+  finally:
+   # Native logs remain private, limit to 64KiB prefix and suffix if large.
+   with (state/"native-bounded-private.log").open("xb") as f:
+    f.write(buf if len(buf)<=131072 else buf[:65536]+b"\n...\n"+buf[-65536:])
+ if failure:raise failure
+ need(p.returncode==0,"native process failed; inspect bounded log; no automatic retry")
+ def row(prefix):
+  found=[json.loads(l[len(prefix):]) for l in buf.decode("utf-8",errors="replace").splitlines() if l.startswith(prefix)]
+  need(len(found)==1,"expected exact receipt marker "+prefix)
+  return found[0]
+ g=row("GUARD_NATIVE_AUTHOR ")
+ need(g["cpus"]==cpus and g["as_bytes"]==AS and g["file_bytes"]==FILE and g["blocked_syscalls"]==21 and g["socket_eperm_proofs"]==3,"effective native guard proof mismatch")
+ return row("SEALED_EDITABLE_NATIVE_SOURCE " if mode=="author" else "NATIVE_REOPEN_VERIFIED "),dict(rc=0,seconds=round(time.monotonic()-t,3),peak_rss_kib=peak,min_host_kib=minhost,guard=g)
+def main():
+ if len(sys.argv)>2 and sys.argv[1]=="--_worker":
+  worker([int(x) for x in sys.argv[2].split(',')],sys.argv[3:]);return
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument("--permit",choices=["ROOT_COORDINATED_FLORAL_V1F_REOPEN_FIX_ONLY"],required=True)
+ p.add_argument("--mode",choices=["reopen"],required=True);p.add_argument("--species",choices=sorted(NAME),required=True)
+ for v in ("output","state"):p.add_argument("--"+v,required=True)
+ p.add_argument("--input");p.add_argument("--sha256");a=p.parse_args()
+ base=Path(__file__).resolve().parent;out=Path(a.output).absolute();state=Path(a.state).absolute()
+ need(not out.exists() and not state.exists() and out.parent.is_dir() and state.parent.is_dir(),"output and state must be fresh")
+ need(base not in out.parents and base not in state.parents and out not in state.parents and state not in out.parents and state!=out,"disjoint source, output and state")
+ need(host()>=6*1024**2 and shutil.disk_usage(out.parent).free>=400*1024**2,"host or output floor")
+ pins(base);state.mkdir(mode=0o700)
+ cmd=[str(NATIVE),"-b","--factory-startup","--disable-autoexec","-t","2","--python-exit-code","17"]
+ if a.mode=="author":
+  need(not a.input and not a.sha256,"author must never open prior masters")
+  cmd+=["--python",str(base/"author.py"),"--","--species",a.species,"--output",str(out)]
+ else:
+  need(a.input and a.sha256 and bool(re.fullmatch(r"[a-f0-9]{64}",a.sha256)),"reopen pin absent")
+  src=Path(a.input).resolve(strict=True)
+  need(src.name==NAME[a.species] and sha(src)==a.sha256 and not src.is_symlink(),"wrong independent source input")
+  out.mkdir(mode=0o700)
+  cmd+=["--python",str(base/"verify_native.py"),"--","--input",str(src),"--sha256",a.sha256]
+ try:receipt,proof=run(cmd,a.mode,state)
+ finally:pins(base)
+ if a.mode=="author":
+  q=out/NAME[a.species];r=out/"native-source-receipt.json"
+  need(set(x.name for x in out.iterdir())=={q.name,r.name} and q.is_file() and r.is_file(),"unexpected native output set")
+  need(q.stat().st_size<FILE and receipt["sha256"]==sha(q) and receipt["size_bytes"]==q.stat().st_size,"source byte seal mismatch")
+  need(json.loads(r.read_text())==receipt,"source receipt mismatch")
+ else:
+  need(sha(src)==a.sha256 and receipt["sha256"]==a.sha256,"reopen mutated source")
+  (out/"native-reopen-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+ result=dict(species=a.species,mode=a.mode,guard_proof=proof,native_binary_sha256=NATIVE_SHA,source_pins=PINS,output_files={f.name:dict(bytes=f.stat().st_size,sha256=sha(f)) for f in out.iterdir() if f.is_file()})
+ (out/"guard-receipt.json").write_text(json.dumps(result,indent=2)+"\n")
+ print("SEALED_GUARDED_NEW_SOURCE "+json.dumps(result),flush=True)
+if __name__=="__main__":main()

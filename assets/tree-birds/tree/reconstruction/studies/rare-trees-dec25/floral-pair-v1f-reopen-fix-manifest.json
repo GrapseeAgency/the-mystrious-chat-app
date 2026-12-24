@@ -1,0 +1,40 @@
+{
+  "scope": "Reopen-only verifier bug correction; no native run, source geometry unchanged",
+  "entries": [
+    {
+      "path": "floral-pair-engine-v1f-reopen-fix/plant_graph.py",
+      "size_bytes": 9695,
+      "sha256": "9f103cdecfee76ecb709f51295ff12d3a366be392dd24257f2aec71f2220e152"
+    },
+    {
+      "path": "floral-pair-engine-v1f-reopen-fix/organs.py",
+      "size_bytes": 14662,
+      "sha256": "b96291079e257a5f11397f0d6da7323efd6c82ed6255e76aa94e4bed032525c4"
+    },
+    {
+      "path": "floral-pair-engine-v1f-reopen-fix/animation_plan.py",
+      "size_bytes": 4633,
+      "sha256": "56ca5fffe6a9d49fa57dadeb14138421026cae1997d0c47b2d8280181330c5c3"
+    },
+    {
+      "path": "floral-pair-engine-v1f-reopen-fix/author.py",
+      "size_bytes": 32985,
+      "sha256": "57782b671e0eb6a50b0166361e1697b80a19844d8ad5d33ee693c0fd46b3e7e6"
+    },
+    {
+      "path": "floral-pair-engine-v1f-reopen-fix/verify_native.py",
+      "size_bytes": 6683,
+      "sha256": "75e8d3a962f0d9d16bd2d950f32312e2c21f84775703ae9b66f326fb068cf8eb"
+    },
+    {
+      "path": "floral-pair-engine-v1f-reopen-fix/guard_native_author.py",
+      "size_bytes": 10140,
+      "sha256": "e29a8972f01251a7d5d3b4a4e4ade2095f71140615a8598d425ad6d4d8713f26"
+    },
+    {
+      "path": "floral-pair-engine-v1f-reopen-fix/REOPEN-FIX.md",
+      "size_bytes": 1479,
+      "sha256": "89d432dcd5e789f61ba3331e8ca1c33903769e1ab1ad0fb739ce507d1c55663c"
+    }
+  ]
+}
