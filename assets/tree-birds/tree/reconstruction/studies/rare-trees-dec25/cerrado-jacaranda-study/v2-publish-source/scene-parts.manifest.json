@@ -1,0 +1,89 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "cerrado-jacaranda-native-v2-dry-living-crown.blend",
+  "bytes": 59800840,
+  "sha256": "99de668b649a7b37f149dc301c6acaae73b92b2a52477fc4821f5ce01a94afa7",
+  "scope": "One complete exact authored neutral-UI native editable of a provisional Cerrado Jacaranda cuspidifolia interpretation. Ordered raw byte transport, no mesh conversion or part-only botanical claim. Stock reopen and visual quality pending.",
+  "neutral_identity_proof": {
+    "path": "neutral-factory-ui-identity-proof.json",
+    "sha256": "d13609d639b20ea4113fc0583e5069ec0b6f434259168ef423a1c5393a18c924"
+  },
+  "native_author_receipt": {
+    "path": "cerrado-jacaranda-native-v2-dry-living-crown.author.json",
+    "sha256": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3"
+  },
+  "maximum_part_bytes": 6291456,
+  "parts": [
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-000",
+      "ordinal": 0,
+      "offset": 0,
+      "bytes": 6291456,
+      "sha256": "ee2514d53269444f9591836e01976eee01f7c31970a1f14f9062f40c1149c15f"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-001",
+      "ordinal": 1,
+      "offset": 6291456,
+      "bytes": 6291456,
+      "sha256": "c6e9d6f8769789560e8ccdb78595ef509cc1c31af83347b1f9920dae1eed40f5"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-002",
+      "ordinal": 2,
+      "offset": 12582912,
+      "bytes": 6291456,
+      "sha256": "32fec9cd7bbf642e106d403fca10d7e2a30f2f9f5489364b9931f8145460f3e7"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-003",
+      "ordinal": 3,
+      "offset": 18874368,
+      "bytes": 6291456,
+      "sha256": "8baf15e8a61de40a3254935f22a64529ba10bd8495d2c98a1072426fe4ca2215"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-004",
+      "ordinal": 4,
+      "offset": 25165824,
+      "bytes": 6291456,
+      "sha256": "2a485045009d87a176e0bacb74d48f157eeb67846a0d6cef4f00c11dc4d487f2"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-005",
+      "ordinal": 5,
+      "offset": 31457280,
+      "bytes": 6291456,
+      "sha256": "befaa1b138b61071fd82218faa427ccd8b91d38312532eb38ace8b89bb35e567"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-006",
+      "ordinal": 6,
+      "offset": 37748736,
+      "bytes": 6291456,
+      "sha256": "7ac08e877f81498db7f0817698474ffc4b4ce7987d3745e05219ce820637dda2"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-007",
+      "ordinal": 7,
+      "offset": 44040192,
+      "bytes": 6291456,
+      "sha256": "eb01f692763e2a3fa205664bebcceb19bb44befdb00a3db3486a1272c5d27e0c"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-008",
+      "ordinal": 8,
+      "offset": 50331648,
+      "bytes": 6291456,
+      "sha256": "53153c631b47da5ea9045828cb844a2a060f8c38b842264096f69d932576214c"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-009",
+      "ordinal": 9,
+      "offset": 56623104,
+      "bytes": 3177736,
+      "sha256": "5a66cfaa1981458aec4985d70ccf61929adef950b964477c0430905a971469d4"
+    }
+  ],
+  "reassembly_verifier": "verify_or_join_scene_parts.py"
+}

@@ -1,0 +1,95 @@
+{
+  "scope": "Ordered exact ready-to-publish raw native source parts, safe author and neutral UI identity proof only. No logs or private host paths. Provisional species interpretation. Not a native quality/reopen claim.",
+  "source_native_sha256": "99de668b649a7b37f149dc301c6acaae73b92b2a52477fc4821f5ce01a94afa7",
+  "source_native_filename": "cerrado-jacaranda-native-v2-dry-living-crown.blend",
+  "source_native_bytes": 59800840,
+  "part_count": 10,
+  "manifest_sha256": "4d49c36b170e0aee078d000daa23e763094348e1f36aff53cdb3c785fa25f137",
+  "independent_ordered_rejoin_compared_all_bytes_to_exact_clean_master": true,
+  "members": [
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.author.json",
+      "bytes": 1511183,
+      "sha256": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+      "git_blob": "ca411f2932c2c7e5756342670054f3168e9c5320"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-000",
+      "bytes": 6291456,
+      "sha256": "ee2514d53269444f9591836e01976eee01f7c31970a1f14f9062f40c1149c15f",
+      "git_blob": "1db01a58960be3d3521edb9e012c8abfd36ac46d"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-001",
+      "bytes": 6291456,
+      "sha256": "c6e9d6f8769789560e8ccdb78595ef509cc1c31af83347b1f9920dae1eed40f5",
+      "git_blob": "aa0990c5e53798755971aecf6e1c0cab7022c49b"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-002",
+      "bytes": 6291456,
+      "sha256": "32fec9cd7bbf642e106d403fca10d7e2a30f2f9f5489364b9931f8145460f3e7",
+      "git_blob": "1dfb6020159b9128d0eac4bf4953d237485e5717"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-003",
+      "bytes": 6291456,
+      "sha256": "8baf15e8a61de40a3254935f22a64529ba10bd8495d2c98a1072426fe4ca2215",
+      "git_blob": "903747f075db7ecf85c27ba6959f547574e77a2f"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-004",
+      "bytes": 6291456,
+      "sha256": "2a485045009d87a176e0bacb74d48f157eeb67846a0d6cef4f00c11dc4d487f2",
+      "git_blob": "b894238dbafce63d52388b3e5798d09d4fc452a0"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-005",
+      "bytes": 6291456,
+      "sha256": "befaa1b138b61071fd82218faa427ccd8b91d38312532eb38ace8b89bb35e567",
+      "git_blob": "faaec74a7a5bf6b71e2f3d886d4300e2d8fa6257"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-006",
+      "bytes": 6291456,
+      "sha256": "7ac08e877f81498db7f0817698474ffc4b4ce7987d3745e05219ce820637dda2",
+      "git_blob": "dbdf305c09868034b1e2d99e2bf2ee786c8332c7"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-007",
+      "bytes": 6291456,
+      "sha256": "eb01f692763e2a3fa205664bebcceb19bb44befdb00a3db3486a1272c5d27e0c",
+      "git_blob": "59a63233e0e952edee2b9333cdce2c34ad184e84"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-008",
+      "bytes": 6291456,
+      "sha256": "53153c631b47da5ea9045828cb844a2a060f8c38b842264096f69d932576214c",
+      "git_blob": "2f04e96916fc7a78e246f6e3926bf801f385b03e"
+    },
+    {
+      "path": "cerrado-jacaranda-native-v2-dry-living-crown.blend.part-009",
+      "bytes": 3177736,
+      "sha256": "5a66cfaa1981458aec4985d70ccf61929adef950b964477c0430905a971469d4",
+      "git_blob": "2039d438e6eb49a935f575bf5b24cfcfc1cb070c"
+    },
+    {
+      "path": "neutral-factory-ui-identity-proof.json",
+      "bytes": 1314,
+      "sha256": "d13609d639b20ea4113fc0583e5069ec0b6f434259168ef423a1c5393a18c924",
+      "git_blob": "b1f397d54f7a97415a7e27d57c19d903f7a032e4"
+    },
+    {
+      "path": "scene-parts.manifest.json",
+      "bytes": 3346,
+      "sha256": "4d49c36b170e0aee078d000daa23e763094348e1f36aff53cdb3c785fa25f137",
+      "git_blob": "b9e576f5d1380ac88cb0cdb8d12acf9b9354dfa1"
+    },
+    {
+      "path": "verify_or_join_scene_parts.py",
+      "bytes": 1678,
+      "sha256": "89684b45faf4b5eded9fdcb55a3f263d788644bed1c9d2342b380a8675012703",
+      "git_blob": "3e96cd15ca29459049e8782226698ab7698ccb2d"
+    }
+  ]
+}

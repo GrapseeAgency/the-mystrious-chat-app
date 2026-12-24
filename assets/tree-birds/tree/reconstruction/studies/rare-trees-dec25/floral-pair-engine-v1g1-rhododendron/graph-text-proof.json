@@ -1,0 +1,11 @@
+{
+  "scope": "pure standard JSON parsed equality proof of exact V1g geometry source; no native process",
+  "axis_count": 3446,
+  "site_count": 4618,
+  "compact_json_bytes": 3174948,
+  "bounded_json_bytes": 3183017,
+  "bounded_lines": 8069,
+  "max_line_chars": 2367,
+  "canonical_graph_sha256": "52fc894a58c8fd7bb14948cf83a5b0bcc5004938c7006163f5d23d304de5f171",
+  "decoded_compact_equals_bounded": true
+}

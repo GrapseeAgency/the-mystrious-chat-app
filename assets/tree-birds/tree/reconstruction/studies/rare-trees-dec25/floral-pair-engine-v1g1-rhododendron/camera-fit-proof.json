@@ -1,0 +1,35 @@
+{
+  "scope": "Conservative fixed-lens arithmetic, no render or app viewport claim",
+  "results": [
+    {
+      "species": "rhododendron-arboreum",
+      "camera_m": [
+        6.068,
+        -19.832,
+        5.032000000000001
+      ],
+      "target_m": [
+        0,
+        0,
+        3.7740000000000005
+      ],
+      "frame_px": [
+        360,
+        640
+      ],
+      "focal_length_mm": 46,
+      "sensor_height_mm": 24,
+      "conservative_shoot_box_radius_m": 0.42,
+      "ndc_lower": [
+        -0.9405342550460499,
+        -0.7539372508328591
+      ],
+      "ndc_upper": [
+        0.9016184659887755,
+        0.819785704984047
+      ],
+      "minimum_margin_px": 10.703834091711013,
+      "samples": 202424
+    }
+  ]
+}

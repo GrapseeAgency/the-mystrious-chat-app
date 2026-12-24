@@ -1,0 +1,21 @@
+{
+  "derivation": "Identity handoff: native author already preserved neutral browser data. No raw patch or recompression necessary.",
+  "original_exact_authored_master_sha256": "99de668b649a7b37f149dc301c6acaae73b92b2a52477fc4821f5ce01a94afa7",
+  "clean_master_sha256": "99de668b649a7b37f149dc301c6acaae73b92b2a52477fc4821f5ce01a94afa7",
+  "clean_master_bytes": 59800840,
+  "author_receipt_sha256": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+  "decoded_raw_sha256": "1c1c16fb915d36ab7de497acfeb0eed3d5a5594c13a3cbfbc93d52b03c647216",
+  "decoded_raw_bytes": 418052349,
+  "exact_SDna_sha256": "26245ba53e256375178f5cd806cdcfdbed9a3b1d40e3a5f7f525afefd6eeceaa",
+  "native_BHead_records": 466450,
+  "all_compression_frames_byte_identical": 212,
+  "pinned_SDna_field": "FileSelectParams.dir[1090]",
+  "browser_field_sha256": "69863f92c97b81c25611418b62f7acf019f2624aa06189ffa6f12b54591f7850",
+  "neutral_browser_value": "//",
+  "actual_private_browser_path_count": 0,
+  "neutral_generic_render_output_default_retained": "/tmp/",
+  "matching_source_and_clean_bytes": true,
+  "unchanged_original": true,
+  "source_authored_but_not_stock_reopened_or_visually_reviewed": true,
+  "species_scope": "Provisional Jacaranda cuspidifolia reference interpretation, not a verified photograph accession."
+}

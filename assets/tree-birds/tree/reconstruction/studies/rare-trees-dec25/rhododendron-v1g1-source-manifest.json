@@ -1,0 +1,90 @@
+{
+  "scope": "Separate V1g1 bounded-line exact graph Text storage correction only, V1g geometry, materials and animation byte-identical source; no native run.",
+  "entries": [
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/plant_graph.py",
+      "size_bytes": 10733,
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/organs.py",
+      "size_bytes": 17244,
+      "sha256": "452fcc5c09a79b6dbf1a58981002bb1b1204b1e528473d98c32895eca0f524b4"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/animation_plan.py",
+      "size_bytes": 4633,
+      "sha256": "56ca5fffe6a9d49fa57dadeb14138421026cae1997d0c47b2d8280181330c5c3"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/author.py",
+      "size_bytes": 34350,
+      "sha256": "ef22a01bae9c0e7ec70a324c4c52fd34b9889e2c79d9b6efffd4e89c37d534c6"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/verify_native.py",
+      "size_bytes": 6970,
+      "sha256": "a709ca26125f0f2af83360130f1117838df1218444d448a3f616a16d9690d92f"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/graph_text_codec.py",
+      "size_bytes": 2183,
+      "sha256": "ea30576407114c906cee57b059875f73a959fc6d38c47beafcb891f2f848ae60"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/guard_native_author.py",
+      "size_bytes": 10188,
+      "sha256": "ede35a22a6d9b80dd5b7c3a8d3884b4ac7321d3ccf1b71a3d2b09255832f6d6d"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/neutralize_factory_dir_v2.py",
+      "size_bytes": 5653,
+      "sha256": "956fd380671db9061bd86ed543fd5b5acc4b1b60e7c38ad92b1b119eddde2602"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/graph-text-proof.json",
+      "size_bytes": 405,
+      "sha256": "1ad0bab01100ff163d447168ca36e40d52f19960f59f1d822767e902c0263414"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/check_camera_math.py",
+      "size_bytes": 1961,
+      "sha256": "08c7d718639be23f7c90fa7d92672010252732b0ff1136f8a664b9f708df8f82"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/audit_terminal_sprays.py",
+      "size_bytes": 3010,
+      "sha256": "68cb339b8fcccc7012e0a28fa66eab976315caf73ec2683bb697976821d6f5de"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/rhododendron-graph-proof.json",
+      "size_bytes": 390,
+      "sha256": "1e03d60802bea938a443c64e523ff87eb0e5584f6fd8efc73ecd31748481e041"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/camera-fit-proof.json",
+      "size_bytes": 726,
+      "sha256": "661fe425392907fbeaed24189d3ffdc838063651a5d8b25c099ebf358cf9c4d1"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/terminal-spray-proof.json",
+      "size_bytes": 3007,
+      "sha256": "ac156350cb2177e299008733f1cd7294a204d833ac286b578c6cf34bdb9dc5a1"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/v1f-prefix-proof.json",
+      "size_bytes": 563,
+      "sha256": "ef8b28c985eb2903c02cecb69ed5f0df5224e2815f8100f66304b5dd6d46ce03"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/animation-census.json",
+      "size_bytes": 1259,
+      "sha256": "80a30fb678a4cd8a4366aa5c9c6ad19be4064e4608e6392c3544731851bbf333"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/GRAPH-TEXT-FIX.md",
+      "size_bytes": 3073,
+      "sha256": "f4940b8eb6124e6c0382531fc86f18410556148a0871f50e06b0f53dca7d50f1"
+    }
+  ]
+}

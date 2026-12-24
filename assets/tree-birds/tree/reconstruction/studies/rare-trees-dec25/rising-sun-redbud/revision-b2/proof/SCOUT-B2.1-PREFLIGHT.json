@@ -1,0 +1,12 @@
+{
+  "checkPassed": true,
+  "guardFullClosurePinPassed": true,
+  "nativeStarted": false,
+  "newWrapperSHA256": "42f847f23947095870d4fd27a1a21c7c73a52831534ef4c7ffba77110fa8e488",
+  "portableSceneSHA256": "5e9427f31676ac796670911e879bd733b7edb346e38193d005ec377da19fc708",
+  "scoutOutputDirectoryEmpty": true,
+  "sourceManifestSHA256": "7132dabc0f5e40b236cb499560645da1344c6cc54b4aef3d21c3283613faf855",
+  "sourceOnly": true,
+  "unchangedGuardSHA256": "f06df8a76a1349ebd08426a8487ef4258906a99d6d0a299a722af594e5be2fe4",
+  "unchangedProbeSHA256": "30badf6fd9f6b0b1a22543e5e9f4467b2960933b73dffb4924cc09bfe04bad89"
+}

@@ -1,0 +1,11 @@
+--- run_b2_portable_scout.py
++++ run_b2_1_portable_scout.py
+@@ -22,7 +22,7 @@
+ def check():
+  need(root.name=='revision-b2' and root.parent.name=='rising-sun-redbud','exact B2 species directory')
+  need(sha(guard)==GUARD and sha(probe)==PROBE,'guard/scout source pin changed')
+- need(sha(root/'SOURCE-CHECKPOINT-B1.json')==SOURCE,'sealed source release mismatch')
++ need(sha(root/'SOURCE-CHECKPOINT-B2.json')==SOURCE,'sealed source release mismatch')
+  need(sha(scene)==COMPRESSED and scene.stat().st_size==9916324 and sha(meta)==PARTS,'portable source/proof digest mismatch')
+  r=json.loads(meta.read_text());need(r['compressedSHA256']==COMPRESSED and r['cleanRawSHA256']==CLEAN
+     and r['everythingOutsideFileBrowserPathFieldByteIdentical'] is True and r['completePartReassemblyAndDecodedBytesExact'] is True,'decoded portable equivalence mismatch')
