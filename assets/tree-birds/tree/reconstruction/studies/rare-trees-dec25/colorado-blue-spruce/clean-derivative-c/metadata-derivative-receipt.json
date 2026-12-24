@@ -1,0 +1,49 @@
+{
+  "operation": "Metadata-only derivative; compressed bytes change, geometry and all other decoded bytes preserved.",
+  "source_file": "Colorado-Blue-Spruce-Native-C.blend",
+  "source_bytes": 14147265,
+  "source_sha256": "5be4732db7fd875824041f951aee28e905809ebde24fda8c3e8af9654625dd34",
+  "source_decoded_bytes": 137866263,
+  "source_decoded_sha256": "95fbc4b71928b388a71f7251bd4b52ee0ede0330d1b95c0448395c973f06c73f",
+  "target_file": "Colorado-Blue-Spruce-Native-C.blend",
+  "target_bytes": 13983592,
+  "target_sha256": "e42c2a2e423472cce6008f018aabb397787ec5471999b71e177a3f2af235554d",
+  "target_decoded_bytes": 137866263,
+  "target_decoded_sha256": "8aafdde334122c2afb297a5149337752188d098cea92bb7490c989a9fb19200f",
+  "sdna_verified": {
+    "block_code": "DATA",
+    "struct": "FileSelectParams",
+    "struct_bytes": 2088,
+    "field": "dir[1090]",
+    "byte_offset_within_struct": 96,
+    "decoded_file_byte_offset": 171624,
+    "field_bytes": 1090,
+    "instances": 1,
+    "prior_value": "local per-process factory starting directory (withheld)",
+    "target_relative_value": "//"
+  },
+  "different_decoded_bytes": 83,
+  "all_other_decoded_bytes_equal": true,
+  "decoded_compressed_roundtrip_equal": true,
+  "recognized_private_path_markers_remaining": 0,
+  "unchanged_generic_blender_factory_render_path": {
+    "struct_field": "Scene.r.pic[1024]",
+    "value": "/tmp/",
+    "field_bytes": 1024
+  },
+  "original_verified_unchanged": true,
+  "native_reopen_of_sanitized_derivative": "Not performed by this metadata-only workflow; separate earlier native readback verified the exact author file.",
+  "compression": {
+    "library": "python-zstandard",
+    "version": "0.25.0",
+    "zstd_version": [
+      1,
+      5,
+      7
+    ],
+    "level": 5,
+    "threads": 0,
+    "content_size": true,
+    "frame_checksum": true
+  }
+}

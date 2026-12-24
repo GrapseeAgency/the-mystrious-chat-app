@@ -1,0 +1,53 @@
+{
+  "editableNativeOutputProduced": false,
+  "files": {
+    "EXECUTION-PINS.json": {
+      "bytes": 582,
+      "sha256": "b6d4abc46b55988e7c69356f0c12cff3d5b98e8397eb738b03a16b9cd18f1817"
+    },
+    "README-B1.md": {
+      "bytes": 1538,
+      "sha256": "5acb869c3caee337f79ec74a2321501494dbaabe3ddd549c9c480d7b657fae02"
+    },
+    "proof/B1-CORRECTION.diff": {
+      "bytes": 4828,
+      "sha256": "04737a87014c3dfd7dcbd10854d8afd772abc50202f58effd236211b3dc047c1"
+    },
+    "proof/MODEL.json": {
+      "bytes": 1760,
+      "sha256": "0cf76da8cc982e35d6c3fc3d86f925df2adf2e74d001872d0416c7db8a608ac5"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 7470,
+      "sha256": "e8d1b1c4e32cbabd78c529cdd15dc37cf019d832c5df05b9846cfdeb947d6544"
+    },
+    "src/build_species.py": {
+      "bytes": 32224,
+      "sha256": "7cf9811d37887ba3a2a439be8abf7851922b3eee1f20c66be555c56970345c1d"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/plant_model.py": {
+      "bytes": 18619,
+      "sha256": "a23b33071914b481a7a69cddfc7543afb1846baec66f3db44f16c6c132e3b0e3"
+    },
+    "src/probe_species.py": {
+      "bytes": 3854,
+      "sha256": "a34bfcc381f0e0af1eb1cb8574ff2825b2642f6014ea86c3f1d16942e287d8c8"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 14527,
+      "sha256": "14013b0aa59b5f6cbd12e559cc86ab5b9cbdb4a47309429238b7443747e9b844"
+    }
+  },
+  "modelIdenticalToB": true,
+  "parentSourceManifestSHA256": "1baf202f74ff1ccc1ee02d3def9ce4318e01f9bcea1716482b30c53ac401032a",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-b1/",
+  "sourceOnly": true
+}

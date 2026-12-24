@@ -1,0 +1,67 @@
+{
+  "taxon": "Cercis canadensis 'JN2'",
+  "axisCount": 2099,
+  "majorBoughs": 10,
+  "persistentRootAndBranchSeatMaxErrorM": 1.9860273225978185e-15,
+  "crownDensitySourceOnlyRevisionB": true,
+  "heightAtFirstPoseMeters": 0.11621058983781514,
+  "matureTerminalBoundsM": [
+    [
+      -3.1655210339341444,
+      -2.7117389689612237,
+      0.6252307985388891
+    ],
+    [
+      2.953158486493506,
+      3.125414473045219,
+      4.234304045317192
+    ]
+  ],
+  "woodVertices": 62010,
+  "woodPolygons": 55420,
+  "organStationCount": 18680,
+  "groups": {
+    "nursery leaf": 4,
+    "flower cluster 0": 779,
+    "flower cluster 1": 999,
+    "flower cluster 2": 1001,
+    "juvenile leaf": 7,
+    "young heart": 4614,
+    "adult leaf 0": 2654,
+    "adult leaf 1": 2375,
+    "adult leaf 2": 2521,
+    "adult leaf 3": 806,
+    "dormant bud": 695,
+    "next-year bud": 695,
+    "age-fill leaf": 1431,
+    "flat pods": 99
+  },
+  "keyFrames": [
+    1,
+    18,
+    38,
+    58,
+    82,
+    106,
+    132,
+    161,
+    193,
+    226,
+    254,
+    282
+  ],
+  "seasons": {
+    "Dormant brown buds": 291,
+    "Rose-lavender pea flowers on bare old wood": 347,
+    "Apricot hearts unfold": 410,
+    "Gold and lime canopy": 467,
+    "Summer green with young orange tips": 515,
+    "Autumn ochre and dry pods": 560,
+    "Bare winter with a few retained pods": 651
+  },
+  "references": [
+    "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=257370",
+    "https://www.rhs.org.uk/plants/285375/cercis-canadensis-the-rising-sun-jn2/details",
+    "https://plants.ces.ncsu.edu/plants/cercis-canadensis/"
+  ]
+}

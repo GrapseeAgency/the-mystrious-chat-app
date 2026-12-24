@@ -1,0 +1,76 @@
+--- revision-b/src/bounded_native_entry.py
++++ revision-b1/src/bounded_native_entry.py
+@@ -9,7 +9,7 @@
+ STOCK='23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4'
+ GIB=1024**3
+ TOKEN='ROOT_GRANTED_RARE_TREE_CROWN_B_AUTHOR_OR_ONE_BEAUTY'
+-PINS='635fa34e8153ba192b7debe12b53384f2fe1dcc097605296be8012697f479459'
++PINS='b6d4abc46b55988e7c69356f0c12cff3d5b98e8397eb738b03a16b9cd18f1817'
+ CHILD=SOURCE/'offline_blender_child.py'
+ TOOLS={'timeout':'/usr/bin/timeout','prlimit':'/usr/bin/prlimit','taskset':'/usr/bin/taskset','python':'/usr/bin/python3'}
+ def require(c,m):
+@@ -66,7 +66,7 @@
+  a=p.parse_args()
+  require(OUTPUT.parent==DIR and OUTPUT.is_dir() and not (DIR/'deliver').is_symlink(),'exact isolated deliver directory required')
+  slug=DIR.parent.name
+- require(DIR.name=='revision-b' and slug in ('copper-beech','rising-sun-redbud'),'unexpected species')
++ require(DIR.name=='revision-b1' and slug in ('copper-beech','rising-sun-redbud'),'unexpected species')
+  pin_all()
+  if a.operation=='capability-only':
+   require(all(v is None for k,v in vars(a).items() if k!='operation'),'non-native probe only')
+@@ -74,7 +74,7 @@
+  require(a.permit==TOKEN,'root coordination permit necessary')
+  require(a.blender and a.blender.is_absolute() and a.blender.is_file() and a.blender.resolve().name=='blender' and digest(a.blender)==STOCK,
+          'exact stock Blender required')
+- stem={'rising-sun-redbud':'Rising-Sun-Redbud-Crown-Continuity-B','copper-beech':'Copper-Beech-Crown-Continuity-B'}[slug]
++ stem={'rising-sun-redbud':'Rising-Sun-Redbud-Crown-Continuity-B1','copper-beech':'Copper-Beech-Crown-Continuity-B1'}[slug]
+  blend=OUTPUT/(stem+'.blend'); require(not blend.is_symlink(),'exact scene must not be a symlink')
+  args=['--background','--disable-autoexec','-t','2','--python-exit-code','19']
+  result=None
+--- revision-b/src/build_species.py
++++ revision-b1/src/build_species.py
+@@ -18,7 +18,7 @@
+ a=P.parse_args(sys.argv[sys.argv.index('--')+1:])
+ assert bpy.app.version[:3]==(4,3,2) and not bpy.data.filepath,'4.3.2 factory scene only'
+ dir=Path(__file__).resolve().parents[1]
+-assert dir.name=='revision-b' and dir.parent.name==a.species and all(x.parent==dir/'deliver' and not x.exists() and not x.is_symlink() for x in (a.out,a.report))
++assert dir.name=='revision-b1' and dir.parent.name==a.species and all(x.parent==dir/'deliver' and not x.exists() and not x.is_symlink() for x in (a.out,a.report))
+ assert a.out.suffix=='.blend' and a.report.suffix=='.json'
+ t0=time.monotonic()
+ def status(**kw):print('RARE_TREE_V1 '+json.dumps(kw,sort_keys=True),flush=True)
+@@ -335,20 +335,20 @@
+    shoot=Vector((cos(phi)*side,sin(phi)*side,h*r.uniform(-.013,.093)))
+    q.tube([seat,seat+shoot*.52,seat+shoot],[h*.0019,h*.0011,h*.0004],[lin('716c42'),lin('a39a57')],4,4)
+    for m in range(26 if bee else 19):
+-    t=(m+.43)/(26 if bee else 19);a0=seat+shoot*t
++    t=(m+.43)/(26 if bee else 19);backdrop_leaf_seat=seat+shoot*t
+     ang=phi+(-1 if m%2 else 1)*r.uniform(.44,1.48)
+     L=r.uniform(.072,.137) * (1.11 if bee else 1.)
+     d=(cos(ang),sin(ang),r.uniform(-.38,.49))
+-    back_leaf(q,a0,d,L,L*r.uniform(.37,.52),(n+m+j)%4,r)
++    back_leaf(q,backdrop_leaf_seat,d,L,L*r.uniform(.37,.52),(n+m+j)%4,r)
+   # Several terminal fans give the branch ends varied volume rather than
+   # leaves arranged only on a single linear wire.
+   for n in range(4):
+    phi=theta+n*1.583+r.uniform(-.23,.39);u=Vector((cos(phi)*h*.12,sin(phi)*h*.12,h*r.uniform(.026,.09)))
+    q.tube([end,end+u],[h*.0011,h*.0004],[lin('6c7144'),lin('a29361')],4,4)
+    for m in range(11):
+-    t=(m+.4)/11;a0=end+u*t;ang=phi+(-1 if m%2 else 1)*r.uniform(.5,1.48)
++    t=(m+.4)/11;backdrop_leaf_seat=end+u*t;ang=phi+(-1 if m%2 else 1)*r.uniform(.5,1.48)
+     L=r.uniform(.071,.135)*(1.1 if bee else 1.)
+-    back_leaf(q,a0,(cos(ang),sin(ang),r.uniform(-.4,.6)),L,L*.44,(m+n+j)%4,r)
++    back_leaf(q,backdrop_leaf_seat,(cos(ang),sin(ang),r.uniform(-.4,.6)),L,L*.44,(m+n+j)%4,r)
+  donor=q.object('Backdrop actual deciduous foliage prototype '+str(j+1),shelf,[*greens,smallwood])
+  donor.location=(1100.+j*10,-54,0);canopies.append(donor.data)
+  del q
+--- revision-b/src/probe_species.py
++++ revision-b1/src/probe_species.py
+@@ -18,7 +18,7 @@
+ a=p.parse_args(sys.argv[sys.argv.index('--')+1:]); t0=time.monotonic()
+ assert bpy.app.version[:3]==(4,3,2) and _cycles.with_openimagedenoise
+ d=Path(__file__).resolve().parents[1]; s=bpy.context.scene
+-assert d.name=='revision-b' and d.parent.name==a.species and s['taxon']==SPECS[a.species]['taxon']
++assert d.name=='revision-b1' and d.parent.name==a.species and s['taxon']==SPECS[a.species]['taxon']
+ assert a.report.parent==d/'deliver' and not a.report.exists() and not a.report.is_symlink()
+ def digest(q):
+  with q.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
