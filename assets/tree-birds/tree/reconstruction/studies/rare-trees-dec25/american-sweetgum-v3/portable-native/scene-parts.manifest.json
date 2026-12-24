@@ -1,0 +1,28 @@
+{
+  "file": "American-Sweetgum-Crown-of-Embers-v3.blend",
+  "bytes": 19734606,
+  "sha256": "e94e70db790881a9f11fdbbaf236f1853e7a4af7a0a0e0569d870332d6a36e99",
+  "parts": [
+    {
+      "file": "American-Sweetgum-Crown-of-Embers-v3.blend.part01",
+      "bytes": 6291456,
+      "sha256": "b4528a01718c41e9e7c013f6b53286d07a9f421dc145d67a4b1c27fa7a0d7ee4"
+    },
+    {
+      "file": "American-Sweetgum-Crown-of-Embers-v3.blend.part02",
+      "bytes": 6291456,
+      "sha256": "d48b6343052a9c11e272025e5c4cf82220bd7553f9be23aa3db8c802ec6a9543"
+    },
+    {
+      "file": "American-Sweetgum-Crown-of-Embers-v3.blend.part03",
+      "bytes": 6291456,
+      "sha256": "f2b59eeb7c8aa51f1f38ededbe0115667f03510573ee0ca294ea1b5f1776213a"
+    },
+    {
+      "file": "American-Sweetgum-Crown-of-Embers-v3.blend.part04",
+      "bytes": 860238,
+      "sha256": "c9c4207a19c43f0a8a3a0eb8825b2967489a506a61cb630b0b676c35a5ae47cc"
+    }
+  ],
+  "scope": "Original authored V3 scene, exact portable metadata-only derivative. Native V3 original reopened; the portable derivative independent reopen is pending. No film or artistic acceptance yet."
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "anuxeve.rare-trees.v3.scout-film-source-closure",
+  "scope": "Source-ready native V3 scout and complete actual lifecycle recording queue. No authored bytes or render receipts assumed before actual native author and reopen.",
+  "source_manifests": {
+    "sweetgum": "09f47530968479b546fae8179371614eef92239f7f7dc409d5892f8e52e0f1a9",
+    "ginkgo": "918c086433c6afe4d08c10a97625b87eb199e810d2423ec1311a8dd397e44c38"
+  },
+  "files": {
+    "rare_v3_frame_plan.py": {
+      "bytes": 2042,
+      "sha256": "21a8c137a401d88d08371b3a3fdb60f90370ffe6149c44c42d157abd6e0f35f4"
+    },
+    "rare_v3_native_film.py": {
+      "bytes": 9394,
+      "sha256": "4fbf665a4fc5056ae1fc4270aa27907d5fe080f773afd21fee8558efc5567c58"
+    },
+    "rare_v3_film_guard.py": {
+      "bytes": 25153,
+      "sha256": "ac7442c6c2bf32f0c1d5740eca2581da638942125d8854afd74686e8c24d2643"
+    },
+    "rare_v3_film_assemble.py": {
+      "bytes": 11938,
+      "sha256": "50b3e72350ca89e3a1820d305084f5de0d030b76e55570c6323549616fff11f8"
+    },
+    "operator-handoff.md": {
+      "bytes": 6338,
+      "sha256": "2b0c0a13f4bd3a43afedb62fb56ecfd4d2d86380febefcd1f33b9a14149368f9"
+    }
+  },
+  "proof": {
+    "frame": {
+      "sweetgum": 566,
+      "ginkgo": 572
+    },
+    "root_token": "rare-v3-native-one-scout-after-reopen",
+    "actual_author_and_reopen_required": true,
+    "actual_art_acceptance_required": true
+  },
+  "film": {
+    "frame_count": 288,
+    "source_range": [
+      1,
+      640
+    ],
+    "fps": 16,
+    "duration_seconds": 18,
+    "actual_macro_source_frames": 16,
+    "root_token": "rare-v3-native-four-film-frames-after-art-review",
+    "max_chunk": 4,
+    "nominal_chunks": 72,
+    "true_native_render_only": true,
+    "interpolation": false,
+    "duplicated_frames": false,
+    "audio": false
+  },
+  "dynamic_actual_pins": [
+    "exact native master SHA from actual guarded result",
+    "actual author guard receipt SHA",
+    "actual native reopen guard receipt SHA",
+    "actual native eleven-date readback SHA",
+    "actual metadata-only source proof SHA if portable",
+    "accepted actual native peak optics receipt SHA before film"
+  ],
+  "bounds": {
+    "exact_official_blender_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "official_denoiser": "CPU OpenImageDenoise",
+    "width": 384,
+    "height": 682,
+    "detail_samples": 16,
+    "cpu_threads": 2,
+    "hard_as_bytes": 6442450944,
+    "peak_rss_stop_kib": 2424832,
+    "per_image_bytes": 4000000,
+    "wall_proof_seconds": 150,
+    "wall_film_chunk_seconds": 330,
+    "no_network": true
+  },
+  "privacy": "Raw native source and PNG metadata remain private. Public-frame copies preserve complete actual original IDAT chunks/CRCs and filtered scanlines with verified original-to-sanitized digests.",
+  "status": "Source closure verified and unlaunched. Exact scene pins must be filled only after real V3 author/reopen. No MP4, rendered art acceptance or app integration is claimed."
+}

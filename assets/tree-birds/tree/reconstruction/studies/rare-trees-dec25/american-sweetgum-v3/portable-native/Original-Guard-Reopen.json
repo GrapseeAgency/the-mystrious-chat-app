@@ -1,0 +1,36 @@
+{
+  "blender_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "guards": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "reopen",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 1000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "reopen",
+  "native_wall_seconds": 8.71,
+  "outputs": {
+    "Native-Lifecycle-Readback.json": {
+      "bytes": 19093,
+      "sha256": "61f01f6a2fcc6b77ad30d185817360a62f05aa806008bed5da91b772ec02a674"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 423364,
+  "result": "success",
+  "schema": "anuxeve.rare-tree-pair-author-native-slot.v3",
+  "scope": "Author or actual native evaluated reopen only. No render, prior assets, device or app.",
+  "source_pins": {
+    "author_rare_tree.py": "8b5a473cbc9cb0c83ce7dc77a81e0223a21ab24c0e10bb483d0a516853b27a1d",
+    "botanical_geometry.py": "f8a2cccd8f3057bb600c48934014ccfccf306254149ea4a5575ce2bb68e58dcf",
+    "botanical_nodes.py": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937",
+    "botanical_presets.py": "857d9d0ba8be609e428f0e7b53b145c8c76be55ffea6fd9bd1e078d9d45e2748",
+    "reopen_rare_tree.py": "ca267e497a794783a84555bce299abc733baca1a746bf44bf8df7f13d879397a"
+  },
+  "species": "sweetgum"
+}
