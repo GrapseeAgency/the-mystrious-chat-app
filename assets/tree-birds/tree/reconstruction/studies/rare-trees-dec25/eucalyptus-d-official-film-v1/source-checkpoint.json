@@ -1,0 +1,65 @@
+{
+  "scope": "Source-only official native Eucalyptus D quality-candidate film queue and exact metadata-safe prior scout; no official native render launched",
+  "paths": [
+    {
+      "path": "README.md",
+      "bytes": 3749,
+      "sha256": "1c4f44cf77da8037fc4a1b1b6a74d3f499b81f0a29c585f3d90a16888dc19e78"
+    },
+    {
+      "path": "archive_native_slot.py",
+      "bytes": 3451,
+      "sha256": "47477eadf99a1ab453b118b4724847b727f91b01c1a6c4f81d1d70dc65e3e7f7"
+    },
+    {
+      "path": "assemble_native_film.py",
+      "bytes": 4635,
+      "sha256": "3e52e13a5f2920d776bc350d2b36afe503ab343618a84a9580ac50f1c3fa4247"
+    },
+    {
+      "path": "film-plan.json",
+      "bytes": 7701,
+      "sha256": "93b037ddaf4027dccf1feda0e77f534a34eada303c03eb923d084f468259b4aa"
+    },
+    {
+      "path": "guarded_one_slot.sh",
+      "bytes": 4607,
+      "sha256": "47e780a4e953708df29b7825f87c78067379486f8416f73208f085b2a8c9193b"
+    },
+    {
+      "path": "render_native_oidn.py",
+      "bytes": 5637,
+      "sha256": "4eb5624ea764f07ce7641a0c3987a337b1e2ac4f342fe9513ca74092899e0659"
+    },
+    {
+      "path": "safe_native_png.py",
+      "bytes": 2559,
+      "sha256": "62540db74358b35f309fe482b312f3aabd97227b8ca94632120982a4f6dc9941"
+    },
+    {
+      "path": "provenance/clean-native-reopen.json",
+      "bytes": 3298,
+      "sha256": "66bb4823455fbe348f3ac90e64aa52ced756f455e882d5c50b98e3affc910b7b"
+    },
+    {
+      "path": "provenance/metadata-derivative-receipt.json",
+      "bytes": 1827,
+      "sha256": "4386b31576f3af044f0908326fe91732095834dc74573a94ddce3cbb7854efa7"
+    },
+    {
+      "path": "provenance/stock-scout-f423-clean.png",
+      "bytes": 130108,
+      "sha256": "3c8bd37a6837a7f4cd93afb43c6e297f41e72ce98e0a3fc8158f20ed3dc49a5a"
+    },
+    {
+      "path": "provenance/stock-scout-f423-pixel-proof.json",
+      "bytes": 625,
+      "sha256": "2ad3c37ba05f19b19980a7d795bc51e24c196615f1f17e8c6ec81009e2dce2ad"
+    },
+    {
+      "path": "provenance/stock-scout-native-exposure.jsonl",
+      "bytes": 964,
+      "sha256": "66b01dcbf42cd91abff0c4ee90037c3ec8b21c6bc20a7549d3e160e0b1de79e2"
+    }
+  ]
+}
