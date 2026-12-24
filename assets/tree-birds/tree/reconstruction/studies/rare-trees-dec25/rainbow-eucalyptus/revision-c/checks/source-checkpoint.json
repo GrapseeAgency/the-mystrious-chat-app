@@ -1,0 +1,48 @@
+{
+ "scope": "exact author sources only; native C unrun",
+ "phase": "revision-c",
+ "species": "rainbow-eucalyptus",
+ "parent_source_sha256": "7c120fc709082f5ab0f3f3901b4a54efbc168b23c5c47910d91ec4652ba50211",
+ "paths": [
+  {
+   "path": "README.md",
+   "bytes": 3125,
+   "sha256": "c0c717b0c1dd854f8310ca977be6ca7918ee9b545bff1cf3fa22e3827a933f5b"
+  },
+  {
+   "path": "Source/architecture.py",
+   "bytes": 8335,
+   "sha256": "be4eb041789a91b42dd2a0ea8a29197630368ff754147605872a5f1cbb1eb30d"
+  },
+  {
+   "path": "Source/build_tree.py",
+   "bytes": 31691,
+   "sha256": "f342cdae5e86827f279216ee6497c7ced031ff104540d49daae718425f486382"
+  },
+  {
+   "path": "Source/check_bark_driver_math.py",
+   "bytes": 1984,
+   "sha256": "8ac29fac65c469ff9031faeae08676f59a201f5a4a3a4e86020dc45cdc443772"
+  },
+  {
+   "path": "Source/reopen_native.py",
+   "bytes": 4738,
+   "sha256": "8598de39dc73403bfb45ed1c3d8f636445b4e3931e4a39fbb060587b3ebc39a0"
+  },
+  {
+   "path": "author_once.sh",
+   "bytes": 1405,
+   "sha256": "cd72a3babd4102f0b69f0bb88aef920c4d88a00b52db8af42ca280245ca8026f"
+  },
+  {
+   "path": "checks/bark-driver-source-test.json",
+   "bytes": 691,
+   "sha256": "24c3d28b0f132aaadd6b18ee86f4f87b0e2a0e5c3159fd9dac22c4085be7a26f"
+  },
+  {
+   "path": "checks/wood-genome-final.json",
+   "bytes": 726979,
+   "sha256": "20e5f8dd31cea229713ea3fe053c0c670e5c8bcd31fcba625f08189b597c63b1"
+  }
+ ]
+}

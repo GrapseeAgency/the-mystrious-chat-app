@@ -1,0 +1,67 @@
+{
+  "schema": "anuxeve.rare-trees.v2.source-closure",
+  "baseline_source_commit": "24252930474264f3f965a2269afd5fd7362d51cb",
+  "edition": "native-v2",
+  "species": "Ginkgo biloba 'Autumn Gold'",
+  "folder": "autumn-gold-ginkgo-v2",
+  "expected_native": "Autumn-Gold-Ginkgo-Short-Shoots-Clear-Light-v2.blend",
+  "structure": {
+    "axes": 3542,
+    "wood_vertices": 81145,
+    "wood_faces": 63677,
+    "leaf_seats": 21281,
+    "male_pollen_seats": 363,
+    "woody_short_shoots": 2112,
+    "short_shoot_leaf_seats": 8448
+  },
+  "source_range": [
+    1,
+    640,
+    24
+  ],
+  "files": {
+    "botanical_geometry.py": {
+      "bytes": 15002,
+      "sha256": "79f472b5a69d725cfa06db7424fd80e21bd9aa6d3c3e43aa371d616f87825065"
+    },
+    "botanical_presets.py": {
+      "bytes": 5837,
+      "sha256": "efd4893108d970e4d0155818f4bdec5ee6233fd2de19f4184ed8cebe369daf7d"
+    },
+    "botanical_nodes.py": {
+      "bytes": 8002,
+      "sha256": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937"
+    },
+    "author_rare_tree.py": {
+      "bytes": 22945,
+      "sha256": "b402855c5206cc7a98ccc303353e7e3fd30fa9c43b1a37743c664223ba70090e"
+    },
+    "reopen_rare_tree.py": {
+      "bytes": 9218,
+      "sha256": "a617a45620c5ca765925f83a68e1989607eadc40bf25458de4392e1c9d28471f"
+    },
+    "rare_tree_native_guard.py": {
+      "bytes": 16548,
+      "sha256": "497f158abf6485063b3967b65423103518699c0a351f09c214d516e609c0a9ec"
+    },
+    "README.md": {
+      "bytes": 4122,
+      "sha256": "16f7ee4a8a45539c639de0d552410ba5bfcbd4bca1b2248d6d8cb434656f0826"
+    }
+  },
+  "author_runtime": {
+    "name": "Blender 4.3.2",
+    "sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "mode_token": "rare-sweetgum-ginkgo-native-no-render-v2",
+    "cpu_count": 2,
+    "author_hard_as_bytes": 5368709120,
+    "author_wall_seconds": 210,
+    "reopen_hard_as_bytes": 6442450944,
+    "reopen_wall_seconds": 135,
+    "rss_early_stop_kib": 2424832,
+    "network_blocked": "seccomp with 21 denied operations, three live socket-family EPERM witnesses"
+  },
+  "verified": "Pure source geometry, old lineage/source ID checks, exact script syntax, source closure SHA. Actual authored .blend and native rendered frames not part of this receipt.",
+  "master_status": "not authored by this source receipt",
+  "no_app_changes": true
+}
