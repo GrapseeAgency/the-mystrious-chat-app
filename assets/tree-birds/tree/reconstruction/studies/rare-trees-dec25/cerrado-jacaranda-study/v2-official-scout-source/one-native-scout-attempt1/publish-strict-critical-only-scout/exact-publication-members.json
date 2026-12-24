@@ -1,0 +1,29 @@
+{
+  "scope": "Only three critical-chunk-only native PNGs and strict pixel identity proof; no original raw files, logs or metadata.",
+  "members": [
+    {
+      "path": "bloom.png",
+      "bytes": 245298,
+      "sha256": "d97834c2f45adfabb9d3821c04f0172743db7037e9c868cf2f48e11f336ccf7e",
+      "git_blob": "72a5323687ebdef2081889b46dbb3efadf9a0940"
+    },
+    {
+      "path": "late-rest.png",
+      "bytes": 237407,
+      "sha256": "941d85337f8e656f14560c7ef5f4aaa493fc933a34b7a163991efa9ef057840c",
+      "git_blob": "12a0b0732eda81ad1d8fc0861eb470e9c8297e26"
+    },
+    {
+      "path": "strict-critical-only-native-scout-proof.json",
+      "bytes": 4108,
+      "sha256": "5d140f029caabf88a8e397f1ea00b505d6a908c36147d730161f2530abc45d72",
+      "git_blob": "b54b6dd4190e788e26b55d36132c09fc4a8ecb12"
+    },
+    {
+      "path": "young.png",
+      "bytes": 254441,
+      "sha256": "6051c3bb4e0b28e724dae6b339f8e2c11badc28e0c1d79e01f49230c078f3699",
+      "git_blob": "41aac9dc5be641575501fe699ed148a58100a9a2"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "source_master_sha256": "99de668b649a7b37f149dc301c6acaae73b92b2a52477fc4821f5ce01a94afa7",
+  "native_scout_receipt_sha256": "5861d00efe29a8ba60401ac153eb274bfd3bd085a6a9e028c4d31a03357874b4",
+  "earlier_file_text_only_derivation_proof_sha256": "7d5dd8761eee8585e6e0704d84adb2501d2ca358a1928cfd33c5cb6411a0d451",
+  "strict_chunk_whitelist": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+  ],
+  "all_ancillary_metadata_removed": true,
+  "originals_preserved": true,
+  "render_scope": "Actual native Blender renders; no image editing or recompression. Drop all ancillary metadata, keep critical chunks including IDAT encoded stream byte-identical and CRC-valid, verify decoded RGB and orientation byte-identical. Provisional stylized Jacaranda interpretation, not photo identity or photorealism.",
+  "frames": [
+    {
+      "shot": "young",
+      "raw_native_png_sha256": "43bdc5e3423287af3115faacd1ae6ad21698964f260e4cb53cc33660aaedb5cf",
+      "raw_native_receipt_sha256": "88106bebf9db0ab74d51e273b1f5ae90e86ff32c72d32f675034b715e14b42ab",
+      "strict_png_sha256": "6051c3bb4e0b28e724dae6b339f8e2c11badc28e0c1d79e01f49230c078f3699",
+      "strict_png_bytes": 254441,
+      "dimensions": [
+        360,
+        612
+      ],
+      "removed_ancillary_chunk_counts": {
+        "eXIf": 1,
+        "oFFs": 1,
+        "pHYs": 1,
+        "tEXt": 11
+      },
+      "removed_ancillary_concat_sha256": "51d659383aff02fe1c812100ac31c2cd4e5b3532526fed08b0258e0d515c0fc4",
+      "all_retained_chunks_crc_and_bytes_exact": true,
+      "IDAT_payload_sha256": "b5987f8a1aa1f3173184607cae439538f6b5571802d055f58ca2f0c34966c65b",
+      "original_exif_orientation": 1,
+      "strict_default_orientation": 1,
+      "decoded_RGB_sha256": "3e05f6f81499d3755b8f8d79d84d4e7f386737e460390b9eca01fb6a345150be",
+      "oriented_RGB_byte_equal": true,
+      "decoded_RGB_byte_equal": true,
+      "remaining_metadata_chunks": 0
+    },
+    {
+      "shot": "bloom",
+      "raw_native_png_sha256": "01fe38b138e1f9c3fd6ba188964b1f3144bc90a11c344005b6849c85d137465f",
+      "raw_native_receipt_sha256": "17eaae53b5a31ef61698bc399bb4dbb6838432016cccfc2b1b660768889ee21b",
+      "strict_png_sha256": "d97834c2f45adfabb9d3821c04f0172743db7037e9c868cf2f48e11f336ccf7e",
+      "strict_png_bytes": 245298,
+      "dimensions": [
+        360,
+        612
+      ],
+      "removed_ancillary_chunk_counts": {
+        "eXIf": 1,
+        "oFFs": 1,
+        "pHYs": 1,
+        "tEXt": 11
+      },
+      "removed_ancillary_concat_sha256": "86b4fcf2ffc2f0fd8408d9943ce8cc69395b6e2b02a937203d9fc14d3e734855",
+      "all_retained_chunks_crc_and_bytes_exact": true,
+      "IDAT_payload_sha256": "daf21c101f324b8709133fd4282b9a6c008669b19ed4baa3163536e32605588c",
+      "original_exif_orientation": 1,
+      "strict_default_orientation": 1,
+      "decoded_RGB_sha256": "eabd17ff71e39598f530588a5e71f9e0f82e11e0c5ee5dd971d36dd71afad1c7",
+      "oriented_RGB_byte_equal": true,
+      "decoded_RGB_byte_equal": true,
+      "remaining_metadata_chunks": 0
+    },
+    {
+      "shot": "late-rest",
+      "raw_native_png_sha256": "9a6821af8b7f5d2592c98c085d087ed4cbdd9a5b4e3610c25eefbce9e00482b8",
+      "raw_native_receipt_sha256": "4f950b4907364bcfa7d21fdb90c7b0aece897693bed49a3909b3068b3216a518",
+      "strict_png_sha256": "941d85337f8e656f14560c7ef5f4aaa493fc933a34b7a163991efa9ef057840c",
+      "strict_png_bytes": 237407,
+      "dimensions": [
+        360,
+        612
+      ],
+      "removed_ancillary_chunk_counts": {
+        "eXIf": 1,
+        "oFFs": 1,
+        "pHYs": 1,
+        "tEXt": 11
+      },
+      "removed_ancillary_concat_sha256": "96ade66e9d5c67be90009480f076a29f3f61f4f9642c0377eed58dd817bd9855",
+      "all_retained_chunks_crc_and_bytes_exact": true,
+      "IDAT_payload_sha256": "ec8a1cfc6cf7d74e652304fe8b551d5a7c31a034680b9cd3ed78477fe14519a1",
+      "original_exif_orientation": 1,
+      "strict_default_orientation": 1,
+      "decoded_RGB_sha256": "073088bc54a4f8897d086623e724552e5cb39d0d6214084ab47fa22effb4c9d9",
+      "oriented_RGB_byte_equal": true,
+      "decoded_RGB_byte_equal": true,
+      "remaining_metadata_chunks": 0
+    }
+  ]
+}
