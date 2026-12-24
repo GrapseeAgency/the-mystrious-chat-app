@@ -1,0 +1,13 @@
+{
+  "clean_native_sha256": "3e740cb754e7294efaa39e05876290d996555db73eef5b728b9bcc675407804a",
+  "source_graph_native_canonical_sha256": "1d1a42103efcda68f8527848ed59aabf34f1073288ec991fc2ac864f1978b18c",
+  "source_graph_host_canonical_sha256": "52fc894a58c8fd7bb14948cf83a5b0bcc5004938c7006163f5d23d304de5f171",
+  "native_text_lines": 8070,
+  "native_text_max_line_chars": 2367,
+  "parsed_axes": 3446,
+  "parsed_sites": 4618,
+  "floating_rounding_differences": 41514,
+  "maximum_absolute_numeric_delta": 2.8255175976710234e-14,
+  "discrete_or_structure_differences": 0,
+  "scope": "Independent exact clean native SDNA TextLine decode and host graph comparison; no native execution, geometry evaluation or render. Source unchanged."
+}

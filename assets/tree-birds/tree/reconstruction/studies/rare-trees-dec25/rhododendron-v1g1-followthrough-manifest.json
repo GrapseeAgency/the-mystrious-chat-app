@@ -1,0 +1,20 @@
+{
+  "scope": "Exact V1g1 native reopen/scout source preparation; no actual reopen and no scout launched. Receipt pins must be populated with actual independently verified runtime result.",
+  "entries": [
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/render_native.py",
+      "size_bytes": 2326,
+      "sha256": "31d1191779d6bcbba2398d1a7340fb460c796e41b170692ca38f65147e226da3"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/guard_rhododendron_v1g1_peak_scout.py",
+      "size_bytes": 9882,
+      "sha256": "e1bd0f309368c32e51f13fdd130071a607ad7ea67dfeec458bf1b55ea780a0a3"
+    },
+    {
+      "path": "floral-pair-engine-v1g1-rhododendron/V1G1-NATIVE-FOLLOWTHROUGH.md",
+      "size_bytes": 3552,
+      "sha256": "19a35eb0f948f1d05ad517cff499ae6a11efe6a7d18433b15c1b0f75ab587f94"
+    }
+  ]
+}
