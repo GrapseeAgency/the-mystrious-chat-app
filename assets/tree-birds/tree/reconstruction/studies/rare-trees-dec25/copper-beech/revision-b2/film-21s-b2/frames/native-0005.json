@@ -1,0 +1,22 @@
+{
+  "actualNativeRender": true,
+  "approvedFoliageScoutSHA256": "809fa29880fd41a8c396d3146e761eed25cdc866644dfe58883719b60e694d49",
+  "artAcceptanceSHA256": "d420eb6baf53b2d6d0d3830c7caae24f3d9d42afff728b9a7dddade0f6fe901f",
+  "decodedCleanSHA256": "d995ba59d9bd5a25776a71100bdf1be6298869d2af927ef127b4c323dbef40fa",
+  "exactIDAT_SHA256": "dee96fbfcf82d55547ff5f614848a3bacb607cdf9f0db0d1a6ac0a99e0605a79",
+  "filteredRasterSHA256": "4a4732ec780c4c841b9a3e9623d213fdfa6f69da034582b8fcebede1bea6f4d5",
+  "index": 5,
+  "rawNativePNG_SHA256": "6c01f718c8b5998e83bfd3ff8998203bb2bcb6effc309e7c432b2bd23bec0165",
+  "renderSeconds": 19.734,
+  "renderedInThisStagingOperation": true,
+  "renderer": "Cycles CPU OIDN",
+  "resolution": [
+    360,
+    640
+  ],
+  "role": "accepted-film-sample",
+  "samples": 16,
+  "sanitizedPNG_SHA256": "133de3c92e09d0cec0d60ae0b09bc5ffb95ead2aeff54ee28648e178192ce6b8",
+  "sourceFrame": 11,
+  "sourceSHA256": "088c94255c441d4d52ece252ae30002aad4af42e3f09fe3beefe7e365925f893"
+}

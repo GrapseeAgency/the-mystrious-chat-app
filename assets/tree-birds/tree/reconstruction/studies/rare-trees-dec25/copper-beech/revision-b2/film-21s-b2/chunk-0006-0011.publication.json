@@ -1,0 +1,76 @@
+{
+  "actualNativeFilmIndices": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "actualSourceFrames": [
+    13,
+    15,
+    17,
+    19,
+    21,
+    23
+  ],
+  "artAcceptanceSHA256": "d420eb6baf53b2d6d0d3830c7caae24f3d9d42afff728b9a7dddade0f6fe901f",
+  "sourceSHA256": "088c94255c441d4d52ece252ae30002aad4af42e3f09fe3beefe7e365925f893",
+  "files": {
+    "film-21s-b2/chunk-0006-0011.json": {
+      "bytes": 6898,
+      "sha256": "443e4823162eac2976b913ac84b89e712147d8925c542a33b50d9cd6a6e440c9"
+    },
+    "film-21s-b2/frames/native-0006.json": {
+      "bytes": 1002,
+      "sha256": "33c29de6da0f7e2256198e2ff5e50f1776b71305100ddf29249550855158ffce"
+    },
+    "film-21s-b2/frames/native-0006.png": {
+      "bytes": 308053,
+      "sha256": "f8657cb2562a7fe5eee32a6ad46c4e428ff401302b1a9d53fe2215c36d1c54d7"
+    },
+    "film-21s-b2/frames/native-0007.json": {
+      "bytes": 1002,
+      "sha256": "738f5b0e549beeee832a631a5744fc4ed00bcdedfa87a88bf75d5705703560f8"
+    },
+    "film-21s-b2/frames/native-0007.png": {
+      "bytes": 306536,
+      "sha256": "271b3449530170c52b339d07db1ae9c7791d732aa1deffa4c4f6e7baffb155d4"
+    },
+    "film-21s-b2/frames/native-0008.json": {
+      "bytes": 1002,
+      "sha256": "87a5eff2a35c2e709b3419a45941549cbf9c54fb3b617e4cd8a004cde34ba220"
+    },
+    "film-21s-b2/frames/native-0008.png": {
+      "bytes": 305918,
+      "sha256": "16f8e2ff8b7fc7fa66cb344f1b2805283c77f40aff854bcac4acb765784551bd"
+    },
+    "film-21s-b2/frames/native-0009.json": {
+      "bytes": 1002,
+      "sha256": "745b279da6d681dc48bf78162b042e4257d829ce6f063c786f54650815ba63a3"
+    },
+    "film-21s-b2/frames/native-0009.png": {
+      "bytes": 308701,
+      "sha256": "a9cf0d8d49a8f803b4fc3deaf9787f9d08e2151e9bdfb2deff1ed89907c7e492"
+    },
+    "film-21s-b2/frames/native-0010.json": {
+      "bytes": 1003,
+      "sha256": "a2ef0c45317e9c1095851c740305d1298e8c1cbcb873f8931be17a624b7ab606"
+    },
+    "film-21s-b2/frames/native-0010.png": {
+      "bytes": 309397,
+      "sha256": "8ae6ce06f5af5dc71261fb416f160144adec19c86f69942ace5ab167ecfa0c4d"
+    },
+    "film-21s-b2/frames/native-0011.json": {
+      "bytes": 1003,
+      "sha256": "b4cceaea0ff5b77de0b6c719718d53650418fdeb5105b3de497718d519bc480f"
+    },
+    "film-21s-b2/frames/native-0011.png": {
+      "bytes": 312791,
+      "sha256": "ebe03f23984ee0b25bd2a5d2d336eb774170ac82bc388c32b6b7f1961124d294"
+    }
+  },
+  "privateLogsExcluded": true,
+  "strictCriticalOnlyPNGVerified": true
+}
