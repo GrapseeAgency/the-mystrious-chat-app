@@ -1,0 +1,328 @@
+{
+  "schema": "relative-exact-publication-members-v1",
+  "scope": "Reviewed native Persian Silk linked geometry film source/helper closure, 3 exact strict critical-only actual source-date seed PNGs and seed receipts, and original exact native 3 slot/3 frame/3 all-actor geometry proof JSONs. Original metadata-scanned receipts also match their separately preserved strict safe publication copies byte-for-byte. Source-relative restore paths, no native run, no raw metadata PNG or log.",
+  "member_count": 20,
+  "total_member_bytes": 792632,
+  "members": [
+    {
+      "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/exact_native_leaf_pose_instances.py",
+      "bytes": 10206,
+      "sha256": "fc0da124bcfe379febc45280a64d44598c977e8aa6f0260e333125c80a6ecebe",
+      "git_blob": "479621cad3d5557d9275c3e28a8c242c7a99b205",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/queue_persian_v31_linked_native_lifecycle_336.py",
+      "bytes": 21805,
+      "sha256": "b42c0da2baa77fab7463a3148f2ab32a06d241444ea0b37be0e4bcfc6fd9a6c2",
+      "git_blob": "f3e57db0d923cb0b0f2f52f0be112559945a6d1f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/render_persian_v31_linked_native_film_slice.py",
+      "bytes": 7982,
+      "sha256": "57bc76c068290e09ffbded47ebd362980ba802089b283470dac5ebde79b21863",
+      "git_blob": "23c9d9336784cc981817c4747ae7bbb9de603c72",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/persian-v31-linked-native-lifecycle-336-plan.json",
+      "bytes": 12044,
+      "sha256": "a8a2529fcec04a639ca8e8a7969388a786e5cfd957516a4cc61521007f1a61b5",
+      "git_blob": "9aea71dbf84f78611111e3d0e1ebd3c0c126b0c4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/native-336-source-samples/actual-native-scout-reuse-receipt.json",
+      "bytes": 3400,
+      "sha256": "76043aaaff300f40301005ebf655bee0af1dd3b0995380c66c9046765669dafd",
+      "git_blob": "3656645be234d277f06c47e99ae7ef420cd35cf7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/native-336-source-samples/frames/frame-0012.png",
+      "bytes": 267082,
+      "sha256": "748e88679df30cc4bee429af7cd5b20be18e5dcb90d8065dac3b749320623cbe",
+      "git_blob": "4f8f9e33a3b50d1ed18c562c5df387395a7870a4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/native-336-source-samples/frames/frame-0012.json",
+      "bytes": 885,
+      "sha256": "921302fb63dc6b99906b5d030e888d8abd7f5a5ce353d9237e6cf23c39644be8",
+      "git_blob": "c6449f1d3ae090e0045957c3d89e5d940054f0bc",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/native-336-source-samples/frames/frame-0214.png",
+      "bytes": 229193,
+      "sha256": "d0aed6441dc147390bc5b96fbc31d364363a1e75b5b17039dbb8863bca6c4bd2",
+      "git_blob": "bca35f1db6923443a7c21df37ad4287324ec9528",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/native-336-source-samples/frames/frame-0214.json",
+      "bytes": 887,
+      "sha256": "c0ed7d47cfb25a712f00b9af785d535b5b571280537e7a8ccec1194d8b495734",
+      "git_blob": "2cf5ac4e7cd7995932fd6e4580baeedb95ec6cd0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/native-336-source-samples/frames/frame-0295.png",
+      "bytes": 219155,
+      "sha256": "2a0766e072331575a59e921162cb882b4dd7433d680744ea1ee459d901ed048d",
+      "git_blob": "09f801bdea6637c13e8cdcbcac0a789d9fdda3c9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/native-336-source-samples/frames/frame-0295.json",
+      "bytes": 891,
+      "sha256": "29a5392fe4912e3d2f41f141dc8eb55bc69d143f7184f5c561fcc2d66d2a1cc7",
+      "git_blob": "a14d31177c21062268180decd252a45420d785b7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-young-attempt1/scout-receipt.json",
+      "bytes": 1098,
+      "sha256": "55129a6cc30f6e7f13d70d4fc2754d4e2f1fec189eadf59708a0f3c182f4b277",
+      "git_blob": "66517e12920fa079d36ef053c76ab3ca0c1235ed",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-young-attempt1/frames/young.json",
+      "bytes": 2135,
+      "sha256": "cebd941e8190a0dc25865914482ab465f0f480119beb582724b141a73ed9571f",
+      "git_blob": "b21e28fdbb3f2699fdad1b2f4b8017b9427af0f0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-young-attempt1/frames/young-exact-linked-geometry.json",
+      "bytes": 3131,
+      "sha256": "c074fc3bb761d95e8a347240fd736a22b8f4a5b6068d99d0f16426550d7a1e69",
+      "git_blob": "ac56616ad004a76e66850f4e2be737742a6dbab2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-bloom-attempt1/scout-receipt.json",
+      "bytes": 1099,
+      "sha256": "ccf399f0ad7be339f434a7148589f4128edb03cc6607c1326a5d339ec80c8526",
+      "git_blob": "8daff0a28d9e4a072e7038518e4f05ca15779cc9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-bloom-attempt1/frames/bloom.json",
+      "bytes": 2137,
+      "sha256": "fc5b66ed5f2230e7671edb45a19c3e74a73eebb31b66f87f5c3727a50cace845",
+      "git_blob": "54b273f59272d7c61f124b21891176b6686564b4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-bloom-attempt1/frames/bloom-exact-linked-geometry.json",
+      "bytes": 3132,
+      "sha256": "6b0ef5575a5710790d0f376a787550c5637ed4409ee844271226eaede2f48393",
+      "git_blob": "228d46258b484478cd6887353447b1d3dfb78f5c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-late-rest-attempt1/scout-receipt.json",
+      "bytes": 1103,
+      "sha256": "698883109b52f0aaf730a4f4b0bb94f5f8de90d666c85f6430126b8817f8cc8a",
+      "git_blob": "f1a22110d42eeca649b8d302338162a1a38f78c2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-late-rest-attempt1/frames/late-rest.json",
+      "bytes": 2135,
+      "sha256": "9a78f677d37333998cf70d9f270f0ad44b450154ff16e73f4b18a5b4dba7b251",
+      "git_blob": "58ac0049af953142cfe42e7a32c124ca63d6ac38",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-late-rest-attempt1/frames/late-rest-exact-linked-geometry.json",
+      "bytes": 3132,
+      "sha256": "2e17820f712a507402a9c9c4fcad0449e5a8da1dae88871d86a1c2425ac822bc",
+      "git_blob": "b4f02d597be2bea5ee74752e7754b9c45c5afc83",
+      "git_mode": "100644"
+    }
+  ],
+  "source_master_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+  "exact_plan_sha256": "a8a2529fcec04a639ca8e8a7969388a786e5cfd957516a4cc61521007f1a61b5",
+  "seed_receipt_sha256": "76043aaaff300f40301005ebf655bee0af1dd3b0995380c66c9046765669dafd",
+  "strict_seed_png_whitelist": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+  ],
+  "strict_seed_png_crc_and_seed_JSON_private_path_scan_passed": true,
+  "required_predecessor_safe_artifacts_not_part_of_this_batch": [
+    {
+      "path": "v3-1-clean-native-source/persian-silk-tree-native-v3-1-living-crown.blend",
+      "bytes": 39323687,
+      "sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+      "git_blob": "2a4b910003d6ddf9506b3b5e03ac9605fd902dc5",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-clean-native-source/persian-silk-tree-native-v3-1-living-crown.author.json",
+      "bytes": 806986,
+      "sha256": "cdfaf6f0f9ad16931fbb8b7934738618f596e28d642c6d51a2ea48b3c2204583",
+      "git_blob": "da8896eba3ed274c0154202cf6e0f475645b6a83",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-clean-native-source/neutral-factory-ui-identity-proof.json",
+      "bytes": 1194,
+      "sha256": "b171f75cbf4094c015bda3b2b47139631f88f1f3e299ab8493bb2132366188a1",
+      "git_blob": "fa9a612ef24da192dde77936b70fcf8593340a30",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-clean-native-source/independent-stock-reopen-v1/native-reopen.json",
+      "bytes": 6940,
+      "sha256": "dd10cc5eca36ecdd421842f5115d4e28e8098b2a20d929e907eaf9db3976c55b",
+      "git_blob": "f243fe38c3985f7ae36ce016f5ba654d54de8227",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-clean-native-source/independent-stock-reopen-v1/actual-live-taper-and-bed.json",
+      "bytes": 4888,
+      "sha256": "d895deaa7026584710fe01fb6870b691f2cfdd5e5afdfbdf508e0b792faec877",
+      "git_blob": "a9552aa02b5099ecac7433ea8a5cbde3a69cadb9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-young-attempt1/publish-strict-critical-only-scout/scout-receipt.json",
+      "bytes": 1098,
+      "sha256": "55129a6cc30f6e7f13d70d4fc2754d4e2f1fec189eadf59708a0f3c182f4b277",
+      "git_blob": "66517e12920fa079d36ef053c76ab3ca0c1235ed",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-young-attempt1/publish-strict-critical-only-scout/strict-critical-only-native-scout-proof.json",
+      "bytes": 1978,
+      "sha256": "bd8347f96e5e72f1ddce50b9a84c0f522e68d73df8279deecb1a6110ca0ce694",
+      "git_blob": "1ec9a542eed99b1ec08eb951d4345b1abd94c332",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-young-attempt1/publish-strict-critical-only-scout/young.json",
+      "bytes": 2135,
+      "sha256": "cebd941e8190a0dc25865914482ab465f0f480119beb582724b141a73ed9571f",
+      "git_blob": "b21e28fdbb3f2699fdad1b2f4b8017b9427af0f0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-young-attempt1/publish-strict-critical-only-scout/young-exact-linked-geometry.json",
+      "bytes": 3131,
+      "sha256": "c074fc3bb761d95e8a347240fd736a22b8f4a5b6068d99d0f16426550d7a1e69",
+      "git_blob": "ac56616ad004a76e66850f4e2be737742a6dbab2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-young-attempt1/publish-strict-critical-only-scout/young.png",
+      "bytes": 267082,
+      "sha256": "748e88679df30cc4bee429af7cd5b20be18e5dcb90d8065dac3b749320623cbe",
+      "git_blob": "4f8f9e33a3b50d1ed18c562c5df387395a7870a4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-bloom-attempt1/publish-strict-critical-only-scout/scout-receipt.json",
+      "bytes": 1099,
+      "sha256": "ccf399f0ad7be339f434a7148589f4128edb03cc6607c1326a5d339ec80c8526",
+      "git_blob": "8daff0a28d9e4a072e7038518e4f05ca15779cc9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-bloom-attempt1/publish-strict-critical-only-scout/strict-critical-only-native-scout-proof.json",
+      "bytes": 1986,
+      "sha256": "5b66b1aa305b7278739047ef0304a86bcc1be3858a3aee7af3077aa09961b5ef",
+      "git_blob": "8f44786ed09ab1f966cdb8bc5edac3d9e55e498e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-bloom-attempt1/publish-strict-critical-only-scout/bloom.json",
+      "bytes": 2137,
+      "sha256": "fc5b66ed5f2230e7671edb45a19c3e74a73eebb31b66f87f5c3727a50cace845",
+      "git_blob": "54b273f59272d7c61f124b21891176b6686564b4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-bloom-attempt1/publish-strict-critical-only-scout/bloom-exact-linked-geometry.json",
+      "bytes": 3132,
+      "sha256": "6b0ef5575a5710790d0f376a787550c5637ed4409ee844271226eaede2f48393",
+      "git_blob": "228d46258b484478cd6887353447b1d3dfb78f5c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-bloom-attempt1/publish-strict-critical-only-scout/bloom.png",
+      "bytes": 229193,
+      "sha256": "d0aed6441dc147390bc5b96fbc31d364363a1e75b5b17039dbb8863bca6c4bd2",
+      "git_blob": "bca35f1db6923443a7c21df37ad4287324ec9528",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-late-rest-attempt1/publish-strict-critical-only-scout/scout-receipt.json",
+      "bytes": 1103,
+      "sha256": "698883109b52f0aaf730a4f4b0bb94f5f8de90d666c85f6430126b8817f8cc8a",
+      "git_blob": "f1a22110d42eeca649b8d302338162a1a38f78c2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-late-rest-attempt1/publish-strict-critical-only-scout/strict-critical-only-native-scout-proof.json",
+      "bytes": 1987,
+      "sha256": "7721f897269105d33a940c61fb377b05a49c5ec1724dad98043469ce85247a4d",
+      "git_blob": "30081bee5e0402e1558f159170740cb392028fa1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-late-rest-attempt1/publish-strict-critical-only-scout/late-rest.json",
+      "bytes": 2135,
+      "sha256": "9a78f677d37333998cf70d9f270f0ad44b450154ff16e73f4b18a5b4dba7b251",
+      "git_blob": "58ac0049af953142cfe42e7a32c124ca63d6ac38",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-late-rest-attempt1/publish-strict-critical-only-scout/late-rest-exact-linked-geometry.json",
+      "bytes": 3132,
+      "sha256": "2e17820f712a507402a9c9c4fcad0449e5a8da1dae88871d86a1c2425ac822bc",
+      "git_blob": "b4f02d597be2bea5ee74752e7754b9c45c5afc83",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-late-rest-attempt1/publish-strict-critical-only-scout/late-rest.png",
+      "bytes": 219155,
+      "sha256": "2a0766e072331575a59e921162cb882b4dd7433d680744ea1ee459d901ed048d",
+      "git_blob": "09f801bdea6637c13e8cdcbcac0a789d9fdda3c9",
+      "git_mode": "100644"
+    }
+  ],
+  "private_native_raw_scout_originals_excluded": [
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-young-attempt1/frames/young.png",
+      "bytes": 267767,
+      "sha256": "73140a3abd985cef52d3474f60d84974e72c863cbafe7916ad64037b5c7b82de",
+      "git_blob": "f00cf21afdbd5ed296f666ed5385c244a59338d0",
+      "git_mode": "100644",
+      "must_not_publish": true
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-bloom-attempt1/frames/bloom.png",
+      "bytes": 229878,
+      "sha256": "f2b0b46b7962e94746e4d650b3ab0c99df93d7257c2ee757163853b90c623178",
+      "git_blob": "2e7673cb0a74eefb7c0fab6a8deff842da227894",
+      "git_mode": "100644",
+      "must_not_publish": true
+    },
+    {
+      "path": "v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-late-rest-attempt1/frames/late-rest.png",
+      "bytes": 219840,
+      "sha256": "930697cddb43a044cf13ca601cb54eb37fd7abcf615187a06011aac345b4f325",
+      "git_blob": "77f9787ea3f09374342783e70539d1b39d66c004",
+      "git_mode": "100644",
+      "must_not_publish": true
+    }
+  ],
+  "restore_scope": "Use these exact relative source paths and separately preserved previous safe clean master/receipts/scout proof and strict PNG packages. The current exact queue additionally reads the three original native raw scout PNGs retained only privately in managed cloud; they carry metadata and are NOT exported or claimed reproducible from the safe package. If cloud resets, a newly reviewed source-only restore verifier must use the sealed prior strict pixel proof/receipts or independently rerender those real dates. No fake raw bytes or private path sharing.",
+  "original_native_scout_slot_frame_geometry_JSON_private_path_scan_passed": true,
+  "previous_11_member_manifest_sha256": "c2dc03d073b43e4a5a002291ef357f264b743516e7d507c5c79bee03e4bac196"
+}

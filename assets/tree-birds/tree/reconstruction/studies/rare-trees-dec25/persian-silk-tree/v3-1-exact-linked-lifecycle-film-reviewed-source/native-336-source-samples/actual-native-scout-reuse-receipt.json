@@ -1,0 +1,54 @@
+{
+  "plan_sha256": "a8a2529fcec04a639ca8e8a7969388a786e5cfd957516a4cc61521007f1a61b5",
+  "source_master_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+  "actual_native_scout_reuse_count": 3,
+  "actual_native_scout_frames": [
+    {
+      "origin": "accepted_native_scout",
+      "scout_shot": "young",
+      "output_index": 12,
+      "native_source_frame": 30,
+      "raw_png_sha256": "73140a3abd985cef52d3474f60d84974e72c863cbafe7916ad64037b5c7b82de",
+      "native_receipt_sha256": "cebd941e8190a0dc25865914482ab465f0f480119beb582724b141a73ed9571f",
+      "geometry_receipt_sha256": "c074fc3bb761d95e8a347240fd736a22b8f4a5b6068d99d0f16426550d7a1e69",
+      "clean_png_sha256": "748e88679df30cc4bee429af7cd5b20be18e5dcb90d8065dac3b749320623cbe",
+      "clean_png_bytes": 267082,
+      "removed_ancillary_concat_sha256": "b4ad245998b1f9b9ce73572ce42393c402e76aeb60042d75d139c5e925711dbd",
+      "IDAT_payload_sha256": "d2d1ebcb64a168a9a3d4a4c535bc70841091626ee3a80f5350bf0e90617a7cf1",
+      "decoded_RGB_pixel_sha256": "d6c32e3dfe74f9fc54ae73da71fab0287ca3d80dac13f4aa80f6d8df9a027fc6",
+      "actual_pixel_and_orientation_exact_after_all_ancillary_removal": true
+    },
+    {
+      "origin": "accepted_native_scout",
+      "scout_shot": "bloom",
+      "output_index": 214,
+      "native_source_frame": 534,
+      "raw_png_sha256": "f2b0b46b7962e94746e4d650b3ab0c99df93d7257c2ee757163853b90c623178",
+      "native_receipt_sha256": "fc5b66ed5f2230e7671edb45a19c3e74a73eebb31b66f87f5c3727a50cace845",
+      "geometry_receipt_sha256": "6b0ef5575a5710790d0f376a787550c5637ed4409ee844271226eaede2f48393",
+      "clean_png_sha256": "d0aed6441dc147390bc5b96fbc31d364363a1e75b5b17039dbb8863bca6c4bd2",
+      "clean_png_bytes": 229193,
+      "removed_ancillary_concat_sha256": "3b0957d368dc9237163cb6dac8ca7ba5b3e664f2db996d86c235a72dc0f3e9e6",
+      "IDAT_payload_sha256": "1e81fe9a21888cc96f02c6e4949874187e8d12955c8e8943b60c6fc8c593d78c",
+      "decoded_RGB_pixel_sha256": "86bdccc4386d7d67a0a3d4bc90a601b43353792b5fee0015f2fa02d02caf9dfd",
+      "actual_pixel_and_orientation_exact_after_all_ancillary_removal": true
+    },
+    {
+      "origin": "accepted_native_scout",
+      "scout_shot": "late-rest",
+      "output_index": 295,
+      "native_source_frame": 738,
+      "raw_png_sha256": "930697cddb43a044cf13ca601cb54eb37fd7abcf615187a06011aac345b4f325",
+      "native_receipt_sha256": "9a78f677d37333998cf70d9f270f0ad44b450154ff16e73f4b18a5b4dba7b251",
+      "geometry_receipt_sha256": "2e17820f712a507402a9c9c4fcad0449e5a8da1dae88871d86a1c2425ac822bc",
+      "clean_png_sha256": "2a0766e072331575a59e921162cb882b4dd7433d680744ea1ee459d901ed048d",
+      "clean_png_bytes": 219155,
+      "removed_ancillary_concat_sha256": "c82d399b6623b7d56cc0b6af30d01ad3b6063bfad42adf309d699a2d8b08a564",
+      "IDAT_payload_sha256": "ce7d90dcb8134a236d6a55fded186cdbaa801d2401702e01feb6ba97f6a92926",
+      "decoded_RGB_pixel_sha256": "8a05df2d721dfc72b0a052129a2fad722a8cbed2d7dbb5219ecc7125464eb6d8",
+      "actual_pixel_and_orientation_exact_after_all_ancillary_removal": true
+    }
+  ],
+  "no_new_native_execution": true,
+  "scope": "Three independently existing exact native scout frames already match these actual timeline slots and accepted material/camera/render settings. Original scout receipts stay unchanged, no relabeling, same source frame and exact strict PNG pixels."
+}

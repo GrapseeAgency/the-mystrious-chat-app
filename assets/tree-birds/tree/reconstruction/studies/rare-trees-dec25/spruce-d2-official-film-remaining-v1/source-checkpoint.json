@@ -1,0 +1,75 @@
+{
+  "scope": "Exact remaining native Spruce D2 movie source, no native run",
+  "entries": [
+    {
+      "path": "spruce-d2-official-film-remaining-v1/README.md",
+      "bytes": 453,
+      "sha256": "d5788313f482965e5cb0c70200a03a3f305f3501618865d4752406b09004701c"
+    },
+    {
+      "path": "spruce-d2-official-film-remaining-v1/archive_native_slot.py",
+      "bytes": 3892,
+      "sha256": "d6dea0f21f798a940cc1a8573e351ff02f80556ab424d903ccefeccb0208c85a"
+    },
+    {
+      "path": "spruce-d2-official-film-remaining-v1/film-plan.json",
+      "bytes": 8531,
+      "sha256": "b509049002d59cecdd1176f33bd8c068470b505add9c5fd2e49ab4bba636b8ea"
+    },
+    {
+      "path": "spruce-d2-official-film-remaining-v1/guarded_one_slot.sh",
+      "bytes": 4398,
+      "sha256": "5f702c232756d4426bc0f4951ca25d07b08c6b5095e21f33ec1f2ce7cd3fbcf5"
+    },
+    {
+      "path": "spruce-d2-official-film-remaining-v1/provenance/clean-native-reopen.json",
+      "bytes": 2154,
+      "sha256": "2b8f3060da8cdee3b30c1d9e2d6f8757157c615f642667fe99aa821fc7c4212a"
+    },
+    {
+      "path": "spruce-d2-official-film-remaining-v1/provenance/first-production-index203-receipt.json",
+      "bytes": 725,
+      "sha256": "52284be33748d0fba459f35f3031f033a7e53f0c337e67f47c4a6974d8f2c358"
+    },
+    {
+      "path": "spruce-d2-official-film-remaining-v1/provenance/first-production-index203.zip",
+      "bytes": 559877,
+      "sha256": "d0b9c9bf085c7842b2eb63198ce49869aef994e3584a1a650c1e8fda8a19fa67"
+    },
+    {
+      "path": "spruce-d2-official-film-remaining-v1/provenance/first-production-original-plan.json",
+      "bytes": 7519,
+      "sha256": "4ccb7c92973d0b49da962774c66d755816e95bb0a7971de186f36f650470709e"
+    },
+    {
+      "path": "spruce-d2-official-film-remaining-v1/provenance/metadata-derivative-receipt.json",
+      "bytes": 1837,
+      "sha256": "aa82ba6b69ec470aea8b0dbd252cac2016354610948fcd79453611171a706d20"
+    },
+    {
+      "path": "spruce-d2-official-film-remaining-v1/provenance/stock-scout-f423-clean.png",
+      "bytes": 195090,
+      "sha256": "1bc000a19878054c0a0ccc74d2870c6663756b8855c7729fcec64b0b9ee82776"
+    },
+    {
+      "path": "spruce-d2-official-film-remaining-v1/provenance/stock-scout-f423-pixel-proof.json",
+      "bytes": 874,
+      "sha256": "f6e21fb7d9a0d6998a0b62a2a417cabb45b4ab8eb30d0bf007843d184d217041"
+    },
+    {
+      "path": "spruce-d2-official-film-remaining-v1/provenance/stock-scout-native-exposure.jsonl",
+      "bytes": 973,
+      "sha256": "18e0d4f232a3004d5e510ec14f5fb7aa7b8784b9fce04d1e06bd947b7c30dc66"
+    },
+    {
+      "path": "spruce-d2-official-film-remaining-v1/render_native_oidn.py",
+      "bytes": 6821,
+      "sha256": "8ffd20527d0aea2cd39211c3e088fb9adef9efff8ac2cd6f5b59fd12e4058688"
+    },
+    {
+      "path": "spruce-d2-official-film-remaining-v1/safe_native_png.py",
+      "bytes": 2559,
+      "sha256": "62540db74358b35f309fe482b312f3aabd97227b8ca94632120982a4f6dc9941"
+    }
+  ]
+}

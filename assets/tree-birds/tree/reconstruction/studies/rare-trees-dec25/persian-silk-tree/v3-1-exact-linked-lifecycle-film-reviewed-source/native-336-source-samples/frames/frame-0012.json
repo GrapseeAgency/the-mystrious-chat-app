@@ -1,0 +1,15 @@
+{
+  "origin": "accepted_native_scout",
+  "scout_shot": "young",
+  "output_index": 12,
+  "native_source_frame": 30,
+  "raw_png_sha256": "73140a3abd985cef52d3474f60d84974e72c863cbafe7916ad64037b5c7b82de",
+  "native_receipt_sha256": "cebd941e8190a0dc25865914482ab465f0f480119beb582724b141a73ed9571f",
+  "geometry_receipt_sha256": "c074fc3bb761d95e8a347240fd736a22b8f4a5b6068d99d0f16426550d7a1e69",
+  "clean_png_sha256": "748e88679df30cc4bee429af7cd5b20be18e5dcb90d8065dac3b749320623cbe",
+  "clean_png_bytes": 267082,
+  "removed_ancillary_concat_sha256": "b4ad245998b1f9b9ce73572ce42393c402e76aeb60042d75d139c5e925711dbd",
+  "IDAT_payload_sha256": "d2d1ebcb64a168a9a3d4a4c535bc70841091626ee3a80f5350bf0e90617a7cf1",
+  "decoded_RGB_pixel_sha256": "d6c32e3dfe74f9fc54ae73da71fab0287ca3d80dac13f4aa80f6d8df9a027fc6",
+  "actual_pixel_and_orientation_exact_after_all_ancillary_removal": true
+}

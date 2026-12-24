@@ -1,0 +1,54 @@
+{
+  "verified": true,
+  "native_scene": "Colorado Blue Spruce | Low whorls holding their needles",
+  "exact_bytes": 17890228,
+  "sha256": "0c02dab1268b74f6357539c4386ab360b25f5194085118c8324c29fb0d87a683",
+  "blender": "4.3.2",
+  "source_plan_species": "Picea pungens",
+  "original_root_axis_id": 0,
+  "persistent_timed_axes": 3110,
+  "stored_organ_seats": 67590,
+  "actual_reproductive_objects": 128,
+  "new_distal_spray_objects": 2558,
+  "explicit_distal_source_templates": 2,
+  "shared_distal_mesh_datablocks": 2,
+  "linked_distal_shoot_objects": 5488,
+  "strict_native_linked_simple_valid_channels": 32928,
+  "static_parent_site_property_channels": 21952,
+  "template_geometry_sha256": [
+    "40aadb298e91d5a4c65c1bcf46d3dfd0024afd399d3d91d5b522f9ada3378bfd",
+    "6240eb7d339e511fdcb804368ee5547e4eced62e35a0f46f6c0bc7826a328a53"
+  ],
+  "stored_distal_sites": 5488,
+  "isolated_native_observations": [
+    {
+      "frame": 43,
+      "age_years": 2.799999952316284,
+      "active_axes": 35,
+      "measured_visible_leader_height_m": 0.36165279150009155,
+      "worst_supported_axil_gap_m": 1.4930236657970956e-08,
+      "camera_ortho_scale_m": 0.6326936483383179,
+      "active_distal_sites": 2,
+      "actual_template_organs_at_active_sites": 942,
+      "linked_visible_shoots": 2,
+      "linked_site_world_error_m": 0.0,
+      "worst_linked_scale_error": 7.887304212528257e-10,
+      "worst_linked_tone_scalar_error": 2.5787845081559624e-08
+    },
+    {
+      "frame": 241,
+      "age_years": 34.20000076293945,
+      "active_axes": 3061,
+      "measured_visible_leader_height_m": 13.799714088439941,
+      "worst_supported_axil_gap_m": 9.555351461101412e-07,
+      "camera_ortho_scale_m": 19.312149047851562,
+      "active_distal_sites": 5274,
+      "actual_template_organs_at_active_sites": 2463174,
+      "linked_visible_shoots": 5274,
+      "linked_site_world_error_m": 9.555351461101412e-07,
+      "worst_linked_scale_error": 5.938830449636612e-08,
+      "worst_linked_tone_scalar_error": 2.877925453503849e-08
+    }
+  ],
+  "film_and_visuals": "NOT RENDERED; this receipt only verifies reopened native author source and support continuity."
+}

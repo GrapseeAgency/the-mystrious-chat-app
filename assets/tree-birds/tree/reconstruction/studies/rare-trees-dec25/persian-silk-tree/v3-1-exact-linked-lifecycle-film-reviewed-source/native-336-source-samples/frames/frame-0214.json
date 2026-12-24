@@ -1,0 +1,15 @@
+{
+  "origin": "accepted_native_scout",
+  "scout_shot": "bloom",
+  "output_index": 214,
+  "native_source_frame": 534,
+  "raw_png_sha256": "f2b0b46b7962e94746e4d650b3ab0c99df93d7257c2ee757163853b90c623178",
+  "native_receipt_sha256": "fc5b66ed5f2230e7671edb45a19c3e74a73eebb31b66f87f5c3727a50cace845",
+  "geometry_receipt_sha256": "6b0ef5575a5710790d0f376a787550c5637ed4409ee844271226eaede2f48393",
+  "clean_png_sha256": "d0aed6441dc147390bc5b96fbc31d364363a1e75b5b17039dbb8863bca6c4bd2",
+  "clean_png_bytes": 229193,
+  "removed_ancillary_concat_sha256": "3b0957d368dc9237163cb6dac8ca7ba5b3e664f2db996d86c235a72dc0f3e9e6",
+  "IDAT_payload_sha256": "1e81fe9a21888cc96f02c6e4949874187e8d12955c8e8943b60c6fc8c593d78c",
+  "decoded_RGB_pixel_sha256": "86bdccc4386d7d67a0a3d4bc90a601b43353792b5fee0015f2fa02d02caf9dfd",
+  "actual_pixel_and_orientation_exact_after_all_ancillary_removal": true
+}

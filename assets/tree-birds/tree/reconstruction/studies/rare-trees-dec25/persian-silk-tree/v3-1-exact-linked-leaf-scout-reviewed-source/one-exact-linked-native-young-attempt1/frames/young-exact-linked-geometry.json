@@ -1,0 +1,67 @@
+{
+  "frame": 30,
+  "all_source_leaves_retained": 3081,
+  "new_exact_immutable_linked_native_prototypes": 7,
+  "all_source_actors_retained": 5203,
+  "source_evaluated_mesh_pointers_observed": 3081,
+  "post_share_evaluated_mesh_pointers_observed": 7,
+  "all_occurrence_geometry_and_object_state_sha256": "3a94ac73bfdaf193b3229a6c89d7f157b60eef5a0e55818b983f462e4d0c4d03",
+  "all_occurrence_post_geometry_and_object_state_sha256": "3a94ac73bfdaf193b3229a6c89d7f157b60eef5a0e55818b983f462e4d0c4d03",
+  "shape_key_template_actors_untouched": 7,
+  "exact_geometry_fingerprint_checks": [
+    "float32 local vertex coordinates",
+    "edge and corner indices",
+    "face start/count/material/smooth flags",
+    "all supported geometry attributes",
+    "per-corner normals",
+    "native triangle vertex/corner/face mapping",
+    "material ID and object-slot linkage",
+    "all object matrix values/live visibility/surface flags"
+  ],
+  "unmodified_nonleaf_actor_count": 2122,
+  "unmodified_nonleaf_pre_pose_sha256": "3fe2920a5e1f4c6139c962e1fe769ddfdc008061e051cee3f17407a3cb1adf1d",
+  "unmodified_nonleaf_post_pose_sha256": "3fe2920a5e1f4c6139c962e1fe769ddfdc008061e051cee3f17407a3cb1adf1d",
+  "source_actor_hides_added": 0,
+  "source_actor_omissions": 0,
+  "small_nonzero_geometry_omitted": 0,
+  "source_mesh_or_material_content_changed": false,
+  "all_pose_and_geometry_checks_passed": true,
+  "groups": [
+    {
+      "actual_occurrences": 28,
+      "fingerprint_sha256": "aaaa34f52c6eaa85b919502040a9e27b48a2e7264b665ee949c3ec0415fc662c",
+      "source_mesh": "Native twice-divided compound leaf • 00"
+    },
+    {
+      "actual_occurrences": 23,
+      "fingerprint_sha256": "7a6c27a9409d3a98a6008e85f876405e4688c5ac2a72d99e8e1d4c059660fc61",
+      "source_mesh": "Native twice-divided compound leaf • 01"
+    },
+    {
+      "actual_occurrences": 606,
+      "fingerprint_sha256": "1b96264eb28aa1f194b9d0f296ec065513d721cbec6206eb733a4f4a94526962",
+      "source_mesh": "Native twice-divided compound leaf • 02"
+    },
+    {
+      "actual_occurrences": 595,
+      "fingerprint_sha256": "88e63ffaadc4bd6359e2f041c0fb26bd4663dda58c85e6b40039accc2a26fe51",
+      "source_mesh": "Native twice-divided compound leaf • 03"
+    },
+    {
+      "actual_occurrences": 625,
+      "fingerprint_sha256": "c75b521fd06a06975d69eb0d5c32bdda86cd24c57441ebf32572dcf46969977b",
+      "source_mesh": "Native twice-divided compound leaf • 04"
+    },
+    {
+      "actual_occurrences": 620,
+      "fingerprint_sha256": "183525b7733048a9a321d085a1b487490250693e3c95289d4480841449f7d682",
+      "source_mesh": "Native twice-divided compound leaf • 05"
+    },
+    {
+      "actual_occurrences": 584,
+      "fingerprint_sha256": "3a07a6d1a44b347725bceee394f66d94ef3a1cd94e969e240afe5ef91dd48f50",
+      "source_mesh": "Native twice-divided compound leaf • 06"
+    }
+  ],
+  "native_render_scope": "Single integer exact source pose, no motion blur. Original actor identities and every actor preserved; no saved blend, approximation or culling. Cycles acceleration structure/Monte Carlo image may differ; no claim of byte-identical unoptimized pixels."
+}

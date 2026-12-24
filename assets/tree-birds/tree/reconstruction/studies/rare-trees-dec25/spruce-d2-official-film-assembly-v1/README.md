@@ -1,0 +1,1 @@
+Source-only exact Spruce D2 silent native lifecycle assembly. Original grounded source camera checked before/after, 336 unique source dates, accepted original f423 frame reused byte-exact under its original plan, per-frame archive and receipt SHA, 16fps 21s decoded H264. No fake holds, no source scene edit, no encode while incomplete.

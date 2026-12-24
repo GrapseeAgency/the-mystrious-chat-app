@@ -1,0 +1,21 @@
+{
+  "master_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+  "native_reopen_sha256": "dd10cc5eca36ecdd421842f5115d4e28e8098b2a20d929e907eaf9db3976c55b",
+  "taper_and_bed_reopen_sha256": "d895deaa7026584710fe01fb6870b691f2cfdd5e5afdfbdf508e0b792faec877",
+  "plan_sha256": "d01bfec2e12d50da2fea0ff3f2d77dfbcc0762038ed9688bd0dcd1bb995ca785",
+  "images": [
+    {
+      "shot": {
+        "id": "bloom",
+        "frame": 534,
+        "camera": "01 | Portrait from seedling through standing seasons"
+      },
+      "receipt_sha256": "fc5b66ed5f2230e7671edb45a19c3e74a73eebb31b66f87f5c3727a50cace845",
+      "geometry_receipt_sha256": "6b0ef5575a5710790d0f376a787550c5637ed4409ee844271226eaede2f48393",
+      "image_sha256": "f2b0b46b7962e94746e4d650b3ab0c99df93d7257c2ee757163853b90c623178",
+      "image_bytes": 229878
+    }
+  ],
+  "visual_acceptance": false,
+  "scope": "One actual native stock exact-linked render frame only. Direct artist review and explicit further slot required before film. Observe the early leaf seating as well as taper, crown density and ground."
+}
