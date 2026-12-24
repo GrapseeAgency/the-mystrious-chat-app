@@ -1,0 +1,71 @@
+{
+  "revision": "floral-pair-engine-v1f",
+  "scope": "New additive implementation. Byte-identical V1e botanical graph/organ source; more efficient shared native Action templates and deferred scene linking. No native V1f execution.",
+  "entries": [
+    {
+      "path": "floral-pair-engine-v1f/plant_graph.py",
+      "size_bytes": 9695,
+      "sha256": "9f103cdecfee76ecb709f51295ff12d3a366be392dd24257f2aec71f2220e152"
+    },
+    {
+      "path": "floral-pair-engine-v1f/organs.py",
+      "size_bytes": 14662,
+      "sha256": "b96291079e257a5f11397f0d6da7323efd6c82ed6255e76aa94e4bed032525c4"
+    },
+    {
+      "path": "floral-pair-engine-v1f/animation_plan.py",
+      "size_bytes": 4633,
+      "sha256": "56ca5fffe6a9d49fa57dadeb14138421026cae1997d0c47b2d8280181330c5c3"
+    },
+    {
+      "path": "floral-pair-engine-v1f/author.py",
+      "size_bytes": 32985,
+      "sha256": "57782b671e0eb6a50b0166361e1697b80a19844d8ad5d33ee693c0fd46b3e7e6"
+    },
+    {
+      "path": "floral-pair-engine-v1f/verify_native.py",
+      "size_bytes": 6643,
+      "sha256": "c96eea10130e604277338fd95dd826c817e271824d93d48442bad18d9b71a1ac"
+    },
+    {
+      "path": "floral-pair-engine-v1f/guard_native_author.py",
+      "size_bytes": 10144,
+      "sha256": "de3010d5b45b45ecdc63223ed2e42e591e2be70ecba5ba6276ff6458eb6f5d89"
+    },
+    {
+      "path": "floral-pair-engine-v1f/neutralize_factory_dir_v2.py",
+      "size_bytes": 5712,
+      "sha256": "d6b2b3cf00d4af9f0cb4287d378d19f60f4d429295df85de03c42aedc3abba7f"
+    },
+    {
+      "path": "floral-pair-engine-v1f/animation-census.json",
+      "size_bytes": 1259,
+      "sha256": "75b5d396857cc36bf3935f14eae1961a87f6060a91ba156b1afcd2b7fc3b891d"
+    },
+    {
+      "path": "floral-pair-engine-v1f/check_camera_math.py",
+      "size_bytes": 1930,
+      "sha256": "8059b1916ce9e6fbac549b120e2d5ea9011a778318a80baf4bbf541dfa6a6c67"
+    },
+    {
+      "path": "floral-pair-engine-v1f/rhododendron-graph-proof.json",
+      "size_bytes": 361,
+      "sha256": "569321d3c04dcf10b5cee684efba9db72b4c545a0ba6c3dd840be8f0b0ead22d"
+    },
+    {
+      "path": "floral-pair-engine-v1f/camellia-graph-proof.json",
+      "size_bytes": 356,
+      "sha256": "003eb2a607853f966cb534792dce44d2f1ba6d0ac1a67f1a51c46c7124f55a74"
+    },
+    {
+      "path": "floral-pair-engine-v1f/camera-fit-proof.json",
+      "size_bytes": 1348,
+      "sha256": "10f34800cd15feb516d5a80778c526347e03c37792acd2737d552a16a9248fcb"
+    },
+    {
+      "path": "floral-pair-engine-v1f/PERFORMANCE-REVISION.md",
+      "size_bytes": 5670,
+      "sha256": "d2e9d2550d0823c777852a41a7559a288547d8552e730f7b34b80b6e141047c2"
+    }
+  ]
+}

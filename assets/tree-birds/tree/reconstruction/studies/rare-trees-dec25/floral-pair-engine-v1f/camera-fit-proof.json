@@ -1,0 +1,65 @@
+{
+  "scope": "Conservative fixed-lens arithmetic, no render or app viewport claim",
+  "results": [
+    {
+      "species": "rhododendron-arboreum",
+      "camera_m": [
+        6.068,
+        -19.832,
+        5.032000000000001
+      ],
+      "target_m": [
+        0,
+        0,
+        3.7740000000000005
+      ],
+      "frame_px": [
+        360,
+        640
+      ],
+      "focal_length_mm": 46,
+      "sensor_height_mm": 24,
+      "conservative_shoot_box_radius_m": 0.318,
+      "ndc_lower": [
+        -0.8951563984891295,
+        -0.7539372508328591
+      ],
+      "ndc_upper": [
+        0.861456157994464,
+        0.7957747463539733
+      ],
+      "minimum_margin_px": 18.871848271956683,
+      "samples": 164120
+    },
+    {
+      "species": "camellia-japonica",
+      "camera_m": [
+        3.9359999999999995,
+        -12.864,
+        3.2640000000000002
+      ],
+      "target_m": [
+        0,
+        0,
+        2.448
+      ],
+      "frame_px": [
+        360,
+        640
+      ],
+      "focal_length_mm": 43,
+      "sensor_height_mm": 24,
+      "conservative_shoot_box_radius_m": 0.304,
+      "ndc_lower": [
+        -0.7784542554370641,
+        -0.7057304005312405
+      ],
+      "ndc_upper": [
+        0.8966842858280407,
+        0.7770725082604526
+      ],
+      "minimum_margin_px": 18.596828550952672,
+      "samples": 155184
+    }
+  ]
+}
