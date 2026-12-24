@@ -1,0 +1,25 @@
+{
+  "scope": "Separate verifier-only correction; exact native D not edited or reauthored; native corrected reopen pending",
+  "paths": [
+    {
+      "path": "README.md",
+      "bytes": 1381,
+      "sha256": "a3ec6490353cc63ab446f473301cbeb65b12ca3ce85787e7806343882a8ed200"
+    },
+    {
+      "path": "Source/reopen_native.py",
+      "bytes": 8337,
+      "sha256": "4d2a091fc7cba18055987e0b9bd5e166484c592b5898f76d96e284de1b23e827"
+    },
+    {
+      "path": "Source/crown_modules.py",
+      "bytes": 7463,
+      "sha256": "36d5b275e19472d3f967622fbc037621898295ac797c266174e6e0549e736cbb"
+    },
+    {
+      "path": "checks/stored-identity-inspection.json",
+      "bytes": 2240,
+      "sha256": "4d479f69f3d88a907cf95218bafa71f5474aeabcea100f7351e66b82f25c883f"
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "native_master_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+  "stock_version": "4.3.2",
+  "scientific_basis": "Albizia julibrissin Durazz.",
+  "native_identity_status": "Confirmed request and specimen concept. Straight green-leaved species treatment; not a named cultivar. V3.1 corrective living crown study.",
+  "source_counts": {
+    "owned_wood_axis_count": 576,
+    "real_compound_leaf_count": 3081,
+    "native_flowering_cohorts": 1290,
+    "native_persistent_and_green_fruit_actors": 236
+  },
+  "true_native_sample_frames": [
+    30,
+    175,
+    380,
+    534,
+    594,
+    666,
+    738,
+    822
+  ],
+  "source_owns_textures_and_geometry": true,
+  "geometry_witnesses": {
+    "30": {
+      "living_wood_axis_count": 8,
+      "trunk_tip_m": 0.6681241393089294,
+      "stem_root_z_m": -0.011006027460098267,
+      "portrait_ortho_scale_m": 1.1843801736831665,
+      "organs": {
+        "leaves": {
+          "visible_geometry_count": 5,
+          "sampled_attachment_count": 5,
+          "worst_attachment_axis_residual_mm": 51.73636017861414
+        },
+        "flowers": {
+          "visible_geometry_count": 0,
+          "sampled_attachment_count": 0,
+          "worst_attachment_axis_residual_mm": 0.0
+        },
+        "fruit": {
+          "visible_geometry_count": 0,
+          "sampled_attachment_count": 0,
+          "worst_attachment_axis_residual_mm": 0.0
+        }
+      }
+    },
+    "175": {
+      "living_wood_axis_count": 15,
+      "trunk_tip_m": 2.036576747894287,
+      "stem_root_z_m": -0.011013709008693695,
+      "portrait_ortho_scale_m": 3.6573314666748047,
+      "organs": {
+        "leaves": {
+          "visible_geometry_count": 26,
+          "sampled_attachment_count": 26,
+          "worst_attachment_axis_residual_mm": 8.889907161613051
+        },
+        "flowers": {
+          "visible_geometry_count": 0,
+          "sampled_attachment_count": 0,
+          "worst_attachment_axis_residual_mm": 0.0
+        },
+        "fruit": {
+          "visible_geometry_count": 0,
+          "sampled_attachment_count": 0,
+          "worst_attachment_axis_residual_mm": 0.0
+        }
+      }
+    },
+    "380": {
+      "living_wood_axis_count": 388,
+      "trunk_tip_m": 3.350240707397461,
+      "stem_root_z_m": -0.011025665327906609,
+      "portrait_ortho_scale_m": 14.076001167297363,
+      "organs": {
+        "leaves": {
+          "visible_geometry_count": 752,
+          "sampled_attachment_count": 35,
+          "worst_attachment_axis_residual_mm": 4.534221144240872
+        },
+        "flowers": {
+          "visible_geometry_count": 0,
+          "sampled_attachment_count": 0,
+          "worst_attachment_axis_residual_mm": 0.0
+        },
+        "fruit": {
+          "visible_geometry_count": 0,
+          "sampled_attachment_count": 0,
+          "worst_attachment_axis_residual_mm": 0.0
+        }
+      }
+    },
+    "534": {
+      "living_wood_axis_count": 576,
+      "trunk_tip_m": 3.35003924369812,
+      "stem_root_z_m": -0.01102735847234726,
+      "portrait_ortho_scale_m": 15.343107223510742,
+      "organs": {
+        "leaves": {
+          "visible_geometry_count": 3070,
+          "sampled_attachment_count": 35,
+          "worst_attachment_axis_residual_mm": 3.6123889419192006
+        },
+        "flowers": {
+          "visible_geometry_count": 1290,
+          "sampled_attachment_count": 35,
+          "worst_attachment_axis_residual_mm": 1.0809351088379977
+        },
+        "fruit": {
+          "visible_geometry_count": 0,
+          "sampled_attachment_count": 0,
+          "worst_attachment_axis_residual_mm": 0.0
+        }
+      }
+    },
+    "594": {
+      "living_wood_axis_count": 576,
+      "trunk_tip_m": 3.349811315536499,
+      "stem_root_z_m": -0.011027365922927856,
+      "portrait_ortho_scale_m": 15.33105182647705,
+      "organs": {
+        "leaves": {
+          "visible_geometry_count": 3070,
+          "sampled_attachment_count": 35,
+          "worst_attachment_axis_residual_mm": 3.6308532377563933
+        },
+        "flowers": {
+          "visible_geometry_count": 184,
+          "sampled_attachment_count": 37,
+          "worst_attachment_axis_residual_mm": 2.214361016345146
+        },
+        "fruit": {
+          "visible_geometry_count": 118,
+          "sampled_attachment_count": 40,
+          "worst_attachment_axis_residual_mm": 6.2631852821557725
+        }
+      }
+    },
+    "666": {
+      "living_wood_axis_count": 576,
+      "trunk_tip_m": 3.3504605293273926,
+      "stem_root_z_m": -0.011027295142412186,
+      "portrait_ortho_scale_m": 15.36263656616211,
+      "organs": {
+        "leaves": {
+          "visible_geometry_count": 2339,
+          "sampled_attachment_count": 35,
+          "worst_attachment_axis_residual_mm": 1.2218571517411292
+        },
+        "flowers": {
+          "visible_geometry_count": 0,
+          "sampled_attachment_count": 0,
+          "worst_attachment_axis_residual_mm": 0.0
+        },
+        "fruit": {
+          "visible_geometry_count": 158,
+          "sampled_attachment_count": 40,
+          "worst_attachment_axis_residual_mm": 6.307889293334119
+        }
+      }
+    },
+    "738": {
+      "living_wood_axis_count": 576,
+      "trunk_tip_m": 3.349886178970337,
+      "stem_root_z_m": -0.011027355678379536,
+      "portrait_ortho_scale_m": 15.3311185836792,
+      "organs": {
+        "leaves": {
+          "visible_geometry_count": 0,
+          "sampled_attachment_count": 0,
+          "worst_attachment_axis_residual_mm": 0.0
+        },
+        "flowers": {
+          "visible_geometry_count": 0,
+          "sampled_attachment_count": 0,
+          "worst_attachment_axis_residual_mm": 0.0
+        },
+        "fruit": {
+          "visible_geometry_count": 118,
+          "sampled_attachment_count": 40,
+          "worst_attachment_axis_residual_mm": 6.26482479240911
+        }
+      }
+    },
+    "822": {
+      "living_wood_axis_count": 576,
+      "trunk_tip_m": 3.3504574298858643,
+      "stem_root_z_m": -0.011027426458895206,
+      "portrait_ortho_scale_m": 15.351668357849121,
+      "organs": {
+        "leaves": {
+          "visible_geometry_count": 3070,
+          "sampled_attachment_count": 35,
+          "worst_attachment_axis_residual_mm": 3.6047008963023175
+        },
+        "flowers": {
+          "visible_geometry_count": 1284,
+          "sampled_attachment_count": 35,
+          "worst_attachment_axis_residual_mm": 1.407420682225348
+        },
+        "fruit": {
+          "visible_geometry_count": 0,
+          "sampled_attachment_count": 0,
+          "worst_attachment_axis_residual_mm": 0.0
+        }
+      }
+    }
+  },
+  "scope": "Stock native world evaluation, not inferred stills. Real root and shared persistent tree, separate seasonal foliage/flower/fruit pose measurements. Far from the camera, organ scale thresholds exclude latent objects. Reported radius-axis residuals include polygonal and sampled station approximation; no full-scene collision or app check."
+}

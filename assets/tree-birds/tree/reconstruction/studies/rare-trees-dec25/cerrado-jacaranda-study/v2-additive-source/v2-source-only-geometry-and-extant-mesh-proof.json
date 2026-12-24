@@ -1,0 +1,56 @@
+{
+  "taxon": "Jacaranda cuspidifolia Mart.",
+  "identity_status": "Provisional visual interpretation only. User's reference explicitly asks species verification; photograph has no diagnostic close anatomy. Not claimed as identification of the pictured accession. Do not substitute Jacaranda mimosifolia or Fabaceae called jacaranda-do-cerrado.",
+  "source_master_sha256": "20df01f19937da3f24ee899e1fc1fb472fb65b0c14dc31c586d9d5c7a8d77189",
+  "source_author_receipt_sha256": "7b84302f48d67bde2a4e713bfe05ed8ca85fd80610c46363c4c1894d9a14d69c",
+  "neutral_independent_native_reopen_sha256": "1c12d889ec67d1f43340bf928512b4959c76ce76109d4caaa15bebfaa705d322",
+  "v2_author_sha256": "ba9a30cdb3608ae7326e04d6a557226fe68ada3536e5058cc2b485ca0994a5f2",
+  "dependency_sha256": "299ade3512f8feb4ea442fdfa70622acfec783b91bcda327a5cebd273f2834f5",
+  "prior_sdna_sha256": "26245ba53e256375178f5cd806cdcfdbed9a3b1d40e3a5f7f525afefd6eeceaa",
+  "original_axis_record_count": 593,
+  "pure_double_maturity_tip_max_error_m": 1.1244931907171085e-06,
+  "f30_nominal_old_base_diameter_mm": 105.68187089277428,
+  "f30_nominal_corrected_base_diameter_mm": 8.247997180459286,
+  "proposed_new_branchlets": 209,
+  "proposed_new_opposite_compound_leaf_instances": 3306,
+  "proposed_new_real_tubular_panicles": 1919,
+  "all_new_organ_planned_stations_within_grown_axial_material": true,
+  "original_leaf_pointer_witnesses": 2822,
+  "original_leaf_actual_meshes": [
+    "Native twice-divided compound leaf • 00",
+    "Native twice-divided compound leaf • 01",
+    "Native twice-divided compound leaf • 02",
+    "Native twice-divided compound leaf • 03",
+    "Native twice-divided compound leaf • 04",
+    "Native twice-divided compound leaf • 05",
+    "Native twice-divided compound leaf • 06"
+  ],
+  "all_existing_leaf_meshes_have_no_shape_key_data_pointer": true,
+  "original_panicle_pointer_witnesses": 725,
+  "original_native_panicle_meshes": [
+    "Actual flowering anatomy variant 0",
+    "Actual flowering anatomy variant 1",
+    "Actual flowering anatomy variant 2",
+    "Actual flowering anatomy variant 3",
+    "Actual flowering anatomy variant 4",
+    "Actual flowering anatomy variant 5"
+  ],
+  "original_capsule_pointer_witnesses": 236,
+  "original_verified_capsule_axis_pairs": 118,
+  "extant_original_woody_capsule_pairs": [
+    {
+      "green_mesh": "Green actual capsule 0",
+      "dry_mesh": "Dry actual capsule 0",
+      "count": 57
+    },
+    {
+      "green_mesh": "Green actual capsule 1",
+      "dry_mesh": "Dry actual capsule 1",
+      "count": 61
+    }
+  ],
+  "static_native_operator_calls": [
+    "bpy.ops.wm.save_as_mainfile"
+  ],
+  "source_scope": "Pure source parameter math and independently decoded prior native Object→Mesh references, not a V2 native run or final biology/realism claim. The authentic V1 scout identified a chopped front, sparse violet crown and rectangular soil edge; V2 addresses those without asserting a confirmed photo taxon. New stock save, reopen and matched visual evaluation are still required."
+}

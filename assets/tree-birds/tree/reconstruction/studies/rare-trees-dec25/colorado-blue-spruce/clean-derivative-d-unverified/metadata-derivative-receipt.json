@@ -1,0 +1,51 @@
+{
+  "operation": "Metadata-only derivative; compressed bytes change, geometry and all other decoded bytes preserved.",
+  "source_file": "Colorado-Blue-Spruce-Native-D.blend",
+  "source_bytes": 16880508,
+  "source_sha256": "feff54289f784a6aad9a31d7935b8d87fbb4dcf5f5db7a784a5360408a2f38e5",
+  "source_decoded_bytes": 198423606,
+  "source_decoded_sha256": "542f2b01df5de9826cf9cf98480ee36d15e6668c133f2159eeace82e34ddc0e4",
+  "target_file": "Colorado-Blue-Spruce-Native-D.blend",
+  "target_bytes": 16676569,
+  "target_sha256": "bcaa89d43dd07cd6783c25322f25d38847499cf61531f6edaedd9dd9d9206520",
+  "target_decoded_bytes": 198423606,
+  "target_decoded_sha256": "89af9ab530f5857c85858e49ecf038c3efd722f92ff83376cc0c13694b50ad3a",
+  "sdna_verified": {
+    "block_code": "DATA",
+    "struct": "FileSelectParams",
+    "struct_bytes": 2088,
+    "field": "dir[1090]",
+    "byte_offset_within_struct": 96,
+    "decoded_file_byte_offset": 171624,
+    "field_bytes": 1090,
+    "instances": 1,
+    "prior_value": "local per-process factory starting directory (withheld)",
+    "target_relative_value": "//"
+  },
+  "different_decoded_bytes": 83,
+  "all_other_decoded_bytes_equal": true,
+  "decoded_compressed_roundtrip_equal": true,
+  "recognized_private_path_markers_remaining": 0,
+  "unchanged_generic_blender_factory_render_path": {
+    "struct_field": "Scene.r.pic[1024]",
+    "value": "/tmp/",
+    "field_bytes": 1024
+  },
+  "original_verified_unchanged": true,
+  "native_reopen_of_sanitized_derivative": "NOT VERIFIED. Independent author-file native reopen stopped at mistaken prototype lexical-order assertion; corrected stable-ID native reopen pending. No render attempted for D. This is only metadata byte proof and unverified author transport.",
+  "compression": {
+    "library": "python-zstandard",
+    "version": "0.25.0",
+    "zstd_version": [
+      1,
+      5,
+      7
+    ],
+    "level": 5,
+    "threads": 0,
+    "content_size": true,
+    "frame_checksum": true
+  },
+  "native_author_successful_but_readback_pending": true,
+  "prior_failed_reopen_exit": 17
+}

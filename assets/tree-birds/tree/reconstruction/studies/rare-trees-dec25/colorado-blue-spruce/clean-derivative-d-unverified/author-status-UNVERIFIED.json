@@ -1,0 +1,16 @@
+{
+  "scope": "UNVERIFIED author native D backup only; never present as independently native verified or final",
+  "source_manifest_sha256": "b6def5335952d79b6b70731983b54d8608a672c52039d9d218f0eaeecdfb9b17",
+  "original_author_native_sha256": "feff54289f784a6aad9a31d7935b8d87fbb4dcf5f5db7a784a5360408a2f38e5",
+  "original_author_bytes": 16880508,
+  "actual_author_saved": true,
+  "independent_actual_native_reopen_passed": false,
+  "previous_reopen_exit": 17,
+  "observed_failure": "Verifier selected wrong source variant using reversed truncated object names; exact stored ID inspection shows stable two mesh identities and all 5488 links mapping as intended. Full native vertex/face/material/clock readback not complete.",
+  "stored_identity_proof_sha256": "4d479f69f3d88a907cf95218bafa71f5474aeabcea100f7351e66b82f25c883f",
+  "corrected_readback_source_manifest_sha256": "1f478cc4baf9336574edf81c4ddf8d3cd2b63359be22fd4779ff4ebd4dd883ec",
+  "corrected_readback_guard_sha256": "963f9c9460bdc40d88f2429781d8ed9075cd522d165a0005068ffd41858ada6e",
+  "full_optical_acceptance": false,
+  "portable_metadata_derivative_sha256": "bcaa89d43dd07cd6783c25322f25d38847499cf61531f6edaedd9dd9d9206520",
+  "portable_native_reopen_passed": false
+}

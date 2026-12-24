@@ -1,0 +1,50 @@
+{
+  "scope": "Stored Blender SDNA and ID-property inspection only; no native launch, no actual full geometry or scene readback claim.",
+  "source_d_manifest_sha256": "b6def5335952d79b6b70731983b54d8608a672c52039d9d218f0eaeecdfb9b17",
+  "author_native_sha256": "feff54289f784a6aad9a31d7935b8d87fbb4dcf5f5db7a784a5360408a2f38e5",
+  "author_native_bytes": 16880508,
+  "prior_c_author_sha256": "5be4732db7fd875824041f951aee28e905809ebde24fda8c3e8af9654625dd34",
+  "original_reopen_script_sha256": "09ea847edb7c89ad5b3fc7922de7b7a5d5fc30730322327562998479169ecd45",
+  "original_failed_author_log_sha256": "743a50201ab942c250980f77d2936d11efadd5b735a70770dadfa3e499636ccb",
+  "original_failed_reopen_log_sha256": "32637d00b644fc513b45ea03bef94a68dc82bf5172ea4b5a191cbb36fff2260b",
+  "original_reopen_exit": 17,
+  "original_failed_assertion": "len(o.data.vertices)==len(orig.vertices) and len(o.data.polygons)==len(orig.faces)",
+  "cause": "Two long saved Blender ID names are truncated, making name sort reverse source variants; the original strict check selected the wrong expected geometry.",
+  "stored_name_sorted_variant_order": [
+    1,
+    0
+  ],
+  "both_c_and_d_saved_mesh_vertex_face_counts": [
+    {
+      "variant": 1,
+      "vertices": 7696,
+      "polygons": 6259
+    },
+    {
+      "variant": 0,
+      "vertices": 7824,
+      "polygons": 6363
+    }
+  ],
+  "saved_d_prototype_geometry_keys": [
+    {
+      "variant": 0,
+      "sha256": "40aadb298e91d5a4c65c1bcf46d3dfd0024afd399d3d91d5b522f9ada3378bfd",
+      "vertices": 7824,
+      "polygons": 6363,
+      "linked_objects": 2783
+    },
+    {
+      "variant": 1,
+      "sha256": "6240eb7d339e511fdcb804368ee5547e4eced62e35a0f46f6c0bc7826a328a53",
+      "vertices": 7696,
+      "polygons": 6259,
+      "linked_objects": 2705
+    }
+  ],
+  "stored_linked_native_object_count": 5488,
+  "stored_shared_mesh_data_pointer_count": 2,
+  "all_saved_owner_variant_index_associations_and_data_pointers_agree": true,
+  "source_file_unchanged": true,
+  "new_readback_scope": "Only correct stable prototype association; retain all original exact actual-geometry, hierarchy, visibility, scale and tint comparisons, strengthen per-linked-object expected pointer equality. Native readback pending."
+}
