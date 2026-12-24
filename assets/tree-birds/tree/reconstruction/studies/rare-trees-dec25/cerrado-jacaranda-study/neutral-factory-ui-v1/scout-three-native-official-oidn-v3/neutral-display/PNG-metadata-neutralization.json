@@ -1,0 +1,74 @@
+{
+  "scope": "Native actual source scout; all image data unchanged with host path metadata removed. No film acceptance.",
+  "files": [
+    {
+      "file": "bloom.png",
+      "original_sha256": "818080252064472ae1dd6020865ab8f02ff44bae3577b6a685cf8c9ce198d0a0",
+      "neutral_sha256": "ae330c647ff0a1670af4c3e71ec798a42f3658c52c4fbea34874e68f86790db3",
+      "original_bytes": 292274,
+      "neutral_bytes": 291589,
+      "identical_IDAT_sha256": "e55bf6d22d6f9b490edd994ec38f1cd40a4dbe16de538a6806d00e1b95febf5d",
+      "removed_chunks": [
+        "eXIf",
+        "oFFs",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt"
+      ]
+    },
+    {
+      "file": "late-rest.png",
+      "original_sha256": "8a08c4f8766d1c41a2fe502b51af22f4f9ba6d07179a1c8dc2cab157e2323264",
+      "neutral_sha256": "2495ff578dfa806dd33ff2f2314103ad73b0b40e7e0599caa54f92b54a76f443",
+      "original_bytes": 287662,
+      "neutral_bytes": 286977,
+      "identical_IDAT_sha256": "ff37ae46095369305d5a0563dec6f0d3efa54b8c4dbbbc721ce25873ff6fc9af",
+      "removed_chunks": [
+        "eXIf",
+        "oFFs",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt"
+      ]
+    },
+    {
+      "file": "young.png",
+      "original_sha256": "1f3394ef5c1e61913f81cfa89a50e49e571c54929cb3968eaf2af379e405c78b",
+      "neutral_sha256": "7f7e3aa97f75d0e8858c59ea2540d569ec3c68d61e59f35078e23fe770ab9ebb",
+      "original_bytes": 254699,
+      "neutral_bytes": 254014,
+      "identical_IDAT_sha256": "3d084017b57b0938d96f7764e01af3f48e2496745b5b1f8d9d63b1926cc79c4d",
+      "removed_chunks": [
+        "eXIf",
+        "oFFs",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt"
+      ]
+    }
+  ]
+}
