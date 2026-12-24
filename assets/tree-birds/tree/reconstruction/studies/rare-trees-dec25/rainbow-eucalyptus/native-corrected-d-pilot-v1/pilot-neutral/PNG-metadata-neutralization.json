@@ -1,0 +1,23 @@
+{
+  "original_sha256": "d44a7b1704b370c631aa1f5fe59297f5cd77cc7efda5bc35207a01dfb0455934",
+  "neutral_sha256": "1f3c9ffe5aa922793c3d7866786eceee4de08f4e872c27d84fc90b2ba9cdca95",
+  "original_bytes": 130737,
+  "neutral_bytes": 130087,
+  "identical_IDAT_sha256": "545e5f649e7ebaa0694ea9d2cdc9b7440c21953acef52e766b8ee3c5f7daec11",
+  "removed_chunks": [
+    "eXIf",
+    "oFFs",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt"
+  ],
+  "scope": "Actual source-native matched f423, image data unchanged, privacy metadata only removed."
+}

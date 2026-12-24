@@ -1,0 +1,60 @@
+{
+  "revision": "Separate V3.1 source-binding repair; not a native retry or new plant design.",
+  "members": [
+    {
+      "path": "author_living_crown_v3_1.py",
+      "sha256": "6f0d0302f57f6b675b2390539594602a06234c1c8ab4dc1799d83aae2e8b034d",
+      "bytes": 19817
+    },
+    {
+      "path": "existing_axis_recipe.py",
+      "sha256": "0999c0eec3a67692f1c2524d82e8e902e8b95a735484e32b2dd68ec3cfb2ea81",
+      "bytes": 4883
+    },
+    {
+      "path": "SHA256SUMS",
+      "sha256": "1b8f8efd31956bfe2e62f29da0c3c92e15c9dd66f83bea353f14ee2a12616edc",
+      "bytes": 184
+    },
+    {
+      "path": "verify_extant_v1_legume_pairs.py",
+      "sha256": "7159bfb6586040fa5fedb21091c8fb0218160d638912677e0f82f78992872f12",
+      "bytes": 6153
+    },
+    {
+      "path": "extant-v1-legume-pairs-proof.json",
+      "sha256": "6298224f520a3a3e3da0709ebe7eea6c0d7369d0e2224a9971f5ced0c57c8f07",
+      "bytes": 44149
+    },
+    {
+      "path": "author_v3_1_one_guarded_slot.sh",
+      "sha256": "c01b12e6db6fd8f1c0ef41f60e62fdc8512da0cf5f2e850b7ecebbb996422434",
+      "bytes": 4157
+    }
+  ],
+  "unchanged_V3_author_sha256": "3fd4f5f17e9207f00551c0c6d6a521ce95a77c8a334e8d4a2ba56eea93c87785",
+  "preserved_failed_V3_native_author_log_sha256": "56fffe39738c72e96661503255a30c79a0f28749775262454329055b08d28f81",
+  "preserved_source_only_geometry_proof_sha256": "37898d578a786e39e1c364881b651c5bba78d9cba3f658c26e8692afc3395d55",
+  "exact_V1_neutral_master": "a94f438b07a973c348087347268a35e6f1f525c4e4750b00e6bee9b236688e5d",
+  "exact_V1_neutral_author_receipt": "87be691c0d69f432b433b86895383626e5a9bd63ac95cd5b6292deef6f9331be",
+  "exact_V1_neutral_independent_reopen": "44e7cba16a12b22388fb1c9198192e17e58a988ebe3ea58c6be228c456c7ff90",
+  "geometry_delta_from_V3": "None beyond selecting observed extant mesh datablocks for the additional pod actors, and revision wording. No nonexistent plant mesh reconstructed.",
+  "exact_offline_binary_actor_data_pointer_resolutions": 190,
+  "exact_original_pairs": 95,
+  "exact_extant_green_dry_mesh_pairs": [
+    {
+      "green_mesh": "Green actual legume 0",
+      "dry_mesh": "Dry actual legume 0",
+      "original_axis_count": 47
+    },
+    {
+      "green_mesh": "Green actual legume 1",
+      "dry_mesh": "Dry actual legume 1",
+      "original_axis_count": 48
+    }
+  ],
+  "same_stock_official_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "same_guard_sha256": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd",
+  "same_limits": "4 threads; 7 GiB virtual memory; 155 seconds + 9 second kill; no network or autoexec; one root-approved native author-only slot",
+  "native_state": "Not executed. Prior attempt remains intact. Fresh separate V3.1 native source output, if later approved."
+}

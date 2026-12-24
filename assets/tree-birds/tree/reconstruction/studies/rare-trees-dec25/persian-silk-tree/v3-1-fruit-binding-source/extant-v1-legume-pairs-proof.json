@@ -1,0 +1,1262 @@
+{
+  "neutral_original_master_sha256": "a94f438b07a973c348087347268a35e6f1f525c4e4750b00e6bee9b236688e5d",
+  "neutral_original_author_receipt_sha256": "87be691c0d69f432b433b86895383626e5a9bd63ac95cd5b6292deef6f9331be",
+  "neutral_original_native_reopen_receipt_sha256": "44e7cba16a12b22388fb1c9198192e17e58a988ebe3ea58c6be228c456c7ff90",
+  "source_v3_sha256": "3fd4f5f17e9207f00551c0c6d6a521ce95a77c8a334e8d4a2ba56eea93c87785",
+  "source_v3_1_sha256": "6f0d0302f57f6b675b2390539594602a06234c1c8ab4dc1799d83aae2e8b034d",
+  "exact_sdna_raw_sha256": "26245ba53e256375178f5cd806cdcfdbed9a3b1d40e3a5f7f525afefd6eeceaa",
+  "pinned_snda_parser_source_sha256": "61a3504c9c7993f60575acdd2b97cc4e53561f817b9f33888d6d112e3e1c478d",
+  "native_object_mesh_pointer_resolution_count": 190,
+  "verified_original_axis_pairs": 95,
+  "surviving_actual_pairs": [
+    {
+      "green_mesh": "Green actual legume 0",
+      "dry_mesh": "Dry actual legume 0",
+      "original_axis_count": 47
+    },
+    {
+      "green_mesh": "Green actual legume 1",
+      "dry_mesh": "Dry actual legume 1",
+      "original_axis_count": 48
+    }
+  ],
+  "per_axis_original_actor_to_extant_mesh_evidence": [
+    {
+      "original_axis": 9,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 009",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 009",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 16,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 016",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 016",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 17,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 017",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 017",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 25,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 025",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 025",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 32,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 032",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 032",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 33,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 033",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 033",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 40,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 040",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 040",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 41,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 041",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 041",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 48,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 048",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 048",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 49,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 049",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 049",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 56,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 056",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 056",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 57,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 057",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 057",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 64,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 064",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 064",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 65,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 065",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 065",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 73,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 073",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 073",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 80,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 080",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 080",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 88,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 088",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 088",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 89,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 089",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 089",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 96,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 096",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 096",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 97,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 097",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 097",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 104,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 104",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 104",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 105,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 105",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 105",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 112,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 112",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 112",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 113,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 113",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 113",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 120,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 120",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 120",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 121,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 121",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 121",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 128,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 128",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 128",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 129,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 129",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 129",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 136,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 136",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 136",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 137,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 137",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 137",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 144,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 144",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 144",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 145,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 145",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 145",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 152,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 152",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 152",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 153,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 153",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 153",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 168,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 168",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 168",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 169,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 169",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 169",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 176,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 176",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 176",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 177,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 177",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 177",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 184,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 184",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 184",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 185,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 185",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 185",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 192,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 192",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 192",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 193,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 193",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 193",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 200,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 200",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 200",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 208,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 208",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 208",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 209,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 209",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 209",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 216,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 216",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 216",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 217,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 217",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 217",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 224,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 224",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 224",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 225,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 225",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 225",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 233,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 233",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 233",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 240,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 240",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 240",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 241,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 241",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 241",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 248,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 248",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 248",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 249,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 249",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 249",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 256,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 256",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 256",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 257,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 257",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 257",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 272,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 272",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 272",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 280,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 280",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 280",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 281,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 281",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 281",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 288,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 288",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 288",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 289,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 289",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 289",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 296,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 296",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 296",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 297,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 297",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 297",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 304,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 304",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 304",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 305,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 305",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 305",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 313,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 313",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 313",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 320,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 320",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 320",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 321,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 321",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 321",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 328,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 328",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 328",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 329,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 329",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 329",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 336,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 336",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 336",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 337,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 337",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 337",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 344,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 344",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 344",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 352,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 352",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 352",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 353,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 353",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 353",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 360,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 360",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 360",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 361,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 361",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 361",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 368,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 368",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 368",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 369,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 369",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 369",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 384,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 384",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 384",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 385,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 385",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 385",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 392,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 392",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 392",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 393,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 393",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 393",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 400,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 400",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 400",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 401,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 401",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 401",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 409,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 409",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 409",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 416,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 416",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 416",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 417,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 417",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 417",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 424,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 424",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 424",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 425,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 425",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 425",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 432,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 432",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 432",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 433,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 433",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 433",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 440,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 440",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 440",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    },
+    {
+      "original_axis": 441,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 441",
+        "extant_mesh_datablock": "Green actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 441",
+        "extant_mesh_datablock": "Dry actual legume 1",
+        "native_pod_length_m": 0.15162492507760503
+      }
+    },
+    {
+      "original_axis": 448,
+      "green": {
+        "original_native_actor": "Growing flat legume • axis 448",
+        "extant_mesh_datablock": "Green actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      },
+      "dry": {
+        "original_native_actor": "Dry retained flat legume • axis 448",
+        "extant_mesh_datablock": "Dry actual legume 0",
+        "native_pod_length_m": 0.13449796687399423
+      }
+    }
+  ],
+  "source_change_is_pair_lookup_and_revision_wording_only": true,
+  "scope": "Offline BHead/SDNA pointer resolution for all actual named original native V1 fruit actors, not Blender execution or a V3.1 rendering. Original native mesh anatomy remains exact; missing or unused nominal templates are never invented or reconstructed. No scene save."
+}
