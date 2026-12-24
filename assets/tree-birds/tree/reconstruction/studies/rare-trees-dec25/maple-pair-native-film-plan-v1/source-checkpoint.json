@@ -1,0 +1,30 @@
+{
+  "scope": "source-only next two-species native film queue; no author/render/media job launched",
+  "paths": [
+    {
+      "path": "README.md",
+      "bytes": 2657,
+      "sha256": "9537021909af44fcc93b3b223f296d4bb23acb64a48df5a17f9d148e8dd1355f"
+    },
+    {
+      "path": "film-plan.json",
+      "bytes": 51695,
+      "sha256": "ec40821bff8f3d210d34e9e1764be72d3989232a984b3002dc436dddcb6cbd80"
+    },
+    {
+      "path": "render_slice.py",
+      "bytes": 3601,
+      "sha256": "0947d0963ac34d2c7c79e3afffc2a731602123d2eafceb6fa215b74ada29fcf3"
+    },
+    {
+      "path": "assemble_verified_film.py",
+      "bytes": 3719,
+      "sha256": "3990e454e6f7fe20db39dc5a6632b44d2b398ec555a1813b69631f6e8691ec47"
+    },
+    {
+      "path": "guarded_one_slot.sh",
+      "bytes": 4549,
+      "sha256": "b9240f863ad6c372801c5d7faede78cdc4754de57aed55944b15874756cbc657"
+    }
+  ]
+}

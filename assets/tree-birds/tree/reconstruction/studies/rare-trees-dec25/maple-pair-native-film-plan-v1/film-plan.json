@@ -1,0 +1,1862 @@
+{
+  "state": "SOURCE-ONLY; no film or frame render has started",
+  "output_kind": "Direct native Blender image per exposure, never tweened, duplicated, generated via image model or substituted",
+  "renderer": "Blender 4.3.2 Cycles CPU, existing editable source, autoexec disabled",
+  "age_hour_day_preserved": true,
+  "profile_camera": "Profile \u00b7 same root in the whole portrait",
+  "species": {
+    "spruce": {
+      "label": "Colorado Blue Spruce",
+      "scientific": "Picea pungens",
+      "slug": "colorado-blue-spruce",
+      "native_file": "Colorado-Blue-Spruce-Native-B.blend",
+      "native_clean_folder": "clean-derivative-b",
+      "native_clean_sha": "87c320bf73be026e9f8f0e2ef68d13020a186b5a78de0599a4345ba7d9e49415",
+      "native_clean_bytes": 12192085,
+      "source_manifest": "3a0e439e96cae1c76f892459e850a5e2f6a0c855f6d315587e0fe995b00b057b",
+      "cycle": "green evergreen needles year-round, spring strobili and maturing pendulous cones; no invented bare winter"
+    },
+    "eucalyptus": {
+      "label": "Rainbow Eucalyptus",
+      "scientific": "Eucalyptus deglupta",
+      "slug": "rainbow-eucalyptus",
+      "native_file": "Rainbow-Eucalyptus-Native-C.blend",
+      "native_clean_folder": "clean-derivative-c",
+      "native_clean_sha": "cb2d78413805c6b73294894d7101178db5d3e6d20c4b4ee683fdaecdbcc81854",
+      "native_clean_bytes": 4892548,
+      "source_manifest": "b2c647654524b3031780f252d009b825d74e1a1c49fbd07566b0070906ed4a51",
+      "cycle": "tropical evergreen foliage, local wet/less-wet renewal, asynchronous peeling bark, minute flowers and capsules; no invented seasonal leaf drop"
+    }
+  },
+  "plans": {
+    "pilot": {
+      "width": 216,
+      "height": 416,
+      "cycles_samples": 6,
+      "frames": [
+        {
+          "index": 0,
+          "source_frame": 1,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 1,
+          "source_frame": 43,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 2,
+          "source_frame": 85,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 3,
+          "source_frame": 135,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 4,
+          "source_frame": 241,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 5,
+          "source_frame": 338,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 6,
+          "source_frame": 423,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 7,
+          "source_frame": 506,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 8,
+          "source_frame": 593,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 9,
+          "source_frame": 696,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        }
+      ],
+      "purpose": "Review raw native wide framing at ten actual source states and time representative render cost; not a film or proof of artistic acceptance."
+    },
+    "full": {
+      "width": 324,
+      "height": 624,
+      "cycles_samples": 12,
+      "fps": 16,
+      "duration_seconds": 18.0,
+      "frames": [
+        {
+          "index": 0,
+          "source_frame": 1,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 1,
+          "source_frame": 3,
+          "source_subframe_numerator": 121,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 2,
+          "source_frame": 5,
+          "source_subframe_numerator": 242,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 3,
+          "source_frame": 8,
+          "source_subframe_numerator": 76,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 4,
+          "source_frame": 10,
+          "source_subframe_numerator": 197,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 5,
+          "source_frame": 13,
+          "source_subframe_numerator": 31,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 6,
+          "source_frame": 15,
+          "source_subframe_numerator": 152,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 7,
+          "source_frame": 17,
+          "source_subframe_numerator": 39,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 8,
+          "source_frame": 20,
+          "source_subframe_numerator": 107,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 9,
+          "source_frame": 22,
+          "source_subframe_numerator": 228,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 10,
+          "source_frame": 25,
+          "source_subframe_numerator": 62,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 11,
+          "source_frame": 27,
+          "source_subframe_numerator": 183,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 12,
+          "source_frame": 30,
+          "source_subframe_numerator": 17,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 13,
+          "source_frame": 32,
+          "source_subframe_numerator": 138,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 14,
+          "source_frame": 34,
+          "source_subframe_numerator": 37,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 15,
+          "source_frame": 37,
+          "source_subframe_numerator": 93,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 16,
+          "source_frame": 39,
+          "source_subframe_numerator": 214,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 17,
+          "source_frame": 42,
+          "source_subframe_numerator": 48,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 18,
+          "source_frame": 44,
+          "source_subframe_numerator": 169,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 19,
+          "source_frame": 47,
+          "source_subframe_numerator": 3,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 20,
+          "source_frame": 49,
+          "source_subframe_numerator": 124,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 21,
+          "source_frame": 51,
+          "source_subframe_numerator": 35,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 22,
+          "source_frame": 54,
+          "source_subframe_numerator": 79,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 23,
+          "source_frame": 56,
+          "source_subframe_numerator": 200,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 24,
+          "source_frame": 59,
+          "source_subframe_numerator": 34,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 25,
+          "source_frame": 61,
+          "source_subframe_numerator": 155,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 26,
+          "source_frame": 63,
+          "source_subframe_numerator": 276,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 27,
+          "source_frame": 66,
+          "source_subframe_numerator": 110,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 28,
+          "source_frame": 68,
+          "source_subframe_numerator": 33,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 29,
+          "source_frame": 71,
+          "source_subframe_numerator": 65,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 30,
+          "source_frame": 73,
+          "source_subframe_numerator": 186,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 31,
+          "source_frame": 76,
+          "source_subframe_numerator": 20,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 32,
+          "source_frame": 78,
+          "source_subframe_numerator": 141,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 33,
+          "source_frame": 80,
+          "source_subframe_numerator": 262,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 34,
+          "source_frame": 83,
+          "source_subframe_numerator": 96,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 35,
+          "source_frame": 85,
+          "source_subframe_numerator": 31,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 36,
+          "source_frame": 88,
+          "source_subframe_numerator": 51,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 37,
+          "source_frame": 90,
+          "source_subframe_numerator": 172,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 38,
+          "source_frame": 93,
+          "source_subframe_numerator": 6,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 39,
+          "source_frame": 95,
+          "source_subframe_numerator": 127,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 40,
+          "source_frame": 97,
+          "source_subframe_numerator": 248,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 41,
+          "source_frame": 100,
+          "source_subframe_numerator": 2,
+          "source_subframe_denominator": 7
+        },
+        {
+          "index": 42,
+          "source_frame": 102,
+          "source_subframe_numerator": 29,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 43,
+          "source_frame": 105,
+          "source_subframe_numerator": 37,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 44,
+          "source_frame": 107,
+          "source_subframe_numerator": 158,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 45,
+          "source_frame": 109,
+          "source_subframe_numerator": 279,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 46,
+          "source_frame": 112,
+          "source_subframe_numerator": 113,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 47,
+          "source_frame": 114,
+          "source_subframe_numerator": 234,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 48,
+          "source_frame": 117,
+          "source_subframe_numerator": 68,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 49,
+          "source_frame": 119,
+          "source_subframe_numerator": 27,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 50,
+          "source_frame": 122,
+          "source_subframe_numerator": 23,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 51,
+          "source_frame": 124,
+          "source_subframe_numerator": 144,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 52,
+          "source_frame": 126,
+          "source_subframe_numerator": 265,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 53,
+          "source_frame": 129,
+          "source_subframe_numerator": 99,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 54,
+          "source_frame": 131,
+          "source_subframe_numerator": 220,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 55,
+          "source_frame": 134,
+          "source_subframe_numerator": 54,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 56,
+          "source_frame": 136,
+          "source_subframe_numerator": 25,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 57,
+          "source_frame": 139,
+          "source_subframe_numerator": 9,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 58,
+          "source_frame": 141,
+          "source_subframe_numerator": 130,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 59,
+          "source_frame": 143,
+          "source_subframe_numerator": 251,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 60,
+          "source_frame": 146,
+          "source_subframe_numerator": 85,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 61,
+          "source_frame": 148,
+          "source_subframe_numerator": 206,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 62,
+          "source_frame": 151,
+          "source_subframe_numerator": 40,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 63,
+          "source_frame": 153,
+          "source_subframe_numerator": 23,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 64,
+          "source_frame": 155,
+          "source_subframe_numerator": 282,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 65,
+          "source_frame": 158,
+          "source_subframe_numerator": 116,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 66,
+          "source_frame": 160,
+          "source_subframe_numerator": 237,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 67,
+          "source_frame": 163,
+          "source_subframe_numerator": 71,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 68,
+          "source_frame": 165,
+          "source_subframe_numerator": 192,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 69,
+          "source_frame": 168,
+          "source_subframe_numerator": 26,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 70,
+          "source_frame": 170,
+          "source_subframe_numerator": 21,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 71,
+          "source_frame": 172,
+          "source_subframe_numerator": 268,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 72,
+          "source_frame": 175,
+          "source_subframe_numerator": 102,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 73,
+          "source_frame": 177,
+          "source_subframe_numerator": 223,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 74,
+          "source_frame": 180,
+          "source_subframe_numerator": 57,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 75,
+          "source_frame": 182,
+          "source_subframe_numerator": 178,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 76,
+          "source_frame": 185,
+          "source_subframe_numerator": 12,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 77,
+          "source_frame": 187,
+          "source_subframe_numerator": 19,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 78,
+          "source_frame": 189,
+          "source_subframe_numerator": 254,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 79,
+          "source_frame": 192,
+          "source_subframe_numerator": 88,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 80,
+          "source_frame": 194,
+          "source_subframe_numerator": 209,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 81,
+          "source_frame": 197,
+          "source_subframe_numerator": 43,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 82,
+          "source_frame": 199,
+          "source_subframe_numerator": 4,
+          "source_subframe_denominator": 7
+        },
+        {
+          "index": 83,
+          "source_frame": 201,
+          "source_subframe_numerator": 285,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 84,
+          "source_frame": 204,
+          "source_subframe_numerator": 17,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 85,
+          "source_frame": 206,
+          "source_subframe_numerator": 240,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 86,
+          "source_frame": 209,
+          "source_subframe_numerator": 74,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 87,
+          "source_frame": 211,
+          "source_subframe_numerator": 195,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 88,
+          "source_frame": 214,
+          "source_subframe_numerator": 29,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 89,
+          "source_frame": 216,
+          "source_subframe_numerator": 150,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 90,
+          "source_frame": 218,
+          "source_subframe_numerator": 271,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 91,
+          "source_frame": 221,
+          "source_subframe_numerator": 15,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 92,
+          "source_frame": 223,
+          "source_subframe_numerator": 226,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 93,
+          "source_frame": 226,
+          "source_subframe_numerator": 60,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 94,
+          "source_frame": 228,
+          "source_subframe_numerator": 181,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 95,
+          "source_frame": 231,
+          "source_subframe_numerator": 15,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 96,
+          "source_frame": 233,
+          "source_subframe_numerator": 136,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 97,
+          "source_frame": 235,
+          "source_subframe_numerator": 257,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 98,
+          "source_frame": 238,
+          "source_subframe_numerator": 13,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 99,
+          "source_frame": 240,
+          "source_subframe_numerator": 212,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 100,
+          "source_frame": 243,
+          "source_subframe_numerator": 46,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 101,
+          "source_frame": 245,
+          "source_subframe_numerator": 167,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 102,
+          "source_frame": 248,
+          "source_subframe_numerator": 1,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 103,
+          "source_frame": 250,
+          "source_subframe_numerator": 122,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 104,
+          "source_frame": 252,
+          "source_subframe_numerator": 243,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 105,
+          "source_frame": 255,
+          "source_subframe_numerator": 11,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 106,
+          "source_frame": 257,
+          "source_subframe_numerator": 198,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 107,
+          "source_frame": 260,
+          "source_subframe_numerator": 32,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 108,
+          "source_frame": 262,
+          "source_subframe_numerator": 153,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 109,
+          "source_frame": 264,
+          "source_subframe_numerator": 274,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 110,
+          "source_frame": 267,
+          "source_subframe_numerator": 108,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 111,
+          "source_frame": 269,
+          "source_subframe_numerator": 229,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 112,
+          "source_frame": 272,
+          "source_subframe_numerator": 9,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 113,
+          "source_frame": 274,
+          "source_subframe_numerator": 184,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 114,
+          "source_frame": 277,
+          "source_subframe_numerator": 18,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 115,
+          "source_frame": 279,
+          "source_subframe_numerator": 139,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 116,
+          "source_frame": 281,
+          "source_subframe_numerator": 260,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 117,
+          "source_frame": 284,
+          "source_subframe_numerator": 94,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 118,
+          "source_frame": 286,
+          "source_subframe_numerator": 215,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 119,
+          "source_frame": 289,
+          "source_subframe_numerator": 7,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 120,
+          "source_frame": 291,
+          "source_subframe_numerator": 170,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 121,
+          "source_frame": 294,
+          "source_subframe_numerator": 4,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 122,
+          "source_frame": 296,
+          "source_subframe_numerator": 125,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 123,
+          "source_frame": 298,
+          "source_subframe_numerator": 6,
+          "source_subframe_denominator": 7
+        },
+        {
+          "index": 124,
+          "source_frame": 301,
+          "source_subframe_numerator": 80,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 125,
+          "source_frame": 303,
+          "source_subframe_numerator": 201,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 126,
+          "source_frame": 306,
+          "source_subframe_numerator": 5,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 127,
+          "source_frame": 308,
+          "source_subframe_numerator": 156,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 128,
+          "source_frame": 310,
+          "source_subframe_numerator": 277,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 129,
+          "source_frame": 313,
+          "source_subframe_numerator": 111,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 130,
+          "source_frame": 315,
+          "source_subframe_numerator": 232,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 131,
+          "source_frame": 318,
+          "source_subframe_numerator": 66,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 132,
+          "source_frame": 320,
+          "source_subframe_numerator": 187,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 133,
+          "source_frame": 323,
+          "source_subframe_numerator": 3,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 134,
+          "source_frame": 325,
+          "source_subframe_numerator": 142,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 135,
+          "source_frame": 327,
+          "source_subframe_numerator": 263,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 136,
+          "source_frame": 330,
+          "source_subframe_numerator": 97,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 137,
+          "source_frame": 332,
+          "source_subframe_numerator": 218,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 138,
+          "source_frame": 335,
+          "source_subframe_numerator": 52,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 139,
+          "source_frame": 337,
+          "source_subframe_numerator": 173,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 140,
+          "source_frame": 340,
+          "source_subframe_numerator": 1,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 141,
+          "source_frame": 342,
+          "source_subframe_numerator": 128,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 142,
+          "source_frame": 344,
+          "source_subframe_numerator": 249,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 143,
+          "source_frame": 347,
+          "source_subframe_numerator": 83,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 144,
+          "source_frame": 349,
+          "source_subframe_numerator": 204,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 145,
+          "source_frame": 352,
+          "source_subframe_numerator": 38,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 146,
+          "source_frame": 354,
+          "source_subframe_numerator": 159,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 147,
+          "source_frame": 356,
+          "source_subframe_numerator": 40,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 148,
+          "source_frame": 359,
+          "source_subframe_numerator": 114,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 149,
+          "source_frame": 361,
+          "source_subframe_numerator": 235,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 150,
+          "source_frame": 364,
+          "source_subframe_numerator": 69,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 151,
+          "source_frame": 366,
+          "source_subframe_numerator": 190,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 152,
+          "source_frame": 369,
+          "source_subframe_numerator": 24,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 153,
+          "source_frame": 371,
+          "source_subframe_numerator": 145,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 154,
+          "source_frame": 373,
+          "source_subframe_numerator": 38,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 155,
+          "source_frame": 376,
+          "source_subframe_numerator": 100,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 156,
+          "source_frame": 378,
+          "source_subframe_numerator": 221,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 157,
+          "source_frame": 381,
+          "source_subframe_numerator": 55,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 158,
+          "source_frame": 383,
+          "source_subframe_numerator": 176,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 159,
+          "source_frame": 386,
+          "source_subframe_numerator": 10,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 160,
+          "source_frame": 388,
+          "source_subframe_numerator": 131,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 161,
+          "source_frame": 390,
+          "source_subframe_numerator": 36,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 162,
+          "source_frame": 393,
+          "source_subframe_numerator": 86,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 163,
+          "source_frame": 395,
+          "source_subframe_numerator": 207,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 164,
+          "source_frame": 398,
+          "source_subframe_numerator": 1,
+          "source_subframe_denominator": 7
+        },
+        {
+          "index": 165,
+          "source_frame": 400,
+          "source_subframe_numerator": 162,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 166,
+          "source_frame": 402,
+          "source_subframe_numerator": 283,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 167,
+          "source_frame": 405,
+          "source_subframe_numerator": 117,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 168,
+          "source_frame": 407,
+          "source_subframe_numerator": 34,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 169,
+          "source_frame": 410,
+          "source_subframe_numerator": 72,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 170,
+          "source_frame": 412,
+          "source_subframe_numerator": 193,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 171,
+          "source_frame": 415,
+          "source_subframe_numerator": 27,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 172,
+          "source_frame": 417,
+          "source_subframe_numerator": 148,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 173,
+          "source_frame": 419,
+          "source_subframe_numerator": 269,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 174,
+          "source_frame": 422,
+          "source_subframe_numerator": 103,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 175,
+          "source_frame": 424,
+          "source_subframe_numerator": 32,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 176,
+          "source_frame": 427,
+          "source_subframe_numerator": 58,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 177,
+          "source_frame": 429,
+          "source_subframe_numerator": 179,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 178,
+          "source_frame": 432,
+          "source_subframe_numerator": 13,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 179,
+          "source_frame": 434,
+          "source_subframe_numerator": 134,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 180,
+          "source_frame": 436,
+          "source_subframe_numerator": 255,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 181,
+          "source_frame": 439,
+          "source_subframe_numerator": 89,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 182,
+          "source_frame": 441,
+          "source_subframe_numerator": 30,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 183,
+          "source_frame": 444,
+          "source_subframe_numerator": 44,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 184,
+          "source_frame": 446,
+          "source_subframe_numerator": 165,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 185,
+          "source_frame": 448,
+          "source_subframe_numerator": 286,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 186,
+          "source_frame": 451,
+          "source_subframe_numerator": 120,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 187,
+          "source_frame": 453,
+          "source_subframe_numerator": 241,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 188,
+          "source_frame": 456,
+          "source_subframe_numerator": 75,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 189,
+          "source_frame": 458,
+          "source_subframe_numerator": 28,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 190,
+          "source_frame": 461,
+          "source_subframe_numerator": 30,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 191,
+          "source_frame": 463,
+          "source_subframe_numerator": 151,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 192,
+          "source_frame": 465,
+          "source_subframe_numerator": 272,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 193,
+          "source_frame": 468,
+          "source_subframe_numerator": 106,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 194,
+          "source_frame": 470,
+          "source_subframe_numerator": 227,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 195,
+          "source_frame": 473,
+          "source_subframe_numerator": 61,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 196,
+          "source_frame": 475,
+          "source_subframe_numerator": 26,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 197,
+          "source_frame": 478,
+          "source_subframe_numerator": 16,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 198,
+          "source_frame": 480,
+          "source_subframe_numerator": 137,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 199,
+          "source_frame": 482,
+          "source_subframe_numerator": 258,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 200,
+          "source_frame": 485,
+          "source_subframe_numerator": 92,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 201,
+          "source_frame": 487,
+          "source_subframe_numerator": 213,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 202,
+          "source_frame": 490,
+          "source_subframe_numerator": 47,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 203,
+          "source_frame": 492,
+          "source_subframe_numerator": 24,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 204,
+          "source_frame": 495,
+          "source_subframe_numerator": 2,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 205,
+          "source_frame": 497,
+          "source_subframe_numerator": 3,
+          "source_subframe_denominator": 7
+        },
+        {
+          "index": 206,
+          "source_frame": 499,
+          "source_subframe_numerator": 244,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 207,
+          "source_frame": 502,
+          "source_subframe_numerator": 78,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 208,
+          "source_frame": 504,
+          "source_subframe_numerator": 199,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 209,
+          "source_frame": 507,
+          "source_subframe_numerator": 33,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 210,
+          "source_frame": 509,
+          "source_subframe_numerator": 22,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 211,
+          "source_frame": 511,
+          "source_subframe_numerator": 275,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 212,
+          "source_frame": 514,
+          "source_subframe_numerator": 109,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 213,
+          "source_frame": 516,
+          "source_subframe_numerator": 230,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 214,
+          "source_frame": 519,
+          "source_subframe_numerator": 64,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 215,
+          "source_frame": 521,
+          "source_subframe_numerator": 185,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 216,
+          "source_frame": 524,
+          "source_subframe_numerator": 19,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 217,
+          "source_frame": 526,
+          "source_subframe_numerator": 20,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 218,
+          "source_frame": 528,
+          "source_subframe_numerator": 261,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 219,
+          "source_frame": 531,
+          "source_subframe_numerator": 95,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 220,
+          "source_frame": 533,
+          "source_subframe_numerator": 216,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 221,
+          "source_frame": 536,
+          "source_subframe_numerator": 50,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 222,
+          "source_frame": 538,
+          "source_subframe_numerator": 171,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 223,
+          "source_frame": 541,
+          "source_subframe_numerator": 5,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 224,
+          "source_frame": 543,
+          "source_subframe_numerator": 18,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 225,
+          "source_frame": 545,
+          "source_subframe_numerator": 247,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 226,
+          "source_frame": 548,
+          "source_subframe_numerator": 81,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 227,
+          "source_frame": 550,
+          "source_subframe_numerator": 202,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 228,
+          "source_frame": 553,
+          "source_subframe_numerator": 36,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 229,
+          "source_frame": 555,
+          "source_subframe_numerator": 157,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 230,
+          "source_frame": 557,
+          "source_subframe_numerator": 278,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 231,
+          "source_frame": 560,
+          "source_subframe_numerator": 16,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 232,
+          "source_frame": 562,
+          "source_subframe_numerator": 233,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 233,
+          "source_frame": 565,
+          "source_subframe_numerator": 67,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 234,
+          "source_frame": 567,
+          "source_subframe_numerator": 188,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 235,
+          "source_frame": 570,
+          "source_subframe_numerator": 22,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 236,
+          "source_frame": 572,
+          "source_subframe_numerator": 143,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 237,
+          "source_frame": 574,
+          "source_subframe_numerator": 264,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 238,
+          "source_frame": 577,
+          "source_subframe_numerator": 14,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 239,
+          "source_frame": 579,
+          "source_subframe_numerator": 219,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 240,
+          "source_frame": 582,
+          "source_subframe_numerator": 53,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 241,
+          "source_frame": 584,
+          "source_subframe_numerator": 174,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 242,
+          "source_frame": 587,
+          "source_subframe_numerator": 8,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 243,
+          "source_frame": 589,
+          "source_subframe_numerator": 129,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 244,
+          "source_frame": 591,
+          "source_subframe_numerator": 250,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 245,
+          "source_frame": 594,
+          "source_subframe_numerator": 12,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 246,
+          "source_frame": 596,
+          "source_subframe_numerator": 5,
+          "source_subframe_denominator": 7
+        },
+        {
+          "index": 247,
+          "source_frame": 599,
+          "source_subframe_numerator": 39,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 248,
+          "source_frame": 601,
+          "source_subframe_numerator": 160,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 249,
+          "source_frame": 603,
+          "source_subframe_numerator": 281,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 250,
+          "source_frame": 606,
+          "source_subframe_numerator": 115,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 251,
+          "source_frame": 608,
+          "source_subframe_numerator": 236,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 252,
+          "source_frame": 611,
+          "source_subframe_numerator": 10,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 253,
+          "source_frame": 613,
+          "source_subframe_numerator": 191,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 254,
+          "source_frame": 616,
+          "source_subframe_numerator": 25,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 255,
+          "source_frame": 618,
+          "source_subframe_numerator": 146,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 256,
+          "source_frame": 620,
+          "source_subframe_numerator": 267,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 257,
+          "source_frame": 623,
+          "source_subframe_numerator": 101,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 258,
+          "source_frame": 625,
+          "source_subframe_numerator": 222,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 259,
+          "source_frame": 628,
+          "source_subframe_numerator": 8,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 260,
+          "source_frame": 630,
+          "source_subframe_numerator": 177,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 261,
+          "source_frame": 633,
+          "source_subframe_numerator": 11,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 262,
+          "source_frame": 635,
+          "source_subframe_numerator": 132,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 263,
+          "source_frame": 637,
+          "source_subframe_numerator": 253,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 264,
+          "source_frame": 640,
+          "source_subframe_numerator": 87,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 265,
+          "source_frame": 642,
+          "source_subframe_numerator": 208,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 266,
+          "source_frame": 645,
+          "source_subframe_numerator": 6,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 267,
+          "source_frame": 647,
+          "source_subframe_numerator": 163,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 268,
+          "source_frame": 649,
+          "source_subframe_numerator": 284,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 269,
+          "source_frame": 652,
+          "source_subframe_numerator": 118,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 270,
+          "source_frame": 654,
+          "source_subframe_numerator": 239,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 271,
+          "source_frame": 657,
+          "source_subframe_numerator": 73,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 272,
+          "source_frame": 659,
+          "source_subframe_numerator": 194,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 273,
+          "source_frame": 662,
+          "source_subframe_numerator": 4,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 274,
+          "source_frame": 664,
+          "source_subframe_numerator": 149,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 275,
+          "source_frame": 666,
+          "source_subframe_numerator": 270,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 276,
+          "source_frame": 669,
+          "source_subframe_numerator": 104,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 277,
+          "source_frame": 671,
+          "source_subframe_numerator": 225,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 278,
+          "source_frame": 674,
+          "source_subframe_numerator": 59,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 279,
+          "source_frame": 676,
+          "source_subframe_numerator": 180,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 280,
+          "source_frame": 679,
+          "source_subframe_numerator": 2,
+          "source_subframe_denominator": 41
+        },
+        {
+          "index": 281,
+          "source_frame": 681,
+          "source_subframe_numerator": 135,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 282,
+          "source_frame": 683,
+          "source_subframe_numerator": 256,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 283,
+          "source_frame": 686,
+          "source_subframe_numerator": 90,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 284,
+          "source_frame": 688,
+          "source_subframe_numerator": 211,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 285,
+          "source_frame": 691,
+          "source_subframe_numerator": 45,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 286,
+          "source_frame": 693,
+          "source_subframe_numerator": 166,
+          "source_subframe_denominator": 287
+        },
+        {
+          "index": 287,
+          "source_frame": 696,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        }
+      ],
+      "purpose": "Complete original native profile timeline with exact first and last source frame. Every exposure is an independently evaluated native Blender subframe. No output interpolation or held stills. Silent MP4."
+    }
+  },
+  "render_slots": {
+    "max_exposures_per_slot": 3,
+    "default_wall_seconds": 120,
+    "minimum_memavailable_kib": 4900000,
+    "native_guard": "Existing root-pinned no-network seccomp and resource launcher, shared lock, no autoexec",
+    "must_review_pilot_before_full": true
+  },
+  "phase_markers": [
+    1,
+    43,
+    85,
+    135,
+    185,
+    241,
+    264,
+    338,
+    423,
+    506,
+    593,
+    672,
+    696
+  ],
+  "duration_caveat": "18-second visualization time compressed from 29-second saved Blender timeline; modeled biological years are not real playback duration. Actual frame production and visual acceptance pending."
+}

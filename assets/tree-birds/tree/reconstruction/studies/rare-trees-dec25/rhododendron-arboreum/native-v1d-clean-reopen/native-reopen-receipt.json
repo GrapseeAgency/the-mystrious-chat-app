@@ -1,0 +1,339 @@
+{
+  "taxon": "Rhododendron arboreum Sm.",
+  "sha256": "cc2a02eba4c6c01fd300bd55dd258490c989222eba0fd23baaf0475f17f98501",
+  "axis_count": 803,
+  "organ_prototypes": 49,
+  "prototype_triangles": 675146,
+  "mesh_inventory": {
+    "rhododendron-arboreum | capsule 0": {
+      "vertices": 756,
+      "faces": 765,
+      "triangles": 1404
+    },
+    "rhododendron-arboreum | capsule 1": {
+      "vertices": 756,
+      "faces": 765,
+      "triangles": 1404
+    },
+    "rhododendron-arboreum | capsule 2": {
+      "vertices": 756,
+      "faces": 765,
+      "triangles": 1404
+    },
+    "rhododendron-arboreum | capsule 3": {
+      "vertices": 756,
+      "faces": 765,
+      "triangles": 1404
+    },
+    "rhododendron-arboreum | capsule 4": {
+      "vertices": 756,
+      "faces": 765,
+      "triangles": 1404
+    },
+    "rhododendron-arboreum | capsule 5": {
+      "vertices": 756,
+      "faces": 765,
+      "triangles": 1404
+    },
+    "rhododendron-arboreum | capsule 6": {
+      "vertices": 756,
+      "faces": 765,
+      "triangles": 1404
+    },
+    "rhododendron-arboreum | capsule 7": {
+      "vertices": 756,
+      "faces": 765,
+      "triangles": 1404
+    },
+    "rhododendron-arboreum | flower anatomy 0": {
+      "vertices": 23826,
+      "faces": 23959,
+      "triangles": 45429
+    },
+    "rhododendron-arboreum | flower anatomy 1": {
+      "vertices": 23826,
+      "faces": 23959,
+      "triangles": 45429
+    },
+    "rhododendron-arboreum | flower anatomy 2": {
+      "vertices": 23826,
+      "faces": 23959,
+      "triangles": 45429
+    },
+    "rhododendron-arboreum | flower anatomy 3": {
+      "vertices": 23826,
+      "faces": 23959,
+      "triangles": 45429
+    },
+    "rhododendron-arboreum | flower anatomy 4": {
+      "vertices": 23826,
+      "faces": 23959,
+      "triangles": 45429
+    },
+    "rhododendron-arboreum | flower anatomy 5": {
+      "vertices": 23826,
+      "faces": 23959,
+      "triangles": 45429
+    },
+    "rhododendron-arboreum | flower anatomy 6": {
+      "vertices": 23826,
+      "faces": 23959,
+      "triangles": 45429
+    },
+    "rhododendron-arboreum | flower anatomy 7": {
+      "vertices": 23826,
+      "faces": 23959,
+      "triangles": 45429
+    },
+    "rhododendron-arboreum | flower bud 0": {
+      "vertices": 1518,
+      "faces": 1514,
+      "triangles": 2996
+    },
+    "rhododendron-arboreum | flower bud 1": {
+      "vertices": 1518,
+      "faces": 1514,
+      "triangles": 2996
+    },
+    "rhododendron-arboreum | flower bud 2": {
+      "vertices": 1518,
+      "faces": 1514,
+      "triangles": 2996
+    },
+    "rhododendron-arboreum | flower bud 3": {
+      "vertices": 1518,
+      "faces": 1514,
+      "triangles": 2996
+    },
+    "rhododendron-arboreum | flower bud 4": {
+      "vertices": 1518,
+      "faces": 1514,
+      "triangles": 2996
+    },
+    "rhododendron-arboreum | flower bud 5": {
+      "vertices": 1518,
+      "faces": 1514,
+      "triangles": 2996
+    },
+    "rhododendron-arboreum | flower bud 6": {
+      "vertices": 1518,
+      "faces": 1514,
+      "triangles": 2996
+    },
+    "rhododendron-arboreum | flower bud 7": {
+      "vertices": 1518,
+      "faces": 1514,
+      "triangles": 2996
+    },
+    "rhododendron-arboreum | pioneer leaf 0": {
+      "vertices": 3543,
+      "faces": 3288,
+      "triangles": 6594
+    },
+    "rhododendron-arboreum | pioneer leaf 1": {
+      "vertices": 3607,
+      "faces": 3344,
+      "triangles": 6706
+    },
+    "rhododendron-arboreum | pioneer leaf 2": {
+      "vertices": 3639,
+      "faces": 3372,
+      "triangles": 6762
+    },
+    "rhododendron-arboreum | pioneer leaf 3": {
+      "vertices": 3607,
+      "faces": 3344,
+      "triangles": 6706
+    },
+    "rhododendron-arboreum | pioneer leaf 4": {
+      "vertices": 3607,
+      "faces": 3344,
+      "triangles": 6706
+    },
+    "rhododendron-arboreum | pioneer leaf 5": {
+      "vertices": 3671,
+      "faces": 3400,
+      "triangles": 6818
+    },
+    "rhododendron-arboreum | pioneer leaf 6": {
+      "vertices": 3703,
+      "faces": 3428,
+      "triangles": 6874
+    },
+    "rhododendron-arboreum | pioneer leaf 7": {
+      "vertices": 3543,
+      "faces": 3288,
+      "triangles": 6594
+    },
+    "rhododendron-arboreum | replacement flush 0": {
+      "vertices": 3767,
+      "faces": 3484,
+      "triangles": 6986
+    },
+    "rhododendron-arboreum | replacement flush 1": {
+      "vertices": 3639,
+      "faces": 3372,
+      "triangles": 6762
+    },
+    "rhododendron-arboreum | replacement flush 2": {
+      "vertices": 3671,
+      "faces": 3400,
+      "triangles": 6818
+    },
+    "rhododendron-arboreum | replacement flush 3": {
+      "vertices": 3639,
+      "faces": 3372,
+      "triangles": 6762
+    },
+    "rhododendron-arboreum | replacement flush 4": {
+      "vertices": 3607,
+      "faces": 3344,
+      "triangles": 6706
+    },
+    "rhododendron-arboreum | replacement flush 5": {
+      "vertices": 3639,
+      "faces": 3372,
+      "triangles": 6762
+    },
+    "rhododendron-arboreum | replacement flush 6": {
+      "vertices": 3767,
+      "faces": 3484,
+      "triangles": 6986
+    },
+    "rhododendron-arboreum | replacement flush 7": {
+      "vertices": 3671,
+      "faces": 3400,
+      "triangles": 6818
+    },
+    "rhododendron-arboreum | shoot foliage 0": {
+      "vertices": 10981,
+      "faces": 10170,
+      "triangles": 20402
+    },
+    "rhododendron-arboreum | shoot foliage 1": {
+      "vertices": 8747,
+      "faces": 8090,
+      "triangles": 16230
+    },
+    "rhododendron-arboreum | shoot foliage 2": {
+      "vertices": 12130,
+      "faces": 11238,
+      "triangles": 22544
+    },
+    "rhododendron-arboreum | shoot foliage 3": {
+      "vertices": 9608,
+      "faces": 8906,
+      "triangles": 17868
+    },
+    "rhododendron-arboreum | shoot foliage 4": {
+      "vertices": 12290,
+      "faces": 11378,
+      "triangles": 22824
+    },
+    "rhododendron-arboreum | shoot foliage 5": {
+      "vertices": 8523,
+      "faces": 7894,
+      "triangles": 15838
+    },
+    "rhododendron-arboreum | shoot foliage 6": {
+      "vertices": 12194,
+      "faces": 11294,
+      "triangles": 22656
+    },
+    "rhododendron-arboreum | shoot foliage 7": {
+      "vertices": 12290,
+      "faces": 11378,
+      "triangles": 22824
+    },
+    "Seedling | actual true leaf shells": {
+      "vertices": 3756,
+      "faces": 3472,
+      "triangles": 6968
+    }
+  },
+  "states": {
+    "1": {
+      "trunk_fraction": 0.0430000014603138,
+      "trunk_bevel_depth": 0.009327500127255917,
+      "grown_axes": 0,
+      "evergreen_cohorts": 0,
+      "pioneer_leaves": 0,
+      "open_flowers": 0,
+      "buds": 0,
+      "fruit": 0
+    },
+    "85": {
+      "trunk_fraction": 0.33532002568244934,
+      "trunk_bevel_depth": 0.049683213233947754,
+      "grown_axes": 0,
+      "evergreen_cohorts": 5,
+      "pioneer_leaves": 0,
+      "open_flowers": 0,
+      "buds": 0,
+      "fruit": 0
+    },
+    "180": {
+      "trunk_fraction": 0.6659200191497803,
+      "trunk_bevel_depth": 0.14324375987052917,
+      "grown_axes": 110,
+      "evergreen_cohorts": 4,
+      "pioneer_leaves": 91,
+      "open_flowers": 0,
+      "buds": 0,
+      "fruit": 0
+    },
+    "365": {
+      "trunk_fraction": 1.0,
+      "trunk_bevel_depth": 0.26649999618530273,
+      "grown_axes": 803,
+      "evergreen_cohorts": 531,
+      "pioneer_leaves": 0,
+      "open_flowers": 0,
+      "buds": 122,
+      "fruit": 0
+    },
+    "400": {
+      "trunk_fraction": 1.0,
+      "trunk_bevel_depth": 0.26649999618530273,
+      "grown_axes": 803,
+      "evergreen_cohorts": 541,
+      "pioneer_leaves": 0,
+      "open_flowers": 310,
+      "buds": 55,
+      "fruit": 0
+    },
+    "533": {
+      "trunk_fraction": 1.0,
+      "trunk_bevel_depth": 0.26649999618530273,
+      "grown_axes": 803,
+      "evergreen_cohorts": 541,
+      "pioneer_leaves": 0,
+      "open_flowers": 0,
+      "buds": 0,
+      "fruit": 89
+    },
+    "648": {
+      "trunk_fraction": 1.0,
+      "trunk_bevel_depth": 0.26649999618530273,
+      "grown_axes": 803,
+      "evergreen_cohorts": 541,
+      "pioneer_leaves": 0,
+      "open_flowers": 0,
+      "buds": 310,
+      "fruit": 0
+    },
+    "710": {
+      "trunk_fraction": 1.0,
+      "trunk_bevel_depth": 0.26649999618530273,
+      "grown_axes": 803,
+      "evergreen_cohorts": 541,
+      "pioneer_leaves": 0,
+      "open_flowers": 310,
+      "buds": 0,
+      "fruit": 0
+    }
+  },
+  "camera": "Main fixed root portrait",
+  "editor_native": true,
+  "scope": "native read-only source/animation state; no frame render or app parity"
+}

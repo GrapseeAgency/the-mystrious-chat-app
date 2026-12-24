@@ -1,0 +1,339 @@
+{
+  "taxon": "Camellia japonica L.",
+  "sha256": "d24dd81b6d16ab2447a862d14a99c1610fbc5681a510601d2a754c5d5aafef00",
+  "axis_count": 997,
+  "organ_prototypes": 49,
+  "prototype_triangles": 300924,
+  "mesh_inventory": {
+    "camellia-japonica | capsule 0": {
+      "vertices": 338,
+      "faces": 368,
+      "triangles": 668
+    },
+    "camellia-japonica | capsule 1": {
+      "vertices": 338,
+      "faces": 368,
+      "triangles": 668
+    },
+    "camellia-japonica | capsule 2": {
+      "vertices": 338,
+      "faces": 368,
+      "triangles": 668
+    },
+    "camellia-japonica | capsule 3": {
+      "vertices": 338,
+      "faces": 368,
+      "triangles": 668
+    },
+    "camellia-japonica | capsule 4": {
+      "vertices": 338,
+      "faces": 368,
+      "triangles": 668
+    },
+    "camellia-japonica | capsule 5": {
+      "vertices": 338,
+      "faces": 368,
+      "triangles": 668
+    },
+    "camellia-japonica | capsule 6": {
+      "vertices": 338,
+      "faces": 368,
+      "triangles": 668
+    },
+    "camellia-japonica | capsule 7": {
+      "vertices": 338,
+      "faces": 368,
+      "triangles": 668
+    },
+    "camellia-japonica | flower anatomy 0": {
+      "vertices": 5079,
+      "faces": 5145,
+      "triangles": 9550
+    },
+    "camellia-japonica | flower anatomy 1": {
+      "vertices": 5367,
+      "faces": 5431,
+      "triangles": 10122
+    },
+    "camellia-japonica | flower anatomy 2": {
+      "vertices": 5079,
+      "faces": 5145,
+      "triangles": 9550
+    },
+    "camellia-japonica | flower anatomy 3": {
+      "vertices": 5367,
+      "faces": 5431,
+      "triangles": 10122
+    },
+    "camellia-japonica | flower anatomy 4": {
+      "vertices": 5079,
+      "faces": 5145,
+      "triangles": 9550
+    },
+    "camellia-japonica | flower anatomy 5": {
+      "vertices": 5367,
+      "faces": 5431,
+      "triangles": 10122
+    },
+    "camellia-japonica | flower anatomy 6": {
+      "vertices": 5079,
+      "faces": 5145,
+      "triangles": 9550
+    },
+    "camellia-japonica | flower anatomy 7": {
+      "vertices": 5367,
+      "faces": 5431,
+      "triangles": 10122
+    },
+    "camellia-japonica | flower bud 0": {
+      "vertices": 1100,
+      "faces": 1098,
+      "triangles": 2160
+    },
+    "camellia-japonica | flower bud 1": {
+      "vertices": 1100,
+      "faces": 1098,
+      "triangles": 2160
+    },
+    "camellia-japonica | flower bud 2": {
+      "vertices": 1100,
+      "faces": 1098,
+      "triangles": 2160
+    },
+    "camellia-japonica | flower bud 3": {
+      "vertices": 1100,
+      "faces": 1098,
+      "triangles": 2160
+    },
+    "camellia-japonica | flower bud 4": {
+      "vertices": 1100,
+      "faces": 1098,
+      "triangles": 2160
+    },
+    "camellia-japonica | flower bud 5": {
+      "vertices": 1100,
+      "faces": 1098,
+      "triangles": 2160
+    },
+    "camellia-japonica | flower bud 6": {
+      "vertices": 1100,
+      "faces": 1098,
+      "triangles": 2160
+    },
+    "camellia-japonica | flower bud 7": {
+      "vertices": 1100,
+      "faces": 1098,
+      "triangles": 2160
+    },
+    "camellia-japonica | pioneer leaf 0": {
+      "vertices": 1057,
+      "faces": 1012,
+      "triangles": 2030
+    },
+    "camellia-japonica | pioneer leaf 1": {
+      "vertices": 1057,
+      "faces": 1012,
+      "triangles": 2030
+    },
+    "camellia-japonica | pioneer leaf 2": {
+      "vertices": 993,
+      "faces": 956,
+      "triangles": 1918
+    },
+    "camellia-japonica | pioneer leaf 3": {
+      "vertices": 993,
+      "faces": 956,
+      "triangles": 1918
+    },
+    "camellia-japonica | pioneer leaf 4": {
+      "vertices": 993,
+      "faces": 956,
+      "triangles": 1918
+    },
+    "camellia-japonica | pioneer leaf 5": {
+      "vertices": 993,
+      "faces": 956,
+      "triangles": 1918
+    },
+    "camellia-japonica | pioneer leaf 6": {
+      "vertices": 1057,
+      "faces": 1012,
+      "triangles": 2030
+    },
+    "camellia-japonica | pioneer leaf 7": {
+      "vertices": 993,
+      "faces": 956,
+      "triangles": 1918
+    },
+    "camellia-japonica | replacement flush 0": {
+      "vertices": 3075,
+      "faces": 2952,
+      "triangles": 5922
+    },
+    "camellia-japonica | replacement flush 1": {
+      "vertices": 3011,
+      "faces": 2896,
+      "triangles": 5810
+    },
+    "camellia-japonica | replacement flush 2": {
+      "vertices": 3043,
+      "faces": 2924,
+      "triangles": 5866
+    },
+    "camellia-japonica | replacement flush 3": {
+      "vertices": 3075,
+      "faces": 2952,
+      "triangles": 5922
+    },
+    "camellia-japonica | replacement flush 4": {
+      "vertices": 3043,
+      "faces": 2924,
+      "triangles": 5866
+    },
+    "camellia-japonica | replacement flush 5": {
+      "vertices": 3075,
+      "faces": 2952,
+      "triangles": 5922
+    },
+    "camellia-japonica | replacement flush 6": {
+      "vertices": 3107,
+      "faces": 2980,
+      "triangles": 5978
+    },
+    "camellia-japonica | replacement flush 7": {
+      "vertices": 3139,
+      "faces": 3008,
+      "triangles": 6034
+    },
+    "camellia-japonica | shoot foliage 0": {
+      "vertices": 7207,
+      "faces": 6914,
+      "triangles": 13878
+    },
+    "camellia-japonica | shoot foliage 1": {
+      "vertices": 7143,
+      "faces": 6858,
+      "triangles": 13766
+    },
+    "camellia-japonica | shoot foliage 2": {
+      "vertices": 8136,
+      "faces": 7814,
+      "triangles": 15684
+    },
+    "camellia-japonica | shoot foliage 3": {
+      "vertices": 9385,
+      "faces": 8994,
+      "triangles": 18050
+    },
+    "camellia-japonica | shoot foliage 4": {
+      "vertices": 9129,
+      "faces": 8770,
+      "triangles": 17602
+    },
+    "camellia-japonica | shoot foliage 5": {
+      "vertices": 8264,
+      "faces": 7926,
+      "triangles": 15908
+    },
+    "camellia-japonica | shoot foliage 6": {
+      "vertices": 9321,
+      "faces": 8938,
+      "triangles": 17938
+    },
+    "camellia-japonica | shoot foliage 7": {
+      "vertices": 9193,
+      "faces": 8826,
+      "triangles": 17714
+    },
+    "Seedling | actual true leaf shells": {
+      "vertices": 3160,
+      "faces": 3024,
+      "triangles": 6072
+    }
+  },
+  "states": {
+    "1": {
+      "trunk_fraction": 0.0430000014603138,
+      "trunk_bevel_depth": 0.006142499856650829,
+      "grown_axes": 0,
+      "evergreen_cohorts": 0,
+      "pioneer_leaves": 0,
+      "open_flowers": 0,
+      "buds": 0,
+      "fruit": 0
+    },
+    "85": {
+      "trunk_fraction": 0.33532002568244934,
+      "trunk_bevel_depth": 0.03271821141242981,
+      "grown_axes": 0,
+      "evergreen_cohorts": 5,
+      "pioneer_leaves": 0,
+      "open_flowers": 0,
+      "buds": 0,
+      "fruit": 0
+    },
+    "180": {
+      "trunk_fraction": 0.6659200191497803,
+      "trunk_bevel_depth": 0.09433124959468842,
+      "grown_axes": 227,
+      "evergreen_cohorts": 44,
+      "pioneer_leaves": 143,
+      "open_flowers": 0,
+      "buds": 0,
+      "fruit": 0
+    },
+    "365": {
+      "trunk_fraction": 1.0,
+      "trunk_bevel_depth": 0.17550000548362732,
+      "grown_axes": 997,
+      "evergreen_cohorts": 665,
+      "pioneer_leaves": 0,
+      "open_flowers": 89,
+      "buds": 389,
+      "fruit": 0
+    },
+    "400": {
+      "trunk_fraction": 1.0,
+      "trunk_bevel_depth": 0.17550000548362732,
+      "grown_axes": 997,
+      "evergreen_cohorts": 676,
+      "pioneer_leaves": 0,
+      "open_flowers": 403,
+      "buds": 1,
+      "fruit": 0
+    },
+    "533": {
+      "trunk_fraction": 1.0,
+      "trunk_bevel_depth": 0.17550000548362732,
+      "grown_axes": 997,
+      "evergreen_cohorts": 676,
+      "pioneer_leaves": 0,
+      "open_flowers": 0,
+      "buds": 0,
+      "fruit": 126
+    },
+    "648": {
+      "trunk_fraction": 1.0,
+      "trunk_bevel_depth": 0.17550000548362732,
+      "grown_axes": 997,
+      "evergreen_cohorts": 676,
+      "pioneer_leaves": 0,
+      "open_flowers": 0,
+      "buds": 403,
+      "fruit": 0
+    },
+    "710": {
+      "trunk_fraction": 1.0,
+      "trunk_bevel_depth": 0.17550000548362732,
+      "grown_axes": 997,
+      "evergreen_cohorts": 676,
+      "pioneer_leaves": 0,
+      "open_flowers": 403,
+      "buds": 0,
+      "fruit": 0
+    }
+  },
+  "camera": "Main fixed root portrait",
+  "editor_native": true,
+  "scope": "native read-only source/animation state; no frame render or app parity"
+}
