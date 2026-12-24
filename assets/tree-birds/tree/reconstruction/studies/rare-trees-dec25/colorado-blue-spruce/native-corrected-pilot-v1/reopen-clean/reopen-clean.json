@@ -1,0 +1,38 @@
+{
+  "verified": true,
+  "native_scene": "Colorado Blue Spruce | Low whorls holding their needles",
+  "exact_bytes": 13983592,
+  "sha256": "e42c2a2e423472cce6008f018aabb397787ec5471999b71e177a3f2af235554d",
+  "blender": "4.3.2",
+  "source_plan_species": "Picea pungens",
+  "original_root_axis_id": 0,
+  "persistent_timed_axes": 3110,
+  "stored_organ_seats": 67590,
+  "actual_reproductive_objects": 128,
+  "new_distal_spray_objects": 2558,
+  "explicit_distal_source_templates": 2,
+  "stored_distal_sites": 5488,
+  "isolated_native_observations": [
+    {
+      "frame": 43,
+      "age_years": 2.799999952316284,
+      "active_axes": 35,
+      "measured_visible_leader_height_m": 0.36165279150009155,
+      "worst_supported_axil_gap_m": 1.4930236657970956e-08,
+      "camera_ortho_scale_m": 0.6326936483383179,
+      "active_distal_sites": 2,
+      "actual_template_organs_at_active_sites": 942
+    },
+    {
+      "frame": 241,
+      "age_years": 34.20000076293945,
+      "active_axes": 3061,
+      "measured_visible_leader_height_m": 13.799714088439941,
+      "worst_supported_axil_gap_m": 9.555351461101412e-07,
+      "camera_ortho_scale_m": 19.312149047851562,
+      "active_distal_sites": 5274,
+      "actual_template_organs_at_active_sites": 2463174
+    }
+  ],
+  "film_and_visuals": "NOT RENDERED; this receipt only verifies reopened native author source and support continuity."
+}

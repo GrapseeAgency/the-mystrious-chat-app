@@ -1,0 +1,22 @@
+{
+  "blender": "4.3.2",
+  "decodedCleanSHA256": "938d290e5ae8742ab5e5ba85a45ab6ec394f34502a55b0ee3853c78131665f56",
+  "exactIDAT_SHA256": "30df62fd26b7e469e37be609a4441417e90a43372f72b6b8b77d7d4d75877995",
+  "kind": "beauty",
+  "nativeRawPNG_SHA256": "906ae938a8480c882e2120da59b7c6984042301f46fbcab06be8e7c85358fcbb",
+  "pngSHA256": "9739182d4b53d19e8f6535c44e172217a8ae89ce85a3fe369f0b042e9c079bc4",
+  "privateAuthorSHA256": "b5f1f829bc3e4fb3257cc7b05768638444060085dee85de8751846d0b858d74d",
+  "processRssPeakKiB": 806372,
+  "renderEngine": "Cycles CPU OIDN",
+  "renderedFrame": 347,
+  "resolution": [
+    360,
+    640
+  ],
+  "samples": 16,
+  "shot": "whole",
+  "sourceBytes": 9679198,
+  "sourceSHA256": "78dfb413472d2e9dfabb76b9a226e0c4521643e7ea0db7fcbc55cc153d391bde",
+  "specimen": "Cercis canadensis 'JN2'",
+  "wallSeconds": 16.997
+}

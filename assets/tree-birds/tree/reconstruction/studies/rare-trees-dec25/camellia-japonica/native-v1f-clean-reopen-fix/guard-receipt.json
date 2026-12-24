@@ -1,0 +1,34 @@
+{
+  "species": "camellia-japonica",
+  "mode": "reopen",
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 6.808,
+    "peak_rss_kib": 785400,
+    "min_host_kib": 8814864,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "source_pins": {
+    "animation_plan.py": "56ca5fffe6a9d49fa57dadeb14138421026cae1997d0c47b2d8280181330c5c3",
+    "plant_graph.py": "9f103cdecfee76ecb709f51295ff12d3a366be392dd24257f2aec71f2220e152",
+    "organs.py": "b96291079e257a5f11397f0d6da7323efd6c82ed6255e76aa94e4bed032525c4",
+    "author.py": "57782b671e0eb6a50b0166361e1697b80a19844d8ad5d33ee693c0fd46b3e7e6",
+    "verify_native.py": "75e8d3a962f0d9d16bd2d950f32312e2c21f84775703ae9b66f326fb068cf8eb"
+  },
+  "output_files": {
+    "native-reopen-receipt.json": {
+      "bytes": 9263,
+      "sha256": "1f73c3796f87a34d8602e13777fa96d18d5002cd9f48cd615779af4e6c29b4a4"
+    }
+  }
+}
