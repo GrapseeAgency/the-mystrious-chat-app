@@ -1,0 +1,53 @@
+"""Species parameters and authored stage clocks. Times are representative seasonal edit, not calendar years."""
+AGE_KEYS=((1,0.),(42,.088),(82,.221),(129,.36),(170,.52),(210,.68),(250,.86),(296,1.),(640,1.))
+YEAR_KEYS=((1,.284),(32,.335),(82,.438),(111,.57),(145,.73),(175,.982),(196,1.133),(226,1.33),(264,1.514),
+ (304,1.657),(352,1.81),(390,1.94),(414,2.05),(438,2.171),(467,2.313),(504,2.52),(544,2.685),(585,2.831),(614,2.963),(640,3.206))
+STAGE_CAMERA=((1,0.),(42,.088),(82,.221),(129,.36),(170,.52),(210,.68),(250,.86),(296,1.),(640,1.))
+STAGES=((1,"First live stem"),(82,"Nursery branching"),(170,"First winter"),(233,"Juvenile foliage"),
+ (301,"First mature autumn"),(382,"Dormant architecture"),(454,"Adult spring and reproductive structures"),
+ (506,"Adult summer canopy"),(558,"Autumn colour"),(584,"Leaf release and settling"),(615,"Winter silhouette and litter"),(640,"Next spring"))
+SPEC={
+"sweetgum":{
+ "kind":"sweetgum","title":"American Sweetgum | Held Through Winter","taxon":"Liquidambar styraciflua","seed":25077111,
+ "height":16.6,"early_height":.36,"base_radius":.330,"root_spread":1.14,"crown_scale":4.65,"boughs":28,"lean":.31,
+ "autumn_start":.625,"colour_span":.115,"fall_base":.743,"fall_spread":.147,"fall_time":.078,
+ "flush":.221,"flush_spread":.076,"visual_detail_view":.16,
+ "woods":[[(89,75,58),(115,100,82),(155,145,116)],[(82,73,51),(127,112,83),(163,152,115)],
+          [(83,89,48),(125,126,74),(162,157,101)]],
+ "leaf_green":[(56,96,38),(69,111,44),(94,126,48),(89,108,40)],
+ "leaf_fall":[(236,93,32),(177,41,38),(222,141,38),(118,49,66)], "leaf_tip":(156,184,75),"ground":(110,112,74),
+ "ref":[["Virginia Tech Dendrology, sweetgum species factsheet","https://dendro.cnre.vt.edu/DENDROLOGY/SYLLABUS/factsheet.cfm?ID=53",
+         "Spiral alternate finely serrate 5–7-lobed blades, palmate venation, tiny spring male racemes and globose female heads, persistent spinose woody capsules, furrowed wood."],
+        ["USDA Forest Service, Liquidambar styraciflua","https://research.fs.usda.gov/feis/species-reviews/liqsty",
+         "Youth conical with a strong stem; rounder spreading adult crown."],
+        ["Oregon State University Landscape Plants","https://landscapeplants.oregonstate.edu/plants/liquidambar-styraciflua",
+         "Long petiole, typical 7–19 cm blade, green-to-brown aggregate capsules, variable yellow/red/purple autumn."],
+        ["Missouri Department of Conservation, Sweet Gum","https://mdc.mo.gov/discover-nature/field-guide/sweet-gum",
+         "Progressive growing-season lobing, cork wings, fruits maturing in fall and persisting through winter."],
+        ["US National Phenology Network, Nature's Notebook, Sweetgum","https://mynpn.usanpn.org/npnapps/species/Liquidambar/styraciflua",
+         "Separate male and female organs on the same tree; reproductive display only at substantial maturity."]],
+ "nursery":"Seed-origin juvenile. Time is editorial compression, not a measured date/age record.",
+ "repro":"Inconspicuous yellow-green staminate racemes and pistillate heads. At mature brown bell stage, capsule heads persist after leaves.",
+},
+"ginkgo":{
+ "kind":"ginkgo","title":"Autumn Gold Ginkgo | One Clean Gold","taxon":"Ginkgo biloba 'Autumn Gold'","seed":25179209,
+ "height":13.15,"early_height":.44,"base_radius":.282,"root_spread":.92,"crown_scale":4.42,"boughs":24,"lean":.24,
+ "autumn_start":.664,"colour_span":.086,"fall_base":.782,"fall_spread":.027,"fall_time":.043,
+ "flush":.205,"flush_spread":.053,"visual_detail_view":.14,
+ "woods":[[(71,66,55),(116,106,91),(151,142,121)],[(77,70,62),(115,103,85),(153,141,116)],
+          [(83,78,55),(118,108,77),(157,144,106)]],
+ "leaf_green":[(74,113,54),(87,126,57),(105,140,65),(93,132,61)],
+ "leaf_fall":[(231,168,36),(243,183,41),(245,192,48),(232,172,34)],"leaf_tip":(178,199,95),"ground":(121,119,71),
+ "ref":[["Missouri Botanical Garden Plant Finder, Autumn Gold","https://plantfinder.mobot.org/PlantFinderDetails.aspx?adv=ginkgo&isprofile=1&taxonid=245844",
+         "All-male selection, sparse initial growth, 40–50 ft, broad mature habit, uniform golden-yellow instead of red/orange."],
+        ["Purdue Arboretum Explorer, Autumn Gold","https://www.arboretum.purdue.edu/explorer/plants/260/",
+         "30–45 degree ascending main branches; 3–5 fan leaves on short shoots; rapid synchronized leaf drop and golden carpet."],
+        ["Morton Arboretum, Ginkgo","https://mortonarb.org/plant-and-protect/trees-and-plants/ginkgo/",
+         "Alternate single leaves on long shoots versus tightly clustered spur leaves."],
+        ["University of Florida IFAS ENH433/ST274","https://ask.ifas.ufl.edu/publication/ST274",
+         "Some larger irregular scaffold branches and a slow initial establishment; exact cultivar identity."],
+        ["Oregon State University Landscape Plants, Ginkgo","https://landscapeplants.oregonstate.edu/ginkgo",
+         "Variable fan notch and short coordinated autumn drop; no female seed design used on this male nursery cultivar."]],
+ "nursery":"Young rooted male nursery clone with a subtle graft-like trunk transition, not a genetically true-from-seed seedling.",
+ "repro":"Native gymnosperm male pollen strobili on mature spur shoots. No flowers, fruit, female seed or catkin fruit imagery.",
+}}

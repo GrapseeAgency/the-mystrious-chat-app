@@ -1,0 +1,15 @@
+{
+  "slug": "persian-silk-tree",
+  "kind": "albizia",
+  "name": "Persian Silk Tree",
+  "taxon": "Albizia julibrissin Durazz.",
+  "taxon_status": "Confirmed request and specimen concept. Straight green-leaved species treatment; not a named cultivar.",
+  "seed": 20537,
+  "habit": {"height_m": [5, 12], "young_pinna_pairs": [3, 6], "adult_pinna_pairs": [8, 11], "adult_leaflet_pairs": [19, 24], "leaf_length_m": [0.24, 0.44], "flower_filament_m": [0.023, 0.033], "dry_pod_length_m": [0.125, 0.186]},
+  "phenology": "Reference temperate garden: late spring flush; summer bloom on leafy crowns; green pods harden to straw-brown; frost sheds mostly green foliage without an invented orange display; some dry pods persist through bare winter; later spring return.",
+  "references": [
+    {"title": "Missouri Botanical Garden Plant Finder: Albizia julibrissin", "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?basic=silk+tree&isprofile=1&taxonid=280416", "use": "Spreading vase, bipinnation, summer stamens, green frost fall."},
+    {"title": "USGS Wetland and Aquatic Research Center: Albizia julibrissin", "url": "https://warcapps.usgs.gov/PlantID/Species/Details/2033", "use":"Asymmetric leaflets, gray lenticelled bark, 12-20cm legumes and silk stamens."},
+    {"title": "Arnold Arboretum, Harvard: Ernest Wilson Silk Tree", "url":"https://arboretum.harvard.edu/plant-bios/ernest-wilson-silk-tree/", "use": "Primary live accession and historic photos for the branch silhouette and actual silk anatomy. This study is not sold as that named selection."}
+  ]
+}

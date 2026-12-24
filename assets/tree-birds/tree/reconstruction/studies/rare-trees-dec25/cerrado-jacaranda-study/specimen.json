@@ -1,0 +1,16 @@
+{
+  "slug": "cerrado-jacaranda-study",
+  "kind": "jacaranda",
+  "name": "Cerrado Jacaranda Reference Study",
+  "taxon": "Jacaranda cuspidifolia Mart.",
+  "taxon_status": "Provisional visual interpretation only. User's reference explicitly asks species verification; photograph has no diagnostic close anatomy. Not claimed as identification of the pictured accession. Do not substitute Jacaranda mimosifolia or Fabaceae called jacaranda-do-cerrado.",
+  "seed": 184107,
+  "habit": {"height_m": [5, 10], "young_pinna_pairs": [3, 6], "adult_pinna_pairs": [8, 10], "adult_leaflet_pairs": [10, 15], "leaf_length_m": [0.23, 0.43], "corolla_length_m": [0.033, 0.051], "woody_capsule_m": [0.052, 0.068]},
+  "phenology": "Representative seasonally dry Brazilian cadence: occasional leaves and old dry woody capsules under late-dry rest; violet bloom on nearly bare terminal branches; new leaves build in the rains; fruits ripen through the next dry season. This is not a temperate Snow/Winter overlay.",
+  "references": [
+    {"title": "Kew Plants of the World Online: Jacaranda cuspidifolia", "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:109795-1", "use": "Accepted taxon, seasonally dry tropical occurrence."},
+    {"title": "World Flora Online: Jacaranda cuspidifolia", "url":"https://www.worldfloraonline.org/taxon/wfo-0000778852", "use":"Narrowly winged rachillae, sessile acuminate asymmetric leaflets, split calyx and woody capsule."},
+    {"title": "Brazilian field survey: Bignoniaceae of Pernambuco", "url":"https://www.scielo.br/j/bn/a/s97KmZMzn3tybqrjc78mX6v/?lang=en", "use":"Diagnostic comparison against J. brasiliana, including flattened versus inflated woody fruit and deeply divided calyx."},
+    {"title": "Embrapa: Guia para recomposição do Cerrado", "url":"https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1146331/1/Guia-para-recomposicao-do-Cerrado.pdf#page=194", "use":"Documents that Jacarandá-do-cerrado is also used for Fabaceae Machaerium opacum, so the common label is not exclusive."}
+  ]
+}
