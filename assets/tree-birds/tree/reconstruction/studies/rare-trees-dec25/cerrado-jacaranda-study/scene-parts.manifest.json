@@ -1,0 +1,39 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "cerrado-jacaranda-study-native-v1.blend",
+  "bytes": 33314361,
+  "sha256": "65bf6e72a7890dab77944968bc976cb58a6c4a870f3caa1feebcf24c9f76dc5e",
+  "scope": "Editable authored native save; not reopened or visual-approved",
+  "parts": [
+    {
+      "path": "cerrado-jacaranda-study-native-v1.blend.part-000",
+      "bytes": 6291456,
+      "sha256": "5160ad5a95c768fb359a1eb217288643bbc2a851d9cc716f7577e6e086b1e18b"
+    },
+    {
+      "path": "cerrado-jacaranda-study-native-v1.blend.part-001",
+      "bytes": 6291456,
+      "sha256": "8f7596450cc76205e1b3334e6735bc088fd156e784e13c02925e668b751e97fb"
+    },
+    {
+      "path": "cerrado-jacaranda-study-native-v1.blend.part-002",
+      "bytes": 6291456,
+      "sha256": "e9f177f0f7a430180d626a5c079ab656d7cfc8f5d84e54b0d67d3c4b5a53ab06"
+    },
+    {
+      "path": "cerrado-jacaranda-study-native-v1.blend.part-003",
+      "bytes": 6291456,
+      "sha256": "b6db5fb4c05450e297bb0900047fe021050d153b5534df84e46b90b5e77ab042"
+    },
+    {
+      "path": "cerrado-jacaranda-study-native-v1.blend.part-004",
+      "bytes": 6291456,
+      "sha256": "274b3819ab3c7512ad0034fd52bbc057e1119c60ac51bbf5d1c48947c7946874"
+    },
+    {
+      "path": "cerrado-jacaranda-study-native-v1.blend.part-005",
+      "bytes": 1857081,
+      "sha256": "7ba5b1b586fedadd790f8f7c5b8baa5290d7a5ef335ab2909823214dcdbd1efc"
+    }
+  ]
+}

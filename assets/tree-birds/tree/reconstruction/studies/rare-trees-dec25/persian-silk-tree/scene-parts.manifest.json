@@ -1,0 +1,29 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "persian-silk-tree-native-v1.blend",
+  "bytes": 24576096,
+  "sha256": "02d13c95d0f6f813a97c6bd14b6430c9cc721db05db89a67b8e0660fa3688cc3",
+  "scope": "Editable authored native save; not reopened or visual-approved",
+  "parts": [
+    {
+      "path": "persian-silk-tree-native-v1.blend.part-000",
+      "bytes": 6291456,
+      "sha256": "b88b981a7911552bd0ce0259495a2e0685f8c407613e8c4b0c8ac9aeaef84e9b"
+    },
+    {
+      "path": "persian-silk-tree-native-v1.blend.part-001",
+      "bytes": 6291456,
+      "sha256": "9a9ed8065c2b5d2c59cbaf6436ccd2428b4b9414780ea0207ee5faff98a201a0"
+    },
+    {
+      "path": "persian-silk-tree-native-v1.blend.part-002",
+      "bytes": 6291456,
+      "sha256": "4261911403a2f026f670d5c6c240bce15536ba0172f0c02c531eccb4fcdd90ea"
+    },
+    {
+      "path": "persian-silk-tree-native-v1.blend.part-003",
+      "bytes": 5701728,
+      "sha256": "e0dd377e3be0399e23fc7e460c950a9e07c0ca887df46da0ec97c06c93deacfb"
+    }
+  ]
+}
