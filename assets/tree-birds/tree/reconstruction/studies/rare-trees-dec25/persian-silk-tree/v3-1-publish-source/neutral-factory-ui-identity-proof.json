@@ -1,0 +1,20 @@
+{
+  "derivation": "Identity handoff: native author already preserved neutral browser data. No raw patch or recompression necessary.",
+  "original_exact_authored_master_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+  "clean_master_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+  "clean_master_bytes": 39323687,
+  "author_receipt_sha256": "cdfaf6f0f9ad16931fbb8b7934738618f596e28d642c6d51a2ea48b3c2204583",
+  "decoded_raw_sha256": "5639c28984aeea448d4625b12ff124daa1c83b9b81fcb3bf4a9155aed3d2dec6",
+  "decoded_raw_bytes": 226646893,
+  "exact_SDna_sha256": "26245ba53e256375178f5cd806cdcfdbed9a3b1d40e3a5f7f525afefd6eeceaa",
+  "native_BHead_records": 257453,
+  "all_compression_frames_byte_identical": 121,
+  "pinned_SDna_field": "FileSelectParams.dir[1090]",
+  "browser_field_sha256": "69863f92c97b81c25611418b62f7acf019f2624aa06189ffa6f12b54591f7850",
+  "neutral_browser_value": "//",
+  "actual_private_browser_path_count": 0,
+  "neutral_generic_render_output_default_retained": "/tmp/",
+  "matching_source_and_clean_bytes": true,
+  "unchanged_original": true,
+  "source_authored_but_not_stock_reopened_or_visually_reviewed": true
+}

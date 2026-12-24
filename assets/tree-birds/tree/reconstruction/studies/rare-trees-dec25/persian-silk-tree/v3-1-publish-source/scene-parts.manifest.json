@@ -1,0 +1,68 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "persian-silk-tree-native-v3-1-living-crown.blend",
+  "bytes": 39323687,
+  "sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+  "scope": "One complete exact authored neutral-UI native Blender editable. Raw byte ordered transport; no partial geometry, no transcoding. V3.1 is saved authored native, independent stock reopen and visual-quality verification pending.",
+  "neutral_identity_proof": {
+    "path": "neutral-factory-ui-identity-proof.json",
+    "sha256": "b171f75cbf4094c015bda3b2b47139631f88f1f3e299ab8493bb2132366188a1"
+  },
+  "native_author_receipt": {
+    "path": "persian-silk-tree-native-v3-1-living-crown.author.json",
+    "sha256": "cdfaf6f0f9ad16931fbb8b7934738618f596e28d642c6d51a2ea48b3c2204583"
+  },
+  "maximum_part_bytes": 6291456,
+  "parts": [
+    {
+      "path": "persian-silk-tree-native-v3-1-living-crown.blend.part-000",
+      "ordinal": 0,
+      "offset": 0,
+      "bytes": 6291456,
+      "sha256": "29b7ab275c8bfa68de3a80a484c77877d2e6ef95d36ec9ad65709d09d7fd595a"
+    },
+    {
+      "path": "persian-silk-tree-native-v3-1-living-crown.blend.part-001",
+      "ordinal": 1,
+      "offset": 6291456,
+      "bytes": 6291456,
+      "sha256": "2b30aab6624cf136b074e50d84c6d2022fe45e87d1d2ed3f461d800c1d305099"
+    },
+    {
+      "path": "persian-silk-tree-native-v3-1-living-crown.blend.part-002",
+      "ordinal": 2,
+      "offset": 12582912,
+      "bytes": 6291456,
+      "sha256": "ec674044e8a94c6744d91ae2bc638295d4b7859307bc70d3802ea9d5eb326cf1"
+    },
+    {
+      "path": "persian-silk-tree-native-v3-1-living-crown.blend.part-003",
+      "ordinal": 3,
+      "offset": 18874368,
+      "bytes": 6291456,
+      "sha256": "4a4fd6d4ea32d91877f45d9bc91e74e726d0fdecaf29c48b95eb6bc87ab9dfe6"
+    },
+    {
+      "path": "persian-silk-tree-native-v3-1-living-crown.blend.part-004",
+      "ordinal": 4,
+      "offset": 25165824,
+      "bytes": 6291456,
+      "sha256": "59b5d070ced93fce439aedf7ea427079f90bc3632fec338f036818f6dc77f668"
+    },
+    {
+      "path": "persian-silk-tree-native-v3-1-living-crown.blend.part-005",
+      "ordinal": 5,
+      "offset": 31457280,
+      "bytes": 6291456,
+      "sha256": "a7f8dbbe38cf52e3dd121a43eb00cfc82ba994585131f24fde73553a00db42eb"
+    },
+    {
+      "path": "persian-silk-tree-native-v3-1-living-crown.blend.part-006",
+      "ordinal": 6,
+      "offset": 37748736,
+      "bytes": 1574951,
+      "sha256": "c3dd004e06dc40f246f090c39e788e55d707f886a20c67316f9ae9c7d66b5c8e"
+    }
+  ],
+  "reassembly_verifier": "verify_or_join_scene_parts.py"
+}

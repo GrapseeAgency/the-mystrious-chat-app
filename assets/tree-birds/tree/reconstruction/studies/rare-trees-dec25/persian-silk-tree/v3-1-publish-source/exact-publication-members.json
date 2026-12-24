@@ -1,0 +1,77 @@
+{
+  "scope": "Ordered exact ready-to-publish raw source parts and safe author/identity metadata only. No native render, log, private host path or direct Git write.",
+  "source_native_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+  "source_native_filename": "persian-silk-tree-native-v3-1-living-crown.blend",
+  "source_native_bytes": 39323687,
+  "part_count": 7,
+  "manifest_sha256": "1c17ba8d245f7dd7c4881399a63ca6cf5fa6d05cfa59649ddd0a57633a4f8d70",
+  "independent_ordered_rejoin_compared_all_bytes_to_exact_clean_master": true,
+  "members": [
+    {
+      "path": "neutral-factory-ui-identity-proof.json",
+      "bytes": 1194,
+      "sha256": "b171f75cbf4094c015bda3b2b47139631f88f1f3e299ab8493bb2132366188a1",
+      "git_blob": "fa9a612ef24da192dde77936b70fcf8593340a30"
+    },
+    {
+      "path": "persian-silk-tree-native-v3-1-living-crown.author.json",
+      "bytes": 806986,
+      "sha256": "cdfaf6f0f9ad16931fbb8b7934738618f596e28d642c6d51a2ea48b3c2204583",
+      "git_blob": "da8896eba3ed274c0154202cf6e0f475645b6a83"
+    },
+    {
+      "path": "persian-silk-tree-native-v3-1-living-crown.blend.part-000",
+      "bytes": 6291456,
+      "sha256": "29b7ab275c8bfa68de3a80a484c77877d2e6ef95d36ec9ad65709d09d7fd595a",
+      "git_blob": "aa04cdab6431b748dcb661ebddc7d8b1da0f8da2"
+    },
+    {
+      "path": "persian-silk-tree-native-v3-1-living-crown.blend.part-001",
+      "bytes": 6291456,
+      "sha256": "2b30aab6624cf136b074e50d84c6d2022fe45e87d1d2ed3f461d800c1d305099",
+      "git_blob": "524127b11e7c919a535ba1c30ad28d7a47e1fd13"
+    },
+    {
+      "path": "persian-silk-tree-native-v3-1-living-crown.blend.part-002",
+      "bytes": 6291456,
+      "sha256": "ec674044e8a94c6744d91ae2bc638295d4b7859307bc70d3802ea9d5eb326cf1",
+      "git_blob": "392e65fc293847ade35e6e684d4c23e524aac6e7"
+    },
+    {
+      "path": "persian-silk-tree-native-v3-1-living-crown.blend.part-003",
+      "bytes": 6291456,
+      "sha256": "4a4fd6d4ea32d91877f45d9bc91e74e726d0fdecaf29c48b95eb6bc87ab9dfe6",
+      "git_blob": "a7a119bda18e74011687bf58aa3284db805ffaf7"
+    },
+    {
+      "path": "persian-silk-tree-native-v3-1-living-crown.blend.part-004",
+      "bytes": 6291456,
+      "sha256": "59b5d070ced93fce439aedf7ea427079f90bc3632fec338f036818f6dc77f668",
+      "git_blob": "9448853f84bfeee524ef0440e8bf32f4be49d636"
+    },
+    {
+      "path": "persian-silk-tree-native-v3-1-living-crown.blend.part-005",
+      "bytes": 6291456,
+      "sha256": "a7f8dbbe38cf52e3dd121a43eb00cfc82ba994585131f24fde73553a00db42eb",
+      "git_blob": "72db78d717272fe124fb8865e64c182fcd90f32c"
+    },
+    {
+      "path": "persian-silk-tree-native-v3-1-living-crown.blend.part-006",
+      "bytes": 1574951,
+      "sha256": "c3dd004e06dc40f246f090c39e788e55d707f886a20c67316f9ae9c7d66b5c8e",
+      "git_blob": "5f87dedadf2e45926fab1ec64d58da4d1a057203"
+    },
+    {
+      "path": "scene-parts.manifest.json",
+      "bytes": 2588,
+      "sha256": "1c17ba8d245f7dd7c4881399a63ca6cf5fa6d05cfa59649ddd0a57633a4f8d70",
+      "git_blob": "c522df219bc0eaf9be1c61035e3a4d649e21a6cf"
+    },
+    {
+      "path": "verify_or_join_scene_parts.py",
+      "bytes": 1678,
+      "sha256": "89684b45faf4b5eded9fdcb55a3f263d788644bed1c9d2342b380a8675012703",
+      "git_blob": "3e96cd15ca29459049e8782226698ab7698ccb2d"
+    }
+  ]
+}
