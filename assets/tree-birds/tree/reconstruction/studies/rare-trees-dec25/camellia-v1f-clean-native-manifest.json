@@ -1,0 +1,35 @@
+{
+  "scope": "Camellia V1f exact metadata-clean native source transport parts and safe author/guard/metadata receipts, separate read-only native reopen pending; no render.",
+  "entries": [
+    {
+      "path": "camellia-japonica/native-v1f/native-source-receipt.json",
+      "size_bytes": 1548,
+      "sha256": "10911f4bfc89c0a1e146cd71fa4e0443795459cf4ee2066c45469491beae2ad5"
+    },
+    {
+      "path": "camellia-japonica/native-v1f/guard-receipt.json",
+      "size_bytes": 1259,
+      "sha256": "b58c43d433ee736a4da3ae8c3dcad91033864cd97c4f2aa2103f8e1d7548b158"
+    },
+    {
+      "path": "camellia-japonica/native-v1f-clean/metadata-neutralization-receipt.json",
+      "size_bytes": 1173,
+      "sha256": "fc066d8d5d62c4e847dbcdf5148532e4da9e1c796b0266f7df56a1fd992e3694"
+    },
+    {
+      "path": "camellia-japonica/native-v1f-clean-parts/Camellia-Japonica-Winter-Rose-v1f.blend.part-001",
+      "size_bytes": 6291456,
+      "sha256": "805e3ad09162b08232d93713fa07ee8cbf6b2f6c30181a40d3fe32c0a11e1d5d"
+    },
+    {
+      "path": "camellia-japonica/native-v1f-clean-parts/Camellia-Japonica-Winter-Rose-v1f.blend.part-002",
+      "size_bytes": 1564146,
+      "sha256": "ee20cd805dcfc6f5791092ced9b5c5bef8896992fb9488f9d6f08b8dd40a1e86"
+    },
+    {
+      "path": "camellia-japonica/native-v1f-clean-parts/scene-parts.manifest.json",
+      "size_bytes": 862,
+      "sha256": "d611b3f1f93b88f96211ad1e8e0171016f8cfca01de372594309e8c6747eae6a"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "species": "camellia-japonica",
+  "format": "consecutive raw bytes; concatenate in numeric order without decoding",
+  "file": "Camellia-Japonica-Winter-Rose-v1f.blend",
+  "size_bytes": 7855602,
+  "sha256": "cd355595f40f6b191d0d751334ecaaacbcc5da047be235ddf1ca13790e96209b",
+  "parts": [
+    {
+      "file": "Camellia-Japonica-Winter-Rose-v1f.blend.part-001",
+      "size_bytes": 6291456,
+      "sha256": "805e3ad09162b08232d93713fa07ee8cbf6b2f6c30181a40d3fe32c0a11e1d5d"
+    },
+    {
+      "file": "Camellia-Japonica-Winter-Rose-v1f.blend.part-002",
+      "size_bytes": 1564146,
+      "sha256": "ee20cd805dcfc6f5791092ced9b5c5bef8896992fb9488f9d6f08b8dd40a1e86"
+    }
+  ],
+  "local_reassembly_sha256": "cd355595f40f6b191d0d751334ecaaacbcc5da047be235ddf1ca13790e96209b",
+  "scope": "Byte-neutral clean editable Blender file; separate native reopen pending"
+}

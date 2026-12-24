@@ -1,0 +1,53 @@
+{
+ "scope": "Spruce D source-only shared native instance efficiency, preserves exact C geometry and held native pilot",
+ "phase": "revision-d",
+ "species": "colorado-blue-spruce",
+ "parent_source_sha": "9243667ef4de539d5a9eabaa8311fd16cd0e1bbae96868345e61bf93ef5bd436",
+ "paths": [
+  {
+   "path": "README.md",
+   "bytes": 4026,
+   "sha256": "3da7e61fa8d412142aee78f9eaf3bf637db58dfd3cbdb0f2cef0e015bfd83f70"
+  },
+  {
+   "path": "Source/architecture.py",
+   "bytes": 8335,
+   "sha256": "be4eb041789a91b42dd2a0ea8a29197630368ff754147605872a5f1cbb1eb30d"
+  },
+  {
+   "path": "Source/build_tree.py",
+   "bytes": 37754,
+   "sha256": "6704bee231e2105d58e941284af03fc547b66ec803edf2c4fc3caf6b6703f909"
+  },
+  {
+   "path": "Source/crown_modules.py",
+   "bytes": 7463,
+   "sha256": "36d5b275e19472d3f967622fbc037621898295ac797c266174e6e0549e736cbb"
+  },
+  {
+   "path": "Source/reopen_native.py",
+   "bytes": 7788,
+   "sha256": "09ea847edb7c89ad5b3fc7922de7b7a5d5fc30730322327562998479169ecd45"
+  },
+  {
+   "path": "author_once.sh",
+   "bytes": 1405,
+   "sha256": "cd72a3babd4102f0b69f0bb88aef920c4d88a00b52db8af42ca280245ca8026f"
+  },
+  {
+   "path": "checks/distal-geometry-ledger.json",
+   "bytes": 1364,
+   "sha256": "d8586bb0fccc9f1d2c6c1c889e73f5ebf9a8773a784281a30d89c724cd25607c"
+  },
+  {
+   "path": "checks/linked-instance-geometry-equivalence.json",
+   "bytes": 1601,
+   "sha256": "1f783be1e32711614f3f9e4d471a58cb0cb09b6c349c1756a623012cfe64458b"
+  },
+  {
+   "path": "checks/wood-genome-final.json",
+   "bytes": 1654226,
+   "sha256": "2598a22507c6caba65811210866b9c63cbbcb9af3ae215894a3bd5abc0ae341c"
+  }
+ ]
+}

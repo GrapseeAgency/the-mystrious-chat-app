@@ -1,0 +1,38 @@
+{
+  "species": "camellia-japonica",
+  "mode": "author",
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 177.63,
+    "peak_rss_kib": 885880,
+    "min_host_kib": 8723456,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "source_pins": {
+    "animation_plan.py": "56ca5fffe6a9d49fa57dadeb14138421026cae1997d0c47b2d8280181330c5c3",
+    "plant_graph.py": "9f103cdecfee76ecb709f51295ff12d3a366be392dd24257f2aec71f2220e152",
+    "organs.py": "b96291079e257a5f11397f0d6da7323efd6c82ed6255e76aa94e4bed032525c4",
+    "author.py": "57782b671e0eb6a50b0166361e1697b80a19844d8ad5d33ee693c0fd46b3e7e6",
+    "verify_native.py": "c96eea10130e604277338fd95dd826c817e271824d93d48442bad18d9b71a1ac"
+  },
+  "output_files": {
+    "Camellia-Japonica-Winter-Rose-v1f.blend": {
+      "bytes": 8691877,
+      "sha256": "aeb3030ffd8185471d37bc29e9d9e2d0d6430eff9b877ca9bdfe89d1dba15f72"
+    },
+    "native-source-receipt.json": {
+      "bytes": 1548,
+      "sha256": "10911f4bfc89c0a1e146cd71fa4e0443795459cf4ee2066c45469491beae2ad5"
+    }
+  }
+}

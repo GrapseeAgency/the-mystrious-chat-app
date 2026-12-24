@@ -1,0 +1,35 @@
+{
+  "scope": "source-only equivalence; no native D or render",
+  "parent_source_manifest": "9243667ef4de539d5a9eabaa8311fd16cd0e1bbae96868345e61bf93ef5bd436",
+  "preserved_clean_c_native_sha256": "e42c2a2e423472cce6008f018aabb397787ec5471999b71e177a3f2af235554d",
+  "prior_c_matched_pilot": "Native Cycles exit 17, out of memory before sample, no exposure",
+  "same_wood_genome": true,
+  "same_explicit_templates_and_site_records": true,
+  "source_native_outside_distal_block_exact": true,
+  "source_proof": {
+    "model_ages": [
+      0.85,
+      2.8,
+      6.2,
+      13.2,
+      23.2,
+      34.2
+    ],
+    "organ_counts": [
+      471,
+      463
+    ],
+    "station_count": 5488,
+    "station_plan_sha256": "994c4b75d7ed8d4757dbfcb6a31aee3a8b5c3c0141a1c93f37ed648c2da24cda",
+    "template_geometry_sha256": [
+      "40aadb298e91d5a4c65c1bcf46d3dfd0024afd399d3d91d5b522f9ada3378bfd",
+      "6240eb7d339e511fdcb804368ee5547e4eced62e35a0f46f6c0bc7826a328a53"
+    ]
+  },
+  "new_expected_distal_source_mesh_datablocks": 2,
+  "new_expected_linked_native_objects": 5488,
+  "old_per_supported_object_GN_distal_evaluation_removed": true,
+  "resource_bounds_unchanged": true,
+  "native_identity_and_optical_readback": "PENDING; separately granted native slot needed",
+  "native_reopen_required_verification": "Actual saved mesh vertices compared at native float32 precision; every polygon and material selector matched to C template; 5,488 ledger-parented native linked objects across exactly two Mesh data IDs; physical seat transforms, visibility, quintic scale and tint scalar independently read back."
+}
