@@ -1,0 +1,39 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "cerrado-jacaranda-study-native-v1-neutral-ui.blend",
+  "bytes": 33314321,
+  "sha256": "20df01f19937da3f24ee899e1fc1fb472fb65b0c14dc31c586d9d5c7a8d77189",
+  "scope": "Neutral native editable derivative; decoded scene geometry unchanged outside factory file browser UI field, native reopen pending.",
+  "parts": [
+    {
+      "path": "cerrado-jacaranda-study-native-v1-neutral-ui.blend.part-000",
+      "bytes": 6291456,
+      "sha256": "59068a9528a37856a298399f30071b0e645d3ef8a0d5539af04aa18adc7fc142"
+    },
+    {
+      "path": "cerrado-jacaranda-study-native-v1-neutral-ui.blend.part-001",
+      "bytes": 6291456,
+      "sha256": "47c511460def8c67019b790348da36c2ece6a156c6b732850b81f555276b3540"
+    },
+    {
+      "path": "cerrado-jacaranda-study-native-v1-neutral-ui.blend.part-002",
+      "bytes": 6291456,
+      "sha256": "c9f6293dba1155cd9c603b821d4ad6af040bb0bc68d55de9b769d42108606cfe"
+    },
+    {
+      "path": "cerrado-jacaranda-study-native-v1-neutral-ui.blend.part-003",
+      "bytes": 6291456,
+      "sha256": "39b1e97f8000e0864e337537f3ec7500a45ef86516c4d25f8db429e7c41e8b4d"
+    },
+    {
+      "path": "cerrado-jacaranda-study-native-v1-neutral-ui.blend.part-004",
+      "bytes": 6291456,
+      "sha256": "ba2e2e59a62c21714cac8b83557354c3c99389c94e808f62488fdabcb030c132"
+    },
+    {
+      "path": "cerrado-jacaranda-study-native-v1-neutral-ui.blend.part-005",
+      "bytes": 1857041,
+      "sha256": "cf7cd1a408fa8de0c6a769af66d37a1d2472bad1851fb2589a0d076110702a4e"
+    }
+  ]
+}

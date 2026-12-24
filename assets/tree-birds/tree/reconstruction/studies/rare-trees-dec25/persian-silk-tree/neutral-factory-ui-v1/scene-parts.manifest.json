@@ -1,0 +1,29 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "persian-silk-tree-native-v1-neutral-ui.blend",
+  "bytes": 24576056,
+  "sha256": "a94f438b07a973c348087347268a35e6f1f525c4e4750b00e6bee9b236688e5d",
+  "scope": "Neutral native editable derivative; decoded scene geometry unchanged outside factory file browser UI field, native reopen pending.",
+  "parts": [
+    {
+      "path": "persian-silk-tree-native-v1-neutral-ui.blend.part-000",
+      "bytes": 6291456,
+      "sha256": "fc74d98281c25256eae629351e17464bf9179f4ce455054725f53164be08b772"
+    },
+    {
+      "path": "persian-silk-tree-native-v1-neutral-ui.blend.part-001",
+      "bytes": 6291456,
+      "sha256": "c37f0e70b4502319dc8defa7c0ceb7e2503ffb4770846ed9fc18a934cd33dd55"
+    },
+    {
+      "path": "persian-silk-tree-native-v1-neutral-ui.blend.part-002",
+      "bytes": 6291456,
+      "sha256": "ba4a39fd44b51bcd8877d6af0e0924a2d19dae5eb274cb7bcff2c3fbae5640a4"
+    },
+    {
+      "path": "persian-silk-tree-native-v1-neutral-ui.blend.part-003",
+      "bytes": 5701688,
+      "sha256": "a9f4c7b6a4a452475434820079da6e8784be59711d0f4e0ef668d617a90ff5c4"
+    }
+  ]
+}
