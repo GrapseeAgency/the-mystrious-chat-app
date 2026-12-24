@@ -1,0 +1,25 @@
+{
+  "scope": "one-at-a-time corrected Eucalyptus D native optical pilot sources only; no execution",
+  "paths": [
+    {
+      "path": "README.md",
+      "bytes": 959,
+      "sha256": "f092466b58d9adfa0fbcf193411fb6a297509791f3c114f5814e2372da5d8fd4"
+    },
+    {
+      "path": "film-plan.json",
+      "bytes": 3627,
+      "sha256": "6a73d1a849142fa0287ead4b8c88769f28335f02c953e8b34cd047af76ea99ae"
+    },
+    {
+      "path": "guarded_one_slot.sh",
+      "bytes": 4116,
+      "sha256": "44d9e109602b42fbb8f11242f5cc8d3bf46d89347d38eccd2b98b04f1906e716"
+    },
+    {
+      "path": "render_slice.py",
+      "bytes": 3601,
+      "sha256": "0947d0963ac34d2c7c79e3afffc2a731602123d2eafceb6fa215b74ada29fcf3"
+    }
+  ]
+}

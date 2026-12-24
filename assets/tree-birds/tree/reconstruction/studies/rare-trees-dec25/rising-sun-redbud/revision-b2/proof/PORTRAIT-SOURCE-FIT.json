@@ -1,0 +1,22 @@
+{
+  "cameraYawDegrees": -43.0,
+  "conservativeBladePetioleWindAllowanceM": 0.3,
+  "exactMatureTubeVertexCount": 62010,
+  "expectedFitBoundsNDC": [
+    0.063755514189057,
+    0.9362444674498083,
+    0.3249608133690434,
+    0.7041784487592011
+  ],
+  "expectedFitDistanceM": 26.018587649999997,
+  "note": "Full old B1 mature native-compatible model geometry and 0.30m adult blade/petiole/wind envelope, not actual rendered B2 pixels; native author separately checks actual camera.",
+  "priorActualB1AuthorDistanceM": 31.181986800000008,
+  "priorActualB1AuthorWoodWitnessNDC": [
+    0.1634112298488617,
+    0.9165471196174622,
+    0.3603633642196655,
+    0.6447821259498596
+  ],
+  "sourceOnlyPhysicalEnvelopeProjection": true,
+  "unchangedAdultLeafSeats": 8356
+}

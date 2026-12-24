@@ -1,0 +1,18 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "Rainbow-Eucalyptus-Native-D.blend",
+  "bytes": 5638099,
+  "sha256": "73311e28831b5c2ac186dde7a24f0e3ad1bad6d3a17cf81bde415e62abdc5c75",
+  "scope": "Eucalyptus D editable crown correction, metadata-only UI field neutralized; author native reopened before neutralization with preserved bark visibility proof; clean derivative native and optical acceptance pending.",
+  "parts": [
+    {
+      "path": "Rainbow-Eucalyptus-Native-D.blend.part-000",
+      "bytes": 5638099,
+      "sha256": "73311e28831b5c2ac186dde7a24f0e3ad1bad6d3a17cf81bde415e62abdc5c75",
+      "git_blob_sha1": "8eb0a1e23d3162c661b64bccecea63f6f87628cb"
+    }
+  ],
+  "original_native_reopen_sha256": "a3955c7397449b350db17d6daa69155e133b9ccad69b5ad0f67e6dc65c3372f3",
+  "metadata_derivative_receipt_sha256": "4386b31576f3af044f0908326fe91732095834dc74573a94ddce3cbb7854efa7",
+  "ordered_reconstruction_verified": true
+}

@@ -1,0 +1,116 @@
+{
+  "state": "SOURCE-ONLY CORRECTED EUCALYPTUS D PILOT; no clean native or render job started",
+  "output_kind": "Direct native Blender image per exposure, never tweened, duplicated, generated via image model or substituted",
+  "renderer": "Blender 4.3.2 Cycles CPU, existing editable source, autoexec disabled",
+  "age_hour_day_preserved": true,
+  "profile_camera": "Profile \u00b7 same root in the whole portrait",
+  "species": {
+    "eucalyptus": {
+      "label": "Rainbow Eucalyptus",
+      "scientific": "Eucalyptus deglupta",
+      "slug": "rainbow-eucalyptus",
+      "native_file": "Rainbow-Eucalyptus-Native-D.blend",
+      "native_clean_folder": "clean-derivative-d",
+      "native_clean_sha": "73311e28831b5c2ac186dde7a24f0e3ad1bad6d3a17cf81bde415e62abdc5c75",
+      "native_clean_bytes": 5638099,
+      "source_manifest": "7ab71563297730685eea71cb7ab799a18dc016ddb1393dc3fbcc1cd5de16d0f4",
+      "cycle": "tropical evergreen foliage, local wet/less-wet renewal, asynchronous peeling bark, minute flowers and capsules; no invented seasonal leaf drop"
+    }
+  },
+  "plans": {
+    "pilot": {
+      "width": 216,
+      "height": 416,
+      "cycles_samples": 6,
+      "frames": [
+        {
+          "index": 0,
+          "source_frame": 1,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 1,
+          "source_frame": 43,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 2,
+          "source_frame": 85,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 3,
+          "source_frame": 135,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 4,
+          "source_frame": 241,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 5,
+          "source_frame": 338,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 6,
+          "source_frame": 423,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 7,
+          "source_frame": 506,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 8,
+          "source_frame": 593,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 9,
+          "source_frame": 696,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        }
+      ],
+      "purpose": "Compare source frame 423 first against C 423 at identical native Profile camera mode, 216x416 6 CPU samples. Review actual broadleaf crown masses, lower bole and resource use."
+    }
+  },
+  "render_slots": {
+    "max_exposures_per_slot": 1,
+    "default_wall_seconds": 120,
+    "minimum_memavailable_kib": 4900000,
+    "native_guard": "Existing root-pinned no-network seccomp and resource launcher, shared lock, no autoexec",
+    "must_review_pilot_before_full": true,
+    "full_film_authorized": false,
+    "first_adult_source_frame": 423,
+    "required_first_adult_index": 6
+  },
+  "phase_markers": [
+    1,
+    43,
+    85,
+    135,
+    185,
+    241,
+    264,
+    338,
+    423,
+    506,
+    593,
+    672,
+    696
+  ],
+  "duration_caveat": "This is matched corrected optics only; no full-film scope and no visual pass claim."
+}

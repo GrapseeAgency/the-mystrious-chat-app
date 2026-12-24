@@ -1,0 +1,27 @@
+{
+  "addedOnlyOnPriorYearOrOlderAxes": true,
+  "all2099AxesAndEveryPathRadiusSeatBirthExactlyMatchB1": true,
+  "allNonflowerOrganRowsExactlyMatchB1": true,
+  "allOriginalFlowerRowsExactlyPreservedAsPrefixes": true,
+  "groups": {
+    "flower cluster 0": {
+      "extra": 1548,
+      "new": 2327,
+      "old": 779
+    },
+    "flower cluster 1": {
+      "extra": 1561,
+      "new": 2560,
+      "old": 999
+    },
+    "flower cluster 2": {
+      "extra": 1477,
+      "new": 2478,
+      "old": 1001
+    }
+  },
+  "newFlowerRows": 4586,
+  "newSourceOnly": true,
+  "perPrototypeNaturalDimensionChange": false,
+  "totalFascicles": 7365
+}

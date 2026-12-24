@@ -1,0 +1,67 @@
+{
+  "axisCount": 2099,
+  "crownDensitySourceOnlyRevisionB": true,
+  "groups": {
+    "adult leaf 0": 2654,
+    "adult leaf 1": 2375,
+    "adult leaf 2": 2521,
+    "adult leaf 3": 806,
+    "age-fill leaf": 1431,
+    "dormant bud": 695,
+    "flat pods": 99,
+    "flower cluster 0": 2327,
+    "flower cluster 1": 2560,
+    "flower cluster 2": 2478,
+    "juvenile leaf": 7,
+    "next-year bud": 695,
+    "nursery leaf": 4,
+    "young heart": 4614
+  },
+  "heightAtFirstPoseMeters": 0.11621058983781514,
+  "keyFrames": [
+    1,
+    18,
+    38,
+    58,
+    82,
+    106,
+    132,
+    161,
+    193,
+    226,
+    254,
+    282
+  ],
+  "majorBoughs": 10,
+  "matureTerminalBoundsM": [
+    [
+      -3.1655210339341444,
+      -2.7117389689612237,
+      0.6252307985388891
+    ],
+    [
+      2.953158486493506,
+      3.125414473045219,
+      4.234304045317192
+    ]
+  ],
+  "organStationCount": 23266,
+  "persistentRootAndBranchSeatMaxErrorM": 1.9860273225978185e-15,
+  "references": [
+    "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=257370",
+    "https://www.rhs.org.uk/plants/285375/cercis-canadensis-the-rising-sun-jn2/details",
+    "https://plants.ces.ncsu.edu/plants/cercis-canadensis/"
+  ],
+  "seasons": {
+    "Apricot hearts unfold": 410,
+    "Autumn ochre and dry pods": 560,
+    "Bare winter with a few retained pods": 651,
+    "Dormant brown buds": 291,
+    "Gold and lime canopy": 467,
+    "Rose-lavender pea flowers on bare old wood": 347,
+    "Summer green with young orange tips": 515
+  },
+  "taxon": "Cercis canadensis 'JN2'",
+  "woodPolygons": 55420,
+  "woodVertices": 62010
+}

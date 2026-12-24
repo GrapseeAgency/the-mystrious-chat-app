@@ -1,0 +1,58 @@
+{
+  "files": {
+    "EXECUTION-PINS.json": {
+      "bytes": 582,
+      "sha256": "bc37e8674ba3a6c9a616d6ed70563405e4a6948361f087ae09bf83b1edc257a1"
+    },
+    "README-B2.md": {
+      "bytes": 1738,
+      "sha256": "658b087895fa6ff203e98402bf0bba699e42dfa3c37afacf5a06051efa908d50"
+    },
+    "proof/ADDITIVE-BLOOM-PROOF.json": {
+      "bytes": 628,
+      "sha256": "00d8b8e7b9b0df5eb3a6404ef4092c3836980625ed225cc88feafd69268c8836"
+    },
+    "proof/MODEL.json": {
+      "bytes": 1593,
+      "sha256": "7c770ee47ac79e13baecc239140a8432f353d85228156d76b1fe84e7461b2227"
+    },
+    "proof/PORTRAIT-SOURCE-FIT.json": {
+      "bytes": 759,
+      "sha256": "cfea03f8c334860581d781efbee0f247b6bea9edda837540ab916fb554bce9cf"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 7470,
+      "sha256": "f06df8a76a1349ebd08426a8487ef4258906a99d6d0a299a722af594e5be2fe4"
+    },
+    "src/build_species.py": {
+      "bytes": 35388,
+      "sha256": "377fbdd0ac25f634b1301e5175ab72a6d23402de0c73debd975625a4cc86251a"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/plant_model.py": {
+      "bytes": 20298,
+      "sha256": "d487e2e58053e37166bf9c7dee1c6072b73f62cc19c418589537365eea59f123"
+    },
+    "src/probe_species.py": {
+      "bytes": 3854,
+      "sha256": "d9efdbb6de40aae4bad652aec6d52e5397aab43b07ebe92e7c1d153570bdfb12"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 14527,
+      "sha256": "96a974f04554d8339501e0fa80db9424e4f05355628243a1e4f598c34a05db16"
+    }
+  },
+  "nativeOutputProduced": false,
+  "parentB1CompactSHA256": "78dfb413472d2e9dfabb76b9a226e0c4521643e7ea0db7fcbc55cc153d391bde",
+  "parentB1NativeScoutSHA256": "9739182d4b53d19e8f6535c44e172217a8ae89ce85a3fe369f0b042e9c079bc4",
+  "parentB1SourceManifestSHA256": "be3ec9b9435f6c3941c0689c02b34e1a9a887acfb88ee8a0d420fdeda27f3773",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-b2/",
+  "sourceOnly": true
+}
