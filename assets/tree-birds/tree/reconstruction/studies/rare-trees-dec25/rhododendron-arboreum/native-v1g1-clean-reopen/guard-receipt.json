@@ -1,0 +1,35 @@
+{
+  "species": "rhododendron-arboreum",
+  "mode": "reopen",
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 8.705,
+    "peak_rss_kib": 938560,
+    "min_host_kib": 8671648,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "source_pins": {
+    "graph_text_codec.py": "ea30576407114c906cee57b059875f73a959fc6d38c47beafcb891f2f848ae60",
+    "animation_plan.py": "56ca5fffe6a9d49fa57dadeb14138421026cae1997d0c47b2d8280181330c5c3",
+    "plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "organs.py": "452fcc5c09a79b6dbf1a58981002bb1b1204b1e528473d98c32895eca0f524b4",
+    "author.py": "ef22a01bae9c0e7ec70a324c4c52fd34b9889e2c79d9b6efffd4e89c37d534c6",
+    "verify_native.py": "a709ca26125f0f2af83360130f1117838df1218444d448a3f616a16d9690d92f"
+  },
+  "output_files": {
+    "native-reopen-receipt.json": {
+      "bytes": 9592,
+      "sha256": "b0570d0975249bd20ae065cc868f9b2c1075a1ec44c16f725581d634f8846720"
+    }
+  }
+}
