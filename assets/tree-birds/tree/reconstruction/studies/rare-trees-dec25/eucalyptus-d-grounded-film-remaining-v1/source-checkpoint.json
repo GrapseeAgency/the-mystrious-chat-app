@@ -1,0 +1,95 @@
+{
+  "scope": "Exact remaining film source, no native launch",
+  "entries": [
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/README.md",
+      "bytes": 489,
+      "sha256": "aca67a307691f78cd4aa18e32a0d8311d65e926e4d7bac8dbf191e5246b98ef7"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/archive_native_slot.py",
+      "bytes": 4063,
+      "sha256": "b544966fce6ee35488b627cd6469da8ad221047241bc56c3f67c3552f60d840f"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/film-plan.json",
+      "bytes": 10544,
+      "sha256": "63bf82f7d5bfc4e5bfbdc1068bf9341c301b9940bf77fb2b8fd540d3f13bed05"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/guarded_one_slot.sh",
+      "bytes": 4385,
+      "sha256": "85fa5a96c8b36d3ed26aefe0d744b778005ae6251ed9fe5e3e3d73e26cb513a6"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/provenance/clean-native-reopen.json",
+      "bytes": 3298,
+      "sha256": "66bb4823455fbe348f3ac90e64aa52ced756f455e882d5c50b98e3affc910b7b"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/provenance/first-production-index203-receipt.json",
+      "bytes": 725,
+      "sha256": "6b904a5c15e438cce36fe3f56d88696cf1629ce5f74441dfbe961d6487902b0c"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/provenance/first-production-index203.zip",
+      "bytes": 523225,
+      "sha256": "24d75566ce8d83ba5d2ae770ef7559727dc0f41a95e900f05cfe48c02268d835"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/provenance/first-production-original-plan.json",
+      "bytes": 9665,
+      "sha256": "c9ebc5ebb2d5480b78b6209a3bc8aece7995a5f4b7c9f08cd3bcabdca24fe0f5"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/provenance/metadata-derivative-receipt.json",
+      "bytes": 1827,
+      "sha256": "4386b31576f3af044f0908326fe91732095834dc74573a94ddce3cbb7854efa7"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/provenance/previous-official-f423-archive-receipt.json",
+      "bytes": 727,
+      "sha256": "b048a76bd9866dd92a5c5a953d37bac041f1e9e111caca78a47e94061c770dac"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/provenance/previous-official-f423-safe.zip",
+      "bytes": 421992,
+      "sha256": "deb0f2ff26d49c6d09ced8ed774f9d542626f53f8b8058742ace880c5196b6be"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/provenance/prior-grounded-attempt-receipt.json",
+      "bytes": 727,
+      "sha256": "9102d6183bdcba5e04171664e3d7eac21b59446f749fcaea5c70dd487c3b3ae5"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/provenance/prior-grounded-attempt.zip",
+      "bytes": 423669,
+      "sha256": "220c139cc020f5d7bb8837a9d8dec85e059388cf50d677e31658a9403ebb64fd"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/provenance/stock-scout-f423-clean.png",
+      "bytes": 130108,
+      "sha256": "3c8bd37a6837a7f4cd93afb43c6e297f41e72ce98e0a3fc8158f20ed3dc49a5a"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/provenance/stock-scout-f423-pixel-proof.json",
+      "bytes": 625,
+      "sha256": "2ad3c37ba05f19b19980a7d795bc51e24c196615f1f17e8c6ec81009e2dce2ad"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/provenance/stock-scout-native-exposure.jsonl",
+      "bytes": 964,
+      "sha256": "66b01dcbf42cd91abff0c4ee90037c3ec8b21c6bc20a7549d3e160e0b1de79e2"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/render_native_oidn.py",
+      "bytes": 9115,
+      "sha256": "57f49c8a9a3e079ce44207cf786328c8dc4ea020b53f7708becc21d021a3cc18"
+    },
+    {
+      "path": "eucalyptus-d-grounded-film-remaining-v1/safe_native_png.py",
+      "bytes": 2559,
+      "sha256": "62540db74358b35f309fe482b312f3aabd97227b8ca94632120982a4f6dc9941"
+    }
+  ]
+}
