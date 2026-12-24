@@ -1,0 +1,24 @@
+{
+  "kind": "metadata-safe-native-slot-archive",
+  "source_clean_sha256": "0c02dab1268b74f6357539c4386ab360b25f5194085118c8324c29fb0d87a683",
+  "plan_sha256": "b509049002d59cecdd1176f33bd8c068470b505add9c5fd2e49ab4bba636b8ea",
+  "mode": "film",
+  "start": 4,
+  "count": 2,
+  "source_frames": [
+    9,
+    12
+  ],
+  "indices": [
+    4,
+    5
+  ],
+  "archive": "native-slot.zip",
+  "archive_bytes": 698610,
+  "archive_sha256": "122a3987b15d72664f9399dda46f524fecc6be5318243158745ee050e3183b92",
+  "archive_manifest_sha256": "75b036b3f86e2562251a572c6fae30c4ddfa17ca0396770b47770acd1a164cd0",
+  "archive_crc_valid": true,
+  "all_rgb_pixels_identical": true,
+  "no_raw_metadata_or_private_path_text": true,
+  "raw_pngs_unchanged": true
+}
