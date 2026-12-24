@@ -1,0 +1,55 @@
+{
+  "absolute_host_paths_remaining": 0,
+  "clean_compressed": {
+    "bytes": 7708502,
+    "sha256": "aadb96b13b43b2a48e194db3951fa2b77177e5069884aa9baa15191da700cc5a"
+  },
+  "clean_decoded": {
+    "bytes": 29929825,
+    "sha256": "27eff271a68abc882f37baee5b3f276ede0356aa26186eea054bcbf761e5c0b1"
+  },
+  "decoded_bytes_changed": 81,
+  "encoder": {
+    "level": 3,
+    "libzstd": "1.5.7",
+    "original_affected_frame_reproduction_exact": true,
+    "python_zstandard": "0.25.0",
+    "single_thread": true
+  },
+  "native_frame_count": 30,
+  "non_ui_decoded_bytes_equal": true,
+  "old_ui_dir_sha256": "16cbde356eb133e059a4e77d721dfda236bdb10fec1881457c456bb12f1ccd71",
+  "only_reencoded_frame": {
+    "native_frame_index": 3,
+    "original_encoded": {
+      "bytes": 16881,
+      "sha256": "64d34c99ad044657302efd6bb8827b07943305fe7e407c8e32d98740cbd755b4"
+    },
+    "sanitized_encoded": {
+      "bytes": 16806,
+      "sha256": "eb1169b49be4b5129523a0d20386eb05cf4f4a7067cd8c4520e23ac279d9ee6b"
+    }
+  },
+  "original_compressed": {
+    "bytes": 7708577,
+    "sha256": "633ee9b9b3bd330d7279c07120fbbbe07ad7f2341573c11cbf3cec689c4513cb"
+  },
+  "original_decoded": {
+    "bytes": 29929825,
+    "sha256": "f0ee8f4284c14f38380e9c4618df76ed81cb7c360d8076c672f7919962c66509"
+  },
+  "replacement": "//",
+  "schema": "anuxeve.rare-trees.v2.lossless-ui-portability",
+  "scope": "Lossless native UI-path portability only. No authored mesh, animation, material, camera, rig, or optics modified. No native engine launched.",
+  "seek_table_rebuilt_for_compressed_sizes": true,
+  "species": "sweetgum",
+  "ui_field": {
+    "block_offset": 171504,
+    "block_sdna_index": 804,
+    "field_bytes": 1090,
+    "field_offset": 171624,
+    "member": "dir[1090]",
+    "structure": "FileSelectParams"
+  },
+  "unchanged_original_encoded_frames": 29
+}

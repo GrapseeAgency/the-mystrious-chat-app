@@ -1,0 +1,14 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "Rainbow-Eucalyptus-Native-C.blend",
+  "bytes": 4892548,
+  "sha256": "cb2d78413805c6b73294894d7101178db5d3e6d20c4b4ee683fdaecdbcc81854",
+  "scope": "Editable metadata-neutralized native source, independent clean-source reopen/film pending.",
+  "parts": [
+    {
+      "path": "Rainbow-Eucalyptus-Native-C.blend.part-000",
+      "bytes": 4892548,
+      "sha256": "cb2d78413805c6b73294894d7101178db5d3e6d20c4b4ee683fdaecdbcc81854"
+    }
+  ]
+}

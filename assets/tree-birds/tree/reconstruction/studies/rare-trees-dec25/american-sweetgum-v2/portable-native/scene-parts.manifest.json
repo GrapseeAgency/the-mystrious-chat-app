@@ -1,0 +1,19 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "American-Sweetgum-The-First-Star-Opens-v2.blend",
+  "bytes": 7708502,
+  "sha256": "aadb96b13b43b2a48e194db3951fa2b77177e5069884aa9baa15191da700cc5a",
+  "scope": "Editable metadata-neutralized native source, independent clean-source reopen/film pending.",
+  "parts": [
+    {
+      "path": "American-Sweetgum-The-First-Star-Opens-v2.blend.part-000",
+      "bytes": 6291456,
+      "sha256": "e3e9a69fbcb79bac70d7188be8f3b2f0d305d8a71f3058fc090757de714600c5"
+    },
+    {
+      "path": "American-Sweetgum-The-First-Star-Opens-v2.blend.part-001",
+      "bytes": 1417046,
+      "sha256": "e2a80fe9707375b35909ab5ad3161511c3437565fa62c3169fc13fb8954b42b8"
+    }
+  ]
+}

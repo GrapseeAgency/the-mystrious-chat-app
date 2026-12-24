@@ -1,0 +1,19 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "Autumn-Gold-Ginkgo-Short-Shoots-Clear-Light-v2.blend",
+  "bytes": 9799448,
+  "sha256": "11ae721aea6f60b776340352f0126bd4071457360a7b4f468abbb793f8fb743a",
+  "scope": "Editable metadata-neutralized native source, independent clean-source reopen/film pending.",
+  "parts": [
+    {
+      "path": "Autumn-Gold-Ginkgo-Short-Shoots-Clear-Light-v2.blend.part-000",
+      "bytes": 6291456,
+      "sha256": "6ddbdc8941736c43e8f8e6da5f8e6b3d7fa01ac51051eb59e66f6782e553d188"
+    },
+    {
+      "path": "Autumn-Gold-Ginkgo-Short-Shoots-Clear-Light-v2.blend.part-001",
+      "bytes": 3507992,
+      "sha256": "0a6436db223a7d6022a54a2f6a6aba89d8aae0f4deb894ebf03a125ae13c373f"
+    }
+  ]
+}

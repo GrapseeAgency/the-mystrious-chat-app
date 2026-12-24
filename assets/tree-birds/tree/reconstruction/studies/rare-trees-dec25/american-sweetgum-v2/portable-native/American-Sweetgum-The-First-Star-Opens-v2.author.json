@@ -1,0 +1,198 @@
+{
+  "age_keys": [
+    [
+      1,
+      0.0
+    ],
+    [
+      42,
+      0.088
+    ],
+    [
+      82,
+      0.221
+    ],
+    [
+      129,
+      0.36
+    ],
+    [
+      170,
+      0.52
+    ],
+    [
+      210,
+      0.68
+    ],
+    [
+      250,
+      0.86
+    ],
+    [
+      296,
+      1.0
+    ],
+    [
+      640,
+      1.0
+    ]
+  ],
+  "art_revision": "The First Star Opens: original rooted adult and leaf station geometry held, new shallow first leaves, current green and old brown capsule seasons, visibly opening spring return.",
+  "axis_counts": {
+    "-1": 7,
+    "0": 1,
+    "1": 28,
+    "2": 240,
+    "3": 950,
+    "4": 326
+  },
+  "editable_native": true,
+  "edition": "native-v2",
+  "four_leaf_variants": {
+    "0": 2812,
+    "1": 2847,
+    "2": 2872,
+    "3": 650
+  },
+  "full_animation_frames": [
+    1,
+    640,
+    24
+  ],
+  "geometry": "Original point/ring source art based on published botany; no external photo/3D copies or exact measured specimen parity.",
+  "materialized_season_samples_not_rendered": true,
+  "native_litter_paired_with_original_seats": 2310,
+  "native_master": "American-Sweetgum-The-First-Star-Opens-v2.blend",
+  "native_master_bytes": 7708577,
+  "native_master_sha256": "633ee9b9b3bd330d7279c07120fbbbe07ad7f2341573c11cbf3cec689c4513cb",
+  "new_anatomical_short_shoots": 0,
+  "nursery_scope": "Seed-origin juvenile. Time is editorial compression, not a measured date/age record.",
+  "original_4_masters_or_app_touched": false,
+  "published_v1_source_commit": "24252930474264f3f965a2269afd5fd7362d51cb",
+  "references": [
+    [
+      "Virginia Tech Dendrology, sweetgum species factsheet",
+      "https://dendro.cnre.vt.edu/DENDROLOGY/SYLLABUS/factsheet.cfm?ID=53",
+      "Spiral alternate finely serrate 5\u20137-lobed blades, palmate venation, tiny spring male racemes and globose female heads, persistent spinose woody capsules, furrowed wood."
+    ],
+    [
+      "USDA Forest Service, Liquidambar styraciflua",
+      "https://research.fs.usda.gov/feis/species-reviews/liqsty",
+      "Youth conical with a strong stem; rounder spreading adult crown."
+    ],
+    [
+      "Oregon State University Landscape Plants",
+      "https://landscapeplants.oregonstate.edu/plants/liquidambar-styraciflua",
+      "Long petiole, typical 7\u201319 cm blade, green-to-brown aggregate capsules, variable yellow/red/purple autumn."
+    ],
+    [
+      "Missouri Department of Conservation, Sweet Gum",
+      "https://mdc.mo.gov/discover-nature/field-guide/sweet-gum",
+      "Progressive growing-season lobing, cork wings, fruits maturing in fall and persisting through winter."
+    ],
+    [
+      "US National Phenology Network, Nature's Notebook, Sweetgum",
+      "https://mynpn.usanpn.org/npnapps/species/Liquidambar/styraciflua",
+      "Separate male and female organs on the same tree; reproductive display only at substantial maturity."
+    ]
+  ],
+  "reproduction": "Inconspicuous yellow-green staminate racemes and pistillate heads. At mature brown bell stage, capsule heads persist after leaves.",
+  "reproductive_source_seats": 396,
+  "source_export": "Authoring only. Actual visuals/seasonal aesthetics require independent native proof.",
+  "source_script_sha256": {
+    "author_rare_tree.py": "13bc5c78b01764a6172df8993e5c05317346faece15375e9ac5760ec8dcf96cc",
+    "botanical_geometry.py": "7d78c63ab0beeb5a8d7f075f013af7812f02d3294b0898e82388d4b31bb62edd",
+    "botanical_nodes.py": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937",
+    "botanical_presets.py": "d2771fe0fa0e4ed547d1946434d5ce3f8719f35d82b391d0baf44ad6c3c4d007"
+  },
+  "taxon": "Liquidambar styraciflua",
+  "total_leaf_seats": 9191,
+  "total_wood_faces": 44188,
+  "total_wood_vertices": 51989,
+  "unwrapped_annual_clock_keys": [
+    [
+      1,
+      0.284
+    ],
+    [
+      32,
+      0.335
+    ],
+    [
+      82,
+      0.438
+    ],
+    [
+      111,
+      0.57
+    ],
+    [
+      145,
+      0.73
+    ],
+    [
+      175,
+      0.982
+    ],
+    [
+      196,
+      1.133
+    ],
+    [
+      226,
+      1.33
+    ],
+    [
+      264,
+      1.514
+    ],
+    [
+      304,
+      1.657
+    ],
+    [
+      352,
+      1.81
+    ],
+    [
+      390,
+      1.94
+    ],
+    [
+      414,
+      2.05
+    ],
+    [
+      438,
+      2.171
+    ],
+    [
+      467,
+      2.313
+    ],
+    [
+      504,
+      2.52
+    ],
+    [
+      544,
+      2.685
+    ],
+    [
+      585,
+      2.831
+    ],
+    [
+      614,
+      2.963
+    ],
+    [
+      626,
+      3.102
+    ],
+    [
+      640,
+      3.333
+    ]
+  ]
+}

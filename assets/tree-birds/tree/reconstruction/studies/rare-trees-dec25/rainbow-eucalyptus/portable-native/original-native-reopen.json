@@ -1,0 +1,115 @@
+{
+  "verified": true,
+  "native_scene": "Rainbow Eucalyptus | A canopy above the peeling bole",
+  "exact_bytes": 5033824,
+  "sha256": "65463fa6b29435692b77453068fe021f8eb0d6905554bc0aaef84f2e424123fd",
+  "blender": "4.3.2",
+  "source_plan_species": "Eucalyptus deglupta",
+  "original_root_axis_id": 0,
+  "persistent_timed_axes": 1336,
+  "stored_organ_seats": 12856,
+  "actual_reproductive_objects": 1410,
+  "isolated_native_observations": [
+    {
+      "frame": 43,
+      "age_years": 2.799999952316284,
+      "active_axes": 49,
+      "measured_visible_leader_height_m": 0.8398855328559875,
+      "worst_supported_axil_gap_m": 2.9802322387695312e-08,
+      "camera_ortho_scale_m": 1.8722950220108032
+    },
+    {
+      "frame": 241,
+      "age_years": 27.5,
+      "active_axes": 918,
+      "measured_visible_leader_height_m": 26.617414474487305,
+      "worst_supported_axil_gap_m": 1.9231159454466913e-06,
+      "camera_ortho_scale_m": 37.12825012207031
+    }
+  ],
+  "bark_ribbon_visibility": {
+    "native_simple_expression_channels": 104,
+    "checked_timeline_rows": [
+      {
+        "frame": 1,
+        "age_years": 0.8500000238418579,
+        "clock_day": 100.0,
+        "visible_ribbons": 0,
+        "hidden_ribbons": 52
+      },
+      {
+        "frame": 43,
+        "age_years": 2.799999952316284,
+        "clock_day": 100.0,
+        "visible_ribbons": 0,
+        "hidden_ribbons": 52
+      },
+      {
+        "frame": 85,
+        "age_years": 5.300000190734863,
+        "clock_day": 100.0,
+        "visible_ribbons": 0,
+        "hidden_ribbons": 52
+      },
+      {
+        "frame": 135,
+        "age_years": 10.5,
+        "clock_day": 100.0,
+        "visible_ribbons": 19,
+        "hidden_ribbons": 33
+      },
+      {
+        "frame": 241,
+        "age_years": 27.5,
+        "clock_day": 100.03807067871094,
+        "visible_ribbons": 19,
+        "hidden_ribbons": 33
+      },
+      {
+        "frame": 338,
+        "age_years": 27.5,
+        "clock_day": 148.0,
+        "visible_ribbons": 24,
+        "hidden_ribbons": 28
+      },
+      {
+        "frame": 423,
+        "age_years": 27.5,
+        "clock_day": 203.0,
+        "visible_ribbons": 25,
+        "hidden_ribbons": 27
+      },
+      {
+        "frame": 506,
+        "age_years": 27.5,
+        "clock_day": 253.0,
+        "visible_ribbons": 26,
+        "hidden_ribbons": 26
+      },
+      {
+        "frame": 593,
+        "age_years": 27.5,
+        "clock_day": 307.0,
+        "visible_ribbons": 22,
+        "hidden_ribbons": 30
+      },
+      {
+        "frame": 672,
+        "age_years": 27.5,
+        "clock_day": 357.0,
+        "visible_ribbons": 20,
+        "hidden_ribbons": 32
+      },
+      {
+        "frame": 696,
+        "age_years": 27.5,
+        "clock_day": 365.0,
+        "visible_ribbons": 20,
+        "hidden_ribbons": 32
+      }
+    ],
+    "exact_visibility_comparisons": 1144,
+    "autoexec_required": false
+  },
+  "film_and_visuals": "NOT RENDERED; this receipt only verifies reopened native author source and support continuity."
+}

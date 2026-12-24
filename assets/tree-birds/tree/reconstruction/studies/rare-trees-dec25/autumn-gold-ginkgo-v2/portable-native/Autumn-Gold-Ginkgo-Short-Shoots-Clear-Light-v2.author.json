@@ -1,0 +1,209 @@
+{
+  "age_keys": [
+    [
+      1,
+      0.0
+    ],
+    [
+      42,
+      0.088
+    ],
+    [
+      82,
+      0.221
+    ],
+    [
+      129,
+      0.36
+    ],
+    [
+      170,
+      0.52
+    ],
+    [
+      210,
+      0.68
+    ],
+    [
+      250,
+      0.86
+    ],
+    [
+      296,
+      1.0
+    ],
+    [
+      640,
+      1.0
+    ]
+  ],
+  "art_revision": "Short Shoots, Clear Light: original 36,919 wood vertex prefix held, real dark short-shoot geometry and anchored fan leaves, corrected smaller pale male-only strobili; visibly opening spring return.",
+  "axis_counts": {
+    "-1": 7,
+    "0": 1,
+    "1": 24,
+    "2": 175,
+    "3": 695,
+    "4": 528,
+    "5": 2112
+  },
+  "editable_native": true,
+  "edition": "native-v2",
+  "four_leaf_variants": {
+    "0": 6909,
+    "1": 6965,
+    "2": 7168,
+    "3": 229
+  },
+  "full_animation_frames": [
+    1,
+    640,
+    24
+  ],
+  "geometry": "Original point/ring source art based on published botany; no external photo/3D copies or exact measured specimen parity.",
+  "materialized_season_samples_not_rendered": true,
+  "native_litter_paired_with_original_seats": 5312,
+  "native_master": "Autumn-Gold-Ginkgo-Short-Shoots-Clear-Light-v2.blend",
+  "native_master_bytes": 9799520,
+  "native_master_sha256": "92a298c4fc6c4fec06e77738f5ee56a53c73f58e1f7748b1256ccb1d63f6a1d9",
+  "new_anatomical_short_shoots": 2112,
+  "nursery_scope": "Young rooted male nursery clone with a subtle graft-like trunk transition, not a genetically true-from-seed seedling.",
+  "original_4_masters_or_app_touched": false,
+  "published_v1_source_commit": "24252930474264f3f965a2269afd5fd7362d51cb",
+  "references": [
+    [
+      "Missouri Botanical Garden Plant Finder, Autumn Gold",
+      "https://plantfinder.mobot.org/PlantFinderDetails.aspx?adv=ginkgo&isprofile=1&taxonid=245844",
+      "All-male selection, sparse initial growth, 40\u201350 ft, broad mature habit, uniform golden-yellow instead of red/orange."
+    ],
+    [
+      "Purdue Arboretum Explorer, Autumn Gold",
+      "https://www.arboretum.purdue.edu/explorer/plants/260/",
+      "30\u201345 degree ascending main branches; 3\u20135 fan leaves on short shoots; rapid synchronized leaf drop and golden carpet."
+    ],
+    [
+      "Morton Arboretum, Ginkgo",
+      "https://mortonarb.org/plant-and-protect/trees-and-plants/ginkgo/",
+      "Alternate single leaves on long shoots versus tightly clustered spur leaves."
+    ],
+    [
+      "University of Florida IFAS ENH433/ST274",
+      "https://ask.ifas.ufl.edu/publication/ST274",
+      "Some larger irregular scaffold branches and a slow initial establishment; exact cultivar identity."
+    ],
+    [
+      "Flora of China and Journal of Ecology International Biological Flora",
+      "https://efloras.org/florataxon.aspx?flora_id=2&taxon_id=200005235",
+      "1.2\u20132.2 cm pendent ivory pollen cones, divergent veins, dark old short shoots and long petiole."
+    ],
+    [
+      "International Biological Flora, Ginkgo biloba",
+      "https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2745.13856",
+      "Approximately 60\u201380 spiral paired microsporophylls on the mature male cone; short-shoot anatomy."
+    ],
+    [
+      "Oregon State University Landscape Plants, Ginkgo",
+      "https://landscapeplants.oregonstate.edu/ginkgo",
+      "Variable fan notch and short coordinated autumn drop; no female seed design used on this male nursery cultivar."
+    ]
+  ],
+  "reproduction": "Native gymnosperm male pollen strobili on mature spur shoots. No flowers, fruit, female seed or catkin fruit imagery.",
+  "reproductive_source_seats": 363,
+  "source_export": "Authoring only. Actual visuals/seasonal aesthetics require independent native proof.",
+  "source_script_sha256": {
+    "author_rare_tree.py": "b402855c5206cc7a98ccc303353e7e3fd30fa9c43b1a37743c664223ba70090e",
+    "botanical_geometry.py": "79f472b5a69d725cfa06db7424fd80e21bd9aa6d3c3e43aa371d616f87825065",
+    "botanical_nodes.py": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937",
+    "botanical_presets.py": "efd4893108d970e4d0155818f4bdec5ee6233fd2de19f4184ed8cebe369daf7d"
+  },
+  "taxon": "Ginkgo biloba 'Autumn Gold'",
+  "total_leaf_seats": 21281,
+  "total_wood_faces": 63677,
+  "total_wood_vertices": 81145,
+  "unwrapped_annual_clock_keys": [
+    [
+      1,
+      0.284
+    ],
+    [
+      32,
+      0.335
+    ],
+    [
+      82,
+      0.438
+    ],
+    [
+      111,
+      0.57
+    ],
+    [
+      145,
+      0.73
+    ],
+    [
+      175,
+      0.982
+    ],
+    [
+      196,
+      1.133
+    ],
+    [
+      226,
+      1.33
+    ],
+    [
+      264,
+      1.514
+    ],
+    [
+      304,
+      1.657
+    ],
+    [
+      352,
+      1.81
+    ],
+    [
+      390,
+      1.94
+    ],
+    [
+      414,
+      2.05
+    ],
+    [
+      438,
+      2.171
+    ],
+    [
+      467,
+      2.313
+    ],
+    [
+      504,
+      2.52
+    ],
+    [
+      544,
+      2.685
+    ],
+    [
+      585,
+      2.831
+    ],
+    [
+      614,
+      2.963
+    ],
+    [
+      626,
+      3.11
+    ],
+    [
+      640,
+      3.32
+    ]
+  ]
+}
