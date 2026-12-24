@@ -1,0 +1,1 @@
+Exact D2 driver-only native source passed author exact readback. Clean derivative neutralization changes only one UI directory field. Independent native reopen first, then separate root-only matched f423 pilot (216x416,6 stock Cycles CPU samples). Unchanged linked source, runtime, no network, 2 threads, 7GiB/75s reopen/120s pilot. No native action yet in this source closure.

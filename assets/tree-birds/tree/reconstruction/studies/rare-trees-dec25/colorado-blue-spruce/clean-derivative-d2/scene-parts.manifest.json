@@ -1,0 +1,30 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "Colorado-Blue-Spruce-Native-D2.blend",
+  "bytes": 17890228,
+  "sha256": "0c02dab1268b74f6357539c4386ab360b25f5194085118c8324c29fb0d87a683",
+  "scope": "Spruce D2 exact driver-only native author verification, metadata-only UI field neutralized. Original native reopen passed; clean derivative native reopen and optical acceptance pending.",
+  "parts": [
+    {
+      "path": "Colorado-Blue-Spruce-Native-D2.blend.part-000",
+      "bytes": 6291456,
+      "sha256": "585748c43f7adc9da9b6b60df22f6ebba0cbba3a74cd098b645bf3e9fed4aae3",
+      "git_blob_sha1": "7407059e0f80bb13f47a4ebbb8dce515bf63587d"
+    },
+    {
+      "path": "Colorado-Blue-Spruce-Native-D2.blend.part-001",
+      "bytes": 6291456,
+      "sha256": "ecdcc3dd0c19b59ef3f119af58e46b1de9e3e667ab51a008db76d702a94f6835",
+      "git_blob_sha1": "f0d2107b2b725ee50ad1b0aad819123ab34101d9"
+    },
+    {
+      "path": "Colorado-Blue-Spruce-Native-D2.blend.part-002",
+      "bytes": 5307316,
+      "sha256": "6ed1ba5f2d715a0dbd77483b4d6d74427efb5a354d109788edaa67ff0d108e05",
+      "git_blob_sha1": "26dbc56c6e64c4b9f001a6b438ebd58e7589eeb8"
+    }
+  ],
+  "original_native_reopen_sha256": "739c042b1a26245af4ff11abdb768afa65d4678b978f579540c0db3e1d55e5c2",
+  "metadata_derivative_receipt_sha256": "aa82ba6b69ec470aea8b0dbd252cac2016354610948fcd79453611171a706d20",
+  "ordered_reconstruction_verified": true
+}

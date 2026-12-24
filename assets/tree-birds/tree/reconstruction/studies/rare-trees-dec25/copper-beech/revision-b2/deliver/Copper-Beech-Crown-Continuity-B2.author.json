@@ -1,0 +1,359 @@
+{
+  "authoredClockFPS": 24,
+  "blenderVersion": "4.3.2",
+  "cameraWitness": [
+    {
+      "distanceM": 0.58,
+      "eyeHeightM": 0.143,
+      "frame": 1,
+      "targetHeightM": 0.073,
+      "witnessBoundsNDC": [
+        0.5060466527938843,
+        0.5541828274726868,
+        0.18291667103767395,
+        0.7449614405632019
+      ]
+    },
+    {
+      "distanceM": 2.5188844297936583,
+      "eyeHeightM": 0.162,
+      "frame": 18,
+      "targetHeightM": 0.107,
+      "witnessBoundsNDC": [
+        0.37859997153282166,
+        0.6992715001106262,
+        0.4004685878753662,
+        0.8916760087013245
+      ]
+    },
+    {
+      "distanceM": 4.67,
+      "eyeHeightM": 0.68,
+      "frame": 38,
+      "targetHeightM": 0.81,
+      "witnessBoundsNDC": [
+        0.4273359179496765,
+        0.629706859588623,
+        0.12611062824726105,
+        0.7235342860221863
+      ]
+    },
+    {
+      "distanceM": 6.85,
+      "eyeHeightM": 1.09,
+      "frame": 58,
+      "targetHeightM": 1.31,
+      "witnessBoundsNDC": [
+        0.43905889987945557,
+        0.6130629181861877,
+        0.0884862020611763,
+        0.876039981842041
+      ]
+    },
+    {
+      "distanceM": 13.930500000000002,
+      "eyeHeightM": 1.45,
+      "frame": 82,
+      "targetHeightM": 2.52,
+      "witnessBoundsNDC": [
+        0.47113269567489624,
+        0.586874783039093,
+        0.11098780483007431,
+        0.720196545124054
+      ]
+    },
+    {
+      "distanceM": 18.66,
+      "eyeHeightM": 1.55,
+      "frame": 106,
+      "targetHeightM": 3.55,
+      "witnessBoundsNDC": [
+        0.43175065517425537,
+        0.5752362012863159,
+        0.09096876531839371,
+        0.7905927300453186
+      ]
+    },
+    {
+      "distanceM": 34.264701,
+      "eyeHeightM": 1.6,
+      "frame": 132,
+      "targetHeightM": 4.82,
+      "witnessBoundsNDC": [
+        0.08626315742731094,
+        0.727268636226654,
+        0.1991480141878128,
+        0.7492239475250244
+      ]
+    },
+    {
+      "distanceM": 68.07634946604001,
+      "eyeHeightM": 1.65,
+      "frame": 161,
+      "targetHeightM": 6.34,
+      "witnessBoundsNDC": [
+        0.08334896713495255,
+        0.8243532776832581,
+        0.301458477973938,
+        0.706453800201416
+      ]
+    },
+    {
+      "distanceM": 84.70832887800002,
+      "eyeHeightM": 1.69,
+      "frame": 193,
+      "targetHeightM": 8.05,
+      "witnessBoundsNDC": [
+        0.0810597613453865,
+        0.9030054807662964,
+        0.2975066900253296,
+        0.719474732875824
+      ]
+    },
+    {
+      "distanceM": 89.63527500000001,
+      "eyeHeightM": 1.71,
+      "frame": 226,
+      "targetHeightM": 9.94,
+      "witnessBoundsNDC": [
+        0.07081930339336395,
+        0.9250578284263611,
+        0.2637040615081787,
+        0.716949462890625
+      ]
+    },
+    {
+      "distanceM": 92.685,
+      "eyeHeightM": 1.76,
+      "frame": 254,
+      "targetHeightM": 10.9,
+      "witnessBoundsNDC": [
+        0.08389434963464737,
+        0.9118896126747131,
+        0.24940115213394165,
+        0.7398461699485779
+      ]
+    },
+    {
+      "distanceM": 95.46000000000001,
+      "eyeHeightM": 1.77,
+      "frame": 282,
+      "targetHeightM": 11.15,
+      "witnessBoundsNDC": [
+        0.09502305090427399,
+        0.9006423354148865,
+        0.25112423300743103,
+        0.7345075011253357
+      ]
+    }
+  ],
+  "executedBeautyFrames": 0,
+  "framesAuthored": 672,
+  "hostIndependentAssetFiles": 0,
+  "model": {
+    "axisCount": 5023,
+    "crownDensitySourceOnlyRevisionB": true,
+    "groups": {
+      "adult spray 0": 6742,
+      "adult spray 1": 6740,
+      "adult spray 2": 6719,
+      "adult spray 3": 6754,
+      "age-fill leaf": 814,
+      "dormant bud": 2409,
+      "falling leaf 0": 2255,
+      "falling leaf 1": 2214,
+      "falling leaf 2": 2232,
+      "falling leaf 3": 2212,
+      "four-valved nut cupule": 228,
+      "juvenile leaf": 7,
+      "male catkins": 228,
+      "next-year bud": 2409,
+      "nursery leaf": 4,
+      "paired female florets": 228,
+      "young detached leaf": 3075,
+      "young spray": 9201
+    },
+    "heightAtFirstPoseMeters": 0.10432592566015088,
+    "keyFrames": [
+      1,
+      18,
+      38,
+      58,
+      82,
+      106,
+      132,
+      161,
+      193,
+      226,
+      254,
+      282
+    ],
+    "majorBoughs": 15,
+    "matureTerminalBoundsM": [
+      [
+        -10.28844845125657,
+        -11.135690846691904,
+        4.709416482803836
+      ],
+      [
+        9.716917717407537,
+        9.751707123602415,
+        21.608456679381387
+      ]
+    ],
+    "organStationCount": 54471,
+    "persistentRootAndBranchSeatMaxErrorM": 1.4224725733355617e-14,
+    "references": [
+      "https://www.rhs.org.uk/plants/7138/fagus-sylvatica-f-purpurea/details",
+      "https://plants.ces.ncsu.edu/plants/fagus-sylvatica/",
+      "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/common-beech"
+    ],
+    "seasons": {
+      "Copper senescence": 583,
+      "Deep purple summer crown": 470,
+      "Dormancy with a few lower retained leaves": 651,
+      "Opening four-valved beech mast": 548,
+      "Purple bronze leaf burst and inconspicuous catkins": 365,
+      "Smooth gray wood and pencil buds": 290
+    },
+    "taxon": "Fagus sylvatica 'Purpurea' (Purple-leaved Group)",
+    "woodPolygons": 131290,
+    "woodVertices": 147026
+  },
+  "nativeSceneBytes": 22251616,
+  "nativeSceneSHA256": "991966aef319dae6e948db0f1bed6457edb620f8233cf308978ac42578b6d404",
+  "note": "This receipt proves native author/save only, not optical quality. Close and whole-tree proof use the same edits.",
+  "organAssets": [
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "nursery leaf",
+      "prototype": "Nursery true leaf | anatomical veins and real petiole",
+      "stations": 4
+    },
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "juvenile leaf",
+      "prototype": "Nursery true leaf | anatomical veins and real petiole",
+      "stations": 7
+    },
+    {
+      "animatedFall": false,
+      "faces": 612,
+      "group": "young spray",
+      "prototype": "Young bronze alternate leaf spray",
+      "stations": 9201
+    },
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "young detached leaf",
+      "prototype": "Nursery true leaf | anatomical veins and real petiole",
+      "stations": 3075
+    },
+    {
+      "animatedFall": false,
+      "faces": 612,
+      "group": "adult spray 2",
+      "prototype": "Mature lamina donor 3 | distinct anatomy",
+      "stations": 6719
+    },
+    {
+      "animatedFall": false,
+      "faces": 612,
+      "group": "adult spray 3",
+      "prototype": "Mature lamina donor 4 | distinct anatomy",
+      "stations": 6754
+    },
+    {
+      "animatedFall": false,
+      "faces": 612,
+      "group": "adult spray 0",
+      "prototype": "Mature lamina donor 1 | distinct anatomy",
+      "stations": 6742
+    },
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "falling leaf 0",
+      "prototype": "Detached single copper lamina 1",
+      "stations": 2255
+    },
+    {
+      "animatedFall": false,
+      "faces": 612,
+      "group": "adult spray 1",
+      "prototype": "Mature lamina donor 2 | distinct anatomy",
+      "stations": 6740
+    },
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "falling leaf 3",
+      "prototype": "Detached single copper lamina 4",
+      "stations": 2212
+    },
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "age-fill leaf",
+      "prototype": "Nursery true leaf | anatomical veins and real petiole",
+      "stations": 814
+    },
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "falling leaf 2",
+      "prototype": "Detached single copper lamina 3",
+      "stations": 2232
+    },
+    {
+      "animatedFall": false,
+      "faces": 190,
+      "group": "dormant bud",
+      "prototype": "Fagus spindle overlapping bud scales",
+      "stations": 2409
+    },
+    {
+      "animatedFall": false,
+      "faces": 190,
+      "group": "next-year bud",
+      "prototype": "Fagus spindle overlapping bud scales",
+      "stations": 2409
+    },
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "falling leaf 1",
+      "prototype": "Detached single copper lamina 2",
+      "stations": 2214
+    },
+    {
+      "animatedFall": false,
+      "faces": 696,
+      "group": "male catkins",
+      "prototype": "Fagus pendent globose male head; real fine anthers",
+      "stations": 228
+    },
+    {
+      "animatedFall": false,
+      "faces": 168,
+      "group": "paired female florets",
+      "prototype": "Fagus paired upright pistillate florets with three stigmas",
+      "stations": 228
+    },
+    {
+      "animatedFall": false,
+      "faces": 946,
+      "group": "four-valved nut cupule",
+      "prototype": "Fagus spiny four-valved cupule opening on two triangular nuts",
+      "stations": 228
+    }
+  ],
+  "processRssPeakKiB": 575056,
+  "runtimeSeconds": 80.955,
+  "sourceRig": "same measured-in-construction 3D axes and native organ seats; independently authored not scan",
+  "species": "copper-beech",
+  "taxon": "Fagus sylvatica 'Purpurea' (Purple-leaved Group)"
+}

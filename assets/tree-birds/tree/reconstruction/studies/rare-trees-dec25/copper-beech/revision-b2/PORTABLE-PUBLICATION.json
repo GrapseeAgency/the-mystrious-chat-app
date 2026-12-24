@@ -1,0 +1,54 @@
+{
+  "compressedSceneSHA256": "088c94255c441d4d52ece252ae30002aad4af42e3f09fe3beefe7e365925f893",
+  "containsNoPrivateRawLogOrDuplicateMaster": true,
+  "decodedCleanSHA256": "d995ba59d9bd5a25776a71100bdf1be6298869d2af927ef127b4c323dbef40fa",
+  "files": {
+    "compressed-portable-v1/Copper-Beech-Crown-Continuity-B2.parts-receipt.json": {
+      "bytes": 1794,
+      "sha256": "c832d661ff46626e0f805593b0ea136ffa46b6dae1f1fef5ba49f67088e042e1"
+    },
+    "compressed-portable-v1/parts/Copper-Beech-Crown-Continuity-B2.portable.blend.part01": {
+      "bytes": 6291456,
+      "sha256": "75da16f96a03e3fda49311e7d52b5ab66f714e9aee00c26eaec0d0dc9c4ac42a"
+    },
+    "compressed-portable-v1/parts/Copper-Beech-Crown-Continuity-B2.portable.blend.part02": {
+      "bytes": 6291456,
+      "sha256": "6637b41e50469ab116259fc7b4702ee18e9d8eb63299a2f1c36c41c3d42e5424"
+    },
+    "compressed-portable-v1/parts/Copper-Beech-Crown-Continuity-B2.portable.blend.part03": {
+      "bytes": 5474177,
+      "sha256": "9b389fc6d6dcb6fdd1521349f101474793a6928cfff2b7a96377e7d4a141b18a"
+    },
+    "deliver/Copper-Beech-Crown-Continuity-B2.author.json": {
+      "bytes": 9120,
+      "sha256": "d757bca7277c139852e88b5063fce40edf06a7bbe1b869998c592ce2e17f198d"
+    },
+    "proof/SCOUT-B2-PREFLIGHT.json": {
+      "bytes": 552,
+      "sha256": "aeea2a736691cfa5e81c250334ca5e3076c83cce1c99fd0ddd16adfb08eb4388"
+    },
+    "proof/pack_split_clean_b2.py": {
+      "bytes": 6388,
+      "sha256": "4dd5119bd8d15d822162346b64cdda0fea0dc5c2ceab68ebd9140f19a522ef2a"
+    },
+    "proof/probe_b2_portable_scout.py": {
+      "bytes": 4018,
+      "sha256": "af3ad72619e1e571709ae0ab3e1b0c7c56fd3c308ce9435b9221f6f82d4519bc"
+    },
+    "proof/run_b2_portable_scout.py": {
+      "bytes": 3633,
+      "sha256": "ff43102e5e17bd60e869e1d021e8766bb44a764c9cbd5456edcf2264bc0c499f"
+    },
+    "proof/strip_factory_browser_home_b2.py": {
+      "bytes": 6641,
+      "sha256": "d0c8cb594a0c123c5a3227b0df37944b2e0eb13584d1efaf1f3d4955b60ad0ad"
+    },
+    "sanitized-v1/Copper-Beech-Crown-Continuity-B2.metadata-only.json": {
+      "bytes": 890,
+      "sha256": "a8331d894565e23c550437345b0bcc8c05e9c8700b9f661d39548e93dcacfbf8"
+    }
+  },
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-b2/",
+  "sourceManifestSHA256": "008f90e2309c410bb08e2a7244faff68a85d8ec71566946f3f42c03246fce734",
+  "sourcePrivatePreserved": true
+}

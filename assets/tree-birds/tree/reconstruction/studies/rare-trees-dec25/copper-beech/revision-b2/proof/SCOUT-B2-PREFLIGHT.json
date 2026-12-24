@@ -1,0 +1,10 @@
+{
+  "compactAndClosurePinsPassed": true,
+  "nativeStarted": false,
+  "portableSHA256": "088c94255c441d4d52ece252ae30002aad4af42e3f09fe3beefe7e365925f893",
+  "scoutWrapperSHA256": "ff43102e5e17bd60e869e1d021e8766bb44a764c9cbd5456edcf2264bc0c499f",
+  "sourceManifestSHA256": "008f90e2309c410bb08e2a7244faff68a85d8ec71566946f3f42c03246fce734",
+  "sourceOnly": true,
+  "unchangedGuardSHA256": "d2a65831434c354ac143d7b9304fd66874989e0b1ca6a8b3d2254dbe628af907",
+  "unchangedProbeSHA256": "af3ad72619e1e571709ae0ab3e1b0c7c56fd3c308ce9435b9221f6f82d4519bc"
+}

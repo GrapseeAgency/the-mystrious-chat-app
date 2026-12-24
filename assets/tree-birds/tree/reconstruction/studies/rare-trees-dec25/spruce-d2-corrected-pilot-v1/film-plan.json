@@ -1,0 +1,117 @@
+{
+  "state": "SOURCE-ONLY CORRECTED SPRUCE D2; exact clean native reopen pending, no render",
+  "output_kind": "Direct native Blender image per exposure, never tweened, duplicated, generated via image model or substituted",
+  "renderer": "Blender 4.3.2 Cycles CPU, existing editable source, autoexec disabled",
+  "age_hour_day_preserved": true,
+  "profile_camera": "Profile · same root in the whole portrait",
+  "species": {
+    "spruce": {
+      "label": "Colorado Blue Spruce",
+      "scientific": "Picea pungens",
+      "slug": "colorado-blue-spruce",
+      "native_file": "Colorado-Blue-Spruce-Native-D2.blend",
+      "native_clean_folder": "clean-derivative-d2",
+      "native_clean_sha": "0c02dab1268b74f6357539c4386ab360b25f5194085118c8324c29fb0d87a683",
+      "native_clean_bytes": 17890228,
+      "source_manifest": "d54b7345dada324546cea4213ed2e94fd6e9fb59ee6414b026aa059627b79fa1",
+      "cycle": "green evergreen needles year-round, spring strobili and maturing pendulous cones; no invented bare winter"
+    }
+  },
+  "plans": {
+    "pilot": {
+      "width": 216,
+      "height": 416,
+      "cycles_samples": 6,
+      "frames": [
+        {
+          "index": 0,
+          "source_frame": 1,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 1,
+          "source_frame": 43,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 2,
+          "source_frame": 85,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 3,
+          "source_frame": 135,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 4,
+          "source_frame": 241,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 5,
+          "source_frame": 338,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 6,
+          "source_frame": 423,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 7,
+          "source_frame": 506,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 8,
+          "source_frame": 593,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        },
+        {
+          "index": 9,
+          "source_frame": 696,
+          "source_subframe_numerator": 0,
+          "source_subframe_denominator": 1
+        }
+      ],
+      "purpose": "Compare exact source frame 423 first against B 423 at identical native camera mode, 216x416 6 CPU samples. Inspect real needle masses, evergreen form, ground rays, and resource use. Other indices separately authorized."
+    }
+  },
+  "render_slots": {
+    "max_exposures_per_slot": 1,
+    "default_wall_seconds": 120,
+    "minimum_memavailable_kib": 4900000,
+    "native_guard": "Existing root-pinned no-network seccomp and resource launcher, shared lock, no autoexec",
+    "must_review_pilot_before_full": true,
+    "full_film_authorized": false,
+    "required_first_adult_index": 6,
+    "first_adult_source_frame": 423
+  },
+  "phase_markers": [
+    1,
+    43,
+    85,
+    135,
+    185,
+    241,
+    264,
+    338,
+    423,
+    506,
+    593,
+    672,
+    696
+  ],
+  "duration_caveat": "This is matched corrected optics only; no full-film scope and no visual pass claim.",
+  "native_scope": "Independent exact clean derivative D2 reopen first (no render). Separate root authorization for the one existing pilot index6/source f423 only. Same stock engine, actual linked model, unchanged cap."
+}

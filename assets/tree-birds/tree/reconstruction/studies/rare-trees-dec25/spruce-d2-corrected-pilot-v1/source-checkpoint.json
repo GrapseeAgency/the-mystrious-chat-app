@@ -1,0 +1,25 @@
+{
+  "scope": "exact D2 source-only independent clean reopen and one optical f423 pilot",
+  "entries": [
+    {
+      "path": "spruce-d2-corrected-pilot-v1/README.md",
+      "bytes": 378,
+      "sha256": "94deacdc40184d264cd5db5619a4054d95f45463a889f469a08443721e449e22"
+    },
+    {
+      "path": "spruce-d2-corrected-pilot-v1/film-plan.json",
+      "bytes": 3846,
+      "sha256": "e88aede70a7589e73facbcbf5f4a03cbf78777729c2b744c819f20a26237fc45"
+    },
+    {
+      "path": "spruce-d2-corrected-pilot-v1/guarded_one_slot.sh",
+      "bytes": 4284,
+      "sha256": "376699c203b234b1f5932c78ab9d7c9fd127500b6a852b2cd3122e546f891dbf"
+    },
+    {
+      "path": "spruce-d2-corrected-pilot-v1/render_slice.py",
+      "bytes": 3601,
+      "sha256": "0947d0963ac34d2c7c79e3afffc2a731602123d2eafceb6fa215b74ada29fcf3"
+    }
+  ]
+}
