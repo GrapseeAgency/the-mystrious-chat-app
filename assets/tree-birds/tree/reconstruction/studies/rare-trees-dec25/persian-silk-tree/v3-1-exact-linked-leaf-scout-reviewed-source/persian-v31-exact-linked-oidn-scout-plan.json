@@ -1,0 +1,85 @@
+{
+  "source": {
+    "master_name": "persian-silk-tree-native-v3-1-living-crown.blend",
+    "master_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+    "author_receipt_sha256": "cdfaf6f0f9ad16931fbb8b7934738618f596e28d642c6d51a2ea48b3c2204583",
+    "identity_byte_proof_sha256": "b171f75cbf4094c015bda3b2b47139631f88f1f3e299ab8493bb2132366188a1",
+    "native_reopen_sha256": "dd10cc5eca36ecdd421842f5115d4e28e8098b2a20d929e907eaf9db3976c55b",
+    "taper_and_bed_reopen_sha256": "d895deaa7026584710fe01fb6870b691f2cfdd5e5afdfbdf508e0b792faec877",
+    "species": "Albizia julibrissin Durazz.",
+    "full_profile_camera": "01 | Portrait from seedling through standing seasons",
+    "early_leaf_attachment_axis_residual_mm_to_inspect": 51.73636017861414
+  },
+  "official_runtime": {
+    "binary_path": "/workspace/shared/magnolia-r10-f9645-f9671-native/runtime/blender-4.3.2-linux-x64/blender",
+    "binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "official_release_archive_sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "official_reference_checksum_file_sha256": "eee745a32c28b3e6ae90d246474dacfde6d2e05291c118b153d8ef72cff45c7f",
+    "pinned_oidn_libraries": {
+      "lib/libOpenImageDenoise.so.2.3.0": "008de166cfbaa56740891569fb61b22c8561aa8ff2ef9ec603647b54e13c2be8",
+      "lib/libOpenImageDenoise_core.so.2.3.0": "09b308ca836ffc8dfc8500cc72702d147ed161da587ac6934c7dff94f5d1db64",
+      "lib/libOpenImageDenoise_device_cpu.so.2.3.0": "5ef78fa226bddb5c961f345cea7581aaa53807e4c7dbad9950dcd30e57a28d3c"
+    },
+    "elf_needed_oidn": "libOpenImageDenoise.so.2",
+    "elf_runpath": "$ORIGIN/lib",
+    "verified_archive_members_exact": true,
+    "prior_retained_stock_binary_receipt": "The installed binary and three pinned OIDN libraries were each independently streamed from the retained verified official archive and exactly matched; no new executable launch was used to establish these checks.",
+    "stock_version": "4.3.2",
+    "cpu_denoiser": "OPENIMAGEDENOISE",
+    "gpu_denoising": false,
+    "limitation": "A previous unrelated much larger native tree attempt under a different 5 GiB virtual-memory cap failed before rendering. Current proposed guard preserves the existing authorized 7 GiB virtual cap; no claim of a successful scout yet."
+  },
+  "guard_limits": {
+    "stock_blender": "4.3.2",
+    "shared_native_lock": true,
+    "blender_threads_max": 4,
+    "blas_threads_max": 1,
+    "wall_timeout_s": 155,
+    "hard_kill_grace_s": 9,
+    "vmemory_limit_bytes": 7516192768,
+    "output_file_limit_bytes": 536870912,
+    "file_descriptor_limit": 512,
+    "CPU_hard_limit_seconds": 300,
+    "no_autoexec": true,
+    "no_network_seccomp": true,
+    "minimum_free_disk_bytes": 4294967296,
+    "run_policy": "Root assigns each bounded slot. No native job in source-preparation or describe. Stop on denial/cap, preserve partial evidence; no independent retry or unauthorized looping.",
+    "root_only_slot_policy": "Only a new explicit root-assigned single fresh shot. No automatic loop, retry, scene save or increased resource cap."
+  },
+  "scout": {
+    "width": 360,
+    "height": 612,
+    "samples": 16,
+    "max_images_per_single_native_slot": 1,
+    "three_shots_only": true,
+    "native_denoiser": "OPENIMAGEDENOISE"
+  },
+  "shots": [
+    {
+      "id": "young",
+      "frame": 30,
+      "camera": "01 | Portrait from seedling through standing seasons"
+    },
+    {
+      "id": "bloom",
+      "frame": 534,
+      "camera": "01 | Portrait from seedling through standing seasons"
+    },
+    {
+      "id": "late-rest",
+      "frame": 738,
+      "camera": "01 | Portrait from seedling through standing seasons"
+    }
+  ],
+  "native_renderer_sha256": "643f4d94c52775f37de5401badad16abcd67a42314a128c0b9e3b3a581f10c8a",
+  "no_network_guard_sha256": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd",
+  "scope": "Exact frame-aware evaluated immutable mesh linking for actual V3.1 3081 leaf actors: all original actors, including tiny nonzero plants, stay. Before and after compare actual local float32 coordinates, full topology, supported attributes, normals, native triangulation, exact materials, matrices and visibility. Motion blur must be disabled and leaf material graph must be constant diffuse/translucent; no generated-coordinate/attribute dependency. Existing source is never saved. No guarantee that unoptimized Cycles Monte Carlo output is pixel-identical. Fail before rendering upon any mismatch. Same frame, source camera, seed and render quality. Separately authorized one-shot visual review required. Non-leaf source actor identity, data assignment, all object transforms, materials and visibility, and actual mesh local vertex coordinates/counts are independently matched before and after the in-memory leaf assignment. Explicitly report this assignment as render-only in-memory, not a pristine unmodified scene process.",
+  "exact_linked_leaf_adapter_sha256": "fc0da124bcfe379febc45280a64d44598c977e8aa6f0260e333125c80a6ecebe",
+  "prior_failed_queue_sha256": "e734359cd7c471934017da584376762e6c6801bd5d99f24b0137b646e5d5d579",
+  "prior_failed_plan_sha256": "5e1ee5d3b3ae0516b0cc5363c86c4bb027bca542414b1a7c9b8a1af79fd901e2",
+  "exact_prior_failure_log_sha256": "fd8b59e6fe2731c4a037d9dfd3c3de18ca9fe00a07d6e3d10dc704206d10cdcf",
+  "reference_api": [
+    "https://docs.blender.org/api/4.3/bpy.types.Mesh.html",
+    "https://docs.blender.org/api/4.3/bpy.types.Int2AttributeValue.html"
+  ]
+}

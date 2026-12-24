@@ -1,0 +1,352 @@
+{
+  "authoredClockFPS": 24,
+  "blenderVersion": "4.3.2",
+  "cameraWitness": [
+    {
+      "distanceM": 0.6,
+      "eyeHeightM": 0.139,
+      "frame": 1,
+      "screenCenterOffsetM": 0.005004272604035934,
+      "targetHeightM": 0.08,
+      "viewYawDegrees": -2.100728871773618,
+      "witnessBoundsNDC": [
+        0.4690943479862885,
+        0.5309056854296718,
+        0.18884815594979637,
+        0.6278500832768643
+      ]
+    },
+    {
+      "distanceM": 0.7534972499999998,
+      "eyeHeightM": 0.151,
+      "frame": 18,
+      "screenCenterOffsetM": 0.009304345172731503,
+      "targetHeightM": 0.097,
+      "viewYawDegrees": -10.298402984342749,
+      "witnessBoundsNDC": [
+        0.05950320168766415,
+        0.9404968358245058,
+        0.20279154997744114,
+        0.7191568108475705
+      ]
+    },
+    {
+      "distanceM": 1.12,
+      "eyeHeightM": 0.213,
+      "frame": 38,
+      "screenCenterOffsetM": 0.011185912582730329,
+      "targetHeightM": 0.172,
+      "viewYawDegrees": -15.532844067343147,
+      "witnessBoundsNDC": [
+        0.19684222387612216,
+        0.8031577762736717,
+        0.15718618244794985,
+        0.647685840677431
+      ]
+    },
+    {
+      "distanceM": 2.422334058228863,
+      "eyeHeightM": 0.295,
+      "frame": 58,
+      "screenCenterOffsetM": -0.13738915054856599,
+      "targetHeightM": 0.27,
+      "viewYawDegrees": -19.59996973510367,
+      "witnessBoundsNDC": [
+        0.0618364707393641,
+        0.9381642163547466,
+        0.25468791908246113,
+        0.7057236130813686
+      ]
+    },
+    {
+      "distanceM": 8.103359123453684,
+      "eyeHeightM": 0.48,
+      "frame": 82,
+      "screenCenterOffsetM": -0.3600472638595532,
+      "targetHeightM": 0.51,
+      "viewYawDegrees": -23.71196925003864,
+      "witnessBoundsNDC": [
+        0.052239453733034125,
+        0.9477605427970732,
+        0.36360626384069594,
+        0.7808532891962597
+      ]
+    },
+    {
+      "distanceM": 15.222508606084332,
+      "eyeHeightM": 0.7,
+      "frame": 106,
+      "screenCenterOffsetM": -0.4039999381768678,
+      "targetHeightM": 0.78,
+      "viewYawDegrees": -27.30789536995312,
+      "witnessBoundsNDC": [
+        0.06401194671320576,
+        0.9359880529857356,
+        0.38969218961554153,
+        0.720400541074592
+      ]
+    },
+    {
+      "distanceM": 21.03014629658218,
+      "eyeHeightM": 0.93,
+      "frame": 132,
+      "screenCenterOffsetM": -0.47369864946342977,
+      "targetHeightM": 1.13,
+      "viewYawDegrees": -30.809572086619262,
+      "witnessBoundsNDC": [
+        0.05199901036094995,
+        0.9480009893691659,
+        0.384759232498593,
+        0.7096200854003515
+      ]
+    },
+    {
+      "distanceM": 23.88138534774483,
+      "eyeHeightM": 1.15,
+      "frame": 161,
+      "screenCenterOffsetM": -0.39386091900682124,
+      "targetHeightM": 1.47,
+      "viewYawDegrees": -34.36562415913081,
+      "witnessBoundsNDC": [
+        0.05518682445880074,
+        0.944813170184836,
+        0.36822170288982176,
+        0.6757084280350154
+      ]
+    },
+    {
+      "distanceM": 23.749080234371345,
+      "eyeHeightM": 1.39,
+      "frame": 193,
+      "screenCenterOffsetM": -0.29706504672564793,
+      "targetHeightM": 1.81,
+      "viewYawDegrees": -37.968769638587325,
+      "witnessBoundsNDC": [
+        0.04730794039757413,
+        0.952692059601115,
+        0.3369816384862122,
+        0.6381515988946656
+      ]
+    },
+    {
+      "distanceM": 23.544058999999994,
+      "eyeHeightM": 1.56,
+      "frame": 226,
+      "screenCenterOffsetM": -0.29663238954607724,
+      "targetHeightM": 2.06,
+      "viewYawDegrees": -41.41232806729912,
+      "witnessBoundsNDC": [
+        0.0538455219586928,
+        0.9461544779610804,
+        0.312904474511609,
+        0.6347850099543135
+      ]
+    },
+    {
+      "distanceM": 23.1,
+      "eyeHeightM": 1.65,
+      "frame": 254,
+      "screenCenterOffsetM": -0.29528601044413905,
+      "targetHeightM": 2.05,
+      "viewYawDegrees": -43.0,
+      "witnessBoundsNDC": [
+        0.04647391033202325,
+        0.9535260830217084,
+        0.31026173385481626,
+        0.7026108124118748
+      ]
+    },
+    {
+      "distanceM": 26.018587649999997,
+      "eyeHeightM": 1.67,
+      "frame": 282,
+      "screenCenterOffsetM": -0.29724237357726085,
+      "targetHeightM": 2.04,
+      "viewYawDegrees": -43.0,
+      "witnessBoundsNDC": [
+        0.06375551418905684,
+        0.936244467449808,
+        0.3249608133690434,
+        0.7041784487592011
+      ]
+    }
+  ],
+  "executedBeautyFrames": 0,
+  "framesAuthored": 672,
+  "hostIndependentAssetFiles": 0,
+  "model": {
+    "axisCount": 2099,
+    "crownDensitySourceOnlyRevisionB": true,
+    "groups": {
+      "adult leaf 0": 2654,
+      "adult leaf 1": 2375,
+      "adult leaf 2": 2521,
+      "adult leaf 3": 806,
+      "age-fill leaf": 1431,
+      "dormant bud": 695,
+      "flat pods": 99,
+      "flower cluster 0": 2327,
+      "flower cluster 1": 2560,
+      "flower cluster 2": 2478,
+      "juvenile leaf": 7,
+      "next-year bud": 695,
+      "nursery leaf": 4,
+      "young heart": 4614
+    },
+    "heightAtFirstPoseMeters": 0.11621058983781514,
+    "keyFrames": [
+      1,
+      18,
+      38,
+      58,
+      82,
+      106,
+      132,
+      161,
+      193,
+      226,
+      254,
+      282
+    ],
+    "majorBoughs": 10,
+    "matureTerminalBoundsM": [
+      [
+        -3.1655210339341444,
+        -2.7117389689612237,
+        0.6252307985388891
+      ],
+      [
+        2.953158486493506,
+        3.125414473045219,
+        4.234304045317192
+      ]
+    ],
+    "organStationCount": 23266,
+    "persistentRootAndBranchSeatMaxErrorM": 1.9860273225978185e-15,
+    "references": [
+      "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=257370",
+      "https://www.rhs.org.uk/plants/285375/cercis-canadensis-the-rising-sun-jn2/details",
+      "https://plants.ces.ncsu.edu/plants/cercis-canadensis/"
+    ],
+    "seasons": {
+      "Apricot hearts unfold": 410,
+      "Autumn ochre and dry pods": 560,
+      "Bare winter with a few retained pods": 651,
+      "Dormant brown buds": 291,
+      "Gold and lime canopy": 467,
+      "Rose-lavender pea flowers on bare old wood": 347,
+      "Summer green with young orange tips": 515
+    },
+    "taxon": "Cercis canadensis 'JN2'",
+    "woodPolygons": 55420,
+    "woodVertices": 62010
+  },
+  "nativeSceneBytes": 11893486,
+  "nativeSceneSHA256": "0d229faa72bea68fcdb1c8e52cd8287af503170ec553ccf04035bf16b100574d",
+  "note": "This receipt proves native author/save only, not optical quality. Close and whole-tree proof use the same edits.",
+  "organAssets": [
+    {
+      "animatedFall": true,
+      "faces": 254,
+      "group": "nursery leaf",
+      "prototype": "Nursery true leaf | anatomical veins and real petiole",
+      "stations": 4
+    },
+    {
+      "animatedFall": false,
+      "faces": 1295,
+      "group": "flower cluster 0",
+      "prototype": "Cercis fascicle 1 | individual 5-part pea flowers",
+      "stations": 2327
+    },
+    {
+      "animatedFall": false,
+      "faces": 1813,
+      "group": "flower cluster 1",
+      "prototype": "Cercis fascicle 2 | individual 5-part pea flowers",
+      "stations": 2560
+    },
+    {
+      "animatedFall": false,
+      "faces": 2072,
+      "group": "flower cluster 2",
+      "prototype": "Cercis fascicle 3 | individual 5-part pea flowers",
+      "stations": 2478
+    },
+    {
+      "animatedFall": true,
+      "faces": 254,
+      "group": "juvenile leaf",
+      "prototype": "Nursery true leaf | anatomical veins and real petiole",
+      "stations": 7
+    },
+    {
+      "animatedFall": true,
+      "faces": 254,
+      "group": "young heart",
+      "prototype": "Nursery true leaf | anatomical veins and real petiole",
+      "stations": 4614
+    },
+    {
+      "animatedFall": true,
+      "faces": 254,
+      "group": "adult leaf 0",
+      "prototype": "Mature lamina donor 1 | distinct anatomy",
+      "stations": 2654
+    },
+    {
+      "animatedFall": true,
+      "faces": 254,
+      "group": "adult leaf 1",
+      "prototype": "Mature lamina donor 2 | distinct anatomy",
+      "stations": 2375
+    },
+    {
+      "animatedFall": true,
+      "faces": 254,
+      "group": "adult leaf 2",
+      "prototype": "Mature lamina donor 3 | distinct anatomy",
+      "stations": 2521
+    },
+    {
+      "animatedFall": true,
+      "faces": 254,
+      "group": "adult leaf 3",
+      "prototype": "Mature lamina donor 4 | distinct anatomy",
+      "stations": 806
+    },
+    {
+      "animatedFall": false,
+      "faces": 140,
+      "group": "dormant bud",
+      "prototype": "Cercis naked red-brown bud on old node",
+      "stations": 695
+    },
+    {
+      "animatedFall": false,
+      "faces": 140,
+      "group": "next-year bud",
+      "prototype": "Cercis naked red-brown bud on old node",
+      "stations": 695
+    },
+    {
+      "animatedFall": true,
+      "faces": 254,
+      "group": "age-fill leaf",
+      "prototype": "Nursery true leaf | anatomical veins and real petiole",
+      "stations": 1431
+    },
+    {
+      "animatedFall": false,
+      "faces": 384,
+      "group": "flat pods",
+      "prototype": "Cercis leathery flat legumes, paired on short hanging stems",
+      "stations": 99
+    }
+  ],
+  "processRssPeakKiB": 449912,
+  "runtimeSeconds": 41.853,
+  "sourceRig": "same measured-in-construction 3D axes and native organ seats; independently authored not scan",
+  "species": "rising-sun-redbud",
+  "taxon": "Cercis canadensis 'JN2'"
+}

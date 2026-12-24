@@ -1,0 +1,48 @@
+{
+  "station_count": 5488,
+  "source_test_comparisons": 493920,
+  "worst_double_equivalence_error": 2.4424906541753444e-15,
+  "native_float32_test_output_mismatches": 0,
+  "simple_arithmetic_expressions": {
+    "scale": "s*((min(1,max(0,(a-b)/.29)))*(min(1,max(0,(a-b)/.29)))*(min(1,max(0,(a-b)/.29)))*((min(1,max(0,(a-b)/.29)))*(6*(min(1,max(0,(a-b)/.29)))-15)+10))",
+    "hide": "max(a<=b,a>=r)",
+    "tint": "c-.29*((min(1,max(0,(a-b)/.29)))*(min(1,max(0,(a-b)/.29)))*(min(1,max(0,(a-b)/.29)))*((min(1,max(0,(a-b)/.29)))*(6*(min(1,max(0,(a-b)/.29)))-15)+10))+.034*cos(.0172024*d)"
+  },
+  "max_expression_bytes": 170,
+  "native_parser_and_evaluated_validity": "Unknown until separately approved actual native D2 readback",
+  "original_d_stored_driver_inspection": {
+    "object_count": 5488,
+    "driver_count": 32928,
+    "power_scale_channels": 16464,
+    "power_tint_channels": 5488,
+    "comparison_hide_channels": 10976,
+    "stored_channel_driver_flags": {
+      "scale_and_tint": 0,
+      "hide_render_and_hide_viewport": 24
+    },
+    "stored_fcurve_flags": 3,
+    "cache_pointer_presence_does_not_prove_runtime_parser_or_validity": true,
+    "stored_expression_length_bounds": {
+      "scale": [
+        138,
+        166
+      ],
+      "tint": [
+        163,
+        191
+      ],
+      "hide": [
+        25,
+        34
+      ]
+    },
+    "all_old_clock_variable_targets_actual_clock": true,
+    "actual_d_combined_assertion_failed": "is_simple_expression AND is_valid; failing Boolean/channel unknown",
+    "original_d_master_sha256": "feff54289f784a6aad9a31d7935b8d87fbb4dcf5f5db7a784a5360408a2f38e5",
+    "old_stable_identity_fix_readback_held": true
+  },
+  "source_timing_geometry_unchanged": true,
+  "new_parent_static_site_fields_only": 21952,
+  "strict_native_both_boolean_assertion_retained": true,
+  "actual_native_d2": "NOT RUN"
+}

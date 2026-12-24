@@ -1,0 +1,54 @@
+{
+  "files": {
+    "EXECUTION-PINS.json": {
+      "bytes": 582,
+      "sha256": "e9819907395bfad3ae7372e48a1434f46910eefda2b579c1e29cb1142c4f03d4"
+    },
+    "README-B2.md": {
+      "bytes": 2263,
+      "sha256": "b44c062b718bbedcab1f6f4d5fd6e80252bcebe204f0c17a07b9d8b78f29d606"
+    },
+    "proof/ADDITIVE-CROWN-PROOF.json": {
+      "bytes": 1550,
+      "sha256": "9c045ebed5597a07b17d39c8c4d3b732c0bfba7305407cd5ec830c9d160228ed"
+    },
+    "proof/MODEL.json": {
+      "bytes": 1760,
+      "sha256": "5090ea39c266a66effddcd28912d191ef461f027f4eebd00109a56e6e4abd6f0"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 7470,
+      "sha256": "d2a65831434c354ac143d7b9304fd66874989e0b1ca6a8b3d2254dbe628af907"
+    },
+    "src/build_species.py": {
+      "bytes": 32551,
+      "sha256": "4fa91ee10b0d2ce33e5cd836bad7011e6020352ad485191743aef98180112b42"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/plant_model.py": {
+      "bytes": 23811,
+      "sha256": "01333dfa4e5ffe56e550bde3336a67ab5b7bdf306def86b012ac7c88a086191f"
+    },
+    "src/probe_species.py": {
+      "bytes": 3854,
+      "sha256": "d9efdbb6de40aae4bad652aec6d52e5397aab43b07ebe92e7c1d153570bdfb12"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 14580,
+      "sha256": "038cd330fb8f564627da93d56fa040d3665ddf81c252fb31e831f231dae71311"
+    }
+  },
+  "nativeOutputProduced": false,
+  "parentB1CompactSHA256": "7188131ad7503571d51ff12a2d5b072a781e318b5178e92363dd7a60190b1a2e",
+  "parentB1SourceManifestSHA256": "a311a4a48b659f97802b28cfbf50ad3c59e29c9c1e1b08d6fca1ee1943d305dd",
+  "parentNativeScoutSHA256": "bfec8ab61ed96e3eb6662a1d1fe1bb4e24eda8d90c6edf1ee576b01103eb64c4",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-b2/",
+  "sourceOnly": true
+}

@@ -1,0 +1,62 @@
+{
+  "actualModeledOrdinaryLeafMeshesPerAdultSpray": 10,
+  "allExisting38721OrganRowsExactPrefixes": true,
+  "allNewShootsActuallyParentedToOriginalWood": true,
+  "allOriginalPlantDimensionsAndGrowthClockPreserved": true,
+  "conservativeNewLeafSprayWindAllowanceM": 0.78,
+  "existing3909AxisAllValuesAndPathsExact": true,
+  "existingDonorVertexDimensionsUnchanged": true,
+  "newAdultSprays": 7418,
+  "newAxes": 1114,
+  "newTotalAdultSprays": 26955,
+  "priorAdultSprays": 19537,
+  "projectionWitnessFromExactOldCamera": [
+    {
+      "azimuth": -8.0,
+      "newGeometryEnvelopeNDC": [
+        0.09454860211034527,
+        0.9269023410773187,
+        0.33981477031434343,
+        0.7494881244126398
+      ]
+    },
+    {
+      "azimuth": -6.5,
+      "newGeometryEnvelopeNDC": [
+        0.09225411328665761,
+        0.9263043373137776,
+        0.3398061919571065,
+        0.7496523767985334
+      ]
+    },
+    {
+      "azimuth": -5.0,
+      "newGeometryEnvelopeNDC": [
+        0.08873993644240968,
+        0.9254038762034308,
+        0.33979861347445717,
+        0.7498054350430303
+      ]
+    },
+    {
+      "azimuth": -3.5,
+      "newGeometryEnvelopeNDC": [
+        0.08553948516013288,
+        0.9241989415870445,
+        0.3397920391242663,
+        0.7499471716035397
+      ]
+    },
+    {
+      "azimuth": -2.1,
+      "newGeometryEnvelopeNDC": [
+        0.08283527916203198,
+        0.9227980448959827,
+        0.339786812278394,
+        0.7500691398726717
+      ]
+    }
+  ],
+  "sameB1MatureCameraDistanceM": 95.46000000000001,
+  "sourceOnly": true
+}

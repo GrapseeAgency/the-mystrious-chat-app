@@ -1,0 +1,58 @@
+{
+ "scope": "Spruce D2 additive source-only genuine simple native driving expressions; exact original D author+held readback unchanged",
+ "phase": "revision-d2",
+ "species": "colorado-blue-spruce",
+ "parent_source_sha": "b6def5335952d79b6b70731983b54d8608a672c52039d9d218f0eaeecdfb9b17",
+ "paths": [
+  {
+   "path": "README.md",
+   "bytes": 5264,
+   "sha256": "0cea4d3ea6192603496fad7a9999088d8df242e169ccbe93b5268e8d7198152d"
+  },
+  {
+   "path": "Source/architecture.py",
+   "bytes": 8335,
+   "sha256": "be4eb041789a91b42dd2a0ea8a29197630368ff754147605872a5f1cbb1eb30d"
+  },
+  {
+   "path": "Source/build_tree.py",
+   "bytes": 38459,
+   "sha256": "5425aeb05ae687f7b7045f9ee4aadee9aa1061bfb0a4744ad79f9fe77863f5bd"
+  },
+  {
+   "path": "Source/crown_modules.py",
+   "bytes": 7463,
+   "sha256": "36d5b275e19472d3f967622fbc037621898295ac797c266174e6e0549e736cbb"
+  },
+  {
+   "path": "Source/reopen_native.py",
+   "bytes": 9707,
+   "sha256": "40611be7f93873ddf349c763adc8d867cc76cfc4854521428bf8645fff7ce2dc"
+  },
+  {
+   "path": "author_once.sh",
+   "bytes": 1405,
+   "sha256": "cd72a3babd4102f0b69f0bb88aef920c4d88a00b52db8af42ca280245ca8026f"
+  },
+  {
+   "path": "checks/distal-geometry-ledger.json",
+   "bytes": 1364,
+   "sha256": "d8586bb0fccc9f1d2c6c1c889e73f5ebf9a8773a784281a30d89c724cd25607c"
+  },
+  {
+   "path": "checks/linked-instance-geometry-equivalence.json",
+   "bytes": 1601,
+   "sha256": "1f783be1e32711614f3f9e4d471a58cb0cb09b6c349c1756a623012cfe64458b"
+  },
+  {
+   "path": "checks/simple-native-driver-source-proof.json",
+   "bytes": 1851,
+   "sha256": "4a77bd20ae55423ce494a85765ee406811e509e33dcde1e911583e9739bad9e9"
+  },
+  {
+   "path": "checks/wood-genome-final.json",
+   "bytes": 1654226,
+   "sha256": "2598a22507c6caba65811210866b9c63cbbcb9af3ae215894a3bd5abc0ae341c"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "source-only exact linked native frame optimization",
+  "scene_master_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+  "parent_failure_log_sha256": "fd8b59e6fe2731c4a037d9dfd3c3de18ca9fe00a07d6e3d10dc704206d10cdcf",
+  "native_run_performed": false,
+  "describe_exact_pins_passed": true,
+  "files": [
+    {
+      "path": "exact_native_leaf_pose_instances.py",
+      "bytes": 10206,
+      "sha256": "fc0da124bcfe379febc45280a64d44598c977e8aa6f0260e333125c80a6ecebe",
+      "git_blob": "479621cad3d5557d9275c3e28a8c242c7a99b205"
+    },
+    {
+      "path": "queue_persian_v31_exact_linked_scout.py",
+      "bytes": 7141,
+      "sha256": "3c77f4eaee23d4dbaf40010be86d02306be70dff9a8774c09c59bebf8293a889",
+      "git_blob": "67078225430eed99d60a42133676dcbfbf796953"
+    },
+    {
+      "path": "render_persian_v31_exact_linked_scout.py",
+      "bytes": 5949,
+      "sha256": "643f4d94c52775f37de5401badad16abcd67a42314a128c0b9e3b3a581f10c8a",
+      "git_blob": "d7790902f411b1823d4376e6a11764eeef66d208"
+    },
+    {
+      "path": "persian-v31-exact-linked-oidn-scout-plan.json",
+      "bytes": 5533,
+      "sha256": "d01bfec2e12d50da2fea0ff3f2d77dfbcc0762038ed9688bd0dcd1bb995ca785",
+      "git_blob": "d67c7f7ac6fe118c68051526cc2f4fc05536c80e"
+    }
+  ]
+}
