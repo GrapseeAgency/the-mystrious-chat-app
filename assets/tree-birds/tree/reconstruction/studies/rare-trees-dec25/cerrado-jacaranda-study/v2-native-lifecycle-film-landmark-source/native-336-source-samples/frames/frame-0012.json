@@ -1,0 +1,14 @@
+{
+  "origin": "accepted_native_scout",
+  "scout_shot": "young",
+  "output_index": 12,
+  "native_source_frame": 30,
+  "raw_png_sha256": "43bdc5e3423287af3115faacd1ae6ad21698964f260e4cb53cc33660aaedb5cf",
+  "native_receipt_sha256": "88106bebf9db0ab74d51e273b1f5ae90e86ff32c72d32f675034b715e14b42ab",
+  "clean_png_sha256": "6051c3bb4e0b28e724dae6b339f8e2c11badc28e0c1d79e01f49230c078f3699",
+  "clean_png_bytes": 254441,
+  "removed_ancillary_concat_sha256": "51d659383aff02fe1c812100ac31c2cd4e5b3532526fed08b0258e0d515c0fc4",
+  "IDAT_payload_sha256": "b5987f8a1aa1f3173184607cae439538f6b5571802d055f58ca2f0c34966c65b",
+  "decoded_RGB_pixel_sha256": "3e05f6f81499d3755b8f8d79d84d4e7f386737e460390b9eca01fb6a345150be",
+  "actual_pixel_and_orientation_exact_after_all_ancillary_removal": true
+}

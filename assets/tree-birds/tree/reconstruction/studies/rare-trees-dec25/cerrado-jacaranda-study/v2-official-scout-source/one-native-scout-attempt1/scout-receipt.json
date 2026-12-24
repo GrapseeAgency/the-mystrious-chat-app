@@ -1,0 +1,40 @@
+{
+  "master_sha256": "99de668b649a7b37f149dc301c6acaae73b92b2a52477fc4821f5ce01a94afa7",
+  "native_reopen_sha256": "3cade01935f8f150a3db804b770d493437197fb2f9d884ffb60f9e5efb880e5a",
+  "taper_and_bed_reopen_sha256": "37956da7d582173bdee2207e7255f244396746df26655d876a2d17d2caed36e4",
+  "plan_sha256": "f3e44f77535e26bba51bc0e07b2675aff5185c0fcbba8601a480dbe3497eb593",
+  "images": [
+    {
+      "shot": {
+        "id": "young",
+        "frame": 30,
+        "camera": "01 | Portrait from seedling through standing seasons"
+      },
+      "receipt_sha256": "88106bebf9db0ab74d51e273b1f5ae90e86ff32c72d32f675034b715e14b42ab",
+      "image_sha256": "43bdc5e3423287af3115faacd1ae6ad21698964f260e4cb53cc33660aaedb5cf",
+      "image_bytes": 255148
+    },
+    {
+      "shot": {
+        "id": "bloom",
+        "frame": 510,
+        "camera": "01 | Portrait from seedling through standing seasons"
+      },
+      "receipt_sha256": "17eaae53b5a31ef61698bc399bb4dbb6838432016cccfc2b1b660768889ee21b",
+      "image_sha256": "01fe38b138e1f9c3fd6ba188964b1f3144bc90a11c344005b6849c85d137465f",
+      "image_bytes": 246005
+    },
+    {
+      "shot": {
+        "id": "late-rest",
+        "frame": 774,
+        "camera": "01 | Portrait from seedling through standing seasons"
+      },
+      "receipt_sha256": "4f950b4907364bcfa7d21fdb90c7b0aece897693bed49a3909b3068b3216a518",
+      "image_sha256": "9a6821af8b7f5d2592c98c085d087ed4cbdd9a5b4e3610c25eefbce9e00482b8",
+      "image_bytes": 238114
+    }
+  ],
+  "visual_acceptance": false,
+  "scope": "Three actual native independent stock render frames only. Direct artist review and explicit further slot required before film. Observe living juvenile taper and leaf seating, violet tubular bloom and canopy proportion in the season, and seamless warm ground; provisional taxon."
+}

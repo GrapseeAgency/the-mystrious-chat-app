@@ -1,0 +1,14 @@
+{
+  "origin": "accepted_native_scout",
+  "scout_shot": "late-rest",
+  "output_index": 310,
+  "native_source_frame": 774,
+  "raw_png_sha256": "9a6821af8b7f5d2592c98c085d087ed4cbdd9a5b4e3610c25eefbce9e00482b8",
+  "native_receipt_sha256": "4f950b4907364bcfa7d21fdb90c7b0aece897693bed49a3909b3068b3216a518",
+  "clean_png_sha256": "941d85337f8e656f14560c7ef5f4aaa493fc933a34b7a163991efa9ef057840c",
+  "clean_png_bytes": 237407,
+  "removed_ancillary_concat_sha256": "96ade66e9d5c67be90009480f076a29f3f61f4f9642c0377eed58dd817bd9855",
+  "IDAT_payload_sha256": "ec8a1cfc6cf7d74e652304fe8b551d5a7c31a034680b9cd3ed78477fe14519a1",
+  "decoded_RGB_pixel_sha256": "073088bc54a4f8897d086623e724552e5cb39d0d6214084ab47fa22effb4c9d9",
+  "actual_pixel_and_orientation_exact_after_all_ancillary_removal": true
+}

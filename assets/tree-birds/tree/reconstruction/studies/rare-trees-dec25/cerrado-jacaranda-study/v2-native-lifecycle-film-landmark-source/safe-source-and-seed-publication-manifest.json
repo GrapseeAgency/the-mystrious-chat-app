@@ -1,0 +1,213 @@
+{
+  "schema": "relative-exact-publication-members-v1",
+  "scope": "Final reviewed landmark source three files, exact metadata scanned original native scout JSON receipts, independently verified three strict critical-only film seed PNGs and corresponding receipts, off-lane seed receipt. Preserve species-relative restore paths. No native launch, raw-path-bearing PNG or log in publication.",
+  "member_count": 14,
+  "total_member_bytes": 784852,
+  "all_original_scout_and_seed_json_metadata_path_scan_passed": true,
+  "strict_seed_png_whitelist": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+  ],
+  "strict_seed_png_crc_verified": true,
+  "source_master_sha256": "99de668b649a7b37f149dc301c6acaae73b92b2a52477fc4821f5ce01a94afa7",
+  "plan_sha256": "7d04fd65ac27f06dced86cfebc92cdcaf314036646dc4568c7c90bf480cd1f03",
+  "seed_receipt_sha256": "c4acccc57aa82aeaf23007765779559bab4ae913e7d646207e9e462d39466ffb",
+  "members": [
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/queue_jacaranda_v2_native_lifecycle_336.py",
+      "bytes": 19227,
+      "sha256": "6de509a5486801b0d54e07bc6fd739930fd41c5f2d6214e97e00e6d630fd0561",
+      "git_blob": "ee09385b7f68f4e67eb8375d090a448083c7e185",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/render_jacaranda_v2_native_film_slice.py",
+      "bytes": 5579,
+      "sha256": "e6fd65f1d0b78b226ce32b39d0a35097ef1ed15d3b94d49107ad4e40de2e2cea",
+      "git_blob": "01ae2e7350cbc1550490bdc95c994a4ad6bdea02",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/jacaranda-v2-native-lifecycle-336-plan.json",
+      "bytes": 10298,
+      "sha256": "7d04fd65ac27f06dced86cfebc92cdcaf314036646dc4568c7c90bf480cd1f03",
+      "git_blob": "dffc7a195b8b7c811f26e4a6d8794e78d17caf6e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-official-scout-source/one-native-scout-attempt1/scout-receipt.json",
+      "bytes": 1811,
+      "sha256": "5861d00efe29a8ba60401ac153eb274bfd3bd085a6a9e028c4d31a03357874b4",
+      "git_blob": "e080d3c61ba2026007e46299b83fdf35c6de0617",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-official-scout-source/one-native-scout-attempt1/frames/young.json",
+      "bytes": 1774,
+      "sha256": "88106bebf9db0ab74d51e273b1f5ae90e86ff32c72d32f675034b715e14b42ab",
+      "git_blob": "0dd713e990174282f3f82ee7b70b84ff678e241e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-official-scout-source/one-native-scout-attempt1/frames/bloom.json",
+      "bytes": 1775,
+      "sha256": "17eaae53b5a31ef61698bc399bb4dbb6838432016cccfc2b1b660768889ee21b",
+      "git_blob": "d3551a3cb17905e4a3f1b4375a2eb0746895323b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-official-scout-source/one-native-scout-attempt1/frames/late-rest.json",
+      "bytes": 1773,
+      "sha256": "4f950b4907364bcfa7d21fdb90c7b0aece897693bed49a3909b3068b3216a518",
+      "git_blob": "d52b5c3cb1e508b3a0083383613d158f2f1b165e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/actual-native-scout-reuse-receipt.json",
+      "bytes": 3097,
+      "sha256": "c4acccc57aa82aeaf23007765779559bab4ae913e7d646207e9e462d39466ffb",
+      "git_blob": "f4b9ad63f6ec33aa2f40f7cc8d2b59dc0077792a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/frames/frame-0012.png",
+      "bytes": 254441,
+      "sha256": "6051c3bb4e0b28e724dae6b339f8e2c11badc28e0c1d79e01f49230c078f3699",
+      "git_blob": "41aac9dc5be641575501fe699ed148a58100a9a2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/frames/frame-0012.json",
+      "bytes": 788,
+      "sha256": "0ad1c222b6c63e2fa4c41b72703c558345b213d5e710d7b146a8b595287977b7",
+      "git_blob": "5772fdafa5cbfbb1bd0236f6d1e8076ccbd8c709",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/frames/frame-0204.png",
+      "bytes": 245298,
+      "sha256": "d97834c2f45adfabb9d3821c04f0172743db7037e9c868cf2f48e11f336ccf7e",
+      "git_blob": "72a5323687ebdef2081889b46dbb3efadf9a0940",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/frames/frame-0204.json",
+      "bytes": 790,
+      "sha256": "c7cef8bdbc0fb2564ca566f28f54993590bc14ae36dc6c3a0056aa3b9c709568",
+      "git_blob": "21be2dba12b0247339f1835acba72de58e37cf00",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/frames/frame-0310.png",
+      "bytes": 237407,
+      "sha256": "941d85337f8e656f14560c7ef5f4aaa493fc933a34b7a163991efa9ef057840c",
+      "git_blob": "12a0b0732eda81ad1d8fc0861eb470e9c8297e26",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/frames/frame-0310.json",
+      "bytes": 794,
+      "sha256": "3043ad3275759d31166c5cf6728b06e69e12ed614c05711b7312f9becfa8f8f6",
+      "git_blob": "0b3eb6c4f6dcd414dadbb3a78bbf583add0fe49c",
+      "git_mode": "100644"
+    }
+  ],
+  "required_predecessor_artifacts_not_part_of_this_batch": [
+    {
+      "path": "v2-clean-native-source/cerrado-jacaranda-native-v2-dry-living-crown.blend",
+      "bytes": 59800840,
+      "sha256": "99de668b649a7b37f149dc301c6acaae73b92b2a52477fc4821f5ce01a94afa7",
+      "git_blob": "d483c56548f2d3f6db9132b4dbdf3af3a3bd008b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-clean-native-source/cerrado-jacaranda-native-v2-dry-living-crown.author.json",
+      "bytes": 1511183,
+      "sha256": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+      "git_blob": "ca411f2932c2c7e5756342670054f3168e9c5320",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-clean-native-source/neutral-factory-ui-identity-proof.json",
+      "bytes": 1314,
+      "sha256": "d13609d639b20ea4113fc0583e5069ec0b6f434259168ef423a1c5393a18c924",
+      "git_blob": "b1f397d54f7a97415a7e27d57c19d903f7a032e4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-clean-native-source/independent-stock-reopen-v1/native-reopen.json",
+      "bytes": 7172,
+      "sha256": "3cade01935f8f150a3db804b770d493437197fb2f9d884ffb60f9e5efb880e5a",
+      "git_blob": "9f473a7fc893e832baf2c9568ca828980ff17d87",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-clean-native-source/independent-stock-reopen-v1/actual-live-taper-and-bed.json",
+      "bytes": 4908,
+      "sha256": "37956da7d582173bdee2207e7255f244396746df26655d876a2d17d2caed36e4",
+      "git_blob": "e01bcacd53bbdbc5ac29ace6165e21d2a04cf482",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-official-scout-source/one-native-scout-attempt1/publish-strict-critical-only-scout/strict-critical-only-native-scout-proof.json",
+      "bytes": 4108,
+      "sha256": "5d140f029caabf88a8e397f1ea00b505d6a908c36147d730161f2530abc45d72",
+      "git_blob": "b54b6dd4190e788e26b55d36132c09fc4a8ecb12",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-official-scout-source/one-native-scout-attempt1/publish-strict-critical-only-scout/young.png",
+      "bytes": 254441,
+      "sha256": "6051c3bb4e0b28e724dae6b339f8e2c11badc28e0c1d79e01f49230c078f3699",
+      "git_blob": "41aac9dc5be641575501fe699ed148a58100a9a2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-official-scout-source/one-native-scout-attempt1/publish-strict-critical-only-scout/bloom.png",
+      "bytes": 245298,
+      "sha256": "d97834c2f45adfabb9d3821c04f0172743db7037e9c868cf2f48e11f336ccf7e",
+      "git_blob": "72a5323687ebdef2081889b46dbb3efadf9a0940",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-official-scout-source/one-native-scout-attempt1/publish-strict-critical-only-scout/late-rest.png",
+      "bytes": 237407,
+      "sha256": "941d85337f8e656f14560c7ef5f4aaa493fc933a34b7a163991efa9ef057840c",
+      "git_blob": "12a0b0732eda81ad1d8fc0861eb470e9c8297e26",
+      "git_mode": "100644"
+    }
+  ],
+  "shared_pair_relative_dependency": {
+    "path": "../no_network_official_blender_432_exec.py",
+    "sha256": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd",
+    "scope": "Existing separately preserved reviewed offline official runtime guard. Official executable and OIDN library hashes are pinned in the final plan; no runtime binary is part of this publication."
+  },
+  "private_native_raw_scout_originals_excluded": [
+    {
+      "path": "v2-official-scout-source/one-native-scout-attempt1/frames/young.png",
+      "bytes": 255148,
+      "sha256": "43bdc5e3423287af3115faacd1ae6ad21698964f260e4cb53cc33660aaedb5cf",
+      "git_blob": "3cd23adc38397996a8f7ae102d509759b050e8cd",
+      "git_mode": "100644",
+      "must_not_publish": true
+    },
+    {
+      "path": "v2-official-scout-source/one-native-scout-attempt1/frames/bloom.png",
+      "bytes": 246005,
+      "sha256": "01fe38b138e1f9c3fd6ba188964b1f3144bc90a11c344005b6849c85d137465f",
+      "git_blob": "9bf8eec43f33ce04646727b983f741e12af2c3b6",
+      "git_mode": "100644",
+      "must_not_publish": true
+    },
+    {
+      "path": "v2-official-scout-source/one-native-scout-attempt1/frames/late-rest.png",
+      "bytes": 238114,
+      "sha256": "9a6821af8b7f5d2592c98c085d087ed4cbdd9a5b4e3610c25eefbce9e00482b8",
+      "git_blob": "58f1b91fb7391fd7f3071dbd033f36608ac48097",
+      "git_mode": "100644",
+      "must_not_publish": true
+    }
+  ],
+  "restore_scope": "Restore all members at the listed exact species-relative paths. Required predecessor clean master is rejoined from its ordered source parts and its author and identity plus both independent reopen receipts restored at the named clean paths. Restore strict scout proof and strict original PNGs from their own separate safe publication. Current exact queue additionally rereads the three original raw native scout PNGs to reconfirm pixel identity; those contain transient metadata and stay private in current managed cloud. They are NOT present in this publication or claimed recoverable from it. If private originals are no longer available after a host reset, a newly reviewed source-only restore verifier must rely on the previously sealed strict pixel-equality proof and original native receipt hash, or re-render the actual source dates under separate authorization; do not invent raw PNG bytes or re-publish private metadata."
+}

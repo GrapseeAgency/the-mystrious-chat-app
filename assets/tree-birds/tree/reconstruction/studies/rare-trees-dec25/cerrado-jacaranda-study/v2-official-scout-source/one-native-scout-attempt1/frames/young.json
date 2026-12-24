@@ -1,0 +1,56 @@
+{
+  "master_sha256": "99de668b649a7b37f149dc301c6acaae73b92b2a52477fc4821f5ce01a94afa7",
+  "identity_byte_proof_sha256": "d13609d639b20ea4113fc0583e5069ec0b6f434259168ef423a1c5393a18c924",
+  "author_receipt_sha256": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+  "native_reopen_sha256": "3cade01935f8f150a3db804b770d493437197fb2f9d884ffb60f9e5efb880e5a",
+  "taper_and_bed_reopen_sha256": "37956da7d582173bdee2207e7255f244396746df26655d876a2d17d2caed36e4",
+  "plan_sha256": "f3e44f77535e26bba51bc0e07b2675aff5185c0fcbba8601a480dbe3497eb593",
+  "native_source_frame": 30,
+  "native_camera": "01 | Portrait from seedling through standing seasons",
+  "native_camera_matrix": [
+    [
+      0.9975589513778687,
+      0.011006086133420467,
+      -0.06895633041858673,
+      -1.358605980873108
+    ],
+    [
+      -0.06982915103435516,
+      0.15722975134849548,
+      -0.9850901961326599,
+      -19.701805114746094
+    ],
+    [
+      -4.737978898106121e-10,
+      0.9875007271766663,
+      0.15761449933052063,
+      3.5205070972442627
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "ortho_scale_m": 1.2452558279037476,
+  "stock_blender": "4.3.2",
+  "renderer": "Cycles",
+  "dimensions": [
+    360,
+    612
+  ],
+  "samples": 16,
+  "native_seed": 579,
+  "mode": "scout",
+  "native_denoising_enabled": true,
+  "native_denoiser_name": "OPENIMAGEDENOISE",
+  "official_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "stock_build_hash": "32f5fdce0a0a",
+  "exact_actual_native_pose": true,
+  "synthetic_interpolation": false,
+  "static_filler_inserted": false,
+  "scene_edited_or_resaved": false,
+  "png_sha256": "43bdc5e3423287af3115faacd1ae6ad21698964f260e4cb53cc33660aaedb5cf",
+  "png_bytes": 255148
+}
