@@ -1,0 +1,23 @@
+{
+  "actualNativeRender": true,
+  "approvedFoliageScoutSHA256": "809fa29880fd41a8c396d3146e761eed25cdc866644dfe58883719b60e694d49",
+  "decodedCleanSHA256": "d995ba59d9bd5a25776a71100bdf1be6298869d2af927ef127b4c323dbef40fa",
+  "exactIDAT_SHA256": "2ab0fe4abcacaf2f6c0da6f9197392788cea59c6648ff931d377e60eb8fc1bc1",
+  "filteredRasterSHA256": "9c21115ddaa0d35e268c6996ea68e6cf0034ed0a5cecbb81e0ab13b76f085fac",
+  "index": 234,
+  "nativeSourceScoutReceiptSHA256": "5a2a89b8d8506ce2f909134c234dc0b2ef5c947e741fe49f0e95b6270f6da340",
+  "originalScoutRSSPeakKiB": 918664,
+  "originalScoutWallSeconds": 19.329,
+  "rawNativePNG_SHA256": "152b8345aaecaca8363e10588534ec27a04c90d451663ac72e8228a1abf5f593",
+  "renderedInThisStagingOperation": false,
+  "renderer": "Cycles CPU OIDN",
+  "resolution": [
+    360,
+    640
+  ],
+  "role": "reused-exact-native-f470-scout",
+  "samples": 16,
+  "sanitizedPNG_SHA256": "809fa29880fd41a8c396d3146e761eed25cdc866644dfe58883719b60e694d49",
+  "sourceFrame": 470,
+  "sourceSHA256": "088c94255c441d4d52ece252ae30002aad4af42e3f09fe3beefe7e365925f893"
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "One actual critical-chunk-only native PNG, exact original native receipt, independently verified geometry/pose equality receipt, slot receipt and strict pixel identity proof; no original path-bearing raw image or log.",
+  "members": [
+    {
+      "path": "scout-receipt.json",
+      "bytes": 1098,
+      "sha256": "55129a6cc30f6e7f13d70d4fc2754d4e2f1fec189eadf59708a0f3c182f4b277",
+      "git_blob": "66517e12920fa079d36ef053c76ab3ca0c1235ed"
+    },
+    {
+      "path": "strict-critical-only-native-scout-proof.json",
+      "bytes": 1978,
+      "sha256": "bd8347f96e5e72f1ddce50b9a84c0f522e68d73df8279deecb1a6110ca0ce694",
+      "git_blob": "1ec9a542eed99b1ec08eb951d4345b1abd94c332"
+    },
+    {
+      "path": "young-exact-linked-geometry.json",
+      "bytes": 3131,
+      "sha256": "c074fc3bb761d95e8a347240fd736a22b8f4a5b6068d99d0f16426550d7a1e69",
+      "git_blob": "ac56616ad004a76e66850f4e2be737742a6dbab2"
+    },
+    {
+      "path": "young.json",
+      "bytes": 2135,
+      "sha256": "cebd941e8190a0dc25865914482ab465f0f480119beb582724b141a73ed9571f",
+      "git_blob": "b21e28fdbb3f2699fdad1b2f4b8017b9427af0f0"
+    },
+    {
+      "path": "young.png",
+      "bytes": 267082,
+      "sha256": "748e88679df30cc4bee429af7cd5b20be18e5dcb90d8065dac3b749320623cbe",
+      "git_blob": "4f8f9e33a3b50d1ed18c562c5df387395a7870a4"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "master_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+  "identity_byte_proof_sha256": "b171f75cbf4094c015bda3b2b47139631f88f1f3e299ab8493bb2132366188a1",
+  "author_receipt_sha256": "cdfaf6f0f9ad16931fbb8b7934738618f596e28d642c6d51a2ea48b3c2204583",
+  "native_reopen_sha256": "dd10cc5eca36ecdd421842f5115d4e28e8098b2a20d929e907eaf9db3976c55b",
+  "taper_and_bed_reopen_sha256": "d895deaa7026584710fe01fb6870b691f2cfdd5e5afdfbdf508e0b792faec877",
+  "plan_sha256": "d01bfec2e12d50da2fea0ff3f2d77dfbcc0762038ed9688bd0dcd1bb995ca785",
+  "native_source_frame": 30,
+  "native_camera": "01 | Portrait from seedling through standing seasons",
+  "native_camera_matrix": [
+    [
+      0.9975589513778687,
+      0.011006086133420467,
+      -0.06895633041858673,
+      -1.364688515663147
+    ],
+    [
+      -0.06982915103435516,
+      0.15722975134849548,
+      -0.9850901961326599,
+      -19.701805114746094
+    ],
+    [
+      -4.737978898106121e-10,
+      0.9875007271766663,
+      0.15761449933052063,
+      3.493032217025757
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "ortho_scale_m": 1.1843801736831665,
+  "stock_blender": "4.3.2",
+  "renderer": "Cycles",
+  "dimensions": [
+    360,
+    612
+  ],
+  "samples": 16,
+  "native_seed": 579,
+  "mode": "scout",
+  "native_denoising_enabled": true,
+  "native_denoiser_name": "OPENIMAGEDENOISE",
+  "official_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "stock_build_hash": "32f5fdce0a0a",
+  "exact_actual_native_pose": true,
+  "synthetic_interpolation": false,
+  "static_filler_inserted": false,
+  "source_scene_file_modified_or_resaved": false,
+  "render_only_in_memory_linked_data_assignment": true,
+  "exact_linked_geometry_receipt_sha256": "c074fc3bb761d95e8a347240fd736a22b8f4a5b6068d99d0f16426550d7a1e69",
+  "exact_linked_leaf_adapter_sha256": "fc0da124bcfe379febc45280a64d44598c977e8aa6f0260e333125c80a6ecebe",
+  "render_only_exact_linked_geometry": true,
+  "source_actor_omissions": 0,
+  "png_sha256": "73140a3abd985cef52d3474f60d84974e72c863cbafe7916ad64037b5c7b82de",
+  "png_bytes": 267767
+}

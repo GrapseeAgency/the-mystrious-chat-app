@@ -1,0 +1,21 @@
+{
+  "acceptedFoliageFilmIndex": 234,
+  "acceptedFoliageFrame": 470,
+  "acceptedNativeScoutPNG_SHA256": "809fa29880fd41a8c396d3146e761eed25cdc866644dfe58883719b60e694d49",
+  "acceptedNativeScoutReceiptSHA256": "5a2a89b8d8506ce2f909134c234dc0b2ef5c947e741fe49f0e95b6270f6da340",
+  "approvedForFilm": true,
+  "decodedCleanSHA256": "d995ba59d9bd5a25776a71100bdf1be6298869d2af927ef127b4c323dbef40fa",
+  "equivalentFilmRenderSourceSHA256": "d28fd48c961b9462fa8999ded99e3daa5502e1157b8414423855dcb30d5a6cd9",
+  "equivalentScoutProbeSHA256": "af3ad72619e1e571709ae0ab3e1b0c7c56fd3c308ce9435b9221f6f82d4519bc",
+  "filmFPS": 16,
+  "filmSampleCount": 336,
+  "filmSeconds": 21,
+  "firstFrame": 1,
+  "lastFrame": 672,
+  "nativeFPS": 24,
+  "reusedSampleReceiptSHA256": "9aedd28aba483475226235d11a914abb9370cdbd5fdb41c782c023f34c2172a5",
+  "sourceManifestSHA256": "008f90e2309c410bb08e2a7244faff68a85d8ec71566946f3f42c03246fce734",
+  "sourceSHA256": "088c94255c441d4d52ece252ae30002aad4af42e3f09fe3beefe7e365925f893",
+  "species": "copper-beech",
+  "stockBinarySHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4"
+}

@@ -1,0 +1,22 @@
+{
+  "blender": "4.3.2",
+  "decodedCleanSHA256": "d995ba59d9bd5a25776a71100bdf1be6298869d2af927ef127b4c323dbef40fa",
+  "exactIDAT_SHA256": "2ab0fe4abcacaf2f6c0da6f9197392788cea59c6648ff931d377e60eb8fc1bc1",
+  "kind": "beauty",
+  "nativeRawPNG_SHA256": "152b8345aaecaca8363e10588534ec27a04c90d451663ac72e8228a1abf5f593",
+  "pngSHA256": "809fa29880fd41a8c396d3146e761eed25cdc866644dfe58883719b60e694d49",
+  "privateAuthorSHA256": "991966aef319dae6e948db0f1bed6457edb620f8233cf308978ac42578b6d404",
+  "processRssPeakKiB": 918664,
+  "renderEngine": "Cycles CPU OIDN",
+  "renderedFrame": 470,
+  "resolution": [
+    360,
+    640
+  ],
+  "samples": 16,
+  "shot": "whole",
+  "sourceBytes": 18057089,
+  "sourceSHA256": "088c94255c441d4d52ece252ae30002aad4af42e3f09fe3beefe7e365925f893",
+  "specimen": "Fagus sylvatica 'Purpurea' (Purple-leaved Group)",
+  "wallSeconds": 19.329
+}

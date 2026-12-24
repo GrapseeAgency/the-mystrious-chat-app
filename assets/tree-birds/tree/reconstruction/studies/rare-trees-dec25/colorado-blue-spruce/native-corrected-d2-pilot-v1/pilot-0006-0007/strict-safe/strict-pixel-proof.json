@@ -1,0 +1,16 @@
+{
+  "scope": "Actual Spruce D2 native f423 optical pilot. All ancillary chunks removed; critical IHDR IDAT IEND unchanged byte-for-byte, CRC exact, decoded RGB and original orientation exact. Raw source retained, no paths in delivered image.",
+  "source_clean_sha256": "0c02dab1268b74f6357539c4386ab360b25f5194085118c8324c29fb0d87a683",
+  "native_exposure_receipt_sha256": "18e0d4f232a3004d5e510ec14f5fb7aa7b8784b9fce04d1e06bd947b7c30dc66",
+  "raw_png_sha256": "5a534bac6eebfc070975dea866cf6bdb9b38b949ef00823d6c2574f2a04ffe3e",
+  "strict_png_sha256": "1bc000a19878054c0a0ccc74d2870c6663756b8855c7729fcec64b0b9ee82776",
+  "strict_png_bytes": 195090,
+  "decoded_RGB_sha256": "33f49c698e63f5f34ded4ce70a9b0c126ea6859c8123b4a6d2ceae54b2da8ba0",
+  "all_metadata_removed": true,
+  "remaining_chunk_types": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+  ],
+  "original_unchanged": true
+}
