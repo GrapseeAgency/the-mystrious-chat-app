@@ -1,0 +1,157 @@
+{
+  "schema": "relative-exact-publication-members-v1",
+  "scope": "Four actual new native Jacaranda lifecycle source samples output 1–4 / source f1,4,6,9; strict critical-only PNGs and exact native original frame JSON and strict RGB/IDAT proof receipts plus batch receipt. No raw metadata PNG or log. No full film claim.",
+  "source_master_sha256": "99de668b649a7b37f149dc301c6acaae73b92b2a52477fc4821f5ce01a94afa7",
+  "film_plan_sha256": "7d04fd65ac27f06dced86cfebc92cdcaf314036646dc4568c7c90bf480cd1f03",
+  "batch_receipt_sha256": "a7413a03d6d6d72958e5304dd54dc0141ef1703d5a2eb4baf3df93e1c7cb96a3",
+  "member_count": 13,
+  "total_member_bytes": 1016167,
+  "actual_native_source_dates": [
+    1,
+    4,
+    6,
+    9
+  ],
+  "output_slots": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "total_verified_actual_frame_count_in_cloud_after_slice": 7,
+  "strict_png_whitelist": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+  ],
+  "strict_png_CRC_and_RGB_receipt_verification_passed": true,
+  "metadata_path_scan_of_all_published_JSON_passed": true,
+  "members": [
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/batch-0001-04-attempt1/batch-receipt.json",
+      "bytes": 3953,
+      "sha256": "a7413a03d6d6d72958e5304dd54dc0141ef1703d5a2eb4baf3df93e1c7cb96a3",
+      "git_blob": "d06c4c6ad2c45462daba18bb20b71bfda3553e67",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/frames/frame-0001.png",
+      "bytes": 249842,
+      "sha256": "67304a7c189b0820128c915ce57228c7255539fd82c5810184ee696715b2f68b",
+      "git_blob": "9adfc887c73ca721b4dd5222af395e3c85047a38",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/frames/frame-0001.json",
+      "bytes": 840,
+      "sha256": "69be38c6394ffc3dec68f847f493c759cd54fff2ac1c2da841b6aab29294cc8c",
+      "git_blob": "9012904dbad97386aa2f176ee792579cb95637cd",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/batch-0001-04-attempt1/frames/frame-0001.json",
+      "bytes": 1803,
+      "sha256": "5b65d772337d893f052508fa9d53a34cca2a51383b7730cfed06f5927107e161",
+      "git_blob": "5ae21eecb2d818224afe5da45bc8f2ce5023708b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/frames/frame-0002.png",
+      "bytes": 250326,
+      "sha256": "4839c605e6b5712d5f13dd8461da64e3926dfd0fd2fa5aa8b0b1a1f9a19a898d",
+      "git_blob": "f1c5f97a2701f870b7c59eab7b763d6120261895",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/frames/frame-0002.json",
+      "bytes": 840,
+      "sha256": "9457a91db51ee8db620317428173e3e79ad47d9999fed31c884cc3ce6dc62582",
+      "git_blob": "2887f1902cf76f9791fcb08853540e2fe93b4a12",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/batch-0001-04-attempt1/frames/frame-0002.json",
+      "bytes": 1804,
+      "sha256": "6810cd6b6f7ceb631e06e1faa1706137328a981896ee9da137ce2ab3cff122aa",
+      "git_blob": "1c1d7e737de0b88c80a96d559164e1c468c54e62",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/frames/frame-0003.png",
+      "bytes": 250341,
+      "sha256": "f3cd140cfc9c3ec1beb884ff07a88809a6cdc8ebe6630199815bd534a291bf0b",
+      "git_blob": "241a51f129bc85922b954e823f95f940f0e02fa4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/frames/frame-0003.json",
+      "bytes": 840,
+      "sha256": "244eab02ce8f0eb1db43ddede3dfa14bf829a7d40f08ca180d91200a23e9ee9c",
+      "git_blob": "744c9abfcc3d084a6e6e6d33a7ac351e24c8fa96",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/batch-0001-04-attempt1/frames/frame-0003.json",
+      "bytes": 1804,
+      "sha256": "ea04a467265b3120686b4d53daa2644bd31aa5e18546e245be8aeab7d6f404e2",
+      "git_blob": "59705c39c941bad6f7983d8406949f55cb8b7ef8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/frames/frame-0004.png",
+      "bytes": 251129,
+      "sha256": "82a183fa8c1acbd644635d0c8f2161467819fc0def4be9048775a66e3d2af176",
+      "git_blob": "83fdbd937093977369b07f7ec0775e8e07015311",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/frames/frame-0004.json",
+      "bytes": 840,
+      "sha256": "3e4f9c3b93817af57b258792f74bca36e89eab177aed654cf2baa50e12a401d3",
+      "git_blob": "3d10e1bbb50c5a4741969f9bac960997abe1e6f3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/batch-0001-04-attempt1/frames/frame-0004.json",
+      "bytes": 1805,
+      "sha256": "05a3ae4e51928e2f1b0abd0af5fb33f4347b3f5a307391eb78b4df000078e498",
+      "git_blob": "3bab270bd76f2e0169e19a2f1f2a4372047db6dd",
+      "git_mode": "100644"
+    }
+  ],
+  "private_raw_native_pngs_excluded": [
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/batch-0001-04-attempt1/frames/frame-0001.png",
+      "bytes": 250549,
+      "sha256": "77c2a4fdd228f35824f4e129be3f6a5ae7fe0f147139e97b6a55be0f46a50da9",
+      "git_blob": "7c68904ebfb262f17552c78937b0b3d0cf1721b9",
+      "git_mode": "100644",
+      "must_not_publish": true
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/batch-0001-04-attempt1/frames/frame-0002.png",
+      "bytes": 251033,
+      "sha256": "8e0bbb4dcbfb016a722ed2184d5ec8ea37cdef88a13d0c48c1a8b663f77074d6",
+      "git_blob": "cba759450e12506e3dbced1a027377bdde510c90",
+      "git_mode": "100644",
+      "must_not_publish": true
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/batch-0001-04-attempt1/frames/frame-0003.png",
+      "bytes": 251048,
+      "sha256": "81f8877d6e58ef819d948b7e3b6e91fc576c0d6ee9dbf7e41ad179e54bd4aea4",
+      "git_blob": "876af7a765522270cdb6921c4a3fa4fd7ed7bbad",
+      "git_mode": "100644",
+      "must_not_publish": true
+    },
+    {
+      "path": "v2-native-lifecycle-film-landmark-source/native-336-source-samples/batch-0001-04-attempt1/frames/frame-0004.png",
+      "bytes": 251836,
+      "sha256": "8d8aa08d4fd2cebf7286b8c415b11b788c8b5b18b94619dd10af806a6414e5d9",
+      "git_blob": "08748b044d04bcb05c436cdd0c60886ec5ab606b",
+      "git_mode": "100644",
+      "must_not_publish": true
+    }
+  ],
+  "restore_scope": "Preserve species-relative exact paths. Current film queue additionally reads original metadata-bearing raw native PNGs privately retained in managed cloud; not included here. If unavailable after reset, separate approved restore verifier using sealed strict pixel and source receipts or separately authorized actual rerender, no inferred raw bytes."
+}

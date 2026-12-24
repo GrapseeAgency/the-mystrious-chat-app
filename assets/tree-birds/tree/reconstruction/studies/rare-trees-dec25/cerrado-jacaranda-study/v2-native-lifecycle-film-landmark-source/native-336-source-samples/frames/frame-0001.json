@@ -1,0 +1,14 @@
+{
+  "origin": "new_native_film_render",
+  "output_index": 1,
+  "native_source_frame": 1,
+  "raw_native_relative_path": "batch-0001-04-attempt1/frames/frame-0001.png",
+  "raw_png_sha256": "77c2a4fdd228f35824f4e129be3f6a5ae7fe0f147139e97b6a55be0f46a50da9",
+  "native_receipt_sha256": "5b65d772337d893f052508fa9d53a34cca2a51383b7730cfed06f5927107e161",
+  "clean_png_sha256": "67304a7c189b0820128c915ce57228c7255539fd82c5810184ee696715b2f68b",
+  "clean_png_bytes": 249842,
+  "removed_ancillary_concat_sha256": "3e41bca54ff5c786c113bbfb02c62e007a5a4eaa5a22739e273d3acdf754e475",
+  "IDAT_payload_sha256": "3d6db0a545d916605d33e1b0c040767c3ced9bc70cdd006b6e40970f0ac330f4",
+  "decoded_RGB_pixel_sha256": "7f6e4d9c1ab64d094ba72db219f70ef78c73838a1f6ad7e8189d777ed6a6a4f4",
+  "actual_pixel_and_orientation_exact_after_all_ancillary_removal": true
+}
