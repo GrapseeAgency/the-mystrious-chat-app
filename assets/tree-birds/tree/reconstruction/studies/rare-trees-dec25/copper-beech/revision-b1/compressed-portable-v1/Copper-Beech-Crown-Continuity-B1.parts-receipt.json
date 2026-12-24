@@ -1,0 +1,45 @@
+{
+  "authorReceiptSHA256": "2367b72f0616ad2d9e9a12c08afbc2e34917471cadfab7c7fcecf67bb7653e67",
+  "cleanRawBytes": 57322824,
+  "cleanRawSHA256": "ce71024726cc0c0aec8ef50b2352ad4c4bb1bdc9c2dc3f1877bef6c447add47a",
+  "completePartReassemblyAndDecodedBytesExact": true,
+  "compressedBytes": 15174756,
+  "compressedSHA256": "7188131ad7503571d51ff12a2d5b072a781e318b5178e92363dd7a60190b1a2e",
+  "encoder": "zstandard 0.25.0 level12 checksum/content size; native seek table descriptor 0",
+  "everythingOutsideFileBrowserPathFieldByteIdentical": true,
+  "maximumPartSizeBytes": 6291456,
+  "metadataOnlyReceiptSHA256": "2be46dd5911fedd5db97238a143920a0c3542f7947c8a009f7ac6ada33d5b534",
+  "nativeReopenPerformed": false,
+  "originalDecodedSHA256": "88eed546d42d426f57080c5b69a5e307c8a471a768c691fe2a5d1faa91a678c0",
+  "originalNativeSHA256": "6164b6cefc39ff1712c045fea2adf35805561fa9eefa5a5d934d53c8168adab6",
+  "originalPreserved": true,
+  "partCount": 3,
+  "parts": [
+    {
+      "bytes": 6291456,
+      "name": "Copper-Beech-Crown-Continuity-B1.portable.blend.part01",
+      "offset": 0,
+      "sha256": "6bbdeec63f36f82b447bc3b4262b596c44c320b6670fae1381085e47f10c651d"
+    },
+    {
+      "bytes": 6291456,
+      "name": "Copper-Beech-Crown-Continuity-B1.portable.blend.part02",
+      "offset": 6291456,
+      "sha256": "924c6d398a3817ebd3e6fd897b2a469fca14a2526c0e96b3b2875a913b3e6a72"
+    },
+    {
+      "bytes": 2591844,
+      "name": "Copper-Beech-Crown-Continuity-B1.portable.blend.part03",
+      "offset": 12582912,
+      "sha256": "02116d5c7372b6f6ac129eefbd41d38318e03f1b48482683b607fce82ec97a5f"
+    }
+  ],
+  "seekRows": [
+    [
+      15174731,
+      57322824
+    ]
+  ],
+  "sourceManifestSHA256": "a311a4a48b659f97802b28cfbf50ad3c59e29c9c1e1b08d6fca1ee1943d305dd",
+  "uiBytesChanged": 87
+}

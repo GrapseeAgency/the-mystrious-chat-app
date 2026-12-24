@@ -1,0 +1,23 @@
+{
+  "bytesOutsideFieldUnchanged": true,
+  "candidateBytes": 57322824,
+  "candidateUncompressedNativeSHA256": "ce71024726cc0c0aec8ef50b2352ad4c4bb1bdc9c2dc3f1877bef6c447add47a",
+  "changedByteCount": 87,
+  "changes": [
+    {
+      "afterLength": 0,
+      "beforeLength": 87,
+      "block": "FileSelectParams",
+      "field": "dir[1090]",
+      "offset": 171816,
+      "replacement": "empty, all 1090 field bytes zero; no replacement path"
+    }
+  ],
+  "nativeReopenPerformed": false,
+  "originalCloudSaveUnchanged": true,
+  "originalDecodedSHA256": "88eed546d42d426f57080c5b69a5e307c8a471a768c691fe2a5d1faa91a678c0",
+  "scope": "Metadata-only portable derivative; requires separately coordinated native reopen before publication.",
+  "sealedOriginalBytes": 18420930,
+  "sealedOriginalSHA256": "6164b6cefc39ff1712c045fea2adf35805561fa9eefa5a5d934d53c8168adab6",
+  "species": "copper-beech"
+}
