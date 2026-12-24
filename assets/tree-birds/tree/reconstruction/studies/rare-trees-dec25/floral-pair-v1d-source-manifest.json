@@ -1,0 +1,95 @@
+{
+  "scope": "V1d additive source and pure Python proof checkpoint; native authoring slot pending, no app or previous masters changed. Replaces v1c choice for build, retains previous bytes.",
+  "files": [
+    {
+      "path": "floral-pair-engine-v1d/plant_graph.py",
+      "bytes": 8650,
+      "sha256": "ab3f51aa606da7c2291c073e21373a9ec8db8d8e32983ed11ad1a4910035df31"
+    },
+    {
+      "path": "floral-pair-engine-v1d/organs.py",
+      "bytes": 14625,
+      "sha256": "80044379d4eb091365f9f2f7d30f1cf3754641066b76e71dda74746dadc1e1a1"
+    },
+    {
+      "path": "floral-pair-engine-v1d/author.py",
+      "bytes": 24995,
+      "sha256": "b42571e679d301ecaee06062a62b98cddc5eaaf3df302f8368e04cefe5e66f9b"
+    },
+    {
+      "path": "floral-pair-engine-v1d/verify_native.py",
+      "bytes": 3500,
+      "sha256": "d75363c559d6c2dbcac5e5e3f33167bf4c8a550939a9b8aa0fca328dc008d2c0"
+    },
+    {
+      "path": "floral-pair-engine-v1d/render_native.py",
+      "bytes": 2326,
+      "sha256": "31d1191779d6bcbba2398d1a7340fb460c796e41b170692ca38f65147e226da3"
+    },
+    {
+      "path": "floral-pair-engine-v1d/check_organs_math.py",
+      "bytes": 2884,
+      "sha256": "dee9bb0e0bad0bd27a3781102a5680ea91a5cbf0587313a2f708e0b48123e450"
+    },
+    {
+      "path": "floral-pair-engine-v1d/organ-math-audit.json",
+      "bytes": 31104,
+      "sha256": "81d8215c8d47098b50df6e4aa79db17c30a794cf5e4fa5f68875d13c461c8e75"
+    },
+    {
+      "path": "floral-pair-engine-v1d/check_camera_math.py",
+      "bytes": 1870,
+      "sha256": "eeb06a4ed64d0e48540856ef57c16d389fc691a4505e3d9d526df8205d1e1db6"
+    },
+    {
+      "path": "floral-pair-engine-v1d/camera-fit-proof.json",
+      "bytes": 1360,
+      "sha256": "d7f3ddd355b319ab1b119d3744c07dcbdc8290f1df85438f7243d2f4c1c1c7f0"
+    },
+    {
+      "path": "floral-pair-engine-v1d/assemble_film.py",
+      "bytes": 3009,
+      "sha256": "f6afe396ebf522f9b80b1e3b076cd24c8fb6ac0521a5697d823d1fe973c6e060"
+    },
+    {
+      "path": "floral-pair-engine-v1d/guard_native_author.py",
+      "bytes": 10055,
+      "sha256": "b7fe186b4481c8c560db74d688bc595816213fa4897fd2570dbebba18c1f6904"
+    },
+    {
+      "path": "floral-pair-engine-v1d/README.md",
+      "bytes": 5828,
+      "sha256": "b9182e7d4886853310691e0cdf594bf3d83ae1730d702e7d0da8dcf16917de30"
+    },
+    {
+      "path": "floral-pair-engine-v1d/rhododendron-graph-proof.json",
+      "bytes": 330,
+      "sha256": "1072da06b9871a386c02dea6bb7e23d502db9d1b65ff67250d2072588d11c264"
+    },
+    {
+      "path": "floral-pair-engine-v1d/camellia-graph-proof.json",
+      "bytes": 325,
+      "sha256": "75df8d8faa84fa34954be16dd6ab6875154fff8be9e583db94a339b1dfd3e969"
+    },
+    {
+      "path": "rhododendron-arboreum/SPECIES.md",
+      "bytes": 3066,
+      "sha256": "addd8a876bf14da6187c9e1de3eefd5234ae22d9d89174ec04d1181bccf6bf83"
+    },
+    {
+      "path": "camellia-japonica/SPECIES.md",
+      "bytes": 3154,
+      "sha256": "6e1e193ec883698a652ac5f3c4f05f50f87542a06da578071654a80394152964"
+    }
+  ],
+  "native_build": {
+    "engine": "floral-pair-engine-v1d",
+    "guard": "guard_native_author.py",
+    "permit": "ROOT_COORDINATED_FLORAL_V1D_BUILD_ONLY",
+    "species": [
+      "rhododendron-arboreum",
+      "camellia-japonica"
+    ],
+    "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4"
+  }
+}
