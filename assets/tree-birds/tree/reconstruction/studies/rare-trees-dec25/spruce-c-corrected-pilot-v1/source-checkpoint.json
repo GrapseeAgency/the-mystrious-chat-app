@@ -1,0 +1,25 @@
+{
+  "scope": "one-at-a-time corrected Spruce C native optical pilot sources only; no execution",
+  "paths": [
+    {
+      "path": "README.md",
+      "bytes": 997,
+      "sha256": "15fc07289341609e9fc7fa1b2133efa9c9a739dcc34cc5a05e4ef337588601d2"
+    },
+    {
+      "path": "film-plan.json",
+      "bytes": 3629,
+      "sha256": "1fe76f0b6de0a98c78623fda179226ebacae9ad60e03668f396f414a1e4c5079"
+    },
+    {
+      "path": "guarded_one_slot.sh",
+      "bytes": 4114,
+      "sha256": "b8609ef6b54d2cd9df21bfaa9a9f20ea75e7769befa4c196073fedd02a3ba8ab"
+    },
+    {
+      "path": "render_slice.py",
+      "bytes": 3601,
+      "sha256": "0947d0963ac34d2c7c79e3afffc2a731602123d2eafceb6fa215b74ada29fcf3"
+    }
+  ]
+}

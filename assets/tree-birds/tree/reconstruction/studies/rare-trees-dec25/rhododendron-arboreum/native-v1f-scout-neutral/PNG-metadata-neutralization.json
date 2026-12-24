@@ -1,0 +1,51 @@
+{
+  "scope": "Native scout pixels and image data are byte-identical; privacy metadata only removed. Original receipts pin original PNGs, this receipt pins display derivatives. No final film or artistic acceptance.",
+  "files": [
+    {
+      "file": "frame-0180.png",
+      "original_sha256": "1fcd743772f941b7de669df5b9c21cea9bde5941ec378205c3ab4cb839c2485d",
+      "neutral_sha256": "1f7af3ae4f4146c8ba4ff7892c86c441936e0f532847ee0663f37a1876807dc1",
+      "original_bytes": 334512,
+      "neutral_bytes": 333867,
+      "identical_IDAT_bytes_sha256": "9e33b3215de3863b4c03d9f9a6501f7cd5539888c594dc50304fb947887f7619",
+      "removed_chunk_kinds": [
+        "eXIf",
+        "oFFs",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt"
+      ]
+    },
+    {
+      "file": "frame-0407.png",
+      "original_sha256": "d64586840ab64b021a0d266c17b352083b3df8a8f17efce5d591820bf4bcf85a",
+      "neutral_sha256": "c7932ab3bd27e533df208e774ec43964656874285f04d06348e791aaacc8a92f",
+      "original_bytes": 430079,
+      "neutral_bytes": 429434,
+      "identical_IDAT_bytes_sha256": "e04997c84d32c05b03a0fef1ab22cd8ea0385013fa5661ff1dbd7806412b5bc7",
+      "removed_chunk_kinds": [
+        "eXIf",
+        "oFFs",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "species": "rhododendron-arboreum",
+  "mode": "scout",
+  "source_sha256": "95d8069808d23639aa27834feac15619ffbe0e5689924b36a67c842c01550a78",
+  "reopen_receipt_sha256": "c91743cef1eaca80bc2739ad78b55b0992db26dbabbf2f2c92515457a6970e62",
+  "reopen_guard_receipt_sha256": "667867e5d4d3b811fb9861a4509555f9989d86c7812ec0fb4f21834ed3161883",
+  "frame_receipt_sha256": "62e9e23ac81fdfa4e20aa490ef6978c871ed1a939cbef8948b966c835779d3cb",
+  "frames": [
+    180,
+    407
+  ],
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 56.657,
+    "peak_rss_kib": 1737880,
+    "min_host_kib": 7845444,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "bytes": 764591,
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "samples": 24,
+  "scope": "V1f actual native early/peak scout only, no complete film or app parity"
+}
