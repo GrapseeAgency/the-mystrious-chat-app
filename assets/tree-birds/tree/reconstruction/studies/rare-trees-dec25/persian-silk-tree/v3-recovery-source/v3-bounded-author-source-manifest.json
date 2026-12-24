@@ -1,0 +1,77 @@
+{
+  "revision": "New Persian Silk V3 after snapshot loss; not reconstruction of prior V2 bytes.",
+  "members": [
+    {
+      "path": "author_living_crown_v3.py",
+      "sha256": "3fd4f5f17e9207f00551c0c6d6a521ce95a77c8a334e8d4a2ba56eea93c87785",
+      "bytes": 19206
+    },
+    {
+      "path": "existing_axis_recipe.py",
+      "sha256": "0999c0eec3a67692f1c2524d82e8e902e8b95a735484e32b2dd68ec3cfb2ea81",
+      "bytes": 4883
+    },
+    {
+      "path": "SHA256SUMS",
+      "sha256": "c69cdf643f310854ab304ccc8859a3963e6c10b7a9e7b324edce541d63a1fa29",
+      "bytes": 182
+    },
+    {
+      "path": "verify_v3_source_geometry.py",
+      "sha256": "266fbcd9df12c49752f3ebe1c80294702e20127666a51180051b6e45824e82ab",
+      "bytes": 5809
+    },
+    {
+      "path": "source-only-geometry-verification.json",
+      "sha256": "37898d578a786e39e1c364881b651c5bba78d9cba3f658c26e8692afc3395d55",
+      "bytes": 1462
+    },
+    {
+      "path": "author_v3_one_guarded_slot.sh",
+      "sha256": "fe3e2c5e05ab25de22ebd840a38c42b4a9013de073614c73dc184408c22196e3",
+      "bytes": 3953
+    }
+  ],
+  "pinned_parent": {
+    "neutral_v1_master_sha256": "a94f438b07a973c348087347268a35e6f1f525c4e4750b00e6bee9b236688e5d",
+    "neutral_v1_author_receipt_sha256": "87be691c0d69f432b433b86895383626e5a9bd63ac95cd5b6292deef6f9331be",
+    "neutral_v1_independent_stock_reopen_sha256": "44e7cba16a12b22388fb1c9198192e17e58a988ebe3ea58c6be228c456c7ff90",
+    "neutral_metadata_sdna_proof_sha256": "e69d44f0662caefc91963fefc9d18da0c753ef4bcf6c6b6ced3897344deb0a60"
+  },
+  "runtime": {
+    "stock_official_blender_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "no_network_guard_sha256": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd",
+    "vmemory_hard_limit_bytes": 7516192768,
+    "CPU_hard_limit_seconds": 300,
+    "max_threads": 4,
+    "wall_limit_seconds": 155,
+    "kill_after_seconds": 9,
+    "output_file_limit_bytes": 536870912,
+    "network_seccomp_denied": true,
+    "autoexec_disabled": true,
+    "root_shared_lane_assignment_required": true
+  },
+  "source_only_geometry_constraints": {
+    "revision": "New V3 source-only correction (not lost V2 recovery)",
+    "author_sha256": "3fd4f5f17e9207f00551c0c6d6a521ce95a77c8a334e8d4a2ba56eea93c87785",
+    "dependency_sha256": "0999c0eec3a67692f1c2524d82e8e902e8b95a735484e32b2dd68ec3cfb2ea81",
+    "neutral_v1_master_sha256": "a94f438b07a973c348087347268a35e6f1f525c4e4750b00e6bee9b236688e5d",
+    "neutral_v1_author_receipt_sha256": "87be691c0d69f432b433b86895383626e5a9bd63ac95cd5b6292deef6f9331be",
+    "neutral_v1_independent_native_reopen_sha256": "44e7cba16a12b22388fb1c9198192e17e58a988ebe3ea58c6be228c456c7ff90",
+    "original_recorded_native_axis_ids_matched": 461,
+    "maximum_pure_double_vs_prior_native_recorded_maturity_tip_m": 9.583316884027972e-07,
+    "planned_f30_nominal_old_base_diameter_mm": 121.75813985704748,
+    "planned_f30_nominal_corrected_base_diameter_mm": 9.495255290675082,
+    "planned_additive_woody_laterals": 115,
+    "planned_additive_seated_compound_fronds": 1772,
+    "planned_additive_real_flowerheads": 830,
+    "added_leaf_flower_stations_mathematically_within_elongated_material": true,
+    "static_native_operator_calls": [
+      "bpy.ops.wm.save_as_mainfile"
+    ],
+    "syntactic_compile_checks": true,
+    "scope": "Source-only double-math planning and static AST checks. Prior exact V1 native receipt verified. These are not a stock evaluated V3 surface, visual, botanical accuracy or app claim. Fresh V3 native author/save, reopen, attachment and matched Cycles scout remain necessary."
+  },
+  "output_policy": "Fresh isolated version directory with exact tiny source copies, new separate editable and author receipt if successful. Prior files untouched; no bundled render, reopen, retry, Git action or native execution by this source-prep step.",
+  "native_state": "Not executed. All numerical results are pure source planning and previous original V1 audit, not stock evaluated V3 art."
+}

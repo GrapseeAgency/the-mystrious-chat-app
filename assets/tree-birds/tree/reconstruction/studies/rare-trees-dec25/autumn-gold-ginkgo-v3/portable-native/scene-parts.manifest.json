@@ -1,0 +1,33 @@
+{
+  "file": "Autumn-Gold-Ginkgo-A-Canopy-of-Gold-v3.blend",
+  "bytes": 26318955,
+  "sha256": "968567e0b7fc955be6bff4a5c8ec81352755e20d779d9c0ac43cc2cd40d8850f",
+  "parts": [
+    {
+      "file": "Autumn-Gold-Ginkgo-A-Canopy-of-Gold-v3.blend.part01",
+      "bytes": 6291456,
+      "sha256": "70d8939bc86bfe971fde685e4f012b154bdfc816bab5fd8a37c98400ad0a58ec"
+    },
+    {
+      "file": "Autumn-Gold-Ginkgo-A-Canopy-of-Gold-v3.blend.part02",
+      "bytes": 6291456,
+      "sha256": "21c3d2bdbc77abbd6f2611e8ce3240cfd6b80f3f6956bdc05989bd30642cc826"
+    },
+    {
+      "file": "Autumn-Gold-Ginkgo-A-Canopy-of-Gold-v3.blend.part03",
+      "bytes": 6291456,
+      "sha256": "f9875df960c2a8882496eeb4df85f418e6e616dd603c23606707f96fa27ad01a"
+    },
+    {
+      "file": "Autumn-Gold-Ginkgo-A-Canopy-of-Gold-v3.blend.part04",
+      "bytes": 6291456,
+      "sha256": "9e1f77abdd632aa00edf94c7f6e0019f766b85ae1a4d4dff6c322ecf839eab8f"
+    },
+    {
+      "file": "Autumn-Gold-Ginkgo-A-Canopy-of-Gold-v3.blend.part05",
+      "bytes": 1153131,
+      "sha256": "db5b3c626948a78b1c58741ab99a93a0700c75b747d040f1182a1cbb74bcc750"
+    }
+  ],
+  "scope": "Actual authored Ginkgo V3, exact portable metadata-only derivative. Native original reopened. Independent clean native reopen pending. No art acceptance or film yet."
+}

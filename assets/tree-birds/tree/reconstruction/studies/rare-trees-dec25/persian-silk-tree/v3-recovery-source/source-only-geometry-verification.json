@@ -1,0 +1,21 @@
+{
+  "revision": "New V3 source-only correction (not lost V2 recovery)",
+  "author_sha256": "3fd4f5f17e9207f00551c0c6d6a521ce95a77c8a334e8d4a2ba56eea93c87785",
+  "dependency_sha256": "0999c0eec3a67692f1c2524d82e8e902e8b95a735484e32b2dd68ec3cfb2ea81",
+  "neutral_v1_master_sha256": "a94f438b07a973c348087347268a35e6f1f525c4e4750b00e6bee9b236688e5d",
+  "neutral_v1_author_receipt_sha256": "87be691c0d69f432b433b86895383626e5a9bd63ac95cd5b6292deef6f9331be",
+  "neutral_v1_independent_native_reopen_sha256": "44e7cba16a12b22388fb1c9198192e17e58a988ebe3ea58c6be228c456c7ff90",
+  "original_recorded_native_axis_ids_matched": 461,
+  "maximum_pure_double_vs_prior_native_recorded_maturity_tip_m": 9.583316884027972e-07,
+  "planned_f30_nominal_old_base_diameter_mm": 121.75813985704748,
+  "planned_f30_nominal_corrected_base_diameter_mm": 9.495255290675082,
+  "planned_additive_woody_laterals": 115,
+  "planned_additive_seated_compound_fronds": 1772,
+  "planned_additive_real_flowerheads": 830,
+  "added_leaf_flower_stations_mathematically_within_elongated_material": true,
+  "static_native_operator_calls": [
+    "bpy.ops.wm.save_as_mainfile"
+  ],
+  "syntactic_compile_checks": true,
+  "scope": "Source-only double-math planning and static AST checks. Prior exact V1 native receipt verified. These are not a stock evaluated V3 surface, visual, botanical accuracy or app claim. Fresh V3 native author/save, reopen, attachment and matched Cycles scout remain necessary."
+}

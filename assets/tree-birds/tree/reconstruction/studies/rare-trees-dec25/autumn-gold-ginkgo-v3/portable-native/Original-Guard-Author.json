@@ -1,0 +1,40 @@
+{
+  "blender_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "guards": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "author",
+  "native_wall_seconds": 68.536,
+  "outputs": {
+    "Autumn-Gold-Ginkgo-A-Canopy-of-Gold-v3.author.json": {
+      "bytes": 5259,
+      "sha256": "cf977823170a6d936dae08474c4a7b11ebc6c788c063fb699897435577389461"
+    },
+    "Autumn-Gold-Ginkgo-A-Canopy-of-Gold-v3.blend": {
+      "bytes": 26319030,
+      "sha256": "b875147cb0be2b0418735a511f3be16b2da163195431a33647d5563006fe117c"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 592068,
+  "result": "success",
+  "schema": "anuxeve.rare-tree-pair-author-native-slot.v3",
+  "scope": "Author or actual native evaluated reopen only. No render, prior assets, device or app.",
+  "source_pins": {
+    "author_rare_tree.py": "f3639671bb639e6ac266802890d2ff78b00e69f348cdbf31461896ee6b08838f",
+    "botanical_geometry.py": "4d12be5cea5d0bc1bec3e729ded8db468b2602d60f1641e8d15dd7f3463ce3a6",
+    "botanical_nodes.py": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937",
+    "botanical_presets.py": "19d7ce6f05d92295d12731f5a2c9f7f00c2a2c5356f577f186eb2d9116d7ca4e",
+    "reopen_rare_tree.py": "ca267e497a794783a84555bce299abc733baca1a746bf44bf8df7f13d879397a"
+  },
+  "species": "ginkgo"
+}
