@@ -1,0 +1,71 @@
+{
+  "schema": "relative-exact-publication-members-v1",
+  "scope": "One new actual native Persian Silk linked geometry film sample output1/source f1. Strict critical-only PNG, original native frame and exact all-actor linked geometry JSON, strict RGB/IDAT derivative receipt, batch receipt. Original shape mesh links restored in native process; no raw metadata-bearing image or log and no full film claim.",
+  "source_master_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+  "film_plan_sha256": "a8a2529fcec04a639ca8e8a7969388a786e5cfd957516a4cc61521007f1a61b5",
+  "batch_receipt_sha256": "f83798920bd966b84f10223f43388c5ad54f3e46b73838432a9cfcbe7617db94",
+  "member_count": 5,
+  "total_member_bytes": 272659,
+  "actual_native_source_dates": [
+    1
+  ],
+  "output_slots": [
+    1
+  ],
+  "total_verified_actual_frame_count_in_cloud_after_slice": 4,
+  "strict_png_whitelist": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+  ],
+  "strict_png_CRC_and_RGB_receipt_verification_passed": true,
+  "all_source_actor_geometry_equality_verified": true,
+  "all_original_shape_key_links_restored": true,
+  "metadata_path_scan_of_all_published_JSON_passed": true,
+  "members": [
+    {
+      "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/native-336-source-samples/frames/frame-0001.png",
+      "bytes": 264908,
+      "sha256": "cc789800c78c11a9b25444747e5157872aabeee164939150fcf6bad3bcf7f0e9",
+      "git_blob": "6a1f9e9cfa96abae5e8a7acac34b799293e475c7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/native-336-source-samples/frames/frame-0001.json",
+      "bytes": 937,
+      "sha256": "20f73e720a7ee57760babe5e228124bbd2dd1492414dbfe48ec72bb90b73bb98",
+      "git_blob": "994ff5dbd04fab905b8f89edd8fcf5eb93776e96",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/native-336-source-samples/batch-0001-01-attempt1/frames/frame-0001.json",
+      "bytes": 2321,
+      "sha256": "9e4b601bf025eeb4abba7c2adf5d56dc51cb24c4c672ec4fde14585a6a7c0ce5",
+      "git_blob": "c30a0b585089d93264bd8a54c3926af92429c7d8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/native-336-source-samples/batch-0001-01-attempt1/frames/frame-0001-exact-linked-geometry.json",
+      "bytes": 3130,
+      "sha256": "8a220739f82c1ecca59da14b13216a4202234c629f51d0d8e1c447f0919f5fac",
+      "git_blob": "a53645a9a3f30de9c7f67a332f66c628bacb6b86",
+      "git_mode": "100644"
+    },
+    {
+      "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/native-336-source-samples/batch-0001-01-attempt1/batch-receipt.json",
+      "bytes": 1363,
+      "sha256": "f83798920bd966b84f10223f43388c5ad54f3e46b73838432a9cfcbe7617db94",
+      "git_blob": "5e1cbbdd095c5b6ca66c944a9692e2e3e3f1bfc6",
+      "git_mode": "100644"
+    }
+  ],
+  "private_raw_native_png_excluded": {
+    "path": "v3-1-exact-linked-lifecycle-film-reviewed-source/native-336-source-samples/batch-0001-01-attempt1/frames/frame-0001.png",
+    "bytes": 265593,
+    "sha256": "545304eb4f249a767cb786a4c80f1e7da4d41b7fb6333bb5878b96d277e56d98",
+    "git_blob": "9c8e271b52d9810747c1f39f66336d73af97ef3d",
+    "git_mode": "100644",
+    "must_not_publish": true
+  },
+  "restore_scope": "Preserve listed exact species-relative paths; current queue also rechecks private original metadata-bearing native PNG in managed cloud, not published. If lost on host reset use separately reviewed sealed-proof restore verifier or authorized actual rerender, never invent raw image bytes."
+}

@@ -1,0 +1,65 @@
+{
+  "master_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+  "identity_byte_proof_sha256": "b171f75cbf4094c015bda3b2b47139631f88f1f3e299ab8493bb2132366188a1",
+  "author_receipt_sha256": "cdfaf6f0f9ad16931fbb8b7934738618f596e28d642c6d51a2ea48b3c2204583",
+  "native_reopen_sha256": "dd10cc5eca36ecdd421842f5115d4e28e8098b2a20d929e907eaf9db3976c55b",
+  "taper_and_bed_reopen_sha256": "d895deaa7026584710fe01fb6870b691f2cfdd5e5afdfbdf508e0b792faec877",
+  "plan_sha256": "a8a2529fcec04a639ca8e8a7969388a786e5cfd957516a4cc61521007f1a61b5",
+  "native_source_frame": 1,
+  "film_output_frame_index": 1,
+  "native_camera": "01 | Portrait from seedling through standing seasons",
+  "native_camera_matrix": [
+    [
+      0.9975589513778687,
+      0.011006086133420467,
+      -0.06895633041858673,
+      -1.3704328536987305
+    ],
+    [
+      -0.06982915103435516,
+      0.15722975134849548,
+      -0.9850901961326599,
+      -19.701805114746094
+    ],
+    [
+      -4.737978898106121e-10,
+      0.9875007271766663,
+      0.15761449933052063,
+      3.3603079319000244
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "ortho_scale_m": 1.1699999570846558,
+  "stock_blender": "4.3.2",
+  "renderer": "Cycles",
+  "dimensions": [
+    360,
+    612
+  ],
+  "samples": 16,
+  "native_seed": 579,
+  "mode": "film",
+  "native_denoising_enabled": true,
+  "native_denoiser_name": "OPENIMAGEDENOISE",
+  "official_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "stock_build_hash": "32f5fdce0a0a",
+  "exact_actual_native_pose": true,
+  "synthetic_interpolation": false,
+  "static_filler_inserted": false,
+  "source_scene_file_modified_or_resaved": false,
+  "render_only_in_memory_linked_data_assignment": true,
+  "exact_linked_geometry_receipt_sha256": "8a220739f82c1ecca59da14b13216a4202234c629f51d0d8e1c447f0919f5fac",
+  "exact_linked_leaf_adapter_sha256": "fc0da124bcfe379febc45280a64d44598c977e8aa6f0260e333125c80a6ecebe",
+  "render_only_exact_linked_geometry": true,
+  "source_actor_omissions": 0,
+  "original_shape_key_mesh_links_restored_after_render": true,
+  "original_leaf_link_count_restored": 3081,
+  "temporary_unsaved_prototypes_released": 7,
+  "png_sha256": "545304eb4f249a767cb786a4c80f1e7da4d41b7fb6333bb5878b96d277e56d98",
+  "png_bytes": 265593
+}

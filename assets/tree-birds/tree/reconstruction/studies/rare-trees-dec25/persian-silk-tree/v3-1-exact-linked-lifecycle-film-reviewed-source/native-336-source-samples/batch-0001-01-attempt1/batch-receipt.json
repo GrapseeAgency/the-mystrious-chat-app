@@ -1,0 +1,23 @@
+{
+  "plan_sha256": "a8a2529fcec04a639ca8e8a7969388a786e5cfd957516a4cc61521007f1a61b5",
+  "source_master_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+  "actual_native_count": 1,
+  "actual_native_frames": [
+    {
+      "origin": "new_native_film_render",
+      "output_index": 1,
+      "native_source_frame": 1,
+      "raw_native_relative_path": "batch-0001-01-attempt1/frames/frame-0001.png",
+      "raw_png_sha256": "545304eb4f249a767cb786a4c80f1e7da4d41b7fb6333bb5878b96d277e56d98",
+      "native_receipt_sha256": "9e4b601bf025eeb4abba7c2adf5d56dc51cb24c4c672ec4fde14585a6a7c0ce5",
+      "geometry_receipt_sha256": "8a220739f82c1ecca59da14b13216a4202234c629f51d0d8e1c447f0919f5fac",
+      "clean_png_sha256": "cc789800c78c11a9b25444747e5157872aabeee164939150fcf6bad3bcf7f0e9",
+      "clean_png_bytes": 264908,
+      "removed_ancillary_concat_sha256": "755f90df7708c65e435f9726847cda2c03e45491d27d110b3d10bbaa82b652e2",
+      "IDAT_payload_sha256": "1fafdab1342ae4e2ffd50d3ab14087a6bc0ad4e1c2d4dea8416d5a4acfb87156",
+      "decoded_RGB_pixel_sha256": "4b6d43cb5bba5068f2c61cbc4f55d6b0f10150540a6434c294e53972a3ba282d",
+      "actual_pixel_and_orientation_exact_after_all_ancillary_removal": true
+    }
+  ],
+  "scope": "One bounded root-authorized actual native slice only; no film until all 336 distinct exact timeline samples."
+}
