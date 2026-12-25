@@ -1,0 +1,104 @@
+{
+  "actual_blue_spruce_early_source_observations": [
+    {
+      "actual_age_years": 0.8500000238418579,
+      "actual_day": 100.0,
+      "actual_existing_linked_sprays": 0,
+      "actual_largest_needle_world_length_m": 0.026330637040560795,
+      "actual_live_leader_tip_height_m": 0.11666234582662582,
+      "actual_max_direct_needle_base_to_physical_wood_edge_m": 1.4930236657970956e-08,
+      "actual_realized_direct_single_needles": 30,
+      "actual_visible_needle_bounds_m": [
+        [
+          -0.03532895818352699,
+          -0.029933588579297066,
+          0.020007969811558723
+        ],
+        [
+          0.034987617284059525,
+          0.03446430340409279,
+          0.11552990227937698
+        ]
+      ],
+      "actual_visible_needle_points": 720,
+      "actual_visible_vegetative_terminal_buds": [
+        0
+      ],
+      "frame": 1
+    },
+    {
+      "actual_age_years": 2.799999952316284,
+      "actual_day": 100.0,
+      "actual_existing_linked_sprays": 2,
+      "actual_largest_needle_world_length_m": 0.026330635244412603,
+      "actual_live_leader_tip_height_m": 0.3845255970954895,
+      "actual_max_direct_needle_base_to_physical_wood_edge_m": 5.963555957804832e-08,
+      "actual_realized_direct_single_needles": 166,
+      "actual_visible_needle_bounds_m": [
+        [
+          -0.06313984096050262,
+          -0.0475250668823719,
+          0.020006326958537102
+        ],
+        [
+          0.04642516374588013,
+          0.06204438954591751,
+          0.38219183683395386
+        ]
+      ],
+      "actual_visible_needle_points": 3984,
+      "actual_visible_vegetative_terminal_buds": [
+        2
+      ],
+      "frame": 43
+    },
+    {
+      "actual_age_years": 34.176395416259766,
+      "actual_day": 100.0,
+      "actual_existing_linked_sprays": 5269,
+      "actual_largest_needle_world_length_m": 0.0,
+      "actual_live_leader_tip_height_m": 13.799739837646484,
+      "actual_max_direct_needle_base_to_physical_wood_edge_m": 0.0,
+      "actual_realized_direct_single_needles": 0,
+      "actual_visible_needle_points": 0,
+      "actual_visible_vegetative_terminal_buds": [],
+      "frame": 239
+    },
+    {
+      "actual_age_years": 34.20000076293945,
+      "actual_day": 100.03807067871094,
+      "actual_existing_linked_sprays": 5274,
+      "actual_largest_needle_world_length_m": 0.0,
+      "actual_live_leader_tip_height_m": 13.799714088439941,
+      "actual_max_direct_needle_base_to_physical_wood_edge_m": 0.0,
+      "actual_realized_direct_single_needles": 0,
+      "actual_visible_needle_points": 0,
+      "actual_visible_vegetative_terminal_buds": [],
+      "frame": 241
+    },
+    {
+      "actual_age_years": 34.20000076293945,
+      "actual_day": 307.0,
+      "actual_existing_linked_sprays": 5274,
+      "actual_largest_needle_world_length_m": 0.0,
+      "actual_live_leader_tip_height_m": 13.800188064575195,
+      "actual_max_direct_needle_base_to_physical_wood_edge_m": 0.0,
+      "actual_realized_direct_single_needles": 0,
+      "actual_visible_needle_points": 0,
+      "actual_visible_vegetative_terminal_buds": [],
+      "frame": 593
+    }
+  ],
+  "actual_existing_linked_sprays": 5488,
+  "actual_old_axes": 3110,
+  "actual_verified_new_single_needle_sites": 744,
+  "constant_day_growth_f43_f239": true,
+  "constant_mature_age_season_f241_f593": true,
+  "native_bytes": 23869062,
+  "native_sha256": "4c822d0acfe5e0c898023b991cdb7cf75991fd0dc034c4e75ca678f3f58884e3",
+  "pure_expected_source_sites_sha256": "69530a8f5e44fcb30b957c9246d23e3eee559a5b0a6910e78141fc37cb84bff4",
+  "same_original_single_needle_mesh_coordinates_and_faces": true,
+  "scope": "Actual independent juvenile needle seat/lifecycle proof; no art or movie acceptance.",
+  "source_early_axis_count": 30,
+  "verified": true
+}

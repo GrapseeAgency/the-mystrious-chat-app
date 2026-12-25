@@ -1,0 +1,3411 @@
+{
+  "actualAuthoredClockFPS": 24,
+  "actualRealLeafBasisSurfaceNotWholeTreeScreenArea": true,
+  "actualSourceAllStationCount": 54505,
+  "dates": [
+    {
+      "actualAttachedActorCount": 0,
+      "actualAttachedRealBladeCount": 0,
+      "actualLeafBearingOwnerAxes": 0,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 0.10432592566015088,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 0,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 1,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.0,
+      "originalSourceGroupDetail": {},
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 1,
+      "actualAttachedRealBladeCount": 1,
+      "actualLeafBearingOwnerAxes": 1,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 0.14927071898367006,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 0,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 3,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 7.937468858534117e-07,
+      "originalSourceGroupDetail": {
+        "nursery leaf": {
+          "attachedRealModeledBlades": 1,
+          "openBasisNominalAttachedAreaM2": 7.937468858534117e-07,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 1,
+      "youngNominalOpenBasisAreaM2": 7.937468858534117e-07
+    },
+    {
+      "actualAttachedActorCount": 2,
+      "actualAttachedRealBladeCount": 2,
+      "actualLeafBearingOwnerAxes": 1,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 0.2952017431123455,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 1,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 9,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.0006796998641578665,
+      "originalSourceGroupDetail": {
+        "nursery leaf": {
+          "attachedRealModeledBlades": 2,
+          "openBasisNominalAttachedAreaM2": 0.0006796998641578665,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 2,
+      "youngNominalOpenBasisAreaM2": 0.0006796998641578665
+    },
+    {
+      "actualAttachedActorCount": 5,
+      "actualAttachedRealBladeCount": 5,
+      "actualLeafBearingOwnerAxes": 1,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 0.5161381312677567,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 4,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 17,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.002749891486696232,
+      "originalSourceGroupDetail": {
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 1,
+          "openBasisNominalAttachedAreaM2": 0.00041497891451074977,
+          "releasedRealModeledBlades": 0
+        },
+        "nursery leaf": {
+          "attachedRealModeledBlades": 4,
+          "openBasisNominalAttachedAreaM2": 0.002334912572185482,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 5,
+      "youngNominalOpenBasisAreaM2": 0.002749891486696232
+    },
+    {
+      "actualAttachedActorCount": 5,
+      "actualAttachedRealBladeCount": 5,
+      "actualLeafBearingOwnerAxes": 1,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 0.5461077000500969,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 4,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 18,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.003195046896280934,
+      "originalSourceGroupDetail": {
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 1,
+          "openBasisNominalAttachedAreaM2": 0.0005081740198190392,
+          "releasedRealModeledBlades": 0
+        },
+        "nursery leaf": {
+          "attachedRealModeledBlades": 4,
+          "openBasisNominalAttachedAreaM2": 0.0026868728764618947,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 5,
+      "youngNominalOpenBasisAreaM2": 0.003195046896280934
+    },
+    {
+      "actualAttachedActorCount": 7,
+      "actualAttachedRealBladeCount": 7,
+      "actualLeafBearingOwnerAxes": 1,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 0.9579199339402762,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 6,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 30,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.007926996498259415,
+      "originalSourceGroupDetail": {
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 3,
+          "openBasisNominalAttachedAreaM2": 0.0014520767034428156,
+          "releasedRealModeledBlades": 0
+        },
+        "nursery leaf": {
+          "attachedRealModeledBlades": 4,
+          "openBasisNominalAttachedAreaM2": 0.0064749197948166,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 7,
+      "youngNominalOpenBasisAreaM2": 0.007926996498259415
+    },
+    {
+      "actualAttachedActorCount": 11,
+      "actualAttachedRealBladeCount": 11,
+      "actualLeafBearingOwnerAxes": 1,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 1.9913939747426186,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 8,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 51,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.00973368701224191,
+      "originalSourceGroupDetail": {
+        "juvenile leaf": {
+          "attachedRealModeledBlades": 2,
+          "openBasisNominalAttachedAreaM2": 0.000510442139625288,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 7,
+          "openBasisNominalAttachedAreaM2": 0.00568575917042446,
+          "releasedRealModeledBlades": 0
+        },
+        "nursery leaf": {
+          "attachedRealModeledBlades": 2,
+          "openBasisNominalAttachedAreaM2": 0.003537485702192162,
+          "releasedRealModeledBlades": 2
+        }
+      },
+      "releasedBladeCount": 2,
+      "youngModeledBladeCount": 11,
+      "youngNominalOpenBasisAreaM2": 0.00973368701224191
+    },
+    {
+      "actualAttachedActorCount": 14,
+      "actualAttachedRealBladeCount": 14,
+      "actualLeafBearingOwnerAxes": 1,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 3.1718518064393937,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 12,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 70,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.020374152109313495,
+      "originalSourceGroupDetail": {
+        "juvenile leaf": {
+          "attachedRealModeledBlades": 5,
+          "openBasisNominalAttachedAreaM2": 0.009163502971992839,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 9,
+          "openBasisNominalAttachedAreaM2": 0.011210649137320658,
+          "releasedRealModeledBlades": 0
+        },
+        "nursery leaf": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 1
+        }
+      },
+      "releasedBladeCount": 1,
+      "youngModeledBladeCount": 14,
+      "youngNominalOpenBasisAreaM2": 0.020374152109313495
+    },
+    {
+      "actualAttachedActorCount": 17,
+      "actualAttachedRealBladeCount": 17,
+      "actualLeafBearingOwnerAxes": 1,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 4.000935,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 16,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 82,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.028540623811886257,
+      "originalSourceGroupDetail": {
+        "juvenile leaf": {
+          "attachedRealModeledBlades": 6,
+          "openBasisNominalAttachedAreaM2": 0.014305678855064934,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 11,
+          "openBasisNominalAttachedAreaM2": 0.014234944956821323,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 17,
+      "youngNominalOpenBasisAreaM2": 0.028540623811886257
+    },
+    {
+      "actualAttachedActorCount": 22,
+      "actualAttachedRealBladeCount": 22,
+      "actualLeafBearingOwnerAxes": 1,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 5.479368525784939,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 21,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 100,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.03982267859033972,
+      "originalSourceGroupDetail": {
+        "juvenile leaf": {
+          "attachedRealModeledBlades": 7,
+          "openBasisNominalAttachedAreaM2": 0.021874569182005227,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 15,
+          "openBasisNominalAttachedAreaM2": 0.017948109408334495,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 22,
+      "youngNominalOpenBasisAreaM2": 0.03982267859033972
+    },
+    {
+      "actualAttachedActorCount": 22,
+      "actualAttachedRealBladeCount": 22,
+      "actualLeafBearingOwnerAxes": 1,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 5.94848104137296,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 22,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 105,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.042576102406120475,
+      "originalSourceGroupDetail": {
+        "juvenile leaf": {
+          "attachedRealModeledBlades": 7,
+          "openBasisNominalAttachedAreaM2": 0.022111091100396864,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 15,
+          "openBasisNominalAttachedAreaM2": 0.020465011305723608,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 22,
+      "youngNominalOpenBasisAreaM2": 0.042576102406120475
+    },
+    {
+      "actualAttachedActorCount": 22,
+      "actualAttachedRealBladeCount": 22,
+      "actualLeafBearingOwnerAxes": 1,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 6.045385211408636,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 22,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 106,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.04273091645278056,
+      "originalSourceGroupDetail": {
+        "juvenile leaf": {
+          "attachedRealModeledBlades": 7,
+          "openBasisNominalAttachedAreaM2": 0.022111091100396864,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 15,
+          "openBasisNominalAttachedAreaM2": 0.02061982535238369,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 22,
+      "youngNominalOpenBasisAreaM2": 0.04273091645278056
+    },
+    {
+      "actualAttachedActorCount": 20,
+      "actualAttachedRealBladeCount": 20,
+      "actualLeafBearingOwnerAxes": 1,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 7.527503912483839,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 18,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 120,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.0388932262589398,
+      "originalSourceGroupDetail": {
+        "juvenile leaf": {
+          "attachedRealModeledBlades": 7,
+          "openBasisNominalAttachedAreaM2": 0.022111091100396864,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 13,
+          "openBasisNominalAttachedAreaM2": 0.016782135158542943,
+          "releasedRealModeledBlades": 8
+        }
+      },
+      "releasedBladeCount": 8,
+      "youngModeledBladeCount": 20,
+      "youngNominalOpenBasisAreaM2": 0.0388932262589398
+    },
+    {
+      "actualAttachedActorCount": 5,
+      "actualAttachedRealBladeCount": 5,
+      "actualLeafBearingOwnerAxes": 1,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 8.9992660332,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 5,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 132,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.01629098660427441,
+      "originalSourceGroupDetail": {
+        "juvenile leaf": {
+          "attachedRealModeledBlades": 5,
+          "openBasisNominalAttachedAreaM2": 0.01629098660427441,
+          "releasedRealModeledBlades": 2
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 21
+        }
+      },
+      "releasedBladeCount": 23,
+      "youngModeledBladeCount": 5,
+      "youngNominalOpenBasisAreaM2": 0.01629098660427441
+    },
+    {
+      "actualAttachedActorCount": 5,
+      "actualAttachedRealBladeCount": 5,
+      "actualLeafBearingOwnerAxes": 1,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 9.12818266645791,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 5,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 133,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.01629098660427441,
+      "originalSourceGroupDetail": {
+        "juvenile leaf": {
+          "attachedRealModeledBlades": 5,
+          "openBasisNominalAttachedAreaM2": 0.01629098660427441,
+          "releasedRealModeledBlades": 2
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 21
+        }
+      },
+      "releasedBladeCount": 23,
+      "youngModeledBladeCount": 5,
+      "youngNominalOpenBasisAreaM2": 0.01629098660427441
+    },
+    {
+      "actualAttachedActorCount": 4,
+      "actualAttachedRealBladeCount": 4,
+      "actualLeafBearingOwnerAxes": 2,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 10.808663135354085,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 3,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 145,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.009167365200053406,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 1,
+          "openBasisNominalAttachedAreaM2": 2.778123920366526e-07,
+          "releasedRealModeledBlades": 0
+        },
+        "juvenile leaf": {
+          "attachedRealModeledBlades": 3,
+          "openBasisNominalAttachedAreaM2": 0.009167087387661369,
+          "releasedRealModeledBlades": 4
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 2
+        }
+      },
+      "releasedBladeCount": 6,
+      "youngModeledBladeCount": 4,
+      "youngNominalOpenBasisAreaM2": 0.009167365200053406
+    },
+    {
+      "actualAttachedActorCount": 3,
+      "actualAttachedRealBladeCount": 3,
+      "actualLeafBearingOwnerAxes": 2,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 10.953316914821722,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 2,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 146,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.005896765204296598,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 1,
+          "openBasisNominalAttachedAreaM2": 4.075882450976454e-06,
+          "releasedRealModeledBlades": 0
+        },
+        "juvenile leaf": {
+          "attachedRealModeledBlades": 2,
+          "openBasisNominalAttachedAreaM2": 0.005892689321845622,
+          "releasedRealModeledBlades": 5
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 2
+        }
+      },
+      "releasedBladeCount": 7,
+      "youngModeledBladeCount": 3,
+      "youngNominalOpenBasisAreaM2": 0.005896765204296598
+    },
+    {
+      "actualAttachedActorCount": 3,
+      "actualAttachedRealBladeCount": 3,
+      "actualLeafBearingOwnerAxes": 2,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 11.09757106436697,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 2,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 147,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.005911535813871097,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 1,
+          "openBasisNominalAttachedAreaM2": 1.88464920254754e-05,
+          "releasedRealModeledBlades": 0
+        },
+        "juvenile leaf": {
+          "attachedRealModeledBlades": 2,
+          "openBasisNominalAttachedAreaM2": 0.005892689321845622,
+          "releasedRealModeledBlades": 5
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 2
+        }
+      },
+      "releasedBladeCount": 7,
+      "youngModeledBladeCount": 3,
+      "youngNominalOpenBasisAreaM2": 0.005911535813871097
+    },
+    {
+      "actualAttachedActorCount": 20,
+      "actualAttachedRealBladeCount": 155,
+      "actualLeafBearingOwnerAxes": 11,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 13.152759158727537,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 51,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 161,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.026185041742197723,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 5,
+          "openBasisNominalAttachedAreaM2": 0.002569447053312207,
+          "releasedRealModeledBlades": 0
+        },
+        "juvenile leaf": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 5
+        },
+        "young spray": {
+          "attachedRealModeledBlades": 150,
+          "openBasisNominalAttachedAreaM2": 0.023615594688885515,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 5,
+      "youngModeledBladeCount": 155,
+      "youngNominalOpenBasisAreaM2": 0.026185041742197723
+    },
+    {
+      "actualAttachedActorCount": 105,
+      "actualAttachedRealBladeCount": 879,
+      "actualLeafBearingOwnerAxes": 51,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 15.064895343533202,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 475,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 175,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.779137795925878,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 15,
+          "openBasisNominalAttachedAreaM2": 0.01807457510905849,
+          "releasedRealModeledBlades": 0
+        },
+        "juvenile leaf": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 2
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 4,
+          "openBasisNominalAttachedAreaM2": 0.006499596297458614,
+          "releasedRealModeledBlades": 0
+        },
+        "young spray": {
+          "attachedRealModeledBlades": 860,
+          "openBasisNominalAttachedAreaM2": 0.7545636245193608,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 2,
+      "youngModeledBladeCount": 879,
+      "youngNominalOpenBasisAreaM2": 0.779137795925878
+    },
+    {
+      "actualAttachedActorCount": 467,
+      "actualAttachedRealBladeCount": 4175,
+      "actualLeafBearingOwnerAxes": 203,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 16.65887170788734,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 2348,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 190,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 4.469962821947619,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 51,
+          "openBasisNominalAttachedAreaM2": 0.06203326302196152,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 4,
+          "openBasisNominalAttachedAreaM2": 0.007937206158315115,
+          "releasedRealModeledBlades": 0
+        },
+        "young spray": {
+          "attachedRealModeledBlades": 4120,
+          "openBasisNominalAttachedAreaM2": 4.399992352767343,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 4175,
+      "youngNominalOpenBasisAreaM2": 4.469962821947619
+    },
+    {
+      "actualAttachedActorCount": 510,
+      "actualAttachedRealBladeCount": 4587,
+      "actualLeafBearingOwnerAxes": 220,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 16.746786395803053,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 2580,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 191,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 4.969455840631058,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 53,
+          "openBasisNominalAttachedAreaM2": 0.06777579866301721,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 4,
+          "openBasisNominalAttachedAreaM2": 0.007937206158315115,
+          "releasedRealModeledBlades": 0
+        },
+        "young spray": {
+          "attachedRealModeledBlades": 4530,
+          "openBasisNominalAttachedAreaM2": 4.893742835809725,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 4587,
+      "youngNominalOpenBasisAreaM2": 4.969455840631058
+    },
+    {
+      "actualAttachedActorCount": 620,
+      "actualAttachedRealBladeCount": 5597,
+      "actualLeafBearingOwnerAxes": 260,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 16.915854796799998,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 3055,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 193,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 6.114251702573714,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 63,
+          "openBasisNominalAttachedAreaM2": 0.0809588650645097,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 4,
+          "openBasisNominalAttachedAreaM2": 0.007937206158315115,
+          "releasedRealModeledBlades": 0
+        },
+        "young spray": {
+          "attachedRealModeledBlades": 5530,
+          "openBasisNominalAttachedAreaM2": 6.025355631350889,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 5597,
+      "youngNominalOpenBasisAreaM2": 6.114251702573714
+    },
+    {
+      "actualAttachedActorCount": 2288,
+      "actualAttachedRealBladeCount": 20891,
+      "actualLeafBearingOwnerAxes": 840,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 18.311194280217588,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 13055,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 210,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 28.77479890207343,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 215,
+          "openBasisNominalAttachedAreaM2": 0.277603437651924,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 6,
+          "openBasisNominalAttachedAreaM2": 0.01195893790543433,
+          "releasedRealModeledBlades": 0
+        },
+        "young spray": {
+          "attachedRealModeledBlades": 20670,
+          "openBasisNominalAttachedAreaM2": 28.485236526516076,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 20891,
+      "youngNominalOpenBasisAreaM2": 28.77479890207343
+    },
+    {
+      "actualAttachedActorCount": 4144,
+      "actualAttachedRealBladeCount": 37363,
+      "actualLeafBearingOwnerAxes": 1400,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 19.2472016373865,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 27357,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 221,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 64.33636960346213,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 447,
+          "openBasisNominalAttachedAreaM2": 0.6318728654934758,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 6,
+          "openBasisNominalAttachedAreaM2": 0.01195893790543433,
+          "releasedRealModeledBlades": 0
+        },
+        "young spray": {
+          "attachedRealModeledBlades": 36910,
+          "openBasisNominalAttachedAreaM2": 63.69253780006323,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 37363,
+      "youngNominalOpenBasisAreaM2": 64.33636960346213
+    },
+    {
+      "actualAttachedActorCount": 4332,
+      "actualAttachedRealBladeCount": 38964,
+      "actualLeafBearingOwnerAxes": 1453,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 19.33313632073565,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 28753,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 222,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 68.63635103638224,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 478,
+          "openBasisNominalAttachedAreaM2": 0.6784312627550084,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 6,
+          "openBasisNominalAttachedAreaM2": 0.01195893790543433,
+          "releasedRealModeledBlades": 0
+        },
+        "young spray": {
+          "attachedRealModeledBlades": 38480,
+          "openBasisNominalAttachedAreaM2": 67.94596083572179,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 38964,
+      "youngNominalOpenBasisAreaM2": 68.63635103638224
+    },
+    {
+      "actualAttachedActorCount": 6030,
+      "actualAttachedRealBladeCount": 53532,
+      "actualLeafBearingOwnerAxes": 1975,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 19.985364305874946,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 41730,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 230,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 107.224972116247,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 744,
+          "openBasisNominalAttachedAreaM2": 1.17662543922707,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 8,
+          "openBasisNominalAttachedAreaM2": 0.012785034654359179,
+          "releasedRealModeledBlades": 0
+        },
+        "young spray": {
+          "attachedRealModeledBlades": 52780,
+          "openBasisNominalAttachedAreaM2": 106.03556164236558,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 53532,
+      "youngNominalOpenBasisAreaM2": 107.224972116247
+    },
+    {
+      "actualAttachedActorCount": 8768,
+      "actualAttachedRealBladeCount": 80282,
+      "actualLeafBearingOwnerAxes": 2810,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 20.89593701685563,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 68532,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 245,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 164.27423320017687,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 814,
+          "openBasisNominalAttachedAreaM2": 2.4705463474710925,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 8,
+          "openBasisNominalAttachedAreaM2": 0.015980669652553542,
+          "releasedRealModeledBlades": 0
+        },
+        "young spray": {
+          "attachedRealModeledBlades": 79460,
+          "openBasisNominalAttachedAreaM2": 161.78770618305322,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 80282,
+      "youngNominalOpenBasisAreaM2": 164.27423320017687
+    },
+    {
+      "actualAttachedActorCount": 9263,
+      "actualAttachedRealBladeCount": 84791,
+      "actualLeafBearingOwnerAxes": 2974,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 21.01788898409737,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 70092,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 248,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 151.86621284313554,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 814,
+          "openBasisNominalAttachedAreaM2": 2.5986754554980513,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 8,
+          "openBasisNominalAttachedAreaM2": 0.015980669652553542,
+          "releasedRealModeledBlades": 0
+        },
+        "young detached leaf": {
+          "attachedRealModeledBlades": 49,
+          "openBasisNominalAttachedAreaM2": 0.100633586646899,
+          "releasedRealModeledBlades": 0
+        },
+        "young spray": {
+          "attachedRealModeledBlades": 83920,
+          "openBasisNominalAttachedAreaM2": 149.15092313133806,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 84791,
+      "youngNominalOpenBasisAreaM2": 151.86621284313554
+    },
+    {
+      "actualAttachedActorCount": 8092,
+      "actualAttachedRealBladeCount": 68734,
+      "actualLeafBearingOwnerAxes": 3217,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 1.0,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 21.344685806314878,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 32223,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 260,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 37.46240153839223,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 814,
+          "openBasisNominalAttachedAreaM2": 2.676576196824674,
+          "releasedRealModeledBlades": 0
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 5,
+          "openBasisNominalAttachedAreaM2": 0.00795244656564277,
+          "releasedRealModeledBlades": 5
+        },
+        "young detached leaf": {
+          "attachedRealModeledBlades": 535,
+          "openBasisNominalAttachedAreaM2": 1.5284408187088792,
+          "releasedRealModeledBlades": 1341
+        },
+        "young spray": {
+          "attachedRealModeledBlades": 67380,
+          "openBasisNominalAttachedAreaM2": 33.249432076293026,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 1346,
+      "youngModeledBladeCount": 68734,
+      "youngNominalOpenBasisAreaM2": 37.46240153839223
+    },
+    {
+      "actualAttachedActorCount": 3493,
+      "actualAttachedRealBladeCount": 31393,
+      "actualLeafBearingOwnerAxes": 2262,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.6428018937687527,
+          "visibleStationCount": 1
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 21.47796523998693,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 2675,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 267,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 2.9291703766962556,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 814
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 10
+        },
+        "young detached leaf": {
+          "attachedRealModeledBlades": 393,
+          "openBasisNominalAttachedAreaM2": 1.2100799959324609,
+          "releasedRealModeledBlades": 2613
+        },
+        "young spray": {
+          "attachedRealModeledBlades": 31000,
+          "openBasisNominalAttachedAreaM2": 1.719090380763795,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 3437,
+      "youngModeledBladeCount": 31393,
+      "youngNominalOpenBasisAreaM2": 2.9291703766962556
+    },
+    {
+      "actualAttachedActorCount": 0,
+      "actualAttachedRealBladeCount": 0,
+      "actualLeafBearingOwnerAxes": 0,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 1234.221847155994,
+          "visibleStationCount": 2395
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 21.590843303779724,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 0,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 278,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.0,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 814
+        },
+        "leader juvenile leaf": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 3
+        },
+        "young detached leaf": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 3075
+        }
+      },
+      "releasedBladeCount": 3892,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 0,
+      "actualAttachedRealBladeCount": 0,
+      "actualLeafBearingOwnerAxes": 0,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 2070.5583013769287,
+          "visibleStationCount": 2410
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 0,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 282,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.0,
+      "originalSourceGroupDetail": {
+        "age-fill leaf": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 814
+        },
+        "young detached leaf": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 3075
+        }
+      },
+      "releasedBladeCount": 3889,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 0,
+      "actualAttachedRealBladeCount": 0,
+      "actualLeafBearingOwnerAxes": 0,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 2271.256628131316,
+          "visibleStationCount": 2410
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 0,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 295,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.0,
+      "originalSourceGroupDetail": {
+        "young detached leaf": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 1435
+        }
+      },
+      "releasedBladeCount": 1435,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 0,
+      "actualAttachedRealBladeCount": 0,
+      "actualLeafBearingOwnerAxes": 0,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 2271.256628131316,
+          "visibleStationCount": 2410
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 0,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 315,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.0,
+      "originalSourceGroupDetail": {},
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 0,
+      "actualAttachedRealBladeCount": 0,
+      "actualLeafBearingOwnerAxes": 0,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 2271.256628131316,
+          "visibleStationCount": 2410
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 0,
+      "adultNominalOpenBasisAreaM2": 0.0,
+      "frame": 330,
+      "matureModeledBladeCount": 0,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 0.0,
+      "originalSourceGroupDetail": {},
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 2919,
+      "actualAttachedRealBladeCount": 29190,
+      "actualLeafBearingOwnerAxes": 2404,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 2270.9999042866066,
+          "visibleStationCount": 2410
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 1320,
+      "adultNominalOpenBasisAreaM2": 1.0966456269936387,
+      "frame": 347,
+      "matureModeledBladeCount": 29190,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 1.0966456269936387,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 7260,
+          "openBasisNominalAttachedAreaM2": 0.2660911884942009,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 7060,
+          "openBasisNominalAttachedAreaM2": 0.27405005184763376,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 7300,
+          "openBasisNominalAttachedAreaM2": 0.28590571827768196,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 7570,
+          "openBasisNominalAttachedAreaM2": 0.2705986683741221,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 24534,
+      "actualAttachedRealBladeCount": 245340,
+      "actualLeafBearingOwnerAxes": 5001,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 2270.8077281313163,
+          "visibleStationCount": 2409
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 41.87306401995246,
+          "visibleStationCount": 240
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 181460,
+      "adultNominalOpenBasisAreaM2": 443.47529776130324,
+      "frame": 365,
+      "matureModeledBladeCount": 245340,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 443.47529776130324,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 61490,
+          "openBasisNominalAttachedAreaM2": 100.56318250058649,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 61260,
+          "openBasisNominalAttachedAreaM2": 120.45864733943404,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 61130,
+          "openBasisNominalAttachedAreaM2": 111.2336641891169,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 61460,
+          "openBasisNominalAttachedAreaM2": 111.21980373216581,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 26955,
+      "actualAttachedRealBladeCount": 269550,
+      "actualLeafBearingOwnerAxes": 5001,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 1900.7200821517945,
+          "visibleStationCount": 2409
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 444.9700760533341,
+          "visibleStationCount": 456
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 269550,
+      "adultNominalOpenBasisAreaM2": 1330.4951206372855,
+      "frame": 385,
+      "matureModeledBladeCount": 269550,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 1330.4951206372855,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 67420,
+          "openBasisNominalAttachedAreaM2": 302.13309010742086,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 67400,
+          "openBasisNominalAttachedAreaM2": 360.9450886721968,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 67190,
+          "openBasisNominalAttachedAreaM2": 330.5522851853984,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 67540,
+          "openBasisNominalAttachedAreaM2": 336.86465667226935,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 26955,
+      "actualAttachedRealBladeCount": 269550,
+      "actualLeafBearingOwnerAxes": 5001,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 618.8688758832486,
+          "visibleStationCount": 2409
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 416.98745180456433,
+          "visibleStationCount": 456
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 269550,
+      "adultNominalOpenBasisAreaM2": 1353.117722544382,
+      "frame": 391,
+      "matureModeledBladeCount": 269550,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 1353.117722544382,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 67420,
+          "openBasisNominalAttachedAreaM2": 307.24864315577406,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 67400,
+          "openBasisNominalAttachedAreaM2": 367.36503327961395,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 67190,
+          "openBasisNominalAttachedAreaM2": 336.23993556451245,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 67540,
+          "openBasisNominalAttachedAreaM2": 342.26411054448175,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 26955,
+      "actualAttachedRealBladeCount": 269550,
+      "actualLeafBearingOwnerAxes": 5001,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 14.456241850960797,
+          "visibleStationCount": 2409
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 153.45988875631326,
+          "visibleStationCount": 456
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 269550,
+      "adultNominalOpenBasisAreaM2": 1354.2969378125576,
+      "frame": 397,
+      "matureModeledBladeCount": 269550,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 1354.2969378125576,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 67420,
+          "openBasisNominalAttachedAreaM2": 307.4719525544947,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 67400,
+          "openBasisNominalAttachedAreaM2": 367.7331471269971,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 67190,
+          "openBasisNominalAttachedAreaM2": 336.5748944164602,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 67540,
+          "openBasisNominalAttachedAreaM2": 342.51694371460553,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 26955,
+      "actualAttachedRealBladeCount": 269550,
+      "actualLeafBearingOwnerAxes": 5001,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.06260418618955427,
+          "visibleStationCount": 228
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.00019291111764858782,
+          "visibleStationCount": 165
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 269550,
+      "adultNominalOpenBasisAreaM2": 1354.2979265090112,
+      "frame": 405,
+      "matureModeledBladeCount": 269550,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 1354.2979265090112,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 67420,
+          "openBasisNominalAttachedAreaM2": 307.4722635322614,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 67400,
+          "openBasisNominalAttachedAreaM2": 367.7331807728042,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 67190,
+          "openBasisNominalAttachedAreaM2": 336.5753613139958,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 67540,
+          "openBasisNominalAttachedAreaM2": 342.51712088994975,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 26955,
+      "actualAttachedRealBladeCount": 269550,
+      "actualLeafBearingOwnerAxes": 5001,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.33212992087910737,
+          "visibleStationCount": 228
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 269550,
+      "adultNominalOpenBasisAreaM2": 1354.2979265090112,
+      "frame": 420,
+      "matureModeledBladeCount": 269550,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 1354.2979265090112,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 67420,
+          "openBasisNominalAttachedAreaM2": 307.4722635322614,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 67400,
+          "openBasisNominalAttachedAreaM2": 367.7331807728042,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 67190,
+          "openBasisNominalAttachedAreaM2": 336.5753613139958,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 67540,
+          "openBasisNominalAttachedAreaM2": 342.51712088994975,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 26955,
+      "actualAttachedRealBladeCount": 269550,
+      "actualLeafBearingOwnerAxes": 5001,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 6.28848168306458,
+          "visibleStationCount": 228
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 269550,
+      "adultNominalOpenBasisAreaM2": 1354.2979265090112,
+      "frame": 440,
+      "matureModeledBladeCount": 269550,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 1354.2979265090112,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 67420,
+          "openBasisNominalAttachedAreaM2": 307.4722635322614,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 67400,
+          "openBasisNominalAttachedAreaM2": 367.7331807728042,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 67190,
+          "openBasisNominalAttachedAreaM2": 336.5753613139958,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 67540,
+          "openBasisNominalAttachedAreaM2": 342.51712088994975,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 26955,
+      "actualAttachedRealBladeCount": 269550,
+      "actualLeafBearingOwnerAxes": 5001,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 47.55590405955584,
+          "visibleStationCount": 228
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 269550,
+      "adultNominalOpenBasisAreaM2": 1354.2979265090112,
+      "frame": 470,
+      "matureModeledBladeCount": 269550,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 1354.2979265090112,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 67420,
+          "openBasisNominalAttachedAreaM2": 307.4722635322614,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 67400,
+          "openBasisNominalAttachedAreaM2": 367.7331807728042,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 67190,
+          "openBasisNominalAttachedAreaM2": 336.5753613139958,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 67540,
+          "openBasisNominalAttachedAreaM2": 342.51712088994975,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 26955,
+      "actualAttachedRealBladeCount": 269550,
+      "actualLeafBearingOwnerAxes": 5001,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 192.60604516501326,
+          "visibleStationCount": 228
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 269550,
+      "adultNominalOpenBasisAreaM2": 1354.2979265090112,
+      "frame": 520,
+      "matureModeledBladeCount": 269550,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 1354.2979265090112,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 67420,
+          "openBasisNominalAttachedAreaM2": 307.4722635322614,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 67400,
+          "openBasisNominalAttachedAreaM2": 367.7331807728042,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 67190,
+          "openBasisNominalAttachedAreaM2": 336.5753613139958,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 67540,
+          "openBasisNominalAttachedAreaM2": 342.51712088994975,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 26955,
+      "actualAttachedRealBladeCount": 266940,
+      "actualLeafBearingOwnerAxes": 5001,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 50.83257312806133,
+          "visibleStationCount": 617
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 227.22039423487186,
+          "visibleStationCount": 228
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 266940,
+      "adultNominalOpenBasisAreaM2": 1341.6383257592129,
+      "frame": 540,
+      "matureModeledBladeCount": 266940,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 1341.6383257592129,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 66736,
+          "openBasisNominalAttachedAreaM2": 304.5374923254774,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 66699,
+          "openBasisNominalAttachedAreaM2": 363.82386847096603,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 66586,
+          "openBasisNominalAttachedAreaM2": 333.5595706189936,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 66919,
+          "openBasisNominalAttachedAreaM2": 339.71739434377577,
+          "releasedRealModeledBlades": 0
+        }
+      },
+      "releasedBladeCount": 0,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 26980,
+      "actualAttachedRealBladeCount": 251871,
+      "actualLeafBearingOwnerAxes": 5001,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 697.0017929749506,
+          "visibleStationCount": 1484
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 231.37825406229757,
+          "visibleStationCount": 228
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 251871,
+      "adultNominalOpenBasisAreaM2": 1266.4846372515688,
+      "frame": 548,
+      "matureModeledBladeCount": 251846,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 1266.6012994153307,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 62902,
+          "openBasisNominalAttachedAreaM2": 287.4538649694927,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 62943,
+          "openBasisNominalAttachedAreaM2": 342.8219393733864,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 62891,
+          "openBasisNominalAttachedAreaM2": 314.66975148646895,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 63110,
+          "openBasisNominalAttachedAreaM2": 321.53908142222076,
+          "releasedRealModeledBlades": 0
+        },
+        "falling leaf 0": {
+          "attachedRealModeledBlades": 9,
+          "openBasisNominalAttachedAreaM2": 0.04732732712385204,
+          "releasedRealModeledBlades": 2
+        },
+        "falling leaf 1": {
+          "attachedRealModeledBlades": 1,
+          "openBasisNominalAttachedAreaM2": 0.005815976997976285,
+          "releasedRealModeledBlades": 0
+        },
+        "falling leaf 2": {
+          "attachedRealModeledBlades": 8,
+          "openBasisNominalAttachedAreaM2": 0.026725327040418606,
+          "releasedRealModeledBlades": 2
+        },
+        "falling leaf 3": {
+          "attachedRealModeledBlades": 7,
+          "openBasisNominalAttachedAreaM2": 0.03679353259954082,
+          "releasedRealModeledBlades": 4
+        }
+      },
+      "releasedBladeCount": 8,
+      "youngModeledBladeCount": 25,
+      "youngNominalOpenBasisAreaM2": 0.11666216376178776
+    },
+    {
+      "actualAttachedActorCount": 25566,
+      "actualAttachedRealBladeCount": 209852,
+      "actualLeafBearingOwnerAxes": 5001,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 1972.8082920749293,
+          "visibleStationCount": 2410
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 232.5379052761444,
+          "visibleStationCount": 228
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 209821,
+      "adultNominalOpenBasisAreaM2": 1053.984126281181,
+      "frame": 560,
+      "matureModeledBladeCount": 209602,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 1055.0536674539462,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 52539,
+          "openBasisNominalAttachedAreaM2": 240.0232441056931,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 52346,
+          "openBasisNominalAttachedAreaM2": 284.3688821473785,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 52250,
+          "openBasisNominalAttachedAreaM2": 261.2946099842773,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 52467,
+          "openBasisNominalAttachedAreaM2": 268.29739004383225,
+          "releasedRealModeledBlades": 0
+        },
+        "falling leaf 0": {
+          "attachedRealModeledBlades": 66,
+          "openBasisNominalAttachedAreaM2": 0.29768195328934677,
+          "releasedRealModeledBlades": 196
+        },
+        "falling leaf 1": {
+          "attachedRealModeledBlades": 71,
+          "openBasisNominalAttachedAreaM2": 0.2980362724147232,
+          "releasedRealModeledBlades": 203
+        },
+        "falling leaf 2": {
+          "attachedRealModeledBlades": 53,
+          "openBasisNominalAttachedAreaM2": 0.1419398938010225,
+          "releasedRealModeledBlades": 210
+        },
+        "falling leaf 3": {
+          "attachedRealModeledBlades": 60,
+          "openBasisNominalAttachedAreaM2": 0.3318830532599155,
+          "releasedRealModeledBlades": 208
+        }
+      },
+      "releasedBladeCount": 817,
+      "youngModeledBladeCount": 250,
+      "youngNominalOpenBasisAreaM2": 1.069541172765008
+    },
+    {
+      "actualAttachedActorCount": 20185,
+      "actualAttachedRealBladeCount": 155354,
+      "actualLeafBearingOwnerAxes": 4975,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 2409.6241,
+          "visibleStationCount": 2410
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 232.54057402235833,
+          "visibleStationCount": 228
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 155334,
+      "adultNominalOpenBasisAreaM2": 779.6956317532805,
+      "frame": 574,
+      "matureModeledBladeCount": 155106,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 780.7417904377531,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 38946,
+          "openBasisNominalAttachedAreaM2": 177.95777810286677,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 38931,
+          "openBasisNominalAttachedAreaM2": 210.86711712868305,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 38163,
+          "openBasisNominalAttachedAreaM2": 190.7426172105638,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 39066,
+          "openBasisNominalAttachedAreaM2": 200.12811931116693,
+          "releasedRealModeledBlades": 0
+        },
+        "falling leaf 0": {
+          "attachedRealModeledBlades": 59,
+          "openBasisNominalAttachedAreaM2": 0.24802739517950215,
+          "releasedRealModeledBlades": 648
+        },
+        "falling leaf 1": {
+          "attachedRealModeledBlades": 58,
+          "openBasisNominalAttachedAreaM2": 0.25323094650744665,
+          "releasedRealModeledBlades": 631
+        },
+        "falling leaf 2": {
+          "attachedRealModeledBlades": 74,
+          "openBasisNominalAttachedAreaM2": 0.2366837243291185,
+          "releasedRealModeledBlades": 627
+        },
+        "falling leaf 3": {
+          "attachedRealModeledBlades": 57,
+          "openBasisNominalAttachedAreaM2": 0.30821661845654147,
+          "releasedRealModeledBlades": 690
+        }
+      },
+      "releasedBladeCount": 2596,
+      "youngModeledBladeCount": 248,
+      "youngNominalOpenBasisAreaM2": 1.0461586844726087
+    },
+    {
+      "actualAttachedActorCount": 16715,
+      "actualAttachedRealBladeCount": 120502,
+      "actualLeafBearingOwnerAxes": 4911,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 2409.6241,
+          "visibleStationCount": 2410
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 232.54057402235833,
+          "visibleStationCount": 228
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 120482,
+      "adultNominalOpenBasisAreaM2": 604.8917402073503,
+      "frame": 583,
+      "matureModeledBladeCount": 120238,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 606.0408517009981,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 30141,
+          "openBasisNominalAttachedAreaM2": 137.7261230930019,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 30215,
+          "openBasisNominalAttachedAreaM2": 163.1903624490248,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 29338,
+          "openBasisNominalAttachedAreaM2": 146.77075843414767,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 30544,
+          "openBasisNominalAttachedAreaM2": 157.20449623117588,
+          "releasedRealModeledBlades": 0
+        },
+        "falling leaf 0": {
+          "attachedRealModeledBlades": 68,
+          "openBasisNominalAttachedAreaM2": 0.31053975329542605,
+          "releasedRealModeledBlades": 947
+        },
+        "falling leaf 1": {
+          "attachedRealModeledBlades": 56,
+          "openBasisNominalAttachedAreaM2": 0.2605706209162439,
+          "releasedRealModeledBlades": 927
+        },
+        "falling leaf 2": {
+          "attachedRealModeledBlades": 75,
+          "openBasisNominalAttachedAreaM2": 0.20983101781536154,
+          "releasedRealModeledBlades": 937
+        },
+        "falling leaf 3": {
+          "attachedRealModeledBlades": 65,
+          "openBasisNominalAttachedAreaM2": 0.36817010162074393,
+          "releasedRealModeledBlades": 953
+        }
+      },
+      "releasedBladeCount": 3764,
+      "youngModeledBladeCount": 264,
+      "youngNominalOpenBasisAreaM2": 1.1491114936477753
+    },
+    {
+      "actualAttachedActorCount": 13946,
+      "actualAttachedRealBladeCount": 93521,
+      "actualLeafBearingOwnerAxes": 4766,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 2409.6241,
+          "visibleStationCount": 2410
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 232.54057402235833,
+          "visibleStationCount": 228
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 93502,
+      "adultNominalOpenBasisAreaM2": 469.9743811221161,
+      "frame": 590,
+      "matureModeledBladeCount": 93289,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 471.03195030106934,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 23315,
+          "openBasisNominalAttachedAreaM2": 106.15162250528337,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 23329,
+          "openBasisNominalAttachedAreaM2": 126.01268130475172,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 22766,
+          "openBasisNominalAttachedAreaM2": 114.18211693912986,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 23879,
+          "openBasisNominalAttachedAreaM2": 123.62796037295115,
+          "releasedRealModeledBlades": 0
+        },
+        "falling leaf 0": {
+          "attachedRealModeledBlades": 55,
+          "openBasisNominalAttachedAreaM2": 0.2528068939990059,
+          "releasedRealModeledBlades": 1171
+        },
+        "falling leaf 1": {
+          "attachedRealModeledBlades": 66,
+          "openBasisNominalAttachedAreaM2": 0.31474094042748485,
+          "releasedRealModeledBlades": 1122
+        },
+        "falling leaf 2": {
+          "attachedRealModeledBlades": 51,
+          "openBasisNominalAttachedAreaM2": 0.1388342734447525,
+          "releasedRealModeledBlades": 1139
+        },
+        "falling leaf 3": {
+          "attachedRealModeledBlades": 60,
+          "openBasisNominalAttachedAreaM2": 0.3511870710820486,
+          "releasedRealModeledBlades": 1146
+        }
+      },
+      "releasedBladeCount": 4578,
+      "youngModeledBladeCount": 232,
+      "youngNominalOpenBasisAreaM2": 1.057569178953292
+    },
+    {
+      "actualAttachedActorCount": 10165,
+      "actualAttachedRealBladeCount": 54519,
+      "actualLeafBearingOwnerAxes": 4376,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 2409.6241,
+          "visibleStationCount": 2410
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 232.54057402235833,
+          "visibleStationCount": 228
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 54496,
+      "adultNominalOpenBasisAreaM2": 273.24029968294076,
+      "frame": 600,
+      "matureModeledBladeCount": 54255,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 274.37554139457853,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 13327,
+          "openBasisNominalAttachedAreaM2": 60.41473585705044,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 13638,
+          "openBasisNominalAttachedAreaM2": 73.0100018093022,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 13280,
+          "openBasisNominalAttachedAreaM2": 66.41028711889172,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 14010,
+          "openBasisNominalAttachedAreaM2": 73.40527489769639,
+          "releasedRealModeledBlades": 0
+        },
+        "falling leaf 0": {
+          "attachedRealModeledBlades": 63,
+          "openBasisNominalAttachedAreaM2": 0.30985465998286427,
+          "releasedRealModeledBlades": 1379
+        },
+        "falling leaf 1": {
+          "attachedRealModeledBlades": 63,
+          "openBasisNominalAttachedAreaM2": 0.2490392576890351,
+          "releasedRealModeledBlades": 1332
+        },
+        "falling leaf 2": {
+          "attachedRealModeledBlades": 84,
+          "openBasisNominalAttachedAreaM2": 0.2574434456198633,
+          "releasedRealModeledBlades": 1330
+        },
+        "falling leaf 3": {
+          "attachedRealModeledBlades": 54,
+          "openBasisNominalAttachedAreaM2": 0.31890434834597375,
+          "releasedRealModeledBlades": 1310
+        }
+      },
+      "releasedBladeCount": 5351,
+      "youngModeledBladeCount": 264,
+      "youngNominalOpenBasisAreaM2": 1.1352417116377365
+    },
+    {
+      "actualAttachedActorCount": 4242,
+      "actualAttachedRealBladeCount": 7308,
+      "actualLeafBearingOwnerAxes": 2766,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 2409.6241,
+          "visibleStationCount": 2410
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 232.54057402235833,
+          "visibleStationCount": 228
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 7285,
+      "adultNominalOpenBasisAreaM2": 34.43776978421724,
+      "frame": 615,
+      "matureModeledBladeCount": 7042,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 35.62649989506611,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 1452,
+          "openBasisNominalAttachedAreaM2": 5.786907525772737,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 2025,
+          "openBasisNominalAttachedAreaM2": 10.058098778056387,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 1456,
+          "openBasisNominalAttachedAreaM2": 7.235327816022057,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 2109,
+          "openBasisNominalAttachedAreaM2": 11.357435664366061,
+          "releasedRealModeledBlades": 0
+        },
+        "falling leaf 0": {
+          "attachedRealModeledBlades": 63,
+          "openBasisNominalAttachedAreaM2": 0.29124755417388143,
+          "releasedRealModeledBlades": 1472
+        },
+        "falling leaf 1": {
+          "attachedRealModeledBlades": 63,
+          "openBasisNominalAttachedAreaM2": 0.289897697061409,
+          "releasedRealModeledBlades": 1427
+        },
+        "falling leaf 2": {
+          "attachedRealModeledBlades": 63,
+          "openBasisNominalAttachedAreaM2": 0.17754198169549945,
+          "releasedRealModeledBlades": 1469
+        },
+        "falling leaf 3": {
+          "attachedRealModeledBlades": 77,
+          "openBasisNominalAttachedAreaM2": 0.4300428779180837,
+          "releasedRealModeledBlades": 1395
+        }
+      },
+      "releasedBladeCount": 5763,
+      "youngModeledBladeCount": 266,
+      "youngNominalOpenBasisAreaM2": 1.1887301108488737
+    },
+    {
+      "actualAttachedActorCount": 201,
+      "actualAttachedRealBladeCount": 2010,
+      "actualLeafBearingOwnerAxes": 131,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 2409.6241,
+          "visibleStationCount": 2410
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 229.89162054530073,
+          "visibleStationCount": 228
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 2010,
+      "adultNominalOpenBasisAreaM2": 10.076951034658862,
+      "frame": 626,
+      "matureModeledBladeCount": 2010,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 10.076951034658862,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 170,
+          "openBasisNominalAttachedAreaM2": 0.742236684297088,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 800,
+          "openBasisNominalAttachedAreaM2": 4.149199942678193,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 180,
+          "openBasisNominalAttachedAreaM2": 0.8577148323763453,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 860,
+          "openBasisNominalAttachedAreaM2": 4.327799575307235,
+          "releasedRealModeledBlades": 0
+        },
+        "falling leaf 0": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 1415
+        },
+        "falling leaf 1": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 1381
+        },
+        "falling leaf 2": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 1394
+        },
+        "falling leaf 3": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 1361
+        }
+      },
+      "releasedBladeCount": 5551,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 201,
+      "actualAttachedRealBladeCount": 2010,
+      "actualLeafBearingOwnerAxes": 131,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 2409.6241,
+          "visibleStationCount": 2410
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 1.0614127016075465,
+          "visibleStationCount": 228
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 2010,
+      "adultNominalOpenBasisAreaM2": 10.076951034658862,
+      "frame": 644,
+      "matureModeledBladeCount": 2010,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 10.076951034658862,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 170,
+          "openBasisNominalAttachedAreaM2": 0.742236684297088,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 800,
+          "openBasisNominalAttachedAreaM2": 4.149199942678193,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 180,
+          "openBasisNominalAttachedAreaM2": 0.8577148323763453,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 860,
+          "openBasisNominalAttachedAreaM2": 4.327799575307235,
+          "releasedRealModeledBlades": 0
+        },
+        "falling leaf 0": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 873
+        },
+        "falling leaf 1": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 905
+        },
+        "falling leaf 2": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 894
+        },
+        "falling leaf 3": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 909
+        }
+      },
+      "releasedBladeCount": 3581,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 201,
+      "actualAttachedRealBladeCount": 2010,
+      "actualLeafBearingOwnerAxes": 131,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 2409.6241,
+          "visibleStationCount": 2410
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 2010,
+      "adultNominalOpenBasisAreaM2": 10.076951034658862,
+      "frame": 651,
+      "matureModeledBladeCount": 2010,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 10.076951034658862,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 170,
+          "openBasisNominalAttachedAreaM2": 0.742236684297088,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 800,
+          "openBasisNominalAttachedAreaM2": 4.149199942678193,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 180,
+          "openBasisNominalAttachedAreaM2": 0.8577148323763453,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 860,
+          "openBasisNominalAttachedAreaM2": 4.327799575307235,
+          "releasedRealModeledBlades": 0
+        },
+        "falling leaf 0": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 695
+        },
+        "falling leaf 1": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 691
+        },
+        "falling leaf 2": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 704
+        },
+        "falling leaf 3": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 725
+        }
+      },
+      "releasedBladeCount": 2815,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    },
+    {
+      "actualAttachedActorCount": 201,
+      "actualAttachedRealBladeCount": 2010,
+      "actualLeafBearingOwnerAxes": 131,
+      "actualSeasonalStationWeights": {
+        "apex": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "bud": {
+          "effectiveRelativeScaleSquaredSum": 2409.6241,
+          "visibleStationCount": 2410
+        },
+        "flower": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        },
+        "fruit": {
+          "effectiveRelativeScaleSquaredSum": 0.0,
+          "visibleStationCount": 0
+        }
+      },
+      "actualStemTipHeightM": 21.599999999999994,
+      "actualSubstantiallyDeployedBladesScaleGE0p20": 2010,
+      "adultNominalOpenBasisAreaM2": 10.076951034658862,
+      "frame": 672,
+      "matureModeledBladeCount": 2010,
+      "nominalOpenBasisAttachedSurfaceAreaM2": 10.076951034658862,
+      "originalSourceGroupDetail": {
+        "adult spray 0": {
+          "attachedRealModeledBlades": 170,
+          "openBasisNominalAttachedAreaM2": 0.742236684297088,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 1": {
+          "attachedRealModeledBlades": 800,
+          "openBasisNominalAttachedAreaM2": 4.149199942678193,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 2": {
+          "attachedRealModeledBlades": 180,
+          "openBasisNominalAttachedAreaM2": 0.8577148323763453,
+          "releasedRealModeledBlades": 0
+        },
+        "adult spray 3": {
+          "attachedRealModeledBlades": 860,
+          "openBasisNominalAttachedAreaM2": 4.327799575307235,
+          "releasedRealModeledBlades": 0
+        },
+        "falling leaf 0": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 326
+        },
+        "falling leaf 1": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 324
+        },
+        "falling leaf 2": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 320
+        },
+        "falling leaf 3": {
+          "attachedRealModeledBlades": 0,
+          "openBasisNominalAttachedAreaM2": 0.0,
+          "releasedRealModeledBlades": 314
+        }
+      },
+      "releasedBladeCount": 1284,
+      "youngModeledBladeCount": 0,
+      "youngNominalOpenBasisAreaM2": 0.0
+    }
+  ],
+  "edition": "revision-c2-5-1-open-lamina",
+  "kind": "Exact current source census of actual modeled leaf identities, attachment/abscission phases and basis lamina geometry; no Blender, native optics or projected coverage",
+  "limitations": [
+    "Nominal open-basis lamina surface with source station scale squared, not actual folded area, native rendered coverage, leaf segmentation or physical photosynthesis.",
+    "Source clock is editorial age progression then an adult season cycle; no claim of biological daily/yearly measurement. Attached means current source life and release clock, not independently evaluated Blender pixels.",
+    "Copper retained native spray cohorts modeled exact selected old blade counts; original detached representative subset remains independent.",
+    "Source f282 source bare/late release before mature spring is an authored leaf-drop transition; no claim every intermediate juvenile branch is in season."
+  ],
+  "relativeShapeClockWitnessBrackets": {
+    "105": {
+      "adult0": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      },
+      "adult3": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      },
+      "nursery": {
+        "highestAdjacentFoldKey": 0.0,
+        "lowestAdjacentFoldKey": 0.0
+      }
+    },
+    "132": {
+      "adult0": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      },
+      "adult3": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      },
+      "nursery": {
+        "highestAdjacentFoldKey": 0.0,
+        "lowestAdjacentFoldKey": 0.0
+      }
+    },
+    "161": {
+      "adult0": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      },
+      "adult3": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      },
+      "nursery": {
+        "highestAdjacentFoldKey": 0.0,
+        "lowestAdjacentFoldKey": 0.0
+      }
+    },
+    "17": {
+      "adult0": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      },
+      "adult3": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      },
+      "nursery": {
+        "highestAdjacentFoldKey": 0.72,
+        "lowestAdjacentFoldKey": 0.08
+      }
+    },
+    "191": {
+      "adult0": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      },
+      "adult3": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      },
+      "nursery": {
+        "highestAdjacentFoldKey": 0.0,
+        "lowestAdjacentFoldKey": 0.0
+      }
+    },
+    "245": {
+      "adult0": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      },
+      "adult3": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      },
+      "nursery": {
+        "highestAdjacentFoldKey": 0.0,
+        "lowestAdjacentFoldKey": 0.0
+      }
+    },
+    "282": {
+      "adult0": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      },
+      "adult3": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      },
+      "nursery": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      }
+    },
+    "347": {
+      "adult0": {
+        "highestAdjacentFoldKey": 0.78,
+        "lowestAdjacentFoldKey": 0.25
+      },
+      "adult3": {
+        "highestAdjacentFoldKey": 0.78,
+        "lowestAdjacentFoldKey": 0.25
+      },
+      "nursery": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      }
+    },
+    "391": {
+      "adult0": {
+        "highestAdjacentFoldKey": 0.0,
+        "lowestAdjacentFoldKey": 0.0
+      },
+      "adult3": {
+        "highestAdjacentFoldKey": 0.0,
+        "lowestAdjacentFoldKey": 0.0
+      },
+      "nursery": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      }
+    },
+    "405": {
+      "adult0": {
+        "highestAdjacentFoldKey": 0.0,
+        "lowestAdjacentFoldKey": 0.0
+      },
+      "adult3": {
+        "highestAdjacentFoldKey": 0.0,
+        "lowestAdjacentFoldKey": 0.0
+      },
+      "nursery": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      }
+    },
+    "470": {
+      "adult0": {
+        "highestAdjacentFoldKey": 0.0,
+        "lowestAdjacentFoldKey": 0.0
+      },
+      "adult3": {
+        "highestAdjacentFoldKey": 0.0,
+        "lowestAdjacentFoldKey": 0.0
+      },
+      "nursery": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      }
+    },
+    "51": {
+      "adult0": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      },
+      "adult3": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      },
+      "nursery": {
+        "highestAdjacentFoldKey": 0.0,
+        "lowestAdjacentFoldKey": 0.0
+      }
+    },
+    "583": {
+      "adult0": {
+        "highestAdjacentFoldKey": 0.24,
+        "lowestAdjacentFoldKey": 0.08
+      },
+      "adult3": {
+        "highestAdjacentFoldKey": 0.24,
+        "lowestAdjacentFoldKey": 0.08
+      },
+      "nursery": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      }
+    },
+    "651": {
+      "adult0": {
+        "highestAdjacentFoldKey": 0.65,
+        "lowestAdjacentFoldKey": 0.65
+      },
+      "adult3": {
+        "highestAdjacentFoldKey": 0.65,
+        "lowestAdjacentFoldKey": 0.65
+      },
+      "nursery": {
+        "highestAdjacentFoldKey": 1.0,
+        "lowestAdjacentFoldKey": 1.0
+      }
+    }
+  },
+  "sourceLeafDonors": [
+    {
+      "cohort": 0,
+      "kind": "single",
+      "nominalUnscaledOpenBasisAreaM2": 0.005267354379633587,
+      "perBladeNominalOpenBasisAreaM2": [
+        0.005267354379633587
+      ],
+      "trueModeledBladeCount": 1
+    },
+    {
+      "cohort": 0,
+      "kind": "spray",
+      "nominalUnscaledOpenBasisAreaM2": 0.04468307829377518,
+      "perBladeNominalOpenBasisAreaM2": [
+        0.00361011978249267,
+        0.004105270375557945,
+        0.0036115937790212912,
+        0.0031401156340237595,
+        0.004763311038413946,
+        0.004118945188878266,
+        0.003751097349679929,
+        0.0047194996152276425,
+        0.006803212119386661,
+        0.006059913411093068
+      ],
+      "trueModeledBladeCount": 10
+    },
+    {
+      "cohort": 1,
+      "kind": "nursery",
+      "nominalUnscaledOpenBasisAreaM2": 0.005231180732465159,
+      "perBladeNominalOpenBasisAreaM2": [
+        0.005231180732465159
+      ],
+      "trueModeledBladeCount": 1
+    },
+    {
+      "cohort": 1,
+      "kind": "nursery spray",
+      "nominalUnscaledOpenBasisAreaM2": 0.05325803457086289,
+      "perBladeNominalOpenBasisAreaM2": [
+        0.006180196850015212,
+        0.003925116341336245,
+        0.006351471513371277,
+        0.004360376707873791,
+        0.003980697480726513,
+        0.007800930370160127,
+        0.004624957484715074,
+        0.004326803036889962,
+        0.005657810728961864,
+        0.006049674056812831
+      ],
+      "trueModeledBladeCount": 10
+    },
+    {
+      "cohort": 1,
+      "kind": "single",
+      "nominalUnscaledOpenBasisAreaM2": 0.005231180732465159,
+      "perBladeNominalOpenBasisAreaM2": [
+        0.005231180732465159
+      ],
+      "trueModeledBladeCount": 1
+    },
+    {
+      "cohort": 1,
+      "kind": "spray",
+      "nominalUnscaledOpenBasisAreaM2": 0.05325803457086289,
+      "perBladeNominalOpenBasisAreaM2": [
+        0.006180196850015212,
+        0.003925116341336245,
+        0.006351471513371277,
+        0.004360376707873791,
+        0.003980697480726513,
+        0.007800930370160127,
+        0.004624957484715074,
+        0.004326803036889962,
+        0.005657810728961864,
+        0.006049674056812831
+      ],
+      "trueModeledBladeCount": 10
+    },
+    {
+      "cohort": 2,
+      "kind": "single",
+      "nominalUnscaledOpenBasisAreaM2": 0.0034824421163660263,
+      "perBladeNominalOpenBasisAreaM2": [
+        0.0034824421163660263
+      ],
+      "trueModeledBladeCount": 1
+    },
+    {
+      "cohort": 2,
+      "kind": "spray",
+      "nominalUnscaledOpenBasisAreaM2": 0.04916368788660933,
+      "perBladeNominalOpenBasisAreaM2": [
+        0.0053232667161343915,
+        0.004061824885008927,
+        0.003834250189218507,
+        0.0030596912827696382,
+        0.00790262872537174,
+        0.0051694268824816125,
+        0.004713978396839399,
+        0.00525101845782689,
+        0.004706877760544848,
+        0.005140724590413379
+      ],
+      "trueModeledBladeCount": 10
+    },
+    {
+      "cohort": 3,
+      "kind": "single",
+      "nominalUnscaledOpenBasisAreaM2": 0.006621584159977524,
+      "perBladeNominalOpenBasisAreaM2": [
+        0.006621584159977524
+      ],
+      "trueModeledBladeCount": 1
+    },
+    {
+      "cohort": 3,
+      "kind": "spray",
+      "nominalUnscaledOpenBasisAreaM2": 0.04951248165208004,
+      "perBladeNominalOpenBasisAreaM2": [
+        0.0035135516836058336,
+        0.004433778249761893,
+        0.006136354782691515,
+        0.005055891436248197,
+        0.005252045395373528,
+        0.00610101819542793,
+        0.003565009621486209,
+        0.007202551517529984,
+        0.0049774420244964885,
+        0.0032748387454584593
+      ],
+      "trueModeledBladeCount": 10
+    }
+  ],
+  "sourceManifestSHA256": "3f3b7df32ae857cea3858225edc912156bc37f37695f27ff1ca22f77d9cdaf2e",
+  "species": "copper-beech"
+}

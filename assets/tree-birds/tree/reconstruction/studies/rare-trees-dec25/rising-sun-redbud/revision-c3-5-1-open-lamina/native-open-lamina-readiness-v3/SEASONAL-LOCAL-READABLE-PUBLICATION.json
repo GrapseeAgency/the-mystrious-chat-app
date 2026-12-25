@@ -1,0 +1,25 @@
+{
+  "actualPrivateOriginalNativeSHA256": "d89e5474d3f3b49572aa6f429ddc08f26aa00f6b818be25dc0bf75b55050da48",
+  "binaryAndPrivateLogExcluded": true,
+  "files": {
+    "compressed-portable-v1/Rising-Sun-Redbud-Cambial-Rootplate-C3-5-1-Open-Lamina.compression-only.json": {
+      "bytes": 840,
+      "sha256": "dba25cc963e79010557742a85a96402478c7030ea7b55bc2f9504757904212f5"
+    },
+    "deliver/Rising-Sun-Redbud-Cambial-Rootplate-C3-5-1-Open-Lamina.author.json": {
+      "bytes": 18706,
+      "sha256": "9b61fc33c576ccb97f51eabd89025599b90302d39ed47daf762279b6de8478d1"
+    },
+    "native-open-lamina-readiness-v3/NATIVE-REOPEN-PINS.json": {
+      "bytes": 1756,
+      "sha256": "e6b48e23135769303eaafcc683f5a16e463cf39fe03e42d6b9905d764bed6946"
+    },
+    "sanitized-v1/Rising-Sun-Redbud-Cambial-Rootplate-C3-5-1-Open-Lamina.metadata-only.json": {
+      "bytes": 969,
+      "sha256": "7462f38e8350e675f03630f9a222391b251ee3b7b6742a4275ec63378d6e934e"
+    }
+  },
+  "localCompactSHA256": "bd358b90aa97132fba7e39534014981a4fc726d8a067e1f03c26c73c16d28af1",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-5-1-open-lamina/",
+  "sourceManifestSHA256": "c4d6a5b350c6faf78d5d8fe1e9ff1771d56a88d9d0ce092cb90b34e1733337d6"
+}

@@ -1,0 +1,1037 @@
+{
+  "authoredClockFPS": 24,
+  "blenderVersion": "4.3.2",
+  "cameraWitness": [
+    {
+      "distanceM": 0.58,
+      "eyeHeightM": 0.143,
+      "frame": 1,
+      "targetHeightM": 0.073,
+      "witnessBoundsNDC": [
+        0.5060466527938843,
+        0.537448525428772,
+        0.18291667103767395,
+        0.5920042395591736
+      ]
+    },
+    {
+      "distanceM": 2.2692652520663588,
+      "eyeHeightM": 0.162,
+      "frame": 18,
+      "targetHeightM": 0.107,
+      "witnessBoundsNDC": [
+        0.4193493127822876,
+        0.6735662817955017,
+        0.3894411623477936,
+        0.9115644097328186
+      ]
+    },
+    {
+      "distanceM": 4.67,
+      "eyeHeightM": 0.68,
+      "frame": 38,
+      "targetHeightM": 0.81,
+      "witnessBoundsNDC": [
+        0.456332266330719,
+        0.6046990752220154,
+        0.12611062824726105,
+        0.7235342860221863
+      ]
+    },
+    {
+      "distanceM": 6.85,
+      "eyeHeightM": 1.09,
+      "frame": 58,
+      "targetHeightM": 1.31,
+      "witnessBoundsNDC": [
+        0.46200814843177795,
+        0.5954456329345703,
+        0.0884862020611763,
+        0.8391099572181702
+      ]
+    },
+    {
+      "distanceM": 13.930500000000002,
+      "eyeHeightM": 1.45,
+      "frame": 82,
+      "targetHeightM": 2.52,
+      "witnessBoundsNDC": [
+        0.4851228594779968,
+        0.5732749104499817,
+        0.11098780483007431,
+        0.720196545124054
+      ]
+    },
+    {
+      "distanceM": 18.66,
+      "eyeHeightM": 1.55,
+      "frame": 106,
+      "targetHeightM": 3.55,
+      "witnessBoundsNDC": [
+        0.43175065517425537,
+        0.5650171041488647,
+        0.09096876531839371,
+        0.7707231640815735
+      ]
+    },
+    {
+      "distanceM": 34.264701,
+      "eyeHeightM": 1.6,
+      "frame": 132,
+      "targetHeightM": 4.82,
+      "witnessBoundsNDC": [
+        0.08626315742731094,
+        0.727268636226654,
+        0.1991480141878128,
+        0.7492239475250244
+      ]
+    },
+    {
+      "distanceM": 68.07634946604001,
+      "eyeHeightM": 1.65,
+      "frame": 161,
+      "targetHeightM": 6.34,
+      "witnessBoundsNDC": [
+        0.08334896713495255,
+        0.8243532776832581,
+        0.301458477973938,
+        0.7082475423812866
+      ]
+    },
+    {
+      "distanceM": 84.70832887800002,
+      "eyeHeightM": 1.69,
+      "frame": 193,
+      "targetHeightM": 8.05,
+      "witnessBoundsNDC": [
+        0.08105205744504929,
+        0.903030514717102,
+        0.2975066900253296,
+        0.719474732875824
+      ]
+    },
+    {
+      "distanceM": 89.63527500000001,
+      "eyeHeightM": 1.71,
+      "frame": 226,
+      "targetHeightM": 9.94,
+      "witnessBoundsNDC": [
+        0.07112439721822739,
+        0.9251801371574402,
+        0.2637040615081787,
+        0.7279515266418457
+      ]
+    },
+    {
+      "distanceM": 92.685,
+      "eyeHeightM": 1.76,
+      "frame": 254,
+      "targetHeightM": 10.9,
+      "witnessBoundsNDC": [
+        0.08418519794940948,
+        0.9120099544525146,
+        0.24940115213394165,
+        0.7398461699485779
+      ]
+    },
+    {
+      "distanceM": 95.46000000000001,
+      "eyeHeightM": 1.77,
+      "frame": 282,
+      "targetHeightM": 11.15,
+      "witnessBoundsNDC": [
+        0.09530195593833923,
+        0.9007612466812134,
+        0.25112423300743103,
+        0.7345075011253357
+      ]
+    }
+  ],
+  "executedBeautyFrames": 0,
+  "framesAuthored": 672,
+  "hostIndependentAssetFiles": 0,
+  "model": {
+    "axisCount": 5048,
+    "cambialSharedVertexGraftCount": 323,
+    "distalOverlapStillPresent": true,
+    "graftCandidateCount": 347,
+    "graftFallbackCount": 24,
+    "graftedBuriedLaterals": 18,
+    "graftedPrimaryRoots": 6,
+    "graftsByLevel": {
+      "1": 15,
+      "2": 160,
+      "3": 118
+    },
+    "groups": {
+      "adult spray 0": 6742,
+      "adult spray 1": 6740,
+      "adult spray 2": 6719,
+      "adult spray 3": 6754,
+      "age-fill leaf": 814,
+      "dormant bud": 2409,
+      "falling leaf 0": 2255,
+      "falling leaf 1": 2214,
+      "falling leaf 2": 2232,
+      "falling leaf 3": 2212,
+      "four-valved nut cupule": 228,
+      "juvenile leaf": 7,
+      "leader active shoot apex": 1,
+      "leader juvenile leaf": 31,
+      "leader terminal winter bud": 2,
+      "male catkins": 228,
+      "next-year bud": 2409,
+      "nursery leaf": 4,
+      "paired female florets": 228,
+      "young detached leaf": 3075,
+      "young spray": 9201
+    },
+    "heightAtFirstPoseMeters": 0.10432592566015088,
+    "keyFrames": [
+      1,
+      9,
+      18,
+      28,
+      38,
+      48,
+      58,
+      70,
+      82,
+      106,
+      132,
+      161,
+      193,
+      226,
+      254,
+      282
+    ],
+    "majorBoughs": 15,
+    "matureTerminalBoundsM": [
+      [
+        -10.280834337693186,
+        -11.163786621162274,
+        4.709416482803836
+      ],
+      [
+        9.716917717407537,
+        9.752342279849465,
+        21.608456679381387
+      ]
+    ],
+    "newLeaderReleaseFrozenRows": 31,
+    "newLeaderSynchronizedPoseDates": [
+      1,
+      9,
+      18,
+      28,
+      38,
+      48,
+      58,
+      70,
+      82,
+      96,
+      106,
+      111,
+      117,
+      129,
+      132,
+      138,
+      148,
+      161,
+      169,
+      193,
+      226,
+      254,
+      282
+    ],
+    "newLeaderTissueScope": "Physically seated upper fixed leaves and active live apex; true winter terminal bud only in Fagus, small lateral winter buds in Cercis; all parent wood and other tissue rows unchanged.",
+    "oldOrganPoseDatesRetained": [
+      1,
+      9,
+      18,
+      28,
+      38,
+      48,
+      58,
+      70,
+      82,
+      106,
+      132,
+      161,
+      193,
+      226,
+      254,
+      282
+    ],
+    "organStationCount": 54505,
+    "outerBarkMaturitySource": {
+      "geometryUnchanged": true,
+      "localAttributeNames": [
+        "Bark maturation starts at",
+        "Bark maturation span",
+        "Bark root tissue weight"
+      ],
+      "notAClaimOfInternalBarkAnatomy": true,
+      "pointCount": 221272,
+      "sourceStationReachBased": true,
+      "startFramesRange": [
+        25.0,
+        306.0
+      ],
+      "windowRange": [
+        82.0,
+        139.0
+      ],
+      "youngToOldClockHeldAt": 282
+    },
+    "persistentRootAndBranchSeatMaxErrorM": 0.0,
+    "references": [
+      "https://www.rhs.org.uk/plants/7138/fagus-sylvatica-f-purpurea/details",
+      "https://plants.ces.ncsu.edu/plants/fagus-sylvatica/",
+      "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/common-beech"
+    ],
+    "rootAxisCount": 31,
+    "rootPlateCameraSourceWitness": {
+      "actualVisibleRootAndBaseWitnessVertices": 3144,
+      "aim": [
+        0.0,
+        0.0,
+        0.30784
+      ],
+      "cameraDistanceM": 12.095838813567308,
+      "eye": [
+        5.79594263818149,
+        -8.251850535716018,
+        6.987909481293921
+      ],
+      "lensMM": 39.0,
+      "rootMetrics": [
+        {
+          "axis": "root/00",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 1.528085535270724,
+          "planarLengthM": 1.8058385482331345,
+          "terminalTopRelativeGradeM": -0.23530125413740888,
+          "visibleLengthOutsideCollarM": 0.8612352643919675
+        },
+        {
+          "axis": "root/01",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 1.1877971915327385,
+          "planarLengthM": 1.2539408974917894,
+          "terminalTopRelativeGradeM": -0.1822317611261209,
+          "visibleLengthOutsideCollarM": 0.5151038898269085
+        },
+        {
+          "axis": "root/02",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 1.3744418942828043,
+          "planarLengthM": 1.4517232399228215,
+          "terminalTopRelativeGradeM": -0.23552200874195026,
+          "visibleLengthOutsideCollarM": 0.7366732451206779
+        },
+        {
+          "axis": "root/03",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 1.72498986037677,
+          "planarLengthM": 2.1616098002860316,
+          "terminalTopRelativeGradeM": -0.28527890566259173,
+          "visibleLengthOutsideCollarM": 1.060611021268338
+        },
+        {
+          "axis": "root/04",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 1.479904546555695,
+          "planarLengthM": 1.7769544409031517,
+          "terminalTopRelativeGradeM": -0.22422078427706266,
+          "visibleLengthOutsideCollarM": 0.783722061746139
+        },
+        {
+          "axis": "root/05",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 1.2871597482302148,
+          "planarLengthM": 1.3261993197310757,
+          "terminalTopRelativeGradeM": -0.18209418571238964,
+          "visibleLengthOutsideCollarM": 0.6318874583504056
+        },
+        {
+          "axis": "c1-buried-root/00/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 1.2347551722578605,
+          "planarLengthM": 0.8692163271548433,
+          "terminalTopRelativeGradeM": -0.2081384361834061,
+          "visibleLengthOutsideCollarM": 0.19775466734323024
+        },
+        {
+          "axis": "c2-buried-feeder/00",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.8025362015318818,
+          "terminalTopRelativeGradeM": -0.21507147728755052,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/00/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.8216661578222363,
+          "terminalTopRelativeGradeM": -0.2806494593698571,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/00/02",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.7813223973488366,
+          "terminalTopRelativeGradeM": -0.2644225089629754,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/01/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.938611694301094,
+          "planarLengthM": 0.7467113407647863,
+          "terminalTopRelativeGradeM": -0.24260900441993483,
+          "visibleLengthOutsideCollarM": 0.14740904196598476
+        },
+        {
+          "axis": "c2-buried-feeder/01",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.6287762779558479,
+          "terminalTopRelativeGradeM": -0.244775943362155,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/01/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.5386379357971399,
+          "terminalTopRelativeGradeM": -0.2587277217217964,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/01/02",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.617911353848818,
+          "terminalTopRelativeGradeM": -0.4278205277142055,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/02/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 1.0004013539486796,
+          "planarLengthM": 0.3367744662144788,
+          "terminalTopRelativeGradeM": -0.21916365768333657,
+          "visibleLengthOutsideCollarM": 0.0750017678479415
+        },
+        {
+          "axis": "c2-buried-feeder/02",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.44004934112002636,
+          "terminalTopRelativeGradeM": -0.23902841774580819,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/02/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.6533010027177338,
+          "terminalTopRelativeGradeM": -0.24211788534865344,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/02/02",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.8153870333954402,
+          "terminalTopRelativeGradeM": -0.356770478473477,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/03/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.8749330021634096,
+          "terminalTopRelativeGradeM": -0.28345620658416626,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c2-buried-feeder/03",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.6605438725023302,
+          "terminalTopRelativeGradeM": -0.2980470495705561,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/03/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 1.6447602901007186,
+          "planarLengthM": 0.3881455351872051,
+          "terminalTopRelativeGradeM": -0.22630685930521768,
+          "visibleLengthOutsideCollarM": 0.02553135823998991
+        },
+        {
+          "axis": "c1-buried-root/03/02",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.43956042905613624,
+          "terminalTopRelativeGradeM": -0.27786895102987197,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/04/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 1.0771324448438928,
+          "planarLengthM": 0.6305172969591328,
+          "terminalTopRelativeGradeM": -0.3802624343074517,
+          "visibleLengthOutsideCollarM": 0.07495910626033978
+        },
+        {
+          "axis": "c2-buried-feeder/04",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.6259666943095636,
+          "terminalTopRelativeGradeM": -0.39818838778055676,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/04/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.7872735321505336,
+          "terminalTopRelativeGradeM": -0.2278144381845676,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/04/02",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.7286219078027194,
+          "terminalTopRelativeGradeM": -0.4618791381813713,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/05/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.9525729943794118,
+          "planarLengthM": 0.912363276628007,
+          "terminalTopRelativeGradeM": -0.3516211274580977,
+          "visibleLengthOutsideCollarM": 0.12594656870357546
+        },
+        {
+          "axis": "c2-buried-feeder/05",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.779709849632375,
+          "terminalTopRelativeGradeM": -0.34854887100526216,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/05/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 1.2682245162506323,
+          "planarLengthM": 0.5032439077627564,
+          "terminalTopRelativeGradeM": -0.2391007184861405,
+          "visibleLengthOutsideCollarM": 0.018039716187635058
+        },
+        {
+          "axis": "c1-buried-root/05/02",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.4594503599061292,
+          "terminalTopRelativeGradeM": -0.3301620696847834,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-sinker",
+          "class": "sinker",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.17114648345030786,
+          "terminalTopRelativeGradeM": -0.6593896798395353,
+          "visibleLengthOutsideCollarM": 0.0
+        }
+      ],
+      "rootPlateVisibleNDC": [
+        0.11369965653913428,
+        0.8038343903050873,
+        0.361602348844946,
+        0.653743766818812
+      ]
+    },
+    "seasonalHandoffScope": "Original owner, tissue sizes, geometry, camera and clock retained; measured local spring leaf/flower precedence and gradually developing post-flower fruit before summer maturity.",
+    "seasons": {
+      "Copper senescence": 583,
+      "Deep purple summer crown": 470,
+      "Dormancy with a few lower retained leaves": 651,
+      "Opening four-valved beech mast": 548,
+      "Purple bronze leaf burst and inconspicuous catkins": 365,
+      "Smooth gray wood and pencil buds": 290
+    },
+    "selectiveAutumnSprayVariants": {
+      "adult spray 0": [
+        {
+          "count": 10,
+          "faces": 612,
+          "object": "Mature lamina donor 1 | distinct anatomy"
+        },
+        {
+          "count": 8,
+          "faces": 492,
+          "object": "Mature lamina donor 1 | distinct anatomy | retained 8 leaves"
+        },
+        {
+          "count": 6,
+          "faces": 372,
+          "object": "Mature lamina donor 1 | distinct anatomy | retained 6 leaves"
+        },
+        {
+          "count": 4,
+          "faces": 252,
+          "object": "Mature lamina donor 1 | distinct anatomy | retained 4 leaves"
+        },
+        {
+          "count": 2,
+          "faces": 132,
+          "object": "Mature lamina donor 1 | distinct anatomy | retained 2 leaves"
+        },
+        {
+          "count": 1,
+          "faces": 72,
+          "object": "Mature lamina donor 1 | distinct anatomy | retained 1 leaves"
+        }
+      ],
+      "adult spray 1": [
+        {
+          "count": 10,
+          "faces": 612,
+          "object": "Mature lamina donor 2 | distinct anatomy"
+        },
+        {
+          "count": 8,
+          "faces": 492,
+          "object": "Mature lamina donor 2 | distinct anatomy | retained 8 leaves"
+        },
+        {
+          "count": 6,
+          "faces": 372,
+          "object": "Mature lamina donor 2 | distinct anatomy | retained 6 leaves"
+        },
+        {
+          "count": 4,
+          "faces": 252,
+          "object": "Mature lamina donor 2 | distinct anatomy | retained 4 leaves"
+        },
+        {
+          "count": 2,
+          "faces": 132,
+          "object": "Mature lamina donor 2 | distinct anatomy | retained 2 leaves"
+        },
+        {
+          "count": 1,
+          "faces": 72,
+          "object": "Mature lamina donor 2 | distinct anatomy | retained 1 leaves"
+        }
+      ],
+      "adult spray 2": [
+        {
+          "count": 10,
+          "faces": 612,
+          "object": "Mature lamina donor 3 | distinct anatomy"
+        },
+        {
+          "count": 8,
+          "faces": 492,
+          "object": "Mature lamina donor 3 | distinct anatomy | retained 8 leaves"
+        },
+        {
+          "count": 6,
+          "faces": 372,
+          "object": "Mature lamina donor 3 | distinct anatomy | retained 6 leaves"
+        },
+        {
+          "count": 4,
+          "faces": 252,
+          "object": "Mature lamina donor 3 | distinct anatomy | retained 4 leaves"
+        },
+        {
+          "count": 2,
+          "faces": 132,
+          "object": "Mature lamina donor 3 | distinct anatomy | retained 2 leaves"
+        },
+        {
+          "count": 1,
+          "faces": 72,
+          "object": "Mature lamina donor 3 | distinct anatomy | retained 1 leaves"
+        }
+      ],
+      "adult spray 3": [
+        {
+          "count": 10,
+          "faces": 612,
+          "object": "Mature lamina donor 4 | distinct anatomy"
+        },
+        {
+          "count": 8,
+          "faces": 492,
+          "object": "Mature lamina donor 4 | distinct anatomy | retained 8 leaves"
+        },
+        {
+          "count": 6,
+          "faces": 372,
+          "object": "Mature lamina donor 4 | distinct anatomy | retained 6 leaves"
+        },
+        {
+          "count": 4,
+          "faces": 252,
+          "object": "Mature lamina donor 4 | distinct anatomy | retained 4 leaves"
+        },
+        {
+          "count": 2,
+          "faces": 132,
+          "object": "Mature lamina donor 4 | distinct anatomy | retained 2 leaves"
+        },
+        {
+          "count": 1,
+          "faces": 72,
+          "object": "Mature lamina donor 4 | distinct anatomy | retained 1 leaves"
+        }
+      ]
+    },
+    "sourceOnly": true,
+    "taxon": "Fagus sylvatica 'Purpurea' (Purple-leaved Group)",
+    "twoCurvedCollarRings": true,
+    "woodKeyFrames": [
+      1,
+      9,
+      18,
+      28,
+      38,
+      48,
+      58,
+      70,
+      82,
+      96,
+      106,
+      111,
+      117,
+      129,
+      132,
+      138,
+      148,
+      161,
+      169,
+      193,
+      226,
+      254,
+      282
+    ],
+    "woodPolygons": 205257,
+    "woodVertices": 221272
+  },
+  "nativeSceneBytes": 65253585,
+  "nativeSceneSHA256": "ff56355a54e52f242ab6740694b9d58d7c2b150eb12d7391433597b560fb99d9",
+  "note": "This receipt proves native author/save only, not optical quality. Close and whole-tree proof use the same edits.",
+  "organAssets": [
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "nursery leaf",
+      "prototype": "Nursery true leaf | anatomical veins and real petiole",
+      "retainedBladeVariants": [],
+      "stations": 4
+    },
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "juvenile leaf",
+      "prototype": "Nursery true leaf | anatomical veins and real petiole",
+      "retainedBladeVariants": [],
+      "stations": 7
+    },
+    {
+      "animatedFall": false,
+      "faces": 612,
+      "group": "young spray",
+      "prototype": "Young bronze alternate leaf spray",
+      "retainedBladeVariants": [],
+      "stations": 9201
+    },
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "young detached leaf",
+      "prototype": "Nursery true leaf | anatomical veins and real petiole",
+      "retainedBladeVariants": [],
+      "stations": 3075
+    },
+    {
+      "animatedFall": false,
+      "faces": 612,
+      "group": "adult spray 2",
+      "prototype": "Mature lamina donor 3 | distinct anatomy",
+      "retainedBladeVariants": [
+        {
+          "count": 10,
+          "faces": 612,
+          "object": "Mature lamina donor 3 | distinct anatomy"
+        },
+        {
+          "count": 8,
+          "faces": 492,
+          "object": "Mature lamina donor 3 | distinct anatomy | retained 8 leaves"
+        },
+        {
+          "count": 6,
+          "faces": 372,
+          "object": "Mature lamina donor 3 | distinct anatomy | retained 6 leaves"
+        },
+        {
+          "count": 4,
+          "faces": 252,
+          "object": "Mature lamina donor 3 | distinct anatomy | retained 4 leaves"
+        },
+        {
+          "count": 2,
+          "faces": 132,
+          "object": "Mature lamina donor 3 | distinct anatomy | retained 2 leaves"
+        },
+        {
+          "count": 1,
+          "faces": 72,
+          "object": "Mature lamina donor 3 | distinct anatomy | retained 1 leaves"
+        }
+      ],
+      "stations": 6719
+    },
+    {
+      "animatedFall": false,
+      "faces": 612,
+      "group": "adult spray 3",
+      "prototype": "Mature lamina donor 4 | distinct anatomy",
+      "retainedBladeVariants": [
+        {
+          "count": 10,
+          "faces": 612,
+          "object": "Mature lamina donor 4 | distinct anatomy"
+        },
+        {
+          "count": 8,
+          "faces": 492,
+          "object": "Mature lamina donor 4 | distinct anatomy | retained 8 leaves"
+        },
+        {
+          "count": 6,
+          "faces": 372,
+          "object": "Mature lamina donor 4 | distinct anatomy | retained 6 leaves"
+        },
+        {
+          "count": 4,
+          "faces": 252,
+          "object": "Mature lamina donor 4 | distinct anatomy | retained 4 leaves"
+        },
+        {
+          "count": 2,
+          "faces": 132,
+          "object": "Mature lamina donor 4 | distinct anatomy | retained 2 leaves"
+        },
+        {
+          "count": 1,
+          "faces": 72,
+          "object": "Mature lamina donor 4 | distinct anatomy | retained 1 leaves"
+        }
+      ],
+      "stations": 6754
+    },
+    {
+      "animatedFall": false,
+      "faces": 612,
+      "group": "adult spray 0",
+      "prototype": "Mature lamina donor 1 | distinct anatomy",
+      "retainedBladeVariants": [
+        {
+          "count": 10,
+          "faces": 612,
+          "object": "Mature lamina donor 1 | distinct anatomy"
+        },
+        {
+          "count": 8,
+          "faces": 492,
+          "object": "Mature lamina donor 1 | distinct anatomy | retained 8 leaves"
+        },
+        {
+          "count": 6,
+          "faces": 372,
+          "object": "Mature lamina donor 1 | distinct anatomy | retained 6 leaves"
+        },
+        {
+          "count": 4,
+          "faces": 252,
+          "object": "Mature lamina donor 1 | distinct anatomy | retained 4 leaves"
+        },
+        {
+          "count": 2,
+          "faces": 132,
+          "object": "Mature lamina donor 1 | distinct anatomy | retained 2 leaves"
+        },
+        {
+          "count": 1,
+          "faces": 72,
+          "object": "Mature lamina donor 1 | distinct anatomy | retained 1 leaves"
+        }
+      ],
+      "stations": 6742
+    },
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "falling leaf 0",
+      "prototype": "Detached single copper lamina 1",
+      "retainedBladeVariants": [],
+      "stations": 2255
+    },
+    {
+      "animatedFall": false,
+      "faces": 612,
+      "group": "adult spray 1",
+      "prototype": "Mature lamina donor 2 | distinct anatomy",
+      "retainedBladeVariants": [
+        {
+          "count": 10,
+          "faces": 612,
+          "object": "Mature lamina donor 2 | distinct anatomy"
+        },
+        {
+          "count": 8,
+          "faces": 492,
+          "object": "Mature lamina donor 2 | distinct anatomy | retained 8 leaves"
+        },
+        {
+          "count": 6,
+          "faces": 372,
+          "object": "Mature lamina donor 2 | distinct anatomy | retained 6 leaves"
+        },
+        {
+          "count": 4,
+          "faces": 252,
+          "object": "Mature lamina donor 2 | distinct anatomy | retained 4 leaves"
+        },
+        {
+          "count": 2,
+          "faces": 132,
+          "object": "Mature lamina donor 2 | distinct anatomy | retained 2 leaves"
+        },
+        {
+          "count": 1,
+          "faces": 72,
+          "object": "Mature lamina donor 2 | distinct anatomy | retained 1 leaves"
+        }
+      ],
+      "stations": 6740
+    },
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "falling leaf 3",
+      "prototype": "Detached single copper lamina 4",
+      "retainedBladeVariants": [],
+      "stations": 2212
+    },
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "age-fill leaf",
+      "prototype": "Nursery true leaf | anatomical veins and real petiole",
+      "retainedBladeVariants": [],
+      "stations": 814
+    },
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "falling leaf 2",
+      "prototype": "Detached single copper lamina 3",
+      "retainedBladeVariants": [],
+      "stations": 2232
+    },
+    {
+      "animatedFall": false,
+      "faces": 190,
+      "group": "dormant bud",
+      "prototype": "Fagus spindle overlapping bud scales",
+      "retainedBladeVariants": [],
+      "stations": 2409
+    },
+    {
+      "animatedFall": false,
+      "faces": 190,
+      "group": "next-year bud",
+      "prototype": "Fagus spindle overlapping bud scales",
+      "retainedBladeVariants": [],
+      "stations": 2409
+    },
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "falling leaf 1",
+      "prototype": "Detached single copper lamina 2",
+      "retainedBladeVariants": [],
+      "stations": 2214
+    },
+    {
+      "animatedFall": false,
+      "faces": 696,
+      "group": "male catkins",
+      "prototype": "Fagus pendent globose male head; real fine anthers",
+      "retainedBladeVariants": [],
+      "stations": 228
+    },
+    {
+      "animatedFall": false,
+      "faces": 168,
+      "group": "paired female florets",
+      "prototype": "Fagus paired upright pistillate florets with three stigmas",
+      "retainedBladeVariants": [],
+      "stations": 228
+    },
+    {
+      "animatedFall": false,
+      "faces": 946,
+      "group": "four-valved nut cupule",
+      "prototype": "Fagus spiny four-valved cupule opening on two triangular nuts",
+      "retainedBladeVariants": [],
+      "stations": 228
+    },
+    {
+      "animatedFall": true,
+      "faces": 462,
+      "group": "leader juvenile leaf",
+      "prototype": "Upper leader true young lamina | same measured leaf anatomy",
+      "retainedBladeVariants": [],
+      "stations": 31
+    },
+    {
+      "animatedFall": false,
+      "faces": 126,
+      "group": "leader active shoot apex",
+      "prototype": "Advancing live Fagus shoot apex",
+      "retainedBladeVariants": [],
+      "stations": 1
+    },
+    {
+      "animatedFall": false,
+      "faces": 190,
+      "group": "leader terminal winter bud",
+      "prototype": "Fagus spindle overlapping bud scales.001",
+      "retainedBladeVariants": [],
+      "stations": 2
+    }
+  ],
+  "processRssPeakKiB": 669480,
+  "runtimeSeconds": 117.305,
+  "sourceRig": "same measured-in-construction 3D axes and native organ seats; independently authored not scan",
+  "species": "copper-beech",
+  "taxon": "Fagus sylvatica 'Purpurea' (Purple-leaved Group)"
+}

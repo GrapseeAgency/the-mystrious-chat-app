@@ -1,0 +1,44 @@
+{
+  "scope": "Pure read-only corrected physical support track generated from actual earlier native body coordinates; exact independent predicted source geometry and sampled local depth only. No new native source authored/reopened, no optical or remote claim.",
+  "candidate_support_track_source_sha256": "2bbf7649b860143172d34b064f556fbe57353c4e2c15d22edc62dd60459f4edf",
+  "candidate_smooth_limit_source_sha256": "6b515c8100ad5a06a1b05732e472cfad66317b98a71af7f350f1675b7410d874",
+  "prior_calibrated_diagnosis_sha256": "75f483a765e4f98d586fa7fc2bf85fc9d9bbd7e867227e8dc80aca4691a9f558",
+  "species": [
+    {
+      "species": "camellia-japonica",
+      "exact_original_local_source_sha256": "6990b363b0ad858f1a54f7148a1d33e9e799230b681e34b576c1dfe7c0efb61f",
+      "exact_prior_node_ledger_sha256": "1575df2749e958bf2dc84999c90d06befe2e32177224c036b4d8c063f4721644",
+      "real_node_count": 44,
+      "complete_candidate_source_support_count": 7255,
+      "candidate_active_integer_frame_keys": 5655,
+      "adjacent_active_frame_tracks_checked": 5611,
+      "full_track_independent_actual_source_comparison_samples": 334,
+      "maximum_efficient_vs_independent_full_limit_seat_error_m": 1.7782024124820877e-15,
+      "minimum_predicted_true_source_depth_m": 0.0003043571162228754,
+      "maximum_predicted_true_source_depth_m": 0.0009521486942599108,
+      "maximum_visible_adjacent_source_motion_m": 0.026641524917250782,
+      "maximum_all_candidate_dual_diagonal_disagreement_m": 0.00021481518142428202,
+      "predicted_source_local_insertion_failure_count": 0,
+      "source_production_seconds": 1.468973687995458,
+      "actual_native_candidate_not_claimed": true
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "exact_original_local_source_sha256": "40da7e43706d271e32510cc177fe34fa5824022f676e3bf3f69848bf7d39c18b",
+      "exact_prior_node_ledger_sha256": "c720abcfb011ac25169bcfa422b9ebbc33a29e6a1c8db27724ed6a1c7766abda",
+      "real_node_count": 100,
+      "complete_candidate_source_support_count": 16730,
+      "candidate_active_integer_frame_keys": 13131,
+      "adjacent_active_frame_tracks_checked": 13031,
+      "full_track_independent_actual_source_comparison_samples": 750,
+      "maximum_efficient_vs_independent_full_limit_seat_error_m": 1.9129713765057195e-15,
+      "minimum_predicted_true_source_depth_m": 0.00030442937052752034,
+      "maximum_predicted_true_source_depth_m": 0.0016620197881941187,
+      "maximum_visible_adjacent_source_motion_m": 0.04051893812955721,
+      "maximum_all_candidate_dual_diagonal_disagreement_m": 0.001044375380949413,
+      "predicted_source_local_insertion_failure_count": 0,
+      "source_production_seconds": 3.329795004996413,
+      "actual_native_candidate_not_claimed": true
+    }
+  ]
+}

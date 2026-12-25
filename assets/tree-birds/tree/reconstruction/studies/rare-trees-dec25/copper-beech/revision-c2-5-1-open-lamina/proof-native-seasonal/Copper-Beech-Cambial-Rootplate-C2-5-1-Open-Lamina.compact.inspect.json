@@ -1,0 +1,3612 @@
+{
+  "actualBindingReceiptSHA256": "92c83a1822c4cfac45173fbaa789b16b648256efdda3e047b1d07305e8b3dcd3",
+  "actualCurrentLocalAxialBarkPointField": null,
+  "actualCurrentNativeSeasonalFields": {
+    "actualChangedSeasonRowsVerified": 624,
+    "actualDedicatedFruitPigmentKeys": [
+      [
+        1,
+        0.800000011920929
+      ],
+      [
+        400,
+        0.800000011920929
+      ],
+      [
+        454,
+        0.6800000071525574
+      ],
+      [
+        491,
+        0.46000000834465027
+      ],
+      [
+        536,
+        0.0
+      ],
+      [
+        672,
+        0.0
+      ]
+    ],
+    "actualFlowerFoldNativeDonors": {},
+    "actualFrozenLateRootGroupsVerified": [],
+    "actualWholeGroupScalarHashesVerified": []
+  },
+  "actualEvaluatedNativeFrames": [
+    {
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 221272,
+          "sha256": "8a7ce18381d45334f04a7c0bdc391a742a73d13c8d247e18c60d12dfb6fef415",
+          "valueRange": [
+            82.0,
+            139.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 221272,
+          "sha256": "d5445b4b48ac7cf3ec64be44de3fc8f87115d75050eb7d1416cd6f62d8dc5aa4",
+          "valueRange": [
+            25.0,
+            306.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 221272,
+          "sha256": "06f4d13ff1388b0f44614c1a506f4e111112cf1dfce594a52981895a3ed21cc9",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedCapMeanRadiusM": 0.0014062304830726154,
+      "actualEvaluatedLocalAxialBarkPointFieldExact": null,
+      "actualEvaluatedPolygonCount": 11090,
+      "actualEvaluatedStemCapCentreWorldM": [
+        0.035407049173954874,
+        0.0008474778069285094,
+        0.5182425193488598
+      ],
+      "actualMaterialAgeClock": [
+        {
+          "material": "Fagus | old bark",
+          "value": 17.0
+        },
+        {
+          "material": "Fagus | young cane",
+          "value": 17.0
+        }
+      ],
+      "actualNewLeaderInstances": {
+        "leader active shoot apex": {
+          "actualDistanceToEvaluatedCapCentreM": 4.1048151265647416e-08,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              0.03540705144405365,
+              0.0008474785718135536,
+              0.5182424783706665
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "physicalSeatToleranceM": 0.0005906168028904984,
+          "potentialSourceCount": 1
+        },
+        "leader juvenile leaf": {
+          "actualEarlyLeafInstancesWithinStemRingEnvelope": true,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              0.022926505655050278,
+              0.008667927235364914,
+              0.26766237616539
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "potentialSourceCount": 1
+        },
+        "leader terminal winter bud": {
+          "actualNativeInstanceWorldPositionsM": [],
+          "actualVisibleNativeInstanceCount": 0,
+          "expectedNonTinyVisibleCount": 0,
+          "potentialSourceCount": 0
+        }
+      },
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 221272,
+      "frame": 17,
+      "minimumNativePolygonAreaM2": 4.20834789238711e-09,
+      "orientationErrors": 0
+    },
+    {
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 221272,
+          "sha256": "8a7ce18381d45334f04a7c0bdc391a742a73d13c8d247e18c60d12dfb6fef415",
+          "valueRange": [
+            82.0,
+            139.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 221272,
+          "sha256": "d5445b4b48ac7cf3ec64be44de3fc8f87115d75050eb7d1416cd6f62d8dc5aa4",
+          "valueRange": [
+            25.0,
+            306.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 221272,
+          "sha256": "06f4d13ff1388b0f44614c1a506f4e111112cf1dfce594a52981895a3ed21cc9",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedCapMeanRadiusM": 0.0014208622776040567,
+      "actualEvaluatedLocalAxialBarkPointFieldExact": null,
+      "actualEvaluatedPolygonCount": 11090,
+      "actualEvaluatedStemCapCentreWorldM": [
+        0.037312740518245846,
+        0.0002809400884871138,
+        0.546117807738483
+      ],
+      "actualMaterialAgeClock": [
+        {
+          "material": "Fagus | old bark",
+          "value": 18.0
+        },
+        {
+          "material": "Fagus | young cane",
+          "value": 18.0
+        }
+      ],
+      "actualNewLeaderInstances": {
+        "leader active shoot apex": {
+          "actualDistanceToEvaluatedCapCentreM": 3.451108732024192e-08,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              0.037312742322683334,
+              0.00028094067238271236,
+              0.5461178421974182
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "physicalSeatToleranceM": 0.0005967621565937037,
+          "potentialSourceCount": 1
+        },
+        "leader juvenile leaf": {
+          "actualEarlyLeafInstancesWithinStemRingEnvelope": true,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              0.02346060238778591,
+              0.00901808775961399,
+              0.26763877272605896
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "potentialSourceCount": 1
+        },
+        "leader terminal winter bud": {
+          "actualNativeInstanceWorldPositionsM": [],
+          "actualVisibleNativeInstanceCount": 0,
+          "expectedNonTinyVisibleCount": 0,
+          "potentialSourceCount": 0
+        }
+      },
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 221272,
+      "frame": 18,
+      "minimumNativePolygonAreaM2": 4.610466675103453e-09,
+      "orientationErrors": 0
+    },
+    {
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 221272,
+          "sha256": "8a7ce18381d45334f04a7c0bdc391a742a73d13c8d247e18c60d12dfb6fef415",
+          "valueRange": [
+            82.0,
+            139.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 221272,
+          "sha256": "d5445b4b48ac7cf3ec64be44de3fc8f87115d75050eb7d1416cd6f62d8dc5aa4",
+          "valueRange": [
+            25.0,
+            306.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 221272,
+          "sha256": "06f4d13ff1388b0f44614c1a506f4e111112cf1dfce594a52981895a3ed21cc9",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedCapMeanRadiusM": 0.0020130163727300476,
+      "actualEvaluatedLocalAxialBarkPointFieldExact": null,
+      "actualEvaluatedPolygonCount": 11090,
+      "actualEvaluatedStemCapCentreWorldM": [
+        0.10551984061021358,
+        0.00381772500986699,
+        1.9980879910290241
+      ],
+      "actualMaterialAgeClock": [
+        {
+          "material": "Fagus | old bark",
+          "value": 51.0
+        },
+        {
+          "material": "Fagus | young cane",
+          "value": 51.0
+        }
+      ],
+      "actualNewLeaderInstances": {
+        "leader active shoot apex": {
+          "actualDistanceToEvaluatedCapCentreM": 1.2920273410540286e-08,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              0.1055198460817337,
+              0.0038177284877747297,
+              1.998088002204895
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "physicalSeatToleranceM": 0.00084546687654662,
+          "potentialSourceCount": 1
+        },
+        "leader juvenile leaf": {
+          "actualEarlyLeafInstancesWithinStemRingEnvelope": true,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              0.03388306125998497,
+              0.03635397180914879,
+              0.266752690076828
+            ],
+            [
+              -0.01836181804537773,
+              -0.007864306680858135,
+              0.3896730840206146
+            ],
+            [
+              0.0679687112569809,
+              -0.013758799992501736,
+              0.7554833292961121
+            ],
+            [
+              0.064432293176651,
+              0.017761344090104103,
+              1.2652393579483032
+            ],
+            [
+              0.050554364919662476,
+              -0.023203212767839432,
+              1.0636250972747803
+            ],
+            [
+              0.10495410859584808,
+              0.00427950220182538,
+              1.782828450202942
+            ],
+            [
+              0.0838330090045929,
+              0.003378812689334154,
+              1.6994764804840088
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 7,
+          "expectedNonTinyVisibleCount": 7,
+          "potentialSourceCount": 7
+        },
+        "leader terminal winter bud": {
+          "actualNativeInstanceWorldPositionsM": [],
+          "actualVisibleNativeInstanceCount": 0,
+          "expectedNonTinyVisibleCount": 0,
+          "potentialSourceCount": 0
+        }
+      },
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 221272,
+      "frame": 51,
+      "minimumNativePolygonAreaM2": 1.1074486394591077e-07,
+      "orientationErrors": 0
+    },
+    {
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 221272,
+          "sha256": "8a7ce18381d45334f04a7c0bdc391a742a73d13c8d247e18c60d12dfb6fef415",
+          "valueRange": [
+            82.0,
+            139.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 221272,
+          "sha256": "d5445b4b48ac7cf3ec64be44de3fc8f87115d75050eb7d1416cd6f62d8dc5aa4",
+          "valueRange": [
+            25.0,
+            306.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 221272,
+          "sha256": "06f4d13ff1388b0f44614c1a506f4e111112cf1dfce594a52981895a3ed21cc9",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedCapMeanRadiusM": 0.005075739737955903,
+      "actualEvaluatedLocalAxialBarkPointFieldExact": null,
+      "actualEvaluatedPolygonCount": 21519,
+      "actualEvaluatedStemCapCentreWorldM": [
+        0.30318999011069536,
+        0.385974801145494,
+        10.95211175084114
+      ],
+      "actualMaterialAgeClock": [
+        {
+          "material": "Fagus | old bark",
+          "value": 146.0
+        },
+        {
+          "material": "Fagus | young cane",
+          "value": 146.0
+        }
+      ],
+      "actualNewLeaderInstances": {
+        "leader active shoot apex": {
+          "actualDistanceToEvaluatedCapCentreM": 5.082206041756028e-07,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              0.3031900227069855,
+              0.38597482442855835,
+              10.95211124420166
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "physicalSeatToleranceM": 0.0021318106899414794,
+          "potentialSourceCount": 1
+        },
+        "leader juvenile leaf": {
+          "actualLandedTargetWitnesses": [
+            {
+              "actualNearestVisibleInstanceDistanceM": 1.7181359481554925e-07,
+              "sourceFrozenTargetWorldM": [
+                -0.08746502734720707,
+                0.35116841830313206,
+                0.0011145401513203979
+              ],
+              "stationIndex": 19
+            },
+            {
+              "actualNearestVisibleInstanceDistanceM": 8.710511473594524e-08,
+              "sourceFrozenTargetWorldM": [
+                -0.08696325495839119,
+                0.2362681981176138,
+                0.0025044356007128954
+              ],
+              "stationIndex": 20
+            }
+          ],
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              -0.08746502548456192,
+              0.3511684238910675,
+              0.0011143684387207031
+            ],
+            [
+              -0.08696325123310089,
+              0.23626819252967834,
+              0.0025043487548828125
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 2,
+          "expectedNonTinyVisibleCount": 2,
+          "potentialSourceCount": 2
+        },
+        "leader terminal winter bud": {
+          "actualNativeInstanceWorldPositionsM": [],
+          "actualVisibleNativeInstanceCount": 0,
+          "expectedNonTinyVisibleCount": 0,
+          "potentialSourceCount": 0
+        }
+      },
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 221272,
+      "frame": 146,
+      "minimumNativePolygonAreaM2": 1.0135601513638903e-07,
+      "orientationErrors": 0
+    },
+    {
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 221272,
+          "sha256": "8a7ce18381d45334f04a7c0bdc391a742a73d13c8d247e18c60d12dfb6fef415",
+          "valueRange": [
+            82.0,
+            139.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 221272,
+          "sha256": "d5445b4b48ac7cf3ec64be44de3fc8f87115d75050eb7d1416cd6f62d8dc5aa4",
+          "valueRange": [
+            25.0,
+            306.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 221272,
+          "sha256": "06f4d13ff1388b0f44614c1a506f4e111112cf1dfce594a52981895a3ed21cc9",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedCapMeanRadiusM": 0.005121567120561904,
+      "actualEvaluatedLocalAxialBarkPointFieldExact": null,
+      "actualEvaluatedPolygonCount": 21519,
+      "actualEvaluatedStemCapCentreWorldM": [
+        0.31680132960900664,
+        0.3866153503768146,
+        11.095549911260605
+      ],
+      "actualMaterialAgeClock": [
+        {
+          "material": "Fagus | old bark",
+          "value": 147.0
+        },
+        {
+          "material": "Fagus | young cane",
+          "value": 147.0
+        }
+      ],
+      "actualNewLeaderInstances": {
+        "leader active shoot apex": {
+          "actualDistanceToEvaluatedCapCentreM": 1.2829063963567086e-06,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              0.31680136919021606,
+              0.3866153955459595,
+              11.095548629760742
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "physicalSeatToleranceM": 0.0021510581906359996,
+          "potentialSourceCount": 1
+        },
+        "leader juvenile leaf": {
+          "actualLandedTargetWitnesses": [
+            {
+              "actualNearestVisibleInstanceDistanceM": 1.7181359481554925e-07,
+              "sourceFrozenTargetWorldM": [
+                -0.08746502734720707,
+                0.35116841830313206,
+                0.0011145401513203979
+              ],
+              "stationIndex": 19
+            },
+            {
+              "actualNearestVisibleInstanceDistanceM": 8.710511473594524e-08,
+              "sourceFrozenTargetWorldM": [
+                -0.08696325495839119,
+                0.2362681981176138,
+                0.0025044356007128954
+              ],
+              "stationIndex": 20
+            }
+          ],
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              -0.08746502548456192,
+              0.3511684238910675,
+              0.0011143684387207031
+            ],
+            [
+              -0.08696325123310089,
+              0.23626819252967834,
+              0.0025043487548828125
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 2,
+          "expectedNonTinyVisibleCount": 2,
+          "potentialSourceCount": 2
+        },
+        "leader terminal winter bud": {
+          "actualNativeInstanceWorldPositionsM": [],
+          "actualVisibleNativeInstanceCount": 0,
+          "expectedNonTinyVisibleCount": 0,
+          "potentialSourceCount": 0
+        }
+      },
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 221272,
+      "frame": 147,
+      "minimumNativePolygonAreaM2": 1.2457283560252108e-07,
+      "orientationErrors": 0
+    },
+    {
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 221272,
+          "sha256": "8a7ce18381d45334f04a7c0bdc391a742a73d13c8d247e18c60d12dfb6fef415",
+          "valueRange": [
+            82.0,
+            139.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 221272,
+          "sha256": "d5445b4b48ac7cf3ec64be44de3fc8f87115d75050eb7d1416cd6f62d8dc5aa4",
+          "valueRange": [
+            25.0,
+            306.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 221272,
+          "sha256": "06f4d13ff1388b0f44614c1a506f4e111112cf1dfce594a52981895a3ed21cc9",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedCapMeanRadiusM": 0.009522592931805676,
+      "actualEvaluatedLocalAxialBarkPointFieldExact": null,
+      "actualEvaluatedPolygonCount": 202816,
+      "actualEvaluatedStemCapCentreWorldM": [
+        0.18998690182343125,
+        -0.4069538661278784,
+        21.595318108797073
+      ],
+      "actualMaterialAgeClock": [
+        {
+          "material": "Fagus | old bark",
+          "value": 282.0
+        },
+        {
+          "material": "Fagus | young cane",
+          "value": 282.0
+        }
+      ],
+      "actualNewLeaderInstances": {
+        "leader active shoot apex": {
+          "actualNativeInstanceWorldPositionsM": [],
+          "actualVisibleNativeInstanceCount": 0,
+          "expectedNonTinyVisibleCount": 0,
+          "potentialSourceCount": 0
+        },
+        "leader juvenile leaf": {
+          "actualNativeInstanceWorldPositionsM": [],
+          "actualVisibleNativeInstanceCount": 0,
+          "expectedNonTinyVisibleCount": 0,
+          "potentialSourceCount": 0
+        },
+        "leader terminal winter bud": {
+          "actualDistanceToEvaluatedCapCentreM": 4.580635075992932e-07,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              0.1899872124195099,
+              -0.4069536626338959,
+              21.595317840576172
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "physicalSeatToleranceM": 0.003,
+          "potentialSourceCount": 1
+        }
+      },
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 221272,
+      "frame": 282,
+      "minimumNativePolygonAreaM2": 2.426518319609272e-09,
+      "orientationErrors": 0
+    }
+  ],
+  "actualNativeApexDonor": {
+    "bothNativeShapeCoordinateHashesExact": true,
+    "faces": 126,
+    "object": "Advancing live Fagus shoot apex",
+    "verts": 162
+  },
+  "actualNativeLeafFoldFrameWitnesses": [
+    {
+      "actualCorrectOpenOrPreservedCurl": true,
+      "actualNativeEvaluatedSmallDonors": [
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.06882016360759735,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Nursery true leaf | anatomical veins and real petiole"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.06882016360759735,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Upper leader true young lamina | same measured leaf anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.07635725289583206,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Young bronze alternate leaf spray"
+        }
+      ],
+      "frame": 51
+    },
+    {
+      "actualCorrectOpenOrPreservedCurl": true,
+      "actualNativeEvaluatedSmallDonors": [
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.03509828820824623,
+          "actualRelativeValue": 1.0,
+          "nativeDonor": "Nursery true leaf | anatomical veins and real petiole"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.03509828820824623,
+          "actualRelativeValue": 1.0,
+          "nativeDonor": "Upper leader true young lamina | same measured leaf anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.03894219547510147,
+          "actualRelativeValue": 1.0,
+          "nativeDonor": "Young bronze alternate leaf spray"
+        }
+      ],
+      "frame": 282
+    },
+    {
+      "actualCorrectOpenOrPreservedCurl": true,
+      "actualNativeEvaluatedSmallDonors": [
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.05976695939898491,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 1 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.05326925590634346,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 1 | distinct anatomy | retained 4 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.058056410402059555,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 1 | distinct anatomy | retained 6 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.05326925590634346,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 1 | distinct anatomy | retained 2 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.06304676085710526,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 1 | distinct anatomy | retained 8 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.05326925590634346,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 1 | distinct anatomy | retained 1 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.07635725289583206,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 2 | distinct anatomy | retained 6 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.06642471253871918,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 2 | distinct anatomy | retained 1 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.06440693885087967,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 2 | distinct anatomy | retained 2 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.07635725289583206,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 2 | distinct anatomy | retained 8 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.06440693885087967,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 2 | distinct anatomy | retained 4 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.07635725289583206,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 2 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.05997776612639427,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 3 | distinct anatomy | retained 4 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.05997776612639427,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 3 | distinct anatomy | retained 6 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.06462421268224716,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 3 | distinct anatomy | retained 1 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.05997776612639427,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 3 | distinct anatomy | retained 2 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.06350730359554291,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 3 | distinct anatomy | retained 8 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.07411500066518784,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 3 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.0699743777513504,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 4 | distinct anatomy | retained 2 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.0605599507689476,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 4 | distinct anatomy | retained 4 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.07456211000680923,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 4 | distinct anatomy | retained 1 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.0605599507689476,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 4 | distinct anatomy | retained 8 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.05625327304005623,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 4 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.0605599507689476,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 4 | distinct anatomy | retained 6 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.06275509297847748,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Detached single copper lamina 1"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.06882016360759735,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Detached single copper lamina 2"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.05437145009636879,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Detached single copper lamina 3"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.0768859013915062,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Detached single copper lamina 4"
+        }
+      ],
+      "frame": 470
+    },
+    {
+      "actualCorrectOpenOrPreservedCurl": true,
+      "actualNativeEvaluatedSmallDonors": [
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.04073118418455124,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 1 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.03630300238728523,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 1 | distinct anatomy | retained 4 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.039565443992614746,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 1 | distinct anatomy | retained 6 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.03630300238728523,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 1 | distinct anatomy | retained 2 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.04296636953949928,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 1 | distinct anatomy | retained 8 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.03630300238728523,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 1 | distinct anatomy | retained 1 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.05203746259212494,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 2 | distinct anatomy | retained 6 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.045268457382917404,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 2 | distinct anatomy | retained 1 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.043893348425626755,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 2 | distinct anatomy | retained 2 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.05203746259212494,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 2 | distinct anatomy | retained 8 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.043893348425626755,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 2 | distinct anatomy | retained 4 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.05203746259212494,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 2 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.040874846279621124,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 3 | distinct anatomy | retained 4 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.040874846279621124,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 3 | distinct anatomy | retained 6 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.04404139518737793,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 3 | distinct anatomy | retained 1 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.040874846279621124,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 3 | distinct anatomy | retained 2 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.043280228972435,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 3 | distinct anatomy | retained 8 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.050509367138147354,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 3 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.047687556594610214,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 4 | distinct anatomy | retained 2 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.04127161204814911,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 4 | distinct anatomy | retained 4 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.05081406608223915,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 4 | distinct anatomy | retained 1 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.04127161204814911,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 4 | distinct anatomy | retained 8 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.038336604833602905,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 4 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.04127161204814911,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 4 | distinct anatomy | retained 6 leaves"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.04276759549975395,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Detached single copper lamina 1"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.04690094664692879,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Detached single copper lamina 2"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.037054143846035004,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Detached single copper lamina 3"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.05239774286746979,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Detached single copper lamina 4"
+        }
+      ],
+      "frame": 651
+    }
+  ],
+  "actualNativeLeafFoldKeyClocks": {
+    "Detached single copper lamina 1": {
+      "actualAltSHA256": "ec2e8b5b50d149fac615aa6e3edc7b27cf0201d7bece8092570a33cb89020aea",
+      "actualBasisSHA256": "797a0236ab0092378de8a9251178b621067d333ced6df4d5fcd02a02a55fed32",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.03200509771704674,
+      "actualNativeOpenBasisMiddleChordM": 0.06275509297847748,
+      "actualOriginalFoldWidthRatio": 0.5100000047489887,
+      "chordIndices": [
+        88,
+        98
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          327.0,
+          1.0
+        ],
+        [
+          343.0,
+          0.7799999713897705
+        ],
+        [
+          364.0,
+          0.25
+        ],
+        [
+          384.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "single"
+    },
+    "Detached single copper lamina 2": {
+      "actualAltSHA256": "3bd75e3fe8a9ae96b47e395bdbd5334fb8da376ec695d795e6ac62c64783e485",
+      "actualBasisSHA256": "272746b312b1b2c3b21a126e90c9912dbab694ff03b21238b6b9b390ce2badda",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.03509828820824623,
+      "actualNativeOpenBasisMiddleChordM": 0.06882016360759735,
+      "actualOriginalFoldWidthRatio": 0.51000006928742,
+      "chordIndices": [
+        88,
+        98
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          328.0,
+          1.0
+        ],
+        [
+          344.0,
+          0.7799999713897705
+        ],
+        [
+          365.0,
+          0.25
+        ],
+        [
+          385.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "single"
+    },
+    "Detached single copper lamina 3": {
+      "actualAltSHA256": "15b9c2f99bfe5cc0710e34bdb3c42313c4b6599a1365aea3e1d7d4ef5880cb7b",
+      "actualBasisSHA256": "5f101fdfa3764d2c9f2389c2d857521e71232ba5c3fa71ff4abd7e19d7dac65a",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.027729438617825508,
+      "actualNativeOpenBasisMiddleChordM": 0.05437145009636879,
+      "actualOriginalFoldWidthRatio": 0.5099999828711103,
+      "chordIndices": [
+        88,
+        98
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          329.0,
+          1.0
+        ],
+        [
+          345.0,
+          0.7799999713897705
+        ],
+        [
+          366.0,
+          0.25
+        ],
+        [
+          386.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "single"
+    },
+    "Detached single copper lamina 4": {
+      "actualAltSHA256": "5480fff73f85503b28aba6c0bab9c99cb1e579604e1c1d7e4a0ea59e4a8391c9",
+      "actualBasisSHA256": "1255028f2369fe21953761a3c2563686e53becb4f11d39323e5bb23cc5326b0c",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.03921181336045265,
+      "actualNativeOpenBasisMiddleChordM": 0.0768859013915062,
+      "actualOriginalFoldWidthRatio": 0.5100000474831462,
+      "chordIndices": [
+        88,
+        98
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          330.0,
+          1.0
+        ],
+        [
+          346.0,
+          0.7799999713897705
+        ],
+        [
+          367.0,
+          0.25
+        ],
+        [
+          387.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "single"
+    },
+    "Mature lamina donor 1 | distinct anatomy": {
+      "actualAltSHA256": "e0c586b87582a1d01cfba997433dfc364bc7832ebe6bc4b190f410d9418706fc",
+      "actualBasisSHA256": "412e39f4fb3fd57286a14d93c60f4a56925a00f91f11851ca066a3256e8e039a",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.03048115037381649,
+      "actualNativeOpenBasisMiddleChordM": 0.05976695939898491,
+      "actualOriginalFoldWidthRatio": 0.5100000180757762,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          327.0,
+          1.0
+        ],
+        [
+          343.0,
+          0.7799999713897705
+        ],
+        [
+          364.0,
+          0.25
+        ],
+        [
+          384.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 1 | distinct anatomy | retained 1 leaves": {
+      "actualAltSHA256": "d4b1435eb7e0a466a66427020ee00134071fd11e67a6a7c96caa61a0efe20bbc",
+      "actualBasisSHA256": "c446a073b0e4a42a67c51d3e36e03ee186c4bafc03d6980752629317be44c3bc",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.027167314663529396,
+      "actualNativeOpenBasisMiddleChordM": 0.05326925590634346,
+      "actualOriginalFoldWidthRatio": 0.5099998902048533,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          327.0,
+          1.0
+        ],
+        [
+          343.0,
+          0.7799999713897705
+        ],
+        [
+          364.0,
+          0.25
+        ],
+        [
+          384.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 1 | distinct anatomy | retained 2 leaves": {
+      "actualAltSHA256": "6fc15a71d47ba724123f9a4ef76d82dde5db2d769d34bde99a5015f4909066f5",
+      "actualBasisSHA256": "d67e635c41ba2a5efc9a339b89bc105007b68128ae77940a2db35c21c65f5018",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.027167314663529396,
+      "actualNativeOpenBasisMiddleChordM": 0.05326925590634346,
+      "actualOriginalFoldWidthRatio": 0.5099998902048533,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          327.0,
+          1.0
+        ],
+        [
+          343.0,
+          0.7799999713897705
+        ],
+        [
+          364.0,
+          0.25
+        ],
+        [
+          384.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 1 | distinct anatomy | retained 4 leaves": {
+      "actualAltSHA256": "0752b5a189e7aef28b8aad05e1dfc3a17d0a0df19ece6f34b5de7ed35c1c0968",
+      "actualBasisSHA256": "b6e24505d8588ac37404b08dbf3ca3311132ce49b04d362a785dbc848121aa4e",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.027167314663529396,
+      "actualNativeOpenBasisMiddleChordM": 0.05326925590634346,
+      "actualOriginalFoldWidthRatio": 0.5099998902048533,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          327.0,
+          1.0
+        ],
+        [
+          343.0,
+          0.7799999713897705
+        ],
+        [
+          364.0,
+          0.25
+        ],
+        [
+          384.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 1 | distinct anatomy | retained 6 leaves": {
+      "actualAltSHA256": "388a8746e8c6dabc9dd42fed55ab382b19bfb919ec35cf2a59e878cc0ba4e823",
+      "actualBasisSHA256": "28dea7e70e64514c1bc345c61072e2de8b3920532275ca0bb1897afd477fb24d",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.02960876002907753,
+      "actualNativeOpenBasisMiddleChordM": 0.058056410402059555,
+      "actualOriginalFoldWidthRatio": 0.50999984022483,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          327.0,
+          1.0
+        ],
+        [
+          343.0,
+          0.7799999713897705
+        ],
+        [
+          364.0,
+          0.25
+        ],
+        [
+          384.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 1 | distinct anatomy | retained 8 leaves": {
+      "actualAltSHA256": "af43d46dfe4e04ada2d69e5def9846de38a4a945f55ec05307109b9e15739f80",
+      "actualBasisSHA256": "5522ab0a0502a328f051dc20df32de444765d69e0563396198e5a8aa82984df6",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.03215384855866432,
+      "actualNativeOpenBasisMiddleChordM": 0.06304676085710526,
+      "actualOriginalFoldWidthRatio": 0.5100000082722829,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          327.0,
+          1.0
+        ],
+        [
+          343.0,
+          0.7799999713897705
+        ],
+        [
+          364.0,
+          0.25
+        ],
+        [
+          384.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 2 | distinct anatomy": {
+      "actualAltSHA256": "bcecd4bb1a637bfd6d8c69313b9101386cc20303ab5cb0d77591b6961256c9af",
+      "actualBasisSHA256": "95262df00ea3c92f339fdf1a4fe3c6f2c369144bfb592e60ae8bef69edbf868b",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.03894219547510147,
+      "actualNativeOpenBasisMiddleChordM": 0.07635725289583206,
+      "actualOriginalFoldWidthRatio": 0.5099999541396167,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          328.0,
+          1.0
+        ],
+        [
+          344.0,
+          0.7799999713897705
+        ],
+        [
+          365.0,
+          0.25
+        ],
+        [
+          385.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 2 | distinct anatomy | retained 1 leaves": {
+      "actualAltSHA256": "51ab8dbdd97ba1f4068c4cb26d9870e121ef91800167885427158ec732e7a106",
+      "actualBasisSHA256": "dd1c63b9f23453aa436c071b9d79f7039d742a6547b171afb52125943880691e",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.033876609057188034,
+      "actualNativeOpenBasisMiddleChordM": 0.06642471253871918,
+      "actualOriginalFoldWidthRatio": 0.5100000852460032,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          328.0,
+          1.0
+        ],
+        [
+          344.0,
+          0.7799999713897705
+        ],
+        [
+          365.0,
+          0.25
+        ],
+        [
+          385.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 2 | distinct anatomy | retained 2 leaves": {
+      "actualAltSHA256": "d38ab17803b80e99e256b5599bda609589d3f40cd56284dca4e3bd0337a32c5d",
+      "actualBasisSHA256": "758b4f4a24f1bfe54187855d6bfec1f27120835e75a83f45452461b0ef2b26ab",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.032847557216882706,
+      "actualNativeOpenBasisMiddleChordM": 0.06440693885087967,
+      "actualOriginalFoldWidthRatio": 0.5100002857290596,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          328.0,
+          1.0
+        ],
+        [
+          344.0,
+          0.7799999713897705
+        ],
+        [
+          365.0,
+          0.25
+        ],
+        [
+          385.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 2 | distinct anatomy | retained 4 leaves": {
+      "actualAltSHA256": "0518c5ece5a4a7e8c7a2fcfdd82ac176f4cd81ffc599012eb296fc2fdd7e38f9",
+      "actualBasisSHA256": "f8f630aa525d93750b9a95be831760a0e7292d6670a016eb0c4dd399fd666bf8",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.032847557216882706,
+      "actualNativeOpenBasisMiddleChordM": 0.06440693885087967,
+      "actualOriginalFoldWidthRatio": 0.5100002857290596,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          328.0,
+          1.0
+        ],
+        [
+          344.0,
+          0.7799999713897705
+        ],
+        [
+          365.0,
+          0.25
+        ],
+        [
+          385.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 2 | distinct anatomy | retained 6 leaves": {
+      "actualAltSHA256": "1e8c2225b0ce904fb8d352bbf717c210712bcce05247f059da6480b389dd0876",
+      "actualBasisSHA256": "7b613f4da966e6a623fe741bb5dca49711843ef2c6300087cb3a172904c1c8ed",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.03894219547510147,
+      "actualNativeOpenBasisMiddleChordM": 0.07635725289583206,
+      "actualOriginalFoldWidthRatio": 0.5099999541396167,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          328.0,
+          1.0
+        ],
+        [
+          344.0,
+          0.7799999713897705
+        ],
+        [
+          365.0,
+          0.25
+        ],
+        [
+          385.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 2 | distinct anatomy | retained 8 leaves": {
+      "actualAltSHA256": "7f8fceef6eb8ab6f39440425c74296423c971cf24574bd445e6a7a4069230229",
+      "actualBasisSHA256": "0b791ed66413bce2990da03814996c09910ec3c7e746664fff0408950b106431",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.03894219547510147,
+      "actualNativeOpenBasisMiddleChordM": 0.07635725289583206,
+      "actualOriginalFoldWidthRatio": 0.5099999541396167,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          328.0,
+          1.0
+        ],
+        [
+          344.0,
+          0.7799999713897705
+        ],
+        [
+          365.0,
+          0.25
+        ],
+        [
+          385.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 3 | distinct anatomy": {
+      "actualAltSHA256": "6fc6348a2d70630e540868ed12c11e14d11dedfe2f47e30dd3bd9ff2af48593f",
+      "actualBasisSHA256": "2d7f18e201fba614cd4f2908438f60cee8183bb90a0853b2478e459786cc7ee3",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.037798646837472916,
+      "actualNativeOpenBasisMiddleChordM": 0.07411500066518784,
+      "actualOriginalFoldWidthRatio": 0.5099999527521709,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          329.0,
+          1.0
+        ],
+        [
+          345.0,
+          0.7799999713897705
+        ],
+        [
+          366.0,
+          0.25
+        ],
+        [
+          386.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 3 | distinct anatomy | retained 1 leaves": {
+      "actualAltSHA256": "703afa86fdca80d3a05b2278c90c73b3acf3cbbdcc84a4922ff7b0306ab847dd",
+      "actualBasisSHA256": "12fd62f25efbf1d9f362ba0edd90ad7756a00f3fe03994a564fc3b04ad5fb0dd",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.032958339899778366,
+      "actualNativeOpenBasisMiddleChordM": 0.06462421268224716,
+      "actualOriginalFoldWidthRatio": 0.5099998674155192,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          329.0,
+          1.0
+        ],
+        [
+          345.0,
+          0.7799999713897705
+        ],
+        [
+          366.0,
+          0.25
+        ],
+        [
+          386.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 3 | distinct anatomy | retained 2 leaves": {
+      "actualAltSHA256": "30bd1ae801bc8dedcf219193f3e0d74e8ed12f147f51f02129b73188fbe734c4",
+      "actualBasisSHA256": "a17cad2625db1a321745a7b23efabc7e0de54330b32a38ab00aff1240e108709",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.030588651075959206,
+      "actualNativeOpenBasisMiddleChordM": 0.05997776612639427,
+      "actualOriginalFoldWidthRatio": 0.5099998391320235,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          329.0,
+          1.0
+        ],
+        [
+          345.0,
+          0.7799999713897705
+        ],
+        [
+          366.0,
+          0.25
+        ],
+        [
+          386.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 3 | distinct anatomy | retained 4 leaves": {
+      "actualAltSHA256": "f8f881bab196deeff1e49e020f90db0189524a108e06c396921b16cd27ef01ba",
+      "actualBasisSHA256": "7977078c93a430fecfdc36b2984f68da2eb229a7c68c918eb253290352c8c834",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.030588651075959206,
+      "actualNativeOpenBasisMiddleChordM": 0.05997776612639427,
+      "actualOriginalFoldWidthRatio": 0.5099998391320235,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          329.0,
+          1.0
+        ],
+        [
+          345.0,
+          0.7799999713897705
+        ],
+        [
+          366.0,
+          0.25
+        ],
+        [
+          386.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 3 | distinct anatomy | retained 6 leaves": {
+      "actualAltSHA256": "64524af77de94b99db5c982bde0b3c2cf8494ce4d6b8ed06a8e7b57d200f853c",
+      "actualBasisSHA256": "aa3e331c943192eddd3b836471e04f1d148a5b2138193eec4184802d45c51905",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.030588651075959206,
+      "actualNativeOpenBasisMiddleChordM": 0.05997776612639427,
+      "actualOriginalFoldWidthRatio": 0.5099998391320235,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          329.0,
+          1.0
+        ],
+        [
+          345.0,
+          0.7799999713897705
+        ],
+        [
+          366.0,
+          0.25
+        ],
+        [
+          386.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 3 | distinct anatomy | retained 8 leaves": {
+      "actualAltSHA256": "8d2bdf1901e0c19b6207f50540b47405819635f09b2d709918688cde26c717a9",
+      "actualBasisSHA256": "f0bf06700886cc50b286699503a6be26a52147334f60db722e6a5db62afbfcf5",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.032388728111982346,
+      "actualNativeOpenBasisMiddleChordM": 0.06350730359554291,
+      "actualOriginalFoldWidthRatio": 0.5100000516201331,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          329.0,
+          1.0
+        ],
+        [
+          345.0,
+          0.7799999713897705
+        ],
+        [
+          366.0,
+          0.25
+        ],
+        [
+          386.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 4 | distinct anatomy": {
+      "actualAltSHA256": "7e2534da2c7466adf829d350da1620304b0f054a113375236cd8e908649ef81a",
+      "actualBasisSHA256": "cd99497db70c6b8f97b8a9dfad17e615e39ac9605bcf94420bb30e38e69c4060",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.028689168393611908,
+      "actualNativeOpenBasisMiddleChordM": 0.05625327304005623,
+      "actualOriginalFoldWidthRatio": 0.5099999847685882,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          330.0,
+          1.0
+        ],
+        [
+          346.0,
+          0.7799999713897705
+        ],
+        [
+          367.0,
+          0.25
+        ],
+        [
+          387.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 4 | distinct anatomy | retained 1 leaves": {
+      "actualAltSHA256": "e4d9f08c6a7214bb89de55583fa610111391b6e0f489aeb7945d68ca15cf4206",
+      "actualBasisSHA256": "306a5df064315989af210bad5182f1b759eb8490bb93ef20db9e70ae6b983eea",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.03802666440606117,
+      "actualNativeOpenBasisMiddleChordM": 0.07456211000680923,
+      "actualOriginalFoldWidthRatio": 0.5099998431185553,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          330.0,
+          1.0
+        ],
+        [
+          346.0,
+          0.7799999713897705
+        ],
+        [
+          367.0,
+          0.25
+        ],
+        [
+          387.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 4 | distinct anatomy | retained 2 leaves": {
+      "actualAltSHA256": "d51b572831bc1db1960799d33d1da80b9192ff2befe6a2c865727f9b27eb5a3d",
+      "actualBasisSHA256": "5c3dc0d03c263a00cba597bc2c72e4d4508e5d04983b38082b291ad2b2ee3748",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.03568694368004799,
+      "actualNativeOpenBasisMiddleChordM": 0.0699743777513504,
+      "actualOriginalFoldWidthRatio": 0.5100001575842421,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          330.0,
+          1.0
+        ],
+        [
+          346.0,
+          0.7799999713897705
+        ],
+        [
+          367.0,
+          0.25
+        ],
+        [
+          387.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 4 | distinct anatomy | retained 4 leaves": {
+      "actualAltSHA256": "96c3a1929517003775c07e9fbff31284e363a62c48ef523aaf3ba8e4bcd5ff4b",
+      "actualBasisSHA256": "765f5645ac8e6ac4bcacf3fb3136dffc0e11202ee282997ec0c37cd29b90fddb",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.030885573476552963,
+      "actualNativeOpenBasisMiddleChordM": 0.0605599507689476,
+      "actualOriginalFoldWidthRatio": 0.5099999766246456,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          330.0,
+          1.0
+        ],
+        [
+          346.0,
+          0.7799999713897705
+        ],
+        [
+          367.0,
+          0.25
+        ],
+        [
+          387.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 4 | distinct anatomy | retained 6 leaves": {
+      "actualAltSHA256": "d25737e6cbbda779ddd51a0eefe7c3d530a528762d20dff9772be61e82ff218e",
+      "actualBasisSHA256": "53fae5a6a72070b2ac447778374f5d8c0f0210433c49a97f05f6d3dffe4b7b9a",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.030885573476552963,
+      "actualNativeOpenBasisMiddleChordM": 0.0605599507689476,
+      "actualOriginalFoldWidthRatio": 0.5099999766246456,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          330.0,
+          1.0
+        ],
+        [
+          346.0,
+          0.7799999713897705
+        ],
+        [
+          367.0,
+          0.25
+        ],
+        [
+          387.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Mature lamina donor 4 | distinct anatomy | retained 8 leaves": {
+      "actualAltSHA256": "43bff3ad60851d0652c8e0b8bc0142da8974038ae4efe002ccc0431c474cc05d",
+      "actualBasisSHA256": "f40b4a21fd13fd11af31451cf49706bcc4b436a9eab05ce80b7a9d13ef75b228",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.030885573476552963,
+      "actualNativeOpenBasisMiddleChordM": 0.0605599507689476,
+      "actualOriginalFoldWidthRatio": 0.5099999766246456,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          330.0,
+          1.0
+        ],
+        [
+          346.0,
+          0.7799999713897705
+        ],
+        [
+          367.0,
+          0.25
+        ],
+        [
+          387.0,
+          0.0
+        ],
+        [
+          540.0,
+          0.0
+        ],
+        [
+          574.0,
+          0.07999999821186066
+        ],
+        [
+          593.0,
+          0.23999999463558197
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "spray"
+    },
+    "Nursery true leaf | anatomical veins and real petiole": {
+      "actualAltSHA256": "3bd75e3fe8a9ae96b47e395bdbd5334fb8da376ec695d795e6ac62c64783e485",
+      "actualBasisSHA256": "272746b312b1b2c3b21a126e90c9912dbab694ff03b21238b6b9b390ce2badda",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.03509828820824623,
+      "actualNativeOpenBasisMiddleChordM": 0.06882016360759735,
+      "actualOriginalFoldWidthRatio": 0.51000006928742,
+      "chordIndices": [
+        88,
+        98
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          12.0,
+          0.7200000286102295
+        ],
+        [
+          30.0,
+          0.07999999821186066
+        ],
+        [
+          48.0,
+          0.0
+        ],
+        [
+          248.0,
+          0.0
+        ],
+        [
+          260.0,
+          0.5600000023841858
+        ],
+        [
+          267.0,
+          0.8799999952316284
+        ],
+        [
+          278.0,
+          1.0
+        ]
+      ],
+      "kind": "nursery"
+    },
+    "Upper leader true young lamina | same measured leaf anatomy": {
+      "actualAltSHA256": "3bd75e3fe8a9ae96b47e395bdbd5334fb8da376ec695d795e6ac62c64783e485",
+      "actualBasisSHA256": "272746b312b1b2c3b21a126e90c9912dbab694ff03b21238b6b9b390ce2badda",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.03509828820824623,
+      "actualNativeOpenBasisMiddleChordM": 0.06882016360759735,
+      "actualOriginalFoldWidthRatio": 0.51000006928742,
+      "chordIndices": [
+        88,
+        98
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          12.0,
+          0.7200000286102295
+        ],
+        [
+          30.0,
+          0.07999999821186066
+        ],
+        [
+          48.0,
+          0.0
+        ],
+        [
+          248.0,
+          0.0
+        ],
+        [
+          260.0,
+          0.5600000023841858
+        ],
+        [
+          267.0,
+          0.8799999952316284
+        ],
+        [
+          278.0,
+          1.0
+        ]
+      ],
+      "kind": "nursery"
+    },
+    "Young bronze alternate leaf spray": {
+      "actualAltSHA256": "bcecd4bb1a637bfd6d8c69313b9101386cc20303ab5cb0d77591b6961256c9af",
+      "actualBasisSHA256": "95262df00ea3c92f339fdf1a4fe3c6f2c369144bfb592e60ae8bef69edbf868b",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.03894219547510147,
+      "actualNativeOpenBasisMiddleChordM": 0.07635725289583206,
+      "actualOriginalFoldWidthRatio": 0.5099999541396167,
+      "chordIndices": [
+        43,
+        49
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          12.0,
+          0.7200000286102295
+        ],
+        [
+          30.0,
+          0.07999999821186066
+        ],
+        [
+          48.0,
+          0.0
+        ],
+        [
+          248.0,
+          0.0
+        ],
+        [
+          260.0,
+          0.5600000023841858
+        ],
+        [
+          267.0,
+          0.8799999952316284
+        ],
+        [
+          278.0,
+          1.0
+        ]
+      ],
+      "kind": "nursery spray"
+    }
+  },
+  "actualNativeOrganDecks": [
+    {
+      "actualLandingHashExact": true,
+      "name": "Attachment cloud \u2022 adult spray 0",
+      "points": 6742,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "actualLandingHashExact": true,
+      "name": "Attachment cloud \u2022 adult spray 1",
+      "points": 6740,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "actualLandingHashExact": true,
+      "name": "Attachment cloud \u2022 adult spray 2",
+      "points": 6719,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "actualLandingHashExact": true,
+      "name": "Attachment cloud \u2022 adult spray 3",
+      "points": 6754,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "actualLandingHashExact": true,
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 age-fill leaf",
+      "points": 814,
+      "shapeKeys": 16
+    },
+    {
+      "actualLandingHashExact": true,
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 dormant bud",
+      "points": 2409,
+      "shapeKeys": 16
+    },
+    {
+      "actualLandingHashExact": true,
+      "name": "Attachment cloud \u2022 falling leaf 0",
+      "points": 2255,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "actualLandingHashExact": true,
+      "name": "Attachment cloud \u2022 falling leaf 1",
+      "points": 2214,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "actualLandingHashExact": true,
+      "name": "Attachment cloud \u2022 falling leaf 2",
+      "points": 2232,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "actualLandingHashExact": true,
+      "name": "Attachment cloud \u2022 falling leaf 3",
+      "points": 2212,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "actualLandingHashExact": true,
+      "name": "Attachment cloud \u2022 four-valved nut cupule",
+      "points": 228,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "actualLandingHashExact": true,
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 juvenile leaf",
+      "points": 7,
+      "shapeKeys": 16
+    },
+    {
+      "actualLandingHashExact": true,
+      "name": "Attachment cloud \u2022 male catkins",
+      "points": 228,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "actualLandingHashExact": true,
+      "name": "Attachment cloud \u2022 next-year bud",
+      "points": 2409,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "actualLandingHashExact": true,
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 nursery leaf",
+      "points": 4,
+      "shapeKeys": 16
+    },
+    {
+      "actualLandingHashExact": true,
+      "name": "Attachment cloud \u2022 paired female florets",
+      "points": 228,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "actualLandingHashExact": true,
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 young detached leaf",
+      "points": 3075,
+      "shapeKeys": 16
+    },
+    {
+      "actualLandingHashExact": true,
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 young spray",
+      "points": 9201,
+      "shapeKeys": 16
+    },
+    {
+      "actualLandingHashExact": true,
+      "actualNativeOrientationWitnessExact": true,
+      "actualNewNativePointFieldsExact": true,
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 leader active shoot apex",
+      "points": 1,
+      "shapeKeys": 23
+    },
+    {
+      "actualLandingHashExact": true,
+      "actualNativeOrientationWitnessExact": true,
+      "actualNewFrozenReleaseHashExact": true,
+      "actualNewNativePointFieldsExact": true,
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 leader juvenile leaf",
+      "points": 31,
+      "shapeKeys": 23
+    },
+    {
+      "actualLandingHashExact": true,
+      "actualNativeOrientationWitnessExact": true,
+      "actualNewNativePointFieldsExact": true,
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 leader terminal winter bud",
+      "points": 2,
+      "shapeKeys": 23
+    }
+  ],
+  "actualNativeSavedBarkFields": {
+    "Bark maturation span": {
+      "count": 221272,
+      "sha256": "8a7ce18381d45334f04a7c0bdc391a742a73d13c8d247e18c60d12dfb6fef415",
+      "valueRange": [
+        82.0,
+        139.0
+      ]
+    },
+    "Bark maturation starts at": {
+      "count": 221272,
+      "sha256": "d5445b4b48ac7cf3ec64be44de3fc8f87115d75050eb7d1416cd6f62d8dc5aa4",
+      "valueRange": [
+        25.0,
+        306.0
+      ]
+    },
+    "Bark root tissue weight": {
+      "count": 221272,
+      "sha256": "06f4d13ff1388b0f44614c1a506f4e111112cf1dfce594a52981895a3ed21cc9",
+      "valueRange": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "actualNativeWoodDeck": {
+    "allStoredCoordinateHashesExact": true,
+    "name": "Rooted perennial cambium; shared-vertex host collars",
+    "points": 221272,
+    "shapeKeys": 23
+  },
+  "actualNativeWoodPolygons": 205257,
+  "actualNativeWoodPoseCount": 23,
+  "actualNativeWoodVertices": 221272,
+  "actualRendered": false,
+  "actualRetainedSprayNativeDonors": {
+    "adult spray 0": [
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 10,
+        "faces": 612,
+        "points": 795
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 8,
+        "faces": 492,
+        "points": 639
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 6,
+        "faces": 372,
+        "points": 483
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 4,
+        "faces": 252,
+        "points": 327
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 2,
+        "faces": 132,
+        "points": 171
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 1,
+        "faces": 72,
+        "points": 93
+      }
+    ],
+    "adult spray 1": [
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 10,
+        "faces": 612,
+        "points": 795
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 8,
+        "faces": 492,
+        "points": 639
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 6,
+        "faces": 372,
+        "points": 483
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 4,
+        "faces": 252,
+        "points": 327
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 2,
+        "faces": 132,
+        "points": 171
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 1,
+        "faces": 72,
+        "points": 93
+      }
+    ],
+    "adult spray 2": [
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 10,
+        "faces": 612,
+        "points": 795
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 8,
+        "faces": 492,
+        "points": 639
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 6,
+        "faces": 372,
+        "points": 483
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 4,
+        "faces": 252,
+        "points": 327
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 2,
+        "faces": 132,
+        "points": 171
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 1,
+        "faces": 72,
+        "points": 93
+      }
+    ],
+    "adult spray 3": [
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 10,
+        "faces": 612,
+        "points": 795
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 8,
+        "faces": 492,
+        "points": 639
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 6,
+        "faces": 372,
+        "points": 483
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 4,
+        "faces": 252,
+        "points": 327
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 2,
+        "faces": 132,
+        "points": 171
+      },
+      {
+        "actualOriginalNestedFaceCoordinatesAltTintExact": true,
+        "count": 1,
+        "faces": 72,
+        "points": 93
+      }
+    ]
+  },
+  "actualSeasonalNativeInstanceFrames": [
+    {
+      "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+        "flower": 0.09182687019564109,
+        "fruit": 0.0,
+        "leaf": 0.32745130239437925
+      },
+      "actualExactRetainedSprayInstances": {},
+      "actualNativeCorollaFoldValues": {},
+      "actualNativeInstanceCounts": {
+        "flower": 240,
+        "fruit": 0,
+        "leaf": 24534
+      },
+      "actualSavedFieldScaleSquaredProxy": {
+        "flower": 0.09182686002821071,
+        "fruit": 0.0,
+        "leaf": 0.32745127966859383
+      },
+      "exactSourceProxyIfSampled": {
+        "flower": 0.0918268947805975,
+        "fruit": 0.0,
+        "leaf": 0.3274512825357146
+      },
+      "frame": 365,
+      "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+      "notRenderedPixels": true
+    },
+    {
+      "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+        "flower": 0.975811615124006,
+        "fruit": 0.0,
+        "leaf": 0.9824456461800977
+      },
+      "actualExactRetainedSprayInstances": {},
+      "actualNativeCorollaFoldValues": {},
+      "actualNativeInstanceCounts": {
+        "flower": 456,
+        "fruit": 0,
+        "leaf": 26955
+      },
+      "actualSavedFieldScaleSquaredProxy": {
+        "flower": 0.9758115697298554,
+        "fruit": 0.0,
+        "leaf": 0.9824455795987345
+      },
+      "exactSourceProxyIfSampled": {
+        "flower": 0.9758115702923993,
+        "fruit": 0.0,
+        "leaf": 0.9824455803703972
+      },
+      "frame": 385,
+      "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+      "notRenderedPixels": true
+    },
+    {
+      "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 0.20450583473157896,
+        "leaf": 1.0000000697237053
+      },
+      "actualExactRetainedSprayInstances": {
+        "adult spray 0": {
+          "actualMatchedLiveOriginalPoints": 6742,
+          "actualRetainedBladeCounts": {
+            "10": 6742
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.2191777518822265e-06
+        },
+        "adult spray 1": {
+          "actualMatchedLiveOriginalPoints": 6740,
+          "actualRetainedBladeCounts": {
+            "10": 6740
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.3460201557984065e-06
+        },
+        "adult spray 2": {
+          "actualMatchedLiveOriginalPoints": 6719,
+          "actualRetainedBladeCounts": {
+            "10": 6719
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.2640397572606604e-06
+        },
+        "adult spray 3": {
+          "actualMatchedLiveOriginalPoints": 6754,
+          "actualRetainedBladeCounts": {
+            "10": 6754
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.1646180725461073e-06
+        }
+      },
+      "actualNativeCorollaFoldValues": {},
+      "actualNativeInstanceCounts": {
+        "flower": 0,
+        "fruit": 228,
+        "leaf": 26955
+      },
+      "actualSavedFieldScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 0.2045058226119472,
+        "leaf": 1.0
+      },
+      "exactSourceProxyIfSampled": {
+        "flower": 0.0,
+        "fruit": 0.20450583413019113,
+        "leaf": 1.0
+      },
+      "frame": 470,
+      "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+      "notRenderedPixels": true
+    },
+    {
+      "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 0.9950017172661619,
+        "leaf": 1.000000066953994
+      },
+      "actualExactRetainedSprayInstances": {
+        "adult spray 0": {
+          "actualMatchedLiveOriginalPoints": 6742,
+          "actualRetainedBladeCounts": {
+            "1": 156,
+            "2": 123,
+            "4": 175,
+            "6": 185,
+            "8": 170,
+            "10": 5933
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.1020644111544287e-06
+        },
+        "adult spray 1": {
+          "actualMatchedLiveOriginalPoints": 6740,
+          "actualRetainedBladeCounts": {
+            "1": 155,
+            "2": 122,
+            "4": 162,
+            "6": 185,
+            "8": 187,
+            "10": 5929
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.1665364120803257e-06
+        },
+        "adult spray 2": {
+          "actualMatchedLiveOriginalPoints": 6719,
+          "actualRetainedBladeCounts": {
+            "1": 141,
+            "2": 111,
+            "4": 159,
+            "6": 183,
+            "8": 228,
+            "10": 5897
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.1921183449990242e-06
+        },
+        "adult spray 3": {
+          "actualMatchedLiveOriginalPoints": 6754,
+          "actualRetainedBladeCounts": {
+            "1": 148,
+            "2": 113,
+            "4": 174,
+            "6": 182,
+            "8": 211,
+            "10": 5926
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.0911327603265537e-06
+        }
+      },
+      "actualNativeCorollaFoldValues": {},
+      "actualNativeInstanceCounts": {
+        "flower": 0,
+        "fruit": 228,
+        "leaf": 26955
+      },
+      "actualSavedFieldScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 0.9950016446305244,
+        "leaf": 0.9338204240609485
+      },
+      "exactSourceProxyIfSampled": null,
+      "frame": 548,
+      "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+      "notRenderedPixels": true
+    },
+    {
+      "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 0.9999885968167351,
+        "leaf": 0.9399719555702288
+      },
+      "actualExactRetainedSprayInstances": {
+        "adult spray 0": {
+          "actualMatchedLiveOriginalPoints": 6321,
+          "actualRetainedBladeCounts": {
+            "1": 753,
+            "2": 196,
+            "4": 205,
+            "6": 168,
+            "8": 212,
+            "10": 4787
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.0236728910628783e-06
+        },
+        "adult spray 1": {
+          "actualMatchedLiveOriginalPoints": 6338,
+          "actualRetainedBladeCounts": {
+            "1": 774,
+            "2": 189,
+            "4": 223,
+            "6": 200,
+            "8": 209,
+            "10": 4743
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.072427649661163e-06
+        },
+        "adult spray 2": {
+          "actualMatchedLiveOriginalPoints": 6322,
+          "actualRetainedBladeCounts": {
+            "1": 762,
+            "2": 195,
+            "4": 200,
+            "6": 223,
+            "8": 230,
+            "10": 4712
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.0177870854531873e-06
+        },
+        "adult spray 3": {
+          "actualMatchedLiveOriginalPoints": 6335,
+          "actualRetainedBladeCounts": {
+            "1": 759,
+            "2": 193,
+            "4": 213,
+            "6": 205,
+            "8": 205,
+            "10": 4760
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.024291637854972e-06
+        }
+      },
+      "actualNativeCorollaFoldValues": {},
+      "actualNativeInstanceCounts": {
+        "flower": 0,
+        "fruit": 228,
+        "leaf": 25316
+      },
+      "actualSavedFieldScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 0.9999885230904761,
+        "leaf": 0.7709283930723563
+      },
+      "exactSourceProxyIfSampled": {
+        "flower": 0.0,
+        "fruit": 0.9999885235244423,
+        "leaf": 0.7709283934647633
+      },
+      "frame": 560,
+      "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+      "notRenderedPixels": true
+    },
+    {
+      "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 1.0000000668645042,
+        "leaf": 0.6113006035089829
+      },
+      "actualExactRetainedSprayInstances": {
+        "adult spray 0": {
+          "actualMatchedLiveOriginalPoints": 4119,
+          "actualRetainedBladeCounts": {
+            "1": 791,
+            "2": 184,
+            "4": 215,
+            "6": 174,
+            "8": 236,
+            "10": 2519
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.0416575617117544e-06
+        },
+        "adult spray 1": {
+          "actualMatchedLiveOriginalPoints": 4119,
+          "actualRetainedBladeCounts": {
+            "1": 755,
+            "2": 209,
+            "4": 206,
+            "6": 206,
+            "8": 224,
+            "10": 2519
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.0231531595846425e-06
+        },
+        "adult spray 2": {
+          "actualMatchedLiveOriginalPoints": 4070,
+          "actualRetainedBladeCounts": {
+            "1": 832,
+            "2": 190,
+            "4": 212,
+            "6": 168,
+            "8": 205,
+            "10": 2463
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.0434838070861001e-06
+        },
+        "adult spray 3": {
+          "actualMatchedLiveOriginalPoints": 4143,
+          "actualRetainedBladeCounts": {
+            "1": 776,
+            "2": 181,
+            "4": 205,
+            "6": 205,
+            "8": 202,
+            "10": 2574
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.0242830010643459e-06
+        }
+      },
+      "actualNativeCorollaFoldValues": {},
+      "actualNativeInstanceCounts": {
+        "flower": 0,
+        "fruit": 228,
+        "leaf": 16451
+      },
+      "actualSavedFieldScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 1.0,
+        "leaf": 0.4390849820675636
+      },
+      "exactSourceProxyIfSampled": {
+        "flower": 0.0,
+        "fruit": 1.0,
+        "leaf": 0.4390849794691915
+      },
+      "frame": 583,
+      "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+      "notRenderedPixels": true
+    },
+    {
+      "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 1.0000000665594933,
+        "leaf": 0.14848493377548397
+      },
+      "actualExactRetainedSprayInstances": {
+        "adult spray 0": {
+          "actualMatchedLiveOriginalPoints": 957,
+          "actualRetainedBladeCounts": {
+            "1": 764,
+            "2": 110,
+            "4": 50,
+            "6": 15,
+            "8": 1,
+            "10": 17
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.1159442836539636e-06
+        },
+        "adult spray 1": {
+          "actualMatchedLiveOriginalPoints": 1018,
+          "actualRetainedBladeCounts": {
+            "1": 781,
+            "2": 103,
+            "4": 43,
+            "6": 11,
+            "10": 80
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.0526503160212996e-06
+        },
+        "adult spray 2": {
+          "actualMatchedLiveOriginalPoints": 968,
+          "actualRetainedBladeCounts": {
+            "1": 778,
+            "2": 109,
+            "4": 49,
+            "6": 14,
+            "10": 18
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.1763331993898017e-06
+        },
+        "adult spray 3": {
+          "actualMatchedLiveOriginalPoints": 1033,
+          "actualRetainedBladeCounts": {
+            "1": 793,
+            "2": 98,
+            "4": 39,
+            "6": 16,
+            "8": 1,
+            "10": 86
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 1.1023211078862356e-06
+        }
+      },
+      "actualNativeCorollaFoldValues": {},
+      "actualNativeInstanceCounts": {
+        "flower": 0,
+        "fruit": 228,
+        "leaf": 3976
+      },
+      "actualSavedFieldScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 1.0,
+        "leaf": 0.0182769222402422
+      },
+      "exactSourceProxyIfSampled": null,
+      "frame": 615,
+      "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+      "notRenderedPixels": true
+    },
+    {
+      "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 0.0,
+        "leaf": 0.007236839515263139
+      },
+      "actualExactRetainedSprayInstances": {
+        "adult spray 0": {
+          "actualMatchedLiveOriginalPoints": 17,
+          "actualRetainedBladeCounts": {
+            "10": 17
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 5.276726313096716e-07
+        },
+        "adult spray 1": {
+          "actualMatchedLiveOriginalPoints": 80,
+          "actualRetainedBladeCounts": {
+            "10": 80
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 5.101543912923926e-07
+        },
+        "adult spray 2": {
+          "actualMatchedLiveOriginalPoints": 18,
+          "actualRetainedBladeCounts": {
+            "10": 18
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 5.555463046550504e-07
+        },
+        "adult spray 3": {
+          "actualMatchedLiveOriginalPoints": 86,
+          "actualRetainedBladeCounts": {
+            "10": 86
+          },
+          "actualUniqueCorrectScaleAndDonor": true,
+          "actualWorldTranslationMaxErrorM": 6.304748428833549e-07
+        }
+      },
+      "actualNativeCorollaFoldValues": {},
+      "actualNativeInstanceCounts": {
+        "flower": 0,
+        "fruit": 0,
+        "leaf": 201
+      },
+      "actualSavedFieldScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 0.0,
+        "leaf": 0.007236839076398441
+      },
+      "exactSourceProxyIfSampled": {
+        "flower": 0.0,
+        "fruit": 0.0,
+        "leaf": 0.0072368390522926625
+      },
+      "frame": 651,
+      "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+      "notRenderedPixels": true
+    }
+  ],
+  "allOriginalAndNewNativeStoredPoseFieldsExact": true,
+  "decodedNeutralRawSHA256": "50ba4e01a5da85f1144ea8df927be686654b5d77fd1eb494a9e0da154cd9e6f9",
+  "edition": "revision-c2-5-1-open-lamina",
+  "expectedStockProofSHA256": "5dcd152dd4d30cc853112437845bdbbbca77a69d91cc59e0c2c600d88ad75dc8",
+  "kind": "inspect",
+  "nativeLoaded": true,
+  "processRSSPeakKiB": 615144,
+  "sourceBytes": 58056180,
+  "sourceSHA256": "1858eb36be8ba20019ec936afd24c0f2cfbf7fc221187dedf4003821fbca4a18",
+  "sourceUnchanged": true,
+  "species": "copper-beech",
+  "wallSeconds": 16.765
+}

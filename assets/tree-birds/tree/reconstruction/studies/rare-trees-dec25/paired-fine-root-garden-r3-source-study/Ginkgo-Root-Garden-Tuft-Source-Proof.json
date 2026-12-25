@@ -1,0 +1,875 @@
+{
+  "actual_root_contact": {
+    "contacted_actual_curved_and_wind_envelopes": 131,
+    "covered_adult": 115,
+    "covered_first_key": 0,
+    "near_blades": 2681,
+    "scope": "Conservative actual curved blade envelope plus full original source wind projected contact with real above-grade root triangles across all original structural source keys. Might suppress some blades that would not physically collide; not a continuous 3D swept-volume or native beauty guarantee.",
+    "source_contact_ends_sha256": "cf86de513554f6b0e150e19cdb337716413705e211d9421147b7f612d56e71b7",
+    "source_contact_samples": [
+      {
+        "age": 0,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.019,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.038,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.0605,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.083,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.10650000000000001,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.13,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.155,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.18,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.208,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.236,
+        "covered_actual_curved_and_wind_envelopes": 1
+      },
+      {
+        "age": 0.263,
+        "covered_actual_curved_and_wind_envelopes": 1
+      },
+      {
+        "age": 0.29,
+        "covered_actual_curved_and_wind_envelopes": 2
+      },
+      {
+        "age": 0.3175,
+        "covered_actual_curved_and_wind_envelopes": 4
+      },
+      {
+        "age": 0.345,
+        "covered_actual_curved_and_wind_envelopes": 6
+      },
+      {
+        "age": 0.3745,
+        "covered_actual_curved_and_wind_envelopes": 8
+      },
+      {
+        "age": 0.404,
+        "covered_actual_curved_and_wind_envelopes": 8
+      },
+      {
+        "age": 0.43200000000000005,
+        "covered_actual_curved_and_wind_envelopes": 10
+      },
+      {
+        "age": 0.46,
+        "covered_actual_curved_and_wind_envelopes": 13
+      },
+      {
+        "age": 0.488,
+        "covered_actual_curved_and_wind_envelopes": 23
+      },
+      {
+        "age": 0.516,
+        "covered_actual_curved_and_wind_envelopes": 32
+      },
+      {
+        "age": 0.546,
+        "covered_actual_curved_and_wind_envelopes": 44
+      },
+      {
+        "age": 0.576,
+        "covered_actual_curved_and_wind_envelopes": 49
+      },
+      {
+        "age": 0.6054999999999999,
+        "covered_actual_curved_and_wind_envelopes": 55
+      },
+      {
+        "age": 0.635,
+        "covered_actual_curved_and_wind_envelopes": 66
+      },
+      {
+        "age": 0.663,
+        "covered_actual_curved_and_wind_envelopes": 78
+      },
+      {
+        "age": 0.691,
+        "covered_actual_curved_and_wind_envelopes": 94
+      },
+      {
+        "age": 0.7195,
+        "covered_actual_curved_and_wind_envelopes": 101
+      },
+      {
+        "age": 0.748,
+        "covered_actual_curved_and_wind_envelopes": 101
+      },
+      {
+        "age": 0.7775000000000001,
+        "covered_actual_curved_and_wind_envelopes": 110
+      },
+      {
+        "age": 0.807,
+        "covered_actual_curved_and_wind_envelopes": 112
+      },
+      {
+        "age": 0.8335,
+        "covered_actual_curved_and_wind_envelopes": 115
+      },
+      {
+        "age": 0.86,
+        "covered_actual_curved_and_wind_envelopes": 117
+      },
+      {
+        "age": 0.883,
+        "covered_actual_curved_and_wind_envelopes": 115
+      },
+      {
+        "age": 0.906,
+        "covered_actual_curved_and_wind_envelopes": 114
+      },
+      {
+        "age": 0.9305,
+        "covered_actual_curved_and_wind_envelopes": 113
+      },
+      {
+        "age": 0.955,
+        "covered_actual_curved_and_wind_envelopes": 114
+      },
+      {
+        "age": 0.9775,
+        "covered_actual_curved_and_wind_envelopes": 114
+      },
+      {
+        "age": 1,
+        "covered_actual_curved_and_wind_envelopes": 115
+      }
+    ],
+    "source_envelope_sha256": "d6355144382a810b6790c4f0a795c014cf143429e74120764598874a50bf81ca",
+    "withdraw_before_first_sampled_contact": true
+  },
+  "actual_root_r3_key_hashes": {
+    "0": "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c",
+    "1": "c69075a46405a0d253f627a54dfb30757aab6050832d7fe1bd57fe3874604c7a",
+    "0.038": "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+    "0.083": "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+    "0.13": "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083",
+    "0.18": "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+    "0.236": "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca",
+    "0.29": "fd30f574c018c0f69e7e4a8c7d25585957f8df4cc2dbc3324916092aa2b2f62d",
+    "0.345": "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+    "0.404": "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+    "0.46": "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+    "0.516": "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+    "0.576": "3f50380e2bdea6a1964e6eac00a5a0b7522ea081105688b6fe83db7913ee5868",
+    "0.635": "1a4102fd5c8e8b7fd9ab8b03f0935ef45504b81bb8e70ff8f23f86a6cee340b2",
+    "0.691": "27e291c7bd7e6ff0157e040fded577891d5762f30392ee602d4be6a3bc40cf7d",
+    "0.748": "a1f5f68359c3cf3501002adfa2e202ced9f83e7b35b8ce3665c7a59da39fe5d2",
+    "0.807": "ef77cd72b48d47cdfee106c17e4a3a176e8511e617b1c21ad5352725c0d9744f",
+    "0.86": "0f6b77fc7457d70026b50b05e8883e0f2cdc503f0f2861994fab8d3279b1f782",
+    "0.906": "23d2b75df2897ab3e5c8db7ea900aebb618280e1bc983a0ded161c8334b642b1",
+    "0.955": "c873b2a501bbd51a707551ddb1d544bb7c6183f82a2daaabb00c75a7b7eaba4e"
+  },
+  "affected_new_basal_blades": 31,
+  "affected_original_blades": 100,
+  "exact_contact_end_records": [
+    [
+      26,
+      0,
+      0.663
+    ],
+    [
+      26,
+      1,
+      0.6054999999999999
+    ],
+    [
+      26,
+      2,
+      0.576
+    ],
+    [
+      83,
+      1,
+      0.7775000000000001
+    ],
+    [
+      98,
+      0,
+      0.6054999999999999
+    ],
+    [
+      98,
+      1,
+      0.635
+    ],
+    [
+      98,
+      2,
+      0.635
+    ],
+    [
+      132,
+      0,
+      0.748
+    ],
+    [
+      132,
+      1,
+      0.748
+    ],
+    [
+      132,
+      2,
+      0.7195
+    ],
+    [
+      215,
+      0,
+      0.691
+    ],
+    [
+      215,
+      1,
+      0.576
+    ],
+    [
+      215,
+      2,
+      0.576
+    ],
+    [
+      253,
+      0,
+      0.748
+    ],
+    [
+      253,
+      1,
+      0.7195
+    ],
+    [
+      253,
+      2,
+      0.807
+    ],
+    [
+      272,
+      0,
+      0.576
+    ],
+    [
+      272,
+      1,
+      0.404
+    ],
+    [
+      272,
+      2,
+      0.404
+    ],
+    [
+      315,
+      0,
+      0.516
+    ],
+    [
+      315,
+      1,
+      0.516
+    ],
+    [
+      315,
+      2,
+      0.546
+    ],
+    [
+      330,
+      0,
+      0.6054999999999999
+    ],
+    [
+      330,
+      1,
+      0.6054999999999999
+    ],
+    [
+      330,
+      2,
+      0.6054999999999999
+    ],
+    [
+      395,
+      0,
+      0.635
+    ],
+    [
+      418,
+      0,
+      0.43200000000000005
+    ],
+    [
+      418,
+      1,
+      0.488
+    ],
+    [
+      418,
+      2,
+      0.488
+    ],
+    [
+      431,
+      0,
+      0.6054999999999999
+    ],
+    [
+      431,
+      1,
+      0.6054999999999999
+    ],
+    [
+      431,
+      2,
+      0.6054999999999999
+    ],
+    [
+      481,
+      0,
+      0.3175
+    ],
+    [
+      481,
+      1,
+      0.345
+    ],
+    [
+      481,
+      2,
+      0.3175
+    ],
+    [
+      483,
+      0,
+      0.691
+    ],
+    [
+      483,
+      1,
+      0.7195
+    ],
+    [
+      483,
+      2,
+      0.7195
+    ],
+    [
+      532,
+      1,
+      0.748
+    ],
+    [
+      532,
+      2,
+      0.807
+    ],
+    [
+      547,
+      0,
+      0.86
+    ],
+    [
+      547,
+      1,
+      0.691
+    ],
+    [
+      547,
+      2,
+      0.807
+    ],
+    [
+      624,
+      0,
+      0.663
+    ],
+    [
+      624,
+      1,
+      0.663
+    ],
+    [
+      624,
+      2,
+      0.663
+    ],
+    [
+      632,
+      0,
+      0.8335
+    ],
+    [
+      632,
+      1,
+      0.748
+    ],
+    [
+      632,
+      2,
+      0.7775000000000001
+    ],
+    [
+      656,
+      0,
+      0.46
+    ],
+    [
+      656,
+      1,
+      0.46
+    ],
+    [
+      656,
+      2,
+      0.46
+    ],
+    [
+      682,
+      0,
+      0.635
+    ],
+    [
+      682,
+      1,
+      0.663
+    ],
+    [
+      682,
+      2,
+      0.663
+    ],
+    [
+      771,
+      0,
+      0.663
+    ],
+    [
+      771,
+      1,
+      0.635
+    ],
+    [
+      771,
+      2,
+      0.635
+    ],
+    [
+      789,
+      0,
+      0.691
+    ],
+    [
+      789,
+      2,
+      0.576
+    ],
+    [
+      802,
+      0,
+      0.691
+    ],
+    [
+      802,
+      1,
+      0.635
+    ],
+    [
+      802,
+      2,
+      0.6054999999999999
+    ],
+    [
+      806,
+      0,
+      0.46
+    ],
+    [
+      806,
+      1,
+      0.516
+    ],
+    [
+      806,
+      2,
+      0.546
+    ],
+    [
+      932,
+      0,
+      0.516
+    ],
+    [
+      932,
+      1,
+      0.748
+    ],
+    [
+      932,
+      2,
+      0.576
+    ],
+    [
+      1054,
+      0,
+      0.46
+    ],
+    [
+      1054,
+      1,
+      0.488
+    ],
+    [
+      1054,
+      2,
+      0.488
+    ],
+    [
+      1114,
+      0,
+      0.691
+    ],
+    [
+      1114,
+      1,
+      0.691
+    ],
+    [
+      1114,
+      2,
+      0.691
+    ],
+    [
+      1133,
+      0,
+      0.488
+    ],
+    [
+      1133,
+      1,
+      0.546
+    ],
+    [
+      1133,
+      2,
+      0.46
+    ],
+    [
+      1210,
+      0,
+      0.663
+    ],
+    [
+      1210,
+      1,
+      0.635
+    ],
+    [
+      1210,
+      2,
+      0.635
+    ],
+    [
+      1213,
+      0,
+      0.663
+    ],
+    [
+      1213,
+      1,
+      0.663
+    ],
+    [
+      1213,
+      2,
+      0.46
+    ],
+    [
+      1254,
+      0,
+      0.263
+    ],
+    [
+      1254,
+      1,
+      0.208
+    ],
+    [
+      1254,
+      2,
+      0.29
+    ],
+    [
+      1261,
+      0,
+      0.807
+    ],
+    [
+      1261,
+      1,
+      0.9775
+    ],
+    [
+      1372,
+      1,
+      0.663
+    ],
+    [
+      1536,
+      0,
+      0.546
+    ],
+    [
+      1536,
+      1,
+      0.516
+    ],
+    [
+      1536,
+      2,
+      0.516
+    ],
+    [
+      2322,
+      2,
+      0.9305
+    ],
+    [
+      3343,
+      0,
+      0.46
+    ],
+    [
+      3343,
+      1,
+      0.46
+    ],
+    [
+      3343,
+      2,
+      0.46
+    ],
+    [
+      4739,
+      0,
+      0.488
+    ],
+    [
+      4739,
+      1,
+      0.488
+    ],
+    [
+      4739,
+      2,
+      0.43200000000000005
+    ],
+    [
+      98,
+      3,
+      0.6054999999999999
+    ],
+    [
+      98,
+      4,
+      0.663
+    ],
+    [
+      215,
+      3,
+      0.663
+    ],
+    [
+      253,
+      3,
+      0.7775000000000001
+    ],
+    [
+      253,
+      4,
+      0.748
+    ],
+    [
+      315,
+      3,
+      0.488
+    ],
+    [
+      418,
+      3,
+      0.43200000000000005
+    ],
+    [
+      418,
+      4,
+      0.516
+    ],
+    [
+      481,
+      3,
+      0.29
+    ],
+    [
+      481,
+      4,
+      0.345
+    ],
+    [
+      547,
+      3,
+      0.691
+    ],
+    [
+      624,
+      3,
+      0.663
+    ],
+    [
+      624,
+      4,
+      0.635
+    ],
+    [
+      682,
+      3,
+      0.663
+    ],
+    [
+      682,
+      4,
+      0.663
+    ],
+    [
+      771,
+      3,
+      0.635
+    ],
+    [
+      789,
+      3,
+      0.663
+    ],
+    [
+      802,
+      3,
+      0.635
+    ],
+    [
+      802,
+      4,
+      0.663
+    ],
+    [
+      806,
+      3,
+      0.516
+    ],
+    [
+      806,
+      4,
+      0.488
+    ],
+    [
+      932,
+      3,
+      0.6054999999999999
+    ],
+    [
+      932,
+      4,
+      0.748
+    ],
+    [
+      1213,
+      3,
+      0.663
+    ],
+    [
+      1213,
+      4,
+      0.635
+    ],
+    [
+      1213,
+      5,
+      0.748
+    ],
+    [
+      1536,
+      3,
+      0.546
+    ],
+    [
+      1536,
+      4,
+      0.516
+    ],
+    [
+      1536,
+      5,
+      0.516
+    ],
+    [
+      3343,
+      3,
+      0.488
+    ],
+    [
+      3343,
+      4,
+      0.46
+    ]
+  ],
+  "mesh_witness": {
+    "exact_old_far_vertices": 47070,
+    "exact_old_far_vertices_sha256": "badba7187e055685585758a6c43bb7ef9c29e81e4410fd7652be3967e11a3341",
+    "face_sizes_sha256": "287bc2183e54ca8bfaad25fdf3612cd76ed8c0198e0ac22bbab69ebcf103e14a",
+    "faces": 56362,
+    "faces_flat_sha256": "3e6328c475d725d1b3f68247965510d6c31444ec544de06eaa807fce5b83bc65",
+    "fade_sha256": "f706e45a450615c7ba741b20d71558df00e1b1aaefe0d3638beebbe022c7bb9f",
+    "origin_sha256": "687102e9fdea79de8232b433bd935c597247b581c06eb6e24a17fa2f88dee5b4",
+    "roles_sha256": "d302dcd65e81b59383de2cc56c48abcdb43f30413c2f0ca271b244198ef8cbf8",
+    "smooth_sha256": "48f19086b3c24d9429f5c6d918b5a9ccb38f99d6ff95331926542bf8ee8dd77e",
+    "vertices": 106052,
+    "vertices_sha256": "9b7f1143c726907b06ce71b26f5883091c9ab58c87040fc625d9c561f393af51"
+  },
+  "original_actual_r2_master_sha256": "52144e8ce9ed117a9af3d5933e66634064a26b3fc2fc84b3cd42dbbf993965f9",
+  "schema": "anuxeve.rare-trees.grounded-root-r3-tuft-source-proof.v1",
+  "scope": "Actual r2 source key bytes independently authenticated; proposed r3 root geometry exactly matches prior sampled source gate. Source contact envelope and curved blade geometry only, no native author or visual proof. Original far geometry/IDs exact; no ground geometry move.",
+  "seconds": 6.771870351003599,
+  "species": "ginkgo",
+  "tuft_source": {
+    "final_near_blades": 2681,
+    "new_near_basal_leaves": 623,
+    "original_near_blades": 2058,
+    "original_rows": 11472
+  }
+}

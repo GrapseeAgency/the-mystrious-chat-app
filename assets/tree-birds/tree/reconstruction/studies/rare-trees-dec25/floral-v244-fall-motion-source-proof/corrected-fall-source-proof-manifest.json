@@ -1,0 +1,14 @@
+{
+  "scope": "Pure corrected actual prior-native source handoff/landing proof, not new native author or independent reopen. Exact V244 fall source functions, existing terrain and corrected per-visible-frame source support. All previous files native/source preserved.",
+  "previous_candidate_manifest_sha256": "238bf106b233637be2ec167db721bd09f45f7736d60c39fa1dfab901c1f4f153",
+  "files": {
+    "audit_corrected_source_fall.py": {
+      "bytes": 9327,
+      "sha256": "f20eb1a9f88d14fe992dd9f9e5d9e928205b887de30a476dcd9773a46c10aa40"
+    },
+    "corrected-physical-source-fall-proof.json": {
+      "bytes": 126350,
+      "sha256": "286a1f43e7a2af9a3f39094a4abed4a8d07297de1754a7b732b5a2828cbb7751"
+    }
+  }
+}

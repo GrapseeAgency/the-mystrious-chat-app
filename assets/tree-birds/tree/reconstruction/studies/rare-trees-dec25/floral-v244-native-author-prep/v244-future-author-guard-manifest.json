@@ -1,0 +1,36 @@
+{
+  "scope": "Future root-only native author exact guard prepared, not run. One species and fresh exact author output/state only per distinct permit. No reopen/render, no old failed job retry, no native resource/cap change, no binary transfer.",
+  "current_native_author_executed": false,
+  "previous_supervisor_exact_sha256": "53280e263129b379a89d5cfed1466a7a8a525aad515043c015a3da5f12e9d59d",
+  "native_supervisor_worker_no_net_resource_and_process_body_byte_identical": true,
+  "source_pin_count": 66,
+  "source_pin_read_only_local_preflight": true,
+  "exact_runtime_source_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "exact_bounds": {
+    "cpus": 2,
+    "address_space_bytes": 6442450944,
+    "file_cap_bytes": 100663296,
+    "rss_cap_kib": 2867200,
+    "host_floor_kib": 4718592,
+    "initial_host_floor_kib": 6291456,
+    "author_wall_seconds": 240,
+    "blocked_network_syscalls": 21,
+    "socket_eperm_proofs": 3
+  },
+  "permits": {
+    "camellia-japonica": "ROOT_COORDINATED_FLORAL_V244_CAMELLIA_AUTHOR_ONLY",
+    "rhododendron-arboreum": "ROOT_COORDINATED_FLORAL_V244_RHODODENDRON_AUTHOR_ONLY"
+  },
+  "output_suffix": "native-v244-limit-surface-author",
+  "state_suffix": "native-v244-limit-surface-author-state",
+  "files": {
+    "guard_v244_author_only.py": {
+      "bytes": 23935,
+      "sha256": "769d82c335dd24c7d4ebf2d262ec1a973e5eef60ad2f69a67596aba6b483ca89"
+    },
+    "prepare_guard_source.py": {
+      "bytes": 11079,
+      "sha256": "0357c2a5618a572582cdd219322cdb247201578b643968de43ac1dbca640a00e"
+    }
+  }
+}

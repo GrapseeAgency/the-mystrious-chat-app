@@ -1,0 +1,946 @@
+{
+  "species": "sweetgum",
+  "actual_key_read": [
+    {
+      "actual_exact_key_sha256s": [
+        "71e4caad16cded1e39efa323285481c8c1c46f2b372703a69ea5f8335f1aa033",
+        "01b353ede7cb1ccf8fc80d8bb9030bc949003f82e2faa177edeedfd8dd7fa2f8",
+        "bac1802b844a95cc1d80016baee00ea04c86ab4d413a38fa208568c8f3d31d90",
+        "311e15d00d7725282eb9421fbd04e1feadc0fca22919c34a203239de5e7899bd",
+        "57a3d7dcbe886399f4cece2d96e0f5eb1d240d238e1eafe5038ec41ac722ff91",
+        "e89fa3f17df6585313b12247888399baa022af8b3b3a20fc063a881755c64da9",
+        "012747ecc8c981dd50f37d064881281d0f8bd92c259b3d33c917f4a2e50d6376",
+        "33009bfb645a4b13d1c85e158cd478b79dfc207c474eacf596e9870a2203e1e4",
+        "0c6ccae21f83b68ee03ebb800b16e6064758a74d14b7b382e9af1c122b9f9412"
+      ],
+      "block_header_counts": 36461,
+      "native_frames_decoded": 87,
+      "requested_keys": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "scope": "Exact SHA-pinned compressed native master, selective addressed key payloads independently stock hash matched. No full decoded stream claim.",
+      "source_compressed_sha256": "138769f31816ac302cf11a188a713d5459dd159b7524ad92fbef7e046af8cf01",
+      "total_native_frames": 164
+    },
+    {
+      "actual_exact_key_sha256s": [
+        "0c6ccae21f83b68ee03ebb800b16e6064758a74d14b7b382e9af1c122b9f9412",
+        "a1597750ed1c384701e2f8969c1990e23088ee61b685c47f4fc3dcf3053ef82a",
+        "f8fe71766233b70ff13c6dac1d52c3c907ca65cf5280ca95a276e0adf8956a5e",
+        "c849fe987255cf065a7f5afc5af84479ef54a30fe99a6f6d7d8d0721ca4d316c",
+        "7112dd42b049e3b4d39fd574531fc4759ac307d8f85af10db713eaa872c9c00d",
+        "fdb024acab9a1ac9d8be4009ce2ad21747bbeae0df72971e68cde8cf549a5a56",
+        "d92fcb11ae5847ced6c432af1ba32a9f37fd8e0b123616c32e6afd8d0a9c2dcd"
+      ],
+      "block_header_counts": 36461,
+      "native_frames_decoded": 79,
+      "requested_keys": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "scope": "Exact SHA-pinned compressed native master, selective addressed key payloads independently stock hash matched. No full decoded stream claim.",
+      "source_compressed_sha256": "138769f31816ac302cf11a188a713d5459dd159b7524ad92fbef7e046af8cf01",
+      "total_native_frames": 164
+    },
+    {
+      "actual_exact_key_sha256s": [
+        "d92fcb11ae5847ced6c432af1ba32a9f37fd8e0b123616c32e6afd8d0a9c2dcd",
+        "f79da8e8a68cba8cc5830763d1017178539342201434c3be391b78a82bbf1add",
+        "aa53d9e34b45dcdbf85fd0e8fa4bb356f42211a4d7b772924866d225a157a6b5"
+      ],
+      "block_header_counts": 36461,
+      "native_frames_decoded": 63,
+      "requested_keys": [
+        14,
+        15,
+        16
+      ],
+      "scope": "Exact SHA-pinned compressed native master, selective addressed key payloads independently stock hash matched. No full decoded stream claim.",
+      "source_compressed_sha256": "138769f31816ac302cf11a188a713d5459dd159b7524ad92fbef7e046af8cf01",
+      "total_native_frames": 164
+    },
+    {
+      "actual_exact_key_sha256s": [
+        "aa53d9e34b45dcdbf85fd0e8fa4bb356f42211a4d7b772924866d225a157a6b5",
+        "d16d05a0a066dceaba37e2c4f3321257e29f6e89f4595ce49fb81703c4961f97",
+        "3d4d8bffa95dc0b8b12f1747436567adf1ec526195a6da747dd7ccd85e958abc",
+        "6d61fcfd75418e23abe1ff461b86313f2226460a8befdbe0b95ab2d58518da56"
+      ],
+      "block_header_counts": 36461,
+      "native_frames_decoded": 67,
+      "requested_keys": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "scope": "Exact SHA-pinned compressed native master, selective addressed key payloads independently stock hash matched. No full decoded stream claim.",
+      "source_compressed_sha256": "138769f31816ac302cf11a188a713d5459dd159b7524ad92fbef7e046af8cf01",
+      "total_native_frames": 164
+    }
+  ],
+  "same_exact_original_full_local_triangles": 3758,
+  "exact_original_exhaustive_gate_equivalent_adult": true,
+  "all_saved_and_midpoint_witnesses": [
+    {
+      "age": 0,
+      "changed_vertices": 0,
+      "label": "saved_key",
+      "new_crossings": null,
+      "new_sha": "71e4caad16cded1e39efa323285481c8c1c46f2b372703a69ea5f8335f1aa033",
+      "old_crossings": null,
+      "old_new_suspended": [
+        16,
+        16
+      ],
+      "old_sha": "71e4caad16cded1e39efa323285481c8c1c46f2b372703a69ea5f8335f1aa033"
+    },
+    {
+      "age": 0.038,
+      "changed_vertices": 0,
+      "label": "saved_key",
+      "new_crossings": null,
+      "new_sha": "01b353ede7cb1ccf8fc80d8bb9030bc949003f82e2faa177edeedfd8dd7fa2f8",
+      "old_crossings": null,
+      "old_new_suspended": [
+        17,
+        17
+      ],
+      "old_sha": "01b353ede7cb1ccf8fc80d8bb9030bc949003f82e2faa177edeedfd8dd7fa2f8"
+    },
+    {
+      "age": 0.083,
+      "changed_vertices": 0,
+      "label": "saved_key",
+      "new_crossings": null,
+      "new_sha": "bac1802b844a95cc1d80016baee00ea04c86ab4d413a38fa208568c8f3d31d90",
+      "old_crossings": null,
+      "old_new_suspended": [
+        25,
+        25
+      ],
+      "old_sha": "bac1802b844a95cc1d80016baee00ea04c86ab4d413a38fa208568c8f3d31d90"
+    },
+    {
+      "age": 0.13,
+      "changed_vertices": 0,
+      "label": "saved_key",
+      "new_crossings": null,
+      "new_sha": "311e15d00d7725282eb9421fbd04e1feadc0fca22919c34a203239de5e7899bd",
+      "old_crossings": null,
+      "old_new_suspended": [
+        3,
+        3
+      ],
+      "old_sha": "311e15d00d7725282eb9421fbd04e1feadc0fca22919c34a203239de5e7899bd"
+    },
+    {
+      "age": 0.18,
+      "changed_vertices": 0,
+      "label": "saved_key",
+      "new_crossings": null,
+      "new_sha": "57a3d7dcbe886399f4cece2d96e0f5eb1d240d238e1eafe5038ec41ac722ff91",
+      "old_crossings": null,
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "57a3d7dcbe886399f4cece2d96e0f5eb1d240d238e1eafe5038ec41ac722ff91"
+    },
+    {
+      "age": 0.236,
+      "changed_vertices": 0,
+      "label": "saved_key",
+      "new_crossings": null,
+      "new_sha": "e89fa3f17df6585313b12247888399baa022af8b3b3a20fc063a881755c64da9",
+      "old_crossings": null,
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "e89fa3f17df6585313b12247888399baa022af8b3b3a20fc063a881755c64da9"
+    },
+    {
+      "age": 0.29,
+      "changed_vertices": 1264,
+      "label": "saved_key",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 6563,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "4bcb4209d1383ab5e295fe1c55dd3d8e432185b0adfb132eeb74c0661835f867",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 6513,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "012747ecc8c981dd50f37d064881281d0f8bd92c259b3d33c917f4a2e50d6376"
+    },
+    {
+      "age": 0.345,
+      "changed_vertices": 933,
+      "label": "saved_key",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 6480,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "8f02affefa8bcaa550ae7e938c2654527c6a70cd221d6364fdf15215d4c7cfac",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 6419,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "33009bfb645a4b13d1c85e158cd478b79dfc207c474eacf596e9870a2203e1e4"
+    },
+    {
+      "age": 0.404,
+      "changed_vertices": 610,
+      "label": "saved_key",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 6513,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "35c1278b47f92c799eaa6a3302eec523a2509a900a73c54001853072fc0fe21b",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 6472,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "0c6ccae21f83b68ee03ebb800b16e6064758a74d14b7b382e9af1c122b9f9412"
+    },
+    {
+      "age": 0.46,
+      "changed_vertices": 519,
+      "label": "saved_key",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 7189,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "28e7b38799412ca855c990385c53f8328f342f559e535351dad4703b5379fa93",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 7170,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "a1597750ed1c384701e2f8969c1990e23088ee61b685c47f4fc3dcf3053ef82a"
+    },
+    {
+      "age": 0.516,
+      "changed_vertices": 453,
+      "label": "saved_key",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8067,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "7d16d7e86f211c0770aced96b789785b8e88b2610277e9a5a1c0b14a5bb4b0f9",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8016,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "f8fe71766233b70ff13c6dac1d52c3c907ca65cf5280ca95a276e0adf8956a5e"
+    },
+    {
+      "age": 0.576,
+      "changed_vertices": 406,
+      "label": "saved_key",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8588,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "264f09b459843a05e08530410221222da5b589b6cf49983ffb3831909ed245f8",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8558,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "c849fe987255cf065a7f5afc5af84479ef54a30fe99a6f6d7d8d0721ca4d316c"
+    },
+    {
+      "age": 0.635,
+      "changed_vertices": 376,
+      "label": "saved_key",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8613,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "1e51533428106f79b7967577017f9b369514a0dd81d519fd0bc7955e1a6ef553",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8551,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "7112dd42b049e3b4d39fd574531fc4759ac307d8f85af10db713eaa872c9c00d"
+    },
+    {
+      "age": 0.691,
+      "changed_vertices": 353,
+      "label": "saved_key",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8687,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "796e52c986d8a6d4e80dbd84dbea30dac013d46617e17c5463fc8df7bd55956b",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8654,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "fdb024acab9a1ac9d8be4009ce2ad21747bbeae0df72971e68cde8cf549a5a56"
+    },
+    {
+      "age": 0.748,
+      "changed_vertices": 343,
+      "label": "saved_key",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8800,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "15328a702531432e4bf104adcf182e4f4f5c90773fa9aa5db53ceec8e92c96d0",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8763,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "d92fcb11ae5847ced6c432af1ba32a9f37fd8e0b123616c32e6afd8d0a9c2dcd"
+    },
+    {
+      "age": 0.807,
+      "changed_vertices": 339,
+      "label": "saved_key",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8945,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "16c675353ff3c4a6a15b205a3a5af8929ef4f0098a0f25cf267a6f794ed6b111",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8902,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "f79da8e8a68cba8cc5830763d1017178539342201434c3be391b78a82bbf1add"
+    },
+    {
+      "age": 0.86,
+      "changed_vertices": 338,
+      "label": "saved_key",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 9080,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "54959542ae587188d7bd039e668a42973921dae280ed882fbd9312034a6b0561",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 9049,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "aa53d9e34b45dcdbf85fd0e8fa4bb356f42211a4d7b772924866d225a157a6b5"
+    },
+    {
+      "age": 0.906,
+      "changed_vertices": 337,
+      "label": "saved_key",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 9156,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "19e83c0b57d02645c3580655e31929057a6cb612ecbf9d1ef8844bf0f7b93f99",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 9129,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "d16d05a0a066dceaba37e2c4f3321257e29f6e89f4595ce49fb81703c4961f97"
+    },
+    {
+      "age": 0.955,
+      "changed_vertices": 337,
+      "label": "saved_key",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 9281,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "cbfe9dc647f73d144f5345a8a3baeac7c3438a5116c106d2078cc79dde42dbf2",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 9250,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "3d4d8bffa95dc0b8b12f1747436567adf1ec526195a6da747dd7ccd85e958abc"
+    },
+    {
+      "age": 1,
+      "changed_vertices": 337,
+      "label": "saved_key",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 9303,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "dcdec71ae9aa96bdb561e21bcf75d18fc3b398442ded13d5defe25371c2bd0c6",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 9275,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "6d61fcfd75418e23abe1ff461b86313f2226460a8befdbe0b95ab2d58518da56"
+    },
+    {
+      "age": 0.019,
+      "changed_vertices": 0,
+      "label": "linear_midpoint",
+      "new_crossings": null,
+      "new_sha": "bf4e8a45da775f19d00ac5b816e8d2fffa803926d66910b50b85d59d1a737bd1",
+      "old_crossings": null,
+      "old_new_suspended": [
+        16,
+        16
+      ],
+      "old_sha": "bf4e8a45da775f19d00ac5b816e8d2fffa803926d66910b50b85d59d1a737bd1"
+    },
+    {
+      "age": 0.0605,
+      "changed_vertices": 0,
+      "label": "linear_midpoint",
+      "new_crossings": null,
+      "new_sha": "f698aca5782fe1eb043b08c2165db91a20699f31d33a42f2574c61f5f7d0126b",
+      "old_crossings": null,
+      "old_new_suspended": [
+        23,
+        23
+      ],
+      "old_sha": "f698aca5782fe1eb043b08c2165db91a20699f31d33a42f2574c61f5f7d0126b"
+    },
+    {
+      "age": 0.10650000000000001,
+      "changed_vertices": 0,
+      "label": "linear_midpoint",
+      "new_crossings": null,
+      "new_sha": "39186b470c06d69c6be66443abc8e4056ebb87ead9a809700fa0e151262123b5",
+      "old_crossings": null,
+      "old_new_suspended": [
+        16,
+        16
+      ],
+      "old_sha": "39186b470c06d69c6be66443abc8e4056ebb87ead9a809700fa0e151262123b5"
+    },
+    {
+      "age": 0.155,
+      "changed_vertices": 0,
+      "label": "linear_midpoint",
+      "new_crossings": null,
+      "new_sha": "128ed2a3d70af2e797dd62ef9c1abc79e6d07176e3b88ecb0809d7b5a216fca0",
+      "old_crossings": null,
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "128ed2a3d70af2e797dd62ef9c1abc79e6d07176e3b88ecb0809d7b5a216fca0"
+    },
+    {
+      "age": 0.208,
+      "changed_vertices": 0,
+      "label": "linear_midpoint",
+      "new_crossings": null,
+      "new_sha": "3dbaedb3c8a4136e054ce354e93eaf0f7404bd8661d00e59fc09f2d4a0a372af",
+      "old_crossings": null,
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "3dbaedb3c8a4136e054ce354e93eaf0f7404bd8661d00e59fc09f2d4a0a372af"
+    },
+    {
+      "age": 0.263,
+      "changed_vertices": 1264,
+      "label": "linear_midpoint",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 5653,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "ba5f474eff86b1b525d695266dcaca6bbcc8869c620c5c9b25006d7682c62199",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 5615,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "418724ad726e3bb537a8364d0cd9ab9c584819f2ef2a5eca95e42ee7d41832c4"
+    },
+    {
+      "age": 0.3175,
+      "changed_vertices": 1263,
+      "label": "linear_midpoint",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 6552,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "71a307fac3fe1e2dbdcbbf4d2221bf2cd015af5b308bc6ab57b57ea7ff616784",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 6461,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "f05b5e8167eecff679f5e3f456d883c5406e9186d5bc372a64dff83f9759d6b5"
+    },
+    {
+      "age": 0.3745,
+      "changed_vertices": 932,
+      "label": "linear_midpoint",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 6452,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "fc9577b479099202905632ae0e97bdd6b6cfd2159666f117dda30b0d9dc12b22",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 6398,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "a80b14155bb6894329acbc3b6c71e4a30f46ff2a06ef6d3eb4bf78f4b0800371"
+    },
+    {
+      "age": 0.43200000000000005,
+      "changed_vertices": 610,
+      "label": "linear_midpoint",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 6797,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "f81df72ddba3667d6e05465c3eddcb5f41bfd0b0e40309eccb2bb92938b0b1b7",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 6798,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "13265673e4d0726ef9c90b2845b20c4e6391c791ea523748715cf8e4620a918a"
+    },
+    {
+      "age": 0.488,
+      "changed_vertices": 519,
+      "label": "linear_midpoint",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 7634,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "66620a22bf9e4ee58303f151f4675f58532bb7b6311144cfbc5b71081974fd19",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 7605,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "04f10ba66c62c57682fd7afcffa4bd4f03751828b36eedde8f78b8cb428ec63a"
+    },
+    {
+      "age": 0.546,
+      "changed_vertices": 453,
+      "label": "linear_midpoint",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8380,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "82fb82dd745e775d37e9fc801c23df7769a9d7097ef3685c721155b690d833f5",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8320,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "8396b9f80eccaa334bfb85b2dc00d29fb9dc9eaf735ff2c87756f252a862c929"
+    },
+    {
+      "age": 0.6054999999999999,
+      "changed_vertices": 406,
+      "label": "linear_midpoint",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8623,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "864498b1a091381e72d2ae799791a20574c93c0b27ef2b1f3fedde162f46d971",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8603,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "90d613991208b460f97553b21ac9749abadf2d69db92eeb2771007c595dd8259"
+    },
+    {
+      "age": 0.663,
+      "changed_vertices": 376,
+      "label": "linear_midpoint",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8682,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "ae5d63ad9171ff4556c1202644a36dc5d7d4e481ba03b10d88e7699ab9d20eb9",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8656,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "f61a4d42ba2f40de9785015d566edb22f39ac0d08c8f82bbbd0460d3aa156c31"
+    },
+    {
+      "age": 0.7195,
+      "changed_vertices": 352,
+      "label": "linear_midpoint",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8719,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "879140840b5c467848398b9d0ac5b7bbd55c980750407d4c392587d4193da1be",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8684,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "fb8df0741ec33459547d270ee9cbf60d2a3feba3f79768f8af9fc53d6ef830a5"
+    },
+    {
+      "age": 0.7775000000000001,
+      "changed_vertices": 343,
+      "label": "linear_midpoint",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8869,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "7a7393ca0be9223bde9aaebf3ba782dc144a150f8368280211fd4bc048c013e3",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8837,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "72439e151f1fecc9fd049ec2003a11b22974468bdf3244f7c057f0c2823708bf"
+    },
+    {
+      "age": 0.8335,
+      "changed_vertices": 339,
+      "label": "linear_midpoint",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 9009,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "8a598fbaa299e39097294da07479f46f86abbc8a3c8b596df6158e6c345baed7",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 8975,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "de986209bc8bb1aab621741fdbd2985040787e1512789d8eb5ad920a3138e55d"
+    },
+    {
+      "age": 0.883,
+      "changed_vertices": 338,
+      "label": "linear_midpoint",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 9115,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "0482bcef15c64ea1ee75b24018e6ed294a8148daa1b2cbe7501d00c558dc7618",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 9084,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "b2c29e852a4271eb837652fd959961d72ef709477878db3c54f846d24edfd9f7"
+    },
+    {
+      "age": 0.9305,
+      "changed_vertices": 337,
+      "label": "linear_midpoint",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 9214,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "83826b8ced11e1fca4b4defc990dfcd4d4f3a1a7be5b2237851c06fb03de3298",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 9188,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "a1088fadc7b780ff83923aac4372a90a7169869cf57da3c0fa5f924c1a210a39"
+    },
+    {
+      "age": 0.9775,
+      "changed_vertices": 337,
+      "label": "linear_midpoint",
+      "new_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 9302,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "new_sha": "5d178721667bdf58180c2c43a404de2f508f1e756a538311dcc8f1b1ef709a6c",
+      "old_crossings": {
+        "above_grade_face_ids": [],
+        "candidates": 9273,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "old_new_suspended": [
+        0,
+        0
+      ],
+      "old_sha": "f38485c9caa80aab1e063b3c4612fff3afc72a33386f1a1944a0eb17554c3d4b"
+    }
+  ],
+  "failures": [],
+  "exact_group_boundary_saved_key_witnesses_equal": true,
+  "seconds": 34.08211631699669,
+  "scope": "Actual independently stock-pinned saved native age keys read in bounded source groups, overlapping group boundary witnesses exactly identical. All 20 actual native saved keys and 19 source interpolation midpoints screened against exact original full local root/low-trunk topology. No native launch or continuous collision theorem."
+}

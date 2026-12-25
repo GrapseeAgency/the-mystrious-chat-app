@@ -1,0 +1,164 @@
+{
+  "schema": "anuxeve.rare-trees.fine-root-garden-r3-readable-source-closure.v1",
+  "status": "Both actual r2-root candidates independently source-gated over all original age keys and linear midpoints; actual r3 native author/reopen and matched lens beauty pending.",
+  "native_parents": {
+    "ginkgo": {
+      "edition": "native-v5.2r2",
+      "master": {
+        "bytes": 61778890,
+        "sha256": "52144e8ce9ed117a9af3d5933e66634064a26b3fc2fc84b3cd42dbbf993965f9"
+      },
+      "author": {
+        "bytes": 4696,
+        "sha256": "1e116340ccb6710354697a238acef4f250178819af750a45fdc3aef627199a86"
+      },
+      "author_guard": {
+        "bytes": 1479,
+        "sha256": "c763cebbbebbf31f46889e077255147cc1d138c81da20d78afc309e8e59be059"
+      },
+      "reopen": {
+        "bytes": 19679,
+        "sha256": "9ff8ad1b1051bdc69723548236edfb83480a8d9d5eaca4d529c1c3d8ca6dc842"
+      },
+      "reopen_guard": {
+        "bytes": 1264,
+        "sha256": "9985261242ce2c75c19147052c49acaa88e0b3cdaa7e5f91f6138f5b1a9d908e"
+      },
+      "actual_r2_optical_png_sha256": "482d84f64a1f74bfa149e8cba41559d956acc4a43940a8c8e018ca052fefdcaf",
+      "actual_r2_optical_receipt_sha256": "bcd694c0d68b0351173d5aab990c73bc5f26656e6045b441dd73144c70830bef",
+      "future_name": "Autumn-Gold-Ginkgo-Fine-Root-Garden-v5.2r3.blend",
+      "future_edition": "native-v5.2r3-garden",
+      "root_proof": "Ginkgo-Fine-Root-All-Age-Source-Proof.json",
+      "meadow_proof": "Ginkgo-Root-Garden-Tuft-Source-Proof.json"
+    },
+    "sweetgum": {
+      "edition": "native-v4.1r2",
+      "master": {
+        "bytes": 38016656,
+        "sha256": "138769f31816ac302cf11a188a713d5459dd159b7524ad92fbef7e046af8cf01"
+      },
+      "author": {
+        "bytes": 4697,
+        "sha256": "735d50aa0c8ef568a61c0cad26940c1b625ffeb96b952efa930c4ceb7eb9f598"
+      },
+      "author_guard": {
+        "bytes": 1479,
+        "sha256": "be9c2ee319d9af4ed3916ed0d0a46705518ee95037c150849bc6f9e388d4c112"
+      },
+      "reopen": {
+        "bytes": 25468,
+        "sha256": "8c791f14b3be0df81edb5071c06dcb347a0417aba35ed21e97db8c1c92cdd6d0"
+      },
+      "reopen_guard": {
+        "bytes": 1266,
+        "sha256": "32a9aa05a4c8eb9069936ab8742b5c3c3689668193aecbd6de58c3ef952e0f46"
+      },
+      "actual_r2_optical_png_sha256": "239ef37e3cdbafad70ac8c9fdb98159751f36dfdbc7ae28afb65489c966e9fc5",
+      "actual_r2_optical_receipt_sha256": "623f243e05354876b6adcdd35f11017edd8be45e00a838693625597346fc3ae0",
+      "future_name": "American-Sweetgum-Fine-Root-Garden-v4.1r3.blend",
+      "future_edition": "native-v4.1r3-garden",
+      "root_proof": "Sweetgum-Fine-Root-All-Age-Source-Proof.json",
+      "meadow_proof": "Sweetgum-Root-Garden-Tuft-Source-Proof.json"
+    }
+  },
+  "exact_existing_source_closures": {
+    "optional_ground": {
+      "bytes": 1714,
+      "sha256": "e93dba9007bd6cfa6b3bf65cd367693b2e7a668bb94fd575423eb8a84933ff83"
+    },
+    "grounded_meadow": {
+      "bytes": 3092,
+      "sha256": "67c419f45350c0a94e1568461a42ddb8fda6854fc875729e985c35c90a5812d2"
+    },
+    "asymmetric_grounded": {
+      "bytes": 4266,
+      "sha256": "f2fd9a8decbb491c838cbadcd6b500d5cf923c86ffa1100c653583a7994ea1e8"
+    },
+    "existing_native_guard_runtime": {
+      "bytes": 21833,
+      "sha256": "88ded8f2e948c646766bf6f93abb47562781987d4948d66601e0c8b968ee5e40"
+    }
+  },
+  "files": {
+    "paired_fine_root_taper_r3.py": {
+      "bytes": 9039,
+      "sha256": "4490dd23242c39b69b74807d5dfef004ac21a43ad196ea4f07278175c81761db"
+    },
+    "paired_broken_fissure_bark_r3.py": {
+      "bytes": 9721,
+      "sha256": "30516db37e7fe0fd54395f87862f7c259226cd317f3e78ca4d3c74fa4be1c6e4"
+    },
+    "selective_native_key_read.py": {
+      "bytes": 6545,
+      "sha256": "11017a9450be15b371818012f246b71938b958c87c4463b73dc2307fa006401c"
+    },
+    "exact_local_crossing.py": {
+      "bytes": 2787,
+      "sha256": "07078a560635745e0edbde5e63897c7ae18e66919a6ba205f88960c46210e2fa"
+    },
+    "Ginkgo-Fine-Root-All-Age-Source-Proof.json": {
+      "bytes": 27950,
+      "sha256": "4d4e8084dbcea67c0a3cff25222490a82678d2df5c8c0ea52c0141441e0f45c5"
+    },
+    "Sweetgum-Fine-Root-All-Age-Source-Proof.json": {
+      "bytes": 30089,
+      "sha256": "774797b81d3991d8deda330927ec421eda1dcd22601c908791fab8e63f32f97f"
+    },
+    "grounded_tuft_field_r3.py": {
+      "bytes": 6539,
+      "sha256": "e24e8cdb945922c293a313e9f522a508aa047c46e7c861b85c29563ceee4995a"
+    },
+    "paired_root_r3_local_loam.py": {
+      "bytes": 8055,
+      "sha256": "4b12eae98312df78d56d9842a9f5a8b9eff018ad050c39a005db190096468db0"
+    },
+    "Ginkgo-Root-Garden-Tuft-Source-Proof.json": {
+      "bytes": 13882,
+      "sha256": "ac8365ebc993500f931931088057f718cb85a4552a845982e6208b3c9a160fff"
+    },
+    "Sweetgum-Root-Garden-Tuft-Source-Proof.json": {
+      "bytes": 17022,
+      "sha256": "abf06b1f13ea1ee3956a4007d2956126e5c8faa00ab1fb9bb05a4dfd5396359f"
+    },
+    "paired_root_r3_native_operation.py": {
+      "bytes": 14041,
+      "sha256": "64c816f37f4d52d4b41e6507e36cb9a13884197d65fbf0cb565bc46be092e0e9"
+    },
+    "paired_root_r3_native_author_reopen.py": {
+      "bytes": 9389,
+      "sha256": "aebc9466f2893f5b4a6bc3aed086921f5df69c3aa5c9e432f997c5cb6d04752f"
+    }
+  },
+  "art_scope": "Actual matched native r2 images had wide blunt footing ends, stretched bark smears and flat angular sparsely planted soil. r3 physically narrows only existing above/near-grade source root and collar tissue into asymmetric fine taper; all deep distal root source, trunk, original branches/organ IDs and ages exact. New local broken fine fissure shade and relief, restrained earth loam and original true curved tuft sites plus shorter small basal leaves. No terrain moves, no fake root hiding, no camera edits.",
+  "source_gates": {
+    "ginkgo": {
+      "changed_adult_root_vertices": 323,
+      "all_keys": 20,
+      "linear_midpoints": 19,
+      "local_triangles": 3736,
+      "new_crossing_or_suspension_failures": 0,
+      "old_near_blades": 2058,
+      "added_near_basal_leaves": 623,
+      "actual_source_contact_envelopes": 131,
+      "far_original_vertices": 47070
+    },
+    "sweetgum": {
+      "changed_adult_root_vertices": 337,
+      "all_keys": 20,
+      "linear_midpoints": 19,
+      "local_triangles": 3758,
+      "new_crossing_or_suspension_failures": 0,
+      "old_near_blades": 2029,
+      "added_near_basal_leaves": 566,
+      "actual_source_contact_envelopes": 193,
+      "far_original_vertices": 47335
+    }
+  },
+  "rejected_first_pilot": {
+    "source_sha256": "bd3ed91ca52d3fb40b57bb73c1d4d78afc5fbcbcccea987b59ff40455a05f747",
+    "ginkgo_candidate_key_sha256": "32e7c4925035818c652a627cba6e90252b00800fb4c66c0b781b6802ff07d56a",
+    "strict_new_buried_nonadjacent_cross_pairs": 77,
+    "decision": "Rejected; revised only near-grade taper and retained deep source root tissue."
+  },
+  "limits": "Full native saved source and comparable optics have not yet been generated. All-age gate is sampled strict local triangle crossing, not a general continuous self-intersection theorem. Meadow contact uses a conservative blade-and-full-wind envelope against root triangles, not an optical/continuous 3D collision claim. Existing separate seasonal fall, juvenile and Ginkgo spur studies remain separate; do not imply whole-tree completion."
+}

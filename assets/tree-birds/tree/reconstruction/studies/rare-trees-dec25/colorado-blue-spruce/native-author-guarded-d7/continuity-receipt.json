@@ -1,0 +1,44 @@
+{
+  "D6_all_original_nonroot_receipt_fields_exact": true,
+  "D6_entire_juvenile_receipt_exact_except_native_identity": true,
+  "D6_mature_root_tip_and_radius_receipts_exact": true,
+  "D7_author_sha256": "a36fb76c925491b2e44733a4255296022abdbdb35bb3475c07d5a000ca335f28",
+  "D7_independent_base_sha256": "6962724a56d040441783ed50845c2de19738130fd0348a9e11ee299210cd4926",
+  "D7_independent_juvenile_sha256": "317940917662bd5f8ae1e7e82c546147e90454d019ffe65eec1a95120cbe866c",
+  "D7_native_sha256": "4c822d0acfe5e0c898023b991cdb7cf75991fd0dc034c4e75ca678f3f58884e3",
+  "actual_early_changed_root_tip_grade": [
+    {
+      "frame": 43,
+      "max_evaluated_root_tip_above_real_terrain_m": -0.15981489419937134
+    },
+    {
+      "frame": 85,
+      "max_evaluated_root_tip_above_real_terrain_m": -0.17852887511253357
+    }
+  ],
+  "actual_f43_root_grade": {
+    "actual_camera_selection_with_old_grade_margin_radius_m": 0.057428503617419205,
+    "actual_exposed_root_radius_m": 0.057428503617419205,
+    "actual_max_root_shape_reconstruction_error_m": 6.044988252529292e-08,
+    "actual_max_root_socket_gap_m": 4.8689588038731e-10,
+    "actual_root_burial_shape_value": 1.0,
+    "actual_root_radius_above_3mm_m": 0.057428503617419205,
+    "actual_root_shoulder_maximum_height_m": 0.03383298870176077,
+    "actual_root_tip_highest_above_grade_m": -0.15981489419937134,
+    "age_years": 2.799999952316284,
+    "frame": 43,
+    "local_day": 100.0,
+    "mature_old_root_shape_exact_when_no_correction": false
+  },
+  "author_and_independent_common_root_samples_exact": [
+    1,
+    43,
+    85,
+    135,
+    241,
+    423,
+    593
+  ],
+  "old_D6_native_sha256": "75f55f54c78a41205260a0ea5c50411d2d81484c6c42445ad9ccc83493bebb0c",
+  "scope": "Exact old D6 base and juvenile observations remain, except explicitly age-specific root grade and its radius measurement; no artistic acceptance."
+}

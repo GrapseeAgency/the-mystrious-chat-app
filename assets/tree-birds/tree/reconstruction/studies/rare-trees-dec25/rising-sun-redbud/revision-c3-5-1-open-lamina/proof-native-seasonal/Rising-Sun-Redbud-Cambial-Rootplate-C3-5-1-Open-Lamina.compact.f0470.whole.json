@@ -1,0 +1,97 @@
+{
+  "actualBindingReceiptSHA256": "e6b48e23135769303eaafcc683f5a16e463cf39fe03e42d6b9905d764bed6946",
+  "actualCurrentLocalAxialBarkPointField": {
+    "actualFloat32SHA256": "93b777d4a5120ad9f1af7c3b513802c7583412f571c9e2281cde18f2367d9c8a",
+    "actualOldShaderBound": true,
+    "attribute": "Bark local axial grain coordinates",
+    "vertices": 99506
+  },
+  "actualNativeSavedBarkFields": {
+    "Bark maturation span": {
+      "count": 99506,
+      "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+      "valueRange": [
+        94.0,
+        158.0
+      ]
+    },
+    "Bark maturation starts at": {
+      "count": 99506,
+      "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+      "valueRange": [
+        29.0,
+        310.0
+      ]
+    },
+    "Bark root tissue weight": {
+      "count": 99506,
+      "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+      "valueRange": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "actualNativeWoodPolygons": 93591,
+  "actualNativeWoodPoseCount": 35,
+  "actualNativeWoodVertices": 99506,
+  "actualPriorInspectSHA256": "21bdd8bced66c77b2359187ed6722c9e7ee9640bb4a6395e316c3612f151789d",
+  "actualPriorNativeFrameEvaluation": {
+    "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+      "flower": 0.0,
+      "fruit": 0.9570616266935768,
+      "leaf": 1.0000000680153094
+    },
+    "actualExactRetainedSprayInstances": {},
+    "actualNativeCorollaFoldValues": {
+      "flower cluster 0": 0.0,
+      "flower cluster 1": 0.0,
+      "flower cluster 2": 0.0
+    },
+    "actualNativeInstanceCounts": {
+      "flower": 0,
+      "fruit": 99,
+      "leaf": 8356
+    },
+    "actualSavedFieldScaleSquaredProxy": {
+      "flower": 0.0,
+      "fruit": 0.9570615528290435,
+      "leaf": 1.0
+    },
+    "exactSourceProxyIfSampled": {
+      "flower": 0.0,
+      "fruit": 0.9570615641793795,
+      "leaf": 1.0
+    },
+    "frame": 470,
+    "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+    "notRenderedPixels": true
+  },
+  "actualRendered": true,
+  "camera": "Main lifecycle portrait",
+  "decodedNeutralRawSHA256": "6115d3b653f7b4ded09fcaf86f0eeeed9e43adffe7dc07d0e9cdceb750d64311",
+  "edition": "revision-c3-5-1-open-lamina",
+  "exactIDAT_SHA256": "2eda8c0977a6da7b4577fb8aa3d13db9f2654cceb8989a1a03a6ec0ba4a64c06",
+  "expectedStockProofSHA256": "38ecebc33e889be005095eb5cbf7780d984b49050ffe13978b1002f5b63d2e66",
+  "filteredRasterSHA256": "a7850c775b051c79ee612fbbd991aacf92eefdeee19ba34316ff7c80da1ee409",
+  "kind": "beauty",
+  "nativeLoaded": true,
+  "nativeRawPNG_SHA256": "cf41a07c0ff28e408bbdce586c325201931c36a62a7ae1ec97b65a73934c26cc",
+  "noDuplicateTopologyAllocationBeforeRender": true,
+  "pngCriticalOnlyRGB8": true,
+  "pngSHA256": "253b90a84d3b8c73c889c0bf83bc7823ae680afe44853a719c28323453bedc22",
+  "processRSSPeakKiB": 950512,
+  "renderEngine": "Cycles CPU OIDN RGB_ALBEDO_NORMAL",
+  "renderedFrame": 470,
+  "resolution": [
+    360,
+    640
+  ],
+  "samples": 16,
+  "shot": "whole",
+  "sourceBytes": 40642951,
+  "sourceSHA256": "bd358b90aa97132fba7e39534014981a4fc726d8a067e1f03c26c73c16d28af1",
+  "sourceUnchanged": true,
+  "species": "rising-sun-redbud",
+  "wallSeconds": 28.491
+}

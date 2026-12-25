@@ -1,0 +1,30 @@
+{
+  "actual_max_raw_frame_bytes": 2097148,
+  "actual_prior_continuity_sha256": "5e0483dbd28dd993cfc0c119ace96287c16ebb9ce22d72bfd0780ea9349c16f4",
+  "actual_prior_independent_base_sha256": "6962724a56d040441783ed50845c2de19738130fd0348a9e11ee299210cd4926",
+  "actual_prior_independent_juvenile_sha256": "317940917662bd5f8ae1e7e82c546147e90454d019ffe65eec1a95120cbe866c",
+  "compressed_frame_count": 152,
+  "decoded_bytes": 290275125,
+  "decoded_sha256": "401860fa40d8dfc92a6e6c0dfc93259162f2587512731493d34efc67e76ee9c2",
+  "derivative_required": false,
+  "generic_scene_factory_render_field_offset": 231956,
+  "maximum_admitted_per_frame_bytes": 2097152,
+  "metadata_relative_already": true,
+  "native_bytes": 23869062,
+  "native_bytes_unchanged": true,
+  "native_file": "Colorado-Blue-Spruce-Native-D7.blend",
+  "native_sha256": "4c822d0acfe5e0c898023b991cdb7cf75991fd0dc034c4e75ca678f3f58884e3",
+  "recognized_private_path_markers_remaining": 0,
+  "scope": "Exact already-neutral D7 original local native master, read-only metadata/seekable-frame proof, no derivative or transfer; original independent stock readbacks already passed.",
+  "sdna_verified": {
+    "decoded_file_byte_offset": 171624,
+    "exact_relative_field_sha256": "69863f92c97b81c25611418b62f7acf019f2624aa06189ffa6f12b54591f7850",
+    "field": "dir[1090]",
+    "field_bytes": 1090,
+    "offset_within_struct": 96,
+    "struct": "FileSelectParams",
+    "struct_bytes": 2088
+  },
+  "seek_table_offset": 23867829,
+  "unchanged_generic_scene_factory_render_path": true
+}

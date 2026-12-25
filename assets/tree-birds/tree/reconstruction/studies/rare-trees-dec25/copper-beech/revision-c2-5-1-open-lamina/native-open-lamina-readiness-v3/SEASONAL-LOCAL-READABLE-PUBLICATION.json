@@ -1,0 +1,25 @@
+{
+  "actualPrivateOriginalNativeSHA256": "ff56355a54e52f242ab6740694b9d58d7c2b150eb12d7391433597b560fb99d9",
+  "binaryAndPrivateLogExcluded": true,
+  "files": {
+    "compressed-portable-v1/Copper-Beech-Cambial-Rootplate-C2-5-1-Open-Lamina.compression-only.json": {
+      "bytes": 842,
+      "sha256": "6d1e3be729f540179125db68876751ebbbb2d492363b2aae985e58576ccb964c"
+    },
+    "deliver/Copper-Beech-Cambial-Rootplate-C2-5-1-Open-Lamina.author.json": {
+      "bytes": 29620,
+      "sha256": "e8a513b719fed7da1c96e4d63fd85248af0580ab810c32e863fbf52eeb3172cd"
+    },
+    "native-open-lamina-readiness-v3/NATIVE-REOPEN-PINS.json": {
+      "bytes": 1758,
+      "sha256": "92c83a1822c4cfac45173fbaa789b16b648256efdda3e047b1d07305e8b3dcd3"
+    },
+    "sanitized-v1/Copper-Beech-Cambial-Rootplate-C2-5-1-Open-Lamina.metadata-only.json": {
+      "bytes": 970,
+      "sha256": "bf33a1cd6ee6a0bf33878f081d254922eb6b8e3346ec4b3f900e19a4804ad7d4"
+    }
+  },
+  "localCompactSHA256": "1858eb36be8ba20019ec936afd24c0f2cfbf7fc221187dedf4003821fbca4a18",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-5-1-open-lamina/",
+  "sourceManifestSHA256": "3f3b7df32ae857cea3858225edc912156bc37f37695f27ff1ca22f77d9cdaf2e"
+}

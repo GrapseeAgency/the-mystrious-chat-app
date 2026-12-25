@@ -1,0 +1,144 @@
+{
+  "scope": "Conservative pure finite-organ source prediction for original strict gate f140/f180/f205. Not actual stock native candidate result or photographic proof.",
+  "source_calibrated_local_geometry_proof_sha256": "75f483a765e4f98d586fa7fc2bf85fc9d9bbd7e867227e8dc80aca4691a9f558",
+  "species": [
+    {
+      "species": "camellia-japonica",
+      "source_apical_ledger_sha256": "1575df2749e958bf2dc84999c90d06befe2e32177224c036b4d8c063f4721644",
+      "actual_candidate_source_conservative_max_depth_m": 0.00095215,
+      "unchanged_actual_source_finite_leaf_gate_samples": 72,
+      "lowest_guard_exterior_projection_lower_bound_m": 0.002681862801436693,
+      "worst_five_samples": [
+        {
+          "candidate_exterior_projection_lower_bound_m": 0.002681862801436693,
+          "node_id": 28,
+          "frame": 180,
+          "source_scale": 0.1,
+          "real_donor_outward_peak_m": 0.03634012801436693,
+          "source_pitch_wind_delta_rad": [
+            -0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "candidate_exterior_projection_lower_bound_m": 0.008617294771449704,
+          "node_id": 13,
+          "frame": 140,
+          "source_scale": 0.2733333333333333,
+          "real_donor_outward_peak_m": 0.0355461789926307,
+          "source_pitch_wind_delta_rad": [
+            0.0015566031844695739,
+            -0.0036116559079808555,
+            0.0011780226097916177
+          ]
+        },
+        {
+          "candidate_exterior_projection_lower_bound_m": 0.01214477240166889,
+          "node_id": 27,
+          "frame": 180,
+          "source_scale": 0.2733333333333333,
+          "real_donor_outward_peak_m": 0.04853546789728912,
+          "source_pitch_wind_delta_rad": [
+            -0.0013194971363418384,
+            0.005447911244631457,
+            0.0014079033983313454
+          ]
+        },
+        {
+          "candidate_exterior_projection_lower_bound_m": 0.02884178374743213,
+          "node_id": 26,
+          "frame": 180,
+          "source_scale": 0.4666666666666667,
+          "real_donor_outward_peak_m": 0.06548441018654222,
+          "source_pitch_wind_delta_rad": [
+            0.006995117831629387,
+            -0.012113297699789702,
+            -0.0034445817685862016
+          ]
+        },
+        {
+          "candidate_exterior_projection_lower_bound_m": 0.03038173546666615,
+          "node_id": 25,
+          "frame": 180,
+          "source_scale": 0.5733333333333334,
+          "real_donor_outward_peak_m": 0.055702129389208,
+          "source_pitch_wind_delta_rad": [
+            -0.0017542448208810225,
+            0.006368636688056827,
+            -0.0074937876476353395
+          ]
+        }
+      ]
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "source_apical_ledger_sha256": "c720abcfb011ac25169bcfa422b9ebbc33a29e6a1c8db27724ed6a1c7766abda",
+      "actual_candidate_source_conservative_max_depth_m": 0.00166202,
+      "unchanged_actual_source_finite_leaf_gate_samples": 159,
+      "lowest_guard_exterior_projection_lower_bound_m": 0.010235784334559898,
+      "worst_five_samples": [
+        {
+          "candidate_exterior_projection_lower_bound_m": 0.010235784334559898,
+          "node_id": 66,
+          "frame": 180,
+          "source_scale": 0.1,
+          "real_donor_outward_peak_m": 0.11897804334559897,
+          "source_pitch_wind_delta_rad": [
+            0.0,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "candidate_exterior_projection_lower_bound_m": 0.010691751928160737,
+          "node_id": 64,
+          "frame": 180,
+          "source_scale": 0.1,
+          "real_donor_outward_peak_m": 0.12353771928160737,
+          "source_pitch_wind_delta_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "candidate_exterior_projection_lower_bound_m": 0.01653629857236869,
+          "node_id": 83,
+          "frame": 205,
+          "source_scale": 0.2733333333333333,
+          "real_donor_outward_peak_m": 0.06705229992852771,
+          "source_pitch_wind_delta_rad": [
+            0.0028412058572904997,
+            0.0022223045121015895,
+            5.5724598565747874e-05
+          ]
+        },
+        {
+          "candidate_exterior_projection_lower_bound_m": 0.03248016613795394,
+          "node_id": 62,
+          "frame": 180,
+          "source_scale": 0.2733333333333333,
+          "real_donor_outward_peak_m": 0.1258185217444751,
+          "source_pitch_wind_delta_rad": [
+            0.0006826249753172781,
+            -0.004652486855970627,
+            0.0016253885077119148
+          ]
+        },
+        {
+          "candidate_exterior_projection_lower_bound_m": 0.04422775272312915,
+          "node_id": 61,
+          "frame": 180,
+          "source_scale": 0.36,
+          "real_donor_outward_peak_m": 0.12851683267838862,
+          "source_pitch_wind_delta_rad": [
+            -0.005245167454071959,
+            -0.0005805031617755373,
+            -0.0018653894246524303
+          ]
+        }
+      ]
+    }
+  ]
+}

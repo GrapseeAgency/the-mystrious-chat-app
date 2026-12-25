@@ -1,0 +1,205 @@
+{
+  "actual_author_root_grade": {
+    "actual_age_grade_observations": [
+      {
+        "actual_camera_selection_with_old_grade_margin_radius_m": 0.007242119463113638,
+        "actual_exposed_root_radius_m": 0.007242119463113638,
+        "actual_max_root_shape_reconstruction_error_m": 5.8620565797001374e-08,
+        "actual_max_root_socket_gap_m": 4.657181697531127e-10,
+        "actual_root_burial_shape_value": 1.0,
+        "actual_root_radius_above_3mm_m": 0.007242119463113638,
+        "actual_root_shoulder_maximum_height_m": 0.030683704651892185,
+        "actual_root_tip_highest_above_grade_m": 0.0293058049865067,
+        "age_years": 0.8500000238418579,
+        "frame": 1,
+        "local_day": 100.0,
+        "mature_old_root_shape_exact_when_no_correction": false
+      },
+      {
+        "actual_camera_selection_with_old_grade_margin_radius_m": 0.057428503617419205,
+        "actual_exposed_root_radius_m": 0.057428503617419205,
+        "actual_max_root_shape_reconstruction_error_m": 6.044988252529292e-08,
+        "actual_max_root_socket_gap_m": 4.8689588038731e-10,
+        "actual_root_burial_shape_value": 1.0,
+        "actual_root_radius_above_3mm_m": 0.057428503617419205,
+        "actual_root_shoulder_maximum_height_m": 0.03383298870176077,
+        "actual_root_tip_highest_above_grade_m": -0.15981489419937134,
+        "age_years": 2.799999952316284,
+        "frame": 43,
+        "local_day": 100.0,
+        "mature_old_root_shape_exact_when_no_correction": false
+      },
+      {
+        "actual_camera_selection_with_old_grade_margin_radius_m": 0.12183053227656573,
+        "actual_exposed_root_radius_m": 0.06473621057109984,
+        "actual_max_root_shape_reconstruction_error_m": 6.087090406185298e-08,
+        "actual_max_root_socket_gap_m": 9.327542170580913e-10,
+        "actual_root_burial_shape_value": 0.892527767102,
+        "actual_root_radius_above_3mm_m": 0.06473621057109984,
+        "actual_root_shoulder_maximum_height_m": 0.03775645233690739,
+        "actual_root_tip_highest_above_grade_m": -0.17852887511253357,
+        "age_years": 6.199999809265137,
+        "frame": 85,
+        "local_day": 100.0,
+        "mature_old_root_shape_exact_when_no_correction": false
+      },
+      {
+        "actual_camera_selection_with_old_grade_margin_radius_m": 0.44907123524839404,
+        "actual_exposed_root_radius_m": 0.44906583880440476,
+        "actual_max_root_shape_reconstruction_error_m": 5.975091061645677e-08,
+        "actual_max_root_socket_gap_m": 5.981435229600325e-10,
+        "actual_root_burial_shape_value": 0.3195677721930782,
+        "actual_root_radius_above_3mm_m": 0.3850365204818602,
+        "actual_root_shoulder_maximum_height_m": 0.04630180634558201,
+        "actual_root_tip_highest_above_grade_m": -0.10018353909254074,
+        "age_years": 13.199999809265137,
+        "frame": 135,
+        "local_day": 100.0,
+        "mature_old_root_shape_exact_when_no_correction": false
+      },
+      {
+        "actual_camera_selection_with_old_grade_margin_radius_m": 0.7707575656556405,
+        "actual_exposed_root_radius_m": 0.7707575656556405,
+        "actual_max_root_shape_reconstruction_error_m": 5.7682815288076466e-08,
+        "actual_max_root_socket_gap_m": 1.1093214255933318e-09,
+        "actual_root_burial_shape_value": 0.0,
+        "actual_root_radius_above_3mm_m": 0.7707575656556405,
+        "actual_root_shoulder_maximum_height_m": 0.055752452462911606,
+        "actual_root_tip_highest_above_grade_m": -0.055393315851688385,
+        "age_years": 19.694711685180664,
+        "frame": 170,
+        "local_day": 100.0,
+        "mature_old_root_shape_exact_when_no_correction": true
+      },
+      {
+        "actual_camera_selection_with_old_grade_margin_radius_m": 0.7715243471628526,
+        "actual_exposed_root_radius_m": 0.7715243471628526,
+        "actual_max_root_shape_reconstruction_error_m": 5.939655400551138e-08,
+        "actual_max_root_socket_gap_m": 1.1232028508678894e-09,
+        "actual_root_burial_shape_value": 0.0,
+        "actual_root_radius_above_3mm_m": 0.7715243471628526,
+        "actual_root_shoulder_maximum_height_m": 0.06843960285186768,
+        "actual_root_tip_highest_above_grade_m": -0.054370298981666565,
+        "age_years": 27.185823440551758,
+        "frame": 200,
+        "local_day": 100.0,
+        "mature_old_root_shape_exact_when_no_correction": true
+      },
+      {
+        "actual_camera_selection_with_old_grade_margin_radius_m": 0.8356746772396234,
+        "actual_exposed_root_radius_m": 0.8356746772396234,
+        "actual_max_root_shape_reconstruction_error_m": 5.8289752984951035e-08,
+        "actual_max_root_socket_gap_m": 1.429371712001665e-09,
+        "actual_root_burial_shape_value": 0.0,
+        "actual_root_radius_above_3mm_m": 0.7724084353536763,
+        "actual_root_shoulder_maximum_height_m": 0.08205375075340271,
+        "actual_root_tip_highest_above_grade_m": -0.05420072376728058,
+        "age_years": 34.176395416259766,
+        "frame": 239,
+        "local_day": 100.0,
+        "mature_old_root_shape_exact_when_no_correction": true
+      },
+      {
+        "actual_camera_selection_with_old_grade_margin_radius_m": 0.8356785246510218,
+        "actual_exposed_root_radius_m": 0.8356785246510218,
+        "actual_max_root_shape_reconstruction_error_m": 3.725290298461914e-09,
+        "actual_max_root_socket_gap_m": 1.6366020777421794e-09,
+        "actual_root_burial_shape_value": 0.0,
+        "actual_root_radius_above_3mm_m": 0.7724131498270747,
+        "actual_root_shoulder_maximum_height_m": 0.08210354298353195,
+        "actual_root_tip_highest_above_grade_m": -0.054286323487758636,
+        "age_years": 34.20000076293945,
+        "frame": 241,
+        "local_day": 100.03807067871094,
+        "mature_old_root_shape_exact_when_no_correction": true
+      },
+      {
+        "actual_camera_selection_with_old_grade_margin_radius_m": 0.8356738011236227,
+        "actual_exposed_root_radius_m": 0.8349393135817967,
+        "actual_max_root_shape_reconstruction_error_m": 3.725290298461914e-09,
+        "actual_max_root_socket_gap_m": 1.7416950731202453e-09,
+        "actual_root_burial_shape_value": 0.0,
+        "actual_root_radius_above_3mm_m": 0.7724087671524467,
+        "actual_root_shoulder_maximum_height_m": 0.08209949359297752,
+        "actual_root_tip_highest_above_grade_m": -0.05408265441656113,
+        "age_years": 34.20000076293945,
+        "frame": 423,
+        "local_day": 203.0,
+        "mature_old_root_shape_exact_when_no_correction": true
+      },
+      {
+        "actual_camera_selection_with_old_grade_margin_radius_m": 0.8356660059669974,
+        "actual_exposed_root_radius_m": 0.8349322458359304,
+        "actual_max_root_shape_reconstruction_error_m": 3.725290298461914e-09,
+        "actual_max_root_socket_gap_m": 1.537223175618133e-09,
+        "actual_root_burial_shape_value": 0.0,
+        "actual_root_radius_above_3mm_m": 0.7724016967564744,
+        "actual_root_shoulder_maximum_height_m": 0.08209240064024925,
+        "actual_root_tip_highest_above_grade_m": -0.05378337204456329,
+        "age_years": 34.20000076293945,
+        "frame": 593,
+        "local_day": 307.0,
+        "mature_old_root_shape_exact_when_no_correction": true
+      }
+    ],
+    "actual_f43_root_exposure_reduced_for_real_physical_reason": true,
+    "actual_original_root_XY_exact": true,
+    "actual_original_root_two_native_keys_and_first_ring_exact": true,
+    "actual_same_original_root_axes": 7
+  },
+  "actual_new_root_shape_keys": [
+    {
+      "actual_new_key_sha256": "6122c2d8b1f58c10963c1550367815cd5220e9c718c4f4ec0bcc5dd8e9318668",
+      "old_XY_exact": true,
+      "root_axis": 32,
+      "source_original_first_ring_exact": true
+    },
+    {
+      "actual_new_key_sha256": "0fe3c86dc147d78f4d5f377fcf60b0494c892d6d1e8afc464d80fa5b51050d0c",
+      "old_XY_exact": true,
+      "root_axis": 33,
+      "source_original_first_ring_exact": true
+    },
+    {
+      "actual_new_key_sha256": "019ade1d25195bbb388598fd3fc94082aae3f6fb8a00d4505c66ef5ac9ed4e4f",
+      "old_XY_exact": true,
+      "root_axis": 34,
+      "source_original_first_ring_exact": true
+    },
+    {
+      "actual_new_key_sha256": "98233fc9d356eeaf7b0175dde023899587d2efb09399a109cfb4d3ac3aa9bc18",
+      "old_XY_exact": true,
+      "root_axis": 35,
+      "source_original_first_ring_exact": true
+    },
+    {
+      "actual_new_key_sha256": "7ec2eb4f65bcc39c23a00bd7c2078acfb63d38145381055c5b764fa96d1fba13",
+      "old_XY_exact": true,
+      "root_axis": 36,
+      "source_original_first_ring_exact": true
+    },
+    {
+      "actual_new_key_sha256": "62e802d1dee0c80acd4b0ee1868e0762c17ff47189b81d87983ae6a62110dab5",
+      "old_XY_exact": true,
+      "root_axis": 37,
+      "source_original_first_ring_exact": true
+    },
+    {
+      "actual_new_key_sha256": "939fcf6311d008d29a37ee1aca180d3c5bd4abaf3d5848b9fa4fa14771ec72b1",
+      "old_XY_exact": true,
+      "root_axis": 38,
+      "source_original_first_ring_exact": true
+    }
+  ],
+  "native_bytes": 23869062,
+  "native_sha256": "4c822d0acfe5e0c898023b991cdb7cf75991fd0dc034c4e75ca678f3f58884e3",
+  "original_3110_axes_unchanged": true,
+  "original_D6_needle_and_crown_geometry_not_modified": true,
+  "original_camera_and_clock_unchanged": true,
+  "scope": "D7 actual additive buried-young-root native candidate; optic independently required.",
+  "source_D6_clean_sha256": "75f55f54c78a41205260a0ea5c50411d2d81484c6c42445ad9ccc83493bebb0c",
+  "source_D6_failed_native_bounds_sha256": "f618a3c02c48a1bfc8e026cc9b6a92e24622758a1894fc2701d668f9b45431f6",
+  "source_D6_manifest_sha256": "4064163478fd96a444014caab92fc9b41f0da30331f42b1a208e7c9ff318c794",
+  "source_new_shape_driver": "1-(min(1,max(0,(a-2.8)/16.7))*min(1,max(0,(a-2.8)/16.7))*(3-2*min(1,max(0,(a-2.8)/16.7))))",
+  "source_old_root_geometry_cache_sha256": "8ec617390c2a30d5d51a8b940ebdc80447e7b32257190f607ed51f6792082801"
+}

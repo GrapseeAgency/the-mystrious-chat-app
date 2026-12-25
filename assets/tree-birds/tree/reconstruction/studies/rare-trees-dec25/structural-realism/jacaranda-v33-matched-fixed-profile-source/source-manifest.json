@@ -1,0 +1,69 @@
+{
+  "scope": "Actual V32+V33 independently verified native source, source-bound same-camera matched optical closure. Actual matched camera gates and native RGB proof pending; no fake visual or film.",
+  "folder": "structural-realism/jacaranda-v33-matched-fixed-profile-source",
+  "actual_v32_master_sha256": "f3a86df2129fc18ffa45463e61b7c95bf28f3c7fdf7c76ab6f956aba8a9fea7d",
+  "actual_v33_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+  "actual_v32_stock_leaf_wood_sha256": "cd0df2c940ade0633dda5f7792d4edbf5a86349a95d0d5da6f776f63ec388cc6",
+  "actual_v32_stock_crop_sha256": "4a86fb0b1866e85d19eea55b2ccbb54216043e4c3a64a253a2ce03327387144e",
+  "actual_v33_stock_leaf_wood_sha256": "e11b78772eca8fa5cf9123976f39f13835081a813890284ad5b38026d1beb03e",
+  "actual_v33_independent_pure_sha256": "4cb3eccdebafd449a58d97488a0f78b4c1d695f491ed0c3f10711bb5c8ca0f35",
+  "exact_existing_v32_bounded_camera_source_sha256": "3bfe5fe62507179ef88045269b47bca78ea43f6718b9e1ca3a014c929c8711a5",
+  "exact_existing_v32_bounded_camera_wrapper_sha256": "5a530de8ae0f8f04b2feebc8ebd1e137a6c0212302a23368c239f014757b1e4d",
+  "files": [
+    {
+      "path": "actual_jac_v33_matched_fixed_profile_camera.py",
+      "bytes": 6574,
+      "sha256": "8e0c9f31851291adf4894c5e3bf2f9a2600cc3b353e1d5e80d670a1ca546d76e",
+      "mode": "100644"
+    },
+    {
+      "path": "actual_jac_v33_matched_fixed_profile_guarded_slot.sh",
+      "bytes": 4104,
+      "sha256": "c080a35c4c60fe418dc50809b24f9feeab27315a410a291e0f0541f7c7e631d9",
+      "mode": "100644"
+    },
+    {
+      "path": "render_jac_v32_v33_matched_fixed_profile.py",
+      "bytes": 13545,
+      "sha256": "3e08805c2936d4452d52d22a463dc6f93f157c70ce23c41be814381c85eb1f4a",
+      "mode": "100644"
+    },
+    {
+      "path": "render_jac_v32_v33_matched_fixed_profile_guarded_slot.sh",
+      "bytes": 6689,
+      "sha256": "ca8b18d6603c162cfb6601b3bc44e52ec8ef149ff80bd43555c91f4adfa3cf21",
+      "mode": "100644"
+    },
+    {
+      "path": "seal_jac_v32_v33_matched_fixed_profile_strict.py",
+      "bytes": 5457,
+      "sha256": "200570f8db85270feb66cffe86e07886013e1e77891608aaf0aa92499ec33c22",
+      "mode": "100644"
+    },
+    {
+      "path": "verify_jac_v32_v33_actual_matched_optical_pair.py",
+      "bytes": 4125,
+      "sha256": "06148f3dc000ba07e0cdc0e2d3f7a1f19079a382290ef97db8b02dede2941ded",
+      "mode": "100644"
+    }
+  ],
+  "root_future_native_order": [
+    "1. Actual V32 original bounded fixed profile camera plan (existing separate source) first-decline f451/462/474. Use exact existing V32 stock SHAs. Source actual full geometry conservative bbox and one common frame, no actual render yet.",
+    "2. Actual V33 matched candidate camera-only `bash actual_jac_v33_matched_fixed_profile_guarded_slot.sh first-decline ACTUAL_V32_PLAN_SHA`. Same actual source camera, literal fixed common camera matrix/aperture. If joint margin gate false, no render until one common wider camera is reviewed for both.",
+    "3. One role/date per fresh bounded native slot, both actual plan SHAs: `bash render_jac_v32_v33_matched_fixed_profile_guarded_slot.sh V32 first-decline 474 ACTUAL_V32_PLAN_SHA ACTUAL_V33_PLAN_SHA` and separately V33. Identical literal camera/sampling/seed and CPU OIDN, geometry & gates exact on 9,894 tracked source actors, 9,914 source actors retained, seven shared leaf geometry donors. No source scene save. No retries or cap changes. Prefer first actual matched f474 where exact owner-aware trajectory difference is largest; f451/f462 can complete initial optical slice afterwards.",
+    "4. Strict helper args SLOT ROLE SHOT FRAME ACTUAL_RENDER_RECEIPT_SHA ACTUAL_GEOMETRY_SHA ACTUAL_V32_PLAN_SHA ACTUAL_V33_PLAN_SHA. Original native IDAT and exact decoded/oriented RGB retained, no private metadata. Later pair helper args BASELINE_SLOT CANDIDATE_SLOT SHOT FRAME ACTUAL_BASELINE_STRICT_PROOF_SHA ACTUAL_CANDIDATE_STRICT_PROOF_SHA. Compare real native source images and settings; descriptive pixel difference, direct human art review required."
+  ],
+  "other_date_slices": {
+    "second-decline": [
+      702,
+      726,
+      774
+    ],
+    "first-crop": [
+      510,
+      594,
+      774
+    ]
+  },
+  "limits": "No actual camera or image proof yet. Same current real V32 and V33 tree; mature source trajectory proxy is not physical detached leaf motion. Previous young source and growth owner clocks/geometry retained exact. Actual root/fork and chronological whole view separate; no app or photoreal completion claim."
+}

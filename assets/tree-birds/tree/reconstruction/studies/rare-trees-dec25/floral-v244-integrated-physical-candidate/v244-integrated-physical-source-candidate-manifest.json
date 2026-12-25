@@ -1,0 +1,66 @@
+{
+  "scope": "Additive V2.4.4 real physical apex growing smooth-limit support candidate, V243 branch/tissue/floor retained; previous native failure preserved; no native launch, actual candidate execution/reopen pending, no binary transfer or production claim.",
+  "source_original_v243_manifest_sha256": "4c6c60fcbd594ca848ead1770aa5ab9a208b5c7c203e46296952e57ee6d9581d",
+  "actual_diagnostic_model_manifest_sha256": "cb22589e023cc95210e436dad6c54754312bb2ba2e751bd1d553b3c53179420a",
+  "actual_cam_prior_failure_preserved": true,
+  "actual_new_native_author_executed": false,
+  "actual_new_source_native_reopen_executed": false,
+  "source_ledger_sha256": {
+    "camellia-japonica": "1575df2749e958bf2dc84999c90d06befe2e32177224c036b4d8c063f4721644",
+    "rhododendron-arboreum": "c720abcfb011ac25169bcfa422b9ebbc33a29e6a1c8db27724ed6a1c7766abda"
+  },
+  "exact_support_track_source_counts": {
+    "camellia-japonica": 7255,
+    "rhododendron-arboreum": 16730
+  },
+  "dependencies": {
+    "../floral-v243-integrated-candidate/v243-integrated-source-candidate-manifest.json": "4c6c60fcbd594ca848ead1770aa5ab9a208b5c7c203e46296952e57ee6d9581d",
+    "../floral-v244-apical-evaluated-skin-source/v244-local-physical-source-diagnostic-manifest.json": "cb22589e023cc95210e436dad6c54754312bb2ba2e751bd1d553b3c53179420a"
+  },
+  "files": {
+    "V244-PHYSICAL-SOURCE-CORRECTION.md": {
+      "bytes": 4072,
+      "sha256": "62472775e98a695ec8f9763f0fa11b7e01a7fbc7a6b036c082f3787d08f0976c"
+    },
+    "actual-source-complete-corrected-track-proof.json": {
+      "bytes": 2769,
+      "sha256": "6239f54c253f5ada5f15e7d14723ef7e047e04f29e10b754e0a6f010638aab3a"
+    },
+    "apical_native_organs_v244.py": {
+      "bytes": 11282,
+      "sha256": "eae1283602f4b0ecbd37ddd01d0f1cf4d07dc128902ec58595895e3e5f9f3074"
+    },
+    "audit_v244_full_corrected_tracks.py": {
+      "bytes": 5661,
+      "sha256": "b23164d2e6c5664fbf714d1daf3c9da20a8cc2af171d286285a87603d41d2a34"
+    },
+    "audit_v244_leaf_exterior_bound.py": {
+      "bytes": 4196,
+      "sha256": "986beca2667144dab9f369a7c2e7dc6794d1a95ed5c669126eb0ab0a1afdd314"
+    },
+    "author_v244_candidate.py": {
+      "bytes": 53633,
+      "sha256": "e5ea3eb24d66acbab55caf78820d3dd76548628881f8b46562fd4f6ad5a6d4de"
+    },
+    "limit_support_track.py": {
+      "bytes": 5037,
+      "sha256": "2bbf7649b860143172d34b064f556fbe57353c4e2c15d22edc62dd60459f4edf"
+    },
+    "previous-camellia-physical-insertion-failure-evidence.json": {
+      "bytes": 1118,
+      "sha256": "89ec6440c2ed4b0c4b6526692e2c458f9c70c5f895d85b586adb4fff74c5e4fe"
+    },
+    "real-organ-exterior-source-bound.json": {
+      "bytes": 5036,
+      "sha256": "36e6ab403b983a5bf35b1ecf1f1312cf2dee935931af489874822ec2da1ef400"
+    },
+    "verify_apical_native_v244.py": {
+      "bytes": 24913,
+      "sha256": "f36abcdb27d7bd74070eb8966da7b93020329b5592ced3cbd0d57a99aab052aa"
+    },
+    "verify_native_v244_candidate.py": {
+      "bytes": 20357,
+      "sha256": "f65d6a2de0384bf005bf256ce4b590541ee5f8cb8ee83ddbdec0e95f4efc9c0c"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "scope": "Actual current whole mature f470 native visual failure; no image or artistic acceptance claimed",
+  "exit_code": 19,
+  "wall_seconds": 29.416,
+  "actual_failure": "OpenImageDenoise error: out of memory",
+  "native_log_sha256": "3d999d177ab0e55a6a465a05aa40b0ce0f3f66525946716b20fa0291d030cba1",
+  "native_log_bytes": 36321,
+  "image_exists": false,
+  "existing_author_and_stock_verified": true,
+  "next": "Preserve exact current files; no identical retry or cap increase. Evaluate only distinct genuinely evidence-grounded visual scope."
+}

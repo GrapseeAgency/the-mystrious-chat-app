@@ -1,0 +1,1578 @@
+{
+  "actualBindingReceiptSHA256": "e6b48e23135769303eaafcc683f5a16e463cf39fe03e42d6b9905d764bed6946",
+  "actualCurrentLocalAxialBarkPointField": {
+    "actualFloat32SHA256": "93b777d4a5120ad9f1af7c3b513802c7583412f571c9e2281cde18f2367d9c8a",
+    "actualOldShaderBound": true,
+    "attribute": "Bark local axial grain coordinates",
+    "vertices": 99506
+  },
+  "actualCurrentNativeSeasonalFields": {
+    "actualChangedSeasonRowsVerified": 2710,
+    "actualDedicatedFruitPigmentKeys": [
+      [
+        1,
+        0.8199999928474426
+      ],
+      [
+        400,
+        0.8199999928474426
+      ],
+      [
+        450,
+        0.7200000286102295
+      ],
+      [
+        478,
+        0.5199999809265137
+      ],
+      [
+        522,
+        0.0
+      ],
+      [
+        672,
+        0.0
+      ]
+    ],
+    "actualFlowerFoldNativeDonors": {
+      "flower cluster 0": {
+        "actualChangedPetalVertices": 1225,
+        "actualDonorFaceCount": 1295,
+        "actualFoldedNativeShapeSHA256": "19685e362efab15db0461cebde57c982f8e7b8fd4e31838944b26e4d68d915f4",
+        "actualOpenNativeBasisSHA256": "acc8663bd13236f4cbfa34fe3aede20d8cc2ea9594c739de0ef9d479a2668581",
+        "object": "Cercis fascicle 1 | individual 5-part pea flowers",
+        "priorActualOpenFaceCountExact": true
+      },
+      "flower cluster 1": {
+        "actualChangedPetalVertices": 1715,
+        "actualDonorFaceCount": 1813,
+        "actualFoldedNativeShapeSHA256": "f110b4317b1ca2357682557805e30de336ae35c12e4c6df27355753a0f759840",
+        "actualOpenNativeBasisSHA256": "f5de1c0a8956fc5d6a91c495781cb44c328ef05dae058e15ab32d8302a8aedda",
+        "object": "Cercis fascicle 2 | individual 5-part pea flowers",
+        "priorActualOpenFaceCountExact": true
+      },
+      "flower cluster 2": {
+        "actualChangedPetalVertices": 1960,
+        "actualDonorFaceCount": 2072,
+        "actualFoldedNativeShapeSHA256": "8d104f993604ea62af48eb2d72820cf3f9d5eb0e7369c1e667a14935cc91e965",
+        "actualOpenNativeBasisSHA256": "835271053331b6528bd73420f98d58febc13c69c860af98cb55f6fc05da151e7",
+        "object": "Cercis fascicle 3 | individual 5-part pea flowers",
+        "priorActualOpenFaceCountExact": true
+      }
+    },
+    "actualFrozenLateRootGroupsVerified": [
+      "age-fill leaf",
+      "leader juvenile leaf",
+      "young heart"
+    ],
+    "actualWholeGroupScalarHashesVerified": [
+      "adult leaf 0",
+      "adult leaf 1",
+      "adult leaf 2",
+      "adult leaf 3",
+      "age-fill leaf",
+      "dormant bud",
+      "flat pods",
+      "flower cluster 0",
+      "flower cluster 1",
+      "flower cluster 2",
+      "juvenile leaf",
+      "leader active shoot apex",
+      "leader juvenile leaf",
+      "leader lateral winter bud",
+      "next-year bud",
+      "nursery leaf",
+      "young heart"
+    ]
+  },
+  "actualEvaluatedNativeFrames": [
+    {
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 99506,
+          "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+          "valueRange": [
+            94.0,
+            158.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 99506,
+          "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+          "valueRange": [
+            29.0,
+            310.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 99506,
+          "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedCapMeanRadiusM": 0.0006783000961326028,
+      "actualEvaluatedLocalAxialBarkPointFieldExact": {
+        "actualFloat32SHA256": "93b777d4a5120ad9f1af7c3b513802c7583412f571c9e2281cde18f2367d9c8a",
+        "actualOldShaderBound": true,
+        "attribute": "Bark local axial grain coordinates",
+        "vertices": 99506
+      },
+      "actualEvaluatedPolygonCount": 9016,
+      "actualEvaluatedStemCapCentreWorldM": [
+        0.014825659540171425,
+        0.001078192896481293,
+        0.1646562638382117
+      ],
+      "actualMaterialAgeClock": [
+        {
+          "material": "Cercis | old bark",
+          "value": 17.0
+        },
+        {
+          "material": "Cercis | young cane",
+          "value": 17.0
+        }
+      ],
+      "actualNewLeaderInstances": {
+        "leader active shoot apex": {
+          "actualDistanceToEvaluatedCapCentreM": 2.7504557006857632e-09,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              0.014825659804046154,
+              0.001078193075954914,
+              0.16465626657009125
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "physicalSeatToleranceM": 0.0004,
+          "potentialSourceCount": 1
+        },
+        "leader juvenile leaf": {
+          "actualEarlyLeafInstancesWithinStemRingEnvelope": true,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              0.012079194188117981,
+              0.002283983863890171,
+              0.12852077186107635
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "potentialSourceCount": 1
+        },
+        "leader lateral winter bud": {
+          "actualNativeInstanceWorldPositionsM": [],
+          "actualVisibleNativeInstanceCount": 0,
+          "expectedNonTinyVisibleCount": 0,
+          "potentialSourceCount": 0
+        }
+      },
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "frame": 17,
+      "minimumNativePolygonAreaM2": 5.354410248514796e-10,
+      "orientationErrors": 0
+    },
+    {
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 99506,
+          "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+          "valueRange": [
+            94.0,
+            158.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 99506,
+          "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+          "valueRange": [
+            29.0,
+            310.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 99506,
+          "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedCapMeanRadiusM": 0.0006812185965017009,
+      "actualEvaluatedLocalAxialBarkPointFieldExact": {
+        "actualFloat32SHA256": "93b777d4a5120ad9f1af7c3b513802c7583412f571c9e2281cde18f2367d9c8a",
+        "actualOldShaderBound": true,
+        "attribute": "Bark local axial grain coordinates",
+        "vertices": 99506
+      },
+      "actualEvaluatedPolygonCount": 9016,
+      "actualEvaluatedStemCapCentreWorldM": [
+        0.015173487132415175,
+        0.0009513033102848568,
+        0.16762952009836832
+      ],
+      "actualMaterialAgeClock": [
+        {
+          "material": "Cercis | old bark",
+          "value": 18.0
+        },
+        {
+          "material": "Cercis | young cane",
+          "value": 18.0
+        }
+      ],
+      "actualNewLeaderInstances": {
+        "leader active shoot apex": {
+          "actualDistanceToEvaluatedCapCentreM": 4.972569250527104e-09,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              0.015173487365245819,
+              0.0009513032855466008,
+              0.16762952506542206
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "physicalSeatToleranceM": 0.0004,
+          "potentialSourceCount": 1
+        },
+        "leader juvenile leaf": {
+          "actualEarlyLeafInstancesWithinStemRingEnvelope": true,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              0.012149217538535595,
+              0.0022589280270040035,
+              0.12851113080978394
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "potentialSourceCount": 1
+        },
+        "leader lateral winter bud": {
+          "actualNativeInstanceWorldPositionsM": [],
+          "actualVisibleNativeInstanceCount": 0,
+          "expectedNonTinyVisibleCount": 0,
+          "potentialSourceCount": 0
+        }
+      },
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "frame": 18,
+      "minimumNativePolygonAreaM2": 5.557095339447926e-10,
+      "orientationErrors": 0
+    },
+    {
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 99506,
+          "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+          "valueRange": [
+            94.0,
+            158.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 99506,
+          "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+          "valueRange": [
+            29.0,
+            310.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 99506,
+          "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedCapMeanRadiusM": 0.0008554990532114225,
+      "actualEvaluatedLocalAxialBarkPointFieldExact": {
+        "actualFloat32SHA256": "93b777d4a5120ad9f1af7c3b513802c7583412f571c9e2281cde18f2367d9c8a",
+        "actualOldShaderBound": true,
+        "attribute": "Bark local axial grain coordinates",
+        "vertices": 99506
+      },
+      "actualEvaluatedPolygonCount": 10326,
+      "actualEvaluatedStemCapCentreWorldM": [
+        0.020891901571303606,
+        0.003598102430502574,
+        0.36047230114539464
+      ],
+      "actualMaterialAgeClock": [
+        {
+          "material": "Cercis | old bark",
+          "value": 51.0
+        },
+        {
+          "material": "Cercis | young cane",
+          "value": 51.0
+        }
+      ],
+      "actualNewLeaderInstances": {
+        "leader active shoot apex": {
+          "actualDistanceToEvaluatedCapCentreM": 2.051600736900996e-08,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              0.02089189924299717,
+              0.0035981032997369766,
+              0.36047232151031494
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "physicalSeatToleranceM": 0.0004,
+          "potentialSourceCount": 1
+        },
+        "leader juvenile leaf": {
+          "actualEarlyLeafInstancesWithinStemRingEnvelope": true,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              0.012861651368439198,
+              0.007234402932226658,
+              0.1282821148633957
+            ],
+            [
+              0.007484424393624067,
+              -0.0002379093784838915,
+              0.19411621987819672
+            ],
+            [
+              0.02067590318620205,
+              -8.34180973470211e-05,
+              0.25184258818626404
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 3,
+          "expectedNonTinyVisibleCount": 3,
+          "potentialSourceCount": 3
+        },
+        "leader lateral winter bud": {
+          "actualNativeInstanceWorldPositionsM": [],
+          "actualVisibleNativeInstanceCount": 0,
+          "expectedNonTinyVisibleCount": 0,
+          "potentialSourceCount": 0
+        }
+      },
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "frame": 51,
+      "minimumNativePolygonAreaM2": 5.5113233976555875e-09,
+      "orientationErrors": 0
+    },
+    {
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 99506,
+          "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+          "valueRange": [
+            94.0,
+            158.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 99506,
+          "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+          "valueRange": [
+            29.0,
+            310.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 99506,
+          "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedCapMeanRadiusM": 0.0021442166362141053,
+      "actualEvaluatedLocalAxialBarkPointFieldExact": {
+        "actualFloat32SHA256": "93b777d4a5120ad9f1af7c3b513802c7583412f571c9e2281cde18f2367d9c8a",
+        "actualOldShaderBound": true,
+        "attribute": "Bark local axial grain coordinates",
+        "vertices": 99506
+      },
+      "actualEvaluatedPolygonCount": 30128,
+      "actualEvaluatedStemCapCentreWorldM": [
+        -0.13510084847609202,
+        0.07363917542000611,
+        1.8439547022183735
+      ],
+      "actualMaterialAgeClock": [
+        {
+          "material": "Cercis | old bark",
+          "value": 146.0
+        },
+        {
+          "material": "Cercis | young cane",
+          "value": 146.0
+        }
+      ],
+      "actualNewLeaderInstances": {
+        "leader active shoot apex": {
+          "actualDistanceToEvaluatedCapCentreM": 2.2246981132871512e-08,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              -0.135100856423378,
+              0.0736391693353653,
+              1.8439546823501587
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "physicalSeatToleranceM": 0.0009005709872099242,
+          "potentialSourceCount": 1
+        },
+        "leader juvenile leaf": {
+          "actualLandedTargetWitnesses": [
+            {
+              "actualNearestVisibleInstanceDistanceM": 2.405378326473591e-08,
+              "sourceFrozenTargetWorldM": [
+                -0.11843576468527317,
+                0.006999887526035309,
+                0.002650475362315774
+              ],
+              "stationIndex": 7
+            }
+          ],
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              -0.11843576282262802,
+              0.006999887526035309,
+              0.0026504993438720703
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "potentialSourceCount": 1
+        },
+        "leader lateral winter bud": {
+          "actualNativeInstanceWorldPositionsM": [],
+          "actualVisibleNativeInstanceCount": 0,
+          "expectedNonTinyVisibleCount": 0,
+          "potentialSourceCount": 0
+        }
+      },
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "frame": 146,
+      "minimumNativePolygonAreaM2": 1.9703982889751614e-09,
+      "orientationErrors": 0
+    },
+    {
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 99506,
+          "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+          "valueRange": [
+            94.0,
+            158.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 99506,
+          "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+          "valueRange": [
+            29.0,
+            310.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 99506,
+          "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedCapMeanRadiusM": 0.0021638056592372455,
+      "actualEvaluatedLocalAxialBarkPointFieldExact": {
+        "actualFloat32SHA256": "93b777d4a5120ad9f1af7c3b513802c7583412f571c9e2281cde18f2367d9c8a",
+        "actualOldShaderBound": true,
+        "attribute": "Bark local axial grain coordinates",
+        "vertices": 99506
+      },
+      "actualEvaluatedPolygonCount": 30778,
+      "actualEvaluatedStemCapCentreWorldM": [
+        -0.14216451222697893,
+        0.07518149514993032,
+        1.8699595828851063
+      ],
+      "actualMaterialAgeClock": [
+        {
+          "material": "Cercis | old bark",
+          "value": 147.0
+        },
+        {
+          "material": "Cercis | young cane",
+          "value": 147.0
+        }
+      ],
+      "actualNewLeaderInstances": {
+        "leader active shoot apex": {
+          "actualDistanceToEvaluatedCapCentreM": 1.3060636156515964e-07,
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              -0.14216452836990356,
+              0.07518148422241211,
+              1.8699597120285034
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "physicalSeatToleranceM": 0.0009087983768796431,
+          "potentialSourceCount": 1
+        },
+        "leader juvenile leaf": {
+          "actualLandedTargetWitnesses": [
+            {
+              "actualNearestVisibleInstanceDistanceM": 2.405378326473591e-08,
+              "sourceFrozenTargetWorldM": [
+                -0.11843576468527317,
+                0.006999887526035309,
+                0.002650475362315774
+              ],
+              "stationIndex": 7
+            }
+          ],
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              -0.11843576282262802,
+              0.006999887526035309,
+              0.0026504993438720703
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 1,
+          "expectedNonTinyVisibleCount": 1,
+          "potentialSourceCount": 1
+        },
+        "leader lateral winter bud": {
+          "actualNativeInstanceWorldPositionsM": [],
+          "actualVisibleNativeInstanceCount": 0,
+          "expectedNonTinyVisibleCount": 0,
+          "potentialSourceCount": 0
+        }
+      },
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "frame": 147,
+      "minimumNativePolygonAreaM2": 1.878188493620314e-09,
+      "orientationErrors": 0
+    },
+    {
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 99506,
+          "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+          "valueRange": [
+            94.0,
+            158.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 99506,
+          "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+          "valueRange": [
+            29.0,
+            310.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 99506,
+          "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedCapMeanRadiusM": 0.0040014083195063195,
+      "actualEvaluatedLocalAxialBarkPointFieldExact": {
+        "actualFloat32SHA256": "93b777d4a5120ad9f1af7c3b513802c7583412f571c9e2281cde18f2367d9c8a",
+        "actualOldShaderBound": true,
+        "attribute": "Bark local axial grain coordinates",
+        "vertices": 99506
+      },
+      "actualEvaluatedPolygonCount": 92070,
+      "actualEvaluatedStemCapCentreWorldM": [
+        -0.5320762554804485,
+        0.3563183640440305,
+        4.140354291598002
+      ],
+      "actualMaterialAgeClock": [
+        {
+          "material": "Cercis | old bark",
+          "value": 282.0
+        },
+        {
+          "material": "Cercis | young cane",
+          "value": 282.0
+        }
+      ],
+      "actualNewLeaderInstances": {
+        "leader active shoot apex": {
+          "actualNativeInstanceWorldPositionsM": [],
+          "actualVisibleNativeInstanceCount": 0,
+          "expectedNonTinyVisibleCount": 0,
+          "potentialSourceCount": 0
+        },
+        "leader juvenile leaf": {
+          "actualNativeInstanceWorldPositionsM": [],
+          "actualVisibleNativeInstanceCount": 0,
+          "expectedNonTinyVisibleCount": 0,
+          "potentialSourceCount": 0
+        },
+        "leader lateral winter bud": {
+          "actualNativeInstanceWorldPositionsM": [
+            [
+              -0.5309993028640747,
+              0.35118362307548523,
+              4.126864910125732
+            ],
+            [
+              -0.5068883299827576,
+              0.35602784156799316,
+              4.105694770812988
+            ]
+          ],
+          "actualVisibleNativeInstanceCount": 2,
+          "expectedNonTinyVisibleCount": 2,
+          "potentialSourceCount": 2
+        }
+      },
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "frame": 282,
+      "minimumNativePolygonAreaM2": 2.5944877357630958e-09,
+      "orientationErrors": 0
+    }
+  ],
+  "actualFruitNodeContinuity": {
+    "actualAllNativeFruitAndFlowerPointBasesExact": true,
+    "actualCurrentHangingFruitSourceEulerExact": true,
+    "actualNativePointSHA256": "15a41ca09aec2b824fb76da4804f2625c087ff647e33221d237c185f8affcbc0",
+    "actualSameLocalClosingAndMaturity": true,
+    "actualSelectedFlowerPointSHA256": "15a41ca09aec2b824fb76da4804f2625c087ff647e33221d237c185f8affcbc0",
+    "actualUniqueOriginalFlowerNodes": 99,
+    "noIndividualMappedOvaryClaim": true,
+    "witnessActualNativeFlowerNodeLocationM": [
+      -2.0028231143951416,
+      1.45341157913208,
+      2.9730224609375
+    ],
+    "witnessActualNativeFlowerStationEuler": [
+      1.93096923828125,
+      -2.1553150375552832e-08,
+      0.47663676738739014
+    ],
+    "witnessFruitRow": 65
+  },
+  "actualMatchedLateRootStage": {
+    "actualFrame": 282,
+    "actualWorldNativeInstanceMatrixLocationsEvaluated": true,
+    "groups": {
+      "age-fill leaf": {
+        "actualLandedSourceGradeBaseCenterRangeM": [
+          0.0030012164793573187,
+          0.005000002276040175
+        ],
+        "actualNativeFrozenLandedTargetMatches": 1431,
+        "actualNativeNewAndOldLateLeafInstanceCount": 1431,
+        "actualProjectedCenterWitnesses": {
+          "landed": {
+            "above300mm": 0,
+            "above50mm": 0,
+            "count": 290
+          },
+          "unmatchedFlightOrAttached": {
+            "above300mm": 0,
+            "above50mm": 0,
+            "count": 0
+          }
+        },
+        "actualSourceStageClockByRow": {
+          "attached": 0,
+          "flight": 0,
+          "landed": 1431
+        },
+        "maxNativeTargetDistanceM": 1.6862854805225544e-07
+      },
+      "leader juvenile leaf": {
+        "actualLandedSourceGradeBaseCenterRangeM": [],
+        "actualNativeFrozenLandedTargetMatches": 0,
+        "actualNativeNewAndOldLateLeafInstanceCount": 0,
+        "actualProjectedCenterWitnesses": {
+          "landed": {
+            "above300mm": 0,
+            "above50mm": 0,
+            "count": 0
+          },
+          "unmatchedFlightOrAttached": {
+            "above300mm": 0,
+            "above50mm": 0,
+            "count": 0
+          }
+        },
+        "actualSourceStageClockByRow": {
+          "attached": 0,
+          "flight": 0,
+          "landed": 0
+        },
+        "maxNativeTargetDistanceM": 0.0
+      },
+      "young heart": {
+        "actualLandedSourceGradeBaseCenterRangeM": [
+          0.003000378937302553,
+          0.004999812191564297
+        ],
+        "actualNativeFrozenLandedTargetMatches": 4329,
+        "actualNativeNewAndOldLateLeafInstanceCount": 4537,
+        "actualProjectedCenterWitnesses": {
+          "landed": {
+            "above300mm": 0,
+            "above50mm": 0,
+            "count": 1162
+          },
+          "unmatchedFlightOrAttached": {
+            "above300mm": 26,
+            "above50mm": 53,
+            "count": 64
+          }
+        },
+        "actualSourceStageClockByRow": {
+          "attached": 0,
+          "flight": 208,
+          "landed": 4329
+        },
+        "maxNativeTargetDistanceM": 1.763522681377027e-07
+      }
+    },
+    "notPixelOwnerOrOcclusionClaim": true,
+    "sameOriginalRootCamera": "C2 root plate close"
+  },
+  "actualNativeApexDonor": {
+    "bothNativeShapeCoordinateHashesExact": true,
+    "faces": 126,
+    "object": "Advancing live Cercis shoot apex (not dormant terminal bud)",
+    "verts": 162
+  },
+  "actualNativeLeafFoldFrameWitnesses": [
+    {
+      "actualCorrectOpenOrPreservedCurl": true,
+      "actualNativeEvaluatedSmallDonors": [
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.1307949274778366,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Nursery true leaf | anatomical veins and real petiole"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.1307949274778366,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Upper leader true young lamina | same measured leaf anatomy"
+        }
+      ],
+      "frame": 51
+    },
+    {
+      "actualCorrectOpenOrPreservedCurl": true,
+      "actualNativeEvaluatedSmallDonors": [
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.06670539826154709,
+          "actualRelativeValue": 1.0,
+          "nativeDonor": "Nursery true leaf | anatomical veins and real petiole"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.06670539826154709,
+          "actualRelativeValue": 1.0,
+          "nativeDonor": "Upper leader true young lamina | same measured leaf anatomy"
+        }
+      ],
+      "frame": 282
+    },
+    {
+      "actualCorrectOpenOrPreservedCurl": true,
+      "actualNativeEvaluatedSmallDonors": [
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.15047521889209747,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 1 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.1307949274778366,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 2 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.11272285878658295,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 3 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.14025059342384338,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 4 | distinct anatomy"
+        }
+      ],
+      "frame": 470
+    },
+    {
+      "actualCorrectOpenOrPreservedCurl": true,
+      "actualNativeEvaluatedSmallDonors": [
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.10254886746406555,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 1 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.08913673460483551,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 2 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.07682063430547714,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 3 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.09558077901601791,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 4 | distinct anatomy"
+        }
+      ],
+      "frame": 651
+    }
+  ],
+  "actualNativeLeafFoldKeyClocks": {
+    "Mature lamina donor 1 | distinct anatomy": {
+      "actualAltSHA256": "c32331f858c4e94d39fb32ecd17bbd6037eab1be187da289f1b361da76b121c4",
+      "actualBasisSHA256": "0d6bb8e248d176bc34a8ccda278446beb7ecb604f17b2f3e92e6bf8e6e3c5af1",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.07674236595630646,
+      "actualNativeOpenBasisMiddleChordM": 0.15047521889209747,
+      "actualOriginalFoldWidthRatio": 0.5100000287179296,
+      "chordIndices": [
+        88,
+        98
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          370.0,
+          1.0
+        ],
+        [
+          382.0,
+          0.7599999904632568
+        ],
+        [
+          397.0,
+          0.25999999046325684
+        ],
+        [
+          424.0,
+          0.0
+        ],
+        [
+          548.0,
+          0.0
+        ],
+        [
+          584.0,
+          0.11999999731779099
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "single"
+    },
+    "Mature lamina donor 2 | distinct anatomy": {
+      "actualAltSHA256": "e6956485fe883a93bc6f34f505532afab1a9c058a1ee3d2a0acf60e9b6e661c1",
+      "actualBasisSHA256": "ee486ec884fa8ac4897c4cdb91540240d53cae944af0ed629b7b613196d1d263",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.06670539826154709,
+      "actualNativeOpenBasisMiddleChordM": 0.1307949274778366,
+      "actualOriginalFoldWidthRatio": 0.5099998872116077,
+      "chordIndices": [
+        88,
+        98
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          370.0,
+          1.0
+        ],
+        [
+          382.0,
+          0.7599999904632568
+        ],
+        [
+          408.0,
+          0.25999999046325684
+        ],
+        [
+          431.0,
+          0.0
+        ],
+        [
+          548.0,
+          0.0
+        ],
+        [
+          584.0,
+          0.11999999731779099
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "single"
+    },
+    "Mature lamina donor 3 | distinct anatomy": {
+      "actualAltSHA256": "25fb4f29039795c8cf33c1b2733f6ec4825195afd50fc41f10eafa48c58073fd",
+      "actualBasisSHA256": "e9da26343345bde6d74d4bb46613b9a1e3a2eddb84507f616dc726fbe1567882",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.05748865753412247,
+      "actualNativeOpenBasisMiddleChordM": 0.11272285878658295,
+      "actualOriginalFoldWidthRatio": 0.5099999960342131,
+      "chordIndices": [
+        88,
+        98
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          370.0,
+          1.0
+        ],
+        [
+          382.0,
+          0.7599999904632568
+        ],
+        [
+          416.0,
+          0.25999999046325684
+        ],
+        [
+          437.0,
+          0.0
+        ],
+        [
+          548.0,
+          0.0
+        ],
+        [
+          584.0,
+          0.11999999731779099
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "single"
+    },
+    "Mature lamina donor 4 | distinct anatomy": {
+      "actualAltSHA256": "aa24f90f3f5b83cd9cb936700b0ad9964391a5cde679863f4b761b9f2fd8372f",
+      "actualBasisSHA256": "10fe403d043b0bd4985383a37a480c9c677a30de8beffbdec2d33045a463697a",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.07152780145406723,
+      "actualNativeOpenBasisMiddleChordM": 0.14025059342384338,
+      "actualOriginalFoldWidthRatio": 0.5099999915002649,
+      "chordIndices": [
+        88,
+        98
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          370.0,
+          1.0
+        ],
+        [
+          382.0,
+          0.7599999904632568
+        ],
+        [
+          421.0,
+          0.25999999046325684
+        ],
+        [
+          441.0,
+          0.0
+        ],
+        [
+          548.0,
+          0.0
+        ],
+        [
+          584.0,
+          0.11999999731779099
+        ],
+        [
+          615.0,
+          0.47999998927116394
+        ],
+        [
+          644.0,
+          0.6499999761581421
+        ]
+      ],
+      "kind": "single"
+    },
+    "Nursery true leaf | anatomical veins and real petiole": {
+      "actualAltSHA256": "e6956485fe883a93bc6f34f505532afab1a9c058a1ee3d2a0acf60e9b6e661c1",
+      "actualBasisSHA256": "ee486ec884fa8ac4897c4cdb91540240d53cae944af0ed629b7b613196d1d263",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.06670539826154709,
+      "actualNativeOpenBasisMiddleChordM": 0.1307949274778366,
+      "actualOriginalFoldWidthRatio": 0.5099998872116077,
+      "chordIndices": [
+        88,
+        98
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          12.0,
+          0.7200000286102295
+        ],
+        [
+          30.0,
+          0.07999999821186066
+        ],
+        [
+          48.0,
+          0.0
+        ],
+        [
+          248.0,
+          0.0
+        ],
+        [
+          260.0,
+          0.5600000023841858
+        ],
+        [
+          267.0,
+          0.8799999952316284
+        ],
+        [
+          278.0,
+          1.0
+        ]
+      ],
+      "kind": "nursery"
+    },
+    "Upper leader true young lamina | same measured leaf anatomy": {
+      "actualAltSHA256": "e6956485fe883a93bc6f34f505532afab1a9c058a1ee3d2a0acf60e9b6e661c1",
+      "actualBasisSHA256": "ee486ec884fa8ac4897c4cdb91540240d53cae944af0ed629b7b613196d1d263",
+      "actualClampedHandles": true,
+      "actualNativeFoldedAlternateMiddleChordM": 0.06670539826154709,
+      "actualNativeOpenBasisMiddleChordM": 0.1307949274778366,
+      "actualOriginalFoldWidthRatio": 0.5099998872116077,
+      "chordIndices": [
+        88,
+        98
+      ],
+      "exactActualKeyPoints": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          12.0,
+          0.7200000286102295
+        ],
+        [
+          30.0,
+          0.07999999821186066
+        ],
+        [
+          48.0,
+          0.0
+        ],
+        [
+          248.0,
+          0.0
+        ],
+        [
+          260.0,
+          0.5600000023841858
+        ],
+        [
+          267.0,
+          0.8799999952316284
+        ],
+        [
+          278.0,
+          1.0
+        ]
+      ],
+      "kind": "nursery"
+    }
+  },
+  "actualNativeOrganDecks": [
+    {
+      "name": "Attachment cloud \u2022 adult leaf 0",
+      "points": 2654,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "name": "Attachment cloud \u2022 adult leaf 1",
+      "points": 2375,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "name": "Attachment cloud \u2022 adult leaf 2",
+      "points": 2521,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "name": "Attachment cloud \u2022 adult leaf 3",
+      "points": 806,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 age-fill leaf",
+      "points": 1431,
+      "shapeKeys": 35
+    },
+    {
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 dormant bud",
+      "points": 695,
+      "shapeKeys": 35
+    },
+    {
+      "name": "Attachment cloud \u2022 flat pods",
+      "points": 99,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "name": "Attachment cloud \u2022 flower cluster 0",
+      "points": 2327,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "name": "Attachment cloud \u2022 flower cluster 1",
+      "points": 2560,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "name": "Attachment cloud \u2022 flower cluster 2",
+      "points": 2478,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 juvenile leaf",
+      "points": 7,
+      "shapeKeys": 35
+    },
+    {
+      "name": "Attachment cloud \u2022 next-year bud",
+      "points": 695,
+      "staticAllDatesByteExact": true
+    },
+    {
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 nursery leaf",
+      "points": 4,
+      "shapeKeys": 35
+    },
+    {
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 young heart",
+      "points": 4614,
+      "shapeKeys": 35
+    },
+    {
+      "actualLandingHashExact": true,
+      "actualNativeOrientationWitnessExact": true,
+      "actualNewNativePointFieldsExact": true,
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 leader active shoot apex",
+      "points": 1,
+      "shapeKeys": 35
+    },
+    {
+      "actualLandingHashExact": true,
+      "actualNativeOrientationWitnessExact": true,
+      "actualNewFrozenReleaseHashExact": true,
+      "actualNewNativePointFieldsExact": true,
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 leader juvenile leaf",
+      "points": 19,
+      "shapeKeys": 35
+    },
+    {
+      "actualLandingHashExact": true,
+      "actualNativeOrientationWitnessExact": true,
+      "actualNewNativePointFieldsExact": true,
+      "allStoredCoordinateHashesExact": true,
+      "name": "Attachment cloud \u2022 leader lateral winter bud",
+      "points": 4,
+      "shapeKeys": 35
+    }
+  ],
+  "actualNativeSavedBarkFields": {
+    "Bark maturation span": {
+      "count": 99506,
+      "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+      "valueRange": [
+        94.0,
+        158.0
+      ]
+    },
+    "Bark maturation starts at": {
+      "count": 99506,
+      "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+      "valueRange": [
+        29.0,
+        310.0
+      ]
+    },
+    "Bark root tissue weight": {
+      "count": 99506,
+      "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+      "valueRange": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "actualNativeWoodDeck": {
+    "allStoredCoordinateHashesExact": true,
+    "name": "Rooted perennial cambium; shared-vertex host collars",
+    "points": 99506,
+    "shapeKeys": 35
+  },
+  "actualNativeWoodPolygons": 93591,
+  "actualNativeWoodPoseCount": 35,
+  "actualNativeWoodVertices": 99506,
+  "actualRendered": false,
+  "actualSeasonalNativeInstanceFrames": [
+    {
+      "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+        "flower": 0.20754422904290942,
+        "fruit": 0.0,
+        "leaf": 0.0
+      },
+      "actualExactRetainedSprayInstances": {},
+      "actualNativeCorollaFoldValues": {
+        "flower cluster 0": 0.7099999785423279,
+        "flower cluster 1": 0.7882130146026611,
+        "flower cluster 2": 0.8344600796699524
+      },
+      "actualNativeInstanceCounts": {
+        "flower": 4324,
+        "fruit": 0,
+        "leaf": 0
+      },
+      "actualSavedFieldScaleSquaredProxy": {
+        "flower": 0.20754421476544513,
+        "fruit": 0.0,
+        "leaf": 0.0
+      },
+      "exactSourceProxyIfSampled": null,
+      "frame": 330,
+      "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+      "notRenderedPixels": true
+    },
+    {
+      "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+        "flower": 0.8415086434354084,
+        "fruit": 0.0,
+        "leaf": 0.0
+      },
+      "actualExactRetainedSprayInstances": {},
+      "actualNativeCorollaFoldValues": {
+        "flower cluster 0": 0.0,
+        "flower cluster 1": 0.0,
+        "flower cluster 2": 0.0
+      },
+      "actualNativeInstanceCounts": {
+        "flower": 7365,
+        "fruit": 0,
+        "leaf": 0
+      },
+      "actualSavedFieldScaleSquaredProxy": {
+        "flower": 0.8415085844410605,
+        "fruit": 0.0,
+        "leaf": 0.0
+      },
+      "exactSourceProxyIfSampled": {
+        "flower": 0.8415085747558734,
+        "fruit": 0.0,
+        "leaf": 0.0
+      },
+      "frame": 347,
+      "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+      "notRenderedPixels": true
+    },
+    {
+      "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+        "flower": 0.11563779035046641,
+        "fruit": 8.029072336261483e-06,
+        "leaf": 0.12235537702545835
+      },
+      "actualExactRetainedSprayInstances": {},
+      "actualNativeCorollaFoldValues": {
+        "flower cluster 0": 0.0,
+        "flower cluster 1": 0.0,
+        "flower cluster 2": 0.0
+      },
+      "actualNativeInstanceCounts": {
+        "flower": 5200,
+        "fruit": 20,
+        "leaf": 2669
+      },
+      "actualSavedFieldScaleSquaredProxy": {
+        "flower": 0.11563778241946539,
+        "fruit": 8.029071841416497e-06,
+        "leaf": 0.12235536842464817
+      },
+      "exactSourceProxyIfSampled": null,
+      "frame": 391,
+      "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+      "notRenderedPixels": true
+    },
+    {
+      "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+        "flower": 0.005541380703937648,
+        "fruit": 0.00027902000623445235,
+        "leaf": 0.2577014413780365
+      },
+      "actualExactRetainedSprayInstances": {},
+      "actualNativeCorollaFoldValues": {
+        "flower cluster 0": 0.0,
+        "flower cluster 1": 0.0,
+        "flower cluster 2": 0.0
+      },
+      "actualNativeInstanceCounts": {
+        "flower": 2463,
+        "fruit": 63,
+        "leaf": 3100
+      },
+      "actualSavedFieldScaleSquaredProxy": {
+        "flower": 0.005541380324228026,
+        "fruit": 0.0002790199840211107,
+        "leaf": 0.2577014248378871
+      },
+      "exactSourceProxyIfSampled": null,
+      "frame": 397,
+      "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+      "notRenderedPixels": true
+    },
+    {
+      "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 0.0041859951849212125,
+        "leaf": 0.3289915117111683
+      },
+      "actualExactRetainedSprayInstances": {},
+      "actualNativeCorollaFoldValues": {
+        "flower cluster 0": 0.0,
+        "flower cluster 1": 0.0,
+        "flower cluster 2": 0.0
+      },
+      "actualNativeInstanceCounts": {
+        "flower": 0,
+        "fruit": 99,
+        "leaf": 4390
+      },
+      "actualSavedFieldScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 0.0041859948667053335,
+        "leaf": 0.32899148913008713
+      },
+      "exactSourceProxyIfSampled": {
+        "flower": 0.0,
+        "fruit": 0.004185995314336024,
+        "leaf": 0.32899149115355014
+      },
+      "frame": 405,
+      "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+      "notRenderedPixels": true
+    },
+    {
+      "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 0.9570616266935768,
+        "leaf": 1.0000000680153094
+      },
+      "actualExactRetainedSprayInstances": {},
+      "actualNativeCorollaFoldValues": {
+        "flower cluster 0": 0.0,
+        "flower cluster 1": 0.0,
+        "flower cluster 2": 0.0
+      },
+      "actualNativeInstanceCounts": {
+        "flower": 0,
+        "fruit": 99,
+        "leaf": 8356
+      },
+      "actualSavedFieldScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 0.9570615528290435,
+        "leaf": 1.0
+      },
+      "exactSourceProxyIfSampled": {
+        "flower": 0.0,
+        "fruit": 0.9570615641793795,
+        "leaf": 1.0
+      },
+      "frame": 470,
+      "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+      "notRenderedPixels": true
+    },
+    {
+      "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 1.00000014093368,
+        "leaf": 0.999782659165522
+      },
+      "actualExactRetainedSprayInstances": {},
+      "actualNativeCorollaFoldValues": {
+        "flower cluster 0": 0.0,
+        "flower cluster 1": 0.0,
+        "flower cluster 2": 0.0
+      },
+      "actualNativeInstanceCounts": {
+        "flower": 0,
+        "fruit": 99,
+        "leaf": 8356
+      },
+      "actualSavedFieldScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 1.0,
+        "leaf": 0.9997825902849655
+      },
+      "exactSourceProxyIfSampled": {
+        "flower": 0.0,
+        "fruit": 1.0,
+        "leaf": 0.99978258995829
+      },
+      "frame": 560,
+      "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+      "notRenderedPixels": true
+    },
+    {
+      "actualEvaluatedNativeMatrixScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 0.496779681044232,
+        "leaf": 0.1342567212084098
+      },
+      "actualExactRetainedSprayInstances": {},
+      "actualNativeCorollaFoldValues": {
+        "flower cluster 0": 0.0,
+        "flower cluster 1": 0.0,
+        "flower cluster 2": 0.0
+      },
+      "actualNativeInstanceCounts": {
+        "flower": 0,
+        "fruit": 50,
+        "leaf": 1999
+      },
+      "actualSavedFieldScaleSquaredProxy": {
+        "flower": 0.0,
+        "fruit": 0.4967796352339267,
+        "leaf": 0.19926334623844036
+      },
+      "exactSourceProxyIfSampled": {
+        "flower": 0.0,
+        "fruit": 0.49677963467796005,
+        "leaf": 0.19926334734478907
+      },
+      "frame": 651,
+      "matureGeometryPreviouslyVerifiedAndNoRepeatedTopologyAllocation": true,
+      "notRenderedPixels": true
+    }
+  ],
+  "allOriginalAndNewNativeStoredPoseFieldsExact": true,
+  "decodedNeutralRawSHA256": "6115d3b653f7b4ded09fcaf86f0eeeed9e43adffe7dc07d0e9cdceb750d64311",
+  "edition": "revision-c3-5-1-open-lamina",
+  "expectedStockProofSHA256": "38ecebc33e889be005095eb5cbf7780d984b49050ffe13978b1002f5b63d2e66",
+  "kind": "inspect",
+  "nativeLoaded": true,
+  "processRSSPeakKiB": 488312,
+  "sourceBytes": 40642951,
+  "sourceSHA256": "bd358b90aa97132fba7e39534014981a4fc726d8a067e1f03c26c73c16d28af1",
+  "sourceUnchanged": true,
+  "species": "rising-sun-redbud",
+  "wallSeconds": 3.901
+}
