@@ -1,0 +1,34 @@
+{
+  "edition": "native-v5.2r2",
+  "guards": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "reopen",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 1000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "reopen",
+  "native_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_wall_seconds": 22.025,
+  "outputs": {
+    "Native-Lifecycle-Readback.json": {
+      "bytes": 19679,
+      "sha256": "9ff8ad1b1051bdc69723548236edfb83480a8d9d5eaca4d529c1c3d8ca6dc842"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 824064,
+  "prior_master_sha256": "22d1905496626235c58967fcb3e1582d29732ce4e187022d34f5871eba69f2b0",
+  "prior_readback_sha256": "149d8338a16c3f781997af42ab4041a3c849b141a343c161d88beefb8f8c3e45",
+  "prior_reopen_guard_sha256": "dc1b16240fe17616f7c81c1deb8515f5399eade2d8f8707972d7aa2606aaf35a",
+  "result": "success",
+  "schema": "anuxeve.rare-tree.asymmetric-root-bark-native-slot.v1",
+  "scope": "No render or binary transfer. Additive exact asymmetric roots and bark only.",
+  "source_manifest_sha256": "f2fd9a8decbb491c838cbadcd6b500d5cf923c86ffa1100c653583a7994ea1e8",
+  "species": "ginkgo"
+}

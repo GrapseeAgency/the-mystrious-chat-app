@@ -1,0 +1,91 @@
+{
+  "executionClosureSHA256": "6a57812c225ab4ec6a65163f8cd25e4c7fb4505f4c9f4cb8b548ef137c0b52b7",
+  "files": {
+    "BOTANICAL-SEASONAL-HANDOFF-REFERENCES.json": {
+      "bytes": 1315,
+      "sha256": "e5e6fd9724dc6e3808baa29c6bf628cddcc88243cb447ba04c0a2c564676d635"
+    },
+    "EXECUTION-PINS.json": {
+      "bytes": 1251,
+      "sha256": "6a57812c225ab4ec6a65163f8cd25e4c7fb4505f4c9f4cb8b548ef137c0b52b7"
+    },
+    "README-SPRING-HANDOFF.md": {
+      "bytes": 2091,
+      "sha256": "a15439c1c97b69055cb41577f61e795db6791527a163b94ee4b94735e92445d4"
+    },
+    "proof/SEASONAL-HANDOFF-SOURCE-CHECK.json": {
+      "bytes": 788097,
+      "sha256": "ae397ae3a0af130f7fa8c8777d0ff84b15b0920b32cba476275c3e2d711b01a9"
+    },
+    "proof/verify_seasonal_handoff.py": {
+      "bytes": 12509,
+      "sha256": "1281324215a95d0b48d2126484e12ebc87b707f7719a1f425c39059200271a89"
+    },
+    "src/apical_growth.py": {
+      "bytes": 6442,
+      "sha256": "acef106c6b35e322754a8da2d14c2747bb9ef17792c1db36548dbb841bbeb08c"
+    },
+    "src/bark_age_fields.py": {
+      "bytes": 2732,
+      "sha256": "5020e0f34f335609c20f131694937b03452b460a7cc1d39760d22c1b5c2ff3b9"
+    },
+    "src/bark_axis_texture.py": {
+      "bytes": 1602,
+      "sha256": "d49c0289bcf18cf558f98eb17f4775601f9d47989f2edca3d977f0f4a99414a9"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 7673,
+      "sha256": "bf6d20a7a4b0deb43f4ea50527e290a46f6fe3f7a4e62e031cf64577bfaacbd3"
+    },
+    "src/build_species.py": {
+      "bytes": 48025,
+      "sha256": "6518250e3bb545475f07be802c80df9e0f73329ca8eafc21a109e23aeeb83e3c"
+    },
+    "src/cambial_wood.py": {
+      "bytes": 31422,
+      "sha256": "be27c7bae6f8f29c87804e644c3ecfc0b5e0e336d753dce906dd114ffb6220fa"
+    },
+    "src/fast_exact_author.py": {
+      "bytes": 3490,
+      "sha256": "c5bdfc93307da20bb4d9f58ae9fafe0670a00fd7ed59b3e4c2a2b6893d0feea3"
+    },
+    "src/late_leaf_fall.py": {
+      "bytes": 1603,
+      "sha256": "e5fea4ce2ca25697ee7e742f4b69ddb4703d8c26f07843257eb14cb2d02cd61b"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/plant_model.py": {
+      "bytes": 20583,
+      "sha256": "a946771981e1dab924cdad04fc0969a81bce80a3234692e66e3047a4bb2056e3"
+    },
+    "src/probe_species.py": {
+      "bytes": 4031,
+      "sha256": "58cec9e407f6d5d7ce87d6cb36ce7061792c0d8a5d384b74f8f59c507c46bc1d"
+    },
+    "src/season_handoff.py": {
+      "bytes": 3668,
+      "sha256": "98ef93a1fba0f090b97e29ef96bf9dd7913213443679a641af859204b0d900f5"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 25802,
+      "sha256": "492c58efc6f03376237166fa2b9efcbf1c0a9d223f236551a9bd2649315d0095"
+    },
+    "src/verify_cambial.py": {
+      "bytes": 10921,
+      "sha256": "510fb26a103c6bc57530c293554189a4d072d71a1f4ff042e67c454ef2daa500"
+    }
+  },
+  "nativeGuardSHA256": "bf6d20a7a4b0deb43f4ea50527e290a46f6fe3f7a4e62e031cf64577bfaacbd3",
+  "nativeOutputProduced": false,
+  "parentSourceManifestSHA256": "a181382bd1e46c998315537b48d392ae75cea1a40fca487eb7b5522c1f33c8cc",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-4-spring-handoff/",
+  "seasonalSourceProofSHA256": "ae397ae3a0af130f7fa8c8777d0ff84b15b0920b32cba476275c3e2d711b01a9",
+  "sourceOnly": true
+}

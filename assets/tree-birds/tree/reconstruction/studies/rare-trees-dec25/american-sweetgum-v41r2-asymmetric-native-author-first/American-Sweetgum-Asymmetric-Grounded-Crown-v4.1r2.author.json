@@ -1,0 +1,121 @@
+{
+  "bark_fields": {
+    "birth": {
+      "bytes": 1161788,
+      "sha256": "a0c894b62f279707ecfa436d9c35c1b4a3ca8cff707721623e0a3aaa3782955a"
+    },
+    "flow": {
+      "bytes": 3485364,
+      "sha256": "931e2621ca401cadb6864755b0820a6f85b904602bed816ec5f60eee66ad3cf4"
+    },
+    "rest": {
+      "bytes": 3485364,
+      "sha256": "6d61fcfd75418e23abe1ff461b86313f2226460a8befdbe0b95ab2d58518da56"
+    }
+  },
+  "bark_graph_sha256": "192cdbd77758960ca9c2ccb57dc4e9fc748bc0517c0db82c0fd55155fb95f399",
+  "edition": "native-v4.1r2",
+  "keys": [
+    {
+      "key": "Basis | living nursery stem",
+      "sha256": "71e4caad16cded1e39efa323285481c8c1c46f2b372703a69ea5f8335f1aa033"
+    },
+    {
+      "key": "Age 01 | 0.038 structural envelope",
+      "sha256": "01b353ede7cb1ccf8fc80d8bb9030bc949003f82e2faa177edeedfd8dd7fa2f8"
+    },
+    {
+      "key": "Age 02 | 0.083 structural envelope",
+      "sha256": "bac1802b844a95cc1d80016baee00ea04c86ab4d413a38fa208568c8f3d31d90"
+    },
+    {
+      "key": "Age 03 | 0.130 structural envelope",
+      "sha256": "311e15d00d7725282eb9421fbd04e1feadc0fca22919c34a203239de5e7899bd"
+    },
+    {
+      "key": "Age 04 | 0.180 structural envelope",
+      "sha256": "57a3d7dcbe886399f4cece2d96e0f5eb1d240d238e1eafe5038ec41ac722ff91"
+    },
+    {
+      "key": "Age 05 | 0.236 structural envelope",
+      "sha256": "e89fa3f17df6585313b12247888399baa022af8b3b3a20fc063a881755c64da9"
+    },
+    {
+      "key": "Age 06 | 0.290 structural envelope",
+      "sha256": "012747ecc8c981dd50f37d064881281d0f8bd92c259b3d33c917f4a2e50d6376"
+    },
+    {
+      "key": "Age 07 | 0.345 structural envelope",
+      "sha256": "33009bfb645a4b13d1c85e158cd478b79dfc207c474eacf596e9870a2203e1e4"
+    },
+    {
+      "key": "Age 08 | 0.404 structural envelope",
+      "sha256": "0c6ccae21f83b68ee03ebb800b16e6064758a74d14b7b382e9af1c122b9f9412"
+    },
+    {
+      "key": "Age 09 | 0.460 structural envelope",
+      "sha256": "a1597750ed1c384701e2f8969c1990e23088ee61b685c47f4fc3dcf3053ef82a"
+    },
+    {
+      "key": "Age 10 | 0.516 structural envelope",
+      "sha256": "f8fe71766233b70ff13c6dac1d52c3c907ca65cf5280ca95a276e0adf8956a5e"
+    },
+    {
+      "key": "Age 11 | 0.576 structural envelope",
+      "sha256": "c849fe987255cf065a7f5afc5af84479ef54a30fe99a6f6d7d8d0721ca4d316c"
+    },
+    {
+      "key": "Age 12 | 0.635 structural envelope",
+      "sha256": "7112dd42b049e3b4d39fd574531fc4759ac307d8f85af10db713eaa872c9c00d"
+    },
+    {
+      "key": "Age 13 | 0.691 structural envelope",
+      "sha256": "fdb024acab9a1ac9d8be4009ce2ad21747bbeae0df72971e68cde8cf549a5a56"
+    },
+    {
+      "key": "Age 14 | 0.748 structural envelope",
+      "sha256": "d92fcb11ae5847ced6c432af1ba32a9f37fd8e0b123616c32e6afd8d0a9c2dcd"
+    },
+    {
+      "key": "Age 15 | 0.807 structural envelope",
+      "sha256": "f79da8e8a68cba8cc5830763d1017178539342201434c3be391b78a82bbf1add"
+    },
+    {
+      "key": "Age 16 | 0.860 structural envelope",
+      "sha256": "aa53d9e34b45dcdbf85fd0e8fa4bb356f42211a4d7b772924866d225a157a6b5"
+    },
+    {
+      "key": "Age 17 | 0.906 structural envelope",
+      "sha256": "d16d05a0a066dceaba37e2c4f3321257e29f6e89f4595ce49fb81703c4961f97"
+    },
+    {
+      "key": "Age 18 | 0.955 structural envelope",
+      "sha256": "3d4d8bffa95dc0b8b12f1747436567adf1ec526195a6da747dd7ccd85e958abc"
+    },
+    {
+      "key": "Age 19 | 1.000 structural envelope",
+      "sha256": "6d61fcfd75418e23abe1ff461b86313f2226460a8befdbe0b95ab2d58518da56"
+    }
+  ],
+  "local_field_witness": {
+    "changed_flow_vertices": 1719,
+    "changed_rest_vertices": 1417,
+    "prior_flow_vertices_verified": 6177,
+    "selected_axes": 36,
+    "unchanged_birth_vertices": 290447,
+    "unrelated_saved_flow_vertices_exact": 284270
+  },
+  "new_master": {
+    "bytes": 38016656,
+    "name": "American-Sweetgum-Asymmetric-Grounded-Crown-v4.1r2.blend",
+    "sha256": "138769f31816ac302cf11a188a713d5459dd159b7524ad92fbef7e046af8cf01"
+  },
+  "original_grounded_note_sha256": "b021a4c4b2dfb7fc8d4b8c904d0026dfdfe3cccedded8272c7a7ed0b773fdfe7",
+  "prior_master_sha256": "179f29f741e117659e6870cca0391c50865b8a544d9a028fe1a4db0c24cc66ac",
+  "prior_readback_sha256": "cd27bdb71acc8cd58a91114721bd5dd2a51b566076d73a9d7e1bc3cf8d71e137",
+  "protected_scene_sha256": "b2b9158f038107ea5a401751b135589ded0df2553a02aec6bd86b02de0cfbeb1",
+  "schema": "anuxeve.rare-tree.asymmetric-root-bark-native-author.v1",
+  "scope": "Existing roots physically seated, exact intact distal tips, all actual anatomy/seasonal rig retained; warmer single-bump weathered bark; native beauty remains separate.",
+  "source_proof_sha256": "98b234bfe687fc0c3949908b46d2e0b4eae44ebf8cbaebd7ea9130fe9ee2cda2",
+  "species": "sweetgum"
+}

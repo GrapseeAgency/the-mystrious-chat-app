@@ -1,0 +1,38 @@
+{
+  "edition": "native-v4.1r2",
+  "guards": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "author",
+  "native_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_wall_seconds": 17.012,
+  "outputs": {
+    "American-Sweetgum-Asymmetric-Grounded-Crown-v4.1r2.author.json": {
+      "bytes": 4697,
+      "sha256": "735d50aa0c8ef568a61c0cad26940c1b625ffeb96b952efa930c4ceb7eb9f598"
+    },
+    "American-Sweetgum-Asymmetric-Grounded-Crown-v4.1r2.blend": {
+      "bytes": 38016656,
+      "sha256": "138769f31816ac302cf11a188a713d5459dd159b7524ad92fbef7e046af8cf01"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 528116,
+  "prior_master_sha256": "179f29f741e117659e6870cca0391c50865b8a544d9a028fe1a4db0c24cc66ac",
+  "prior_readback_sha256": "cd27bdb71acc8cd58a91114721bd5dd2a51b566076d73a9d7e1bc3cf8d71e137",
+  "prior_reopen_guard_sha256": "af1fd57c06d0fb5b9530ccfab9051efbb14829bde5fabd4259a62881af622531",
+  "result": "success",
+  "schema": "anuxeve.rare-tree.asymmetric-root-bark-native-slot.v1",
+  "scope": "No render or binary transfer. Additive exact asymmetric roots and bark only.",
+  "source_manifest_sha256": "f2fd9a8decbb491c838cbadcd6b500d5cf923c86ffa1100c653583a7994ea1e8",
+  "species": "sweetgum"
+}
