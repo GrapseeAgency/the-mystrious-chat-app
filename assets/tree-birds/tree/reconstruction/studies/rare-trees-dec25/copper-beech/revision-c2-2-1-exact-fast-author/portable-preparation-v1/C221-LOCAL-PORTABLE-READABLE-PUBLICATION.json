@@ -1,0 +1,58 @@
+{
+  "actualCompactNativeSHA256": "be3f342a32344d413b06f466ef852dcf9d1600d0cad136410bd9a64a56832314",
+  "actualNativeAuthorSavedLocally": true,
+  "actualNativeReopenPending": true,
+  "actualOriginalNativeSHA256": "84beb6d01624487f5237752bbe6db1a79995f80aa659fd38dce532f9169b2b10",
+  "files": {
+    "compressed-portable-v1/Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.compression-only.json": {
+      "bytes": 960,
+      "sha256": "57e315a4d4e06392156b3f7ed2723390d8992a1e4d89f411e391e8ffbf4f9a2a"
+    },
+    "compressed-portable-v1/Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.split-receipt.json": {
+      "bytes": 3706,
+      "sha256": "1e99e6f437730d3024595f4c7c7abebe4d0b8731c2f18e4c2ce781035d8588c5"
+    },
+    "deliver/Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.author.json": {
+      "bytes": 20006,
+      "sha256": "2349ca18e032178119f288de26fa26b1ca1ef5beb3cb33e61eabc4eba73b573d"
+    },
+    "portable-preparation-v1/ACTUAL-LOCAL-PORTABLE-RECEIPT.json": {
+      "bytes": 2474,
+      "sha256": "f9c28494612b207cd27423c76244a9006dc2c59a2a42edbb38321ff81e4156c1"
+    },
+    "portable-preparation-v1/NATIVE-REOPEN-PINS.json": {
+      "bytes": 4560,
+      "sha256": "e7b283e07c42e0c663775438965683b20df988ae1a563689e12e475d37c1d67e"
+    },
+    "portable-preparation-v1/README-ACTUAL-LOCAL-PORTABLE.md": {
+      "bytes": 2510,
+      "sha256": "0a9ac0ef6eea53d5260e35ab5d9656a8f887e40611d1aa6b44f44a7f8bdb6d70"
+    },
+    "portable-preparation-v1/prepare_exact_portable.py": {
+      "bytes": 21919,
+      "sha256": "d05682cb62f4e21c6e7f5ee6432ad693500cc8cf85364950cad6ca56c089441e"
+    },
+    "portable-preparation-v1/probe_c221_neutral_compact.py": {
+      "bytes": 12057,
+      "sha256": "2670795be2f220c98e0574f4fe6eac167d7c8af95c36c00b3ff09bd5624150ee"
+    },
+    "portable-preparation-v1/run_c221_neutral_compact.py": {
+      "bytes": 5786,
+      "sha256": "94b0b1291bcd0aafe300fd478bc775755cff0c7b2cea16c978b9010f7191b3af"
+    },
+    "portable-preparation-v1/seal_c221_reopen_binding.py": {
+      "bytes": 6941,
+      "sha256": "4c1c17eada4083fe039358c6faad377ec382d2c10c977260320068cc549162f7"
+    },
+    "sanitized-v1/Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.metadata-only.json": {
+      "bytes": 1427,
+      "sha256": "cef6aa4576bfa221de4d65805415bf70de6fc5fdd621cb1b96565a63de448907"
+    }
+  },
+  "localOnlyPartManifestSHA256": "51a82066d2ceeca6cb65f483b8e0f5b9ac1c0662bc198e891f0221f3f66b454a",
+  "opaqueBinaryUploadNotIncluded": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-2-1-exact-fast-author/",
+  "reopenBindingSHA256": "e7b283e07c42e0c663775438965683b20df988ae1a563689e12e475d37c1d67e",
+  "sourceAndReadableProofOnly": true,
+  "sourceManifestSHA256": "3c20d340fc9a62b29328328fdc7a1df3def5b2b184d285a7e188902d4c529a6d"
+}

@@ -1,0 +1,21 @@
+{
+  "authorReceiptSHA256": "2349ca18e032178119f288de26fa26b1ca1ef5beb3cb33e61eabc4eba73b573d",
+  "compressedBytes": 58017993,
+  "compressedSHA256": "be3f342a32344d413b06f466ef852dcf9d1600d0cad136410bd9a64a56832314",
+  "encoder": "zstandard 0.25.0 level12 one thread checksum/content size",
+  "format": "one stock Blender-native ZSTD frame + stock seek table, not ZIP",
+  "fullDecodedBytesEqualNeutralRaw": true,
+  "metadataOnlyReceiptSHA256": "cef6aa4576bfa221de4d65805415bf70de6fc5fdd621cb1b96565a63de448907",
+  "nativeReopenPerformed": false,
+  "neutralRawBytes": 118257562,
+  "neutralRawSHA256": "a530c0532c3b58267b16edf36c88d0bfc38d7b2fcb8db60c61f353dd6d8eac22",
+  "originalAndNeutralPreserved": true,
+  "originalNativeSHA256": "84beb6d01624487f5237752bbe6db1a79995f80aa659fd38dce532f9169b2b10",
+  "seekRows": [
+    [
+      58017968,
+      118257562
+    ]
+  ],
+  "sourceManifestSHA256": "3c20d340fc9a62b29328328fdc7a1df3def5b2b184d285a7e188902d4c529a6d"
+}

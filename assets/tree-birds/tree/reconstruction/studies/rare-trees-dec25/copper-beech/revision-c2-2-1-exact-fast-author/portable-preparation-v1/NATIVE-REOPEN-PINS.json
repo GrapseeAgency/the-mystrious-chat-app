@@ -1,0 +1,108 @@
+{
+  "actualAuthorRSSPeakKiB": 655824,
+  "actualAuthorReceiptSHA256": "2349ca18e032178119f288de26fa26b1ca1ef5beb3cb33e61eabc4eba73b573d",
+  "actualAuthorSeconds": 174.949,
+  "actualGuardWallSeconds": 176.914,
+  "actualNativeReopenPerformed": false,
+  "actualOpticalProofPerformed": false,
+  "actualPrivateGuardLogSHA256": "49e8114f108682422b7c98ff989617dd9ab552770730a9b973ff1f789a842fd5",
+  "compactBytes": 58017993,
+  "compactSHA256": "be3f342a32344d413b06f466ef852dcf9d1600d0cad136410bd9a64a56832314",
+  "compressedSHA256": "be3f342a32344d413b06f466ef852dcf9d1600d0cad136410bd9a64a56832314",
+  "compressionOnlyReceiptSHA256": "57e315a4d4e06392156b3f7ed2723390d8992a1e4d89f411e391e8ffbf4f9a2a",
+  "exactLocalPortableManifestSHA256": "51a82066d2ceeca6cb65f483b8e0f5b9ac1c0662bc198e891f0221f3f66b454a",
+  "exactSourceProofSHA256": "d2ef7b7e9529a8cc73a6cbb5d97264772719bdb5243df882432c4d9065fbcc24",
+  "executionClosureSHA256": "ed778fec39a80056797820294bd7a8eda37ffea47702d0f6a5887723fed07510",
+  "expectedBarkFieldsFloat32SHA256": {
+    "Bark maturation span": "8a7ce18381d45334f04a7c0bdc391a742a73d13c8d247e18c60d12dfb6fef415",
+    "Bark maturation starts at": "d5445b4b48ac7cf3ec64be44de3fc8f87115d75050eb7d1416cd6f62d8dc5aa4",
+    "Bark root tissue weight": "06f4d13ff1388b0f44614c1a506f4e111112cf1dfce594a52981895a3ed21cc9"
+  },
+  "helperSHA256": "d05682cb62f4e21c6e7f5ee6432ad693500cc8cf85364950cad6ca56c089441e",
+  "juvenileRootSourceOptics": {
+    "132": {
+      "aim": [
+        0.0,
+        0.0,
+        0.12282941906498195
+      ],
+      "clipStartM": 0.005,
+      "distanceM": 7.393055572099892,
+      "eye": [
+        3.5425179416839265,
+        -5.0435848661262686,
+        4.205731453548153
+      ],
+      "lensMM": 39.0,
+      "note": "Proposed temporary proof camera only. Existing scene camera/animation unchanged.",
+      "rootAndBaseSourceWitnessNDC": [
+        0.13778853517979361,
+        0.8587421289615268,
+        0.36985713590682734,
+        0.5999886103377574
+      ],
+      "sourceWitnessHeightPixels640": 147.28414363579526,
+      "sourceWitnessWidthPixels360": 259.54329376142397
+    },
+    "18": {
+      "aim": [
+        0.0,
+        0.0,
+        0.010984591111743111
+      ],
+      "clipStartM": 0.005,
+      "distanceM": 0.5442846612171385,
+      "eye": [
+        0.2608039610876901,
+        -0.3713141140909486,
+        0.3115722072806063
+      ],
+      "lensMM": 39.0,
+      "note": "Proposed temporary proof camera only. Existing scene camera/animation unchanged.",
+      "rootAndBaseSourceWitnessNDC": [
+        0.13299381058845638,
+        0.8711390445942377,
+        0.37096083664597446,
+        0.606631787852538
+      ],
+      "sourceWitnessHeightPixels640": 150.82940877220068,
+      "sourceWitnessWidthPixels360": 265.7322842420813
+    }
+  },
+  "juvenileSourceOpticsSHA256": "77f72baa82503d9fbe836b15b80eceb45486754f793762ed2d62da17321cd4f7",
+  "matureRootSourceOptics": {
+    "aim": [
+      0.0,
+      0.0,
+      0.30784
+    ],
+    "cameraDistanceM": 12.095838813567308,
+    "eye": [
+      5.79594263818149,
+      -8.251850535716018,
+      6.987909481293921
+    ],
+    "lensMM": 39.0,
+    "rootPlateVisibleNDC": [
+      0.11369965653913428,
+      0.8038343903050873,
+      0.361602348844946,
+      0.653743766818812
+    ]
+  },
+  "metadataOnlyReceiptSHA256": "cef6aa4576bfa221de4d65805415bf70de6fc5fdd621cb1b96565a63de448907",
+  "neutralRawBytes": 118257562,
+  "neutralRawSHA256": "a530c0532c3b58267b16edf36c88d0bfc38d7b2fcb8db60c61f353dd6d8eac22",
+  "opaqueBinaryTransfer": false,
+  "originalNativeBytes": 65002365,
+  "originalNativePreserved": true,
+  "originalNativeSHA256": "84beb6d01624487f5237752bbe6db1a79995f80aa659fd38dce532f9169b2b10",
+  "probeSHA256": "2670795be2f220c98e0574f4fe6eac167d7c8af95c36c00b3ff09bd5624150ee",
+  "schema": "Exact actual local-only Copper C2.2.1 native portable reopen pins",
+  "scope": "Actual local author and lossless portable native bytes; independent stock native verification on the exact neutral compact still requires separate root slot. Source projection and expected bark attributes are not native optical proof.",
+  "sourceGuardSHA256": "39a37ee50c4e6315633fac0ee2e50404f945efc9120099dca685d78938034ec0",
+  "sourceManifestSHA256": "3c20d340fc9a62b29328328fdc7a1df3def5b2b184d285a7e188902d4c529a6d",
+  "splitReceiptSHA256": "1e99e6f437730d3024595f4c7c7abebe4d0b8731c2f18e4c2ce781035d8588c5",
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "wrapperSHA256": "94b0b1291bcd0aafe300fd478bc775755cff0c7b2cea16c978b9010f7191b3af"
+}

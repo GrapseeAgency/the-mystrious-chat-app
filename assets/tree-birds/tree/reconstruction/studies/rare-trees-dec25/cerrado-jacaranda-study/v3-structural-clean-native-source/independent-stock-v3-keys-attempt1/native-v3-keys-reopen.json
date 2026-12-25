@@ -1,0 +1,30 @@
+{
+  "phase": "keys",
+  "native_master_sha256": "ffccd2e16132754516d596684e26619b93ca3931b4434980eb7c567f0c10255f",
+  "native_author_receipt_sha256": "965c6144f57c91de20395476b50e6e3a07f470dcbe6ba601ec972a36c0ca1220",
+  "neutral_identity_proof_sha256": "822877b23f4b56f35e5c51e393ab6e5a0b1621804045b443920964a34a8f806b",
+  "native_stock_version": "4.3.2",
+  "exact_precompute_receipt_sha256": "a6bc4f3fa039b6a07222d037288b82edcb20cbf16b9f4e4ffca3c9ed9a74acf9",
+  "exact_corrected_arrays_sha256": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849",
+  "camera_native_action_sha256": "b453ee755c3f10fee1b7e2466aeb6d9c606587a8d092da0f00fe2faf05ce4f6b",
+  "source_object_count": 9914,
+  "retained_woody_axes": 802,
+  "retained_organs": 9092,
+  "retained_key_count": 31427,
+  "retained_frame_clock": [
+    1,
+    840,
+    24
+  ],
+  "scope": "Independent reopened actual provisional Jacaranda V3 keys-only native audit: exact stored coordinate and action knots; all 9092 organ station rows and zero-size gates. Known earlier juvenile support issue is separate V3.1; no age/season or visual approval, native save/render, or species photo identification.",
+  "actual_reopened_key_payload_equality_count": 31427,
+  "all_actual_organ_location_knots_checked": 1500180,
+  "actual_organ_scale_knots_checked": 1500180,
+  "all_organs_seated_to_exact_key_stations": true,
+  "max_actual_action_station_residual_m": 4.88375209284919e-07,
+  "zero_scale_native_visibility_hinge_counts": {
+    "leaf": 24577,
+    "flower": 11061,
+    "fruit": 1036
+  }
+}

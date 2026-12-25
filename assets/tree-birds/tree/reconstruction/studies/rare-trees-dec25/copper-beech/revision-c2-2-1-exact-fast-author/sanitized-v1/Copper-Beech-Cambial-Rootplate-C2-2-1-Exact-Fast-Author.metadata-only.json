@@ -1,0 +1,34 @@
+{
+  "actualAuthorProof": {
+    "actualAuthorReceiptSeconds": 174.949,
+    "actualGuardWallSeconds": 176.914,
+    "actualRSSPeakKiB": 655824,
+    "authorLogSHA256PrivateOnly": "49e8114f108682422b7c98ff989617dd9ab552770730a9b973ff1f789a842fd5",
+    "authorReceiptSHA256": "2349ca18e032178119f288de26fa26b1ca1ef5beb3cb33e61eabc4eba73b573d",
+    "sourceGuardSHA256": "39a37ee50c4e6315633fac0ee2e50404f945efc9120099dca685d78938034ec0"
+  },
+  "bytesOutsideFieldUnchanged": true,
+  "candidateBytes": 118257562,
+  "candidateUncompressedNativeSHA256": "a530c0532c3b58267b16edf36c88d0bfc38d7b2fcb8db60c61f353dd6d8eac22",
+  "changedByteCount": 109,
+  "changes": [
+    {
+      "afterLength": 0,
+      "beforeLength": 109,
+      "block": "FileSelectParams",
+      "field": "dir[1090]",
+      "offset": 171816,
+      "replacement": "empty full field, no replacement path"
+    }
+  ],
+  "edition": "revision-c2-2-1-exact-fast-author",
+  "knownLocalPathNeedlesAbsent": true,
+  "nativeReopenPerformed": false,
+  "originalCloudSaveUnchanged": true,
+  "originalDecodedSHA256": "58f2c14e56a80c63a187eb18ad09246cf33ef7d84fa424725abe735b8f95d047",
+  "sameStockBLENDERSDNAAndBlockInventory": true,
+  "sealedOriginalBytes": 65002365,
+  "sealedOriginalSHA256": "84beb6d01624487f5237752bbe6db1a79995f80aa659fd38dce532f9169b2b10",
+  "sourceManifestSHA256": "3c20d340fc9a62b29328328fdc7a1df3def5b2b184d285a7e188902d4c529a6d",
+  "species": "copper-beech"
+}

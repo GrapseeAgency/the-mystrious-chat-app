@@ -1,0 +1,89 @@
+{
+  "authorReceiptSHA256": "2349ca18e032178119f288de26fa26b1ca1ef5beb3cb33e61eabc4eba73b573d",
+  "canonicalCompactBytes": 58017993,
+  "canonicalCompactSHA256": "be3f342a32344d413b06f466ef852dcf9d1600d0cad136410bd9a64a56832314",
+  "compressionOnlyReceiptSHA256": "57e315a4d4e06392156b3f7ed2723390d8992a1e4d89f411e391e8ffbf4f9a2a",
+  "format": "ordered raw byte parts of one stock native .blend; parts are not editable files individually",
+  "fullNativeDecodedByteEqualityToExistingNeutralRaw": true,
+  "fullPackedByteReassemblyEqualsExactExistingCompact": true,
+  "maximumPartBytes": 6291456,
+  "metadataOnlyReceiptSHA256": "cef6aa4576bfa221de4d65805415bf70de6fc5fdd621cb1b96565a63de448907",
+  "nativeReopenAlreadyVerifiedSeparately": false,
+  "neutralDecodedBytes": 118257562,
+  "neutralDecodedSHA256": "a530c0532c3b58267b16edf36c88d0bfc38d7b2fcb8db60c61f353dd6d8eac22",
+  "noFullBlendPublicationClaim": true,
+  "originalPrivateNativeSHA256": "84beb6d01624487f5237752bbe6db1a79995f80aa659fd38dce532f9169b2b10",
+  "parts": [
+    {
+      "bytes": 6291456,
+      "name": "Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.portable.blend.part01",
+      "offset": 0,
+      "order": 1,
+      "sha256": "f66de15671775f7ff77abacaca2418f2acdbdcde4a91b7c9b605c0c401b8a7e9"
+    },
+    {
+      "bytes": 6291456,
+      "name": "Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.portable.blend.part02",
+      "offset": 6291456,
+      "order": 2,
+      "sha256": "521ea24c94fc402f8db4ff76c2169dbceed72945c31364a2d4105459012e8296"
+    },
+    {
+      "bytes": 6291456,
+      "name": "Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.portable.blend.part03",
+      "offset": 12582912,
+      "order": 3,
+      "sha256": "9896a2e3e9cd44fd43cd7f579c721dda8e70daf1ebfc3e638ffae44b17616202"
+    },
+    {
+      "bytes": 6291456,
+      "name": "Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.portable.blend.part04",
+      "offset": 18874368,
+      "order": 4,
+      "sha256": "3f7a0eec2f06b91cda8a4e8d818e558a1d2cced4e1cd794c838e9e8859857f4d"
+    },
+    {
+      "bytes": 6291456,
+      "name": "Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.portable.blend.part05",
+      "offset": 25165824,
+      "order": 5,
+      "sha256": "fa1ca2316c1cfb80899632f835825dde81fff20a3cd89239bff81f7bd6917e42"
+    },
+    {
+      "bytes": 6291456,
+      "name": "Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.portable.blend.part06",
+      "offset": 31457280,
+      "order": 6,
+      "sha256": "a672a4181a0992596cb530bfe91d5fa0b3569854bc57b3e96f72145ed7d1cbe1"
+    },
+    {
+      "bytes": 6291456,
+      "name": "Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.portable.blend.part07",
+      "offset": 37748736,
+      "order": 7,
+      "sha256": "ff62f4f9520ee9715beabfd97425ba63c3951ff35736dd4e765136c48a05ded8"
+    },
+    {
+      "bytes": 6291456,
+      "name": "Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.portable.blend.part08",
+      "offset": 44040192,
+      "order": 8,
+      "sha256": "7685fc2de48b5c3575c449d8fe6bddef0853d0391ed24e9868fcd60dfcfe7c11"
+    },
+    {
+      "bytes": 6291456,
+      "name": "Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.portable.blend.part09",
+      "offset": 50331648,
+      "order": 9,
+      "sha256": "0a8514ee5ab9a989efc2a123d4baef1e102e95a8b423f3fb41cda41bb23d6fe2"
+    },
+    {
+      "bytes": 1394889,
+      "name": "Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.portable.blend.part10",
+      "offset": 56623104,
+      "order": 10,
+      "sha256": "d73215d73dea603d6dbce05462210e8a0b6c3e8ecdd96b4537e8642cc2dd7b70"
+    }
+  ],
+  "sourceManifestSHA256": "3c20d340fc9a62b29328328fdc7a1df3def5b2b184d285a7e188902d4c529a6d"
+}
