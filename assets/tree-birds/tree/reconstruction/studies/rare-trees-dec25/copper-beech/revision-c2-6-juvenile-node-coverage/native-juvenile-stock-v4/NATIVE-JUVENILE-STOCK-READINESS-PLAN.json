@@ -1,0 +1,130 @@
+{
+  "actualNativeRootAndFineBranchChecks": "Actual stored host cover clocks and actual evaluated source shared boundary face loops, exact source native stored shape deck, actual local normals/dihedral distribution, true below-grade primary root endpoint. A welded local source is not automatic visual smoothness or evidence all distal joints are welded.",
+  "actualPreflight": {
+    "candidate": "Copper-Beech-Cambial-Rootplate-C2-6-Juvenile-Node-Coverage",
+    "codec": "0.25.0",
+    "expectedStockProofSHA256": "09946f3cac5da84a960c95a156aadee4c2a2a9429fa9ff00bcc23fdcdd26181c",
+    "localOnly": true,
+    "nativeStarted": false,
+    "sourcePinsMatched": true
+  },
+  "actualPriorStockProofSHA256": "ced6dcd6f53f68165a09772879a8b8f7d0b3384aa3f13e3daf898b9e8f420b9e",
+  "actualSourceRootAndFineBranchWitnesses": [
+    {
+      "axis": "root/03",
+      "childRadiusM": 0.19879894961626104,
+      "host": "stem",
+      "kind": "primary-root",
+      "sharedBoundaryEdges": 22,
+      "sourceEmergenceSwitch": 1,
+      "sourceRootTerminalGradeM": -0.28527890566259173,
+      "storedLocalClockFaces": 38
+    },
+    {
+      "axis": "arm/02/02/03",
+      "childRadiusM": 0.02702887374455013,
+      "host": "arm/02/02",
+      "kind": "fine-welded-level3-bough",
+      "sharedBoundaryEdges": 12,
+      "sourceEmergenceSwitch": 181,
+      "sourceRootTerminalGradeM": null,
+      "storedLocalClockFaces": 29
+    }
+  ],
+  "actualUniqueSourceF267Float32SubsetCountCheck": {
+    "1": 3086,
+    "2": 40,
+    "passed": true,
+    "trueBlades": 3166
+  },
+  "currentOpticsHold": "Prior unchanged mature Copper whole and distinct isolated bough both actual OIDN OOM; no mature full, root full or isolated retry permitted. Only separate later root-reviewed genuinely changed early juvenile optics may be considered after new stock proof.",
+  "edition": "revision-c2-6-juvenile-node-coverage",
+  "expectedStockProofSHA256": "09946f3cac5da84a960c95a156aadee4c2a2a9429fa9ff00bcc23fdcdd26181c",
+  "explicitRemainingSourceDistalNotAllWelded": {
+    "2": 23,
+    "3": 772,
+    "4": 2117,
+    "5": 1811
+  },
+  "filePins": {
+    "EXPECTED-STOCK-SEASONAL-READBACK.json": "09946f3cac5da84a960c95a156aadee4c2a2a9429fa9ff00bcc23fdcdd26181c",
+    "JUVENILE-CAMBIUM-SUPPLEMENT.json": "53ec9a519fb25435f2d85fea9e7c7f4200f07e2e84cb7ef03497562aaa835b74",
+    "juvenile_native_checks.py": "9cc2527ef50194e6866dd02d5144dee6b3e7fc5f837c3caee2f273737e29610e",
+    "prepare_juvenile_stock_readiness.py": "0da5726cfc63ae8bf4879c0923864a59b4fb4f4ebdaa3b01acc1ecf7316cd861",
+    "prepare_local_seasonal.py": "ed8b5fb15f0cb00480f2d75134509d463969ae4ff37d53907ebb9e5b7c0a6cdb",
+    "probe_seasonal_stock.py": "b5b6927d8a67c6cb2eae0d888c86a47c9fa9af44903991e99e812ad51a753daf",
+    "run_seasonal_stock.py": "fd7e97f80d02e4bfb2e5f026fee2a3f0ee78b34bea07b5b253a1d0f799be84c6"
+  },
+  "futureExactOpticalScopesAfterActualStockReadback": [
+    {
+      "comparison": "Same original lifecycle camera, new real early individually attached leaves; current other old wood/shape unchanged.",
+      "frame": 132,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Same original lifecycle camera, new real early individually attached leaves; current other old wood/shape unchanged.",
+      "frame": 161,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Same original lifecycle camera, new real early individually attached leaves; current other old wood/shape unchanged.",
+      "frame": 190,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Same original lifecycle camera, new real early individually attached leaves; current other old wood/shape unchanged.",
+      "frame": 225,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Actual old young spray now loses individual true-size blades; source prior mature full OIDN failure not retried.",
+      "frame": 267,
+      "shot": "whole"
+    }
+  ],
+  "futureIndependentNativeReadback": {
+    "CPUCount": 2,
+    "addressSpaceAndRSSBoundBytes": 2684354560,
+    "fileCapBytes": 134217728,
+    "mandatoryActualBindingSHA256": true,
+    "mandatoryChildUnprivilegedNetworkOff": true,
+    "nativeFileStem": "Copper-Beech-Cambial-Rootplate-C2-6-Juvenile-Node-Coverage",
+    "noNativeSave": true,
+    "noRender": true,
+    "operation": "inspect",
+    "originalNonblockingSoleLock": true,
+    "permit": "ROOT_GRANTED_EXACT_SEASONAL_NEUTRAL_INSPECT_OR_ONE_BEAUTY",
+    "requiredHostReserveBytes": 5368709120,
+    "wallSeconds": 165,
+    "wrapper": "native-juvenile-stock-v4/run_seasonal_stock.py"
+  },
+  "futureLocalMaterialization": {
+    "codec": "zstandard 0.25.0, stock native ZSTD format, exact permitted UI metadata only, full decoded equality",
+    "helper": "native-juvenile-stock-v4/prepare_local_seasonal.py",
+    "localOnlyNoOpaqueTransfer": true,
+    "mandatoryActualAuthorInputs": [
+      "source-sha256",
+      "author-sha256",
+      "private-guard-sha256"
+    ],
+    "operation": "materialize",
+    "permit": "ROOT_GRANTED_SEASONAL_EXACT_LOCAL_PORTABLE_ONLY"
+  },
+  "kind": "Independent exact stock source readiness for true direct juvenile nodes plus old real physical root/fine-branch cambial contact; source-only, actual native operation pending",
+  "nativeExpectedNewDirectIndividualLeaves": 635,
+  "nativeIndependentJuvenileDates": [
+    132,
+    161,
+    190,
+    225,
+    267,
+    282,
+    470
+  ],
+  "nativeOutputProduced": false,
+  "nativeStarted": false,
+  "sourceManifestSHA256": "d5a6fbc08dc6efd8d727058c2db1d665b28456c4611ac0aebc420fe16fc32529",
+  "sourceMatureWoodRecomputedSHA256": "1c22a14f933bad2363fe9c0da1e514d761c0033a7f772e619d3d2bf3186052fb",
+  "species": "copper-beech",
+  "supplementSHA256": "53ec9a519fb25435f2d85fea9e7c7f4200f07e2e84cb7ef03497562aaa835b74"
+}

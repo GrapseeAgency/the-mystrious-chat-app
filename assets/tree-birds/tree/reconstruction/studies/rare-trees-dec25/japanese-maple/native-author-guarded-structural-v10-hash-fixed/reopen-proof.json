@@ -1,0 +1,679 @@
+{
+  "actual_grass_cache_install_and_native_independent_numeric": {
+    "actual_max_abs_difference_m": 0.0,
+    "actual_mismatched_components": 0,
+    "actual_native_reconstructed_sha256": "b1f90d6c8967faa5f327995b96c35eeb2628dff4230759f59ac115209f3746e7",
+    "exact_cache_sha256": "b1f90d6c8967faa5f327995b96c35eeb2628dff4230759f59ac115209f3746e7"
+  },
+  "actual_native_readback": {
+    "actual_15_shape_rows": [
+      {
+        "actual_existing_source_seat_error_m": 0.0,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 0,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 0,
+          "minimum_forward_edge_projection_m": 0.0
+        },
+        "exact_pose_sha256": "83498fc9a3ac6e2471706ca1d222bc0cc63675985988603cff8788d0d081450b",
+        "shape_key": "Basis"
+      },
+      {
+        "actual_existing_source_seat_error_m": 0.0,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 24,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 2,
+          "minimum_forward_edge_projection_m": 0.0001382795560724433
+        },
+        "exact_pose_sha256": "fae7c429d42c4c7a68008a772fce440b8fa1cd72144012fff4babb28ee61c7f1",
+        "shape_key": "Authored pose 020"
+      },
+      {
+        "actual_existing_source_seat_error_m": 1.45538336264181e-10,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 74,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 5,
+          "minimum_forward_edge_projection_m": 0.00011464205412578253
+        },
+        "exact_pose_sha256": "72f03a9dfb2150edaed5f4ea7874e9c21e0bd06b31ca01a94cc96af3ed49bb03",
+        "shape_key": "Authored pose 040"
+      },
+      {
+        "actual_existing_source_seat_error_m": 0.0,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 130,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 11,
+          "minimum_forward_edge_projection_m": 5.7517693303669213e-05
+        },
+        "exact_pose_sha256": "4138f7c41bccb420fa6db012a5bc6241f0f3e2d3b9fc79c741e17aa90d489e4d",
+        "shape_key": "Authored pose 064"
+      },
+      {
+        "actual_existing_source_seat_error_m": 5.5380421680653565e-09,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 184,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 14,
+          "minimum_forward_edge_projection_m": 1.4160623346560736e-05
+        },
+        "exact_pose_sha256": "3606c79c4ddf154ea453a6718b5f30c15bf67dfe3f6b600b1e459a35829c97d8",
+        "shape_key": "Authored pose 088"
+      },
+      {
+        "actual_existing_source_seat_error_m": 7.681153157066729e-09,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 246,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 19,
+          "minimum_forward_edge_projection_m": 1.5949364612929475e-05
+        },
+        "exact_pose_sha256": "62a25429c1d0cf2cd62cffead358c8a0e566df1bad9d905abd6951114ff3af50",
+        "shape_key": "Authored pose 112"
+      },
+      {
+        "actual_existing_source_seat_error_m": 2.081257847229317e-09,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 315,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 24,
+          "minimum_forward_edge_projection_m": 1.829916780764656e-05
+        },
+        "exact_pose_sha256": "21083e41ba11360017e1c16262340df42b39e9504ba75133da0bdd4dee43960e",
+        "shape_key": "Authored pose 140"
+      },
+      {
+        "actual_existing_source_seat_error_m": 2.5258403649720705e-08,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 371,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 30,
+          "minimum_forward_edge_projection_m": 2.0821613767912433e-05
+        },
+        "exact_pose_sha256": "b5ffd9bf8118cf45f96d2733f5001cf65be07c9eecab5a3e049732a56261f55f",
+        "shape_key": "Authored pose 168"
+      },
+      {
+        "actual_existing_source_seat_error_m": 1.1845576148313187e-08,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 424,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 36,
+          "minimum_forward_edge_projection_m": 2.3408429254349842e-05
+        },
+        "exact_pose_sha256": "fa2f29869516146ca5c0dd29c878ad4e2e4621c306700c1fe64398515a39886f",
+        "shape_key": "Authored pose 196"
+      },
+      {
+        "actual_existing_source_seat_error_m": 1.349933597120919e-08,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 476,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 42,
+          "minimum_forward_edge_projection_m": 2.5388715108296446e-05
+        },
+        "exact_pose_sha256": "ea7b86992a600af3274a64142a4dcc191a7b6182540cffc7b0ef84bbe95b8a3e",
+        "shape_key": "Authored pose 224"
+      },
+      {
+        "actual_existing_source_seat_error_m": 1.3366341590881351e-08,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 526,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 47,
+          "minimum_forward_edge_projection_m": 2.746596352792811e-05
+        },
+        "exact_pose_sha256": "4578b09904574535538a916f82fc9f7adc738efb7aeb83b9689a5ea51db79ace",
+        "shape_key": "Authored pose 250"
+      },
+      {
+        "actual_existing_source_seat_error_m": 1.698738580262879e-08,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 583,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 54,
+          "minimum_forward_edge_projection_m": 3.012174001801476e-05
+        },
+        "exact_pose_sha256": "cf2c4f9b04267bbaf30330fac24162ee29ebc840431ab0c5c5483afc71693960",
+        "shape_key": "Authored pose 280"
+      },
+      {
+        "actual_existing_source_seat_error_m": 2.3957990394254836e-08,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 643,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 61,
+          "minimum_forward_edge_projection_m": 3.1686703647048574e-05
+        },
+        "exact_pose_sha256": "4489c726cae7fd1cf83134a5149dd99e5010760e26d89af496f3a15d38dcfbe6",
+        "shape_key": "Authored pose 312"
+      },
+      {
+        "actual_existing_source_seat_error_m": 2.9877896888944704e-08,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 685,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 65,
+          "minimum_forward_edge_projection_m": 4.28238354393524e-05
+        },
+        "exact_pose_sha256": "d7a9e052464dd470c3dabb2f8dc61c21cb5f06ef6b09ae6250f414d6fff8c1a4",
+        "shape_key": "Authored pose 340"
+      },
+      {
+        "actual_existing_source_seat_error_m": 3.725290298461914e-09,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 685,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 65,
+          "minimum_forward_edge_projection_m": 4.2810016817306335e-05
+        },
+        "exact_pose_sha256": "939a2d1241f03ec4c4e12f27f6f0bfb47f8caeb69385795b96dd369a4a75110b",
+        "shape_key": "Authored pose 366"
+      }
+    ],
+    "actual_bark_material_name": "Acer palmatum V10 \u00b7 living fine ridged gray-brown bark",
+    "actual_exact_former_f88_support_rows": [
+      {
+        "actual_seat_delta_m": 0.0,
+        "child": 195,
+        "exact_original_two_support_rings": true,
+        "existing_parent": 18,
+        "frame": 88,
+        "source_interpolated_ring": 2.58
+      },
+      {
+        "actual_seat_delta_m": 0.0,
+        "child": 88,
+        "exact_original_two_support_rings": true,
+        "existing_parent": 18,
+        "frame": 88,
+        "source_interpolated_ring": 2.58
+      }
+    ],
+    "actual_new_grass_shape_sha256": "b1f90d6c8967faa5f327995b96c35eeb2628dff4230759f59ac115209f3746e7",
+    "actual_new_material_fields_sha256": {
+      "Maple V9 adult local radius": "8251849acfa2dec8c8c989061ca11a8a99533935bf27a06800476c80b500d28a",
+      "Maple V9 original birth": "216e11e365df088e38825fafc33ecbd136ec0183c8ad80cdadf53de7b8c36a27",
+      "Maple V9 rest height above actual grade": "7a86eb37d586a759b84637a43f7e075ec158eb49614271d300076ed30c3094d7",
+      "Maple V9 rest position": "939a2d1241f03ec4c4e12f27f6f0bfb47f8caeb69385795b96dd369a4a75110b"
+    },
+    "actual_new_pose_sha256": "40c0c4400641fbf5b4a130c3641a71409457bdc51f38492c6952b1ba63d4e52c",
+    "actual_new_topology_sha256": "abc62e0c549cfe8a27f09235f11a1a216919ff86120021f29cf1f9c039eb5968",
+    "actual_same_wind_group": "Natural common stem/leaf wind",
+    "actual_unchanged_60_appended_sha256": "4c05a2fde8aa35012905d7fa393af5262efa74a8f2932ca00a5c9b8398a112f2"
+  },
+  "actual_native_root_growth_and_season_readback": [
+    {
+      "actual_finite_source_geometry": true,
+      "actual_root_highest_shoulder_m": -0.0016288608312606812,
+      "actual_root_tip_highest_above_grade_m": -0.002000626176595688,
+      "actual_root_visible_above_5mm_count": 0,
+      "frame": 40
+    },
+    {
+      "actual_finite_source_geometry": true,
+      "actual_root_highest_shoulder_m": 0.002099767327308655,
+      "actual_root_tip_highest_above_grade_m": -0.0020915884524583817,
+      "actual_root_visible_above_5mm_count": 0,
+      "frame": 88
+    },
+    {
+      "actual_finite_source_geometry": true,
+      "actual_root_highest_shoulder_m": 0.0058410800993442535,
+      "actual_root_tip_highest_above_grade_m": -0.002257784828543663,
+      "actual_root_visible_above_5mm_count": 69,
+      "frame": 112
+    },
+    {
+      "actual_finite_source_geometry": true,
+      "actual_root_highest_shoulder_m": 0.055218636989593506,
+      "actual_root_tip_highest_above_grade_m": -0.015452373772859573,
+      "actual_root_visible_above_5mm_count": 434,
+      "frame": 280
+    },
+    {
+      "actual_finite_source_geometry": true,
+      "actual_root_highest_shoulder_m": 0.08355125784873962,
+      "actual_root_tip_highest_above_grade_m": -0.026829170063138008,
+      "actual_root_visible_above_5mm_count": 415,
+      "frame": 366
+    },
+    {
+      "actual_finite_source_geometry": true,
+      "actual_root_highest_shoulder_m": 0.08357700705528259,
+      "actual_root_tip_highest_above_grade_m": -0.026829170063138008,
+      "actual_root_visible_above_5mm_count": 415,
+      "frame": 484
+    },
+    {
+      "actual_finite_source_geometry": true,
+      "actual_root_highest_shoulder_m": 0.08352002501487732,
+      "actual_root_tip_highest_above_grade_m": -0.026829170063138008,
+      "actual_root_visible_above_5mm_count": 415,
+      "frame": 624
+    },
+    {
+      "actual_finite_source_geometry": true,
+      "actual_root_highest_shoulder_m": 0.08352455496788025,
+      "actual_root_tip_highest_above_grade_m": -0.026829170063138008,
+      "actual_root_visible_above_5mm_count": 415,
+      "frame": 720
+    }
+  ],
+  "actual_native_same_old_camera_slit_surface_rays": [
+    {
+      "label": "upper-center",
+      "new_actual_native_hits": [
+        {
+          "depth_m": 5.110021402128041,
+          "face_index": 49847,
+          "normal_dot_camera": 0.9848250385839492,
+          "source_indices": [
+            337,
+            338,
+            346,
+            345
+          ]
+        },
+        {
+          "depth_m": 5.288116325624287,
+          "face_index": 229,
+          "normal_dot_camera": -0.8717594109475613,
+          "source_indices": [
+            293,
+            294,
+            302,
+            301
+          ]
+        }
+      ],
+      "old_actual_native_depth_m": 5.135368277318776,
+      "pixel": [
+        214,
+        213
+      ]
+    },
+    {
+      "label": "upper-center2",
+      "new_actual_native_hits": [
+        {
+          "depth_m": 5.108661239035428,
+          "face_index": 49847,
+          "normal_dot_camera": 0.981989155174233,
+          "source_indices": [
+            337,
+            338,
+            346,
+            345
+          ]
+        },
+        {
+          "depth_m": 5.2841921942308545,
+          "face_index": 229,
+          "normal_dot_camera": -0.8717594109475613,
+          "source_indices": [
+            293,
+            294,
+            302,
+            301
+          ]
+        }
+      ],
+      "old_actual_native_depth_m": 5.142783378250897,
+      "pixel": [
+        209,
+        212
+      ]
+    },
+    {
+      "label": "upper-left",
+      "new_actual_native_hits": [
+        {
+          "depth_m": 5.110194896347821,
+          "face_index": 49846,
+          "normal_dot_camera": 0.778314933180809,
+          "source_indices": [
+            336,
+            337,
+            345,
+            344
+          ]
+        },
+        {
+          "depth_m": 5.280268152244389,
+          "face_index": 229,
+          "normal_dot_camera": -0.8717594109475613,
+          "source_indices": [
+            293,
+            294,
+            302,
+            301
+          ]
+        }
+      ],
+      "old_actual_native_depth_m": 5.150199030525982,
+      "pixel": [
+        204,
+        211
+      ]
+    },
+    {
+      "label": "upper-end",
+      "new_actual_native_hits": [
+        {
+          "depth_m": 5.136636097915471,
+          "face_index": 49846,
+          "normal_dot_camera": 0.778314933180809,
+          "source_indices": [
+            336,
+            337,
+            345,
+            344
+          ]
+        },
+        {
+          "depth_m": 5.251275156624615,
+          "face_index": 238,
+          "normal_dot_camera": -0.5944198742508888,
+          "source_indices": [
+            302,
+            303,
+            311,
+            310
+          ]
+        }
+      ],
+      "old_actual_native_depth_m": 5.157678057439625,
+      "pixel": [
+        196,
+        209
+      ]
+    },
+    {
+      "label": "lower-center",
+      "new_actual_native_hits": [
+        {
+          "depth_m": 5.118122954852879,
+          "face_index": 49812,
+          "normal_dot_camera": 0.8032824620604515,
+          "source_indices": [
+            144,
+            145,
+            153,
+            152
+          ]
+        },
+        {
+          "depth_m": 5.3544488893821836,
+          "face_index": 37,
+          "normal_dot_camera": -0.8800051920115948,
+          "source_indices": [
+            69,
+            70,
+            86,
+            85
+          ]
+        }
+      ],
+      "old_actual_native_depth_m": 5.158606742508709,
+      "pixel": [
+        194,
+        247
+      ]
+    },
+    {
+      "label": "lower-center2",
+      "new_actual_native_hits": [
+        {
+          "depth_m": 5.127517079003155,
+          "face_index": 49812,
+          "normal_dot_camera": 0.8032824620604515,
+          "source_indices": [
+            144,
+            145,
+            153,
+            152
+          ]
+        },
+        {
+          "depth_m": 5.3485818253830075,
+          "face_index": 45,
+          "normal_dot_camera": -0.9109946973621845,
+          "source_indices": [
+            85,
+            86,
+            94,
+            93
+          ]
+        }
+      ],
+      "old_actual_native_depth_m": 5.176400621421635,
+      "pixel": [
+        191,
+        246
+      ]
+    },
+    {
+      "label": "lower-edge",
+      "new_actual_native_hits": [
+        {
+          "depth_m": 5.146303598769009,
+          "face_index": 49812,
+          "normal_dot_camera": 0.8032824620604515,
+          "source_indices": [
+            144,
+            145,
+            153,
+            152
+          ]
+        },
+        {
+          "depth_m": 5.321174432523549,
+          "face_index": 62,
+          "normal_dot_camera": -0.6471715457737446,
+          "source_indices": [
+            102,
+            103,
+            111,
+            110
+          ]
+        }
+      ],
+      "old_actual_native_depth_m": 5.207675342448056,
+      "pixel": [
+        185,
+        244
+      ]
+    },
+    {
+      "label": "lower-left",
+      "new_actual_native_hits": [
+        {
+          "depth_m": 5.155726288445294,
+          "face_index": 49812,
+          "normal_dot_camera": 0.8041089698672295,
+          "source_indices": [
+            144,
+            145,
+            153,
+            152
+          ]
+        },
+        {
+          "depth_m": 5.306142007000744,
+          "face_index": 70,
+          "normal_dot_camera": -0.637925062328577,
+          "source_indices": [
+            110,
+            111,
+            119,
+            118
+          ]
+        }
+      ],
+      "old_actual_native_depth_m": 5.221780319698155,
+      "pixel": [
+        182,
+        243
+      ]
+    },
+    {
+      "label": "fork-boundary",
+      "new_actual_native_hits": [
+        {
+          "depth_m": 5.1065134750679135,
+          "face_index": 415,
+          "normal_dot_camera": 0.6930238865315914,
+          "source_indices": [
+            529,
+            530,
+            538,
+            537
+          ]
+        },
+        {
+          "depth_m": 5.217560385353863,
+          "face_index": 47457,
+          "normal_dot_camera": -0.9679242894053459,
+          "source_indices": [
+            51514,
+            51515,
+            51523,
+            51522
+          ]
+        }
+      ],
+      "old_actual_native_depth_m": 5.103259270079434,
+      "pixel": [
+        223,
+        173
+      ]
+    }
+  ],
+  "actual_new_cache_install_and_native_independent_numeric": [
+    {
+      "actual_max_abs_difference_m": 0.0,
+      "actual_mismatched_components": 0,
+      "actual_native_reconstructed_sha256": "83498fc9a3ac6e2471706ca1d222bc0cc63675985988603cff8788d0d081450b",
+      "exact_cache_sha256": "83498fc9a3ac6e2471706ca1d222bc0cc63675985988603cff8788d0d081450b",
+      "shape_key": "Basis"
+    },
+    {
+      "actual_max_abs_difference_m": 0.0,
+      "actual_mismatched_components": 0,
+      "actual_native_reconstructed_sha256": "fae7c429d42c4c7a68008a772fce440b8fa1cd72144012fff4babb28ee61c7f1",
+      "exact_cache_sha256": "fae7c429d42c4c7a68008a772fce440b8fa1cd72144012fff4babb28ee61c7f1",
+      "shape_key": "Authored pose 020"
+    },
+    {
+      "actual_max_abs_difference_m": 0.0,
+      "actual_mismatched_components": 0,
+      "actual_native_reconstructed_sha256": "72f03a9dfb2150edaed5f4ea7874e9c21e0bd06b31ca01a94cc96af3ed49bb03",
+      "exact_cache_sha256": "72f03a9dfb2150edaed5f4ea7874e9c21e0bd06b31ca01a94cc96af3ed49bb03",
+      "shape_key": "Authored pose 040"
+    },
+    {
+      "actual_max_abs_difference_m": 0.0,
+      "actual_mismatched_components": 0,
+      "actual_native_reconstructed_sha256": "4138f7c41bccb420fa6db012a5bc6241f0f3e2d3b9fc79c741e17aa90d489e4d",
+      "exact_cache_sha256": "4138f7c41bccb420fa6db012a5bc6241f0f3e2d3b9fc79c741e17aa90d489e4d",
+      "shape_key": "Authored pose 064"
+    },
+    {
+      "actual_max_abs_difference_m": 0.0,
+      "actual_mismatched_components": 0,
+      "actual_native_reconstructed_sha256": "3606c79c4ddf154ea453a6718b5f30c15bf67dfe3f6b600b1e459a35829c97d8",
+      "exact_cache_sha256": "3606c79c4ddf154ea453a6718b5f30c15bf67dfe3f6b600b1e459a35829c97d8",
+      "shape_key": "Authored pose 088"
+    },
+    {
+      "actual_max_abs_difference_m": 0.0,
+      "actual_mismatched_components": 0,
+      "actual_native_reconstructed_sha256": "62a25429c1d0cf2cd62cffead358c8a0e566df1bad9d905abd6951114ff3af50",
+      "exact_cache_sha256": "62a25429c1d0cf2cd62cffead358c8a0e566df1bad9d905abd6951114ff3af50",
+      "shape_key": "Authored pose 112"
+    },
+    {
+      "actual_max_abs_difference_m": 0.0,
+      "actual_mismatched_components": 0,
+      "actual_native_reconstructed_sha256": "21083e41ba11360017e1c16262340df42b39e9504ba75133da0bdd4dee43960e",
+      "exact_cache_sha256": "21083e41ba11360017e1c16262340df42b39e9504ba75133da0bdd4dee43960e",
+      "shape_key": "Authored pose 140"
+    },
+    {
+      "actual_max_abs_difference_m": 0.0,
+      "actual_mismatched_components": 0,
+      "actual_native_reconstructed_sha256": "b5ffd9bf8118cf45f96d2733f5001cf65be07c9eecab5a3e049732a56261f55f",
+      "exact_cache_sha256": "b5ffd9bf8118cf45f96d2733f5001cf65be07c9eecab5a3e049732a56261f55f",
+      "shape_key": "Authored pose 168"
+    },
+    {
+      "actual_max_abs_difference_m": 0.0,
+      "actual_mismatched_components": 0,
+      "actual_native_reconstructed_sha256": "fa2f29869516146ca5c0dd29c878ad4e2e4621c306700c1fe64398515a39886f",
+      "exact_cache_sha256": "fa2f29869516146ca5c0dd29c878ad4e2e4621c306700c1fe64398515a39886f",
+      "shape_key": "Authored pose 196"
+    },
+    {
+      "actual_max_abs_difference_m": 0.0,
+      "actual_mismatched_components": 0,
+      "actual_native_reconstructed_sha256": "ea7b86992a600af3274a64142a4dcc191a7b6182540cffc7b0ef84bbe95b8a3e",
+      "exact_cache_sha256": "ea7b86992a600af3274a64142a4dcc191a7b6182540cffc7b0ef84bbe95b8a3e",
+      "shape_key": "Authored pose 224"
+    },
+    {
+      "actual_max_abs_difference_m": 0.0,
+      "actual_mismatched_components": 0,
+      "actual_native_reconstructed_sha256": "4578b09904574535538a916f82fc9f7adc738efb7aeb83b9689a5ea51db79ace",
+      "exact_cache_sha256": "4578b09904574535538a916f82fc9f7adc738efb7aeb83b9689a5ea51db79ace",
+      "shape_key": "Authored pose 250"
+    },
+    {
+      "actual_max_abs_difference_m": 0.0,
+      "actual_mismatched_components": 0,
+      "actual_native_reconstructed_sha256": "cf2c4f9b04267bbaf30330fac24162ee29ebc840431ab0c5c5483afc71693960",
+      "exact_cache_sha256": "cf2c4f9b04267bbaf30330fac24162ee29ebc840431ab0c5c5483afc71693960",
+      "shape_key": "Authored pose 280"
+    },
+    {
+      "actual_max_abs_difference_m": 0.0,
+      "actual_mismatched_components": 0,
+      "actual_native_reconstructed_sha256": "4489c726cae7fd1cf83134a5149dd99e5010760e26d89af496f3a15d38dcfbe6",
+      "exact_cache_sha256": "4489c726cae7fd1cf83134a5149dd99e5010760e26d89af496f3a15d38dcfbe6",
+      "shape_key": "Authored pose 312"
+    },
+    {
+      "actual_max_abs_difference_m": 0.0,
+      "actual_mismatched_components": 0,
+      "actual_native_reconstructed_sha256": "d7a9e052464dd470c3dabb2f8dc61c21cb5f06ef6b09ae6250f414d6fff8c1a4",
+      "exact_cache_sha256": "d7a9e052464dd470c3dabb2f8dc61c21cb5f06ef6b09ae6250f414d6fff8c1a4",
+      "shape_key": "Authored pose 340"
+    },
+    {
+      "actual_max_abs_difference_m": 0.0,
+      "actual_mismatched_components": 0,
+      "actual_native_reconstructed_sha256": "939a2d1241f03ec4c4e12f27f6f0bfb47f8caeb69385795b96dd369a4a75110b",
+      "exact_cache_sha256": "939a2d1241f03ec4c4e12f27f6f0bfb47f8caeb69385795b96dd369a4a75110b",
+      "shape_key": "Authored pose 366"
+    }
+  ],
+  "independent_reopen": true,
+  "native_bytes": 28869218,
+  "native_sha256": "5e20c6f0623c32af336b1cf7487128564436241a09608b82ff7ba5baef9d2db4",
+  "new_ground_material": "Acer palmatum V10 \u00b7 shaded organic crumbs and leaf mould",
+  "old_V91_exact_source_objects_hidden": [
+    "Maple V9.1 \u00b7 continuous cambial wood and rooted shoulders",
+    "Maple V9.1 \u00b7 curved actual understory at original stations"
+  ],
+  "old_V91_ground_material_retained": "Acer palmatum V9 \u00b7 shaded organic crumbs and leaf mould",
+  "scope": "V10 exact source-side real engulfed lateral bark restoration, genuine required fork contour and smaller curved grass/ribbed root and bark, native source candidate only.",
+  "source_V10_pure_sha256": "be431989b817a8472718fe4a2ce1fe4d84d846044f7bbe0623b5a2030e27e2e9",
+  "source_V91_actual_ray_sha256": "048f89a24babf0e370bd12716f4e3f76e4df37243a4bed833cd51b96b77ae793",
+  "source_V91_native_sha256": "0ca302fbc07001b29cf9b79d590fc1f35a3ce3f60b786b23040e6da0874f8823",
+  "source_V91_reopen_sha256": "8763711789731cad6f980dd87813103972f0a30c6067abbba02869eab4fbe7a0",
+  "source_exact_camera_marker_sha256": "a0f9b23e54549094ff2e4d37cb007ca6a97d00b4ee182dc907d13a4833aacd09",
+  "source_exact_original_1040_ancestry_sha256": "ca5b5301cfac406678968454088f6216a4425446095128c2021afe662ebc14e0",
+  "source_exact_original_leaves_sha256": "39cd8504e5523a629972ba21eed8f2e5938ed8f0545bbb77225187f094dee722"
+}

@@ -1,0 +1,1658 @@
+{
+  "actual_all_prior_native_ground_camera_and_shape_proof_rows_reproduced": true,
+  "actual_corrected_camera_all_840_projection_rows_sha256": "f2fbff5a7710822ce5bcb871d399e99438d503d031b1904119c6cea9025753d5",
+  "actual_corrected_camera_framing_and_ground_ray_proof": {
+    "actual_all_840_camera_projection_shift_pixels_max": 0.0001004123225378783,
+    "actual_all_840_camera_xy_projection_error_m_max": [
+      7.831863269401262e-08,
+      1.2769827506531328e-07
+    ],
+    "actual_all_corrected_ray_samples_forward_within_clip": true,
+    "actual_all_plant_vertices_conservatively_inside_corrected_camera_clip": true,
+    "actual_corrected_min_near_plane_clearance_above_highest_soil_m": 0.2798659681951816,
+    "actual_corrected_source_plant_conservative_clip_depth_interval_m": [
+      14.564479594559574,
+      45.483821576564345
+    ],
+    "actual_max_corrected_depth_offset_error_m": 1.3016174094104827e-07,
+    "actual_max_plane_intersection_world_xy_change_m": 8.136214420802242e-07,
+    "actual_max_ray_hit_distance_offset_error_m": 9.220083860839168e-07,
+    "actual_min_required_backward_distance_m": 9.560511965704789,
+    "actual_original_camera_mathematical_projection_axis_preserved": true,
+    "actual_original_source_plant_conservative_clip_depth_interval_m": [
+      4.8144794726180695,
+      35.733821492201066
+    ],
+    "actual_proposed_camera_backward_offset_m": [
+      -0.6723242480232688,
+      -9.604629411346508,
+      1.5367413498105598
+    ],
+    "actual_proposed_optical_axis_backward_distance_m": 9.75,
+    "actual_selected_pose_and_projection_checks": [
+      {
+        "actual_corrected_all_ray_samples_hit": true,
+        "actual_original_ray_samples_that_miss": 0,
+        "conservative_corrected_plant_clip_depth_m": [
+          14.564479594559574,
+          44.999897315289374
+        ],
+        "corrected_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -2.042757034301758
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -29.306434631347656
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            4.897049427032471
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "corrected_lowest_near_start_clearance_m": 4.304991914697613,
+        "forward_plane_hit_world_xy_error_m": 8.136214314896353e-07,
+        "original_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -1.3704328536987305
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -19.701805114746094
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            3.3603079319000244
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection_error_xy_m": [
+          7.460553700259273e-08,
+          1.2769827417713486e-07
+        ],
+        "projection_shift_pixel_max": 0.00010041232183948157,
+        "same_original_ortho_scale_m": 1.1699999570846558,
+        "source_frame": 1
+      },
+      {
+        "actual_corrected_all_ray_samples_hit": true,
+        "actual_original_ray_samples_that_miss": 0,
+        "conservative_corrected_plant_clip_depth_m": [
+          14.585002765787666,
+          45.020420486517466
+        ],
+        "corrected_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -2.0370128154754634
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -29.306434631347656
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            5.029773712158205
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "corrected_lowest_near_start_clearance_m": 4.430615962705495,
+        "forward_plane_hit_world_xy_error_m": 8.030929023142084e-07,
+        "original_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -1.3646885156631468
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -19.701805114746094
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            3.493032217025758
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection_error_xy_m": [
+          4.4312758430497564e-08,
+          1.26386246801502e-07
+        ],
+        "projection_shift_pixel_max": 9.817400665851282e-05,
+        "same_original_ortho_scale_m": 1.1843801736831674,
+        "source_frame": 30
+      },
+      {
+        "actual_corrected_all_ray_samples_hit": true,
+        "actual_original_ray_samples_that_miss": 0,
+        "conservative_corrected_plant_clip_depth_m": [
+          14.693644069372349,
+          45.12906179010215
+        ],
+        "corrected_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -2.0172977447509766
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -29.306434631347656
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            5.727684020996097
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "corrected_lowest_near_start_clearance_m": 3.907505681147067,
+        "forward_plane_hit_world_xy_error_m": 6.933099675085726e-07,
+        "original_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -1.34497344493866
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -19.701805114746094
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            4.19094276428223
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection_error_xy_m": [
+          4.4312758317535344e-08,
+          1.0905227187940625e-07
+        ],
+        "projection_shift_pixel_max": 2.743204739390772e-05,
+        "same_original_ortho_scale_m": 3.6573314666748216,
+        "source_frame": 175
+      },
+      {
+        "actual_corrected_all_ray_samples_hit": true,
+        "actual_original_ray_samples_that_miss": 0,
+        "conservative_corrected_plant_clip_depth_m": [
+          14.979658268563222,
+          45.41507598929302
+        ],
+        "corrected_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006084048500415,
+            -0.06895633351049239,
+            -2.225454092025757
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975516664472,
+            -0.9850901960089463,
+            -29.306434631347656
+          ],
+          [
+            1.942416005817904e-09,
+            0.9875007190904492,
+            0.15761449741646766,
+            7.451259613037111
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "corrected_lowest_near_start_clearance_m": 2.934141517074349,
+        "forward_plane_hit_world_xy_error_m": 6.880400996022435e-07,
+        "original_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006084048500415,
+            -0.06895633351049239,
+            -1.5531299114227295
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975516664472,
+            -0.9850901960089463,
+            -19.701805114746094
+          ],
+          [
+            1.942416005817904e-09,
+            0.9875007190904492,
+            0.15761449741646766,
+            5.914518356323244
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection_error_xy_m": [
+          7.831863269401262e-08,
+          1.077402445037734e-07
+        ],
+        "projection_shift_pixel_max": 1.0869148464029508e-05,
+        "same_original_ortho_scale_m": 9.119483947753944,
+        "source_frame": 315
+      },
+      {
+        "actual_corrected_all_ray_samples_hit": true,
+        "actual_original_ray_samples_that_miss": 3,
+        "conservative_corrected_plant_clip_depth_m": [
+          14.998954878439791,
+          45.43437259916959
+        ],
+        "corrected_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -2.1852438224790003
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -29.306434631347656
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            7.591280759864107
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "corrected_lowest_near_start_clearance_m": 1.4749525773238872,
+        "forward_plane_hit_world_xy_error_m": 6.886354298992022e-07,
+        "original_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -1.512919569362162
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -19.701805114746094
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            6.05453950315024
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection_error_xy_m": [
+          2.2687347896763692e-09,
+          1.0853833742885399e-07
+        ],
+        "projection_shift_pixel_max": 8.079959103142138e-06,
+        "same_original_ortho_scale_m": 12.358388100716242,
+        "source_frame": 343
+      },
+      {
+        "actual_corrected_all_ray_samples_hit": true,
+        "actual_original_ray_samples_that_miss": 3,
+        "conservative_corrected_plant_clip_depth_m": [
+          15.00381679314445,
+          45.43923451387425
+        ],
+        "corrected_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -2.1716513335704812
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -29.306434631347656
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            7.628074347972868
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "corrected_lowest_near_start_clearance_m": 1.2462480512227632,
+        "forward_plane_hit_world_xy_error_m": 6.887708566741523e-07,
+        "original_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -1.499327078461648
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -19.701805114746094
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            6.091333091259001
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection_error_xy_m": [
+          2.816023310956377e-10,
+          1.0856026144701048e-07
+        ],
+        "projection_shift_pixel_max": 7.74462036143993e-06,
+        "same_original_ortho_scale_m": 12.896105408668495,
+        "source_frame": 350
+      },
+      {
+        "actual_corrected_all_ray_samples_hit": true,
+        "actual_original_ray_samples_that_miss": 3,
+        "conservative_corrected_plant_clip_depth_m": [
+          15.048353414117637,
+          45.48377113484744
+        ],
+        "corrected_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -2.2417991161346436
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -29.306434631347656
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            7.879951477050781
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "corrected_lowest_near_start_clearance_m": 0.29488773207414964,
+        "forward_plane_hit_world_xy_error_m": 6.93309974609712e-07,
+        "original_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -1.5694748163223267
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -19.701805114746094
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            6.343210220336914
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection_error_xy_m": [
+          4.431275853957995e-08,
+          1.0905227187940625e-07
+        ],
+        "projection_shift_pixel_max": 6.543261386881428e-06,
+        "same_original_ortho_scale_m": 15.333040237426758,
+        "source_frame": 451
+      },
+      {
+        "actual_corrected_all_ray_samples_hit": true,
+        "actual_original_ray_samples_that_miss": 3,
+        "conservative_corrected_plant_clip_depth_m": [
+          15.048145813230521,
+          45.48356353396032
+        ],
+        "corrected_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -2.24029803276062
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -29.306434631347656
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            7.87929105758667
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "corrected_lowest_near_start_clearance_m": 0.2800845208113347,
+        "forward_plane_hit_world_xy_error_m": 6.876273330822335e-07,
+        "original_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -1.5679738521575928
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -19.701805114746094
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            6.342549800872803
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection_error_xy_m": [
+          7.460553711555495e-08,
+          1.0774024405968419e-07
+        ],
+        "projection_shift_pixel_max": 6.4524843455762474e-06,
+        "same_original_ortho_scale_m": 15.36168384552002,
+        "source_frame": 474
+      },
+      {
+        "actual_corrected_all_ray_samples_hit": true,
+        "actual_original_ray_samples_that_miss": 3,
+        "conservative_corrected_plant_clip_depth_m": [
+          15.048232672934285,
+          45.483650393664085
+        ],
+        "corrected_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -2.2417287826538086
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -29.306434631347656
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            7.879216194152832
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "corrected_lowest_near_start_clearance_m": 0.28918187117629635,
+        "forward_plane_hit_world_xy_error_m": 6.933099747282351e-07,
+        "original_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -1.5694044828414917
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -19.701805114746094
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            6.342474937438965
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection_error_xy_m": [
+          4.431275853957995e-08,
+          1.0905227187940625e-07
+        ],
+        "projection_shift_pixel_max": 6.538968193829588e-06,
+        "same_original_ortho_scale_m": 15.343107223510742,
+        "source_frame": 534
+      },
+      {
+        "actual_corrected_all_ray_samples_hit": true,
+        "actual_original_ray_samples_that_miss": 3,
+        "conservative_corrected_plant_clip_depth_m": [
+          15.048262275249803,
+          45.4836799959796
+        ],
+        "corrected_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006084048500415,
+            -0.06895633351049239,
+            -2.2420730590820312
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975516664472,
+            -0.9850901960089463,
+            -29.306434631347656
+          ],
+          [
+            1.942416005817904e-09,
+            0.9875007190904492,
+            0.15761449741646766,
+            7.879253387451172
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "corrected_lowest_near_start_clearance_m": 0.2951714144883597,
+        "forward_plane_hit_world_xy_error_m": 6.880400996414792e-07,
+        "original_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006084048500415,
+            -0.06895633351049239,
+            -1.569748878479004
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975516664472,
+            -0.9850901960089463,
+            -19.701805114746094
+          ],
+          [
+            1.942416005817904e-09,
+            0.9875007190904492,
+            0.15761449741646766,
+            6.342512130737305
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection_error_xy_m": [
+          7.831863269401262e-08,
+          1.077402445037734e-07
+        ],
+        "projection_shift_pixel_max": 6.465376679001725e-06,
+        "same_original_ortho_scale_m": 15.33105182647705,
+        "source_frame": 594
+      },
+      {
+        "actual_corrected_all_ray_samples_hit": true,
+        "actual_original_ray_samples_that_miss": 3,
+        "conservative_corrected_plant_clip_depth_m": [
+          15.048403855834549,
+          45.483821576564345
+        ],
+        "corrected_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -2.2421774864196777
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -29.306434631347656
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            7.880105972290039
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "corrected_lowest_near_start_clearance_m": 0.29599104454245295,
+        "forward_plane_hit_world_xy_error_m": 6.8762734374958e-07,
+        "original_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -1.5698533058166504
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -19.701805114746094
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            6.343364715576172
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection_error_xy_m": [
+          7.460553711555495e-08,
+          1.0774024405968419e-07
+        ],
+        "projection_shift_pixel_max": 6.465348499778034e-06,
+        "same_original_ortho_scale_m": 15.3311185836792,
+        "source_frame": 738
+      },
+      {
+        "actual_corrected_all_ray_samples_hit": true,
+        "actual_original_ray_samples_that_miss": 3,
+        "conservative_corrected_plant_clip_depth_m": [
+          15.048290050184542,
+          45.48370777091434
+        ],
+        "corrected_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -2.2418665885925293
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -29.306434631347656
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            7.879519939422607
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "corrected_lowest_near_start_clearance_m": 0.29475378873320035,
+        "forward_plane_hit_world_xy_error_m": 6.876273366495072e-07,
+        "original_camera_matrix": [
+          [
+            0.997558965767291,
+            0.011006086428689036,
+            -0.06895633313059167,
+            -1.569542407989502
+          ],
+          [
+            -0.06982914733327987,
+            0.15722975500003147,
+            -0.9850901960355393,
+            -19.701805114746094
+          ],
+          [
+            -4.737978898106121e-10,
+            0.9875007190904492,
+            0.15761449741646766,
+            6.34277868270874
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection_error_xy_m": [
+          7.460553711555495e-08,
+          1.0774024405968419e-07
+        ],
+        "projection_shift_pixel_max": 6.464792335612948e-06,
+        "same_original_ortho_scale_m": 15.332437515258789,
+        "source_frame": 840
+      }
+    ],
+    "actual_source_clip_distances_unchanged_m": [
+      0.004000000189989805,
+      450.0
+    ],
+    "actual_source_max_existing_soil_key_height_m": 0.013739154674112797,
+    "actual_source_original_camera_frames": 840,
+    "actual_source_original_camera_location_curves_count": 3,
+    "actual_source_original_location_key_count_per_curve": 55,
+    "actual_source_original_min_camera_ray_origin_z_m": -1.2425056758249617,
+    "actual_source_original_ray_direction": [
+      0.06895633313059167,
+      0.9850901960355393,
+      -0.15761449741646766
+    ],
+    "actual_source_plant_conservative_world_radius_m": 15.2177088603649,
+    "actual_source_preserved_rotation_scale_frame_times": true,
+    "full_native_corrected_control_and_projection_proof_sha256": "23b890d9f949bb3c991976fcfe241a913f559e8aa999de6d74714a24087b8286",
+    "native_corrected_location_key_arrays": [
+      {
+        "component": 0,
+        "corrected_native_float32_location_handles_sha256": "55c89e40d544492cd2e0446db49e50ec2bfad0830b3e7d212a37610ef600ff39",
+        "maximum_float32_offset_rounding_error_m": 6.742024150074855e-08,
+        "original_actual_location_handles_sha256": "6d56d04e42b850e779e16041456ca77a3a6be98d4db9b4158fff0b0776bd5db0"
+      },
+      {
+        "component": 1,
+        "corrected_native_float32_location_handles_sha256": "efec969f400c6296401046f7bb9eb0018278d4fb98f239724332c9f870acd5bb",
+        "maximum_float32_offset_rounding_error_m": 1.0525505445002636e-07,
+        "original_actual_location_handles_sha256": "6e8b47c748f46dd8458fde45e4de191f0b9d060531043b3b1473a770168b2e45"
+      },
+      {
+        "component": 2,
+        "corrected_native_float32_location_handles_sha256": "3f79c3a3617783b7b53d07c9c03ac147d0a4366cc6aa90f14e0b8f473d4fd63f",
+        "maximum_float32_offset_rounding_error_m": 1.453218865243855e-07,
+        "original_actual_location_handles_sha256": "fb5e7a7219f5d73116225e336a17bbce29b968c8f72eff6af1953d83dd326e71"
+      }
+    ],
+    "scope": "Actual source stored orthographic Bezier control correction proposal. No native scene saved. Source rotation and aperture curves unchanged, all 840 source frames and camera ray lines evaluated; float32 location keys/handles translated backward along the original constant axis. Projection difference is uniform for every world point, independently bounded by camera transform. Not independent native image acceptance or proof existing old framing never cropped."
+  },
+  "actual_corrected_opaque_exterior_annulus_geometry_proof": {
+    "actual_candidate_separate_exterior_annulus_geometry": {
+      "actual_total_projected_area_m2": 18572.39600233862,
+      "boundary_edges": 192,
+      "edges": 864,
+      "faces": 384,
+      "minimum_positive_projected_triangle_area_m2": 7.913775711448579,
+      "oriented_connected_disk_euler_characteristic": 0,
+      "vertices": 480
+    },
+    "actual_exact_seam_positions_sha256": "75debe7314647421758d8a16d6503920a9cf4f01579622c8a50eb2d934cbd4e5",
+    "actual_max_source_flat_plane_ray_hit_radius_m": 68.94796282988308,
+    "actual_original_two_pressure_key_outer_ring_byte_equal": true,
+    "actual_separate_annulus_corner_vertices_sha256": "f1109e349e332af3ea638af27635e02cfefd65066822a92c53fa70d494f30559",
+    "actual_separate_annulus_face_offsets_sha256": "dd2be2c5cc7855193043dbd39e42d8ef85392d9ab90493ee72b925dd99dd4737",
+    "actual_separate_annulus_smooth_face_sha256": "5cf4c99653bf7b21460a25273680c8992f5b25adba052ba176464ab1bd8ec3e2",
+    "actual_separate_annulus_vertex_sha256": "a914f739a82d6fb8aa3707184ab98faf315bf8da26ce6c268c4379c0e9b038bc",
+    "all_existing_root_contact_surfaces_exact": true,
+    "all_original_vertices_faces_edges_and_smooth_flags_exact": true,
+    "appended_edges": 768,
+    "appended_faces": 384,
+    "appended_ring_radii_m": [
+      33.0,
+      49.0,
+      73.0,
+      80.0
+    ],
+    "appended_vertices": 384,
+    "existing_bed_mesh_and_shape_key_action_never_replaced": true,
+    "minimum_actual_candidate_boundary_margin_m": 11.04235812160821,
+    "original_corner_vertices_sha256": "85f8b3a2b622ef99b23fd6b9e01b65a684b1c76220586e1cb84ea9130fb265e6",
+    "original_edge_vertices_sha256": "f4cf37504d3bfe1fb826ccf1151d0568644b1619b09ae2521140c8e6eda29ec5",
+    "original_face_offsets_sha256": "c4bad8c171119baeab00f3c5c56862ebf471afff61d8dac8d76d7501d901f345",
+    "original_geometry": {
+      "actual_total_projected_area_m2": 1519.4454951682508,
+      "boundary_edges": 96,
+      "edges": 7872,
+      "faces": 3936,
+      "minimum_positive_projected_triangle_area_m2": 0.0008371597057945657,
+      "oriented_connected_disk_euler_characteristic": 1,
+      "vertices": 3937
+    },
+    "original_outer_height_m": -0.012000000104308128,
+    "original_outer_radius_m": 21.999999977511056,
+    "original_smooth_face_sha256": "f2ef4e3b27290e2e4b7ffa97d1e9d6fbfff517ff3111dd6d71e270839387615d",
+    "original_vertex_sha256": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7",
+    "outer_original_boundary_vertex_count": 96,
+    "scope": "Exact source-ground-only opaque continuation geometric candidate. Every original stored soil vertex, original face/corner/offset, original edge and smooth flag retained, no added local ground or overlapping cap. Only exterior same-plane rings added. Source support surfaces unchanged. Camera rays on the exterior reference plane, not actual optical or whole-landscape acceptance.",
+    "source_full_frame_ground_plane_hit_at_every_sample": true,
+    "source_original_animated_pressure_key_positions_sha256": "747d510cbfa7af06e7ec84f872e01e3479ab8f2b6143cdcdd4f3e28a4fb0baa0",
+    "source_original_basis_positions_sha256": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7",
+    "source_ray_samples": 7560,
+    "virtual_coincident_seam_union_geometry": {
+      "actual_total_projected_area_m2": 20091.84149750687,
+      "boundary_edges": 96,
+      "edges": 8640,
+      "faces": 4320,
+      "minimum_positive_projected_triangle_area_m2": 0.0008371597057945657,
+      "oriented_connected_disk_euler_characteristic": 1,
+      "vertices": 4321
+    },
+    "virtual_union_corner_vertices_sha256": "0f0d57bf6e9830b7ba6006a54ae1fcc980b7ce60e39c6ad36734578ff79a0bd3",
+    "virtual_union_edge_vertices_in_original_plus_appended_order_sha256": "9936aad53b51d4058679be886bdcd38d9af83ab47e77e192440bf1e1aa85d0af",
+    "virtual_union_face_offsets_sha256": "81b6bf727c25dd1d1bc3274c5f478311c8141990bfe3d129e8116ca67f5da2e2",
+    "virtual_union_smooth_face_sha256": "4819cb9cec9a1ac09d55577b2e39fa635ab3438bd49e5120fbfd58b541277a54",
+    "virtual_union_vertex_sha256": "b6298616a6b9ec61b546bdfb5dac696fae3655664227e581b2faa4fbb65fc619"
+  },
+  "actual_opaque_material_proposal": {
+    "actual_source_mean_soil_linear_RGB": [
+      0.20250000059604645,
+      0.1459999978542328,
+      0.09849999845027924
+    ],
+    "actual_world_sky_linear_rgba": [
+      0.44999998807907104,
+      0.550000011920929,
+      0.6000000238418579,
+      1.0
+    ],
+    "distance_guard_world_radial_m": [
+      5.5,
+      13.0
+    ],
+    "distance_haze_camera_m": [
+      25.0,
+      92.0
+    ],
+    "explicit_no_transparent_surface_shader": true,
+    "far_bump_strength_at_max_mix": 0.16119,
+    "maximum_far_color_mix": 0.62,
+    "original_near_color_bump_exact_at_all_tested_r_le_5_5": true,
+    "proposed_far_opaque_tint_linear_RGBA": [
+      0.1894712329763192,
+      0.23157596256944282,
+      0.2526283273660046,
+      1.0
+    ],
+    "sampled_guard_values": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        0.0,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        0.0,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        0.0,
+        40.0,
+        0.0,
+        0.27
+      ],
+      [
+        0.0,
+        60.0,
+        0.0,
+        0.27
+      ],
+      [
+        0.0,
+        92.0,
+        0.0,
+        0.27
+      ],
+      [
+        0.0,
+        130.0,
+        0.0,
+        0.27
+      ],
+      [
+        2.0,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        2.0,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        2.0,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        2.0,
+        40.0,
+        0.0,
+        0.27
+      ],
+      [
+        2.0,
+        60.0,
+        0.0,
+        0.27
+      ],
+      [
+        2.0,
+        92.0,
+        0.0,
+        0.27
+      ],
+      [
+        2.0,
+        130.0,
+        0.0,
+        0.27
+      ],
+      [
+        4.0,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        4.0,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        4.0,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        4.0,
+        40.0,
+        0.0,
+        0.27
+      ],
+      [
+        4.0,
+        60.0,
+        0.0,
+        0.27
+      ],
+      [
+        4.0,
+        92.0,
+        0.0,
+        0.27
+      ],
+      [
+        4.0,
+        130.0,
+        0.0,
+        0.27
+      ],
+      [
+        5.5,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        5.5,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        5.5,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        5.5,
+        40.0,
+        0.0,
+        0.27
+      ],
+      [
+        5.5,
+        60.0,
+        0.0,
+        0.27
+      ],
+      [
+        5.5,
+        92.0,
+        0.0,
+        0.27
+      ],
+      [
+        5.5,
+        130.0,
+        0.0,
+        0.27
+      ],
+      [
+        8.0,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        8.0,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        8.0,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        8.0,
+        40.0,
+        0.020562702194086374,
+        0.2663912457649379
+      ],
+      [
+        8.0,
+        60.0,
+        0.08576477282900612,
+        0.25494828236850947
+      ],
+      [
+        8.0,
+        92.0,
+        0.16074074074074074,
+        0.24179
+      ],
+      [
+        8.0,
+        130.0,
+        0.16074074074074074,
+        0.24179
+      ],
+      [
+        13.0,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        13.0,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        13.0,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        13.0,
+        40.0,
+        0.07931327989147602,
+        0.25608051937904597
+      ],
+      [
+        13.0,
+        60.0,
+        0.3308069809118807,
+        0.21194337484996495
+      ],
+      [
+        13.0,
+        92.0,
+        0.62,
+        0.16119
+      ],
+      [
+        13.0,
+        130.0,
+        0.62,
+        0.16119
+      ],
+      [
+        22.0,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        22.0,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        22.0,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        22.0,
+        40.0,
+        0.07931327989147602,
+        0.25608051937904597
+      ],
+      [
+        22.0,
+        60.0,
+        0.3308069809118807,
+        0.21194337484996495
+      ],
+      [
+        22.0,
+        92.0,
+        0.62,
+        0.16119
+      ],
+      [
+        22.0,
+        130.0,
+        0.62,
+        0.16119
+      ],
+      [
+        40.0,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        40.0,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        40.0,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        40.0,
+        40.0,
+        0.07931327989147602,
+        0.25608051937904597
+      ],
+      [
+        40.0,
+        60.0,
+        0.3308069809118807,
+        0.21194337484996495
+      ],
+      [
+        40.0,
+        92.0,
+        0.62,
+        0.16119
+      ],
+      [
+        40.0,
+        130.0,
+        0.62,
+        0.16119
+      ],
+      [
+        90.0,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        90.0,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        90.0,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        90.0,
+        40.0,
+        0.07931327989147602,
+        0.25608051937904597
+      ],
+      [
+        90.0,
+        60.0,
+        0.3308069809118807,
+        0.21194337484996495
+      ],
+      [
+        90.0,
+        92.0,
+        0.62,
+        0.16119
+      ],
+      [
+        90.0,
+        130.0,
+        0.62,
+        0.16119
+      ]
+    ],
+    "scope": "Source-anchored material proposal: actual copied Principled remains the sole active surface, alpha1 and transmission0; old radial Transparent closure no longer feeds output. Existing Object coordinate noise/ramp/bump preserved, no bounding-box Generated-coordinate remapping. Only outer-distance pigment and bump attenuation. Near root material branch exact for r<=5.5m; source always opaque. Artistic distance color approximation, not actual atmospheric transport or rendered comparison.",
+    "source_linear_soil_ramp_colors": [
+      [
+        0.125,
+        0.08699999749660492,
+        0.057999998331069946,
+        1.0
+      ],
+      [
+        0.2800000011920929,
+        0.20499999821186066,
+        0.13899999856948853,
+        1.0
+      ]
+    ],
+    "source_local_bump_strength": 0.27,
+    "source_texture_coordinates": "Texture Coordinate.Object, same existing ground object",
+    "target_surface_active": "Original copied Principled BSDF directly into Material Output Surface",
+    "target_surface_alpha": 1.0,
+    "target_surface_transmission_weight": 0.0
+  },
+  "actual_original_below_plane_frame_count": 498,
+  "actual_original_below_plane_frames": [
+    343,
+    840
+  ],
+  "actual_source_ground_actor": "Silk V3 • seamless planted bed",
+  "actual_source_ground_material": "Silk V3 • rooted seamless loam",
+  "actual_source_ground_material_graph_sha256": "5407fb8cce7a4fcc814583aa54304700fc7e4b24ba9e73fe88107cda754a2720",
+  "actual_source_ground_mesh": "Silk V3 • continuous ground mesh",
+  "actual_source_hidden_prior_floor_restrict_flags": {
+    "Continuous garden environment floor below local mineral soil": 5,
+    "Ground ledge with actual root contact": 5
+  },
+  "actual_source_native_relative_soil_shape_proof": {
+    "actual_all_840_original_shape_key_boundary_coordinates_unchanged": true,
+    "actual_max_native_relative_soil_relief_m": 0.005987219978123903,
+    "actual_nonzero_soil_relief_vertex_count": 422,
+    "actual_source_boundary_96_vertices_both_keys_exact": true,
+    "actual_source_boundary_positions_sha256": "75debe7314647421758d8a16d6503920a9cf4f01579622c8a50eb2d934cbd4e5",
+    "source_native_pressure_curve_5_key_handle_coordinate_sha256": "4c6c500258cc47978e1e119c0fce584d838e27bab7f6207279f042aaf11991e3",
+    "source_native_pressure_curve_all_840_values_sha256": "b96c03526b6226ea805561e3f6885dcf1a43c82032812493a38d0ff73e7c5c98",
+    "source_native_pressure_curve_key_center_values": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        175.0,
+        0.2199999988079071
+      ],
+      [
+        315.0,
+        0.6399999856948853
+      ],
+      [
+        451.0,
+        1.0
+      ],
+      [
+        840.0,
+        1.0
+      ]
+    ],
+    "source_native_pressure_weight_selected_dates": [
+      [
+        1,
+        0.0
+      ],
+      [
+        30,
+        0.0069294252467380114
+      ],
+      [
+        175,
+        0.21999999880791174
+      ],
+      [
+        315,
+        0.6399999856948922
+      ],
+      [
+        451,
+        1.0
+      ],
+      [
+        474,
+        1.0
+      ],
+      [
+        630,
+        1.0
+      ],
+      [
+        738,
+        1.0
+      ],
+      [
+        840,
+        1.0
+      ]
+    ],
+    "source_native_relative_pressure_path": "key_blocks[\"Gradual soil relief beside expanding true roots\"].value",
+    "source_native_relative_shape_key_rows": [
+      {
+        "name": "Original native planted loam",
+        "native_slider_range": [
+          0.0,
+          1.0
+        ],
+        "positions_sha256": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7",
+        "relative_to_basis": 0,
+        "vertex_count": 3937
+      },
+      {
+        "name": "Gradual soil relief beside expanding true roots",
+        "native_slider_range": [
+          0.0,
+          1.0
+        ],
+        "positions_sha256": "747d510cbfa7af06e7ec84f872e01e3479ab8f2b6143cdcdd4f3e28a4fb0baa0",
+        "relative_to_basis": 0,
+        "vertex_count": 3937
+      }
+    ]
+  },
+  "actual_source_original_camera_data_curve_sha256": "d1f04aca512f8d8bfacd88b26edf9b3d57f616f915f175027a4af6d067b231be",
+  "actual_source_original_camera_name": "01 | Portrait from seedling through standing seasons",
+  "actual_source_original_camera_object_curve_sha256": "60c9dce12fdd8afd814c8119733ab12340ad1b46bbc3e00a4f92a28c7c2064d2",
+  "actual_source_plant_clip_bound": {
+    "actual_absolute_linear_wood_key_payloads_count": 22731,
+    "actual_global_conservative_world_vertex_radius_m": 15.2177088603649,
+    "actual_largest_source_bound_rows": [
+      {
+        "actor": "Silk V3 • truly seated compound frond 2866",
+        "conservative_native_local_radius_m": 0.47233737171810813,
+        "conservative_native_world_vertex_radius_m": 15.2177088603649,
+        "conservative_world_linear_operator_norm": 1.0025739669799805,
+        "conservative_world_translation_radius_m": 14.744155707848577,
+        "kind": "leaf",
+        "owner": "Silk V3 • native subordinate branch 518",
+        "source_mesh": "Native twice-divided compound leaf • 04"
+      },
+      {
+        "actor": "Leaf 0525 • 189 axis actual station",
+        "conservative_native_local_radius_m": 0.3638806973273941,
+        "conservative_native_world_vertex_radius_m": 14.863853661493934,
+        "conservative_world_linear_operator_norm": 1.0603963136672974,
+        "conservative_world_translation_radius_m": 14.477995911433279,
+        "kind": "leaf",
+        "owner": "189 • living axis depth 4",
+        "source_mesh": "Native twice-divided compound leaf • 05"
+      },
+      {
+        "actor": "Silk V3 • true attached silk head 1142",
+        "conservative_native_local_radius_m": 0.08261077635489401,
+        "conservative_native_world_vertex_radius_m": 14.849835972620273,
+        "conservative_world_linear_operator_norm": 0.9228719472885132,
+        "conservative_world_translation_radius_m": 14.773596804578617,
+        "kind": "flower",
+        "owner": "Silk V3 • native subordinate branch 518",
+        "source_mesh": "Actual flowering anatomy variant 1"
+      },
+      {
+        "actor": "Silk V3 • true attached silk head 1140",
+        "conservative_native_local_radius_m": 0.08927800869605483,
+        "conservative_native_world_vertex_radius_m": 14.843149458328993,
+        "conservative_world_linear_operator_norm": 1.084947943687439,
+        "conservative_world_translation_radius_m": 14.7462874663777,
+        "kind": "flower",
+        "owner": "Silk V3 • native subordinate branch 518",
+        "source_mesh": "Actual flowering anatomy variant 4"
+      },
+      {
+        "actor": "Silk V3 • true attached silk head 1141",
+        "conservative_native_local_radius_m": 0.08127079345835023,
+        "conservative_native_world_vertex_radius_m": 14.837099223681658,
+        "conservative_world_linear_operator_norm": 0.9690483808517456,
+        "conservative_world_translation_radius_m": 14.758343892870307,
+        "kind": "flower",
+        "owner": "Silk V3 • native subordinate branch 518",
+        "source_mesh": "Actual flowering anatomy variant 0"
+      },
+      {
+        "actor": "Leaf 0524 • 189 axis actual station",
+        "conservative_native_local_radius_m": 0.47233737171810813,
+        "conservative_native_world_vertex_radius_m": 14.831093942832858,
+        "conservative_world_linear_operator_norm": 0.7475547194480896,
+        "conservative_world_translation_radius_m": 14.477995911433279,
+        "kind": "leaf",
+        "owner": "189 • living axis depth 4",
+        "source_mesh": "Native twice-divided compound leaf • 04"
+      },
+      {
+        "actor": "Silk V3 • truly seated compound frond 1857",
+        "conservative_native_local_radius_m": 0.3638806973273941,
+        "conservative_native_world_vertex_radius_m": 14.830084647141359,
+        "conservative_world_linear_operator_norm": 1.039707899093628,
+        "conservative_world_translation_radius_m": 14.45175501180237,
+        "kind": "leaf",
+        "owner": "189 • living axis depth 4",
+        "source_mesh": "Native twice-divided compound leaf • 05"
+      },
+      {
+        "actor": "Silk V3 • truly seated compound frond 1856",
+        "conservative_native_local_radius_m": 0.47233737171810813,
+        "conservative_native_world_vertex_radius_m": 14.808587878020766,
+        "conservative_world_linear_operator_norm": 0.9208099842071533,
+        "conservative_world_translation_radius_m": 14.373654910228566,
+        "kind": "leaf",
+        "owner": "189 • living axis depth 4",
+        "source_mesh": "Native twice-divided compound leaf • 04"
+      },
+      {
+        "actor": "Silk V3 • native subordinate branch 518",
+        "conservative_native_local_radius_m": 7.45895359020298,
+        "conservative_native_world_vertex_radius_m": 14.77694258584421,
+        "conservative_world_linear_operator_norm": 1.0,
+        "conservative_world_translation_radius_m": 7.317988995641231,
+        "kind": "wood",
+        "owner": null,
+        "source_mesh": "Silk V3 • actual branchlet taper 518"
+      },
+      {
+        "actor": "Leaf 0522 • 189 axis actual station",
+        "conservative_native_local_radius_m": 0.3638806973273941,
+        "conservative_native_world_vertex_radius_m": 14.746970484693138,
+        "conservative_world_linear_operator_norm": 0.9078963994979858,
+        "conservative_world_translation_radius_m": 14.41660450974278,
+        "kind": "leaf",
+        "owner": "189 • living axis depth 4",
+        "source_mesh": "Native twice-divided compound leaf • 05"
+      },
+      {
+        "actor": "Leaf 0521 • 188 axis actual station",
+        "conservative_native_local_radius_m": 0.47233737171810813,
+        "conservative_native_world_vertex_radius_m": 14.718719562601123,
+        "conservative_world_linear_operator_norm": 1.0205628871917725,
+        "conservative_world_translation_radius_m": 14.236669570791918,
+        "kind": "leaf",
+        "owner": "188 • living axis depth 4",
+        "source_mesh": "Native twice-divided compound leaf • 04"
+      },
+      {
+        "actor": "Leaf 0523 • 189 axis actual station",
+        "conservative_native_local_radius_m": 0.2996914218775215,
+        "conservative_native_world_vertex_radius_m": 14.7124382977317,
+        "conservative_world_linear_operator_norm": 0.8027525544166565,
+        "conservative_world_translation_radius_m": 14.471860243282759,
+        "kind": "leaf",
+        "owner": "189 • living axis depth 4",
+        "source_mesh": "Native twice-divided compound leaf • 02"
+      }
+    ],
+    "actual_native_bounded_actors": 5183,
+    "actual_per_organ_world_radius_m": {
+      "flower": 14.849835972620273,
+      "fruit": 14.02603036861477,
+      "leaf": 15.2177088603649,
+      "wood": 14.77694258584421
+    },
+    "actual_relative_leaf_donor_count": 7,
+    "actual_source_actor_bound_rows_sha256": "5ddd3e0b9b6effef84cedb5557ae0f81db8273f9183793ed8991f4f4cf1b5455",
+    "actual_unique_native_mesh_bound_count": 593,
+    "scope": "Mathematical conservative source geometry depth bound, not rendered camera crop acceptance. Actual all 22,731 absolute linear wood key meshes, seven relative leaf mesh donors and every native transform FCurve co/handle interval; all physical wood/leaf/bloom/fruit actors, including hidden, bounded. Object rotations preserve norm; actual parent matrices included. No source actor omissions."
+  },
+  "prior_actual_ground_audit_source_sha256": "72b7c76049735709b3a8254a69934b513cc594f91cab6cbd807c9e3e7572ff8c",
+  "prior_exact_ground_and_camera_limit_proof_sha256": "a335d2461e0a060a8f72e5bd348f851541b4e73762997a301e60624a353ad1ad",
+  "prior_exact_ground_kernel_sha256": "1356b46e9c5c16e626597416cba23632ad068fe4fe7eb33a91ea9a92af449798",
+  "scope": "Actual native source Persian Silk physically consistent camera-axis relief plus independent opaque exterior ground candidate. No source Blender launch or saved revised scene. Original camera and all tree/pressure native assets retained. Corrected camera and one annulus only future separate additive native derivative. Projection and ground ray proof are mathematical/source-native; later actual stock reopen and genuine young/bloom/dry native image review required.",
+  "source_author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+  "source_identity_sha256": "41fef16d6dcd3391376747aeb4378321ad3041c190cce79998bd649315c0a0f4",
+  "source_master_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+  "source_physical_camera_correction_kernel_sha256": "4045622c0810f9d0032a6856ade0f1ec1118c5cee4dada9784d27b15d32917a2",
+  "source_stock_receipts": {
+    "emergence": "49ec0be9fb68c655cc5a3e625d2f80ee81ad363f4f008a7208d14e62d8f9e627",
+    "keys": "7abdc320cfe54e1a4f4d264fa09c15bed2d6bc5853a934d501c79d122d03a5a2",
+    "season": "2a083f2fe5e18e204f32fe49c10c330d4defcd83efb6e20910fbc753cfb34af3",
+    "young": "e6f5b986256ef495ad3b582bda60890417b2e4293719cf83e8ceb0528801f715"
+  }
+}

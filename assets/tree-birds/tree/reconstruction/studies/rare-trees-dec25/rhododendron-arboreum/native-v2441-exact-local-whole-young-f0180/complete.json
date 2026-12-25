@@ -1,0 +1,1427 @@
+{
+  "scene_sha256": "3077b198f732429fc1384a2e3819d81f65d1a3b7ecac8bd5f9282edf3a399bae",
+  "species": "Rhododendron arboreum Sm.",
+  "source_frame": 180,
+  "shot": "whole-young",
+  "camera": "V2441 actual f180 Rhododendron whole young camera",
+  "composition": {
+    "shot": "whole-young",
+    "same_age_whole_camera_mode": "same original 51mm vertical film gate and aim recipe, actual current complete geometry fit. Older V1f is contextual, not exact same camera or source body.",
+    "exact_historical_camera_matched": false,
+    "old_contextual_actual_image_sha256": "1fcd743772f941b7de669df5b9c21cea9bde5941ec378205c3ab4cb839c2485d",
+    "old_source_receipt_sha256": "62e9e23ac81fdfa4e20aa490ef6978c871ed1a939cbef8948b966c835779d3cb",
+    "old_expected_camera_signature": null,
+    "camera_signature": "83e3352c8e0b88ee989a7a22de3071c4f31e31f948dff59e2e31b16e73c08e15",
+    "actual_live_body_wood_bounds": {
+      "min_m": [
+        -1.5517654418945312,
+        -2.0652341842651367,
+        0.0010076452745124698
+      ],
+      "max_m": [
+        1.6006838083267212,
+        1.5296649932861328,
+        5.082757472991943
+      ]
+    },
+    "actual_exposed_connected_body_points_in_projection": 130401,
+    "actual_rooted_terrain_grade_m": 0.0039997100830078125,
+    "actual_young_organ_instances_in_fit": 677,
+    "actual_minor_wood_meshes_in_fit": 652,
+    "actual_native_visible_counts_by_type": {
+      "Evergreen leaf cohort": 169,
+      "V24 durable juvenile twig ": 6,
+      "V24 attached juvenile leaf ": 52,
+      "Juvenile pioneer foliage": 383,
+      "V242 attached actual leader leaf ": 58,
+      "Advancing main apical vegetative bud": 1,
+      "Resting bud ": 8
+    },
+    "actual_native_f180_individual_apical_count": 58,
+    "actual_native_f180_substantial_apical_count": 53,
+    "actual_native_f180_substantial_retimed_existing_branch_count": 272,
+    "actual_native_apical_individuals": [
+      {
+        "node_id": 1,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.16380132734775543,
+          0.21509750187397003,
+          2.0276641845703125
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.06023333594202995,
+            0.20076435804367065,
+            1.9510142803192139
+          ],
+          "max_m": [
+            0.1751486212015152,
+            0.297723650932312,
+            2.035938024520874
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.000495154887858007,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.10872777225449681
+      },
+      {
+        "node_id": 2,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.23592442274093628,
+          0.08588243275880814,
+          2.031550884246826
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.218642458319664,
+            0.00453955726698041,
+            1.9744569063186646
+          ],
+          "max_m": [
+            0.25578978657722473,
+            0.08747687190771103,
+            2.033649206161499
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0004993913946691464,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.08126346740755253
+      },
+      {
+        "node_id": 3,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.20959272980690002,
+          0.22859865427017212,
+          2.175431251525879
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.14537693560123444,
+            0.22138875722885132,
+            2.09346866607666
+          ],
+          "max_m": [
+            0.22511130571365356,
+            0.3356820046901703,
+            2.184307336807251
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0008953144260885892,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.10531840659677982
+      },
+      {
+        "node_id": 4,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.2149047702550888,
+          0.08619993180036545,
+          2.190908908843994
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.1563318371772766,
+            -0.03201867267489433,
+            2.185443162918091
+          ],
+          "max_m": [
+            0.23075342178344727,
+            0.09228485822677612,
+            2.204371690750122
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007499895063176609,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.11929543518090213
+      },
+      {
+        "node_id": 5,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.3114628791809082,
+          0.19967021048069,
+          2.2097654342651367
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.2979785203933716,
+            0.18483461439609528,
+            2.136241912841797
+          ],
+          "max_m": [
+            0.4122459590435028,
+            0.27395665645599365,
+            2.2120869159698486
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007499943321818137,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.1082268983591348
+      },
+      {
+        "node_id": 6,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.2017633616924286,
+          0.09365614503622055,
+          2.3018176555633545
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.112853042781353,
+            -0.005288891494274139,
+            2.2629475593566895
+          ],
+          "max_m": [
+            0.21418564021587372,
+            0.10629461705684662,
+            2.3051393032073975
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.00048171019093068423,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.11463821600773372
+      },
+      {
+        "node_id": 7,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.32751521468162537,
+          0.16456973552703857,
+          2.3059237003326416
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.32020923495292664,
+            0.14770160615444183,
+            2.2485013008117676
+          ],
+          "max_m": [
+            0.4417824149131775,
+            0.2026926875114441,
+            2.30816388130188
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.00076622295478046,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.11178903980180621
+      },
+      {
+        "node_id": 9,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.2662489712238312,
+          0.07857362180948257,
+          2.325660467147827
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.2488066703081131,
+            -0.018739238381385803,
+            2.275624990463257
+          ],
+          "max_m": [
+            0.29800963401794434,
+            0.08390656858682632,
+            2.3276853561401367
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007499811215438967,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.0956330019980669
+      },
+      {
+        "node_id": 10,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.3378939926624298,
+          0.1241404116153717,
+          2.4718477725982666
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.3287379741668701,
+            0.08547516912221909,
+            2.405691146850586
+          ],
+          "max_m": [
+            0.43846702575683594,
+            0.14300385117530823,
+            2.4735028743743896
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0004797805393081944,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.09853499475866556
+      },
+      {
+        "node_id": 11,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.2255013883113861,
+          0.20180381834506989,
+          2.5004961490631104
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.16181263327598572,
+            0.19378793239593506,
+            2.444013833999634
+          ],
+          "max_m": [
+            0.23782500624656677,
+            0.28848761320114136,
+            2.512593984603882
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0004743544450320769,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.08904591202735901
+      },
+      {
+        "node_id": 13,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.25942254066467285,
+          0.2014024555683136,
+          2.596216917037964
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.23091863095760345,
+            0.19872474670410156,
+            2.5503082275390625
+          ],
+          "max_m": [
+            0.27254247665405273,
+            0.28110480308532715,
+            2.6033647060394287
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007579624593745393,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.07414904120378196
+      },
+      {
+        "node_id": 14,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.22500568628311157,
+          0.07661192119121552,
+          2.600376844406128
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.1517626792192459,
+            -0.004299577791243792,
+            2.5811212062835693
+          ],
+          "max_m": [
+            0.23468135297298431,
+            0.08608808368444443,
+            2.603070020675659
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.000749994438280055,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.09526998124783859
+      },
+      {
+        "node_id": 15,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.3472881317138672,
+          0.14147500693798065,
+          2.665442943572998
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.3442274332046509,
+            0.12788857519626617,
+            2.6579976081848145
+          ],
+          "max_m": [
+            0.44506406784057617,
+            0.17494994401931763,
+            2.6737070083618164
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.00047251071771370334,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.09639935864834115
+      },
+      {
+        "node_id": 16,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.22275184094905853,
+          0.08264991641044617,
+          2.7589735984802246
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.13144166767597198,
+            0.01981259509921074,
+            2.7376184463500977
+          ],
+          "max_m": [
+            0.2296893149614334,
+            0.09560880064964294,
+            2.7614083290100098
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007651016866125349,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.09722258145302476
+      },
+      {
+        "node_id": 17,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.3524816930294037,
+          0.10641690343618393,
+          2.765657663345337
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.3461587727069855,
+            0.07135499268770218,
+            2.6858479976654053
+          ],
+          "max_m": [
+            0.4542679488658905,
+            0.13071416318416595,
+            2.767951250076294
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0004728908611468796,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.10107206099200994
+      },
+      {
+        "node_id": 18,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.24497351050376892,
+          0.18138106167316437,
+          2.797804117202759
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.17728164792060852,
+            0.17384478449821472,
+            2.7946617603302
+          ],
+          "max_m": [
+            0.25676125288009644,
+            0.2820940911769867,
+            2.8158376216888428
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007499720859414083,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.10903114138636738
+      },
+      {
+        "node_id": 19,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.34697839617729187,
+          0.06752955168485641,
+          2.9018664360046387
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.33289384841918945,
+            -0.020131157711148262,
+            2.833442449569702
+          ],
+          "max_m": [
+            0.46504396200180054,
+            0.09016671776771545,
+            2.904233455657959
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007499915418520686,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.12770606856793165
+      },
+      {
+        "node_id": 21,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.2559247314929962,
+          0.04561612382531166,
+          2.9351680278778076
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.19189657270908356,
+            -0.04246627911925316,
+            2.8898990154266357
+          ],
+          "max_m": [
+            0.26787295937538147,
+            0.05714212730526924,
+            2.937626600265503
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007499693135741836,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.09436067542992532
+      },
+      {
+        "node_id": 22,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.30717015266418457,
+          0.15166056156158447,
+          3.0685598850250244
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.2936915159225464,
+            0.14897966384887695,
+            3.063420057296753
+          ],
+          "max_m": [
+            0.3364662528038025,
+            0.253861665725708,
+            3.0828311443328857
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007500268689000222,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.10051146635669284
+      },
+      {
+        "node_id": 24,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.3619023263454437,
+          0.07699830830097198,
+          3.081364870071411
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.35869160294532776,
+            0.037071142345666885,
+            3.069516897201538
+          ],
+          "max_m": [
+            0.5009163022041321,
+            0.0955466628074646,
+            3.0920426845550537
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.000758217687234719,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.13676889560883865
+      },
+      {
+        "node_id": 25,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.25477778911590576,
+          0.13424883782863617,
+          3.1021816730499268
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.18038949370384216,
+            0.12441873550415039,
+            3.056521415710449
+          ],
+          "max_m": [
+            0.2661600410938263,
+            0.22052153944969177,
+            3.1120638847351074
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0004542742717603687,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.09463431965559721
+      },
+      {
+        "node_id": 27,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.3555619418621063,
+          0.0363299697637558,
+          3.2348337173461914
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.34590309858322144,
+            -0.03037852607667446,
+            3.179872989654541
+          ],
+          "max_m": [
+            0.44777655601501465,
+            0.054366011172533035,
+            3.2370777130126953
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007505105577365612,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.09894185559824109
+      },
+      {
+        "node_id": 28,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.28760355710983276,
+          0.12673984467983246,
+          3.261204481124878
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.23490019142627716,
+            0.12150390446186066,
+            3.212505578994751
+          ],
+          "max_m": [
+            0.3073689639568329,
+            0.265230268239975,
+            3.2744975090026855
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007605915734529844,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.13213207968510687
+      },
+      {
+        "node_id": 29,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.34183016419410706,
+          0.014003082178533077,
+          3.3376059532165527
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.32996246218681335,
+            -0.07799173891544342,
+            3.3010036945343018
+          ],
+          "max_m": [
+            0.4240315556526184,
+            0.026673423126339912,
+            3.3395674228668213
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007533328102908854,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.1079131297301501
+      },
+      {
+        "node_id": 30,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.31331732869148254,
+          0.11607436835765839,
+          3.3676042556762695
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.2946743965148926,
+            0.11291011422872543,
+            3.301841974258423
+          ],
+          "max_m": [
+            0.346047043800354,
+            0.22167886793613434,
+            3.3786604404449463
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007500415504182456,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.09691771538928151
+      },
+      {
+        "node_id": 31,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.25850486755371094,
+          0.014081847853958607,
+          3.3802273273468018
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.15252776443958282,
+            -0.0841764360666275,
+            3.324498414993286
+          ],
+          "max_m": [
+            0.27097034454345703,
+            0.032690588384866714,
+            3.3827927112579346
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007499778698729642,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.12535356520675123
+      },
+      {
+        "node_id": 32,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.3291541337966919,
+          0.09634946286678314,
+          3.5057146549224854
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.3150949776172638,
+            0.08885172754526138,
+            3.497640609741211
+          ],
+          "max_m": [
+            0.3938165009021759,
+            0.20701514184474945,
+            3.524548292160034
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.00043949232895101886,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.11526731203775853
+      },
+      {
+        "node_id": 33,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.2478375881910324,
+          0.022189153358340263,
+          3.51123309135437
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.13324466347694397,
+            -0.03230365738272667,
+            3.453322649002075
+          ],
+          "max_m": [
+            0.25480470061302185,
+            0.04439377784729004,
+            3.5138394832611084
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.00044235452656948837,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.11417651083320379
+      },
+      {
+        "node_id": 34,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.36176255345344543,
+          0.014849058352410793,
+          3.536658763885498
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.3566918671131134,
+            -0.032391954213380814,
+            3.5065293312072754
+          ],
+          "max_m": [
+            0.44757404923439026,
+            0.028911735862493515,
+            3.5390071868896484
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007540668536876183,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.08736826304811984
+      },
+      {
+        "node_id": 35,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.24221621453762054,
+          0.03234270215034485,
+          3.6476519107818604
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.12956808507442474,
+            0.01740090921521187,
+            3.59594464302063
+          ],
+          "max_m": [
+            0.24339045584201813,
+            0.05869007110595703,
+            3.650639772415161
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.00044086607970683644,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.11255688249366358
+      },
+      {
+        "node_id": 36,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.33681729435920715,
+          -0.01615731045603752,
+          3.6541755199432373
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.3237227201461792,
+            -0.10500049591064453,
+            3.575144052505493
+          ],
+          "max_m": [
+            0.4152542054653168,
+            0.0015540537424385548,
+            3.6563732624053955
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007530178515935404,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.1005131397396326
+      },
+      {
+        "node_id": 38,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.3122914433479309,
+          -0.03850181773304939,
+          3.7963101863861084
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.2965109050273895,
+            -0.14556118845939636,
+            3.7158172130584717
+          ],
+          "max_m": [
+            0.3632790744304657,
+            -0.027924904599785805,
+            3.798457622528076
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.00042951094224008557,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.10836374247446656
+      },
+      {
+        "node_id": 39,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.31803444027900696,
+          0.06451326608657837,
+          3.815572500228882
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.3064519464969635,
+            0.059125978499650955,
+            3.7899298667907715
+          ],
+          "max_m": [
+            0.3725062906742096,
+            0.1632673144340515,
+            3.8264424800872803
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007500545798393432,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.09996593638788909
+      },
+      {
+        "node_id": 40,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.24352441728115082,
+          -0.008281625807285309,
+          3.8193788528442383
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.15812444686889648,
+            -0.05029095336794853,
+            3.7717790603637695
+          ],
+          "max_m": [
+            0.25040343403816223,
+            0.007616457995027304,
+            3.8213582038879395
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.00043683416060957825,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.0855379558634013
+      },
+      {
+        "node_id": 41,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.34853315353393555,
+          -0.0052462415769696236,
+          3.836824417114258
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.34265923500061035,
+            -0.0593835823237896,
+            3.77958607673645
+          ],
+          "max_m": [
+            0.4749380946159363,
+            0.01942690834403038,
+            3.8448007106781006
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0004441107566037772,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.12281861260998994
+      },
+      {
+        "node_id": 42,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.33005017042160034,
+          0.03334707394242287,
+          3.9576570987701416
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.3170652985572815,
+            0.01811501756310463,
+            3.8691468238830566
+          ],
+          "max_m": [
+            0.4373392164707184,
+            0.13134919106960297,
+            3.9706249237060547
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007578498716611648,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.11666356958448887
+      },
+      {
+        "node_id": 43,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.23415018618106842,
+          -0.003242929233238101,
+          3.9648804664611816
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.13081742823123932,
+            -0.023697489872574806,
+            3.8754544258117676
+          ],
+          "max_m": [
+            0.24145196378231049,
+            0.021411972120404243,
+            3.967484951019287
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007510975857485391,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.10092931678809691
+      },
+      {
+        "node_id": 44,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.3267032504081726,
+          -0.04051853343844414,
+          3.9819321632385254
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.317149817943573,
+            -0.12013326585292816,
+            3.937608480453491
+          ],
+          "max_m": [
+            0.41264572739601135,
+            -0.02725307084619999,
+            3.9850146770477295
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0004285956742293706,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.10146645730128512
+      },
+      {
+        "node_id": 45,
+        "actual_native_scale": 1.0,
+        "actual_source_surface_seat_m": [
+          0.23192745447158813,
+          0.011026588268578053,
+          4.095264911651611
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.11085622757673264,
+            -0.005214756820350885,
+            4.0375471115112305
+          ],
+          "max_m": [
+            0.2443038523197174,
+            0.08877727389335632,
+            4.098098278045654
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0004274461737452384,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.12612548645120114
+      },
+      {
+        "node_id": 46,
+        "actual_native_scale": 0.9667199850082397,
+        "actual_source_surface_seat_m": [
+          0.3006893992424011,
+          -0.05943824723362923,
+          4.112362384796143
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.28702932596206665,
+            -0.16302204132080078,
+            4.107674598693848
+          ],
+          "max_m": [
+            0.36049872636795044,
+            -0.052910346537828445,
+            4.120923042297363
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.000742927217856959,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.10691273165866733
+      },
+      {
+        "node_id": 47,
+        "actual_native_scale": 0.9833599925041199,
+        "actual_source_surface_seat_m": [
+          0.2907792031764984,
+          0.032306522130966187,
+          4.136222839355469
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.27189216017723083,
+            0.02604699693620205,
+            4.062332630157471
+          ],
+          "max_m": [
+            0.351596474647522,
+            0.1620701551437378,
+            4.1569390296936035
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.00042141293624808895,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.12396515207365155
+      },
+      {
+        "node_id": 48,
+        "actual_native_scale": 0.9232000112533569,
+        "actual_source_surface_seat_m": [
+          0.26471513509750366,
+          -0.07493211328983307,
+          4.244339942932129
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.24171984195709229,
+            -0.20425187051296234,
+            4.229848861694336
+          ],
+          "max_m": [
+            0.2833600342273712,
+            -0.07390876114368439,
+            4.2509613037109375
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007500092062286967,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.12825206752313534
+      },
+      {
+        "node_id": 49,
+        "actual_native_scale": 0.8361599445343018,
+        "actual_source_surface_seat_m": [
+          0.29900142550468445,
+          0.008520694449543953,
+          4.271427154541016
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.2897566854953766,
+            -0.0003282864927314222,
+            4.270481109619141
+          ],
+          "max_m": [
+            0.3577447235584259,
+            0.06982002407312393,
+            4.297768592834473
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.00041955402775784023,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.0749840559437871
+      },
+      {
+        "node_id": 50,
+        "actual_native_scale": 0.8796799778938293,
+        "actual_source_surface_seat_m": [
+          0.21335339546203613,
+          -0.03612356632947922,
+          4.280237674713135
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.11362499743700027,
+            -0.06737370789051056,
+            4.211806297302246
+          ],
+          "max_m": [
+            0.21624431014060974,
+            -0.015833042562007904,
+            4.282737731933594
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.000756502477088361,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.1037338653113693
+      },
+      {
+        "node_id": 51,
+        "actual_native_scale": 0.792639970779419,
+        "actual_source_surface_seat_m": [
+          0.292490154504776,
+          -0.018530797213315964,
+          4.399847030639648
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.28407084941864014,
+            -0.03246369957923889,
+            4.3987226486206055
+          ],
+          "max_m": [
+            0.38440144062042236,
+            0.03369314596056938,
+            4.436295509338379
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.00041701018199091777,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.09630170371383429
+      },
+      {
+        "node_id": 52,
+        "actual_native_scale": 0.7644799947738647,
+        "actual_source_surface_seat_m": [
+          0.20491956174373627,
+          -0.02243494801223278,
+          4.405523300170898
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.11798486113548279,
+            -0.03726954013109207,
+            4.333611011505127
+          ],
+          "max_m": [
+            0.2107866257429123,
+            0.029849622398614883,
+            4.4141411781311035
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.000749976482893544,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.09341050405055285
+      },
+      {
+        "node_id": 53,
+        "actual_native_scale": 0.7644799947738647,
+        "actual_source_surface_seat_m": [
+          0.2703947126865387,
+          -0.07803943753242493,
+          4.424009799957275
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.2620059847831726,
+            -0.14573033154010773,
+            4.398202419281006
+          ],
+          "max_m": [
+            0.31737861037254333,
+            -0.07310416549444199,
+            4.43856143951416
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007500063075127628,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.0731406483828323
+      },
+      {
+        "node_id": 54,
+        "actual_native_scale": 0.7081599831581116,
+        "actual_source_surface_seat_m": [
+          0.20152463018894196,
+          -0.02234821766614914,
+          4.535740852355957
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.13912397623062134,
+            -0.030611209571361542,
+            4.533586502075195
+          ],
+          "max_m": [
+            0.20744676887989044,
+            0.028934970498085022,
+            4.55413293838501
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0008045783640682203,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.07037000678246841
+      },
+      {
+        "node_id": 55,
+        "actual_native_scale": 0.6800000071525574,
+        "actual_source_surface_seat_m": [
+          0.23373757302761078,
+          -0.08772771805524826,
+          4.554019927978516
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.2204504907131195,
+            -0.18601171672344208,
+            4.534238338470459
+          ],
+          "max_m": [
+            0.2540237605571747,
+            -0.08671598136425018,
+            4.571447372436523
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0003889640152010543,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.09714007921866141
+      },
+      {
+        "node_id": 56,
+        "actual_native_scale": 0.7081599831581116,
+        "actual_source_surface_seat_m": [
+          0.24937057495117188,
+          -0.022922078147530556,
+          4.578792095184326
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.23971086740493774,
+            -0.02984473668038845,
+            4.529581069946289
+          ],
+          "max_m": [
+            0.3098835349082947,
+            0.05519895255565643,
+            4.607466697692871
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007500500878450111,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.08326229103840888
+      },
+      {
+        "node_id": 57,
+        "actual_native_scale": 0.6800000071525574,
+        "actual_source_surface_seat_m": [
+          0.1916879415512085,
+          -0.05966543033719063,
+          4.581459045410156
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.12341034412384033,
+            -0.08217678964138031,
+            4.543270111083984
+          ],
+          "max_m": [
+            0.19388416409492493,
+            -0.04801182076334953,
+            4.588083744049072
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.000383888110263797,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.07066573284100741
+      },
+      {
+        "node_id": 58,
+        "actual_native_scale": 0.6000000238418579,
+        "actual_source_surface_seat_m": [
+          0.20544002950191498,
+          -0.08616672456264496,
+          4.677002906799316
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.17053687572479248,
+            -0.1614990085363388,
+            4.639537334442139
+          ],
+          "max_m": [
+            0.21755512058734894,
+            -0.08191430568695068,
+            4.69326114654541
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007499744697270216,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.07610524888150394
+      },
+      {
+        "node_id": 59,
+        "actual_native_scale": 0.4399999976158142,
+        "actual_source_surface_seat_m": [
+          0.2315114438533783,
+          -0.048755720257759094,
+          4.704557418823242
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.22544781863689423,
+            -0.056385938078165054,
+            4.702029228210449
+          ],
+          "max_m": [
+            0.2741338610649109,
+            -0.015872817486524582,
+            4.746240615844727
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007524608045059722,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.05103279557079077
+      },
+      {
+        "node_id": 60,
+        "actual_native_scale": 0.5199999809265137,
+        "actual_source_surface_seat_m": [
+          0.1846301257610321,
+          -0.06077289581298828,
+          4.720261573791504
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.12955252826213837,
+            -0.06759180873632431,
+            4.70604944229126
+          ],
+          "max_m": [
+            0.1858905553817749,
+            -0.045563820749521255,
+            4.737489700317383
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0008131979056997807,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.05296954821096733
+      },
+      {
+        "node_id": 61,
+        "actual_native_scale": 0.36000001430511475,
+        "actual_source_surface_seat_m": [
+          0.20425865054130554,
+          -0.07352132350206375,
+          4.843964099884033
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.20327243208885193,
+            -0.08013483881950378,
+            4.83277702331543
+          ],
+          "max_m": [
+            0.24802586436271667,
+            -0.06392320245504379,
+            4.878551483154297
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0003351053182996111,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.04592187702655792
+      },
+      {
+        "node_id": 62,
+        "actual_native_scale": 0.273333340883255,
+        "actual_source_surface_seat_m": [
+          0.17733821272850037,
+          -0.0688672736287117,
+          4.855020046234131
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.1447571963071823,
+            -0.07336076349020004,
+            4.841301918029785
+          ],
+          "max_m": [
+            0.18046055734157562,
+            -0.04573170468211174,
+            4.875739097595215
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007500019160033844,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.03359619516413659
+      },
+      {
+        "node_id": 64,
+        "actual_native_scale": 0.10000000149011612,
+        "actual_source_surface_seat_m": [
+          0.16699962317943573,
+          -0.08135547488927841,
+          4.970647811889648
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.15843884646892548,
+            -0.08240333944559097,
+            4.9664154052734375
+          ],
+          "max_m": [
+            0.16882194578647614,
+            -0.07001418620347977,
+            4.980581283569336
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.000750034460756055,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.011603740742430091
+      },
+      {
+        "node_id": 66,
+        "actual_native_scale": 0.10000000149011612,
+        "actual_source_surface_seat_m": [
+          0.16430461406707764,
+          -0.08909259736537933,
+          5.022187232971191
+        ],
+        "actual_world_bounds": {
+          "min_m": [
+            0.16319116950035095,
+            -0.09074727445840836,
+            5.018906593322754
+          ],
+          "max_m": [
+            0.17461887001991272,
+            -0.08146792650222778,
+            5.03115177154541
+          ]
+        },
+        "independent_stock_actual_wood_insertion_depth_m": 0.0007500569990952499,
+        "independent_stock_actual_exterior_leaf_extent_m": 0.011147763929329813
+      }
+    ],
+    "native_bark_age": 0.5199999809265137,
+    "actual_local_cambial_clock": 180.0,
+    "projection": {
+      "projected_x_range": [
+        0.23492050170898438,
+        0.8284520506858826
+      ],
+      "projected_y_range": [
+        0.1225917711853981,
+        0.8999997973442078
+      ],
+      "world_fit_bounds": {
+        "min_m": [
+          -1.6316059827804565,
+          -2.0652341842651367,
+          0.0010076452745124698
+        ],
+        "max_m": [
+          1.7699394226074219,
+          1.5296649932861328,
+          7.684584617614746
+        ]
+      },
+      "camera_location_m": [
+        7.496543884277344,
+        -19.31234359741211,
+        7.270816802978516
+      ],
+      "camera_lens_mm": 51.0,
+      "actual_fit_point_count": 152770
+    }
+  },
+  "original_visibility_unchanged": true,
+  "no_scene_save": true,
+  "original_local_stock_receipt_sha256": "e144b2393243b2eeb969f1c085da29b211709bff2c6aea33d3489af148ce88d5",
+  "samples": 24,
+  "denoiser": "OPENIMAGEDENOISE",
+  "width": 360,
+  "height": 640,
+  "outputs": [
+    {
+      "frame": 180,
+      "file": "frame-0180.png",
+      "size_bytes": 342097,
+      "sha256": "ce03d4261bff4c1ccf8ce49e95db208a1d647cd6930977204ec3ef0cb7279642"
+    }
+  ],
+  "scope": "One genuine local current native f180 growing whole-tree optical image; direct visual review still required. No binary transfer, remote source readback, full film, app integration or photoreal claim."
+}

@@ -1,0 +1,40 @@
+{
+  "files": {
+    "native-juvenile-stock-v4/EXPECTED-STOCK-SEASONAL-READBACK.json": {
+      "bytes": 905418,
+      "sha256": "c63ececc36658ec33e50eb0f09d2f6c1766c8c98c48505473485613b97a8b066"
+    },
+    "native-juvenile-stock-v4/JUVENILE-CAMBIUM-SUPPLEMENT.json": {
+      "bytes": 138965,
+      "sha256": "39b9822b88a7cacb136c62b9d6bd6f86c2011ce3e9d7d07db8cacaa2b4a07ecc"
+    },
+    "native-juvenile-stock-v4/NATIVE-JUVENILE-STOCK-READINESS-PLAN.json": {
+      "bytes": 5735,
+      "sha256": "d498f521d22e99c180c43281993e31a5b27cf86ae25f3b91d1a3cbcb7e274073"
+    },
+    "native-juvenile-stock-v4/juvenile_native_checks.py": {
+      "bytes": 18078,
+      "sha256": "9cc2527ef50194e6866dd02d5144dee6b3e7fc5f837c3caee2f273737e29610e"
+    },
+    "native-juvenile-stock-v4/prepare_juvenile_stock_readiness.py": {
+      "bytes": 20431,
+      "sha256": "0da5726cfc63ae8bf4879c0923864a59b4fb4f4ebdaa3b01acc1ecf7316cd861"
+    },
+    "native-juvenile-stock-v4/prepare_local_seasonal.py": {
+      "bytes": 16371,
+      "sha256": "49ce7f0b4b9dd31dbe620b24df733de30cf3c545e58ef2a0e54894be60e738c1"
+    },
+    "native-juvenile-stock-v4/probe_seasonal_stock.py": {
+      "bytes": 50906,
+      "sha256": "a2708fb672042a81b63f42ede36d8db149645375f4bb666c3377ab981a67761f"
+    },
+    "native-juvenile-stock-v4/run_seasonal_stock.py": {
+      "bytes": 9589,
+      "sha256": "51c87c07311c0ae5f9159829484a59fc3afeb5ce3cdb9b093e654e4e23208a79"
+    }
+  },
+  "kind": "readable exact source-only independent stock readiness, no native or opaque bytes",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-7-cultivar-lamina-pigment/",
+  "readinessPlanSHA256": "d498f521d22e99c180c43281993e31a5b27cf86ae25f3b91d1a3cbcb7e274073",
+  "sourceManifestSHA256": "6a83dc6e4745e79b0917475a640c80222c08df2450f669ca9a77e2b9b3a60994"
+}

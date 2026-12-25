@@ -1,0 +1,37 @@
+{
+  "species": "rhododendron-arboreum",
+  "mode": "scout",
+  "shot": "whole-young",
+  "source_sha256": "3077b198f732429fc1384a2e3819d81f65d1a3b7ecac8bd5f9282edf3a399bae",
+  "reopen_receipt_sha256": "e144b2393243b2eeb969f1c085da29b211709bff2c6aea33d3489af148ce88d5",
+  "reopen_guard_receipt_sha256": "815629fc172f6e5d93c98bc30c23618af7d442ea9997cb554c887d7d37c99ed7",
+  "frame_receipt_sha256": "09ec96757d17242543097142fd095c01ddd17c78c37fb95535d321b5fa43ddad",
+  "frames": [
+    180
+  ],
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 106.186,
+    "peak_rss_kib": 2569960,
+    "min_host_kib": 6995696,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "bytes": 342097,
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "samples": 24,
+  "local_art_only": true,
+  "remote_readback_verified": false,
+  "metadata_neutralization_receipt_sha256": "d9e486d162e56ae4129dcd77daa0e08bc193165ec34da96c2c4c294dc5a62790",
+  "actual_exact_historical_camera_matched": false,
+  "camera_signature": "83e3352c8e0b88ee989a7a22de3071c4f31e31f948dff59e2e31b16e73c08e15",
+  "scope": "LOCAL ONLY V244.1 single actual native whole-young f180 optical evidence; direct pixel review still required. No remote source/asset readback, upload, full lifecycle, production or app claim."
+}

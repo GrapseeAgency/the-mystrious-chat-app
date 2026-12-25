@@ -1,0 +1,30 @@
+{
+  "actualCyclesLoggedAllocatorPeakM": 706.21,
+  "actualExit": 19,
+  "actualFinalOIDNError": "out of memory",
+  "actualGuard": {
+    "addressSpaceAndRSSLimitBytes": 2684354560,
+    "fileLimitBytes": 134217728,
+    "networkDisabledByMandatorySeccomp": true,
+    "stockSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "twoCPUCount": 2,
+    "wallBudgetSeconds": 150
+  },
+  "actualGuardWallSeconds": 69.369,
+  "actualIndividualMatchValuesNotPersistedBecauseRenderFailed": true,
+  "actualNativePNGProduced": false,
+  "actualNativeReportProduced": false,
+  "actualPreviousFullWholeFailureLogSHA256": "3d999d177ab0e55a6a465a05aa40b0ce0f3f66525946716b20fa0291d030cba1",
+  "actualPriorNativeSourceSHA256": "1858eb36be8ba20019ec936afd24c0f2cfbf7fc221187dedf4003821fbca4a18",
+  "actualPriorScriptChecksBeforeRenderWereReachedWithoutEarlierAssertionFailure": true,
+  "actualPrivateGuardLogBytes": 36235,
+  "actualPrivateIsolatedGuardLogSHA256": "790b2f458a08ebe1ab13b6b3241236c7eaea64c883230d9f6b21adce1971dcba",
+  "actualReachedNativeCyclesSample16Of16": true,
+  "actualSourceStudyPlanSHA256": "d454b05822cc6b6d4eafd1d35a70cc3b5d72e56b525894cb7b703dfabfda0034",
+  "cyclesAllocatorPeakIsNotProcessASOrRSS": true,
+  "diagnosis": "Even after deliberate isolated native mature-leaf filtering, unchanged shared wood/other groups and fixed OIDN process reached same error; no actual whole tree or isolated optical pass. Exact OIDN process AS peak not captured. A mere new filter, tile change or duplicate topology reduction would not demonstrate a supported equivalent render outcome. No further retry or cap change proposed.",
+  "kind": "actual distinct isolated original bough optical failure, no usable image",
+  "originalSceneNotSavedOrEditedInPlace": true,
+  "sourceNativeHelperSHA256": "5d80cee4de0529f563f1f0d619911253191ac9d5f914865321c054ab16b4b8c8",
+  "sourceWrapperSHA256": "f7243d5c670c174e2a661eeb9ac6d0ccdf1337c50cdf38dde93aad2592cf72c3"
+}

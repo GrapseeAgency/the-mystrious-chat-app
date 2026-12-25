@@ -1,0 +1,156 @@
+{
+  "scope": "Separate physical camera-axis and opaque continued-bed source study for same existing Persian Silk Albizia julibrissin V4.2. Source-only actual SDNA proof, correction kernel, future root-reviewed native author and independent native readback source. Original Blender and biology preserved. No actual candidate native scene/render produced, no app change.",
+  "proposed_directory": "structural-realism/persian-v42-physical-camera-axis-opaque-bed-study",
+  "files": [
+    {
+      "path": "persian_physical_camera_axis_kernel.py",
+      "bytes": 7736,
+      "sha256": "4045622c0810f9d0032a6856ade0f1ec1118c5cee4dada9784d27b15d32917a2"
+    },
+    {
+      "path": "verify_persian_physical_camera_and_opaque_bed.py",
+      "bytes": 11701,
+      "sha256": "6f2ddc398ecdbcbef0a1d4d7cae0f6d182d94de75cdeed86061459334c2ae878"
+    },
+    {
+      "path": "actual-persian-v42-camera-axis-and-opaque-bed-proof.json",
+      "bytes": 49115,
+      "sha256": "386bc1514815872c1a22a3731a1de755844f30e50cb0f29c9f4ef1162de1fc26"
+    },
+    {
+      "path": "author_persian_v42_physical_camera_and_opaque_bed_study.py",
+      "bytes": 27619,
+      "sha256": "61e350453fbcb818ea81bb93b2c8c7fca6034f5027ab5a783d973126d3c635cc"
+    },
+    {
+      "path": "author_persian_v42_physical_camera_and_opaque_bed_guarded_slot.sh",
+      "bytes": 7792,
+      "sha256": "ddf4eaec7aaaebc95701e5e0cd4912b498dd24a2084e74016ee6fe01923b63fe"
+    },
+    {
+      "path": "verify_persian_v42_physical_camera_and_bed_independent_stock.py",
+      "bytes": 15238,
+      "sha256": "fd0e5531ebabdef4b3f89259f13cfc0fbf33dc42a5150d7d4fa82f4012cff10a"
+    }
+  ],
+  "actual_inputs": {
+    "master": {
+      "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/persian-silk-tree-native-v42-supported-emergence.blend",
+      "sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57"
+    },
+    "author": {
+      "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/persian-silk-tree-native-v42-supported-emergence.author.json",
+      "sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8"
+    },
+    "identity": {
+      "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/neutral-factory-ui-identity-proof.json",
+      "sha256": "41fef16d6dcd3391376747aeb4378321ad3041c190cce79998bd649315c0a0f4"
+    },
+    "stock_receipts": [
+      {
+        "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-emergence-attempt1/native-v42-emergence-reopen.json",
+        "sha256": "49ec0be9fb68c655cc5a3e625d2f80ee81ad363f4f008a7208d14e62d8f9e627"
+      },
+      {
+        "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-keys-attempt1/native-v42-keys-reopen.json",
+        "sha256": "7abdc320cfe54e1a4f4d264fa09c15bed2d6bc5853a934d501c79d122d03a5a2"
+      },
+      {
+        "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-season-attempt1/native-v42-season-reopen.json",
+        "sha256": "2a083f2fe5e18e204f32fe49c10c330d4defcd83efb6e20910fbc753cfb34af3"
+      },
+      {
+        "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-young-attempt1/native-v42-young-reopen.json",
+        "sha256": "e6f5b986256ef495ad3b582bda60890417b2e4293719cf83e8ceb0528801f715"
+      }
+    ],
+    "prior_actual_bed_camera_limit_proof": {
+      "path": "structural-realism/jacaranda-v33-opaque-continued-bed-study/persian-v42-actual-bed-and-camera-limit-proof.json",
+      "sha256": "a335d2461e0a060a8f72e5bd348f851541b4e73762997a301e60624a353ad1ad"
+    },
+    "prior_exact_ground_kernel": {
+      "path": "structural-realism/jacaranda-v33-opaque-continued-bed-study/opaque_continued_bed_kernel.py",
+      "sha256": "1356b46e9c5c16e626597416cba23632ad068fe4fe7eb33a91ea9a92af449798"
+    },
+    "prior_exact_ground_audit": {
+      "path": "structural-realism/jacaranda-v33-opaque-continued-bed-study/audit_actual_bed_and_camera_rays.py",
+      "sha256": "72b7c76049735709b3a8254a69934b513cc594f91cab6cbd807c9e3e7572ff8c"
+    },
+    "exact_original_wood_ring_archive": {
+      "path": "structural-realism/persian-jacaranda-reviewed-v4-v3/persian-v4-offline-precompute-attempt1/corrected-native-ring-arrays.npz",
+      "sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a"
+    },
+    "exact_native_guard": {
+      "path": "no_network_official_blender_432_exec.py",
+      "sha256": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd"
+    },
+    "official_blender_runtime_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4"
+  },
+  "actual_source_problem": "The actual old Persian source has radial 4–10m Transparent BSDF halo and 498 original orthographic camera frames f343–840 with below-plane camera ray starts. Changing zoom or tilt would change original framing; merely making ground opaque cannot repair missing backward ray intersections.",
+  "actual_source_native_correction": {
+    "original_below_plane_frames": [
+      343,
+      840
+    ],
+    "original_camera_preserved": "01 | Portrait from seedling through standing seasons",
+    "existing_original_location_FCurve_sha256": "60c9dce12fdd8afd814c8119733ab12340ad1b46bbc3e00a4f92a28c7c2064d2",
+    "existing_original_camera_data_FCurve_sha256": "d1f04aca512f8d8bfacd88b26edf9b3d57f616f915f175027a4af6d067b231be",
+    "backwards_translation_axis_m": [
+      -0.6723242480232688,
+      -9.604629411346508,
+      1.5367413498105598
+    ],
+    "optical_axis_translation_m": 9.75,
+    "original_projection_rotation_and_ortho_scale_unchanged": true,
+    "max_actual_pure_projected_pixel_shift": 0.0001004123225378783,
+    "max_actual_same_world_ray_hit_displacement_m": 8.136214420802242e-7,
+    "actual_camera_corrected_min_near_clearance_above_highest_existing_native_soil_m": 0.2798659681951816,
+    "actual_conservative_source_plant_clip_bounds_m": [
+      14.564479594559574,
+      45.483821576564345
+    ],
+    "original_clip_distances_m": [
+      0.004000000189989805,
+      450
+    ],
+    "source_native_plant_actors_included": 5183,
+    "exact_source_absolute_wood_key_payloads_bounded": 22731,
+    "exact_source_relative_leaf_donors_bounded": 7,
+    "actual_opaque_annulus_ring_radii_m": [
+      33,
+      49,
+      73,
+      80
+    ],
+    "actual_annulus_candidate_vertex_sha256": "a914f739a82d6fb8aa3707184ab98faf315bf8da26ce6c268c4379c0e9b038bc",
+    "actual_min_exterior_boundary_margin_m": 11.04235812160821,
+    "actual_corrected_all_source_rays": 7560,
+    "act_original_soil_pressure_key_payloads_and_boundary_exact": [
+      {
+        "name": "Original native planted loam",
+        "native_slider_range": [
+          0,
+          1
+        ],
+        "positions_sha256": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7",
+        "relative_to_basis": 0,
+        "vertex_count": 3937
+      },
+      {
+        "name": "Gradual soil relief beside expanding true roots",
+        "native_slider_range": [
+          0,
+          1
+        ],
+        "positions_sha256": "747d510cbfa7af06e7ec84f872e01e3479ab8f2b6143cdcdd4f3e28a4fb0baa0",
+        "relative_to_basis": 0,
+        "vertex_count": 3937
+      }
+    ]
+  },
+  "proposed_native_author": "New copied camera object with new isolated copied location action and explicit pinned translated BEZIER handle coordinates, sharing exact original camera data/action (aperture). Original camera object/action and all other source cameras retained. Existing old bed original mesh and both relative pressure keys retained, only object-level new opaque material override. Add one independent 480-vertex, 384-face annulus with exact 22m seam shared by both original native ground keys. Original all 5203 source actor refs unchanged except bed material override; new active camera + annulus total 5205. No source hides or body topology changes. Same scene world and lights. New source frame/season unchanged.",
+  "exact_pure_replay": "From rare-trees-dec25 root, run PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 75s python -B structural-realism/persian-v42-physical-camera-axis-opaque-bed-study/verify_persian_physical_camera_and_opaque_bed.py . structural-realism/persian-v42-physical-camera-axis-opaque-bed-study/persian_physical_camera_axis_kernel.py ; stdout exact supplied source-only witness. Read-only, inherited 3GiB parser cap.",
+  "future_root_author_only": "Only if independently reviewed and native lane assigned: bash structural-realism/persian-v42-physical-camera-axis-opaque-bed-study/author_persian_v42_physical_camera_and_opaque_bed_guarded_slot.sh. Exact existing 155+9s/4CPU/7GiB/512MiB/no-network and no autoexec. No worker launch. No retries or source overwrite.",
+  "future_root_readback_only": "After actual author receipt/master hash and neutral identity plan available, separately review and bind source verify_persian_v42_physical_camera_and_bed_independent_stock.py. Args: phase keys/early/flower/rest, ACTUAL_MASTER_SHA, ACTUAL_AUTHOR_SHA, exact new pure proof path, exact prior ground proof path, exact original wood ring archive path, fresh output JSON. Keys phase reopens all 22,731 wood payloads exact; separate age phases actual source and corrected evaluated full plant bbox corners plus nine real original bed/annulus BVH forward ground hits per date. No fake rendering, no hides. Source projection error invariant does not claim original source never cropped: report any source crop unchanged. Root binds actual native outputs and uses existing separate lane guard.",
+  "optical_review_requirement": "Actual stock independent camera/key and age-frame ray/bbox checks then real native young f30, mature bloom f534 and dry f738. Corrected camera no new projected crop; an existing crop must be disclosed. Opaque scene may change indirect light, not tree geometry. No native film, scene or app readiness claimed."
+}

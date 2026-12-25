@@ -1,0 +1,40 @@
+{
+  "files": {
+    "native-juvenile-stock-v4/EXPECTED-STOCK-SEASONAL-READBACK.json": {
+      "bytes": 279590,
+      "sha256": "09946f3cac5da84a960c95a156aadee4c2a2a9429fa9ff00bcc23fdcdd26181c"
+    },
+    "native-juvenile-stock-v4/JUVENILE-CAMBIUM-SUPPLEMENT.json": {
+      "bytes": 175626,
+      "sha256": "53ec9a519fb25435f2d85fea9e7c7f4200f07e2e84cb7ef03497562aaa835b74"
+    },
+    "native-juvenile-stock-v4/NATIVE-JUVENILE-STOCK-READINESS-PLAN.json": {
+      "bytes": 5699,
+      "sha256": "173935c2438004081b0865405a0eeabb5fba6265f5e75d4d3bdfb78532a718a7"
+    },
+    "native-juvenile-stock-v4/juvenile_native_checks.py": {
+      "bytes": 18078,
+      "sha256": "9cc2527ef50194e6866dd02d5144dee6b3e7fc5f837c3caee2f273737e29610e"
+    },
+    "native-juvenile-stock-v4/prepare_juvenile_stock_readiness.py": {
+      "bytes": 20431,
+      "sha256": "0da5726cfc63ae8bf4879c0923864a59b4fb4f4ebdaa3b01acc1ecf7316cd861"
+    },
+    "native-juvenile-stock-v4/prepare_local_seasonal.py": {
+      "bytes": 16639,
+      "sha256": "ed8b5fb15f0cb00480f2d75134509d463969ae4ff37d53907ebb9e5b7c0a6cdb"
+    },
+    "native-juvenile-stock-v4/probe_seasonal_stock.py": {
+      "bytes": 50905,
+      "sha256": "b5b6927d8a67c6cb2eae0d888c86a47c9fa9af44903991e99e812ad51a753daf"
+    },
+    "native-juvenile-stock-v4/run_seasonal_stock.py": {
+      "bytes": 9588,
+      "sha256": "fd7e97f80d02e4bfb2e5f026fee2a3f0ee78b34bea07b5b253a1d0f799be84c6"
+    }
+  },
+  "kind": "readable exact source-only independent stock readiness, no native or opaque bytes",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-6-juvenile-node-coverage/",
+  "readinessPlanSHA256": "173935c2438004081b0865405a0eeabb5fba6265f5e75d4d3bdfb78532a718a7",
+  "sourceManifestSHA256": "d5a6fbc08dc6efd8d727058c2db1d665b28456c4611ac0aebc420fe16fc32529"
+}
