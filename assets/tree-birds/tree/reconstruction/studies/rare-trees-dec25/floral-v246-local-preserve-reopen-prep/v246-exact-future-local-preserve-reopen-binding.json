@@ -1,0 +1,26 @@
+{
+  "scope": "Root-only V246 precise local neutral derivative and independent complete native stock readback; observed actual input receipt hashes only, no binary transfer, original preserved. All previous native gates retained and new real bud attachment/early leaf contact verified. No native or optical claim.",
+  "exact_prior_author_guard_sha256": "1be14fff863ad23fa8fc8c767a029e8a2f2e04ef099b3110d97873c0a8254ed3",
+  "exact_v246_source_closure_sha256": "3371f4583181fce0d010e219bed9c5c8a9a6115c3d4964bed371a7e212bf39db",
+  "exact_actual_local_author_input_required": true,
+  "local_only": true,
+  "remote_readback_verified": false,
+  "files": {
+    "guard_v246_exact_local_reopen.py": {
+      "bytes": 46881,
+      "sha256": "2e1c9b6305f395a172b59606d3b281e65853b218b60a8884d5cd6271bb5cde55"
+    },
+    "neutralize_actual_v246_local.py": {
+      "bytes": 7558,
+      "sha256": "0532fd8abd579be8bf836b98815cf0b91fe73d3b19782e13f8f694f400d05715"
+    },
+    "v246_actual_custody.py": {
+      "bytes": 15303,
+      "sha256": "3188a6a7cb5f2f9c7736d5d281817173a34ea6120efa112d68292336b508c469"
+    },
+    "verify_actual_v246_complete_readback.py": {
+      "bytes": 9639,
+      "sha256": "49e4876c5708ff8b824d5a31ddcd5f63cb705779e9f697671d6998fcfdadeac3"
+    }
+  }
+}

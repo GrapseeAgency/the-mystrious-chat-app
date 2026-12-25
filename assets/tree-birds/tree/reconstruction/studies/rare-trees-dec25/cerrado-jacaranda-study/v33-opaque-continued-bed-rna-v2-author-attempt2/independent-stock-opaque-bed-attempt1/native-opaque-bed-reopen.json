@@ -1,0 +1,203 @@
+{
+  "scope": "Exact actual independent stock reopened opaque-continued-bed study only. No source save, render, final visual quality or taxon certification.",
+  "native_master_sha256": "8a8dc71a0e8999d63f51508cf417ec36f250c323698573eb4fc7f27aac34751f",
+  "native_author_sha256": "132d021ae664bb39743e3af04f2f40513d792909c2b1ffc23df7a330a9f857cf",
+  "exact_previous_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+  "exact_previous_author_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+  "exact_previous_stock_sha256": "e11b78772eca8fa5cf9123976f39f13835081a813890284ad5b38026d1beb03e",
+  "exact_previous_pure_geometry_trajectory_sha256": "4cb3eccdebafd449a58d97488a0f78b4c1d695f491ed0c3f10711bb5c8ca0f35",
+  "exact_previous_fixed_camera_plan_sha256": "f98517f3c2ec68f1035cae77b42eec41c2dce755cbc6ffd939d61a89e567b981",
+  "exact_ground_pure_source_proof_sha256": "b8388435440b8b2c5b025e81e127f0351c15d475e3619fd66ced60408387eac4",
+  "native_stock": "4.3.2",
+  "actual_native_scene_objects": 9915,
+  "actual_native_wood_absolute_payload_count": 31427,
+  "actual_native_wood_key_group_sha256": "8c08e5540e93b461a3a291f455cb6f582d63ace948595a7c0db92707e471f6f9",
+  "actual_original_all_9894_native_actor_and_organ_curve_groups_exact": {
+    "wood": "96f95c6afb0dfb47ebfa788bda0b1d8648a92f248c1a75074063b1572f849027",
+    "leaf": "96c46539da7af99a34a8bc440f9061ef303193df0fc60c8c32a1d411f7e2da2d",
+    "flower": "3ab3199fd82906e491ed1416692e3f4f1e24c6aca734cd3f95342c5dba4f7c39",
+    "fruit": "787c085583cc8c579b56a25cea1bf54040b8fb5385fbbeefa4cdae897c57e291"
+  },
+  "actual_original_shared_organ_geometry_groups_exact": {
+    "leaf": "466910a81be9d7039187a21991b9cb83f324d36827e6bb351f88b5f63bcb1242",
+    "flower": "5e73e487be12b64003915cf1babffbf8faeaec421d312714b4a3b99aed97c580",
+    "fruit": "41fcb4b0e298f353e3933253d0617f729008e8004f4151862ccb403a69ac903d"
+  },
+  "actual_native_actor_counts": {
+    "wood": 802,
+    "leaf": 6128,
+    "flower": 2644,
+    "fruit": 320
+  },
+  "actual_original_camera_native_action_sha256": "b453ee755c3f10fee1b7e2466aeb6d9c606587a8d092da0f00fe2faf05ce4f6b",
+  "actual_native_ground_geometry_and_material_proof": {
+    "actual_original_ground_mesh_and_key_payload_hashes_exact": true,
+    "actual_original_5_key_pressure_all_840_values_exact": true,
+    "actual_annulus_mesh_and_both_native_seams_exact": true,
+    "actual_old_ground_node_links_and_local_copied_texture_nodes_exact": true,
+    "actual_camera_all_native_curve_handles_exact": true,
+    "actual_active_opaque_surface_nodes": [
+      "Bump",
+      "Color Ramp",
+      "Distant micro-normal attenuation",
+      "Geometry",
+      "Ground distance times root-safe mask",
+      "Material Output",
+      "Noise Texture",
+      "Noise Texture.001",
+      "Opaque distant ground view distance",
+      "Opaque mineral color to distant soft neutral soil",
+      "Opaque soil distance contrast",
+      "Original local bump times distance contrast",
+      "Preserve old native near ground",
+      "Principled BSDF",
+      "Retain local soil relief strength",
+      "Texture Coordinate",
+      "Vector Math",
+      "Vector Math.001",
+      "Vector Math.002"
+    ],
+    "actual_old_hidden_floor_flags_retained": true,
+    "actual_source_evaluated_f474_bed_matches_exact_pressure_key": true,
+    "actual_f474_nine_forward_evaluated_triangle_bvh_hits": [
+      {
+        "sample_local_xy_m": [
+          -4.226257541600396,
+          -7.184637820720672
+        ],
+        "hit_surface": "Jacaranda V2 • seamless planted bed",
+        "distance_m": 1.169466547202319,
+        "world_hit": [
+          -6.085648536682129,
+          -19.384296417236328,
+          -0.012000009417533875
+        ],
+        "normal_z": 0.9999999403953552,
+        "face_index": 3907
+      },
+      {
+        "sample_local_xy_m": [
+          0.0,
+          -7.184637820720672
+        ],
+        "hit_surface": "Jacaranda V2 • seamless planted bed",
+        "distance_m": 1.1694664279930294,
+        "world_hit": [
+          -1.8697075843811035,
+          -19.679412841796875,
+          -0.01199999451637268
+        ],
+        "normal_z": 1.0,
+        "face_index": 3910
+      },
+      {
+        "sample_local_xy_m": [
+          4.226257541600396,
+          -7.184637820720672
+        ],
+        "hit_surface": "Jacaranda V2 • seamless planted bed",
+        "distance_m": 1.1694664279930294,
+        "world_hit": [
+          2.346233606338501,
+          -19.974529266357422,
+          -0.01199999451637268
+        ],
+        "normal_z": 1.0,
+        "face_index": 3913
+      },
+      {
+        "sample_local_xy_m": [
+          -4.226257541600396,
+          0.0
+        ],
+        "hit_surface": "Jacaranda V33 • separate opaque exterior loam annulus",
+        "distance_m": 46.18331365985796,
+        "world_hit": [
+          -2.9025843143463135,
+          26.08803939819336,
+          -0.01199960708618164
+        ],
+        "normal_z": 1.0,
+        "face_index": 25
+      },
+      {
+        "sample_local_xy_m": [
+          0.0,
+          0.0
+        ],
+        "hit_surface": "Jacaranda V33 • separate opaque exterior loam annulus",
+        "distance_m": 46.183317474555224,
+        "world_hit": [
+          1.3133571147918701,
+          25.792926788330078,
+          -0.012000560760498047
+        ],
+        "normal_z": 1.0,
+        "face_index": 23
+      },
+      {
+        "sample_local_xy_m": [
+          4.226257541600396,
+          0.0
+        ],
+        "hit_surface": "Jacaranda V33 • separate opaque exterior loam annulus",
+        "distance_m": 46.18331365985796,
+        "world_hit": [
+          5.529297828674316,
+          25.497806549072266,
+          -0.01199960708618164
+        ],
+        "normal_z": 1.0,
+        "face_index": 20
+      },
+      {
+        "sample_local_xy_m": [
+          -4.226257541600396,
+          7.184637820720672
+        ],
+        "hit_surface": "Jacaranda V33 • separate opaque exterior loam annulus",
+        "distance_m": 91.19716864032671,
+        "world_hit": [
+          0.28048086166381836,
+          71.56038665771484,
+          -0.01200103759765625
+        ],
+        "normal_z": 0.9999999403953552,
+        "face_index": 215
+      },
+      {
+        "sample_local_xy_m": [
+          0.0,
+          7.184637820720672
+        ],
+        "hit_surface": "Jacaranda V33 • separate opaque exterior loam annulus",
+        "distance_m": 91.19716864032671,
+        "world_hit": [
+          4.496421813964844,
+          71.26527404785156,
+          -0.01200103759765625
+        ],
+        "normal_z": 0.9999999403953552,
+        "face_index": 215
+      },
+      {
+        "sample_local_xy_m": [
+          4.226257541600396,
+          7.184637820720672
+        ],
+        "hit_surface": "Jacaranda V33 • separate opaque exterior loam annulus",
+        "distance_m": 91.19716864032671,
+        "world_hit": [
+          8.712363243103027,
+          70.97015380859375,
+          -0.01200103759765625
+        ],
+        "normal_z": 0.9999999403953552,
+        "face_index": 214
+      }
+    ],
+    "actual_one_new_exterior_annulus": true
+  },
+  "actual_previous_growth_and_leaf_flower_fruit_receipt_source_rows_exact": true,
+  "actual_no_source_save_and_no_render": true
+}

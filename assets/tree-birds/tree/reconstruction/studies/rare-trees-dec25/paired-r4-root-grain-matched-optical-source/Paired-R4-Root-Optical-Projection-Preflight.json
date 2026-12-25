@@ -1,0 +1,80 @@
+{
+  "schema": "anuxeve.rare-tree.r4-actual-saved-root-camera-projection-preflight.v1",
+  "ginkgo": {
+    "actual_native_adult_key_sha256": "23c399d764079d2a8a9150e8540cfd2caba8aa5feede1b506902a169f2cd9726",
+    "actual_r4_native_master_sha256": "4a98be675bbcfb4cc24d778a724f573fec9d22049a7f74b1eb379e8db78de72e",
+    "actual_r4_stock_readback_sha256": "ea15997b52aefd6211617ca6a78a16b20e9ce5b4af9088a38ffd85cdcae22f11",
+    "same_previous_actual_camera": {
+      "lens_mm": 42,
+      "location": [
+        2.293846607208252,
+        -2.0101661682128906,
+        1.6200000047683716
+      ],
+      "rotation_euler": [
+        1.1350672245025635,
+        4.201550396487619e-8,
+        0.851213812828064
+      ],
+      "sensor_height_mm": 24
+    },
+    "same_source_root_point_counts": {
+      "1": 37,
+      "2": 25,
+      "3": 37,
+      "4": 22,
+      "5": 35,
+      "6": 23,
+      "7": 33
+    },
+    "scope": "Actual saved adult source geometry projected through exact prior evaluated native camera. This is a source optical preflight, not native evaluated wind/raster, no new render.",
+    "source_inside_reference_fraction": 1,
+    "source_projected_margins_pixels": [
+      90.40303438788561,
+      71.97272792331549,
+      81.18567536469527,
+      24.865911930926472
+    ],
+    "source_projected_samples": 342,
+    "species": "ginkgo"
+  },
+  "sweetgum": {
+    "actual_native_adult_key_sha256": "a54643b05c771fcdc9f3370bd5bb287e8d47a174be99a69d21f1ace3616bd0be",
+    "actual_r4_native_master_sha256": "013fe0820ab4f9345fb704efdef22e08112a0ded44fa879e18a6c00f77a04a79",
+    "actual_r4_stock_readback_sha256": "220a348f99df861e19a797348a33614a9218ec67e4de0a2ba4b10a284e2ec5c4",
+    "same_previous_actual_camera": {
+      "lens_mm": 40,
+      "location": [
+        3.144078493118286,
+        -1.1564041376113892,
+        1.6200000047683716
+      ],
+      "rotation_euler": [
+        1.1698741912841797,
+        -2.2422696588364488e-8,
+        1.2183494567871094
+      ],
+      "sensor_height_mm": 24
+    },
+    "same_source_root_point_counts": {
+      "1": 25,
+      "2": 33,
+      "3": 33,
+      "4": 23,
+      "5": 40,
+      "6": 27,
+      "7": 36
+    },
+    "scope": "Actual saved adult source geometry projected through exact prior evaluated native camera. This is a source optical preflight, not native evaluated wind/raster, no new render.",
+    "source_inside_reference_fraction": 1,
+    "source_projected_margins_pixels": [
+      166.4609127827609,
+      128.58052477913463,
+      214.70505451371446,
+      104.63588383168587
+    ],
+    "source_projected_samples": 339,
+    "species": "sweetgum"
+  },
+  "scope": "Read-only actual native saved mature key and inherited physical camera analytical preflight; not a new native render or actual evaluated wind projection."
+}

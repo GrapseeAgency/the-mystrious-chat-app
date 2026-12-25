@@ -1,0 +1,34 @@
+{
+  "files": {
+    "native-deformed-host-stock-v5/DEFORMED-HOST-STOCK-READINESS.json": {
+      "bytes": 3181,
+      "sha256": "f4199962951181a0511684ec6d40be41a75174aed5b1aca9929bbfc681b2aa47"
+    },
+    "native-deformed-host-stock-v5/EXPECTED-DEFORMED-HOST-NATIVE-STOCK.json": {
+      "bytes": 431005,
+      "sha256": "aa19089d89f50c71d0815bbda8b74c5547e4f4abe7f8aba43b90e0d84d3552df"
+    },
+    "native-deformed-host-stock-v5/prepare_deformed_native_expectation.py": {
+      "bytes": 6964,
+      "sha256": "529e16df44c4d75034fbda2887c638d8245d23af967638a1a7e40c08afe9b0d2"
+    },
+    "native-deformed-host-stock-v5/prepare_local_deformed.py": {
+      "bytes": 9643,
+      "sha256": "bef90133b7dc285ab16a09b6e9f5f753179b438ab39373b58e127dc3f44c335c"
+    },
+    "native-deformed-host-stock-v5/probe_deformed_stock.py": {
+      "bytes": 17099,
+      "sha256": "60f222183535c4bde85494beb465901d0084638fcab7d0d9f66c57d0d0392574"
+    },
+    "native-deformed-host-stock-v5/run_deformed_stock.py": {
+      "bytes": 8976,
+      "sha256": "eb0e1032d31bf469e95bc0b01a370748f6132978810e98e6ac624d025b2eeeca"
+    }
+  },
+  "nativeGuardSHA256": "b8a67a78d2bbd6ddd8dd72daed2b7b4c2db0e0cdc3553ea0021aa7fa2431b824",
+  "nativeLaunched": false,
+  "noOpaqueTransfer": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-7-deformed-host-continuity/",
+  "sourceManifestSHA256": "2dffb22e62e87d527199f010fe24453a59987ec9faf552e2889c72e9c67c1e1a",
+  "sourceOnly": true
+}

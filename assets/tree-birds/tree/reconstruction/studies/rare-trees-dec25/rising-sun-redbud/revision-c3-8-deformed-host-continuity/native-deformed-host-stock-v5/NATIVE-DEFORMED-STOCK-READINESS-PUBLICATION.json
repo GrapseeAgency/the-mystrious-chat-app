@@ -1,0 +1,34 @@
+{
+  "files": {
+    "native-deformed-host-stock-v5/DEFORMED-HOST-STOCK-READINESS.json": {
+      "bytes": 3317,
+      "sha256": "7a524910b54d97f9911d55a3c1b0823c2a12908111c587fbaaf3deb4dd9051a8"
+    },
+    "native-deformed-host-stock-v5/EXPECTED-DEFORMED-HOST-NATIVE-STOCK.json": {
+      "bytes": 386451,
+      "sha256": "2dc9523dfbeb00c2926a515326594f18a058c605f8278fee311deaace7725790"
+    },
+    "native-deformed-host-stock-v5/prepare_deformed_native_expectation.py": {
+      "bytes": 6964,
+      "sha256": "529e16df44c4d75034fbda2887c638d8245d23af967638a1a7e40c08afe9b0d2"
+    },
+    "native-deformed-host-stock-v5/prepare_local_deformed.py": {
+      "bytes": 9643,
+      "sha256": "bef90133b7dc285ab16a09b6e9f5f753179b438ab39373b58e127dc3f44c335c"
+    },
+    "native-deformed-host-stock-v5/probe_deformed_stock.py": {
+      "bytes": 17099,
+      "sha256": "60f222183535c4bde85494beb465901d0084638fcab7d0d9f66c57d0d0392574"
+    },
+    "native-deformed-host-stock-v5/run_deformed_stock.py": {
+      "bytes": 8976,
+      "sha256": "eb0e1032d31bf469e95bc0b01a370748f6132978810e98e6ac624d025b2eeeca"
+    }
+  },
+  "nativeGuardSHA256": "f2f48419f87308c5afcf471474cdef82a18e09d38e7626bb9522b003e38c21f5",
+  "nativeLaunched": false,
+  "noOpaqueTransfer": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-8-deformed-host-continuity/",
+  "sourceManifestSHA256": "1759d247ccf5961745aae1cd584bbe7a8a9ca93462fd60aae03d9692f79d6dc4",
+  "sourceOnly": true
+}

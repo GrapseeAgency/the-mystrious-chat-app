@@ -1,0 +1,808 @@
+{
+  "schema": "anuxeve.rare-tree-cambial-close-review-plan.v2",
+  "scope": "Exact sealed new Sweetgum V4 and Ginkgo V5 source-derived review optics, extending immutable prior V1 root/branch/season plan with actual same-trunk juvenile and adult bark views. Native author/reopen receipts required per shot; previous sources and films remain intact.",
+  "author_source_commit": "aec15a3e",
+  "species": {
+    "sweetgum": {
+      "edition": 4,
+      "native_name": "American-Sweetgum-Cambial-Crown-v4.blend",
+      "native_scene_title": "American Sweetgum | Cambial Crown",
+      "native_surface_vertices": 290447,
+      "native_surface_faces": 308379,
+      "native_closed_edges": 598824,
+      "native_welded_sockets": 5864,
+      "source_manifest_sha256": "c0b080f1e27f3cd13c918ee83d364c0c0ef6d1ff0257d2155270210d615f3555",
+      "source_guard_sha256": "47a241d21c7a787fae42c20b181927e33dce981403587a825b7aff8631937bb2",
+      "previous_clean_master_sha256": "e94e70db790881a9f11fdbbaf236f1853e7a4af7a0a0e0569d870332d6a36e99",
+      "previous_native_autumn_proof_sha256": "7e83d767ce2e0380f1b29cd6e5067713e221f82e93e70948ca97a83e1e173e8b",
+      "root_axis_ranges": [
+        {
+          "axis": 1,
+          "index_ranges": [
+            [
+              3587,
+              3768
+            ],
+            [
+              255581,
+              255608
+            ]
+          ]
+        },
+        {
+          "axis": 2,
+          "index_ranges": [
+            [
+              3769,
+              3950
+            ],
+            [
+              255609,
+              255636
+            ]
+          ]
+        },
+        {
+          "axis": 3,
+          "index_ranges": [
+            [
+              3951,
+              4132
+            ],
+            [
+              255637,
+              255664
+            ]
+          ]
+        },
+        {
+          "axis": 4,
+          "index_ranges": [
+            [
+              4133,
+              4314
+            ],
+            [
+              255665,
+              255692
+            ]
+          ]
+        },
+        {
+          "axis": 5,
+          "index_ranges": [
+            [
+              4315,
+              4496
+            ],
+            [
+              255693,
+              255720
+            ]
+          ]
+        },
+        {
+          "axis": 6,
+          "index_ranges": [
+            [
+              4497,
+              4678
+            ],
+            [
+              255721,
+              255748
+            ]
+          ]
+        },
+        {
+          "axis": 7,
+          "index_ranges": [
+            [
+              4679,
+              4860
+            ],
+            [
+              255749,
+              255776
+            ]
+          ]
+        }
+      ],
+      "trunk_index_ranges": [
+        [
+          0,
+          3586
+        ]
+      ],
+      "branch": {
+        "original_axis": 8,
+        "original_parent": 0,
+        "neck_index_ranges": [
+          [
+            4861,
+            4880
+          ]
+        ],
+        "local_index_ranges": [
+          [
+            599,
+            802
+          ],
+          [
+            4861,
+            4940
+          ],
+          [
+            255777,
+            255816
+          ]
+        ],
+        "view_direction": [
+          0.8254241505437975,
+          0.5645130394411189,
+          0
+        ],
+        "birth_age": 0.12,
+        "source_prebirth_neck_diameter_m": 0,
+        "source_emergent_neck_diameter_m": 0.03203338384628296,
+        "source_adult_neck_diameter_m": 0.21659228205680847
+      },
+      "source_projection_evidence": {
+        "old_authored_root_portrait_inside_fraction": 0.6737864077669903,
+        "root_front_fit": [
+          [
+            0.06886107436769578,
+            0.2043412086344602
+          ],
+          [
+            0.8805843737074821,
+            0.8073130851620665
+          ]
+        ],
+        "root_rear_fit": [
+          [
+            0.1509255405756813,
+            0.2087097370974494
+          ],
+          [
+            0.9292987189122119,
+            0.8376596831529373
+          ]
+        ],
+        "front_neutral_root_pixel_counts_384x256": [
+          3260,
+          2158,
+          270,
+          0,
+          279,
+          2334,
+          3417
+        ],
+        "rear_neutral_root_pixel_counts_384x256": [
+          9,
+          1453,
+          3005,
+          2609,
+          3656,
+          2138,
+          0
+        ],
+        "all_visible_root_points_fit": true,
+        "all_seven_root_ids_visible_across_neutral_pair": true,
+        "matched_old_full_new_wood_bounds_uv": [
+          [
+            0.11722201771198537,
+            0.12258913185421805
+          ],
+          [
+            0.9589898355794713,
+            0.8217245121826632
+          ]
+        ],
+        "all_new_above_ground_wood_fits_old_portrait": true,
+        "limitations": "No native shaded pixels. Depth counts use exact local wood faces and the actual terrain only, without grass or litter."
+      },
+      "shots": {
+        "adult-root-front": {
+          "frame": 506,
+          "view": "root",
+          "resolution": [
+            768,
+            512
+          ],
+          "lens_mm": 40,
+          "eye": [
+            3.144078479387406,
+            -1.1564041315444085,
+            1.62
+          ],
+          "target": [
+            0,
+            0,
+            0.2
+          ],
+          "dof": false
+        },
+        "adult-root-rear": {
+          "frame": 506,
+          "view": "root",
+          "resolution": [
+            768,
+            512
+          ],
+          "lens_mm": 40,
+          "eye": [
+            -3.144078479387406,
+            1.1564041315444085,
+            1.62
+          ],
+          "target": [
+            0,
+            0,
+            0.2
+          ],
+          "dof": false
+        },
+        "adult-collar": {
+          "frame": 615,
+          "view": "adult-collar",
+          "resolution": [
+            640,
+            512
+          ],
+          "lens_mm": 52,
+          "distance_m": 1.95,
+          "elevation_m": 0.34,
+          "dof": false
+        },
+        "branch-before-birth": {
+          "frame": 42,
+          "view": "branch-birth",
+          "resolution": [
+            640,
+            512
+          ],
+          "lens_mm": 62,
+          "distance_m": 0.67,
+          "elevation_m": 0.11,
+          "dof": false
+        },
+        "branch-emergence": {
+          "frame": 82,
+          "view": "branch-birth",
+          "resolution": [
+            640,
+            512
+          ],
+          "lens_mm": 62,
+          "distance_m": 0.67,
+          "elevation_m": 0.11,
+          "dof": false
+        },
+        "juvenile-portrait": {
+          "frame": 82,
+          "view": "authored-portrait",
+          "resolution": [
+            384,
+            682
+          ],
+          "lens_mm": 43
+        },
+        "juvenile-leafy": {
+          "frame": 233,
+          "view": "authored-portrait",
+          "resolution": [
+            384,
+            682
+          ],
+          "lens_mm": 43
+        },
+        "matched-old-autumn": {
+          "frame": 566,
+          "view": "matched-old",
+          "resolution": [
+            384,
+            682
+          ],
+          "lens_mm": 43,
+          "eye": [
+            44.027810714483614,
+            -16.193597757459326,
+            5.069013664429909
+          ],
+          "target": [
+            0,
+            0,
+            8.279350438787953
+          ],
+          "dof": true,
+          "fstop": 6.8
+        },
+        "winter-portrait": {
+          "frame": 615,
+          "view": "authored-portrait",
+          "resolution": [
+            384,
+            682
+          ],
+          "lens_mm": 43
+        },
+        "adult-trunk": {
+          "frame": 615,
+          "view": "trunk",
+          "resolution": [
+            640,
+            512
+          ],
+          "lens_mm": 52,
+          "distance_m": 2.5,
+          "elevation_m": 0.17,
+          "dof": false
+        },
+        "juvenile-trunk": {
+          "frame": 82,
+          "view": "trunk",
+          "resolution": [
+            640,
+            512
+          ],
+          "lens_mm": 62,
+          "distance_m": 0.36,
+          "elevation_m": 0.045,
+          "dof": false
+        }
+      },
+      "trunk_review": {
+        "original_axis": 0,
+        "original_ring_range": [
+          8,
+          11
+        ],
+        "index_ranges": [
+          [
+            305,
+            472
+          ]
+        ],
+        "view_direction": [
+          0.9579418693840508,
+          0.28696232310355724,
+          0
+        ],
+        "adult_source_metric_span_m": [
+          0.6532880067825317,
+          0.6459097862243652,
+          0.8286038637161255
+        ],
+        "juvenile_source_metric_span_m": [
+          0.05002760887145996,
+          0.0494375042617321,
+          0.08416624367237091
+        ],
+        "adult_source_uv_fit": [
+          [
+            0.29687747796093755,
+            0.14718414927845647
+          ],
+          [
+            0.7300096387337892,
+            0.9232803804773124
+          ]
+        ],
+        "juvenile_source_uv_fit": [
+          [
+            0.3621623803191588,
+            0.19713685394888347
+          ],
+          [
+            0.6407749084601451,
+            0.8363791101996231
+          ]
+        ],
+        "source_samples_fit_fraction": 1,
+        "scope": "Same exact four physical ring stations. Camera distance differs explicitly with age to show actual surface anatomy; measure true dimensions in metres, never imply same visual scale."
+      }
+    },
+    "ginkgo": {
+      "edition": 5,
+      "native_name": "Autumn-Gold-Ginkgo-Cambial-Crown-v5.blend",
+      "native_scene_title": "Autumn Gold Ginkgo | Cambial Crown",
+      "native_surface_vertices": 529964,
+      "native_surface_faces": 572794,
+      "native_closed_edges": 1102756,
+      "native_welded_sockets": 19091,
+      "source_manifest_sha256": "4b88995827abc22235fa5710730b71251a300fbaa7a1bbb3058fb6b43354c3f5",
+      "source_guard_sha256": "f1a3777cd094003955805b47ff89b0f5ed6ca6e7d328c72fcdbf5182fa0dcb95",
+      "previous_clean_master_sha256": "32fb53689ea155515115936ab19ac6156122c9a748dbef430824cfdd4a83fc4c",
+      "previous_native_autumn_proof_sha256": "1680efaeb11c3d3b58ca928c7d21eacc48d36beb153942a4af1316e9abf60d56",
+      "root_axis_ranges": [
+        {
+          "axis": 1,
+          "index_ranges": [
+            [
+              3554,
+              3735
+            ],
+            [
+              500892,
+              500919
+            ]
+          ]
+        },
+        {
+          "axis": 2,
+          "index_ranges": [
+            [
+              3736,
+              3917
+            ],
+            [
+              500920,
+              500947
+            ]
+          ]
+        },
+        {
+          "axis": 3,
+          "index_ranges": [
+            [
+              3918,
+              4099
+            ],
+            [
+              500948,
+              500975
+            ]
+          ]
+        },
+        {
+          "axis": 4,
+          "index_ranges": [
+            [
+              4100,
+              4281
+            ],
+            [
+              500976,
+              501003
+            ]
+          ]
+        },
+        {
+          "axis": 5,
+          "index_ranges": [
+            [
+              4282,
+              4463
+            ],
+            [
+              501004,
+              501031
+            ]
+          ]
+        },
+        {
+          "axis": 6,
+          "index_ranges": [
+            [
+              4464,
+              4645
+            ],
+            [
+              501032,
+              501059
+            ]
+          ]
+        },
+        {
+          "axis": 7,
+          "index_ranges": [
+            [
+              4646,
+              4827
+            ],
+            [
+              501060,
+              501087
+            ]
+          ]
+        }
+      ],
+      "trunk_index_ranges": [
+        [
+          0,
+          3553
+        ]
+      ],
+      "branch": {
+        "original_axis": 8,
+        "original_parent": 0,
+        "neck_index_ranges": [
+          [
+            4828,
+            4847
+          ]
+        ],
+        "local_index_ranges": [
+          [
+            588,
+            827
+          ],
+          [
+            4828,
+            4907
+          ],
+          [
+            501088,
+            501127
+          ]
+        ],
+        "view_direction": [
+          0.9730456114546884,
+          0.23061274472320784,
+          0
+        ],
+        "birth_age": 0.12,
+        "source_prebirth_neck_diameter_m": 0,
+        "source_emergent_neck_diameter_m": 0.02912483550608158,
+        "source_adult_neck_diameter_m": 0.3509954512119293
+      },
+      "source_projection_evidence": {
+        "old_authored_root_portrait_inside_fraction": 0.7714007782101168,
+        "root_front_fit": [
+          [
+            0.15920163673602905,
+            0.17356582097325435
+          ],
+          [
+            0.7703634724932733,
+            0.8900587361572413
+          ]
+        ],
+        "root_rear_fit": [
+          [
+            0.10332513891067241,
+            0.1649185623425431
+          ],
+          [
+            0.9155175293093419,
+            0.8482674460578142
+          ]
+        ],
+        "front_neutral_root_pixel_counts_384x256": [
+          4244,
+          1413,
+          881,
+          0,
+          1736,
+          2601,
+          4636
+        ],
+        "rear_neutral_root_pixel_counts_384x256": [
+          242,
+          1033,
+          4564,
+          2294,
+          3875,
+          525,
+          0
+        ],
+        "all_visible_root_points_fit": true,
+        "all_seven_root_ids_visible_across_neutral_pair": true,
+        "matched_old_full_new_wood_bounds_uv": [
+          [
+            0.0795936742364945,
+            0.1825374247516573
+          ],
+          [
+            0.8852666909854658,
+            0.8009783374355939
+          ]
+        ],
+        "all_new_above_ground_wood_fits_old_portrait": true,
+        "limitations": "No native shaded pixels. Depth counts use exact local wood faces and the actual terrain only, without grass or litter."
+      },
+      "shots": {
+        "adult-root-front": {
+          "frame": 506,
+          "view": "root",
+          "resolution": [
+            768,
+            512
+          ],
+          "lens_mm": 42,
+          "eye": [
+            2.293846601765247,
+            -2.010166104472471,
+            1.62
+          ],
+          "target": [
+            0,
+            0,
+            0.2
+          ],
+          "dof": false
+        },
+        "adult-root-rear": {
+          "frame": 506,
+          "view": "root",
+          "resolution": [
+            768,
+            512
+          ],
+          "lens_mm": 42,
+          "eye": [
+            -2.293846601765247,
+            2.010166104472471,
+            1.62
+          ],
+          "target": [
+            0,
+            0,
+            0.2
+          ],
+          "dof": false
+        },
+        "adult-collar": {
+          "frame": 615,
+          "view": "adult-collar",
+          "resolution": [
+            640,
+            512
+          ],
+          "lens_mm": 52,
+          "distance_m": 1.95,
+          "elevation_m": 0.34,
+          "dof": false
+        },
+        "branch-before-birth": {
+          "frame": 42,
+          "view": "branch-birth",
+          "resolution": [
+            640,
+            512
+          ],
+          "lens_mm": 62,
+          "distance_m": 0.67,
+          "elevation_m": 0.11,
+          "dof": false
+        },
+        "branch-emergence": {
+          "frame": 82,
+          "view": "branch-birth",
+          "resolution": [
+            640,
+            512
+          ],
+          "lens_mm": 62,
+          "distance_m": 0.67,
+          "elevation_m": 0.11,
+          "dof": false
+        },
+        "juvenile-portrait": {
+          "frame": 82,
+          "view": "authored-portrait",
+          "resolution": [
+            384,
+            682
+          ],
+          "lens_mm": 43
+        },
+        "juvenile-leafy": {
+          "frame": 233,
+          "view": "authored-portrait",
+          "resolution": [
+            384,
+            682
+          ],
+          "lens_mm": 43
+        },
+        "matched-old-autumn": {
+          "frame": 572,
+          "view": "matched-old",
+          "resolution": [
+            384,
+            682
+          ],
+          "lens_mm": 43,
+          "eye": [
+            29.289301979149396,
+            -25.667087771621613,
+            3.9559861119999997
+          ],
+          "target": [
+            0,
+            0,
+            6.417907808
+          ],
+          "dof": true,
+          "fstop": 6.8
+        },
+        "winter-portrait": {
+          "frame": 615,
+          "view": "authored-portrait",
+          "resolution": [
+            384,
+            682
+          ],
+          "lens_mm": 43
+        },
+        "adult-trunk": {
+          "frame": 615,
+          "view": "trunk",
+          "resolution": [
+            640,
+            512
+          ],
+          "lens_mm": 52,
+          "distance_m": 2.15,
+          "elevation_m": 0.17,
+          "dof": false
+        },
+        "juvenile-trunk": {
+          "frame": 82,
+          "view": "trunk",
+          "resolution": [
+            640,
+            512
+          ],
+          "lens_mm": 62,
+          "distance_m": 0.36,
+          "elevation_m": 0.045,
+          "dof": false
+        }
+      },
+      "trunk_review": {
+        "original_axis": 0,
+        "original_ring_range": [
+          8,
+          11
+        ],
+        "index_ranges": [
+          [
+            294,
+            461
+          ]
+        ],
+        "view_direction": [
+          0.9971071947854689,
+          -0.0760081713176486,
+          0
+        ],
+        "adult_source_metric_span_m": [
+          0.5546808242797852,
+          0.5509483814239502,
+          0.6579917073249817
+        ],
+        "juvenile_source_metric_span_m": [
+          0.04494922608137131,
+          0.044736094772815704,
+          0.07343188673257828
+        ],
+        "adult_source_uv_fit": [
+          [
+            0.2775210827497162,
+            0.1728627738838051
+          ],
+          [
+            0.7223483659359169,
+            0.8970249932577699
+          ]
+        ],
+        "juvenile_source_uv_fit": [
+          [
+            0.3739494355155769,
+            0.234428656609525
+          ],
+          [
+            0.6276145688000444,
+            0.7928171864252043
+          ]
+        ],
+        "source_samples_fit_fraction": 1,
+        "scope": "Same exact four physical ring stations. Camera distance differs explicitly with age to show actual surface anatomy; measure true dimensions in metres, never imply same visual scale."
+      }
+    }
+  },
+  "previous_source_camera_plan_sha256": "e18579c87b609a3c1fe82ed524b4439c46a8f9b7c0aa03df14579e6f52377272"
+}

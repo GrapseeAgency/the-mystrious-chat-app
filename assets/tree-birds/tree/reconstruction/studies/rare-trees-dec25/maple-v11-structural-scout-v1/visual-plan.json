@@ -1,0 +1,211 @@
+{
+  "archive": {
+    "metadata_safe_per_slot_zip_max_bytes": 8000000
+  },
+  "code": {
+    "maple_v11_optical_gate.py": "2d1a18eab000d22827c14041abd50854ebeefa3edbcade9ccbb5376758d084fd",
+    "render_structural_scout.py": "88015d10c538865528dfaa15c98c0bb93a2270e136dfb7531579ea7be0800c7b",
+    "guarded_structural_scout.sh": "2d7fbc2fbd34ad5baf0af04a38bf73b917f84b3e25479d82d704291a9fbbf8d5",
+    "archive_structural_scout.py": "148705ed4d0dc893833166cc726e2aca967a9dc79c1e267a3b9ce41c478e19f3"
+  },
+  "exact_saved_marker_map": [
+    [
+      "Cotyledon seedling",
+      1,
+      null
+    ],
+    [
+      "First living crown",
+      110,
+      null
+    ],
+    [
+      "Established",
+      232,
+      null
+    ],
+    [
+      "Spring new leaves",
+      373,
+      null
+    ],
+    [
+      "Summer full crown",
+      484,
+      null
+    ],
+    [
+      "Autumn color begins",
+      552,
+      null
+    ],
+    [
+      "Release and settling",
+      595,
+      null
+    ],
+    [
+      "Bare winter",
+      686,
+      null
+    ],
+    [
+      "FINISH | seedling · source cotyledons",
+      1,
+      "Optional early detail · f1 cotyledon"
+    ],
+    [
+      "FINISH | first growing branch · natural angle cut",
+      37,
+      "FINAL · first branch portrait"
+    ],
+    [
+      "FINISH | establishing and four seasons · fixed rooted overview",
+      111,
+      "FINAL · whole mature garden / 3D portrait"
+    ],
+    [
+      "FINISH | summer into autumn · native palmate close view",
+      505,
+      "FINAL · original 3D palmate branch detail"
+    ],
+    [
+      "FINISH | autumn shedding and winter · fixed rooted overview",
+      567,
+      "FINAL · whole mature garden / 3D portrait"
+    ]
+  ],
+  "guard": {
+    "lock_wait_seconds": 260,
+    "max_virtual_bytes": 7516192768,
+    "min_disk_bytes": 4000000000,
+    "minimum_host_memavailable_kib": 4900000,
+    "no_retry": true,
+    "one_shot_only": true,
+    "threads": 2,
+    "wall_seconds_per_slot": 120
+  },
+  "kind": "maple",
+  "official_runtime": {
+    "binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "build_hash": "32f5fdce0a0a",
+    "oidn": {
+      "lib/libOpenImageDenoise.so.2.3.0": "008de166cfbaa56740891569fb61b22c8561aa8ff2ef9ec603647b54e13c2be8",
+      "lib/libOpenImageDenoise_core.so.2.3.0": "09b308ca836ffc8dfc8500cc72702d147ed161da587ac6934c7dff94f5d1db64",
+      "lib/libOpenImageDenoise_device_cpu.so.2.3.0": "5ef78fa226bddb5c961f345cea7581aaa53807e4c7dbad9950dcd30e57a28d3c"
+    },
+    "version": "4.3.2"
+  },
+  "output_root": "japanese-maple/native-structural-scout-v11",
+  "provenance": {
+    "eucalyptus-d-grounded-film-first-v1/safe_native_png.py": "62540db74358b35f309fe482b312f3aabd97227b8ca94632120982a4f6dc9941",
+    "eucalyptus-e2-structural-scout-portable-v2/structural_close_framing_portable.py": "bd636bc8dc12916bcdd62019162728bdc0271cd308f24ba50338922bb94a8a43",
+    "japanese-maple-structural-v10/maple_v10_author_hash_fixed.py": "39cdb294e1da4c40052ea1c6e275e66d625c506963b4c43f44d24106944f3531",
+    "japanese-maple-structural-v10/maple_v10_geometry.py": "75aeae6ea4aea681a29dece8ddd3474fe939124c8f871f9ccd86bbc9f73ba386",
+    "japanese-maple-structural-v10/maple_v10_material.py": "cb87e9532a9c590de98d3f1458b1b2b4528e8a29e51173eb8d6bdde483e5154e",
+    "japanese-maple-structural-v7/author_structural_maple.py": "275e22fff5942cf7ed72a74814072051d5f52e370d8c1e2ed3ec433b66802ec2",
+    "japanese-maple-structural-v8-1/maple_v8_author.py": "e02561c2925dce0cd32c938b65491fca18ec2c02029a77b88643d3f98d271171",
+    "japanese-maple-structural-v8-1/maple_v8_material.py": "008206217e8c661b2428ffea8603ec082d83185ef866a9c874435eed0e26dbfe",
+    "japanese-maple-structural-v8-1/maple_v8_skin.py": "d64c801f3cb741f2b35e1a07bfed7876fcb2f81f4824f303f5fac0656c3c45ba",
+    "japanese-maple-structural-v9/forensic-source-expected.json": "f391748e56e5357bc31c615b03068472a9f7cb387ff63b46dcba74538d32685b",
+    "japanese-maple-structural-v9/maple_v9_author_cached.py": "1c38d814038e9bb55ac4ac8d971c67b7600e29062ff5dce3484fd0f22599d04c",
+    "japanese-maple-structural-v9/maple_v9_forensic.py": "fe599606178b7b50cb72685f5235496d4c68fb1f819bce245ef60e7d9e1734bf",
+    "japanese-maple-structural-v9/maple_v9_grass.py": "484718a547435e32e0f45f51762b796f80be3a3e03f5dd769be2883e428af6ea",
+    "japanese-maple-structural-v9/maple_v9_material.py": "59ae87047411c90e7c36630544fe0f7d31aefc798fc704040d99b4bd0312b2da",
+    "japanese-maple-structural-v9/maple_v9_skin.py": "fa1fe0bc0b6ac13b6323c9fd685177d752b92adf52ecd84093b41713176216a9",
+    "japanese-maple/Maple-Through-Its-Years-Final-Garden.blend": "fb6bb918c1dc1f1ceffcc068078d0830ee2fa83c31fea318b7ebc754a7d72012",
+    "japanese-maple/maple-native-author-input.json": "d736387b4351199787e559cde7b13ef6c6ee1ee411cbbf667b8545fa3ec5892b",
+    "japanese-maple/native-author-guarded-structural-v10-hash-fixed/Japanese-Maple-Structural-V10.blend": "5e20c6f0623c32af336b1cf7487128564436241a09608b82ff7ba5baef9d2db4",
+    "japanese-maple/native-author-guarded-structural-v10-hash-fixed/author-proof.json": "31e439be4f7f4b28848ef12189ffaf12e42aeb5054ca660473e609c7efd3996a",
+    "japanese-maple/native-author-guarded-structural-v10-hash-fixed/reopen-proof.json": "38d9079666b1e3151fea54ae0b56b8041c99e60ee7cd06514575d30cb35128a7",
+    "japanese-maple/native-author-guarded-structural-v10/forensic-source-audit.json": "be431989b817a8472718fe4a2ce1fe4d84d846044f7bbe0623b5a2030e27e2e9",
+    "japanese-maple/native-author-guarded-structural-v7/Japanese-Maple-Structural-V7.blend": "82b6ba14f833f56345fb3bb968dce31ccfe1d9481ae746d5f74d1fd5a369c09f",
+    "japanese-maple/native-author-guarded-structural-v7/author-proof.json": "e7e5b77c13c8eb40a6149c447808d065f8f1221a3834fb5744443d78b23a55ca",
+    "japanese-maple/native-author-guarded-structural-v7/forensic-source-audit.json": "ff3aca72fe0730de063c41f4b18c4f15905f5c7eb855d4807c5f1d030021f81a",
+    "japanese-maple/native-author-guarded-structural-v7/reopen-proof.json": "769b72bb361268b76d8bfd23d2a3bbf4538317eb2e841f8b6d15876488f87f2d",
+    "japanese-maple/native-author-guarded-structural-v8-1/Japanese-Maple-Structural-V8-1.blend": "022dd04b84542f162e585c230ed701800a3e3f1e890415ec563d4f8a83e35dce",
+    "japanese-maple/native-author-guarded-structural-v8-1/author-proof.json": "b5acbf68c3efff899d6802c010e26f90805efffdbc5a35be85ca3002ac2e56f6",
+    "japanese-maple/native-author-guarded-structural-v8-1/forensic-source-audit.json": "52d830ed7d295f3ce2b509dc7de520ee425c0255b3cb5ab0a260709de4775f46",
+    "japanese-maple/native-author-guarded-structural-v8-1/metadata-neutral-proof.json": "2c75f3fbdaa507a744ef7a5e99d9b9cf0557e9c271d09155088ce75739f60ee3",
+    "japanese-maple/native-author-guarded-structural-v8-1/reopen-proof.json": "6b8f986466aab46a4e96822bd1899c154dcd3cafafa9c8b5b6176f893cc8d764",
+    "japanese-maple/native-author-guarded-structural-v9-1/Japanese-Maple-Structural-V9-1.blend": "0ca302fbc07001b29cf9b79d590fc1f35a3ce3f60b786b23040e6da0874f8823",
+    "japanese-maple/native-author-guarded-structural-v9-1/author-proof.json": "a74ea41e9f95a5cd29b048acf27cbaafbd0f56c090094a5ca3a869f7db12859e",
+    "japanese-maple/native-author-guarded-structural-v9-1/forensic-source-audit.json": "f391748e56e5357bc31c615b03068472a9f7cb387ff63b46dcba74538d32685b",
+    "japanese-maple/native-author-guarded-structural-v9-1/metadata-neutral-proof.json": "ab6540007b3c7959ffa692478452501753e0afbd3e130703ad6fadc832874945",
+    "japanese-maple/native-author-guarded-structural-v9-1/reopen-proof.json": "8763711789731cad6f980dd87813103972f0a30c6067abbba02869eab4fbe7a0",
+    "japanese-maple/native-author-guarded-structural-v9/author.log": "718bbb3ea19fc3cb5ea7a362b889256bae1c8c78f02cef5e66844921e7529adf",
+    "japanese-maple/native-author-structural-v7-neutral/Japanese-Maple-Structural-V7.blend": "89d3d3ddeb3754b34eb299332d73e14178a568d82090f9338d1acb8cdd822e96",
+    "japanese-maple/native-author-structural-v7-neutral/metadata-only.json": "95308d9b279ee15f61ab607a95553ca6afe157aec1c3bb664981e97172f26217",
+    "japanese-maple/native-numeric-diagnostic-v9/numeric-proof.json": "9ce23ec66b5e5f0f97c88bdcb8452219deb3da3d626ad9d2339170d85202ee19",
+    "japanese-maple/native-reopen-structural-v7-clean/reopen-proof.json": "34f240e0c6cbb13aeddb3949a17482ceeb707ad4d23000d947de58805c6a7d90",
+    "japanese-maple/native-structural-scout-v7-camera-v1/root-adult-camera-fixed/native-exposures.jsonl": "eb370744e1e411672c73a6970dafd1491b52b2927161144db8f86f086cfe14aa",
+    "japanese-maple/native-structural-scout-v7/root-adult/native-exposures.jsonl": "34731a953d2f3e033b704c224e0df4c271386a68f2385e77cdd82b97e9393bda",
+    "japanese-maple/native-structural-scout-v7/root-adult/native.log": "13f776417f2a487b76ef1437095f50a2f10e215c645f114effc5cd45f109a2a0",
+    "japanese-maple/native-structural-scout-v7/root-adult/root-adult-f0366.png": "a1a3cab245c313be389101b3d139a70d6bdf8abc8c7da5f686b26c14cf313322",
+    "japanese-maple/native-structural-scout-v81-import-fixed/root-adult-matched-v81-import-fixed/native-exposures.jsonl": "f6fd11d203dda76a69f0cb9f8077076b5702bd66f30e76c325c67240dd957671",
+    "japanese-maple/native-structural-scout-v81-import-fixed/root-adult-matched-v81-import-fixed/root-adult-matched-v81-import-fixed-f0366.png": "d532c53d3c821714dcf769cbcaf2a666d9ebd699b0c0f2160986273ecd7717ee",
+    "japanese-maple/native-structural-scout-v81/root-adult-matched-v81/native.log": "b20d449fa4f7729d70fc9f797f082945f27433b0c1a639ef1c6bc4019dc4fa5c",
+    "japanese-maple/native-structural-scout-v91/root-adult-matched-v91/native-exposures.jsonl": "498ce1da744e697e37f8d27210f7a64b2d33f816655bfd864d9d505195d40d2e",
+    "japanese-maple/native-v91-f366-ray-diagnostic/ray-proof.json": "048f89a24babf0e370bd12716f4e3f76e4df37243a4bed833cd51b96b77ae793",
+    "japanese-maple/v10-native-expectations/grass-points.f32": "b1f90d6c8967faa5f327995b96c35eeb2628dff4230759f59ac115209f3746e7",
+    "japanese-maple/v10-native-expectations/wood-faces.json": "ee6f744e25995958c03c943dbdbbfdb43f1d440e1d6c8b2bf3c6d669c190799c",
+    "japanese-maple/v10-native-expectations/wood-poses.f32": "900f248214de332cbe00d0ff986f3fe50e5635e3552fb70b866a52181818decd",
+    "japanese-maple/v9-exact-source-poses-local/expected-f32.raw": "e0d3968b3ec330d69f193c4fca59f2841d8a7a28c06b32cfc79aad8f4103bcb8",
+    "maple-v7-structural-scout-v1/render_structural_scout.py": "19170af6969a48e9eb6765de706dd3af15751b889ca2aa2f4b040f4bbce3e6f9",
+    "maple-v7-structural-scout-v1/visual-plan.json": "047cf60b438fe6082382cca03a5b7097fe709a09a8fe89b6b7eba8609ed5331c",
+    "no_network_official_blender_432_exec.py": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd",
+    "japanese-maple/native-structural-scout-v10/root-adult-matched-v10/native-exposures.jsonl": "60d06d9fd0b4fcbf2b50c90e57949fab9c036737a11dc05771a68a0eb33c0f79",
+    "japanese-maple/native-author-guarded-structural-v11/author-proof.json": "2b30c23e417a2071992e873be0720af569b0f9190e6bed851aaefa9717092c8c",
+    "japanese-maple/native-author-guarded-structural-v11/reopen-proof.json": "b8cbaca95a32075f175aeda15a3da69cf49b31cd80e9d9ed91801a64f84c6f20",
+    "japanese-maple/native-author-guarded-structural-v11/Japanese-Maple-Structural-V11.blend": "e80fac8c82ca68e5a26c05452dd0ce3ab4ff1e6881b419b1c66c23a8264deb54",
+    "japanese-maple-structural-v11/guard_maple_v11_native.sh": "7b409a13cb05163fbd9fcef6cb088ba18dae796b2c979eb1311ff7172f4e30d5",
+    "japanese-maple-structural-v11/maple_v11_geometry.py": "99213d64b5b5c8baff8cecd840b1fc0ba09493605bda510719f667cb6833facb",
+    "japanese-maple-structural-v11/maple_v11_material.py": "7e493e4e46469bc36a51585bbae40bad46525ca594911c43082013b19dd9ebea",
+    "japanese-maple-structural-v11/maple_v11_forensic.py": "ae687a96846f0c3dcb779f264214a416c8562e45d28549cf8c104d24483942c6",
+    "japanese-maple-structural-v11/maple_v11_author.py": "4a462f011fabcfe42141650d259226f8c1f3b52c1b9cab790a1999b401f15520",
+    "japanese-maple/v11-native-expectations/grass-points.f32": "e6a37dfc3a2b5e9dc9f98ff53dd8be8c95ded26da6496e03d3bc386eee9a93cf",
+    "japanese-maple/v11-native-expectations/grass-topology.json": "784f6eee0f4a89717cac8368775ea858771991ce8e6362d0e4efcb6dbbf5c3e2",
+    "japanese-maple/v11-native-expectations/wood-faces.json": "d6a3e3854d6a006f19416c80fe032614d2ee314240bcef5611af570b5c4005f2",
+    "japanese-maple/v11-native-expectations/grass-tip-field.f32": "fdda1151ee6e18f6dca2fdd1e7d01f6cdc09f56723e0eef407fc56825725ec32",
+    "japanese-maple/v11-native-expectations/wood-poses.f32": "e85a6ff1911ed4d5c66164ad7ade0a96aa5691ad839552f4aa002604fa771a52",
+    "japanese-maple/v11-native-expectations/source-proof.json": "33a004036924bdab8d4412461e29b8b343d0976b48c742fad0dd52f8f750daf0",
+    "japanese-maple/v11-native-expectations/bark-metric-chart.f32": "ab9bef6af781e45f19cb9bc8919eb02be07efe03fe4d0d2535929a141608c1a4"
+  },
+  "scope": "One exact native V11 f366 original same-camera matched V10 comparison; real root growth, local fork skin and same nine plus three actual evaluated rays, editable source unchanged. Art acceptance separate.",
+  "settings": {
+    "denoising": "OPENIMAGEDENOISE CPU",
+    "native_seed": 579,
+    "samples": 16,
+    "scout_exposure_ev": 0.37,
+    "source_exposure_ev": 0.37,
+    "source_geometry_material_lights_and_clocks_untouched": true,
+    "source_look": "None",
+    "source_raster": [
+      390,
+      844,
+      100
+    ],
+    "source_timeline": [
+      1,
+      720,
+      24
+    ],
+    "source_view_transform": "AgX"
+  },
+  "shots": {
+    "root-adult-matched-v11": {
+      "frame": 366,
+      "height": 432,
+      "priority": 1,
+      "width": 432
+    }
+  },
+  "source": {
+    "author_receipt": "japanese-maple/native-author-guarded-structural-v11/author-proof.json",
+    "independent_reopen": "japanese-maple/native-author-guarded-structural-v11/reopen-proof.json",
+    "native_bytes": 37043638,
+    "native_path": "japanese-maple/native-author-guarded-structural-v11/Japanese-Maple-Structural-V11.blend",
+    "native_sha256": "e80fac8c82ca68e5a26c05452dd0ce3ab4ff1e6881b419b1c66c23a8264deb54",
+    "v10_actual_reference": "japanese-maple/native-structural-scout-v10/root-adult-matched-v10/native-exposures.jsonl"
+  }
+}
