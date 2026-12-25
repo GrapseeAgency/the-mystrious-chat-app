@@ -1,0 +1,168 @@
+{
+  "schema": "anuxeve.rare-tree.paired-r4-root-grain-turf-readable-source-closure.v1",
+  "status": "Source complete and stock exact. Earlier actual matched r3 optical rejected both species; Ginkgo earlier rendered private witness had post-save wrapper error, Sweetgum prior guard passed. Separate additive r4 native author, stock reopen and art optics needed. No source upload, native launch or final acceptance by worker.",
+  "actual_parents": {
+    "ginkgo": {
+      "name": "Autumn-Gold-Ginkgo-Fine-Root-Garden-v5.2r3.blend",
+      "edition": "native-v5.2r3-garden",
+      "master": {
+        "bytes": 64488917,
+        "sha256": "58a5302b56d16a2502281ccec23a930b5e3fdd624ffc2f3f45ae008c2a663201"
+      },
+      "author": {
+        "bytes": 8700,
+        "sha256": "9e391fada3f6bf9718afe76a05a6fdce759831400da0a0aa046d22085171c992"
+      },
+      "author_guard": {
+        "bytes": 1551,
+        "sha256": "4efaf21cfb67313286ec8aeece993466bd902d129128107c8db8782312e6a9dc"
+      },
+      "reopen": {
+        "bytes": 24603,
+        "sha256": "3ff5e10d6cbcb3f09de87cfa8a9eb1e3a399dc22b33b728a9104b7c9549a0c06"
+      },
+      "reopen_guard": {
+        "bytes": 1355,
+        "sha256": "7902e2805a68eeebc6583a0c77a5851fbd77cf67920056ba6eb7d42cfc129da5"
+      },
+      "actual_r3_visual_private_png_sha256": "3758f2b82f0af81450eab07f2dca0335865a2a904a5385b7ebb240c738711eb3",
+      "actual_r3_visual_recovery_readonly_receipt_sha256": "6093e54ac00099b9f14efdd89082f4e348652f56e07aa06154d3b1bd6a72a953",
+      "wood_vertices": 529964,
+      "wood_faces": 572794,
+      "welded_sockets": 19091,
+      "peak": 572,
+      "future_name": "Autumn-Gold-Ginkgo-Root-and-Grain-v5.2r4.blend",
+      "future_title": "Autumn Gold Ginkgo | Metric Roots and Living Grain V5.2r4",
+      "future_edition": "native-v5.2r4-root-grain-turf",
+      "old_source_proof_sha256": "f8e6dd4c1e1bc5a174e7ea9da2ea577bbaebac71449e9b472e88e2b726dc6109",
+      "geometry_proof": "Ginkgo-R4-Root-Crest-Source-Proof.json",
+      "existing_meadow_proof": "Ginkgo-R4-Root-Existing-Meadow-Contact-Proof.json",
+      "fine_grass_proof": "Ginkgo-R4-Fine-Grass-Patch-Source-Proof.json"
+    },
+    "sweetgum": {
+      "name": "American-Sweetgum-Fine-Root-Garden-v4.1r3.blend",
+      "edition": "native-v4.1r3-garden",
+      "master": {
+        "bytes": 40650820,
+        "sha256": "18af429ff92c0146223255be5d71261286950eb10746e64aadb37e19721cb703"
+      },
+      "author": {
+        "bytes": 8549,
+        "sha256": "c305f05ccde92a45edfae15e75c5ef92db8cc61480fa8541902b26a011510b53"
+      },
+      "author_guard": {
+        "bytes": 1552,
+        "sha256": "f95683d68e8e34472aaaa7d4423f38390971b9a250c07b7bf1eeae2e3d003ff1"
+      },
+      "reopen": {
+        "bytes": 30317,
+        "sha256": "45788edf529553600f18b73307dc6fa960df19e9f7b7f56a0e412462d203f43d"
+      },
+      "reopen_guard": {
+        "bytes": 1357,
+        "sha256": "09e2632e8fb8e1df5d77cb7be4672444d09d722c7fa0b36d240fba09d63cef7f"
+      },
+      "actual_r3_visual_png_sha256": "780843140779340cfcc451c35437615d09273db4fd149500a72747ad87aa4493",
+      "actual_r3_visual_receipt_sha256": "3cc47f531ac09271e0bd2990da82569769f4dac46b1eeb65149c81e4a473b78b",
+      "wood_vertices": 290447,
+      "wood_faces": 308379,
+      "welded_sockets": 5864,
+      "peak": 566,
+      "future_name": "American-Sweetgum-Root-and-Grain-v4.1r4.blend",
+      "future_title": "American Sweetgum | Metric Roots and Living Grain V4.1r4",
+      "future_edition": "native-v4.1r4-root-grain-turf",
+      "old_source_proof_sha256": "31a3d104c512862d3a5398eec1b8059736b3e3985903ebdb72a2d791907b92ca",
+      "geometry_proof": "Sweetgum-R4-Root-Crest-Source-Proof.json",
+      "existing_meadow_proof": "Sweetgum-R4-Root-Existing-Meadow-Contact-Proof.json",
+      "fine_grass_proof": "Sweetgum-R4-Fine-Grass-Patch-Source-Proof.json"
+    }
+  },
+  "exact_prior_source_closures": {
+    "ginkgo_original_v51": {
+      "bytes": 3301,
+      "sha256": "ffe48e8464b57645251ad246c9a33cc7aa6c69b4d747c2e0c2e42da0c32aa71d"
+    },
+    "sweetgum_original_v4": {
+      "bytes": 3051,
+      "sha256": "c0b080f1e27f3cd13c918ee83d364c0c0ef6d1ff0257d2155270210d615f3555"
+    },
+    "asymmetric_roots": {
+      "bytes": 4266,
+      "sha256": "f2fd9a8decbb491c838cbadcd6b500d5cf923c86ffa1100c653583a7994ea1e8"
+    },
+    "root_garden_r3": {
+      "bytes": 7297,
+      "sha256": "ebb872f8338d42bf8556d08e63968b38d136fe6859ea8059939fe3c017721e8e"
+    },
+    "guard_runtime": {
+      "bytes": 21833,
+      "sha256": "88ded8f2e948c646766bf6f93abb47562781987d4948d66601e0c8b968ee5e40"
+    }
+  },
+  "exact_stock_runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "files": {
+    "paired_root_r4_curvilinear_crest.py": {
+      "bytes": 7902,
+      "sha256": "8c88b692cce0fcde8e66a4608dd9eb8a0b2bcd73535789ed0dbd86c99bcad88a"
+    },
+    "Ginkgo-R4-Root-Crest-Source-Proof.json": {
+      "bytes": 51122,
+      "sha256": "6143f719e6040787fe12430047122a0e3e37b667606479140c7294510f94ce20"
+    },
+    "Sweetgum-R4-Root-Crest-Source-Proof.json": {
+      "bytes": 50003,
+      "sha256": "87a4f662245af189df844ab83c936ee53f859490da2b81ed6f7f1852c5f3721c"
+    },
+    "paired_root_r4_curvilinear_grain.py": {
+      "bytes": 13291,
+      "sha256": "de4b8c7cfd11d447a7f191e2b49c8fab4eb7e90be580963c23e906e12b2e6191"
+    },
+    "Paired-R4-Curvilinear-Bark-Stock-Proof.json": {
+      "bytes": 6417,
+      "sha256": "beb1bf37aad41aa7622e09bbdacda3eda0f153fc43302f911131e6d8a4871afe"
+    },
+    "Ginkgo-R4-Root-Existing-Meadow-Contact-Proof.json": {
+      "bytes": 6303,
+      "sha256": "b1d734ae840deaf9d08fe71a5aa214e92f637bdd8c2d314205a6f3de26d3becb"
+    },
+    "Sweetgum-R4-Root-Existing-Meadow-Contact-Proof.json": {
+      "bytes": 6253,
+      "sha256": "4decc7d0be7b02c173b7bc017392a2a184c733842f2543acc34c6bd29e634e37"
+    },
+    "paired_root_r4_fine_grass_patch.py": {
+      "bytes": 4164,
+      "sha256": "28d4edf62188ad148382c6ef5c0ba216dc5f41c04b2f2785134c553806ce068a"
+    },
+    "Ginkgo-R4-Fine-Grass-Patch-Source-Proof.json": {
+      "bytes": 16123,
+      "sha256": "d34d53c5b35b8a6122faf19ad6261d903e0e3666ba6c167718182ca8df56096c"
+    },
+    "Sweetgum-R4-Fine-Grass-Patch-Source-Proof.json": {
+      "bytes": 17936,
+      "sha256": "e55d13040c4c4b1e13083dcd2f97522f1ca0b30ae5f45da1f88fc46c8633e6bc"
+    },
+    "paired_root_r4_native_author_reopen.py": {
+      "bytes": 20734,
+      "sha256": "712f07b0b31ec5ab5bbe3ca4f479ecb25e13e469e78c46d85f4e46a61fadce03"
+    }
+  },
+  "botany": [
+    {
+      "url": "https://research.fs.usda.gov/feis/species-reviews/liqsty",
+      "scope": "Sweetgum older narrow deep bark ridges and variable shallow spreading lateral roots on moist ground; chosen art physical profile and thickness are not a measured specimen reconstruction."
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/liquidambar-styraciflua/",
+      "scope": "Sweetgum age-appropriate furrowed grey-brown bark."
+    },
+    {
+      "url": "https://arboretum.harvard.edu/plant-bios/ginkgo/",
+      "scope": "Actual older Ginkgo specimen gray fissured bark."
+    },
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/ginkgo-biloba/common-name/ginkgo/",
+      "scope": "Ginkgo gray-brown ridged bark, not artificial blotches."
+    }
+  ],
+  "limitations": "Both actual r3 source parents retained; this is separate from Ginkgo's independently proposed true fan-spur continuation. All earlier native growth/organ identities/cameras/annual clocks preserved. Four late existing source keys and their four linear midpoints strictly gated; existing earlier source exact. Curvilinear bark fields and added fine grass exact stock NumPy. Bump physical normal relief is not new geometric micro-displacement; root grass conservative sampled full projected wind envelopes are not arbitrary continuous collision theorem. Final native author and real same-lens art acceptance pending."
+}

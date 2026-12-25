@@ -1,0 +1,30 @@
+{
+  "actualPreflightPassed": true,
+  "files": {
+    "native-juvenile-stock-v4-label-readback-v1/ACTUAL-SDNA-NODE-LABEL-IDENTITY.json": {
+      "bytes": 5260,
+      "sha256": "4a4f8b7106cae070aa319205954ccf7e54da863fee4e35de15a2486dd6b2eaf8"
+    },
+    "native-juvenile-stock-v4-label-readback-v1/juvenile_native_checks_label_v1.py": {
+      "bytes": 18640,
+      "sha256": "f0b26a43780d23af926357170c4841fa01bb8df1dba5db2db639f794cc30aa20"
+    },
+    "native-juvenile-stock-v4-label-readback-v1/probe_label_readback_v1.py": {
+      "bytes": 51252,
+      "sha256": "2382bf47224170dc68e61edfa818f3f2e1ed563d78fc193e3cb667198c3ed5ba"
+    },
+    "native-juvenile-stock-v4-label-readback-v1/run_label_readback_v1.py": {
+      "bytes": 5565,
+      "sha256": "54e3318378d03b5d68615a4a959d44b47ad2431170a77332e929ee10a3c341c5"
+    },
+    "native-juvenile-stock-v4-label-readback-v1/verify_native_sdna_label_identity.py": {
+      "bytes": 6036,
+      "sha256": "d5e068dc0c258431f8569d87bf20635b700452cf80df44ed02b9ed5a93e7c256"
+    }
+  },
+  "kind": "Separate source-only exact stored 63-byte node label correction; actual old SDNA graph proof and original failed scope preserved",
+  "nativeStarted": false,
+  "previousNativeCompactSHA256": "6105988bda3168c616630e01d5d5fe45b3128ebe8172e6543f238e384a64e224",
+  "priorFailedStockLogSHA256": "af2669f7524274a2be917b54f2f4b4b6e9bd07acafe510ff879a7c7e7d937d0a",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-7-cultivar-lamina-pigment/"
+}

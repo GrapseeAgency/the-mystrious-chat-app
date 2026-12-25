@@ -1,0 +1,8 @@
+{
+  "actual_scope": "Existing saved D8 only, text ID correction passed then missing import error.",
+  "actual_exit": 17,
+  "actual_log_sha256": "5f4a22470c7af4531d984a24549d930529691fb5195d14f805025b3707f58262",
+  "actual_text_forensic_sha256": "ff33ae017993a86ae1841c51071be0684e7d2598e3a10e70283ed3bab21afee3",
+  "actual_independent_native_complete": false,
+  "disposition": "No reauthor; statically audited two import-only additions, separate readback source."
+}

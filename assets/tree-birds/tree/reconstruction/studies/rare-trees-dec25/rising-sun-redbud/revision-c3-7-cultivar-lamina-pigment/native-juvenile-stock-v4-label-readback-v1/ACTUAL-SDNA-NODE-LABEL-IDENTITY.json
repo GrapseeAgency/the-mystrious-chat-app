@@ -1,0 +1,158 @@
+{
+  "actualBindingSHA256": "2f44e39ab76e22f02f6205b1a5e591996b34c5b6ef3f5dc226d695752aef4004",
+  "actualCompactSHA256": "6105988bda3168c616630e01d5d5fe45b3128ebe8172e6543f238e384a64e224",
+  "actualEarlierFailedStockExit": 19,
+  "actualEarlierFailedStockLogSHA256": "af2669f7524274a2be917b54f2f4b4b6e9bd07acafe510ff879a7c7e7d937d0a",
+  "actualEarlierFailedStockOutput": false,
+  "actualFourAdultNativeGateGraphIdentities": [
+    {
+      "actualDualMaterialLobes": [
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeBsdfTranslucent"
+      ],
+      "actualGateFeedsExistingBodyTint": true,
+      "actualGateInputNodesAndSockets": [
+        [
+          "Green modulation within mature yellow-green lamina, not painted",
+          "ShaderNodeMixRGB",
+          "Color2"
+        ],
+        [
+          "Independent seasonal pigment curve per leaf-age cohort",
+          "ShaderNodeRGB",
+          "Color1"
+        ],
+        [
+          "Only earlier mature-leaf pigment adjustment; original before an",
+          "ShaderNodeValue",
+          "Fac"
+        ]
+      ],
+      "actualMaturePigmentLinkedToSpot": true
+    },
+    {
+      "actualDualMaterialLobes": [
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeBsdfTranslucent"
+      ],
+      "actualGateFeedsExistingBodyTint": true,
+      "actualGateInputNodesAndSockets": [
+        [
+          "Green modulation within mature yellow-green lamina, not painted",
+          "ShaderNodeMixRGB",
+          "Color2"
+        ],
+        [
+          "Independent seasonal pigment curve per leaf-age cohort",
+          "ShaderNodeRGB",
+          "Color1"
+        ],
+        [
+          "Only earlier mature-leaf pigment adjustment; original before an",
+          "ShaderNodeValue",
+          "Fac"
+        ]
+      ],
+      "actualMaturePigmentLinkedToSpot": true
+    },
+    {
+      "actualDualMaterialLobes": [
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeBsdfTranslucent"
+      ],
+      "actualGateFeedsExistingBodyTint": true,
+      "actualGateInputNodesAndSockets": [
+        [
+          "Green modulation within mature yellow-green lamina, not painted",
+          "ShaderNodeMixRGB",
+          "Color2"
+        ],
+        [
+          "Independent seasonal pigment curve per leaf-age cohort",
+          "ShaderNodeRGB",
+          "Color1"
+        ],
+        [
+          "Only earlier mature-leaf pigment adjustment; original before an",
+          "ShaderNodeValue",
+          "Fac"
+        ]
+      ],
+      "actualMaturePigmentLinkedToSpot": true
+    },
+    {
+      "actualDualMaterialLobes": [
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeBsdfTranslucent"
+      ],
+      "actualGateFeedsExistingBodyTint": true,
+      "actualGateInputNodesAndSockets": [
+        [
+          "Green modulation within mature yellow-green lamina, not painted",
+          "ShaderNodeMixRGB",
+          "Color2"
+        ],
+        [
+          "Independent seasonal pigment curve per leaf-age cohort",
+          "ShaderNodeRGB",
+          "Color1"
+        ],
+        [
+          "Only earlier mature-leaf pigment adjustment; original before an",
+          "ShaderNodeValue",
+          "Fac"
+        ]
+      ],
+      "actualMaturePigmentLinkedToSpot": true
+    }
+  ],
+  "actualNeutralRawSHA256": "901ccc72e2334ebb1ab0c13309d395f2838ecc0fe37c27c776e0c0748ad5dcc4",
+  "actualNodeLabelStorage": "SDNA bNode char label[64], first 63 bytes plus NUL. Exact node type/idname and graph links validated using actual native block identities, no raw pointers in receipt.",
+  "actualStoredLabelAndNodeTypes": {
+    "fleck": {
+      "count": 4,
+      "exactStoredLabel": "Gradual darker green mature lamina speckling",
+      "labelUTF8Bytes": 44,
+      "type": "ShaderNodeValue"
+    },
+    "gate": {
+      "count": 4,
+      "exactStoredLabel": "Additive cultivar pigment with exact old season outside selecte",
+      "labelUTF8Bytes": 63,
+      "type": "ShaderNodeMixRGB"
+    },
+    "map": {
+      "count": 4,
+      "exactStoredLabel": "Subtle irregular flecks on each physically existing blade",
+      "labelUTF8Bytes": 57,
+      "type": "ShaderNodeMapRange"
+    },
+    "mature": {
+      "count": 4,
+      "exactStoredLabel": "JN2: apricot to yellow-green to lighter mature lime",
+      "labelUTF8Bytes": 51,
+      "type": "ShaderNodeRGB"
+    },
+    "old": {
+      "count": 5,
+      "exactStoredLabel": "Independent seasonal pigment curve per leaf-age cohort",
+      "labelUTF8Bytes": 54,
+      "type": "ShaderNodeRGB"
+    },
+    "spots": {
+      "count": 4,
+      "exactStoredLabel": "Green modulation within mature yellow-green lamina, not painted",
+      "labelUTF8Bytes": 63,
+      "type": "ShaderNodeMixRGB"
+    },
+    "weight": {
+      "count": 4,
+      "exactStoredLabel": "Only earlier mature-leaf pigment adjustment; original before an",
+      "labelUTF8Bytes": 63,
+      "type": "ShaderNodeValue"
+    }
+  },
+  "distinctSourceNativeCheckCorrection": "Use exact stored 63-byte labels for these three nodes and retain all exact graph, key values, live curve and physical juvenile/wood/season assertions. No old wrapper, scene or binding change.",
+  "kind": "Actual unchanged C3.7 native raw SDNA source proof of stock label truncation and exact material graph identity; no new native run",
+  "nativeStarted": false
+}

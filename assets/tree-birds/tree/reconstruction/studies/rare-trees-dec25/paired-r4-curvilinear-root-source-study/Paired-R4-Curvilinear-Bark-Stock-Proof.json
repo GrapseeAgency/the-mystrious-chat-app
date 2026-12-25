@@ -1,0 +1,173 @@
+{
+  "schema": "anuxeve.rare-tree.paired-r4-curvilinear-native-bark-source-proof.v1",
+  "both_exact_stock_vs_numeric_cross_replay": true,
+  "ginkgo": {
+    "actual_local_bark_update": {
+      "changed_flow_vertices": 1092,
+      "changed_rest_vertices": 702,
+      "prior_flow_vertices_verified": 5984,
+      "selected_axes": 32,
+      "unchanged_birth_vertices": 529964,
+      "unrelated_saved_flow_vertices_exact": 523980
+    },
+    "actual_old_native_fields": {
+      "birth": {
+        "bytes": 2119856,
+        "sha256": "165a497bb95b308aeedead9b8d20e6ef231eb27f88a25378579323582b461bb5"
+      },
+      "flow": {
+        "bytes": 6359568,
+        "sha256": "a6915ab41fba61d536d2cf7037d63b1802c5ced4b4c06122c4f9c29c43147364"
+      },
+      "rest": {
+        "bytes": 6359568,
+        "sha256": "c69075a46405a0d253f627a54dfb30757aab6050832d7fe1bd57fe3874604c7a"
+      }
+    },
+    "actual_original_trunk_ring_axial_station_sample_m": [
+      0.6262319087982178,
+      0.8841490149497986,
+      1.067922830581665,
+      1.2519911527633667,
+      1.4495649337768555,
+      1.6603965759277344,
+      1.883929967880249
+    ],
+    "actual_r3_parent_sha256": "58a5302b56d16a2502281ccec23a930b5e3fdd624ffc2f3f45ae008c2a663201",
+    "actual_r3_parent_stock_readback_sha256": "3ff5e10d6cbcb3f09de87cfa8a9eb1e3a399dc22b33b728a9104b7c9549a0c06",
+    "actual_r4_future_native_original_fields": {
+      "birth": {
+        "bytes": 2119856,
+        "sha256": "165a497bb95b308aeedead9b8d20e6ef231eb27f88a25378579323582b461bb5"
+      },
+      "flow": {
+        "bytes": 6359568,
+        "sha256": "c77ce7510845526dbea7bb29d0608e16fa2822f1365938d6fbc73072ba3a339a"
+      },
+      "rest": {
+        "bytes": 6359568,
+        "sha256": "23c399d764079d2a8a9150e8540cfd2caba8aa5feede1b506902a169f2cd9726"
+      }
+    },
+    "new_curvilinear_chart": {
+      "active_native_material_faces": 115462,
+      "actual_axial_m_range": [
+        -0.008044092915952206,
+        15.689834594726562
+      ],
+      "axial": {
+        "bytes": 2119856,
+        "sha256": "a2fa8f20478ca131369be01b5f4ee1eaac357920b3fbaa07c39157bd179bde9a"
+      },
+      "covered_active_native_vertices": 109699,
+      "exact_existing_original_scaffold_axes": 2715,
+      "maximum_chart_radius_m": 0.5546048879623413,
+      "radial": {
+        "bytes": 6359568,
+        "sha256": "8951a23658ffc0868323fc64d53fa264fb8ff5260830c6a38f996ebef061aa69"
+      },
+      "scope": "Actual source ring-based physical radius and centerline arc station plus existing collar blend. Material charts physically follow authored tissue; arbitrary subpixel bark texture and photorealism await actual native optics.",
+      "source_assigned_existing_vertices": 203959
+    },
+    "numpy": "2.2.4",
+    "scope": "Native original r3 rest/flow/birth payloads matched independent actual whole source. New chart and local bark fields are stock-system source author inputs, not a native image or visual acceptance.",
+    "source_bark_metric_anisotropy": [
+      [
+        63,
+        4.8,
+        13.125
+      ],
+      [
+        77,
+        6.4,
+        12.03125
+      ]
+    ],
+    "species": "ginkgo"
+  },
+  "sweetgum": {
+    "actual_local_bark_update": {
+      "changed_flow_vertices": 1120,
+      "changed_rest_vertices": 720,
+      "prior_flow_vertices_verified": 6177,
+      "selected_axes": 36,
+      "unchanged_birth_vertices": 290447,
+      "unrelated_saved_flow_vertices_exact": 284270
+    },
+    "actual_old_native_fields": {
+      "birth": {
+        "bytes": 1161788,
+        "sha256": "a0c894b62f279707ecfa436d9c35c1b4a3ca8cff707721623e0a3aaa3782955a"
+      },
+      "flow": {
+        "bytes": 3485364,
+        "sha256": "cceb0a1321cebe870ae9cccd370c62cfbb2ff5741d2d51ab8f1c8652a1b3b2bb"
+      },
+      "rest": {
+        "bytes": 3485364,
+        "sha256": "dcdec71ae9aa96bdb561e21bcf75d18fc3b398442ded13d5defe25371c2bd0c6"
+      }
+    },
+    "actual_original_trunk_ring_axial_station_sample_m": [
+      0.7756493091583252,
+      1.1040171384811401,
+      1.3325906991958618,
+      1.5644299983978271,
+      1.813840389251709,
+      2.080031633377075,
+      2.362332344055176
+    ],
+    "actual_r3_parent_sha256": "18af429ff92c0146223255be5d71261286950eb10746e64aadb37e19721cb703",
+    "actual_r3_parent_stock_readback_sha256": "45788edf529553600f18b73307dc6fa960df19e9f7b7f56a0e412462d203f43d",
+    "actual_r4_future_native_original_fields": {
+      "birth": {
+        "bytes": 1161788,
+        "sha256": "a0c894b62f279707ecfa436d9c35c1b4a3ca8cff707721623e0a3aaa3782955a"
+      },
+      "flow": {
+        "bytes": 3485364,
+        "sha256": "3b93284cac864ac2f888dace4966570d9e2f0024f073a81b385aa8930a5dae0f"
+      },
+      "rest": {
+        "bytes": 3485364,
+        "sha256": "a54643b05c771fcdc9f3370bd5bb287e8d47a174be99a69d21f1ace3616bd0be"
+      }
+    },
+    "new_curvilinear_chart": {
+      "active_native_material_faces": 97362,
+      "actual_axial_m_range": [
+        -0.003884195815771818,
+        19.961076736450195
+      ],
+      "axial": {
+        "bytes": 1161788,
+        "sha256": "5756a0e8484ce9907862e11636d9b9a53340a597a9b268b5ee9dec5425a30825"
+      },
+      "covered_active_native_vertices": 93337,
+      "exact_existing_original_scaffold_axes": 1706,
+      "maximum_chart_radius_m": 0.6505049467086792,
+      "radial": {
+        "bytes": 3485364,
+        "sha256": "51e4214ddc1385e3e82494227beecd42f53677a3eda18fd0e21843281404f4f1"
+      },
+      "scope": "Actual source ring-based physical radius and centerline arc station plus existing collar blend. Material charts physically follow authored tissue; arbitrary subpixel bark texture and photorealism await actual native optics.",
+      "source_assigned_existing_vertices": 168937
+    },
+    "numpy": "2.2.4",
+    "scope": "Native original r3 rest/flow/birth payloads matched independent actual whole source. New chart and local bark fields are stock-system source author inputs, not a native image or visual acceptance.",
+    "source_bark_metric_anisotropy": [
+      [
+        44,
+        3,
+        14.666666666666666
+      ],
+      [
+        59,
+        4.2,
+        14.047619047619047
+      ]
+    ],
+    "species": "sweetgum"
+  },
+  "scope": "Actual immutable native source original rest/flow/birth bytes; both Python NumPy 2.3.5 and stock NumPy 2.2.4 generated exactly the same physical chart and local root field bytes. Actual technical native new author/reopen and shaded close image remain pending."
+}

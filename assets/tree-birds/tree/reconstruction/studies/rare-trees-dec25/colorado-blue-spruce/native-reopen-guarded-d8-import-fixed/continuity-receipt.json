@@ -1,0 +1,17 @@
+{
+  "actual_same_D7_nonjuvenile_base_except_documented_source_identity": true,
+  "actual_saved_text_proof_sha256": "ff33ae017993a86ae1841c51071be0684e7d2598e3a10e70283ed3bab21afee3",
+  "native_sha256": "75f98ee20ca77059cf927524cdb1fe6c7e065d4104df4fcb3895260a5b9443af",
+  "new_genuine_direct_needle_sites": 1635,
+  "original_actual_author_sha256": "f0a6347ceb19788a177f59cca25416e78d63b9c61b0116f025fe3778e7421ef6",
+  "receipts": {
+    "juvenile-native-proof.json": "2b096d6ada50b6a0dbebdf31a86bcd3001de4be9ae543daf29e0b2f3de228c35",
+    "native-reopen-base.json": "90e25df770fbc4c04dc12cdd4cfe4ec02faa858c1f2e656705ffbc891d5e14f3"
+  },
+  "scope": "D8 exact original authored native, actual independent source candidate; no art/film claim, no reauthor.",
+  "source_D7_sha256": "4c822d0acfe5e0c898023b991cdb7cf75991fd0dc034c4e75ca678f3f58884e3",
+  "source_old_axes": 3110,
+  "source_old_linked_sprays": 5488,
+  "source_original_camera_timing_parent_sha256": "39d3f74be716589e5123ad3e0fb115a8c8748016ad6b448a3255418a187bc71e",
+  "source_original_direct_needle_sites": 744
+}

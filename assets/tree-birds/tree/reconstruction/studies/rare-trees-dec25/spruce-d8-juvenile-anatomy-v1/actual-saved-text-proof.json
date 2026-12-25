@@ -1,0 +1,19 @@
+{
+  "actual_SDna_ID_name_field_bytes": 66,
+  "actual_Text_line_count": 1,
+  "actual_Text_payload_bytes": 46773,
+  "actual_Text_payload_exact_original_author_receipt_except_output_identity": true,
+  "actual_Text_payload_sha256": "f511ff4987e0dc8fc9409d69cf072e711b8ecb6102cce2a8c1f80bd32557cb88",
+  "actual_authored_long_Text_ID": "D8 · living juvenile cambium, needles and mature source continuity",
+  "actual_long_Text_ID_utf8_bytes": 67,
+  "actual_no_native_or_source_mutation": true,
+  "actual_saved_ID_utf8_bytes": 63,
+  "actual_unique_Text_ID": "D8 · living juvenile cambium, needles and mature source contin",
+  "author_sha256": "f0a6347ceb19788a177f59cca25416e78d63b9c61b0116f025fe3778e7421ef6",
+  "decoded_native_bytes": 301961152,
+  "decoded_native_sha256": "26711c80a3099c7a5fe81f1b810190ab8a845e33c95ef174e2feca19179de766",
+  "failed_native_readback_log_sha256": "447ea41726410266d0b49d8b48365897df9c25f87203c71adf52a7b3e31271be",
+  "native_bytes": 27757062,
+  "native_sha256": "75f98ee20ca77059cf927524cdb1fe6c7e065d4104df4fcb3895260a5b9443af",
+  "scope": "Read-only actual saved D8 Text ID truncation and exact embedded payload proof"
+}

@@ -1,0 +1,36 @@
+{
+  "actual_full_module_symbol_table_global_reference_checks": {
+    "reopen_d8_cached_import_fixed.py": [],
+    "reopen_d8_cached_text_fixed.py": [],
+    "spruce_d8_geometry.py": [],
+    "spruce_d8_native.py": [],
+    "spruce_d8_verify_text_fixed.py": [],
+    "verify_d8_cached_import_fixed.py": [],
+    "verify_d8_cached_text_fixed.py": [
+      {
+        "function": "verify_other_skin_D8",
+        "unbound": [
+          "CENTER",
+          "np"
+        ]
+      }
+    ]
+  },
+  "actual_only_readback_module_import_name_updated": true,
+  "actual_only_two_missing_imports_added": [
+    "numpy as np",
+    "spruce_bark_maturity.CENTER"
+  ],
+  "actual_original_Text_ID_and_payload_verifier_untouched": true,
+  "actual_original_native_author_and_native_master_not_modified": true,
+  "scope": "Exact D8 existing native verifier-only missing imports correction, all original assertions unchanged.",
+  "source_hashes": {
+    "reopen_d8_cached_import_fixed.py": "418792146f5e630ad852cf1ef8635d7126e86acbc94e3aaf10358992a2f30495",
+    "reopen_d8_cached_text_fixed.py": "e20bf4aa4fe6968161c5091e044227be6bf8e5dc903967c5f5b74df1a3ec86e4",
+    "spruce_d8_geometry.py": "43493d1f242ae0a52259eae35df3a580c46ae82831340f44ba1561f97c221a66",
+    "spruce_d8_native.py": "a4b0f139d3f1c51b28cef86afa28140c0f19aa7a1fc437058e6c07bd933e417f",
+    "spruce_d8_verify_text_fixed.py": "3bab4e74672d12184959f1a314fe5cc2b70a8dac2069674537e17831d5987db4",
+    "verify_d8_cached_import_fixed.py": "0cfc742f0406b329e421d0b7108e95805f859f2e972d03f7bbb28f2e29302b99",
+    "verify_d8_cached_text_fixed.py": "c20cb91a7a3eb826f7328fad0abac979f9dbd2cd31560b6d9a3208dcf75b8ef7"
+  }
+}

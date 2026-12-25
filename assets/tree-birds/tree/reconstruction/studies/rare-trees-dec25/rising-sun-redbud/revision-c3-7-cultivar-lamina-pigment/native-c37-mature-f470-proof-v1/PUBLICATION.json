@@ -1,0 +1,13 @@
+{
+  "actualIndependentNativeStockSHA256": "d7838d495d69935ce9eca9fadf62aa8724cbf13d16475634d8ee490869a1d9ca",
+  "actualNativeCompactSHA256": "6105988bda3168c616630e01d5d5fe45b3128ebe8172e6543f238e384a64e224",
+  "files": {
+    "native-c37-mature-f470-proof-v1/run_actual_mature_f470.py": {
+      "bytes": 4849,
+      "sha256": "534ba928bd1de23e194d4d706faa5448789a3c126fab9b2326365905713ded91"
+    }
+  },
+  "kind": "Exact actual C3.7 independent stock-pinned one mature f470 portrait, separate no-render source-only readiness",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-7-cultivar-lamina-pigment/"
+}

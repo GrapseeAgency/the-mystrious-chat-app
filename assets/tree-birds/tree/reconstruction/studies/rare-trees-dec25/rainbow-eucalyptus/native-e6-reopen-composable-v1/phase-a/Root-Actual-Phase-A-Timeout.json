@@ -1,0 +1,15 @@
+{
+  "scope": "E6 composable phase-a from exact existing native master, original 75s cap.",
+  "actual_exit": 124,
+  "actual_log_sha256": "f62e1a4924120bc683b80d3afce5263a6d26e33770f2625237984c4a523db2f5",
+  "actual_logged_started_dates": [
+    43,
+    85,
+    241,
+    261
+  ],
+  "actual_phase_proof_exists": false,
+  "complete_baseline_sha256": "28d833370d28f68ce0492bf5a5fd01054f848f7b5b1f3a0c700bd9a303bc964d",
+  "complete_static_sha256": "f79eb9c055cfef746a17f3a61eab34c40737f090a7b51e3bf763edc399ff80c6",
+  "disposition": "Stopped chain; no result inferred from log dates. Distinct exact per-date scope sealed; no cap increase or repeated full phase."
+}

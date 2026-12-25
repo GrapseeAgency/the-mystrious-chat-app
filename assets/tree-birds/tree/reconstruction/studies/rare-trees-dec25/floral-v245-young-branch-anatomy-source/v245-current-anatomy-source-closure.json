@@ -1,0 +1,87 @@
+{
+  "scope": "Exact V245 source-only correction of actual premature future flowering buds and real fixed branch leaf source, original V244.1 body and adult environment unchanged. Full source physics feasibility used actual local stock native bytes read-only. No native launch or remote binary transfer.",
+  "files": {
+    "actual-full-branch-limit-and-fall-source-proof.json": {
+      "bytes": 254773,
+      "sha256": "844be129750cea14cd502ac2dde06489ce9d68a076553e53d09f42516bdfdb7e"
+    },
+    "actual-source-terminal-branch-node-candidate-proof.json": {
+      "bytes": 321776,
+      "sha256": "8f3dd675a4e55180de533e4f09150fa067d76ebe8f7fbab048dd7b26f05b03ba"
+    },
+    "audit_actual_full_branch_limit_and_fall.py": {
+      "bytes": 11022,
+      "sha256": "94eaf443ca04774a4f902e8820332177ffea843778791d0be9b64e590cc8cbfb"
+    },
+    "audit_chronological_bud_source.py": {
+      "bytes": 4468,
+      "sha256": "488d830f9e4c5e32fbbc80f713d834c8d9bd408947733435f118dc1a58737920"
+    },
+    "audit_current_young_actor_clock.py": {
+      "bytes": 6641,
+      "sha256": "c7b409ba6d919b00bf45bd84eacbd179b18b52f03df31f559f997ed423da0c56"
+    },
+    "audit_terminal_branch_nodes.py": {
+      "bytes": 4265,
+      "sha256": "12fc987d459e596ec8ecfe547a0f4be625a82895820d708c0aa908931ae117e8"
+    },
+    "author_v245_candidate.py": {
+      "bytes": 57940,
+      "sha256": "ade252996fbf3ee989f1177716376aeca1954e365872b30386c59668ea0fa595"
+    },
+    "branch_limit_support_tracks.py": {
+      "bytes": 1375,
+      "sha256": "fd0e37712802271ebca739fc7485d2b38eaba4a6af49e38d71555f8653a88810"
+    },
+    "chronological_flower_bud_source.py": {
+      "bytes": 1332,
+      "sha256": "90215da8d877acd9333a06c148fac2a232b4215438e4e018cb0b566a67c4c504"
+    },
+    "corrected-flower-bud-source-proof.json": {
+      "bytes": 845670,
+      "sha256": "0c2569355fc2ef77df9f8f39050745054d17c98dadf4e2fb195cb2237b5d58f4"
+    },
+    "current-actual-young-timing-source-proof.json": {
+      "bytes": 100235,
+      "sha256": "52020817e39541669ef193ddda1ec292f262a78a7e148e09778e05e2c8130b46"
+    },
+    "native_branch_leaf_nodes.py": {
+      "bytes": 4246,
+      "sha256": "29a0a9c9d0e7d4bc3392444f7978d8038c865e64750047308a09f598c82e539a"
+    },
+    "read_current_v2441_cambial_keys.py": {
+      "bytes": 8669,
+      "sha256": "c19c461be5e88241f5d9958dbc7273e0041c82162211151758deec58896598f4"
+    },
+    "terminal_branch_leaf_nodes.py": {
+      "bytes": 9438,
+      "sha256": "7e901d6c2fba7fe602a549ecb81b7b776bc792ed1a5aa662106f8753848bc8eb"
+    },
+    "verify_native_v245_candidate.py": {
+      "bytes": 21108,
+      "sha256": "24bc5765a8a5a5fb6f7c7482ad75c989ba0e93a82886994892eeb9c5d96b4965"
+    },
+    "verify_v245_chronology_and_branch.py": {
+      "bytes": 16659,
+      "sha256": "12a4958ae0f8b0f4dbcd974883efeb05c1624b7e0286ca32a0c3e01ab773da62"
+    }
+  },
+  "actual_original_source_graph_unchanged": true,
+  "original_corolla_fruit_second_season_clocks_exact": true,
+  "actual_historical_false_future_bud_source_corrected": true,
+  "full_source_branch_physical_prediction_failure_count": 0,
+  "candidate_new_real_nodes": {
+    "camellia-japonica": 17,
+    "rhododendron-arboreum": 64
+  },
+  "candidate_native_branch_support_rows": {
+    "camellia-japonica": 2935,
+    "rhododendron-arboreum": 10878
+  },
+  "distinct_native_future_ledger_sha256": {
+    "camellia-japonica": "35707e380d98cf34148c00ba8317d1c8c623872d64c5930369c0e90f14216174",
+    "rhododendron-arboreum": "6c8468f6c563353a4bc44239b6c8c7d8902125e92a49a13df07f48e4eadcbe6c"
+  },
+  "prior_exact_native_author_guard_sha256": "bbf137271b07c81a5e6fb597eabe7853a39c3555ce8ed6ccbff7bb6b6153d0b6",
+  "no_native_launch": true
+}

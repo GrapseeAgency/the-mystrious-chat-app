@@ -1,0 +1,32 @@
+{
+  "actualIncompleteReportSHA256": "4b06675320cccb04a7fd3cc4e31e88b6fb51ac1045326f4116d8abcd1660dfad",
+  "actualPriorCompleteReport": false,
+  "exactNewHelperSHA256": "9567db14cd5b75b2ede52d7d76e9a556a7f81177db6a0b047a87ac8f83436393",
+  "exactNewProbeSHA256": "212e4bf580c2339aa37b7c399d5d13250b752fd7ba015ba5902498a481aca3f2",
+  "exactNewWrapperSHA256": "bf69e47396eae521f04b36f54b19297c263a028288e7fc1b065afed9f90d5782",
+  "files": {
+    "native-juvenile-stock-v4-serialization-readback-v2/ACTUAL-INCOMPLETE-STOCK-SCALAR-RECEIPT.json": {
+      "bytes": 3825,
+      "sha256": "5608af0effdd58db88f30ed69e4aca13b7e8042249c6878e09a484cd9a407d35"
+    },
+    "native-juvenile-stock-v4-serialization-readback-v2/juvenile_native_checks_scalar_v2.py": {
+      "bytes": 18655,
+      "sha256": "9567db14cd5b75b2ede52d7d76e9a556a7f81177db6a0b047a87ac8f83436393"
+    },
+    "native-juvenile-stock-v4-serialization-readback-v2/probe_scalar_readback_v2.py": {
+      "bytes": 51431,
+      "sha256": "212e4bf580c2339aa37b7c399d5d13250b752fd7ba015ba5902498a481aca3f2"
+    },
+    "native-juvenile-stock-v4-serialization-readback-v2/run_scalar_readback_v2.py": {
+      "bytes": 6095,
+      "sha256": "bf69e47396eae521f04b36f54b19297c263a028288e7fc1b065afed9f90d5782"
+    },
+    "native-juvenile-stock-v4-serialization-readback-v2/verify_actual_incomplete_scalar_report.py": {
+      "bytes": 3166,
+      "sha256": "cf7c7446fe86e5cf633af1913b07d6d6538460e9726306b0cdf4f18283bf7998"
+    }
+  },
+  "kind": "Distinct exact stock serialization-only correction; earlier actual incomplete report and label failure retained",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-7-cultivar-lamina-pigment/",
+  "sourceOnly": true
+}

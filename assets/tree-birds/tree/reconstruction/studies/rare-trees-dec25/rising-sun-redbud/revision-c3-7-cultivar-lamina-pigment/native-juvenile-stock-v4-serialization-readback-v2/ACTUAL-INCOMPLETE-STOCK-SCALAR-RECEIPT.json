@@ -1,0 +1,118 @@
+{
+  "actualCompleteMaturePigmentFieldsFromPartial": [
+    {
+      "actualAllNativeSourceKeyValuesAndWiringExact": true,
+      "actualEvaluatedNewMatureRGB": [
+        0.3472045660018921,
+        0.5593253970146179,
+        0.14401252567768097,
+        1.0
+      ],
+      "actualEvaluatedOldOriginalRGB": [
+        0.2086811363697052,
+        0.2989567816257477,
+        0.07353612035512924,
+        1.0
+      ],
+      "actualFleckMaximum": 0.33909162878990173,
+      "actualGate": 1.0,
+      "cohort": 0
+    },
+    {
+      "actualAllNativeSourceKeyValuesAndWiringExact": true,
+      "actualEvaluatedNewMatureRGB": [
+        0.4526161849498749,
+        0.6419020295143127,
+        0.15957993268966675,
+        1.0
+      ],
+      "actualEvaluatedOldOriginalRGB": [
+        0.47141334414482117,
+        0.3839976191520691,
+        0.06501791626214981,
+        1.0
+      ],
+      "actualFleckMaximum": 0.2886180281639099,
+      "actualGate": 1.0,
+      "cohort": 1
+    },
+    {
+      "actualAllNativeSourceKeyValuesAndWiringExact": true,
+      "actualEvaluatedNewMatureRGB": [
+        0.5674415826797485,
+        0.6494215726852417,
+        0.12682926654815674,
+        1.0
+      ],
+      "actualEvaluatedOldOriginalRGB": [
+        0.6138956546783447,
+        0.3832493722438812,
+        0.06162681430578232,
+        1.0
+      ],
+      "actualFleckMaximum": 0.21876759827136993,
+      "actualGate": 1.0,
+      "cohort": 2
+    },
+    {
+      "actualAllNativeSourceKeyValuesAndWiringExact": true,
+      "actualEvaluatedNewMatureRGB": [
+        0.7011018991470337,
+        0.6038273572921753,
+        0.11953842639923096,
+        1.0
+      ],
+      "actualEvaluatedOldOriginalRGB": [
+        0.7849717140197754,
+        0.3071848452091217,
+        0.07553922384977341,
+        1.0
+      ],
+      "actualFleckMaximum": 0.14000000059604645,
+      "actualGate": 1.0,
+      "cohort": 3
+    }
+  ],
+  "actualCompleteStoredWoodDeckFromPartial": {
+    "allStoredCoordinateHashesExact": true,
+    "name": "Rooted perennial cambium; shared-vertex host collars",
+    "points": 99506,
+    "shapeKeys": 35
+  },
+  "actualCompleteTopLevelFieldNames": [
+    "actualBindingReceiptSHA256",
+    "actualCultivarMatureNativeMaterial",
+    "actualCurrentLocalAxialBarkPointField",
+    "actualCurrentNativeSeasonalFields",
+    "actualEvaluatedNativeFrames",
+    "actualFruitNodeContinuity",
+    "actualMatchedLateRootStage",
+    "actualNativeApexDonor",
+    "actualNativeLeafFoldFrameWitnesses",
+    "actualNativeLeafFoldKeyClocks",
+    "actualNativeOrganDecks",
+    "actualNativeSavedBarkFields",
+    "actualNativeWoodDeck",
+    "actualNativeWoodPolygons",
+    "actualNativeWoodPoseCount",
+    "actualNativeWoodVertices"
+  ],
+  "actualGuardExit": 19,
+  "actualGuardWallSeconds": 10.361,
+  "actualLastIncompleteField": "actualAttachedToOriginalSourceNodes",
+  "actualLastIncompleteTopLevelKey": "actualNewJuvenileInstanceFrames",
+  "actualOtherCompleteFieldsNotFabricated": true,
+  "exactActualPartialReportBytes": 44553,
+  "exactActualPartialReportSHA256": "4b06675320cccb04a7fd3cc4e31e88b6fb51ac1045326f4116d8abcd1660dfad",
+  "exactActualPrivateGuardLogSHA256": "d6482fd99488cc5ec5d02eaf2a8ddb2ba10e1f10eca4c4c01b7ad4c288acbb91",
+  "kind": "Actual previous C3.7 stock readback reached report serialization; incomplete output preserved, not a completed independent stock proof",
+  "nativeStarted": false,
+  "nativeWholeStockProofCompleted": false,
+  "noIncompleteValueReconstruction": true,
+  "pureConversionFullCountRange": [
+    0,
+    439
+  ],
+  "pureExactIntegerConversionCheckCount": 440,
+  "sourceCause": "Python sum over numpy.bool_ comparisons returns numpy.int64 for nonzero counts. Cast three exact attached/airborne/landed integer counts explicitly to ordinary int before JSON. No assertion, stage, geometry, guard or source value changes."
+}

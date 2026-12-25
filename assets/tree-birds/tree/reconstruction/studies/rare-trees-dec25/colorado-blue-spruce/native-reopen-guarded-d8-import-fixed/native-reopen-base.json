@@ -1,0 +1,979 @@
+{
+  "verified": true,
+  "native_scene": "Colorado Blue Spruce D6 | Locally maturing living bark",
+  "exact_bytes": 27757062,
+  "sha256": "75f98ee20ca77059cf927524cdb1fe6c7e065d4104df4fcb3895260a5b9443af",
+  "blender": "4.3.2",
+  "source_plan_species": "Picea pungens",
+  "original_root_axis_id": 0,
+  "persistent_timed_axes": 3110,
+  "stored_organ_seats": 69616,
+  "actual_reproductive_objects": 128,
+  "new_distal_spray_objects": 2558,
+  "explicit_distal_source_templates": 2,
+  "shared_distal_mesh_datablocks": 2,
+  "linked_distal_shoot_objects": 5488,
+  "strict_native_linked_simple_valid_channels": 32928,
+  "static_parent_site_property_channels": 21952,
+  "template_geometry_sha256": [
+    "40aadb298e91d5a4c65c1bcf46d3dfd0024afd399d3d91d5b522f9ada3378bfd",
+    "6240eb7d339e511fdcb804368ee5547e4eced62e35a0f46f6c0bc7826a328a53"
+  ],
+  "stored_distal_sites": 5488,
+  "isolated_native_observations": [
+    {
+      "frame": 43,
+      "age_years": 2.799999952316284,
+      "active_axes": 35,
+      "measured_visible_leader_height_m": 0.3845255970954895,
+      "worst_supported_axil_gap_m": 1.5045976658727518e-08,
+      "camera_ortho_scale_m": 0.6644868850708008,
+      "active_distal_sites": 2,
+      "actual_template_organs_at_active_sites": 942,
+      "linked_visible_shoots": 2,
+      "linked_site_world_error_m": 0.0,
+      "worst_linked_scale_error": 7.887304212528257e-10,
+      "worst_linked_tone_scalar_error": 2.5787845081559624e-08
+    },
+    {
+      "frame": 241,
+      "age_years": 34.20000076293945,
+      "active_axes": 3061,
+      "measured_visible_leader_height_m": 13.799714088439941,
+      "worst_supported_axil_gap_m": 9.555351461101412e-07,
+      "camera_ortho_scale_m": 19.312149047851562,
+      "active_distal_sites": 5274,
+      "actual_template_organs_at_active_sites": 2463174,
+      "linked_visible_shoots": 5274,
+      "linked_site_world_error_m": 9.555351461101412e-07,
+      "worst_linked_scale_error": 5.938830449636612e-08,
+      "worst_linked_tone_scalar_error": 2.877925453503849e-08
+    }
+  ],
+  "structural_realism": {
+    "D8_actual_root_grade": {
+      "actual_same_original_root_axes": 7,
+      "actual_original_root_two_native_keys_and_first_ring_exact": true,
+      "actual_original_root_XY_exact": true,
+      "actual_age_grade_observations": [
+        {
+          "frame": 1,
+          "age_years": 0.8500000238418579,
+          "local_day": 100.0,
+          "actual_root_burial_shape_value": 1.0,
+          "actual_max_root_shape_reconstruction_error_m": 6.971228156085524e-07,
+          "actual_max_root_socket_gap_m": 4.657182521424062e-10,
+          "actual_exposed_root_radius_m": 0.0072446476237027334,
+          "actual_root_radius_above_3mm_m": 0.0072446476237027334,
+          "actual_camera_selection_with_old_grade_margin_radius_m": 0.0072446476237027334,
+          "actual_root_tip_highest_above_grade_m": 0.005001004785299301,
+          "actual_root_shoulder_maximum_height_m": 0.030680149793624878,
+          "mature_old_root_shape_exact_when_no_correction": false
+        },
+        {
+          "frame": 43,
+          "age_years": 2.799999952316284,
+          "local_day": 100.0,
+          "actual_root_burial_shape_value": 1.0,
+          "actual_max_root_shape_reconstruction_error_m": 6.044947867826038e-08,
+          "actual_max_root_socket_gap_m": 9.32134522293342e-10,
+          "actual_exposed_root_radius_m": 0.0029206264018416805,
+          "actual_root_radius_above_3mm_m": 0.0029206264018416805,
+          "actual_camera_selection_with_old_grade_margin_radius_m": 0.0029206264018416805,
+          "actual_root_tip_highest_above_grade_m": -0.15987956523895264,
+          "actual_root_shoulder_maximum_height_m": 0.03275870718061924,
+          "mature_old_root_shape_exact_when_no_correction": false
+        },
+        {
+          "frame": 85,
+          "age_years": 6.199999809265137,
+          "local_day": 100.0,
+          "actual_root_burial_shape_value": 0.892527767102,
+          "actual_max_root_shape_reconstruction_error_m": 6.253682159443683e-08,
+          "actual_max_root_socket_gap_m": 9.462776642493903e-10,
+          "actual_exposed_root_radius_m": 0.006857998063868878,
+          "actual_root_radius_above_3mm_m": 0.006857998063868878,
+          "actual_camera_selection_with_old_grade_margin_radius_m": 0.006857998063868878,
+          "actual_root_tip_highest_above_grade_m": -0.17866404354572296,
+          "actual_root_shoulder_maximum_height_m": 0.03548043128103018,
+          "mature_old_root_shape_exact_when_no_correction": false
+        },
+        {
+          "frame": 135,
+          "age_years": 13.199999809265137,
+          "local_day": 100.0,
+          "actual_root_burial_shape_value": 0.3195677721930782,
+          "actual_max_root_shape_reconstruction_error_m": 1.48582908152714e-07,
+          "actual_max_root_socket_gap_m": 5.290672742879161e-10,
+          "actual_exposed_root_radius_m": 0.38498781770959306,
+          "actual_root_radius_above_3mm_m": 0.3640646573375962,
+          "actual_camera_selection_with_old_grade_margin_radius_m": 0.44903233964261685,
+          "actual_root_tip_highest_above_grade_m": -0.10029678791761398,
+          "actual_root_shoulder_maximum_height_m": 0.04443642683327198,
+          "mature_old_root_shape_exact_when_no_correction": false
+        },
+        {
+          "frame": 241,
+          "age_years": 34.20000076293945,
+          "local_day": 100.03807067871094,
+          "actual_root_burial_shape_value": 0.0,
+          "actual_max_root_shape_reconstruction_error_m": 3.725290298461914e-09,
+          "actual_max_root_socket_gap_m": 1.6366020777421794e-09,
+          "actual_exposed_root_radius_m": 0.8356785246510218,
+          "actual_root_radius_above_3mm_m": 0.7724131498270747,
+          "actual_camera_selection_with_old_grade_margin_radius_m": 0.8356785246510218,
+          "actual_root_tip_highest_above_grade_m": -0.054286323487758636,
+          "actual_root_shoulder_maximum_height_m": 0.08210354298353195,
+          "mature_old_root_shape_exact_when_no_correction": true
+        },
+        {
+          "frame": 338,
+          "age_years": 34.20000076293945,
+          "local_day": 148.0,
+          "actual_root_burial_shape_value": 0.0,
+          "actual_max_root_shape_reconstruction_error_m": 3.725290298461914e-09,
+          "actual_max_root_socket_gap_m": 1.4117049787341112e-09,
+          "actual_exposed_root_radius_m": 0.8356822726210359,
+          "actual_root_radius_above_3mm_m": 0.7724165676878029,
+          "actual_camera_selection_with_old_grade_margin_radius_m": 0.8356822726210359,
+          "actual_root_tip_highest_above_grade_m": -0.054136231541633606,
+          "actual_root_shoulder_maximum_height_m": 0.08210744336247444,
+          "mature_old_root_shape_exact_when_no_correction": true
+        },
+        {
+          "frame": 423,
+          "age_years": 34.20000076293945,
+          "local_day": 203.0,
+          "actual_root_burial_shape_value": 0.0,
+          "actual_max_root_shape_reconstruction_error_m": 3.725290298461914e-09,
+          "actual_max_root_socket_gap_m": 1.7416950731202453e-09,
+          "actual_exposed_root_radius_m": 0.8349393135817967,
+          "actual_root_radius_above_3mm_m": 0.7724087671524467,
+          "actual_camera_selection_with_old_grade_margin_radius_m": 0.8356738011236227,
+          "actual_root_tip_highest_above_grade_m": -0.05408265441656113,
+          "actual_root_shoulder_maximum_height_m": 0.08209949359297752,
+          "mature_old_root_shape_exact_when_no_correction": true
+        },
+        {
+          "frame": 506,
+          "age_years": 34.20000076293945,
+          "local_day": 253.0,
+          "actual_root_burial_shape_value": 0.0,
+          "actual_max_root_shape_reconstruction_error_m": 3.725290298461914e-09,
+          "actual_max_root_socket_gap_m": 2.3169979647283275e-09,
+          "actual_exposed_root_radius_m": 0.834935879786702,
+          "actual_root_radius_above_3mm_m": 0.7724051476134549,
+          "actual_camera_selection_with_old_grade_margin_radius_m": 0.8356699749104899,
+          "actual_root_tip_highest_above_grade_m": -0.05386555939912796,
+          "actual_root_shoulder_maximum_height_m": 0.08209706097841263,
+          "mature_old_root_shape_exact_when_no_correction": true
+        },
+        {
+          "frame": 593,
+          "age_years": 34.20000076293945,
+          "local_day": 307.0,
+          "actual_root_burial_shape_value": 0.0,
+          "actual_max_root_shape_reconstruction_error_m": 3.725290298461914e-09,
+          "actual_max_root_socket_gap_m": 1.537223175618133e-09,
+          "actual_exposed_root_radius_m": 0.8349322458359304,
+          "actual_root_radius_above_3mm_m": 0.7724016967564744,
+          "actual_camera_selection_with_old_grade_margin_radius_m": 0.8356660059669974,
+          "actual_root_tip_highest_above_grade_m": -0.05378337204456329,
+          "actual_root_shoulder_maximum_height_m": 0.08209240064024925,
+          "mature_old_root_shape_exact_when_no_correction": true
+        },
+        {
+          "frame": 672,
+          "age_years": 34.20000076293945,
+          "local_day": 357.0,
+          "actual_root_burial_shape_value": 0.0,
+          "actual_max_root_shape_reconstruction_error_m": 3.725290298461914e-09,
+          "actual_max_root_socket_gap_m": 2.1299694560379297e-09,
+          "actual_exposed_root_radius_m": 0.8349356029854912,
+          "actual_root_radius_above_3mm_m": 0.772405258366227,
+          "actual_camera_selection_with_old_grade_margin_radius_m": 0.8356697599453706,
+          "actual_root_tip_highest_above_grade_m": -0.05398347228765488,
+          "actual_root_shoulder_maximum_height_m": 0.08209548145532608,
+          "mature_old_root_shape_exact_when_no_correction": true
+        },
+        {
+          "frame": 696,
+          "age_years": 34.20000076293945,
+          "local_day": 365.0,
+          "actual_root_burial_shape_value": 0.0,
+          "actual_max_root_shape_reconstruction_error_m": 3.725290298461914e-09,
+          "actual_max_root_socket_gap_m": 1.8478908301357185e-09,
+          "actual_exposed_root_radius_m": 0.8356810767119952,
+          "actual_root_radius_above_3mm_m": 0.7724155488403417,
+          "actual_camera_selection_with_old_grade_margin_radius_m": 0.8356810767119952,
+          "actual_root_tip_highest_above_grade_m": -0.05421419441699982,
+          "actual_root_shoulder_maximum_height_m": 0.08210569247603416,
+          "mature_old_root_shape_exact_when_no_correction": true
+        }
+      ],
+      "actual_f43_root_exposure_reduced_for_real_physical_reason": true
+    },
+    "actual_D8_static_key_count": 2512,
+    "static_blueprint": {
+      "actual_peeling_mesh_count": 0,
+      "basal_root_dirs": 7,
+      "boundary_edges": 0,
+      "edges": 19552,
+      "existing_leader_chain": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "faces": 9762,
+      "geometry_sha256": "65421a994fa57605676a74f84980d86cf3ec974c4e7f773517891e816e90cd5f",
+      "internal_annual_caps": 0,
+      "leader_axis_ids": 32,
+      "patches": 0,
+      "rings": 306,
+      "vertices": 9792,
+      "actual_single_tube_proximal_supports": 281,
+      "proximal_union_style": "Embedded matched shaft and same bark field; no duplicated outer collar. Not Boolean-fused."
+    },
+    "actual_reopened_root_terrain": {
+      "native_evaluated_root_grade_over_growth_and_season": [
+        {
+          "frame": 43,
+          "max_evaluated_root_tip_above_real_terrain_m": -0.15987956523895264
+        },
+        {
+          "frame": 85,
+          "max_evaluated_root_tip_above_real_terrain_m": -0.17866404354572296
+        },
+        {
+          "frame": 241,
+          "max_evaluated_root_tip_above_real_terrain_m": -0.054286323487758636
+        },
+        {
+          "frame": 423,
+          "max_evaluated_root_tip_above_real_terrain_m": -0.05408265441656113
+        }
+      ],
+      "root_grade_contact": [
+        {
+          "high_shoulder_above_grade_m": 0.05955815535355318,
+          "id": 32,
+          "max_tip_above_grade_m": -0.054373149339349745,
+          "reach_m": 1.1455936683858294
+        },
+        {
+          "high_shoulder_above_grade_m": 0.056511152050754944,
+          "id": 33,
+          "max_tip_above_grade_m": -0.05495681350264607,
+          "reach_m": 0.7655384263288914
+        },
+        {
+          "high_shoulder_above_grade_m": 0.06956297704171995,
+          "id": 34,
+          "max_tip_above_grade_m": -0.05456489735702844,
+          "reach_m": 1.1538065039440775
+        },
+        {
+          "high_shoulder_above_grade_m": 0.07695740348677887,
+          "id": 35,
+          "max_tip_above_grade_m": -0.054702619530754504,
+          "reach_m": 0.9038829660447948
+        },
+        {
+          "high_shoulder_above_grade_m": 0.07785310283569696,
+          "id": 36,
+          "max_tip_above_grade_m": -0.05567201499344829,
+          "reach_m": 0.9063782232956595
+        },
+        {
+          "high_shoulder_above_grade_m": 0.06317956207189268,
+          "id": 37,
+          "max_tip_above_grade_m": -0.05363222987338663,
+          "reach_m": 0.7808814367131429
+        },
+        {
+          "high_shoulder_above_grade_m": 0.0677112086330828,
+          "id": 38,
+          "max_tip_above_grade_m": -0.05439847328679211,
+          "reach_m": 0.8327911194388975
+        }
+      ],
+      "actual_terrain_vertices": 6561,
+      "actual_curved_grass_quads": 29832,
+      "actual_litter_quads": 7760
+    },
+    "local_skin_age_and_radius": {
+      "actual_bark_graph_sealed": true,
+      "actual_original_clock_driver_simple_valid": true,
+      "actual_fine_wood_meshes_checked": 2829,
+      "actual_template_wood_fields": 2,
+      "actual_linked_local_birth_records": 5488,
+      "new_linked_dynamic_drivers": 0,
+      "fine_measured_radius_field_max_error_m": 3.6853654194340946e-08,
+      "fine_measured_center_field_max_error_m": 4.884396194171359e-07,
+      "fine_rest_coordinate_max_error_m": 4.768254679987649e-07
+    },
+    "actual_closed_native_mesh": true,
+    "old_leader_meshes_hidden": 32,
+    "actual_replacement_proximal_tubes": 281,
+    "native_trunk_simple_valid_driver_channels": 17,
+    "native_time_observations": [
+      {
+        "frame": 1,
+        "age": 0.8500000238418579,
+        "day": 100.0,
+        "visible_ribbons": 0,
+        "D8_actual_corrected_cambial_pose": {
+          "frame": 1,
+          "age": 0.8500000238418579,
+          "actual_new_bole_base_radius_m": 0.0017146882792219238,
+          "actual_new_live_tip_radius_m": 0.00033873848376309246,
+          "actual_active_juvenile_support_radii": [],
+          "actual_world_hook_max_reconstruction_error_m": 1.6300743404939358e-09,
+          "actual_active_support_max_error_m": 6.971228156085524e-07,
+          "actual_parent_seat_gap_m": 3.126388037344441e-13,
+          "actual_current_active_original_axes": 7,
+          "D8_corrections_zero_after_19p5": false
+        }
+      },
+      {
+        "frame": 43,
+        "age": 2.799999952316284,
+        "day": 100.0,
+        "visible_ribbons": 0,
+        "evaluated_hook_vertex_error_m": 3.0091953317455035e-08,
+        "collar_axil_center_error_m": 2.3283064365386963e-10,
+        "active_collars": 17,
+        "D8_actual_corrected_cambial_pose": {
+          "frame": 43,
+          "age": 2.799999952316284,
+          "actual_new_bole_base_radius_m": 0.004767090181696957,
+          "actual_new_live_tip_radius_m": 0.0007408728619648929,
+          "actual_active_juvenile_support_radii": [
+            [
+              39,
+              0.0014054038236065965,
+              0.00034386376172635633
+            ],
+            [
+              67,
+              0.001964644736395037,
+              0.000489727447026134
+            ],
+            [
+              95,
+              0.0011898480113677727,
+              0.00030111502005686884
+            ],
+            [
+              124,
+              0.0020876773071487587,
+              0.0005083752797500356
+            ],
+            [
+              152,
+              0.0014787197143789886,
+              0.00037680327975227684
+            ],
+            [
+              180,
+              4.112398225767769e-06,
+              1.008410026551377e-06
+            ],
+            [
+              208,
+              5.659501693075652e-06,
+              1.4055648103988244e-06
+            ],
+            [
+              238,
+              3.943721264260352e-06,
+              9.916797217495013e-07
+            ],
+            [
+              265,
+              3.5348270719454735e-06,
+              8.593423275087882e-07
+            ],
+            [
+              293,
+              5.717490169103781e-06,
+              1.4445834638739266e-06
+            ]
+          ],
+          "actual_world_hook_max_reconstruction_error_m": 3.0091953317455035e-08,
+          "actual_active_support_max_error_m": 6.044947867826038e-08,
+          "actual_parent_seat_gap_m": 2.3283064365386963e-10,
+          "actual_current_active_original_axes": 17,
+          "D8_corrections_zero_after_19p5": false
+        }
+      },
+      {
+        "frame": 85,
+        "age": 6.199999809265137,
+        "day": 100.0,
+        "visible_ribbons": 0,
+        "D8_actual_corrected_cambial_pose": {
+          "frame": 85,
+          "age": 6.199999809265137,
+          "actual_new_bole_base_radius_m": 0.008483415233057548,
+          "actual_new_live_tip_radius_m": 0.00012630116658645995,
+          "actual_active_juvenile_support_radii": [
+            [
+              39,
+              0.0029280827986111055,
+              0.0023880620678451126
+            ],
+            [
+              47,
+              0.0024554817148169745,
+              0.0003327047261067926
+            ],
+            [
+              67,
+              0.004093230604352217,
+              0.003401053697761237
+            ],
+            [
+              74,
+              0.003237028800781457,
+              0.00044925493658694754
+            ],
+            [
+              95,
+              0.0024789837043612656,
+              0.00209117036305574
+            ],
+            [
+              103,
+              0.0020061293264017205,
+              0.0003207405327856605
+            ],
+            [
+              124,
+              0.00434956075356177,
+              0.0035305849791587365
+            ],
+            [
+              132,
+              0.0035688174970305887,
+              0.00047323978095384025
+            ],
+            [
+              152,
+              0.0030808333204440175,
+              0.002616809647466017
+            ],
+            [
+              159,
+              0.0024124419638952566,
+              0.00034712107844193295
+            ],
+            [
+              180,
+              0.002734302417435645,
+              0.0020815897824568216
+            ],
+            [
+              186,
+              0.0012574542717300554,
+              0.00018233845822223705
+            ],
+            [
+              208,
+              0.0037629875814164677,
+              0.00288240081212801
+            ],
+            [
+              217,
+              0.001646059267303612,
+              0.0002235529613050091
+            ],
+            [
+              238,
+              0.0026222828348250043,
+              0.0020388386782462745
+            ],
+            [
+              246,
+              0.0011805583716842766,
+              0.00019702701661467156
+            ],
+            [
+              265,
+              0.002350257378587056,
+              0.0017697599564788157
+            ],
+            [
+              271,
+              0.001069101987376564,
+              0.00016205659478674093
+            ],
+            [
+              293,
+              0.0038016343013469326,
+              0.0029830222088203864
+            ],
+            [
+              302,
+              0.0016286254306087308,
+              0.00020365231160760853
+            ],
+            [
+              323,
+              0.0034434581049038364,
+              0.0008732281200848624
+            ],
+            [
+              353,
+              0.004411505076464908,
+              0.0011396098020457649
+            ],
+            [
+              381,
+              0.002946957483456425,
+              0.0007652249970846206
+            ],
+            [
+              408,
+              0.0042338085571005605,
+              0.0010599960654760975
+            ],
+            [
+              438,
+              0.0033241829157527485,
+              0.0008631026645814697
+            ],
+            [
+              466,
+              0.002618776313459798,
+              0.0006627571411032856
+            ],
+            [
+              494,
+              0.0024172587093887533,
+              0.0006348744411635639
+            ],
+            [
+              523,
+              0.0026875287396423966,
+              0.0006929576529984787
+            ],
+            [
+              551,
+              0.002761803814142163,
+              0.000668944688887473
+            ],
+            [
+              579,
+              0.0019414612170891036,
+              0.000507959801727662
+            ],
+            [
+              609,
+              0.0017447410409347725,
+              0.0004396294716031607
+            ],
+            [
+              636,
+              0.0016730079642925623,
+              0.0004381421080751472
+            ],
+            [
+              664,
+              0.0022901870820083927,
+              0.0005749196538601393
+            ]
+          ],
+          "actual_world_hook_max_reconstruction_error_m": 1.1921315484059894e-07,
+          "actual_active_support_max_error_m": 6.253682159443683e-08,
+          "actual_parent_seat_gap_m": 4.799926683327254e-10,
+          "actual_current_active_original_axes": 40,
+          "D8_corrections_zero_after_19p5": false
+        }
+      },
+      {
+        "frame": 135,
+        "age": 13.199999809265137,
+        "day": 100.0,
+        "visible_ribbons": 0
+      },
+      {
+        "frame": 241,
+        "age": 34.20000076293945,
+        "day": 100.03807067871094,
+        "visible_ribbons": 0,
+        "evaluated_hook_vertex_error_m": 9.5379799966537e-07,
+        "collar_axil_center_error_m": 1.892095614215332e-09,
+        "active_collars": 281,
+        "D5.1_actual_live_skin_radius_and_age": {
+          "actual_live_radius_reconstruction_max_error_m": 1.8799344463950318e-08,
+          "actual_hook_scale_max_error": 5.960464477539063e-08,
+          "actual_radius_and_age_witnesses": [
+            {
+              "kind": "shared_bole",
+              "axis": 0,
+              "ring": 0,
+              "measured_live_radius_m": 0.3361574226546764,
+              "live_radius_m": 0.3361574113368988,
+              "local_tissue_age_y": 34.14000076428056,
+              "mature_bark_fraction": 1.0,
+              "bump_distance_m": 0.003,
+              "bump_strength": 0.38
+            },
+            {
+              "kind": "shared_bole",
+              "axis": 17,
+              "ring": 153,
+              "measured_live_radius_m": 0.10601915115572043,
+              "live_radius_m": 0.10601916164159775,
+              "local_tissue_age_y": 16.549232482910156,
+              "mature_bark_fraction": 1.0,
+              "bump_distance_m": 0.002650479041039944,
+              "bump_strength": 0.38
+            },
+            {
+              "kind": "shared_bole",
+              "axis": 31,
+              "ring": 305,
+              "measured_live_radius_m": 0.012315222130905131,
+              "live_radius_m": 0.01231522485613823,
+              "local_tissue_age_y": 2.5,
+              "mature_bark_fraction": 0.0006146657473031251,
+              "bump_distance_m": 0.0002463423458572116,
+              "bump_strength": 0.10017210640924488
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 32,
+              "ring": 0,
+              "measured_live_radius_m": 0.04993287159043007,
+              "live_radius_m": 0.049932874739170074,
+              "local_tissue_age_y": 33.47000074386597,
+              "mature_bark_fraction": 0.8574828324313836,
+              "bump_distance_m": 0.0011103193784888386,
+              "bump_strength": 0.3400951930807874
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 32,
+              "ring": 9,
+              "measured_live_radius_m": 0.01958192920636164,
+              "live_radius_m": 0.019581932574510574,
+              "local_tissue_age_y": 32.17000079154968,
+              "mature_bark_fraction": 0.11435650768003001,
+              "bump_distance_m": 0.0003039632134207628,
+              "bump_strength": 0.13201982215040842
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 32,
+              "ring": 18,
+              "measured_live_radius_m": 0.004011638289650516,
+              "live_radius_m": 0.00401165708899498,
+              "local_tissue_age_y": 30.8700008392334,
+              "mature_bark_fraction": 0.0,
+              "bump_distance_m": 8.02331417798996e-05,
+              "bump_strength": 0.1
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 438,
+              "ring": 0,
+              "measured_live_radius_m": 0.05625202593968529,
+              "live_radius_m": 0.05625203251838684,
+              "local_tissue_age_y": 29.420000553131104,
+              "mature_bark_fraction": 0.9585349513487609,
+              "bump_distance_m": 0.0013595986949543682,
+              "bump_strength": 0.3683897863776531
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 438,
+              "ring": 4,
+              "measured_live_radius_m": 0.04872491493031349,
+              "live_radius_m": 0.04872491583228111,
+              "local_tissue_age_y": 29.09428644180298,
+              "mature_bark_fraction": 0.8328746649621832,
+              "bump_distance_m": 0.0010613387925386315,
+              "bump_strength": 0.33320490618941134
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 438,
+              "ring": 7,
+              "measured_live_radius_m": 0.04363136357084805,
+              "live_radius_m": 0.04363137111067772,
+              "local_tissue_age_y": 28.850000858306885,
+              "mature_bark_fraction": 0.7153016797715953,
+              "bump_distance_m": 0.0008599553558190939,
+              "bump_strength": 0.3002844703360467
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 446,
+              "ring": 0,
+              "measured_live_radius_m": 0.04363136961947324,
+              "live_radius_m": 0.04363136851004534,
+              "local_tissue_age_y": 28.850000858306885,
+              "mature_bark_fraction": 0.7153016150463698,
+              "bump_distance_m": 0.0008599552568349853,
+              "bump_strength": 0.30028445221298355
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 446,
+              "ring": 4,
+              "measured_live_radius_m": 0.050300229599358676,
+              "live_radius_m": 0.0503002263426644,
+              "local_tissue_age_y": 25.99428653717041,
+              "mature_bark_fraction": 0.8646710476736716,
+              "bump_distance_m": 0.001125220841899733,
+              "bump_strength": 0.3421078933486281
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 446,
+              "ring": 7,
+              "measured_live_radius_m": 0.04250039152916115,
+              "live_radius_m": 0.04250038906929543,
+              "local_tissue_age_y": 25.750000953674316,
+              "mature_bark_fraction": 0.6867957987029139,
+              "bump_distance_m": 0.0008174243927639677,
+              "bump_strength": 0.2923028236368159
+            },
+            {
+              "kind": "actual_linked_twig",
+              "owner": 39,
+              "site": 0,
+              "measured_live_radius_m": 0.0017174830531414902,
+              "live_radius_m": 0.001717482767618836,
+              "local_tissue_age_y": 31.323880434036255,
+              "mature_bark_fraction": 0.0,
+              "bump_distance_m": 3.434965535237672e-05,
+              "bump_strength": 0.1
+            }
+          ],
+          "scope": "Actual evaluated native geometric radius, source scalar maturity graph; visual acceptance separately required."
+        }
+      },
+      {
+        "frame": 338,
+        "age": 34.20000076293945,
+        "day": 148.0,
+        "visible_ribbons": 0
+      },
+      {
+        "frame": 423,
+        "age": 34.20000076293945,
+        "day": 203.0,
+        "visible_ribbons": 0,
+        "D5.1_actual_live_skin_radius_and_age": {
+          "actual_live_radius_reconstruction_max_error_m": 1.362919625422232e-08,
+          "actual_hook_scale_max_error": 5.960464477539063e-08,
+          "actual_radius_and_age_witnesses": [
+            {
+              "kind": "shared_bole",
+              "axis": 0,
+              "ring": 0,
+              "measured_live_radius_m": 0.336157423000055,
+              "live_radius_m": 0.3361574113368988,
+              "local_tissue_age_y": 34.14000076428056,
+              "mature_bark_fraction": 1.0,
+              "bump_distance_m": 0.003,
+              "bump_strength": 0.38
+            },
+            {
+              "kind": "shared_bole",
+              "axis": 17,
+              "ring": 153,
+              "measured_live_radius_m": 0.10601915301221415,
+              "live_radius_m": 0.10601916164159775,
+              "local_tissue_age_y": 16.549232482910156,
+              "mature_bark_fraction": 1.0,
+              "bump_distance_m": 0.002650479041039944,
+              "bump_strength": 0.38
+            },
+            {
+              "kind": "shared_bole",
+              "axis": 31,
+              "ring": 305,
+              "measured_live_radius_m": 0.012315226937740186,
+              "live_radius_m": 0.01231522485613823,
+              "local_tissue_age_y": 2.5,
+              "mature_bark_fraction": 0.0006146657473031251,
+              "bump_distance_m": 0.0002463423458572116,
+              "bump_strength": 0.10017210640924488
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 32,
+              "ring": 0,
+              "measured_live_radius_m": 0.04993287431026321,
+              "live_radius_m": 0.049932874739170074,
+              "local_tissue_age_y": 33.47000074386597,
+              "mature_bark_fraction": 0.8574828324313836,
+              "bump_distance_m": 0.0011103193784888386,
+              "bump_strength": 0.3400951930807874
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 32,
+              "ring": 9,
+              "measured_live_radius_m": 0.01958191894531432,
+              "live_radius_m": 0.019581932574510574,
+              "local_tissue_age_y": 32.17000079154968,
+              "mature_bark_fraction": 0.11435650768003001,
+              "bump_distance_m": 0.0003039632134207628,
+              "bump_strength": 0.13201982215040842
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 32,
+              "ring": 18,
+              "measured_live_radius_m": 0.004011648776018835,
+              "live_radius_m": 0.00401165708899498,
+              "local_tissue_age_y": 30.8700008392334,
+              "mature_bark_fraction": 0.0,
+              "bump_distance_m": 8.02331417798996e-05,
+              "bump_strength": 0.1
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 438,
+              "ring": 0,
+              "measured_live_radius_m": 0.056252038242462,
+              "live_radius_m": 0.05625203251838684,
+              "local_tissue_age_y": 29.420000553131104,
+              "mature_bark_fraction": 0.9585349513487609,
+              "bump_distance_m": 0.0013595986949543682,
+              "bump_strength": 0.3683897863776531
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 438,
+              "ring": 4,
+              "measured_live_radius_m": 0.048724915662950306,
+              "live_radius_m": 0.04872491583228111,
+              "local_tissue_age_y": 29.09428644180298,
+              "mature_bark_fraction": 0.8328746649621832,
+              "bump_distance_m": 0.0010613387925386315,
+              "bump_strength": 0.33320490618941134
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 438,
+              "ring": 7,
+              "measured_live_radius_m": 0.0436313763652641,
+              "live_radius_m": 0.04363137111067772,
+              "local_tissue_age_y": 28.850000858306885,
+              "mature_bark_fraction": 0.7153016797715953,
+              "bump_distance_m": 0.0008599553558190939,
+              "bump_strength": 0.3002844703360467
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 446,
+              "ring": 0,
+              "measured_live_radius_m": 0.0436313783466761,
+              "live_radius_m": 0.04363137111067772,
+              "local_tissue_age_y": 28.850000858306885,
+              "mature_bark_fraction": 0.7153016797715953,
+              "bump_distance_m": 0.0008599553558190939,
+              "bump_strength": 0.3002844703360467
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 446,
+              "ring": 4,
+              "measured_live_radius_m": 0.05030022982707034,
+              "live_radius_m": 0.0503002293407917,
+              "local_tissue_age_y": 25.99428653717041,
+              "mature_bark_fraction": 0.8646711057570524,
+              "bump_distance_m": 0.0011252209634864175,
+              "bump_strength": 0.3421079096119747
+            },
+            {
+              "kind": "actual_existing_support",
+              "axis": 446,
+              "ring": 7,
+              "measured_live_radius_m": 0.04250039336623153,
+              "live_radius_m": 0.042500391602516174,
+              "local_tissue_age_y": 25.750000953674316,
+              "mature_bark_fraction": 0.6867958633138179,
+              "bump_distance_m": 0.0008174244868177667,
+              "bump_strength": 0.292302841727869
+            },
+            {
+              "kind": "actual_linked_twig",
+              "owner": 39,
+              "site": 0,
+              "measured_live_radius_m": 0.0017174826986422894,
+              "live_radius_m": 0.001717482767618836,
+              "local_tissue_age_y": 31.323880434036255,
+              "mature_bark_fraction": 0.0,
+              "bump_distance_m": 3.434965535237672e-05,
+              "bump_strength": 0.1
+            }
+          ],
+          "scope": "Actual evaluated native geometric radius, source scalar maturity graph; visual acceptance separately required."
+        }
+      },
+      {
+        "frame": 506,
+        "age": 34.20000076293945,
+        "day": 253.0,
+        "visible_ribbons": 0
+      },
+      {
+        "frame": 593,
+        "age": 34.20000076293945,
+        "day": 307.0,
+        "visible_ribbons": 0
+      },
+      {
+        "frame": 672,
+        "age": 34.20000076293945,
+        "day": 357.0,
+        "visible_ribbons": 0
+      },
+      {
+        "frame": 696,
+        "age": 34.20000076293945,
+        "day": 365.0,
+        "visible_ribbons": 0
+      }
+    ],
+    "limits": "One source-rooted replacement shaft per proximal axis, no separate outer sleeve; same pigment field and matched continuation rings. Trunk/branch surfaces overlap, not a Boolean-fused crown; optical seam acceptance requires native close views."
+  },
+  "film_and_visuals": "NOT RENDERED; this receipt only verifies reopened native author source and support continuity.",
+  "actual_old_D7_base_nonjuvenile_fields_exact": true
+}

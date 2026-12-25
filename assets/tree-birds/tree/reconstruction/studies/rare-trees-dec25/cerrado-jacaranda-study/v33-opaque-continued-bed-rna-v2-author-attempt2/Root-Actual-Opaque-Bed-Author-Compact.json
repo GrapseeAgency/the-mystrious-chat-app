@@ -1,0 +1,558 @@
+{
+  "scope": "Compact actual native author receipt for opaque continued bed; original full actual author JSON preserved local. No native independent optical or remote binary claim.",
+  "actual_native_master_sha256": "8a8dc71a0e8999d63f51508cf417ec36f250c323698573eb4fc7f27aac34751f",
+  "actual_native_bytes": 79370978,
+  "actual_full_local_author_sha256": "132d021ae664bb39743e3af04f2f40513d792909c2b1ffc23df7a330a9f857cf",
+  "actual_full_local_author_bytes": 1829118,
+  "existing_actor_counts": {
+    "stable_axis_history": 802,
+    "leaf_anchor_witnesses": 6128,
+    "flower_anchor_witnesses": 2644,
+    "fruit_anchor_witnesses": 320
+  },
+  "local_opaque_continued_ground_study": {
+    "scope": "Separate native ground-presentation study only, not tree geometry, phenology, camera change, native optical acceptance or app completion. Real original bed and all original relief keys/actions remain in place. Additive exterior annulus and copied opaque object-level material override, no transparency or actor hiding.",
+    "source_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+    "source_author_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+    "source_identity_sha256": "e6b1ae41a5511a1fafea5f6e7497a782f92fd452719c91d265d4080e91d99a85",
+    "source_stock_leaf_wood_sha256": "e11b78772eca8fa5cf9123976f39f13835081a813890284ad5b38026d1beb03e",
+    "source_fixed_native_camera_plan_sha256": "f98517f3c2ec68f1035cae77b42eec41c2dce755cbc6ffd939d61a89e567b981",
+    "source_kernel_sha256": "1356b46e9c5c16e626597416cba23632ad068fe4fe7eb33a91ea9a92af449798",
+    "source_actual_pure_proof_sha256": "b8388435440b8b2c5b025e81e127f0351c15d475e3619fd66ced60408387eac4",
+    "actual_original_scene_actors": 9914,
+    "actual_existing_actors_unchanged_except_one_material_override": true,
+    "actual_added_exterior_actor": "Jacaranda V33 \u2022 separate opaque exterior loam annulus",
+    "actual_scene_objects_after": 9915,
+    "actual_original_ground_mesh_and_two_relative_keys_ptrs_and_payloads_exact": true,
+    "actual_source_5_key_native_pressure_action_exact": true,
+    "actual_current_evaluated_native_ground_positions_exact": true,
+    "actual_original_ground_material_node_graph_byte_value_links_exact": true,
+    "actual_original_source_world_camera_and_action_curves_exact": true,
+    "actual_original_source_other_actor_data_parent_action_refs_exact": true,
+    "actual_original_hidden_floor_flags_exact": true,
+    "actual_original_all_source_cameras_unchanged": true,
+    "actual_new_source_geometry": {
+      "scope": "Exact source-ground-only opaque continuation geometric candidate. Every original stored soil vertex, original face/corner/offset, original edge and smooth flag retained, no added local ground or overlapping cap. Only exterior same-plane rings added. Source support surfaces unchanged. Camera rays on the exterior reference plane, not actual optical or whole-landscape acceptance.",
+      "original_geometry": {
+        "vertices": 3937,
+        "faces": 3936,
+        "edges": 7872,
+        "boundary_edges": 96,
+        "oriented_connected_disk_euler_characteristic": 1,
+        "minimum_positive_projected_triangle_area_m2": 0.0008371597057945657,
+        "actual_total_projected_area_m2": 1519.4454951682508
+      },
+      "virtual_coincident_seam_union_geometry": {
+        "vertices": 4321,
+        "faces": 4320,
+        "edges": 8640,
+        "boundary_edges": 96,
+        "oriented_connected_disk_euler_characteristic": 1,
+        "minimum_positive_projected_triangle_area_m2": 0.0008371597057945657,
+        "actual_total_projected_area_m2": 24311.127922692023
+      },
+      "actual_candidate_separate_exterior_annulus_geometry": {
+        "vertices": 480,
+        "faces": 384,
+        "edges": 864,
+        "boundary_edges": 192,
+        "oriented_connected_disk_euler_characteristic": 0,
+        "minimum_positive_projected_triangle_area_m2": 7.913775711448579,
+        "actual_total_projected_area_m2": 22791.68242752377
+      },
+      "original_vertex_sha256": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7",
+      "original_edge_vertices_sha256": "f4cf37504d3bfe1fb826ccf1151d0568644b1619b09ae2521140c8e6eda29ec5",
+      "original_corner_vertices_sha256": "85f8b3a2b622ef99b23fd6b9e01b65a684b1c76220586e1cb84ea9130fb265e6",
+      "original_face_offsets_sha256": "c4bad8c171119baeab00f3c5c56862ebf471afff61d8dac8d76d7501d901f345",
+      "original_smooth_face_sha256": "f2ef4e3b27290e2e4b7ffa97d1e9d6fbfff517ff3111dd6d71e270839387615d",
+      "virtual_union_vertex_sha256": "24070eab46c32309c23f7e1eba1c5bf80ab8e086ac9b72cb68665d7002325ef7",
+      "virtual_union_edge_vertices_in_original_plus_appended_order_sha256": "9936aad53b51d4058679be886bdcd38d9af83ab47e77e192440bf1e1aa85d0af",
+      "virtual_union_corner_vertices_sha256": "0f0d57bf6e9830b7ba6006a54ae1fcc980b7ce60e39c6ad36734578ff79a0bd3",
+      "virtual_union_face_offsets_sha256": "81b6bf727c25dd1d1bc3274c5f478311c8141990bfe3d129e8116ca67f5da2e2",
+      "virtual_union_smooth_face_sha256": "4819cb9cec9a1ac09d55577b2e39fa635ab3438bd49e5120fbfd58b541277a54",
+      "actual_separate_annulus_vertex_sha256": "0a7f719aa298ceeb8b1cc728a729c0788bebefdb2e2a2c8ea8f986123b09a42e",
+      "actual_separate_annulus_corner_vertices_sha256": "f1109e349e332af3ea638af27635e02cfefd65066822a92c53fa70d494f30559",
+      "actual_separate_annulus_face_offsets_sha256": "dd2be2c5cc7855193043dbd39e42d8ef85392d9ab90493ee72b925dd99dd4737",
+      "actual_separate_annulus_smooth_face_sha256": "5cf4c99653bf7b21460a25273680c8992f5b25adba052ba176464ab1bd8ec3e2",
+      "source_original_basis_positions_sha256": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7",
+      "source_original_animated_pressure_key_positions_sha256": "812a60fbb9e1d6cbfd99c8395fc649464b2793728eb3a53a43609782f4351b1f",
+      "actual_exact_seam_positions_sha256": "75debe7314647421758d8a16d6503920a9cf4f01579622c8a50eb2d934cbd4e5",
+      "actual_original_two_pressure_key_outer_ring_byte_equal": true,
+      "all_original_vertices_faces_edges_and_smooth_flags_exact": true,
+      "all_existing_root_contact_surfaces_exact": true,
+      "existing_bed_mesh_and_shape_key_action_never_replaced": true,
+      "outer_original_boundary_vertex_count": 96,
+      "original_outer_radius_m": 21.999999977511056,
+      "original_outer_height_m": -0.012000000104308128,
+      "appended_ring_radii_m": [
+        33.0,
+        49.0,
+        73.0,
+        88.0
+      ],
+      "appended_vertices": 384,
+      "appended_faces": 384,
+      "appended_edges": 768,
+      "minimum_actual_candidate_boundary_margin_m": 16.42164106834166,
+      "actual_max_source_flat_plane_ray_hit_radius_m": 71.56092945154664,
+      "source_ray_samples": 7569,
+      "source_full_frame_ground_plane_hit_at_every_sample": true
+    },
+    "actual_new_opaque_material": {
+      "scope": "Source-anchored material proposal: actual copied Principled remains the sole active surface, alpha1 and transmission0; old radial Transparent closure no longer feeds output. Existing Object coordinate noise/ramp/bump preserved, no bounding-box Generated-coordinate remapping. Only outer-distance pigment and bump attenuation. Near root material branch exact for r<=5.5m; source always opaque. Artistic distance color approximation, not actual atmospheric transport or rendered comparison.",
+      "source_linear_soil_ramp_colors": [
+        [
+          0.23800000548362732,
+          0.10599999874830246,
+          0.04100000113248825,
+          1.0
+        ],
+        [
+          0.4339999854564667,
+          0.22300000488758087,
+          0.08299999684095383,
+          1.0
+        ]
+      ],
+      "actual_world_sky_linear_rgba": [
+        0.4399999976158142,
+        0.550000011920929,
+        0.6800000071525574,
+        1.0
+      ],
+      "actual_source_mean_soil_linear_RGB": [
+        0.335999995470047,
+        0.16450000181794167,
+        0.06199999898672104
+      ],
+      "proposed_far_opaque_tint_linear_RGBA": [
+        0.230394650620804,
+        0.28799332107861375,
+        0.356064465724958,
+        1.0
+      ],
+      "distance_guard_world_radial_m": [
+        5.5,
+        13.0
+      ],
+      "distance_haze_camera_m": [
+        25.0,
+        92.0
+      ],
+      "maximum_far_color_mix": 0.62,
+      "far_bump_strength_at_max_mix": 0.16119,
+      "source_local_bump_strength": 0.27,
+      "original_near_color_bump_exact_at_all_tested_r_le_5_5": true,
+      "source_texture_coordinates": "Texture Coordinate.Object, same existing ground object",
+      "target_surface_active": "Original copied Principled BSDF directly into Material Output Surface",
+      "target_surface_alpha": 1.0,
+      "target_surface_transmission_weight": 0.0,
+      "explicit_no_transparent_surface_shader": true,
+      "sampled_guard_values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.27
+        ],
+        [
+          0.0,
+          20.0,
+          0.0,
+          0.27
+        ],
+        [
+          0.0,
+          25.0,
+          0.0,
+          0.27
+        ],
+        [
+          0.0,
+          40.0,
+          0.0,
+          0.27
+        ],
+        [
+          0.0,
+          60.0,
+          0.0,
+          0.27
+        ],
+        [
+          0.0,
+          92.0,
+          0.0,
+          0.27
+        ],
+        [
+          0.0,
+          130.0,
+          0.0,
+          0.27
+        ],
+        [
+          2.0,
+          0.0,
+          0.0,
+          0.27
+        ],
+        [
+          2.0,
+          20.0,
+          0.0,
+          0.27
+        ],
+        [
+          2.0,
+          25.0,
+          0.0,
+          0.27
+        ],
+        [
+          2.0,
+          40.0,
+          0.0,
+          0.27
+        ],
+        [
+          2.0,
+          60.0,
+          0.0,
+          0.27
+        ],
+        [
+          2.0,
+          92.0,
+          0.0,
+          0.27
+        ],
+        [
+          2.0,
+          130.0,
+          0.0,
+          0.27
+        ],
+        [
+          4.0,
+          0.0,
+          0.0,
+          0.27
+        ],
+        [
+          4.0,
+          20.0,
+          0.0,
+          0.27
+        ],
+        [
+          4.0,
+          25.0,
+          0.0,
+          0.27
+        ],
+        [
+          4.0,
+          40.0,
+          0.0,
+          0.27
+        ],
+        [
+          4.0,
+          60.0,
+          0.0,
+          0.27
+        ],
+        [
+          4.0,
+          92.0,
+          0.0,
+          0.27
+        ],
+        [
+          4.0,
+          130.0,
+          0.0,
+          0.27
+        ],
+        [
+          5.5,
+          0.0,
+          0.0,
+          0.27
+        ],
+        [
+          5.5,
+          20.0,
+          0.0,
+          0.27
+        ],
+        [
+          5.5,
+          25.0,
+          0.0,
+          0.27
+        ],
+        [
+          5.5,
+          40.0,
+          0.0,
+          0.27
+        ],
+        [
+          5.5,
+          60.0,
+          0.0,
+          0.27
+        ],
+        [
+          5.5,
+          92.0,
+          0.0,
+          0.27
+        ],
+        [
+          5.5,
+          130.0,
+          0.0,
+          0.27
+        ],
+        [
+          8.0,
+          0.0,
+          0.0,
+          0.27
+        ],
+        [
+          8.0,
+          20.0,
+          0.0,
+          0.27
+        ],
+        [
+          8.0,
+          25.0,
+          0.0,
+          0.27
+        ],
+        [
+          8.0,
+          40.0,
+          0.020562702194086374,
+          0.2663912457649379
+        ],
+        [
+          8.0,
+          60.0,
+          0.08576477282900612,
+          0.25494828236850947
+        ],
+        [
+          8.0,
+          92.0,
+          0.16074074074074074,
+          0.24179
+        ],
+        [
+          8.0,
+          130.0,
+          0.16074074074074074,
+          0.24179
+        ],
+        [
+          13.0,
+          0.0,
+          0.0,
+          0.27
+        ],
+        [
+          13.0,
+          20.0,
+          0.0,
+          0.27
+        ],
+        [
+          13.0,
+          25.0,
+          0.0,
+          0.27
+        ],
+        [
+          13.0,
+          40.0,
+          0.07931327989147602,
+          0.25608051937904597
+        ],
+        [
+          13.0,
+          60.0,
+          0.3308069809118807,
+          0.21194337484996495
+        ],
+        [
+          13.0,
+          92.0,
+          0.62,
+          0.16119
+        ],
+        [
+          13.0,
+          130.0,
+          0.62,
+          0.16119
+        ],
+        [
+          22.0,
+          0.0,
+          0.0,
+          0.27
+        ],
+        [
+          22.0,
+          20.0,
+          0.0,
+          0.27
+        ],
+        [
+          22.0,
+          25.0,
+          0.0,
+          0.27
+        ],
+        [
+          22.0,
+          40.0,
+          0.07931327989147602,
+          0.25608051937904597
+        ],
+        [
+          22.0,
+          60.0,
+          0.3308069809118807,
+          0.21194337484996495
+        ],
+        [
+          22.0,
+          92.0,
+          0.62,
+          0.16119
+        ],
+        [
+          22.0,
+          130.0,
+          0.62,
+          0.16119
+        ],
+        [
+          40.0,
+          0.0,
+          0.0,
+          0.27
+        ],
+        [
+          40.0,
+          20.0,
+          0.0,
+          0.27
+        ],
+        [
+          40.0,
+          25.0,
+          0.0,
+          0.27
+        ],
+        [
+          40.0,
+          40.0,
+          0.07931327989147602,
+          0.25608051937904597
+        ],
+        [
+          40.0,
+          60.0,
+          0.3308069809118807,
+          0.21194337484996495
+        ],
+        [
+          40.0,
+          92.0,
+          0.62,
+          0.16119
+        ],
+        [
+          40.0,
+          130.0,
+          0.62,
+          0.16119
+        ],
+        [
+          90.0,
+          0.0,
+          0.0,
+          0.27
+        ],
+        [
+          90.0,
+          20.0,
+          0.0,
+          0.27
+        ],
+        [
+          90.0,
+          25.0,
+          0.0,
+          0.27
+        ],
+        [
+          90.0,
+          40.0,
+          0.07931327989147602,
+          0.25608051937904597
+        ],
+        [
+          90.0,
+          60.0,
+          0.3308069809118807,
+          0.21194337484996495
+        ],
+        [
+          90.0,
+          92.0,
+          0.62,
+          0.16119
+        ],
+        [
+          90.0,
+          130.0,
+          0.62,
+          0.16119
+        ]
+      ]
+    },
+    "actual_new_active_surface_nodes": [
+      "Bump",
+      "Color Ramp",
+      "Distant micro-normal attenuation",
+      "Geometry",
+      "Ground distance times root-safe mask",
+      "Material Output",
+      "Noise Texture",
+      "Noise Texture.001",
+      "Opaque distant ground view distance",
+      "Opaque mineral color to distant soft neutral soil",
+      "Opaque soil distance contrast",
+      "Original local bump times distance contrast",
+      "Preserve old native near ground",
+      "Principled BSDF",
+      "Retain local soil relief strength",
+      "Texture Coordinate",
+      "Vector Math",
+      "Vector Math.001",
+      "Vector Math.002"
+    ],
+    "actual_original_bed_and_new_annulus_same_material": true,
+    "actual_all_original_actors_retained": true,
+    "actual_zero_source_actor_omissions": true,
+    "actual_authoring_no_render": true
+  }
+}
