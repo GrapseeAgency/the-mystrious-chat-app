@@ -1,0 +1,102 @@
+{
+  "actualNestedLeafSourceVariants": [
+    {
+      "actualOriginalBladeIndexSubset": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "actualPreviousRealLaminarGeometryAltAndTintSubset": true,
+      "retainedBlades": 10,
+      "sourceFaces": 612,
+      "sourceVertices": 795
+    },
+    {
+      "actualOriginalBladeIndexSubset": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9
+      ],
+      "actualPreviousRealLaminarGeometryAltAndTintSubset": true,
+      "retainedBlades": 8,
+      "sourceFaces": 492,
+      "sourceVertices": 639
+    },
+    {
+      "actualOriginalBladeIndexSubset": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        9
+      ],
+      "actualPreviousRealLaminarGeometryAltAndTintSubset": true,
+      "retainedBlades": 6,
+      "sourceFaces": 372,
+      "sourceVertices": 483
+    },
+    {
+      "actualOriginalBladeIndexSubset": [
+        3,
+        4,
+        6,
+        9
+      ],
+      "actualPreviousRealLaminarGeometryAltAndTintSubset": true,
+      "retainedBlades": 4,
+      "sourceFaces": 252,
+      "sourceVertices": 327
+    },
+    {
+      "actualOriginalBladeIndexSubset": [
+        3,
+        6
+      ],
+      "actualPreviousRealLaminarGeometryAltAndTintSubset": true,
+      "retainedBlades": 2,
+      "sourceFaces": 132,
+      "sourceVertices": 171
+    },
+    {
+      "actualOriginalBladeIndexSubset": [
+        6
+      ],
+      "actualPreviousRealLaminarGeometryAltAndTintSubset": true,
+      "retainedBlades": 1,
+      "sourceFaces": 72,
+      "sourceVertices": 93
+    }
+  ],
+  "actualOldFullJuvenileMeshExact": true,
+  "actualSourceF267SelectiveJuvenileWitness": {
+    "actualSelectedStageCounts": {
+      "1": 3086,
+      "2": 40
+    },
+    "newNominalAreaM2": 8.824516255886866,
+    "newRealSurvivingBlades": 3166,
+    "newSubsetPointCount": 3126,
+    "newSurvivingDimScaleOnsetsIdentical": true,
+    "oldNominalAreaM2": 1.7190903807637952,
+    "oldPartialMedianDemiseScale": 0.05971618104705552,
+    "oldVisibleTrueBlades": 31000
+  },
+  "kind": "Exact old source juvenile donor and new subset source geometry proof, not Blender/native optical",
+  "limits": [
+    "No new old-source young spray station or physical dimensions. Actual full-size survivor mesh source is the old donor shape (including existing nursery fold). Old temporary fine spray support ends at unchanged old actor end; old detached representatives not yet one-to-one with every discarded blade. The newly added fixed individual juvenile leaves have true independent release anchor."
+  ],
+  "sourceIndividualEarlyLeafFrozenDeckProofSHA256": "71db944335363d93e55596d01e1a2ecbd49a153a56d53d130720e052b9f9e17c"
+}

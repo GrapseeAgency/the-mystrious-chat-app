@@ -1,0 +1,196 @@
+{
+  "scope": "Actual independently stock-verified V3.3 candidate exact same V32 temporary fixed camera projection. Real source bbox and native gate counts only, no actual image or physical leaf detachment. If either source violates margin, review one common widened camera for both, never individually zoom.",
+  "shot": "first-decline",
+  "native_source_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+  "actual_author_receipt_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+  "actual_neutral_identity_sha256": "e6b1ae41a5511a1fafea5f6e7497a782f92fd452719c91d265d4080e91d99a85",
+  "actual_native_stock_leaf_wood_sha256": "e11b78772eca8fa5cf9123976f39f13835081a813890284ad5b38026d1beb03e",
+  "actual_pure_trajectory_sha256": "4cb3eccdebafd449a58d97488a0f78b4c1d695f491ed0c3f10711bb5c8ca0f35",
+  "actual_baseline_source_sha256": "f3a86df2129fc18ffa45463e61b7c95bf28f3c7fdf7c76ab6f956aba8a9fea7d",
+  "actual_baseline_fixed_camera_plan_sha256": "964514e02f1815bbb264c5c7f87dbed8bbe0516b9008ae1a12b48336c03e6ef2",
+  "exact_original_fixed_camera_helper_sha256": "5d38d54242ce37b6f233713a71ae6b9cdbc541ae52aafffc3536218e7e91e420",
+  "source_dates": [
+    451,
+    462,
+    474
+  ],
+  "original_fixed_camera": {
+    "original_native_profile_camera": "01 | Portrait from seedling through standing seasons",
+    "frozen_original_source_date": 451,
+    "matrix_world": [
+      [
+        0.9975589513778687,
+        0.011006086133420467,
+        -0.06895633041858673,
+        -1.8712749481201172
+      ],
+      [
+        -0.06982915103435516,
+        0.15722975134849548,
+        -0.9850901961326599,
+        -19.701805114746094
+      ],
+      [
+        -4.737978898106121e-10,
+        0.9875007271766663,
+        0.15761449933052063,
+        7.267159938812256
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_type": "ORTHO",
+    "ortho_scale_m": 14.018805503845215,
+    "shift_x": 0.0,
+    "shift_y": 0.0,
+    "clip_start_m": 0.004000000189989805,
+    "clip_end_m": 450.0,
+    "sensor_fit": "AUTO",
+    "sensor_width": 36.0,
+    "sensor_height": 24.0,
+    "dof": false,
+    "portrait_dimensions": [
+      360,
+      612
+    ],
+    "native_original_camera_local_frame_bounds": [
+      -4.123178482055664,
+      4.123178482055664,
+      -7.009402751922607,
+      7.009402751922607
+    ]
+  },
+  "fixed_camera": {
+    "original_native_profile_camera": "01 | Portrait from seedling through standing seasons",
+    "frozen_original_source_date": 451,
+    "matrix_world": [
+      [
+        0.9975589513778687,
+        0.011006086133420467,
+        -0.06895633041858673,
+        -1.8712749481201172
+      ],
+      [
+        -0.06982915103435516,
+        0.15722975134849548,
+        -0.9850901961326599,
+        -19.701805114746094
+      ],
+      [
+        -4.737978898106121e-10,
+        0.9875007271766663,
+        0.15761449933052063,
+        7.267159938812256
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_type": "ORTHO",
+    "ortho_scale_m": 14.369275641441345,
+    "shift_x": 0.0,
+    "shift_y": 0.0,
+    "clip_start_m": 0.004000000189989805,
+    "clip_end_m": 450.0,
+    "sensor_fit": "AUTO",
+    "sensor_width": 36.0,
+    "sensor_height": 24.0,
+    "dof": false,
+    "portrait_dimensions": [
+      360,
+      612
+    ],
+    "native_original_camera_local_frame_bounds": [
+      -4.226257801055908,
+      4.226257801055908,
+      -7.184638023376465,
+      7.184638023376465
+    ]
+  },
+  "actual_native_bbox_visibility_witnesses": {
+    "451": {
+      "actual_native_nonzero_visible_actor_counts": {
+        "wood": 802,
+        "leaf": 5539,
+        "bloom": 14
+      },
+      "actual_hidden_gate_count": 1830,
+      "conservative_actual_visible_native_mesh_bbox_projected_bounds": [
+        0.0423875894853937,
+        0.9482357316564632,
+        0.2005312498253145,
+        0.8316187010590027
+      ],
+      "conservative_actual_actor_bbox_outside_count": {}
+    },
+    "462": {
+      "actual_native_nonzero_visible_actor_counts": {
+        "wood": 802,
+        "leaf": 6085,
+        "bloom": 1145
+      },
+      "actual_hidden_gate_count": 524,
+      "conservative_actual_visible_native_mesh_bbox_projected_bounds": [
+        0.043602042803008986,
+        0.945832640028426,
+        0.2005312323316042,
+        0.8320968666722856
+      ],
+      "conservative_actual_actor_bbox_outside_count": {}
+    },
+    "474": {
+      "actual_native_nonzero_visible_actor_counts": {
+        "wood": 802,
+        "leaf": 6083,
+        "bloom": 2483
+      },
+      "actual_hidden_gate_count": 365,
+      "conservative_actual_visible_native_mesh_bbox_projected_bounds": [
+        0.04432769736948278,
+        0.9453198057527855,
+        0.20053120665271384,
+        0.8310239450984113
+      ],
+      "conservative_actual_actor_bbox_outside_count": {}
+    }
+  },
+  "actual_candidate_fixed_projection_union": [
+    0.0423875894853937,
+    0.9482357316564632,
+    0.20053120665271384,
+    0.8320968666722856
+  ],
+  "actual_joint_baseline_candidate_fixed_projection_union": [
+    0.0423875894853937,
+    0.9482357316564632,
+    0.20053120665271384,
+    0.8320968666722856
+  ],
+  "actual_common_whole_plant_bbox_with_margin": true,
+  "common_wider_camera_review_required": false,
+  "actual_source_visibility_comparison": {
+    "451": {
+      "original_V32_native_nonzero_visible_leaf_actors": 5539,
+      "gradual_V33_native_nonzero_visible_leaf_actors": 5539,
+      "all_original_nonleaf_visible_actor_counts_equal": true
+    },
+    "462": {
+      "original_V32_native_nonzero_visible_leaf_actors": 3827,
+      "gradual_V33_native_nonzero_visible_leaf_actors": 6085,
+      "all_original_nonleaf_visible_actor_counts_equal": true
+    },
+    "474": {
+      "original_V32_native_nonzero_visible_leaf_actors": 6077,
+      "gradual_V33_native_nonzero_visible_leaf_actors": 6083,
+      "all_original_nonleaf_visible_actor_counts_equal": true
+    }
+  },
+  "original_source_camera_preserved": true
+}

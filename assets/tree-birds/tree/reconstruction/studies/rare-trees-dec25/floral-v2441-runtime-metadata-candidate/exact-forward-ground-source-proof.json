@@ -1,0 +1,211 @@
+{
+  "scope": "Pure deterministic existing source replay, Blender float32 storage/Vector approximation and current strict inverse verifier. No native Blender launch, geometry writes, native output or visual claim.",
+  "source_floor_sha256": "8b96c9e8e941c88fda34c1bed02c479cf109e036507cca309468f6a3d3177cf5",
+  "source_current_verifier_sha256": "35d9cb3e5b4bcbd2e06e25770e65d1dbf0e04b4926f46fdf1ba2f0b6a3e4fc47",
+  "source_new_exact_forward_helper_sha256": "eeffb910a8cd5dc53327a2138c6fda284713b97512a8b6823a6e11cda3376bc9",
+  "species": [
+    {
+      "species": "camellia-japonica",
+      "source_old_field_blades": 10663,
+      "source_existing_near_curved": 663,
+      "source_old_local_curved": 255,
+      "source_total_grass": 10918,
+      "exact_forward_source_vertices": 60098,
+      "exact_forward_source_faces": 24590,
+      "exact_forward_source_topology_source_parameters_and_materials": true,
+      "exact_forward_source_float32_coordinates": true,
+      "strict_existing_inverse_geometry_threshold_m": 8e-06,
+      "strict_existing_base_grade_threshold_m": 5e-06,
+      "simulated_float32_inverse_geometry_max_error_m": 5.741879739185474e-06,
+      "simulated_float32_inverse_grade_max_error_m": 2.8016932496210956e-08,
+      "predicted_strict_inverse_failure_count": 0,
+      "worst": {
+        "blade_id": 9472,
+        "near": false,
+        "source_base_m": [
+          4.247625284310217,
+          -4.548837707844603
+        ],
+        "source_phi_rad": 3.966872647082801,
+        "native_inverse_phi_rad": 3.966756810030388,
+        "source_width_m": 0.00430832453036494,
+        "source_length_m": 0.0935745675455306,
+        "geometry_error_m": 5.741879739185474e-06,
+        "source_ground_error_m": 8.857308941845332e-09
+      },
+      "first_10_predicted_failures": []
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "source_old_field_blades": 10702,
+      "source_existing_near_curved": 843,
+      "source_old_local_curved": 228,
+      "source_total_grass": 10930,
+      "exact_forward_source_vertices": 61076,
+      "exact_forward_source_faces": 25073,
+      "exact_forward_source_topology_source_parameters_and_materials": true,
+      "exact_forward_source_float32_coordinates": true,
+      "strict_existing_inverse_geometry_threshold_m": 8e-06,
+      "strict_existing_base_grade_threshold_m": 5e-06,
+      "simulated_float32_inverse_geometry_max_error_m": 1.275079964528102e-05,
+      "simulated_float32_inverse_grade_max_error_m": 4.749949122917485e-08,
+      "predicted_strict_inverse_failure_count": 19,
+      "worst": {
+        "blade_id": 9262,
+        "near": false,
+        "source_base_m": [
+          8.745594433735002,
+          -0.0636037776116343
+        ],
+        "source_phi_rad": 2.893496049429753,
+        "native_inverse_phi_rad": 2.8933104629353146,
+        "source_width_m": 0.004361855935083309,
+        "source_length_m": 0.1325881512558376,
+        "geometry_error_m": 1.275079964528102e-05,
+        "source_ground_error_m": 3.3583874958775795e-08
+      },
+      "first_10_predicted_failures": [
+        {
+          "blade_id": 946,
+          "near": false,
+          "source_base_m": [
+            -8.396128102085541,
+            -3.5072707063470974
+          ],
+          "source_phi_rad": 3.3975888733042554,
+          "native_inverse_phi_rad": 3.3974547702733857,
+          "source_width_m": 0.007024123109921374,
+          "source_length_m": 0.13028621570638615,
+          "geometry_error_m": 8.792442757885825e-06,
+          "source_ground_error_m": 2.2177356652497426e-09
+        },
+        {
+          "blade_id": 1027,
+          "near": false,
+          "source_base_m": [
+            5.665065151480878,
+            -5.395810208632361
+          ],
+          "source_phi_rad": 0.7938690080631663,
+          "native_inverse_phi_rad": 0.7937364506901554,
+          "source_width_m": 0.004367183059737765,
+          "source_length_m": 0.11727813559298007,
+          "geometry_error_m": 8.092194914091653e-06,
+          "source_ground_error_m": 1.0071310591053262e-08
+        },
+        {
+          "blade_id": 2467,
+          "near": false,
+          "source_base_m": [
+            8.628234896842788,
+            3.069030082863624
+          ],
+          "source_phi_rad": 3.5215613232173415,
+          "native_inverse_phi_rad": 3.5214432930912274,
+          "source_width_m": 0.00594188058665639,
+          "source_length_m": 0.13259816313478892,
+          "geometry_error_m": 8.317357798820691e-06,
+          "source_ground_error_m": 2.2154957278475162e-09
+        },
+        {
+          "blade_id": 2469,
+          "near": false,
+          "source_base_m": [
+            8.611899666918504,
+            3.0321140593295026
+          ],
+          "source_phi_rad": 3.3031220267485844,
+          "native_inverse_phi_rad": 3.302975690097085,
+          "source_width_m": 0.004142692130707043,
+          "source_length_m": 0.13429569931192917,
+          "geometry_error_m": 9.959506308653556e-06,
+          "source_ground_error_m": 7.2354520395945254e-09
+        },
+        {
+          "blade_id": 5518,
+          "near": false,
+          "source_base_m": [
+            9.009208928964181,
+            -4.768392122634937
+          ],
+          "source_phi_rad": 0.805589387971142,
+          "native_inverse_phi_rad": 0.8057265302229468,
+          "source_width_m": 0.006435501869182049,
+          "source_length_m": 0.12646247809305886,
+          "geometry_error_m": 9.109961116095924e-06,
+          "source_ground_error_m": 8.90196341640781e-09
+        },
+        {
+          "blade_id": 8477,
+          "near": false,
+          "source_base_m": [
+            -5.349431875855424,
+            8.556656588261879
+          ],
+          "source_phi_rad": 1.0433621042715338,
+          "native_inverse_phi_rad": 1.0435140004692642,
+          "source_width_m": 0.004419767413317987,
+          "source_length_m": 0.13716196362417252,
+          "geometry_error_m": 1.0715582396623722e-05,
+          "source_ground_error_m": 5.5931118903007615e-09
+        },
+        {
+          "blade_id": 8508,
+          "near": false,
+          "source_base_m": [
+            -8.697339844262958,
+            5.68786106355703
+          ],
+          "source_phi_rad": 2.6403442094122593,
+          "native_inverse_phi_rad": 2.6402194455760677,
+          "source_width_m": 0.005258159685347647,
+          "source_length_m": 0.13035494770292103,
+          "geometry_error_m": 8.106231689453125e-06,
+          "source_ground_error_m": 1.726896022014035e-08
+        },
+        {
+          "blade_id": 8735,
+          "near": false,
+          "source_base_m": [
+            3.364492632058109,
+            -8.05429722623359
+          ],
+          "source_phi_rad": 5.224644224273109,
+          "native_inverse_phi_rad": 5.224769544689734,
+          "source_width_m": 0.005839152024845635,
+          "source_length_m": 0.13214685383284352,
+          "geometry_error_m": 8.795674679611547e-06,
+          "source_ground_error_m": 5.5560868961190835e-09
+        },
+        {
+          "blade_id": 9014,
+          "near": false,
+          "source_base_m": [
+            9.379123766174198,
+            -2.313453672669408
+          ],
+          "source_phi_rad": 0.012914673678518757,
+          "native_inverse_phi_rad": 0.012712141534932497,
+          "source_width_m": 0.004201522825902438,
+          "source_length_m": 0.08864457880258725,
+          "geometry_error_m": 9.298324584960938e-06,
+          "source_ground_error_m": 3.6545617920769047e-09
+        },
+        {
+          "blade_id": 9046,
+          "near": false,
+          "source_base_m": [
+            8.495251352985534,
+            -1.8207166369774455
+          ],
+          "source_phi_rad": 2.534170256689462,
+          "native_inverse_phi_rad": 2.534052204356235,
+          "source_width_m": 0.0052051286739737655,
+          "source_length_m": 0.130826033251531,
+          "geometry_error_m": 8.011006172376366e-06,
+          "source_ground_error_m": 1.4500799450090085e-09
+        }
+      ]
+    }
+  ]
+}

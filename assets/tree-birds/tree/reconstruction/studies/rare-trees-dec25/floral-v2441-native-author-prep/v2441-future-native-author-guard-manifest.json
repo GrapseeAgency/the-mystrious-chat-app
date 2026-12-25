@@ -1,0 +1,28 @@
+{
+  "scope": "Future root-only exact distinct runtime metadata codec V244.1 native AUTHOR job, one species per separate permit. Prior V244 guard remains held and no native process has been launched. No reopen/render/opaque transfer or native success claim.",
+  "previous_exact_source_guard_sha256": "769d82c335dd24c7d4ebf2d262ec1a973e5eef60ad2f69a67596aba6b483ca89",
+  "source_runtime_worker_and_supervisor_caps_byte_identical": true,
+  "read_only_source_pin_count": 76,
+  "read_only_source_pin_exact": true,
+  "guard": {
+    "bytes": 26578,
+    "sha256": "bbf137271b07c81a5e6fb597eabe7853a39c3555ce8ed6ccbff7bb6b6153d0b6"
+  },
+  "root_only_permits": {
+    "camellia-japonica": "ROOT_COORDINATED_FLORAL_V2441_CAMELLIA_AUTHOR_ONLY",
+    "rhododendron-arboreum": "ROOT_COORDINATED_FLORAL_V2441_RHODODENDRON_AUTHOR_ONLY"
+  },
+  "output_suffix": "native-v2441-limit-surface-author",
+  "state_suffix": "native-v2441-limit-surface-author-state",
+  "native_bounds": {
+    "cpus": 2,
+    "address_space_bytes": 6442450944,
+    "file_cap_bytes": 100663296,
+    "rss_cap_kib": 2867200,
+    "host_floor_kib": 4718592,
+    "initial_host_floor_kib": 6291456,
+    "author_wall_seconds": 240,
+    "blocked_network_syscalls": 21,
+    "socket_eperm_proofs": 3
+  }
+}

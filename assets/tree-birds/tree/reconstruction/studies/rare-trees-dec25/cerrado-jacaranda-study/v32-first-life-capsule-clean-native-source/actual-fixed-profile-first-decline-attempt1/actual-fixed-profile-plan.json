@@ -1,0 +1,198 @@
+{
+  "scope": "Actual native V3.2 conservative projected bounding boxes from original fixed f451 source camera, one common aperture with measured padding. No native rendered frame, no optical realism or app claim. Future candidate must show the same exact camera projection and use same basis.",
+  "shot": "first-decline",
+  "native_source_sha256": "f3a86df2129fc18ffa45463e61b7c95bf28f3c7fdf7c76ab6f956aba8a9fea7d",
+  "actual_author_receipt_sha256": "5b69a6c440b57d015897ec11518b4718c798f8bf2fc5799ddc3141cb6e25678b",
+  "actual_neutral_identity_sha256": "3eb5a98f4387407bf01d5874b012cd6a92d11e8a8b997f39e8fe2ad2228b1658",
+  "actual_stock_leaf_wood_sha256": "cd0df2c940ade0633dda5f7792d4edbf5a86349a95d0d5da6f776f63ec388cc6",
+  "actual_stock_crop_sha256": "4a86fb0b1866e85d19eea55b2ccbb54216043e4c3a64a253a2ce03327387144e",
+  "source_dates": [
+    451,
+    462,
+    474
+  ],
+  "exact_original_fixed_camera_helper_sha256": "5d38d54242ce37b6f233713a71ae6b9cdbc541ae52aafffc3536218e7e91e420",
+  "original_fixed_camera": {
+    "original_native_profile_camera": "01 | Portrait from seedling through standing seasons",
+    "frozen_original_source_date": 451,
+    "matrix_world": [
+      [
+        0.9975589513778687,
+        0.011006086133420467,
+        -0.06895633041858673,
+        -1.8712749481201172
+      ],
+      [
+        -0.06982915103435516,
+        0.15722975134849548,
+        -0.9850901961326599,
+        -19.701805114746094
+      ],
+      [
+        -4.737978898106121e-10,
+        0.9875007271766663,
+        0.15761449933052063,
+        7.267159938812256
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_type": "ORTHO",
+    "ortho_scale_m": 14.018805503845215,
+    "shift_x": 0.0,
+    "shift_y": 0.0,
+    "clip_start_m": 0.004000000189989805,
+    "clip_end_m": 450.0,
+    "sensor_fit": "AUTO",
+    "sensor_width": 36.0,
+    "sensor_height": 24.0,
+    "dof": false,
+    "portrait_dimensions": [
+      360,
+      612
+    ],
+    "native_original_camera_local_frame_bounds": [
+      -4.123178482055664,
+      4.123178482055664,
+      -7.009402751922607,
+      7.009402751922607
+    ]
+  },
+  "fixed_camera": {
+    "original_native_profile_camera": "01 | Portrait from seedling through standing seasons",
+    "frozen_original_source_date": 451,
+    "matrix_world": [
+      [
+        0.9975589513778687,
+        0.011006086133420467,
+        -0.06895633041858673,
+        -1.8712749481201172
+      ],
+      [
+        -0.06982915103435516,
+        0.15722975134849548,
+        -0.9850901961326599,
+        -19.701805114746094
+      ],
+      [
+        -4.737978898106121e-10,
+        0.9875007271766663,
+        0.15761449933052063,
+        7.267159938812256
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_type": "ORTHO",
+    "ortho_scale_m": 14.369275641441345,
+    "shift_x": 0.0,
+    "shift_y": 0.0,
+    "clip_start_m": 0.004000000189989805,
+    "clip_end_m": 450.0,
+    "sensor_fit": "AUTO",
+    "sensor_width": 36.0,
+    "sensor_height": 24.0,
+    "dof": false,
+    "portrait_dimensions": [
+      360,
+      612
+    ],
+    "native_original_camera_local_frame_bounds": [
+      -4.226257801055908,
+      4.226257801055908,
+      -7.184638023376465,
+      7.184638023376465
+    ]
+  },
+  "uniform_common_orthographic_widening_factor": 1.025,
+  "actual_original_projected_source_union": [
+    0.030947295099110338,
+    0.9594416093966112,
+    0.1930444781607925,
+    0.8399091781732348
+  ],
+  "actual_native_bbox_visibility_witnesses": {
+    "451": {
+      "actual_native_nonzero_visible_actor_counts": {
+        "wood": 802,
+        "leaf": 5539,
+        "bloom": 14
+      },
+      "actual_hidden_gate_count": 2299,
+      "conservative_actual_visible_native_mesh_bbox_projected_bounds": [
+        0.030947295099110338,
+        0.9594416093966112,
+        0.19304452241270942,
+        0.8399091781732348
+      ],
+      "conservative_actual_actor_bbox_outside_count": {}
+    },
+    "462": {
+      "actual_native_nonzero_visible_actor_counts": {
+        "wood": 802,
+        "leaf": 3827,
+        "bloom": 1145
+      },
+      "actual_hidden_gate_count": 532,
+      "conservative_actual_visible_native_mesh_bbox_projected_bounds": [
+        0.056663433797771355,
+        0.9166051333915424,
+        0.19304450448165586,
+        0.8334713468096646
+      ],
+      "conservative_actual_actor_bbox_outside_count": {}
+    },
+    "474": {
+      "actual_native_nonzero_visible_actor_counts": {
+        "wood": 802,
+        "leaf": 6077,
+        "bloom": 2483
+      },
+      "actual_hidden_gate_count": 365,
+      "conservative_actual_visible_native_mesh_bbox_projected_bounds": [
+        0.05049164706621526,
+        0.9177024924780117,
+        0.1930444781607925,
+        0.8334154728431692
+      ],
+      "conservative_actual_actor_bbox_outside_count": {}
+    }
+  },
+  "actual_common_fixed_bbox_projected_bounds": {
+    "451": [
+      0.0423875894853937,
+      0.9482357316564632,
+      0.2005312498253145,
+      0.8316187010590027
+    ],
+    "462": [
+      0.06747650613817964,
+      0.9064440463345066,
+      0.2005312323316042,
+      0.8253378901497544
+    ],
+    "474": [
+      0.06145525058651148,
+      0.907514640601446,
+      0.20053120665271384,
+      0.8252833789644672
+    ]
+  },
+  "actual_common_fixed_projection_union": [
+    0.0423875894853937,
+    0.9482357316564632,
+    0.20053120665271384,
+    0.8316187010590027
+  ],
+  "actual_common_whole_plant_bbox_with_margin": true,
+  "no_original_native_scene_camera_modified_or_saved": true,
+  "candidate_future_actual_stock_and_common_view_required": true
+}

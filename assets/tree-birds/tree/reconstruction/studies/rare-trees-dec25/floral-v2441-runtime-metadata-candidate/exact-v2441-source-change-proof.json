@@ -1,0 +1,21 @@
+{
+  "scope": "Source-only exact V244.1 runtime metadata correction and stronger independent forward grass source verification; actual old author geometry block remains byte-identical, no native launch or new native proof; original V244 author guard remains held.",
+  "official_blender_v432_idproperty_array_source": "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/python/generic/idprop_py_api.cc",
+  "official_blender_v432_limit_surface_rna_source": "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/makesrna/intern/rna_modifier.cc",
+  "original_v244_author_sha256": "e5ea3eb24d66acbab55caf78820d3dd76548628881f8b46562fd4f6ad5a6d4de",
+  "new_v2441_author_sha256": "cce1b99b4d7fd9adee415a9c3321f3dba649a009ef26a85da00f4d20f9382ba4",
+  "unchanged_entire_original_geometry_and_animation_source_block_bytes": 38023,
+  "unchanged_entire_original_geometry_and_animation_source_block_sha256": "1d49d384a8ff395a09fc530d424c8cb3a447cc198b0c26a9a57610fb4580c316",
+  "only_local_bark_helper_change_is_native_metadata_scalar_codec": true,
+  "exact_ordered_source_attribute_names": [
+    "V243 actual cambial source reach frame",
+    "V243 actual nonroot living stem mask"
+  ],
+  "canonical_scalar_json": "[\"V243 actual cambial source reach frame\",\"V243 actual nonroot living stem mask\"]",
+  "original_physical_support_track_source_sha256": "2bbf7649b860143172d34b064f556fbe57353c4e2c15d22edc62dd60459f4edf",
+  "original_organ_source_sha256": "eae1283602f4b0ecbd37ddd01d0f1cf4d07dc128902ec58595895e3e5f9f3074",
+  "original_independent_physical_verifier_sha256": "f36abcdb27d7bd74070eb8966da7b93020329b5592ced3cbd0d57a99aab052aa",
+  "new_diagnostic_ground_proof_sha256": "c5c88c4a50cdd5b0fa7c73a5198396b80d4f4ad0d88d0787c49ece3d69f4b8c2",
+  "no_native_api_unsafe_direct_string_array_remaining_in_changed_helper": true,
+  "source_read_only_check": true
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "Actual exact current native stock source geometry/owner and full actor gate proof at one matched rendered source date. No physical pollination or photoreal claim.",
+  "role": "V32",
+  "native_source_sha256": "f3a86df2129fc18ffa45463e61b7c95bf28f3c7fdf7c76ab6f956aba8a9fea7d",
+  "actual_native_source_frame": 474,
+  "actual_fixed_profile_plan_sha256": "964514e02f1815bbb264c5c7f87dbed8bbe0516b9008ae1a12b48336c03e6ef2",
+  "actual_v32_baseline_plan_sha256": "964514e02f1815bbb264c5c7f87dbed8bbe0516b9008ae1a12b48336c03e6ef2",
+  "actual_v33_candidate_plan_sha256": "f98517f3c2ec68f1035cae77b42eec41c2dce755cbc6ffd939d61a89e567b981",
+  "actual_source_actors": 9914,
+  "actual_tracked_source_actors": 9894,
+  "actual_visible_nonzero_source_counts": {
+    "wood": 802,
+    "leaf": 6077,
+    "bloom": 2483,
+    "fruit": 0
+  },
+  "actual_hidden_true_zero_source_counts": {
+    "wood": 0,
+    "leaf": 45,
+    "bloom": 0,
+    "fruit": 320
+  },
+  "actual_visible_zero_size_counts": {
+    "wood": 0,
+    "leaf": 6,
+    "bloom": 161,
+    "fruit": 0
+  },
+  "actual_native_local_ring_max_residual_m": 2.384185791015625e-07,
+  "actual_native_supported_parent_max_gap_m": 0.0,
+  "actual_native_visible_organ_seat_max_residual_m": 4.6332154092970625e-07,
+  "actual_native_visible_organ_parent_matrix_max_residual": 0.0,
+  "actual_native_shared_leaf_donor_count": 7,
+  "actual_full_source_plan_gate_counts_reproduced": true
+}

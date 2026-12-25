@@ -1,0 +1,108 @@
+{
+  "executionClosureSHA256": "9ca0df3cc7d1880932889172a261d167a2b4bfb79bf211e3d53057b5440f247c",
+  "files": {
+    "BOTANICAL-SEASONAL-HANDOFF-REFERENCES.json": {
+      "bytes": 1315,
+      "sha256": "e5e6fd9724dc6e3808baa29c6bf628cddcc88243cb447ba04c0a2c564676d635"
+    },
+    "EXECUTION-PINS.json": {
+      "bytes": 1552,
+      "sha256": "9ca0df3cc7d1880932889172a261d167a2b4bfb79bf211e3d53057b5440f247c"
+    },
+    "README-JUVENILE-NODE-COVERAGE.md": {
+      "bytes": 2711,
+      "sha256": "d1b6eaa6831b7437510feeac7323a81e6593bd45e3d9cf285b23a8d5351985d6"
+    },
+    "proof/JUVENILE-NODE-COVERAGE-SOURCE-CHECK.json": {
+      "bytes": 387223,
+      "sha256": "adb33cdf4c53370c3a759bbd423c76a7b5358400e328157d779c90240c878b48"
+    },
+    "proof/PREVIOUS-CURRENT-SOURCE-DENSITY-CENSUS.json": {
+      "bytes": 103935,
+      "sha256": "b7ab37ffeeede355678cfd82d7558bf21055dbe053f798d4c157b7b79c75c6c9"
+    },
+    "proof/verify_juvenile_nodes.py": {
+      "bytes": 13137,
+      "sha256": "f4d35d4cbe76e7ebefbda15ed2fb3c9c36ac470d005070964e9d5b9089181ac0"
+    },
+    "src/apical_growth.py": {
+      "bytes": 6442,
+      "sha256": "acef106c6b35e322754a8da2d14c2747bb9ef17792c1db36548dbb841bbeb08c"
+    },
+    "src/bark_age_fields.py": {
+      "bytes": 2732,
+      "sha256": "5020e0f34f335609c20f131694937b03452b460a7cc1d39760d22c1b5c2ff3b9"
+    },
+    "src/bark_axis_texture.py": {
+      "bytes": 1602,
+      "sha256": "d49c0289bcf18cf558f98eb17f4775601f9d47989f2edca3d977f0f4a99414a9"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 7777,
+      "sha256": "2915d04fbd03e4da6afe5577ff2775b2aeb1b8cb1283c1346b120c872eed6acd"
+    },
+    "src/build_species.py": {
+      "bytes": 49696,
+      "sha256": "1e356b8af92363dfa42c8687bd4c16e4c7ae618355b2191a27aedfbc66f63614"
+    },
+    "src/cambial_wood.py": {
+      "bytes": 31758,
+      "sha256": "78ee28a7f3f4419933693d9e919f396cf5277a9d5473ec297ee340f162684b38"
+    },
+    "src/fast_exact_author.py": {
+      "bytes": 3490,
+      "sha256": "c5bdfc93307da20bb4d9f58ae9fafe0670a00fd7ed59b3e4c2a2b6893d0feea3"
+    },
+    "src/fruit_node_continuity.py": {
+      "bytes": 2561,
+      "sha256": "9a7527136735c84751e52e8446cdff1c58e4d990760b7ddf89e06653ab522c5c"
+    },
+    "src/juvenile_node_coverage.py": {
+      "bytes": 3855,
+      "sha256": "484ddf3450f9f168099e371d2418e3fa247c5704df6b0c6dc15ab63e1b74c54f"
+    },
+    "src/late_leaf_fall.py": {
+      "bytes": 1603,
+      "sha256": "e5fea4ce2ca25697ee7e742f4b69ddb4703d8c26f07843257eb14cb2d02cd61b"
+    },
+    "src/leaf_fold_clock.py": {
+      "bytes": 1075,
+      "sha256": "f72674321fe666e1505562555d8dd0bd0277d2e6fdb135ccec6ba03be39fc6ad"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/plant_model.py": {
+      "bytes": 20583,
+      "sha256": "a946771981e1dab924cdad04fc0969a81bce80a3234692e66e3047a4bb2056e3"
+    },
+    "src/probe_species.py": {
+      "bytes": 4039,
+      "sha256": "3b0a1ba4f0aba93eea90a04755921ac76c8d7aae21c2b2c268c7b5925a1aee89"
+    },
+    "src/season_handoff.py": {
+      "bytes": 3668,
+      "sha256": "98ef93a1fba0f090b97e29ef96bf9dd7913213443679a641af859204b0d900f5"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 26407,
+      "sha256": "859524f6ec83fa4a5b7c8751b583da6d725fdd575c08ee1271e549a966aea2e1"
+    },
+    "src/verify_cambial.py": {
+      "bytes": 10921,
+      "sha256": "510fb26a103c6bc57530c293554189a4d072d71a1f4ff042e67c454ef2daa500"
+    }
+  },
+  "kind": "Additive juvenile fixed actual branch node direct leaf coverage and earlier row-safe source continuity",
+  "nativeGuardSHA256": "2915d04fbd03e4da6afe5577ff2775b2aeb1b8cb1283c1346b120c872eed6acd",
+  "nativeOutputProduced": false,
+  "parentSourceManifestSHA256": "c4d6a5b350c6faf78d5d8fe1e9ff1771d56a88d9d0ce092cb90b34e1733337d6",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-6-juvenile-node-coverage/",
+  "sourceOnly": true,
+  "sourceProofSHA256": "adb33cdf4c53370c3a759bbd423c76a7b5358400e328157d779c90240c878b48"
+}

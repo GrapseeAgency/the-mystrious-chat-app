@@ -1,0 +1,45 @@
+{
+  "scope": "Distinct V244.1 exact source-only runtime metadata codec and independent deterministic ground verification correction. V244 whole original geometry/animation block byte-identical, all physical seats unchanged, no native launch or actual new native success.",
+  "original_v244_candidate_manifest_sha256": "238bf106b233637be2ec167db721bd09f45f7736d60c39fa1dfab901c1f4f153",
+  "source_new_author_sha256": "cce1b99b4d7fd9adee415a9c3321f3dba649a009ef26a85da00f4d20f9382ba4",
+  "source_original_physical_organ_sha256": "eae1283602f4b0ecbd37ddd01d0f1cf4d07dc128902ec58595895e3e5f9f3074",
+  "source_original_physical_verifier_sha256": "f36abcdb27d7bd74070eb8966da7b93020329b5592ced3cbd0d57a99aab052aa",
+  "files": {
+    "V2441-RUNTIME-METADATA-FORWARD-GROUND.md": {
+      "bytes": 2889,
+      "sha256": "914dc2b3faff9036795c1e861978e634892dd70acba80208bbfc634221bd5f52"
+    },
+    "audit_exact_forward_grass_source.py": {
+      "bytes": 8369,
+      "sha256": "d9d4b3b03d571a959c234b36f6b65512e20ed4e406238c3e6fc8669a4f815c64"
+    },
+    "author_v2441_candidate.py": {
+      "bytes": 54055,
+      "sha256": "cce1b99b4d7fd9adee415a9c3321f3dba649a009ef26a85da00f4d20f9382ba4"
+    },
+    "exact-forward-ground-source-proof.json": {
+      "bytes": 8001,
+      "sha256": "c5c88c4a50cdd5b0fa7c73a5198396b80d4f4ad0d88d0787c49ece3d69f4b8c2"
+    },
+    "exact-v2441-source-change-proof.json": {
+      "bytes": 1892,
+      "sha256": "7836931741725a8b3a080e6a14ea87f2b7b2d254711e630c23b8276a2e70c6a6"
+    },
+    "ground_blade_forward_v2441.py": {
+      "bytes": 3919,
+      "sha256": "eeffb910a8cd5dc53327a2138c6fda284713b97512a8b6823a6e11cda3376bc9"
+    },
+    "local_cambial_tissue_codec_v2441.py": {
+      "bytes": 7377,
+      "sha256": "57422a7a13e9ba7a0528794d46b718a9ebb0b1a4b5c47ab703370bb15f9b5f62"
+    },
+    "verify_material_floor_v2441.py": {
+      "bytes": 13474,
+      "sha256": "f809d79cd7087a9251e0821ccb34c1ab195bfe6746f34f91a3ab5451c9dec605"
+    },
+    "verify_native_v2441_candidate.py": {
+      "bytes": 20465,
+      "sha256": "ec3fb757f9d6cca1d887400cd612bf0f9ad7528fadcffd4fa60f40f6408d3a3e"
+    }
+  }
+}

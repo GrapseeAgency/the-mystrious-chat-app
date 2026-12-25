@@ -1,0 +1,62 @@
+{
+  "scope": "One actual exact V32 or V33 native matched fixed portrait source frame; not interpolated or simulated film, provisional specimen only.",
+  "role": "V32",
+  "native_source_sha256": "f3a86df2129fc18ffa45463e61b7c95bf28f3c7fdf7c76ab6f956aba8a9fea7d",
+  "native_author_sha256": "5b69a6c440b57d015897ec11518b4718c798f8bf2fc5799ddc3141cb6e25678b",
+  "neutral_identity_sha256": "3eb5a98f4387407bf01d5874b012cd6a92d11e8a8b997f39e8fe2ad2228b1658",
+  "source_stock_leaf_wood_sha256": "cd0df2c940ade0633dda5f7792d4edbf5a86349a95d0d5da6f776f63ec388cc6",
+  "source_stock_crop_sha256": "4a86fb0b1866e85d19eea55b2ccbb54216043e4c3a64a253a2ce03327387144e",
+  "actual_v33_stock_sha256": "e11b78772eca8fa5cf9123976f39f13835081a813890284ad5b38026d1beb03e",
+  "actual_v33_pure_sha256": "4cb3eccdebafd449a58d97488a0f78b4c1d695f491ed0c3f10711bb5c8ca0f35",
+  "shot": "first-decline",
+  "native_source_frame": 474,
+  "actual_fixed_profile_plan_sha256": "964514e02f1815bbb264c5c7f87dbed8bbe0516b9008ae1a12b48336c03e6ef2",
+  "actual_v32_baseline_plan_sha256": "964514e02f1815bbb264c5c7f87dbed8bbe0516b9008ae1a12b48336c03e6ef2",
+  "actual_v33_candidate_plan_sha256": "f98517f3c2ec68f1035cae77b42eec41c2dce755cbc6ffd939d61a89e567b981",
+  "actual_geometry_receipt_sha256": "7f4b7a537b73c6e410e5d92755efe90332b36412616d42afacc0cab235c59b10",
+  "raw_native_png_sha256": "e6eb61166e28ae73d3380d610916e74ed189a812852a65910f97cbf2a109e3ff",
+  "dimensions": [
+    360,
+    612
+  ],
+  "samples": 16,
+  "native_denoising": "OPENIMAGEDENOISE",
+  "native_seed": 579,
+  "adaptive_sampling": false,
+  "motion_blur": false,
+  "film_transparent": false,
+  "same_fixed_camera_and_render_config_for_both_source_versions": true,
+  "actual_render_camera_matrix": [
+    [
+      0.9975589513778687,
+      0.011006089858710766,
+      -0.06895633786916733,
+      -1.8712749481201172
+    ],
+    [
+      -0.06982915848493576,
+      0.15722975134849548,
+      -0.9850901961326599,
+      -19.701805114746094
+    ],
+    [
+      -2.344182847835441e-09,
+      0.9875007271766663,
+      0.15761449933052063,
+      7.267159938812256
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "actual_render_camera_ortho_scale_m": 14.36927604675293,
+  "stock_blender": "4.3.2",
+  "source_objects_retained": 9914,
+  "source_mesh_or_actor_assignments_changed": false,
+  "source_actor_omissions": 0,
+  "source_scene_saved": false,
+  "only_temporary_camera_and_render_settings_changed": true
+}
