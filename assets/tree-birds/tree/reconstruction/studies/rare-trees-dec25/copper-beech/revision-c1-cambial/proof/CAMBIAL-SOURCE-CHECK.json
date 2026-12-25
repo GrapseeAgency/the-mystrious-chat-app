@@ -1,0 +1,641 @@
+{
+  "allAerialAxisIdsAndParentSeatsRetained": true,
+  "estimatedWoodPoseCoordinateBytes": 58706304,
+  "eventSweep": {
+    "allActiveEdgesExactlyTwoOppositeDirections": true,
+    "checkedDistinctEvents": 153,
+    "frames": [
+      1,
+      96,
+      106,
+      111,
+      117,
+      118,
+      123,
+      124,
+      129,
+      132,
+      133,
+      134,
+      135,
+      137,
+      138,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278
+    ],
+    "nonmanifoldEdges": 0,
+    "openEdges": 0,
+    "orientationErrors": 0
+  },
+  "geometryPoses": [
+    {
+      "activeFaceCount": 4962,
+      "activeGrafts": 6,
+      "elapsedSeconds": 7.087,
+      "essentiallyZeroAreaFaceCount": 0,
+      "finite": true,
+      "frame": 1,
+      "meshVertexCount": 212704,
+      "positiveAreaMinimumM2": 3.87351260985739e-11,
+      "stemBasalCambialRadiusM": 0.0043289999999999995,
+      "stemTipHeightM": 0.10432592566015088
+    },
+    {
+      "activeFaceCount": 4962,
+      "activeGrafts": 6,
+      "elapsedSeconds": 5.956,
+      "essentiallyZeroAreaFaceCount": 0,
+      "finite": true,
+      "frame": 18,
+      "meshVertexCount": 212704,
+      "positiveAreaMinimumM2": 5.6358380395750035e-09,
+      "stemBasalCambialRadiusM": 0.017163423612098612,
+      "stemTipHeightM": 0.5461077000500969
+    },
+    {
+      "activeFaceCount": 4962,
+      "activeGrafts": 6,
+      "elapsedSeconds": 5.383,
+      "essentiallyZeroAreaFaceCount": 0,
+      "finite": true,
+      "frame": 58,
+      "meshVertexCount": 212704,
+      "positiveAreaMinimumM2": 1.6665192628549828e-07,
+      "stemBasalCambialRadiusM": 0.05880920175882786,
+      "stemTipHeightM": 2.413040722225943
+    },
+    {
+      "activeFaceCount": 9334,
+      "activeGrafts": 20,
+      "elapsedSeconds": 7.169,
+      "essentiallyZeroAreaFaceCount": 0,
+      "finite": true,
+      "frame": 132,
+      "meshVertexCount": 212704,
+      "positiveAreaMinimumM2": 8.600585210963308e-09,
+      "stemBasalCambialRadiusM": 0.1919209672890343,
+      "stemTipHeightM": 8.9992660332
+    },
+    {
+      "activeFaceCount": 113784,
+      "activeGrafts": 280,
+      "elapsedSeconds": 4.389,
+      "essentiallyZeroAreaFaceCount": 0,
+      "finite": true,
+      "frame": 226,
+      "meshVertexCount": 212704,
+      "positiveAreaMinimumM2": 2.6820738074313158e-09,
+      "stemBasalCambialRadiusM": 0.42619355176408263,
+      "stemTipHeightM": 19.668994904289566
+    },
+    {
+      "activeFaceCount": 194305,
+      "activeGrafts": 317,
+      "elapsedSeconds": 4.45,
+      "essentiallyZeroAreaFaceCount": 0,
+      "finite": true,
+      "frame": 282,
+      "meshVertexCount": 212704,
+      "positiveAreaMinimumM2": 2.6313138132401176e-09,
+      "stemBasalCambialRadiusM": 0.481,
+      "stemTipHeightM": 21.599999999999994
+    }
+  ],
+  "limits": "Combinatorial active-face closure and finite pure-source coordinates only; not native BMesh/depsgraph, self-intersection, visible quality or rendered lifecycle proof. Fine distal tubes remain small seated overlaps.",
+  "maturePrimaryRootSockets": 6,
+  "matureScaffoldSockets": 15,
+  "maxDistalPathBendM": 0.0617843754247808,
+  "maxOnePoseCoordinateBytes": 2552448,
+  "model": {
+    "axisCount": 5042,
+    "cambialSharedVertexGraftCount": 317,
+    "distalOverlapStillPresent": true,
+    "graftCandidateCount": 341,
+    "graftFallbackCount": 24,
+    "graftedBuriedLaterals": 18,
+    "graftedPrimaryRoots": 6,
+    "graftsByLevel": {
+      "1": 15,
+      "2": 160,
+      "3": 118
+    },
+    "groups": {
+      "adult spray 0": 6742,
+      "adult spray 1": 6740,
+      "adult spray 2": 6719,
+      "adult spray 3": 6754,
+      "age-fill leaf": 814,
+      "dormant bud": 2409,
+      "falling leaf 0": 2255,
+      "falling leaf 1": 2214,
+      "falling leaf 2": 2232,
+      "falling leaf 3": 2212,
+      "four-valved nut cupule": 228,
+      "juvenile leaf": 7,
+      "male catkins": 228,
+      "next-year bud": 2409,
+      "nursery leaf": 4,
+      "paired female florets": 228,
+      "young detached leaf": 3075,
+      "young spray": 9201
+    },
+    "heightAtFirstPoseMeters": 0.10432592566015088,
+    "keyFrames": [
+      1,
+      9,
+      18,
+      28,
+      38,
+      48,
+      58,
+      70,
+      82,
+      106,
+      132,
+      161,
+      193,
+      226,
+      254,
+      282
+    ],
+    "majorBoughs": 15,
+    "matureTerminalBoundsM": [
+      [
+        -10.280834337693186,
+        -11.163786621162274,
+        4.709416482803836
+      ],
+      [
+        9.716917717407537,
+        9.752342279849465,
+        21.608456679381387
+      ]
+    ],
+    "organStationCount": 54471,
+    "persistentRootAndBranchSeatMaxErrorM": 0.0,
+    "references": [
+      "https://www.rhs.org.uk/plants/7138/fagus-sylvatica-f-purpurea/details",
+      "https://plants.ces.ncsu.edu/plants/fagus-sylvatica/",
+      "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/common-beech"
+    ],
+    "rootAxisCount": 25,
+    "seasons": {
+      "Copper senescence": 583,
+      "Deep purple summer crown": 470,
+      "Dormancy with a few lower retained leaves": 651,
+      "Opening four-valved beech mast": 548,
+      "Purple bronze leaf burst and inconspicuous catkins": 365,
+      "Smooth gray wood and pencil buds": 290
+    },
+    "sourceOnly": true,
+    "taxon": "Fagus sylvatica 'Purpurea' (Purple-leaved Group)",
+    "twoCurvedCollarRings": true,
+    "woodKeyFrames": [
+      1,
+      9,
+      18,
+      28,
+      38,
+      48,
+      58,
+      70,
+      82,
+      96,
+      106,
+      111,
+      117,
+      129,
+      132,
+      138,
+      148,
+      161,
+      169,
+      193,
+      226,
+      254,
+      282
+    ],
+    "woodPolygons": 196581,
+    "woodVertices": 212704
+  },
+  "nativeActualEvaluatedTopologyVerified": false,
+  "nativeExecuted": false,
+  "oldAerialAxisCount": 5017,
+  "rootGrade": [
+    {
+      "axis": "root/00",
+      "class": "primary",
+      "proximalTopRelativeToSoilM": 0.20212244987487793,
+      "terminalTopRelativeToSoilM": -0.4416309595108032,
+      "weldedSocket": true
+    },
+    {
+      "axis": "root/01",
+      "class": "primary",
+      "proximalTopRelativeToSoilM": 0.18817360699176788,
+      "terminalTopRelativeToSoilM": -0.43822649121284485,
+      "weldedSocket": true
+    },
+    {
+      "axis": "root/02",
+      "class": "primary",
+      "proximalTopRelativeToSoilM": 0.22743968665599823,
+      "terminalTopRelativeToSoilM": -0.4250078499317169,
+      "weldedSocket": true
+    },
+    {
+      "axis": "root/03",
+      "class": "primary",
+      "proximalTopRelativeToSoilM": 0.2156338095664978,
+      "terminalTopRelativeToSoilM": -0.4181060194969177,
+      "weldedSocket": true
+    },
+    {
+      "axis": "root/04",
+      "class": "primary",
+      "proximalTopRelativeToSoilM": 0.22783437371253967,
+      "terminalTopRelativeToSoilM": -0.42517298460006714,
+      "weldedSocket": true
+    },
+    {
+      "axis": "root/05",
+      "class": "primary",
+      "proximalTopRelativeToSoilM": 0.18140532076358795,
+      "terminalTopRelativeToSoilM": -0.43362054228782654,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/00/00",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": 0.09955762326717377,
+      "terminalTopRelativeToSoilM": -0.3442023694515228,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/00/01",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.21926280856132507,
+      "terminalTopRelativeToSoilM": -0.5063091516494751,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/00/02",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.2855936884880066,
+      "terminalTopRelativeToSoilM": -0.5991044044494629,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/01/00",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": 0.04178383946418762,
+      "terminalTopRelativeToSoilM": -0.36912012100219727,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/01/01",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.24070005118846893,
+      "terminalTopRelativeToSoilM": -0.4877287745475769,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/01/02",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.2894829511642456,
+      "terminalTopRelativeToSoilM": -0.7169619202613831,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/02/00",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.11808408051729202,
+      "terminalTopRelativeToSoilM": -0.3556073307991028,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/02/01",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.16749389469623566,
+      "terminalTopRelativeToSoilM": -0.4694023132324219,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/02/02",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.29683032631874084,
+      "terminalTopRelativeToSoilM": -0.6384926438331604,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/03/00",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": 0.04685791954398155,
+      "terminalTopRelativeToSoilM": -0.3957420587539673,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/03/01",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.23041632771492004,
+      "terminalTopRelativeToSoilM": -0.4518594443798065,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/03/02",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.27085891366004944,
+      "terminalTopRelativeToSoilM": -0.5809198617935181,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/04/00",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": 0.03828101605176926,
+      "terminalTopRelativeToSoilM": -0.49175694584846497,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/04/01",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.2213299721479416,
+      "terminalTopRelativeToSoilM": -0.45006123185157776,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/04/02",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.2861274480819702,
+      "terminalTopRelativeToSoilM": -0.7243108749389648,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/05/00",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.12693890929222107,
+      "terminalTopRelativeToSoilM": -0.46074745059013367,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/05/01",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.139539435505867,
+      "terminalTopRelativeToSoilM": -0.4680264890193939,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/05/02",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.3175645172595978,
+      "terminalTopRelativeToSoilM": -0.6272269487380981,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-sinker",
+      "class": "sinker",
+      "proximalTopRelativeToSoilM": 0.01668633334338665,
+      "terminalTopRelativeToSoilM": -0.6593641042709351,
+      "weldedSocket": false
+    }
+  ],
+  "sourceOnly": true,
+  "species": "copper-beech",
+  "totalScaffoldAxes": 15,
+  "unweldedCandidateExceptionCount": 24,
+  "unweldedCandidateExceptions": [
+    [
+      "arm/00/01/02",
+      "near axial diverging leader"
+    ],
+    [
+      "interior-b2/0009/04",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0013/04",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0015/04",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0011/01",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0017/02",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0021/03",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0018/02",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0014/01",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0010/04",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0008/00",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0019/02",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0010/03",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0008/01",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0008/04",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0012/02",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0009/00",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0011/00",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0012/04",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0016/03",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0011/03",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0013/00",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0016/02",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "interior-b2/0015/02",
+      "adjacent scaffold collar reservation"
+    ]
+  ],
+  "wallSeconds": 78.976,
+  "woodPoseCount": 23
+}

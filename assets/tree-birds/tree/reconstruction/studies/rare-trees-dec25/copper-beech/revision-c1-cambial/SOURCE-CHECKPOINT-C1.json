@@ -1,0 +1,105 @@
+{
+  "exactPreviousB2History": {
+    "artAcceptanceSHA256": "d420eb6baf53b2d6d0d3830c7caae24f3d9d42afff728b9a7dddade0f6fe901f",
+    "nativeFilmStatus": "27 of 336 original native sample pairs, held f53 OIDN failure; not a completed movie",
+    "nativeSceneSHA256": "088c94255c441d4d52ece252ae30002aad4af42e3f09fe3beefe7e365925f893",
+    "orderedPNGHexSHA256": "fd302c1ceccf597c22a453ad6ad828c88d7a8fe1abe51e3f0cb3ab31cda54d1f",
+    "orderedReceiptHexSHA256": "23139aa6e8a0c8fec459b86403f95d645f91b770846f1000c8b050e5fb5edb0c",
+    "preservedIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      234
+    ],
+    "sourceOnlyRecoveryProposalSHA256": "a0608efadba51212a4edeeb00df37610501abfdd25d2483a1afb701346bcf416"
+  },
+  "executionClosureSHA256": "c2bfa71861e631cd28915ecf8e1deed09fc729db74ce7761531eac5be2991cc7",
+  "files": {
+    "BOTANICAL-REFERENCE-C1.json": {
+      "bytes": 816,
+      "sha256": "ad22b791e351a0bd1d40c7559fe7f3374c6b8ec1ba88c55459becf3f2e3f4af8"
+    },
+    "EXECUTION-PINS.json": {
+      "bytes": 675,
+      "sha256": "c2bfa71861e631cd28915ecf8e1deed09fc729db74ce7761531eac5be2991cc7"
+    },
+    "README-C1.md": {
+      "bytes": 3299,
+      "sha256": "3a8b90f37d7ecd14986ea97d653cae0a0db95209b5f347b7316ed6734f335bc7"
+    },
+    "proof/CAMBIAL-SOURCE-CHECK.json": {
+      "bytes": 14892,
+      "sha256": "e1cad99c72852bef93699895fcb9345ae120bfde6076ba293b66bdb036c60ea3"
+    },
+    "proof/GUARD-AND-B2-LINEAGE.json": {
+      "bytes": 2239,
+      "sha256": "9c50ddff2d84bf949c25302a442745eb3c72bae8e437ede3cdf066fb4d073fbe"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 7518,
+      "sha256": "30791703a5a193785a6431a4428fae07946f1f88684ac99b150108ac61408a74"
+    },
+    "src/build_species.py": {
+      "bytes": 34629,
+      "sha256": "ffb9b4709948168089eb12beebdad772b39c0947e06e29e633106bd457f607ff"
+    },
+    "src/cambial_wood.py": {
+      "bytes": 20703,
+      "sha256": "53afcf8248facf04af7423d2f0067bc91c267aa11b4cac597dd7277e81db4601"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/plant_model.py": {
+      "bytes": 23811,
+      "sha256": "01333dfa4e5ffe56e550bde3336a67ab5b7bdf306def86b012ac7c88a086191f"
+    },
+    "src/probe_species.py": {
+      "bytes": 4022,
+      "sha256": "de32ecbd27f706eb0ba85609c90ce98a1095f04ff9fae777d09d71b034c14659"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 14580,
+      "sha256": "d9cf9fc4cc2ab9edf13e217e10847ed6429ad86826e33a5a9b5b8815ebf8c314"
+    },
+    "src/verify_cambial.py": {
+      "bytes": 6803,
+      "sha256": "8c3b56b0e4953e25e33b5170ae199a0ff1a802c266ac6ef3c256de7c6c398c86"
+    }
+  },
+  "geometryProofSHA256": "e1cad99c72852bef93699895fcb9345ae120bfde6076ba293b66bdb036c60ea3",
+  "nativeGuardSHA256": "30791703a5a193785a6431a4428fae07946f1f88684ac99b150108ac61408a74",
+  "nativeOutputProduced": false,
+  "parentB2PortableSceneSHA256": "088c94255c441d4d52ece252ae30002aad4af42e3f09fe3beefe7e365925f893",
+  "parentB2SourceManifestSHA256": "008f90e2309c410bb08e2a7244faff68a85d8ec71566946f3f42c03246fce734",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c1-cambial/",
+  "sourceOnly": true
+}

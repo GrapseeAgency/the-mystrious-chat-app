@@ -1,0 +1,16 @@
+# The Rising Sun Redbud — Cambial Continuity C1
+
+Additive source candidate only, derived from the sealed B2 graph and organ station roster. The old B2 author, compact native editable, acceptance, and completed actual 21-second native film remain untouched. No Blender process has been launched for C1.
+
+## Actual anatomical source changes
+- All 2,095 previous aerial axis IDs, parents, normalized seats, birth and maturity dates remain. Minor fine twig bends (0.0287m largest), gradual stem height/radius, separate age-aware terminal taper. No giant leaves or transplanting a different crown.
+- True host-hole/bridge grafts, not toroidal collars: 187 shared-index sockets, including all 10 primary scaffold and all 4 exposed primary roots. Complementary per-face live intervals keep the parent closed before birth and replace exactly its socket cover with the two curved saddle rings and actual branch skin. Fine distal axes and 4 rejected/overlapping collar candidates retain small seated tapered closed tubes. One buried sinker is a connected-overlap representation, not a claimed welded graft.
+- Irregular root-aligned basal flutes; 13 root axes with genuinely grade-embedded woody laterals and terminating sinker. Mature exposed primary shoulders are 3.2–5.4cm above local grade; primary tips 12.8–13.1cm below grade. Shorter grass near collar leaves root plate legible without an artificial soil plate.
+- Existing 23,266 B2 station count, phenology dates and donor anatomy retained; only local radial normals adapt to changed distal axes. Per-station expansion and senescence spans vary with cohort/phase. Redbud flowers on older wood before heart-shaped orange/lime/green leaves; leaf shape and ordinary-size cauliflorous fascicles remain.
+- Main original chronological portrait and native camera path pattern persist; close root/fork cameras at f282 are independent verification views, not intrusive cuts.
+
+## Source proof, not native pixels
+`proof/CAMBIAL-SOURCE-CHECK.json`: all 192 distinct complementary face switch events checked by oriented edge incidence; no open, nonmanifold or orientation errors. Six genuine pure-source modeled age poses have finite coordinates, no essentially zero-area active faces; root tips below actual grade. 92,858 wood vertices, 86,867 authored polygons, 23 wood poses (~24.4 MiB of raw wood coordinates; not total native runtime memory). Parent seat errors exactly zero in model. This does not establish self-intersection absence, actual Geometry Nodes evaluation, lighting quality or rendered realism. The C1 native author, real close and whole-tree images remain pending; Copper prior OIDN failure is not retested or resolved by this source revision.
+
+## Bounded next review if authorized by root
+Use exact `src/bounded_native_entry.py` with its pinned `EXECUTION-PINS.json`, same signed Blender 4.3.2, sole native lane and original 2.5 GiB / two-CPU clean seccomp wrapper. Author-only fresh C1 `deliver/` first. Only after successful actual scene readback, review distinct f282 root/fork proof views, f132 juvenile whole and f347 spring / f470 adult / f651 winter; do not run movie until these actual optics pass artistic review. No unapproved native invocation, cap changes, network, source replacement or repo writes.

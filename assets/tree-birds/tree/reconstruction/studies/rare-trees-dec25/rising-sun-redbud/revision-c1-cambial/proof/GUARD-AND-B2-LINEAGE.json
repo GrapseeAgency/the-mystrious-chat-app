@@ -1,0 +1,27 @@
+{
+  "allB2SourceManifestMembersUnchanged": true,
+  "allowedGuardDifferences": "Only exact new C1 path, output stem, source-member closure and extra bounded root/fork proof camera names. Limits, child filter, two CPU, 2.5 GiB AS, timeout, no-network, fresh output and shared native lock unchanged.",
+  "exactB2SourceManifestSHA256": "7132dabc0f5e40b236cb499560645da1344c6cc54b4aef3d21c3283613faf855",
+  "exactPreviousB2History": {
+    "filmBytes": 3847983,
+    "filmReceiptSHA256": "a2b1027d7581f064a0f709d61fa6616d67ea46bf734b90532423efd3c755800e",
+    "filmSHA256": "c08333256801c1390a94d804ff045f6d8d3f715286df8cfee34d679b2ce8dd9e",
+    "nativeFilmStatus": "Completed B2 336 original native frames, 21 seconds, silent; not replaced by C1",
+    "nativeSceneSHA256": "5e9427f31676ac796670911e879bd733b7edb346e38193d005ec377da19fc708"
+  },
+  "executionClosureSHA256": "d5c9445a2af1e2ad325793a75fea0ba052daa227683f6239949731f981e5a437",
+  "functionSHA256": {
+    "environment": "d8c2b1503e1f8237ea5c662e0d8f2bad1ddf22548a75bfd6faf7a0808ac55567",
+    "run": "a4a24b4084c05be53d0c9c8586aa3a0d8cf97bcd0e79240c5c36c90a62875808"
+  },
+  "guardRunAndEnvironmentFunctionSourceByteIdentical": true,
+  "newGuardSHA256": "daaa0270d9837fd416dd307be4ab055b6045d02466cda984082f9bd4cb8d4de1",
+  "noBlenderLaunched": true,
+  "oldGuardSHA256": "f06df8a76a1349ebd08426a8487ef4258906a99d6d0a299a722af594e5be2fe4",
+  "sourceOnly": true,
+  "unalteredSourceFiles": {
+    "src/botanical_primitives.py": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6",
+    "src/offline_blender_child.py": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7",
+    "src/plant_model.py": "d487e2e58053e37166bf9c7dee1c6072b73f62cc19c418589537365eea59f123"
+  }
+}

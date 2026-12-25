@@ -1,0 +1,57 @@
+{
+  "allB2SourceManifestMembersUnchanged": true,
+  "allowedGuardDifferences": "Only exact new C1 path, output stem, source-member closure and extra bounded root/fork proof camera names. Limits, child filter, two CPU, 2.5 GiB AS, timeout, no-network, fresh output and shared native lock unchanged.",
+  "exactB2SourceManifestSHA256": "008f90e2309c410bb08e2a7244faff68a85d8ec71566946f3f42c03246fce734",
+  "exactPreviousB2History": {
+    "artAcceptanceSHA256": "d420eb6baf53b2d6d0d3830c7caae24f3d9d42afff728b9a7dddade0f6fe901f",
+    "nativeFilmStatus": "27 of 336 original native sample pairs, held f53 OIDN failure; not a completed movie",
+    "nativeSceneSHA256": "088c94255c441d4d52ece252ae30002aad4af42e3f09fe3beefe7e365925f893",
+    "orderedPNGHexSHA256": "fd302c1ceccf597c22a453ad6ad828c88d7a8fe1abe51e3f0cb3ab31cda54d1f",
+    "orderedReceiptHexSHA256": "23139aa6e8a0c8fec459b86403f95d645f91b770846f1000c8b050e5fb5edb0c",
+    "preservedIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      234
+    ],
+    "sourceOnlyRecoveryProposalSHA256": "a0608efadba51212a4edeeb00df37610501abfdd25d2483a1afb701346bcf416"
+  },
+  "executionClosureSHA256": "c2bfa71861e631cd28915ecf8e1deed09fc729db74ce7761531eac5be2991cc7",
+  "functionSHA256": {
+    "environment": "d8c2b1503e1f8237ea5c662e0d8f2bad1ddf22548a75bfd6faf7a0808ac55567",
+    "run": "a4a24b4084c05be53d0c9c8586aa3a0d8cf97bcd0e79240c5c36c90a62875808"
+  },
+  "guardRunAndEnvironmentFunctionSourceByteIdentical": true,
+  "newGuardSHA256": "30791703a5a193785a6431a4428fae07946f1f88684ac99b150108ac61408a74",
+  "noBlenderLaunched": true,
+  "oldGuardSHA256": "d2a65831434c354ac143d7b9304fd66874989e0b1ca6a8b3d2254dbe628af907",
+  "sourceOnly": true,
+  "unalteredSourceFiles": {
+    "src/botanical_primitives.py": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6",
+    "src/offline_blender_child.py": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7",
+    "src/plant_model.py": "01333dfa4e5ffe56e550bde3336a67ab5b7bdf306def86b012ac7c88a086191f"
+  }
+}
