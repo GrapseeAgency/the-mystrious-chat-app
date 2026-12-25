@@ -1,0 +1,18 @@
+{
+  "actual_native_frame_receipt_sha256": "cbb29aa78e6ba6434afd39b727e2b678c30623d4a97d5785f73af5b141d55b43",
+  "actual_native_matched_young_shot_passed": true,
+  "actual_native_png_sha256": "1408a0cc68e7b307edc130b69439b7e06de68ddb363c1d19c40c7416eb027e2e",
+  "art_acceptance": false,
+  "critique": [
+    "Long nearly bare pale gray leader, few leaves high up; dark green sparse clusters lower down",
+    "Thin gray twigs and uniform smooth trunk give dead-stick appearance despite true juvenile laterals",
+    "Flat horizon, thin sparse angular grass and monotonous soil make habitat look stylized"
+  ],
+  "image_and_native_master_remain_local_not_claimed_github": true,
+  "next_target": [
+    "Use exact sourced V2421 true alternate Camellia leaf emergence along active meristem and small real leaf/bud timing; no padded adult shrub",
+    "Species-correct young bark and actual rooted taper; naturally varied grade texture and grass",
+    "Retain exact native camera and honest same-age comparison; no hidden objects"
+  ],
+  "source_frame": 180
+}

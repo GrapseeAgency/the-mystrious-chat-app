@@ -1,0 +1,40 @@
+{
+  "scope": "Exact local metadata-only seekable frame derivative; no native reopen by this method; no transfer.",
+  "source_file": "Colorado-Blue-Spruce-Native-D6.blend",
+  "source_sha256": "83985f82d1e06d9f5b0431c7dd8d0c5e991bbd4fe65f3cd0188a5dee384ffef6",
+  "source_bytes": 24273514,
+  "source_decoded_sha256": "8321c734e098170b41b86f9e39e129930ec7b537d1c675bb32bec7154cf73d18",
+  "source_decoded_bytes": 290233221,
+  "target_file": "Colorado-Blue-Spruce-Native-D6.blend",
+  "target_bytes": 24272503,
+  "target_sha256": "75f55f54c78a41205260a0ea5c50411d2d81484c6c42445ad9ccc83493bebb0c",
+  "target_decoded_sha256": "3633cdeddabd8567c77b88141ff45920a6ab084a37e0386b9df92704717baf70",
+  "target_decoded_bytes": 290233221,
+  "source_max_admitted_frame_bytes": 2097152,
+  "all_other_decoded_bytes_equal": true,
+  "all_other_151_compressed_frames_equal": true,
+  "different_decoded_bytes": 84,
+  "recognized_private_path_markers_remaining": 0,
+  "unchanged_generic_scene_factory_render_path": true,
+  "original_verified_unchanged": true,
+  "sdna_verified": {
+    "struct": "FileSelectParams",
+    "struct_bytes": 2088,
+    "field": "dir[1090]",
+    "offset_within_struct": 96,
+    "decoded_file_byte_offset": 171624,
+    "field_bytes": 1090
+  },
+  "compression": {
+    "level": 5,
+    "threads": 0,
+    "frame_checksum": false,
+    "content_size": true,
+    "zstd_version": [
+      1,
+      5,
+      7
+    ]
+  },
+  "native_reopen_required": true
+}

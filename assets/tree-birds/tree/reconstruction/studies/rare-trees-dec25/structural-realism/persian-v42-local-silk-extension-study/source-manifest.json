@@ -1,0 +1,100 @@
+{
+  "scope": "Actual exact native source census and local six-head silk filament extension source candidate. Not a new full-tree revision or measured floral organ development; current V4.2 and actual native stock preserved.",
+  "folder": "structural-realism/persian-v42-local-silk-extension-study",
+  "native_parent_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+  "parent_author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+  "parent_identity_sha256": "41fef16d6dcd3391376747aeb4378321ad3041c190cce79998bd649315c0a0f4",
+  "actual_stock_receipts": {
+    "keys": "7abdc320cfe54e1a4f4d264fa09c15bed2d6bc5853a934d501c79d122d03a5a2",
+    "young": "e6f5b986256ef495ad3b582bda60890417b2e4293719cf83e8ceb0528801f715",
+    "emergence": "49ec0be9fb68c655cc5a3e625d2f80ee81ad363f4f008a7208d14e62d8f9e627",
+    "season": "2a083f2fe5e18e204f32fe49c10c330d4defcd83efb6e20910fbc753cfb34af3"
+  },
+  "files": [
+    {
+      "path": "actual-floret-and-dry-wood-census.py",
+      "bytes": 12644,
+      "sha256": "1ce424f5e40e9e0f56e1718b5c973afc0fec4b79e08d3668431c3de09ae0d256",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-floret-and-dry-wood-census-compact.json",
+      "bytes": 31251,
+      "sha256": "39327b9bb2533348dc8bc77fcdd28a9fc78a7dfd0b22e21f47fd549085b39389",
+      "mode": "100644"
+    },
+    {
+      "path": "local_silk_filament_extension_kernel.py",
+      "bytes": 6291,
+      "sha256": "bb8387404ad74bd488ea8f307021ee209803df10c3e7e57210e91ca6b65c2027",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-local-silk-extension-pure-witness.json",
+      "bytes": 28108,
+      "sha256": "ffeaedcbf0d132ff7675161a0f17ae6c279b0fc7d2f22eb6c632b2364b2cf817",
+      "mode": "100644"
+    },
+    {
+      "path": "author_local_silk_filament_extension_study.py",
+      "bytes": 12296,
+      "sha256": "756f74a39af428e31fa85b0ed3ea2b811d533e0ce252c8d37aabd1b927779c1a",
+      "mode": "100644"
+    },
+    {
+      "path": "verify_persian_v42_local_anthesis_candidate.py",
+      "bytes": 2715,
+      "sha256": "396d2da785fbbeb0c6271bc4828408207484daa850c858d503ab3e334985ec8d",
+      "mode": "100644"
+    },
+    {
+      "path": "author_local_silk_extension_guarded_slot.sh",
+      "bytes": 6049,
+      "sha256": "231563cbceec95f995020ca9532397d54b65e683df0721cc37c20321654d50ed",
+      "mode": "100644"
+    }
+  ],
+  "existing_exact_source_dependencies": [
+    {
+      "path": "structural-realism/persian-jacaranda-intrinsic-bark-study/actual-native-bark-and-leaf-source-census.py",
+      "sha256": "e1722a8ff660c49a6d3bbe2a576b2041c932231dbf1e95e32a8cef16afb1c436"
+    },
+    {
+      "path": "neutral_factory_ui.py",
+      "sha256": "61a3504c9c7993f60575acdd2b97cc4e53561f817b9f33888d6d112e3e1c478d"
+    },
+    {
+      "path": "structural-realism/persian-jacaranda-reviewed-v4-v3/persian-v4-offline-precompute-attempt1/corrected-native-ring-arrays.npz",
+      "sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a"
+    }
+  ],
+  "actual_pure_concrete_results": {
+    "native_rigid_shared_donor_meshes": 6,
+    "native_bloom_actors": 1290,
+    "native_florets_per_head": [
+      13,
+      15
+    ],
+    "native_filament_tubes_per_head": [
+      263,
+      318
+    ],
+    "candidate_existing_heads": 6,
+    "changed_filament_vertices_per_local_head": [
+      4208,
+      5088
+    ],
+    "minimum_relative_triangle_area_through_sampled_morph": 0.4252842842738771,
+    "actual_target_all_stalk_calyx_and_first_filament_ring_vertices_exact": true,
+    "native_dry_date738_actual_wood_axes": 576,
+    "native_dry_date738_leaf_and_bloom_count": 0,
+    "native_dry_date738_dry_legume_count": 118,
+    "actual_terminal_outer_woody_axes": 334
+  },
+  "limitations": [
+    "Source-only conservative local extension with three disjoint spatially interleaved actual floret cohorts held inside existing native maturity dates. Does not author actual buds/anthers, new flowers, flowers enlarged for phone, biological pollination or physically measured opening timing.",
+    "Pure target proof examines exact original surface triangle degeneracy, not joined mesh, contact, self collision or visual acceptance. Current actual V4.2 optics remain separately scheduled. Only six candidate heads; broader linked production geometry must await actual optical review and resource planning.",
+    "The previous entire source, every original mesh donor, all wood/leaf/fruit/other bloom actors, original support transforms, source clock, hands-off camera and previous proof are retained. Source candidate author has not run."
+  ],
+  "future_root_only": "After preserving all readable source and reviewing, optional one fresh author with standard official no-network 155+9s/4CPU/7GiB native guard. Independent actual neutral/reopen and camera ray/optical pass separate. Do not retry on gate, replace master, or transfer opaque binary. No native execution by worker."
+}

@@ -1,0 +1,42 @@
+{
+  "scope": "Actual read-only native SDNA semantic knot/geometry comparison V3.1→V3.2. Exact source leaf, owner and flower input/geometry, actual later dry crop source knots and genuine chronology. Independent stock V3.2 native proof still separate.",
+  "exact_old_master_sha256": "1bcf2534e417d1e4ac2075964548362deed63402fd801a970e63cfb85b8d91eb",
+  "exact_old_author_sha256": "f3db85a35eed432a3cafd66c814d1d17f86523b0de605353dc1c795f77b42e8e",
+  "exact_new_master_sha256": "f3a86df2129fc18ffa45463e61b7c95bf28f3c7fdf7c76ab6f956aba8a9fea7d",
+  "exact_new_author_sha256": "5b69a6c440b57d015897ec11518b4718c798f8bf2fc5799ddc3141cb6e25678b",
+  "actual_native_scene_objects": 9914,
+  "actual_wood_axes": 802,
+  "actual_absolute_wood_key_count": 31427,
+  "actual_exact_wood_key_name_and_vertex_payload_group_sha256": "8c08e5540e93b461a3a291f455cb6f582d63ace948595a7c0db92707e471f6f9",
+  "actual_exact_all_original_wood_actions": true,
+  "actual_exact_all_original_leaf_actions_and_owner_bindings": true,
+  "actual_exact_all_original_flower_actions_and_owner_bindings": true,
+  "actual_exact_all_shared_organ_donor_geometry_material_assignments": true,
+  "actual_leaf_actor_count": 6128,
+  "actual_native_flower_count": 2644,
+  "actual_capsule_pairs": 160,
+  "actual_only_inherited_first_dry_crop_runs_zeroed": 118,
+  "actual_other_green_dry_later_original_action_signatures_equal": true,
+  "actual_old_and_new_author_all_unchanged_fields_except_status_master_size_and_sha": true,
+  "old_actor_semantic_group_sha256": {
+    "wood": "96f95c6afb0dfb47ebfa788bda0b1d8648a92f248c1a75074063b1572f849027",
+    "leaf": "5bcae731c7562ad057beb8cae5fb3e64e2d8e2067001b4c2f8a0799bcfd2919e",
+    "flower": "3ab3199fd82906e491ed1416692e3f4f1e24c6aca734cd3f95342c5dba4f7c39",
+    "fruit": "bd47124e8928aa5c155e64d86926ec41a478cfa05d754fa6f9618743244a8efa"
+  },
+  "new_actor_semantic_group_sha256": {
+    "wood": "96f95c6afb0dfb47ebfa788bda0b1d8648a92f248c1a75074063b1572f849027",
+    "leaf": "5bcae731c7562ad057beb8cae5fb3e64e2d8e2067001b4c2f8a0799bcfd2919e",
+    "flower": "3ab3199fd82906e491ed1416692e3f4f1e24c6aca734cd3f95342c5dba4f7c39",
+    "fruit": "787c085583cc8c579b56a25cea1bf54040b8fb5385fbbeefa4cdae897c57e291"
+  },
+  "exact_shared_native_organ_donor_group_sha256": {
+    "leaf": "466910a81be9d7039187a21991b9cb83f324d36827e6bb351f88b5f63bcb1242",
+    "flower": "5e73e487be12b64003915cf1babffbf8faeaec421d312714b4a3b99aed97c580",
+    "fruit": "41fcb4b0e298f353e3933253d0617f729008e8004f4151862ccb403a69ac903d"
+  },
+  "changed_dry_actor_names_sha256": "33d1ee03e22d80ee839d37e1a342d8fffa8958edf605eeddc3899fb00fc1698d",
+  "actual_first_current_crop_dry_live_source_frame_min": 667,
+  "actual_first_current_crop_green_live_source_frame_min": 547,
+  "same_native_leaf_and_owner_digest_proves_existing_parent_aware_leaf_forecast_source_is_exactly_unchanged": true
+}

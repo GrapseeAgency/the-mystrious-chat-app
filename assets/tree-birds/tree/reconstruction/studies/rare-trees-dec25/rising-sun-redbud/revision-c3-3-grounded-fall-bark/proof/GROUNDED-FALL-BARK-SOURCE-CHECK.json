@@ -1,0 +1,549 @@
+{
+  "actualAfterRootProjectionExamples": [
+    {
+      "centerAboveGradeM": 1.440801661565926,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        0.15845307486146323,
+        -0.9509874006359607,
+        1.4305056802314193
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.08033905488308375,
+      "rootProjectedLaminaApproxPixels": 28.669249128333465,
+      "sourceOwnerAxis": "arm/07",
+      "sourceOwnerLevel": 1,
+      "sourceProjectionNDC": [
+        0.08671076187973403,
+        0.8532480862704395
+      ],
+      "sourceStationIndex": 59,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 1.108177109459501,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        0.1315208539293317,
+        -0.9730626515092794,
+        1.097761491523534
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.06737408681275389,
+      "rootProjectedLaminaApproxPixels": 22.632336106969483,
+      "sourceOwnerAxis": "arm/07/03",
+      "sourceOwnerLevel": 2,
+      "sourceProjectionNDC": [
+        0.07854955808786324,
+        0.6861775537622243
+      ],
+      "sourceStationIndex": 435,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 0.9955097716015422,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        -0.8106190625066062,
+        0.6193298258109244,
+        0.984858947532761
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.08082836267945424,
+      "rootProjectedLaminaApproxPixels": 17.90025793054704,
+      "sourceOwnerAxis": "arm/06",
+      "sourceOwnerLevel": 1,
+      "sourceProjectionNDC": [
+        0.31091586146761396,
+        0.9426718585119035
+      ],
+      "sourceStationIndex": 53,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 0.9477631659626333,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        -1.214395676148312,
+        1.1521069595931142,
+        0.9350646718854198
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.09369176516282159,
+      "rootProjectedLaminaApproxPixels": 18.45253251510687,
+      "sourceOwnerAxis": "arm/06/04/00",
+      "sourceOwnerLevel": 3,
+      "sourceProjectionNDC": [
+        0.31860789517030186,
+        0.9944392700673299
+      ],
+      "sourceStationIndex": 1131,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 0.8673375090925387,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        1.4155548874150472,
+        -1.7157197723434767,
+        0.851454785186573
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.04012721180874727,
+      "rootProjectedLaminaApproxPixels": 19.777561915696943,
+      "sourceOwnerAxis": "arm/02/06",
+      "sourceOwnerLevel": 2,
+      "sourceProjectionNDC": [
+        0.7357946843151443,
+        0.04267851454836741
+      ],
+      "sourceStationIndex": 247,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 0.8526420959641907,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        -0.9141062295930036,
+        0.84431650043341,
+        0.841425602998951
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.05569712225144227,
+      "rootProjectedLaminaApproxPixels": 11.635281944692803,
+      "sourceOwnerAxis": "arm/06/02/03",
+      "sourceOwnerLevel": 3,
+      "sourceProjectionNDC": [
+        0.3475357111788218,
+        0.9224510598771647
+      ],
+      "sourceStationIndex": 1117,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 0.8109421150146112,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        -1.3080660429466293,
+        0.7270347490240034,
+        0.7977350796497981
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.05228448177917331,
+      "rootProjectedLaminaApproxPixels": 10.638394603060332,
+      "sourceOwnerAxis": "arm/06/06",
+      "sourceOwnerLevel": 2,
+      "sourceProjectionNDC": [
+        0.13118919787236788,
+        0.9227938414268222
+      ],
+      "sourceStationIndex": 412,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 0.7986532533829208,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        -0.7306590484317637,
+        1.094271417231707,
+        0.7881162892473067
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.09585535768902519,
+      "rootProjectedLaminaApproxPixels": 19.583637085991214,
+      "sourceOwnerAxis": "arm/06/04",
+      "sourceOwnerLevel": 2,
+      "sourceProjectionNDC": [
+        0.517617765264347,
+        0.9164355494692208
+      ],
+      "sourceStationIndex": 403,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 0.7675584195533974,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        -0.4778223961704449,
+        -0.17725643235285993,
+        0.7625134490824308
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.0657276383790509,
+      "rootProjectedLaminaApproxPixels": 16.607578837360965,
+      "sourceOwnerAxis": "arm/07",
+      "sourceOwnerLevel": 1,
+      "sourceProjectionNDC": [
+        0.15405527457776158,
+        0.7480476776662902
+      ],
+      "sourceStationIndex": 58,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 0.7145383268112947,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        -2.1604227752619627,
+        1.3651468105420919,
+        0.6852783706173095
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.04140511994139331,
+      "rootProjectedLaminaApproxPixels": 7.156448586204564,
+      "sourceOwnerAxis": "arm/00/06/04/00",
+      "sourceOwnerLevel": 4,
+      "sourceProjectionNDC": [
+        0.02792526621005209,
+        0.9847728164203721
+      ],
+      "sourceStationIndex": 1454,
+      "stage": "flight"
+    }
+  ],
+  "actualBeforeRootProjectionExamples": [
+    {
+      "centerAboveGradeM": 1.8108165366779547,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        1.361265208292912,
+        -1.7021179184110715,
+        1.7951092037622673
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.04012721180874727,
+      "rootProjectedLaminaApproxPixels": 25.693558036325516,
+      "sourceOwnerAxis": "arm/02/06",
+      "sourceOwnerLevel": 2,
+      "sourceProjectionNDC": [
+        0.7412152162626752,
+        0.7163413756993695
+      ],
+      "sourceStationIndex": 247,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 1.6608403888860244,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        1.524971710637743,
+        -1.7685827001157144,
+        1.6442539230897388
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.09025881169804645,
+      "rootProjectedLaminaApproxPixels": 59.269890081636476,
+      "sourceOwnerAxis": "arm/02/06/04/00",
+      "sourceOwnerLevel": 4,
+      "sourceProjectionNDC": [
+        0.9220558145787829,
+        0.5086948937932204
+      ],
+      "sourceStationIndex": 2083,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 1.6520746752202748,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        1.4681735650599488,
+        -1.8796578810853564,
+        1.633773036902087
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.10530523622281932,
+      "rootProjectedLaminaApproxPixels": 71.06972293520694,
+      "sourceOwnerAxis": "arm/02/06/04",
+      "sourceOwnerLevel": 3,
+      "sourceProjectionNDC": [
+        0.7269508074879424,
+        0.46579989287821666
+      ],
+      "sourceStationIndex": 778,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 1.580057968153968,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        1.2059841881151832,
+        -1.9335061144009902,
+        1.5609386299115946
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.06126254592766259,
+      "rootProjectedLaminaApproxPixels": 38.14908377188356,
+      "sourceOwnerAxis": "arm/02/04/03",
+      "sourceOwnerLevel": 3,
+      "sourceProjectionNDC": [
+        0.2847409517547604,
+        0.46666315390364843
+      ],
+      "sourceStationIndex": 745,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 1.577655327781086,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        1.0637885518423305,
+        -1.7701800055370105,
+        1.561107217539469
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.03711074484627348,
+      "rootProjectedLaminaApproxPixels": 20.867090528420402,
+      "sourceOwnerAxis": "arm/02/06/04/00/01",
+      "sourceOwnerLevel": 5,
+      "sourceProjectionNDC": [
+        0.27050608558612993,
+        0.5745262057304731
+      ],
+      "sourceStationIndex": 4050,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 1.5310447367745226,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        1.2908602652677073,
+        -1.894882408917395,
+        1.5125050165998586
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.031609897673111766,
+      "rootProjectedLaminaApproxPixels": 19.538557593167315,
+      "sourceOwnerAxis": "arm/02/06/04/00",
+      "sourceOwnerLevel": 4,
+      "sourceProjectionNDC": [
+        0.443701515458145,
+        0.41875017757571276
+      ],
+      "sourceStationIndex": 2084,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 1.5212577434086632,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        -0.08434917485459427,
+        -0.5037224030329281,
+        1.5161964782632782
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.09866200226836101,
+      "rootProjectedLaminaApproxPixels": 31.20212180394603,
+      "sourceOwnerAxis": "arm/07/01",
+      "sourceOwnerLevel": 2,
+      "sourceProjectionNDC": [
+        0.18502254225734205,
+        0.9863241181445013
+      ],
+      "sourceStationIndex": 422,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 1.5078728668419747,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        1.072048896823569,
+        -1.4443525018983445,
+        1.4950549205224464
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.06714730287953523,
+      "rootProjectedLaminaApproxPixels": 33.18480069622618,
+      "sourceOwnerAxis": "arm/02/04/02/00",
+      "sourceOwnerLevel": 4,
+      "sourceProjectionNDC": [
+        0.5646656947023975,
+        0.6346619641779488
+      ],
+      "sourceStationIndex": 1976,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 1.474635886066166,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        0.10821444243225609,
+        -0.5697573202175323,
+        1.4685574804477795
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.020962096360475534,
+      "rootProjectedLaminaApproxPixels": 6.860923936551269,
+      "sourceOwnerAxis": "arm/07/03",
+      "sourceOwnerLevel": 2,
+      "sourceProjectionNDC": [
+        0.2827760240105095,
+        0.9364825957048984
+      ],
+      "sourceStationIndex": 433,
+      "stage": "flight"
+    },
+    {
+      "centerAboveGradeM": 1.4589863640148113,
+      "centerInRootPortrait": true,
+      "centerWorldM": [
+        0.07140060515523078,
+        -0.4581494404669677,
+        1.4546264498778496
+      ],
+      "group": "young heart",
+      "physicalModeledLaminaLengthM": 0.08700504016095197,
+      "rootProjectedLaminaApproxPixels": 27.595610132406147,
+      "sourceOwnerAxis": "arm/07/01",
+      "sourceOwnerLevel": 2,
+      "sourceProjectionNDC": [
+        0.3194742114682009,
+        0.948006779796313
+      ],
+      "sourceStationIndex": 423,
+      "stage": "flight"
+    }
+  ],
+  "actualC312RootPNG_SHA256": "f019e2dc974aad920824855e8e0138fc393124f3a034dba39769089a8ce9109e",
+  "actualC312RootReceiptSHA256": "d854ed582fb18192003422ad6f4c5b5ec7e58553d7568b17d63351b26e7074e3",
+  "actualEarlierSourceBeforeFlightCorrectionWithoutNewC32Tissue": {
+    "attached": {
+      "centersInActualRootCameraSourceProjection": 0,
+      "projectedCentersAbove0p05M": 0,
+      "projectedCentersAbove0p30M": 0,
+      "projectedCentresLaminaLengthMMax": 0.0,
+      "projectedCentresLaminaLengthMP50": 0.0,
+      "projectedSourceCenterHeightMRange": [],
+      "totalSourceVisibleRowCount": 0
+    },
+    "flight": {
+      "centersInActualRootCameraSourceProjection": 469,
+      "projectedCentersAbove0p05M": 450,
+      "projectedCentersAbove0p30M": 351,
+      "projectedCentresLaminaLengthMMax": 0.12043969159100612,
+      "projectedCentresLaminaLengthMP50": 0.07280816251979833,
+      "projectedSourceCenterHeightMRange": [
+        0.003640441478798608,
+        1.8108165366779547
+      ],
+      "totalSourceVisibleRowCount": 2266
+    },
+    "landed": {
+      "centersInActualRootCameraSourceProjection": 902,
+      "projectedCentersAbove0p05M": 0,
+      "projectedCentersAbove0p30M": 0,
+      "projectedCentresLaminaLengthMMax": 0.11878264698386337,
+      "projectedCentresLaminaLengthMP50": 0.06404276982301399,
+      "projectedSourceCenterHeightMRange": [
+        0.003004811739686775,
+        0.0049999554555587924
+      ],
+      "totalSourceVisibleRowCount": 3702
+    }
+  },
+  "actualPairedSourceAfterFlightCorrectionWithoutNewC32Tissue": {
+    "attached": {
+      "centersInActualRootCameraSourceProjection": 0,
+      "projectedCentersAbove0p05M": 0,
+      "projectedCentersAbove0p30M": 0,
+      "projectedCentresLaminaLengthMMax": 0.0,
+      "projectedCentresLaminaLengthMP50": 0.0,
+      "projectedSourceCenterHeightMRange": [],
+      "totalSourceVisibleRowCount": 0
+    },
+    "flight": {
+      "centersInActualRootCameraSourceProjection": 64,
+      "projectedCentersAbove0p05M": 53,
+      "projectedCentersAbove0p30M": 26,
+      "projectedCentresLaminaLengthMMax": 0.11749259705010387,
+      "projectedCentresLaminaLengthMP50": 0.08042404334847547,
+      "projectedSourceCenterHeightMRange": [
+        0.005861805879465517,
+        1.440801661565926
+      ],
+      "totalSourceVisibleRowCount": 208
+    },
+    "landed": {
+      "centersInActualRootCameraSourceProjection": 1452,
+      "projectedCentersAbove0p05M": 0,
+      "projectedCentersAbove0p30M": 0,
+      "projectedCentresLaminaLengthMMax": 0.11633580974849782,
+      "projectedCentresLaminaLengthMP50": 0.062136836424378006,
+      "projectedSourceCenterHeightMRange": [
+        0.003004811643780572,
+        0.004999955367059789
+      ],
+      "totalSourceVisibleRowCount": 5760
+    }
+  },
+  "actualPriorNativeSettings": {
+    "camera": "C2 root plate close",
+    "frame": 282,
+    "pngSHA256": "f019e2dc974aad920824855e8e0138fc393124f3a034dba39769089a8ce9109e",
+    "resolution": [
+      360,
+      640
+    ],
+    "samples": 16,
+    "shot": "root"
+  },
+  "actualRootArtObservation": "Directly viewed C312 f282: joined wood and some exposed base, broad smooth bark, upright/airborne-looking leaves and dense litter in foreground. No per-pixel actual owner claim.",
+  "afterWithNewC32LeaderTissue": {
+    "attached": {
+      "centersInActualRootCameraSourceProjection": 0,
+      "projectedCentersAbove0p05M": 0,
+      "projectedCentersAbove0p30M": 0,
+      "projectedCentresLaminaLengthMMax": 0.0,
+      "projectedCentresLaminaLengthMP50": 0.0,
+      "projectedSourceCenterHeightMRange": [],
+      "totalSourceVisibleRowCount": 0
+    },
+    "flight": {
+      "centersInActualRootCameraSourceProjection": 64,
+      "projectedCentersAbove0p05M": 53,
+      "projectedCentersAbove0p30M": 26,
+      "projectedCentresLaminaLengthMMax": 0.11749259705010387,
+      "projectedCentresLaminaLengthMP50": 0.08042404334847547,
+      "projectedSourceCenterHeightMRange": [
+        0.005861805879465517,
+        1.440801661565926
+      ],
+      "totalSourceVisibleRowCount": 208
+    },
+    "landed": {
+      "centersInActualRootCameraSourceProjection": 1452,
+      "projectedCentersAbove0p05M": 0,
+      "projectedCentersAbove0p30M": 0,
+      "projectedCentresLaminaLengthMMax": 0.11633580974849782,
+      "projectedCentresLaminaLengthMP50": 0.062136836424378006,
+      "projectedSourceCenterHeightMRange": [
+        0.003004811643780572,
+        0.004999955367059789
+      ],
+      "totalSourceVisibleRowCount": 5760
+    }
+  },
+  "allLocalCoordinateAxialSegmentsMonotonic": true,
+  "limits": "Projected source row centres are computed from previous native source with exact frozen source anchor/grade and authored motion math, not optical per-pixel segmentation, native instance matrix or occlusion. New actual renderer and actual close root/season test still required. Ground leaf blade shape might partly intersect rendered terrain; base target proof alone does not guarantee all pixels. Bark microtexture appearance not yet rendered.",
+  "localBarkAttribute": "Bark local axial grain coordinates",
+  "localBarkCoordinateRawFloat32SHA256": "93b777d4a5120ad9f1af7c3b513802c7583412f571c9e2281cde18f2367d9c8a",
+  "localBarkVertexCount": 99506,
+  "matureWoodPoseSHA256": "fa3c3e7d84dcecd241318bd14acefa73005b54c47a02ade47a4c5b4e378bacc7",
+  "nativeExecuted": false,
+  "oldSourceDonorLaminaLengthMBeforeStationScale": 0.1297025170655614,
+  "oldSourceNativeAndImageUntouched": true,
+  "parentC32SourceManifestSHA256": "c67b693807a9391416b7cde166dc43f6bc4b7d6c2eb67b8dc08fc984b01a6482",
+  "projectedPixelPerMeterAtActualRootCameraDistance": 237.61859969558273,
+  "schema": "Redbud source flight and bark correction linked to actual C312 root native image",
+  "sharedGraftTextureFieldMaxInterpolationRoundingM": 3.1795206659298896e-07,
+  "sharedGraftTransitionCount": 191,
+  "sourceActualMorphologicalDimensionsPreserved": true,
+  "sourceBarkMeaning": "Only locally oriented color and submillimetre bump shader texture on age-gated old Cercis bark, true collar coordinate interpolation, not geometric cuts, literal measured specimen histology, or invented deep fissure.",
+  "sourceLeafGroupsChanged": 5979,
+  "sourceMatureAddedBumpDistanceTimesStrengthMM": 0.648,
+  "sourceMaturePlateNominalLengthM": 0.05,
+  "sourceMaturePlateNominalLengthPixelsAtCameraDistance": 11.880929984779137,
+  "sourceMaturePlateNominalWidthM": 0.013513513513513514,
+  "sourceMaturePlateNominalWidthPixelsAtCameraDistance": 3.2110621580484153,
+  "sourceOnly": true,
+  "sourcePhysics": "Same leaf size, owner/seat, release time, end, root and camera; only editorial descent duration/XY drift response to actual release height, original direction/bias, correct existing frozen release and grade. No invented deletion or artificial root clearing."
+}

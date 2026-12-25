@@ -1,0 +1,25 @@
+{
+  "parentManifestSHA256": "221027dcecb1b61b9c55dfdb9f4d3aa94764434727017d7df6a525b37c83f20b",
+  "priorNativeObservedEvidence": "Earlier B2 f17/f51 flat-cut trunk with low sparse leaf placement; current C2/C3 source already fixes taper but exactly zero stem active apical donor, new native optical result not yet measured.",
+  "references": [
+    {
+      "trait": "Cercis dormant terminal bud absent, lateral vegetative buds close to twig; do not invent a true terminal winter bud.",
+      "url": "https://tidcf.nrcan.gc.ca/en/trees/factsheet/415"
+    },
+    {
+      "trait": "Cercis alternate cordate blades, smooth young stems; noted cultivar identity remains inherited.",
+      "url": "https://plants.ces.ncsu.edu/plants/cercis-canadensis/"
+    },
+    {
+      "trait": "Fagus alternate elliptic pinnate leaves and narrow overlapping-scaled winter buds; approximate artistic organ sizes, not measured individual.",
+      "url": "https://dendro.cnre.vt.edu/DENDROLOGY/syllabus/factsheet.cfm?ID=121"
+    },
+    {
+      "trait": "Fagus sylvatica young foliage has protective temporary stipules; real tapered scaly buds. Reference is species level, different cultivar form.",
+      "url": "https://arboretum.harvard.edu/plant-bios/parasol-beech/"
+    }
+  ],
+  "sourceOnly": true,
+  "species": "rising-sun-redbud",
+  "strictLimits": "Existing wood/source shape keys, old organs/clocks and old scene/camera preserved; additive modeled apical and fixed leaf tissue only. No actual native author/optical validation yet."
+}

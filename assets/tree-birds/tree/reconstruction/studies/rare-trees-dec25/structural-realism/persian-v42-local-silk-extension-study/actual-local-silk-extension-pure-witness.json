@@ -1,0 +1,1142 @@
+{
+  "scope": "Actual pure evaluation of six native Albizia donors and selected actual source cohort clocks; no Blender run, optical acceptance or measured bud biology.",
+  "source_master_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+  "census_sha256": "39327b9bb2533348dc8bc77fcdd28a9fc78a7dfd0b22e21f47fd549085b39389",
+  "native_source_kernel_sha256": "bb8387404ad74bd488ea8f307021ee209803df10c3e7e57210e91ca6b65c2027",
+  "actual_candidate_rows": [
+    {
+      "actor": "Silk V3 • true attached silk head 1286",
+      "variant": 2,
+      "actual_donor_native_topology": {
+        "native_source_position_sha256": "7cb53904c8231e56e657f21597cc2a4065a962a578c10f1b163a8df8995642ba",
+        "native_florets": 15,
+        "native_total_filament_tubes": 318,
+        "total_changed_filament_vertices": 5088,
+        "all_other_vertices_exact": true,
+        "all_first_stamen_rings_exact": true,
+        "original_peduncle_and_calyx_vertices_exact": true,
+        "all_target_cohorts_disjoint": true,
+        "minimum_relative_triangle_area_through_local_blend": [
+          1,
+          0.8565107631375964,
+          0.713026506151133,
+          0.5695510269960103,
+          0.42609323867748305
+        ],
+        "local_target_has_no_detected_degenerate_original_triangles": true,
+        "group_rows": [
+          {
+            "group": 0,
+            "floret_indices": [
+              0,
+              5,
+              6,
+              11,
+              12
+            ],
+            "native_filament_tubes": 111,
+            "changed_vertices": 1776,
+            "maximum_centerline_reduction_m": 0.016864823177456856,
+            "minimum_local_centerline_length_ratio": 0.4415296631754673,
+            "maximum_local_centerline_length_ratio": 0.5429123324629405,
+            "maximum_f64_ring_radius_change_m": 5.5294310796760726e-18,
+            "native_compact_target_sha256": "f4a5bf0fbaeb361e5147edee76be9b18bd83cfb5b8e7f7886d943b05c7258bc1"
+          },
+          {
+            "group": 1,
+            "floret_indices": [
+              1,
+              3,
+              7,
+              9,
+              13
+            ],
+            "native_filament_tubes": 101,
+            "changed_vertices": 1616,
+            "maximum_centerline_reduction_m": 0.016760949045419693,
+            "minimum_local_centerline_length_ratio": 0.4413580119872645,
+            "maximum_local_centerline_length_ratio": 0.5554941757633454,
+            "maximum_f64_ring_radius_change_m": 1.6534083130403943e-18,
+            "native_compact_target_sha256": "1707cd5820e5c6fb3e88780d1f39c8ae18b12d59bde885309059884e2679953a"
+          },
+          {
+            "group": 2,
+            "floret_indices": [
+              2,
+              4,
+              8,
+              10,
+              14
+            ],
+            "native_filament_tubes": 106,
+            "changed_vertices": 1696,
+            "maximum_centerline_reduction_m": 0.016728544607758522,
+            "minimum_local_centerline_length_ratio": 0.4371359968608,
+            "maximum_local_centerline_length_ratio": 0.5513609925746524,
+            "maximum_f64_ring_radius_change_m": 6.640738306473715e-18,
+            "native_compact_target_sha256": "366f2c1f91d7f1560aa6902f4dbb04d16c9db338a3a3270158b3768e313c3bd6"
+          }
+        ]
+      },
+      "actual_native_timing_target_sha256": "e1098726da1d8c6a0c77b610221e484603fe238566767f20145864e8b082061a",
+      "selected_temporal_shape_values": [
+        [
+          470,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          486,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          498,
+          [
+            0.45593324303627014,
+            0.7357330322265625,
+            1
+          ]
+        ],
+        [
+          510,
+          [
+            0,
+            0,
+            0.19825072586536407
+          ]
+        ],
+        [
+          522,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          534,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          570,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          612,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          738,
+          [
+            0.3789854943752289,
+            0.3789854943752289,
+            0.3789854943752289
+          ]
+        ],
+        [
+          786,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          810,
+          [
+            0.9362767338752747,
+            1,
+            1
+          ]
+        ],
+        [
+          822,
+          [
+            0,
+            0.14666448533535004,
+            0.5499259233474731
+          ]
+        ],
+        [
+          834,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          840,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "actor": "Bloom 0384 • axis 372 attached",
+      "variant": 4,
+      "actual_donor_native_topology": {
+        "native_source_position_sha256": "2b9ea6be9cdd6f22aee10de0d8aac600040f752adb3eb33d0d9091bb7f333394",
+        "native_florets": 14,
+        "native_total_filament_tubes": 304,
+        "total_changed_filament_vertices": 4864,
+        "all_other_vertices_exact": true,
+        "all_first_stamen_rings_exact": true,
+        "original_peduncle_and_calyx_vertices_exact": true,
+        "all_target_cohorts_disjoint": true,
+        "minimum_relative_triangle_area_through_local_blend": [
+          1,
+          0.856557963122756,
+          0.7131199985426858,
+          0.5696891822718306,
+          0.4262727300884788
+        ],
+        "local_target_has_no_detected_degenerate_original_triangles": true,
+        "group_rows": [
+          {
+            "group": 0,
+            "floret_indices": [
+              0,
+              5,
+              6,
+              11,
+              12
+            ],
+            "native_filament_tubes": 103,
+            "changed_vertices": 1648,
+            "maximum_centerline_reduction_m": 0.017223142087459564,
+            "minimum_local_centerline_length_ratio": 0.4390297467593753,
+            "maximum_local_centerline_length_ratio": 0.5431143402830204,
+            "maximum_f64_ring_radius_change_m": 2.981555974335137e-19,
+            "native_compact_target_sha256": "5d6fb13ee24f8db5aae7c83e873f108303dee31918c1726a3e9c424333b6ffed"
+          },
+          {
+            "group": 1,
+            "floret_indices": [
+              1,
+              3,
+              7,
+              9,
+              13
+            ],
+            "native_filament_tubes": 111,
+            "changed_vertices": 1776,
+            "maximum_centerline_reduction_m": 0.01735028624534607,
+            "minimum_local_centerline_length_ratio": 0.43534205096130296,
+            "maximum_local_centerline_length_ratio": 0.5556318430924927,
+            "maximum_f64_ring_radius_change_m": 5.44811591673966e-18,
+            "native_compact_target_sha256": "e332b37e012a3afcaca17904161955be764c506575b4c756facae6506c126a2a"
+          },
+          {
+            "group": 2,
+            "floret_indices": [
+              2,
+              4,
+              8,
+              10
+            ],
+            "native_filament_tubes": 90,
+            "changed_vertices": 1440,
+            "maximum_centerline_reduction_m": 0.01732093282043934,
+            "minimum_local_centerline_length_ratio": 0.44318261014298765,
+            "maximum_local_centerline_length_ratio": 0.5512823794718167,
+            "maximum_f64_ring_radius_change_m": 4.526544070126981e-18,
+            "native_compact_target_sha256": "e5243c7566ca431bb69e50f7afb6f926aed98376bae88ef96aa7d24796724560"
+          }
+        ]
+      },
+      "actual_native_timing_target_sha256": "48cb38e08e96b88d48289b83cd435ae87be66e230acaf5c3d883eddaf1c0667e",
+      "selected_temporal_shape_values": [
+        [
+          470,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          486,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          498,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          510,
+          [
+            0.3690209686756134,
+            0.6089726090431213,
+            1
+          ]
+        ],
+        [
+          522,
+          [
+            0,
+            0,
+            0.019675925374031067
+          ]
+        ],
+        [
+          534,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          570,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          612,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          738,
+          [
+            0.3789854943752289,
+            0.3789854943752289,
+            0.3789854943752289
+          ]
+        ],
+        [
+          786,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          810,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          822,
+          [
+            0.9259259104728699,
+            1,
+            1
+          ]
+        ],
+        [
+          834,
+          [
+            0,
+            0.0036070477217435837,
+            0.25925925374031067
+          ]
+        ],
+        [
+          840,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "actor": "Bloom 0383 • axis 372 attached",
+      "variant": 3,
+      "actual_donor_native_topology": {
+        "native_source_position_sha256": "74e07dd2ad8032c111c81f269e917d13f28123abacd59b222f48d798b2ece139",
+        "native_florets": 13,
+        "native_total_filament_tubes": 275,
+        "total_changed_filament_vertices": 4400,
+        "all_other_vertices_exact": true,
+        "all_first_stamen_rings_exact": true,
+        "original_peduncle_and_calyx_vertices_exact": true,
+        "all_target_cohorts_disjoint": true,
+        "minimum_relative_triangle_area_through_local_blend": [
+          1,
+          0.8566888337190024,
+          0.7133777471048356,
+          0.5700668002406726,
+          0.4267561339168174
+        ],
+        "local_target_has_no_detected_degenerate_original_triangles": true,
+        "group_rows": [
+          {
+            "group": 0,
+            "floret_indices": [
+              0,
+              5,
+              6,
+              11,
+              12
+            ],
+            "native_filament_tubes": 107,
+            "changed_vertices": 1712,
+            "maximum_centerline_reduction_m": 0.017256667837500572,
+            "minimum_local_centerline_length_ratio": 0.4370445274714461,
+            "maximum_local_centerline_length_ratio": 0.5460012779391381,
+            "maximum_f64_ring_radius_change_m": 5.44811591673966e-18,
+            "native_compact_target_sha256": "7d211bdc72d3698e9cedfe4b7dfa7add4500a66f2c3bddde8098aedbd1d3eccc"
+          },
+          {
+            "group": 1,
+            "floret_indices": [
+              1,
+              3,
+              7,
+              9
+            ],
+            "native_filament_tubes": 82,
+            "changed_vertices": 1312,
+            "maximum_centerline_reduction_m": 0.017005570232868195,
+            "minimum_local_centerline_length_ratio": 0.45312231263835956,
+            "maximum_local_centerline_length_ratio": 0.540206515771165,
+            "maximum_f64_ring_radius_change_m": 6.898236322439022e-18,
+            "native_compact_target_sha256": "a78aca9750e58e75c1d192a720d8f6bb116749693befa387c6df14c62e5034d7"
+          },
+          {
+            "group": 2,
+            "floret_indices": [
+              2,
+              4,
+              8,
+              10
+            ],
+            "native_filament_tubes": 86,
+            "changed_vertices": 1376,
+            "maximum_centerline_reduction_m": 0.017202068120241165,
+            "minimum_local_centerline_length_ratio": 0.44424825807236096,
+            "maximum_local_centerline_length_ratio": 0.5572037693129047,
+            "maximum_f64_ring_radius_change_m": 5.3939058081153846e-18,
+            "native_compact_target_sha256": "f2a18a584ea575cfa2849b4385bba2a4b407bd67e38a4b4358170cdb0b1a8ca3"
+          }
+        ]
+      },
+      "actual_native_timing_target_sha256": "97f4a7434b1cf674ee387782a8a19d9a882fe31f662ac6ada1e8dbf63ef9ac09",
+      "selected_temporal_shape_values": [
+        [
+          470,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          486,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          498,
+          [
+            0.59326171875,
+            0.8763222098350525,
+            1
+          ]
+        ],
+        [
+          510,
+          [
+            0,
+            0.04030277207493782,
+            0.40673828125
+          ]
+        ],
+        [
+          522,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          534,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          570,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          612,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          738,
+          [
+            0.3789854943752289,
+            0.3789854943752289,
+            0.3789854943752289
+          ]
+        ],
+        [
+          786,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          810,
+          [
+            0.9872592687606812,
+            1,
+            1
+          ]
+        ],
+        [
+          822,
+          [
+            0.048592593520879745,
+            0.24732987582683563,
+            0.7084547877311707
+          ]
+        ],
+        [
+          834,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          840,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "actor": "Bloom 0453 • axis 444 attached",
+      "variant": 0,
+      "actual_donor_native_topology": {
+        "native_source_position_sha256": "eb4b1594a6235be6de2e0543a9c24a7f14a767066b7a19e03b7fd909c6c10035",
+        "native_florets": 13,
+        "native_total_filament_tubes": 263,
+        "total_changed_filament_vertices": 4208,
+        "all_other_vertices_exact": true,
+        "all_first_stamen_rings_exact": true,
+        "original_peduncle_and_calyx_vertices_exact": true,
+        "all_target_cohorts_disjoint": true,
+        "minimum_relative_triangle_area_through_local_blend": [
+          1,
+          0.8563110148341749,
+          0.7126260014166188,
+          0.5689480233981844,
+          0.4252842842738771
+        ],
+        "local_target_has_no_detected_degenerate_original_triangles": true,
+        "group_rows": [
+          {
+            "group": 0,
+            "floret_indices": [
+              0,
+              5,
+              6,
+              11,
+              12
+            ],
+            "native_filament_tubes": 101,
+            "changed_vertices": 1616,
+            "maximum_centerline_reduction_m": 0.017318954691290855,
+            "minimum_local_centerline_length_ratio": 0.4389631833979654,
+            "maximum_local_centerline_length_ratio": 0.5516046376015546,
+            "maximum_f64_ring_radius_change_m": 1.7076184216646695e-18,
+            "native_compact_target_sha256": "1028b5cc3020efd427571e65f8f9268c09d27ee5caa2f795ad6b9db0c562b03c"
+          },
+          {
+            "group": 1,
+            "floret_indices": [
+              1,
+              3,
+              7,
+              9
+            ],
+            "native_filament_tubes": 79,
+            "changed_vertices": 1264,
+            "maximum_centerline_reduction_m": 0.01701614074409008,
+            "minimum_local_centerline_length_ratio": 0.4400721779512172,
+            "maximum_local_centerline_length_ratio": 0.537208032534695,
+            "maximum_f64_ring_radius_change_m": 6.247715018947719e-18,
+            "native_compact_target_sha256": "3be65553659068c326604e33df0d5ff551cab2d7e73c415c21e0043e1f8c01f8"
+          },
+          {
+            "group": 2,
+            "floret_indices": [
+              2,
+              4,
+              8,
+              10
+            ],
+            "native_filament_tubes": 83,
+            "changed_vertices": 1328,
+            "maximum_centerline_reduction_m": 0.016978774219751358,
+            "minimum_local_centerline_length_ratio": 0.446763968684305,
+            "maximum_local_centerline_length_ratio": 0.5484452567557816,
+            "maximum_f64_ring_radius_change_m": 5.936006894358137e-18,
+            "native_compact_target_sha256": "779796179fbf15458981b3d2243d80bb9f42de454f2bdc0e8af722361c96e8f1"
+          }
+        ]
+      },
+      "actual_native_timing_target_sha256": "85a68bb7076426dbcd1b8fd68bf62a397435cca01ff95a95b942817e60e94e38",
+      "selected_temporal_shape_values": [
+        [
+          470,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          486,
+          [
+            0.9872592687606812,
+            1,
+            1
+          ]
+        ],
+        [
+          498,
+          [
+            0.048592593520879745,
+            0.2883756756782532,
+            0.7407407164573669
+          ]
+        ],
+        [
+          510,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          522,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          534,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          570,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          612,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          738,
+          [
+            0.3789854943752289,
+            0.3789854943752289,
+            0.3789854943752289
+          ]
+        ],
+        [
+          786,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          810,
+          [
+            0.31640625,
+            0.535687267780304,
+            1
+          ]
+        ],
+        [
+          822,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          834,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          840,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "actor": "Silk V3 • true attached silk head 1288",
+      "variant": 5,
+      "actual_donor_native_topology": {
+        "native_source_position_sha256": "0d1aa23097d545b2517d4647ac9fb96de5360b2b59befa287205941c2ba1b567",
+        "native_florets": 15,
+        "native_total_filament_tubes": 318,
+        "total_changed_filament_vertices": 5088,
+        "all_other_vertices_exact": true,
+        "all_first_stamen_rings_exact": true,
+        "original_peduncle_and_calyx_vertices_exact": true,
+        "all_target_cohorts_disjoint": true,
+        "minimum_relative_triangle_area_through_local_blend": [
+          1,
+          0.8565442874137609,
+          0.7130896433780041,
+          0.569637109980217,
+          0.4261891323272143
+        ],
+        "local_target_has_no_detected_degenerate_original_triangles": true,
+        "group_rows": [
+          {
+            "group": 0,
+            "floret_indices": [
+              0,
+              5,
+              6,
+              11,
+              12
+            ],
+            "native_filament_tubes": 108,
+            "changed_vertices": 1728,
+            "maximum_centerline_reduction_m": 0.01658664084970951,
+            "minimum_local_centerline_length_ratio": 0.43995419587471063,
+            "maximum_local_centerline_length_ratio": 0.5469788129659309,
+            "maximum_f64_ring_radius_change_m": 6.572975670693371e-18,
+            "native_compact_target_sha256": "522b6173f458bd1a6c0f1c2b8e833ea0dd7a06ffd8c2630614461075770c7c77"
+          },
+          {
+            "group": 1,
+            "floret_indices": [
+              1,
+              3,
+              7,
+              9,
+              13
+            ],
+            "native_filament_tubes": 107,
+            "changed_vertices": 1712,
+            "maximum_centerline_reduction_m": 0.017371365800499916,
+            "minimum_local_centerline_length_ratio": 0.43760030411192313,
+            "maximum_local_centerline_length_ratio": 0.550993706325027,
+            "maximum_f64_ring_radius_change_m": 6.220609964635582e-18,
+            "native_compact_target_sha256": "a7e746479d8cfb23cb4f0dc1c00e41fa538f2607608e64d231a1acbf50ce52ef"
+          },
+          {
+            "group": 2,
+            "floret_indices": [
+              2,
+              4,
+              8,
+              10,
+              14
+            ],
+            "native_filament_tubes": 103,
+            "changed_vertices": 1648,
+            "maximum_centerline_reduction_m": 0.01713568903505802,
+            "minimum_local_centerline_length_ratio": 0.44089059933283525,
+            "maximum_local_centerline_length_ratio": 0.5480572596704448,
+            "maximum_f64_ring_radius_change_m": 6.708500942254059e-18,
+            "native_compact_target_sha256": "871a769ed50079be6924f0b9a964905b0f07392c5a3ed27b7fded0decf9d2c5f"
+          }
+        ]
+      },
+      "actual_native_timing_target_sha256": "a8c9b3819607bab617ff1d852b288ff3f23ec666c523f2682f545f580fc1da08",
+      "selected_temporal_shape_values": [
+        [
+          470,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          486,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          498,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          510,
+          [
+            0.285772442817688,
+            0.5046583414077759,
+            0.9831588268280029
+          ]
+        ],
+        [
+          522,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          534,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          570,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          612,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          738,
+          [
+            0.3789854943752289,
+            0.3789854943752289,
+            0.3789854943752289
+          ]
+        ],
+        [
+          786,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          810,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          822,
+          [
+            0.7084547877311707,
+            0.9422872066497803,
+            1
+          ]
+        ],
+        [
+          834,
+          [
+            0,
+            0,
+            0.1825695037841797
+          ]
+        ],
+        [
+          840,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "actor": "Silk V3 • true attached silk head 0987",
+      "variant": 1,
+      "actual_donor_native_topology": {
+        "native_source_position_sha256": "fc70b2a7b18a1586d32699bda6a3745740339b58080e589b87691700fe9be1d9",
+        "native_florets": 14,
+        "native_total_filament_tubes": 289,
+        "total_changed_filament_vertices": 4624,
+        "all_other_vertices_exact": true,
+        "all_first_stamen_rings_exact": true,
+        "original_peduncle_and_calyx_vertices_exact": true,
+        "all_target_cohorts_disjoint": true,
+        "minimum_relative_triangle_area_through_local_blend": [
+          1,
+          0.8565290246378026,
+          0.7130632312921894,
+          0.5696067238054308,
+          0.42616913130893863
+        ],
+        "local_target_has_no_detected_degenerate_original_triangles": true,
+        "group_rows": [
+          {
+            "group": 0,
+            "floret_indices": [
+              0,
+              5,
+              6,
+              11,
+              12
+            ],
+            "native_filament_tubes": 106,
+            "changed_vertices": 1696,
+            "maximum_centerline_reduction_m": 0.017173875123262405,
+            "minimum_local_centerline_length_ratio": 0.44147198864487036,
+            "maximum_local_centerline_length_ratio": 0.5473853458844328,
+            "maximum_f64_ring_radius_change_m": 6.749158523722265e-18,
+            "native_compact_target_sha256": "c6935bbe5b8813c680cc7db1accdd9a0ca5486a5be3e12195ffb0867150875b6"
+          },
+          {
+            "group": 1,
+            "floret_indices": [
+              1,
+              3,
+              7,
+              9,
+              13
+            ],
+            "native_filament_tubes": 105,
+            "changed_vertices": 1680,
+            "maximum_centerline_reduction_m": 0.017093908041715622,
+            "minimum_local_centerline_length_ratio": 0.4383137114403086,
+            "maximum_local_centerline_length_ratio": 0.561894053594748,
+            "maximum_f64_ring_radius_change_m": 6.911788849595091e-18,
+            "native_compact_target_sha256": "fbc2e15f408a36f215798d689e8ebc34d24e5eb07c74bf4dd382a09555e04e98"
+          },
+          {
+            "group": 2,
+            "floret_indices": [
+              2,
+              4,
+              8,
+              10
+            ],
+            "native_filament_tubes": 78,
+            "changed_vertices": 1248,
+            "maximum_centerline_reduction_m": 0.016949888318777084,
+            "minimum_local_centerline_length_ratio": 0.4464320109035343,
+            "maximum_local_centerline_length_ratio": 0.5471136864116805,
+            "maximum_f64_ring_radius_change_m": 6.667843360785852e-18,
+            "native_compact_target_sha256": "5f332831ff31b8812321d07f330ebbf744cc8f7d20f488f41c70cf7115ad9315"
+          }
+        ]
+      },
+      "actual_native_timing_target_sha256": "6b013ab9a3c1c3b17a16ff9c1676802265bcef8851bc22dce48b1f2291e6f80f",
+      "selected_temporal_shape_values": [
+        [
+          470,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          486,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          498,
+          [
+            0.98876953125,
+            1,
+            1
+          ]
+        ],
+        [
+          510,
+          [
+            0.09228515625,
+            0.2883756756782532,
+            0.7407407164573669
+          ]
+        ],
+        [
+          522,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          534,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          570,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          612,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          738,
+          [
+            0.3789854943752289,
+            0.3789854943752289,
+            0.3789854943752289
+          ]
+        ],
+        [
+          786,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          810,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          822,
+          [
+            0.40673828125,
+            0.6362060308456421,
+            1
+          ]
+        ],
+        [
+          834,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          840,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    }
+  ]
+}

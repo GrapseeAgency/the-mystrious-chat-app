@@ -1,0 +1,71 @@
+{
+  "scene_sha256": "79b875e561a7c7ea0356d0f176e940e7a53a2a301930e6d400280acbcfb1ac9c",
+  "species": "Camellia japonica L.",
+  "source_frame": 180,
+  "shot": "whole-young",
+  "camera": "V241 actual whole young developmental stage",
+  "composition": {
+    "shot": "whole-young",
+    "method": "Actual evaluated whole young tree, true newly seated juvenile laterals/leaf organs, actual exposed minor wood, living seedling meristem. Optics adapt at each physical stage; fixed portrait is scale comparison.",
+    "actual_live_body_wood_bounds": {
+      "min_m": [
+        -0.9872692823410034,
+        -0.9749306440353394,
+        0.0010042671347036958
+      ],
+      "max_m": [
+        1.485506534576416,
+        1.0986350774765015,
+        3.2969272136688232
+      ]
+    },
+    "native_bark_age": 0.5199999809265137,
+    "actual_young_organ_instances_in_fit": 696,
+    "actual_minor_wood_meshes_in_fit": 627,
+    "projection": {
+      "projected_x_range": [
+        0.11481425911188126,
+        0.9000000357627869
+      ],
+      "projected_y_range": [
+        0.2002181112766266,
+        0.815117597579956
+      ],
+      "world_fit_bounds": {
+        "min_m": [
+          -0.9872692823410034,
+          -0.9749306440353394,
+          0.0010042671347036958
+        ],
+        "max_m": [
+          1.485506534576416,
+          1.1629801988601685,
+          3.3286659717559814
+        ]
+      },
+      "camera_location_m": [
+        4.309022903442383,
+        -10.315986633300781,
+        3.538637161254883
+      ],
+      "camera_lens_mm": 51.0,
+      "actual_fit_point_count": 21975
+    },
+    "camera_signature": "19c9c313a9b2e81d609067cdad9996b6b7005df16d6cca3aa4624366624d9d96"
+  },
+  "original_visibility_unchanged": true,
+  "no_scene_save": true,
+  "samples": 24,
+  "denoiser": "OPENIMAGEDENOISE",
+  "width": 360,
+  "height": 640,
+  "outputs": [
+    {
+      "frame": 180,
+      "file": "frame-0180.png",
+      "size_bytes": 370317,
+      "sha256": "1408a0cc68e7b307edc130b69439b7e06de68ddb363c1d19c40c7416eb027e2e"
+    }
+  ],
+  "scope": "Actual V241 local native optical frame; no remote binary read-back, film, photorealism or app claim."
+}

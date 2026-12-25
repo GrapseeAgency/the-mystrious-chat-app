@@ -1,0 +1,1283 @@
+{
+  "scope": "Read-only actual native SDNA flower donor topology and exact all native owner-aware scale/gate curves; dry wood from identical stock-audited mature ring arrays, no visual/pollination/physics/authored shape claim.",
+  "source_master_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+  "source_author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+  "sdna_prelude_sha256": "e1722a8ff660c49a6d3bbe2a576b2041c932231dbf1e95e32a8cef16afb1c436",
+  "corrected_wood_archive_sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+  "flowers": 1290,
+  "leaves": 3081,
+  "fruit": 236,
+  "native_donor_counts": {
+    "0": 203,
+    "1": 223,
+    "2": 218,
+    "3": 201,
+    "4": 236,
+    "5": 209
+  },
+  "all_bloom_actor_meshes_have_no_shape_keys": true,
+  "actual_bloom_world_scale_component_range_quantiles": [
+    0.052555590867996216,
+    0.060978996008634566,
+    0.07670891284942627,
+    0.09030191749334335,
+    0.0945064127445221
+  ],
+  "actual_donors": [
+    {
+      "variant": 0,
+      "native_mesh_name": "Actual flowering anatomy variant 0",
+      "native_vertices": 5876,
+      "native_edges": 10525,
+      "native_faces": 5229,
+      "native_corner_vertices": 21050,
+      "native_position_sha256": "eb4b1594a6235be6de2e0543a9c24a7f14a767066b7a19e03b7fd909c6c10035",
+      "native_edge_vertices_sha256": "11ebea4b62299d32736bba9e2a3c20ec741e47ae95c46ca919bb9c3c4e58d761",
+      "native_face_material_sha256": "c10f72ed9557aa93ffc75fa25ba6a0e6098a45c4e37c868106e5a084c6f78463",
+      "native_corner_vertices_sha256": "a89daf49532093200faaf795629a5f9e70ea28c996e0c1aaf46e90f16f2012a8",
+      "native_face_offsets_sha256": "d509b211a36e7d7d2b18f9033e2d8bc3cf2cfb4181ed4684d071e18646b82229",
+      "native_mesh_has_no_shape_keys": true,
+      "native_head_peduncle_root_m": [
+        0,
+        0,
+        0
+      ],
+      "native_head_bounds_local_m": [
+        [
+          -0.04438905045390129,
+          -0.04529016464948654,
+          -0.0002482484560459852
+        ],
+        [
+          0.042990680783987045,
+          0.0439550057053566,
+          0.07954742014408112
+        ]
+      ],
+      "actual_florets": 13,
+      "actual_filament_tubes": 263,
+      "actual_filament_centerline_length_m_quantiles_0_5_50_95_100": [
+        0.02153466578930474,
+        0.02197029295806856,
+        0.026783427298121994,
+        0.03078896263896887,
+        0.03134609677770647
+      ],
+      "actual_filament_radius_m_quantiles_0_5_50_95_100": [
+        0.00008099783777783507,
+        0.00008099910147997652,
+        0.00013099996546215865,
+        0.0001790003198283534,
+        0.00017900098054421702
+      ],
+      "actual_filament_extension_m_quantiles_0_5_50_95_100": [
+        0.020571224693525365,
+        0.021237445765753843,
+        0.02616762371702364,
+        0.030310132437576187,
+        0.031122491605796887
+      ],
+      "native_floret_rows_count": 13,
+      "native_all_filament_base_calyx_distance_max_m": 0.001486875984558282
+    },
+    {
+      "variant": 1,
+      "native_mesh_name": "Actual flowering anatomy variant 1",
+      "native_vertices": 6442,
+      "native_edges": 11540,
+      "native_faces": 5734,
+      "native_corner_vertices": 23080,
+      "native_position_sha256": "fc70b2a7b18a1586d32699bda6a3745740339b58080e589b87691700fe9be1d9",
+      "native_edge_vertices_sha256": "7d847077105b7d2478aa2545ef6a1127900287e106c50697c4b4d9f8928eca61",
+      "native_face_material_sha256": "c0bf241dd9f5d925d22c59e6a87ef81740d62b59331e4cedde747504b7911cb8",
+      "native_corner_vertices_sha256": "98df85611e1159834bd7d5b144786bf0520bd0e7a8b916b35aebdd46b92cc520",
+      "native_face_offsets_sha256": "dea50b30cd0f0439d217e7a5c60e721326ae10ef0b8d4f77ff28acb64ce0d7d5",
+      "native_mesh_has_no_shape_keys": true,
+      "native_head_peduncle_root_m": [
+        0,
+        0,
+        0
+      ],
+      "native_head_bounds_local_m": [
+        [
+          -0.04088819399476051,
+          -0.04288897290825844,
+          -0.0002482484560459852
+        ],
+        [
+          0.0475413016974926,
+          0.04261093586683273,
+          0.07771491259336472
+        ]
+      ],
+      "actual_florets": 14,
+      "actual_filament_tubes": 289,
+      "actual_filament_centerline_length_m_quantiles_0_5_50_95_100": [
+        0.02151661709481309,
+        0.02192163091805505,
+        0.02652976531458739,
+        0.030908476195592796,
+        0.031257451784081125
+      ],
+      "actual_filament_radius_m_quantiles_0_5_50_95_100": [
+        0.00008099758920870694,
+        0.00008099902305941861,
+        0.00013100007721558802,
+        0.0001790003232045373,
+        0.00017900091306591477
+      ],
+      "actual_filament_extension_m_quantiles_0_5_50_95_100": [
+        0.02066584435960954,
+        0.021215393341682258,
+        0.025996063578491258,
+        0.03034312254128818,
+        0.030826435172934697
+      ],
+      "native_floret_rows_count": 14,
+      "native_all_filament_base_calyx_distance_max_m": 0.001430468140410328
+    },
+    {
+      "variant": 2,
+      "native_mesh_name": "Actual flowering anatomy variant 2",
+      "native_vertices": 7068,
+      "native_edges": 12663,
+      "native_faces": 6293,
+      "native_corner_vertices": 25326,
+      "native_position_sha256": "7cb53904c8231e56e657f21597cc2a4065a962a578c10f1b163a8df8995642ba",
+      "native_edge_vertices_sha256": "0bf1a05c133ed26d4f05d1035571542cfddfc186391da0634bd80388cdd166a8",
+      "native_face_material_sha256": "8fa9d9d8bba8bfb40d5d2ac6780d860d027d453665b23bea0e4a3e6ae3bdf737",
+      "native_corner_vertices_sha256": "810b993494e212b1212a0d85e818922cb33a631cdff8a30e71f671b1d205fa65",
+      "native_face_offsets_sha256": "891153c8fcae9b1e75d7431a8ab8ea10ece162e9a96057e7871e046bd129e021",
+      "native_mesh_has_no_shape_keys": true,
+      "native_head_peduncle_root_m": [
+        0,
+        0,
+        0
+      ],
+      "native_head_bounds_local_m": [
+        [
+          -0.04680691286921501,
+          -0.045290108770132065,
+          -0.0002482484560459852
+        ],
+        [
+          0.041273556649684906,
+          0.04342547431588173,
+          0.08245095610618591
+        ]
+      ],
+      "actual_florets": 15,
+      "actual_filament_tubes": 318,
+      "actual_filament_centerline_length_m_quantiles_0_5_50_95_100": [
+        0.02153278521555598,
+        0.021996574730682228,
+        0.026407586703276507,
+        0.03069836824151601,
+        0.03137954068614515
+      ],
+      "actual_filament_radius_m_quantiles_0_5_50_95_100": [
+        0.00008099752098667226,
+        0.0000809991942933977,
+        0.00013099988063732025,
+        0.0001790002815805621,
+        0.00017900095447312663
+      ],
+      "actual_filament_extension_m_quantiles_0_5_50_95_100": [
+        0.020742481605165765,
+        0.021263010087892407,
+        0.025801322245889293,
+        0.03025428478710746,
+        0.03110920920598897
+      ],
+      "native_floret_rows_count": 15,
+      "native_all_filament_base_calyx_distance_max_m": 0.0014733939925429197
+    },
+    {
+      "variant": 3,
+      "native_mesh_name": "Actual flowering anatomy variant 3",
+      "native_vertices": 6116,
+      "native_edges": 10957,
+      "native_faces": 5445,
+      "native_corner_vertices": 21914,
+      "native_position_sha256": "74e07dd2ad8032c111c81f269e917d13f28123abacd59b222f48d798b2ece139",
+      "native_edge_vertices_sha256": "d7fde81c62bcafab831a3c7ee1a40fc739459fb3a066ec74dda65d340723cc97",
+      "native_face_material_sha256": "a3a6008b9d3f58f8bb581c62ce28259b173923bbeb16f67bef78a6cbf3e1bba2",
+      "native_corner_vertices_sha256": "49371a6f8c05f9e27cd8fc556ecf7fea65d22960fb9ac38e5a849fe77e30ed8b",
+      "native_face_offsets_sha256": "7adb6193a98d4e4fae6cf475ef14a8343b54a78cf19d167a2f5621113904c4e3",
+      "native_mesh_has_no_shape_keys": true,
+      "native_head_peduncle_root_m": [
+        0,
+        0,
+        0
+      ],
+      "native_head_bounds_local_m": [
+        [
+          -0.0424058698117733,
+          -0.04727090522646904,
+          -0.0002482484560459852
+        ],
+        [
+          0.04284503310918808,
+          0.04330547899007797,
+          0.08467620611190796
+        ]
+      ],
+      "actual_florets": 13,
+      "actual_filament_tubes": 275,
+      "actual_filament_centerline_length_m_quantiles_0_5_50_95_100": [
+        0.021516236059888835,
+        0.022004775786443838,
+        0.026642222431587557,
+        0.03103000392610691,
+        0.03134612617088882
+      ],
+      "actual_filament_radius_m_quantiles_0_5_50_95_100": [
+        0.00008099788022958009,
+        0.00008099909970887983,
+        0.0001310000712081559,
+        0.0001790003068421195,
+        0.000179000823261283
+      ],
+      "actual_filament_extension_m_quantiles_0_5_50_95_100": [
+        0.02054307742283358,
+        0.02131424080383252,
+        0.02609335219315655,
+        0.03051910889006943,
+        0.03097334223864214
+      ],
+      "native_floret_rows_count": 13,
+      "native_all_filament_base_calyx_distance_max_m": 0.0014459006237175416
+    },
+    {
+      "variant": 4,
+      "native_mesh_name": "Actual flowering anatomy variant 4",
+      "native_vertices": 6742,
+      "native_edges": 12080,
+      "native_faces": 6004,
+      "native_corner_vertices": 24160,
+      "native_position_sha256": "2b9ea6be9cdd6f22aee10de0d8aac600040f752adb3eb33d0d9091bb7f333394",
+      "native_edge_vertices_sha256": "1aa03506c192b89d17fff218f3c752e72f803e585fbd724b30b24bb317a28595",
+      "native_face_material_sha256": "47f7276d5d463a9ed0d4d6ccde22b88403504b76c8424cf422328374fbd9f047",
+      "native_corner_vertices_sha256": "c3e925333e2cd539c984d356bd790aa965042a2eb1e593bcffc13a727593b705",
+      "native_face_offsets_sha256": "836201cca63f021aaa77eea5a4a35b643ab32ac636ebbcf39251170f296bc543",
+      "native_mesh_has_no_shape_keys": true,
+      "native_head_peduncle_root_m": [
+        0,
+        0,
+        0
+      ],
+      "native_head_bounds_local_m": [
+        [
+          -0.0443950779736042,
+          -0.04527082294225693,
+          -0.0002482484560459852
+        ],
+        [
+          0.04344731196761131,
+          0.044856179505586624,
+          0.08846089988946915
+        ]
+      ],
+      "actual_florets": 14,
+      "actual_filament_tubes": 304,
+      "actual_filament_centerline_length_m_quantiles_0_5_50_95_100": [
+        0.021504452037665052,
+        0.022148084909434936,
+        0.026393759536529386,
+        0.03074301509174269,
+        0.03137764885619672
+      ],
+      "actual_filament_radius_m_quantiles_0_5_50_95_100": [
+        0.00008099789640507271,
+        0.00008099909332487889,
+        0.00013099999731575496,
+        0.000179000416007985,
+        0.0001790013132122043
+      ],
+      "actual_filament_extension_m_quantiles_0_5_50_95_100": [
+        0.020685228907165044,
+        0.02135766630025823,
+        0.025839739967996746,
+        0.030254220173254756,
+        0.031148351421393806
+      ],
+      "native_floret_rows_count": 14,
+      "native_all_filament_base_calyx_distance_max_m": 0.0014593938007817259
+    },
+    {
+      "variant": 5,
+      "native_mesh_name": "Actual flowering anatomy variant 5",
+      "native_vertices": 7068,
+      "native_edges": 12663,
+      "native_faces": 6293,
+      "native_corner_vertices": 25326,
+      "native_position_sha256": "0d1aa23097d545b2517d4647ac9fb96de5360b2b59befa287205941c2ba1b567",
+      "native_edge_vertices_sha256": "6d92b5cabf6074e648439bff8263784a83bc993e2117cbc1ab1e04e931024c06",
+      "native_face_material_sha256": "d5e849b13c919d01d00e288366607f8fa50bbfcf531be2f68124b98c7a2caa2e",
+      "native_corner_vertices_sha256": "709866737a9e3724fcc6bfc58487c038e6ac1d48dac3f5f0b525527f50a8158b",
+      "native_face_offsets_sha256": "994aaf40b7261e2faf55fceb539ebebae67018308ec6ac94f32c0ebee4992a2d",
+      "native_mesh_has_no_shape_keys": true,
+      "native_head_peduncle_root_m": [
+        0,
+        0,
+        0
+      ],
+      "native_head_bounds_local_m": [
+        [
+          -0.04234326630830765,
+          -0.04275580123066902,
+          -0.0002482484560459852
+        ],
+        [
+          0.042193297296762466,
+          0.04528167471289635,
+          0.0801268219947815
+        ]
+      ],
+      "actual_florets": 15,
+      "actual_filament_tubes": 318,
+      "actual_filament_centerline_length_m_quantiles_0_5_50_95_100": [
+        0.02150379438371443,
+        0.022275531452910086,
+        0.02633473645490942,
+        0.030777256264792358,
+        0.0312385994343128
+      ],
+      "actual_filament_radius_m_quantiles_0_5_50_95_100": [
+        0.00008099805887319084,
+        0.00008099916825374143,
+        0.00013099996365423873,
+        0.00017900029001027885,
+        0.0001790008869112593
+      ],
+      "actual_filament_extension_m_quantiles_0_5_50_95_100": [
+        0.02061280166424854,
+        0.021500415151889954,
+        0.025763041202916136,
+        0.0302924742965851,
+        0.030798884229551727
+      ],
+      "native_floret_rows_count": 15,
+      "native_all_filament_base_calyx_distance_max_m": 0.0014486139609970275
+    }
+  ],
+  "first_absolute_peak_scale_quantiles": [
+    0.7920002937316895,
+    0.8141544073820114,
+    1.0171870589256287,
+    1.1918451368808747,
+    1.211944818496704
+  ],
+  "first_threshold_date_quantiles": {
+    "0": [
+      483,
+      487,
+      496,
+      507,
+      511
+    ],
+    "1": [
+      490,
+      491,
+      502,
+      514,
+      515
+    ],
+    "2": [
+      496,
+      498,
+      509,
+      520,
+      522
+    ],
+    "3": [
+      505,
+      507,
+      518,
+      529,
+      531
+    ],
+    "4": [
+      510,
+      510,
+      522,
+      534,
+      534
+    ],
+    "5": [
+      568,
+      569,
+      579,
+      589,
+      591
+    ]
+  },
+  "return_peak_scale_quantiles": [
+    0.6631194353103638,
+    0.7973528802394867,
+    1.0003002882003784,
+    1.1778121888637543,
+    1.2118908166885376
+  ],
+  "actual_normalized_15_to_90_growth_duration_frame_quantiles": [
+    19,
+    19,
+    20,
+    22,
+    23
+  ],
+  "native_organ_counts_effective_local_scale_gt_point06_not_render_area": [
+    [
+      470,
+      [
+        0,
+        3070,
+        0
+      ],
+      [
+        0,
+        2741.606910489497,
+        0
+      ]
+    ],
+    [
+      486,
+      [
+        284,
+        3070,
+        0
+      ],
+      [
+        40.586418851744384,
+        2824.46140550822,
+        0
+      ]
+    ],
+    [
+      498,
+      [
+        914,
+        3070,
+        0
+      ],
+      [
+        327.74709434621036,
+        2824.46140550822,
+        0
+      ]
+    ],
+    [
+      510,
+      [
+        1290,
+        3070,
+        0
+      ],
+      [
+        881.6972812414169,
+        2824.46140550822,
+        0
+      ]
+    ],
+    [
+      522,
+      [
+        1290,
+        3070,
+        0
+      ],
+      [
+        1248.5213572978973,
+        2824.46140550822,
+        0
+      ]
+    ],
+    [
+      534,
+      [
+        1290,
+        3070,
+        0
+      ],
+      [
+        1305.7219821810722,
+        2824.46140550822,
+        0
+      ]
+    ],
+    [
+      546,
+      [
+        1290,
+        3070,
+        0
+      ],
+      [
+        1305.697356402874,
+        2824.46140550822,
+        0
+      ]
+    ],
+    [
+      558,
+      [
+        1290,
+        3070,
+        67
+      ],
+      [
+        1163.029321461916,
+        2824.46140550822,
+        13.06212883349508
+      ]
+    ],
+    [
+      570,
+      [
+        1290,
+        3070,
+        118
+      ],
+      [
+        609.6679855808616,
+        2824.46140550822,
+        64.26474589109421
+      ]
+    ],
+    [
+      582,
+      [
+        738,
+        3070,
+        118
+      ],
+      [
+        154.80806315597147,
+        2824.46140550822,
+        107.1057294011116
+      ]
+    ],
+    [
+      594,
+      [
+        51,
+        3070,
+        118
+      ],
+      [
+        12.444616268388927,
+        2824.46140550822,
+        112.9037778377533
+      ]
+    ],
+    [
+      612,
+      [
+        0,
+        3070,
+        118
+      ],
+      [
+        0,
+        2824.46140550822,
+        112.9037778377533
+      ]
+    ],
+    [
+      666,
+      [
+        0,
+        2676,
+        152
+      ],
+      [
+        0,
+        847.4073205068707,
+        113.30387516599149
+      ]
+    ],
+    [
+      702,
+      [
+        0,
+        0,
+        118
+      ],
+      [
+        0,
+        0,
+        113.33078217506409
+      ]
+    ],
+    [
+      726,
+      [
+        0,
+        0,
+        118
+      ],
+      [
+        0,
+        0,
+        113.33078217506409
+      ]
+    ],
+    [
+      738,
+      [
+        0,
+        0,
+        118
+      ],
+      [
+        0,
+        0,
+        113.33078217506409
+      ]
+    ],
+    [
+      750,
+      [
+        0,
+        0,
+        118
+      ],
+      [
+        0,
+        0,
+        113.33078217506409
+      ]
+    ],
+    [
+      774,
+      [
+        0,
+        3038,
+        118
+      ],
+      [
+        0,
+        1361.5589712094516,
+        64.19412487745285
+      ]
+    ],
+    [
+      786,
+      [
+        0,
+        3068,
+        84
+      ],
+      [
+        0,
+        2452.7036013416946,
+        15.576467688195407
+      ]
+    ],
+    [
+      798,
+      [
+        1,
+        3070,
+        0
+      ],
+      [
+        4.065675757359713,
+        2823.7839579209685,
+        0
+      ]
+    ],
+    [
+      810,
+      [
+        611,
+        3070,
+        0
+      ],
+      [
+        161.3375363848172,
+        2824.46140550822,
+        0
+      ]
+    ],
+    [
+      822,
+      [
+        1224,
+        3070,
+        0
+      ],
+      [
+        688.7628388796002,
+        2824.46140550822,
+        0
+      ]
+    ],
+    [
+      834,
+      [
+        1290,
+        3070,
+        0
+      ],
+      [
+        1182.2853816449642,
+        2824.46140550822,
+        0
+      ]
+    ],
+    [
+      840,
+      [
+        1290,
+        3070,
+        0
+      ],
+      [
+        1285.1242438554764,
+        2824.46140550822,
+        0
+      ]
+    ]
+  ],
+  "native_dry_wood_scope": "Actual mature relative endpoint displacement is only stored source movement, not aerodynamic inference.",
+  "native_axis_count": 576,
+  "native_terminal_nonroot_axes": 339,
+  "native_outer_terminal_axes": 334,
+  "native_terminal_outer_radius_tip_m_quantiles": [
+    0.000015800075151700917,
+    0.000015961866628559658,
+    0.00020404907722639697,
+    0.0004637992961319618,
+    0.0004994370131927928
+  ],
+  "native_terminal_outer_radius_ratio_quantiles": [
+    0.00166574129936582,
+    0.0025280843148490087,
+    0.044118313340877846,
+    0.15674856138199691,
+    0.7027687036738715
+  ],
+  "native_terminal_outer_centerline_length_m_quantiles": [
+    0.110601612976988,
+    0.18106814408168906,
+    0.35378395523929895,
+    0.5244147845453291,
+    0.5987772221515936
+  ],
+  "native_terminal_outer_dry_relative_tip_excursion_m_quantiles": [
+    0.00028062993865139984,
+    0.0007095235493012695,
+    0.001995243366819135,
+    0.00393265659699851,
+    0.004911624402133374
+  ],
+  "native_terminal_outer_largest_tip_radii": [
+    {
+      "id": 120,
+      "depth": 4,
+      "parent": 118,
+      "root": false,
+      "terminal": true,
+      "radius_base_m": 0.005522509589682524,
+      "radius_tip_m": 0.0004994370131927928,
+      "centerline_length_m": 0.3565755125683008,
+      "max_dry_tip_displacement_m": 0.013804977832183528,
+      "tip_relative_dry_excursion_m": 0.0019948369769156255
+    },
+    {
+      "id": 44,
+      "depth": 4,
+      "parent": 43,
+      "root": false,
+      "terminal": true,
+      "radius_base_m": 0.006190560614723469,
+      "radius_tip_m": 0.0004979281990488766,
+      "centerline_length_m": 0.4490264811481992,
+      "max_dry_tip_displacement_m": 0.013730115652003681,
+      "tip_relative_dry_excursion_m": 0.0027221690643605087
+    },
+    {
+      "id": 415,
+      "depth": 4,
+      "parent": 414,
+      "root": false,
+      "terminal": true,
+      "radius_base_m": 0.006363276045149144,
+      "radius_tip_m": 0.0004968663220864092,
+      "centerline_length_m": 0.5886997518881874,
+      "max_dry_tip_displacement_m": 0.011486372124123803,
+      "tip_relative_dry_excursion_m": 0.003978678851162036
+    },
+    {
+      "id": 399,
+      "depth": 4,
+      "parent": 397,
+      "root": false,
+      "terminal": true,
+      "radius_base_m": 0.006931117984373931,
+      "radius_tip_m": 0.0004964681384182241,
+      "centerline_length_m": 0.5118016095082196,
+      "max_dry_tip_displacement_m": 0.010139673905101232,
+      "tip_relative_dry_excursion_m": 0.0033167695095178275
+    },
+    {
+      "id": 160,
+      "depth": 4,
+      "parent": 158,
+      "root": false,
+      "terminal": true,
+      "radius_base_m": 0.003193453875162622,
+      "radius_tip_m": 0.0004963298888030883,
+      "centerline_length_m": 0.27908123604270396,
+      "max_dry_tip_displacement_m": 0.01855941599675298,
+      "tip_relative_dry_excursion_m": 0.002318240815989059
+    },
+    {
+      "id": 419,
+      "depth": 4,
+      "parent": 418,
+      "root": false,
+      "terminal": true,
+      "radius_base_m": 0.007815227063050531,
+      "radius_tip_m": 0.000495834456821174,
+      "centerline_length_m": 0.4810113991365066,
+      "max_dry_tip_displacement_m": 0.009104271526374412,
+      "tip_relative_dry_excursion_m": 0.0017911881991766149
+    },
+    {
+      "id": 227,
+      "depth": 4,
+      "parent": 225,
+      "root": false,
+      "terminal": true,
+      "radius_base_m": 0.005082186221740295,
+      "radius_tip_m": 0.0004907522063035906,
+      "centerline_length_m": 0.3601360364717715,
+      "max_dry_tip_displacement_m": 0.009626498363559506,
+      "tip_relative_dry_excursion_m": 0.001433819767020531
+    },
+    {
+      "id": 231,
+      "depth": 4,
+      "parent": 229,
+      "root": false,
+      "terminal": true,
+      "radius_base_m": 0.003589844499943997,
+      "radius_tip_m": 0.00048342467202888814,
+      "centerline_length_m": 0.379552466168975,
+      "max_dry_tip_displacement_m": 0.00875178312070539,
+      "tip_relative_dry_excursion_m": 0.0014422325094731964
+    }
+  ],
+  "potential_front_flower_macro_sources": [
+    {
+      "name": "Silk V3 • true attached silk head 1286",
+      "axis": 574,
+      "station": 0.91,
+      "variant": 2,
+      "first_peak_scale": 0.9461850523948669,
+      "first_growth_15_35_65_90_peak_last": [
+        492,
+        500,
+        506,
+        514,
+        522,
+        577
+      ],
+      "return_peak_scale": 0.9461850523948669,
+      "return_growth_15_35_65_90_peak_last": [
+        811,
+        815,
+        821,
+        830,
+        834,
+        840
+      ],
+      "actual_mature_534_owner_station_m": [
+        1.1430264527457101,
+        -2.9061705357687817,
+        5.885603070940291
+      ]
+    },
+    {
+      "name": "Bloom 0384 • axis 372 attached",
+      "axis": 372,
+      "station": 0.968,
+      "variant": 4,
+      "first_peak_scale": 0.7971888184547424,
+      "first_growth_15_35_65_90_peak_last": [
+        503,
+        511,
+        517,
+        523,
+        534,
+        587
+      ],
+      "return_peak_scale": 0.7790062427520752,
+      "return_growth_15_35_65_90_peak_last": [
+        823,
+        826,
+        832,
+        838,
+        840,
+        840
+      ],
+      "actual_mature_534_owner_station_m": [
+        -0.17008180582523347,
+        -2.873141293934413,
+        5.189229522705078
+      ]
+    },
+    {
+      "name": "Bloom 0383 • axis 372 attached",
+      "axis": 372,
+      "station": 0.86,
+      "variant": 3,
+      "first_peak_scale": 0.7971888184547424,
+      "first_growth_15_35_65_90_peak_last": [
+        494,
+        501,
+        507,
+        517,
+        522,
+        579
+      ],
+      "return_peak_scale": 0.7971888184547424,
+      "return_growth_15_35_65_90_peak_last": [
+        812,
+        817,
+        824,
+        831,
+        834,
+        840
+      ],
+      "actual_mature_534_owner_station_m": [
+        -0.17030677684715814,
+        -2.8632483768463137,
+        5.1864884649004255
+      ]
+    },
+    {
+      "name": "Silk V3 • true attached silk head 1285",
+      "axis": 574,
+      "station": 0.77,
+      "variant": 4,
+      "first_peak_scale": 1.028980016708374,
+      "first_growth_15_35_65_90_peak_last": [
+        496,
+        502,
+        509,
+        518,
+        522,
+        579
+      ],
+      "return_peak_scale": 1.028980016708374,
+      "return_growth_15_35_65_90_peak_last": [
+        813,
+        818,
+        825,
+        832,
+        840,
+        840
+      ],
+      "actual_mature_534_owner_station_m": [
+        1.155952926363264,
+        -2.8584301812308177,
+        5.868747201647077
+      ]
+    },
+    {
+      "name": "Bloom 0454 • axis 444 attached",
+      "axis": 444,
+      "station": 0.968,
+      "variant": 4,
+      "first_peak_scale": 1.2051022052764893,
+      "first_growth_15_35_65_90_peak_last": [
+        501,
+        507,
+        515,
+        521,
+        534,
+        584
+      ],
+      "return_peak_scale": 1.2048900127410889,
+      "return_growth_15_35_65_90_peak_last": [
+        818,
+        825,
+        830,
+        836,
+        840,
+        840
+      ],
+      "actual_mature_534_owner_station_m": [
+        1.1842145506995065,
+        -2.8561924152374267,
+        6.212083435603551
+      ]
+    },
+    {
+      "name": "Silk V3 • true attached silk head 1289",
+      "axis": 575,
+      "station": 0.8615494601148889,
+      "variant": 4,
+      "first_peak_scale": 0.9816315174102783,
+      "first_growth_15_35_65_90_peak_last": [
+        503,
+        510,
+        517,
+        522,
+        534,
+        586
+      ],
+      "return_peak_scale": 0.9673903584480286,
+      "return_growth_15_35_65_90_peak_last": [
+        822,
+        826,
+        832,
+        837,
+        840,
+        840
+      ],
+      "actual_mature_534_owner_station_m": [
+        1.2045315526600593,
+        -2.844404862669273,
+        6.05596933696458
+      ]
+    },
+    {
+      "name": "Bloom 0453 • axis 444 attached",
+      "axis": 444,
+      "station": 0.86,
+      "variant": 0,
+      "first_peak_scale": 1.2051022052764893,
+      "first_growth_15_35_65_90_peak_last": [
+        488,
+        493,
+        500,
+        508,
+        522,
+        572
+      ],
+      "return_peak_scale": 1.2051022052764893,
+      "return_growth_15_35_65_90_peak_last": [
+        803,
+        810,
+        816,
+        821,
+        834,
+        840
+      ],
+      "actual_mature_534_owner_station_m": [
+        1.1783669696535384,
+        -2.830758672441755,
+        6.198126520429339
+      ]
+    },
+    {
+      "name": "Silk V3 • true attached silk head 1288",
+      "axis": 575,
+      "station": 0.7290033893279828,
+      "variant": 5,
+      "first_peak_scale": 1.072862148284912,
+      "first_growth_15_35_65_90_peak_last": [
+        502,
+        509,
+        516,
+        522,
+        534,
+        585
+      ],
+      "return_peak_scale": 1.0660966634750366,
+      "return_growth_15_35_65_90_peak_last": [
+        820,
+        826,
+        831,
+        837,
+        840,
+        840
+      ],
+      "actual_mature_534_owner_station_m": [
+        1.2241668618148556,
+        -2.8281129987285722,
+        6.0383652508874075
+      ]
+    },
+    {
+      "name": "Silk V3 • true attached silk head 1284",
+      "axis": 574,
+      "station": 0.66,
+      "variant": 4,
+      "first_peak_scale": 1.0249673128128052,
+      "first_growth_15_35_65_90_peak_last": [
+        492,
+        499,
+        505,
+        512,
+        522,
+        577
+      ],
+      "return_peak_scale": 1.0249673128128052,
+      "return_growth_15_35_65_90_peak_last": [
+        811,
+        815,
+        821,
+        830,
+        834,
+        840
+      ],
+      "actual_mature_534_owner_station_m": [
+        1.1662788214002338,
+        -2.820944685254778,
+        5.850712893349784
+      ]
+    },
+    {
+      "name": "Silk V3 • true attached silk head 1287",
+      "axis": 575,
+      "station": 0.6248600479954138,
+      "variant": 0,
+      "first_peak_scale": 0.9819657206535339,
+      "first_growth_15_35_65_90_peak_last": [
+        505,
+        512,
+        518,
+        527,
+        534,
+        588
+      ],
+      "return_peak_scale": 0.9273014664649963,
+      "return_growth_15_35_65_90_peak_last": [
+        823,
+        827,
+        833,
+        838,
+        840,
+        840
+      ],
+      "actual_mature_534_owner_station_m": [
+        1.2390857571884906,
+        -2.8148746522977786,
+        6.020217668682343
+      ]
+    },
+    {
+      "name": "Silk V3 • true attached silk head 0987",
+      "axis": 444,
+      "station": 0.77,
+      "variant": 1,
+      "first_peak_scale": 0.9527607560157776,
+      "first_growth_15_35_65_90_peak_last": [
+        500,
+        505,
+        513,
+        520,
+        534,
+        581
+      ],
+      "return_peak_scale": 0.9527607560157776,
+      "return_growth_15_35_65_90_peak_last": [
+        816,
+        823,
+        829,
+        834,
+        840,
+        840
+      ],
+      "actual_mature_534_owner_station_m": [
+        1.171335609299796,
+        -2.810721081324986,
+        6.183505875723703
+      ]
+    },
+    {
+      "name": "Silk V3 • true attached silk head 0986",
+      "axis": 444,
+      "station": 0.66,
+      "variant": 2,
+      "first_peak_scale": 0.9856956601142883,
+      "first_growth_15_35_65_90_peak_last": [
+        499,
+        503,
+        510,
+        519,
+        534,
+        580
+      ],
+      "return_peak_scale": 0.9856956601142883,
+      "return_growth_15_35_65_90_peak_last": [
+        814,
+        820,
+        827,
+        833,
+        840,
+        840
+      ],
+      "actual_mature_534_owner_station_m": [
+        1.1607394906452724,
+        -2.7873025948660715,
+        6.160210620335171
+      ]
+    },
+    {
+      "name": "Bloom 0382 • axis 371 attached",
+      "axis": 371,
+      "station": 0.86,
+      "variant": 0,
+      "first_peak_scale": 1.1592750549316406,
+      "first_growth_15_35_65_90_peak_last": [
+        504,
+        511,
+        518,
+        524,
+        534,
+        587
+      ],
+      "return_peak_scale": 1.1242841482162476,
+      "return_growth_15_35_65_90_peak_last": [
+        823,
+        827,
+        832,
+        838,
+        840,
+        840
+      ],
+      "actual_mature_534_owner_station_m": [
+        -0.41321168031011307,
+        -2.764143966947283,
+        5.243605818067278
+      ]
+    },
+    {
+      "name": "Bloom 0452 • axis 442 attached",
+      "axis": 442,
+      "station": 0.86,
+      "variant": 4,
+      "first_peak_scale": 0.7925296425819397,
+      "first_growth_15_35_65_90_peak_last": [
+        498,
+        503,
+        510,
+        519,
+        522,
+        580
+      ],
+      "return_peak_scale": 0.7925296425819397,
+      "return_growth_15_35_65_90_peak_last": [
+        814,
+        819,
+        827,
+        832,
+        840,
+        840
+      ],
+      "actual_mature_534_owner_station_m": [
+        1.1827936901365008,
+        -2.7605437987191337,
+        5.918630548204694
+      ]
+    }
+  ],
+  "candidate_scope": "Actual owner station at f534 and native FCurve cohort; no camera ray, collision, flower visibility or visual acceptance. Candidate head opening source should hold original first stamen rings and exact mature topology, not scale full donor up or invent buds.",
+  "omitted_redundant_full_per_floret_rows": "Recreate all per-floret vertex starts, actual calyx center coordinates and seating distance by running the exact companion read-only source. The complete native census was run successfully; this saved witness retains all independent donor geometry digests, counts, quantiles and candidate dates."
+}
