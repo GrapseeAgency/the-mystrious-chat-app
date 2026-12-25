@@ -1,0 +1,30 @@
+{
+  "phase": "keys",
+  "native_master_sha256": "bc5db4765cee193f3cbcd136cdce977d9c70efa31a1890c18152826da1339a28",
+  "native_author_receipt_sha256": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe",
+  "neutral_identity_proof_sha256": "42974c94ad8272a34ee4781075536c3d73300e3d3f2dfed4ebb2ca7fd4565f2b",
+  "native_stock_version": "4.3.2",
+  "exact_precompute_receipt_sha256": "820a36b788efb42574314b1ffb2bdcd46238b3643cdbbfa0e1be98dd165842b4",
+  "exact_corrected_arrays_sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+  "camera_native_action_sha256": "b45b58f523c9120b9d0d3dd72650948605f17ca4481335be9eb72511d1316ba8",
+  "source_object_count": 5203,
+  "retained_woody_axes": 576,
+  "retained_organs": 4607,
+  "retained_key_count": 22731,
+  "retained_frame_clock": [
+    1,
+    840,
+    24
+  ],
+  "scope": "Independent reopened native scene; exact stored coordinates and action knots checked in keys phase; actual evaluated native surface and supported organ transforms checked in age and season phases. Three separate receipts required. No native save or render, field mechanics, photorealism or collision certification.",
+  "actual_reopened_key_payload_equality_count": 22731,
+  "all_actual_organ_location_knots_checked": 760155,
+  "actual_organ_scale_knots_checked": 760155,
+  "all_organs_seated_to_exact_key_stations": true,
+  "max_actual_action_station_residual_m": 3.451183086255989e-07,
+  "zero_scale_native_visibility_hinge_counts": {
+    "leaf": 12309,
+    "flower": 5160,
+    "fruit": 708
+  }
+}

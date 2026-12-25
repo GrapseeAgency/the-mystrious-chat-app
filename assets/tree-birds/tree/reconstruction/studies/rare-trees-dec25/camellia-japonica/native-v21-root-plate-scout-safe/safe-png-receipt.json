@@ -1,0 +1,31 @@
+{
+  "source_sha256": "c6ad2c5ed9b4fdd903414bd8da2fd082f3575e6b6d0f7b3fa7ef66580cf8be51",
+  "shot": "root-plate",
+  "source_frame": 365,
+  "actual_native_frame_receipt_sha256": "c97eff8c0b79d6ed4e68f50ceced03b26ee970a8e7cd2079d60d36b763696d31",
+  "actual_native_guard_receipt_sha256": "6da4c0f5e1a496f1b329dace927923c187aa5fe2998241d33c650a85daee73fe",
+  "raw_native_png_sha256": "9a2747795c63b7e192d0310592dc526606c34039646cc74ebb66ee707bf94c3a",
+  "safe_png_sha256": "1a5f874d6f4882fafbe050d177c8a63c7830832d9ff50a3cc144999d766d0e6c",
+  "safe_png_bytes": 402910,
+  "pixel_and_display_chunks_preserved": true,
+  "original_retained": true,
+  "png_ihdr_sha256": "5bd3f34711c1eb283d297b56512c3440ff6806960021c738edb1e010e35bf5d2",
+  "idat_sha256": "1114a07d2f6ceb0f6e8b70c344e34d9209ef186fb380835b6af54628bafd69bd",
+  "filtered_pixel_sha256": "62c810853485694703f44414fb718169ab3a1deb5fba30b0d054beed9e9cda38",
+  "filtered_pixel_bytes": 922240,
+  "removed_metadata_chunk_types": [
+    "eXIf",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt"
+  ],
+  "scope": "Actual native PNG metadata-only derivative, exact source filtered pixel payload; no art modification and no full film claim."
+}

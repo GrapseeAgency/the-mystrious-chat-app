@@ -1,0 +1,12 @@
+{
+  "scope": "Actual native V6 author stopped at exact provenance guard before file save; no scene output.",
+  "master_sha256": "fb6bb918c1dc1f1ceffcc068078d0830ee2fa83c31fea318b7ebc754a7d72012",
+  "source_sha256": "2c668d42ff4a6f8227c65f105db61aaa3665ab8b341e44ead5f9f64e03c4b7cf",
+  "donor_sha256": "d736387b4351199787e559cde7b13ef6c6ee1ee411cbbf667b8545fa3ec5892b",
+  "exit_code": 17,
+  "stage": "Exact original_authored_organ_order and root comparison assertion at line136; actual lineage discrepancy requires source-only reconciliation.",
+  "private_log_sha256": "20e54810eaee2acfcf21cd8787226450d0a481fdff1ea9aebba3b2c0af6c6185",
+  "native_lane_released": true,
+  "no_retry": true,
+  "no_original_change": true
+}

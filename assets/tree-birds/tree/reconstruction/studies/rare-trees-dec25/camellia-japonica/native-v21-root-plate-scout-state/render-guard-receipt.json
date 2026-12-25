@@ -1,0 +1,32 @@
+{
+  "species": "camellia-japonica",
+  "mode": "scout",
+  "shot": "root-plate",
+  "source_sha256": "c6ad2c5ed9b4fdd903414bd8da2fd082f3575e6b6d0f7b3fa7ef66580cf8be51",
+  "reopen_receipt_sha256": "8976c1b5d7b2519815b944de9ec2a0c3506569ad94552b2467401467af81b413",
+  "reopen_guard_receipt_sha256": "15cd34fc8469d5b9525336ae0a318c753d2fff9e9b772d1cd93876fe4baa59f3",
+  "frame_receipt_sha256": "c97eff8c0b79d6ed4e68f50ceced03b26ee970a8e7cd2079d60d36b763696d31",
+  "frames": [
+    365
+  ],
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 132.387,
+    "peak_rss_kib": 2642588,
+    "min_host_kib": 6917724,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "bytes": 403565,
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "samples": 24,
+  "scope": "Camellia V2.1 actual single native anatomy scout, no film or app or saved scene claim"
+}

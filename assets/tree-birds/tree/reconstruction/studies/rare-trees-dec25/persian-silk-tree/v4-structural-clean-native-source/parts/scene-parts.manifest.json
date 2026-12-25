@@ -1,0 +1,53 @@
+{
+  "scope": "Exact already-neutral native authored V4 source in ordered raw parts, no direct full .blend claim; independent stock evaluation pending.",
+  "filename": "persian-silk-tree-native-v4-living-junctions.blend",
+  "bytes": 40871315,
+  "sha256": "bc5db4765cee193f3cbcd136cdce977d9c70efa31a1890c18152826da1339a28",
+  "parts": [
+    {
+      "file": "persian-silk-tree-native-v4-living-junctions.blend.part-000",
+      "offset": 0,
+      "bytes": 6291456,
+      "sha256": "cfb49c5f4b650d9b52f901dde3b78c5bfbbd2e5b3dbff42734d59c1ed893ce14"
+    },
+    {
+      "file": "persian-silk-tree-native-v4-living-junctions.blend.part-001",
+      "offset": 6291456,
+      "bytes": 6291456,
+      "sha256": "7baf7af28657a88e78f3557e25db341a139d0da8a84c1a2ceb0a20dcc30d2135"
+    },
+    {
+      "file": "persian-silk-tree-native-v4-living-junctions.blend.part-002",
+      "offset": 12582912,
+      "bytes": 6291456,
+      "sha256": "f834673ee952f1b5d767acfb1b6b1511c3f4c1ab2db07e84d861b12b3fd61bf0"
+    },
+    {
+      "file": "persian-silk-tree-native-v4-living-junctions.blend.part-003",
+      "offset": 18874368,
+      "bytes": 6291456,
+      "sha256": "8c021277d5c8f49ce14e5ef2b1d949a4f436999cb5fdd562739d4199faef365f"
+    },
+    {
+      "file": "persian-silk-tree-native-v4-living-junctions.blend.part-004",
+      "offset": 25165824,
+      "bytes": 6291456,
+      "sha256": "286f971c5d0451e6b6c5c8161ee4e880c6bd095967d513702d1be841a535e4c8"
+    },
+    {
+      "file": "persian-silk-tree-native-v4-living-junctions.blend.part-005",
+      "offset": 31457280,
+      "bytes": 6291456,
+      "sha256": "3deb5e6531b8a010562086fe0003c36dfb07917eb248388cc8227f40f9e695de"
+    },
+    {
+      "file": "persian-silk-tree-native-v4-living-junctions.blend.part-006",
+      "offset": 37748736,
+      "bytes": 3122579,
+      "sha256": "303b3026f061c4c7d18750b26151c91df351732e8632ff7b99ffcf34ff644c63"
+    }
+  ],
+  "identity_receipt_sha256": "42974c94ad8272a34ee4781075536c3d73300e3d3f2dfed4ebb2ca7fd4565f2b",
+  "author_receipt_sha256": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe",
+  "reassembly": "Concatenate raw parts in numeric order and verify exact native SHA256."
+}

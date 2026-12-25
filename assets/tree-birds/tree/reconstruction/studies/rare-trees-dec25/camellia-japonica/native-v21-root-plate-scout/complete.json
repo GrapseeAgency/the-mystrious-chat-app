@@ -1,0 +1,161 @@
+{
+  "scene_sha256": "c6ad2c5ed9b4fdd903414bd8da2fd082f3575e6b6d0f7b3fa7ef66580cf8be51",
+  "species": "Camellia japonica L.",
+  "camera": "V21 native root plate | actual connected anatomy",
+  "shot": "root-plate",
+  "source_frame": 365,
+  "samples": 24,
+  "denoiser": "OPENIMAGEDENOISE",
+  "width": 360,
+  "height": 640,
+  "outputs": [
+    {
+      "frame": 365,
+      "file": "frame-0365.png",
+      "size_bytes": 403565,
+      "sha256": "9a2747795c63b7e192d0310592dc526606c34039646cc74ebb66ee707bf94c3a"
+    }
+  ],
+  "composition": {
+    "method": "Actual evaluated root axis mesh, terrain rays, live scene visibility of root and lower primary union; no model or grass edits",
+    "native_evaluated_wood_vertex_count": 129260,
+    "root_axis_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "root_ground_witnesses": {
+      "1": {
+        "source_samples": 288,
+        "actual_live_surface_samples": 288,
+        "sampled_clearance_range_m": [
+          -0.07591404020786285,
+          0.03888627886772156
+        ],
+        "above_soil_samples": 72,
+        "visible_radial_max_m": 0.24586263363650454,
+        "min_surface_z_m": -0.07205022871494293,
+        "max_surface_z_m": 0.04291766136884689
+      },
+      "2": {
+        "source_samples": 288,
+        "actual_live_surface_samples": 288,
+        "sampled_clearance_range_m": [
+          -0.07589747756719589,
+          0.041230831295251846
+        ],
+        "above_soil_samples": 75,
+        "visible_radial_max_m": 0.2805641225554905,
+        "min_surface_z_m": -0.07189586013555527,
+        "max_surface_z_m": 0.04554091393947601
+      },
+      "3": {
+        "source_samples": 288,
+        "actual_live_surface_samples": 288,
+        "sampled_clearance_range_m": [
+          -0.07588182389736176,
+          0.036878179758787155
+        ],
+        "above_soil_samples": 74,
+        "visible_radial_max_m": 0.2812124948279933,
+        "min_surface_z_m": -0.07188020646572113,
+        "max_surface_z_m": 0.04964030161499977
+      },
+      "4": {
+        "source_samples": 288,
+        "actual_live_surface_samples": 288,
+        "sampled_clearance_range_m": [
+          -0.07588569819927216,
+          0.03524264693260193
+        ],
+        "above_soil_samples": 69,
+        "visible_radial_max_m": 0.2743962173697535,
+        "min_surface_z_m": -0.07188598811626434,
+        "max_surface_z_m": 0.03924044966697693
+      },
+      "5": {
+        "source_samples": 288,
+        "actual_live_surface_samples": 288,
+        "sampled_clearance_range_m": [
+          -0.07542174309492111,
+          0.041600510478019714
+        ],
+        "above_soil_samples": 46,
+        "visible_radial_max_m": 0.21831276019116236,
+        "min_surface_z_m": -0.07206305116415024,
+        "max_surface_z_m": 0.046983521431684494
+      },
+      "6": {
+        "source_samples": 288,
+        "actual_live_surface_samples": 288,
+        "sampled_clearance_range_m": [
+          -0.07589340955018997,
+          0.035363513976335526
+        ],
+        "above_soil_samples": 75,
+        "visible_radial_max_m": 0.2724841412598021,
+        "min_surface_z_m": -0.07189369946718216,
+        "max_surface_z_m": 0.04688732326030731
+      }
+    },
+    "root_visible_ray_hits_by_axis": {
+      "1": 12,
+      "2": 9,
+      "3": 8,
+      "4": 0,
+      "5": 6,
+      "6": 9
+    },
+    "root_axes_with_visible_surface_witness": 5,
+    "branch_axis": 7,
+    "branch_union_source_seat_m": [
+      0.11293329298496246,
+      0.09987051039934158,
+      0.9277143478393555
+    ],
+    "branch_visibility_ray_hits": 16,
+    "terrain_center_height_m": 0.0039997100830078125,
+    "view_candidate_count": 12,
+    "selected_view_index": 0,
+    "projection": {
+      "projected_x_range": [
+        0.16757187247276306,
+        0.832426905632019
+      ],
+      "projected_y_range": [
+        0.1000005379319191,
+        0.7974880337715149
+      ],
+      "world_fit_bounds": {
+        "min_m": [
+          -0.31495800614356995,
+          -0.31495800614356995,
+          0.0039997100830078125
+        ],
+        "max_m": [
+          0.31495800614356995,
+          0.31495800614356995,
+          1.069883108139038
+        ]
+      },
+      "camera_location_m": [
+        2.815326452255249,
+        0.0,
+        1.790405511856079
+      ],
+      "camera_lens_mm": 47.0,
+      "actual_fit_point_count": 212
+    },
+    "actual_camera_target_m": [
+      0.0,
+      0.0,
+      0.536941409111023
+    ]
+  },
+  "original_visibility_unchanged": true,
+  "no_scene_save": true,
+  "scope": "One real clean native visual scout from actual source. Camera only changed temporarily; no film, photorealism or app integration claim."
+}

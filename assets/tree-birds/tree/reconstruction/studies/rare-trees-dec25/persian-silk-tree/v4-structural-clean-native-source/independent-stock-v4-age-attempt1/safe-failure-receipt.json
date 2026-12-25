@@ -1,0 +1,11 @@
+{
+  "scope": "Actual independent native age check stopped; no age receipt or successful claim.",
+  "master_sha256": "bc5db4765cee193f3cbcd136cdce977d9c70efa31a1890c18152826da1339a28",
+  "keys_phase_pass_sha256": "8eee0f10a5286fba7bb975a2df1a293a7a2e52bd45478bfb07d63152cbe804d1",
+  "exit_code": 17,
+  "stage": "Existing parent assertion p in actual at line190 after stock load; source-only diagnosis pending.",
+  "private_log_sha256": "a0e47146a04592c4ed4bcf66b9bd98da90bd3149a5b3e10b44eccae3e741150a",
+  "native_lane_released": true,
+  "no_retry": true,
+  "no_original_change": true
+}
