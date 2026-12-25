@@ -1,0 +1,305 @@
+{
+  "scope": "Actual body shape-bound V246 source real finite Cam leaf opening only, preserves original node dimensions, source growth and abscission/scale clocks. All other leaf nodes unchanged. No native launch.",
+  "species": "camellia-japonica",
+  "source_actual_body_recalibration_proof_sha256": "9dcbd554514d16f7043aaad42e4041948d4d86b9d5aaa4aa4c636691222ca01a",
+  "results": [
+    {
+      "node": 1,
+      "old_initial_pitch_rad": -0.88,
+      "new_initial_pitch_rad": -0.725,
+      "old_pitch_rows": [
+        [
+          1,
+          -0.88
+        ],
+        [
+          109,
+          -0.88
+        ],
+        [
+          112,
+          -0.62
+        ],
+        [
+          115,
+          -0.24
+        ],
+        [
+          124,
+          0.0
+        ],
+        [
+          720,
+          0.0
+        ]
+      ],
+      "new_pitch_rows": [
+        [
+          1,
+          -0.725
+        ],
+        [
+          109,
+          -0.725
+        ],
+        [
+          112,
+          -0.62
+        ],
+        [
+          115,
+          -0.24
+        ],
+        [
+          124,
+          0.0
+        ],
+        [
+          720,
+          0.0
+        ]
+      ],
+      "same_original_real_donor_node_scale_and_all_clock": true,
+      "physical_inset_gate_unchanged": true,
+      "real_physical_witnesses": [
+        {
+          "frame": 109,
+          "old_bound_m": 0.001665137551970316,
+          "new_donor_exterior_bound_m": 0.002650013868051032
+        },
+        {
+          "frame": 111,
+          "old_bound_m": 0.008686976423290122,
+          "new_donor_exterior_bound_m": 0.009528488287347436
+        },
+        {
+          "frame": 115,
+          "old_bound_m": 0.03788755215254914,
+          "new_donor_exterior_bound_m": 0.03788755215254914
+        },
+        {
+          "frame": 124,
+          "old_bound_m": 0.0633597363664943,
+          "new_donor_exterior_bound_m": 0.0633597363664943
+        },
+        {
+          "frame": 140,
+          "old_bound_m": 0.06332252956482483,
+          "new_donor_exterior_bound_m": 0.06332252956482483
+        },
+        {
+          "frame": 180,
+          "old_bound_m": 0.06267078347907076,
+          "new_donor_exterior_bound_m": 0.06267078347907076
+        },
+        {
+          "frame": 205,
+          "old_bound_m": 0.06278844074133748,
+          "new_donor_exterior_bound_m": 0.06278844074133748
+        },
+        {
+          "frame": 308,
+          "old_bound_m": 0.06484093205514761,
+          "new_donor_exterior_bound_m": 0.06484093205514761
+        },
+        {
+          "frame": 309,
+          "old_bound_m": null,
+          "new_donor_exterior_bound_m": null
+        }
+      ]
+    },
+    {
+      "node": 25,
+      "old_initial_pitch_rad": -0.88,
+      "new_initial_pitch_rad": -0.81,
+      "old_pitch_rows": [
+        [
+          1,
+          -0.88
+        ],
+        [
+          175,
+          -0.88
+        ],
+        [
+          178,
+          -0.62
+        ],
+        [
+          181,
+          -0.24
+        ],
+        [
+          190,
+          0.0
+        ],
+        [
+          720,
+          0.0
+        ]
+      ],
+      "new_pitch_rows": [
+        [
+          1,
+          -0.81
+        ],
+        [
+          175,
+          -0.81
+        ],
+        [
+          178,
+          -0.62
+        ],
+        [
+          181,
+          -0.24
+        ],
+        [
+          190,
+          0.0
+        ],
+        [
+          720,
+          0.0
+        ]
+      ],
+      "same_original_real_donor_node_scale_and_all_clock": true,
+      "physical_inset_gate_unchanged": true,
+      "real_physical_witnesses": [
+        {
+          "frame": 175,
+          "old_bound_m": 0.0022532239392426385,
+          "new_donor_exterior_bound_m": 0.002666597980894203
+        },
+        {
+          "frame": 177,
+          "old_bound_m": 0.010056744664633575,
+          "new_donor_exterior_bound_m": 0.010398601194648123
+        },
+        {
+          "frame": 180,
+          "old_bound_m": 0.030583772515967632,
+          "new_donor_exterior_bound_m": 0.030583772515967632
+        },
+        {
+          "frame": 181,
+          "old_bound_m": 0.039201466368014186,
+          "new_donor_exterior_bound_m": 0.039201466368014186
+        },
+        {
+          "frame": 190,
+          "old_bound_m": 0.06277961956124442,
+          "new_donor_exterior_bound_m": 0.06277961956124442
+        },
+        {
+          "frame": 205,
+          "old_bound_m": 0.06296935136727465,
+          "new_donor_exterior_bound_m": 0.06296935136727465
+        },
+        {
+          "frame": 296,
+          "old_bound_m": 0.06461858071279199,
+          "new_donor_exterior_bound_m": 0.06461858071279199
+        },
+        {
+          "frame": 297,
+          "old_bound_m": null,
+          "new_donor_exterior_bound_m": null
+        }
+      ]
+    },
+    {
+      "node": 40,
+      "old_initial_pitch_rad": -0.88,
+      "new_initial_pitch_rad": -0.795,
+      "old_pitch_rows": [
+        [
+          1,
+          -0.88
+        ],
+        [
+          229,
+          -0.88
+        ],
+        [
+          232,
+          -0.62
+        ],
+        [
+          235,
+          -0.24
+        ],
+        [
+          244,
+          0.0
+        ],
+        [
+          720,
+          0.0
+        ]
+      ],
+      "new_pitch_rows": [
+        [
+          1,
+          -0.795
+        ],
+        [
+          229,
+          -0.795
+        ],
+        [
+          232,
+          -0.62
+        ],
+        [
+          235,
+          -0.24
+        ],
+        [
+          244,
+          0.0
+        ],
+        [
+          720,
+          0.0
+        ]
+      ],
+      "same_original_real_donor_node_scale_and_all_clock": true,
+      "physical_inset_gate_unchanged": true,
+      "real_physical_witnesses": [
+        {
+          "frame": 229,
+          "old_bound_m": 0.0021113584272709554,
+          "new_donor_exterior_bound_m": 0.002667365242133549
+        },
+        {
+          "frame": 231,
+          "old_bound_m": 0.009926546518989793,
+          "new_donor_exterior_bound_m": 0.01039278782370869
+        },
+        {
+          "frame": 235,
+          "old_bound_m": 0.04066253389441557,
+          "new_donor_exterior_bound_m": 0.04066253389441557
+        },
+        {
+          "frame": 244,
+          "old_bound_m": 0.06612525145509068,
+          "new_donor_exterior_bound_m": 0.06612525145509068
+        },
+        {
+          "frame": 293,
+          "old_bound_m": 0.068636758216718,
+          "new_donor_exterior_bound_m": 0.068636758216718
+        },
+        {
+          "frame": 294,
+          "old_bound_m": null,
+          "new_donor_exterior_bound_m": null
+        }
+      ]
+    }
+  ]
+}

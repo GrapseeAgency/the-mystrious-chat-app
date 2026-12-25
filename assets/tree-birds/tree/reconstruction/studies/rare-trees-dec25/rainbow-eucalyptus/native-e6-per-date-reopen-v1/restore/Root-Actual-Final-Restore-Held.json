@@ -1,0 +1,18 @@
+{
+  "scope": "All nine actual per-date native lifecycle/physical/source/world evaluations individually passed. Final exact chronology restore failed one aggregate equality; no accepted final source continuity yet.",
+  "actual_passed_date_receipts": {
+    "f043": "5eaf51508e36f2ae875602327e1cc590794ceea127a575efb3a9e72e32697d44",
+    "f085": "41a3876a8dda6a8a534b2b38ab290bb97fa7ed3f61a0032b77762b9279480793",
+    "f241": "28152f32d810f9fab5da05891f71c8b61825bc3130bef7948f6bb7fec30db9ea",
+    "f261": "c3e7abad15e7a25941a0a19413be4f53dd5275718b949effaec0debf08a661fc",
+    "f423": "bd6c3af5310ba7f48e0387287982f9cd410c20bb8d05ad2662849faee9a26cf5",
+    "f506": "b936ed4a3590aa67ef8987d5db9d979c6d11e25058e4cdc3ef6a783fd450eb5b",
+    "f593": "daeb9bee12c2f499f571bbe612d0ec6c98e46217aa41000457161554a2108caa",
+    "f672": "c33d04c635f8da0946e636bc159a932051379cc4461193ac5fb302b8e07db9b9",
+    "f696": "840775a9fc888d8b727d05b53676442c2301eea9251456ca6eafeac9b6665f14"
+  },
+  "actual_restore_exit": 17,
+  "actual_restore_log_sha256": "f77ef7df385e8822c09cefc22c7488f8a935477ff4fc91fc474922a194f41ee6",
+  "actual_restore_proof_present": false,
+  "disposition": "Stop after failure, preserve all nine exact receipts and accepted baseline/static; new strict diagnostic must isolate the specific failed component, no softened assertion or repeated identical native scope."
+}

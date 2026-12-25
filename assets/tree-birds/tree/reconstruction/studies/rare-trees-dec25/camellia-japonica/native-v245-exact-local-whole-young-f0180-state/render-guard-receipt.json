@@ -1,0 +1,37 @@
+{
+  "species": "camellia-japonica",
+  "mode": "scout",
+  "shot": "whole-young",
+  "source_sha256": "aaf211f59651730a5a6433d4c3ad7050ad92e95dfe9a3bbd7fd8f290a83f2f57",
+  "reopen_receipt_sha256": "17ec1310056defc39e47e5a2b5b2c984a5d1ca5fae05a70e98edc91710d06f12",
+  "reopen_guard_receipt_sha256": "8c88f8d9b39413a8d4ca30d2fc7ee23a733665bc1bc5367849f3ec05da5ca2b7",
+  "frame_receipt_sha256": "fd0c46b082b7204a5d20189a3e5644e967716b6bd0fe1282bcf99b5c629538d8",
+  "frames": [
+    180
+  ],
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 96.786,
+    "peak_rss_kib": 2027468,
+    "min_host_kib": 6512448,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "bytes": 383663,
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "samples": 24,
+  "local_art_only": true,
+  "remote_readback_verified": false,
+  "metadata_neutralization_receipt_sha256": "db94ebd05032a0bfcf17159f3d51aac0f6dea9433bdb2fd411c1ebf16f38aaac",
+  "actual_exact_historical_camera_matched": true,
+  "camera_signature": "19c9c313a9b2e81d609067cdad9996b6b7005df16d6cca3aa4624366624d9d96",
+  "scope": "LOCAL ONLY V244.1 single actual native whole-young f180 optical evidence; direct pixel review still required. No remote source/asset readback, upload, full lifecycle, production or app claim."
+}

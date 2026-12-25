@@ -1,0 +1,12 @@
+{
+  "scope": "Actual V245 local exact historical f180 camera optical and direct visual review. Legacy scope label in guard is V244.1 but exact current source SHA/stock bound independently.",
+  "actual_frame_receipt_sha256": "fd0c46b082b7204a5d20189a3e5644e967716b6bd0fe1282bcf99b5c629538d8",
+  "actual_local_png_sha256": "7203f6f8cf011196760cc8466c842cd30945bb784d0f02775d9cdd0c687816a3",
+  "actual_native_rc": 0,
+  "actual_native_wall_seconds": 96.786,
+  "actual_exact_historical_camera": true,
+  "actual_source_sha256": "aaf211f59651730a5a6433d4c3ad7050ad92e95dfe9a3bbd7fd8f290a83f2f57",
+  "observed": "Ghost future bud bounds gone and tree fits historical camera. Visible extra true foliage, still harsh pointed leader, pale branches, sparse foliage and gray horizon/weak turf.",
+  "clock_and_framing_checkpoint_accepted": true,
+  "production_accepted": false
+}

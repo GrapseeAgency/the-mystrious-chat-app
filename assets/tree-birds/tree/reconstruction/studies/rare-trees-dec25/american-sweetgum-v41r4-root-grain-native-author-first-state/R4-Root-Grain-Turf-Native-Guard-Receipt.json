@@ -1,0 +1,38 @@
+{
+  "actual_r3_parent_sha256": "18af429ff92c0146223255be5d71261286950eb10746e64aadb37e19721cb703",
+  "actual_r3_parent_stock_guard_sha256": "09e2632e8fb8e1df5d77cb7be4672444d09d722c7fa0b36d240fba09d63cef7f",
+  "actual_r3_parent_stock_readback_sha256": "45788edf529553600f18b73307dc6fa960df19e9f7b7f56a0e412462d203f43d",
+  "edition": "native-v4.1r4-root-grain-turf",
+  "guards": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "author",
+  "native_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_wall_seconds": 29.159,
+  "outputs": {
+    "American-Sweetgum-Root-and-Grain-v4.1r4.author.json": {
+      "bytes": 8160,
+      "sha256": "ba4b1bcea013080ac5696a4ebf3c85777a56b8467a05fe5abf4ab14845c4c47c"
+    },
+    "American-Sweetgum-Root-and-Grain-v4.1r4.blend": {
+      "bytes": 47809440,
+      "sha256": "013fe0820ab4f9345fb704efdef22e08112a0ded44fa879e18a6c00f77a04a79"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 607952,
+  "result": "success",
+  "schema": "anuxeve.rare-tree.paired-r4-root-grain-turf-native-slot.v1",
+  "scope": "Same exact established native isolated subprocess, distinct author or separate stock reopen only. No render, transfer, publish or original source replacement.",
+  "source_manifest_sha256": "a895b94165e82a22a53639844a392d14ae746642068184ced065cf7b4616e1b1",
+  "species": "sweetgum"
+}

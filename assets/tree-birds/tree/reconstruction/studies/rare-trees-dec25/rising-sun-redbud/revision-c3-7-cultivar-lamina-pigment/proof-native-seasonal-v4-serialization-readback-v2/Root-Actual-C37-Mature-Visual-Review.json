@@ -1,0 +1,10 @@
+{
+  "scope": "Actual same camera native mature f470 current C3.7 color repair and direct visual comparison; not final production.",
+  "actual_old_png_sha256": "253b90a84d3b8c73c889c0bf83bc7823ae680afe44853a719c28323453bedc22",
+  "actual_current_png_sha256": "f4f42b0abe64e924c24f81d671418cfd05d794de26ccd7177f709f07983c80b2",
+  "actual_optic_receipt_sha256": "2f38f6e2072316dbcf36ddc3ae77022e7884f61684af5b963305aebf82413cd7",
+  "actual_native_optic_exit": 0,
+  "observed": "Lime and yellow-green foliage genuinely replaces prior autumn-like orange mature foliage; species color materially improved. Structural crown remains clumped and stylized, dark multipronged trunk, flat sparse floor.",
+  "mature_cultivar_color_repair_checkpoint_accepted": true,
+  "production_accepted": false
+}
