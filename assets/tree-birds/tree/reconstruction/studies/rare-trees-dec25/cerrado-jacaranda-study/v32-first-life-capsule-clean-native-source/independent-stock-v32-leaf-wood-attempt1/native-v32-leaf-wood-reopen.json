@@ -1,0 +1,27 @@
+{
+  "scope": "Independent exact Blender stock reopen of actual provisional Jacaranda V3.2 current first crop. No source save/render; not biological pollination or visual proof.",
+  "phase": "leaf-wood",
+  "native_master_sha256": "f3a86df2129fc18ffa45463e61b7c95bf28f3c7fdf7c76ab6f956aba8a9fea7d",
+  "native_author_sha256": "5b69a6c440b57d015897ec11518b4718c798f8bf2fc5799ddc3141cb6e25678b",
+  "neutral_identity_sha256": "3eb5a98f4387407bf01d5874b012cd6a92d11e8a8b997f39e8fe2ad2228b1658",
+  "exact_prior_v31_stock_receipts": {
+    "keys": "558b30fe96707106ce4e7ed448a3c42edd592dfbe5973a4ca0ff2bebdf0cef04",
+    "young": "9356ff6c2fc4864a70c858db860ede7e6172399b42662119bc62cdc12ff75932",
+    "emergence": "a9cfa7f7f712b44c8127719d2ee353b9a4eeb562556b42db7081d03335990bde",
+    "season": "6c55cf7603c9bc79021be485f017a2647e2eff02a0e5e0e212233e35d4d1926d"
+  },
+  "exact_pure_v31_v32_semantic_comparison_sha256": "3a28609bf75d76db4e612e9d659b2786311834cc45dcb1d2288f3b84bf368d0e",
+  "exact_prior_parent_aware_leaf_forecast_sha256": "f9b73e3c1ec4d48ad12d08fa598b48419ccaea02c6f5a6fd8017cf095a21584d",
+  "native_stock": "4.3.2",
+  "actual_native_scene_objects": 9914,
+  "actual_camera_native_action_sha256": "b453ee755c3f10fee1b7e2466aeb6d9c606587a8d092da0f00fe2faf05ce4f6b",
+  "actual_native_original_wood_absolute_key_payloads_byte_equal_count": 31427,
+  "actual_native_wood_key_group_sha256": "8c08e5540e93b461a3a291f455cb6f582d63ace948595a7c0db92707e471f6f9",
+  "actual_native_wood_curve_owner_digest_sha256": "96f95c6afb0dfb47ebfa788bda0b1d8648a92f248c1a75074063b1572f849027",
+  "actual_native_leaf_actor_count": 6128,
+  "actual_native_leaf_curve_owner_digest_sha256": "5bcae731c7562ad057beb8cae5fb3e64e2d8e2067001b4c2f8a0799bcfd2919e",
+  "actual_native_leaf_donor_geometry_digest_sha256": "466910a81be9d7039187a21991b9cb83f324d36827e6bb351f88b5f63bcb1242",
+  "actual_native_shared_leaf_donors": 7,
+  "exact_v31_supported_leaf_and_owner_inputs_unchanged_and_stock_reopened": true,
+  "actual_existing_parent_aware_v33_forecast_input_exact": true
+}

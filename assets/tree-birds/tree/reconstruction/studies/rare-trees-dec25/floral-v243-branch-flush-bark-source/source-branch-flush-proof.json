@@ -1,0 +1,730 @@
+{
+  "scope": "Pure exact source schedule comparison of old and candidate unchanged pioneer leaf sites. No native launch, render or botanical field-calendar claim.",
+  "native_launch": false,
+  "species": [
+    {
+      "species": "camellia-japonica",
+      "original_axis_count": 2608,
+      "original_site_count": 3739,
+      "target_existing_pioneer_cohorts": 1555,
+      "existing_actual_axes_with_target_cohorts": 391,
+      "unchanged_all_before_actual_birth_and_after_birth_plus_30": 1555,
+      "additional_leaf_instances": 0,
+      "unchanged_adult_crown_flower_root_geometry": true,
+      "census": [
+        {
+          "frame": 140,
+          "branch_orders": [
+            {
+              "branch_order": 1,
+              "axes_with_at_least_one_actual_reached_birth_site": 5,
+              "reached_existing_leaf_sites": 16,
+              "old_visible_early_cohorts": 16,
+              "new_visible_early_cohorts": 16,
+              "old_substantial_cohorts": 7,
+              "new_substantial_cohorts": 11,
+              "old_no_substantial_leaf_axis_count": 2,
+              "new_no_substantial_leaf_axis_count": 1,
+              "old_median_substantial_front_gap_m": 0.5044648708967809,
+              "new_median_substantial_front_gap_m": 0.3534651673806498,
+              "axes_with_shorter_actual_source_front_gap": 4,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 2,
+              "axes_with_at_least_one_actual_reached_birth_site": 5,
+              "reached_existing_leaf_sites": 13,
+              "old_visible_early_cohorts": 11,
+              "new_visible_early_cohorts": 13,
+              "old_substantial_cohorts": 2,
+              "new_substantial_cohorts": 6,
+              "old_no_substantial_leaf_axis_count": 4,
+              "new_no_substantial_leaf_axis_count": 3,
+              "old_median_substantial_front_gap_m": 0.3974798827609187,
+              "new_median_substantial_front_gap_m": 0.3650422677017388,
+              "axes_with_shorter_actual_source_front_gap": 2,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 3,
+              "axes_with_at_least_one_actual_reached_birth_site": 2,
+              "reached_existing_leaf_sites": 6,
+              "old_visible_early_cohorts": 4,
+              "new_visible_early_cohorts": 6,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 1,
+              "old_no_substantial_leaf_axis_count": 2,
+              "new_no_substantial_leaf_axis_count": 1,
+              "old_median_substantial_front_gap_m": 0.24455960456217934,
+              "new_median_substantial_front_gap_m": 0.18943992071935417,
+              "axes_with_shorter_actual_source_front_gap": 1,
+              "unreached_visible_candidate_count": 0
+            }
+          ]
+        },
+        {
+          "frame": 180,
+          "branch_orders": [
+            {
+              "branch_order": 1,
+              "axes_with_at_least_one_actual_reached_birth_site": 8,
+              "reached_existing_leaf_sites": 42,
+              "old_visible_early_cohorts": 42,
+              "new_visible_early_cohorts": 42,
+              "old_substantial_cohorts": 37,
+              "new_substantial_cohorts": 40,
+              "old_no_substantial_leaf_axis_count": 1,
+              "new_no_substantial_leaf_axis_count": 0,
+              "old_median_substantial_front_gap_m": 0.07932830264876334,
+              "new_median_substantial_front_gap_m": 0.07932830264876334,
+              "axes_with_shorter_actual_source_front_gap": 2,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 2,
+              "axes_with_at_least_one_actual_reached_birth_site": 30,
+              "reached_existing_leaf_sites": 114,
+              "old_visible_early_cohorts": 112,
+              "new_visible_early_cohorts": 114,
+              "old_substantial_cohorts": 90,
+              "new_substantial_cohorts": 104,
+              "old_no_substantial_leaf_axis_count": 4,
+              "new_no_substantial_leaf_axis_count": 2,
+              "old_median_substantial_front_gap_m": 0.09912711558341722,
+              "new_median_substantial_front_gap_m": 0.09335836674487413,
+              "axes_with_shorter_actual_source_front_gap": 9,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 3,
+              "axes_with_at_least_one_actual_reached_birth_site": 92,
+              "reached_existing_leaf_sites": 326,
+              "old_visible_early_cohorts": 299,
+              "new_visible_early_cohorts": 326,
+              "old_substantial_cohorts": 180,
+              "new_substantial_cohorts": 252,
+              "old_no_substantial_leaf_axis_count": 37,
+              "new_no_substantial_leaf_axis_count": 19,
+              "old_median_substantial_front_gap_m": 0.150428797538105,
+              "new_median_substantial_front_gap_m": 0.016909282945802614,
+              "axes_with_shorter_actual_source_front_gap": 37,
+              "unreached_visible_candidate_count": 0
+            }
+          ]
+        },
+        {
+          "frame": 205,
+          "branch_orders": [
+            {
+              "branch_order": 1,
+              "axes_with_at_least_one_actual_reached_birth_site": 13,
+              "reached_existing_leaf_sites": 66,
+              "old_visible_early_cohorts": 61,
+              "new_visible_early_cohorts": 62,
+              "old_substantial_cohorts": 41,
+              "new_substantial_cohorts": 47,
+              "old_no_substantial_leaf_axis_count": 3,
+              "new_no_substantial_leaf_axis_count": 2,
+              "old_median_substantial_front_gap_m": 0.2916758390809983,
+              "new_median_substantial_front_gap_m": 0.0928059487984994,
+              "axes_with_shorter_actual_source_front_gap": 5,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 2,
+              "axes_with_at_least_one_actual_reached_birth_site": 45,
+              "reached_existing_leaf_sites": 165,
+              "old_visible_early_cohorts": 156,
+              "new_visible_early_cohorts": 162,
+              "old_substantial_cohorts": 123,
+              "new_substantial_cohorts": 134,
+              "old_no_substantial_leaf_axis_count": 11,
+              "new_no_substantial_leaf_axis_count": 8,
+              "old_median_substantial_front_gap_m": 0.09749173110913664,
+              "new_median_substantial_front_gap_m": 0.09450590730149673,
+              "axes_with_shorter_actual_source_front_gap": 7,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 3,
+              "axes_with_at_least_one_actual_reached_birth_site": 137,
+              "reached_existing_leaf_sites": 526,
+              "old_visible_early_cohorts": 512,
+              "new_visible_early_cohorts": 526,
+              "old_substantial_cohorts": 440,
+              "new_substantial_cohorts": 480,
+              "old_no_substantial_leaf_axis_count": 22,
+              "new_no_substantial_leaf_axis_count": 11,
+              "old_median_substantial_front_gap_m": 0.01596989166075665,
+              "new_median_substantial_front_gap_m": 0.015898977065324102,
+              "axes_with_shorter_actual_source_front_gap": 21,
+              "unreached_visible_candidate_count": 0
+            }
+          ]
+        },
+        {
+          "frame": 258,
+          "branch_orders": [
+            {
+              "branch_order": 1,
+              "axes_with_at_least_one_actual_reached_birth_site": 17,
+              "reached_existing_leaf_sites": 98,
+              "old_visible_early_cohorts": 53,
+              "new_visible_early_cohorts": 55,
+              "old_substantial_cohorts": 36,
+              "new_substantial_cohorts": 40,
+              "old_no_substantial_leaf_axis_count": 8,
+              "new_no_substantial_leaf_axis_count": 7,
+              "old_median_substantial_front_gap_m": 0.42218686978827985,
+              "new_median_substantial_front_gap_m": 0.32687788001460316,
+              "axes_with_shorter_actual_source_front_gap": 3,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 2,
+              "axes_with_at_least_one_actual_reached_birth_site": 74,
+              "reached_existing_leaf_sites": 289,
+              "old_visible_early_cohorts": 168,
+              "new_visible_early_cohorts": 172,
+              "old_substantial_cohorts": 135,
+              "new_substantial_cohorts": 143,
+              "old_no_substantial_leaf_axis_count": 37,
+              "new_no_substantial_leaf_axis_count": 34,
+              "old_median_substantial_front_gap_m": 0.3235883892611636,
+              "new_median_substantial_front_gap_m": 0.25815996577588596,
+              "axes_with_shorter_actual_source_front_gap": 5,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 3,
+              "axes_with_at_least_one_actual_reached_birth_site": 271,
+              "reached_existing_leaf_sites": 1068,
+              "old_visible_early_cohorts": 709,
+              "new_visible_early_cohorts": 720,
+              "old_substantial_cohorts": 546,
+              "new_substantial_cohorts": 592,
+              "old_no_substantial_leaf_axis_count": 122,
+              "new_no_substantial_leaf_axis_count": 113,
+              "old_median_substantial_front_gap_m": 0.05688772279666133,
+              "new_median_substantial_front_gap_m": 0.024483173050679076,
+              "axes_with_shorter_actual_source_front_gap": 24,
+              "unreached_visible_candidate_count": 0
+            }
+          ]
+        },
+        {
+          "frame": 365,
+          "branch_orders": [
+            {
+              "branch_order": 1,
+              "axes_with_at_least_one_actual_reached_birth_site": 17,
+              "reached_existing_leaf_sites": 101,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 17,
+              "new_no_substantial_leaf_axis_count": 17,
+              "old_median_substantial_front_gap_m": 1.1741772536836337,
+              "new_median_substantial_front_gap_m": 1.1741772536836337,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 2,
+              "axes_with_at_least_one_actual_reached_birth_site": 81,
+              "reached_existing_leaf_sites": 312,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 81,
+              "new_no_substantial_leaf_axis_count": 81,
+              "old_median_substantial_front_gap_m": 0.5922759020573005,
+              "new_median_substantial_front_gap_m": 0.5922759020573005,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 3,
+              "axes_with_at_least_one_actual_reached_birth_site": 293,
+              "reached_existing_leaf_sites": 1142,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 293,
+              "new_no_substantial_leaf_axis_count": 293,
+              "old_median_substantial_front_gap_m": 0.3303990294868986,
+              "new_median_substantial_front_gap_m": 0.3303990294868986,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            }
+          ]
+        },
+        {
+          "frame": 648,
+          "branch_orders": [
+            {
+              "branch_order": 1,
+              "axes_with_at_least_one_actual_reached_birth_site": 17,
+              "reached_existing_leaf_sites": 101,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 17,
+              "new_no_substantial_leaf_axis_count": 17,
+              "old_median_substantial_front_gap_m": 1.1741772536836337,
+              "new_median_substantial_front_gap_m": 1.1741772536836337,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 2,
+              "axes_with_at_least_one_actual_reached_birth_site": 81,
+              "reached_existing_leaf_sites": 312,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 81,
+              "new_no_substantial_leaf_axis_count": 81,
+              "old_median_substantial_front_gap_m": 0.5922759020573005,
+              "new_median_substantial_front_gap_m": 0.5922759020573005,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 3,
+              "axes_with_at_least_one_actual_reached_birth_site": 293,
+              "reached_existing_leaf_sites": 1142,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 293,
+              "new_no_substantial_leaf_axis_count": 293,
+              "old_median_substantial_front_gap_m": 0.3303990294868986,
+              "new_median_substantial_front_gap_m": 0.3303990294868986,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            }
+          ]
+        },
+        {
+          "frame": 720,
+          "branch_orders": [
+            {
+              "branch_order": 1,
+              "axes_with_at_least_one_actual_reached_birth_site": 17,
+              "reached_existing_leaf_sites": 101,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 17,
+              "new_no_substantial_leaf_axis_count": 17,
+              "old_median_substantial_front_gap_m": 1.1741772536836337,
+              "new_median_substantial_front_gap_m": 1.1741772536836337,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 2,
+              "axes_with_at_least_one_actual_reached_birth_site": 81,
+              "reached_existing_leaf_sites": 312,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 81,
+              "new_no_substantial_leaf_axis_count": 81,
+              "old_median_substantial_front_gap_m": 0.5922759020573005,
+              "new_median_substantial_front_gap_m": 0.5922759020573005,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 3,
+              "axes_with_at_least_one_actual_reached_birth_site": 293,
+              "reached_existing_leaf_sites": 1142,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 293,
+              "new_no_substantial_leaf_axis_count": 293,
+              "old_median_substantial_front_gap_m": 0.3303990294868986,
+              "new_median_substantial_front_gap_m": 0.3303990294868986,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "original_axis_count": 3446,
+      "original_site_count": 4618,
+      "target_existing_pioneer_cohorts": 1623,
+      "existing_actual_axes_with_target_cohorts": 410,
+      "unchanged_all_before_actual_birth_and_after_birth_plus_30": 1623,
+      "additional_leaf_instances": 0,
+      "unchanged_adult_crown_flower_root_geometry": true,
+      "census": [
+        {
+          "frame": 140,
+          "branch_orders": [
+            {
+              "branch_order": 1,
+              "axes_with_at_least_one_actual_reached_birth_site": 4,
+              "reached_existing_leaf_sites": 10,
+              "old_visible_early_cohorts": 7,
+              "new_visible_early_cohorts": 10,
+              "old_substantial_cohorts": 1,
+              "new_substantial_cohorts": 4,
+              "old_no_substantial_leaf_axis_count": 3,
+              "new_no_substantial_leaf_axis_count": 1,
+              "old_median_substantial_front_gap_m": 0.8936884115507604,
+              "new_median_substantial_front_gap_m": 0.6487246836326592,
+              "axes_with_shorter_actual_source_front_gap": 3,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 2,
+              "axes_with_at_least_one_actual_reached_birth_site": 1,
+              "reached_existing_leaf_sites": 2,
+              "old_visible_early_cohorts": 1,
+              "new_visible_early_cohorts": 2,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 1,
+              "new_no_substantial_leaf_axis_count": 1,
+              "old_median_substantial_front_gap_m": 0.724984953184513,
+              "new_median_substantial_front_gap_m": 0.724984953184513,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 3,
+              "axes_with_at_least_one_actual_reached_birth_site": 0,
+              "reached_existing_leaf_sites": 0,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 0,
+              "new_no_substantial_leaf_axis_count": 0,
+              "old_median_substantial_front_gap_m": null,
+              "new_median_substantial_front_gap_m": null,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            }
+          ]
+        },
+        {
+          "frame": 180,
+          "branch_orders": [
+            {
+              "branch_order": 1,
+              "axes_with_at_least_one_actual_reached_birth_site": 8,
+              "reached_existing_leaf_sites": 40,
+              "old_visible_early_cohorts": 40,
+              "new_visible_early_cohorts": 40,
+              "old_substantial_cohorts": 35,
+              "new_substantial_cohorts": 37,
+              "old_no_substantial_leaf_axis_count": 1,
+              "new_no_substantial_leaf_axis_count": 1,
+              "old_median_substantial_front_gap_m": 0.13240630105213175,
+              "new_median_substantial_front_gap_m": 0.13240630105213175,
+              "axes_with_shorter_actual_source_front_gap": 2,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 2,
+              "axes_with_at_least_one_actual_reached_birth_site": 27,
+              "reached_existing_leaf_sites": 102,
+              "old_visible_early_cohorts": 99,
+              "new_visible_early_cohorts": 102,
+              "old_substantial_cohorts": 69,
+              "new_substantial_cohorts": 85,
+              "old_no_substantial_leaf_axis_count": 6,
+              "new_no_substantial_leaf_axis_count": 2,
+              "old_median_substantial_front_gap_m": 0.2824639881794708,
+              "new_median_substantial_front_gap_m": 0.16098330560259297,
+              "axes_with_shorter_actual_source_front_gap": 12,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 3,
+              "axes_with_at_least_one_actual_reached_birth_site": 69,
+              "reached_existing_leaf_sites": 241,
+              "old_visible_early_cohorts": 216,
+              "new_visible_early_cohorts": 241,
+              "old_substantial_cohorts": 92,
+              "new_substantial_cohorts": 150,
+              "old_no_substantial_leaf_axis_count": 37,
+              "new_no_substantial_leaf_axis_count": 22,
+              "old_median_substantial_front_gap_m": 0.3511428775670983,
+              "new_median_substantial_front_gap_m": 0.16250428011333565,
+              "axes_with_shorter_actual_source_front_gap": 32,
+              "unreached_visible_candidate_count": 0
+            }
+          ]
+        },
+        {
+          "frame": 205,
+          "branch_orders": [
+            {
+              "branch_order": 1,
+              "axes_with_at_least_one_actual_reached_birth_site": 13,
+              "reached_existing_leaf_sites": 67,
+              "old_visible_early_cohorts": 65,
+              "new_visible_early_cohorts": 67,
+              "old_substantial_cohorts": 50,
+              "new_substantial_cohorts": 55,
+              "old_no_substantial_leaf_axis_count": 2,
+              "new_no_substantial_leaf_axis_count": 1,
+              "old_median_substantial_front_gap_m": 0.1620723613441288,
+              "new_median_substantial_front_gap_m": 0.1620723613441288,
+              "axes_with_shorter_actual_source_front_gap": 5,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 2,
+              "axes_with_at_least_one_actual_reached_birth_site": 45,
+              "reached_existing_leaf_sites": 161,
+              "old_visible_early_cohorts": 154,
+              "new_visible_early_cohorts": 161,
+              "old_substantial_cohorts": 127,
+              "new_substantial_cohorts": 137,
+              "old_no_substantial_leaf_axis_count": 11,
+              "new_no_substantial_leaf_axis_count": 8,
+              "old_median_substantial_front_gap_m": 0.166482192132061,
+              "new_median_substantial_front_gap_m": 0.16098330560259297,
+              "axes_with_shorter_actual_source_front_gap": 7,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 3,
+              "axes_with_at_least_one_actual_reached_birth_site": 131,
+              "reached_existing_leaf_sites": 496,
+              "old_visible_early_cohorts": 476,
+              "new_visible_early_cohorts": 496,
+              "old_substantial_cohorts": 391,
+              "new_substantial_cohorts": 437,
+              "old_no_substantial_leaf_axis_count": 25,
+              "new_no_substantial_leaf_axis_count": 17,
+              "old_median_substantial_front_gap_m": 0.02714492690365353,
+              "new_median_substantial_front_gap_m": 0.02618352540985997,
+              "axes_with_shorter_actual_source_front_gap": 22,
+              "unreached_visible_candidate_count": 0
+            }
+          ]
+        },
+        {
+          "frame": 258,
+          "branch_orders": [
+            {
+              "branch_order": 1,
+              "axes_with_at_least_one_actual_reached_birth_site": 18,
+              "reached_existing_leaf_sites": 102,
+              "old_visible_early_cohorts": 59,
+              "new_visible_early_cohorts": 62,
+              "old_substantial_cohorts": 38,
+              "new_substantial_cohorts": 43,
+              "old_no_substantial_leaf_axis_count": 9,
+              "new_no_substantial_leaf_axis_count": 8,
+              "old_median_substantial_front_gap_m": 0.7000090355809891,
+              "new_median_substantial_front_gap_m": 0.5132886038182101,
+              "axes_with_shorter_actual_source_front_gap": 3,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 2,
+              "axes_with_at_least_one_actual_reached_birth_site": 76,
+              "reached_existing_leaf_sites": 296,
+              "old_visible_early_cohorts": 186,
+              "new_visible_early_cohorts": 189,
+              "old_substantial_cohorts": 151,
+              "new_substantial_cohorts": 156,
+              "old_no_substantial_leaf_axis_count": 35,
+              "new_no_substantial_leaf_axis_count": 33,
+              "old_median_substantial_front_gap_m": 0.21104325625990708,
+              "new_median_substantial_front_gap_m": 0.19829414034823634,
+              "axes_with_shorter_actual_source_front_gap": 4,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 3,
+              "axes_with_at_least_one_actual_reached_birth_site": 279,
+              "reached_existing_leaf_sites": 1104,
+              "old_visible_early_cohorts": 830,
+              "new_visible_early_cohorts": 841,
+              "old_substantial_cohorts": 624,
+              "new_substantial_cohorts": 670,
+              "old_no_substantial_leaf_axis_count": 110,
+              "new_no_substantial_leaf_axis_count": 101,
+              "old_median_substantial_front_gap_m": 0.036628366370031515,
+              "new_median_substantial_front_gap_m": 0.03353322998536824,
+              "axes_with_shorter_actual_source_front_gap": 23,
+              "unreached_visible_candidate_count": 0
+            }
+          ]
+        },
+        {
+          "frame": 365,
+          "branch_orders": [
+            {
+              "branch_order": 1,
+              "axes_with_at_least_one_actual_reached_birth_site": 18,
+              "reached_existing_leaf_sites": 107,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 18,
+              "new_no_substantial_leaf_axis_count": 18,
+              "old_median_substantial_front_gap_m": 1.7726508556553817,
+              "new_median_substantial_front_gap_m": 1.7726508556553817,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 2,
+              "axes_with_at_least_one_actual_reached_birth_site": 85,
+              "reached_existing_leaf_sites": 328,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 85,
+              "new_no_substantial_leaf_axis_count": 85,
+              "old_median_substantial_front_gap_m": 0.9505205774567581,
+              "new_median_substantial_front_gap_m": 0.9505205774567581,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 3,
+              "axes_with_at_least_one_actual_reached_birth_site": 307,
+              "reached_existing_leaf_sites": 1188,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 307,
+              "new_no_substantial_leaf_axis_count": 307,
+              "old_median_substantial_front_gap_m": 0.5073961667205729,
+              "new_median_substantial_front_gap_m": 0.5073961667205729,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            }
+          ]
+        },
+        {
+          "frame": 648,
+          "branch_orders": [
+            {
+              "branch_order": 1,
+              "axes_with_at_least_one_actual_reached_birth_site": 18,
+              "reached_existing_leaf_sites": 107,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 18,
+              "new_no_substantial_leaf_axis_count": 18,
+              "old_median_substantial_front_gap_m": 1.7726508556553817,
+              "new_median_substantial_front_gap_m": 1.7726508556553817,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 2,
+              "axes_with_at_least_one_actual_reached_birth_site": 85,
+              "reached_existing_leaf_sites": 328,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 85,
+              "new_no_substantial_leaf_axis_count": 85,
+              "old_median_substantial_front_gap_m": 0.9505205774567581,
+              "new_median_substantial_front_gap_m": 0.9505205774567581,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 3,
+              "axes_with_at_least_one_actual_reached_birth_site": 307,
+              "reached_existing_leaf_sites": 1188,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 307,
+              "new_no_substantial_leaf_axis_count": 307,
+              "old_median_substantial_front_gap_m": 0.5073961667205729,
+              "new_median_substantial_front_gap_m": 0.5073961667205729,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            }
+          ]
+        },
+        {
+          "frame": 720,
+          "branch_orders": [
+            {
+              "branch_order": 1,
+              "axes_with_at_least_one_actual_reached_birth_site": 18,
+              "reached_existing_leaf_sites": 107,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 18,
+              "new_no_substantial_leaf_axis_count": 18,
+              "old_median_substantial_front_gap_m": 1.7726508556553817,
+              "new_median_substantial_front_gap_m": 1.7726508556553817,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 2,
+              "axes_with_at_least_one_actual_reached_birth_site": 85,
+              "reached_existing_leaf_sites": 328,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 85,
+              "new_no_substantial_leaf_axis_count": 85,
+              "old_median_substantial_front_gap_m": 0.9505205774567581,
+              "new_median_substantial_front_gap_m": 0.9505205774567581,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            },
+            {
+              "branch_order": 3,
+              "axes_with_at_least_one_actual_reached_birth_site": 307,
+              "reached_existing_leaf_sites": 1188,
+              "old_visible_early_cohorts": 0,
+              "new_visible_early_cohorts": 0,
+              "old_substantial_cohorts": 0,
+              "new_substantial_cohorts": 0,
+              "old_no_substantial_leaf_axis_count": 307,
+              "new_no_substantial_leaf_axis_count": 307,
+              "old_median_substantial_front_gap_m": 0.5073961667205729,
+              "new_median_substantial_front_gap_m": 0.5073961667205729,
+              "axes_with_shorter_actual_source_front_gap": 0,
+              "unreached_visible_candidate_count": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

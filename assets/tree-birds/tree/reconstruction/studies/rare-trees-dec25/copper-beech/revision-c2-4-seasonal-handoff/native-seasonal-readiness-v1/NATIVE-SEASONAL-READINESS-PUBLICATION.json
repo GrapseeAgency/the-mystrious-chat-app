@@ -1,0 +1,33 @@
+{
+  "binaryOrPrivateRawLogIncluded": false,
+  "files": {
+    "native-seasonal-readiness-v1/EXPECTED-STOCK-SEASONAL-READBACK.json": {
+      "bytes": 250091,
+      "sha256": "324670852261fea7687ab870dfd5b1c3f9b4564cc53478bf8f2017b1572d83b4"
+    },
+    "native-seasonal-readiness-v1/NATIVE-SEASONAL-READINESS-PLAN.json": {
+      "bytes": 8885,
+      "sha256": "fc9990f46b785f26bb794fd0b5dfb1f3cdeda35be8028e4f0c17e15c3f2acc23"
+    },
+    "native-seasonal-readiness-v1/prepare_expected_seasonal_readback.py": {
+      "bytes": 11822,
+      "sha256": "5912479b3d6309f3f34f6d96357f1afd8c5a533a72aa68e1efd2a4c1a3e75ce4"
+    },
+    "native-seasonal-readiness-v1/prepare_local_seasonal.py": {
+      "bytes": 15371,
+      "sha256": "02ed786ece3900a58e61d50d4d483747fc326c79f568f776d998f8a249b187ca"
+    },
+    "native-seasonal-readiness-v1/probe_seasonal_stock.py": {
+      "bytes": 33675,
+      "sha256": "87a0f3134561430fb77321607560892fdf6d7ab61ac5c1592616e4e424def65b"
+    },
+    "native-seasonal-readiness-v1/run_seasonal_stock.py": {
+      "bytes": 6726,
+      "sha256": "9a579b90655c4e5d3f40efe2a70e51054ee09361c1fd462c0eb3c0d7617b4d95"
+    }
+  },
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-4-seasonal-handoff/",
+  "sourceManifestSHA256": "fcf534f7790f9021c8b445ae8ee326f39f06e5712dec1ae34cc21fc6eea7e947",
+  "sourceOnly": true
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "Actual V3.2 two independent native stock phases passed and exact V3.3 bound author ready. Previous V32 source/receipts unchanged.",
+  "actual_native_master_sha256": "f3a86df2129fc18ffa45463e61b7c95bf28f3c7fdf7c76ab6f956aba8a9fea7d",
+  "actual_native_author_sha256": "5b69a6c440b57d015897ec11518b4718c798f8bf2fc5799ddc3141cb6e25678b",
+  "actual_local_neutral_identity_sha256": "3eb5a98f4387407bf01d5874b012cd6a92d11e8a8b997f39e8fe2ad2228b1658",
+  "actual_independent_stock": {
+    "leaf_wood": {
+      "path": "cerrado-jacaranda-study/v32-first-life-capsule-clean-native-source/independent-stock-v32-leaf-wood-attempt1/native-v32-leaf-wood-reopen.json",
+      "bytes": 2046,
+      "sha256": "cd0df2c940ade0633dda5f7792d4edbf5a86349a95d0d5da6f776f63ec388cc6"
+    },
+    "crop": {
+      "path": "cerrado-jacaranda-study/v32-first-life-capsule-clean-native-source/independent-stock-v32-crop-attempt1/native-v32-crop-reopen.json",
+      "bytes": 3611,
+      "sha256": "4a86fb0b1866e85d19eea55b2ccbb54216043e4c3a64a253a2ce03327387144e"
+    }
+  },
+  "actual_stock_scope": {
+    "native_wood_key_payloads": 31427,
+    "native_leaf_actors": 6128,
+    "actual_shared_leaf_donors": 7,
+    "native_flower_actors": 2644,
+    "native_current_capsule_pairs": 160,
+    "old_unshown_prior_dry_crop_hidden_zero": 118,
+    "actual_f451_and_f510_visible_fruit": 0,
+    "actual_later_dates_f594_f774_f822_visible_fruit_each": 160,
+    "actual_later_maximum_visible_owner_station_residual_m": 2.384185791015625e-7,
+    "actual_later_parent_matrix_residual": 0,
+    "meaningful_current_green_first_native_f547": true,
+    "meaningful_current_dry_first_native_f667": true,
+    "nearest_flower_ancestor_only_not_pollen_proof": 3
+  },
+  "exact_pure_source_comparison_sha256": "3a28609bf75d76db4e612e9d659b2786311834cc45dcb1d2288f3b84bf368d0e",
+  "exact_prior_parent_aware_forecast_sha256": "f9b73e3c1ec4d48ad12d08fa598b48419ccaea02c6f5a6fd8017cf095a21584d",
+  "exact_bound_v33_author_sha256": "fe68adcca0c195d1f704f2fb4b36b99bb920ba450d9d57e9c1c6b0fbe37f8f10",
+  "exact_guarded_wrapper_sha256": "486d4f5fbfb1f14b47a836883c3dd66b6f48d82578840a8ebee3721740ce57b7",
+  "exact_bound_source_manifest_sha256": "3876d89d5f2298134ea2ff82b996c7ba415c7a03187e76f8978fec1974ac0fde",
+  "root_only_one_native_author_command": "bash structural-realism/jacaranda-v33-gradual-leaf-decline/author_jac_v33_supported_guarded_slot.sh cd0df2c940ade0633dda5f7792d4edbf5a86349a95d0d5da6f776f63ec388cc6 4a86fb0b1866e85d19eea55b2ccbb54216043e4c3a64a253a2ce03327387144e",
+  "limits": "Only after root's independent source review and lane grant. Existing exact standard native bounds, no other source changes or opaque transfer. No V3.3 author result or optical acceptance yet."
+}

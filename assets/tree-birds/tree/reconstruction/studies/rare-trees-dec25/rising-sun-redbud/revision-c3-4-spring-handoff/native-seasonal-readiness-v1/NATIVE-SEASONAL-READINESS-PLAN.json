@@ -1,0 +1,322 @@
+{
+  "actualEarlierSeasonalOpticalEvidence": [
+    {
+      "actualPriorFrame": 348,
+      "pngSHA256": "f1d1ab3ffea18e065019ad5928d9a0427dbc1ebf383357eec76f475588f5290f",
+      "receiptSHA256": "4c534c3809b5c61f32d7d7a3481d89a9682eb4cbfa2090b4562c2fab742fdcea",
+      "visual": "Earlier true pink fine fascicles on wood, mostly bare leaf canopy."
+    },
+    {
+      "actualPriorFrame": 392,
+      "pngSHA256": "cd8aa9e4c7c477a73a55b69ee89e3cb949f1ae3d90ccaa6cb35b78f4117ed7b9",
+      "receiptSHA256": "8bbce4a90479feee146da5694f9c656db57ec5b27225818f22f9e04a51d7ad8b",
+      "visual": "Older flower-to-leaf interval appears near-bare a second time."
+    },
+    {
+      "actualPriorFrame": 406,
+      "pngSHA256": "fdfffccd8b506cf9879e150be66a37d7b98b2d64c913f5b4f892ac6e192c18b4",
+      "receiptSHA256": "320f2c965979cfd19a97e4ea30baa3e35903168b25ebf536cf128c879c3137fb",
+      "visual": "First new orange/apricot foliage appears abruptly after interval."
+    },
+    {
+      "actualPriorFrame": 470,
+      "pngSHA256": "37406f2c957a0e758c15460aaac9f203448002a76120a158c0ba2f9a9eca84d8",
+      "receiptSHA256": "1ba23b8de18ff5801cec243a50f52962c8cb7279e5bb86e98ca8a1a22b646a3b",
+      "visual": "Mature gold-lime canopy, original true leaf dimensions."
+    },
+    {
+      "actualPriorFrame": 584,
+      "pngSHA256": "93680f52b0e995e4a63fc5f439add4976f7f3e6f7af63c534b3b1788479e3efc",
+      "receiptSHA256": "e2eeca854fc4bd05910e7bd1a6e72b3a61edf50d36cb4a4afac7b7b87a5f6f6b",
+      "visual": "Actual earlier autumn leaf fall."
+    },
+    {
+      "actualPriorFrame": 652,
+      "pngSHA256": "50f495443f2f6cddae41bb2ff5630a47746f743e7a70ffd2ac8150d0d76b22f4",
+      "receiptSHA256": "63f7fe08aac30b58331dbe7634544ed722c93bd54f8ec9dc2e82c5c7794acd5c",
+      "visual": "Bare rest with actual old litter ring."
+    }
+  ],
+  "actualEarlierYoungOpticalEvidence": [
+    {
+      "observation": "Visible flat-cut post apex, sparse upper foliage and angular ground grass. Actual older native image, not current candidate.",
+      "previousActualNativePNG_SHA256": "5958c5c9f27be38d792bf8c814ae03a7f3d36da3d28418bbb7e8f16dcbb97c93",
+      "previousActualNativeReceiptSHA256": "e935b824f66354af3a4f15274d7eb14fac20036dc461fb5d852b19c1ca5cf143",
+      "sourceFrame": 17
+    }
+  ],
+  "actualFutureFreshAuthorOutputs": [
+    "deliver/Rising-Sun-Redbud-Cambial-Rootplate-C3-4-Spring-Handoff.blend",
+    "deliver/Rising-Sun-Redbud-Cambial-Rootplate-C3-4-Spring-Handoff.author.json",
+    "deliver/Rising-Sun-Redbud-Cambial-Rootplate-C3-4-Spring-Handoff.author.log"
+  ],
+  "actualFutureIndependentStockReadback": {
+    "actualRequired": "Every original/new shape pose hash, changed clock fields, actual new juvenile apical donor and supported instances; changed fruit pigment keys and actual current instance-scale coverage at season dates. Redbud all current scalar attrs and local old bark vector hash, 5979 late-flight source changes plus actual independently evaluated f282 native settled world target matches (not per-pixel segment). Copper all earlier exact landing fields retained and new leader freeze. Full topology independent of later one-shot render.",
+    "arguments": [
+      "inspect",
+      "--pins-sha256",
+      "actual newly bound local exact portable receipt SHA",
+      "--blender",
+      "same stock runtime",
+      "--permit",
+      "ROOT_GRANTED_EXACT_SEASONAL_NEUTRAL_INSPECT_OR_ONE_BEAUTY"
+    ],
+    "nativeSeasonalInstanceInspectFrames": [
+      330,
+      347,
+      391,
+      405,
+      470,
+      560,
+      651
+    ],
+    "probeSHA256": "87a0f3134561430fb77321607560892fdf6d7ab61ac5c1592616e4e424def65b",
+    "topologyInspectFrames": [
+      17,
+      18,
+      51,
+      146,
+      147,
+      282
+    ],
+    "wrapperSHA256": "9a579b90655c4e5d3f40efe2a70e51054ee09361c1fd462c0eb3c0d7617b4d95"
+  },
+  "actualFutureLocalPreparation": {
+    "arguments": [
+      "materialize",
+      "--permit",
+      "ROOT_GRANTED_SEASONAL_EXACT_LOCAL_PORTABLE_ONLY",
+      "--source-sha256",
+      "actual new author native digest",
+      "--author-sha256",
+      "actual new author receipt SHA",
+      "--private-guard-sha256",
+      "actual new guard private log SHA"
+    ],
+    "helperSHA256": "02ed786ece3900a58e61d50d4d483747fc326c79f568f776d998f8a249b187ca",
+    "note": "Source-only local metadata neutral/compact exact decode equality once actual successful author and separately permitted, no parts/opaque transfer/ref."
+  },
+  "actualFutureOneShotArgs": [
+    "beauty",
+    "--pins-sha256",
+    "actual binding SHA",
+    "--inspect-sha256",
+    "actual independent stock inspect SHA",
+    "--blender",
+    "exact approved stock",
+    "--permit",
+    "ROOT_GRANTED_EXACT_SEASONAL_NEUTRAL_INSPECT_OR_ONE_BEAUTY",
+    "--frame",
+    "one exact reviewed date",
+    "--shot",
+    "one reviewed scope"
+  ],
+  "actualFutureOpticalScopes": [
+    {
+      "comparison": "Actual older f17 cut-post, current original camera (not earlier camera-equivalent).",
+      "frame": 17,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Physical cap macro only after actual independent readback, camera unsaved.",
+      "frame": 18,
+      "shot": "young-apex"
+    },
+    {
+      "comparison": "Same exact original C312 root camera f282 actual optical PNG; frame and camera fixed.",
+      "frame": 282,
+      "shot": "late-root"
+    },
+    {
+      "comparison": "Original attached close flower camera at early bud; new actual local opening geometry not a whole-frame substitute.",
+      "frame": 330,
+      "shot": "anatomy"
+    },
+    {
+      "comparison": "Same saved flower detail camera at original peak fully open corolla; prior whole is genuine older image not macro comparator.",
+      "frame": 347,
+      "shot": "anatomy"
+    },
+    {
+      "comparison": "Earlier real same-source-date B2 pink bloom, evolved main camera.",
+      "frame": 347,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Actual old near-bare f391 interval versus new fading flowers/young leaves; current original camera retained.",
+      "frame": 391,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Earlier genuine B2 f405 orange first leaves; gradual transition source-native readback.",
+      "frame": 405,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Actual older mature same-date leaf canopy; earlier image not substitute.",
+      "frame": 470,
+      "shot": "whole"
+    }
+  ],
+  "actualLateRootMatchedComparison": {
+    "actualEarlierReceiptSHA256": "d854ed582fb18192003422ad6f4c5b5ec7e58553d7568b17d63351b26e7074e3",
+    "earlierActualC312PNG_SHA256": "f019e2dc974aad920824855e8e0138fc393124f3a034dba39769089a8ce9109e",
+    "frame": 282,
+    "sameOriginalCamera": "C2 root plate close",
+    "sourceStagePredictionOnly": {
+      "attached": {
+        "centersInActualRootCameraSourceProjection": 0,
+        "projectedCentersAbove0p05M": 0,
+        "projectedCentersAbove0p30M": 0,
+        "projectedCentresLaminaLengthMMax": 0.0,
+        "projectedCentresLaminaLengthMP50": 0.0,
+        "projectedSourceCenterHeightMRange": [],
+        "totalSourceVisibleRowCount": 0
+      },
+      "flight": {
+        "centersInActualRootCameraSourceProjection": 64,
+        "projectedCentersAbove0p05M": 53,
+        "projectedCentersAbove0p30M": 26,
+        "projectedCentresLaminaLengthMMax": 0.11749259705010387,
+        "projectedCentresLaminaLengthMP50": 0.08042404334847547,
+        "projectedSourceCenterHeightMRange": [
+          0.005861805879465517,
+          1.440801661565926
+        ],
+        "totalSourceVisibleRowCount": 208
+      },
+      "landed": {
+        "centersInActualRootCameraSourceProjection": 1452,
+        "projectedCentersAbove0p05M": 0,
+        "projectedCentersAbove0p30M": 0,
+        "projectedCentresLaminaLengthMMax": 0.11633580974849782,
+        "projectedCentresLaminaLengthMP50": 0.062136836424378006,
+        "projectedSourceCenterHeightMRange": [
+          0.003004811643780572,
+          0.004999955367059789
+        ],
+        "totalSourceVisibleRowCount": 5760
+      }
+    },
+    "visualCriteria": "Judge true attached/rooted branch unions, age-appropriate naturally matte axial bark rather than exaggerated displacement; identify true airborne/settled positions via actual native instance center proof, authentic lamina size unchanged, same root/full view. Do not claim root contact solely from grade centers or source pins."
+  },
+  "actualNewCandidateOpticalProofPending": true,
+  "authorArguments": [
+    "author",
+    "--blender",
+    "exact approved stock Blender binary",
+    "--permit",
+    "ROOT_GRANTED_RARE_TREE_CROWN_B_AUTHOR_OR_ONE_BEAUTY"
+  ],
+  "edition": "revision-c3-4-spring-handoff",
+  "executionClosureSHA256": "6a57812c225ab4ec6a65163f8cd25e4c7fb4505f4c9f4cb8b548ef137c0b52b7",
+  "expectedCurrentReadbackSHA256": "7757690e77d890649248cc94eb6e820e8d60a85f909ff60c21f95a6106df2107",
+  "nativeAuthorGuardSHA256": "bf6d20a7a4b0deb43f4ea50527e290a46f6fe3f7a4e62e031cf64577bfaacbd3",
+  "nativeStarted": false,
+  "sameSourcePhysicalYoungMacro": {
+    "apertureFstop": 11.0,
+    "capRingNativeVertexIndices": [
+      5520,
+      5521,
+      5522,
+      5523,
+      5524,
+      5525,
+      5526,
+      5527,
+      5528,
+      5529,
+      5530,
+      5531,
+      5532,
+      5533,
+      5534,
+      5535,
+      5536,
+      5537,
+      5538,
+      5539,
+      5540,
+      5541,
+      5542,
+      5543,
+      5544,
+      5545,
+      5546,
+      5547,
+      5548,
+      5549,
+      5550,
+      5551,
+      5552,
+      5553,
+      5554,
+      5555,
+      5556,
+      5557,
+      5558,
+      5559,
+      5560,
+      5561,
+      5562,
+      5563,
+      5564,
+      5565,
+      5566,
+      5567,
+      5568,
+      5569,
+      5570,
+      5571,
+      5572,
+      5573,
+      5574,
+      5575,
+      5576,
+      5577,
+      5578,
+      5579
+    ],
+    "clipStartM": 0.002,
+    "frame": 18,
+    "physicalLensMM": 60.0,
+    "physicalSensorHeightMM": 24.0,
+    "sourceCapCentreM": [
+      0.01254861696704692,
+      0.0003643446724862146,
+      0.1676089125383592
+    ],
+    "sourceEnvelopeNDCNotActualRenderedPixels": [
+      0.21370355912976663,
+      0.8426237934928336,
+      0.22223525826016005,
+      0.9110666766148416
+    ],
+    "sourcePreferredAimOffsetFromActualCapCentreM": [
+      -0.0009237307898416739,
+      -2.142587836030324e-05,
+      -0.011964374716617454
+    ],
+    "sourcePreferredEyeOffsetFromAimM": [
+      0.052320842329101586,
+      -0.09374150917297368,
+      0.023980386067504893
+    ],
+    "sourceStemRadiusM": 0.0006820909697125044,
+    "temporaryOnly": "After actual independent stock inspect, anchor to its evaluated native cap centre and use same physical offsets; never save or change original main portrait. Distinct macro, not B2 equivalent or full-frame replacement."
+  },
+  "schema": "Current exact seasonal independent stock and optical scope plan; native not launched",
+  "sourceSHA256": "ec15afee7036672cdb89f5fde03e4a160bb2986f31c2a2675a4a15dc6acb3dd8",
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "unchangedRenderLimits": {
+    "ASBytes": 2684354560,
+    "CPU": 2,
+    "authorWallSeconds": 260,
+    "fileBytes": 134217728,
+    "independentInspectionSeconds": 165,
+    "mandatoryUnprivilegedNetworkOff": true,
+    "oneProofSeconds": 150,
+    "quality": "360x640 16spp OIDN CPU RGB_ALBEDO_NORMAL, critical-only RGB8 native PNG; no quality/cap substitution",
+    "sameOriginalSerialLock": true
+  }
+}

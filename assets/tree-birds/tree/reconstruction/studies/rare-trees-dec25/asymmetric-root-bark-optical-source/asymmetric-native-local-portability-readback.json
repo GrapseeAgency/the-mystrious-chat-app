@@ -1,0 +1,64 @@
+{
+  "schema": "anuxeve.rare-trees.asymmetric-root-bark-native-local-portability-readback.v1",
+  "scope": "Actual original native sources read-only verified. No encoded or decoded byte changed, no derivative needed, no publication/transfer or generalized secret scan.",
+  "parser": {
+    "source": "clean_ginkgo_cambial_v51_blend.py",
+    "bytes": 12463,
+    "sha256": "c584e73607c7a601ebf5277c07b0b69e05801e0a7389d2fbf7940d75a1a807e0",
+    "python_zstandard": "0.25.0",
+    "libzstd": "1.5.7",
+    "bounds": "one CPU low-priority 1536MiB AS/25 CPU seconds, full frames/SDNA readback"
+  },
+  "field": {
+    "structure": "FileSelectParams",
+    "member": "dir[1090]",
+    "block_offset": 171504,
+    "block_sdna_index": 804,
+    "field_offset": 171624,
+    "field_bytes": 1090,
+    "relative_value": "//",
+    "zero_padded": true
+  },
+  "native": [
+    {
+      "species": "ginkgo",
+      "edition": "native-v5.2r2",
+      "name": "Autumn-Gold-Ginkgo-Asymmetric-Grounded-Crown-v5.2r2.blend",
+      "encoded": {
+        "bytes": 61778890,
+        "sha256": "52144e8ce9ed117a9af3d5933e66634064a26b3fc2fc84b3cd42dbbf993965f9"
+      },
+      "decoded": {
+        "bytes": 201576699,
+        "sha256": "6dfc8cf8a81e167241828d2b14720c49ba5014dd3103c93068333da5c891df8d"
+      },
+      "native_frames": 252,
+      "actual_author_guard_sha256": "c763cebbbebbf31f46889e077255147cc1d138c81da20d78afc309e8e59be059",
+      "actual_reopen_guard_sha256": "9985261242ce2c75c19147052c49acaa88e0b3cdaa7e5f91f6138f5b1a9d908e",
+      "actual_readback_sha256": "9ff8ad1b1051bdc69723548236edfb83480a8d9d5eaca4d529c1c3d8ca6dc842",
+      "absolute_host_paths_remaining": 0,
+      "coherent_windows_paths_remaining": 0,
+      "encoded_bytes_changed": 0
+    },
+    {
+      "species": "sweetgum",
+      "edition": "native-v4.1r2",
+      "name": "American-Sweetgum-Asymmetric-Grounded-Crown-v4.1r2.blend",
+      "encoded": {
+        "bytes": 38016656,
+        "sha256": "138769f31816ac302cf11a188a713d5459dd159b7524ad92fbef7e046af8cf01"
+      },
+      "decoded": {
+        "bytes": 117792949,
+        "sha256": "877039db511df39060609f16c9ed0358e2e29d6f011c6bea67254a9980070038"
+      },
+      "native_frames": 164,
+      "actual_author_guard_sha256": "be9c2ee319d9af4ed3916ed0d0a46705518ee95037c150849bc6f9e388d4c112",
+      "actual_reopen_guard_sha256": "32a9aa05a4c8eb9069936ab8742b5c3c3689668193aecbd6de58c3ef952e0f46",
+      "actual_readback_sha256": "8c791f14b3be0df81edb5071c06dcb347a0417aba35ed21e97db8c1c92cdd6d0",
+      "absolute_host_paths_remaining": 0,
+      "coherent_windows_paths_remaining": 0,
+      "encoded_bytes_changed": 0
+    }
+  ]
+}

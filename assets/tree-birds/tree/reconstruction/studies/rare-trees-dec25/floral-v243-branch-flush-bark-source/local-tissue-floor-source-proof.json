@@ -1,0 +1,234 @@
+{
+  "scope": "Pure exact native-source field and outer floor source coordinates. No source scene edit or actual native RGB/material result, no render or binary transfer.",
+  "native_launch": false,
+  "species": [
+    {
+      "species": "camellia-japonica",
+      "exact_original_wood_vertices": 32184,
+      "unchanged_original_axis_ring_descriptors": true,
+      "exact_source_cambial_field_sha256": "bf1d069b73b7cb6af426c2061ebc73155dc8b1e83d92b5fae2a62001d8fdebe1",
+      "root_vertices_explicitly_excluded": 1728,
+      "actual_cambial_rings": 1650,
+      "native_material_candidate_SPEC": {
+        "active": "cam_bark",
+        "young_lo": "6f6358",
+        "young_hi": "958478",
+        "recent_lo": "684b48",
+        "recent_hi": "846358",
+        "young_scale": 14.0,
+        "recent_scale": 27.0,
+        "young_aniso": [
+          1.0,
+          1.0,
+          0.61
+        ],
+        "recent_aniso": [
+          1.15,
+          1.15,
+          0.76
+        ],
+        "strength": 0.68,
+        "max_age": 72.0
+      },
+      "actual_source_height_phase_material_weights": [
+        {
+          "frame": 85,
+          "reached_stem_rings": 24,
+          "reached_branch_rings": 0,
+          "recent_nonzero_tissue_rings": 12,
+          "latest_actual_reached_main_trunk_station": 0.1804524273,
+          "latest_actual_reached_main_trunk_birth": 80,
+          "oldest_actual_reached_main_trunk_birth": 1,
+          "older_near_root_native_tone_weight": 0.0,
+          "newer_apex_native_tone_weight": 0.6706174982853224,
+          "mature_ring_local_weight_is_zero": false
+        },
+        {
+          "frame": 140,
+          "reached_stem_rings": 192,
+          "reached_branch_rings": 149,
+          "recent_nonzero_tissue_rings": 170,
+          "latest_actual_reached_main_trunk_station": 0.4642857143,
+          "latest_actual_reached_main_trunk_birth": 139,
+          "oldest_actual_reached_main_trunk_birth": 1,
+          "older_near_root_native_tone_weight": 0.0,
+          "newer_apex_native_tone_weight": 0.6796101251714678,
+          "mature_ring_local_weight_is_zero": false
+        },
+        {
+          "frame": 180,
+          "reached_stem_rings": 621,
+          "reached_branch_rings": 562,
+          "recent_nonzero_tissue_rings": 587,
+          "latest_actual_reached_main_trunk_station": 0.6785714286,
+          "latest_actual_reached_main_trunk_birth": 179,
+          "oldest_actual_reached_main_trunk_birth": 1,
+          "older_near_root_native_tone_weight": 0.0,
+          "newer_apex_native_tone_weight": 0.6796101251714678,
+          "mature_ring_local_weight_is_zero": false
+        },
+        {
+          "frame": 205,
+          "reached_stem_rings": 909,
+          "reached_branch_rings": 842,
+          "recent_nonzero_tissue_rings": 783,
+          "latest_actual_reached_main_trunk_station": 0.7899878354,
+          "latest_actual_reached_main_trunk_birth": 201,
+          "oldest_actual_reached_main_trunk_birth": 1,
+          "older_near_root_native_tone_weight": 0.0,
+          "newer_apex_native_tone_weight": 0.6739368998628258,
+          "mature_ring_local_weight_is_zero": false
+        },
+        {
+          "frame": 365,
+          "reached_stem_rings": 1542,
+          "reached_branch_rings": 1462,
+          "recent_nonzero_tissue_rings": 0,
+          "latest_actual_reached_main_trunk_station": 1.0,
+          "latest_actual_reached_main_trunk_birth": 258,
+          "oldest_actual_reached_main_trunk_birth": 1,
+          "older_near_root_native_tone_weight": 0.0,
+          "newer_apex_native_tone_weight": 0.0,
+          "mature_ring_local_weight_is_zero": true
+        },
+        {
+          "frame": 720,
+          "reached_stem_rings": 1542,
+          "reached_branch_rings": 1462,
+          "recent_nonzero_tissue_rings": 0,
+          "latest_actual_reached_main_trunk_station": 1.0,
+          "latest_actual_reached_main_trunk_birth": 258,
+          "oldest_actual_reached_main_trunk_birth": 1,
+          "older_near_root_native_tone_weight": 0.0,
+          "newer_apex_native_tone_weight": 0.0,
+          "mature_ring_local_weight_is_zero": true
+        }
+      ],
+      "exact_inner_terrain_grid_nodes": 16641,
+      "exact_inner_terrain_source_geometry_sha256": "e1c0da11e37a1ffb0bf45ac55d9f2832a0e5fa407940de9f92b3596e6882aeac",
+      "outer_annulus_actual_source_vertices": 2560,
+      "outer_annulus_actual_source_quads": 2048,
+      "exact_matching_boundary_vertices": 512,
+      "exact_zero_boundary_height_delta_m": 0.0,
+      "minimum_positive_outer_quad_area_m2": 0.06449414399999931,
+      "old_terrain_extent_m": 10.56,
+      "new_outer_terrain_extent_m": 38.544000000000004,
+      "no_interior_geometry_overlap": true,
+      "all_new_native_source_not_executed": true
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "exact_original_wood_vertices": 34265,
+      "unchanged_original_axis_ring_descriptors": true,
+      "exact_source_cambial_field_sha256": "fdf20a2f1921dc683fa21e60cb2eb3e723c748738bc7d9c283c5bb29523bee82",
+      "root_vertices_explicitly_excluded": 2016,
+      "actual_cambial_rings": 1758,
+      "native_material_candidate_SPEC": {
+        "active": "rho_bark",
+        "young_lo": "665943",
+        "young_hi": "8d7a65",
+        "recent_lo": "786c5e",
+        "recent_hi": "978776",
+        "young_scale": 13.0,
+        "recent_scale": 23.0,
+        "young_aniso": [
+          1.0,
+          1.0,
+          0.76
+        ],
+        "recent_aniso": [
+          1.05,
+          1.05,
+          0.85
+        ],
+        "strength": 0.64,
+        "max_age": 76.0
+      },
+      "actual_source_height_phase_material_weights": [
+        {
+          "frame": 85,
+          "reached_stem_rings": 25,
+          "reached_branch_rings": 0,
+          "recent_nonzero_tissue_rings": 15,
+          "latest_actual_reached_main_trunk_station": 0.1785714286,
+          "latest_actual_reached_main_trunk_birth": 79,
+          "oldest_actual_reached_main_trunk_birth": 1,
+          "older_near_root_native_tone_weight": 0.0,
+          "newer_apex_native_tone_weight": 0.6286630704184284,
+          "mature_ring_local_weight_is_zero": false
+        },
+        {
+          "frame": 140,
+          "reached_stem_rings": 118,
+          "reached_branch_rings": 74,
+          "recent_nonzero_tissue_rings": 95,
+          "latest_actual_reached_main_trunk_station": 0.4642857143,
+          "latest_actual_reached_main_trunk_birth": 139,
+          "oldest_actual_reached_main_trunk_birth": 1,
+          "older_near_root_native_tone_weight": 0.0,
+          "newer_apex_native_tone_weight": 0.6396705059046509,
+          "mature_ring_local_weight_is_zero": false
+        },
+        {
+          "frame": 180,
+          "reached_stem_rings": 583,
+          "reached_branch_rings": 522,
+          "recent_nonzero_tissue_rings": 555,
+          "latest_actual_reached_main_trunk_station": 0.6785714286,
+          "latest_actual_reached_main_trunk_birth": 179,
+          "oldest_actual_reached_main_trunk_birth": 1,
+          "older_near_root_native_tone_weight": 0.0,
+          "newer_apex_native_tone_weight": 0.6396705059046509,
+          "mature_ring_local_weight_is_zero": false
+        },
+        {
+          "frame": 205,
+          "reached_stem_rings": 907,
+          "reached_branch_rings": 837,
+          "recent_nonzero_tissue_rings": 846,
+          "latest_actual_reached_main_trunk_station": 0.7878627064,
+          "latest_actual_reached_main_trunk_birth": 200,
+          "oldest_actual_reached_main_trunk_birth": 1,
+          "older_near_root_native_tone_weight": 0.0,
+          "newer_apex_native_tone_weight": 0.6320542353112699,
+          "mature_ring_local_weight_is_zero": false
+        },
+        {
+          "frame": 365,
+          "reached_stem_rings": 1632,
+          "reached_branch_rings": 1548,
+          "recent_nonzero_tissue_rings": 1,
+          "latest_actual_reached_main_trunk_station": 1.0,
+          "latest_actual_reached_main_trunk_birth": 263,
+          "oldest_actual_reached_main_trunk_birth": 1,
+          "older_near_root_native_tone_weight": 0.0,
+          "newer_apex_native_tone_weight": 0.0,
+          "mature_ring_local_weight_is_zero": false
+        },
+        {
+          "frame": 720,
+          "reached_stem_rings": 1632,
+          "reached_branch_rings": 1548,
+          "recent_nonzero_tissue_rings": 0,
+          "latest_actual_reached_main_trunk_station": 1.0,
+          "latest_actual_reached_main_trunk_birth": 263,
+          "oldest_actual_reached_main_trunk_birth": 1,
+          "older_near_root_native_tone_weight": 0.0,
+          "newer_apex_native_tone_weight": 0.0,
+          "mature_ring_local_weight_is_zero": true
+        }
+      ],
+      "exact_inner_terrain_grid_nodes": 16641,
+      "exact_inner_terrain_source_geometry_sha256": "7a8d8620c616c257d24164968bfad5d5f3218a4772b4f75ed3c239af084a50f0",
+      "outer_annulus_actual_source_vertices": 2560,
+      "outer_annulus_actual_source_quads": 2048,
+      "exact_matching_boundary_vertices": 512,
+      "exact_zero_boundary_height_delta_m": 0.0,
+      "minimum_positive_outer_quad_area_m2": 0.15098397599999736,
+      "old_terrain_extent_m": 16.28,
+      "new_outer_terrain_extent_m": 59.422000000000004,
+      "no_interior_geometry_overlap": true,
+      "all_new_native_source_not_executed": true
+    }
+  ]
+}

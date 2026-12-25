@@ -1,0 +1,20 @@
+{
+  "scope": "Sealed source-only candidate and actual pure original branch-clock evidence. No native or binary transfer. Existing V2421 untouched.",
+  "files": [
+    {
+      "file": "audit_branch_flush_source.py",
+      "bytes": 4145,
+      "sha256": "6ba5b16b6aa82c61a0e1b2caaa2d028135e60e890b7aaba737dc5f41796ac7eb"
+    },
+    {
+      "file": "branch_flush_plan.py",
+      "bytes": 1415,
+      "sha256": "cc90a189d95245018060cf6caa57cca6deb1b0d8e5d27539612000a532f687de"
+    },
+    {
+      "file": "source-branch-flush-proof.json",
+      "bytes": 33134,
+      "sha256": "6d619c621c05ab31da45c79fd02b417fcf182aa23e7f07d3acdb8ce8b31e8ef4"
+    }
+  ]
+}

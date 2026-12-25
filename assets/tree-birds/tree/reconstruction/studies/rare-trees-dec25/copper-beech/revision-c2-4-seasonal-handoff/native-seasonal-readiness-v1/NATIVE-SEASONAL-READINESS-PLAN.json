@@ -1,0 +1,258 @@
+{
+  "actualEarlierSeasonalOpticalEvidence": [
+    {
+      "actualPriorFrame": 470,
+      "pngSHA256": "809fa29880fd41a8c396d3146e761eed25cdc866644dfe58883719b60e694d49",
+      "receiptSHA256": "9aedd28aba483475226235d11a914abb9370cdbd5fdb41c782c023f34c2172a5",
+      "visual": "Real old native burgundy summer canopy and gray trunk; no full autumn or spring video exists, flower chronology correction supported by source, not nonexistent images."
+    }
+  ],
+  "actualEarlierYoungOpticalEvidence": [
+    {
+      "observation": "Visible flat-cut post apex, sparse upper foliage and angular ground grass. Actual older native image, not current candidate.",
+      "previousActualNativePNG_SHA256": "16f8e2ff8b7fc7fa66cb344f1b2805283c77f40aff854bcac4acb765784551bd",
+      "previousActualNativeReceiptSHA256": "87a5eff2a35c2e709b3419a45941549cbf9c54fb3b617e4cd8a004cde34ba220",
+      "sourceFrame": 17
+    },
+    {
+      "observation": "Long gray bare cut leader and sparse leaves low down.",
+      "previousActualNativePNG_SHA256": "fea59949d27a72a0b49daa99d9d53e7227398a95d0d4421a58370a3586bf264f",
+      "previousActualNativeReceiptSHA256": "07d59783a0a1ccefb0263d0cfacfa64e7115b3ccd79d91d990592d25c92abed1",
+      "sourceFrame": 51
+    }
+  ],
+  "actualFutureFreshAuthorOutputs": [
+    "deliver/Copper-Beech-Cambial-Rootplate-C2-4-Seasonal-Handoff.blend",
+    "deliver/Copper-Beech-Cambial-Rootplate-C2-4-Seasonal-Handoff.author.json",
+    "deliver/Copper-Beech-Cambial-Rootplate-C2-4-Seasonal-Handoff.author.log"
+  ],
+  "actualFutureIndependentStockReadback": {
+    "actualRequired": "Every original/new shape pose hash, changed clock fields, actual new juvenile apical donor and supported instances; changed fruit pigment keys and actual current instance-scale coverage at season dates. Redbud all current scalar attrs and local old bark vector hash, 5979 late-flight source changes plus actual independently evaluated f282 native settled world target matches (not per-pixel segment). Copper all earlier exact landing fields retained and new leader freeze. Full topology independent of later one-shot render.",
+    "arguments": [
+      "inspect",
+      "--pins-sha256",
+      "actual newly bound local exact portable receipt SHA",
+      "--blender",
+      "same stock runtime",
+      "--permit",
+      "ROOT_GRANTED_EXACT_SEASONAL_NEUTRAL_INSPECT_OR_ONE_BEAUTY"
+    ],
+    "nativeSeasonalInstanceInspectFrames": [
+      365,
+      385,
+      470,
+      548,
+      583,
+      651
+    ],
+    "probeSHA256": "87a0f3134561430fb77321607560892fdf6d7ab61ac5c1592616e4e424def65b",
+    "topologyInspectFrames": [
+      17,
+      18,
+      51,
+      146,
+      147,
+      282
+    ],
+    "wrapperSHA256": "9a579b90655c4e5d3f40efe2a70e51054ee09361c1fd462c0eb3c0d7617b4d95"
+  },
+  "actualFutureLocalPreparation": {
+    "arguments": [
+      "materialize",
+      "--permit",
+      "ROOT_GRANTED_SEASONAL_EXACT_LOCAL_PORTABLE_ONLY",
+      "--source-sha256",
+      "actual new author native digest",
+      "--author-sha256",
+      "actual new author receipt SHA",
+      "--private-guard-sha256",
+      "actual new guard private log SHA"
+    ],
+    "helperSHA256": "02ed786ece3900a58e61d50d4d483747fc326c79f568f776d998f8a249b187ca",
+    "note": "Source-only local metadata neutral/compact exact decode equality once actual successful author and separately permitted, no parts/opaque transfer/ref."
+  },
+  "actualFutureOneShotArgs": [
+    "beauty",
+    "--pins-sha256",
+    "actual binding SHA",
+    "--inspect-sha256",
+    "actual independent stock inspect SHA",
+    "--blender",
+    "exact approved stock",
+    "--permit",
+    "ROOT_GRANTED_EXACT_SEASONAL_NEUTRAL_INSPECT_OR_ONE_BEAUTY",
+    "--frame",
+    "one exact reviewed date",
+    "--shot",
+    "one reviewed scope"
+  ],
+  "actualFutureOpticalScopes": [
+    {
+      "comparison": "Actual older same source date B2 f17 cut-post; evolved main camera not pixel equivalent.",
+      "frame": 17,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Physical original source cap-relative new temporary lens after actual evaluated cap evidence.",
+      "frame": 18,
+      "shot": "young-apex"
+    },
+    {
+      "comparison": "Actual older same B2 f51 bare long leader; evolved optics.",
+      "frame": 51,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Actual future source spring full, no old optical f365 claim.",
+      "frame": 365,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Same saved attached catkin detail camera, true flower after local leaves.",
+      "frame": 385,
+      "shot": "anatomy"
+    },
+    {
+      "comparison": "Older actual B2 f470 adult purple native scout, current camera lineage retained.",
+      "frame": 470,
+      "shot": "whole"
+    },
+    {
+      "comparison": "New actual autumn/mast and senescence only; earlier Copper complete film unavailable.",
+      "frame": 583,
+      "shot": "whole"
+    }
+  ],
+  "actualNewCandidateOpticalProofPending": true,
+  "authorArguments": [
+    "author",
+    "--blender",
+    "exact approved stock Blender binary",
+    "--permit",
+    "ROOT_GRANTED_RARE_TREE_CROWN_B_AUTHOR_OR_ONE_BEAUTY"
+  ],
+  "edition": "revision-c2-4-seasonal-handoff",
+  "executionClosureSHA256": "ee139fc02a233c3005d84a6710e65106d75a503caffbf92e18768cecde6c980b",
+  "expectedCurrentReadbackSHA256": "324670852261fea7687ab870dfd5b1c3f9b4564cc53478bf8f2017b1572d83b4",
+  "lateRootHoldAndDistinctNarrowProposalOnly": {
+    "actualFullRootFailureReceiptSHA256": "98328e3e4433f570f3f8728150e6a55665a9986cc7a47b256f78ae91397469c4",
+    "actualMemoryV2RootFailureReceiptSHA256": "108c9845cdd8b21e099e2c8f746e386072298928938e180b024b9625f4692bb0",
+    "noCropLaunchByReadiness": true,
+    "noFullOriginalRetry": true,
+    "separateEarlierDistinctCropProposalSHA256": "f02b9fc59dde9a3d96f7e59e2179e3cefb88471031b3acbf0c00130e1bcae59b",
+    "sourceEdition": "revision-c2-2-1-exact-fast-author"
+  },
+  "lateRootNarrowProposalExplicit": "No Copper full-root render is permitted by this wrapper; two C221 full OIDN failures remain hold. Only separately reviewed and approved distinct actual source-bound ROI of original root plate (C221 prior proposal), with original pixel density/camera and disclosed smaller crop; no full-frame equivalence, no suggested launch now.",
+  "nativeAuthorGuardSHA256": "d0af7ddfd4fb8c01cba7af2e7ad30f7e45a2e228c1015ab5d71603907852ebab",
+  "nativeStarted": false,
+  "sameSourcePhysicalYoungMacro": {
+    "apertureFstop": 11.0,
+    "capRingNativeVertexIndices": [
+      5888,
+      5889,
+      5890,
+      5891,
+      5892,
+      5893,
+      5894,
+      5895,
+      5896,
+      5897,
+      5898,
+      5899,
+      5900,
+      5901,
+      5902,
+      5903,
+      5904,
+      5905,
+      5906,
+      5907,
+      5908,
+      5909,
+      5910,
+      5911,
+      5912,
+      5913,
+      5914,
+      5915,
+      5916,
+      5917,
+      5918,
+      5919,
+      5920,
+      5921,
+      5922,
+      5923,
+      5924,
+      5925,
+      5926,
+      5927,
+      5928,
+      5929,
+      5930,
+      5931,
+      5932,
+      5933,
+      5934,
+      5935,
+      5936,
+      5937,
+      5938,
+      5939,
+      5940,
+      5941,
+      5942,
+      5943,
+      5944,
+      5945,
+      5946,
+      5947,
+      5948,
+      5949,
+      5950,
+      5951
+    ],
+    "clipStartM": 0.002,
+    "frame": 18,
+    "physicalLensMM": 60.0,
+    "physicalSensorHeightMM": 24.0,
+    "sourceCapCentreM": [
+      0.030489638812055464,
+      -0.001018053620042003,
+      0.5461077000500969
+    ],
+    "sourceEnvelopeNDCNotActualRenderedPixels": [
+      0.2250487302538533,
+      0.8242518375411301,
+      0.17443199764108575,
+      0.954678267354856
+    ],
+    "sourcePreferredAimOffsetFromActualCapCentreM": [
+      -0.0013277898264498335,
+      0.00010649003815199874,
+      -0.021959636473506357
+    ],
+    "sourcePreferredEyeOffsetFromAimM": [
+      0.08085948359952064,
+      -0.14487324144914115,
+      0.03706059664978029
+    ],
+    "sourceStemRadiusM": 0.0014217916015546535,
+    "temporaryOnly": "After actual independent stock inspect, anchor to its evaluated native cap centre and use same physical offsets; never save or change original main portrait. Distinct macro, not B2 equivalent or full-frame replacement."
+  },
+  "schema": "Current exact seasonal independent stock and optical scope plan; native not launched",
+  "sourceSHA256": "fcf534f7790f9021c8b445ae8ee326f39f06e5712dec1ae34cc21fc6eea7e947",
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "unchangedRenderLimits": {
+    "ASBytes": 2684354560,
+    "CPU": 2,
+    "authorWallSeconds": 260,
+    "fileBytes": 134217728,
+    "independentInspectionSeconds": 165,
+    "mandatoryUnprivilegedNetworkOff": true,
+    "oneProofSeconds": 150,
+    "quality": "360x640 16spp OIDN CPU RGB_ALBEDO_NORMAL, critical-only RGB8 native PNG; no quality/cap substitution",
+    "sameOriginalSerialLock": true
+  }
+}

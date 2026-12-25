@@ -1,0 +1,30 @@
+{
+  "scope": "Evidence-backed source-only additive tissue fields and local/distant ground source geometry. No native launch, no V2421 modifications or opaque transfer.",
+  "files": [
+    {
+      "file": "local_cambial_tissue.py",
+      "bytes": 7155,
+      "sha256": "431922423c0758c312543e59c0d79cedf9e6798fecf75144ff3a3ca5916eb077"
+    },
+    {
+      "file": "floor_continuation.py",
+      "bytes": 2777,
+      "sha256": "8b96c9e8e941c88fda34c1bed02c479cf109e036507cca309468f6a3d3177cf5"
+    },
+    {
+      "file": "audit_local_tissue_and_floor_source.py",
+      "bytes": 4965,
+      "sha256": "d406e2400505e9686b678a35beb8f23cde6b949681c523f77a16b5b7222c2554"
+    },
+    {
+      "file": "local-tissue-floor-source-proof.json",
+      "bytes": 9297,
+      "sha256": "0eb204c4f49e8d7fd8e9090976aeba429f88d4ffb7e106bf62f4efae27f70f23"
+    },
+    {
+      "file": "V243-NEW-SOURCE-EVIDENCE.md",
+      "bytes": 6041,
+      "sha256": "42245d323588d3c9a86326ae6a8da63e7ca74f84509144eb8b8236e10dac47ae"
+    }
+  ]
+}

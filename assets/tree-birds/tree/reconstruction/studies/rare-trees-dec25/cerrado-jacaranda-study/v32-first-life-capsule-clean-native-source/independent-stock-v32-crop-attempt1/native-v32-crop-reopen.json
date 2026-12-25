@@ -1,0 +1,75 @@
+{
+  "scope": "Independent exact Blender stock reopen of actual provisional Jacaranda V3.2 current first crop. No source save/render; not biological pollination or visual proof.",
+  "phase": "crop",
+  "native_master_sha256": "f3a86df2129fc18ffa45463e61b7c95bf28f3c7fdf7c76ab6f956aba8a9fea7d",
+  "native_author_sha256": "5b69a6c440b57d015897ec11518b4718c798f8bf2fc5799ddc3141cb6e25678b",
+  "neutral_identity_sha256": "3eb5a98f4387407bf01d5874b012cd6a92d11e8a8b997f39e8fe2ad2228b1658",
+  "exact_prior_v31_stock_receipts": {
+    "keys": "558b30fe96707106ce4e7ed448a3c42edd592dfbe5973a4ca0ff2bebdf0cef04",
+    "young": "9356ff6c2fc4864a70c858db860ede7e6172399b42662119bc62cdc12ff75932",
+    "emergence": "a9cfa7f7f712b44c8127719d2ee353b9a4eeb562556b42db7081d03335990bde",
+    "season": "6c55cf7603c9bc79021be485f017a2647e2eff02a0e5e0e212233e35d4d1926d"
+  },
+  "exact_pure_v31_v32_semantic_comparison_sha256": "3a28609bf75d76db4e612e9d659b2786311834cc45dcb1d2288f3b84bf368d0e",
+  "exact_prior_parent_aware_leaf_forecast_sha256": "f9b73e3c1ec4d48ad12d08fa598b48419ccaea02c6f5a6fd8017cf095a21584d",
+  "native_stock": "4.3.2",
+  "actual_native_scene_objects": 9914,
+  "actual_camera_native_action_sha256": "b453ee755c3f10fee1b7e2466aeb6d9c606587a8d092da0f00fe2faf05ce4f6b",
+  "actual_native_flower_actors": 2644,
+  "actual_native_capsule_pairs": 160,
+  "actual_native_flower_semantic_digest_sha256": "3ab3199fd82906e491ed1416692e3f4f1e24c6aca734cd3f95342c5dba4f7c39",
+  "actual_native_current_crop_semantic_digest_sha256": "787c085583cc8c579b56a25cea1bf54040b8fb5385fbbeefa4cdae897c57e291",
+  "actual_native_flower_donor_digest_sha256": "5e73e487be12b64003915cf1babffbf8faeaec421d312714b4a3b99aed97c580",
+  "actual_native_crop_donor_digest_sha256": "41fcb4b0e298f353e3933253d0617f729008e8004f4151862ccb403a69ac903d",
+  "actual_prior_unshown_dry_crop_actor_count_hidden_and_zero": 118,
+  "actual_first_current_crop_green_live_frame": 547,
+  "actual_first_current_crop_dry_live_frame": 667,
+  "three_actual_nearest_flowering_ancestor_only_sites": [
+    [
+      740,
+      391
+    ],
+    [
+      785,
+      519
+    ],
+    [
+      795,
+      559
+    ]
+  ],
+  "actual_native_crop_pose_checks": {
+    "451": {
+      "actual_visible_native_crop_actors": 0,
+      "actual_hidden_true_zero_native_crop_actors": 320,
+      "actual_maximum_visible_owner_station_residual_m": 0.0,
+      "actual_maximum_visible_parent_matrix_residual": 0.0
+    },
+    "510": {
+      "actual_visible_native_crop_actors": 0,
+      "actual_hidden_true_zero_native_crop_actors": 320,
+      "actual_maximum_visible_owner_station_residual_m": 0.0,
+      "actual_maximum_visible_parent_matrix_residual": 0.0
+    },
+    "594": {
+      "actual_visible_native_crop_actors": 160,
+      "actual_hidden_true_zero_native_crop_actors": 160,
+      "actual_maximum_visible_owner_station_residual_m": 1.228781230931777e-07,
+      "actual_maximum_visible_parent_matrix_residual": 0.0
+    },
+    "774": {
+      "actual_visible_native_crop_actors": 160,
+      "actual_hidden_true_zero_native_crop_actors": 160,
+      "actual_maximum_visible_owner_station_residual_m": 2.384185791015625e-07,
+      "actual_maximum_visible_parent_matrix_residual": 0.0
+    },
+    "822": {
+      "actual_visible_native_crop_actors": 160,
+      "actual_hidden_true_zero_native_crop_actors": 160,
+      "actual_maximum_visible_owner_station_residual_m": 2.384185791015625e-07,
+      "actual_maximum_visible_parent_matrix_residual": 0.0
+    }
+  },
+  "all_new_current_crop_actions_match_actual_pure_source_audit": true,
+  "all_native_existing_bloom_and_crop_donors_match_actual_source": true
+}
