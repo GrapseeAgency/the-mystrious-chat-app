@@ -1,0 +1,36 @@
+{
+  "schema": "anuxeve.rare-tree.cambial-meadow-optional-source.v1",
+  "status": "Optional separate future source derivative, NOT part of sealed Sweetgum V4 or Ginkgo V5, no native launch or source edit.",
+  "files": {
+    "ground_cambial_detail.py": {
+      "bytes": 6096,
+      "sha256": "fd0016dbcec1fb2e0f52734481e60792d4be83c409ece6d408d2fb9d9eafc182"
+    },
+    "derive_cambial_meadow_author.py": {
+      "bytes": 3504,
+      "sha256": "83c861a180bb2650d2ccb691f2943b95666bd702aafff1574fee6c1561788203"
+    }
+  },
+  "actual_source_observation": "Sealed yard() near blades are 5 vertices/2 flat polygons, comparable to the angular grass visible in actual Redbud C1 close-root image. Core connected root and wood remain untouched.",
+  "source_math_checks": {
+    "sweetgum": {
+      "prior_total_blades": 11496,
+      "near_curved_blades": 2029,
+      "unchanged_far_blades": 9467,
+      "far_vertices_exact": 47335,
+      "total_vertices": 91973,
+      "total_faces": 47340,
+      "root_contact_affected_vertices": 2706
+    },
+    "ginkgo": {
+      "prior_total_blades": 11472,
+      "near_curved_blades": 2058,
+      "unchanged_far_blades": 9414,
+      "far_vertices_exact": 47070,
+      "total_vertices": 92346,
+      "total_faces": 47640,
+      "root_contact_affected_vertices": 2068
+    }
+  },
+  "scope": "Actual original site RNG/far-blade coordinate equality, 22 actual vertices/14 polygons per close curved ribbon, root-contact fade based on five actual new wood age states, native group follows existing AGE and continuous rooted wind. Exact patch anchors and AST validated in memory; no actual new source derivative because independently verified next native predecessor SHA is not yet available."
+}

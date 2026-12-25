@@ -1,0 +1,21 @@
+{
+  "B2CopperHeldFailureSourceProposalSHA256": "a0608efadba51212a4edeeb00df37610501abfdd25d2483a1afb701346bcf416",
+  "C1Status": "C1 source verified, no C1 native author or root image.",
+  "artFeedbackLineage": "Actual Redbud C1 root view and species-specific Fagus traits; no Copper C1 native image was asserted.",
+  "baselineC1PublicationSHA256": "46a2888f926a698e41923d8027ed474dba5f0236dffc714b82c7fa09aeea2d4a",
+  "baselineC1SourceAllMembersByteIdentical": true,
+  "baselineC1SourceGeometryProofSHA256": "e1cad99c72852bef93699895fcb9345ae120bfde6076ba293b66bdb036c60ea3",
+  "baselineC1SourceManifestSHA256": "cd02d7c3c854af056b4338e0956c8df8ebbc4bc2b0115b1ebc97a68694e03fb3",
+  "guardExecutionAndEnvironmentCodeBytesUnchanged": {
+    "environment": "d8c2b1503e1f8237ea5c662e0d8f2bad1ddf22548a75bfd6faf7a0808ac55567",
+    "run": "a4a24b4084c05be53d0c9c8586aa3a0d8cf97bcd0e79240c5c36c90a62875808"
+  },
+  "newGuardSHA256": "d68c3e458655e855cfd936b0532f6dafa63a1a593fa4e9eaf80bc51652043746",
+  "newNativeOutputProduced": false,
+  "oldGuardSHA256": "30791703a5a193785a6431a4428fae07946f1f88684ac99b150108ac61408a74",
+  "unchangedSources": {
+    "src/botanical_primitives.py": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6",
+    "src/offline_blender_child.py": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7",
+    "src/plant_model.py": "01333dfa4e5ffe56e550bde3336a67ab5b7bdf306def86b012ac7c88a086191f"
+  }
+}

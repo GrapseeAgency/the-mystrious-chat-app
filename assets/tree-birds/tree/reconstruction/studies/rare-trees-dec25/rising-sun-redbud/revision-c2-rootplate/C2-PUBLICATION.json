@@ -1,0 +1,67 @@
+{
+  "files": {
+    "BOTANICAL-REFERENCE-C2.json": {
+      "bytes": 1183,
+      "sha256": "d1050d909a8970d8c19dda8d3c88f9d35af9831c7cb2633273328627a11c53ed"
+    },
+    "EXECUTION-PINS.json": {
+      "bytes": 675,
+      "sha256": "af98269911672c3d440996bd01c3cc11ad167e1489982efce8e268e8afcc6c21"
+    },
+    "README-C2.md": {
+      "bytes": 3353,
+      "sha256": "80d5101a4d41bc0fb7ec08251d23bb70248b3f54d412b28983886c68abbc5714"
+    },
+    "SOURCE-CHECKPOINT-C2.json": {
+      "bytes": 2609,
+      "sha256": "a17bbb47da5ad327e7e3a9c2565af836e351f105bdde558a22f817abdfe7603b"
+    },
+    "proof/C2-LINEAGE-AND-GUARD.json": {
+      "bytes": 1802,
+      "sha256": "8138e914dd39d558b2c9abab9ca296c7df1ff90cdc4a8e674ea66f5051d880ae"
+    },
+    "proof/C2-ROOTPLATE-SOURCE-CHECK.json": {
+      "bytes": 20353,
+      "sha256": "f792c3eca78b58c975f8207a6f465a19f49d6e4ca86ac9a21f0141382aebc7b0"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 7518,
+      "sha256": "1c8e2704fe4922e429bb1616824fac0de22fc4a5b472fc5faf38a87c81ffca7b"
+    },
+    "src/build_species.py": {
+      "bytes": 40090,
+      "sha256": "65d14be6f8127d7e6234efb39694624601639bdc76d061bc12b3ba39a737cb04"
+    },
+    "src/cambial_wood.py": {
+      "bytes": 26243,
+      "sha256": "2d770c181ac7f18035c4dd0a5a396bdd5a512c8d41e1de6687ee8c40319260fe"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/plant_model.py": {
+      "bytes": 20298,
+      "sha256": "d487e2e58053e37166bf9c7dee1c6072b73f62cc19c418589537365eea59f123"
+    },
+    "src/probe_species.py": {
+      "bytes": 4024,
+      "sha256": "0dffc816242a6ef5e452de24c07954052768bf816b6db809c080745caaed6f57"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 17002,
+      "sha256": "4d9d41a9a620fc5a19c76e53b36e4a3930cc0b7ffa5b3582bef47bfb75a0f763"
+    },
+    "src/verify_cambial.py": {
+      "bytes": 10921,
+      "sha256": "510fb26a103c6bc57530c293554189a4d072d71a1f4ff042e67c454ef2daa500"
+    }
+  },
+  "nativeOutputProduced": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c2-rootplate/",
+  "sourceOnly": true
+}

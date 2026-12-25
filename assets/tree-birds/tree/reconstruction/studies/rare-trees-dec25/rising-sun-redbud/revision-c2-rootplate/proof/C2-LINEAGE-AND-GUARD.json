@@ -1,0 +1,24 @@
+{
+  "C1ActualNativeInspectSHA256": "1bd87232c886e06f60788a3e78c0ce60db069e183dd24e5c5754e222781a4c9b",
+  "C1ActualNativeRootPNG_SHA256": "02c15c09314efcf800ef0b0357c7339a38e839b1dff522dd6a5a3352009bf16e",
+  "C1ActualNativeRootReceiptSHA256": "b54e4a543559704859a3f8251e4d3a5c152241cccfb391379fb7ad1a0a564e5b",
+  "C1CompactSHA256": "5210907fd7784192a04bab2b36f44ae6bca265a1876a5784519144ac9424f457",
+  "C1ExactSplitReceiptSHA256": "a16eec2f122c7092f30eeafb7f2c27cd400258510240ddf57f56952d6adaa2a3",
+  "artFeedback": "Actual f282 rendered close was too tight, root appeared round nub, bark too smooth, grass large triangular blades; isolated C2 variation, not overwrite.",
+  "baselineC1PublicationSHA256": "cae68f672c3794bb6e15ee48bf505b148638d19414530c1e0e4c3eaa78c22e4f",
+  "baselineC1SourceAllMembersByteIdentical": true,
+  "baselineC1SourceGeometryProofSHA256": "6c628668095c3e4dcd2f2534709209151f40f7a1440b7a69f3ee6f87730e9ba3",
+  "baselineC1SourceManifestSHA256": "e7ff0485096240f97cb6ebb43f7086828335ab4447d87d9378554a99eb5fbbd5",
+  "guardExecutionAndEnvironmentCodeBytesUnchanged": {
+    "environment": "d8c2b1503e1f8237ea5c662e0d8f2bad1ddf22548a75bfd6faf7a0808ac55567",
+    "run": "a4a24b4084c05be53d0c9c8586aa3a0d8cf97bcd0e79240c5c36c90a62875808"
+  },
+  "newGuardSHA256": "1c8e2704fe4922e429bb1616824fac0de22fc4a5b472fc5faf38a87c81ffca7b",
+  "newNativeOutputProduced": false,
+  "oldGuardSHA256": "daaa0270d9837fd416dd307be4ab055b6045d02466cda984082f9bd4cb8d4de1",
+  "unchangedSources": {
+    "src/botanical_primitives.py": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6",
+    "src/offline_blender_child.py": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7",
+    "src/plant_model.py": "d487e2e58053e37166bf9c7dee1c6072b73f62cc19c418589537365eea59f123"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "Exact reopened clean native scene saved as ordered raw parts. No direct full .blend publication claim. No render/visual acceptance.",
+  "filename": "Rainbow-Eucalyptus-Native-E2.blend",
+  "bytes": 7638581,
+  "sha256": "b70a96de85a043d8ef655b773ed42ebc6c1259adba78b00a3ab7d7ec2611173b",
+  "parts": [
+    {
+      "file": "Rainbow-Eucalyptus-Native-E2.blend.part01",
+      "offset": 0,
+      "bytes": 6291456,
+      "sha256": "31b70434d669363e6391dde50cfe312c414079ff6f4fe9e8131031427b5eac92"
+    },
+    {
+      "file": "Rainbow-Eucalyptus-Native-E2.blend.part02",
+      "offset": 6291456,
+      "bytes": 1347125,
+      "sha256": "397ea56379bf065dda30c7921ebfc21cb69e641a0a7a7272c0b54e58a1a8c9ff"
+    }
+  ],
+  "clean_reopen_sha256": "d85123a76d2235d6970611116dd63f3f49ed8773ff9227bd15dfdec70bc1d0b5",
+  "reassembly": "Concatenate raw parts in numeric order and verify exact native SHA256."
+}

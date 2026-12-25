@@ -1,0 +1,802 @@
+{
+  "allAerialAxisIdsAndParentSeatsRetained": true,
+  "estimatedWoodPoseCoordinateBytes": 27463656,
+  "eventSweep": {
+    "allActiveEdgesExactlyTwoOppositeDirections": true,
+    "checkedDistinctEvents": 193,
+    "frames": [
+      1,
+      37,
+      48,
+      66,
+      72,
+      73,
+      78,
+      82,
+      83,
+      86,
+      89,
+      90,
+      93,
+      94,
+      95,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      111,
+      112,
+      113,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278
+    ],
+    "nonmanifoldEdges": 0,
+    "openEdges": 0,
+    "orientationErrors": 0
+  },
+  "geometryPoses": [
+    {
+      "activeFaceCount": 9016,
+      "activeGrafts": 4,
+      "elapsedSeconds": 2.495,
+      "essentiallyZeroAreaFaceCount": 0,
+      "finite": true,
+      "frame": 1,
+      "meshVertexCount": 99506,
+      "positiveAreaMinimumM2": 7.46212451684937e-11,
+      "stemBasalCambialRadiusM": 0.003404,
+      "stemTipHeightM": 0.11621058983781514
+    },
+    {
+      "activeFaceCount": 9016,
+      "activeGrafts": 4,
+      "elapsedSeconds": 2.564,
+      "essentiallyZeroAreaFaceCount": 0,
+      "finite": true,
+      "frame": 18,
+      "meshVertexCount": 99506,
+      "positiveAreaMinimumM2": 5.549480331685786e-10,
+      "stemBasalCambialRadiusM": 0.005241074091564609,
+      "stemTipHeightM": 0.1676089125383592
+    },
+    {
+      "activeFaceCount": 10326,
+      "activeGrafts": 6,
+      "elapsedSeconds": 2.368,
+      "essentiallyZeroAreaFaceCount": 0,
+      "finite": true,
+      "frame": 58,
+      "meshVertexCount": 99506,
+      "positiveAreaMinimumM2": 7.957539455447977e-09,
+      "stemBasalCambialRadiusM": 0.014731715149085677,
+      "stemTipHeightM": 0.4370678522237704
+    },
+    {
+      "activeFaceCount": 22304,
+      "activeGrafts": 78,
+      "elapsedSeconds": 2.494,
+      "essentiallyZeroAreaFaceCount": 0,
+      "finite": true,
+      "frame": 132,
+      "meshVertexCount": 99506,
+      "positiveAreaMinimumM2": 8.190047307516115e-10,
+      "stemBasalCambialRadiusM": 0.05706438063651465,
+      "stemTipHeightM": 1.5147361718075998
+    },
+    {
+      "activeFaceCount": 65045,
+      "activeGrafts": 175,
+      "elapsedSeconds": 3.105,
+      "essentiallyZeroAreaFaceCount": 0,
+      "finite": true,
+      "frame": 226,
+      "meshVertexCount": 99506,
+      "positiveAreaMinimumM2": 8.992169049218828e-10,
+      "stemBasalCambialRadiusM": 0.13074186810434466,
+      "stemTipHeightM": 3.670916277609108
+    },
+    {
+      "activeFaceCount": 92070,
+      "activeGrafts": 191,
+      "elapsedSeconds": 2.465,
+      "essentiallyZeroAreaFaceCount": 0,
+      "finite": true,
+      "frame": 282,
+      "meshVertexCount": 99506,
+      "positiveAreaMinimumM2": 2.677694089460439e-09,
+      "stemBasalCambialRadiusM": 0.148,
+      "stemTipHeightM": 4.1385000000000005
+    }
+  ],
+  "grassSourceCheck": {
+    "c1BackdropRNGReplayExact": {
+      "copper-beech": true,
+      "rising-sun-redbud": true
+    },
+    "c2CurvedBladeFaces": 3,
+    "c2FineGrassBaseBladeFullWidthMM": [
+      3.4,
+      8.0
+    ],
+    "newGeometryAndShaderNotRendered": true,
+    "oldBladeFaces": 2,
+    "oldGrassBaseBladeFullWidthMM": [
+      5.6,
+      19.2
+    ],
+    "rootClearanceFollowsActualRadialSegments": true
+  },
+  "limits": "Combinatorial active-face closure and finite pure-source coordinates only; not native BMesh/depsgraph, self-intersection, visible quality or rendered lifecycle proof. Fine distal tubes remain small seated overlaps.",
+  "maturePrimaryRootSockets": 4,
+  "matureScaffoldSockets": 10,
+  "maxDistalPathBendM": 0.028653586039030395,
+  "maxOnePoseCoordinateBytes": 1194072,
+  "model": {
+    "axisCount": 2112,
+    "cambialSharedVertexGraftCount": 191,
+    "distalOverlapStillPresent": true,
+    "graftCandidateCount": 195,
+    "graftFallbackCount": 4,
+    "graftedBuriedLaterals": 8,
+    "graftedPrimaryRoots": 4,
+    "graftsByLevel": {
+      "1": 10,
+      "2": 69,
+      "3": 96
+    },
+    "groups": {
+      "adult leaf 0": 2654,
+      "adult leaf 1": 2375,
+      "adult leaf 2": 2521,
+      "adult leaf 3": 806,
+      "age-fill leaf": 1431,
+      "dormant bud": 695,
+      "flat pods": 99,
+      "flower cluster 0": 2327,
+      "flower cluster 1": 2560,
+      "flower cluster 2": 2478,
+      "juvenile leaf": 7,
+      "next-year bud": 695,
+      "nursery leaf": 4,
+      "young heart": 4614
+    },
+    "heightAtFirstPoseMeters": 0.11621058983781514,
+    "keyFrames": [
+      1,
+      9,
+      18,
+      28,
+      38,
+      48,
+      58,
+      70,
+      82,
+      106,
+      132,
+      161,
+      193,
+      226,
+      254,
+      282
+    ],
+    "majorBoughs": 10,
+    "matureTerminalBoundsM": [
+      [
+        -3.1647211346922224,
+        -2.716597567035456,
+        0.6252307985388891
+      ],
+      [
+        2.953158486493506,
+        3.1271144712962657,
+        4.234304045317192
+      ]
+    ],
+    "organStationCount": 23266,
+    "persistentRootAndBranchSeatMaxErrorM": 0.0,
+    "references": [
+      "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=257370",
+      "https://www.rhs.org.uk/plants/285375/cercis-canadensis-the-rising-sun-jn2/details",
+      "https://plants.ces.ncsu.edu/plants/cercis-canadensis/"
+    ],
+    "rootAxisCount": 17,
+    "seasons": {
+      "Apricot hearts unfold": 410,
+      "Autumn ochre and dry pods": 560,
+      "Bare winter with a few retained pods": 651,
+      "Dormant brown buds": 291,
+      "Gold and lime canopy": 467,
+      "Rose-lavender pea flowers on bare old wood": 347,
+      "Summer green with young orange tips": 515
+    },
+    "sourceOnly": true,
+    "taxon": "Cercis canadensis 'JN2'",
+    "twoCurvedCollarRings": true,
+    "woodKeyFrames": [
+      1,
+      9,
+      18,
+      28,
+      37,
+      38,
+      48,
+      58,
+      70,
+      82,
+      90,
+      106,
+      119,
+      132,
+      135,
+      152,
+      161,
+      173,
+      192,
+      193,
+      226,
+      254,
+      282
+    ],
+    "woodPolygons": 93591,
+    "woodVertices": 99506
+  },
+  "nativeActualEvaluatedTopologyVerified": false,
+  "nativeExecuted": false,
+  "oldAerialAxisCount": 2095,
+  "rootGrade": [
+    {
+      "axis": "root/00",
+      "class": "primary",
+      "proximalTopRelativeToSoilM": 0.029270999133586884,
+      "terminalTopRelativeToSoilM": -0.08777562528848648,
+      "weldedSocket": true
+    },
+    {
+      "axis": "root/01",
+      "class": "primary",
+      "proximalTopRelativeToSoilM": 0.051019199192523956,
+      "terminalTopRelativeToSoilM": -0.06728915125131607,
+      "weldedSocket": true
+    },
+    {
+      "axis": "root/02",
+      "class": "primary",
+      "proximalTopRelativeToSoilM": 0.054149236530065536,
+      "terminalTopRelativeToSoilM": -0.08909627795219421,
+      "weldedSocket": true
+    },
+    {
+      "axis": "root/03",
+      "class": "primary",
+      "proximalTopRelativeToSoilM": 0.031123798340559006,
+      "terminalTopRelativeToSoilM": -0.10801135748624802,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/00/00",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": 0.006566481199115515,
+      "terminalTopRelativeToSoilM": -0.117082379758358,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c2-buried-feeder/00",
+      "class": "feeder",
+      "proximalTopRelativeToSoilM": -0.036875221878290176,
+      "terminalTopRelativeToSoilM": -0.11544673889875412,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/00/01",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.013062447309494019,
+      "terminalTopRelativeToSoilM": -0.1384003609418869,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/01/00",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": 0.009091291576623917,
+      "terminalTopRelativeToSoilM": -0.11569906771183014,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c2-buried-feeder/01",
+      "class": "feeder",
+      "proximalTopRelativeToSoilM": -0.03929413855075836,
+      "terminalTopRelativeToSoilM": -0.1152130588889122,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/01/01",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.015623667277395725,
+      "terminalTopRelativeToSoilM": -0.19812139868736267,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/02/00",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": 0.007705027237534523,
+      "terminalTopRelativeToSoilM": -0.1971733719110489,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c2-buried-feeder/02",
+      "class": "feeder",
+      "proximalTopRelativeToSoilM": -0.0765046626329422,
+      "terminalTopRelativeToSoilM": -0.2052678018808365,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/02/01",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.010289022698998451,
+      "terminalTopRelativeToSoilM": -0.18201413750648499,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/03/00",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.0006260760128498077,
+      "terminalTopRelativeToSoilM": -0.16910065710544586,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c2-buried-feeder/03",
+      "class": "feeder",
+      "proximalTopRelativeToSoilM": -0.06716208904981613,
+      "terminalTopRelativeToSoilM": -0.17601729929447174,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-root/03/01",
+      "class": "lateral",
+      "proximalTopRelativeToSoilM": -0.01238322164863348,
+      "terminalTopRelativeToSoilM": -0.14743949472904205,
+      "weldedSocket": true
+    },
+    {
+      "axis": "c1-buried-sinker",
+      "class": "sinker",
+      "proximalTopRelativeToSoilM": 0.003611986991018057,
+      "terminalTopRelativeToSoilM": -0.9094563126564026,
+      "weldedSocket": false
+    }
+  ],
+  "rootPlateCameraSourceWitness": {
+    "actualVisibleRootAndBaseWitnessVertices": 3039,
+    "aim": [
+      0.0,
+      0.0,
+      0.09472
+    ],
+    "cameraDistanceM": 4.376761757422869,
+    "eye": [
+      2.097205533076046,
+      -2.985851945396405,
+      2.511838241511376
+    ],
+    "lensMM": 39.0,
+    "rootMetrics": [
+      {
+        "axis": "root/00",
+        "class": "primary",
+        "maxVisibleRadialDistanceM": 0.6272367683205975,
+        "planarLengthM": 0.931432045332556,
+        "terminalTopRelativeGradeM": -0.08777562807807913,
+        "visibleLengthOutsideCollarM": 0.4301231466735274
+      },
+      {
+        "axis": "root/01",
+        "class": "primary",
+        "maxVisibleRadialDistanceM": 0.43346948153204984,
+        "planarLengthM": 0.5631747191015987,
+        "terminalTopRelativeGradeM": -0.06728914833167089,
+        "visibleLengthOutsideCollarM": 0.23828548422910734
+      },
+      {
+        "axis": "root/02",
+        "class": "primary",
+        "maxVisibleRadialDistanceM": 0.5214357379182909,
+        "planarLengthM": 0.6777123336432607,
+        "terminalTopRelativeGradeM": -0.08909627389692792,
+        "visibleLengthOutsideCollarM": 0.32658257273223806
+      },
+      {
+        "axis": "root/03",
+        "class": "primary",
+        "maxVisibleRadialDistanceM": 0.48846427368071926,
+        "planarLengthM": 0.6375757267864971,
+        "terminalTopRelativeGradeM": -0.10801135717086355,
+        "visibleLengthOutsideCollarM": 0.2918536998067601
+      },
+      {
+        "axis": "c1-buried-root/00/00",
+        "class": "lateral",
+        "maxVisibleRadialDistanceM": 0.4217175869559011,
+        "planarLengthM": 0.47725482296581434,
+        "terminalTopRelativeGradeM": -0.11708237680077745,
+        "visibleLengthOutsideCollarM": 0.03256435991976813
+      },
+      {
+        "axis": "c2-buried-feeder/00",
+        "class": "feeder",
+        "maxVisibleRadialDistanceM": 0.0,
+        "planarLengthM": 0.3631193086293374,
+        "terminalTopRelativeGradeM": -0.11544673617893751,
+        "visibleLengthOutsideCollarM": 0.0
+      },
+      {
+        "axis": "c1-buried-root/00/01",
+        "class": "lateral",
+        "maxVisibleRadialDistanceM": 0.0,
+        "planarLengthM": 0.2531267860050336,
+        "terminalTopRelativeGradeM": -0.1384003656749884,
+        "visibleLengthOutsideCollarM": 0.0
+      },
+      {
+        "axis": "c1-buried-root/01/00",
+        "class": "lateral",
+        "maxVisibleRadialDistanceM": 0.30824895068932157,
+        "planarLengthM": 0.5400993469681074,
+        "terminalTopRelativeGradeM": -0.11569906964085637,
+        "visibleLengthOutsideCollarM": 0.08536874054049541
+      },
+      {
+        "axis": "c2-buried-feeder/01",
+        "class": "feeder",
+        "maxVisibleRadialDistanceM": 0.0,
+        "planarLengthM": 0.36394916852830184,
+        "terminalTopRelativeGradeM": -0.11521305944675365,
+        "visibleLengthOutsideCollarM": 0.0
+      },
+      {
+        "axis": "c1-buried-root/01/01",
+        "class": "lateral",
+        "maxVisibleRadialDistanceM": 0.0,
+        "planarLengthM": 0.3375559179328757,
+        "terminalTopRelativeGradeM": -0.19812139803579157,
+        "visibleLengthOutsideCollarM": 0.0
+      },
+      {
+        "axis": "c1-buried-root/02/00",
+        "class": "lateral",
+        "maxVisibleRadialDistanceM": 0.344393908572273,
+        "planarLengthM": 0.2821332962324398,
+        "terminalTopRelativeGradeM": -0.197173369909875,
+        "visibleLengthOutsideCollarM": 0.005275748087545504
+      },
+      {
+        "axis": "c2-buried-feeder/02",
+        "class": "feeder",
+        "maxVisibleRadialDistanceM": 0.0,
+        "planarLengthM": 0.2433012537227564,
+        "terminalTopRelativeGradeM": -0.20526780317651439,
+        "visibleLengthOutsideCollarM": 0.0
+      },
+      {
+        "axis": "c1-buried-root/02/01",
+        "class": "lateral",
+        "maxVisibleRadialDistanceM": 0.0,
+        "planarLengthM": 0.4432176354625182,
+        "terminalTopRelativeGradeM": -0.18201413395333202,
+        "visibleLengthOutsideCollarM": 0.0
+      },
+      {
+        "axis": "c1-buried-root/03/00",
+        "class": "lateral",
+        "maxVisibleRadialDistanceM": 0.0,
+        "planarLengthM": 0.30815863694118395,
+        "terminalTopRelativeGradeM": -0.16910065228939414,
+        "visibleLengthOutsideCollarM": 0.0
+      },
+      {
+        "axis": "c2-buried-feeder/03",
+        "class": "feeder",
+        "maxVisibleRadialDistanceM": 0.0,
+        "planarLengthM": 0.21704305973217153,
+        "terminalTopRelativeGradeM": -0.17601730575838936,
+        "visibleLengthOutsideCollarM": 0.0
+      },
+      {
+        "axis": "c1-buried-root/03/01",
+        "class": "lateral",
+        "maxVisibleRadialDistanceM": 0.0,
+        "planarLengthM": 0.3002931904590216,
+        "terminalTopRelativeGradeM": -0.14743949932620412,
+        "visibleLengthOutsideCollarM": 0.0
+      },
+      {
+        "axis": "c1-buried-sinker",
+        "class": "sinker",
+        "maxVisibleRadialDistanceM": 0.0,
+        "planarLengthM": 0.17114524966569852,
+        "terminalTopRelativeGradeM": -0.9094563117386546,
+        "visibleLengthOutsideCollarM": 0.0
+      }
+    ],
+    "rootPlateVisibleNDC": [
+      0.18406176283186704,
+      0.9069656988156607,
+      0.3560692444511262,
+      0.6354771298602726
+    ]
+  },
+  "rootPlateComparisonC1": {
+    "c1PreviousRootCameraWitnessCount": 795,
+    "c1PreviousRootCloseWitnessFractionInsidePortrait": 0.6440251572327044,
+    "c1PrimaryRoots": [
+      {
+        "axis": "root/00",
+        "class": "primary",
+        "maxVisibleRadialDistanceM": 0.27411097231333975,
+        "planarLengthM": 0.3762585740246415,
+        "terminalTopRelativeGradeM": -0.1301973421311852,
+        "visibleLengthOutsideCollarM": 0.08500690379346952
+      },
+      {
+        "axis": "root/01",
+        "class": "primary",
+        "maxVisibleRadialDistanceM": 0.26121370550946155,
+        "planarLengthM": 0.2693335304383999,
+        "terminalTopRelativeGradeM": -0.12924154539264726,
+        "visibleLengthOutsideCollarM": 0.0731583814733911
+      },
+      {
+        "axis": "root/02",
+        "class": "primary",
+        "maxVisibleRadialDistanceM": 0.29200369014910693,
+        "planarLengthM": 0.33103952733720404,
+        "terminalTopRelativeGradeM": -0.12813658027112254,
+        "visibleLengthOutsideCollarM": 0.10352847313322787
+      },
+      {
+        "axis": "root/03",
+        "class": "primary",
+        "maxVisibleRadialDistanceM": 0.2577050634270601,
+        "planarLengthM": 0.24948513540798617,
+        "terminalTopRelativeGradeM": -0.13138564520656865,
+        "visibleLengthOutsideCollarM": 0.06705559218060214
+      }
+    ],
+    "c1PureSourceComparisonNotNativePixels": true,
+    "c1VisiblePrimaryLengthOutsideCollarTotalM": 0.32874935058069066,
+    "c2PrimaryRoots": [
+      {
+        "axis": "root/00",
+        "class": "primary",
+        "maxVisibleRadialDistanceM": 0.6272367683205975,
+        "planarLengthM": 0.931432045332556,
+        "terminalTopRelativeGradeM": -0.08777562807807913,
+        "visibleLengthOutsideCollarM": 0.4301231466735274
+      },
+      {
+        "axis": "root/01",
+        "class": "primary",
+        "maxVisibleRadialDistanceM": 0.43346948153204984,
+        "planarLengthM": 0.5631747191015987,
+        "terminalTopRelativeGradeM": -0.06728914833167089,
+        "visibleLengthOutsideCollarM": 0.23828548422910734
+      },
+      {
+        "axis": "root/02",
+        "class": "primary",
+        "maxVisibleRadialDistanceM": 0.5214357379182909,
+        "planarLengthM": 0.6777123336432607,
+        "terminalTopRelativeGradeM": -0.08909627389692792,
+        "visibleLengthOutsideCollarM": 0.32658257273223806
+      },
+      {
+        "axis": "root/03",
+        "class": "primary",
+        "maxVisibleRadialDistanceM": 0.48846427368071926,
+        "planarLengthM": 0.6375757267864971,
+        "terminalTopRelativeGradeM": -0.10801135717086355,
+        "visibleLengthOutsideCollarM": 0.2918536998067601
+      }
+    ],
+    "c2RootPlateCameraVisibleWitnessBoundsNDC": [
+      0.18406176283186704,
+      0.9069656988156607,
+      0.3560692444511262,
+      0.6354771298602726
+    ],
+    "c2VisiblePlateFramingAllWitnessesInside": true,
+    "c2VisiblePrimaryLengthOutsideCollarTotalM": 1.286844903441633,
+    "c2VisibleRootAndBaseWitnessCount": 3039
+  },
+  "sourceOnly": true,
+  "species": "rising-sun-redbud",
+  "totalScaffoldAxes": 10,
+  "unweldedCandidateExceptionCount": 4,
+  "unweldedCandidateExceptions": [
+    [
+      "arm/00/06",
+      "near axial diverging leader"
+    ],
+    [
+      "arm/00/00/04",
+      "adjacent scaffold collar reservation"
+    ],
+    [
+      "arm/01/00/02",
+      "near axial diverging leader"
+    ],
+    [
+      "arm/03/00/01",
+      "adjacent scaffold collar reservation"
+    ]
+  ],
+  "wallSeconds": 41.452,
+  "woodPoseCount": 23
+}
