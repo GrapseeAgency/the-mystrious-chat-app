@@ -1,0 +1,246 @@
+{
+  "scope": "Read-only consolidation of four actual independently reopened stock Blender 4.3.2 source receipts from exact V4.2 clean native master. Source geometry, action, ownership, hidden zero-size and actual root-soil proof at sampled source dates verified. All-frame pure proposal separate. This is not an actual optical/rendered movie, photorealism, full collision, field botany or app-runtime acceptance.",
+  "master_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+  "author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+  "neutral_identity_sha256": "41fef16d6dcd3391376747aeb4378321ad3041c190cce79998bd649315c0a0f4",
+  "actual_independent_native_phase_receipts": {
+    "keys": {
+      "file": "native-v42-keys-reopen.json",
+      "bytes": 1684,
+      "sha256": "7abdc320cfe54e1a4f4d264fa09c15bed2d6bc5853a934d501c79d122d03a5a2",
+      "git_blob": "6311d5778d4987042d69c77ca893c3d5d1a28273"
+    },
+    "young": {
+      "file": "native-v42-young-reopen.json",
+      "bytes": 4463,
+      "sha256": "e6f5b986256ef495ad3b582bda60890417b2e4293719cf83e8ceb0528801f715",
+      "git_blob": "b0bdd4ea3e13513641522ffb5a56d1e2d5cf5975"
+    },
+    "emergence": {
+      "file": "native-v42-emergence-reopen.json",
+      "bytes": 4789,
+      "sha256": "49ec0be9fb68c655cc5a3e625d2f80ee81ad363f4f008a7208d14e62d8f9e627",
+      "git_blob": "063b4c9b8f3743a6743cd87c91226b15efaefd83"
+    },
+    "season": {
+      "file": "native-v42-season-reopen.json",
+      "bytes": 5904,
+      "sha256": "2a083f2fe5e18e204f32fe49c10c330d4defcd83efb6e20910fbc753cfb34af3",
+      "git_blob": "98d1a159d6cefa5e512d6da8b4d576aa1219d65e"
+    }
+  },
+  "source_camera_native_action_sha256": "b45b58f523c9120b9d0d3dd72650948605f17ca4481335be9eb72511d1316ba8",
+  "actual_scene_objects": 5203,
+  "actual_tracked_wood_axes": 576,
+  "actual_tracked_organ_parents": 4607,
+  "actual_reopened_wood_key_payloads_exact_byte_equal": 22731,
+  "actual_new_transform_action_knots": 51131,
+  "actual_organ_location_action_knots": 760155,
+  "actual_premature_visibility_gate_count": 518,
+  "actual_reopened_source_pose_count": 15,
+  "maximum_actual_sampled_parent_surface_gap_m": 0.0006795959655207058,
+  "maximum_actual_sampled_integer_parent_surface_gap_m": 0.0,
+  "maximum_actual_sampled_organ_station_residual_m": 6.164188132644518e-07,
+  "maximum_actual_sampled_local_ring_coordinate_residual_m": 5.646755818489169e-07,
+  "maximum_actual_sampled_native_world_transform_residual": 2.384185791015625e-07,
+  "actual_sampled_forced_hidden_sentinels": {
+    "451": {
+      "actual_independently_forced_hidden_zero_scale_native_actor_count": 6,
+      "max_native_matrix_to_authored_error_mixed_units": 0.0,
+      "original_render_and_viewport_gates_restored": true
+    },
+    "738": {
+      "actual_independently_forced_hidden_zero_scale_native_actor_count": 6,
+      "max_native_matrix_to_authored_error_mixed_units": 0.0,
+      "original_render_and_viewport_gates_restored": true
+    }
+  },
+  "actual_native_root_soil_witness_f534": {
+    "foot_center_burial_m": 0.029205281858925118,
+    "actual_root_toes": [
+      {
+        "axis": 1,
+        "midroot_top_clearance_m": 0.017317499965429306,
+        "distal_top_clearance_m": -0.13015329837799072
+      },
+      {
+        "axis": 2,
+        "midroot_top_clearance_m": 0.030777012929320335,
+        "distal_top_clearance_m": -0.12705077230930328
+      },
+      {
+        "axis": 3,
+        "midroot_top_clearance_m": 0.033296013250947,
+        "distal_top_clearance_m": -0.13228201866149902
+      },
+      {
+        "axis": 4,
+        "midroot_top_clearance_m": 0.01765315607190132,
+        "distal_top_clearance_m": -0.12833240628242493
+      },
+      {
+        "axis": 5,
+        "midroot_top_clearance_m": 0.03205685690045357,
+        "distal_top_clearance_m": -0.12712125480175018
+      },
+      {
+        "axis": 6,
+        "midroot_top_clearance_m": 0.030123084783554077,
+        "distal_top_clearance_m": -0.1278230845928192
+      }
+    ]
+  },
+  "actual_native_pose_actor_counts": {
+    "1": {
+      "visible_wood_axes": 7,
+      "visible_nonzero_organs": 0,
+      "hidden_wood_zero_size": 569,
+      "hidden_organs_zero_size": 4603,
+      "visible_organs_zero_size": 4,
+      "actual_parent_gap_m": 0.0,
+      "actual_nonzero_organs_seat_gap_m": 0.0
+    },
+    "30": {
+      "visible_wood_axes": 7,
+      "visible_nonzero_organs": 5,
+      "hidden_wood_zero_size": 569,
+      "hidden_organs_zero_size": 4601,
+      "visible_organs_zero_size": 1,
+      "actual_parent_gap_m": 0.0,
+      "actual_nonzero_organs_seat_gap_m": 1.2463599613893484e-08
+    },
+    "175": {
+      "visible_wood_axes": 14,
+      "visible_nonzero_organs": 25,
+      "hidden_wood_zero_size": 562,
+      "hidden_organs_zero_size": 4573,
+      "visible_organs_zero_size": 9,
+      "actual_parent_gap_m": 0.0,
+      "actual_nonzero_organs_seat_gap_m": 4.577805047413977e-08
+    },
+    "332.5": {
+      "visible_wood_axes": 86,
+      "visible_nonzero_organs": 51,
+      "hidden_wood_zero_size": 490,
+      "hidden_organs_zero_size": 4556,
+      "visible_organs_zero_size": 0,
+      "actual_parent_gap_m": 0.0006795959655207058,
+      "actual_nonzero_organs_seat_gap_m": 9.48522115689456e-08
+    },
+    "350": {
+      "visible_wood_axes": 157,
+      "visible_nonzero_organs": 113,
+      "hidden_wood_zero_size": 419,
+      "hidden_organs_zero_size": 4494,
+      "visible_organs_zero_size": 0,
+      "actual_parent_gap_m": 0.0,
+      "actual_nonzero_organs_seat_gap_m": 5.068959223221422e-07
+    },
+    "380": {
+      "visible_wood_axes": 387,
+      "visible_nonzero_organs": 683,
+      "hidden_wood_zero_size": 189,
+      "hidden_organs_zero_size": 3296,
+      "visible_organs_zero_size": 628,
+      "actual_parent_gap_m": 0.0,
+      "actual_nonzero_organs_seat_gap_m": 4.879464254547327e-07
+    },
+    "401": {
+      "visible_wood_axes": 489,
+      "visible_nonzero_organs": 1446,
+      "hidden_wood_zero_size": 87,
+      "hidden_organs_zero_size": 2488,
+      "visible_organs_zero_size": 673,
+      "actual_parent_gap_m": 0.0,
+      "actual_nonzero_organs_seat_gap_m": 4.6025220687905393e-07
+    },
+    "421": {
+      "visible_wood_axes": 538,
+      "visible_nonzero_organs": 2228,
+      "hidden_wood_zero_size": 38,
+      "hidden_organs_zero_size": 2378,
+      "visible_organs_zero_size": 1,
+      "actual_parent_gap_m": 0.0,
+      "actual_nonzero_organs_seat_gap_m": 5.946305777292769e-07
+    },
+    "445": {
+      "visible_wood_axes": 576,
+      "visible_nonzero_organs": 2842,
+      "hidden_wood_zero_size": 0,
+      "hidden_organs_zero_size": 1759,
+      "visible_organs_zero_size": 6,
+      "actual_parent_gap_m": 0.0,
+      "actual_nonzero_organs_seat_gap_m": 5.296911696702141e-07
+    },
+    "451": {
+      "visible_wood_axes": 576,
+      "visible_nonzero_organs": 2848,
+      "hidden_wood_zero_size": 0,
+      "hidden_organs_zero_size": 1537,
+      "visible_organs_zero_size": 222,
+      "actual_parent_gap_m": 0.0,
+      "actual_nonzero_organs_seat_gap_m": 2.988735056113205e-07
+    },
+    "534": {
+      "visible_wood_axes": 576,
+      "visible_nonzero_organs": 4360,
+      "hidden_wood_zero_size": 0,
+      "hidden_organs_zero_size": 247,
+      "visible_organs_zero_size": 0,
+      "actual_parent_gap_m": 0.0,
+      "actual_nonzero_organs_seat_gap_m": 3.099316139035035e-07
+    },
+    "594": {
+      "visible_wood_axes": 576,
+      "visible_nonzero_organs": 3547,
+      "hidden_wood_zero_size": 0,
+      "hidden_organs_zero_size": 1060,
+      "visible_organs_zero_size": 0,
+      "actual_parent_gap_m": 0.0,
+      "actual_nonzero_organs_seat_gap_m": 3.081062118160889e-07
+    },
+    "665": {
+      "visible_wood_axes": 576,
+      "visible_nonzero_organs": 3306,
+      "hidden_wood_zero_size": 0,
+      "hidden_organs_zero_size": 1301,
+      "visible_organs_zero_size": 0,
+      "actual_parent_gap_m": 0.0,
+      "actual_nonzero_organs_seat_gap_m": 6.164188132644518e-07
+    },
+    "738": {
+      "visible_wood_axes": 576,
+      "visible_nonzero_organs": 118,
+      "hidden_wood_zero_size": 0,
+      "hidden_organs_zero_size": 4489,
+      "visible_organs_zero_size": 0,
+      "actual_parent_gap_m": 0.0,
+      "actual_nonzero_organs_seat_gap_m": 2.5091649196772e-07
+    },
+    "822": {
+      "visible_wood_axes": 576,
+      "visible_nonzero_organs": 4360,
+      "hidden_wood_zero_size": 0,
+      "hidden_organs_zero_size": 247,
+      "visible_organs_zero_size": 0,
+      "actual_parent_gap_m": 0.0,
+      "actual_nonzero_organs_seat_gap_m": 3.510803519009763e-07
+    }
+  },
+  "camera_plan_binding": {
+    "actual_camera_planning_source_sha256": "7dcb70cca5959d3aa9f4f698ade05819ecd8c2194a676000c455e273cc201286",
+    "guarded_camera_plan_wrapper_sha256": "8dd81f4036b4bfdf2b133cd8c43c4a33959f2209a747745e29f048a6073f1826",
+    "birth_plan_required_actual_phases": [
+      "keys",
+      "young",
+      "emergence"
+    ],
+    "adult_plan_required_actual_phases": [
+      "keys",
+      "young",
+      "emergence",
+      "season"
+    ],
+    "state": "Exact source prerequisites verified. Root must separately assign actual camera-only native slot; no camera output generated by receipt audit."
+  }
+}

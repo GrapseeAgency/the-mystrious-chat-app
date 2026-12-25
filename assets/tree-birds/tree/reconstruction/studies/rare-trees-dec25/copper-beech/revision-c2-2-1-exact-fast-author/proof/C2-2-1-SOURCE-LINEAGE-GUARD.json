@@ -1,0 +1,22 @@
+{
+  "actualC21TimeoutReceiptSHA256": "b81d08ea64a99ad43d630579a6e73b3edca688a81ca944d549eb3a8c9659cd55",
+  "nativeStarted": false,
+  "newExecutionClosureSHA256": "ed778fec39a80056797820294bd7a8eda37ffea47702d0f6a5887723fed07510",
+  "newGuardSHA256": "39a37ee50c4e6315633fac0ee2e50404f945efc9120099dca685d78938034ec0",
+  "onlyExtraRequiredSourceMember": "src/fast_exact_author.py",
+  "parentActualBarkFieldProofSHA256": "09433dfcafc4ce8acc7ff194dea174cedb392e3958e34c47efe9237b9abda7a9",
+  "parentAllSourcePinsVerified": true,
+  "parentSourceManifestSHA256": "e15bb9484290ea1b857f7834652c6eb9fa2a84cb31276cca471ad4a07dd5bb8b",
+  "unchangedExactSources": {
+    "src/bark_age_fields.py": "5020e0f34f335609c20f131694937b03452b460a7cc1d39760d22c1b5c2ff3b9",
+    "src/botanical_primitives.py": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6",
+    "src/offline_blender_child.py": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7",
+    "src/species_anatomy.py": "062f7056cf6d66d492474d1f9ef63cdac0e24895feb36e71c8a6e19ac04413a0"
+  },
+  "unchangedNativeGuardFunctions": {
+    "digest": "4b01dbdc62e57522d32d46c8b4d50af96c23eb6747cbf15e33c92edf769a6150",
+    "environment": "d8c2b1503e1f8237ea5c662e0d8f2bad1ddf22548a75bfd6faf7a0808ac55567",
+    "require": "311698d32aea8c5b2bd9b2bb7b5509d92f90c1e372f1d31955f31767815f6554",
+    "run": "a4a24b4084c05be53d0c9c8586aa3a0d8cf97bcd0e79240c5c36c90a62875808"
+  }
+}

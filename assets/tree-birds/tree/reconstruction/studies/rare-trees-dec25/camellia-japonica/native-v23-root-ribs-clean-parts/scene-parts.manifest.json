@@ -1,0 +1,39 @@
+{
+  "species": "camellia-japonica",
+  "format": "consecutive raw bytes; concatenate in numeric order without decoding",
+  "file": "Camellia-Japonica-Winter-Rose-v2.3-Root-Ribs.blend",
+  "size_bytes": 26883891,
+  "sha256": "dca6c1040ea5593e4dff3b33b000160d7e50ca395078b32c046cc972abc8940a",
+  "parts": [
+    {
+      "file": "Camellia-Japonica-Winter-Rose-v2.3-Root-Ribs.blend.part-001",
+      "size_bytes": 6291456,
+      "sha256": "0b077652711bb20292738203a38b339f63e2e717bef5f4c85dbf183d1fe80dd3"
+    },
+    {
+      "file": "Camellia-Japonica-Winter-Rose-v2.3-Root-Ribs.blend.part-002",
+      "size_bytes": 6291456,
+      "sha256": "090de74869f784d851bd296fe462e1c1b728ee6f4632b41abb1828425df8032e"
+    },
+    {
+      "file": "Camellia-Japonica-Winter-Rose-v2.3-Root-Ribs.blend.part-003",
+      "size_bytes": 6291456,
+      "sha256": "5a9985f86b007ddd37af5be67c0f61d2726fbbafcbafefc79dcd00a7830796e8"
+    },
+    {
+      "file": "Camellia-Japonica-Winter-Rose-v2.3-Root-Ribs.blend.part-004",
+      "size_bytes": 6291456,
+      "sha256": "8f3b0263be229433fb2a07ce9afc19684102eec86b8507c85a822949017df8f3"
+    },
+    {
+      "file": "Camellia-Japonica-Winter-Rose-v2.3-Root-Ribs.blend.part-005",
+      "size_bytes": 1718067,
+      "sha256": "ea0b58f174525d1a48bd8706aa76d7e93da50eec1ba5762a377e8a49daa4c928"
+    }
+  ],
+  "local_reassembly_sha256": "dca6c1040ea5593e4dff3b33b000160d7e50ca395078b32c046cc972abc8940a",
+  "reassembled_decoded_bytes": 106685555,
+  "reassembled_decoded_sha256": "dc45ce07e7613ec1851c23c70edc50e61311836c0bc59119357c30fdd1c6c647",
+  "reassembled_decode_matches_exact_clean_derivative": true,
+  "scope": "Exact metadata-neutral editable Blender source parts; local full reassembly/decode verified, remote read-back and independent native reopen still pending."
+}

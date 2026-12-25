@@ -1,0 +1,61 @@
+{
+  "species": "rhododendron-arboreum",
+  "taxon": "Rhododendron arboreum Sm.",
+  "axis_count": 3446,
+  "shoot_count": 4618,
+  "flower_count": 524,
+  "root_count": 7,
+  "visible_rib_count": 4,
+  "visible_rib_ids": [
+    2,
+    3,
+    5,
+    6
+  ],
+  "embedded_ids": [
+    1,
+    4,
+    7
+  ],
+  "dominant_root_id": 5,
+  "clean_name": "Rhododendron-Arboreum-Crimson-Corymb-v2.3-Root-Ribs.blend",
+  "clean_bytes": 36423064,
+  "clean_sha": "73bc30f363a4efe5cd6734b6175c37d7a0c52933607c2ea83744e2ebbc1dacd0",
+  "original": {
+    "bytes": 43224280,
+    "sha256": "e78ff4033693ceeb1d58381a468e196074d1f6d9d778bbb0666b35e9bada908d"
+  },
+  "author_receipt": {
+    "bytes": 4778,
+    "sha256": "d8d639c02e3fef9a7265d2d3c5b83499b0978116bc68f3a9e1dfbb90bdc53f1b"
+  },
+  "author_guard": {
+    "bytes": 2235,
+    "sha256": "e4dac4b8534fae3a7acd623ad2803c01afcbe780e742a3403948aad866e2d726"
+  },
+  "metadata_receipt": {
+    "bytes": 1217,
+    "sha256": "ee8b495650310e78daa1cfa3bd8a13e547d8052b105677b2e330634fba3e64a3"
+  },
+  "parts_manifest": {
+    "bytes": 2042,
+    "sha256": "15c613059769f920dbfbaa4277577df1a24651e0a8e576aa3c8afd5b74b7c9eb"
+  },
+  "local_preservation_manifest": {
+    "bytes": 2565,
+    "sha256": "7d18dc06abe67086c850ed0282122e8d3d3ef9b8df4e19ae09333b8268c80af2"
+  },
+  "reopen_bytes": 8257,
+  "reopen_sha": "410d73d91b6f1f4f1c2e68c1a4a36e32a40bd94dcf67f21d7a29be0b60c51d05",
+  "reopen_guard_bytes": 2051,
+  "reopen_guard_sha": "a2ed761a2dd07da9ac2eb649a301c212a43ab9f2c7a852569c0c7dbb0655906c",
+  "shot": "root-contact",
+  "frame": 365,
+  "camera_name": "V23 native living root contact",
+  "permit": "ROOT_COORDINATED_FLORAL_V23_RHODODENDRON_LOCAL_ROOT_CONTACT_SCOUT_ONLY",
+  "local_art_only": true,
+  "remote_readback_verified": false,
+  "guard_sha256": "e48958e80b2f2946f5162363b025ca2afa89616432424c6971f3f2e5c2b28d00",
+  "render_sha256": "6555393ed06767b2df1ecf4f5b39c17bcece89b55e648118095ca831692f0b4d",
+  "scope": "LOCAL ONLY. Binary transfer denied, no remote read-back. Exact source/reopen and local custody receipts. No native launch or transfer; separate root grant required."
+}

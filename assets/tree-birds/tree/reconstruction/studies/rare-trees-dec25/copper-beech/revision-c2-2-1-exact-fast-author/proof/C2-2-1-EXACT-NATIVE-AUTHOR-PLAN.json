@@ -1,0 +1,57 @@
+{
+  "actualC21TimeoutReceiptSHA256": "b81d08ea64a99ad43d630579a6e73b3edca688a81ca944d549eb3a8c9659cd55",
+  "candidate": "Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author",
+  "exactGeometryAndBarkProofSHA256": "d2ef7b7e9529a8cc73a6cbb5d97264772719bdb5243df882432c4d9065fbcc24",
+  "executionClosureSHA256": "ed778fec39a80056797820294bd7a8eda37ffea47702d0f6a5887723fed07510",
+  "expectedModelCounts": {
+    "axes": 5048,
+    "organStations": 54471,
+    "polys": 205257,
+    "sharedGrafts": 323,
+    "vertices": 221272,
+    "woodPoseCount": 23
+  },
+  "nativeAuthorArguments": [
+    "author",
+    "--blender",
+    "actual exact bound stock Blender path",
+    "--permit",
+    "ROOT_GRANTED_RARE_TREE_CROWN_B_AUTHOR_OR_ONE_BEAUTY"
+  ],
+  "nativeAuthorCheckpoints": [
+    "source_graph_ready",
+    "exact_root_state_deck_ready",
+    "exact_wood_pose_deck_ready",
+    "wood",
+    "donors_ready",
+    "exact_attachment_decks_ready",
+    "organs",
+    "camera_ready",
+    "saved_native"
+  ],
+  "nativeStarted": false,
+  "nextAfterActualSuccess": "Verify actual author file/report and guard log before binding prior reviewed stock portable metadata-only derivative recipe to new edition, exact output/source pins and actual author receipt. Do not reuse C2.1/C2.2 native assumptions. Keep actual original and independently native-reopen compact plus genuine optical root/juvenile bark shots separately under original caps.",
+  "note": "Actual C2.1 author timeout before organ stage is preserved. Source comparison models not actual Blender runtime. Same exact geometry and C2.2 juvenile bark. No old retry. If any real guard failure, stop and preserve exact separate logs/receipt. Do not relax bounds.",
+  "originalGuardUnchanged": {
+    "CPU": 2,
+    "addressSpaceBytes": 2684354560,
+    "diskFreeMinimumExclusiveBytes": 629145600,
+    "fileCapBytes": 134217728,
+    "freshOutputRequired": true,
+    "hostMemAvailableMinimumBytes": 5368709120,
+    "noRetryOrCapChange": true,
+    "originalMandatoryOfflineSeccomp": true,
+    "soleExistingNonblockingLane": true,
+    "wallSeconds": 260
+  },
+  "pairedSourceProofSHA256": "d2ef7b7e9529a8cc73a6cbb5d97264772719bdb5243df882432c4d9065fbcc24",
+  "pairedSourceWallSeconds": {
+    "optimizedCompared": 135.196455,
+    "originalCompared": 373.982144,
+    "sharedGraphSetupSeparate": 19.153242,
+    "speedup": 2.76621
+  },
+  "sourceGuardSHA256": "39a37ee50c4e6315633fac0ee2e50404f945efc9120099dca685d78938034ec0",
+  "sourceOnly": true,
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4"
+}

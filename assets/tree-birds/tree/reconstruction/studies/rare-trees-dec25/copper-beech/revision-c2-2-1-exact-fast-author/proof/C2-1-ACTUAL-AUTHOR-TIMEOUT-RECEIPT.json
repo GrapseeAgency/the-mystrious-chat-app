@@ -1,0 +1,24 @@
+{
+  "actualAuthorReceiptExists": false,
+  "actualExitCode": 124,
+  "actualGuardHostAvailableBytesBefore": 9583542272,
+  "actualGuardNetworkIsolation": "mandatory child unprivileged seccomp; no fallback",
+  "actualGuardWallSeconds": 260.191,
+  "actualSceneOutputExists": false,
+  "closureSHA256": "c0b4c530c168982e5b43b22ed056b64e4ec992266525f9937de62bef62307ca9",
+  "guardAddressSpaceBytes": 2684354560,
+  "guardCPUCount": 2,
+  "guardFileCapBytes": 134217728,
+  "guardWallBudgetSeconds": 260,
+  "lastActualStage": {
+    "axes": 5048,
+    "stage": "wood",
+    "vertices": 221272
+  },
+  "originalGuardLogBytes": 1226,
+  "originalGuardLogSHA256PrivateOnly": "804d1c152593ee191958ca6896bc9604972ea4bd5003aeb5b4ff3fb3ea465e13",
+  "scope": "Author exceeded original wall time, not a verified geometry/shader error, memory failure or specific timed subroutine. Only last observed stage wood; no per-stage timing in old log. Raw private log retained, no path/env disclosure; new C2.2.1 separate implementation. No retry or cap change.",
+  "sourceEdition": "revision-c2-1-rootplate-phenology",
+  "sourceManifestSHA256": "ecd2c6554ddeba08f8cb6642b2e48fe68105d6a655f957df0c9d00bde5045552",
+  "stockBinarySHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4"
+}

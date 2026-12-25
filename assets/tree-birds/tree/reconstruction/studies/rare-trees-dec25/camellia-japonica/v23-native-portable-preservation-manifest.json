@@ -1,0 +1,50 @@
+{
+  "scope": "Exact safe author receipts and ordered raw parts of metadata-neutral master, full local byte and decoded equality; no native reopen or render",
+  "files": [
+    {
+      "file": "camellia-japonica/native-v23-root-ribs/native-source-receipt.json",
+      "bytes": 4746,
+      "sha256": "904d352db4a9b84200429f32305bcf75501d0d6a1bab37200dd0612d1591ea96"
+    },
+    {
+      "file": "camellia-japonica/native-v23-root-ribs/guard-receipt.json",
+      "bytes": 2224,
+      "sha256": "601188ad54c6595cfc2364f121dbef955888cecc7350e7509a853f79dd2e1286"
+    },
+    {
+      "file": "camellia-japonica/native-v23-root-ribs-clean/metadata-neutralization-receipt.json",
+      "bytes": 1199,
+      "sha256": "0a67fefdb419572ee334356308c70fc4d7c1ced073ee2a3c64f96a429fc328c2"
+    },
+    {
+      "file": "camellia-japonica/native-v23-root-ribs-clean-parts/Camellia-Japonica-Winter-Rose-v2.3-Root-Ribs.blend.part-001",
+      "bytes": 6291456,
+      "sha256": "0b077652711bb20292738203a38b339f63e2e717bef5f4c85dbf183d1fe80dd3"
+    },
+    {
+      "file": "camellia-japonica/native-v23-root-ribs-clean-parts/Camellia-Japonica-Winter-Rose-v2.3-Root-Ribs.blend.part-002",
+      "bytes": 6291456,
+      "sha256": "090de74869f784d851bd296fe462e1c1b728ee6f4632b41abb1828425df8032e"
+    },
+    {
+      "file": "camellia-japonica/native-v23-root-ribs-clean-parts/Camellia-Japonica-Winter-Rose-v2.3-Root-Ribs.blend.part-003",
+      "bytes": 6291456,
+      "sha256": "5a9985f86b007ddd37af5be67c0f61d2726fbbafcbafefc79dcd00a7830796e8"
+    },
+    {
+      "file": "camellia-japonica/native-v23-root-ribs-clean-parts/Camellia-Japonica-Winter-Rose-v2.3-Root-Ribs.blend.part-004",
+      "bytes": 6291456,
+      "sha256": "8f3b0263be229433fb2a07ce9afc19684102eec86b8507c85a822949017df8f3"
+    },
+    {
+      "file": "camellia-japonica/native-v23-root-ribs-clean-parts/Camellia-Japonica-Winter-Rose-v2.3-Root-Ribs.blend.part-005",
+      "bytes": 1718067,
+      "sha256": "ea0b58f174525d1a48bd8706aa76d7e93da50eec1ba5762a377e8a49daa4c928"
+    },
+    {
+      "file": "camellia-japonica/native-v23-root-ribs-clean-parts/scene-parts.manifest.json",
+      "bytes": 1787,
+      "sha256": "ae0685423d27aa243257ed5e81cd523b73aadbb8836d5f080b9302b46a20a345"
+    }
+  ]
+}
