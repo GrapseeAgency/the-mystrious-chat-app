@@ -1,0 +1,541 @@
+{
+  "actualObservedChromaticFractions": {
+    "green": 0.015691823899371068,
+    "warm": 0.7566981132075472,
+    "yellowToLime": 0.22761006289308175
+  },
+  "actualPriorNativeImageSHA256": "253b90a84d3b8c73c889c0bf83bc7823ae680afe44853a719c28323453bedc22",
+  "actualPriorNativeRGBRegionXYXY": [
+    30,
+    196,
+    335,
+    420
+  ],
+  "actualPriorNativeReceiptSHA256": "480fe6432a5def4caf4b33ce5bf6ce156df5553c398fd143720f300a51977085",
+  "actualSelectedChromaticPixelCount": 31800,
+  "actualUnchangedSourceMatureGroups": {
+    "adult leaf 0": {
+      "attachedRealModeledBlades": 2654,
+      "openBasisNominalAttachedAreaM2": 46.79433696458454,
+      "releasedRealModeledBlades": 0
+    },
+    "adult leaf 1": {
+      "attachedRealModeledBlades": 2375,
+      "openBasisNominalAttachedAreaM2": 32.923032355622624,
+      "releasedRealModeledBlades": 0
+    },
+    "adult leaf 2": {
+      "attachedRealModeledBlades": 2521,
+      "openBasisNominalAttachedAreaM2": 25.823469000616544,
+      "releasedRealModeledBlades": 0
+    },
+    "adult leaf 3": {
+      "attachedRealModeledBlades": 806,
+      "openBasisNominalAttachedAreaM2": 12.229044837824066,
+      "releasedRealModeledBlades": 0
+    }
+  },
+  "allOriginalOldMaterialFunctionsAndAuthorElseExact": true,
+  "kind": "actual previous native pixel evidence with source-only focused cultivar material correction; no new native or pixel claims",
+  "nativeOutputProduced": false,
+  "nativeStarted": false,
+  "newMaterialInterpolation": "Auto-clamped Bezier authored; numeric audit uses linear source knot interpolation only, not measured native output. Four unchanged physical cohorts, source gradient in age order and gated subtly darker green speckle. No new adult leaf, camera or illumination change.",
+  "parentJuvenileProofSHA256": "adb33cdf4c53370c3a759bbd423c76a7b5358400e328157d779c90240c878b48",
+  "parentSourceSHA256": "aab26b88d31aaaa4aeacdceb6f5ade8d6b2e641793ec7e33e571093b82928368",
+  "pigmentSourceSwatchesByGroupAndDate": {
+    "132": [
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 35.46,
+        "newIllustrativeLinearMidFleckSwatch": "b1823d",
+        "oldHueDegrees": 35.46,
+        "oldIllustrativeLinearSourceSwatch": "b1823d"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 35.57,
+        "newIllustrativeLinearMidFleckSwatch": "b1823d",
+        "oldHueDegrees": 35.57,
+        "oldIllustrativeLinearSourceSwatch": "b1823d"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 35.68,
+        "newIllustrativeLinearMidFleckSwatch": "b1823d",
+        "oldHueDegrees": 35.68,
+        "oldIllustrativeLinearSourceSwatch": "b1823d"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 35.79,
+        "newIllustrativeLinearMidFleckSwatch": "b0823d",
+        "oldHueDegrees": 35.79,
+        "oldIllustrativeLinearSourceSwatch": "b0823d"
+      }
+    ],
+    "282": [
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 29.56,
+        "newIllustrativeLinearMidFleckSwatch": "c68443",
+        "oldHueDegrees": 29.56,
+        "oldIllustrativeLinearSourceSwatch": "c68443"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 29.72,
+        "newIllustrativeLinearMidFleckSwatch": "c68443",
+        "oldHueDegrees": 29.72,
+        "oldIllustrativeLinearSourceSwatch": "c68443"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 29.88,
+        "newIllustrativeLinearMidFleckSwatch": "c58343",
+        "oldHueDegrees": 29.88,
+        "oldIllustrativeLinearSourceSwatch": "c58343"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 30.03,
+        "newIllustrativeLinearMidFleckSwatch": "c48342",
+        "oldHueDegrees": 30.03,
+        "oldIllustrativeLinearSourceSwatch": "c48342"
+      }
+    ],
+    "3": [
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 43.21,
+        "newIllustrativeLinearMidFleckSwatch": "9c8037",
+        "oldHueDegrees": 43.21,
+        "oldIllustrativeLinearSourceSwatch": "9c8037"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 43.22,
+        "newIllustrativeLinearMidFleckSwatch": "9c8037",
+        "oldHueDegrees": 43.22,
+        "oldIllustrativeLinearSourceSwatch": "9c8037"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 43.22,
+        "newIllustrativeLinearMidFleckSwatch": "9c8037",
+        "oldHueDegrees": 43.22,
+        "oldIllustrativeLinearSourceSwatch": "9c8037"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 43.22,
+        "newIllustrativeLinearMidFleckSwatch": "9c8037",
+        "oldHueDegrees": 43.22,
+        "oldIllustrativeLinearSourceSwatch": "9c8037"
+      }
+    ],
+    "347": [
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 27.61,
+        "newIllustrativeLinearMidFleckSwatch": "ce8445",
+        "oldHueDegrees": 27.61,
+        "oldIllustrativeLinearSourceSwatch": "ce8445"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 27.78,
+        "newIllustrativeLinearMidFleckSwatch": "ce8445",
+        "oldHueDegrees": 27.78,
+        "oldIllustrativeLinearSourceSwatch": "ce8445"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 27.95,
+        "newIllustrativeLinearMidFleckSwatch": "cd8445",
+        "oldHueDegrees": 27.95,
+        "oldIllustrativeLinearSourceSwatch": "cd8445"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 28.11,
+        "newIllustrativeLinearMidFleckSwatch": "cc8445",
+        "oldHueDegrees": 28.11,
+        "oldIllustrativeLinearSourceSwatch": "cc8445"
+      }
+    ],
+    "410": [
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 33.75,
+        "newIllustrativeLinearMidFleckSwatch": "c9914a",
+        "oldHueDegrees": 33.75,
+        "oldIllustrativeLinearSourceSwatch": "c9914a"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 30.71,
+        "newIllustrativeLinearMidFleckSwatch": "d48f47",
+        "oldHueDegrees": 30.71,
+        "oldIllustrativeLinearSourceSwatch": "d48f47"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 26.98,
+        "newIllustrativeLinearMidFleckSwatch": "d58747",
+        "oldHueDegrees": 26.98,
+        "oldIllustrativeLinearSourceSwatch": "d58747"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 26.48,
+        "newIllustrativeLinearMidFleckSwatch": "d48547",
+        "oldHueDegrees": 26.48,
+        "oldIllustrativeLinearSourceSwatch": "d48547"
+      }
+    ],
+    "430": [
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.5405405405405406,
+        "newHueDegrees": 46.71,
+        "newIllustrativeLinearMidFleckSwatch": "ccb050",
+        "oldHueDegrees": 44.44,
+        "oldIllustrativeLinearSourceSwatch": "bb9f4d"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.35135135135135137,
+        "newHueDegrees": 39.62,
+        "newIllustrativeLinearMidFleckSwatch": "d5a64a",
+        "oldHueDegrees": 38.53,
+        "oldIllustrativeLinearSourceSwatch": "d3a148"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.16216216216216217,
+        "newHueDegrees": 31.01,
+        "newIllustrativeLinearMidFleckSwatch": "d89349",
+        "oldHueDegrees": 30.64,
+        "oldIllustrativeLinearSourceSwatch": "d89249"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 27.01,
+        "newIllustrativeLinearMidFleckSwatch": "dc8c4b",
+        "oldHueDegrees": 27.01,
+        "oldIllustrativeLinearSourceSwatch": "dc8c4b"
+      }
+    ],
+    "450": [
+      {
+        "fleckMaximum": 0.15000000000000002,
+        "gate": 1.0,
+        "newHueDegrees": 70.41,
+        "newIllustrativeLinearMidFleckSwatch": "bacd61",
+        "oldHueDegrees": 54.92,
+        "oldIllustrativeLinearSourceSwatch": "a39b4d"
+      },
+      {
+        "fleckMaximum": 0.09578947368421054,
+        "gate": 0.8918918918918919,
+        "newHueDegrees": 58.12,
+        "newIllustrativeLinearMidFleckSwatch": "ceca5c",
+        "oldHueDegrees": 44.79,
+        "oldIllustrativeLinearSourceSwatch": "c9a849"
+      },
+      {
+        "fleckMaximum": 0.04421052631578948,
+        "gate": 0.7027027027027027,
+        "newHueDegrees": 44.82,
+        "newIllustrativeLinearMidFleckSwatch": "dbb953",
+        "oldHueDegrees": 34.29,
+        "oldIllustrativeLinearSourceSwatch": "d99c4a"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.5135135135135136,
+        "newHueDegrees": 33.94,
+        "newIllustrativeLinearMidFleckSwatch": "e2a24e",
+        "oldHueDegrees": 27.67,
+        "oldIllustrativeLinearSourceSwatch": "e5944f"
+      }
+    ],
+    "470": [
+      {
+        "fleckMaximum": 0.32681818181818184,
+        "gate": 1.0,
+        "newHueDegrees": 85.52,
+        "newIllustrativeLinearMidFleckSwatch": "9bc266",
+        "oldHueDegrees": 75.64,
+        "oldIllustrativeLinearSourceSwatch": "81944c"
+      },
+      {
+        "fleckMaximum": 0.28,
+        "gate": 1.0,
+        "newHueDegrees": 78.48,
+        "newIllustrativeLinearMidFleckSwatch": "afcd6a",
+        "oldHueDegrees": 52.19,
+        "oldIllustrativeLinearSourceSwatch": "b3a548"
+      },
+      {
+        "fleckMaximum": 0.21000000000000002,
+        "gate": 1.0,
+        "newHueDegrees": 67.08,
+        "newIllustrativeLinearMidFleckSwatch": "c2cf61",
+        "oldHueDegrees": 43.07,
+        "oldIllustrativeLinearSourceSwatch": "c8a346"
+      },
+      {
+        "fleckMaximum": 0.14,
+        "gate": 1.0,
+        "newHueDegrees": 54.37,
+        "newIllustrativeLinearMidFleckSwatch": "d6cb60",
+        "oldHueDegrees": 29.57,
+        "oldIllustrativeLinearSourceSwatch": "e2964d"
+      }
+    ],
+    "500": [
+      {
+        "fleckMaximum": 0.395,
+        "gate": 1.0,
+        "newHueDegrees": 89.0,
+        "newIllustrativeLinearMidFleckSwatch": "90bb63",
+        "oldHueDegrees": 86.88,
+        "oldIllustrativeLinearSourceSwatch": "6c8a46"
+      },
+      {
+        "fleckMaximum": 0.3790909090909091,
+        "gate": 1.0,
+        "newHueDegrees": 85.43,
+        "newIllustrativeLinearMidFleckSwatch": "9dc468",
+        "oldHueDegrees": 65.03,
+        "oldIllustrativeLinearSourceSwatch": "969d45"
+      },
+      {
+        "fleckMaximum": 0.36318181818181816,
+        "gate": 1.0,
+        "newHueDegrees": 77.73,
+        "newIllustrativeLinearMidFleckSwatch": "a9c760",
+        "oldHueDegrees": 56.47,
+        "oldIllustrativeLinearSourceSwatch": "ada743"
+      },
+      {
+        "fleckMaximum": 0.3472727272727273,
+        "gate": 1.0,
+        "newHueDegrees": 72.03,
+        "newIllustrativeLinearMidFleckSwatch": "b5ca62",
+        "oldHueDegrees": 34.2,
+        "oldIllustrativeLinearSourceSwatch": "d59949"
+      }
+    ],
+    "525": [
+      {
+        "fleckMaximum": 0.37032258064516127,
+        "gate": 1.0,
+        "newHueDegrees": 88.72,
+        "newIllustrativeLinearMidFleckSwatch": "8eb760",
+        "oldHueDegrees": 91.82,
+        "oldIllustrativeLinearSourceSwatch": "5f8240"
+      },
+      {
+        "fleckMaximum": 0.3951612903225806,
+        "gate": 1.0,
+        "newHueDegrees": 86.74,
+        "newIllustrativeLinearMidFleckSwatch": "97bf65",
+        "oldHueDegrees": 75.83,
+        "oldIllustrativeLinearSourceSwatch": "7f9542"
+      },
+      {
+        "fleckMaximum": 0.42,
+        "gate": 1.0,
+        "newHueDegrees": 81.05,
+        "newIllustrativeLinearMidFleckSwatch": "a0c35f",
+        "oldHueDegrees": 64.19,
+        "oldIllustrativeLinearSourceSwatch": "989f43"
+      },
+      {
+        "fleckMaximum": 0.40409090909090906,
+        "gate": 1.0,
+        "newHueDegrees": 76.32,
+        "newIllustrativeLinearMidFleckSwatch": "acc761",
+        "oldHueDegrees": 44.12,
+        "oldIllustrativeLinearSourceSwatch": "c2a24c"
+      }
+    ],
+    "550": [
+      {
+        "fleckMaximum": 0.20666666666666667,
+        "gate": 0.6666666666666667,
+        "newHueDegrees": 68.01,
+        "newIllustrativeLinearMidFleckSwatch": "9ba653",
+        "oldHueDegrees": 54.21,
+        "oldIllustrativeLinearSourceSwatch": "9a9246"
+      },
+      {
+        "fleckMaximum": 0.2970833333333333,
+        "gate": 0.9583333333333334,
+        "newHueDegrees": 81.37,
+        "newIllustrativeLinearMidFleckSwatch": "99b95f",
+        "oldHueDegrees": 60.3,
+        "oldIllustrativeLinearSourceSwatch": "969745"
+      },
+      {
+        "fleckMaximum": 0.33129032258064517,
+        "gate": 1.0,
+        "newHueDegrees": 80.58,
+        "newIllustrativeLinearMidFleckSwatch": "a0c15f",
+        "oldHueDegrees": 62.0,
+        "oldIllustrativeLinearSourceSwatch": "979a45"
+      },
+      {
+        "fleckMaximum": 0.35612903225806447,
+        "gate": 1.0,
+        "newHueDegrees": 79.53,
+        "newIllustrativeLinearMidFleckSwatch": "a7c863",
+        "oldHueDegrees": 55.78,
+        "oldIllustrativeLinearSourceSwatch": "afa94e"
+      }
+    ],
+    "582": [
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 40.04,
+        "newIllustrativeLinearMidFleckSwatch": "b9944a",
+        "oldHueDegrees": 40.04,
+        "oldIllustrativeLinearSourceSwatch": "b9944a"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 42.54,
+        "newIllustrativeLinearMidFleckSwatch": "b7974a",
+        "oldHueDegrees": 42.54,
+        "oldIllustrativeLinearSourceSwatch": "b7974a"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 45.1,
+        "newIllustrativeLinearMidFleckSwatch": "b59a4a",
+        "oldHueDegrees": 45.1,
+        "oldIllustrativeLinearSourceSwatch": "b59a4a"
+      },
+      {
+        "fleckMaximum": 0.06458333333333333,
+        "gate": 0.20833333333333337,
+        "newHueDegrees": 48.51,
+        "newIllustrativeLinearMidFleckSwatch": "b39f4c",
+        "oldHueDegrees": 47.15,
+        "oldIllustrativeLinearSourceSwatch": "b39d4b"
+      }
+    ],
+    "605": [
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 32.55,
+        "newIllustrativeLinearMidFleckSwatch": "be8949",
+        "oldHueDegrees": 32.55,
+        "oldIllustrativeLinearSourceSwatch": "be8949"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 34.55,
+        "newIllustrativeLinearMidFleckSwatch": "bd8c49",
+        "oldHueDegrees": 34.55,
+        "oldIllustrativeLinearSourceSwatch": "bd8c49"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 36.92,
+        "newIllustrativeLinearMidFleckSwatch": "bb8f49",
+        "oldHueDegrees": 36.92,
+        "oldIllustrativeLinearSourceSwatch": "bb8f49"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 39.34,
+        "newIllustrativeLinearMidFleckSwatch": "b9934a",
+        "oldHueDegrees": 39.34,
+        "oldIllustrativeLinearSourceSwatch": "b9934a"
+      }
+    ],
+    "651": [
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 33.33,
+        "newIllustrativeLinearMidFleckSwatch": "9a703d",
+        "oldHueDegrees": 33.33,
+        "oldIllustrativeLinearSourceSwatch": "9a703d"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 33.27,
+        "newIllustrativeLinearMidFleckSwatch": "9c723d",
+        "oldHueDegrees": 33.27,
+        "oldIllustrativeLinearSourceSwatch": "9c723d"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 33.19,
+        "newIllustrativeLinearMidFleckSwatch": "9f743e",
+        "oldHueDegrees": 33.19,
+        "oldIllustrativeLinearSourceSwatch": "9f743e"
+      },
+      {
+        "fleckMaximum": 0.0,
+        "gate": 0.0,
+        "newHueDegrees": 33.1,
+        "newIllustrativeLinearMidFleckSwatch": "a2763f",
+        "oldHueDegrees": 33.1,
+        "oldIllustrativeLinearSourceSwatch": "a2763f"
+      }
+    ]
+  },
+  "pixelSelectionLimits": "A chromatic canopy-region subset (HSV hue .055\u2013.43, S>.27,V>.12); excludes most sky but does not distinguish bark, surrounding vegetation or each leaf. Not semantic leaf segmentation or final predicted pixels.",
+  "priorGeometryAndSeasons": {
+    "parentIndependentSourceProofSHA256": "adb33cdf4c53370c3a759bbd423c76a7b5358400e328157d779c90240c878b48",
+    "preservedEverythingExceptAdultPigmentLayerAndEditionIdentity": true,
+    "sourceJuvenileAddedLeaves": 439
+  },
+  "references": [
+    {
+      "trait": "Breeder original description: golden-orange new growth, yellow to yellow-green, light green with lighter/darker speckles on old lamina; RHS 23B/6C/151D/139B and green 141B on yellow-green153A. Source hex are artist estimates, not measured RHS.",
+      "url": "https://patents.google.com/patent/USPP21451P3/en"
+    },
+    {
+      "trait": "Botanical garden records the same distinctive JN2 golden-orange to speckled lime-green foliage.",
+      "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?isprofile=0&letter=C&taxonid=257370"
+    }
+  ],
+  "sameAdult8356NativeSourceRowsAndAnatomy": true,
+  "unchangedGuardAndResourceIsolation": true
+}

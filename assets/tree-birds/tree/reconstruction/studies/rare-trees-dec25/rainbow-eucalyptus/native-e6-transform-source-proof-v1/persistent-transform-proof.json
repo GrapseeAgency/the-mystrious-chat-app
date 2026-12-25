@@ -1,0 +1,183 @@
+{
+  "actual_SDna_Object_struct_size": 1160,
+  "actual_all_6416_saved_Object_persistent_transform_records_exact": true,
+  "actual_all_saved_transform_floats_finite": true,
+  "actual_field_offsets": {
+    "*parent": [
+      320,
+      8,
+      "Object"
+    ],
+    "*proxy": [
+      336,
+      8,
+      "Object"
+    ],
+    "*proxy_from": [
+      352,
+      8,
+      "Object"
+    ],
+    "*proxy_group": [
+      344,
+      8,
+      "Object"
+    ],
+    "*track": [
+      328,
+      8,
+      "Object"
+    ],
+    "constinv[4][4]": [
+      812,
+      64,
+      "float"
+    ],
+    "dloc[3]": [
+      612,
+      12,
+      "float"
+    ],
+    "dquat[4]": [
+      700,
+      16,
+      "float"
+    ],
+    "drotAngle": [
+      744,
+      4,
+      "float"
+    ],
+    "drotAxis[3]": [
+      728,
+      12,
+      "float"
+    ],
+    "drot[3]": [
+      672,
+      12,
+      "float"
+    ],
+    "dscale[3]": [
+      648,
+      12,
+      "float"
+    ],
+    "dsize[3]": [
+      636,
+      12,
+      "float"
+    ],
+    "loc[3]": [
+      600,
+      12,
+      "float"
+    ],
+    "par1": [
+      244,
+      4,
+      "int"
+    ],
+    "par2": [
+      248,
+      4,
+      "int"
+    ],
+    "par3": [
+      252,
+      4,
+      "int"
+    ],
+    "parentinv[4][4]": [
+      748,
+      64,
+      "float"
+    ],
+    "parsubstr[64]": [
+      256,
+      64,
+      "char"
+    ],
+    "partype": [
+      242,
+      2,
+      "short"
+    ],
+    "protectflag": [
+      886,
+      2,
+      "short"
+    ],
+    "quat[4]": [
+      684,
+      16,
+      "float"
+    ],
+    "restrictflag": [
+      946,
+      2,
+      "short"
+    ],
+    "rotAngle": [
+      740,
+      4,
+      "float"
+    ],
+    "rotAxis[3]": [
+      716,
+      12,
+      "float"
+    ],
+    "rot[3]": [
+      660,
+      12,
+      "float"
+    ],
+    "rotmode": [
+      904,
+      2,
+      "short"
+    ],
+    "size[3]": [
+      624,
+      12,
+      "float"
+    ],
+    "trackflag": [
+      888,
+      2,
+      "short"
+    ],
+    "transflag": [
+      884,
+      2,
+      "short"
+    ],
+    "type": [
+      240,
+      2,
+      "short"
+    ],
+    "upflag": [
+      890,
+      2,
+      "short"
+    ]
+  },
+  "actual_saved_transform_differences": 0,
+  "actual_saved_transform_identical_ledger_sha256": "2ce21bd8d61ad53e12af5210b20a8c4da8d30f924646d68761418e60498fc65a",
+  "existing_E6_authored_sha256": "98c7c5ba537bc327183b8c3a075ce9b50cf2c94168c73083fe80e94f58d9fe3d",
+  "existing_E6_decoded": {
+    "object_count": 6416,
+    "raw_bytes": 104665620,
+    "raw_sha256": "404c38441135f55ee855cd59096dec8b5a8e53bbc56bfb7459ae696907886795"
+  },
+  "matrix_local_is_not_persisted_SDna_Object_field": true,
+  "old_E5_clean_sha256": "0c6daa5bc3f60a8eff2957e05973f47450bc8a6f7a797afb308f475381e63f7e",
+  "old_E5_decoded": {
+    "object_count": 6416,
+    "raw_bytes": 97615982,
+    "raw_sha256": "5fb69d4e6f8414bbf47f0fd98324312547ff8490940a4dbe8b1d8641db3d9bc9"
+  },
+  "scope": "Exact saved Object SDNA source transform proof, not native evaluation acceptance; no source write."
+}
