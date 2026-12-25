@@ -1,0 +1,45 @@
+{
+  "schema": "anuxeve.rare-tree.grounded-meadow-source-math.v1",
+  "source": {
+    "bytes": 5216,
+    "sha256": "e93d0fb9b8f5f6d4f583178bc1dbd5289ecc6dc681e0101cb425641f42c7ebb5"
+  },
+  "actual_observation": {
+    "previous_sweetgum_f1_sha256": "343d46bc31e7224302e93ef48eba22314ed9643d823e9a0daa3526c49375993b",
+    "previous_sweetgum_f81_sha256": "73eb394b59c384813aad6f298d0e040615ed873921100ded6826f9a8680fbf4c",
+    "evidence": "Actual previous native V3 nursery and juvenile frames show angular five-vertex/2-face foreground blades. The old grass geometry is protected unchanged in the V4.1 and V5.2 authored scenes; neither new macro had a successful optical result in this source pass."
+  },
+  "preservation": {
+    "sweetgum": {
+      "exact_sites": 11496,
+      "near_curved_blades": 2029,
+      "far_vertices_exact": 47335,
+      "far_f64_sha256": "b9358f60f4f944d54ec3a444765acb97b7b15ffee62418c718db245b8440a9f3",
+      "vertices": 91973,
+      "faces": 47340
+    },
+    "ginkgo": {
+      "exact_sites": 11472,
+      "near_curved_blades": 2058,
+      "far_vertices_exact": 47070,
+      "far_f64_sha256": "badba7187e055685585758a6c43bb7ef9c29e81e4410fd7652be3967e11a3341",
+      "vertices": 92346,
+      "faces": 47640
+    }
+  },
+  "ginkgo_grounded_contact": {
+    "native_master_sha256": "22d1905496626235c58967fcb3e1582d29732ce4e187022d34f5871eba69f2b0",
+    "grounded_source_proof_sha256": "f8e6dd4c1e1bc5a174e7ea9da2ea577bbaebac71449e9b472e88e2b726dc6109",
+    "native_key_count": 20,
+    "actual_source_key_hash_matches": 20,
+    "sampled_linear_midpoints": 19,
+    "root_basal_triangles": 3736,
+    "covered_at_first_key": 0,
+    "affected_near_blade_origins_union": 120,
+    "covered_at_adult_key": 106,
+    "affected_near_blade_vertices": 2640,
+    "contact_end_age_f64_sha256": "b66523b7ee16cb16f39f36c7d14d2649ab228bbacdd6530b9ce5cc8d35536590"
+  },
+  "sweetgum_grounded_contact": "Pure exact native grounded root-bank source replay not yet run for Sweetgum. Site and far vertex equality independently checked. Future actual author must bind all 20 saved native key hashes and test actual root-contact ages before any save.",
+  "limit": "No new Blender work, no graded beauty pixels from this change, no guarantee of continuous swept-volume contact between sampled positions, no proof of real photometric wind. The prior authored native masters remain untouched. New actual derivative and optical comparison require separately coordinated bounded native slot."
+}

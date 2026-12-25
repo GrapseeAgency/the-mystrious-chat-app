@@ -1,0 +1,22 @@
+{
+  "phase": "keys",
+  "native_master_sha256": "1bcf2534e417d1e4ac2075964548362deed63402fd801a970e63cfb85b8d91eb",
+  "native_author_sha256": "f3db85a35eed432a3cafd66c814d1d17f86523b0de605353dc1c795f77b42e8e",
+  "neutral_identity_sha256": "3881a3e0282bfc99b2eb2abfabc853c3d64e3e01091851c735f5959c64f2aafb",
+  "exact_pure_recipe_sha256": "35bb3618ff67414ee7f360b8ef86c33091c00d2e18e4c8d7bcc401a98e860d7b",
+  "exact_transform_archive_sha256": "92b3945a8f82474f5187d6588b6fa3a02508ec5be76fea6227a98fa5aace019b",
+  "exact_prior_v3_key_archive_sha256": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849",
+  "native_stock": "4.3.2",
+  "camera_native_action_sha256": "b453ee755c3f10fee1b7e2466aeb6d9c606587a8d092da0f00fe2faf05ce4f6b",
+  "source_object_count": 9914,
+  "native_wood_axes": 802,
+  "original_absolute_wood_key_count": 31427,
+  "actual_new_transform_axes": 795,
+  "actual_native_organ_parents": 9092,
+  "scope": "Independent stock readback of actual new provisional Jac V3.1 retained wood keys and native action support transforms. Hidden FCurve state is evaluated at exact native date; excluded source actors must be genuinely zero world size, never compare stale viewport matrices. All actually visible native actor matrices and selected forced hidden sentinels independently checked. Pure whole-frame/midpoint checks separate. No source save, render, photoreal or full collision claim.",
+  "actual_all_31427_reopened_stored_wood_key_payloads_byte_equal": true,
+  "actual_transform_action_knots": 84161,
+  "actual_organ_local_location_knots": 1500180,
+  "actual_local_organ_source_station_max_residual_m": 4.88375209284919e-07,
+  "actual_premature_visibility_gate_count": 1355
+}

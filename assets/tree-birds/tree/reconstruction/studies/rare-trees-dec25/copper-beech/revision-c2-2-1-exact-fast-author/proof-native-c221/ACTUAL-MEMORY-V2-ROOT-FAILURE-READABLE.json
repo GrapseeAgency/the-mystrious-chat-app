@@ -1,0 +1,10 @@
+{
+  "actual_exit": 19,
+  "actual_native_issue": "OpenImageDenoise error: out of memory",
+  "actual_png_exists": false,
+  "actual_wall_seconds": 42.815,
+  "exact_local_failure_log_sha256": "23151e1c1323c6f4a874684b2989ba0d4e55f64113c9489a883bc6d12c4d0676",
+  "native_attempt": "Distinct same-quality memory-specific f282 root source; exact prior native inspect held",
+  "no_retry_or_cap_or_quality_change": true,
+  "original_and_separate_failure_retained": true
+}

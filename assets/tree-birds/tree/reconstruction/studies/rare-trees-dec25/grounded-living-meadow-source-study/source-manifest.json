@@ -1,0 +1,65 @@
+{
+  "schema": "anuxeve.rare-tree.grounded-living-meadow-source-closure.v1",
+  "status": "Source-only additive near-ground anatomy: both prior actual native masters remain immutable; new derivative not authored or optically accepted.",
+  "native_predecessors": {
+    "ginkgo": {
+      "edition": "native-v5.2",
+      "sha256": "22d1905496626235c58967fcb3e1582d29732ce4e187022d34f5871eba69f2b0",
+      "reopen_readback_sha256": "149d8338a16c3f781997af42ab4041a3c849b141a343c161d88beefb8f8c3e45",
+      "reopen_guard_sha256": "dc1b16240fe17616f7c81c1deb8515f5399eade2d8f8707972d7aa2606aaf35a",
+      "future_name": "Autumn-Gold-Ginkgo-Grounded-Living-Meadow-v5.3.blend"
+    },
+    "sweetgum": {
+      "edition": "native-v4.1",
+      "sha256": "179f29f741e117659e6870cca0391c50865b8a544d9a028fe1a4db0c24cc66ac",
+      "reopen_readback_sha256": "cd27bdb71acc8cd58a91114721bd5dd2a51b566076d73a9d7e1bc3cf8d71e137",
+      "reopen_guard_sha256": "af1fd57c06d0fb5b9530ccfab9051efbb14829bde5fabd4259a62881af622531",
+      "future_name": "American-Sweetgum-Grounded-Living-Meadow-v4.2.blend"
+    }
+  },
+  "files": {
+    "grounded_meadow_contact.py": {
+      "bytes": 5216,
+      "sha256": "e93d0fb9b8f5f6d4f583178bc1dbd5289ecc6dc681e0101cb425641f42c7ebb5"
+    },
+    "grounded_meadow_native_operation.py": {
+      "bytes": 8530,
+      "sha256": "d227b486d7ecb133673a4495c264dab3fff11fe473ea37c28cf6390a0eebb07a"
+    },
+    "grounded_meadow_native_author_reopen.py": {
+      "bytes": 9443,
+      "sha256": "1a93bcd2e32586eea35ab06d9dcc4ebf7d58577dc512f7b28e43e18ced62464a"
+    },
+    "Grounded-Meadow-Source-Proof.json": {
+      "bytes": 2485,
+      "sha256": "c49ab9c21219d89a9514b6d110384fb1698a82f94c2bcd7a7ad89d0ef4668f00"
+    }
+  },
+  "external_existing_source_pins": {
+    "ground_cambial_detail.py": {
+      "bytes": 6096,
+      "sha256": "fd0016dbcec1fb2e0f52734481e60792d4be83c409ece6d408d2fb9d9eafc182"
+    },
+    "author_grounded_cambial.py": {
+      "bytes": 13813,
+      "sha256": "18050f775c89739cbf81554f6805d085a1ebd156c310e99d97842ba96089e999"
+    },
+    "grounded_root_relief.py": {
+      "bytes": 10653,
+      "sha256": "7dae240604da880ae041bf734400be7e90e8c427ec8c59afcb54a16d8361bf21"
+    },
+    "grounded_bark.py": {
+      "bytes": 9867,
+      "sha256": "3165cb306535a35afc29c6e187a5b6a5f30b97caf7527ca63d391de99efdf3bc"
+    },
+    "ginkgo_original_source_manifest": {
+      "bytes": 3301,
+      "sha256": "ffe48e8464b57645251ad246c9a33cc7aa6c69b4d747c2e0c2e42da0c32aa71d"
+    },
+    "sweetgum_original_source_manifest": {
+      "bytes": 3051,
+      "sha256": "c0b080f1e27f3cd13c918ee83d364c0c0ef6d1ff0257d2155270210d615f3555"
+    }
+  },
+  "scope": "Future guard must independently pin all actual source files and inputs, use same authorized two-CPU 2368 MiB RSS, 5/6 GiB AS, 210/135 s wall bounds, no network, fresh output and no native launch on this source-only checkpoint. Actual complete previous tree anatomy/organ/camera/clock state remains protected. Exact Sweetgum contact bank and both new native renders not yet measured. No opaque source binary transfer or app claim."
+}

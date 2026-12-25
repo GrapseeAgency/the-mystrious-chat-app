@@ -1,0 +1,345 @@
+{
+  "actual_side_grafts": 30,
+  "actual_welds": 257,
+  "all_65_original_leader_welds": true,
+  "all_6_original_redirect_grafts": true,
+  "native_bytes": 14115612,
+  "native_sha256": "022dd04b84542f162e585c230ed701800a3e3f1e890415ec563d4f8a83e35dce",
+  "new_faces": 49510,
+  "new_ground_material": "Acer palmatum V8 \u00b7 organic moist shaded loam",
+  "new_root_final_ring": [
+    52828,
+    52829,
+    52830,
+    52831,
+    52832,
+    52833,
+    52834,
+    52835,
+    52836,
+    52837,
+    52838,
+    52839,
+    52840,
+    52841,
+    52842,
+    52843,
+    52844,
+    52845,
+    52846,
+    52847,
+    52848,
+    52849,
+    52850,
+    52851,
+    52852,
+    52853,
+    52854,
+    52855,
+    52856,
+    52857,
+    52858,
+    52859,
+    52860,
+    52861,
+    52862,
+    52863,
+    52864,
+    52865,
+    52866,
+    52867,
+    52868,
+    52869,
+    52870,
+    52871,
+    52872,
+    52873,
+    52874,
+    52875,
+    52876,
+    52877,
+    52878,
+    52879,
+    52880,
+    52881,
+    52882,
+    52883,
+    52884,
+    52885,
+    52886,
+    52887,
+    52888,
+    52889,
+    52890,
+    52891
+  ],
+  "new_root_shared_bottom_rim": [
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+  ],
+  "new_skin_pose_rows": [
+    {
+      "name": "Basis",
+      "sha256": "cb2f1315813a6d76e1f0b12734e498471bb6f3e829091e6d748ee1e66b50ad73"
+    },
+    {
+      "name": "Authored pose 020",
+      "sha256": "c39a827ab140d23c4e26207e5ab806c0f6197712cb675ca0dae3249f6a7c4922"
+    },
+    {
+      "name": "Authored pose 040",
+      "sha256": "ece5e5c2f9ba6a0fd2986731cbbe6aebc9f133fd1dbc29f5740a83f433abb770"
+    },
+    {
+      "name": "Authored pose 064",
+      "sha256": "a71aed545eba7f5159a5f4467f6bc9f871b3c89257813401acfaea83114274df"
+    },
+    {
+      "name": "Authored pose 088",
+      "sha256": "fe92787a2be9d42fedde9c890694773d031d31cc3ded0590074552073dc77075"
+    },
+    {
+      "name": "Authored pose 112",
+      "sha256": "4f1f6a4925979817c7c7facde7095ae8e3f5f106b7dc0a32201fcab2256342be"
+    },
+    {
+      "name": "Authored pose 140",
+      "sha256": "b5c2e4d3ec4874324c2aa91fd27c18ccd3d00a98d1b3970fa22e1e1226f0d57c"
+    },
+    {
+      "name": "Authored pose 168",
+      "sha256": "9e9ce99fe85e082e83529452890bdae318198dba9107143a809a0010444c9ccd"
+    },
+    {
+      "name": "Authored pose 196",
+      "sha256": "f91f3e6be0fb7bb1d4bddaf1cc761029a4bce87485ec0c02ec6b07323a3ce618"
+    },
+    {
+      "name": "Authored pose 224",
+      "sha256": "f4677dbf2b99e72b8021cc97f6eb6accd2be9bd97cde9d5692537ecade8e73ca"
+    },
+    {
+      "name": "Authored pose 250",
+      "sha256": "2f4b0feaa7e3617c143cd87454857958af1e9bd784816096566b9746f9e7afed"
+    },
+    {
+      "name": "Authored pose 280",
+      "sha256": "512efa9e8eb51fd74c0a1cc748fd3b643f341b0c3dc87b05e882767cd1735ccf"
+    },
+    {
+      "name": "Authored pose 312",
+      "sha256": "a66a1636c41f8ac95160206677598a31dbc0c184e33cb42bac21a1fc6e59dc68"
+    },
+    {
+      "name": "Authored pose 340",
+      "sha256": "28b657ff8c4f088d6edac3abff5f62d8478e28380fc66625e684fe1ed9a69105"
+    },
+    {
+      "name": "Authored pose 366",
+      "sha256": "08d2ab8a4feb56b96edb94dd67bb5a7248a02dcd4384c2e1ece0a4de00536f23"
+    }
+  ],
+  "new_skin_pose_sha256": "7a4db6c15b4218e1232e31fdf63f75c6569036c57511a43ced13763a1be5740c",
+  "new_skin_topology_sha256": "61ac4c7f6aaba59f3da9622e9b148b215b07f56d4b08b4661843d33538248126",
+  "new_stored_material_field_sha256": "cb1df32e03965215c1a4fc99990df94ce42d7efd32f2afac5eb2975fa5f5a928",
+  "new_vertices": 52893,
+  "old_ground_material_retained": "Quiet orchard: moss, gold loam and soft lawn",
+  "old_root_action_sha256": "57b169b99ece52e78eda32149f80a10b0f40ae42162f4cb98ea1a1993bbb86bc",
+  "old_wood_action_sha256": "5f9c146ef62b61fd91c89c84590b3eaaf53d3fa92df5c9888180701dba46e5ee",
+  "old_wood_pose_sha256": "cb6539c03d97f8a356736beba40f7e6ad01e7cdfd8931ed1e15a21847355623f",
+  "original_1040_axis_ancestry_sha256": "ca5b5301cfac406678968454088f6216a4425446095128c2021afe662ebc14e0",
+  "original_60_appended_face_rows_sha256": "986f115613730a71f314146966bb6a064e31216266115162320db02be7f76489",
+  "original_60_appended_pose_sha256": "4c05a2fde8aa35012905d7fa393af5262efa74a8f2932ca00a5c9b8398a112f2",
+  "original_camera_marker_sha256": "a0f9b23e54549094ff2e4d37cb007ca6a97d00b4ee182dc907d13a4833aacd09",
+  "original_f88_failed_support_rings_corrected": [
+    {
+      "actual_seat_delta_m": 0.0,
+      "child": 195,
+      "exact_original_two_support_rings": true,
+      "existing_parent": 18,
+      "frame": 88,
+      "source_interpolated_ring": 2.58
+    },
+    {
+      "actual_seat_delta_m": 0.0,
+      "child": 88,
+      "exact_original_two_support_rings": true,
+      "existing_parent": 18,
+      "frame": 88,
+      "source_interpolated_ring": 2.58
+    }
+  ],
+  "original_leaf_stations_and_pose_sha256": "39cd8504e5523a629972ba21eed8f2e5938ed8f0545bbb77225187f094dee722",
+  "original_root_plate_old_hidden": "Revised planted radial roots \u00b7 same f74 compass",
+  "root_age_pose_observations": [
+    {
+      "actual_all_stored_support_delta_m": 0.0,
+      "actual_root_shoulder_above_grade_m": 0.0,
+      "actual_root_tip_above_grade_bound_m": -0.0020000000000000018,
+      "max_active_first_support_delta_m": 0.0,
+      "smoothed_neighborhoods": 0,
+      "source_frame": 1,
+      "stored_pose_name": "Basis"
+    },
+    {
+      "actual_all_stored_support_delta_m": 0.0,
+      "actual_root_shoulder_above_grade_m": 0.0,
+      "actual_root_tip_above_grade_bound_m": -0.0019999999999999983,
+      "max_active_first_support_delta_m": 0.0,
+      "smoothed_neighborhoods": 8,
+      "source_frame": 20,
+      "stored_pose_name": "Authored pose 020"
+    },
+    {
+      "actual_all_stored_support_delta_m": 0.0,
+      "actual_root_shoulder_above_grade_m": 0.0,
+      "actual_root_tip_above_grade_bound_m": -0.0020043023337681307,
+      "max_active_first_support_delta_m": 0.0,
+      "smoothed_neighborhoods": 92,
+      "source_frame": 40,
+      "stored_pose_name": "Authored pose 040"
+    },
+    {
+      "actual_all_stored_support_delta_m": 0.0,
+      "actual_root_shoulder_above_grade_m": 0.0,
+      "actual_root_tip_above_grade_bound_m": -0.002048830305296595,
+      "max_active_first_support_delta_m": 0.0,
+      "smoothed_neighborhoods": 200,
+      "source_frame": 64,
+      "stored_pose_name": "Authored pose 064"
+    },
+    {
+      "actual_all_stored_support_delta_m": 0.0,
+      "actual_root_shoulder_above_grade_m": 0.0,
+      "actual_root_tip_above_grade_bound_m": -0.002191774538191183,
+      "max_active_first_support_delta_m": 1.3877787807814457e-17,
+      "smoothed_neighborhoods": 308,
+      "source_frame": 88,
+      "stored_pose_name": "Authored pose 088"
+    },
+    {
+      "actual_all_stored_support_delta_m": 0.0,
+      "actual_root_shoulder_above_grade_m": 0.0002559402475142171,
+      "actual_root_tip_above_grade_bound_m": -0.0025248082683153317,
+      "max_active_first_support_delta_m": 0.0,
+      "smoothed_neighborhoods": 464,
+      "source_frame": 112,
+      "stored_pose_name": "Authored pose 112"
+    },
+    {
+      "actual_all_stored_support_delta_m": 0.0,
+      "actual_root_shoulder_above_grade_m": 0.0012252264303864065,
+      "actual_root_tip_above_grade_bound_m": -0.003331305737507135,
+      "max_active_first_support_delta_m": 5.551115123125783e-17,
+      "smoothed_neighborhoods": 640,
+      "source_frame": 140,
+      "stored_pose_name": "Authored pose 140"
+    },
+    {
+      "actual_all_stored_support_delta_m": 0.0,
+      "actual_root_shoulder_above_grade_m": 0.0030501581388425424,
+      "actual_root_tip_above_grade_bound_m": -0.004847126179058806,
+      "max_active_first_support_delta_m": 0.0,
+      "smoothed_neighborhoods": 784,
+      "source_frame": 168,
+      "stored_pose_name": "Authored pose 168"
+    },
+    {
+      "actual_all_stored_support_delta_m": 0.0,
+      "actual_root_shoulder_above_grade_m": 0.006091720658183222,
+      "actual_root_tip_above_grade_bound_m": -0.007372170119888742,
+      "max_active_first_support_delta_m": 5.551115123125783e-17,
+      "smoothed_neighborhoods": 888,
+      "source_frame": 196,
+      "stored_pose_name": "Authored pose 196"
+    },
+    {
+      "actual_all_stored_support_delta_m": 0.0,
+      "actual_root_shoulder_above_grade_m": 0.010657615267772754,
+      "actual_root_tip_above_grade_bound_m": -0.011162269035008205,
+      "max_active_first_support_delta_m": 0.0,
+      "smoothed_neighborhoods": 936,
+      "source_frame": 224,
+      "stored_pose_name": "Authored pose 224"
+    },
+    {
+      "actual_all_stored_support_delta_m": 0.0,
+      "actual_root_shoulder_above_grade_m": 0.016372398429307072,
+      "actual_root_tip_above_grade_bound_m": -0.015906968174004686,
+      "max_active_first_support_delta_m": 0.0,
+      "smoothed_neighborhoods": 956,
+      "source_frame": 250,
+      "stored_pose_name": "Authored pose 250"
+    },
+    {
+      "actual_all_stored_support_delta_m": 0.0,
+      "actual_root_shoulder_above_grade_m": 0.024498925265112097,
+      "actual_root_tip_above_grade_bound_m": -0.022656484544715652,
+      "max_active_first_support_delta_m": 5.551115123125783e-17,
+      "smoothed_neighborhoods": 984,
+      "source_frame": 280,
+      "stored_pose_name": "Authored pose 280"
+    },
+    {
+      "actual_all_stored_support_delta_m": 0.0,
+      "actual_root_shoulder_above_grade_m": 0.03401774720898569,
+      "actual_root_tip_above_grade_bound_m": -0.03056527021501571,
+      "max_active_first_support_delta_m": 0.0,
+      "smoothed_neighborhoods": 1012,
+      "source_frame": 312,
+      "stored_pose_name": "Authored pose 312"
+    },
+    {
+      "actual_all_stored_support_delta_m": 4.967053768289986e-09,
+      "actual_root_shoulder_above_grade_m": 0.04157658581886802,
+      "actual_root_tip_above_grade_bound_m": -0.03684602700771419,
+      "max_active_first_support_delta_m": 0.0,
+      "smoothed_neighborhoods": 1028,
+      "source_frame": 340,
+      "stored_pose_name": "Authored pose 340"
+    },
+    {
+      "actual_all_stored_support_delta_m": 0.0,
+      "actual_root_shoulder_above_grade_m": 0.04334678139602094,
+      "actual_root_tip_above_grade_bound_m": -0.038316562610618554,
+      "max_active_first_support_delta_m": 0.0,
+      "smoothed_neighborhoods": 1028,
+      "source_frame": 366,
+      "stored_pose_name": "Authored pose 366"
+    }
+  ],
+  "root_source_directions": [
+    [
+      -2.938547071572647,
+      0.025154814739063266
+    ],
+    [
+      -1.4440373061390104,
+      0.04428230217471488
+    ],
+    [
+      -0.4231320960089417,
+      0.011710034110776365
+    ],
+    [
+      0.8513665668477967,
+      0.027891737551934682
+    ],
+    [
+      2.377675640245094,
+      0.04213716402993107
+    ]
+  ],
+  "same_native_wind_node": "Natural common stem/leaf wind",
+  "scope": "V8.1 true shared cambial skin; actual f88 supporting rings preserved, native candidate only.",
+  "source_V7_native_proof_sha256": "34f240e0c6cbb13aeddb3949a17482ceeb707ad4d23000d947de58805c6a7d90",
+  "source_V7_sha256": "89d3d3ddeb3754b34eb299332d73e14178a568d82090f9338d1acb8cdd822e96",
+  "unchanged_original_terrain_faces_sha256": "cdc70619238d809ccaaeeb159b17eb0a00a19ec033cf1e1cf02882597cdeabb3",
+  "unchanged_original_terrain_positions_sha256": "49c43a3c17a0a20581534e1e06aceaba36c7ceaf13e23d56494e8e60970e9f33"
+}

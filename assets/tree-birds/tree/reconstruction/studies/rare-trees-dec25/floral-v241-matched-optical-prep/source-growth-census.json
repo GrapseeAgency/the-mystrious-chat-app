@@ -1,0 +1,391 @@
+{
+  "scope": "Exact V241 unchanged V23 major growth/site/pioneer source schedule only. Gap measures arc to highest scaled pioneer cohort; ignores tiny separate meristem and V241 lower juvenile shoots. Not a native geometry/leaf visibility or pixel measurement.",
+  "species": [
+    {
+      "species": "camellia-japonica",
+      "lower_primary_fork_axis": 7,
+      "lower_primary_fork_source_station": 0.19393590611161576,
+      "lower_primary_fork_source_born": 94,
+      "lower_primary_fork_source_full": 141,
+      "lower_primary_fork_source_seat_m": [
+        0.11293329307597738,
+        0.09987051071139466,
+        0.9277143324039796
+      ],
+      "oldest_juvenile_surface_seat": 2159,
+      "oldest_juvenile_source_station": 0.045000000000000005,
+      "oldest_juvenile_source_birth": 33,
+      "source_frames": [
+        {
+          "source_frame": 1,
+          "leader_length_fraction": 0.017,
+          "live_source_leader_tip_m": [
+            0.011587674675473158,
+            0.010228471072504887,
+            0.08095316147413004
+          ],
+          "highest_pioneer_station_scale_above_045": null,
+          "source_arc_gap_to_tip_m": null,
+          "highest_pioneer_station_scale_above_005": null,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": null,
+          "source_active_pioneer_cohorts": 0,
+          "source_active_terminal_cohorts": 0,
+          "leader_source_pioneer_count_reached": 0
+        },
+        {
+          "source_frame": 85,
+          "leader_length_fraction": 0.185,
+          "live_source_leader_tip_m": [
+            0.10867736721966365,
+            0.09737390834318313,
+            0.8846756713170576
+          ],
+          "highest_pioneer_station_scale_above_045": null,
+          "source_arc_gap_to_tip_m": null,
+          "highest_pioneer_station_scale_above_005": null,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": null,
+          "source_active_pioneer_cohorts": 0,
+          "source_active_terminal_cohorts": 0,
+          "leader_source_pioneer_count_reached": 0
+        },
+        {
+          "source_frame": 140,
+          "leader_length_fraction": 0.465,
+          "live_source_leader_tip_m": [
+            0.19731222383767874,
+            0.03176021989784554,
+            2.235184400987204
+          ],
+          "highest_pioneer_station_scale_above_045": 0.395,
+          "source_arc_gap_to_tip_m": 0.33935782980280954,
+          "highest_pioneer_station_scale_above_005": 0.435,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": 0.1454390699154899,
+          "source_active_pioneer_cohorts": 13,
+          "source_active_terminal_cohorts": 0,
+          "leader_source_pioneer_count_reached": 5
+        },
+        {
+          "source_frame": 180,
+          "leader_length_fraction": 0.6861015020482477,
+          "live_source_leader_tip_m": [
+            0.09823479054858997,
+            -0.0627222704178397,
+            3.2968734503328387
+          ],
+          "highest_pioneer_station_scale_above_045": 0.555,
+          "source_arc_gap_to_tip_m": 0.6355760174140274,
+          "highest_pioneer_station_scale_above_005": 0.635,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": 0.24773849763938807,
+          "source_active_pioneer_cohorts": 315,
+          "source_active_terminal_cohorts": 55,
+          "leader_source_pioneer_count_reached": 11
+        },
+        {
+          "source_frame": 205,
+          "leader_length_fraction": 0.795,
+          "live_source_leader_tip_m": [
+            0.018504389405746086,
+            -0.12163616127762004,
+            3.8153425580196663
+          ],
+          "highest_pioneer_station_scale_above_045": 0.715,
+          "source_arc_gap_to_tip_m": 0.38783751977463976,
+          "highest_pioneer_station_scale_above_005": 0.755,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": 0.19391875988731988,
+          "source_active_pioneer_cohorts": 616,
+          "source_active_terminal_cohorts": 407,
+          "leader_source_pioneer_count_reached": 14
+        },
+        {
+          "source_frame": 258,
+          "leader_length_fraction": 1.0,
+          "live_source_leader_tip_m": [
+            0.04911705706621574,
+            -0.19571277634917136,
+            4.8
+          ],
+          "highest_pioneer_station_scale_above_045": 0.955,
+          "source_arc_gap_to_tip_m": 0.21815860487323488,
+          "highest_pioneer_station_scale_above_005": 0.955,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": 0.21815860487323488,
+          "source_active_pioneer_cohorts": 735,
+          "source_active_terminal_cohorts": 1216,
+          "leader_source_pioneer_count_reached": 18
+        },
+        {
+          "source_frame": 365,
+          "leader_length_fraction": 1.0,
+          "live_source_leader_tip_m": [
+            0.04911705706621574,
+            -0.19571277634917136,
+            4.8
+          ],
+          "highest_pioneer_station_scale_above_045": null,
+          "source_arc_gap_to_tip_m": null,
+          "highest_pioneer_station_scale_above_005": null,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": null,
+          "source_active_pioneer_cohorts": 0,
+          "source_active_terminal_cohorts": 2160,
+          "leader_source_pioneer_count_reached": 18
+        },
+        {
+          "source_frame": 390,
+          "leader_length_fraction": 1.0,
+          "live_source_leader_tip_m": [
+            0.04911705706621574,
+            -0.19571277634917136,
+            4.8
+          ],
+          "highest_pioneer_station_scale_above_045": null,
+          "source_arc_gap_to_tip_m": null,
+          "highest_pioneer_station_scale_above_005": null,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": null,
+          "source_active_pioneer_cohorts": 0,
+          "source_active_terminal_cohorts": 2160,
+          "leader_source_pioneer_count_reached": 18
+        },
+        {
+          "source_frame": 533,
+          "leader_length_fraction": 1.0,
+          "live_source_leader_tip_m": [
+            0.04911705706621574,
+            -0.19571277634917136,
+            4.8
+          ],
+          "highest_pioneer_station_scale_above_045": null,
+          "source_arc_gap_to_tip_m": null,
+          "highest_pioneer_station_scale_above_005": null,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": null,
+          "source_active_pioneer_cohorts": 0,
+          "source_active_terminal_cohorts": 2160,
+          "leader_source_pioneer_count_reached": 18
+        },
+        {
+          "source_frame": 648,
+          "leader_length_fraction": 1.0,
+          "live_source_leader_tip_m": [
+            0.04911705706621574,
+            -0.19571277634917136,
+            4.8
+          ],
+          "highest_pioneer_station_scale_above_045": null,
+          "source_arc_gap_to_tip_m": null,
+          "highest_pioneer_station_scale_above_005": null,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": null,
+          "source_active_pioneer_cohorts": 0,
+          "source_active_terminal_cohorts": 2160,
+          "leader_source_pioneer_count_reached": 18
+        },
+        {
+          "source_frame": 720,
+          "leader_length_fraction": 1.0,
+          "live_source_leader_tip_m": [
+            0.04911705706621574,
+            -0.19571277634917136,
+            4.8
+          ],
+          "highest_pioneer_station_scale_above_045": null,
+          "source_arc_gap_to_tip_m": null,
+          "highest_pioneer_station_scale_above_005": null,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": null,
+          "source_active_pioneer_cohorts": 0,
+          "source_active_terminal_cohorts": 2160,
+          "leader_source_pioneer_count_reached": 18
+        }
+      ]
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "lower_primary_fork_axis": 8,
+      "lower_primary_fork_source_station": 0.2684557127170433,
+      "lower_primary_fork_source_born": 108,
+      "lower_primary_fork_source_full": 154,
+      "lower_primary_fork_source_seat_m": [
+        0.22494454728841073,
+        0.16463228188948226,
+        1.9846255858423638
+      ],
+      "oldest_juvenile_surface_seat": 2286,
+      "oldest_juvenile_source_station": 0.045000000000000005,
+      "oldest_juvenile_source_birth": 33,
+      "source_frames": [
+        {
+          "source_frame": 1,
+          "leader_length_fraction": 0.017,
+          "live_source_leader_tip_m": [
+            0.01786433179135445,
+            0.015768892903445027,
+            0.12480279060595048
+          ],
+          "highest_pioneer_station_scale_above_045": null,
+          "source_arc_gap_to_tip_m": null,
+          "highest_pioneer_station_scale_above_005": null,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": null,
+          "source_active_pioneer_cohorts": 0,
+          "source_active_terminal_cohorts": 0,
+          "leader_source_pioneer_count_reached": 0
+        },
+        {
+          "source_frame": 85,
+          "leader_length_fraction": 0.185,
+          "live_source_leader_tip_m": [
+            0.1675442744636481,
+            0.15011810869574066,
+            1.3638749932804637
+          ],
+          "highest_pioneer_station_scale_above_045": null,
+          "source_arc_gap_to_tip_m": null,
+          "highest_pioneer_station_scale_above_005": null,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": null,
+          "source_active_pioneer_cohorts": 0,
+          "source_active_terminal_cohorts": 0,
+          "leader_source_pioneer_count_reached": 0
+        },
+        {
+          "source_frame": 140,
+          "leader_length_fraction": 0.465,
+          "live_source_leader_tip_m": [
+            0.30418967841642136,
+            0.04896367234251174,
+            3.4459092848552744
+          ],
+          "highest_pioneer_station_scale_above_045": 0.395,
+          "source_arc_gap_to_tip_m": 0.5231766542793314,
+          "highest_pioneer_station_scale_above_005": 0.435,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": 0.2242185661197136,
+          "source_active_pioneer_cohorts": 5,
+          "source_active_terminal_cohorts": 0,
+          "leader_source_pioneer_count_reached": 5
+        },
+        {
+          "source_frame": 180,
+          "leader_length_fraction": 0.6861015020482477,
+          "live_source_leader_tip_m": [
+            0.1514453020957428,
+            -0.09669683356083628,
+            5.08267990259646
+          ],
+          "highest_pioneer_station_scale_above_045": 0.555,
+          "source_arc_gap_to_tip_m": 0.9798463601799587,
+          "highest_pioneer_station_scale_above_005": 0.635,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": 0.3819301838607233,
+          "source_active_pioneer_cohorts": 204,
+          "source_active_terminal_cohorts": 33,
+          "leader_source_pioneer_count_reached": 11
+        },
+        {
+          "source_frame": 205,
+          "leader_length_fraction": 0.795,
+          "live_source_leader_tip_m": [
+            0.02852760033385837,
+            -0.1875224153029978,
+            5.881986443613654
+          ],
+          "highest_pioneer_station_scale_above_045": 0.715,
+          "source_arc_gap_to_tip_m": 0.5979161763192363,
+          "highest_pioneer_station_scale_above_005": 0.755,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": 0.29895808815961816,
+          "source_active_pioneer_cohorts": 580,
+          "source_active_terminal_cohorts": 411,
+          "leader_source_pioneer_count_reached": 14
+        },
+        {
+          "source_frame": 258,
+          "leader_length_fraction": 0.995692217803108,
+          "live_source_leader_tip_m": [
+            0.07003384279716938,
+            -0.30235117619563645,
+            7.368316526748108
+          ],
+          "highest_pioneer_station_scale_above_045": 0.915,
+          "source_arc_gap_to_tip_m": 0.6030897790944161,
+          "highest_pioneer_station_scale_above_005": 0.955,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": 0.30413169093479875,
+          "source_active_pioneer_cohorts": 830,
+          "source_active_terminal_cohorts": 1622,
+          "leader_source_pioneer_count_reached": 18
+        },
+        {
+          "source_frame": 365,
+          "leader_length_fraction": 1.0,
+          "live_source_leader_tip_m": [
+            0.07572212964374928,
+            -0.3017238635383059,
+            7.4
+          ],
+          "highest_pioneer_station_scale_above_045": null,
+          "source_arc_gap_to_tip_m": null,
+          "highest_pioneer_station_scale_above_005": null,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": null,
+          "source_active_pioneer_cohorts": 0,
+          "source_active_terminal_cohorts": 2971,
+          "leader_source_pioneer_count_reached": 18
+        },
+        {
+          "source_frame": 407,
+          "leader_length_fraction": 1.0,
+          "live_source_leader_tip_m": [
+            0.07572212964374928,
+            -0.3017238635383059,
+            7.4
+          ],
+          "highest_pioneer_station_scale_above_045": null,
+          "source_arc_gap_to_tip_m": null,
+          "highest_pioneer_station_scale_above_005": null,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": null,
+          "source_active_pioneer_cohorts": 0,
+          "source_active_terminal_cohorts": 2971,
+          "leader_source_pioneer_count_reached": 18
+        },
+        {
+          "source_frame": 533,
+          "leader_length_fraction": 1.0,
+          "live_source_leader_tip_m": [
+            0.07572212964374928,
+            -0.3017238635383059,
+            7.4
+          ],
+          "highest_pioneer_station_scale_above_045": null,
+          "source_arc_gap_to_tip_m": null,
+          "highest_pioneer_station_scale_above_005": null,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": null,
+          "source_active_pioneer_cohorts": 0,
+          "source_active_terminal_cohorts": 2971,
+          "leader_source_pioneer_count_reached": 18
+        },
+        {
+          "source_frame": 648,
+          "leader_length_fraction": 1.0,
+          "live_source_leader_tip_m": [
+            0.07572212964374928,
+            -0.3017238635383059,
+            7.4
+          ],
+          "highest_pioneer_station_scale_above_045": null,
+          "source_arc_gap_to_tip_m": null,
+          "highest_pioneer_station_scale_above_005": null,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": null,
+          "source_active_pioneer_cohorts": 0,
+          "source_active_terminal_cohorts": 2971,
+          "leader_source_pioneer_count_reached": 18
+        },
+        {
+          "source_frame": 720,
+          "leader_length_fraction": 1.0,
+          "live_source_leader_tip_m": [
+            0.07572212964374928,
+            -0.3017238635383059,
+            7.4
+          ],
+          "highest_pioneer_station_scale_above_045": null,
+          "source_arc_gap_to_tip_m": null,
+          "highest_pioneer_station_scale_above_005": null,
+          "source_arc_gap_to_tip_with_small_new_leaf_m": null,
+          "source_active_pioneer_cohorts": 0,
+          "source_active_terminal_cohorts": 2971,
+          "leader_source_pioneer_count_reached": 18
+        }
+      ]
+    }
+  ]
+}

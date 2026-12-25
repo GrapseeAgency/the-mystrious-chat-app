@@ -1,0 +1,26 @@
+{
+  "scope": "Readable exact V241 matched species-specific optical review source candidate, no native launch or actual master/receipt guard binding yet, no binary upload. Prior V241 source unchanged.",
+  "source_guard_sha256": "974a28433f1e19f9cb5f1da1165b3b88f3d034b672688a81eaa69fb2f68eeb62",
+  "files": [
+    {
+      "file": "floral-v241-matched-optical-prep/source_growth_census.py",
+      "bytes": 3076,
+      "sha256": "3b299dffbc1bf19b1052ee0a993f5164ef9d77661404a99d80f478c137a44e51"
+    },
+    {
+      "file": "floral-v241-matched-optical-prep/source-growth-census.json",
+      "bytes": 15061,
+      "sha256": "436f21f1eef99d9d9d27bfcbe3431f9cf7a17b8a054414608f5e08f12b227253"
+    },
+    {
+      "file": "floral-v241-matched-optical-prep/render_v241_matched_scout.py",
+      "bytes": 18540,
+      "sha256": "2849d60f92a1dc702494d5257aad40ecfdc4ea50b1e61c700d3e587b8fbeee1e"
+    },
+    {
+      "file": "floral-v241-matched-optical-prep/V241-MATCHED-OPTICAL-PLAN.md",
+      "bytes": 7647,
+      "sha256": "acbcdfa6bbc89c8ac86d58b6a8c942bba678c7ed8ae743e6840d7869d69be967"
+    }
+  ]
+}

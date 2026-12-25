@@ -1,0 +1,19 @@
+{
+  "all_native_rgb_pixels_identical": true,
+  "archive": "native-slot.zip",
+  "archive_bytes": 235464,
+  "archive_crc_valid": true,
+  "archive_manifest_sha256": "aea36689a0ff8aa90ae4545a3192b2091e187be5553c3b939af8f1b61dc4512a",
+  "archive_sha256": "13822438c50804821b13ba271001e45c4ec51a110cfb48feba73249ae4f03fba",
+  "art_acceptance": "Requires actual human visual critique; not a photorealism claim.",
+  "count": 1,
+  "kind": "metadata-safe-native-structural-shot",
+  "native_pixel_sha256": "059569627f4ae872b91e5cdc0b96494b163e58840aa07b2bb0ed471411e918fe",
+  "no_raw_metadata_or_private_path_text": true,
+  "plan_sha256": "5677ee99b65b4190453a57786f71060722075ad2e1b3288c9b92061e7e58e426",
+  "raw_png_unchanged": true,
+  "scope": "spruce",
+  "shot": "root-young",
+  "source_frame": 43,
+  "source_native_sha256": "ca6a77d83f63a0509f719192b825d6027e07dfd3284691b430a63143587f5240"
+}
