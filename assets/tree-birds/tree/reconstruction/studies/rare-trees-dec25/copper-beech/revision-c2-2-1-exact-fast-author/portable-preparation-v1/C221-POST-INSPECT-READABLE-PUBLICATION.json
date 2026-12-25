@@ -1,0 +1,17 @@
+{
+  "actualNativeBeautyNotYetPerformed": true,
+  "actualNativeReopenPassed": true,
+  "files": {
+    "portable-preparation-v1/C221-ACTUAL-ROOT-ONE-SHOT-PLAN.json": {
+      "bytes": 3432,
+      "sha256": "d16c093f4e6dbe450abddfe51467d3e15552dcc1514e9920a705ae43d0d676ac"
+    },
+    "proof-native-c221/Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.compact.inspect.json": {
+      "bytes": 15649,
+      "sha256": "085101bfa262a6df6325749a86ce92c6c89392e36d38683317705c56e52fdbe1"
+    }
+  },
+  "noOpaqueBinaryUpload": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-2-1-exact-fast-author/",
+  "readableProofOnly": true
+}

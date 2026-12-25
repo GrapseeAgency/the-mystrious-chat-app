@@ -1,0 +1,1145 @@
+{
+  "adult": [
+    {
+      "axis": 1,
+      "new": {
+        "buried_tip_max_m": -0.18660004436969757,
+        "collar_min_above_grade_m": [
+          -0.0724492073059082,
+          -0.06672751903533936
+        ],
+        "exposed_centreline_length_m": 0.4176293611526489,
+        "exposed_ring_count": 8,
+        "first_ring_width_m": 0.2659052550249602,
+        "max_above_grade_m": 0.13672363758087158,
+        "raised_ring_count": 0,
+        "ring_max_above_grade_m": [
+          0.13672363758087158,
+          0.11815303564071655,
+          0.12641097605228424,
+          0.1332235187292099,
+          0.12880705296993256,
+          0.1134922057390213,
+          0.0909305140376091,
+          0.02358943596482277,
+          -0.051277898252010345,
+          -0.11535182595252991,
+          -0.16074034571647644,
+          -0.18262895941734314,
+          -0.18660004436969757
+        ],
+        "ring_min_above_grade_m": [
+          -0.06328970938920975,
+          -0.05882240831851959,
+          -0.062396686524152756,
+          -0.0796240046620369,
+          -0.09846782684326172,
+          -0.10803572833538055,
+          -0.10686807334423065,
+          -0.08257495611906052,
+          -0.10062225908041,
+          -0.15212088823318481,
+          -0.18700920045375824,
+          -0.19465215504169464,
+          -0.19300828874111176
+        ]
+      },
+      "prior": {
+        "buried_tip_max_m": -0.18660004436969757,
+        "collar_min_above_grade_m": [
+          0.23220045864582062,
+          0.23974281549453735
+        ],
+        "exposed_centreline_length_m": 0.4176293611526489,
+        "exposed_ring_count": 8,
+        "first_ring_width_m": 0.2659052550249602,
+        "max_above_grade_m": 0.45009732246398926,
+        "raised_ring_count": 7,
+        "ring_max_above_grade_m": [
+          0.4488917589187622,
+          0.45009732246398926,
+          0.41390460729599,
+          0.35373687744140625,
+          0.27990421652793884,
+          0.19730395078659058,
+          0.11086902767419815,
+          0.02607620321214199,
+          -0.051277898252010345,
+          -0.11535182595252991,
+          -0.1606844812631607,
+          -0.18262895941734314,
+          -0.18660004436969757
+        ],
+        "ring_min_above_grade_m": [
+          0.2454250305891037,
+          0.2555422782897949,
+          0.2502548098564148,
+          0.22281448543071747,
+          0.17423146963119507,
+          0.11110404133796692,
+          0.040406592190265656,
+          -0.031139379367232323,
+          -0.097502700984478,
+          -0.15212088823318481,
+          -0.18700920045375824,
+          -0.19465215504169464,
+          -0.19300828874111176
+        ]
+      }
+    },
+    {
+      "axis": 2,
+      "new": {
+        "buried_tip_max_m": -0.1870678961277008,
+        "collar_min_above_grade_m": [
+          -0.0777783989906311,
+          -0.06402263045310974
+        ],
+        "exposed_centreline_length_m": 0.5898129343986511,
+        "exposed_ring_count": 7,
+        "first_ring_width_m": 0.22950117220347319,
+        "max_above_grade_m": 0.11856004595756531,
+        "raised_ring_count": 0,
+        "ring_max_above_grade_m": [
+          0.11856004595756531,
+          0.0914580449461937,
+          0.07164564728736877,
+          0.055413808673620224,
+          0.04101409390568733,
+          0.028306307271122932,
+          0.014009760692715645,
+          -0.010505421087145805,
+          -0.06277357041835785,
+          -0.120475172996521,
+          -0.1615232676267624,
+          -0.18346364796161652,
+          -0.1870678961277008
+        ],
+        "ring_min_above_grade_m": [
+          -0.053098224103450775,
+          -0.05170932784676552,
+          -0.053247299045324326,
+          -0.05815603584051132,
+          -0.06156713142991066,
+          -0.06426793336868286,
+          -0.06398829072713852,
+          -0.06589256227016449,
+          -0.1052447184920311,
+          -0.15207158029079437,
+          -0.18575382232666016,
+          -0.19382789731025696,
+          -0.19258460402488708
+        ]
+      },
+      "prior": {
+        "buried_tip_max_m": -0.1870678961277008,
+        "collar_min_above_grade_m": [
+          0.2334134578704834,
+          0.24834807217121124
+        ],
+        "exposed_centreline_length_m": 0.6878061890602112,
+        "exposed_ring_count": 8,
+        "first_ring_width_m": 0.22950117220347319,
+        "max_above_grade_m": 0.43652796745300293,
+        "raised_ring_count": 7,
+        "ring_max_above_grade_m": [
+          0.4353165626525879,
+          0.43652796745300293,
+          0.4078156054019928,
+          0.3540991246700287,
+          0.2832621932029724,
+          0.20169413089752197,
+          0.11528509110212326,
+          0.029889831319451332,
+          -0.048624537885189056,
+          -0.11441408842802048,
+          -0.1615232676267624,
+          -0.18346364796161652,
+          -0.1870678961277008
+        ],
+        "ring_min_above_grade_m": [
+          0.259564071893692,
+          0.2700962424278259,
+          0.2579801082611084,
+          0.22491636872291565,
+          0.1737012267112732,
+          0.1094871386885643,
+          0.03838326409459114,
+          -0.033202651888132095,
+          -0.09876623004674911,
+          -0.15207158029079437,
+          -0.18575382232666016,
+          -0.19382789731025696,
+          -0.19258460402488708
+        ]
+      }
+    },
+    {
+      "axis": 3,
+      "new": {
+        "buried_tip_max_m": -0.18747740983963013,
+        "collar_min_above_grade_m": [
+          -0.11817467957735062,
+          -0.0789998471736908
+        ],
+        "exposed_centreline_length_m": 0.5692623257637024,
+        "exposed_ring_count": 7,
+        "first_ring_width_m": 0.21120601164167724,
+        "max_above_grade_m": 0.11083448678255081,
+        "raised_ring_count": 0,
+        "ring_max_above_grade_m": [
+          0.11083448678255081,
+          0.0906570702791214,
+          0.07586681842803955,
+          0.06412187218666077,
+          0.05158465355634689,
+          0.03800608962774277,
+          0.024236684665083885,
+          0.00021269312128424644,
+          -0.06770361959934235,
+          -0.12458536773920059,
+          -0.16516567766666412,
+          -0.18424491584300995,
+          -0.18747740983963013
+        ],
+        "ring_min_above_grade_m": [
+          -0.05003920942544937,
+          -0.04810359701514244,
+          -0.04916362464427948,
+          -0.05305328965187073,
+          -0.056507837027311325,
+          -0.05736121907830238,
+          -0.0554811991751194,
+          -0.06275524199008942,
+          -0.11345886439085007,
+          -0.15830682218074799,
+          -0.1866603046655655,
+          -0.19341635704040527,
+          -0.19236281514167786
+        ]
+      },
+      "prior": {
+        "buried_tip_max_m": -0.18747740983963013,
+        "collar_min_above_grade_m": [
+          0.1152038723230362,
+          0.15427681803703308
+        ],
+        "exposed_centreline_length_m": 0.5692623257637024,
+        "exposed_ring_count": 7,
+        "first_ring_width_m": 0.21120601164167724,
+        "max_above_grade_m": 0.3463532328605652,
+        "raised_ring_count": 6,
+        "ring_max_above_grade_m": [
+          0.34361743927001953,
+          0.3463532328605652,
+          0.3230990171432495,
+          0.277995765209198,
+          0.21787495911121368,
+          0.148213192820549,
+          0.07400384545326233,
+          0.0002743508666753769,
+          -0.06770361959934235,
+          -0.12448843568563461,
+          -0.16516567766666412,
+          -0.18424491584300995,
+          -0.18747740983963013
+        ],
+        "ring_min_above_grade_m": [
+          0.18358860909938812,
+          0.1944473683834076,
+          0.18596972525119781,
+          0.15947949886322021,
+          0.1174447238445282,
+          0.06355029344558716,
+          0.003181775100529194,
+          -0.057726241648197174,
+          -0.11345886439085007,
+          -0.15830682218074799,
+          -0.1866603046655655,
+          -0.19341635704040527,
+          -0.19236281514167786
+        ]
+      }
+    },
+    {
+      "axis": 4,
+      "new": {
+        "buried_tip_max_m": -0.18730518221855164,
+        "collar_min_above_grade_m": [
+          -0.07808607816696167,
+          -0.06427162885665894
+        ],
+        "exposed_centreline_length_m": 0.30409908294677734,
+        "exposed_ring_count": 6,
+        "first_ring_width_m": 0.2292060064563921,
+        "max_above_grade_m": 0.11899542808532715,
+        "raised_ring_count": 0,
+        "ring_max_above_grade_m": [
+          0.11899542808532715,
+          0.08548666536808014,
+          0.0547899566590786,
+          0.03545275703072548,
+          0.024088814854621887,
+          0.013517565093934536,
+          -0.007804631255567074,
+          -0.05335220694541931,
+          -0.10216666758060455,
+          -0.13822241127490997,
+          -0.16786883771419525,
+          -0.18393976986408234,
+          -0.18730518221855164
+        ],
+        "ring_min_above_grade_m": [
+          -0.055631645023822784,
+          -0.05204261094331741,
+          -0.05124753341078758,
+          -0.05380683392286301,
+          -0.062332239001989365,
+          -0.07093912363052368,
+          -0.08254507184028625,
+          -0.11008988320827484,
+          -0.14377504587173462,
+          -0.1730833500623703,
+          -0.19104264676570892,
+          -0.19393761456012726,
+          -0.19263845682144165
+        ]
+      },
+      "prior": {
+        "buried_tip_max_m": -0.18730518221855164,
+        "collar_min_above_grade_m": [
+          -0.0015536972787231207,
+          0.013096284121274948
+        ],
+        "exposed_centreline_length_m": 0.3658120334148407,
+        "exposed_ring_count": 7,
+        "first_ring_width_m": 0.2292060064563921,
+        "max_above_grade_m": 0.20105595886707306,
+        "raised_ring_count": 4,
+        "ring_max_above_grade_m": [
+          0.19617938995361328,
+          0.20105595886707306,
+          0.18605636060237885,
+          0.15400083363056183,
+          0.1108696311712265,
+          0.060851264744997025,
+          0.007497647777199745,
+          -0.04568328708410263,
+          -0.09508059918880463,
+          -0.1370212733745575,
+          -0.16786883771419525,
+          -0.18393976986408234,
+          -0.18730518221855164
+        ],
+        "ring_min_above_grade_m": [
+          0.02409224398434162,
+          0.036061614751815796,
+          0.036070652306079865,
+          0.024538099765777588,
+          0.0016712783835828304,
+          -0.0300417710095644,
+          -0.06783756613731384,
+          -0.10727743804454803,
+          -0.14377504587173462,
+          -0.1730833500623703,
+          -0.19104264676570892,
+          -0.19393761456012726,
+          -0.19263845682144165
+        ]
+      }
+    },
+    {
+      "axis": 5,
+      "new": {
+        "buried_tip_max_m": -0.1869794726371765,
+        "collar_min_above_grade_m": [
+          -0.08043940365314484,
+          -0.06673243641853333
+        ],
+        "exposed_centreline_length_m": 0.781173825263977,
+        "exposed_ring_count": 8,
+        "first_ring_width_m": 0.23837092254761438,
+        "max_above_grade_m": 0.12514208257198334,
+        "raised_ring_count": 0,
+        "ring_max_above_grade_m": [
+          0.12514208257198334,
+          0.10086625069379807,
+          0.0829506516456604,
+          0.06802641600370407,
+          0.052818313241004944,
+          0.03744260221719742,
+          0.024168604984879494,
+          0.004900686908513308,
+          -0.04661690443754196,
+          -0.11475405097007751,
+          -0.16103500127792358,
+          -0.18329791724681854,
+          -0.1869794726371765
+        ],
+        "ring_min_above_grade_m": [
+          -0.056339163333177567,
+          -0.05436800420284271,
+          -0.05600958690047264,
+          -0.06010894849896431,
+          -0.06310657411813736,
+          -0.06357748061418533,
+          -0.06158981844782829,
+          -0.06067776679992676,
+          -0.10123567283153534,
+          -0.15281805396080017,
+          -0.18637001514434814,
+          -0.19419331848621368,
+          -0.19278621673583984
+        ]
+      },
+      "prior": {
+        "buried_tip_max_m": -0.1869794726371765,
+        "collar_min_above_grade_m": [
+          0.2355729192495346,
+          0.24994778633117676
+        ],
+        "exposed_centreline_length_m": 0.781173825263977,
+        "exposed_ring_count": 8,
+        "first_ring_width_m": 0.23837092254761438,
+        "max_above_grade_m": 0.4453902840614319,
+        "raised_ring_count": 7,
+        "ring_max_above_grade_m": [
+          0.44336050748825073,
+          0.4453902840614319,
+          0.41686955094337463,
+          0.3630107343196869,
+          0.2915375232696533,
+          0.20881085097789764,
+          0.12087087333202362,
+          0.033795807510614395,
+          -0.04628223180770874,
+          -0.11325372010469437,
+          -0.16103500127792358,
+          -0.18329791724681854,
+          -0.1869794726371765
+        ],
+        "ring_min_above_grade_m": [
+          0.26074734330177307,
+          0.2704898715019226,
+          0.25772079825401306,
+          0.22375163435935974,
+          0.17196939885616302,
+          0.10761330276727676,
+          0.03665629401803017,
+          -0.03467239439487457,
+          -0.10000773519277573,
+          -0.15281805396080017,
+          -0.18637001514434814,
+          -0.19419331848621368,
+          -0.19278621673583984
+        ]
+      }
+    },
+    {
+      "axis": 6,
+      "new": {
+        "buried_tip_max_m": -0.1870822310447693,
+        "collar_min_above_grade_m": [
+          -0.08142159879207611,
+          -0.06547903269529343
+        ],
+        "exposed_centreline_length_m": 0.738162636756897,
+        "exposed_ring_count": 7,
+        "first_ring_width_m": 0.22805663156567224,
+        "max_above_grade_m": 0.11954642832279205,
+        "raised_ring_count": 0,
+        "ring_max_above_grade_m": [
+          0.11954642832279205,
+          0.09028298407793045,
+          0.06643498688936234,
+          0.046723850071430206,
+          0.030867427587509155,
+          0.01826983317732811,
+          0.005731659010052681,
+          -0.02039707824587822,
+          -0.06878441572189331,
+          -0.12161482125520706,
+          -0.16127081215381622,
+          -0.1834852248430252,
+          -0.1870822310447693
+        ],
+        "ring_min_above_grade_m": [
+          -0.05380205437541008,
+          -0.05209827423095703,
+          -0.05303472280502319,
+          -0.055825211107730865,
+          -0.058324918150901794,
+          -0.06314164400100708,
+          -0.06175348535180092,
+          -0.0702255442738533,
+          -0.10978119820356369,
+          -0.1525896191596985,
+          -0.18605275452136993,
+          -0.19399480521678925,
+          -0.1926749050617218
+        ]
+      },
+      "prior": {
+        "buried_tip_max_m": -0.1870822310447693,
+        "collar_min_above_grade_m": [
+          0.23723147809505463,
+          0.25340136885643005
+        ],
+        "exposed_centreline_length_m": 0.8608888387680054,
+        "exposed_ring_count": 8,
+        "first_ring_width_m": 0.22805663156567224,
+        "max_above_grade_m": 0.44320207834243774,
+        "raised_ring_count": 7,
+        "ring_max_above_grade_m": [
+          0.4410652220249176,
+          0.44320207834243774,
+          0.41557103395462036,
+          0.3624999225139618,
+          0.29146841168403625,
+          0.20901808142662048,
+          0.1212911382317543,
+          0.03432784602046013,
+          -0.04584256187081337,
+          -0.11314213275909424,
+          -0.16127081215381622,
+          -0.1834852248430252,
+          -0.1870822310447693
+        ],
+        "ring_min_above_grade_m": [
+          0.26553982496261597,
+          0.2751804292201996,
+          0.26171863079071045,
+          0.22699102759361267,
+          0.17455953359603882,
+          0.10955320298671722,
+          0.037934381514787674,
+          -0.03397790715098381,
+          -0.09969163686037064,
+          -0.1525896191596985,
+          -0.18605275452136993,
+          -0.19399480521678925,
+          -0.1926749050617218
+        ]
+      }
+    },
+    {
+      "axis": 7,
+      "new": {
+        "buried_tip_max_m": -0.1863265037536621,
+        "collar_min_above_grade_m": [
+          -0.06815867871046066,
+          -0.07000962644815445
+        ],
+        "exposed_centreline_length_m": 0.37481018900871277,
+        "exposed_ring_count": 7,
+        "first_ring_width_m": 0.3171565615239995,
+        "max_above_grade_m": 0.16646918654441833,
+        "raised_ring_count": 0,
+        "ring_max_above_grade_m": [
+          0.16646918654441833,
+          0.13955867290496826,
+          0.11725858598947525,
+          0.10306946188211441,
+          0.08838117867708206,
+          0.06400009989738464,
+          0.01970045082271099,
+          -0.0340581014752388,
+          -0.0858197808265686,
+          -0.13017046451568604,
+          -0.16387397050857544,
+          -0.18222887814044952,
+          -0.1863265037536621
+        ],
+        "ring_min_above_grade_m": [
+          -0.07405638694763184,
+          -0.07290056347846985,
+          -0.07099296152591705,
+          -0.0746292844414711,
+          -0.07652252912521362,
+          -0.0793280228972435,
+          -0.090309739112854,
+          -0.11892164498567581,
+          -0.15291449427604675,
+          -0.17971095442771912,
+          -0.19514235854148865,
+          -0.1956813484430313,
+          -0.19355568289756775
+        ]
+      },
+      "prior": {
+        "buried_tip_max_m": -0.1863265037536621,
+        "collar_min_above_grade_m": [
+          -0.004344191402196884,
+          -0.007103598676621914
+        ],
+        "exposed_centreline_length_m": 0.37481018900871277,
+        "exposed_ring_count": 7,
+        "first_ring_width_m": 0.3171565615239995,
+        "max_above_grade_m": 0.2323073297739029,
+        "raised_ring_count": 2,
+        "ring_max_above_grade_m": [
+          0.22892966866493225,
+          0.2323073297739029,
+          0.21437297761440277,
+          0.17825312912464142,
+          0.1311631053686142,
+          0.07777445763349533,
+          0.021602995693683624,
+          -0.0340581014752388,
+          -0.0858197808265686,
+          -0.13017046451568604,
+          -0.1635357141494751,
+          -0.18209850788116455,
+          -0.1863265037536621
+        ],
+        "ring_min_above_grade_m": [
+          -0.009158691391348839,
+          0.0043616872280836105,
+          0.006916615180671215,
+          -0.000997783150523901,
+          -0.020086253061890602,
+          -0.048324353992938995,
+          -0.08235438913106918,
+          -0.11892164498567581,
+          -0.15291449427604675,
+          -0.17971095442771912,
+          -0.19514235854148865,
+          -0.1956573873758316,
+          -0.19355568289756775
+        ]
+      }
+    }
+  ],
+  "all_original_distal_tip_rings_exact": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "allowed_root_collar_vertices": 1470,
+  "allowed_total_root_trunk_vertices": 5057,
+  "bark_fields": {
+    "birth": {
+      "bytes": 1161788,
+      "sha256": "a0c894b62f279707ecfa436d9c35c1b4a3ca8cff707721623e0a3aaa3782955a"
+    },
+    "birth_limits": [
+      0.006476678419858217,
+      0.9693999886512756
+    ],
+    "flow": {
+      "bytes": 3485364,
+      "sha256": "e724d2b39c1c31c4d76cddae2572fec256f96224f3b85d208ede464c392b7f84"
+    },
+    "flow_norm_max_error": 5.960464477539063e-8,
+    "rest": {
+      "bytes": 3485364,
+      "sha256": "636b6b74346b707298279b97f601524238981515292cd5de3b0a66d516b74848"
+    }
+  },
+  "bark_source_sha256": "3165cb306535a35afc29c6e187a5b6a5f30b97caf7527ca63d391de99efdf3bc",
+  "existing_source_manifest_sha256": "c0b080f1e27f3cd13c918ee83d364c0c0ef6d1ff0257d2155270210d615f3555",
+  "keys": [
+    {
+      "changed_vertices": 0,
+      "crossings": {
+        "not_sampled_for_intersections": true
+      },
+      "key": "Wood-Age-0p000.f32le",
+      "max_delta_m": 0,
+      "new_key_sha256": "71e4caad16cded1e39efa323285481c8c1c46f2b372703a69ea5f8335f1aa033",
+      "new_raised": 20,
+      "old_key_sha256": "71e4caad16cded1e39efa323285481c8c1c46f2b372703a69ea5f8335f1aa033",
+      "old_raised": 20
+    },
+    {
+      "changed_vertices": 0,
+      "crossings": {
+        "not_sampled_for_intersections": true
+      },
+      "key": "Wood-Age-0p038.f32le",
+      "max_delta_m": 0,
+      "new_key_sha256": "01b353ede7cb1ccf8fc80d8bb9030bc949003f82e2faa177edeedfd8dd7fa2f8",
+      "new_raised": 22,
+      "old_key_sha256": "01b353ede7cb1ccf8fc80d8bb9030bc949003f82e2faa177edeedfd8dd7fa2f8",
+      "old_raised": 22
+    },
+    {
+      "changed_vertices": 1181,
+      "crossings": {
+        "candidates": 35464,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "key": "Wood-Age-0p083.f32le",
+      "max_delta_m": 0.0030496991239488125,
+      "new_key_sha256": "bac1802b844a95cc1d80016baee00ea04c86ab4d413a38fa208568c8f3d31d90",
+      "new_raised": 20,
+      "old_key_sha256": "4eaae45fac7880fdc3893aba59bb06838981f8857d87926d41d6045299479e43",
+      "old_raised": 27
+    },
+    {
+      "changed_vertices": 1616,
+      "crossings": {
+        "candidates": 5033,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "key": "Wood-Age-0p130.f32le",
+      "max_delta_m": 0.014625446870923042,
+      "new_key_sha256": "311e15d00d7725282eb9421fbd04e1feadc0fca22919c34a203239de5e7899bd",
+      "new_raised": 0,
+      "old_key_sha256": "ae2478937f0f93fdabd3f14f84c6d1ea5c22d08d0489c183b27785de61dd9755",
+      "old_raised": 26
+    },
+    {
+      "changed_vertices": 1593,
+      "crossings": {
+        "candidates": 5667,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "key": "Wood-Age-0p180.f32le",
+      "max_delta_m": 0.024248262867331505,
+      "new_key_sha256": "57a3d7dcbe886399f4cece2d96e0f5eb1d240d238e1eafe5038ec41ac722ff91",
+      "new_raised": 0,
+      "old_key_sha256": "fd4edbb14763bcfd424200dc4bdbca53250f0af226a3aa0dc0533ea1414550b4",
+      "old_raised": 30
+    },
+    {
+      "changed_vertices": 1622,
+      "crossings": {
+        "candidates": 6256,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "key": "Wood-Age-0p236.f32le",
+      "max_delta_m": 0.03902221471071243,
+      "new_key_sha256": "838d0f4523d0457d7366259ac49d82774e502d2b0bf3512a40c4e22c830fc75b",
+      "new_raised": 0,
+      "old_key_sha256": "0f794bd4f8f4eb64b9a22a378868934d46b65d6abdd143495bb59242b35afb79",
+      "old_raised": 30
+    },
+    {
+      "changed_vertices": 1602,
+      "crossings": {
+        "not_sampled_for_intersections": true
+      },
+      "key": "Wood-Age-0p290.f32le",
+      "max_delta_m": 0.057190343737602234,
+      "new_key_sha256": "2e9a5ce0f4e8aa5bad8001cb6a179335f6960b86e9635260bdaac53522ecd692",
+      "new_raised": 0,
+      "old_key_sha256": "c2eb41b3d69f93bc25f158625e896c2271235cadbb79e17369971d8fb36b3334",
+      "old_raised": 30
+    },
+    {
+      "changed_vertices": 1593,
+      "crossings": {
+        "candidates": 6526,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "key": "Wood-Age-0p345.f32le",
+      "max_delta_m": 0.0792694240808487,
+      "new_key_sha256": "c8b54062085f93b35bd6aa97b17ed0c74383ecd5f3658bdef7e7a87f03461dbe",
+      "new_raised": 0,
+      "old_key_sha256": "f1043b368ba39045f0ab8ff23037184f9a7fe0ca30017327ab18c1627e5f01c3",
+      "old_raised": 30
+    },
+    {
+      "changed_vertices": 1589,
+      "crossings": {
+        "not_sampled_for_intersections": true
+      },
+      "key": "Wood-Age-0p404.f32le",
+      "max_delta_m": 0.1061963140964508,
+      "new_key_sha256": "1fd4b06744cef4c456f49d6b69dafb846dc6a27253ae9788ba09d92666e1b188",
+      "new_raised": 0,
+      "old_key_sha256": "6c702486eb1de02d9f39850344ff2bc4734c6da694be017479456d095019cee0",
+      "old_raised": 30
+    },
+    {
+      "changed_vertices": 1576,
+      "crossings": {
+        "not_sampled_for_intersections": true
+      },
+      "key": "Wood-Age-0p460.f32le",
+      "max_delta_m": 0.13397006690502167,
+      "new_key_sha256": "761a4a40e4773a9567dff6f48e6de016e4c8a3cdd39e87ab33cbda985bca6351",
+      "new_raised": 0,
+      "old_key_sha256": "4d75402bcc75aaf5393dd45e4c700d3b9104726fa8977986d44e390a8f62d051",
+      "old_raised": 30
+    },
+    {
+      "changed_vertices": 1463,
+      "crossings": {
+        "candidates": 7436,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "key": "Wood-Age-0p516.f32le",
+      "max_delta_m": 0.16327059268951416,
+      "new_key_sha256": "a391c69f681291e61400bc0ed908e1547221688866e844d01bf9abb351e2a045",
+      "new_raised": 0,
+      "old_key_sha256": "4e6df46c6c3ca5cbe006081cc8b0870d4bb4305427e73f3d67f1051cbd233988",
+      "old_raised": 30
+    },
+    {
+      "changed_vertices": 1400,
+      "crossings": {
+        "not_sampled_for_intersections": true
+      },
+      "key": "Wood-Age-0p576.f32le",
+      "max_delta_m": 0.1954483985900879,
+      "new_key_sha256": "d1ed4433ffa22444666a374de0a63941303cee1e12030c84b0587ae0347c8090",
+      "new_raised": 0,
+      "old_key_sha256": "f505144dd806bff8f9463262fdfd6b0644670e277222c19a4c494e7920f82c7d",
+      "old_raised": 30
+    },
+    {
+      "changed_vertices": 1342,
+      "crossings": {
+        "not_sampled_for_intersections": true
+      },
+      "key": "Wood-Age-0p635.f32le",
+      "max_delta_m": 0.22691266238689423,
+      "new_key_sha256": "c13add97446f0105573e48b37e50abaee8563b2677bff273ec2252cf6fd33564",
+      "new_raised": 0,
+      "old_key_sha256": "2521353fdcb1a8f2825dbcc0e6b442b66c5c4c8ab2a8f50f524ee5dcc0926e32",
+      "old_raised": 30
+    },
+    {
+      "changed_vertices": 1328,
+      "crossings": {
+        "not_sampled_for_intersections": true
+      },
+      "key": "Wood-Age-0p691.f32le",
+      "max_delta_m": 0.25570225715637207,
+      "new_key_sha256": "c247391c7e812756ebb306473e5bbea7c688ded6110730872b4f355449e2b317",
+      "new_raised": 0,
+      "old_key_sha256": "0021826457515ff658f3e2773481a8520c061a262ece98b8adf5ec3add6e82e0",
+      "old_raised": 34
+    },
+    {
+      "changed_vertices": 1314,
+      "crossings": {
+        "candidates": 8179,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "key": "Wood-Age-0p748.f32le",
+      "max_delta_m": 0.2830122709274292,
+      "new_key_sha256": "66bd8f270b8c0eb79b6989240958960104bae80b54c4bf4432e7e8f42a8bb7ac",
+      "new_raised": 0,
+      "old_key_sha256": "892e082f48106c368219d5941ff0ccd1b50650a8cd8530314e968510acf25779",
+      "old_raised": 36
+    },
+    {
+      "changed_vertices": 1324,
+      "crossings": {
+        "not_sampled_for_intersections": true
+      },
+      "key": "Wood-Age-0p807.f32le",
+      "max_delta_m": 0.30838334560394287,
+      "new_key_sha256": "a972af767604fb7ac2eca0eba1ed64cd54cff274e734250bdbdf792ff75777b2",
+      "new_raised": 0,
+      "old_key_sha256": "4abefbea27450ff47ecd9e7833808331c8b3de209c8a8732c80bd72eb867c994",
+      "old_raised": 38
+    },
+    {
+      "changed_vertices": 1327,
+      "crossings": {
+        "not_sampled_for_intersections": true
+      },
+      "key": "Wood-Age-0p860.f32le",
+      "max_delta_m": 0.32791298627853394,
+      "new_key_sha256": "466f7c46861156585db14bde5518c79b856ff555d655bbc266f46d1896a19c99",
+      "new_raised": 0,
+      "old_key_sha256": "3c7e4de0eb4e9da8cb93338d21de19f07c76f5a40d9f6af7f72a25fcaedae9f4",
+      "old_raised": 38
+    },
+    {
+      "changed_vertices": 1330,
+      "crossings": {
+        "not_sampled_for_intersections": true
+      },
+      "key": "Wood-Age-0p906.f32le",
+      "max_delta_m": 0.34115421772003174,
+      "new_key_sha256": "0bc790016347325ad39b3b56580618f540359f52795e6d43526a05ae2f910ee2",
+      "new_raised": 0,
+      "old_key_sha256": "e89b7a2a082a12ebcb6612f91d597640202b3f31ee0fe26f3746ab9ada47d541",
+      "old_raised": 38
+    },
+    {
+      "changed_vertices": 1331,
+      "crossings": {
+        "not_sampled_for_intersections": true
+      },
+      "key": "Wood-Age-0p955.f32le",
+      "max_delta_m": 0.35012394189834595,
+      "new_key_sha256": "a8d6df020ac5aac8b7577b94d2d979e5a73ea05c3322291e879f4e182139ff27",
+      "new_raised": 0,
+      "old_key_sha256": "5f6a1dcd62171c4baac1e4d7092c30ab50c7e1471aedc84cb005b18f96a453f4",
+      "old_raised": 39
+    },
+    {
+      "changed_vertices": 1333,
+      "crossings": {
+        "candidates": 8244,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "key": "Wood-Age-1p000.f32le",
+      "max_delta_m": 0.3529191017150879,
+      "new_key_sha256": "636b6b74346b707298279b97f601524238981515292cd5de3b0a66d516b74848",
+      "new_raised": 0,
+      "old_key_sha256": "a09dd3b0f305f115d11e66646a39daa35eaa8269d85eaedb8e92868ba6c31f35",
+      "old_raised": 40
+    }
+  ],
+  "midpoints": [
+    {
+      "between": [
+        "Wood-Age-0p000.f32le",
+        "Wood-Age-0p038.f32le"
+      ],
+      "crossings": {
+        "not_sampled_for_intersections": true
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p038.f32le",
+        "Wood-Age-0p083.f32le"
+      ],
+      "crossings": {
+        "not_sampled_for_intersections": true
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p083.f32le",
+        "Wood-Age-0p130.f32le"
+      ],
+      "crossings": {
+        "not_sampled_for_intersections": true
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p130.f32le",
+        "Wood-Age-0p180.f32le"
+      ],
+      "crossings": {
+        "candidates": 5295,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p180.f32le",
+        "Wood-Age-0p236.f32le"
+      ],
+      "crossings": {
+        "candidates": 5987,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p236.f32le",
+        "Wood-Age-0p290.f32le"
+      ],
+      "crossings": {
+        "not_sampled_for_intersections": true
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p290.f32le",
+        "Wood-Age-0p345.f32le"
+      ],
+      "crossings": {
+        "candidates": 6459,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p345.f32le",
+        "Wood-Age-0p404.f32le"
+      ],
+      "crossings": {
+        "not_sampled_for_intersections": true
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p404.f32le",
+        "Wood-Age-0p460.f32le"
+      ],
+      "crossings": {
+        "not_sampled_for_intersections": true
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p460.f32le",
+        "Wood-Age-0p516.f32le"
+      ],
+      "crossings": {
+        "candidates": 7242,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p516.f32le",
+        "Wood-Age-0p576.f32le"
+      ],
+      "crossings": {
+        "not_sampled_for_intersections": true
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p576.f32le",
+        "Wood-Age-0p635.f32le"
+      ],
+      "crossings": {
+        "not_sampled_for_intersections": true
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p635.f32le",
+        "Wood-Age-0p691.f32le"
+      ],
+      "crossings": {
+        "not_sampled_for_intersections": true
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p691.f32le",
+        "Wood-Age-0p748.f32le"
+      ],
+      "crossings": {
+        "candidates": 8155,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p748.f32le",
+        "Wood-Age-0p807.f32le"
+      ],
+      "crossings": {
+        "not_sampled_for_intersections": true
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p807.f32le",
+        "Wood-Age-0p860.f32le"
+      ],
+      "crossings": {
+        "not_sampled_for_intersections": true
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p860.f32le",
+        "Wood-Age-0p906.f32le"
+      ],
+      "crossings": {
+        "not_sampled_for_intersections": true
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p906.f32le",
+        "Wood-Age-0p955.f32le"
+      ],
+      "crossings": {
+        "not_sampled_for_intersections": true
+      }
+    },
+    {
+      "between": [
+        "Wood-Age-0p955.f32le",
+        "Wood-Age-1p000.f32le"
+      ],
+      "crossings": {
+        "candidates": 8250,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    }
+  ],
+  "old_master_sha256": "ee4547f1bf104ca9c6613f79e2ad62ade1256e322875e9013457152b1835481b",
+  "original_organ_hosts": 49907,
+  "original_topology_members": {
+    "Dense-Vertex-Map.i32le": {
+      "bytes": 1162056,
+      "sha256": "0e446fa05535730b3d2243a1936cfae041abb9aa70dcbca44c323c63ca157ce1"
+    },
+    "Face-Indices.i32le": {
+      "bytes": 4790592,
+      "sha256": "5c103199ede477f1fe5d79971d19360fa8025545f596145bc25e8663e2702c78"
+    },
+    "Face-Material-Roles.i32le": {
+      "bytes": 1233516,
+      "sha256": "f4c9f9225513cca591d2791d0525b41e3dc5641ef928fe376c13a4b08865f62f"
+    },
+    "Face-Offsets.i32le": {
+      "bytes": 1233520,
+      "sha256": "03c1d4781f0add1f062666b0e9f59c55f56f7faadf5ae190feca8fcaf293d164"
+    },
+    "Geometry-Metadata.json": {
+      "bytes": 1766766,
+      "sha256": "e8f20cd251d8cc97c975775bdbb4345e373e1490533d43dec100ee1340745b49"
+    },
+    "Original-Organ-Rows.json": {
+      "bytes": 11813822,
+      "sha256": "60d923a1f78842a9836c2ac5b2e674d5fbfa324860c72443c0e8183d158bbd0d"
+    }
+  },
+  "schema": "anuxeve.rare-tree.sweetgum-v4.1-grounded-cambium-source-proof",
+  "scope": "Actual independently derived original published Sweetgum V4 source topology and all 20 authored age geometry keys and 19 linear key midpoints. Local proper triangle crossings sampled at eight keys and six midpoints only. Same exact source root and bark defect, not same actual new native pixels; no new native launch.",
+  "source_geometry_sha256": "c60c94e35358a8b8d5da2cf6ee58672907bb214e302c9bd2efac711069f3ec67",
+  "source_relief_sha256": "7dae240604da880ae041bf734400be7e90e8c427ec8c59afcb54a16d8361bf21",
+  "species": "sweetgum",
+  "reference_sources": [
+    {
+      "url": "https://plants.ces.ncsu.edu/plants/liquidambar-styraciflua/",
+      "role": "Shallow structural roots and irregular mature furrows; some corky branch projections."
+    },
+    {
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/planting-and-transplanting-trees-and-shrubs",
+      "role": "Root flare visible at soil line."
+    }
+  ]
+}

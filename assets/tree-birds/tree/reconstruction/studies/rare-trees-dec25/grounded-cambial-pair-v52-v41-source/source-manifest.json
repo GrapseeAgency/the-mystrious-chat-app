@@ -1,0 +1,55 @@
+{
+  "schema": "anuxeve.rare-tree.grounded-cambial-pair-source-closure.v1",
+  "status": "Readable additive source and genuine pure-source proof only. No new native artwork or visual claim. Prior masters/source/films unchanged. Ginkgo V5.2 and Sweetgum V4.1 separately guarded future native author/reopen.",
+  "prior_actual_ginkgo_root_sha256": "c08bd53850120c59ff66630e87796bc88bcfe4fe741bf4c358224beee75ea9f6",
+  "prior_ginkgo_clean_native_sha256": "c77ef4d4bb428187cd5f4fa9e7c318478c06314e6cfa081d7ae9d7b46800254e",
+  "prior_sweetgum_clean_native_sha256": "ee4547f1bf104ca9c6613f79e2ad62ade1256e322875e9013457152b1835481b",
+  "files": {
+    "grounded_root_relief.py": {
+      "bytes": 10653,
+      "sha256": "7dae240604da880ae041bf734400be7e90e8c427ec8c59afcb54a16d8361bf21",
+      "git_blob_sha1": "71f445ee5b67ca14a88aba58277fc9c13559c915"
+    },
+    "grounded_bark.py": {
+      "bytes": 9867,
+      "sha256": "3165cb306535a35afc29c6e187a5b6a5f30b97caf7527ca63d391de99efdf3bc",
+      "git_blob_sha1": "ad3d156da689c22c83cb7ae2bbe8c1fe0e2dd003"
+    },
+    "author_grounded_cambial.py": {
+      "bytes": 13813,
+      "sha256": "18050f775c89739cbf81554f6805d085a1ebd156c310e99d97842ba96089e999",
+      "git_blob_sha1": "5c605b9d2154915c9b81436c4e3da1b1adaa2b63"
+    },
+    "reopen_grounded_cambial.py": {
+      "bytes": 5690,
+      "sha256": "baa9f9adcc10a217df1969af4244da4cacaba71e867bcee962018b3c797144d1",
+      "git_blob_sha1": "f688e532dbd7092ded3f24d392a36154a2637b68"
+    },
+    "grounded_cambial_native_guard.py": {
+      "bytes": 21879,
+      "sha256": "8ef1144a0188470233785a5580935605568e3c49412aa3ed809b31f32384ed70",
+      "git_blob_sha1": "5cccc0ab21c020715a1c6b0da228c416f0bb44bb"
+    },
+    "prepare_sweetgum_grounded_topology.py": {
+      "bytes": 4065,
+      "sha256": "b4c6a9389ab48d54554bead97f2aaedc20864df52d6a989347a37a081d2b905a",
+      "git_blob_sha1": "4d63fa022fc6400ae60e3bf405d455c7ae2a8359"
+    },
+    "Ginkgo-V52-Source-Proof.json": {
+      "bytes": 37809,
+      "sha256": "f8e6dd4c1e1bc5a174e7ea9da2ea577bbaebac71449e9b472e88e2b726dc6109",
+      "git_blob_sha1": "46d64a8c65db2b8815b3ae60e35df6bc978d00cb"
+    },
+    "Sweetgum-V41-Source-Proof.json": {
+      "bytes": 35179,
+      "sha256": "31a3d104c512862d3a5398eec1b8059736b3e3985903ebdb72a2d791907b92ca",
+      "git_blob_sha1": "b954784dae0349694b28474adee7c93c96d5f59c"
+    },
+    "README.md": {
+      "bytes": 4452,
+      "sha256": "1b4b227b69f82cd659dd03257ec0f66b8df7621c245723637232595922abb428",
+      "git_blob_sha1": "3a0c70b72f8a4816fc796f9bf35ffaaee75334f6"
+    }
+  },
+  "no_native_run": true
+}

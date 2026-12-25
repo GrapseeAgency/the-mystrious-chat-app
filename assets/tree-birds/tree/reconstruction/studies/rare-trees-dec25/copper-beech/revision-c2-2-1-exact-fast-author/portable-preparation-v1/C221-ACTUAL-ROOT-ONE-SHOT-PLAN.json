@@ -1,0 +1,54 @@
+{
+  "actualBindingSHA256": "e7b283e07c42e0c663775438965683b20df988ae1a563689e12e475d37c1d67e",
+  "actualStockReopenElapsedSeconds": 13.417,
+  "actualStockReopenRSSPeakKiB": 589268,
+  "actualStockReopenReceiptBytes": 15649,
+  "actualStockReopenReceiptSHA256": "085101bfa262a6df6325749a86ce92c6c89392e36d38683317705c56e52fdbe1",
+  "compactSceneSHA256": "be3f342a32344d413b06f466ef852dcf9d1600d0cad136410bd9a64a56832314",
+  "exactStockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "matureRootVisualAcceptance": [
+    "Whole radiating shallow Fagus root plate and base visible at its actual scale; root ridges taper and merge below modeled soil rather than ball/dowel stubs; do not invent exposed roots where buried.",
+    "Root flare, basal trunk and emerging branches feel continuous physical wood, no detached or thick collar cylinder. Species-appropriate thin smooth gray beech surface with subtle fine patina, not exaggerated oak-like fissures or plastic sheen.",
+    "Ground believable scale and shadows, no hovering dry leaf carpet, actual rendered native image and direct visual review before art acceptance. Distinguish active blade, represented detached leaf, and bare root contact. If image falls short, record actual evidence and preserve current editable."
+  ],
+  "nativeProbeSHA256": "2670795be2f220c98e0574f4fe6eac167d7c8af95c36c00b3ff09bd5624150ee",
+  "nativeStartedByPreparation": false,
+  "notThisSlot": "Separate actual fork close f282, then age-specific juvenile-root f18 or f132 temporary camera, and whole seasonal shots only after direct review and separate original guard approvals. No native process launched by this plan.",
+  "oneShot": {
+    "ASLimitBytes": 2684354560,
+    "CPU": 2,
+    "actualNativeEngine": "Cycles CPU OIDN",
+    "actualSavedCameraLensMM": 39.0,
+    "actualSavedCameraLocationM": [
+      5.795942783355713,
+      -8.251850128173828,
+      6.987909317016602
+    ],
+    "camera": "C2 root plate close",
+    "expectedFreshPNG": "proof-native-c221/Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.compact.f0282.root.png",
+    "frame": 282,
+    "operation": "beauty",
+    "originalSourceWitnessNDCNotPixels": [
+      0.11369965653913428,
+      0.8038343903050873,
+      0.361602348844946,
+      0.653743766818812
+    ],
+    "resolution": [
+      360,
+      640
+    ],
+    "sameOriginalMandatoryOfflineSeccomp": true,
+    "samples": 16,
+    "shot": "root",
+    "soleExistingLane": true,
+    "wallLimitSeconds": 150
+  },
+  "permit": "ROOT_GRANTED_COPPER_C221_NEUTRAL_INSPECT_OR_ONE_BEAUTY",
+  "preflight": [
+    "Actual stock reopen exact source and all 9 evaluated closed wood dates/point bark fields passed; verify exact current compact SHA, wrapper, pin file, fresh outputs and host resource guard.",
+    "One shot root only after separately granted lane, no fork/whole shot or repeat in same slot. Strict critical-only RGB8 PNG, exact raw IDAT/filtered raster digest; private raw proof/log outside publication."
+  ],
+  "scope": "Next actual Copper C2.2.1 single matched source-camera root plate native beauty; not a native run or image acceptance yet. Stock native independent inspect already genuinely passed; no earlier actual Copper mature root render asserted. This is matched to validated exact saved root camera, not fabricated native before/after.",
+  "wrapperSHA256": "94b0b1291bcd0aafe300fd478bc775755cff0c7b2cea16c978b9010f7191b3af"
+}
