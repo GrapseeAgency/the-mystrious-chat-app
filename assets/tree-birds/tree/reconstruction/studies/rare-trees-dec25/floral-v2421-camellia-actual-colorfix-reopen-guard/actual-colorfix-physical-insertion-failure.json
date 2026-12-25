@@ -1,0 +1,16 @@
+{
+  "scope": "Actual local native or pure failure evidence; preserves previous master and failed scope; no success claim",
+  "log_sha256": "2b3b982667b8326adc1d0aefcdd147b3316ee784760c4d65891333bbc116c55a",
+  "log_bytes": 1441,
+  "exit_code": 1,
+  "actual_exception": "actual visible leaf insertion depth unsafe",
+  "node_index": 13,
+  "frame": 140,
+  "actual_depth_m": -0.00046218985211510244,
+  "expected_depth_range_m": [
+    0.0001,
+    0.018
+  ],
+  "prior_color_gate_passed": true,
+  "next": "Investigate actual host growth and attachment tissue source. Do not weaken gate."
+}

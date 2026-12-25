@@ -1,0 +1,112 @@
+{
+  "actual_native_guard": {
+    "asymmetric_source_manifest_sha256": "f2fd9a8decbb491c838cbadcd6b500d5cf923c86ffa1100c653583a7994ea1e8",
+    "asymmetric_source_proof_sha256": "98b234bfe687fc0c3949908b46d2e0b4eae44ebf8cbaebd7ea9130fe9ee2cda2",
+    "author_native_receipt_sha256": "735d50aa0c8ef568a61c0cad26940c1b625ffeb96b952efa930c4ceb7eb9f598",
+    "author_receipt_sha256": "be9c2ee319d9af4ed3916ed0d0a46705518ee95037c150849bc6f9e388d4c112",
+    "grounded_source_proof_sha256": "31a3d104c512862d3a5398eec1b8059736b3e3985903ebdb72a2d791907b92ca",
+    "guards": {
+      "address_space_bytes": 6442450944,
+      "cpus": [
+        0,
+        1
+      ],
+      "mode": "proof",
+      "network_seccomp_deny_rules": 21,
+      "no_new_privileges": true,
+      "per_file_bytes": 4000000,
+      "socket_eperm_proofs": 3
+    },
+    "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "native_source_kind": "authored-private",
+    "peak_sampled_descendant_rss_kib": 1137516,
+    "private_witness_sha256": "e73cd80643d7dc0ed2a0790882d5507719a7088d4419de72f71152c6586b7214",
+    "readback_sha256": "8c791f14b3be0df81edb5071c06dcb347a0417aba35ed21e97db8c1c92cdd6d0",
+    "reopen_receipt_sha256": "32a9aa05a4c8eb9069936ab8742b5c3c3689668193aecbd6de58c3ef952e0f46",
+    "review_renderer_sha256": "18142ecba2786b7a6b9210b6d6685ee565f6f60c59db337a3780d7f56af6d789",
+    "schema": "anuxeve.rare-tree.asymmetric-root-bark-review-guard.v1",
+    "source_manifest_sha256": "c0b080f1e27f3cd13c918ee83d364c0c0ef6d1ff0257d2155270210d615f3555",
+    "wall_seconds": 74.921
+  },
+  "anatomy": {
+    "note": "Exact original source camera and root geometry addresses. Actual wood/soil/grass visibility must be judged in this new native image; no earlier matched Sweetgum close pixels asserted.",
+    "root_axes": {
+      "1": 23,
+      "2": 32,
+      "3": 26,
+      "4": 20,
+      "5": 37,
+      "6": 22,
+      "7": 31
+    }
+  },
+  "camera": {
+    "lens_mm": 40.0,
+    "location": [
+      3.144078493118286,
+      -1.1564041376113892,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1698741912841797,
+      -2.2422696588364488e-08,
+      1.2183494567871094
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "denoiser": "OPENIMAGEDENOISE",
+  "edition": "4.1r2",
+  "frame": 506,
+  "growth_age": 1.0,
+  "height": 512,
+  "original_idat_chunks_crc_sha256": "5bb314f014f75daa39b162d06cdcb9e926c42cde2b4a711aa2e16ba06fd85680",
+  "plan_sha256": "77fac29fc899614d66c0ace2cd4b4396197dc9640886787787680a81571f4755",
+  "projection": {
+    "inside_fraction": 1.0,
+    "samples": 313,
+    "uv_max": [
+      0.7203526696167944,
+      0.7955376329399632
+    ],
+    "uv_min": [
+      0.29652685538763307,
+      0.2648812168520525
+    ]
+  },
+  "raw_png": {
+    "bytes": 484466,
+    "file": "Cambial-sweetgum-adult-root-front-f0506.png",
+    "sha256": "2b0fe01848b9f79deee516ad131ea57301fd6507916d53c9028aeaebbff4b583"
+  },
+  "removed_chunks": [
+    "eXIf",
+    "oFFs",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt"
+  ],
+  "same_filtered_scanline_sha256": "dba6a81b1e9e37a31cf791bb13cc8382e4480f3401bc17523547c5d8a7793899",
+  "samples": 16,
+  "sanitized_png": {
+    "bytes": 483788,
+    "file": "Cambial-sweetgum-adult-root-front-f0506.png",
+    "sha256": "239ef37e3cdbafad70ac8c9fdb98159751f36dfdbc7ae28afb65489c966e9fc5"
+  },
+  "schema": "anuxeve.rare-tree.asymmetric-review-native-root.sweetgum.v4.1r2",
+  "scope": "One actual native root proof at original same lens. Ginkgo uses exactly the previous 522\u00d7416 crop at original 768\u00d7512 camera and ray density; OIDN crop context differs from full frame and earlier V5.2 crop art was rejected. Sweetgum uses the exact full original 768\u00d7512 source lens, no earlier matching pixels claimed. No new master, final film, or transfer.",
+  "season_clock": 2.5300071239471436,
+  "shot": "adult-root-front",
+  "source_sha256": "138769f31816ac302cf11a188a713d5459dd159b7524ad92fbef7e046af8cf01",
+  "source_unchanged": true,
+  "species": "sweetgum",
+  "view": "root",
+  "width": 768
+}

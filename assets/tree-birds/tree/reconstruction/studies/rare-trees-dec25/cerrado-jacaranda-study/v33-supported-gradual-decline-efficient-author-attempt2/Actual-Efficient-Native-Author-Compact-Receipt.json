@@ -1,0 +1,151 @@
+{
+  "scope": "Compact exact native author receipt facts; full original detailed source receipt remains local, no binary transfer or stock/visual acceptance claim.",
+  "source_receipt_bytes": 1814434,
+  "source_receipt_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+  "actual_master": "cerrado-jacaranda-native-v33-supported-gradual-decline-efficient.blend",
+  "actual_master_bytes": 79377437,
+  "actual_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+  "species": "Jacaranda cuspidifolia Mart.",
+  "status": "Provisional visual interpretation only. User's reference explicitly asks species verification; photograph has no diagnostic close anatomy. Not claimed as identification of the pictured accession. Do not substitute Jacaranda mimosifolia or Fabaceae called jacaranda-do-cerrado. V2 corrective provisional Cerrado dry-season living crown. V3 Provisional rooted cambial crown and gradual dry tropical phenology V3.1 Provisional Jacaranda supported juvenile emergence and dependency-graph-correct native audit V3.2 first displayed reproductive chronology V3.3 staggered dry leaf decline",
+  "new_actual_revision": {
+    "revision": "Provisional Jacaranda V3.3 staggered dry-season leaf cohorts and native local turgor decline",
+    "exact_supported_first_life_predecessor_master_sha256": "f3a86df2129fc18ffa45463e61b7c95bf28f3c7fdf7c76ab6f956aba8a9fea7d",
+    "exact_supported_first_life_predecessor_author_sha256": "5b69a6c440b57d015897ec11518b4718c798f8bf2fc5799ddc3141cb6e25678b",
+    "exact_neutral_identity_sha256": "3eb5a98f4387407bf01d5874b012cd6a92d11e8a8b997f39e8fe2ad2228b1658",
+    "exact_leaf_decline_kernel_sha256": "2a981be16d3152f10e66856811af42697660e37772faec622b1137923c5fbe4b",
+    "existing_actual_leaf_actor_count": 6128,
+    "exact_actual_v32_leaf_wood_stock_sha256": "cd0df2c940ade0633dda5f7792d4edbf5a86349a95d0d5da6f776f63ec388cc6",
+    "exact_actual_v32_crop_stock_sha256": "4a86fb0b1866e85d19eea55b2ccbb54216043e4c3a64a253a2ce03327387144e",
+    "exact_actual_v31_v32_source_comparison_sha256": "3a28609bf75d76db4e612e9d659b2786311834cc45dcb1d2288f3b84bf368d0e",
+    "exact_actual_parent_aware_forecast_sha256": "f9b73e3c1ec4d48ad12d08fa598b48419ccaea02c6f5a6fd8017cf095a21584d",
+    "actual_owner_aware_forecast_counts_and_dates_reproduced_from_native_written_knots": true,
+    "all_source_wood_and_leaf_owner_gates_and_outside_window_aggregate_dates_exact": true,
+    "existing_leaf_native_mesh_ids_and_parent_bindings_unchanged": true,
+    "existing_leaf_location_action_signatures_unchanged": true,
+    "all_existing_native_wood_action_signatures_unchanged_count": 802,
+    "all_existing_native_flower_and_current_crop_action_mesh_parent_signatures_unchanged_count": 2964,
+    "existing_scene_actor_ids_and_camera_actions_unchanged": true,
+    "actual_native_local_scale_and_rotation_source_knots_preserved_outside_dry_windows": 281888,
+    "new_sparse_individual_leaf_dates": 179297,
+    "actual_modified_leaf_visibility_gate_count": 5033,
+    "actual_source_decline_window_metrics": {
+      "451-510": {
+        "exact_wet_endpoint_aggregate": 4559.322331059177,
+        "exact_dry_endpoint_aggregate": 179.5248015918769,
+        "old_max_single_frame_aggregate_decline": 405.58365193906263,
+        "new_max_single_frame_aggregate_decline": 94.0538150678758
+      },
+      "702-774": {
+        "exact_wet_endpoint_aggregate": 5699.92910695076,
+        "exact_dry_endpoint_aggregate": 19.435150104109198,
+        "old_max_single_frame_aggregate_decline": 169.6559642958632,
+        "new_max_single_frame_aggregate_decline": 95.97238516889047
+      }
+    },
+    "actual_source_selected_frame_owner_gated_leaf_metrics": {
+      "451": {
+        "prior_native_owner_gated_leaf_aggregate": 4559.322331059177,
+        "new_native_owner_gated_leaf_aggregate": 4559.322331059177,
+        "prior_leaf_actor_scale_gt_06": 5352,
+        "new_leaf_actor_scale_gt_06": 5352
+      },
+      "462": {
+        "prior_native_owner_gated_leaf_aggregate": 99.50535400192828,
+        "new_native_owner_gated_leaf_aggregate": 4094.3419700511186,
+        "prior_leaf_actor_scale_gt_06": 352,
+        "new_leaf_actor_scale_gt_06": 5131
+      },
+      "474": {
+        "prior_native_owner_gated_leaf_aggregate": 161.3064501034096,
+        "new_native_owner_gated_leaf_aggregate": 2975.805137626361,
+        "prior_leaf_actor_scale_gt_06": 845,
+        "new_leaf_actor_scale_gt_06": 4073
+      },
+      "486": {
+        "prior_native_owner_gated_leaf_aggregate": 179.5248015918769,
+        "new_native_owner_gated_leaf_aggregate": 1857.8422180376947,
+        "prior_leaf_actor_scale_gt_06": 868,
+        "new_leaf_actor_scale_gt_06": 2990
+      },
+      "498": {
+        "prior_native_owner_gated_leaf_aggregate": 179.5248015918769,
+        "new_native_owner_gated_leaf_aggregate": 739.5934996162541,
+        "prior_leaf_actor_scale_gt_06": 868,
+        "new_leaf_actor_scale_gt_06": 1823
+      },
+      "510": {
+        "prior_native_owner_gated_leaf_aggregate": 179.5248015918769,
+        "new_native_owner_gated_leaf_aggregate": 179.5248015918769,
+        "prior_leaf_actor_scale_gt_06": 868,
+        "new_leaf_actor_scale_gt_06": 868
+      },
+      "594": {
+        "prior_native_owner_gated_leaf_aggregate": 5156.352882824838,
+        "new_native_owner_gated_leaf_aggregate": 5156.352882824838,
+        "prior_leaf_actor_scale_gt_06": 6116,
+        "new_leaf_actor_scale_gt_06": 6116
+      },
+      "666": {
+        "prior_native_owner_gated_leaf_aggregate": 5699.92910695076,
+        "new_native_owner_gated_leaf_aggregate": 5699.92910695076,
+        "prior_leaf_actor_scale_gt_06": 6117,
+        "new_leaf_actor_scale_gt_06": 6117
+      },
+      "714": {
+        "prior_native_owner_gated_leaf_aggregate": 5699.92910695076,
+        "new_native_owner_gated_leaf_aggregate": 5130.658831355632,
+        "prior_leaf_actor_scale_gt_06": 6117,
+        "new_leaf_actor_scale_gt_06": 5751
+      },
+      "726": {
+        "prior_native_owner_gated_leaf_aggregate": 5495.946197099984,
+        "new_native_owner_gated_leaf_aggregate": 3996.132060266096,
+        "prior_leaf_actor_scale_gt_06": 6117,
+        "new_leaf_actor_scale_gt_06": 4545
+      },
+      "738": {
+        "prior_native_owner_gated_leaf_aggregate": 4353.992685530335,
+        "new_native_owner_gated_leaf_aggregate": 2859.6587281259035,
+        "prior_leaf_actor_scale_gt_06": 6105,
+        "new_leaf_actor_scale_gt_06": 3328
+      },
+      "750": {
+        "prior_native_owner_gated_leaf_aggregate": 2318.121113980189,
+        "new_native_owner_gated_leaf_aggregate": 1722.98297852148,
+        "prior_leaf_actor_scale_gt_06": 6084,
+        "new_leaf_actor_scale_gt_06": 2115
+      },
+      "762": {
+        "prior_native_owner_gated_leaf_aggregate": 623.9092049938627,
+        "new_native_owner_gated_leaf_aggregate": 586.2952150886649,
+        "prior_leaf_actor_scale_gt_06": 3083,
+        "new_leaf_actor_scale_gt_06": 914
+      },
+      "774": {
+        "prior_native_owner_gated_leaf_aggregate": 19.435150104109198,
+        "new_native_owner_gated_leaf_aggregate": 19.435150104109198,
+        "prior_leaf_actor_scale_gt_06": 0,
+        "new_leaf_actor_scale_gt_06": 0
+      },
+      "822": {
+        "prior_native_owner_gated_leaf_aggregate": 1806.632758345455,
+        "new_native_owner_gated_leaf_aggregate": 1806.632758345455,
+        "prior_leaf_actor_scale_gt_06": 6077,
+        "new_leaf_actor_scale_gt_06": 6077
+      }
+    },
+    "scope": "Exact actual native leaf action source adjustment after actual first-life supported source. Preserve original wet-to-dry endpoint poses, all real local leaf morphology and ownership. Staggered whole-leaf withdrawal and subtle local wilt offsets avoid canopy-wide synchronized collapse; no actual detached leaf/litter physical simulation or changing flowers/capsules. Aggregate owner-gated world-growth-times-max-axis local scale is a source trajectory diagnostic, not optical leaf area. Separate independent native reopen and fixed whole-tree camera native visual slice required.",
+    "native_curve_write_efficiency_proof": {
+      "fcurves_retained_and_updated_in_place": 46834,
+      "new_native_keyframe_points": 1075782,
+      "removed_obsolete_native_gate_points": 24,
+      "full_actual_native_written_point_value_checks": 3138422,
+      "actual_native_written_interpolation_checks": 3138422,
+      "bulk_rna_interpolation_enum_read": true,
+      "bulk_rna_interpolation_enum_write": true,
+      "all_updated_original_native_fcurve_identity_and_settings_preserved": true,
+      "source_exact_compressed_attempt1_failed_wall_log_sha256": "ef0873c297f1da43b6d34529faabef0c3d7e2fbe04c7afeb64b958086ea3a8ef",
+      "separate_fresh_native_compressed_save_under_original_512MiB_file_cap": true
+    }
+  }
+}

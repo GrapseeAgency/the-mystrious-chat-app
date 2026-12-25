@@ -1,0 +1,15 @@
+{
+  "scope": "Exact actual native material node/links/label data, prior failed label gate preserved; no native reopen pass or opaque transfer.",
+  "files": [
+    {
+      "file": "actual-chronological-native-color-proof.json",
+      "bytes": 6749,
+      "sha256": "08a24371c135f3d24875868d5b9c7651e0e5eb2c82c1a6ee11b1cf490eee8a48"
+    },
+    {
+      "file": "inspect_actual_chronological_material_links.py",
+      "bytes": 9647,
+      "sha256": "61612f3169ff631eaad9e367752a841fbcef3dbf0272e5ceb12a39a3ee248bbf"
+    }
+  ]
+}

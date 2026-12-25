@@ -1,0 +1,11 @@
+{
+  "scope": "Actual local native or pure failure evidence; preserves previous master and failed scope; no success claim",
+  "log_sha256": "4794942f0581d87a257965fe0ead02c9f5269b84d4d676c1eae0ee9e9dd42480",
+  "log_bytes": 938,
+  "exit_code": 1,
+  "actual_exception": "TypeError after terminal rehash because local path variable was shadowed by a float",
+  "wall_seconds": 114.477,
+  "unverified_output_bytes": 0,
+  "native_master_retained": true,
+  "next": "Distinct source variable correction with all earlier proofs and exact final rehash preserved."
+}

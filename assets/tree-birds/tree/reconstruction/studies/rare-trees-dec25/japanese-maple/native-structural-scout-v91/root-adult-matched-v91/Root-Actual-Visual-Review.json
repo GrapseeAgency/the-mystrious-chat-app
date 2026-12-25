@@ -1,0 +1,14 @@
+{
+  "scope": "Actual native V9.1 matched prior f366 adult root and lower trunk optic; not complete tree",
+  "frame": 366,
+  "image_sha256": "e31b0b3ce0c5c5aff5bdd58b45a6e5e92e430b74405595eee2a87997acb90f16",
+  "source_exposure_sha256": "498ce1da744e697e37f8d27210f7a64b2d33f816655bfd864d9d505195d40d2e",
+  "native_guard_pass": true,
+  "artistic_acceptance": false,
+  "findings": [
+    "Root shoulder more united, but two strong horizontal black slits remain visible around main trunk below the upper fork and branch seats.",
+    "Trunk still unusually smooth and pale, with plaster-like material.",
+    "Pale triangular root tabs and sparse upright angular reeds are unnatural."
+  ],
+  "next": "Use actual native source geometry/ray and material evidence to identify remaining seams and tapered root transition, then improve species-specific bark and ground without hiding defects."
+}

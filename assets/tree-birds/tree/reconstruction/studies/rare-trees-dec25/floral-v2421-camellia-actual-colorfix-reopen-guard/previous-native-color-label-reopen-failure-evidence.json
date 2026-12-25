@@ -1,0 +1,28 @@
+{
+  "scope": "Actual Cam V2421 independent native reopen failed prior exact color label predicate, no successful native reopen receipt or accepted native result. Exact original and neutral local remain untouched. Subsequent independent read-only source SDNA confirms fixed character storage truncation and genuine six chronological color material layers. No previous retry or opaque transfer.",
+  "actual_clean_local_native_source_sha256": "6990b363b0ad858f1a54f7148a1d33e9e799230b681e34b576c1dfe7c0efb61f",
+  "actual_neutral_local_metadata_receipt_sha256": "844b2da6a60848b71b5b724c11c8f051e02b8b06086a0bb72fc8ef435b708704",
+  "prior_native_reopen_guard_sha256": "f1d330d3ce21f85cc5885b1adc7aea9c824390aea78bb29ab29a95f8ed6021a2",
+  "prior_reported_guard_exit1": true,
+  "prior_actual_source_gate_failure": "native genuine chronological color layer missing",
+  "prior_verifier_actual_source": "verify_apical_native.py",
+  "prior_verifier_reported_line": 45,
+  "success_marker_exists": false,
+  "accepted_result_file_count": 0,
+  "native_effective_guard_marker": {
+    "cpus": [
+      0,
+      1
+    ],
+    "as_bytes": 6442450944,
+    "file_bytes": 100663296,
+    "blocked_syscalls": 21,
+    "socket_eperm_proofs": 3
+  },
+  "bounded_private_local_log_sha256": "deddda3419b6c5aa9a94dc8b874a665fca4558924b5f3c7dccdc10ea96298f0f",
+  "bounded_private_local_log_bytes": 1835,
+  "actual_readonly_native_color_proof_sha256": "08a24371c135f3d24875868d5b9c7651e0e5eb2c82c1a6ee11b1cf490eee8a48",
+  "actual_observed_color_source_issue": "69-character original descriptive label truncates to exact 63-character actual stored string; all 6 native material links precisely correct",
+  "remote_readback_verified": false,
+  "prior_native_retry": false
+}

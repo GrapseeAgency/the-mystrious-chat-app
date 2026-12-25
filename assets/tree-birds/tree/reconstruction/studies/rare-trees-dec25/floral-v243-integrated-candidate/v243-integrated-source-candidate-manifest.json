@@ -1,0 +1,59 @@
+{
+  "scope": "Distinct integrated source-only V243 author and independent source verifier candidate. Actual earlier visual-source issues evidenced; no native launch/reopen/film/opaque transfer. Same prior native root and adult source and earlier saved masters preserved.",
+  "files": [
+    {
+      "file": "V243-INTEGRATED-SOURCE-REVIEW.md",
+      "bytes": 5289,
+      "sha256": "94ea7cd089e27ad6f4e4107ef8b93bf36f15f1fb4956dc1dea29a309025f95f8"
+    },
+    {
+      "file": "actual-original-understory-counts.json",
+      "bytes": 1869,
+      "sha256": "662241a691447b0bb3dd0ff21904cc80324a2aee262916c82117fc0596f2e38b"
+    },
+    {
+      "file": "audit_actual_original_understory_counts.py",
+      "bytes": 4973,
+      "sha256": "46f8470b33886727cc9c8912d7b4cead918ddd329b0e5070c9ff4501b7626ebe"
+    },
+    {
+      "file": "author_v243_candidate.py",
+      "bytes": 52086,
+      "sha256": "7354986fd569b9ea6d5b90cf45051f4dfb263acba865d299814b7e5d376c1309"
+    },
+    {
+      "file": "local_cambial_tissue_bounded.py",
+      "bytes": 7126,
+      "sha256": "1eb26e7701c5c62b8e9c8e8460471c0aec39ff509366c57ec06dc51e9c436ec7"
+    },
+    {
+      "file": "verify_apical_native_v243.py",
+      "bytes": 23803,
+      "sha256": "96add8edd657d9ca03584c02625cd2c511145d4e5281877d05613eae487be6a6"
+    },
+    {
+      "file": "verify_material_floor_v243.py",
+      "bytes": 11941,
+      "sha256": "35d9cb3e5b4bcbd2e06e25770e65d1dbf0e04b4926f46fdf1ba2f0b6a3e4fc47"
+    },
+    {
+      "file": "verify_native_v243_candidate.py",
+      "bytes": 20104,
+      "sha256": "e0e813f959e1897b87c78a60a003898e27c357b87c59a2b2e782301967ec8f28"
+    }
+  ],
+  "exact_prior_source_and_evidence_pins": {
+    "../floral-v2421-apical-runtime-source/apical_node_plan.py": "b416f10dbb40a18d5c1b12a8d23314cffc28d425c807c2f6d00236600e79ecc2",
+    "../floral-v2421-apical-runtime-source/apical_native_organs.py": "b3bb6ea34ee37b2176e8543874fcc06b75a2126d9343ff9011d2de6ab7765cde",
+    "../floral-v2421-native-color-verifier-fix/verify_apical_native_colorfix.py": "5a3690d7e8a9fae8f178d3d251353df9b3a6be328d63287165009cc518c4ad97",
+    "../floral-v2421-native-color-verifier-fix/verify_native_v2421_colorfix.py": "5f937c26c74a27d6156a7b0726ac4183bdc81438b880ab2845d51bafdeaf03d7",
+    "../floral-v243-branch-flush-bark-source/branch_flush_plan.py": "cc90a189d95245018060cf6caa57cca6deb1b0d8e5d27539612000a532f687de",
+    "../floral-v243-branch-flush-bark-source/floor_continuation.py": "8b96c9e8e941c88fda34c1bed02c479cf109e036507cca309468f6a3d3177cf5",
+    "../floral-v243-branch-flush-bark-source/local_cambial_tissue.py": "431922423c0758c312543e59c0d79cedf9e6798fecf75144ff3a3ca5916eb077",
+    "../floral-v243-branch-flush-bark-source/source-branch-flush-proof.json": "6d619c621c05ab31da45c79fd02b417fcf182aa23e7f07d3acdb8ce8b31e8ef4",
+    "../floral-v243-branch-flush-bark-source/local-tissue-floor-source-proof.json": "0eb204c4f49e8d7fd8e9090976aeba429f88d4ffb7e106bf62f4efae27f70f23",
+    "../floral-v243-branch-flush-bark-source/V243-NEW-SOURCE-EVIDENCE.md": "42245d323588d3c9a86326ae6a8da63e7ca74f84509144eb8b8236e10dac47ae",
+    "../floral-v2421-same-bundled-python-ledger-proof/same-runtime-readable-proof/same-runtime-cam-calibrated-rhodo-ledger-proof.json": "2c5135501d433117abb5bae517d415283b8e89ba3cafe238b24332d7197bbb1c"
+  },
+  "all_python_AST_lexical_checks_pass": true
+}

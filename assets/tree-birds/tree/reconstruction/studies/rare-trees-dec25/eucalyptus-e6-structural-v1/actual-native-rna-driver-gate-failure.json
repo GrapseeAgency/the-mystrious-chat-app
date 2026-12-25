@@ -1,0 +1,9 @@
+{
+  "scope": "Actual local native or pure failure evidence; preserves previous master and failed scope; no success claim",
+  "log_sha256": "6cd70a55395899edd4b1a4116b2dc7514b90c431fd547e93e972f818051e796c",
+  "log_bytes": 1759,
+  "exit_code": 17,
+  "actual_exception": "Assertion on original source driver is_simple_expression before any mutation",
+  "source_cache_passed": true,
+  "next": "Read-only exact stock driver compatibility census; do not weaken original driver preservation."
+}

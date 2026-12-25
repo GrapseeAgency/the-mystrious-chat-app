@@ -1,0 +1,151 @@
+{
+  "scope": "Pure local independent actual native Material/NodeTree/Node/Socket/Link SDNA topology extraction. Same actual native source label truncation preflight before any Rhododendron V2421 independent native reopen. Prior Cam shared verifier failed this exact label; actual Rhododendron author accepted. No native Blender launch, no stock reopen success or binary transfer.",
+  "actual_guarded_original_native_master_sha256": "40da7e43706d271e32510cc177fe34fa5824022f676e3bf3f69848bf7d39c18b",
+  "actual_native_author_receipt_sha256": "65f75277d4ca04e990db5b5d003467fb5f2a477e45cd7d69f3bea16a51156118",
+  "raw_scan_bytes": 170066991,
+  "source_label_literal": "Actual new leaf unfolds pale and matures to original dark source leaf",
+  "source_label_literal_characters": 69,
+  "actual_SDND_label_field_char_bytes": 64,
+  "actual_stored_native_label_exact": "Actual new leaf unfolds pale and matures to original dark sourc",
+  "actual_label_truncation_bytes": 6,
+  "actual_node_label_storage_truncation_confirmed": true,
+  "actual_chronological_native_material_count": 3,
+  "actual_real_native_linked_materials": [
+    {
+      "actual_native_material_name": "V24 juvenile aging | leaf_dark.001",
+      "actual_target_growth_nodes": 2,
+      "native_linked_chronological_layers": [
+        {
+          "stored_actual_node_label": "Actual new leaf unfolds pale and matures to original dark sourc",
+          "stored_native_idname": "ShaderNodeMixRGB",
+          "actual_blend_mode_enum": 0,
+          "actual_native_green_channel_factor": true,
+          "actual_native_red_channel_senescence": true,
+          "actual_native_object_info_label": "Juvenile leaf chronological tissue age",
+          "actual_native_pale_leaf_rgba": [
+            0.15292614698410034,
+            0.2581828534603119,
+            0.04373503103852272,
+            1.0
+          ],
+          "original_older_tissue_color_input_mode": [
+            "ShaderNodeValToRGB",
+            "Color"
+          ],
+          "actual_output_node": "ShaderNodeBsdfPrincipled",
+          "actual_output_surface_color_socket": "Base Color",
+          "actual_native_layer_links_verified": true
+        },
+        {
+          "stored_actual_node_label": "Actual new leaf unfolds pale and matures to original dark sourc",
+          "stored_native_idname": "ShaderNodeMixRGB",
+          "actual_blend_mode_enum": 0,
+          "actual_native_green_channel_factor": true,
+          "actual_native_red_channel_senescence": true,
+          "actual_native_object_info_label": "Juvenile leaf chronological tissue age",
+          "actual_native_pale_leaf_rgba": [
+            0.15292614698410034,
+            0.2581828534603119,
+            0.04373503103852272,
+            1.0
+          ],
+          "original_older_tissue_color_input_mode": "native original color default",
+          "actual_output_node": "ShaderNodeBsdfTranslucent",
+          "actual_output_surface_color_socket": "Color",
+          "actual_native_layer_links_verified": true
+        }
+      ]
+    },
+    {
+      "actual_native_material_name": "V24 juvenile aging | leaf_deep.001",
+      "actual_target_growth_nodes": 2,
+      "native_linked_chronological_layers": [
+        {
+          "stored_actual_node_label": "Actual new leaf unfolds pale and matures to original dark sourc",
+          "stored_native_idname": "ShaderNodeMixRGB",
+          "actual_blend_mode_enum": 0,
+          "actual_native_green_channel_factor": true,
+          "actual_native_red_channel_senescence": true,
+          "actual_native_object_info_label": "Juvenile leaf chronological tissue age",
+          "actual_native_pale_leaf_rgba": [
+            0.15292614698410034,
+            0.2581828534603119,
+            0.04373503103852272,
+            1.0
+          ],
+          "original_older_tissue_color_input_mode": [
+            "ShaderNodeValToRGB",
+            "Color"
+          ],
+          "actual_output_node": "ShaderNodeBsdfPrincipled",
+          "actual_output_surface_color_socket": "Base Color",
+          "actual_native_layer_links_verified": true
+        },
+        {
+          "stored_actual_node_label": "Actual new leaf unfolds pale and matures to original dark sourc",
+          "stored_native_idname": "ShaderNodeMixRGB",
+          "actual_blend_mode_enum": 0,
+          "actual_native_green_channel_factor": true,
+          "actual_native_red_channel_senescence": true,
+          "actual_native_object_info_label": "Juvenile leaf chronological tissue age",
+          "actual_native_pale_leaf_rgba": [
+            0.15292614698410034,
+            0.2581828534603119,
+            0.04373503103852272,
+            1.0
+          ],
+          "original_older_tissue_color_input_mode": "native original color default",
+          "actual_output_node": "ShaderNodeBsdfTranslucent",
+          "actual_output_surface_color_socket": "Color",
+          "actual_native_layer_links_verified": true
+        }
+      ]
+    },
+    {
+      "actual_native_material_name": "V24 juvenile aging | leaf_green.001",
+      "actual_target_growth_nodes": 2,
+      "native_linked_chronological_layers": [
+        {
+          "stored_actual_node_label": "Actual new leaf unfolds pale and matures to original dark sourc",
+          "stored_native_idname": "ShaderNodeMixRGB",
+          "actual_blend_mode_enum": 0,
+          "actual_native_green_channel_factor": true,
+          "actual_native_red_channel_senescence": true,
+          "actual_native_object_info_label": "Juvenile leaf chronological tissue age",
+          "actual_native_pale_leaf_rgba": [
+            0.15292614698410034,
+            0.2581828534603119,
+            0.04373503103852272,
+            1.0
+          ],
+          "original_older_tissue_color_input_mode": [
+            "ShaderNodeValToRGB",
+            "Color"
+          ],
+          "actual_output_node": "ShaderNodeBsdfPrincipled",
+          "actual_output_surface_color_socket": "Base Color",
+          "actual_native_layer_links_verified": true
+        },
+        {
+          "stored_actual_node_label": "Actual new leaf unfolds pale and matures to original dark sourc",
+          "stored_native_idname": "ShaderNodeMixRGB",
+          "actual_blend_mode_enum": 0,
+          "actual_native_green_channel_factor": true,
+          "actual_native_red_channel_senescence": true,
+          "actual_native_object_info_label": "Juvenile leaf chronological tissue age",
+          "actual_native_pale_leaf_rgba": [
+            0.15292614698410034,
+            0.2581828534603119,
+            0.04373503103852272,
+            1.0
+          ],
+          "original_older_tissue_color_input_mode": "native original color default",
+          "actual_output_node": "ShaderNodeBsdfTranslucent",
+          "actual_output_surface_color_socket": "Color",
+          "actual_native_layer_links_verified": true
+        }
+      ]
+    }
+  ],
+  "original_source_untouched": true
+}

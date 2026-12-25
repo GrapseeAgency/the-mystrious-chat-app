@@ -1,0 +1,15 @@
+{
+  "scope": "Exact separate actual color read-only proof / independent source verifier correction. Native label storage identified from actual source, no prior native retry or source geometry edit, stronger exact native color links and actual original source properties preserved. No native/opaque transfer.",
+  "files": [
+    {
+      "file": "verify_apical_native_colorfix.py",
+      "bytes": 21086,
+      "sha256": "5a3690d7e8a9fae8f178d3d251353df9b3a6be328d63287165009cc518c4ad97"
+    },
+    {
+      "file": "verify_native_v2421_colorfix.py",
+      "bytes": 19658,
+      "sha256": "5f937c26c74a27d6156a7b0726ac4183bdc81438b880ab2845d51bafdeaf03d7"
+    }
+  ]
+}
