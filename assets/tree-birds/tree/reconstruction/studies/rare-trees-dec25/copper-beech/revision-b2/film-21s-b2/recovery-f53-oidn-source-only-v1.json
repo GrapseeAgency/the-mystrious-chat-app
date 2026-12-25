@@ -1,0 +1,470 @@
+{
+  "alternativeExactSettingsOption": {
+    "proposal": "If explicitly reviewed and granted, a separate versioned attempt-only logging wrapper using exact original native render source, original acceptance and original bounded guard may register one fresh count1 at index26 in a distinct append-only attempt log and receipt. No guard change and no duplicate output. Stop on failure; no random retries.",
+    "provenance": "Record separate attempt ID, failed log SHA, original recipe pin, actual guarded receipt and successful unchanged settings.",
+    "status": "Not authorized now. Existing attempted index26 fixed log path is occupied, so no invocation/alias/overwrite."
+  },
+  "decodedCleanSHA256": "d995ba59d9bd5a25776a71100bdf1be6298869d2af927ef127b4c323dbef40fa",
+  "existingArtifactCount": 27,
+  "existingArtifactIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    234
+  ],
+  "existingNativeFramePairs": [
+    {
+      "index": 0,
+      "pngBytes": 274020,
+      "pngSHA256": "bb21647815572120ee79bac8e62ebe2ef13687367d87a9a6af91bef2a44c1abb",
+      "receiptBytes": 1000,
+      "receiptSHA256": "9aadbded78912a3cf70a8e36dbd82b5bf1a7608adc5d80df1102183488cfc2ed",
+      "sourceFrame": 1
+    },
+    {
+      "index": 1,
+      "pngBytes": 274566,
+      "pngSHA256": "4ad6f4e82aa75d9934c2ab8db8e2e305ba92e8274471970d13f5375551bd1d8a",
+      "receiptBytes": 1001,
+      "receiptSHA256": "cc746d45a81444f38938859c2e043709f9d3066420fcd8069574956a8fdb6468",
+      "sourceFrame": 3
+    },
+    {
+      "index": 2,
+      "pngBytes": 283725,
+      "pngSHA256": "96282eefc14f28aee33b7e5ffa258148f405617a4bc5f3e3563cfbe4d96ba057",
+      "receiptBytes": 1001,
+      "receiptSHA256": "5ecd3dc4716378caedb3645ac6e2f363160d12739a08e8e72aa8f0788e08463d",
+      "sourceFrame": 5
+    },
+    {
+      "index": 3,
+      "pngBytes": 284717,
+      "pngSHA256": "c947a7733ff6d52f67e2902a184b39635fa2ca43659e45ab4d4700299579b272",
+      "receiptBytes": 1001,
+      "receiptSHA256": "b551574fe5bce4642b83737af9ff15683c58f020eec358a27c8e01f0ea6fc039",
+      "sourceFrame": 7
+    },
+    {
+      "index": 4,
+      "pngBytes": 299322,
+      "pngSHA256": "797dccb1e6d3831e1f630433011e9521950a947a5975715ba2b8a25f410e9d7e",
+      "receiptBytes": 1001,
+      "receiptSHA256": "f07230c385d97762a33b567029d3aebe350037285e2678a278bd3496bce6e06a",
+      "sourceFrame": 9
+    },
+    {
+      "index": 5,
+      "pngBytes": 302624,
+      "pngSHA256": "133de3c92e09d0cec0d60ae0b09bc5ffb95ead2aeff54ee28648e178192ce6b8",
+      "receiptBytes": 1002,
+      "receiptSHA256": "b885ee1cdc4a054078959a0d5ddef0ac6f9959e5031f3520e1581c6abefcdbf4",
+      "sourceFrame": 11
+    },
+    {
+      "index": 6,
+      "pngBytes": 308053,
+      "pngSHA256": "f8657cb2562a7fe5eee32a6ad46c4e428ff401302b1a9d53fe2215c36d1c54d7",
+      "receiptBytes": 1002,
+      "receiptSHA256": "33c29de6da0f7e2256198e2ff5e50f1776b71305100ddf29249550855158ffce",
+      "sourceFrame": 13
+    },
+    {
+      "index": 7,
+      "pngBytes": 306536,
+      "pngSHA256": "271b3449530170c52b339d07db1ae9c7791d732aa1deffa4c4f6e7baffb155d4",
+      "receiptBytes": 1002,
+      "receiptSHA256": "738f5b0e549beeee832a631a5744fc4ed00bcdedfa87a88bf75d5705703560f8",
+      "sourceFrame": 15
+    },
+    {
+      "index": 8,
+      "pngBytes": 305918,
+      "pngSHA256": "16f8e2ff8b7fc7fa66cb344f1b2805283c77f40aff854bcac4acb765784551bd",
+      "receiptBytes": 1002,
+      "receiptSHA256": "87a5eff2a35c2e709b3419a45941549cbf9c54fb3b617e4cd8a004cde34ba220",
+      "sourceFrame": 17
+    },
+    {
+      "index": 9,
+      "pngBytes": 308701,
+      "pngSHA256": "a9cf0d8d49a8f803b4fc3deaf9787f9d08e2151e9bdfb2deff1ed89907c7e492",
+      "receiptBytes": 1002,
+      "receiptSHA256": "745b279da6d681dc48bf78162b042e4257d829ce6f063c786f54650815ba63a3",
+      "sourceFrame": 19
+    },
+    {
+      "index": 10,
+      "pngBytes": 309397,
+      "pngSHA256": "8ae6ce06f5af5dc71261fb416f160144adec19c86f69942ace5ab167ecfa0c4d",
+      "receiptBytes": 1003,
+      "receiptSHA256": "a2ef0c45317e9c1095851c740305d1298e8c1cbcb873f8931be17a624b7ab606",
+      "sourceFrame": 21
+    },
+    {
+      "index": 11,
+      "pngBytes": 312791,
+      "pngSHA256": "ebe03f23984ee0b25bd2a5d2d336eb774170ac82bc388c32b6b7f1961124d294",
+      "receiptBytes": 1003,
+      "receiptSHA256": "b4cceaea0ff5b77de0b6c719718d53650418fdeb5105b3de497718d519bc480f",
+      "sourceFrame": 23
+    },
+    {
+      "index": 12,
+      "pngBytes": 317705,
+      "pngSHA256": "ab5c62e101e668facb10d5fa81d656d0e3b25aeb1bc2bea2088d1c448f59296e",
+      "receiptBytes": 1003,
+      "receiptSHA256": "5ec23b6a400a4e43501551944c9f7217843d22f5de956e10e4abb8e66f88c1e4",
+      "sourceFrame": 25
+    },
+    {
+      "index": 13,
+      "pngBytes": 321112,
+      "pngSHA256": "216b0df4f03de43b8b0e27c4e404cec25b281086eaa0074514aa2dae1f86459a",
+      "receiptBytes": 1003,
+      "receiptSHA256": "a5fdad74f5676ee97a5565b95e76b09085c531e935c479799d2d55c75e9a3512",
+      "sourceFrame": 27
+    },
+    {
+      "index": 14,
+      "pngBytes": 323308,
+      "pngSHA256": "0129f58add8cd93c9fbb4d2e780301dfca1f462a1cb1e9fbb0d482334f702547",
+      "receiptBytes": 1003,
+      "receiptSHA256": "30d1aa68586c7c8d9d83776fc125cc96a15ab0864657c092a4787d86b3cb97bf",
+      "sourceFrame": 29
+    },
+    {
+      "index": 15,
+      "pngBytes": 324456,
+      "pngSHA256": "315c0400a5b787627331c713168f1b819ee7b7baf7fd014e0530c6d628bf9726",
+      "receiptBytes": 1003,
+      "receiptSHA256": "1fc481c1f1313e2a0bea494cd6c88f5a7bd2d1cde71156b613adbb5ceb93b18f",
+      "sourceFrame": 31
+    },
+    {
+      "index": 16,
+      "pngBytes": 322712,
+      "pngSHA256": "d4d2b45dfd5bf17269cd0f644e901691f8c61952a2792782e8aefc58d7eb2c46",
+      "receiptBytes": 1003,
+      "receiptSHA256": "8e12dd771ef423444e68ec45062ff7ddca4941ecc34a0bb85bff39d3f368f977",
+      "sourceFrame": 33
+    },
+    {
+      "index": 17,
+      "pngBytes": 321172,
+      "pngSHA256": "0e5d1e1026bd238f15c3a3e23f54abb3020253f3981bb80fbd09e2612f2eb7c6",
+      "receiptBytes": 1003,
+      "receiptSHA256": "23037f1d34c18a030ab1d2fa2c308724ec25f81abd84d5dc38fdaf6aa4db760a",
+      "sourceFrame": 35
+    },
+    {
+      "index": 18,
+      "pngBytes": 319733,
+      "pngSHA256": "f0241a28789e98e8d61eb5459f1955a4c07aff39c9fe69f83dd7c0c2e6a9dbdf",
+      "receiptBytes": 1003,
+      "receiptSHA256": "21ec85bd90463989561cd71f3668c95d7b1f98c5b79355a5531320ba15e140be",
+      "sourceFrame": 37
+    },
+    {
+      "index": 19,
+      "pngBytes": 317324,
+      "pngSHA256": "1ce5266b09d0273af0edc99fc4fcf02e7dcf653aa3ea038c0cbba8e22a4caf10",
+      "receiptBytes": 1003,
+      "receiptSHA256": "206295b080f36511d749e555e276061bf38e7636119c1c629c74b5986d0c1ca5",
+      "sourceFrame": 39
+    },
+    {
+      "index": 20,
+      "pngBytes": 315794,
+      "pngSHA256": "415a71541c1a77bd091a2dca6b118e6c1814e186a6c522da3a7b6e4370fbf13b",
+      "receiptBytes": 1002,
+      "receiptSHA256": "2cc01ff99be4573fe5bbbc9a4f4e815ce5459f5a990c6b01554f25140b9eb8d3",
+      "sourceFrame": 41
+    },
+    {
+      "index": 21,
+      "pngBytes": 313958,
+      "pngSHA256": "de7ed3714e44296ecd8c971f951ae620730ef2850b32b458bac43f8b45ccb6e0",
+      "receiptBytes": 1003,
+      "receiptSHA256": "98ce66e8ae3e73d2b855a274c603057c939fd3538e9df56b8c8c990e948b10cd",
+      "sourceFrame": 43
+    },
+    {
+      "index": 22,
+      "pngBytes": 312560,
+      "pngSHA256": "166c98f26fcc091a6037db9a8ce7eae170cb168f5489b3dd8d4f45008f9f88e1",
+      "receiptBytes": 1003,
+      "receiptSHA256": "72bea39888720ef3428146a33c2839ec39455dbfe9959149d6e3b903c806e9bb",
+      "sourceFrame": 45
+    },
+    {
+      "index": 23,
+      "pngBytes": 312356,
+      "pngSHA256": "1a6e934d6a89f70ae0e269b4cc0e20ff1126a6811d61b3625f491aed7bc86164",
+      "receiptBytes": 1003,
+      "receiptSHA256": "55c1b02cbfa797715777c9c6c74ce57661cdf77b57915c6c7918e95833abeb0f",
+      "sourceFrame": 47
+    },
+    {
+      "index": 24,
+      "pngBytes": 311935,
+      "pngSHA256": "cb3837de4c18d900d1df7e1821e348dc41837e6133318c750643148ac04372e5",
+      "receiptBytes": 1003,
+      "receiptSHA256": "103c1e664b454a1f4e03e3d7abecce7a3ef387fb10997c95f8aef0cfa4accaaf",
+      "sourceFrame": 49
+    },
+    {
+      "index": 25,
+      "pngBytes": 311238,
+      "pngSHA256": "fea59949d27a72a0b49daa99d9d53e7227398a95d0d4421a58370a3586bf264f",
+      "receiptBytes": 1003,
+      "receiptSHA256": "07d59783a0a1ccefb0263d0cfacfa64e7115b3ccd79d91d990592d25c92abed1",
+      "sourceFrame": 51
+    },
+    {
+      "index": 234,
+      "pngBytes": 317847,
+      "pngSHA256": "809fa29880fd41a8c396d3146e761eed25cdc866644dfe58883719b60e694d49",
+      "receiptBytes": 1075,
+      "receiptSHA256": "9aedd28aba483475226235d11a914abb9370cdbd5fdb41c782c023f34c2172a5",
+      "sourceFrame": 470
+    }
+  ],
+  "observedFailure": {
+    "assessment": "No evidence of a geometry-specific deterministic failure or host RAM exhaustion. OIDN allocation error in a fresh process under pinned 2.5 GiB address-space ceiling; possible virtual allocation/allocator variation. Failed runtime RSS/VmPeak absent; exact allocation and reproducibility unknown.",
+    "comparison": [
+      {
+        "BVHGeometryCount": 20,
+        "availableHostBeforeBytes": 9613131776,
+        "exit": 0,
+        "guardWallSeconds": 21.454,
+        "index": 20,
+        "nativeReceiptRSSPeakKiB": 840424,
+        "reportedCyFabMemAtSample16MiB": [
+          278.28,
+          542.5,
+          123.89,
+          267.15
+        ],
+        "sourceFrame": 41,
+        "synchronizedObjectCount": 40
+      },
+      {
+        "BVHGeometryCount": 20,
+        "availableHostBeforeBytes": 9614241792,
+        "exit": 0,
+        "guardWallSeconds": 22.414,
+        "index": 21,
+        "nativeReceiptRSSPeakKiB": 834588,
+        "reportedCyFabMemAtSample16MiB": [
+          278.28,
+          542.5,
+          123.89,
+          267.15
+        ],
+        "sourceFrame": 43,
+        "synchronizedObjectCount": 40
+      },
+      {
+        "BVHGeometryCount": 20,
+        "availableHostBeforeBytes": 9594048512,
+        "exit": 0,
+        "guardWallSeconds": 24.706,
+        "index": 22,
+        "nativeReceiptRSSPeakKiB": 839696,
+        "reportedCyFabMemAtSample16MiB": [
+          278.28,
+          542.5,
+          123.89,
+          267.15
+        ],
+        "sourceFrame": 45,
+        "synchronizedObjectCount": 40
+      },
+      {
+        "BVHGeometryCount": 20,
+        "availableHostBeforeBytes": 9622200320,
+        "exit": 0,
+        "guardWallSeconds": 23.92,
+        "index": 23,
+        "nativeReceiptRSSPeakKiB": 841200,
+        "reportedCyFabMemAtSample16MiB": [
+          278.28,
+          542.5,
+          123.89,
+          267.15
+        ],
+        "sourceFrame": 47,
+        "synchronizedObjectCount": 40
+      },
+      {
+        "BVHGeometryCount": 20,
+        "availableHostBeforeBytes": 9598271488,
+        "exit": 0,
+        "guardWallSeconds": 34.713,
+        "index": 24,
+        "nativeReceiptRSSPeakKiB": 833688,
+        "reportedCyFabMemAtSample16MiB": [
+          278.28,
+          542.5,
+          123.89,
+          267.15
+        ],
+        "sourceFrame": 49,
+        "synchronizedObjectCount": 40
+      },
+      {
+        "BVHGeometryCount": 20,
+        "availableHostBeforeBytes": 9630711808,
+        "exit": 0,
+        "guardWallSeconds": 28.76,
+        "index": 25,
+        "nativeReceiptRSSPeakKiB": 837016,
+        "reportedCyFabMemAtSample16MiB": [
+          278.28,
+          542.5,
+          123.89,
+          267.15
+        ],
+        "sourceFrame": 51,
+        "synchronizedObjectCount": 40
+      },
+      {
+        "BVHGeometryCount": 20,
+        "availableHostBeforeBytes": 9633284096,
+        "exit": 19,
+        "guardWallSeconds": 19.562,
+        "index": 26,
+        "nativeReceiptRSSPeakKiB": null,
+        "reportedCyFabMemAtSample16MiB": [
+          278.28,
+          542.5,
+          123.89,
+          267.15
+        ],
+        "sourceFrame": 53,
+        "synchronizedObjectCount": 40
+      }
+    ],
+    "cycleSamplesCompleted": 16,
+    "guardWallSeconds": 19.562,
+    "index": 26,
+    "memoryFieldsOrder": [
+      "Cycles current",
+      "Cycles peak",
+      "Device current",
+      "Device peak"
+    ],
+    "message": "OpenImageDenoise error: out of memory",
+    "nativeExit": 19,
+    "noPNGOrNativeReceipt": true,
+    "sameNativeSyncAndBvhRosterAsSuccessfulIndex25": true,
+    "sourceFrame": 53
+  },
+  "oldFailurePreserved": {
+    "index13FirstAttemptPrivateLogSHA256": "939009767a14c84ec6697214d7b278435f6bc5fc58879fc992c0d9e2fca0b08c",
+    "index26FreshCount1PrivateLogSHA256": "80bec03afac2506b87090646074065bb79a2adacee5b6c06642467b26cf44869",
+    "noCompletedIndex26Output": true
+  },
+  "schema": "copper-b2-f53-oidn-source-only-recovery-proposal-v1",
+  "sourcePins": {
+    "EXECUTION-PINS.json": "e9819907395bfad3ae7372e48a1434f46910eefda2b579c1e29cb1142c4f03d4",
+    "SOURCE-CHECKPOINT-B2.json": "008f90e2309c410bb08e2a7244faff68a85d8ec71566946f3f42c03246fce734",
+    "film-21s-b2/ART-ACCEPTANCE.json": "d420eb6baf53b2d6d0d3830c7caae24f3d9d42afff728b9a7dddade0f6fe901f",
+    "film-source-21s-b2/FILM-PINS.json": "b8e240dd4686a5932549d4b5cab52fa6554c72b36e1da815536ece41903afa03",
+    "film-source-21s-b2/assemble_native_film.py": "5aaed5b0efab71b47df5c0f3196e5f8a38fc8ceb71d9a4373dccc6bbe22fe1eb",
+    "film-source-21s-b2/film_common.py": "5b3f00c8bc26067af34c9935a32e05d45448fd55b186eab20fe421facc7ea4f6",
+    "film-source-21s-b2/render_native_film.py": "d28fd48c961b9462fa8999ded99e3daa5502e1157b8414423855dcb30d5a6cd9",
+    "film-source-21s-b2/run_native_film.py": "ec0e2ac863a4c4893e4c3291b917ad2206a392631cd69ce68977903d75acbd2c",
+    "src/bounded_native_entry.py": "d2a65831434c354ac143d7b9304fd66874989e0b1ca6a8b3d2254dbe628af907",
+    "src/build_species.py": "4fa91ee10b0d2ce33e5cd836bad7011e6020352ad485191743aef98180112b42",
+    "src/offline_blender_child.py": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7",
+    "src/plant_model.py": "01333dfa4e5ffe56e550bde3336a67ab5b7bdf306def86b012ac7c88a086191f"
+  },
+  "sourceSHA256": "088c94255c441d4d52ece252ae30002aad4af42e3f09fe3beefe7e365925f893",
+  "status": "HELD / PROPOSAL ONLY. No new native process, renderer, guard edit or retry. Further root review and explicit bounded approval required.",
+  "stockBinarySHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "supportedPropertyEvidence": {
+    "SHA256": "412e647aff369ffbec469e80ffb44adb1a241d738a1c81d8477f484c952dc5a6",
+    "component": "Blender 4.3.2 bundled Cycles properties.py",
+    "expectedDefaultFull360x640Tile": "Author source does not set these fields; default expected, not actual saved RNA readback.",
+    "limitation": "Native property is supported; lowering tile size can reduce per-tile render working set, but OIDN memory behavior under this specific guard and visual seam/temporal equivalence are not established.",
+    "properties": {
+      "tile_size": {
+        "default": 2048,
+        "maximum": 8192,
+        "minimum": 8,
+        "proposed": 256
+      },
+      "use_auto_tile": {
+        "default": true,
+        "documentedPurpose": "Tile render, disk cache, reduce memory usage."
+      }
+    }
+  },
+  "tile256Proposal": {
+    "approvalBeforeNative": "Root reviews exact new code closure and requests separate bounded attempt under same guard. First actual f53 index26 tile proof in new output only. On success, one matched f51 index25 control (not a production replacement; requires extra explicit authorization to evaluate those previously rendered pixels) to compare actual geometry/material/texture, hue, detail, noise and tile-boundary seams against existing original image. If either fails, hold. No claim of equality until actual readback/review.",
+    "assemblyVerification": "Add separately pinned assemble_mixed_recipe_film.py, not modify original. Require exact original frozen index set 0-25+234 and their recorded PNG/receipt hashes plus exact original ART-ACCEPTANCE and old renderer pin; verify original f470 special reused scout role. Require explicit tile acceptance and immutable code/recipe, exact same scene/source frame and strict IDAT/raster per new receipt plus recipeID, tile=256, unchanged visual settings, actual guarded count1 and approved slot receipts. Require exact disjoint index coverage 0..335 (union), no omission/replacement/duplicate or interpolation; old and new sources separately identified. Use temporary ordered verified copy or read-only manifest input at assembly only, not replace files. Same original ffmpeg parameters and original readback: 336 distinct native source frames at 360x640, H264 BT709 16 fps,21.000s, no audio, full decode, strip metadata. Final receipt enumerates source frame, png and receipt SHA, render recipe and acceptance SHA per sample, exact mixed recipe counts, and original reused f470. Never claim bytes identical to original all-untiled output or change original editable geometry.",
+    "guard": "Use exact existing bounded_native_entry.py pin and execution closure, no modifications. New wrapper may bind new script/recipe/acceptance and disjoint output only. It must reject old/attempted indices unless specifically and explicitly authorized, preserve all outputs, keep count=1 and stop first failure.",
+    "mixedAssemblyOutput": "film-21s-b2r1-tile256/Copper-Beech-Crown-Continuity-B2.native-21s-16fps.mixed-tile256-v1.mp4 and .receipt.json",
+    "onlyNewRenderOverrides": {
+      "s.cycles.tile_size": 256,
+      "s.cycles.use_auto_tile": true
+    },
+    "outputDirectory": "film-21s-b2r1-tile256/",
+    "preserveUnchanged": [
+      "exact original compact scene and source pins",
+      "stock Blender 4.3.2 CPU",
+      "same camera, frame mapping, geometry, materials, light, motion",
+      "360x640 RGB8 native PNG, 16 samples, CPU OpenImageDenoise",
+      "saved high-quality/prefilter settings unchanged, RGB_ALBEDO_NORMAL guides",
+      "2.5 GiB address space; 2 CPU; count1; original 110s wall, file cap, network-off seccomp, lock; no guard edit",
+      "raw metadata stripping and CRC/IDAT/raster tests"
+    ],
+    "productionAcceptance": "TILE256-RENDER-ACCEPTANCE.json binds original scene, original acceptance/scout, new recipe/render script, actual proof PNG receipt digests, matching source and clock, approved scope and recipe settings. Never change existing ART-ACCEPTANCE.json or label scout as tile-rendered.",
+    "productionFrames": "Only missing indices rendered under explicit allowed ranges; use fresh count1 and versioned frames/native-%04d.{png,json}, new attempt-scoped chunk receipt and private log. A successful f53 proof may be reused only if exact identical recipe and actual native receipt verified and accepted; never synthesize missing pixels or rerender original frames.",
+    "proofDirectory": "proof-b2r1-tile256/",
+    "proofNames": [
+      "tile256-f0053-recovery.png",
+      "tile256-f0053-recovery.json",
+      "tile256-f0051-matched-control.png",
+      "tile256-f0051-matched-control.json",
+      "TILE256-QUALITY-REVIEW.json"
+    ],
+    "proposedSourceMembers": [
+      "RECIPE-TILE256-PROPOSAL.json",
+      "render_native_film_tile256.py",
+      "run_native_film_tile256.py",
+      "film_common_tile256.py",
+      "assemble_mixed_recipe_film.py",
+      "TILE256-FILM-PINS.json"
+    ],
+    "referenceUnchangedOriginalRenderer": "film-source-21s-b2/render_native_film.py",
+    "reviewRequirement": "Actual PNGs strict critical-only, compare matched f51 exact raster and whole-image pixel differences, inspect seams at 256-pixel tile boundaries and unchanged phone scale; reject material/geometry/framing or visible quality degradation. Thresholds and art review to be explicitly accepted; pixel identity is not assumed.",
+    "sourceDirectory": "film-source-21s-b2r1-tile256/",
+    "status": "Source-only candidate design, not authored or executed. No acceptance yet."
+  }
+}
