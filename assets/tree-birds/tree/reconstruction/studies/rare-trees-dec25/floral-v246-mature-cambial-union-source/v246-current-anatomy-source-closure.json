@@ -1,0 +1,94 @@
+{
+  "scope": "V246 readable actual-source-derived shape seam / existing physically seated growing floral buds; no native execution, no remote binary readback, no production claim",
+  "source_previous_exact_v245_closure_sha256": "ec85c4dbaaf52352dd50f27f1d67c09507b6e786dc52b8a553f8f0f0917c11aa",
+  "files": {
+    "V246-CAMBIAL-UNION-AND-GROWING-FLOWER-SEATS.md": {
+      "sha256": "e31bf6a9f6c47f9a0454cc209327d39ad632d26a061ca2a9c4252ded4a9082a6",
+      "bytes": 2818
+    },
+    "audit_actual_v246_support_recalibration.py": {
+      "sha256": "2875084936c9f992db8c01c262a2c8d925c8c6a3d8ad4875f6cf171f860ab831",
+      "bytes": 15427
+    },
+    "audit_growing_bud_support_source.py": {
+      "sha256": "edaae48767e45fffd738ebed6b583bdfc592df5984f1c76d4cf629a662f12dd8",
+      "bytes": 4899
+    },
+    "audit_v246_early_cam_emergence_pose.py": {
+      "sha256": "d503d3aa74e60c311ed02f61a0d1008d7a859f50b1c6882169dd64b1b242ac36",
+      "bytes": 5266
+    },
+    "audit_v246_exact_unchanged_node_plan.py": {
+      "sha256": "7ce490e22addacdc50e0b1d5872a6d1973ddfec13ffac701f178235495d0cb23",
+      "bytes": 2916
+    },
+    "audit_v246_union_source.py": {
+      "sha256": "ab532143712fdc8142cd2b65206cb129a5555747e143686a0449850fbb1f9d65",
+      "bytes": 6106
+    },
+    "author_v246_candidate.py": {
+      "sha256": "c0567bf2389ffb208f32328b205893d3c329ba550c987d951fd56733dddb2a60",
+      "bytes": 60167
+    },
+    "cambial_union_zipper_v246.py": {
+      "sha256": "ac908968c97fb0e984cb45813f571c0dd2260f54194561e2442f1f6004a6ad62",
+      "bytes": 7028
+    },
+    "flower_seat_zoom_optical_source.py": {
+      "sha256": "a3fd7f7b361850e9baa3d87403178965063346a43686e7c91ff35177fa647ff5",
+      "bytes": 10987
+    },
+    "growing_floral_bud_support.py": {
+      "sha256": "45283abd2969d9f07c7d14dba0b720acaaa86bb3e002c6a898640470f1acd94d",
+      "bytes": 2947
+    },
+    "physical_apical_emergence_pitch_v246.py": {
+      "sha256": "18d68d3b44b6123214cb0bbdad11b4d292f6cac7120a937eef50b8db89aee6b4",
+      "bytes": 1106
+    },
+    "seal_v246_exact_seam_patch.py": {
+      "sha256": "1e29be49b4191c379b7155d9579d027ee6fd3ab083208970be99e4a77b61cbce",
+      "bytes": 2382
+    },
+    "sealed_cambial_skin_v246.py": {
+      "sha256": "696865eb4d41d15bbd0c0be2711512925aca53e27c35e0c73759e1f0beb2fb5e",
+      "bytes": 2053
+    },
+    "v246-actual-body-support-recalibration-proof.json": {
+      "sha256": "9dcbd554514d16f7043aaad42e4041948d4d86b9d5aaa4aa4c636691222ca01a",
+      "bytes": 220079
+    },
+    "v246-early-cam-emergence-pose-source-proof.json": {
+      "sha256": "4859cc15f5a12995868c9f61f3a8dafff9a51da43b34364cf01ff0f33ab2db59",
+      "bytes": 6605
+    },
+    "v246-exact-readable-seam-patches.json": {
+      "sha256": "b175f184839ba314b5d04cb9ada9340ddd740e7518064a48752289208f85c7a5",
+      "bytes": 221247
+    },
+    "v246-exact-unchanged-physical-node-plans.json": {
+      "sha256": "38fad6592f5b7288d301faa18d30aaf3cca01376f8d23196f929de831841f303",
+      "bytes": 1503
+    },
+    "v246-growing-bud-support-source-proof.json": {
+      "sha256": "385a92058440f3fa824c80bbfafbfb1c90a0279ce7974899a14344444ab3a6d7",
+      "bytes": 983560
+    },
+    "v246-mature-union-source-candidate-proof.json": {
+      "sha256": "3809e018c02d151cdc3915529178abcc43451c1275a621153d359fccb9a9eecb",
+      "bytes": 205948
+    },
+    "verify_apical_native_v246.py": {
+      "sha256": "0a8d9b69a6e098870fc460ab46db80a0e56f6413bb34dfa7d87cfc674c90d251",
+      "bytes": 26793
+    },
+    "verify_growing_floral_bud_support.py": {
+      "sha256": "243bb0bf2e61bda69c98c5ff433170b2eb290908799d619c35aeda9fe41d45fc",
+      "bytes": 5403
+    },
+    "verify_native_v246_candidate.py": {
+      "sha256": "fcdf2ed2a5d06ebfda08f59f425057a54d3c2e780c0536aef1fb29e0063da309",
+      "bytes": 21874
+    }
+  }
+}

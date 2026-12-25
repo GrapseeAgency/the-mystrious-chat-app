@@ -1,0 +1,197 @@
+{
+  "collisionEvidence": {
+    "frame": 282,
+    "movedOwnerPairsWithOverlappingActualSourceBounds": 4675,
+    "newAssignedParentBeyondFirstThreeRingContacts": 21,
+    "newIntendedAssignedParentTriangleContacts": 27902,
+    "newNonassignedAxisPairCount": 19,
+    "newNonassignedExamples": [
+      {
+        "axisA": "arm/00/03",
+        "axisB": "arm/04/00/03",
+        "exampleSourceFaceIndices": [
+          16542,
+          40071
+        ],
+        "newSourceTriangulatedContactPairs": 9
+      },
+      {
+        "axisA": "arm/00/02/00/01",
+        "axisB": "arm/00/02/02/00",
+        "exampleSourceFaceIndices": [
+          48358,
+          48503
+        ],
+        "newSourceTriangulatedContactPairs": 14
+      },
+      {
+        "axisA": "arm/03/01",
+        "axisB": "arm/03/01/02/01/00",
+        "exampleSourceFaceIndices": [
+          20832,
+          80569
+        ],
+        "newSourceTriangulatedContactPairs": 6
+      },
+      {
+        "axisA": "arm/06/04/00",
+        "axisB": "arm/06/04/02/01/00",
+        "exampleSourceFaceIndices": [
+          43475,
+          89493
+        ],
+        "newSourceTriangulatedContactPairs": 28
+      },
+      {
+        "axisA": "arm/04/04",
+        "axisB": "arm/04/02/03",
+        "exampleSourceFaceIndices": [
+          23117,
+          40504
+        ],
+        "newSourceTriangulatedContactPairs": 5
+      },
+      {
+        "axisA": "arm/04",
+        "axisB": "arm/04/02/03",
+        "exampleSourceFaceIndices": [
+          12100,
+          40502
+        ],
+        "newSourceTriangulatedContactPairs": 4
+      },
+      {
+        "axisA": "arm/06/00/01/00",
+        "axisB": "arm/06/00",
+        "exampleSourceFaceIndices": [
+          63935,
+          25289
+        ],
+        "newSourceTriangulatedContactPairs": 11
+      },
+      {
+        "axisA": "arm/07/04/01/01",
+        "axisB": "arm/07/06/00/01",
+        "exampleSourceFaceIndices": [
+          68107,
+          68689
+        ],
+        "newSourceTriangulatedContactPairs": 32
+      },
+      {
+        "axisA": "arm/08/05/01",
+        "axisB": "arm/08/03/03/02",
+        "exampleSourceFaceIndices": [
+          46335,
+          70025
+        ],
+        "newSourceTriangulatedContactPairs": 18
+      },
+      {
+        "axisA": "arm/08/03/03/02",
+        "axisB": "arm/08/05",
+        "exampleSourceFaceIndices": [
+          70025,
+          29519
+        ],
+        "newSourceTriangulatedContactPairs": 22
+      },
+      {
+        "axisA": "arm/00/00/02",
+        "axisB": "arm/00/00/02/00/01",
+        "exampleSourceFaceIndices": [
+          31655,
+          70676
+        ],
+        "newSourceTriangulatedContactPairs": 20
+      },
+      {
+        "axisA": "arm/08/05/00",
+        "axisB": "arm/08/03",
+        "exampleSourceFaceIndices": [
+          46296,
+          29147
+        ],
+        "newSourceTriangulatedContactPairs": 8
+      },
+      {
+        "axisA": "arm/08/05/00",
+        "axisB": "arm/08/03/04",
+        "exampleSourceFaceIndices": [
+          46296,
+          46067
+        ],
+        "newSourceTriangulatedContactPairs": 3
+      },
+      {
+        "axisA": "arm/08/04",
+        "axisB": "arm/08/03/00/02",
+        "exampleSourceFaceIndices": [
+          29329,
+          69899
+        ],
+        "newSourceTriangulatedContactPairs": 8
+      },
+      {
+        "axisA": "arm/08/03/00/00",
+        "axisB": "arm/08/04/01",
+        "exampleSourceFaceIndices": [
+          69850,
+          46152
+        ],
+        "newSourceTriangulatedContactPairs": 4
+      },
+      {
+        "axisA": "arm/01/01",
+        "axisB": "arm/03/00/00/00",
+        "exampleSourceFaceIndices": [
+          17631,
+          55751
+        ],
+        "newSourceTriangulatedContactPairs": 2
+      },
+      {
+        "axisA": "arm/01/03/00",
+        "axisB": "arm/01/01/02/00",
+        "exampleSourceFaceIndices": [
+          34625,
+          50843
+        ],
+        "newSourceTriangulatedContactPairs": 26
+      },
+      {
+        "axisA": "arm/05/06/00/00/00",
+        "axisB": "arm/05/06/00/01",
+        "exampleSourceFaceIndices": [
+          87615,
+          63487
+        ],
+        "newSourceTriangulatedContactPairs": 26
+      },
+      {
+        "axisA": "arm/01/01/02/00",
+        "axisB": "arm/01/02/01",
+        "exampleSourceFaceIndices": [
+          50832,
+          34376
+        ],
+        "newSourceTriangulatedContactPairs": 16
+      }
+    ],
+    "newNonassignedTriangleContacts": 262,
+    "sameTriangleContactsAlreadyPresent": 9390,
+    "scope": "Actual active old and corrected source fan triangles, axis/triangle AABB broadphase, normalized separating-axis narrowphase with coplanar axes. Assigned parent contacts are physically intended; any nonassigned new triangle contact is reported. Not native triangulation or continuous-between-key collision proof.",
+    "sourceTriangleAABBPreselectedPairs": 522326
+  },
+  "sourceGeometry": {
+    "actualActiveUnweldedAerialAxesSeatedAtMeasuredParentCentre": 1919,
+    "actualChangedSourceWoodVertexCount": 60814,
+    "actualMaximumSeatCentroidErrorM": 3.941765398694755e-07,
+    "actualProtectedRootScaffoldVerticesUnchanged": 18138,
+    "actualRingRadiusTranslationRoundoffMaximumM": 4.419802696227493e-08,
+    "actualSharedGraftTranslationsIdentical": true,
+    "frame": 282,
+    "sourceNewWoodCoordinateSHA256": "6f386a63dabe0c2b9234e9e2d9c76aa293d89579cf286f99a63577403536cb93",
+    "sourceOldWoodCoordinateSHA256": "fa3c3e7d84dcecd241318bd14acefa73005b54c47a02ade47a4c5b4e378bacc7"
+  }
+}

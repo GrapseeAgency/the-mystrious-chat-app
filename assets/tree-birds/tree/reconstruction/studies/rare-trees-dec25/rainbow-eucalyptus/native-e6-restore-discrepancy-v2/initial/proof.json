@@ -1,0 +1,2623 @@
+{
+  "accepted_all_nine_date_receipts": {
+    "f043": "5eaf51508e36f2ae875602327e1cc590794ceea127a575efb3a9e72e32697d44",
+    "f085": "41a3876a8dda6a8a534b2b38ab290bb97fa7ed3f61a0032b77762b9279480793",
+    "f241": "28152f32d810f9fab5da05891f71c8b61825bc3130bef7948f6bb7fec30db9ea",
+    "f261": "c3e7abad15e7a25941a0a19413be4f53dd5275718b949effaec0debf08a661fc",
+    "f423": "bd6c3af5310ba7f48e0387287982f9cd410c20bb8d05ad2662849faee9a26cf5",
+    "f506": "b936ed4a3590aa67ef8987d5db9d979c6d11e25058e4cdc3ef6a783fd450eb5b",
+    "f593": "daeb9bee12c2f499f571bbe612d0ec6c98e46217aa41000457161554a2108caa",
+    "f672": "c33d04c635f8da0946e636bc159a932051379cc4461193ac5fb302b8e07db9b9",
+    "f696": "840775a9fc888d8b727d05b53676442c2301eea9251456ca6eafeac9b6665f14"
+  },
+  "actual_aggregate_equality": {
+    "same_age_frame43_world_basis_proof": false,
+    "source_excluding_only_derived_matrix_local_sha256": true,
+    "source_persistent_transform_RNA_and_basis_sha256": true
+  },
+  "actual_changed_row_count": 20,
+  "actual_final_diagnostic_sha256": "42d1f94329d0473aab284733c8873b1d474471a53df40b7ec8b75ead51851000",
+  "actual_fresh_initial_world_matched_accepted_baseline": true,
+  "actual_initial_component_hash_matches_all_accepted_baselines": true,
+  "actual_native_acceptance": false,
+  "actual_nested_difference_census": {
+    "complete_evaluated_world_and_basis_parent_condition dormant_or_render_hidden actual_finite_numeric_difference": 238
+  },
+  "actual_numeric_absolute_maxima": {
+    "complete_evaluated_world_and_basis_parent_condition dormant_or_render_hidden actual_finite_numeric_difference": 7.94346809387207
+  },
+  "actual_persisted_source_and_evaluated_world_nested_differences": {
+    "Wood scar 0034 \u00b7 retained shoulder": {
+      "actual_axis": 34,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 2.384185791015625e-07,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 0.9999997615814209,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.556186700530816e-06,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": 2.556186700530816e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0006100537721067667,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": 0.0006100537721067667,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.2158601748524234e-05,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 1.2158601748524234e-05,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.999149444349314e-07,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": 2.999149444349314e-07,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.0967254638671875e-05,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999890327453613,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.00468167569488287,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": -0.00468167569488287,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.003854733891785145,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": -0.003854733891785145,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0006100590107962489,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": -0.0006100590107962489,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.004681674763560295,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": 0.004681674763560295,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.1205673217773438e-05,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999887943267822,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.19184114038944244,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 0.19184114038944244,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0052 \u00b7 retained shoulder": {
+      "actual_axis": 52,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 2.9802322387695312e-06,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 0.9999970197677612,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.565740785736125e-05,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": -1.565740785736125e-05,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0024216005112975836,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": 0.0024216005112975836,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.4218806427379604e-05,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 1.4218806427379604e-05,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.2937741757923504e-06,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": 1.2937741757923504e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.7583370208740234e-05,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999824166297913,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.005931350402534008,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": 0.005931350402534008,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.004752081353217363,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": -0.004752081353217363,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.002421650802716613,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": -0.002421650802716613,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0059313299134373665,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": -0.0059313299134373665,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.0563602447509766e-05,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999794363975525,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.22434750199317932,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 0.22434750199317932,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0070 \u00b7 retained shoulder": {
+      "actual_axis": 70,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 5.245208740234375e-06,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 0.9999947547912598,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 9.388206194671511e-07,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": 9.388206194671511e-07,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0032378179021179676,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": 0.0032378179021179676,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.008157207630574703,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.008157207630574703,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.7947298804065213e-06,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": 2.7947298804065213e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 6.556510925292969e-07,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999993443489075,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0011531022610142827,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": -0.0011531022610142827,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.005548871587961912,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": -0.005548871587961912,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0032378167379647493,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": -0.0032378167379647493,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.001153105404227972,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": 0.001153105404227972,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 5.9604644775390625e-06,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999940395355225,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.474754273891449,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 0.474754273891449,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0088 \u00b7 retained shoulder": {
+      "actual_axis": 88,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 4.172325134277344e-06,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 0.9999958276748657,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.2799521755368914e-05,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": -1.2799521755368914e-05,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0028935957234352827,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": -0.0028935957234352827,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.007469478994607925,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.007469478994607925,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.8972181098652072e-06,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": -2.8972181098652072e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.4722347259521484e-05,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999852776527405,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.00542457913979888,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": -0.00542457913979888,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0055235642939805984,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": -0.0055235642939805984,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0028936222661286592,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": 0.0028936222661286592,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.005424564704298973,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": 0.005424564704298973,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.895427703857422e-05,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999810457229614,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.4577999711036682,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 0.4577999711036682,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0106 \u00b7 retained shoulder": {
+      "actual_axis": 106,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 8.764916401560185e-07,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": 8.764916401560185e-07,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.00013879319885745645,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": -0.00013879319885745645,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.019534997642040253,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.019534997642040253,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 6.728800485689135e-07,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": -6.728800485689135e-07,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.0132789611816406e-06,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999989867210388,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0014670062810182571,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": 0.0014670062810182571,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0007326626218855381,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": -0.0007326626218855381,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.00013879453763365746,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": 0.00013879453763365746,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0014670060481876135,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": -0.0014670060481876135,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.1324882507324219e-06,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999988675117493,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.7654289603233337,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 0.7654289603233337,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0124 \u00b7 retained shoulder": {
+      "actual_axis": 124,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 1.1920928955078125e-07,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 1.0000001192092896,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 3.302532149973558e-07,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": 3.302532149973558e-07,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 6.199389463290572e-05,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": 6.199389463290572e-05,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.021250057965517044,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.021250057965517044,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 4.201937144898693e-07,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": -4.201937144898693e-07,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.0728836059570312e-06,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.999998927116394,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0014508013846352696,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": 0.0014508013846352696,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.00017697317525744438,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": 0.00017697317525744438,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 6.199354538694024e-05,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": -6.199354538694024e-05,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.001450801151804626,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": -0.001450801151804626,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.0728836059570312e-06,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.999998927116394,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.802104651927948,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 0.802104651927948,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0142 \u00b7 retained shoulder": {
+      "actual_axis": 142,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 3.635883331298828e-06,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 0.9999963641166687,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.3543967725127004e-05,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": -1.3543967725127004e-05,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.002731828950345516,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": -0.002731828950345516,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.042523521929979324,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.042523521929979324,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 3.151021132907772e-07,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": 3.151021132907772e-07,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.1682510375976562e-05,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.999988317489624,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.004842436406761408,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": -0.004842436406761408,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.021065564826130867,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": 0.021065564826130867,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0027318622451275587,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": 0.0027318622451275587,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0048424177803099155,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": 0.0048424177803099155,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.5497207641601562e-05,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999845027923584,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.4028501510620117,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 1.4028501510620117,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0160 \u00b7 retained shoulder": {
+      "actual_axis": 160,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 1.7702579498291016e-05,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 0.9999822974205017,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.4498594939359464e-05,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": -2.4498594939359464e-05,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.005959996022284031,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": 0.005959996022284031,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.04248636215925217,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.04248636215925217,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.535074261482805e-06,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": 1.535074261482805e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 7.450580596923828e-06,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999925494194031,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.003852916182950139,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": 0.003852916182950139,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.02102263644337654,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": 0.02102263644337654,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0059600453823804855,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": -0.0059600453823804855,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0038528386503458023,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": -0.0038528386503458023,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.5153160095214844e-05,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999748468399048,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.4019250869750977,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 1.4019250869750977,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0178 \u00b7 retained shoulder": {
+      "actual_axis": 178,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 1.430511474609375e-05,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 0.9999856948852539,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 3.1130100978771225e-05,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": -3.1130100978771225e-05,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.005364621989428997,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": 0.005364621989428997,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.07784591615200043,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.07784591615200043,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 3.092195356657612e-06,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": -3.092195356657612e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.0325183868408203e-05,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999796748161316,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.006379129830747843,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": 0.006379129830747843,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.051609449088573456,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": 0.051609449088573456,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0053647104650735855,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": -0.0053647104650735855,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.006379053927958012,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": -0.006379053927958012,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 3.4809112548828125e-05,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999651908874512,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.0989108085632324,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 2.0989108085632324,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0196 \u00b7 retained shoulder": {
+      "actual_axis": 196,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 1.1920928955078125e-07,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 1.0000001192092896,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.7976145702268695e-06,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": -2.7976145702268695e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.000259574968367815,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": -0.000259574968367815,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.07422135770320892,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.07422135770320892,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.3363450054603163e-06,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": 2.3363450054603163e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.5497207641601562e-06,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999984502792358,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0017770000267773867,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": -0.0017770000267773867,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.048145443201065063,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": 0.048145443201065063,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0002595792757347226,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": 0.0002595792757347226,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0017769995611160994,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": 0.0017769995611160994,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.6689300537109375e-06,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999983310699463,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.0382041931152344,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 2.0382041931152344,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0214 \u00b7 retained shoulder": {
+      "actual_axis": 214,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 3.993511199951172e-06,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 0.9999960064888,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 9.202171895594802e-06,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": 9.202171895594802e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.002869554329663515,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": 0.002869554329663515,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.1417277455329895,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.1417277455329895,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.1115270126538235e-06,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": 1.1115270126538235e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 6.4373016357421875e-06,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999935626983643,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0035941593814641237,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": -0.0035941593814641237,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.08439235389232635,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": 0.08439235389232635,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.002869568532332778,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": -0.002869568532332778,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0035941475071012974,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": 0.0035941475071012974,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.0669231414794922e-05,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999893307685852,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.937011480331421,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 2.937011480331421,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0232 \u00b7 retained shoulder": {
+      "actual_axis": 232,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 1.0192394256591797e-05,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 0.9999898076057434,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.8665309653442819e-06,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": 1.8665309653442819e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.00454547768458724,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": -0.00454547768458724,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.1389995515346527,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.1389995515346527,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.1449125142680714e-06,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": 2.1449125142680714e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 4.172325134277344e-07,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999995827674866,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.000882508116774261,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": 0.000882508116774261,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.08284512162208557,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": 0.08284512162208557,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.004545477218925953,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": 0.004545477218925953,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0008825084078125656,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": -0.0008825084078125656,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.0788440704345703e-05,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999892115592957,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.907578945159912,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 2.907578945159912,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0250 \u00b7 retained shoulder": {
+      "actual_axis": 250,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 1.2576580047607422e-05,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 0.9999874234199524,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 9.234123012902273e-07,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": -9.234123012902273e-07,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.005045174155384302,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": -0.005045174155384302,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.22409428656101227,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.22409428656101227,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.2611191070609493e-06,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": -2.2611191070609493e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.7881393432617188e-07,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999998211860657,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0006311977631412446,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": -0.0006311977631412446,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.11542338877916336,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": 0.11542338877916336,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0050451732240617275,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": 0.0050451732240617275,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0006312013720162213,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": 0.0006312013720162213,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.2934207916259766e-05,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999870657920837,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 3.934189558029175,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 3.934189558029175,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0268 \u00b7 retained shoulder": {
+      "actual_axis": 268,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 6.079673767089844e-06,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 0.9999939203262329,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 8.937168786360417e-06,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": -8.937168786360417e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0035259698051959276,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": 0.0035259698051959276,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.2347097545862198,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.2347097545862198,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 3.966868462157436e-06,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": 3.966868462157436e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 9.5367431640625e-07,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999990463256836,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0014096308732405305,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": 0.0014096308732405305,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.11936381459236145,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": 0.11936381459236145,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0035259786527603865,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": -0.0035259786527603865,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.001409607706591487,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": -0.001409607706591487,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 7.212162017822266e-06,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999927878379822,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 4.044571876525879,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 4.044571876525879,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0286 \u00b7 retained shoulder": {
+      "actual_axis": 286,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 1.3113021850585938e-06,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 0.9999986886978149,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 5.801484348921804e-06,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": -5.801484348921804e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0016304486198350787,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": 0.0016304486198350787,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.2956268787384033,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.2956268787384033,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.9670245567103848e-06,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": 2.9670245567103848e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.430511474609375e-06,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999985694885254,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.00173845118843019,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": 0.00173845118843019,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.12997910380363464,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": 0.12997910380363464,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0016304561868309975,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": -0.0016304561868309975,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0017384437378495932,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": -0.0017384437378495932,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.9206275939941406e-06,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.999997079372406,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 5.051836013793945,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 5.051836013793945,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0304 \u00b7 retained shoulder": {
+      "actual_axis": 304,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 1.1324882507324219e-06,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 0.9999988675117493,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 6.502884389192332e-06,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": 6.502884389192332e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0015269514406099916,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": 0.0015269514406099916,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.30080047249794006,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.30080047249794006,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.8714266591123305e-06,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": 2.8714266591123305e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.8775463104248047e-05,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999812245368958,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.006139150820672512,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": -0.006139150820672512,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.13080784678459167,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": 0.13080784678459167,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0015269627328962088,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": -0.0015269627328962088,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.006139148026704788,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": 0.006139148026704788,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.008676528930664e-05,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999799132347107,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 5.127669811248779,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 5.127669811248779,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0322 \u00b7 retained shoulder": {
+      "actual_axis": 322,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 6.198883056640625e-06,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 0.9999938011169434,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 7.194530553533696e-06,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": 7.194530553533696e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0035325963981449604,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": 0.0035325963981449604,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.36656004190444946,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.36656004190444946,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 5.320800028130179e-06,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": 5.320800028130179e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 6.139278411865234e-06,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999938607215881,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.003542791586369276,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": -0.003542791586369276,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.1188608705997467,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": 0.1188608705997467,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.003532599424943328,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": -0.003532599424943328,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0035427880939096212,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": 0.0035427880939096212,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.2576580047607422e-05,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999874234199524,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 6.500207424163818,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 6.500207424163818,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0340 \u00b7 retained shoulder": {
+      "actual_axis": 340,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 6.198883056640625e-06,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 0.9999938011169434,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.2543410523212515e-05,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": 2.2543410523212515e-05,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.003534347750246525,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": -0.003534347750246525,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.36373209953308105,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.36373209953308105,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.2102481125330087e-06,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": -2.2102481125330087e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.6450881958007812e-05,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.999983549118042,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.005752916447818279,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": 0.005752916447818279,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.11977196484804153,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": 0.11977196484804153,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.003534418297931552,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": 0.003534418297931552,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.005752871744334698,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": -0.005752871744334698,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.282857894897461e-05,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.999977171421051,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 6.445239543914795,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 6.445239543914795,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0358 \u00b7 retained shoulder": {
+      "actual_axis": 358,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 2.7418136596679688e-06,
+            "field": [
+              "actual_evaluated_world",
+              0
+            ],
+            "final": 0.9999972581863403,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 7.070385436236393e-06,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": 7.070385436236393e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0024140840396285057,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": -0.0024140840396285057,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.4409806430339813,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.4409806430339813,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 9.574760042596608e-07,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": 9.574760042596608e-07,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 5.4836273193359375e-06,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999945163726807,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0033254101872444153,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": 0.0033254101872444153,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.07853592932224274,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": 0.07853592932224274,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0024140935856848955,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": 0.0024140935856848955,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.0033254020381718874,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": -0.0033254020381718874,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 8.463859558105469e-06,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999915361404419,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 7.906721115112305,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 7.906721115112305,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "exact_initial_hashes_validated": true
+    },
+    "Wood scar 0376 \u00b7 retained shoulder": {
+      "actual_axis": 376,
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_nested_differences": {
+        "complete_evaluated_world_and_basis_parent_condition": [
+          {
+            "absolute_difference": 4.05152422899846e-06,
+            "field": [
+              "actual_evaluated_world",
+              1
+            ],
+            "final": -4.05152422899846e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.000384872400900349,
+            "field": [
+              "actual_evaluated_world",
+              2
+            ],
+            "final": -0.000384872400900349,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.4432612359523773,
+            "field": [
+              "actual_evaluated_world",
+              3
+            ],
+            "final": 0.4432612359523773,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 1.435211970601813e-06,
+            "field": [
+              "actual_evaluated_world",
+              4
+            ],
+            "final": 1.435211970601813e-06,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.3066997528076172e-05,
+            "field": [
+              "actual_evaluated_world",
+              5
+            ],
+            "final": 0.9999769330024719,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.006797626614570618,
+            "field": [
+              "actual_evaluated_world",
+              6
+            ],
+            "final": -0.006797626614570618,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.07708597183227539,
+            "field": [
+              "actual_evaluated_world",
+              7
+            ],
+            "final": 0.07708597183227539,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.00038489082362502813,
+            "field": [
+              "actual_evaluated_world",
+              8
+            ],
+            "final": 0.00038489082362502813,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 0.006797625217586756,
+            "field": [
+              "actual_evaluated_world",
+              9
+            ],
+            "final": 0.006797625217586756,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 2.3186206817626953e-05,
+            "field": [
+              "actual_evaluated_world",
+              10
+            ],
+            "final": 0.9999768137931824,
+            "initial": 1.0,
+            "kind": "actual_finite_numeric_difference"
+          },
+          {
+            "absolute_difference": 7.94346809387207,
+            "field": [
+              "actual_evaluated_world",
+              11
+            ],
+            "final": 7.94346809387207,
+            "initial": 0.0,
+            "kind": "actual_finite_numeric_difference"
+          }
+        ]
+      },
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "exact_initial_hashes_validated": true
+    }
+  },
+  "actual_phase_summary_differences": {
+    "actual_world_and_evaluated_basis_sha256": [
+      "90159ccaa639f6434c15da21e491c8f0be980fa865293f62daf712a84ed0edd2",
+      "14f98a8e709ecdd0357382507efcc1d784fca6871a597fa8af45a6c404abf00d"
+    ]
+  },
+  "diagnostic_complete": true,
+  "mode": "initial",
+  "native_sha256": "98c7c5ba537bc327183b8c3a075ce9b50cf2c94168c73083fe80e94f58d9fe3d",
+  "prior_failed_restore_log_sha256": "f77ef7df385e8822c09cefc22c7488f8a935477ff4fc91fc474922a194f41ee6",
+  "scope": "Actual fresh initial-to-restored per-component diagnostic; no final source or visual acceptance.",
+  "source_author_sha256": "9c2734d0fb9e8033f9c05df8ead9996ed364f37f8cb92f558ddb3c55a4ab8e38"
+}

@@ -1,0 +1,180 @@
+{
+  "bundledPureRuntimeParitySHA256": "ab61520f686c5ae69e9be6d81aee7ac1dd228ac6c8283c039a41f32f8546e3ee",
+  "executionClosureSHA256": "d4799e65aa141db1449d53a1ee67cced5dad85054e00117fb72291533e2df456",
+  "files": {
+    "EXECUTION-PINS.json": {
+      "bytes": 1761,
+      "sha256": "d4799e65aa141db1449d53a1ee67cced5dad85054e00117fb72291533e2df456"
+    },
+    "README-DEFORMED-HOST-CONTINUITY.md": {
+      "bytes": 2763,
+      "sha256": "12aa3a0975e8f3c4340ec9bf272130b208afc2734e14031c126e5acc27fe821b"
+    },
+    "proof/BUNDLED-PYTHON-SOURCE-PARITY.json": {
+      "bytes": 738,
+      "sha256": "ab61520f686c5ae69e9be6d81aee7ac1dd228ac6c8283c039a41f32f8546e3ee"
+    },
+    "proof/COLLISION-POLICY-DATE-1-PASS.json": {
+      "bytes": 17579,
+      "sha256": "c2af428eae4fd6c403fc0987fe197b27b9a75e59db54f44365dad6c6af1d92f1"
+    },
+    "proof/COLLISION-POLICY-MATURE-282-PASS.json": {
+      "bytes": 15047,
+      "sha256": "7fe4aaf0ec59b76c6184bf7b4621934968991828b647dec295a5e7b84a853b5b"
+    },
+    "proof/DEFORMED-HOST-CORE-GEOMETRY-0282.json": {
+      "bytes": 22079,
+      "sha256": "d4ac291f4b16512fa03312700e4f65aa2ff6d12e16ff6d90585bc16911d7b2dd"
+    },
+    "proof/DEFORMED-HOST-GEOMETRY-0282.json": {
+      "bytes": 12341,
+      "sha256": "c04140d2f623d94f3e8bee9db33c5312d3cc7e342e8ec55dba243028bf0a0760"
+    },
+    "proof/FINAL-DEFORMED-HOST-SOURCE-CONTINUITY-CHECK.json": {
+      "bytes": 60875,
+      "sha256": "9f85c861b9a38609b16f1b9cce67af2e7202b4e231710d31d84afe80e2abb82e"
+    },
+    "proof/FINAL-FIXED-GEOMETRY-CONTACT-CHECK.json": {
+      "bytes": 18559,
+      "sha256": "d9b19cac326eeb663476a5a744e6afb52e3fb6d15b16cd1ef9ef14be81ca482f"
+    },
+    "proof/STRICT-ACTUAL-DETACHED-TARGETS.json": {
+      "bytes": 201098,
+      "sha256": "e6bab182d428f50fd44e54bdd51b8bdd9ebd3b8de0a38210094de289ba6bfb7c"
+    },
+    "proof/STRICT-LOCAL-SEGMENT-DETACHED-TARGETS.json": {
+      "bytes": 348388,
+      "sha256": "c0f786478749c781000f802ef3f28cc4da90f7bba3891e6440b88aa0c5469e6a"
+    },
+    "proof/all_core_collision_audit_unaccepted.py": {
+      "bytes": 8845,
+      "sha256": "2112d3148c993218afa338c82b2bed68f0d114caa65ea80acbf9f6ab2b81479c"
+    },
+    "proof/all_core_host_seats_unaccepted.py": {
+      "bytes": 8707,
+      "sha256": "68033b27e34e4a754d525b00aba6163e77ae45ff294db96bed6e7e59691cfa4f"
+    },
+    "proof/collect_strict_detached_targets.py": {
+      "bytes": 4011,
+      "sha256": "3deba553141476711557025bc88c39f370d0ce58e44e9c6f8294158e22653368"
+    },
+    "proof/collect_strict_local_segment_targets.py": {
+      "bytes": 3882,
+      "sha256": "c9155a076117d3a00a6e16a7a586e0f54392d913bbd806a8729511d5adbccd1a"
+    },
+    "proof/naive_rigid_collision_audit.py": {
+      "bytes": 9070,
+      "sha256": "6ba100820ff38cc2cd50226dfad4ffe1bc24e0f40a0b3503e37378423057df4f"
+    },
+    "proof/naive_rigid_host_seats.py": {
+      "bytes": 7159,
+      "sha256": "81f820fc6b4ba3d6b231a05f659cbed3ede2f881d8bd5d934f13249d43b754c5"
+    },
+    "proof/seal_exact_distal_author_source.py": {
+      "bytes": 8410,
+      "sha256": "7f35f86575128bcf006e30388dc53d0881312d456675e866ffac10181e0a377e"
+    },
+    "proof/solve_distal_collision_policy.py": {
+      "bytes": 16063,
+      "sha256": "857f844f3f954724fbb8bcdf07db4bff15f369482740a6590184220f29dadef8"
+    },
+    "proof/verify_bundled_runtime_source_parity.py": {
+      "bytes": 4289,
+      "sha256": "1df7ce0436e9db1742835692145d03288506e8959cd957d7d597eeb2feda3ae5"
+    },
+    "proof/verify_final_source_continuity.py": {
+      "bytes": 16508,
+      "sha256": "b9757be27e4b8f3edf844b85c714f20b6d32bddcc9819373b5e7fea05b0585f1"
+    },
+    "src/DISTAL-HOST-SEAT-POLICY.json": {
+      "bytes": 17251,
+      "sha256": "5c4786b4ecc33d7546e1a9f1980656e48f7a6c23b323cc9fac78780da9c32911"
+    },
+    "src/DISTAL-HOST-STATION-EXPECTATIONS.json": {
+      "bytes": 35366,
+      "sha256": "8eccf6013b450db38656e2e81c27974f0d5d160f08c537e8eb60af317a49bcb0"
+    },
+    "src/apical_growth.py": {
+      "bytes": 6442,
+      "sha256": "acef106c6b35e322754a8da2d14c2747bb9ef17792c1db36548dbb841bbeb08c"
+    },
+    "src/bark_age_fields.py": {
+      "bytes": 2732,
+      "sha256": "5020e0f34f335609c20f131694937b03452b460a7cc1d39760d22c1b5c2ff3b9"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 7843,
+      "sha256": "b8a67a78d2bbd6ddd8dd72daed2b7b4c2db0e0cdc3553ea0021aa7fa2431b824"
+    },
+    "src/build_species.py": {
+      "bytes": 49033,
+      "sha256": "4842844a00f0f6c5fd5a9f68c6936a4c2d0c303bc26e57055b40d4b0fd97fa3f"
+    },
+    "src/cambial_wood.py": {
+      "bytes": 28655,
+      "sha256": "dbfef2c55b099894153bebb5cfe76841e896520ecd16c6bb5749ec11d3970a2d"
+    },
+    "src/fast_exact_author.py": {
+      "bytes": 4374,
+      "sha256": "5f0d148240031a78e368cd3b92cbf2c0d937bb2cc9cf5edbc7d6935d11a20479"
+    },
+    "src/juvenile_node_coverage.py": {
+      "bytes": 3855,
+      "sha256": "484ddf3450f9f168099e371d2418e3fa247c5704df6b0c6dc15ab63e1b74c54f"
+    },
+    "src/leader_sync.py": {
+      "bytes": 1795,
+      "sha256": "deafbc865690984d62140b7aa04f306a7e8b040f8dfe37aae53534583a660528"
+    },
+    "src/leaf_fold_clock.py": {
+      "bytes": 1075,
+      "sha256": "f72674321fe666e1505562555d8dd0bd0277d2e6fdb135ccec6ba03be39fc6ad"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/plant_model.py": {
+      "bytes": 24096,
+      "sha256": "cd436c7d069fe4904f4cbf76b64166db2062315f079d1ac4af9ad71f636d6c69"
+    },
+    "src/probe_species.py": {
+      "bytes": 4041,
+      "sha256": "4604460bbdbb5c9ae79fb23af9343ed07dd56a16b74f2a75e98c5e708035f753"
+    },
+    "src/season_handoff.py": {
+      "bytes": 3668,
+      "sha256": "98ef93a1fba0f090b97e29ef96bf9dd7913213443679a641af859204b0d900f5"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 25562,
+      "sha256": "c6aa04c954ef7b4a43c52cfceeccabf5162c4d08c25a23a0a0909ab4152fe5b9"
+    },
+    "src/spray_shedding.py": {
+      "bytes": 950,
+      "sha256": "09758ee9b86e682f82cc611f058ff2b937e01ec10ac4d19d1df74b265aea76ff"
+    },
+    "src/true_host_seats.py": {
+      "bytes": 9915,
+      "sha256": "c2f85d52278eedb79a8b92da676ea0ca9d94e2840be598bc9868cc9164b2902a"
+    },
+    "src/verify_cambial.py": {
+      "bytes": 10921,
+      "sha256": "510fb26a103c6bc57530c293554189a4d072d71a1f4ff042e67c454ef2daa500"
+    }
+  },
+  "kind": "Exact actual physically revised Copper distal-host continuity source, all rigorous source selected branch contacts and source organ/release proof, no native execution",
+  "nativeFileStem": "Copper-Beech-Cambial-Rootplate-C2-7-Deformed-Host-Continuity",
+  "nativeGuardSHA256": "b8a67a78d2bbd6ddd8dd72daed2b7b4c2db0e0cdc3553ea0021aa7fa2431b824",
+  "nativeOutputProduced": false,
+  "parentSourceManifestSHA256": "d5a6fbc08dc6efd8d727058c2db1d665b28456c4611ac0aebc420fe16fc32529",
+  "previousActualNativeStockSHA256": "ced6dcd6f53f68165a09772879a8b8f7d0b3384aa3f13e3daf898b9e8f420b9e",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-7-deformed-host-continuity/",
+  "sourceOnly": true,
+  "sourcePolicySHA256": "5c4786b4ecc33d7546e1a9f1980656e48f7a6c23b323cc9fac78780da9c32911",
+  "sourceProofSHA256": "9f85c861b9a38609b16f1b9cce67af2e7202b4e231710d31d84afe80e2abb82e"
+}

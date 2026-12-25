@@ -1,0 +1,476 @@
+{
+  "collisionEvidence": {
+    "frame": 282,
+    "movedOwnerPairsWithOverlappingActualSourceBounds": 13624,
+    "newAssignedParentBeyondFirstThreeRingContacts": 59,
+    "newIntendedAssignedParentTriangleContacts": 62243,
+    "newNonassignedAxisPairCount": 121,
+    "newNonassignedExamples": [
+      {
+        "axisA": "arm/00/02/03",
+        "axisB": "arm/00/02/01/00",
+        "exampleSourceFaceIndices": [
+          49130,
+          75308
+        ],
+        "newSourceTriangulatedContactPairs": 18
+      },
+      {
+        "axisA": "arm/04/00/04",
+        "axisB": "arm/00/03/03/00/00",
+        "exampleSourceFaceIndices": [
+          57877,
+          117495
+        ],
+        "newSourceTriangulatedContactPairs": 14
+      },
+      {
+        "axisA": "arm/03/05/02",
+        "axisB": "interior-b2/0051/02",
+        "exampleSourceFaceIndices": [
+          57046,
+          167162
+        ],
+        "newSourceTriangulatedContactPairs": 5
+      },
+      {
+        "axisA": "arm/00/02",
+        "axisB": "arm/00/02/01/00",
+        "exampleSourceFaceIndices": [
+          21925,
+          75305
+        ],
+        "newSourceTriangulatedContactPairs": 16
+      },
+      {
+        "axisA": "arm/00/04/01",
+        "axisB": "interior-b2/0026/01",
+        "exampleSourceFaceIndices": [
+          49633,
+          173130
+        ],
+        "newSourceTriangulatedContactPairs": 22
+      },
+      {
+        "axisA": "interior-b2/0178/01",
+        "axisB": "arm/00/07/01/01",
+        "exampleSourceFaceIndices": [
+          177624,
+          77305
+        ],
+        "newSourceTriangulatedContactPairs": 1
+      },
+      {
+        "axisA": "interior-b2/0305/01",
+        "axisB": "arm/04/00/03/01",
+        "exampleSourceFaceIndices": [
+          163084,
+          87190
+        ],
+        "newSourceTriangulatedContactPairs": 7
+      },
+      {
+        "axisA": "arm/00/03/03",
+        "axisB": "interior-b2/0025/03",
+        "exampleSourceFaceIndices": [
+          49453,
+          177224
+        ],
+        "newSourceTriangulatedContactPairs": 7
+      },
+      {
+        "axisA": "arm/03/05/01",
+        "axisB": "interior-b2/0051/01",
+        "exampleSourceFaceIndices": [
+          56970,
+          179921
+        ],
+        "newSourceTriangulatedContactPairs": 15
+      },
+      {
+        "axisA": "arm/04/04",
+        "axisB": "interior-b2/0011/03",
+        "exampleSourceFaceIndices": [
+          29433,
+          194361
+        ],
+        "newSourceTriangulatedContactPairs": 10
+      },
+      {
+        "axisA": "arm/04/00/03",
+        "axisB": "interior-b2/0054/03",
+        "exampleSourceFaceIndices": [
+          57858,
+          190852
+        ],
+        "newSourceTriangulatedContactPairs": 1
+      },
+      {
+        "axisA": "arm/00/05",
+        "axisB": "interior-b2/0158/01",
+        "exampleSourceFaceIndices": [
+          22544,
+          172522
+        ],
+        "newSourceTriangulatedContactPairs": 26
+      },
+      {
+        "axisA": "arm/04/00/02",
+        "axisB": "interior-b2/0054/02",
+        "exampleSourceFaceIndices": [
+          57802,
+          198137
+        ],
+        "newSourceTriangulatedContactPairs": 5
+      },
+      {
+        "axisA": "interior-b2/0151/01",
+        "axisB": "arm/00/01/04/01",
+        "exampleSourceFaceIndices": [
+          190748,
+          75199
+        ],
+        "newSourceTriangulatedContactPairs": 1
+      },
+      {
+        "axisA": "arm/06/03/03/00",
+        "axisB": "arm/06/05",
+        "exampleSourceFaceIndices": [
+          94583,
+          33337
+        ],
+        "newSourceTriangulatedContactPairs": 23
+      },
+      {
+        "axisA": "arm/06/05",
+        "axisB": "arm/06/03/00",
+        "exampleSourceFaceIndices": [
+          33225,
+          61826
+        ],
+        "newSourceTriangulatedContactPairs": 8
+      },
+      {
+        "axisA": "arm/00/01/02",
+        "axisB": "interior-b2/0023/02",
+        "exampleSourceFaceIndices": [
+          48731,
+          166335
+        ],
+        "newSourceTriangulatedContactPairs": 4
+      },
+      {
+        "axisA": "interior-b2/0158/01",
+        "axisB": "interior-b2/0027/00",
+        "exampleSourceFaceIndices": [
+          172522,
+          187941
+        ],
+        "newSourceTriangulatedContactPairs": 14
+      },
+      {
+        "axisA": "arm/03/03",
+        "axisB": "arm/00/04/02/00/00",
+        "exampleSourceFaceIndices": [
+          27526,
+          117833
+        ],
+        "newSourceTriangulatedContactPairs": 10
+      },
+      {
+        "axisA": "interior-b2/0023/03",
+        "axisB": "arm/00/01/03",
+        "exampleSourceFaceIndices": [
+          164760,
+          48820
+        ],
+        "newSourceTriangulatedContactPairs": 4
+      },
+      {
+        "axisA": "arm/03/01",
+        "axisB": "arm/03/03/00/00",
+        "exampleSourceFaceIndices": [
+          27070,
+          84988
+        ],
+        "newSourceTriangulatedContactPairs": 5
+      },
+      {
+        "axisA": "arm/03/01/01",
+        "axisB": "interior-b2/0047/01",
+        "exampleSourceFaceIndices": [
+          55737,
+          161352
+        ],
+        "newSourceTriangulatedContactPairs": 8
+      },
+      {
+        "axisA": "arm/02/04/04/01",
+        "axisB": "interior-b2/0246/01",
+        "exampleSourceFaceIndices": [
+          82590,
+          162869
+        ],
+        "newSourceTriangulatedContactPairs": 6
+      },
+      {
+        "axisA": "interior-b2/0096/03",
+        "axisB": "arm/09/02/03",
+        "exampleSourceFaceIndices": [
+          165785,
+          66397
+        ],
+        "newSourceTriangulatedContactPairs": 1
+      },
+      {
+        "axisA": "interior-b2/0023/01",
+        "axisB": "arm/00/01/01",
+        "exampleSourceFaceIndices": [
+          189505,
+          48699
+        ],
+        "newSourceTriangulatedContactPairs": 1
+      },
+      {
+        "axisA": "interior-b2/0049/00",
+        "axisB": "arm/03/03/00",
+        "exampleSourceFaceIndices": [
+          167367,
+          56354
+        ],
+        "newSourceTriangulatedContactPairs": 8
+      },
+      {
+        "axisA": "arm/00/00/01",
+        "axisB": "interior-b2/0022/01",
+        "exampleSourceFaceIndices": [
+          48386,
+          178162
+        ],
+        "newSourceTriangulatedContactPairs": 1
+      },
+      {
+        "axisA": "arm/02/00/04",
+        "axisB": "arm/04/01/00/01/00",
+        "exampleSourceFaceIndices": [
+          53376,
+          130613
+        ],
+        "newSourceTriangulatedContactPairs": 24
+      },
+      {
+        "axisA": "arm/06/01/01",
+        "axisB": "interior-b2/0071/01",
+        "exampleSourceFaceIndices": [
+          61436,
+          164333
+        ],
+        "newSourceTriangulatedContactPairs": 4
+      },
+      {
+        "axisA": "arm/04/05/02",
+        "axisB": "arm/04/05/00",
+        "exampleSourceFaceIndices": [
+          58854,
+          58747
+        ],
+        "newSourceTriangulatedContactPairs": 1
+      },
+      {
+        "axisA": "interior-b2/0010/03",
+        "axisB": "arm/03/04",
+        "exampleSourceFaceIndices": [
+          180129,
+          27826
+        ],
+        "newSourceTriangulatedContactPairs": 4
+      },
+      {
+        "axisA": "arm/08/03/01/00",
+        "axisB": "interior-b2/0089/02",
+        "exampleSourceFaceIndices": [
+          100655,
+          170190
+        ],
+        "newSourceTriangulatedContactPairs": 18
+      },
+      {
+        "axisA": "arm/03/04",
+        "axisB": "arm/06/00/03",
+        "exampleSourceFaceIndices": [
+          27784,
+          61328
+        ],
+        "newSourceTriangulatedContactPairs": 2
+      },
+      {
+        "axisA": "arm/03/01/02",
+        "axisB": "interior-b2/0047/02",
+        "exampleSourceFaceIndices": [
+          55806,
+          182086
+        ],
+        "newSourceTriangulatedContactPairs": 2
+      },
+      {
+        "axisA": "arm/00/00/03",
+        "axisB": "interior-b2/0022/03",
+        "exampleSourceFaceIndices": [
+          48524,
+          182800
+        ],
+        "newSourceTriangulatedContactPairs": 5
+      },
+      {
+        "axisA": "interior-b2/0047/00",
+        "axisB": "interior-b2/0010/01",
+        "exampleSourceFaceIndices": [
+          178904,
+          187553
+        ],
+        "newSourceTriangulatedContactPairs": 6
+      },
+      {
+        "axisA": "arm/11/03",
+        "axisB": "interior-b2/0018/02",
+        "exampleSourceFaceIndices": [
+          41730,
+          171942
+        ],
+        "newSourceTriangulatedContactPairs": 3
+      },
+      {
+        "axisA": "arm/08/03/02",
+        "axisB": "arm/08/05/01",
+        "exampleSourceFaceIndices": [
+          64978,
+          65333
+        ],
+        "newSourceTriangulatedContactPairs": 14
+      },
+      {
+        "axisA": "arm/03/00/01",
+        "axisB": "interior-b2/0267/01",
+        "exampleSourceFaceIndices": [
+          55374,
+          177734
+        ],
+        "newSourceTriangulatedContactPairs": 25
+      },
+      {
+        "axisA": "arm/03/00/01",
+        "axisB": "interior-b2/0046/01",
+        "exampleSourceFaceIndices": [
+          55374,
+          159487
+        ],
+        "newSourceTriangulatedContactPairs": 2
+      },
+      {
+        "axisA": "interior-b2/0491/01",
+        "axisB": "arm/08/05/04/01",
+        "exampleSourceFaceIndices": [
+          198332,
+          101695
+        ],
+        "newSourceTriangulatedContactPairs": 5
+      },
+      {
+        "axisA": "arm/03/02",
+        "axisB": "interior-b2/0273/00",
+        "exampleSourceFaceIndices": [
+          27285,
+          181191
+        ],
+        "newSourceTriangulatedContactPairs": 4
+      },
+      {
+        "axisA": "arm/02/00/01",
+        "axisB": "interior-b2/0038/01",
+        "exampleSourceFaceIndices": [
+          53151,
+          170473
+        ],
+        "newSourceTriangulatedContactPairs": 3
+      },
+      {
+        "axisA": "arm/11/02",
+        "axisB": "arm/11/02/01/00",
+        "exampleSourceFaceIndices": [
+          41623,
+          109634
+        ],
+        "newSourceTriangulatedContactPairs": 2
+      },
+      {
+        "axisA": "arm/11/02",
+        "axisB": "arm/11/02/01/00/00",
+        "exampleSourceFaceIndices": [
+          41623,
+          154865
+        ],
+        "newSourceTriangulatedContactPairs": 14
+      },
+      {
+        "axisA": "arm/00/00/02",
+        "axisB": "interior-b2/0022/02",
+        "exampleSourceFaceIndices": [
+          48481,
+          181473
+        ],
+        "newSourceTriangulatedContactPairs": 2
+      },
+      {
+        "axisA": "arm/06/02",
+        "axisB": "arm/06/04/02",
+        "exampleSourceFaceIndices": [
+          32637,
+          62080
+        ],
+        "newSourceTriangulatedContactPairs": 13
+      },
+      {
+        "axisA": "arm/06/02/00",
+        "axisB": "arm/06/02/02/02",
+        "exampleSourceFaceIndices": [
+          61651,
+          94164
+        ],
+        "newSourceTriangulatedContactPairs": 14
+      },
+      {
+        "axisA": "interior-b2/0133/01",
+        "axisB": "arm/13/07/01",
+        "exampleSourceFaceIndices": [
+          194237,
+          73386
+        ],
+        "newSourceTriangulatedContactPairs": 1
+      },
+      {
+        "axisA": "interior-b2/0142/01",
+        "axisB": "arm/00/00/00/01",
+        "exampleSourceFaceIndices": [
+          169528,
+          74474
+        ],
+        "newSourceTriangulatedContactPairs": 14
+      }
+    ],
+    "newNonassignedTriangleContacts": 1216,
+    "sameTriangleContactsAlreadyPresent": 26201,
+    "scope": "Actual active old and corrected source fan triangles, axis/triangle AABB broadphase, normalized separating-axis narrowphase with coplanar axes. Assigned parent contacts are physically intended; any nonassigned new triangle contact is reported. Not native triangulation or continuous-between-key collision proof.",
+    "sourceTriangleAABBPreselectedPairs": 1357949
+  },
+  "sourceGeometry": {
+    "actualActiveUnweldedAerialAxesSeatedAtMeasuredParentCentre": 4723,
+    "actualChangedSourceWoodVertexCount": 154404,
+    "actualMaximumSeatCentroidErrorM": 1.889082386673076e-06,
+    "actualProtectedRootScaffoldVerticesUnchanged": 26108,
+    "actualRingRadiusTranslationRoundoffMaximumM": 5.516346203490036e-07,
+    "actualSharedGraftTranslationsIdentical": true,
+    "frame": 282,
+    "sourceNewWoodCoordinateSHA256": "2a6690514384c12a91f83c0ed1993ad56acff73ae5059c7d16c66f04ba0cb8e4",
+    "sourceOldWoodCoordinateSHA256": "1c22a14f933bad2363fe9c0da1e514d761c0033a7f772e619d3d2bf3186052fb"
+  }
+}

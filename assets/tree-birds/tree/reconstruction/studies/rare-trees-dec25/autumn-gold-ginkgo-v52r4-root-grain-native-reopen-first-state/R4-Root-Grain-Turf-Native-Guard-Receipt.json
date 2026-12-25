@@ -1,0 +1,34 @@
+{
+  "actual_r3_parent_sha256": "58a5302b56d16a2502281ccec23a930b5e3fdd624ffc2f3f45ae008c2a663201",
+  "actual_r3_parent_stock_guard_sha256": "7902e2805a68eeebc6583a0c77a5851fbd77cf67920056ba6eb7d42cfc129da5",
+  "actual_r3_parent_stock_readback_sha256": "3ff5e10d6cbcb3f09de87cfa8a9eb1e3a399dc22b33b728a9104b7c9549a0c06",
+  "edition": "native-v5.2r4-root-grain-turf",
+  "guards": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "reopen",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 1000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "reopen",
+  "native_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_wall_seconds": 64.824,
+  "outputs": {
+    "Native-Lifecycle-Readback.json": {
+      "bytes": 24829,
+      "sha256": "ea15997b52aefd6211617ca6a78a16b20e9ce5b4af9088a38ffd85cdcae22f11"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 866384,
+  "result": "success",
+  "schema": "anuxeve.rare-tree.paired-r4-root-grain-turf-native-slot.v1",
+  "scope": "Same exact established native isolated subprocess, distinct author or separate stock reopen only. No render, transfer, publish or original source replacement.",
+  "source_manifest_sha256": "a895b94165e82a22a53639844a392d14ae746642068184ced065cf7b4616e1b1",
+  "species": "ginkgo"
+}

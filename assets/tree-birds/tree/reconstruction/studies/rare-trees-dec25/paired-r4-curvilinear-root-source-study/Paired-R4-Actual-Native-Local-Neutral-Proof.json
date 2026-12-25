@@ -1,0 +1,57 @@
+{
+  "schema": "anuxeve.rare-tree.paired-r4-actual-native-local-neutral-portability-readonly-proof.v1",
+  "ginkgo": {
+    "actual_encoded_bytes": 72107285,
+    "actual_native_blocks": 33203,
+    "actual_native_sha256": "4a98be675bbcfb4cc24d778a724f573fec9d22049a7f74b1eb379e8db78de72e",
+    "actual_sdna_sha256": "26245ba53e256375178f5cd806cdcfdbed9a3b1d40e3a5f7f525afefd6eeceaa",
+    "compression_frames": 293,
+    "decoded_bytes": 230963446,
+    "decoded_sha256": "4be3ab3e7fa559ccee1200f9bbe430028b3d1871e14b3dd4a03bd7645f571abe",
+    "factory_dir_exact_neutral_double_slash_and_nul": true,
+    "factory_dir_raw_byte_offset": 171624,
+    "factory_dir_sha256": "69863f92c97b81c25611418b62f7acf019f2624aa06189ffa6f12b54591f7850",
+    "factory_field": "FileSelectParams.dir[1090]",
+    "factory_sdna_index": 804,
+    "host_like_path_matches": [],
+    "no_master_or_native_modification": true,
+    "scene_render_path_fields": [
+      {
+        "neutral_relative": true,
+        "prefix_class": "relative",
+        "sha256": "616e57f907d38ef9ad6d25e412dcf356e5fc0151bda9a732230b0768b8771f9e"
+      }
+    ],
+    "schema": "anuxeve.rare-tree.native-actual-r4-neutral-local-readonly-proof.v1",
+    "scope": "Exact full native compressed and decoded stream read; actual SDNA factory directory neutral status and path-prefix scan. No clean derivative, recompression, native process, transfer or app.",
+    "species": "ginkgo"
+  },
+  "sweetgum": {
+    "actual_encoded_bytes": 47809440,
+    "actual_native_blocks": 38225,
+    "actual_native_sha256": "013fe0820ab4f9345fb704efdef22e08112a0ded44fa879e18a6c00f77a04a79",
+    "actual_sdna_sha256": "26245ba53e256375178f5cd806cdcfdbed9a3b1d40e3a5f7f525afefd6eeceaa",
+    "compression_frames": 201,
+    "decoded_bytes": 143163496,
+    "decoded_sha256": "e23425d1d125ff857acd38a5a8332afd81a2b3b0d54f0ae3422d752c6f84dfcf",
+    "factory_dir_exact_neutral_double_slash_and_nul": true,
+    "factory_dir_raw_byte_offset": 171624,
+    "factory_dir_sha256": "69863f92c97b81c25611418b62f7acf019f2624aa06189ffa6f12b54591f7850",
+    "factory_field": "FileSelectParams.dir[1090]",
+    "factory_sdna_index": 804,
+    "host_like_path_matches": [],
+    "no_master_or_native_modification": true,
+    "scene_render_path_fields": [
+      {
+        "neutral_relative": true,
+        "prefix_class": "relative",
+        "sha256": "616e57f907d38ef9ad6d25e412dcf356e5fc0151bda9a732230b0768b8771f9e"
+      }
+    ],
+    "schema": "anuxeve.rare-tree.native-actual-r4-neutral-local-readonly-proof.v1",
+    "scope": "Exact full native compressed and decoded stream read; actual SDNA factory directory neutral status and path-prefix scan. No clean derivative, recompression, native process, transfer or app.",
+    "species": "sweetgum"
+  },
+  "scope": "Both actual exact new masters fully decoded, factory browser directory and render path source already neutral, no host-like prefix matches. Do not modify or recompress; exact original native bytes retained. No transfer or publish.",
+  "both_actual_native_already_neutral": true
+}

@@ -1,0 +1,12 @@
+{
+  "actualAllCorrectedFrozenReleaseAndGradeRowsMatch": 14870,
+  "actualAllMeasuredOrganStoredPointDeckFloat32HashesMatch": 630,
+  "actualAllPriorAndNewWoodPoseFloat32HashesMatch": 35,
+  "actualNativeStarted": false,
+  "actualNumpyVersion": "1.24.3",
+  "actualPythonVersion": "3.11.9",
+  "actualStandalonePythonBinarySHA256": "8cdd0a850fb71c7d83e8c8748651f7175ab9af85167ca5c08d0f0acac1ca7d85",
+  "kind": "Actual stock distribution bundled standalone Python source equality to independently verified final corrected source policy; no native Blender run",
+  "sourcePolicySHA256": "ec315d12cb7f0d386d1a55913b7b6c3b4f0ef267b2a52867a5fcd132fce42650",
+  "sourceProofSHA256": "6186147056e86366ab924d20eb09bddadc1117a8fdc373d6a8ab099df9057a15"
+}

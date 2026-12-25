@@ -1,0 +1,2278 @@
+{
+  "accepted_all_nine_date_receipts": {
+    "f043": "5eaf51508e36f2ae875602327e1cc590794ceea127a575efb3a9e72e32697d44",
+    "f085": "41a3876a8dda6a8a534b2b38ab290bb97fa7ed3f61a0032b77762b9279480793",
+    "f241": "28152f32d810f9fab5da05891f71c8b61825bc3130bef7948f6bb7fec30db9ea",
+    "f261": "c3e7abad15e7a25941a0a19413be4f53dd5275718b949effaec0debf08a661fc",
+    "f423": "bd6c3af5310ba7f48e0387287982f9cd410c20bb8d05ad2662849faee9a26cf5",
+    "f506": "b936ed4a3590aa67ef8987d5db9d979c6d11e25058e4cdc3ef6a783fd450eb5b",
+    "f593": "daeb9bee12c2f499f571bbe612d0ec6c98e46217aa41000457161554a2108caa",
+    "f672": "c33d04c635f8da0946e636bc159a932051379cc4461193ac5fb302b8e07db9b9",
+    "f696": "840775a9fc888d8b727d05b53676442c2301eea9251456ca6eafeac9b6665f14"
+  },
+  "actual_aggregate_equality": {
+    "same_age_frame43_world_basis_proof": false,
+    "source_excluding_only_derived_matrix_local_sha256": true,
+    "source_persistent_transform_RNA_and_basis_sha256": true
+  },
+  "actual_aggregate_initial_final": {
+    "same_age_frame43_world_basis_proof": [
+      {
+        "actual_active_source_axes": 49,
+        "actual_all_6416_evaluated_world_and_basis_finite": true,
+        "actual_dormant_or_render_hidden_objects": 6254,
+        "actual_live_objects": 162,
+        "actual_live_world_and_basis_sha256": "bb0a00002740c9ac30552b8751747121589884ac6c3c39b26f2e96e5e987ceee",
+        "actual_max_active_parent_axil_error_m": 2.9802322387695312e-08,
+        "actual_world_and_evaluated_basis_sha256": "90159ccaa639f6434c15da21e491c8f0be980fa865293f62daf712a84ed0edd2",
+        "age_years": 2.799999952316284,
+        "frame": 43,
+        "local_day": 100.0
+      },
+      {
+        "actual_active_source_axes": 49,
+        "actual_all_6416_evaluated_world_and_basis_finite": true,
+        "actual_dormant_or_render_hidden_objects": 6254,
+        "actual_live_objects": 162,
+        "actual_live_world_and_basis_sha256": "bb0a00002740c9ac30552b8751747121589884ac6c3c39b26f2e96e5e987ceee",
+        "actual_max_active_parent_axil_error_m": 2.9802322387695312e-08,
+        "actual_world_and_evaluated_basis_sha256": "14f98a8e709ecdd0357382507efcc1d784fca6871a597fa8af45a6c404abf00d",
+        "age_years": 2.799999952316284,
+        "frame": 43,
+        "local_day": 100.0
+      }
+    ],
+    "source_excluding_only_derived_matrix_local_sha256": [
+      "d859a21cf4dcbd388df696e867f07c680d193dd1f311571202fc9c2d498a66a7",
+      "d859a21cf4dcbd388df696e867f07c680d193dd1f311571202fc9c2d498a66a7"
+    ],
+    "source_persistent_transform_RNA_and_basis_sha256": [
+      "ba8b814ac602249280fe5204c11be7af3807132ce9e311cccd44f66151e3f786",
+      "ba8b814ac602249280fe5204c11be7af3807132ce9e311cccd44f66151e3f786"
+    ]
+  },
+  "actual_all_changed_row_names_count": 20,
+  "actual_all_nine_dates_traversed": [
+    43,
+    85,
+    241,
+    261,
+    423,
+    506,
+    593,
+    672,
+    696
+  ],
+  "actual_changed_rows": {
+    "Wood scar 0034 \u00b7 retained shoulder": {
+      "actual_axis": 34,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": false,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 34,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": false,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          0.9999997615814209,
+          2.556186700530816e-06,
+          0.0006100537721067667,
+          1.2158601748524234e-05,
+          2.999149444349314e-07,
+          0.9999890327453613,
+          -0.00468167569488287,
+          -0.003854733891785145,
+          -0.0006100590107962489,
+          0.004681674763560295,
+          0.9999887943267822,
+          0.19184114038944244,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0034 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 0.9999999285873062,
+        "parent_world_min_column_norm": 0.9999999613583154
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "c8cd57bbc4a91fd591835bf9350dd58c05c3fc42376a1af8fc4e4c6e91c520a1",
+        "edd832ab6fec71654cc5ecd3b2167197af9c63e907ca3059a7c7b60cd6d872b9",
+        "f98c3a251d19ebdd0116372ae82bcdd7032b39f515ff03c8f9010d95fb8785ed"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "actual_restored_component_sha256": [
+        "c8cd57bbc4a91fd591835bf9350dd58c05c3fc42376a1af8fc4e4c6e91c520a1",
+        "edd832ab6fec71654cc5ecd3b2167197af9c63e907ca3059a7c7b60cd6d872b9",
+        "663b12081180d23444ba6c55f8320efb5e2ebc7d739b2b6dbdfece13336a86c1"
+      ]
+    },
+    "Wood scar 0052 \u00b7 retained shoulder": {
+      "actual_axis": 52,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": false,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 52,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": false,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          0.9999970197677612,
+          -1.565740785736125e-05,
+          0.0024216005112975836,
+          1.4218806427379604e-05,
+          1.2937741757923504e-06,
+          0.9999824166297913,
+          0.005931350402534008,
+          -0.004752081353217363,
+          -0.002421650802716613,
+          -0.0059313299134373665,
+          0.9999794363975525,
+          0.22434750199317932,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0052 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 0.9999999998373641,
+        "parent_world_min_column_norm": 0.999999963777384
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "2f9982afd5d3a24ff7122cdabc04049481628bc55fa65f1223348b37c2b19939",
+        "145b624bbe2dd46ebd63b58c9077cbedb8311c410461f3b73d32acb161d582bf",
+        "401a57345d69c7fc10095997b888358661781bae4e54659825b23e36d3cc61c6"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "actual_restored_component_sha256": [
+        "2f9982afd5d3a24ff7122cdabc04049481628bc55fa65f1223348b37c2b19939",
+        "145b624bbe2dd46ebd63b58c9077cbedb8311c410461f3b73d32acb161d582bf",
+        "7d67fd5c7a69c2d63b4f38e5c1fcd163ab5779ba210b837b2ce3ea19b8a2f519"
+      ]
+    },
+    "Wood scar 0070 \u00b7 retained shoulder": {
+      "actual_axis": 70,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": false,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 70,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": false,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          0.9999947547912598,
+          9.388206194671511e-07,
+          0.0032378179021179676,
+          0.008157207630574703,
+          2.7947298804065213e-06,
+          0.9999993443489075,
+          -0.0011531022610142827,
+          -0.005548871587961912,
+          -0.0032378167379647493,
+          0.001153105404227972,
+          0.9999940395355225,
+          0.474754273891449,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0070 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 1.0000000545737797,
+        "parent_world_min_column_norm": 1.0000000112165393
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "8a4cae22a37e1d56dbb3db01c18bf77fe13650d44ce92d08eecd4457976a0296",
+        "ac488413cfe1c3556eec64d4e8f423a111542cf714aa98c3ee69b9698f58e225",
+        "40464fa9591151b17f8ec99757ce383fef7621741c4baeb54a39518ddc2d4c93"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "actual_restored_component_sha256": [
+        "8a4cae22a37e1d56dbb3db01c18bf77fe13650d44ce92d08eecd4457976a0296",
+        "ac488413cfe1c3556eec64d4e8f423a111542cf714aa98c3ee69b9698f58e225",
+        "742604c02528445312cd31e197c142e190aeff1741655d3832979b6ca8336ced"
+      ]
+    },
+    "Wood scar 0088 \u00b7 retained shoulder": {
+      "actual_axis": 88,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": false,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 88,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": false,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          0.9999958276748657,
+          -1.2799521755368914e-05,
+          -0.0028935957234352827,
+          0.007469478994607925,
+          -2.8972181098652072e-06,
+          0.9999852776527405,
+          -0.00542457913979888,
+          -0.0055235642939805984,
+          0.0028936222661286592,
+          0.005424564704298973,
+          0.9999810457229614,
+          0.4577999711036682,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0088 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 1.000000027914566,
+        "parent_world_min_column_norm": 0.9999999541757937
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "60bf771273b0c46cc6a3ba118d9e98dddcc9ab5e07db7936097d26e8508d3017",
+        "9d0c5a828a28617d45928a22aa158c66e2457911fea2857506498e794782c4db",
+        "920ec8e6cec93f83b8940861d1f09adf7bf81b0ba199e65bc05e5d81ffade170"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "actual_restored_component_sha256": [
+        "60bf771273b0c46cc6a3ba118d9e98dddcc9ab5e07db7936097d26e8508d3017",
+        "9d0c5a828a28617d45928a22aa158c66e2457911fea2857506498e794782c4db",
+        "2bbcc9e8bb989ffa9ddf8956cfb2baf9fc8d2da7cf9911805726f76088f47fc9"
+      ]
+    },
+    "Wood scar 0106 \u00b7 retained shoulder": {
+      "actual_axis": 106,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": true,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 106,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": true,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          1.0,
+          8.764916401560185e-07,
+          -0.00013879319885745645,
+          0.019534997642040253,
+          -6.728800485689135e-07,
+          0.9999989867210388,
+          0.0014670062810182571,
+          -0.0007326626218855381,
+          0.00013879453763365746,
+          -0.0014670060481876135,
+          0.9999988675117493,
+          0.7654289603233337,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0106 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 4.2875003509123545e-14,
+        "parent_world_min_column_norm": 3.499999995660944e-05
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "3c8ee08d7c1e7bf104fe20a872fffbdd924911c4a0f70ac420b5d29d700b7212",
+        "e1d0a1da32d90cf0b8366a2061613ac449c538882c479c2a026f542b9b0e128e",
+        "7b620f83c0d4e723dc3e69211e3668bf0c9e20cffb27cd2b4d1e1f31bc7b01d1"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "actual_restored_component_sha256": [
+        "3c8ee08d7c1e7bf104fe20a872fffbdd924911c4a0f70ac420b5d29d700b7212",
+        "e1d0a1da32d90cf0b8366a2061613ac449c538882c479c2a026f542b9b0e128e",
+        "6461ef4f16cdd6a2af3e465ef4d5c5b62268b1b4cc9963ab119bfffa657a09e1"
+      ]
+    },
+    "Wood scar 0124 \u00b7 retained shoulder": {
+      "actual_axis": 124,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": true,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 124,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": true,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          1.0000001192092896,
+          3.302532149973558e-07,
+          6.199389463290572e-05,
+          0.021250057965517044,
+          -4.201937144898693e-07,
+          0.999998927116394,
+          0.0014508013846352696,
+          0.00017697317525744438,
+          -6.199354538694024e-05,
+          -0.001450801151804626,
+          0.999998927116394,
+          0.802104651927948,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0124 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 4.287500453572465e-14,
+        "parent_world_min_column_norm": 3.5000000698157756e-05
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "85f5ec503edfc25a9d42892879696d71d06b404424bd989b79c9828c53840af0",
+        "02c09e55a98b086f5a0156291d75e352adc1e98dd928eac77483324f9f2a4be8",
+        "e8521ade0dc927201c360aae00743798c72f6102900890a89682f4f3aee47cba"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "actual_restored_component_sha256": [
+        "85f5ec503edfc25a9d42892879696d71d06b404424bd989b79c9828c53840af0",
+        "02c09e55a98b086f5a0156291d75e352adc1e98dd928eac77483324f9f2a4be8",
+        "45ec1bf46d02a00210d2a66d16bc726b58821aa29404e26cf5a3af803eb4d348"
+      ]
+    },
+    "Wood scar 0142 \u00b7 retained shoulder": {
+      "actual_axis": 142,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": true,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 142,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": true,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          0.9999963641166687,
+          -1.3543967725127004e-05,
+          -0.002731828950345516,
+          0.042523521929979324,
+          3.151021132907772e-07,
+          0.999988317489624,
+          -0.004842436406761408,
+          0.021065564826130867,
+          0.0027318622451275587,
+          0.0048424177803099155,
+          0.9999845027923584,
+          1.4028501510620117,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0142 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 1.8382659252605166e-27,
+        "parent_world_min_column_norm": 1.2250000266891886e-09
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "139c9464aa15a1981c4ca908304846f4374c5c26efb1496cc1ae211512ea1f01",
+        "00e5ed92e07f4303b90dba8122027fcf30757e8d3a0a1135a2123fee6a9d2b9a",
+        "aaef8b34e138e322fe7283afa3d3a2d9aa3d4a8247611ddd574bb98a5a60b87a"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "actual_restored_component_sha256": [
+        "139c9464aa15a1981c4ca908304846f4374c5c26efb1496cc1ae211512ea1f01",
+        "00e5ed92e07f4303b90dba8122027fcf30757e8d3a0a1135a2123fee6a9d2b9a",
+        "d6d50ca321c4349618db52e1acafb35529bfa279798c287031375b1f130db15e"
+      ]
+    },
+    "Wood scar 0160 \u00b7 retained shoulder": {
+      "actual_axis": 160,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": true,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 160,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": true,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          0.9999822974205017,
+          -2.4498594939359464e-05,
+          0.005959996022284031,
+          0.04248636215925217,
+          1.535074261482805e-06,
+          0.9999925494194031,
+          0.003852916182950139,
+          0.02102263644337654,
+          -0.0059600453823804855,
+          -0.0038528386503458023,
+          0.9999748468399048,
+          1.4019250869750977,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0160 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 1.8382658374470493e-27,
+        "parent_world_min_column_norm": 1.2250000201030842e-09
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "9d349419ba89e56e116dbf9fb8fc5a5f10086524dbbf3cc5ebeab5c1b93902d5",
+        "adf1feb0255e12e95cbc6ea1093f5b96fcf6f61c7676b3e6b4613c3de689c378",
+        "bd21fae0513d5842517ee2072ae6c6694338990ec1d183aa64a0025430c20bc5"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "actual_restored_component_sha256": [
+        "9d349419ba89e56e116dbf9fb8fc5a5f10086524dbbf3cc5ebeab5c1b93902d5",
+        "adf1feb0255e12e95cbc6ea1093f5b96fcf6f61c7676b3e6b4613c3de689c378",
+        "a424c8b453396660e5ee7b1e82fb4bec09c33c41b628bded1bd252df42b3bfec"
+      ]
+    },
+    "Wood scar 0178 \u00b7 retained shoulder": {
+      "actual_axis": 178,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": true,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 178,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": true,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          0.9999856948852539,
+          -3.1130100978771225e-05,
+          0.005364621989428997,
+          0.07784591615200043,
+          -3.092195356657612e-06,
+          0.9999796748161316,
+          0.006379129830747843,
+          0.051609449088573456,
+          -0.0053647104650735855,
+          -0.006379053927958012,
+          0.9999651908874512,
+          2.0989108085632324,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0178 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 7.881565845309298e-41,
+        "parent_world_min_column_norm": 4.287500100277105e-14
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "128927cc81a39fdcb9be34c0cc5b9858096d271d4b34459dd2da85a086e99621",
+        "86b522d8bc656ee81355ef8f58a955f2958ade0f2159f6c78ac36afbe3fca903",
+        "cfcba00631f9b558412424fc2b639039b02c11102aee820b246429b207461897"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "actual_restored_component_sha256": [
+        "128927cc81a39fdcb9be34c0cc5b9858096d271d4b34459dd2da85a086e99621",
+        "86b522d8bc656ee81355ef8f58a955f2958ade0f2159f6c78ac36afbe3fca903",
+        "a627847ff118aee837c6205ec8248694d18f6ba8509a98a8d9c9e5516603cf03"
+      ]
+    },
+    "Wood scar 0196 \u00b7 retained shoulder": {
+      "actual_axis": 196,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": true,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 196,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": true,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          1.0000001192092896,
+          -2.7976145702268695e-06,
+          -0.000259574968367815,
+          0.07422135770320892,
+          2.3363450054603163e-06,
+          0.9999984502792358,
+          -0.0017770000267773867,
+          0.048145443201065063,
+          0.0002595792757347226,
+          0.0017769995611160994,
+          0.9999983310699463,
+          2.0382041931152344,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0196 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 7.881564716672193e-41,
+        "parent_world_min_column_norm": 4.2874997783514474e-14
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "2bcd4a88cb051e08bc42c60da971a4ca907d40a7bb417fa3c67deec033ce3a08",
+        "f7ebafa77f83491759157b3be7d60f7e562b055ff78f0dc79324639f60b1ea00",
+        "be9b7cc40ba61a87ec254d38ded81c180b608dc5b7dd4378a7177f72b4b11293"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": true,
+      "actual_restored_component_sha256": [
+        "2bcd4a88cb051e08bc42c60da971a4ca907d40a7bb417fa3c67deec033ce3a08",
+        "f7ebafa77f83491759157b3be7d60f7e562b055ff78f0dc79324639f60b1ea00",
+        "b00b67575a4d386e48d973d1152eab7bb9069aa17da1b6d9532f6e10a8ef4db4"
+      ]
+    },
+    "Wood scar 0214 \u00b7 retained shoulder": {
+      "actual_axis": 214,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": true,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 214,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": true,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          0.9999960064888,
+          9.202171895594802e-06,
+          0.002869554329663515,
+          0.1417277455329895,
+          1.1115270126538235e-06,
+          0.9999935626983643,
+          -0.0035941593814641237,
+          0.08439235389232635,
+          -0.002869568532332778,
+          0.0035941475071012974,
+          0.9999893307685852,
+          2.937011480331421,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0214 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 3.3792218790756796e-54,
+        "parent_world_min_column_norm": 1.5006250238614364e-18
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "ca976112fdad00de38dc580332a61a57ed37231bfd517b73ddd4502a46566570",
+        "9bbbc1b6ff49423924856a4fe5f8ff745f68026e00b97471304f23f21bdad10d",
+        "0f4b3795c2a40e8ff739a7a00e976eeb96eccefff0c909322afb77390a3d88e0"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "actual_restored_component_sha256": [
+        "ca976112fdad00de38dc580332a61a57ed37231bfd517b73ddd4502a46566570",
+        "9bbbc1b6ff49423924856a4fe5f8ff745f68026e00b97471304f23f21bdad10d",
+        "40ca0d3f7eb8bbece7a4538b18b8a32ec578a36e1d28b1de63357f19134abe8f"
+      ]
+    },
+    "Wood scar 0232 \u00b7 retained shoulder": {
+      "actual_axis": 232,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": true,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 232,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": true,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          0.9999898076057434,
+          1.8665309653442819e-06,
+          -0.00454547768458724,
+          0.1389995515346527,
+          2.1449125142680714e-06,
+          0.9999995827674866,
+          0.000882508116774261,
+          0.08284512162208557,
+          0.004545477218925953,
+          -0.0008825084078125656,
+          0.9999892115592957,
+          2.907578945159912,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0232 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 3.379221439556961e-54,
+        "parent_world_min_column_norm": 1.5006250120655015e-18
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "de9ccfdc00f39c17ad48a47253b0e31e3d5291b06eedd529d9a86c7f49050d31",
+        "7b4e67e5e7eb86eccd7a32b3d80e44a5b4bbd190479c4620b3c3922138da6d2d",
+        "aedc1624e44cab5af0147c27d3d2a0a9a4eebc03742351c23ab5106caa30f2fe"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "actual_restored_component_sha256": [
+        "de9ccfdc00f39c17ad48a47253b0e31e3d5291b06eedd529d9a86c7f49050d31",
+        "7b4e67e5e7eb86eccd7a32b3d80e44a5b4bbd190479c4620b3c3922138da6d2d",
+        "f9562b3fabdab08d6c055d1f407a531d904fdd5cc5b8396adaec919f792e9cfe"
+      ]
+    },
+    "Wood scar 0250 \u00b7 retained shoulder": {
+      "actual_axis": 250,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": true,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 250,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": true,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          0.9999874234199524,
+          -9.234123012902273e-07,
+          -0.005045174155384302,
+          0.22409428656101227,
+          -2.2611191070609493e-06,
+          0.9999998211860657,
+          -0.0006311977631412446,
+          0.11542338877916336,
+          0.0050451732240617275,
+          0.0006312013720162213,
+          0.9999870657920837,
+          3.934189558029175,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0250 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 1.4488415880141338e-67,
+        "parent_world_min_column_norm": 5.2521879831642415e-23
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "eb3126d38fba154206e9bdeef5ee22bdff93cd3962d6af12c65dd9c9d591f390",
+        "683a1467ba2423ee0c546806e9ce112dbe5b16d977ba689b6a3e04cded102689",
+        "85d1a8f57b2550a67d09fc3d6b95914e379ad0026a3896a82e80706802bacf31"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "actual_restored_component_sha256": [
+        "eb3126d38fba154206e9bdeef5ee22bdff93cd3962d6af12c65dd9c9d591f390",
+        "683a1467ba2423ee0c546806e9ce112dbe5b16d977ba689b6a3e04cded102689",
+        "368591bb9327a27f7fa3e190aaa77ebadcce2f9d6b540a6e8c6caf81baf83463"
+      ]
+    },
+    "Wood scar 0268 \u00b7 retained shoulder": {
+      "actual_axis": 268,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": true,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 268,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": true,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          0.9999939203262329,
+          -8.937168786360417e-06,
+          0.0035259698051959276,
+          0.2347097545862198,
+          3.966868462157436e-06,
+          0.9999990463256836,
+          0.0014096308732405305,
+          0.11936381459236145,
+          -0.0035259786527603865,
+          -0.001409607706591487,
+          0.9999927878379822,
+          4.044571876525879,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0268 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 1.4488414497136999e-67,
+        "parent_world_min_column_norm": 5.252187656409704e-23
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "f73fc2cdc3022059db24e5c35ce2b6f429d33356ae4d80b80a0c6ea506136385",
+        "4a935b44fb74a84920efabac5887cbae1a77069f9d92b8eea0387b4704ea4c0b",
+        "f80711df3513b930d5b6a393d6390e63a0f5bfdbc63c09bc6b5595907c256cad"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "actual_restored_component_sha256": [
+        "f73fc2cdc3022059db24e5c35ce2b6f429d33356ae4d80b80a0c6ea506136385",
+        "4a935b44fb74a84920efabac5887cbae1a77069f9d92b8eea0387b4704ea4c0b",
+        "8c0bfb2186d73658fe53833bedb46295c038c037abd5c26368a10264e3e7d813"
+      ]
+    },
+    "Wood scar 0286 \u00b7 retained shoulder": {
+      "actual_axis": 286,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": true,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 286,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": true,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          0.9999986886978149,
+          -5.801484348921804e-06,
+          0.0016304486198350787,
+          0.2956268787384033,
+          2.9670245567103848e-06,
+          0.9999985694885254,
+          0.00173845118843019,
+          0.12997910380363464,
+          -0.0016304561868309975,
+          -0.0017384437378495932,
+          0.999997079372406,
+          5.051836013793945,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0286 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 6.211908638416618e-81,
+        "parent_world_min_column_norm": 1.8382658715295455e-27
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "4ed12e881943b9837ba4e36bc36c0dae321a1b889efdecbf850cda1a34d106e7",
+        "2637887108e74b1939186234a9f0b14b9de5130f350dcc3f557866b212d1d4e3",
+        "313c1ce8610950380de6ffc6e9a97311e9b2cb20bf925e80d42f0b94164bd401"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "actual_restored_component_sha256": [
+        "4ed12e881943b9837ba4e36bc36c0dae321a1b889efdecbf850cda1a34d106e7",
+        "2637887108e74b1939186234a9f0b14b9de5130f350dcc3f557866b212d1d4e3",
+        "5cdc657b807de331e4c42c860d4b7582967f892a835385ad6029c19995438f01"
+      ]
+    },
+    "Wood scar 0304 \u00b7 retained shoulder": {
+      "actual_axis": 304,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": true,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 304,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": true,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          0.9999988675117493,
+          6.502884389192332e-06,
+          0.0015269514406099916,
+          0.30080047249794006,
+          2.8714266591123305e-06,
+          0.9999812245368958,
+          -0.006139150820672512,
+          0.13080784678459167,
+          -0.0015269627328962088,
+          0.006139148026704788,
+          0.9999799132347107,
+          5.127669811248779,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0304 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 6.211908527277702e-81,
+        "parent_world_min_column_norm": 1.8382658282152337e-27
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "09b2d57345888069790b8afe8e41ff05545678b3fd4457bd00223a7d60dfda01",
+        "b287328276112e6a8f56dd36660b6c3fa9d993bdd61a9217dc2f8c08f5218082",
+        "b5069ff7789bacad8eb3c040cf8229c537bceda39a80a063d98d6cf36e14a29e"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "actual_restored_component_sha256": [
+        "09b2d57345888069790b8afe8e41ff05545678b3fd4457bd00223a7d60dfda01",
+        "b287328276112e6a8f56dd36660b6c3fa9d993bdd61a9217dc2f8c08f5218082",
+        "a8e6f4f9333226c4e530e0baa346381071dfd660730e04a0361fe84f7954ac29"
+      ]
+    },
+    "Wood scar 0322 \u00b7 retained shoulder": {
+      "actual_axis": 322,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": true,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 322,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": true,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          0.9999938011169434,
+          7.194530553533696e-06,
+          0.0035325963981449604,
+          0.36656004190444946,
+          5.320800028130179e-06,
+          0.9999938607215881,
+          -0.003542791586369276,
+          0.1188608705997467,
+          -0.003532599424943328,
+          0.0035427880939096212,
+          0.9999874234199524,
+          6.500207424163818,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0322 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 2.663356105252564e-94,
+        "parent_world_min_column_norm": 6.433930227987919e-32
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "ae8a9909d80b2849ca0dc232bc635d9499a65c776fc5167df95c0d72a129cedc",
+        "1df744bd4edd800a3299082b21776d9073d101767346ddd4ae7bc15843b76348",
+        "2fc20d2eedd85df2d596711631d697f8626783b7577675b37bd4d2e7c9db2aa0"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "actual_restored_component_sha256": [
+        "ae8a9909d80b2849ca0dc232bc635d9499a65c776fc5167df95c0d72a129cedc",
+        "1df744bd4edd800a3299082b21776d9073d101767346ddd4ae7bc15843b76348",
+        "6c119eb5c475b3d7bf97e4e9229eba1029847c1d8aba4a5b8db8e89546ba79a6"
+      ]
+    },
+    "Wood scar 0340 \u00b7 retained shoulder": {
+      "actual_axis": 340,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": true,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 340,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": true,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          0.9999938011169434,
+          2.2543410523212515e-05,
+          -0.003534347750246525,
+          0.36373209953308105,
+          -2.2102481125330087e-06,
+          0.999983549118042,
+          0.005752916447818279,
+          0.11977196484804153,
+          0.003534418297931552,
+          -0.005752871744334698,
+          0.999977171421051,
+          6.445239543914795,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0340 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 2.663355970927096e-94,
+        "parent_world_min_column_norm": 6.433930065729249e-32
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "97c623b49e4991b3e9ccf5856039f9c9205d749eef7353b829b5580509fc5335",
+        "6e0b71082e39f73eba3b9c1afe173fb743657f799cb2b278f5b04d48d4060ee9",
+        "cc6d046491d696017a12f40adc6004cfea55cf6ed26bfc25ff3f64704040d42e"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "actual_restored_component_sha256": [
+        "97c623b49e4991b3e9ccf5856039f9c9205d749eef7353b829b5580509fc5335",
+        "6e0b71082e39f73eba3b9c1afe173fb743657f799cb2b278f5b04d48d4060ee9",
+        "3186d40802816dd570865131fc549e06ab5715be0c143e4b15ffcee01c485e7b"
+      ]
+    },
+    "Wood scar 0358 \u00b7 retained shoulder": {
+      "actual_axis": 358,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": true,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 358,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": true,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          0.9999972581863403,
+          7.070385436236393e-06,
+          -0.0024140840396285057,
+          0.4409806430339813,
+          9.574760042596608e-07,
+          0.9999945163726807,
+          0.0033254101872444153,
+          0.07853592932224274,
+          0.0024140935856848955,
+          -0.0033254020381718874,
+          0.9999915361404419,
+          7.906721115112305,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0358 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 1.1419139316256142e-107,
+        "parent_world_min_column_norm": 2.2518757809051706e-36
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "e0a5f4cc9342925ab242a6cee5fb66bc510df134a679d5035a5ff9e5fa67f6ca",
+        "49516c75090a1c8513625bbe471baa5fb5a845ce88069869037199da07f9f41e",
+        "fe5b9c9129b13783ae06a9336ae106905c2f8456af40f9de516711cdd874767d"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "actual_restored_component_sha256": [
+        "e0a5f4cc9342925ab242a6cee5fb66bc510df134a679d5035a5ff9e5fa67f6ca",
+        "49516c75090a1c8513625bbe471baa5fb5a845ce88069869037199da07f9f41e",
+        "6ed564fc6e444c25b9bde215c139311cfc595cb72496d27f5d6b5d4d446f1b1c"
+      ]
+    },
+    "Wood scar 0376 \u00b7 retained shoulder": {
+      "actual_axis": 376,
+      "actual_axis_retired": false,
+      "actual_axis_unborn": true,
+      "actual_changed_components": [
+        "complete_evaluated_world_and_basis_parent_condition"
+      ],
+      "actual_final_complete_evaluated_world_row": {
+        "actual_axis": 376,
+        "actual_axis_retired": false,
+        "actual_axis_unborn": true,
+        "actual_evaluated_basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_evaluated_world": [
+          1.0,
+          -4.05152422899846e-06,
+          -0.000384872400900349,
+          0.4432612359523773,
+          1.435211970601813e-06,
+          0.9999769330024719,
+          -0.006797626614570618,
+          0.07708597183227539,
+          0.00038489082362502813,
+          0.006797625217586756,
+          0.9999768137931824,
+          7.94346809387207,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "actual_render_hidden": true,
+        "actual_source_live": false,
+        "object": "Wood scar 0376 \u00b7 retained shoulder",
+        "parent_world_abs_determinant": 1.1419138915429579e-107,
+        "parent_world_min_column_norm": 2.2518756832150946e-36
+      },
+      "actual_hidden": true,
+      "actual_initial_component_sha256": [
+        "a3536a62d94925154ce2864385f9a73281ac14dee53421460c02f490fd83a430",
+        "08bbb9b88423a5d4c8814d1b7da5074aee7c02b8173f68ea08a3c37e56fa7247",
+        "6718a8c6648f6fedaf117430b45199ec762c4906bc2cd79f342c78f1a6a67623"
+      ],
+      "actual_live_status": "dormant_or_render_hidden",
+      "actual_previous_dormant_matrix_local_catalog": false,
+      "actual_restored_component_sha256": [
+        "a3536a62d94925154ce2864385f9a73281ac14dee53421460c02f490fd83a430",
+        "08bbb9b88423a5d4c8814d1b7da5074aee7c02b8173f68ea08a3c37e56fa7247",
+        "3cbcd0b048589491cbb73849fb0aa08bad5998c35fd1e369ea0fefc6eea6b543"
+      ]
+    }
+  },
+  "actual_changed_source_transform_or_world_rows": 20,
+  "actual_derived_matrix_local_anomalies": [
+    [
+      "Alive axis 0006 \u00b7 leader",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0119 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0120 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0121 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0122 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0123 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0137 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0138 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0139 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0140 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0141 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0149 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0150 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0151 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0152 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0153 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0154 \u00b7 lateral scaffold",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0167 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0168 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0169 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0170 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0171 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0172 \u00b7 lateral scaffold",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0179 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0180 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0181 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0182 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0183 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0184 \u00b7 lateral scaffold",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0197 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0198 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0199 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0200 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0201 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0202 \u00b7 lateral scaffold",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0214 \u00b7 lateral scaffold",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Alive axis 0232 \u00b7 lateral scaffold",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0113",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0114",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0115",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0116",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0117",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0118",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0131",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0132",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0133",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0134",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0135",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0136",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0143",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0144",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0145",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0146",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0147",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0148",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0161",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0162",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0163",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0164",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0165",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0166",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0178",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Native organs on 0196",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0005 \u00b7 leader",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0113 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0114 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0115 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0116 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0117 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0118 \u00b7 lateral scaffold",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0131 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0132 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0133 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0134 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0135 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0136 \u00b7 lateral scaffold",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0143 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0144 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0145 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0146 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0147 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0161 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0162 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0163 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0164 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood 0165 \u00b7 square leafy shoot",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood scar 0034 \u00b7 retained shoulder",
+      true,
+      true,
+      true,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood scar 0052 \u00b7 retained shoulder",
+      true,
+      true,
+      true,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood scar 0070 \u00b7 retained shoulder",
+      true,
+      true,
+      true,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood scar 0088 \u00b7 retained shoulder",
+      true,
+      true,
+      true,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood scar 0106 \u00b7 retained shoulder",
+      true,
+      true,
+      true,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood scar 0124 \u00b7 retained shoulder",
+      true,
+      true,
+      true,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood scar 0142 \u00b7 retained shoulder",
+      true,
+      true,
+      true,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood scar 0160 \u00b7 retained shoulder",
+      true,
+      true,
+      true,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood scar 0178 \u00b7 retained shoulder",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood scar 0196 \u00b7 retained shoulder",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood seamless proximal support 0148",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood seamless proximal support 0166",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood seamless proximal support 0178",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ],
+    [
+      "Wood seamless proximal support 0196",
+      false,
+      false,
+      false,
+      true,
+      "dormant_or_render_hidden"
+    ]
+  ],
+  "actual_fresh_initial_world_matched_accepted_baseline": true,
+  "actual_full_final_raw": {
+    "actual_modifier_RNA_IDProperties_census": {
+      "HOOK RNA rejects IDProperties": 107,
+      "NODES supported IDProperties": 2246
+    },
+    "actual_original_native_modifier_group_sha256": {
+      "Cohorts from fixed organic sites \u00b7 euc": "bf5f28bb527402b763c6e1a54e4581fedef35db5a5ba5831a7cda0ef92d12a01",
+      "Cohorts from fixed organic sites \u00b7 euc_leafy_fan_0": "08f743ac3eb8805e0974beed428d3955d1c47e956fbf6f808c65badc88cbeedc",
+      "Cohorts from fixed organic sites \u00b7 euc_leafy_fan_1": "e04c6c0257e1eafe435c86b03e8152f46463581b2edd33b82b1438b90c28fed8",
+      "Cohorts from fixed organic sites \u00b7 eucjuvenile": "8f85aa7c08496fdfe69cfc4265db946eb5ee7390aeef863c7e0f1408c3e39211"
+    },
+    "all_original_mesh_source_data_ledger_sha256": "b09dd0f5f5a0107b7af1d818948fd08b41dfaeae94fee2baa68c6f0e31aede8c",
+    "camera": "Profile \u00b7 same root in the whole portrait",
+    "frame_current": 43,
+    "mesh_objects": 5071,
+    "objects": 6416,
+    "same_scene_object_and_action_ledger_sha256": "8633808e70aa5be9b6d4446c72e248786394c59d521f2e7a3d5dd00b45ae1a9e",
+    "timeline": [
+      1,
+      696,
+      24
+    ],
+    "unique_meshes": 3661
+  },
+  "actual_full_initial_raw": {
+    "actual_modifier_RNA_IDProperties_census": {
+      "HOOK RNA rejects IDProperties": 107,
+      "NODES supported IDProperties": 2246
+    },
+    "actual_original_native_modifier_group_sha256": {
+      "Cohorts from fixed organic sites \u00b7 euc": "bf5f28bb527402b763c6e1a54e4581fedef35db5a5ba5831a7cda0ef92d12a01",
+      "Cohorts from fixed organic sites \u00b7 euc_leafy_fan_0": "08f743ac3eb8805e0974beed428d3955d1c47e956fbf6f808c65badc88cbeedc",
+      "Cohorts from fixed organic sites \u00b7 euc_leafy_fan_1": "e04c6c0257e1eafe435c86b03e8152f46463581b2edd33b82b1438b90c28fed8",
+      "Cohorts from fixed organic sites \u00b7 eucjuvenile": "8f85aa7c08496fdfe69cfc4265db946eb5ee7390aeef863c7e0f1408c3e39211"
+    },
+    "all_original_mesh_source_data_ledger_sha256": "b09dd0f5f5a0107b7af1d818948fd08b41dfaeae94fee2baa68c6f0e31aede8c",
+    "camera": "Profile \u00b7 same root in the whole portrait",
+    "frame_current": 43,
+    "mesh_objects": 5071,
+    "objects": 6416,
+    "same_scene_object_and_action_ledger_sha256": "37810deff6fc2b55f715df32abf723471b4425925a8756c62cc520becd4e4789",
+    "timeline": [
+      1,
+      696,
+      24
+    ],
+    "unique_meshes": 3661
+  },
+  "actual_native_acceptance": false,
+  "actual_per_row_change_census": {
+    "evaluated_world_dormant_or_render_hidden": 20
+  },
+  "actual_phase_summary_differences": {
+    "actual_world_and_evaluated_basis_sha256": [
+      "90159ccaa639f6434c15da21e491c8f0be980fa865293f62daf712a84ed0edd2",
+      "14f98a8e709ecdd0357382507efcc1d784fca6871a597fa8af45a6c404abf00d"
+    ]
+  },
+  "actual_prior_strict_failure_reproduced_in_this_diagnostic": true,
+  "actual_raw_source_mesh_and_group_ledger_equal_except_derived_matrix_local_digest": true,
+  "diagnostic_complete": true,
+  "mode": "final",
+  "native_sha256": "98c7c5ba537bc327183b8c3a075ce9b50cf2c94168c73083fe80e94f58d9fe3d",
+  "prior_failed_restore_log_sha256": "f77ef7df385e8822c09cefc22c7488f8a935477ff4fc91fc474922a194f41ee6",
+  "scope": "Actual restore difference diagnostic only; final native source acceptance still held.",
+  "source_author_sha256": "9c2734d0fb9e8033f9c05df8ead9996ed364f37f8cb92f558ddb3c55a4ab8e38"
+}
