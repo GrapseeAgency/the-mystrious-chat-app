@@ -1,0 +1,60 @@
+{
+  "actualEvaluatedWood": [
+    {
+      "activeFaceEdgeCount": 187207,
+      "actualEvaluatedPolygonCount": 92070,
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaceCountFromSavedFaceIntervals": 92070,
+      "finiteCoordinates": true,
+      "frame": 282,
+      "minimumNativePolygonAreaM2": 2.5944877357630958e-09,
+      "orientationErrors": 0
+    }
+  ],
+  "actualRendered": true,
+  "blender": "4.3.2",
+  "camera": "C2 root plate close",
+  "decodedNeutralRawSHA256": "1635d6f53bfe5959e70c788e096673175401cdc9ba437880874a4ce2127a5f3f",
+  "exactIDAT_SHA256": "8dab0fb56d5d68a4edb9fb190c10dc17c3882ff02302bbe4fde0cc08a967b874",
+  "filteredRasterSHA256": "23f0fe2a25bf82c4d87c234b7f3b0c5654bd4e2b07aa888b99f621e01d545c28",
+  "kind": "beauty",
+  "metadataOnlyReceiptSHA256": "cef5bd3680aebcb86654f5e7474668ee3387ad17728cb0860f4d45c5589e4477",
+  "nativeGeometryOrOpticsActual": true,
+  "nativeLoaded": true,
+  "nativeRawPNG_SHA256": "4e355dc5d28040c15079d29373b9736fcae8ccf277fd4b652b079521b880caf9",
+  "nativeRootPlateCameraLensMM": 39.0,
+  "nativeRootPlateCameraLocationM": [
+    2.097205638885498,
+    -2.985852003097534,
+    2.51183819770813
+  ],
+  "pngCriticalOnlyRGB8": true,
+  "pngSHA256": "eb91a6d38737be061303dc3176b6cf44d40b686cbc9c72384419c4849336e644",
+  "privateOriginalSHA256": "79dd64aa6644eff305a08b245cf63ee6da8c473b6ced61319555dcce14ccb914",
+  "processRSSPeakKiB": 875636,
+  "renderEngine": "Cycles CPU OIDN",
+  "renderedFrame": 282,
+  "resolution": [
+    360,
+    640
+  ],
+  "samples": 16,
+  "savedSourceWitnessNDCNotRenderedPixels": [
+    0.18406176283186704,
+    0.9069656988156607,
+    0.3560692444511262,
+    0.6354771298602726
+  ],
+  "savedWoodPolygons": 93591,
+  "savedWoodPoseCount": 23,
+  "savedWoodVertices": 99506,
+  "selfContained": true,
+  "shot": "root",
+  "sourceBytes": 29760102,
+  "sourceSHA256": "85c5493747c46a8d25e226f472c817892035e353c48eeb784b631b7b39f7ab21",
+  "sourceUnchanged": true,
+  "species": "rising-sun-redbud",
+  "wallSeconds": 67.119
+}

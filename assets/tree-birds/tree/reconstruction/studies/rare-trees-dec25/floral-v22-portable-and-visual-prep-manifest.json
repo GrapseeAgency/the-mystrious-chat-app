@@ -1,0 +1,40 @@
+{
+  "scope": "Concrete future portable exact V2.2 pack/reassemble and independent one-shot source preparation; no native launched, no future actual master/reopen pins yet bound.",
+  "files": [
+    {
+      "file": "floral-v22-portable-and-visual-prep/V22-PORTABLE-REOPEN-AND-PRESENTATION.md",
+      "bytes": 8493,
+      "sha256": "4c3f1184a7c9bd1a14aa8906341b71b1db69e9307ff9a7cf24e1155b94184240"
+    },
+    {
+      "file": "floral-v22-portable-and-visual-prep/bind_v22_scout_guard.py",
+      "bytes": 5766,
+      "sha256": "d29e74306ebe605f6721f45dea601b3803fa9db1d7cae5267465a5c2ec05c38a"
+    },
+    {
+      "file": "floral-v22-portable-and-visual-prep/guard_v22_single_shot_template.py.txt",
+      "bytes": 9447,
+      "sha256": "47a2fc86c27da298c13fed74b0caae21a46db52558ef4af591a312aaf8d14ef1"
+    },
+    {
+      "file": "floral-v22-portable-and-visual-prep/package_v22_native.py",
+      "bytes": 7190,
+      "sha256": "879550a81ba9168cb6355579ac1dff31104da079afefec47c3807cf75f826d31"
+    },
+    {
+      "file": "floral-v22-portable-and-visual-prep/reassemble_v22_native.py",
+      "bytes": 3294,
+      "sha256": "e471cd945a57fd9cb9d24ecf1fb50efd08bb06f6944773f19893b310788f35dd"
+    },
+    {
+      "file": "floral-v22-portable-and-visual-prep/render_v22_anatomy_scout.py",
+      "bytes": 16699,
+      "sha256": "e3501f994727132e1e19e86d9f3f7dd65d3c069de58cbe74be8ddedf1a1e6013"
+    },
+    {
+      "file": "floral-v22-portable-and-visual-prep/seal_v22_scout.py",
+      "bytes": 5329,
+      "sha256": "492b4295fa9e9a1fecc3180ee76fd65a39d56ce9b0201f9050faad2a91a4feb6"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "actualEvaluatedWood": [
+    {
+      "activeFaceEdgeCount": 18050,
+      "actualEvaluatedPolygonCount": 9016,
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaceCountFromSavedFaceIntervals": 9016,
+      "finiteCoordinates": true,
+      "frame": 1,
+      "minimumNativePolygonAreaM2": 7.462191975449173e-11,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 18050,
+      "actualEvaluatedPolygonCount": 9016,
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaceCountFromSavedFaceIntervals": 9016,
+      "finiteCoordinates": true,
+      "frame": 18,
+      "minimumNativePolygonAreaM2": 5.557095339447926e-10,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 18050,
+      "actualEvaluatedPolygonCount": 9016,
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaceCountFromSavedFaceIntervals": 9016,
+      "finiteCoordinates": true,
+      "frame": 36,
+      "minimumNativePolygonAreaM2": 1.105247338095694e-09,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 19369,
+      "actualEvaluatedPolygonCount": 9671,
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaceCountFromSavedFaceIntervals": 9671,
+      "finiteCoordinates": true,
+      "frame": 37,
+      "minimumNativePolygonAreaM2": 1.4771671386082375e-10,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 19369,
+      "actualEvaluatedPolygonCount": 9671,
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaceCountFromSavedFaceIntervals": 9671,
+      "finiteCoordinates": true,
+      "frame": 38,
+      "minimumNativePolygonAreaM2": 1.1991421189350149e-09,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 20688,
+      "actualEvaluatedPolygonCount": 10326,
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaceCountFromSavedFaceIntervals": 10326,
+      "finiteCoordinates": true,
+      "frame": 58,
+      "minimumNativePolygonAreaM2": 7.945843982781753e-09,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 44580,
+      "actualEvaluatedPolygonCount": 22304,
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaceCountFromSavedFaceIntervals": 22304,
+      "finiteCoordinates": true,
+      "frame": 132,
+      "minimumNativePolygonAreaM2": 8.007046137237239e-10,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 131548,
+      "actualEvaluatedPolygonCount": 65045,
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaceCountFromSavedFaceIntervals": 65045,
+      "finiteCoordinates": true,
+      "frame": 226,
+      "minimumNativePolygonAreaM2": 8.71935579294103e-10,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 187207,
+      "actualEvaluatedPolygonCount": 92070,
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaceCountFromSavedFaceIntervals": 92070,
+      "finiteCoordinates": true,
+      "frame": 282,
+      "minimumNativePolygonAreaM2": 2.5944877357630958e-09,
+      "orientationErrors": 0
+    }
+  ],
+  "actualRendered": false,
+  "blender": "4.3.2",
+  "decodedNeutralRawSHA256": "1635d6f53bfe5959e70c788e096673175401cdc9ba437880874a4ce2127a5f3f",
+  "kind": "inspect",
+  "metadataOnlyReceiptSHA256": "cef5bd3680aebcb86654f5e7474668ee3387ad17728cb0860f4d45c5589e4477",
+  "nativeGeometryOrOpticsActual": true,
+  "nativeLoaded": true,
+  "nativeRootPlateCameraLensMM": 39.0,
+  "nativeRootPlateCameraLocationM": [
+    2.097205638885498,
+    -2.985852003097534,
+    2.51183819770813
+  ],
+  "privateOriginalSHA256": "79dd64aa6644eff305a08b245cf63ee6da8c473b6ced61319555dcce14ccb914",
+  "processRSSPeakKiB": 428996,
+  "savedSourceWitnessNDCNotRenderedPixels": [
+    0.18406176283186704,
+    0.9069656988156607,
+    0.3560692444511262,
+    0.6354771298602726
+  ],
+  "savedWoodPolygons": 93591,
+  "savedWoodPoseCount": 23,
+  "savedWoodVertices": 99506,
+  "selfContained": true,
+  "sourceBytes": 29760102,
+  "sourceSHA256": "85c5493747c46a8d25e226f472c817892035e353c48eeb784b631b7b39f7ab21",
+  "sourceUnchanged": true,
+  "species": "rising-sun-redbud",
+  "wallSeconds": 3.403
+}
