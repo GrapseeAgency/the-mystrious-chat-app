@@ -1,0 +1,98 @@
+{
+  "actualNativeFilmIndices": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "actualSourceFrames": [
+    29,
+    31,
+    33,
+    35,
+    37,
+    39
+  ],
+  "artAcceptanceSHA256": "d420eb6baf53b2d6d0d3830c7caae24f3d9d42afff728b9a7dddade0f6fe901f",
+  "files": {
+    "film-21s-b2/chunk-0014-0014.json": {
+      "bytes": 1441,
+      "sha256": "31e0e83fd712f893a2add9b47cda46ccd97fe6b7e405d2d9b6351f8953165a5a"
+    },
+    "film-21s-b2/chunk-0015-0015.json": {
+      "bytes": 1441,
+      "sha256": "a63fef63af05b7c027a0eb0b68d47db4fbe0aa669f9bfa51c46527d7bb1ec0e3"
+    },
+    "film-21s-b2/chunk-0016-0016.json": {
+      "bytes": 1441,
+      "sha256": "96d597f02b06f0ef4ddab07ae4c3213c2da872f98495eee7b6943ad4e47172ae"
+    },
+    "film-21s-b2/chunk-0017-0017.json": {
+      "bytes": 1441,
+      "sha256": "6e915d56fe58c77e1e07662b3d8987e6d5c6c564bafaa70a6fa373b72e515db6"
+    },
+    "film-21s-b2/chunk-0018-0018.json": {
+      "bytes": 1441,
+      "sha256": "273bf21a610d46d6dbf7a34e4e8d1b1c114bb8becb2be099c4f75821bdc5e8bc"
+    },
+    "film-21s-b2/chunk-0019-0019.json": {
+      "bytes": 1441,
+      "sha256": "aed0bd5ba14c831fd3f226701cb0def8661ef514c565521b1a15afff05f26c6a"
+    },
+    "film-21s-b2/frames/native-0014.json": {
+      "bytes": 1003,
+      "sha256": "30d1aa68586c7c8d9d83776fc125cc96a15ab0864657c092a4787d86b3cb97bf"
+    },
+    "film-21s-b2/frames/native-0014.png": {
+      "bytes": 323308,
+      "sha256": "0129f58add8cd93c9fbb4d2e780301dfca1f462a1cb1e9fbb0d482334f702547"
+    },
+    "film-21s-b2/frames/native-0015.json": {
+      "bytes": 1003,
+      "sha256": "1fc481c1f1313e2a0bea494cd6c88f5a7bd2d1cde71156b613adbb5ceb93b18f"
+    },
+    "film-21s-b2/frames/native-0015.png": {
+      "bytes": 324456,
+      "sha256": "315c0400a5b787627331c713168f1b819ee7b7baf7fd014e0530c6d628bf9726"
+    },
+    "film-21s-b2/frames/native-0016.json": {
+      "bytes": 1003,
+      "sha256": "8e12dd771ef423444e68ec45062ff7ddca4941ecc34a0bb85bff39d3f368f977"
+    },
+    "film-21s-b2/frames/native-0016.png": {
+      "bytes": 322712,
+      "sha256": "d4d2b45dfd5bf17269cd0f644e901691f8c61952a2792782e8aefc58d7eb2c46"
+    },
+    "film-21s-b2/frames/native-0017.json": {
+      "bytes": 1003,
+      "sha256": "23037f1d34c18a030ab1d2fa2c308724ec25f81abd84d5dc38fdaf6aa4db760a"
+    },
+    "film-21s-b2/frames/native-0017.png": {
+      "bytes": 321172,
+      "sha256": "0e5d1e1026bd238f15c3a3e23f54abb3020253f3981bb80fbd09e2612f2eb7c6"
+    },
+    "film-21s-b2/frames/native-0018.json": {
+      "bytes": 1003,
+      "sha256": "21ec85bd90463989561cd71f3668c95d7b1f98c5b79355a5531320ba15e140be"
+    },
+    "film-21s-b2/frames/native-0018.png": {
+      "bytes": 319733,
+      "sha256": "f0241a28789e98e8d61eb5459f1955a4c07aff39c9fe69f83dd7c0c2e6a9dbdf"
+    },
+    "film-21s-b2/frames/native-0019.json": {
+      "bytes": 1003,
+      "sha256": "206295b080f36511d749e555e276061bf38e7636119c1c629c74b5986d0c1ca5"
+    },
+    "film-21s-b2/frames/native-0019.png": {
+      "bytes": 317324,
+      "sha256": "1ce5266b09d0273af0edc99fc4fcf02e7dcf653aa3ea038c0cbba8e22a4caf10"
+    }
+  },
+  "freshBlenderProcessPerSample": true,
+  "nativeGuardCountEach": 1,
+  "privateLogsExcluded": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-b2/",
+  "sourceSHA256": "088c94255c441d4d52ece252ae30002aad4af42e3f09fe3beefe7e365925f893"
+}
