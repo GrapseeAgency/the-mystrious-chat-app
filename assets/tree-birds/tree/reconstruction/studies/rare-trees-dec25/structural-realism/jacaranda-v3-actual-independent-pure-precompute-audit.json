@@ -1,0 +1,88 @@
+{
+  "scope": "Independent actual receipt and all 1604 exact NPZ member read-only check; no native launch, no visual claim.",
+  "receipt_sha256": "a6bc4f3fa039b6a07222d037288b82edcb20cbf16b9f4e4ffca3c9ed9a74acf9",
+  "receipt_bytes": 859863,
+  "archive_sha256": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849",
+  "archive_bytes": 25881062,
+  "actual_axes": 802,
+  "actual_key_blocks": 31427,
+  "all_1604_zip_members_exact": true,
+  "all_corrected_coordinate_and_date_hashes_match_receipt": true,
+  "all_ancestor_station_owner_names_match_actual_prior_author": true,
+  "active_source_keys_geometry_checks": {
+    "actual_stored_key_geometry_date_witnesses": {
+      "1": {
+        "base_rms_diameter_mm": 4.71138358740596,
+        "prior_base_rms_diameter_mm": 4.711383572814993,
+        "foot_z_m": -0.014203299852934751,
+        "tip_z_m": 0.44075700640678406,
+        "max_parent_surface_gap_m": 0.0,
+        "active_axes": 6
+      },
+      "30": {
+        "base_rms_diameter_mm": 8.249310581596951,
+        "prior_base_rms_diameter_mm": 8.249310583838277,
+        "foot_z_m": -0.014354990202594887,
+        "tip_z_m": 0.7219963073730469,
+        "max_parent_surface_gap_m": 0.0,
+        "active_axes": 6
+      },
+      "175": {
+        "base_rms_diameter_mm": 45.38129953493165,
+        "prior_base_rms_diameter_mm": 45.189125737132215,
+        "foot_z_m": -0.015930566005408764,
+        "tip_z_m": 2.200805425643921,
+        "max_parent_surface_gap_m": 0.0,
+        "active_axes": 13
+      },
+      "380": {
+        "base_rms_diameter_mm": 557.3154804345919,
+        "prior_base_rms_diameter_mm": 365.34750481203133,
+        "foot_z_m": -0.029545988564760508,
+        "tip_z_m": 3.619693712754683,
+        "max_parent_surface_gap_m": 0.0,
+        "active_axes": 496
+      },
+      "451": {
+        "base_rms_diameter_mm": 731.9125879874554,
+        "prior_base_rms_diameter_mm": 479.7763552274823,
+        "foot_z_m": -0.03441047882237895,
+        "tip_z_m": 3.6196489334106445,
+        "max_parent_surface_gap_m": 0.0,
+        "active_axes": 801
+      },
+      "510": {
+        "base_rms_diameter_mm": 731.9190094176075,
+        "prior_base_rms_diameter_mm": 479.7763608343043,
+        "foot_z_m": -0.034410460449924525,
+        "tip_z_m": 3.61950176412409,
+        "max_parent_surface_gap_m": 0.0,
+        "active_axes": 801
+      },
+      "774": {
+        "base_rms_diameter_mm": 731.9151401272089,
+        "prior_base_rms_diameter_mm": 479.7763475329208,
+        "foot_z_m": -0.03441039925779809,
+        "tip_z_m": 3.6204825097864326,
+        "max_parent_surface_gap_m": 0.0,
+        "active_axes": 801
+      },
+      "822": {
+        "base_rms_diameter_mm": 731.9134726949029,
+        "prior_base_rms_diameter_mm": 479.7763313670713,
+        "foot_z_m": -0.03441043801351704,
+        "tip_z_m": 3.6195003552870317,
+        "max_parent_surface_gap_m": 0.0,
+        "active_axes": 801
+      }
+    },
+    "root_middle_exposed": 6,
+    "root_distal_buried": 6,
+    "maximum_parent_surface_gap_m": 0.0,
+    "maximum_primary_center_displacement_m": 0.17625629975601473,
+    "maximum_child_to_parent_rms_radius_ratio": 0.8349662538498219
+  },
+  "total_raw_array_bytes": 25460792,
+  "total_float_coordinate_count": 6333771,
+  "maximum_coordinate_abs_m": 8.257482528686523
+}
