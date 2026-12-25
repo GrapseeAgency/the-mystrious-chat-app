@@ -1,0 +1,88 @@
+{
+  "parent_source_sha": "881358d50fa1048eef1c166a37b639486fb2e4ef5373d4331181388d971eaf83",
+  "paths": [
+    {
+      "bytes": 1112,
+      "path": "README.md",
+      "sha256": "b27b14a65f3eb93f1daf581a6a4990092716c281eb6bf6a9f4a272d9655e6e87"
+    },
+    {
+      "bytes": 8377,
+      "path": "Source/architecture.py",
+      "sha256": "b25ceef50e7249992529267097f3f036f58fc5a11651483354bd2942e215c181"
+    },
+    {
+      "bytes": 17412,
+      "path": "Source/bark_field_e3.py",
+      "sha256": "138df1e066019031b173f28efb249fc552a7002a78ee000e7e73e15177adf722"
+    },
+    {
+      "bytes": 13711,
+      "path": "Source/bark_field_e4.py",
+      "sha256": "78c95d2c8de082deffec9af72270041797ae8024fd847d23830873e00934896b"
+    },
+    {
+      "bytes": 20207,
+      "path": "Source/bark_field_e5.py",
+      "sha256": "7e980cfefdaae00dbecb5bc88328db7df696eb5e2408ab60e501c8cbee597737"
+    },
+    {
+      "bytes": 32585,
+      "path": "Source/build_tree.py",
+      "sha256": "b71212c0afa22dda6dd75beb627e0eb73657a6a476d567e74602622237819779"
+    },
+    {
+      "bytes": 17601,
+      "path": "Source/continuity_wood.py",
+      "sha256": "15f120ffa1245d9f5abb190dfb236c898b6f55a1da6be327552270e5fa7c2179"
+    },
+    {
+      "bytes": 7463,
+      "path": "Source/crown_modules.py",
+      "sha256": "36d5b275e19472d3f967622fbc037621898295ac797c266174e6e0549e736cbb"
+    },
+    {
+      "bytes": 1352,
+      "path": "Source/load_e5_cache.py",
+      "sha256": "157a2cbd7a524c620b525472c6042baeaf4ee2aa254e43d299b66b54deada81f"
+    },
+    {
+      "bytes": 4781,
+      "path": "Source/reopen_native.py",
+      "sha256": "b0097a52179eb8258c8479db8f2c901ae599a9296caf479a96d0040d9b69d932"
+    },
+    {
+      "bytes": 12494,
+      "path": "Source/root_ground.py",
+      "sha256": "2af72e7246b562cacf7464d62f3c6dc989edf90cf317cb08f4e2b0a886b04221"
+    },
+    {
+      "bytes": 8410,
+      "path": "Source/root_plate_e5.py",
+      "sha256": "dfe91c4bfa6bfd7f66c888482eb0c1aa43d4605b9c226a4a6b990f89be642746"
+    },
+    {
+      "bytes": 16787,
+      "path": "Source/verify_continuity.py",
+      "sha256": "2bf88adbc3e8a53920eec1c934395adcdfdd3b62338498eabba3336c77ba002e"
+    },
+    {
+      "bytes": 1862,
+      "path": "checks/close-review-plan.json",
+      "sha256": "59f1549e25896b1d84a342adcb824edf8219aadeb95eb3e7276dc04b532cc1f8"
+    },
+    {
+      "bytes": 10233,
+      "path": "checks/structural-source-proof.json",
+      "sha256": "674a71eeed6681cc2461487c294febe616342977ebbe93887ad66feee1935efb"
+    },
+    {
+      "bytes": 732552,
+      "path": "checks/wood-genome-final.json",
+      "sha256": "bbadb64bd5dcd12f289a2624b7f1fee22ec36cee4524b970d56779abe18beecb"
+    }
+  ],
+  "phase": "revision-e5",
+  "scope": "Additive E5 source and pure locally generated expected data; no native acceptance.",
+  "species": "rainbow-eucalyptus"
+}

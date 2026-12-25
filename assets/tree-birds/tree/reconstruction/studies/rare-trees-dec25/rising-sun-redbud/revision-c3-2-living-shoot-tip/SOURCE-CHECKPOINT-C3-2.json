@@ -1,0 +1,80 @@
+{
+  "executionClosureSHA256": "dfa8e2d94beaf113e852550c7c1d250348ad011d96098b3237b0cb2451862697",
+  "files": {
+    "BOTANICAL-APICAL-REFERENCES.json": {
+      "bytes": 1518,
+      "sha256": "df0a30d34a31c606a11153c863f16aa7aa017436ce3a14c7f874e2bff6d57226"
+    },
+    "EXECUTION-PINS.json": {
+      "bytes": 963,
+      "sha256": "dfa8e2d94beaf113e852550c7c1d250348ad011d96098b3237b0cb2451862697"
+    },
+    "README-LIVING-SHOOT-TIP.md": {
+      "bytes": 1934,
+      "sha256": "e235f586f0b13307c50c14ad92d03f3c4d2402468e71576224e0e9e9fee36e7f"
+    },
+    "proof/APICAL-GROWTH-SOURCE-CHECK.json": {
+      "bytes": 12854,
+      "sha256": "730070174418735734d562df3b378d02b3cd0ca1cf1c142d4e5b0825587ab040"
+    },
+    "proof/verify_apical_source.py": {
+      "bytes": 11069,
+      "sha256": "d798c9900d177441f216ea9f9edc00a19a570b4bea69278eb2bf70629d4f1449"
+    },
+    "src/apical_growth.py": {
+      "bytes": 6442,
+      "sha256": "acef106c6b35e322754a8da2d14c2747bb9ef17792c1db36548dbb841bbeb08c"
+    },
+    "src/bark_age_fields.py": {
+      "bytes": 2732,
+      "sha256": "5020e0f34f335609c20f131694937b03452b460a7cc1d39760d22c1b5c2ff3b9"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 7602,
+      "sha256": "7b91984de572cac720b7a59db6278237c57e2ee4824d7437d685c658ae480c1d"
+    },
+    "src/build_species.py": {
+      "bytes": 46393,
+      "sha256": "371dee874236c31dd202553979f1a877e27733e34f0b0b23cd2a8068fd8417a7"
+    },
+    "src/cambial_wood.py": {
+      "bytes": 31249,
+      "sha256": "fa72f6b14445b909799cca41aae66660f1e983d75675bde699ca47955792f752"
+    },
+    "src/fast_exact_author.py": {
+      "bytes": 3490,
+      "sha256": "c5bdfc93307da20bb4d9f58ae9fafe0670a00fd7ed59b3e4c2a2b6893d0feea3"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/plant_model.py": {
+      "bytes": 20583,
+      "sha256": "a946771981e1dab924cdad04fc0969a81bce80a3234692e66e3047a4bb2056e3"
+    },
+    "src/probe_species.py": {
+      "bytes": 4033,
+      "sha256": "3d9b9ba0f0dfc14cd3984490e2d2e3df8b88e8277dec8845a74e3c81778b7483"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 23059,
+      "sha256": "4ae378127ee884ef3675810dbfc2dd59cae37e3896116c2e508c3d8e31fe1ef8"
+    },
+    "src/verify_cambial.py": {
+      "bytes": 10921,
+      "sha256": "510fb26a103c6bc57530c293554189a4d072d71a1f4ff042e67c454ef2daa500"
+    }
+  },
+  "nativeGuardSHA256": "7b91984de572cac720b7a59db6278237c57e2ee4824d7437d685c658ae480c1d",
+  "nativeOutputProduced": false,
+  "parentActualNativeSHA256": "bb51228ee9d4ec6f7e5e588b37cce7c3bcdded5dfe2cc8a34e6782111d59cdad",
+  "parentSourceManifestSHA256": "221027dcecb1b61b9c55dfdb9f4d3aa94764434727017d7df6a525b37c83f20b",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-2-living-shoot-tip/",
+  "sourceApicalProofSHA256": "730070174418735734d562df3b378d02b3cd0ca1cf1c142d4e5b0825587ab040",
+  "sourceOnly": true
+}

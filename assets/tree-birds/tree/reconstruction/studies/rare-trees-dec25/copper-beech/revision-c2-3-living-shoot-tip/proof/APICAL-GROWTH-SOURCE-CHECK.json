@@ -1,0 +1,557 @@
+{
+  "actualEarlierCameraConservativeSourceFitWitnesses": [
+    {
+      "frame": 1,
+      "oldActualAuthorCameraNDCConservativeNewTissues": [
+        0.37700618828441224,
+        0.7038421948625646,
+        0.4949143779579929,
+        0.6821965341598097
+      ]
+    },
+    {
+      "frame": 18,
+      "oldActualAuthorCameraNDCConservativeNewTissues": [
+        0.475445593172432,
+        0.6272128324356187,
+        0.6070547112033212,
+        0.9384972950972404
+      ]
+    },
+    {
+      "frame": 38,
+      "oldActualAuthorCameraNDCConservativeNewTissues": [
+        0.46931326730639544,
+        0.6264341868531815,
+        0.2306594485162946,
+        0.7359602492427371
+      ]
+    },
+    {
+      "frame": 58,
+      "oldActualAuthorCameraNDCConservativeNewTissues": [
+        0.47106743856450906,
+        0.6226219129286621,
+        0.16031883542712738,
+        0.8479877820145978
+      ]
+    },
+    {
+      "frame": 82,
+      "oldActualAuthorCameraNDCConservativeNewTissues": [
+        0.48028670553584785,
+        0.5732934960947759,
+        0.1469736686202272,
+        0.7244551840239158
+      ]
+    },
+    {
+      "frame": 106,
+      "oldActualAuthorCameraNDCConservativeNewTissues": [
+        0.47982191816748127,
+        0.5661976834291574,
+        0.1181501272664085,
+        0.7739902106483316
+      ]
+    },
+    {
+      "frame": 132,
+      "oldActualAuthorCameraNDCConservativeNewTissues": [
+        0.5112706310963572,
+        0.516912344774175,
+        0.7474654238509294,
+        0.750985538555411
+      ]
+    },
+    {
+      "frame": 161,
+      "oldActualAuthorCameraNDCConservativeNewTissues": [
+        0.5252234606135427,
+        0.5281276973377106,
+        0.7073810558714303,
+        0.7091143620726443
+      ]
+    },
+    {
+      "frame": 193,
+      "oldActualAuthorCameraNDCConservativeNewTissues": [
+        0.5121870723235444,
+        0.5330138907539075,
+        0.6145561112075978,
+        0.7201822162309468
+      ]
+    },
+    {
+      "frame": 226,
+      "oldActualAuthorCameraNDCConservativeNewTissues": [
+        0.509545932600004,
+        0.5347943245714162,
+        0.5640194446833389,
+        0.7286314675837978
+      ]
+    },
+    {
+      "frame": 254,
+      "oldActualAuthorCameraNDCConservativeNewTissues": [
+        0.5083636845353918,
+        0.5357451287710059,
+        0.5402522597910697,
+        0.7338023870468695
+      ]
+    },
+    {
+      "frame": 282,
+      "oldActualAuthorCameraNDCConservativeNewTissues": [
+        0.5127891221403401,
+        0.5158030744234877,
+        0.7287383622093313,
+        0.7305587184996764
+      ]
+    }
+  ],
+  "allOriginalAdultAndSeasonalRowsExact": true,
+  "allSourceApicalFaceAreasPositive": true,
+  "apexDonorFaces": 126,
+  "apexDonorVertices": 162,
+  "apexEstablishedCoordinateSHA256": "dc0e99822d53397ba34844f007eb39e4394ebe5b4146353413068a0df7d50698",
+  "apexEstablishedMinMaxM": [
+    [
+      -0.00501721243914232,
+      -0.003605,
+      -0.00342
+    ],
+    [
+      0.0049906015947532075,
+      0.003605,
+      0.01805
+    ]
+  ],
+  "apexYoungCoordinateSHA256": "eb0a19fe00cf3fe9323e14a2866322177276daaac2e95f27f08414d43b662ece",
+  "apexYoungMinMaxM": [
+    [
+      -0.0017201871219916524,
+      -0.001236,
+      -0.0015300000000000001
+    ],
+    [
+      0.0017110634039153852,
+      0.001236,
+      0.008075
+    ]
+  ],
+  "cercisNoTrueRestTerminalBud": false,
+  "fagusTrueRestTerminalBudOnly": true,
+  "limits": "The parent native saved/reopened topology and old actual pictures are evidence. New modeled anatomy/point positions and conservative parent camera projection are source-only. Physical growth apex is not a claim of histological or specimen/scan realism. It does not certify actual rendered optical occlusion, movement or final film.",
+  "maxActiveApexCentrelineDistanceM": 0.0,
+  "maxActiveApexTangentDeviationDegrees": 10.966800804786182,
+  "nativeExecuted": false,
+  "newActualModeledStationRows": [
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 9.0,
+      "drop": 120.0,
+      "end": 138.0,
+      "fixedSeatFraction": 0.024029449508592073,
+      "group": "leader juvenile leaf",
+      "scale": 0.3329563971165588,
+      "station": 0
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 18.0,
+      "drop": 122.39709538432926,
+      "end": 140.39709538432925,
+      "fixedSeatFraction": 0.03269174162714749,
+      "group": "leader juvenile leaf",
+      "scale": 0.4046051096484682,
+      "station": 1
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 28.0,
+      "drop": 119.76420337501173,
+      "end": 137.76420337501173,
+      "fixedSeatFraction": 0.05585852622886611,
+      "group": "leader juvenile leaf",
+      "scale": 0.4987407617972002,
+      "station": 2
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 38.0,
+      "drop": 117.62609937409351,
+      "end": 135.6260993740935,
+      "fixedSeatFraction": 0.08313138328174637,
+      "group": "leader juvenile leaf",
+      "scale": 0.5112941176470588,
+      "station": 3
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 38.0,
+      "drop": 120.4693116362413,
+      "end": 138.4693116362413,
+      "fixedSeatFraction": 0.07270008705576311,
+      "group": "leader juvenile leaf",
+      "scale": 0.5112941176470588,
+      "station": 4
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 48.0,
+      "drop": 122.32773554602821,
+      "end": 140.3277355460282,
+      "fixedSeatFraction": 0.10853265415264333,
+      "group": "leader juvenile leaf",
+      "scale": 0.5195294117647059,
+      "station": 5
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 48.0,
+      "drop": 119.30171450264042,
+      "end": 137.30171450264044,
+      "fixedSeatFraction": 0.10450331281675056,
+      "group": "leader juvenile leaf",
+      "scale": 0.5195294117647059,
+      "station": 6
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 58.0,
+      "drop": 117.74095315306656,
+      "end": 135.74095315306656,
+      "fixedSeatFraction": 0.13658489106585436,
+      "group": "leader juvenile leaf",
+      "scale": 0.5277647058823529,
+      "station": 7
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 58.0,
+      "drop": 120.92050261299026,
+      "end": 138.92050261299028,
+      "fixedSeatFraction": 0.1274219589315891,
+      "group": "leader juvenile leaf",
+      "scale": 0.5277647058823529,
+      "station": 8
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 70.0,
+      "drop": 122.16849917375576,
+      "end": 140.16849917375578,
+      "fixedSeatFraction": 0.1733506408375475,
+      "group": "leader juvenile leaf",
+      "scale": 0.5376470588235294,
+      "station": 9
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 70.0,
+      "drop": 118.86618723264367,
+      "end": 136.86618723264365,
+      "fixedSeatFraction": 0.16816124773076502,
+      "group": "leader juvenile leaf",
+      "scale": 0.5376470588235294,
+      "station": 10
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 82.0,
+      "drop": 117.94303131671157,
+      "end": 135.94303131671157,
+      "fixedSeatFraction": 0.21327280424731657,
+      "group": "leader juvenile leaf",
+      "scale": 0.5475294117647058,
+      "station": 11
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 82.0,
+      "drop": 121.33615193016009,
+      "end": 139.3361519301601,
+      "fixedSeatFraction": 0.20698053735404803,
+      "group": "leader juvenile leaf",
+      "scale": 0.5475294117647058,
+      "station": 12
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 96.0,
+      "drop": 121.92553456612188,
+      "end": 139.92553456612188,
+      "fixedSeatFraction": 0.2644413158224422,
+      "group": "leader juvenile leaf",
+      "scale": 0.5590588235294117,
+      "station": 13
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 96.0,
+      "drop": 118.47443777146047,
+      "end": 136.4744377714605,
+      "fixedSeatFraction": 0.256762809210315,
+      "group": "leader juvenile leaf",
+      "scale": 0.5590588235294117,
+      "station": 14
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 106.0,
+      "drop": 122.0,
+      "end": 140.0,
+      "fixedSeatFraction": 0.30444288024429156,
+      "group": "leader juvenile leaf",
+      "scale": 0.5672941176470588,
+      "station": 15
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 106.0,
+      "drop": 122.0,
+      "end": 140.0,
+      "fixedSeatFraction": 0.29789454078561933,
+      "group": "leader juvenile leaf",
+      "scale": 0.5672941176470588,
+      "station": 16
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 111.0,
+      "drop": 127.0,
+      "end": 145.0,
+      "fixedSeatFraction": 0.3254164769505654,
+      "group": "leader juvenile leaf",
+      "scale": 0.5714117647058823,
+      "station": 17
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 111.0,
+      "drop": 127.0,
+      "end": 145.0,
+      "fixedSeatFraction": 0.3184918986412943,
+      "group": "leader juvenile leaf",
+      "scale": 0.5714117647058823,
+      "station": 18
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 117.0,
+      "drop": 132.0,
+      "end": 150.0,
+      "fixedSeatFraction": 0.35141077572795765,
+      "group": "leader juvenile leaf",
+      "scale": 0.5763529411764706,
+      "station": 19
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 117.0,
+      "drop": 132.0,
+      "end": 150.0,
+      "fixedSeatFraction": 0.347191011861741,
+      "group": "leader juvenile leaf",
+      "scale": 0.5763529411764706,
+      "station": 20
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 161.0,
+      "drop": 258.5910168176176,
+      "end": 273.5910168176176,
+      "fixedSeatFraction": 0.5811519599394849,
+      "group": "leader juvenile leaf",
+      "scale": 0.6125882352941177,
+      "station": 21
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 161.0,
+      "drop": 255.0140071690561,
+      "end": 270.0140071690561,
+      "fixedSeatFraction": 0.5681032891669932,
+      "group": "leader juvenile leaf",
+      "scale": 0.6125882352941177,
+      "station": 22
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 169.0,
+      "drop": 259.3224582062006,
+      "end": 274.3224582062006,
+      "fixedSeatFraction": 0.6287800402778765,
+      "group": "leader juvenile leaf",
+      "scale": 0.6191764705882353,
+      "station": 23
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 169.0,
+      "drop": 264.7024569489034,
+      "end": 279.7024569489034,
+      "fixedSeatFraction": 0.6206839257710327,
+      "group": "leader juvenile leaf",
+      "scale": 0.6191764705882353,
+      "station": 24
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 193.0,
+      "drop": 262.6454134306001,
+      "end": 277.6454134306001,
+      "fixedSeatFraction": 0.7541139635241226,
+      "group": "leader juvenile leaf",
+      "scale": 0.62,
+      "station": 25
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 193.0,
+      "drop": 256.40458860499666,
+      "end": 271.40458860499666,
+      "fixedSeatFraction": 0.7317516324285162,
+      "group": "leader juvenile leaf",
+      "scale": 0.62,
+      "station": 26
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 226.0,
+      "drop": 255.84998840215727,
+      "end": 270.84998840215724,
+      "fixedSeatFraction": 0.8906544056380763,
+      "group": "leader juvenile leaf",
+      "scale": 0.62,
+      "station": 27
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 226.0,
+      "drop": 261.85872561467033,
+      "end": 276.85872561467033,
+      "fixedSeatFraction": 0.8699989838019115,
+      "group": "leader juvenile leaf",
+      "scale": 0.62,
+      "station": 28
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 254.0,
+      "drop": 264.9278461335864,
+      "end": 279.9278461335864,
+      "fixedSeatFraction": 0.9666753331924208,
+      "group": "leader juvenile leaf",
+      "scale": 0.62,
+      "station": 29
+    },
+    {
+      "actualClosedCapCentreSeat": false,
+      "birth": 254.0,
+      "drop": 264.0,
+      "end": 279.0,
+      "fixedSeatFraction": 0.9517846085022934,
+      "group": "leader juvenile leaf",
+      "scale": 0.62,
+      "station": 30
+    },
+    {
+      "actualClosedCapCentreSeat": true,
+      "birth": -10.0,
+      "drop": 999.0,
+      "end": 277.0,
+      "fixedSeatFraction": 1.0,
+      "group": "leader active shoot apex",
+      "scale": 1.0,
+      "station": 0
+    },
+    {
+      "actualClosedCapCentreSeat": true,
+      "birth": 270.0,
+      "drop": 999.0,
+      "end": 356.0,
+      "fixedSeatFraction": 1.0,
+      "group": "leader terminal winter bud",
+      "scale": 0.67,
+      "station": 0
+    },
+    {
+      "actualClosedCapCentreSeat": true,
+      "birth": 540.0,
+      "drop": 999.0,
+      "end": 711.0,
+      "fixedSeatFraction": 1.0,
+      "group": "leader terminal winter bud",
+      "scale": 0.79,
+      "station": 1
+    }
+  ],
+  "newEarlyLeafStationsAllExpiredBefore295": true,
+  "newExactScalarAndBatchFloat32SeatDecks": true,
+  "newNativeSourceStationCount": {
+    "leader active shoot apex": 1,
+    "leader juvenile leaf": 31,
+    "leader terminal winter bud": 2
+  },
+  "noCameraChangesOrNativePixelsClaim": true,
+  "oldOrganRowsByteValuesAndOrderExact": 54471,
+  "oldSourceOrganSpansExact": true,
+  "originalCameraGuideBirthsExact": true,
+  "parentActualAuthorReceiptSHA256": "2349ca18e032178119f288de26fa26b1ca1ef5beb3cb33e61eabc4eba73b573d",
+  "parentActualNativeSHA256": "84beb6d01624487f5237752bbe6db1a79995f80aa659fd38dce532f9169b2b10",
+  "parentSourceManifestSHA256": "3c20d340fc9a62b29328328fdc7a1df3def5b2b184d285a7e188902d4c529a6d",
+  "priorActualOpticalEvidence": [
+    {
+      "nativeReceiptSHA256": "87a5eff2a35c2e709b3419a45941549cbf9c54fb3b617e4cd8a004cde34ba220",
+      "observation": "Actual earlier flat-cut sparsely foliated growing leader; latest parent native tapered/age-aware source, no current apical candidate pixels.",
+      "pngSHA256": "16f8e2ff8b7fc7fa66cb344f1b2805283c77f40aff854bcac4acb765784551bd",
+      "sourceEdition": "revision-b2",
+      "sourceFrame": 17,
+      "sourceNativeSHA256": "088c94255c441d4d52ece252ae30002aad4af42e3f09fe3beefe7e365925f893"
+    },
+    {
+      "nativeReceiptSHA256": "07d59783a0a1ccefb0263d0cfacfa64e7115b3ccd79d91d990592d25c92abed1",
+      "observation": "Actual earlier flat-cut sparsely foliated growing leader; latest parent native tapered/age-aware source, no current apical candidate pixels.",
+      "pngSHA256": "fea59949d27a72a0b49daa99d9d53e7227398a95d0d4421a58370a3586bf264f",
+      "sourceEdition": "revision-b2",
+      "sourceFrame": 51,
+      "sourceNativeSHA256": "088c94255c441d4d52ece252ae30002aad4af42e3f09fe3beefe7e365925f893"
+    }
+  ],
+  "sameCompleteOriginalWoodFunctionsAndTopology": true,
+  "sameWoodCounts": {
+    "axes": 5048,
+    "faces": 205257,
+    "sharedGrafts": 323,
+    "vertices": 221272
+  },
+  "sameWoodKeyDates": [
+    1,
+    9,
+    18,
+    28,
+    38,
+    48,
+    58,
+    70,
+    82,
+    96,
+    106,
+    111,
+    117,
+    129,
+    132,
+    138,
+    148,
+    161,
+    169,
+    193,
+    226,
+    254,
+    282
+  ],
+  "schema": "Actual paired immutable source apical growth refinement",
+  "sourceOnly": true,
+  "species": "copper-beech"
+}

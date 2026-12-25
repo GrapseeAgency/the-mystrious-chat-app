@@ -1,0 +1,54 @@
+{
+  "actualPreexistingSourceRootPlateWitnessNDC": [
+    0.11369965653913428,
+    0.8038343903050873,
+    0.361602348844946,
+    0.653743766818812
+  ],
+  "apiScopedChangeOnly": {
+    "border_max_x": 0.825,
+    "border_max_y": 0.6875,
+    "border_min_x": 0.1,
+    "border_min_y": 0.3375,
+    "use_border": true,
+    "use_crop_to_border": true
+  },
+  "approvalNeededForAnyNativeCrop": true,
+  "containsOriginalSourceRootPlateProjectionWitness": true,
+  "expectedCropRaster": [
+    261,
+    224
+  ],
+  "expectedNativePixelFraction": 0.25375,
+  "expectedNativePixels": 58464,
+  "frame": 282,
+  "fullNativePixels": 230400,
+  "futureProofRequirements": "If separately authorized and reviewed, a fresh explicitly cropped scope with new unique name and expected dimensions, strict actual RGB8/IDAT/CRC receipt, actual ROI bounds, source unchanged, no duplicate full topology pre-render; fail if actual crop/settings differ. Actual native crop and memory success are unknown. Border may reduce image buffers, not geometry or OIDN fixed allocation. Both failed full attempts untouched; no repeat on crop failure.",
+  "nativeStarted": false,
+  "originalFullRaster": [
+    360,
+    640
+  ],
+  "priorMemoryV2RootFailureReceiptSHA256": "108c9845cdd8b21e099e2c8f746e386072298928938e180b024b9625f4692bb0",
+  "priorOriginalRootFailureReceiptSHA256": "98328e3e4433f570f3f8728150e6a55665a9986cc7a47b256f78ae91397469c4",
+  "proposedIntegerPixelBorderBottomLeftOrigin": [
+    36,
+    297,
+    216,
+    440
+  ],
+  "proposedNormalizedBorderXYMinMax": [
+    0.1,
+    0.825,
+    0.3375,
+    0.6875
+  ],
+  "purpose": "A narrower optical question only: inspect actual gray-brown root collar emergence, root-to-grade junction and nearby bark. Whole portrait and foreground/landscape outside crop intentionally not assessed. Both original full-root proofs remain failed.",
+  "reference": "https://docs.blender.org/api/4.3/bpy.types.RenderSettings.html",
+  "sameActualIndependentInspectSHA256": "085101bfa262a6df6325749a86ce92c6c89392e36d38683317705c56e52fdbe1",
+  "sameExactLocalCompactSHA256": "be3f342a32344d413b06f466ef852dcf9d1600d0cad136410bd9a64a56832314",
+  "sameOriginalCamera": "C2 root plate close",
+  "schema": "Copper C221 distinct local root plate crop proposal only, no render approval",
+  "sourceWitnessNotActualVisibility": true,
+  "unchanged": "Native scene bytes, source camera lens/transform, original pixel density, source frame, 360x640 base raster, CPU 16spp OIDN RGB_ALBEDO_NORMAL, exact current 2 CPUs/2.5GiB AS/150s/128MiB/mandatory network-off seccomp guard. No quality substitution or increased limit. No use of border result as full portrait, film frame or reconstruction equivalence."
+}

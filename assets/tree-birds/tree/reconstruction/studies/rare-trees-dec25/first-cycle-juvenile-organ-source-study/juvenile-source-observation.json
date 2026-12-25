@@ -1,0 +1,126 @@
+{
+  "schema": "anuxeve.rare-trees.first-cycle-juvenile-source-observation.v1",
+  "scope": "Actual previous full film pixels independently byte-matched to their native frame receipts; actual current grounded native readback measurements. Ring-address based radial proxy is calculated from the exact original original host ring index and rest Euler angles in the source bank, not a camera or shaded native measurement.",
+  "actual_prior_frames": {
+    "sweetgum": {
+      "edition": "V3",
+      "nursery_f1": "343d46bc31e7224302e93ef48eba22314ed9643d823e9a0daa3526c49375993b",
+      "juvenile_f81": "73eb394b59c384813aad6f298d0e040615ed873921100ded6826f9a8680fbf4c",
+      "first_fall_f170": "dd9cd7e7dcc5f1987e394ffc7773d77fac93b9fdc3762d7269ab5e8cab6bbb6c",
+      "late_rest_f196": "6be604b4c5cc603515e245bbcb3ff51a8f9d49b06322e53abed6ad282ecd34b7",
+      "return_f232": "0d97eee2decf4cedd1e5ddcc5f3f6f9f2065acd8e77655921b3236598b0adcc8"
+    },
+    "ginkgo": {
+      "edition": "V4",
+      "nursery_f1": "c0fb00ffed0c5526aa43634d4414d92a1c68266782a5eb87be5a42967ae16c8c",
+      "juvenile_f81": "c7330090af0f8cfe6b787269001f56acb9ab93b360f0db3f676bc646a0f0adb8",
+      "first_fall_f170": "d71a24ad8b5de5756bad344a97f8964411f90255cc62a83fa36e8ee532d25eab",
+      "late_rest_f196": "a30805143d084c6358e83b865913324d8439d196f4d4ec1454ed0cee5da9efde",
+      "return_f232": "9e762c731897895c45a52291b7456a53a5b90d711ec538a2a04f0cc8623c133a"
+    }
+  },
+  "actual_current_native": {
+    "sweetgum": {
+      "master_sha256": "179f29f741e117659e6870cca0391c50865b8a544d9a028fe1a4db0c24cc66ac",
+      "readback_sha256": "cd27bdb71acc8cd58a91114721bd5dd2a51b566076d73a9d7e1bc3cf8d71e137",
+      "initial_f1_leaves": 8,
+      "f82_height_m": 1.746719479560852,
+      "f82_existing_leaf": 12,
+      "f82_nursery": 10,
+      "f233_leaf": 17780,
+      "f506_leaf": 48985,
+      "f615_leaf": 0,
+      "f615_litter": 12229
+    },
+    "ginkgo": {
+      "master_sha256": "22d1905496626235c58967fcb3e1582d29732ce4e187022d34f5871eba69f2b0",
+      "readback_sha256": "149d8338a16c3f781997af42ab4041a3c849b141a343c161d88beefb8f8c3e45",
+      "initial_f1_leaves": 10,
+      "f82_height_m": 1.5252963304519653,
+      "f82_existing_leaf": 13,
+      "f82_nursery": 10,
+      "f233_leaf": 29063,
+      "f506_leaf": 78312,
+      "f615_leaf": 0,
+      "f615_litter": 19545
+    }
+  },
+  "ring_proxy": {
+    "source": "Actual existing nursery stable IDs 0–9; exact trunk ring basis and opposite address lookup; projected radial proxy uses preserved native Euler rest values and +Y petiole axis; three-decimal numeric display.",
+    "sweetgum": {
+      "dot": [
+        -0.18,
+        -0.072,
+        -0.22,
+        -0.137,
+        -0.168,
+        -0.284,
+        -0.021,
+        -0.194,
+        -0.356,
+        -0.002
+      ],
+      "opposite": [
+        1556,
+        1739,
+        1874,
+        2060,
+        2201,
+        2384,
+        2654,
+        2795,
+        2978,
+        3164
+      ]
+    },
+    "ginkgo": {
+      "dot": [
+        0.115,
+        -0.261,
+        -0.272,
+        -0.069,
+        -0.221,
+        -0.334,
+        0.167,
+        -0.199,
+        -0.344,
+        -0.07
+      ],
+      "opposite": [
+        1539,
+        1712,
+        1846,
+        2027,
+        2168,
+        2351,
+        2621,
+        2762,
+        2945,
+        3131
+      ]
+    }
+  },
+  "observations": [
+    "Both actual old f1 and f81 show small edge-on nursery leaves and bare-looking tall young leader, although the original material already contains species-specific leaf outlines.",
+    "Both actual old f170 and f196 show believable deciduous first rest but a few old falling leaves dispersed well beyond the juvenile branch scale. Existing nursery source enabled an independent age-only fade at .30–.50 and its ground seat came from adult rest wood.",
+    "Current grounded author/reopen kept old mature/juvenile organ geometry and attachment IDs protected. Therefore the prior source issue remains in the current editable, although no new optical claim is made."
+  ],
+  "references": [
+    {
+      "title": "NC State Extension Gardener Plant Toolbox: Liquidambar styraciflua",
+      "url": "https://plants.ces.ncsu.edu/plants/liquidambar-styraciflua/",
+      "basis": "Alternate simple long-stalked palmate foliage; true seasonal leaf loss."
+    },
+    {
+      "title": "NC State Extension Gardener Plant Toolbox: Ginkgo biloba",
+      "url": "https://plants.ces.ncsu.edu/plants/ginkgo-biloba/common-name/ginkgo/",
+      "basis": "Real long vs short shoots, alternate fan leaves, male pollen structures and golden leaf loss."
+    },
+    {
+      "title": "Arnold Arboretum, Arnoldia: Beyond Pine Cones: An Introduction to Gymnosperms",
+      "url": "https://arboretum.harvard.edu/wp-content/uploads/2020/08/2013-70-4-beyond-pine-cones-an-introduction-to-gymnosperms.pdf#page=4",
+      "basis": "Long-shoot Ginkgo leaves commonly retain a more divided fan outline."
+    }
+  ],
+  "limit": "Actual corrected dynamic petiole, added candidate count, whole-cycle first fall, and same-lens images require genuine saved-key plan replay and independent future native author/reopen. No new images, master, binary transfer or app claim."
+}

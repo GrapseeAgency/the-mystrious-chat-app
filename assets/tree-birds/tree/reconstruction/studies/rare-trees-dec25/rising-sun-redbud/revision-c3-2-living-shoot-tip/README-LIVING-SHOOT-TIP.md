@@ -1,0 +1,9 @@
+# Rising Sun Redbud C3.2 — living shoot tip (source authored, no new native render)
+
+Additive continuation of exact previously authored and independently reopened C3.1.2, whose editable, actual older footage and all receipts are preserved. Earlier native B2 f17 shows flat-cut juvenile leader amid tall grass; current C3.1.2 produces a small tapered tip but had no living stem apical organ. Natural root/branch geometry and old foliage remain unchanged.
+
+This candidate appends 19 genuine small alternate fixed-seat young leader leaves, one advancing millimetre-scale active shoot-tip mesh with tender folded primordia, and 4 tiny axillary resting bud rows (two fixed seats over two inherited rest periods). Redbud **has no true dormant terminal bud**: no Fagus-like winter spike was added. The young growth apex is a vegetative growing structure, not a winter terminal bud. All 23,266 old organ rows and lifetimes remain exact; earlier 35 source wood pose dates, branch/root geometry, bark and camera-guide arrays are unchanged. Every new fixed leaf becomes visible only after its genuine owning stem node physically exists at a retained pose key. Actual paired source proof verifies scalar/batched point geometry, positive faces and millimetre-scale donor shape and conservative old camera fit at all earlier actual author camera dates. It cannot prove occlusion, pixel quality or actual motion.
+
+Source author uses the exact existing stock Blender and original bounded author-only guard, if separately coordinated by root. Fresh output only; no native runs, repeat, cap changes, source replacement, user PC, transfer, or independent Git write in preparation. Native 360x640 16spp CPU OIDN close/wide proof needed after actual independent native reopen. Old C3.1.2 native author/readback and any earlier published movies are not acceptance of C3.2.
+
+See BOTANICAL-APICAL-REFERENCES.json and proof/APICAL-GROWTH-SOURCE-CHECK.json.

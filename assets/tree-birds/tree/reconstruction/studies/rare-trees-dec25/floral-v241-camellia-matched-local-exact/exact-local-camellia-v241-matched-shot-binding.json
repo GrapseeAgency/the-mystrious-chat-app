@@ -1,0 +1,71 @@
+{
+  "species": "camellia-japonica",
+  "taxon": "Camellia japonica L.",
+  "axis_count": 2608,
+  "shoot_count": 3739,
+  "flower_count": 559,
+  "root_count": 6,
+  "visible_rib_ids": [
+    3,
+    4,
+    6
+  ],
+  "embedded_ids": [
+    1,
+    2,
+    5
+  ],
+  "dominant_root_id": 4,
+  "clean_name": "Camellia-Japonica-Winter-Rose-v2.4.1-Surface-Laterals.blend",
+  "clean": {
+    "bytes": 27647294,
+    "sha256": "79b875e561a7c7ea0356d0f176e940e7a53a2a301930e6d400280acbcfb1ac9c"
+  },
+  "original": {
+    "bytes": 29500639,
+    "sha256": "ceb30c1eee77948310964418723332765a5c57da427254c8296d7c6e9d8ab2ba"
+  },
+  "author_receipt": {
+    "bytes": 5427,
+    "sha256": "e07aba6f11db32bb0da5b23bde7c6593b77a6d55705fcd8fc1f24f3e9d2d1157"
+  },
+  "author_guard": {
+    "bytes": 4300,
+    "sha256": "484536c8b0a70da4f80a3640c020f8509d33d4eb0c07eab71bb9638ad8c31c4a"
+  },
+  "metadata_receipt": {
+    "bytes": 1622,
+    "sha256": "9d8b6a9f55de177a75b1d85bb94912d4721239bcf16a8483784d11600f5b7f00"
+  },
+  "reopen": {
+    "bytes": 35305,
+    "sha256": "987d36c22c33f033a201463b9257a86d610b94066a5b13ff8dbe5667c5807e63"
+  },
+  "reopen_guard": {
+    "bytes": 4114,
+    "sha256": "3e705e9185d191e4b71f0f517b984590a8d2d6ce75f67cd20887ea027dadc3ea"
+  },
+  "permit": "ROOT_COORDINATED_FLORAL_V241_CAMELLIA_MATCHED_LOCAL_SCOUT_ONLY",
+  "local_art_only": true,
+  "remote_readback_verified": false,
+  "guard_sha256": "5a4c70b192d21af3b11df9b166a00ad8f941b909ef187db5d4ae79100b7d856f",
+  "render_sha256": "2849d60f92a1dc702494d5257aad40ecfdc4ea50b1e61c700d3e587b8fbeee1e",
+  "shots": {
+    "whole-young": [
+      1,
+      85,
+      180
+    ],
+    "upper-leader": [
+      140,
+      180,
+      205
+    ],
+    "matched-lower-fork": [
+      140,
+      180,
+      365
+    ]
+  },
+  "scope": "Source-only exact local binding from actual author/neutral preservation/independent native reopen. No native launch, binary transfer, remote verification or visual claim. Each exact individual shot/frame requires separate root grant."
+}
