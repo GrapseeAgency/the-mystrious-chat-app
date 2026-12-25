@@ -1,0 +1,28 @@
+{
+  "actualNativeFilmIndices": [
+    13
+  ],
+  "actualSourceFrames": [
+    27
+  ],
+  "artAcceptanceSHA256": "d420eb6baf53b2d6d0d3830c7caae24f3d9d42afff728b9a7dddade0f6fe901f",
+  "files": {
+    "film-21s-b2/chunk-0013-0013.json": {
+      "bytes": 1441,
+      "sha256": "7566df288e8df81ca56502c4d44fb59462c49b3a91ad0380cfb93d05b6ba541d"
+    },
+    "film-21s-b2/frames/native-0013.json": {
+      "bytes": 1003,
+      "sha256": "a5fdad74f5676ee97a5565b95e76b09085c531e935c479799d2d55c75e9a3512"
+    },
+    "film-21s-b2/frames/native-0013.png": {
+      "bytes": 321112,
+      "sha256": "216b0df4f03de43b8b0e27c4e404cec25b281086eaa0074514aa2dae1f86459a"
+    }
+  },
+  "freshProcessRecovery": true,
+  "priorFailedChunkPreserved": true,
+  "privateLogsExcluded": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-b2/",
+  "sourceSHA256": "088c94255c441d4d52ece252ae30002aad4af42e3f09fe3beefe7e365925f893"
+}
