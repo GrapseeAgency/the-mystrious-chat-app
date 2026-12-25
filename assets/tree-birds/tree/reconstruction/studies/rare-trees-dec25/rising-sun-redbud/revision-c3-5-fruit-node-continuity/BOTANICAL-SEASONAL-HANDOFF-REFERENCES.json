@@ -1,0 +1,24 @@
+{
+  "limits": "Species-level phenology and real donor size retained. Timing is artist edit chronology, not measured calendar dates or verified new optical quality.",
+  "preservedSourceSHA256": "a181382bd1e46c998315537b48d392ae75cea1a40fca487eb7b5522c1f33c8cc",
+  "referenceTraits": [
+    {
+      "trait": "Redbud peak flowers precede leaves; leaves appear as flowers drop; developing ovaries mature into pods by midsummer; some persist through winter.",
+      "url": "https://research.fs.usda.gov/silvics/eastern-redbud"
+    },
+    {
+      "trait": "Colorful deeper buds and pink open flowers, rapidly developing young leaves; natural overlap, not an artificial empty second spring.",
+      "url": "https://arboretum.harvard.edu/arnoldia-stories/cercis-the-redbuds/"
+    },
+    {
+      "trait": "Fagus sylvatica subtle pendent male flowers and upright female flowers just after leaves; nuts in a spiny husk mature in fall.",
+      "url": "https://dendro.cnre.vt.edu/DENDROLOGY/syllabus/factsheet.cfm?ID=121"
+    },
+    {
+      "trait": "Copper beech has deep purple summer blades and reddish-copper autumn foliage; inconspicuous bloom, spiny fruit.",
+      "url": "https://www.rhs.org.uk/plants/101052/fagus-sylvatica-purple-leaved-group/details"
+    }
+  ],
+  "sourceOnly": true,
+  "species": "rising-sun-redbud"
+}

@@ -1,0 +1,33 @@
+{
+  "scope": "Future V3.3 efficient compressed native source exact post-author proof and independent stock re-open. No native output or result assumed. Requires actual finalized attempt2 master/author and exact neutral local identity.",
+  "folder": "structural-realism/jacaranda-v33-gradual-leaf-decline",
+  "source_attempt2_expected_final": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-author-attempt2/cerrado-jacaranda-native-v33-supported-gradual-decline-efficient.blend",
+  "exact_existing_future_pure_verifier_sha256": "cd6b62352f0f3b13bee161bc84aa5edf96b9eeed91cee4efff89a28cab4ecc72",
+  "exact_existing_future_native_verifier_sha256": "089d02b0401cc3d3dc2bdbbf63b5bda3c6bdee4d8514036fffdc5f5469437c35",
+  "files": [
+    {
+      "path": "no_network_jac_v33_efficient_pure_exec.py",
+      "bytes": 4041,
+      "sha256": "497f4521a83955d18d1777c810dc3c9f69827ea752e299afceebf55d2f15c304",
+      "mode": "100644"
+    },
+    {
+      "path": "verify_jac_v33_efficient_pure_guarded_slot.sh",
+      "bytes": 3538,
+      "sha256": "cfcd8fd19b848bace24dd7d62809d7b5cc664aa8541821f5244dfa892e50aeef",
+      "mode": "100644"
+    },
+    {
+      "path": "reopen_jac_v33_independent_leaf_wood_guarded_slot.sh",
+      "bytes": 4050,
+      "sha256": "4c44e88a7612f26be8e4b8b284b74083ac674ceb9575bac98e6c6cf8d723e33f",
+      "mode": "100644"
+    }
+  ],
+  "exact_future_root_steps": [
+    "After successful exact new efficient native author completion, one root slot `bash verify_jac_v33_efficient_pure_guarded_slot.sh ACTUAL_MASTER_SHA ACTUAL_AUTHOR_SHA` uses pinned one-core pure Python kernel-denied network,3GiB,130/145CPU,256MiB file cap and155+9s wall, existing shared lane. No Blender launch. Actual complete JSON only after source exact trajectory/donor/owner check, partial preserved on failure.",
+    "Actual fresh local neutral identity proof from the finalized compressed file after exact read-only SDNA checks. Do not bind expected or failed attempt1 SHA to candidate; root handles local exact clean copy only.",
+    "One future exact stock native leaf-wood phase `bash reopen_jac_v33_independent_leaf_wood_guarded_slot.sh ACTUAL_MASTER_SHA ACTUAL_AUTHOR_SHA ACTUAL_NEUTRAL_IDENTITY_SHA ACTUAL_PURE_TRAJECTORY_SHA`, existing stock runtime/no network/155+9s/4CPU/7GiB/512MiB file cap. No save or render. Native all31,427 unchanged wood key payloads,6128 actual written leaf+owner source signatures and seven donors, actual owner-aware all selected dates and both decline windows. Exact V32 current crop remains source-equal and prior native proof preserved."
+  ],
+  "limits": "Source curve size proxy is not projected leaf area or real detached leaf physics. Genuine matched source optics at same fixed whole-tree camera remain required after actual independent native result. No native worker launch or opaque transfer."
+}

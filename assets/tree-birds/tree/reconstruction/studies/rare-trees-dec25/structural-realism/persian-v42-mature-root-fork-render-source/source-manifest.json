@@ -1,0 +1,54 @@
+{
+  "scope": "Actual source-bound current Persian V4.2 mature root/bark/fork local optical closure. Three optional separate camera and actual native still proof tasks, not a render or whole-life production claim. All previous source preserved.",
+  "folder": "structural-realism/persian-v42-mature-root-fork-render-source",
+  "actual_native_source_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+  "actual_four_stock_sha256": {
+    "keys": "7abdc320cfe54e1a4f4d264fa09c15bed2d6bc5853a934d501c79d122d03a5a2",
+    "young": "e6f5b986256ef495ad3b582bda60890417b2e4293719cf83e8ceb0528801f715",
+    "emergence": "49ec0be9fb68c655cc5a3e625d2f80ee81ad363f4f008a7208d14e62d8f9e627",
+    "season": "2a083f2fe5e18e204f32fe49c10c330d4defcd83efb6e20910fbc753cfb34af3"
+  },
+  "existing_exact_camera_source_sha256": "7dcb70cca5959d3aa9f4f698ade05819ecd8c2194a676000c455e273cc201286",
+  "existing_exact_parent_aware_leaf_adapter_sha256": "02019df15e96a6edf7774e0ed64874c3310b87cafae2f48a8c20ef328fe47e31",
+  "files": [
+    {
+      "path": "render_persian_v42_mature_root_fork.py",
+      "bytes": 9361,
+      "sha256": "f5a1fbb0eb2e94cb98aa3605270d0a895b160a3801b050c8e8e550d8c97c6aad",
+      "mode": "100644"
+    },
+    {
+      "path": "render_persian_v42_mature_root_fork_guarded_slot.sh",
+      "bytes": 6737,
+      "sha256": "bb91ac8cd448b87bba383a9e757e24304cb823457b476a94f8faba81f74d983b",
+      "mode": "100644"
+    },
+    {
+      "path": "seal_persian_v42_mature_root_fork_strict.py",
+      "bytes": 4618,
+      "sha256": "59b72d534298552060f4c30165f8fddd6bc754a838d69ed14ac741b541296d26",
+      "mode": "100644"
+    }
+  ],
+  "future_native_slots": {
+    "root_overview": {
+      "frame": 605,
+      "focus": "actual six naturally buried root toes and lower bole"
+    },
+    "root_bark": {
+      "frame": 605,
+      "focus": "actual selected front root/tissue near trunk"
+    },
+    "major_union": {
+      "frame": 738,
+      "focus": "actual bare-season largest primary axis246 union and trunk axis0"
+    }
+  },
+  "proof_scope": [
+    "Actual exact shot-specific camera-only source plan must pass nested native ray gate before rendering. Never hide occluders or claim local view from a camera-only projected source.",
+    "Repeat actual current source evaluated native soil mesh BVH for six roots, root flare burial and mid/distal emergence at the exact rendered date. Verify bare fork axis246 measured owner station and centerline gap against actual camera source.",
+    "Exact previously proven render-only leaf sharing adapter rechecks all 5203 original source actors,5183 tracked native transforms/gates,3081 physical leaf actors and actual seven identical evaluated mesh prototypes before vs after. No actor omission, no source scene saved, same original camera pose, only temporary fixed camera/sampling and exact native render-linked geometry.",
+    "One 768-square16spp official CPU OIDN native still per root slot, unchanged155+9s/4CPU/7GiB guard. Strict critical-only original IDAT and decoded orientation/RGB equal separate helper. No native launch, no opaque transfer by worker."
+  ],
+  "command_example": "bash render_persian_v42_mature_root_fork_guarded_slot.sh major-union 738 ACTUAL_PASSING_CAMERA_PLAN_SHA"
+}

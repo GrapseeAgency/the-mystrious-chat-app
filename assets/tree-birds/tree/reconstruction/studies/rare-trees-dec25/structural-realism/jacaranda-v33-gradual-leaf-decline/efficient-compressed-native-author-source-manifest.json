@@ -1,0 +1,62 @@
+{
+  "scope": "Separate exact efficient V3.3 compressed native author candidate after real guarded attempt1 timed out. No retry of original, no incomplete master use, no increased time/memory/file cap, exact same artistic trajectory and all source/stock proofs. Native attempt2 pending root review.",
+  "folder": "structural-realism/jacaranda-v33-gradual-leaf-decline",
+  "previous_failed_actual": {
+    "exit": 124,
+    "elapsed_wall_s": 155.826,
+    "source_log_bytes": 116,
+    "source_log_sha256": "ef0873c297f1da43b6d34529faabef0c3d7e2fbe04c7afeb64b958086ea3a8ef",
+    "temporary_blend_bytes": 51531199,
+    "temporary_blend_sha256": "95691138287de38ace4fc8107266e831b7b959234733226f8a5c000df952a522",
+    "scope": "Blender Zstd temporary save output only, exact failed file remains preserved, no complete finalized native source or actual author receipt. Reached native save call; cannot claim final art or use this truncation."
+  },
+  "unchanged_guard": {
+    "wall_s": 155,
+    "termination_grace_s": 9,
+    "threads": 4,
+    "virtual_memory_GiB": 7,
+    "max_native_file_bytes": 536870912,
+    "kernel_network_filter_sha256": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd",
+    "uncompressed_native_output_not_used": "Known decoded baseline 462065937 B plus 179297 sparse dates times 6 channels times 72-byte BezTriple = 539522241 B before gate/other changes, over exact 512 MiB cap. Retain original compressed native save."
+  },
+  "actual_input_stock_sha256": {
+    "leaf_wood": "cd0df2c940ade0633dda5f7792d4edbf5a86349a95d0d5da6f776f63ec388cc6",
+    "crop": "4a86fb0b1866e85d19eea55b2ccbb54216043e4c3a64a253a2ce03327387144e"
+  },
+  "exact_prior_bound_source_sha256": "fe68adcca0c195d1f704f2fb4b36b99bb920ba450d9d57e9c1c6b0fbe37f8f10",
+  "actual_source_kernel_sha256": "2a981be16d3152f10e66856811af42697660e37772faec622b1137923c5fbe4b",
+  "new_readable_files": [
+    {
+      "path": "author_gradual_leaf_decline_efficient.py",
+      "bytes": 20595,
+      "sha256": "d4b6e3c645748636cf9d99e26a1d84069dfd41d77a88d744617daa4dbf758336",
+      "mode": "100644"
+    },
+    {
+      "path": "author_jac_v33_efficient_guarded_slot.sh",
+      "bytes": 7743,
+      "sha256": "388c6b22c1b0c62154e8207869fe01a60ca1a2fc5c667b9e526df22fb55bbd31",
+      "mode": "100644"
+    },
+    {
+      "path": "verify_jac_v33_efficient_pure_native_trajectory.py",
+      "bytes": 10403,
+      "sha256": "cd6b62352f0f3b13bee161bc84aa5edf96b9eeed91cee4efff89a28cab4ecc72",
+      "mode": "100644"
+    },
+    {
+      "path": "verify_jac_v33_independent_native_leaf_wood.py",
+      "bytes": 7015,
+      "sha256": "089d02b0401cc3d3dc2bdbbf63b5bda3c6bdee4d8514036fffdc5f5469437c35",
+      "mode": "100644"
+    }
+  ],
+  "concrete_efficiency": [
+    "Retain all original 46,834 affected FCurves, their action identities, groups, extrapolation and existing interpolation; add/remove only actual necessary key points. Original 6,128×6×55 = 2,022,240 primary points stay allocated; 1,075,782 new points are needed, versus old 3,098,022 primary point recreation. Exact all desired numerical date/value arrays and interpolation independently re-read after updating each native curve.",
+    "Try actual RNA bulk enum get/set once, with strict verified native return and non-bulk fallback only for appended or probe-affected points. Whole final interpolation check still mandatory. Existing old source action signature and owner-aware source forecast checks preserved. Use verified actual written coordinate arrays to avoid duplicate full RNA traversal, not to skip checks.",
+    "Keep original identical old source camera, wood/mesh/owner, flowers/current fruit, 281888 outside knots, 179297 new sparse dates,5033 gate changes, actual date/count/endpoint/decline proofs. Print actual progress every 512 actors and explicit pre/post native compressed save markers; no fake success receipt."
+  ],
+  "root_only_command": "bash structural-realism/jacaranda-v33-gradual-leaf-decline/author_jac_v33_efficient_guarded_slot.sh cd0df2c940ade0633dda5f7792d4edbf5a86349a95d0d5da6f776f63ec388cc6 4a86fb0b1866e85d19eea55b2ccbb54216043e4c3a64a253a2ce03327387144e",
+  "new_expected_local_only_output": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-author-attempt2/cerrado-jacaranda-native-v33-supported-gradual-decline-efficient.blend",
+  "limits": "Exact additive source proposal, syntax checked but no native benchmark yet. If any gate/cap fails stop normally, preserve all outputs. New output finalized, metadata-neutral and independently pure/stock verified before any optical comparison or completion claim."
+}

@@ -1,0 +1,163 @@
+{
+  "actual_native_guard": {
+    "asymmetric_source_manifest_sha256": "f2fd9a8decbb491c838cbadcd6b500d5cf923c86ffa1100c653583a7994ea1e8",
+    "asymmetric_source_proof_sha256": "05bef6ec9e8e4401a2552f9e890c6dfcb0021f68ad8795b3cdc978696617639f",
+    "author_native_receipt_sha256": "1e116340ccb6710354697a238acef4f250178819af750a45fdc3aef627199a86",
+    "author_receipt_sha256": "c763cebbbebbf31f46889e077255147cc1d138c81da20d78afc309e8e59be059",
+    "grounded_source_proof_sha256": "f8e6dd4c1e1bc5a174e7ea9da2ea577bbaebac71449e9b472e88e2b726dc6109",
+    "guards": {
+      "address_space_bytes": 6442450944,
+      "cpus": [
+        0,
+        1
+      ],
+      "mode": "proof",
+      "network_seccomp_deny_rules": 21,
+      "no_new_privileges": true,
+      "per_file_bytes": 4000000,
+      "socket_eperm_proofs": 3
+    },
+    "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "native_source_kind": "authored-private",
+    "peak_sampled_descendant_rss_kib": 1341288,
+    "private_witness_sha256": "9df61c73906df6dfe7b4a8829ef1913791f071e51ca2d1fcf8df78401827d232",
+    "readback_sha256": "9ff8ad1b1051bdc69723548236edfb83480a8d9d5eaca4d529c1c3d8ca6dc842",
+    "reopen_receipt_sha256": "9985261242ce2c75c19147052c49acaa88e0b3cdaa7e5f91f6138f5b1a9d908e",
+    "review_renderer_sha256": "0e31105982d0ec7a49844aa9d8054c4814190e6b7bdb0c493dba621a35eb3b5f",
+    "schema": "anuxeve.rare-tree.asymmetric-root-bark-review-guard.v1",
+    "source_manifest_sha256": "ffe48e8464b57645251ad246c9a33cc7aa6c69b4d747c2e0c2e42da0c32aa71d",
+    "wall_seconds": 48.472
+  },
+  "anatomy": {
+    "note": "Source geometry fit. Actual wood/soil/grass visibility must be judged in native image.",
+    "prior_same_lens_master_sha256": "22d1905496626235c58967fcb3e1582d29732ce4e187022d34f5871eba69f2b0",
+    "prior_same_lens_root_front_crop_png_sha256": "44eba26fad7ca7ac24e4ad00a037f0f94290dabb13266d9025de907e86450656",
+    "root_axes": {
+      "1": 30,
+      "2": 21,
+      "3": 34,
+      "4": 20,
+      "5": 31,
+      "6": 20,
+      "7": 27
+    }
+  },
+  "camera": {
+    "lens_mm": 42.0,
+    "location": [
+      2.293846607208252,
+      -2.0101661682128906,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1350672245025635,
+      4.201550396487619e-08,
+      0.851213812828064
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "crop": {
+    "actual_projected_margins_pixels": [
+      111.42246680230045,
+      89.91428960874165,
+      101.11864600147533,
+      24.92100248389852
+    ],
+    "full_reference_resolution": [
+      768,
+      512
+    ],
+    "native_full_frame_previous_failure": {
+      "last_observed_sample": 1,
+      "native_log_bytes": 16139,
+      "native_log_sha256": "103ecff404ab390f6bff8195fa1bdb7461a3bb5c50131699c51e26f2de568357",
+      "raw_png_produced": false,
+      "requested_samples": 16,
+      "wall_cap_seconds": 150
+    },
+    "output_resolution": [
+      522,
+      416
+    ],
+    "pixel_bounds_bottom_origin_exclusive": [
+      96,
+      32,
+      618,
+      448
+    ],
+    "prior_same_crop_art_status": "Actual V5.2 crop visually rejected: broad exposed toes and smooth gray plaster bark.",
+    "prior_same_crop_png_sha256": "44eba26fad7ca7ac24e4ad00a037f0f94290dabb13266d9025de907e86450656",
+    "prior_same_crop_receipt_sha256": "d6244c4df41dd9f691657b248a3865833dc98d7b7cdd46623f3972be3e803bec",
+    "scope": "Exact comparison crop at unchanged full camera and per-pixel ray density, against actual previous V5.2 cropped art; the still-earlier full-frame attempt failed, not a full-frame rerun or pixel-equivalence assertion. OIDN may differ at crop edges because denoiser context is smaller; judge the visible inner root region, not pixels at the cropped border.",
+    "source_projected_grounded_count": 313,
+    "source_projected_new_pixel_bounds": [
+      207.42,
+      121.91,
+      516.88,
+      423.13
+    ],
+    "source_projected_old_pixel_bounds": [
+      123,
+      53,
+      591,
+      424
+    ],
+    "source_projected_original_count": 543
+  },
+  "denoiser": "OPENIMAGEDENOISE",
+  "edition": "5.2r2",
+  "exact_source_cache_manifest_sha256": "2888154105dbeaa30751b839f484ecbfc9187ae308399b39dd5234c9cd095481",
+  "frame": 506,
+  "growth_age": 1.0,
+  "height": 416,
+  "original_idat_chunks_crc_sha256": "f66aab9be17c1cfb09b10cc62c5d498d9e08ece8228613c35d179c88b97d6b06",
+  "plan_sha256": "f82a1f69406fba75f15ce83f3275755296903f7060d74a4e8263c9e0a63d09cd",
+  "projection": {
+    "inside_fraction": 1.0,
+    "samples": 313,
+    "uv_max": [
+      0.6730225963522457,
+      0.8263261670236357
+    ],
+    "uv_min": [
+      0.270081336982162,
+      0.23811384689207354
+    ]
+  },
+  "raw_png": {
+    "bytes": 275933,
+    "file": "Cambial-ginkgo-adult-root-front-cropped-f0506.png",
+    "sha256": "af3679f2a86b871cb71206b3c70b7a00a587b077b6161bb1d13524009ff65665"
+  },
+  "removed_chunks": [
+    "eXIf",
+    "oFFs",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt"
+  ],
+  "same_filtered_scanline_sha256": "09773a1d577eb0e817b1ec4b701e69dd9df8273760d64073f268ab365238c75d",
+  "samples": 16,
+  "sanitized_png": {
+    "bytes": 275252,
+    "file": "Cambial-ginkgo-adult-root-front-cropped-f0506.png",
+    "sha256": "482d84f64a1f74bfa149e8cba41559d956acc4a43940a8c8e018ca052fefdcaf"
+  },
+  "schema": "anuxeve.rare-tree.asymmetric-review-native-root-crop.ginkgo.v5.2r2",
+  "scope": "One actual native root proof at original same lens. Ginkgo uses exactly the previous 522\u00d7416 crop at original 768\u00d7512 camera and ray density; OIDN crop context differs from full frame and earlier V5.2 crop art was rejected. Sweetgum uses the exact full original 768\u00d7512 source lens, no earlier matching pixels claimed. No new master, final film, or transfer.",
+  "season_clock": 2.5299603939056396,
+  "shot": "adult-root-front-cropped",
+  "source_sha256": "52144e8ce9ed117a9af3d5933e66634064a26b3fc2fc84b3cd42dbbf993965f9",
+  "source_unchanged": true,
+  "species": "ginkgo",
+  "view": "root",
+  "width": 522
+}

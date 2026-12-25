@@ -1,0 +1,138 @@
+{
+  "actualFutureReadbackArguments": [
+    "inspect",
+    "--pins-sha256",
+    "new actual local portable binding SHA",
+    "--blender",
+    "exact original stock",
+    "--permit",
+    "ROOT_GRANTED_EXACT_SEASONAL_NEUTRAL_INSPECT_OR_ONE_BEAUTY"
+  ],
+  "actualFutureReadbackEntry": "native-seasonal-readiness-v2/run_seasonal_stock.py",
+  "authorEntry": "src/bounded_native_entry.py",
+  "exactSourceEvidenceSHA256": "c72172ced5445e0fdf45679fec9387ff3ba3e09a9a54415803b46ea97e6328a7",
+  "executionClosureSHA256": "7ea224db811e2139402786e5522967b4c5e9082bee7738e32c49627972d660ce",
+  "expectedStockProofSHA256": "b7e52bf74e79fc78be530f6c217c93b5f75144bf3b94f2b37ad5594ddfe1a2cd",
+  "freshAuthorStem": "Rising-Sun-Redbud-Cambial-Rootplate-C3-5-Fruit-Node-Continuity",
+  "futureAuthorArguments": [
+    "author",
+    "--blender",
+    "exact original stock Blender",
+    "--permit",
+    "ROOT_GRANTED_RARE_TREE_CROWN_B_AUTHOR_OR_ONE_BEAUTY"
+  ],
+  "futureOpticalScopesAfterIndependentStock": [
+    {
+      "comparison": "Actual older f17 cut-post, current original camera (not earlier camera-equivalent).",
+      "frame": 17,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Physical cap macro only after actual independent readback, camera unsaved.",
+      "frame": 18,
+      "shot": "young-apex"
+    },
+    {
+      "comparison": "Same exact original C312 root camera f282 actual optical PNG; frame and camera fixed.",
+      "frame": 282,
+      "shot": "late-root"
+    },
+    {
+      "comparison": "Original attached close flower camera at early bud; new actual local opening geometry not a whole-frame substitute.",
+      "frame": 330,
+      "shot": "anatomy"
+    },
+    {
+      "comparison": "Same saved flower detail camera at original peak fully open corolla; prior whole is genuine older image not macro comparator.",
+      "frame": 347,
+      "shot": "anatomy"
+    },
+    {
+      "comparison": "Earlier real same-source-date B2 pink bloom, evolved main camera.",
+      "frame": 347,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Actual old near-bare f391 interval versus new fading flowers/young leaves; current original camera retained.",
+      "frame": 391,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Earlier genuine B2 f405 orange first leaves; gradual transition source-native readback.",
+      "frame": 405,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Actual older mature same-date leaf canopy; earlier image not substitute.",
+      "frame": 470,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Fixed same actual verified old flower/fruit base row65, independent temporary detail camera, not saved portrait or whole-tree comparator.",
+      "frame": 347,
+      "shot": "fruit-node"
+    },
+    {
+      "comparison": "Fixed same actual verified old flower/fruit base row65, independent temporary detail camera, not saved portrait or whole-tree comparator.",
+      "frame": 397,
+      "shot": "fruit-node"
+    },
+    {
+      "comparison": "Fixed same actual verified old flower/fruit base row65, independent temporary detail camera, not saved portrait or whole-tree comparator.",
+      "frame": 470,
+      "shot": "fruit-node"
+    }
+  ],
+  "helperSHA256": "4a75495c6b35dee993e1935d74dd0eefd9a3d0ea45ccf5882eb2a323132b5ada",
+  "knownLimitations": "Source and native-ready node identity, not individually traced ovaries; no same-date current actual rendered images/film yet. No prior root or other version changed.",
+  "localOnlyNoOpaqueTransfer": true,
+  "materializerArgumentPins": [
+    "materialize",
+    "--permit",
+    "ROOT_GRANTED_SEASONAL_EXACT_LOCAL_PORTABLE_ONLY",
+    "--source-sha256",
+    "actual original native SHA",
+    "--author-sha256",
+    "actual author receipt SHA",
+    "--private-guard-sha256",
+    "actual private guard log SHA"
+  ],
+  "materializerEntry": "native-seasonal-readiness-v2/prepare_local_seasonal.py",
+  "nativeGuardSHA256": "6dcc657183d2a814cd5b8b4d5bfea1fbf9c301a90f9d845effbe7cdb5d4247a3",
+  "nativeInspectDates": [
+    17,
+    18,
+    51,
+    146,
+    147,
+    282,
+    330,
+    347,
+    391,
+    397,
+    405,
+    470,
+    560,
+    651
+  ],
+  "nativeLimitsUnchanged": {
+    "CPU": 2,
+    "addressSpaceBytes": 2684354560,
+    "authorWallSec": 260,
+    "fileCapBytes": 134217728,
+    "inspectWallSec": 165,
+    "network": "original mandatory unprivileged child seccomp",
+    "oneBeautyWallSec": 150,
+    "soleLane": "original nonblocking lock"
+  },
+  "nativeProbeSHA256": "6b5fa3984ffb37bb5dea76f402add2a433c4bab95049d6d5c38e759ad48b5f96",
+  "nativeStarted": false,
+  "newNativeOutputProduced": false,
+  "newNativeReadbackAcceptance": "Actual all previous nonfruit/native wood pose and scalar fields, exact 99 new fruit cloud positions and stored source flower cohort/row/axis owner attributes, all selected existing native flower cloud points exactly equal to the corresponding new native fruit point, actual hanging Euler/local flower fade and full mature timing. Stationary native base-derived row65 temporary detail f347/397/470 only after separate exact readback, no saved camera change.",
+  "preflightActuallyExecuted": "source pins matched in isolated python, zstandard 0.25.0, no Blender",
+  "sourceManifestName": "SOURCE-CHECKPOINT-C3-5.json",
+  "sourceManifestSHA256": "9d8c12e0c14a9c3557b5491c871e0df10dd3bb46eebe1de8b522bb113fbb9db8",
+  "sourceOnly": true,
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "wrapperSHA256": "5a718dc2f9db8fda18072fd1b28d6285772b0451612f2f012711378091063acc"
+}

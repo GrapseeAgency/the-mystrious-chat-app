@@ -1,0 +1,59 @@
+{
+  "schema": "anuxeve.rare-tree.ginkgo.asymmetric-lineage-hash-transcription-correction.v1",
+  "exact_actual_master_sha256": "52144e8ce9ed117a9af3d5933e66634064a26b3fc2fc84b3cd42dbbf993965f9",
+  "decoded_sha256": "6dfc8cf8a81e167241828d2b14720c49ba5014dd3103c93068333da5c891df8d",
+  "method": "Read exact native seekable Zstd stream, parse full SDNA Text and TextLine linked lists and exact DATA pointers; reconstruct Blender text as newline-joined exact saved UTF-8 lines. Original unchanged.",
+  "actual_saved_notes": [
+    {
+      "bytes": 4988,
+      "fields": {
+        "bark_graph_sha256": null,
+        "edition": "native-v5.2",
+        "original_grounded_note_sha256": null,
+        "prior_master_sha256": null,
+        "protected_scene_sha256": "f8cd8872d5bd7380ef2b7d26d2bf4bb8dddcc5a26100afab3fa423f9f7a2043d",
+        "source_proof_sha256": "f8e6dd4c1e1bc5a174e7ea9da2ea577bbaebac71449e9b472e88e2b726dc6109",
+        "species": "ginkgo"
+      },
+      "label": "01 | Grounded cambial living root and bark revision",
+      "lines": 132,
+      "sha256": "095fa6182ed7d7d7a065c8cc5d901a553d96d5228fdf11cd728177556b7444ba"
+    },
+    {
+      "bytes": 4497,
+      "fields": {
+        "bark_graph_sha256": "29b70b64aa673fa1a6e7fde11391631b5fb4126700a296261c62f0e084683c81",
+        "edition": "native-v5.2r2",
+        "original_grounded_note_sha256": "095fa6182ed7d7d7a065c8cc5d901a553d96d5228fdf11cd728177556b7444ba",
+        "prior_master_sha256": "22d1905496626235c58967fcb3e1582d29732ce4e187022d34f5871eba69f2b0",
+        "protected_scene_sha256": "f8cd8872d5bd7380ef2b7d26d2bf4bb8dddcc5a26100afab3fa423f9f7a2043d",
+        "source_proof_sha256": "05bef6ec9e8e4401a2552f9e890c6dfcb0021f68ad8795b3cdc978696617639f",
+        "species": "ginkgo"
+      },
+      "label": "02 | Asymmetric rooted shoulders and bark",
+      "lines": 117,
+      "sha256": "d43b446cea47dd2e1959cf55c0993609f63d43b24aa174c8fbb6e251db917b9e"
+    }
+  ],
+  "confirmed_actual_grounded_note_sha256": "095fa6182ed7d7d7a065c8cc5d901a553d96d5228fdf11cd728177556b7444ba",
+  "failed_prior_renderer": {
+    "bytes": 18605,
+    "sha256": "c578c315355a6d5015d294e8224a9a0e86b227b73d174157ef6336f6459ffbe1",
+    "assertion": "line 107 provenance digest transcription",
+    "wrong_literal": "095fa6182ed7d7a065c8cc5d901a553d96d5228fdf11cd728177556b7444ba",
+    "failure_before_native_render": true
+  },
+  "new_renderer": {
+    "bytes": 18607,
+    "sha256": "0e31105982d0ec7a49844aa9d8054c4814190e6b7bdb0c493dba621a35eb3b5f",
+    "git": "d95b606b8a55f94e247722eaaf7739a57d05e04f",
+    "scope": "Only insert the omitted two hex characters d7 in the exact earlier source hash literal."
+  },
+  "new_guard": {
+    "bytes": 16823,
+    "sha256": "f7310e0503ea070c01073f67133910bed50664596c460eedfc0cf3ac0298856d",
+    "git": "9ae420369749bbe4f0f5c953e53a2555c1b36448",
+    "scope": "Only Ginkgo renderer filename and exact pin changed. Same earlier source chain, optics, resource limits and native guard."
+  },
+  "scope": "Native read-only source proof. No native launch, rendering or rerun, no cap change. Earlier failure and original files preserved."
+}

@@ -1,0 +1,118 @@
+{
+  "actualFutureReadbackArguments": [
+    "inspect",
+    "--pins-sha256",
+    "new actual local portable binding SHA",
+    "--blender",
+    "exact original stock",
+    "--permit",
+    "ROOT_GRANTED_EXACT_SEASONAL_NEUTRAL_INSPECT_OR_ONE_BEAUTY"
+  ],
+  "actualFutureReadbackEntry": "native-seasonal-readiness-v2/run_seasonal_stock.py",
+  "authorEntry": "src/bounded_native_entry.py",
+  "exactSourceEvidenceSHA256": "059fde4b90b1dd61e84771f736bf42626f49bd0747a7ed162ec01ea6e0239fc7",
+  "executionClosureSHA256": "6fa15773e8274800c1b0f0ae14920f83faa0a87666bd7dceaddd5c660301a936",
+  "expectedStockProofSHA256": "68c5365cbca022ef9f16c46e1aa959b4818c6c4556f4250844d70b109412a588",
+  "freshAuthorStem": "Copper-Beech-Cambial-Rootplate-C2-5-Staged-Blade-Shedding",
+  "futureAuthorArguments": [
+    "author",
+    "--blender",
+    "exact original stock Blender",
+    "--permit",
+    "ROOT_GRANTED_RARE_TREE_CROWN_B_AUTHOR_OR_ONE_BEAUTY"
+  ],
+  "futureOpticalScopesAfterIndependentStock": [
+    {
+      "comparison": "Actual older same source date B2 f17 cut-post; evolved main camera not pixel equivalent.",
+      "frame": 17,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Physical original source cap-relative new temporary lens after actual evaluated cap evidence.",
+      "frame": 18,
+      "shot": "young-apex"
+    },
+    {
+      "comparison": "Actual older same B2 f51 bare long leader; evolved optics.",
+      "frame": 51,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Actual future source spring full, no old optical f365 claim.",
+      "frame": 365,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Same saved attached catkin detail camera, true flower after local leaves.",
+      "frame": 385,
+      "shot": "anatomy"
+    },
+    {
+      "comparison": "Older actual B2 f470 adult purple native scout, current camera lineage retained.",
+      "frame": 470,
+      "shot": "whole"
+    },
+    {
+      "comparison": "New actual autumn/mast and senescence only; earlier Copper complete film unavailable.",
+      "frame": 583,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Original source f651 marcescent 201 full retained spray rows; no prior complete video.",
+      "frame": 651,
+      "shot": "whole"
+    }
+  ],
+  "helperSHA256": "98633fd2b5177efc2c864fa02a805b5cdfbf278c82d4be55743f7220cb5c4ea6",
+  "knownLimitations": "Source shedding is nested original retained blades; earlier detached-leaf representatives remain separate and the temporary fine spray support exits old actor. New native not yet reopened; previous full-root OIDN failures held. No performance or final realism claim.",
+  "localOnlyNoOpaqueTransfer": true,
+  "materializerArgumentPins": [
+    "materialize",
+    "--permit",
+    "ROOT_GRANTED_SEASONAL_EXACT_LOCAL_PORTABLE_ONLY",
+    "--source-sha256",
+    "actual original native SHA",
+    "--author-sha256",
+    "actual author receipt SHA",
+    "--private-guard-sha256",
+    "actual private guard log SHA"
+  ],
+  "materializerEntry": "native-seasonal-readiness-v2/prepare_local_seasonal.py",
+  "nativeGuardSHA256": "9c8c63ab6943b9f3f27d2f2e1d86bd4258715d39c94bd7c8ac73345ccb0c2ab4",
+  "nativeInspectDates": [
+    17,
+    18,
+    51,
+    146,
+    147,
+    282,
+    365,
+    385,
+    470,
+    548,
+    560,
+    583,
+    615,
+    651
+  ],
+  "nativeLimitsUnchanged": {
+    "CPU": 2,
+    "addressSpaceBytes": 2684354560,
+    "authorWallSec": 260,
+    "fileCapBytes": 134217728,
+    "inspectWallSec": 165,
+    "network": "original mandatory unprivileged child seccomp",
+    "oneBeautyWallSec": 150,
+    "soleLane": "original nonblocking lock"
+  },
+  "nativeProbeSHA256": "49db2c0ec7cf6227143c5367687e3628a51f156482a6e0fe05bf36b684a4cbad",
+  "nativeStarted": false,
+  "newNativeOutputProduced": false,
+  "newNativeReadbackAcceptance": "All stored exact old/new pose and scalar fields; actual 24 native donor meshes with exact original face-loop coordinate/alt/tint/material subsets, native fold keys; f470/548/560/583/615/651 require every actual live original mature point uniquely matched by retained variant real mesh topology, uniform original scale, actual evaluated world wind-offset translation within 0.30 mm. No labels-only waiver if a native instance mesh is inaccessible. Earlier root no-rerun hold unchanged.",
+  "preflightActuallyExecuted": "source pins matched in isolated python, zstandard 0.25.0, no Blender",
+  "sourceManifestName": "SOURCE-CHECKPOINT-C2-5.json",
+  "sourceManifestSHA256": "dbfde4efa828babfb329e1caaf62e387236fe2c017d8843fc8741d90d9d9fa31",
+  "sourceOnly": true,
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "wrapperSHA256": "0c939e94bbe8618a1d9a07d57c073df9bc0a3dd0252ae95a603c83ced8e826b8"
+}

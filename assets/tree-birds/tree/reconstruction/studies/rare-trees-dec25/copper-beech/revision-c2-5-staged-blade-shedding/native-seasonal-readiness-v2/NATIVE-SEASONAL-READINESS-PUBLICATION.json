@@ -1,0 +1,36 @@
+{
+  "files": {
+    "native-seasonal-readiness-v2/EXPECTED-STOCK-SEASONAL-READBACK.json": {
+      "bytes": 266745,
+      "sha256": "68c5365cbca022ef9f16c46e1aa959b4818c6c4556f4250844d70b109412a588"
+    },
+    "native-seasonal-readiness-v2/NATIVE-SEASONAL-READINESS-PLAN.json": {
+      "bytes": 4723,
+      "sha256": "6e4b009ff9bfafa988a9cc48adaf4799c9b449d501153e4cbd8ee25ee1716d47"
+    },
+    "native-seasonal-readiness-v2/build_latest_probe_adapters.py": {
+      "bytes": 14657,
+      "sha256": "65e0a65518e5e43eaee655e17101ff0d0888c2a1f9abe36a9874a43da252302a"
+    },
+    "native-seasonal-readiness-v2/prepare_expected_latest.py": {
+      "bytes": 5653,
+      "sha256": "c4a996899ffbf25e183d5fee1c0968c153794662d0032179b55da9e070caa301"
+    },
+    "native-seasonal-readiness-v2/prepare_local_seasonal.py": {
+      "bytes": 15730,
+      "sha256": "98633fd2b5177efc2c864fa02a805b5cdfbf278c82d4be55743f7220cb5c4ea6"
+    },
+    "native-seasonal-readiness-v2/probe_seasonal_stock.py": {
+      "bytes": 43315,
+      "sha256": "49db2c0ec7cf6227143c5367687e3628a51f156482a6e0fe05bf36b684a4cbad"
+    },
+    "native-seasonal-readiness-v2/run_seasonal_stock.py": {
+      "bytes": 7697,
+      "sha256": "0c939e94bbe8618a1d9a07d57c073df9bc0a3dd0252ae95a603c83ced8e826b8"
+    }
+  },
+  "nativeOutputProduced": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-5-staged-blade-shedding/",
+  "sourceManifestSHA256": "dbfde4efa828babfb329e1caaf62e387236fe2c017d8843fc8741d90d9d9fa31",
+  "sourceOnly": true
+}

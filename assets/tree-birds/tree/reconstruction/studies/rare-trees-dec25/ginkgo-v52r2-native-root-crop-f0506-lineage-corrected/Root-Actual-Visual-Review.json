@@ -1,0 +1,15 @@
+{
+  "scope": "Root visual review of actual native matched adult root crop, not complete tree",
+  "frame": 506,
+  "image_sha256": "482d84f64a1f74bfa149e8cba41559d956acc4a43940a8c8e018ca052fefdcaf",
+  "receipt_sha256": "bcd694c0d68b0351173d5aab990c73bc5f26656e6045b441dd73144c70830bef",
+  "native_guard_pass": true,
+  "artistic_acceptance": false,
+  "findings": [
+    "Root burial and local asymmetry improved relative to the previous overexposed radial roots.",
+    "Several large short rounded splayed root ends still read as oversized blunt feet instead of natural tapered soil transitions.",
+    "Bole bark remains gray and vertically stretched with little realistic warm fine-scale tissue variation.",
+    "Soil reads as a mostly homogeneous greenish surface with sparse angular grass."
+  ],
+  "next": "Preserve existing native; source improvements must retain actual root support and buried distal roots while improving taper, natural buttress transitions, organic bark and attached understory."
+}

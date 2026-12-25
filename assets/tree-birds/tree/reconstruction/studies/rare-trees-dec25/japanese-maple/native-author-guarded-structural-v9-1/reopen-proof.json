@@ -1,0 +1,489 @@
+{
+  "actual_independently_reconstructed_pose_witnesses": [
+    {
+      "actual_max_reconstructed_skin_error_m": 7.419459407964624e-09,
+      "frame": 40
+    },
+    {
+      "actual_max_reconstructed_skin_error_m": 2.9668926537773643e-08,
+      "frame": 88
+    },
+    {
+      "actual_max_reconstructed_skin_error_m": 5.837555061560806e-08,
+      "frame": 112
+    },
+    {
+      "actual_max_reconstructed_skin_error_m": 1.1906655350557571e-07,
+      "frame": 280
+    },
+    {
+      "actual_max_reconstructed_skin_error_m": 1.191675926826008e-07,
+      "frame": 366
+    }
+  ],
+  "actual_independently_reproduced_numeric_comparison": [
+    {
+      "actual_generated_sha256": "d63d539674cd5ecace7eec5bad10de4e889aa352ced036d2c7baa1066ccba60b",
+      "actual_installed_source_sha256": "d63d539674cd5ecace7eec5bad10de4e889aa352ced036d2c7baa1066ccba60b",
+      "actual_max_coordinate_deviation_m": 0.0,
+      "actual_reproduced_float32_component_differences": 0,
+      "frame": 1
+    },
+    {
+      "actual_generated_sha256": "10dae90cf272b04a8319b89a8950b82660e19cd246bb76272f4a4e92804e305a",
+      "actual_installed_source_sha256": "76902be14db03568090ff2617abefed49de926c3a5a3e11c6e0b2230db0ff28b",
+      "actual_max_coordinate_deviation_m": 8.131518878580697e-20,
+      "actual_reproduced_float32_component_differences": 8,
+      "frame": 20
+    },
+    {
+      "actual_generated_sha256": "28b82a86c0aa29fec634005cf4b33b0b44a74f287c359e681186e938f5792833",
+      "actual_installed_source_sha256": "28b82a86c0aa29fec634005cf4b33b0b44a74f287c359e681186e938f5792833",
+      "actual_max_coordinate_deviation_m": 0.0,
+      "actual_reproduced_float32_component_differences": 0,
+      "frame": 40
+    },
+    {
+      "actual_generated_sha256": "f5906fc7f89688ce96adf2a8bd41314c87d35f87b228ecba30c71ed68d945792",
+      "actual_installed_source_sha256": "f5906fc7f89688ce96adf2a8bd41314c87d35f87b228ecba30c71ed68d945792",
+      "actual_max_coordinate_deviation_m": 0.0,
+      "actual_reproduced_float32_component_differences": 0,
+      "frame": 64
+    },
+    {
+      "actual_generated_sha256": "19d30c053ce7143ba6c9ef2b00f2a192c521c2c612d70df0b925c57a2e53cfd2",
+      "actual_installed_source_sha256": "19d30c053ce7143ba6c9ef2b00f2a192c521c2c612d70df0b925c57a2e53cfd2",
+      "actual_max_coordinate_deviation_m": 0.0,
+      "actual_reproduced_float32_component_differences": 0,
+      "frame": 88
+    },
+    {
+      "actual_generated_sha256": "91852d98a3f50ee39a7665a199dcfa9357c7530bd36aee1ebfd497b8e89ffc04",
+      "actual_installed_source_sha256": "91852d98a3f50ee39a7665a199dcfa9357c7530bd36aee1ebfd497b8e89ffc04",
+      "actual_max_coordinate_deviation_m": 0.0,
+      "actual_reproduced_float32_component_differences": 0,
+      "frame": 112
+    },
+    {
+      "actual_generated_sha256": "518f29d5d6904ff32cb887a2e44b374f392c8915aafa2729626cbfbbe40a84b6",
+      "actual_installed_source_sha256": "518f29d5d6904ff32cb887a2e44b374f392c8915aafa2729626cbfbbe40a84b6",
+      "actual_max_coordinate_deviation_m": 0.0,
+      "actual_reproduced_float32_component_differences": 0,
+      "frame": 140
+    },
+    {
+      "actual_generated_sha256": "7d2033f8788d14d9760a18133872e5637fa4694130a067cb7e8709111a373ca4",
+      "actual_installed_source_sha256": "7d2033f8788d14d9760a18133872e5637fa4694130a067cb7e8709111a373ca4",
+      "actual_max_coordinate_deviation_m": 0.0,
+      "actual_reproduced_float32_component_differences": 0,
+      "frame": 168
+    },
+    {
+      "actual_generated_sha256": "67dff1db13eac217ba2b739dea49b22bfaa67342e6b9cc2cf5ed260c5fd062e3",
+      "actual_installed_source_sha256": "67dff1db13eac217ba2b739dea49b22bfaa67342e6b9cc2cf5ed260c5fd062e3",
+      "actual_max_coordinate_deviation_m": 0.0,
+      "actual_reproduced_float32_component_differences": 0,
+      "frame": 196
+    },
+    {
+      "actual_generated_sha256": "0a3600f6c340aa57d7a27e8874321db8f3207de88b76b3e272ea19c56450138f",
+      "actual_installed_source_sha256": "0a3600f6c340aa57d7a27e8874321db8f3207de88b76b3e272ea19c56450138f",
+      "actual_max_coordinate_deviation_m": 0.0,
+      "actual_reproduced_float32_component_differences": 0,
+      "frame": 224
+    },
+    {
+      "actual_generated_sha256": "fa01b6c6b8c974761a84d6d21ac47cba0790f371acf95ba666a347cd6d33efa5",
+      "actual_installed_source_sha256": "fa01b6c6b8c974761a84d6d21ac47cba0790f371acf95ba666a347cd6d33efa5",
+      "actual_max_coordinate_deviation_m": 0.0,
+      "actual_reproduced_float32_component_differences": 0,
+      "frame": 250
+    },
+    {
+      "actual_generated_sha256": "a5be546920dfaddc66219fe84c450510e689f6d9a30729ba58497e8a3254987f",
+      "actual_installed_source_sha256": "24b9e068b5e2567cab4cb1cde88c887d332f5f990e0af8db608c4f2f40993519",
+      "actual_max_coordinate_deviation_m": 7.275957614183426e-12,
+      "actual_reproduced_float32_component_differences": 1,
+      "frame": 280
+    },
+    {
+      "actual_generated_sha256": "83d9dc94f87b5b546b1251c699cb2f4a3413ba60c667c0a2c4548d1694fc2471",
+      "actual_installed_source_sha256": "83d9dc94f87b5b546b1251c699cb2f4a3413ba60c667c0a2c4548d1694fc2471",
+      "actual_max_coordinate_deviation_m": 0.0,
+      "actual_reproduced_float32_component_differences": 0,
+      "frame": 312
+    },
+    {
+      "actual_generated_sha256": "460fec9b6ce391041ab42fc97c7056d312a62510b1e91889b6a3cad8af2c2294",
+      "actual_installed_source_sha256": "460fec9b6ce391041ab42fc97c7056d312a62510b1e91889b6a3cad8af2c2294",
+      "actual_max_coordinate_deviation_m": 0.0,
+      "actual_reproduced_float32_component_differences": 0,
+      "frame": 340
+    },
+    {
+      "actual_generated_sha256": "37138f7964a40361df7b925a196e500ea1845a9debaee050569d403cf266f3f1",
+      "actual_installed_source_sha256": "37138f7964a40361df7b925a196e500ea1845a9debaee050569d403cf266f3f1",
+      "actual_max_coordinate_deviation_m": 0.0,
+      "actual_reproduced_float32_component_differences": 0,
+      "frame": 366
+    }
+  ],
+  "actual_root_growth_and_season_readback": [
+    {
+      "actual_root_tip_highest_above_grade_m": -0.002000626176595688,
+      "frame": 40,
+      "native_bark_age_driver_simple_valid": true
+    },
+    {
+      "actual_root_tip_highest_above_grade_m": -0.002257784828543663,
+      "frame": 112,
+      "native_bark_age_driver_simple_valid": true
+    },
+    {
+      "actual_root_tip_highest_above_grade_m": -0.015452373772859573,
+      "frame": 280,
+      "native_bark_age_driver_simple_valid": true
+    },
+    {
+      "actual_root_tip_highest_above_grade_m": -0.026829170063138008,
+      "frame": 366,
+      "native_bark_age_driver_simple_valid": true
+    },
+    {
+      "actual_root_tip_highest_above_grade_m": -0.026829170063138008,
+      "frame": 484,
+      "native_bark_age_driver_simple_valid": true
+    },
+    {
+      "actual_root_tip_highest_above_grade_m": -0.026829170063138008,
+      "frame": 624,
+      "native_bark_age_driver_simple_valid": true
+    },
+    {
+      "actual_root_tip_highest_above_grade_m": -0.026829170063138008,
+      "frame": 720,
+      "native_bark_age_driver_simple_valid": true
+    }
+  ],
+  "former_f88_supports_exact": [
+    {
+      "actual_seat_delta_m": 0.0,
+      "child": 195,
+      "exact_original_two_support_rings": true,
+      "existing_parent": 18,
+      "frame": 88,
+      "source_interpolated_ring": 2.58
+    },
+    {
+      "actual_seat_delta_m": 0.0,
+      "child": 88,
+      "exact_original_two_support_rings": true,
+      "existing_parent": 18,
+      "frame": 88,
+      "source_interpolated_ring": 2.58
+    }
+  ],
+  "independent_reopen": true,
+  "native_bytes": 21710677,
+  "native_sha256": "0ca302fbc07001b29cf9b79d590fc1f35a3ce3f60b786b23040e6da0874f8823",
+  "new_grass_actual_geometry": {
+    "actual_base_width_range_m": [
+      0.003850566147868656,
+      0.006110455786220726
+    ],
+    "actual_height_range_m": [
+      0.029230673797428608,
+      0.12396178441122174
+    ],
+    "exact_original_vertices_sha256": "45093fc740e005d846361effd20f6e63e9ea2b53c7673e017de339e3bfa2522e",
+    "far_original_triangles_unchanged": 10927,
+    "maximum_mid_blade_curvature_m": 0.011832097812094811,
+    "maximum_original_blade_height_unchanged": true,
+    "near_blades_reshaped": 573,
+    "new_face_count": 14365,
+    "new_face_index_sha256": "17b8d88b8f853d2e6a79624bf85c2828d470c5422da78daaa997fb9ed8c6b720",
+    "new_position_sha256": "56ecabc2b9fcd41d8693198687a4487ca7e3991c2db5c39c6e8b8a781c811467",
+    "new_vertex_count": 41949,
+    "original_station_count": 11500,
+    "same_original_near_bases_and_tips": true
+  },
+  "new_ground_material": "Acer palmatum V9 \u00b7 shaded organic crumbs and leaf mould",
+  "new_root_outer_ring": [
+    53308,
+    53309,
+    53310,
+    53311,
+    53312,
+    53313,
+    53314,
+    53315,
+    53316,
+    53317,
+    53318,
+    53319,
+    53320,
+    53321,
+    53322,
+    53323,
+    53324,
+    53325,
+    53326,
+    53327,
+    53328,
+    53329,
+    53330,
+    53331,
+    53332,
+    53333,
+    53334,
+    53335,
+    53336,
+    53337,
+    53338,
+    53339,
+    53340,
+    53341,
+    53342,
+    53343,
+    53344,
+    53345,
+    53346,
+    53347,
+    53348,
+    53349,
+    53350,
+    53351,
+    53352,
+    53353,
+    53354,
+    53355,
+    53356,
+    53357,
+    53358,
+    53359,
+    53360,
+    53361,
+    53362,
+    53363,
+    53364,
+    53365,
+    53366,
+    53367,
+    53368,
+    53369,
+    53370,
+    53371
+  ],
+  "new_root_shared_indices": [
+    39,
+    38,
+    37,
+    36,
+    35,
+    34,
+    33,
+    32
+  ],
+  "new_root_shared_ring": 4,
+  "new_skin_material_field_sha256": "baa5db0c43049458ba2439dcd2af5e95afa66bb807e8ffdedc762c902cb64ccb",
+  "new_skin_pose_rows": [
+    {
+      "actual_max_old_support_seat_delta_m": 0.0,
+      "actual_stored_ring_geometry": {
+        "actual_all_leader_ring_spans": 0,
+        "actual_backfolded_longitudinal_edges": 0,
+        "actual_leader_join_count": 0,
+        "minimum_forward_edge_projection_m": 0.0
+      },
+      "actual_verified_active_redirect_lofts": 0,
+      "name": "Basis",
+      "sha256": "d63d539674cd5ecace7eec5bad10de4e889aa352ced036d2c7baa1066ccba60b"
+    },
+    {
+      "actual_max_old_support_seat_delta_m": 0.0,
+      "actual_stored_ring_geometry": {
+        "actual_all_leader_ring_spans": 24,
+        "actual_backfolded_longitudinal_edges": 0,
+        "actual_leader_join_count": 2,
+        "minimum_forward_edge_projection_m": 0.0001382795560724433
+      },
+      "actual_verified_active_redirect_lofts": 0,
+      "name": "Authored pose 020",
+      "sha256": "76902be14db03568090ff2617abefed49de926c3a5a3e11c6e0b2230db0ff28b"
+    },
+    {
+      "actual_max_old_support_seat_delta_m": 1.45538336264181e-10,
+      "actual_stored_ring_geometry": {
+        "actual_all_leader_ring_spans": 74,
+        "actual_backfolded_longitudinal_edges": 0,
+        "actual_leader_join_count": 5,
+        "minimum_forward_edge_projection_m": 0.00011464205412578253
+      },
+      "actual_verified_active_redirect_lofts": 1,
+      "name": "Authored pose 040",
+      "sha256": "28b82a86c0aa29fec634005cf4b33b0b44a74f287c359e681186e938f5792833"
+    },
+    {
+      "actual_max_old_support_seat_delta_m": 0.0,
+      "actual_stored_ring_geometry": {
+        "actual_all_leader_ring_spans": 130,
+        "actual_backfolded_longitudinal_edges": 0,
+        "actual_leader_join_count": 11,
+        "minimum_forward_edge_projection_m": 5.7517693303669213e-05
+      },
+      "actual_verified_active_redirect_lofts": 1,
+      "name": "Authored pose 064",
+      "sha256": "f5906fc7f89688ce96adf2a8bd41314c87d35f87b228ecba30c71ed68d945792"
+    },
+    {
+      "actual_max_old_support_seat_delta_m": 5.5380421680653565e-09,
+      "actual_stored_ring_geometry": {
+        "actual_all_leader_ring_spans": 184,
+        "actual_backfolded_longitudinal_edges": 0,
+        "actual_leader_join_count": 14,
+        "minimum_forward_edge_projection_m": 1.4160623346560736e-05
+      },
+      "actual_verified_active_redirect_lofts": 3,
+      "name": "Authored pose 088",
+      "sha256": "19d30c053ce7143ba6c9ef2b00f2a192c521c2c612d70df0b925c57a2e53cfd2"
+    },
+    {
+      "actual_max_old_support_seat_delta_m": 7.681153157066729e-09,
+      "actual_stored_ring_geometry": {
+        "actual_all_leader_ring_spans": 246,
+        "actual_backfolded_longitudinal_edges": 0,
+        "actual_leader_join_count": 19,
+        "minimum_forward_edge_projection_m": 1.5949364612929475e-05
+      },
+      "actual_verified_active_redirect_lofts": 4,
+      "name": "Authored pose 112",
+      "sha256": "91852d98a3f50ee39a7665a199dcfa9357c7530bd36aee1ebfd497b8e89ffc04"
+    },
+    {
+      "actual_max_old_support_seat_delta_m": 2.081257847229317e-09,
+      "actual_stored_ring_geometry": {
+        "actual_all_leader_ring_spans": 315,
+        "actual_backfolded_longitudinal_edges": 0,
+        "actual_leader_join_count": 24,
+        "minimum_forward_edge_projection_m": 1.829916780764656e-05
+      },
+      "actual_verified_active_redirect_lofts": 5,
+      "name": "Authored pose 140",
+      "sha256": "518f29d5d6904ff32cb887a2e44b374f392c8915aafa2729626cbfbbe40a84b6"
+    },
+    {
+      "actual_max_old_support_seat_delta_m": 2.5258403649720705e-08,
+      "actual_stored_ring_geometry": {
+        "actual_all_leader_ring_spans": 371,
+        "actual_backfolded_longitudinal_edges": 0,
+        "actual_leader_join_count": 30,
+        "minimum_forward_edge_projection_m": 2.0821613767912433e-05
+      },
+      "actual_verified_active_redirect_lofts": 6,
+      "name": "Authored pose 168",
+      "sha256": "7d2033f8788d14d9760a18133872e5637fa4694130a067cb7e8709111a373ca4"
+    },
+    {
+      "actual_max_old_support_seat_delta_m": 1.1845576148313187e-08,
+      "actual_stored_ring_geometry": {
+        "actual_all_leader_ring_spans": 424,
+        "actual_backfolded_longitudinal_edges": 0,
+        "actual_leader_join_count": 36,
+        "minimum_forward_edge_projection_m": 2.3408429254349842e-05
+      },
+      "actual_verified_active_redirect_lofts": 6,
+      "name": "Authored pose 196",
+      "sha256": "67dff1db13eac217ba2b739dea49b22bfaa67342e6b9cc2cf5ed260c5fd062e3"
+    },
+    {
+      "actual_max_old_support_seat_delta_m": 1.349933597120919e-08,
+      "actual_stored_ring_geometry": {
+        "actual_all_leader_ring_spans": 476,
+        "actual_backfolded_longitudinal_edges": 0,
+        "actual_leader_join_count": 42,
+        "minimum_forward_edge_projection_m": 2.5388715108296446e-05
+      },
+      "actual_verified_active_redirect_lofts": 6,
+      "name": "Authored pose 224",
+      "sha256": "0a3600f6c340aa57d7a27e8874321db8f3207de88b76b3e272ea19c56450138f"
+    },
+    {
+      "actual_max_old_support_seat_delta_m": 1.3366341590881351e-08,
+      "actual_stored_ring_geometry": {
+        "actual_all_leader_ring_spans": 526,
+        "actual_backfolded_longitudinal_edges": 0,
+        "actual_leader_join_count": 47,
+        "minimum_forward_edge_projection_m": 2.746596352792811e-05
+      },
+      "actual_verified_active_redirect_lofts": 6,
+      "name": "Authored pose 250",
+      "sha256": "fa01b6c6b8c974761a84d6d21ac47cba0790f371acf95ba666a347cd6d33efa5"
+    },
+    {
+      "actual_max_old_support_seat_delta_m": 1.698738580262879e-08,
+      "actual_stored_ring_geometry": {
+        "actual_all_leader_ring_spans": 583,
+        "actual_backfolded_longitudinal_edges": 0,
+        "actual_leader_join_count": 54,
+        "minimum_forward_edge_projection_m": 3.012174001801476e-05
+      },
+      "actual_verified_active_redirect_lofts": 6,
+      "name": "Authored pose 280",
+      "sha256": "24b9e068b5e2567cab4cb1cde88c887d332f5f990e0af8db608c4f2f40993519"
+    },
+    {
+      "actual_max_old_support_seat_delta_m": 2.3957990394254836e-08,
+      "actual_stored_ring_geometry": {
+        "actual_all_leader_ring_spans": 643,
+        "actual_backfolded_longitudinal_edges": 0,
+        "actual_leader_join_count": 61,
+        "minimum_forward_edge_projection_m": 3.1686703647048574e-05
+      },
+      "actual_verified_active_redirect_lofts": 6,
+      "name": "Authored pose 312",
+      "sha256": "83d9dc94f87b5b546b1251c699cb2f4a3413ba60c667c0a2c4548d1694fc2471"
+    },
+    {
+      "actual_max_old_support_seat_delta_m": 2.9877896888944704e-08,
+      "actual_stored_ring_geometry": {
+        "actual_all_leader_ring_spans": 685,
+        "actual_backfolded_longitudinal_edges": 0,
+        "actual_leader_join_count": 65,
+        "minimum_forward_edge_projection_m": 4.28238354393524e-05
+      },
+      "actual_verified_active_redirect_lofts": 6,
+      "name": "Authored pose 340",
+      "sha256": "460fec9b6ce391041ab42fc97c7056d312a62510b1e91889b6a3cad8af2c2294"
+    },
+    {
+      "actual_max_old_support_seat_delta_m": 3.725290298461914e-09,
+      "actual_stored_ring_geometry": {
+        "actual_all_leader_ring_spans": 685,
+        "actual_backfolded_longitudinal_edges": 0,
+        "actual_leader_join_count": 65,
+        "minimum_forward_edge_projection_m": 4.2810016817306335e-05
+      },
+      "actual_verified_active_redirect_lofts": 6,
+      "name": "Authored pose 366",
+      "sha256": "37138f7964a40361df7b925a196e500ea1845a9debaee050569d403cf266f3f1"
+    }
+  ],
+  "new_skin_pose_sha256": "8db609e424622cbc47dce1776b04515aac29522227f2640302ff66ef80535b68",
+  "new_skin_topology_sha256": "24349e9fe9ffc3b32c4c2fb39937f05589440741712edf01aa1f56be345b4cc1",
+  "original_1040_axis_ancestry_sha256": "ca5b5301cfac406678968454088f6216a4425446095128c2021afe662ebc14e0",
+  "original_60_appended_pose_sha256": "4c05a2fde8aa35012905d7fa393af5262efa74a8f2932ca00a5c9b8398a112f2",
+  "original_camera_marker_sha256": "a0f9b23e54549094ff2e4d37cb007ca6a97d00b4ee182dc907d13a4833aacd09",
+  "original_leaf_stations_and_pose_sha256": "39cd8504e5523a629972ba21eed8f2e5938ed8f0545bbb77225187f094dee722",
+  "original_previous_V81_hidden": "Maple V8.1 \u00b7 integrated living wood and root plate",
+  "original_previous_grass_hidden": "Low restrained verge, no foreground grass occlusion",
+  "original_previous_ground_material": "Acer palmatum V8 \u00b7 organic moist shaded loam",
+  "same_native_wind_group": "Natural common stem/leaf wind",
+  "scope": "Additive Maple V9.1 exact pure f32 cache native candidate; old V8.1 exact retained, optics separately needed.",
+  "source_V81_native_reopen_sha256": "6b8f986466aab46a4e96822bd1899c154dcd3cafafa9c8b5b6176f893cc8d764",
+  "source_V81_pose_sha256": "7a4db6c15b4218e1232e31fdf63f75c6569036c57511a43ced13763a1be5740c",
+  "source_V81_sha256": "022dd04b84542f162e585c230ed701800a3e3f1e890415ec563d4f8a83e35dce",
+  "source_expected_cache_sha256": "e0d3968b3ec330d69f193c4fca59f2841d8a7a28c06b32cfc79aad8f4103bcb8",
+  "source_numeric_diagnostic_sha256": "9ce23ec66b5e5f0f97c88bdcb8452219deb3da3d626ad9d2339170d85202ee19",
+  "unchanged_original_terrain_faces_sha256": "cdc70619238d809ccaaeeb159b17eb0a00a19ec033cf1e1cf02882597cdeabb3",
+  "unchanged_original_terrain_positions_sha256": "49c43a3c17a0a20581534e1e06aceaba36c7ceaf13e23d56494e8e60970e9f33"
+}

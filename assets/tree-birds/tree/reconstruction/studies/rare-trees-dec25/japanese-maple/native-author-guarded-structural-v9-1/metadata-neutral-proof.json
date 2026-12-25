@@ -1,0 +1,36 @@
+{
+  "actual_independent_native_reopen_sha256": "8763711789731cad6f980dd87813103972f0a30c6067abbba02869eab4fbe7a0",
+  "actual_same_neutral_native_independent_reopen_verified": true,
+  "file_select_params": {
+    "byte_offset_within_struct": 96,
+    "decoded_file_byte_offset": 171816,
+    "field": "dir[1090]",
+    "field_bytes": 1090,
+    "field_sha256": "69863f92c97b81c25611418b62f7acf019f2624aa06189ffa6f12b54591f7850",
+    "relative_value": "//",
+    "struct": "FileSelectParams",
+    "struct_bytes": 2088
+  },
+  "native_bytes": 21710677,
+  "native_decoded_bytes": 49465778,
+  "native_decoded_sha256": "f89b554f00d580bc7558c268fdb2a2cfd7bcaed517314685ccb0193ac71f7580",
+  "native_file": "Japanese-Maple-Structural-V9-1.blend",
+  "native_sha256": "0ca302fbc07001b29cf9b79d590fc1f35a3ce3f60b786b23040e6da0874f8823",
+  "no_derivative_needed": true,
+  "original_native_already_neutral": true,
+  "original_source_bytes_unchanged": true,
+  "recognized_private_path_markers_remaining": 0,
+  "scene_render_path": {
+    "decoded_file_byte_offset": 232148,
+    "field": "Scene.r.pic[1024]",
+    "field_sha256": "02ee581fd5f345a3ccc391bf977d0dd02f5b93ce265eba01b2717f615fa72193",
+    "no_recognized_private_path_marker": true,
+    "post_nul_nonzero_bytes": 2,
+    "post_nul_nonzero_offsets": [
+      3,
+      4
+    ],
+    "relative_value": "//"
+  },
+  "scope": "Read-only actual V9.1 native metadata neutrality. Original is exact already-relative author master; no copy/recompression/derivative required."
+}

@@ -1,0 +1,36 @@
+{
+  "files": {
+    "native-seasonal-readiness-v2/EXPECTED-STOCK-SEASONAL-READBACK.json": {
+      "bytes": 895790,
+      "sha256": "b7e52bf74e79fc78be530f6c217c93b5f75144bf3b94f2b37ad5594ddfe1a2cd"
+    },
+    "native-seasonal-readiness-v2/NATIVE-SEASONAL-READINESS-PLAN.json": {
+      "bytes": 5539,
+      "sha256": "b8b4593471c76450136ac04fbf6939da8eab62750723854b27ef1b6e39941372"
+    },
+    "native-seasonal-readiness-v2/build_latest_probe_adapters.py": {
+      "bytes": 14657,
+      "sha256": "65e0a65518e5e43eaee655e17101ff0d0888c2a1f9abe36a9874a43da252302a"
+    },
+    "native-seasonal-readiness-v2/prepare_expected_latest.py": {
+      "bytes": 5653,
+      "sha256": "c4a996899ffbf25e183d5fee1c0968c153794662d0032179b55da9e070caa301"
+    },
+    "native-seasonal-readiness-v2/prepare_local_seasonal.py": {
+      "bytes": 15730,
+      "sha256": "4a75495c6b35dee993e1935d74dd0eefd9a3d0ea45ccf5882eb2a323132b5ada"
+    },
+    "native-seasonal-readiness-v2/probe_seasonal_stock.py": {
+      "bytes": 43315,
+      "sha256": "6b5fa3984ffb37bb5dea76f402add2a433c4bab95049d6d5c38e759ad48b5f96"
+    },
+    "native-seasonal-readiness-v2/run_seasonal_stock.py": {
+      "bytes": 7697,
+      "sha256": "5a718dc2f9db8fda18072fd1b28d6285772b0451612f2f012711378091063acc"
+    }
+  },
+  "nativeOutputProduced": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-5-fruit-node-continuity/",
+  "sourceManifestSHA256": "9d8c12e0c14a9c3557b5491c871e0df10dd3bb46eebe1de8b522bb113fbb9db8",
+  "sourceOnly": true
+}
