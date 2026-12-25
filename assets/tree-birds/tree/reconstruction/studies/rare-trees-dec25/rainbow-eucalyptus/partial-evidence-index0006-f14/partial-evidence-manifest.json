@@ -1,0 +1,57 @@
+{
+  "schema": "native-individual-partial-evidence-v1",
+  "scope": "VALID INDIVIDUAL NATIVE EXPOSURE ONLY; original two-index guarded slot stopped on wall timeout. NOT a completed scope/archive or full-film completion claim.",
+  "source_clean_sha256": "73311e28831b5c2ac186dde7a24f0e3ad1bad6d3a17cf81bde415e62abdc5c75",
+  "source_manifest_sha256": "7ab71563297730685eea71cb7ab799a18dc016ddb1393dc3fbcc1cd5de16d0f4",
+  "render_plan_sha256": "63bf82f7d5bfc4e5bfbdc1068bf9341c301b9940bf77fb2b8fd540d3f13bed05",
+  "attempted_scope": {
+    "indices": [
+      6,
+      7
+    ],
+    "exit_code": 124,
+    "completion_footer_present": false,
+    "completed_safe_slot_archive_present": false,
+    "original_partial_native_exposures_sha256": "71fece43b30c028741caca51c4146909d030844cf470ff333b4f6700beb98515",
+    "original_failed_log_sha256": "5b7e33f27964404a5ce40a09dbf79d4b759ec584c186dfd7d202b85a188dadc6"
+  },
+  "individually_verified_exposure": {
+    "index": 6,
+    "source_frame": 14,
+    "width": 432,
+    "height": 832,
+    "age_day_wind": {
+      "Years": 1.1293035745620728,
+      "Day": 100.0,
+      "Wind": 0.58
+    },
+    "elapsed_seconds": 74.908,
+    "original_native_exposure_line_sha256": "2fd092d562b6cd02892cb6772ca8562e547ec531316614d42d52eafb1fdc5959",
+    "original_partial_native_exposures_path": "original-partial-native-exposures.jsonl",
+    "metadata_safe_png_path": "frame-0006-metadata-clean.png",
+    "metadata_safe_png_bytes": 370424,
+    "metadata_safe_png_sha256": "5877bd8a62b01435a8f5ab65642548938aa267e9da73dd35c792180f3aa0d75c",
+    "original_raw_png_bytes": 371040,
+    "original_raw_png_sha256": "124eeb74b8809010c1ede0c06917eaf356b95e37967fabee95ad9282e5f5fcdd",
+    "full_decoded_RGB_sha256": "aeafcf551c2be7ba11fadcd41c27347b728439f8b6eb0a2d5746d2d2cbd79604",
+    "metadata_pixel_proof_path": "metadata-pixel-proof.json",
+    "metadata_pixel_proof_sha256": "184cd9d3333c7e5323f3b0eeded0495e9341b832eaf7fb882652a5bd6185ab7d",
+    "actual_post_render_camera_verified": true,
+    "temporary_unanimated_camera": true,
+    "corrected_lowest_ray_origin_z_m": 0.05045720934867859,
+    "corrected_forward_ray_z": -0.2876631021499634,
+    "projected_native_root_row": 590.8099887325402
+  },
+  "excluded_unverified_index": {
+    "index": 7,
+    "planned_source_frame": 16,
+    "truncated_raw_png_bytes": 262144,
+    "truncated_raw_png_sha256": "92607993926258c5dbf36b944f598c558da1e7b5732a92f4202f87a3f8404c82",
+    "reason": "PNG truncated inside IDAT, no IEND, no actual post-render exposure receipt; must not count as a native film frame."
+  },
+  "original_source_master_unchanged": true,
+  "synthetic_interpolation_or_filler_added": false,
+  "central_completed_archive_claim": false,
+  "current_assembler_ready": false,
+  "no_native_retry_performed": true
+}

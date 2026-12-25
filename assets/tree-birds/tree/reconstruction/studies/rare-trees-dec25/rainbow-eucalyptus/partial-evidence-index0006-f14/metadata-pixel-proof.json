@@ -1,0 +1,17 @@
+{
+  "raw_bytes": 371040,
+  "raw_sha256": "124eeb74b8809010c1ede0c06917eaf356b95e37967fabee95ad9282e5f5fcdd",
+  "clean_bytes": 370424,
+  "clean_sha256": "5877bd8a62b01435a8f5ab65642548938aa267e9da73dd35c792180f3aa0d75c",
+  "native_pixel_sha256": "aeafcf551c2be7ba11fadcd41c27347b728439f8b6eb0a2d5746d2d2cbd79604",
+  "width": 432,
+  "height": 832,
+  "removed_metadata_chunk_types": [
+    "eXIf",
+    "tEXt"
+  ],
+  "compressed_idat_sha256": "9ec9a3a546e55e78cd59d3ce824cedf0f5815ba2915b0023ffed9a75b31553ae",
+  "all_retained_chunks_byte_identical": true,
+  "decoded_native_pixels_identical": true,
+  "raw_png_unchanged": true
+}
