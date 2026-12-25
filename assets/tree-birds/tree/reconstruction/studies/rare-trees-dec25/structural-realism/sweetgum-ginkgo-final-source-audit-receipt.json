@@ -1,0 +1,77 @@
+{
+  "schema": "anuxeve.rare-trees.cambial-source-audit.v1",
+  "source_sha256": "c60c94e35358a8b8d5da2cf6ee58672907bb214e302c9bd2efac711069f3ec67",
+  "audit_source_sha256": "2ea2115663f6a282fb6b99f8254b828d9b99eafd6ca68bb13755d9f7579840c5",
+  "scope": "Actual in-memory final source audit, one CPU. No native or shaded proof.",
+  "sweetgum": {
+    "vertices": 290447,
+    "faces": 308379,
+    "edges": 598824,
+    "boundary_edges": 0,
+    "components": 1,
+    "euler": 2,
+    "welded_sockets": 5864,
+    "stable_leaf_records": 49737,
+    "age_height_m": [
+      0.36000001430511475,
+      1.7131967544555664,
+      8.761812210083008,
+      16.970291137695312
+    ],
+    "root_shoulder_max_m": [
+      0.4500973126717162,
+      0.4365279573803796,
+      0.3463532264862429,
+      0.2010559590814684,
+      0.44539027843732115,
+      0.44320208378013143,
+      0.2323073287162939
+    ],
+    "root_distal_max_above_soil_m": [
+      -0.1866000488410517,
+      -0.18706789524945064,
+      -0.1874774047612534,
+      -0.1873051756556913,
+      -0.18697947910108986,
+      -0.18708222440125985,
+      -0.18632649575264876
+    ],
+    "minimum_structural_clearance_ratio": 0.19271502430827755
+  },
+  "ginkgo": {
+    "vertices": 529964,
+    "faces": 572794,
+    "edges": 1102756,
+    "boundary_edges": 0,
+    "components": 1,
+    "euler": 2,
+    "welded_sockets": 19091,
+    "stable_leaf_records": 82374,
+    "age_height_m": [
+      0.4399999976158142,
+      1.4990601539611816,
+      7.015557765960693,
+      13.238943099975586
+    ],
+    "root_shoulder_max_m": [
+      0.29421670970538494,
+      0.276053066439666,
+      0.2883492465951512,
+      0.33933119155989633,
+      0.29989394247547346,
+      0.2858740451396641,
+      0.3111346447036844
+    ],
+    "root_distal_max_above_soil_m": [
+      -0.18685721576204709,
+      -0.18749182109097443,
+      -0.1871315891743898,
+      -0.1878164894235206,
+      -0.1869990820760955,
+      -0.1872997362702141,
+      -0.18622941623365902
+    ],
+    "minimum_structural_clearance_ratio": 0.18940344531650788
+  },
+  "limitation": "Actual source topology and selected age geometry; no full self-intersection proof at every continuous key interval, native zoom appearance or app acceptance."
+}

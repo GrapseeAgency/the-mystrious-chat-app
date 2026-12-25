@@ -1,0 +1,80 @@
+{
+  "scope": "Distinct V2 native author, independent verifier, guarded source closure and pure biological geometry audit; previous exact masters/frames preserved; no Blender native launch yet.",
+  "files": [
+    {
+      "file": "floral-pair-engine-v2-anatomy/legacy_plant_graph.py",
+      "bytes": 10733,
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    {
+      "file": "floral-pair-engine-v2-anatomy/plant_graph.py",
+      "bytes": 8262,
+      "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    {
+      "file": "floral-pair-engine-v2-anatomy/vascular_skin.py",
+      "bytes": 12329,
+      "sha256": "838a3bfd54600a671b01a15f5ed1104d892f6659142099295008e58e47c4b513"
+    },
+    {
+      "file": "floral-pair-engine-v2-anatomy/native_anatomy.py",
+      "bytes": 4310,
+      "sha256": "82e5e207684d5612eaeba841cc6e3da67a00a0e1f1941c3cd7797ba100636dc2"
+    },
+    {
+      "file": "floral-pair-engine-v2-anatomy/graph_text_codec.py",
+      "bytes": 2183,
+      "sha256": "ea30576407114c906cee57b059875f73a959fc6d38c47beafcb891f2f848ae60"
+    },
+    {
+      "file": "floral-pair-engine-v2-anatomy/animation_plan.py",
+      "bytes": 6187,
+      "sha256": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7"
+    },
+    {
+      "file": "floral-pair-engine-v2-anatomy/organs.py",
+      "bytes": 18858,
+      "sha256": "379798010a235cff6ba4f3065267a575cb99ca31954b909350a7b95796a0b74d"
+    },
+    {
+      "file": "floral-pair-engine-v2-anatomy/author.py",
+      "bytes": 38843,
+      "sha256": "1b8ddd8c3135c50001a2727e13c6d77c178b931a26f7b91876031454ac9bba9d"
+    },
+    {
+      "file": "floral-pair-engine-v2-anatomy/verify_native.py",
+      "bytes": 9127,
+      "sha256": "f86a3036e97afbd2720ffa385364d198e8e9ad096f46a85b9c48e7f29e2dbf7a"
+    },
+    {
+      "file": "floral-pair-engine-v2-anatomy/guard_native_author.py",
+      "bytes": 10539,
+      "sha256": "1b4aa0ab8baab16d39aa5c20dc488890e610698a2e031f40ccdd6e130508bf3b"
+    },
+    {
+      "file": "floral-pair-engine-v2-anatomy/render_native.py",
+      "bytes": 2422,
+      "sha256": "c46da18d24494d7c83e615833803ce79705a202d414fc1c5258111ad9cd02f7f"
+    },
+    {
+      "file": "floral-pair-engine-v2-anatomy/neutralize_factory_dir_v2.py",
+      "bytes": 5653,
+      "sha256": "956fd380671db9061bd86ed543fd5b5acc4b1b60e7c38ad92b1b119eddde2602"
+    },
+    {
+      "file": "floral-pair-engine-v2-anatomy/audit_v2_anatomy_and_corolla.py",
+      "bytes": 5906,
+      "sha256": "efe4b7e18c49dcead72e15c5f02cb005f9608bd1ecc5349ff87cc42612ae1e58"
+    },
+    {
+      "file": "floral-pair-engine-v2-anatomy/v2-anatomy-and-corolla-pure-receipt.json",
+      "bytes": 30963,
+      "sha256": "ff4bb6a3045406b165c497023ef8e71ad0087f791c82aae74f85955fd007d26a"
+    },
+    {
+      "file": "floral-pair-engine-v2-anatomy/V2-ANATOMY-NATIVE-PLAN.md",
+      "bytes": 6242,
+      "sha256": "e34153550b3335db25b869c01e34c019676f355ee565c56e6382559409107c6e"
+    }
+  ]
+}

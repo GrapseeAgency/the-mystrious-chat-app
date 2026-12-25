@@ -1,0 +1,1057 @@
+{
+  "scope": "Pure source audit only, native execution false",
+  "native_launched": false,
+  "source_pins": {
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "vascular_skin.py": "838a3bfd54600a671b01a15f5ed1104d892f6659142099295008e58e47c4b513",
+    "native_anatomy.py": "82e5e207684d5612eaeba841cc6e3da67a00a0e1f1941c3cd7797ba100636dc2",
+    "animation_plan.py": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7",
+    "organs.py": "379798010a235cff6ba4f3065267a575cb99ca31954b909350a7b95796a0b74d",
+    "author.py": "1b8ddd8c3135c50001a2727e13c6d77c178b931a26f7b91876031454ac9bba9d",
+    "verify_native.py": "f86a3036e97afbd2720ffa385364d198e8e9ad096f46a85b9c48e7f29e2dbf7a",
+    "audit_v2_anatomy_and_corolla.py": "efe4b7e18c49dcead72e15c5f02cb005f9608bd1ecc5349ff87cc42612ae1e58"
+  },
+  "species": [
+    {
+      "species": "Rhododendron arboreum Sm.",
+      "source_graph": {
+        "species": "Rhododendron arboreum Sm.",
+        "axes": 3446,
+        "sites": 4618,
+        "flower_sites": 524,
+        "woody_leafy_spurs": 1530,
+        "inner_leafy_spurs": 684,
+        "pioneer_sites": 1641,
+        "root_axes": 7,
+        "height_m": 7.4,
+        "maximum_child_base_parent_radius_ratio": 0.5566000000000002,
+        "maximum_seat_error_m": 2.168404344971009e-19,
+        "maximum_wood_end": 321,
+        "maximum_site_birth": 324,
+        "first_leader_height_m": 0.12480279060595048,
+        "root_tips_below_soil": 7,
+        "monotone_metric_extension_and_secondary_growth": true,
+        "evergreen": true
+      },
+      "wood_skin": {
+        "integrated_axes": 116,
+        "welded_child_junctions": 115,
+        "integrated_roots": 7,
+        "integrated_primary": 18,
+        "integrated_secondary": 90,
+        "leafy_twig_axes_remaining": 3330,
+        "fallback_overlapping_collars": 0,
+        "vertices": 34193,
+        "faces": 34651,
+        "manifold_edge_count": 68842,
+        "boundary_edges": 0,
+        "orientation_errors": 0,
+        "connected_components": 1,
+        "euler_characteristic": 2
+      },
+      "minimum_adult_face_area_square_m": 1.375776910208037e-07,
+      "root_contact_states": [
+        {
+          "frame": 1,
+          "root_terminal_rings": [
+            {
+              "axis": 5,
+              "terminal_ring_top_z_m": -0.021214966891271354
+            },
+            {
+              "axis": 7,
+              "terminal_ring_top_z_m": -0.02226465453077891
+            },
+            {
+              "axis": 2,
+              "terminal_ring_top_z_m": -0.021648381030916687
+            },
+            {
+              "axis": 4,
+              "terminal_ring_top_z_m": -0.01806327581658315
+            },
+            {
+              "axis": 3,
+              "terminal_ring_top_z_m": -0.01722963311859285
+            },
+            {
+              "axis": 1,
+              "terminal_ring_top_z_m": -0.016165609446730244
+            },
+            {
+              "axis": 6,
+              "terminal_ring_top_z_m": -0.0020404859420929404
+            }
+          ],
+          "whole_height_m": 0.12494601349260008
+        },
+        {
+          "frame": 85,
+          "root_terminal_rings": [
+            {
+              "axis": 5,
+              "terminal_ring_top_z_m": -0.042756852865557
+            },
+            {
+              "axis": 7,
+              "terminal_ring_top_z_m": -0.0415508462451167
+            },
+            {
+              "axis": 2,
+              "terminal_ring_top_z_m": -0.06014607236472154
+            },
+            {
+              "axis": 4,
+              "terminal_ring_top_z_m": -0.04912631188384979
+            },
+            {
+              "axis": 3,
+              "terminal_ring_top_z_m": -0.05245956145221706
+            },
+            {
+              "axis": 1,
+              "terminal_ring_top_z_m": -0.06354586529849708
+            },
+            {
+              "axis": 6,
+              "terminal_ring_top_z_m": -0.044689420449503955
+            }
+          ],
+          "whole_height_m": 1.3640043775853237
+        },
+        {
+          "frame": 365,
+          "root_terminal_rings": [
+            {
+              "axis": 5,
+              "terminal_ring_top_z_m": -0.10509151144988094
+            },
+            {
+              "axis": 7,
+              "terminal_ring_top_z_m": -0.10545255694158467
+            },
+            {
+              "axis": 2,
+              "terminal_ring_top_z_m": -0.1054136689017437
+            },
+            {
+              "axis": 4,
+              "terminal_ring_top_z_m": -0.10528726791912418
+            },
+            {
+              "axis": 3,
+              "terminal_ring_top_z_m": -0.10500226856275989
+            },
+            {
+              "axis": 1,
+              "terminal_ring_top_z_m": -0.10502301166029217
+            },
+            {
+              "axis": 6,
+              "terminal_ring_top_z_m": -0.1049583602442514
+            }
+          ],
+          "whole_height_m": 7.586202926657858
+        },
+        {
+          "frame": 720,
+          "root_terminal_rings": [
+            {
+              "axis": 5,
+              "terminal_ring_top_z_m": -0.10384716212422895
+            },
+            {
+              "axis": 7,
+              "terminal_ring_top_z_m": -0.10422130253013956
+            },
+            {
+              "axis": 2,
+              "terminal_ring_top_z_m": -0.10418100404325771
+            },
+            {
+              "axis": 4,
+              "terminal_ring_top_z_m": -0.1040500185690406
+            },
+            {
+              "axis": 3,
+              "terminal_ring_top_z_m": -0.10375468244845584
+            },
+            {
+              "axis": 1,
+              "terminal_ring_top_z_m": -0.10377617788631313
+            },
+            {
+              "axis": 6,
+              "terminal_ring_top_z_m": -0.1037091816002605
+            }
+          ],
+          "whole_height_m": 7.586249991844856
+        }
+      ],
+      "cambial_native_shape_frames_preview": [
+        1,
+        9,
+        17,
+        25,
+        33,
+        36,
+        41,
+        49,
+        57,
+        65,
+        73,
+        81,
+        85,
+        89,
+        97,
+        105,
+        113,
+        121,
+        129,
+        137,
+        140,
+        145,
+        153,
+        161,
+        169,
+        177,
+        180,
+        185,
+        193,
+        201,
+        205,
+        209,
+        217,
+        225,
+        233,
+        241,
+        249,
+        257,
+        258,
+        263,
+        265,
+        273,
+        281,
+        289,
+        297,
+        305,
+        313,
+        321,
+        322,
+        329,
+        365,
+        407,
+        430,
+        533,
+        648,
+        720
+      ],
+      "flower_instances": 524,
+      "distinct_bloom_schedules": 37,
+      "actual_open_close_prototypes": [
+        {
+          "vertices": 23826,
+          "polygons": 23959,
+          "fan_triangles": 45429,
+          "degenerate_fan_triangles": 0,
+          "extent_m": [
+            0.11836471452916639,
+            0.12202555249893315,
+            0.06318017534907966
+          ],
+          "folded_position_attribute_vertices": 15200,
+          "genuinely_moved_vertices": 13300,
+          "stable_tissue_vertices": 10526,
+          "max_fold_displacement_m": 0.015253937140829715,
+          "phase_geometry": [
+            {
+              "open_fraction": 0,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3469108988424019e-08
+            },
+            {
+              "open_fraction": 0.5,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3469108988424019e-08
+            },
+            {
+              "open_fraction": 1,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3469108988424019e-08
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "vertices": 23826,
+          "polygons": 23959,
+          "fan_triangles": 45429,
+          "degenerate_fan_triangles": 0,
+          "extent_m": [
+            0.11769545261896025,
+            0.12084530881650225,
+            0.06610885225016584
+          ],
+          "folded_position_attribute_vertices": 15200,
+          "genuinely_moved_vertices": 13300,
+          "stable_tissue_vertices": 10526,
+          "max_fold_displacement_m": 0.015212368152075927,
+          "phase_geometry": [
+            {
+              "open_fraction": 0,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3328857448586548e-08
+            },
+            {
+              "open_fraction": 0.5,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3328857448586548e-08
+            },
+            {
+              "open_fraction": 1,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3328857448586548e-08
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "vertices": 23826,
+          "polygons": 23959,
+          "fan_triangles": 45429,
+          "degenerate_fan_triangles": 0,
+          "extent_m": [
+            0.12000231754927553,
+            0.11452988433399405,
+            0.06523587242954858
+          ],
+          "folded_position_attribute_vertices": 15200,
+          "genuinely_moved_vertices": 13300,
+          "stable_tissue_vertices": 10526,
+          "max_fold_displacement_m": 0.015928974743154876,
+          "phase_geometry": [
+            {
+              "open_fraction": 0,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3305994246344122e-08
+            },
+            {
+              "open_fraction": 0.5,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3305994246344122e-08
+            },
+            {
+              "open_fraction": 1,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3305994246344122e-08
+            }
+          ],
+          "variant": 2
+        },
+        {
+          "vertices": 23826,
+          "polygons": 23959,
+          "fan_triangles": 45429,
+          "degenerate_fan_triangles": 0,
+          "extent_m": [
+            0.12263979921710483,
+            0.11898691481413413,
+            0.06281854361762249
+          ],
+          "folded_position_attribute_vertices": 15200,
+          "genuinely_moved_vertices": 13300,
+          "stable_tissue_vertices": 10526,
+          "max_fold_displacement_m": 0.015776841433995062,
+          "phase_geometry": [
+            {
+              "open_fraction": 0,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3046837733340362e-08
+            },
+            {
+              "open_fraction": 0.5,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3046837733340362e-08
+            },
+            {
+              "open_fraction": 1,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3046837733340362e-08
+            }
+          ],
+          "variant": 3
+        },
+        {
+          "vertices": 23826,
+          "polygons": 23959,
+          "fan_triangles": 45429,
+          "degenerate_fan_triangles": 0,
+          "extent_m": [
+            0.12143334186481727,
+            0.12364823663864463,
+            0.06749392584162348
+          ],
+          "folded_position_attribute_vertices": 15200,
+          "genuinely_moved_vertices": 13300,
+          "stable_tissue_vertices": 10526,
+          "max_fold_displacement_m": 0.015979107424968313,
+          "phase_geometry": [
+            {
+              "open_fraction": 0,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3143760333660642e-08
+            },
+            {
+              "open_fraction": 0.5,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3143760333660642e-08
+            },
+            {
+              "open_fraction": 1,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3143760333660642e-08
+            }
+          ],
+          "variant": 4
+        },
+        {
+          "vertices": 23826,
+          "polygons": 23959,
+          "fan_triangles": 45429,
+          "degenerate_fan_triangles": 0,
+          "extent_m": [
+            0.1251723262413339,
+            0.11920259275878331,
+            0.06388143387735157
+          ],
+          "folded_position_attribute_vertices": 15200,
+          "genuinely_moved_vertices": 13300,
+          "stable_tissue_vertices": 10526,
+          "max_fold_displacement_m": 0.01570690154621302,
+          "phase_geometry": [
+            {
+              "open_fraction": 0,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3207615096155744e-08
+            },
+            {
+              "open_fraction": 0.5,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3207615096155744e-08
+            },
+            {
+              "open_fraction": 1,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3207615096155744e-08
+            }
+          ],
+          "variant": 5
+        },
+        {
+          "vertices": 23826,
+          "polygons": 23959,
+          "fan_triangles": 45429,
+          "degenerate_fan_triangles": 0,
+          "extent_m": [
+            0.11713888113459399,
+            0.1223295087360496,
+            0.06308279411867375
+          ],
+          "folded_position_attribute_vertices": 15200,
+          "genuinely_moved_vertices": 13300,
+          "stable_tissue_vertices": 10526,
+          "max_fold_displacement_m": 0.015572369456035873,
+          "phase_geometry": [
+            {
+              "open_fraction": 0,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3076549651450195e-08
+            },
+            {
+              "open_fraction": 0.5,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3076549651450195e-08
+            },
+            {
+              "open_fraction": 1,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3076549651450195e-08
+            }
+          ],
+          "variant": 6
+        },
+        {
+          "vertices": 23826,
+          "polygons": 23959,
+          "fan_triangles": 45429,
+          "degenerate_fan_triangles": 0,
+          "extent_m": [
+            0.11910287456097648,
+            0.11570083485525964,
+            0.06395963163847174
+          ],
+          "folded_position_attribute_vertices": 15200,
+          "genuinely_moved_vertices": 13300,
+          "stable_tissue_vertices": 10526,
+          "max_fold_displacement_m": 0.015915150275215367,
+          "phase_geometry": [
+            {
+              "open_fraction": 0,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3150985800969309e-08
+            },
+            {
+              "open_fraction": 0.5,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3150985800969309e-08
+            },
+            {
+              "open_fraction": 1,
+              "triangles": 45429,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 1.3150985800969309e-08
+            }
+          ],
+          "variant": 7
+        }
+      ],
+      "scope": "Actual pure source vertex/topology and timing geometry with restricted vector arithmetic only; native Blender modifier/shape/readback/render not run."
+    },
+    {
+      "species": "Camellia japonica L.",
+      "source_graph": {
+        "species": "Camellia japonica L.",
+        "axes": 2608,
+        "sites": 3739,
+        "flower_sites": 559,
+        "woody_leafy_spurs": 799,
+        "inner_leafy_spurs": 0,
+        "pioneer_sites": 1573,
+        "root_axes": 6,
+        "height_m": 4.8,
+        "maximum_child_base_parent_radius_ratio": 0.5566000000000001,
+        "maximum_seat_error_m": 0.0,
+        "maximum_wood_end": 322,
+        "maximum_site_birth": 325,
+        "first_leader_height_m": 0.08095316147413004,
+        "root_tips_below_soil": 6,
+        "monotone_metric_extension_and_secondary_growth": true,
+        "evergreen": true
+      },
+      "wood_skin": {
+        "integrated_axes": 109,
+        "welded_child_junctions": 108,
+        "integrated_roots": 6,
+        "integrated_primary": 17,
+        "integrated_secondary": 85,
+        "leafy_twig_axes_remaining": 2499,
+        "fallback_overlapping_collars": 0,
+        "vertices": 32169,
+        "faces": 32462,
+        "manifold_edge_count": 64629,
+        "boundary_edges": 0,
+        "orientation_errors": 0,
+        "connected_components": 1,
+        "euler_characteristic": 2
+      },
+      "minimum_adult_face_area_square_m": 5.836292921674177e-08,
+      "root_contact_states": [
+        {
+          "frame": 1,
+          "root_terminal_rings": [
+            {
+              "axis": 6,
+              "terminal_ring_top_z_m": -0.017582787973896827
+            },
+            {
+              "axis": 2,
+              "terminal_ring_top_z_m": -0.01724443082657636
+            },
+            {
+              "axis": 4,
+              "terminal_ring_top_z_m": -0.017207347793391174
+            },
+            {
+              "axis": 1,
+              "terminal_ring_top_z_m": -0.011940670403510328
+            },
+            {
+              "axis": 3,
+              "terminal_ring_top_z_m": -0.008213592826790838
+            },
+            {
+              "axis": 5,
+              "terminal_ring_top_z_m": -0.005355913729781739
+            }
+          ],
+          "whole_height_m": 0.08105067431488765
+        },
+        {
+          "frame": 85,
+          "root_terminal_rings": [
+            {
+              "axis": 6,
+              "terminal_ring_top_z_m": -0.027835314414371457
+            },
+            {
+              "axis": 2,
+              "terminal_ring_top_z_m": -0.03897553361982699
+            },
+            {
+              "axis": 4,
+              "terminal_ring_top_z_m": -0.03226172716311085
+            },
+            {
+              "axis": 1,
+              "terminal_ring_top_z_m": -0.04644832540044901
+            },
+            {
+              "axis": 3,
+              "terminal_ring_top_z_m": -0.0363853534191687
+            },
+            {
+              "axis": 5,
+              "terminal_ring_top_z_m": -0.03338285609191882
+            }
+          ],
+          "whole_height_m": 0.8847566360886605
+        },
+        {
+          "frame": 365,
+          "root_terminal_rings": [
+            {
+              "axis": 6,
+              "terminal_ring_top_z_m": -0.0693161706944772
+            },
+            {
+              "axis": 2,
+              "terminal_ring_top_z_m": -0.06934460865709424
+            },
+            {
+              "axis": 4,
+              "terminal_ring_top_z_m": -0.06937251034894508
+            },
+            {
+              "axis": 1,
+              "terminal_ring_top_z_m": -0.06945211212254954
+            },
+            {
+              "axis": 3,
+              "terminal_ring_top_z_m": -0.06924051667130776
+            },
+            {
+              "axis": 5,
+              "terminal_ring_top_z_m": -0.06941018369550844
+            }
+          ],
+          "whole_height_m": 4.920164839799434
+        },
+        {
+          "frame": 720,
+          "root_terminal_rings": [
+            {
+              "axis": 6,
+              "terminal_ring_top_z_m": -0.06850069502018362
+            },
+            {
+              "axis": 2,
+              "terminal_ring_top_z_m": -0.06853016441149663
+            },
+            {
+              "axis": 4,
+              "terminal_ring_top_z_m": -0.06855907808180838
+            },
+            {
+              "axis": 1,
+              "terminal_ring_top_z_m": -0.06864156696637258
+            },
+            {
+              "axis": 3,
+              "terminal_ring_top_z_m": -0.06842229706871271
+            },
+            {
+              "axis": 5,
+              "terminal_ring_top_z_m": -0.06859811781917974
+            }
+          ],
+          "whole_height_m": 4.920172679324686
+        }
+      ],
+      "cambial_native_shape_frames_preview": [
+        1,
+        9,
+        17,
+        25,
+        33,
+        36,
+        41,
+        49,
+        57,
+        65,
+        73,
+        81,
+        85,
+        89,
+        97,
+        105,
+        113,
+        121,
+        129,
+        137,
+        140,
+        145,
+        153,
+        161,
+        169,
+        177,
+        180,
+        185,
+        193,
+        201,
+        205,
+        209,
+        217,
+        225,
+        233,
+        241,
+        249,
+        257,
+        258,
+        263,
+        265,
+        273,
+        281,
+        289,
+        297,
+        305,
+        313,
+        321,
+        322,
+        329,
+        365,
+        407,
+        430,
+        533,
+        648,
+        720
+      ],
+      "flower_instances": 559,
+      "distinct_bloom_schedules": 54,
+      "actual_open_close_prototypes": [
+        {
+          "vertices": 5079,
+          "polygons": 5145,
+          "fan_triangles": 9550,
+          "degenerate_fan_triangles": 0,
+          "extent_m": [
+            0.09124222920003508,
+            0.0858934688887216,
+            0.029717748004119856
+          ],
+          "folded_position_attribute_vertices": 1728,
+          "genuinely_moved_vertices": 1728,
+          "stable_tissue_vertices": 3351,
+          "max_fold_displacement_m": 0.05416729677643788,
+          "phase_geometry": [
+            {
+              "open_fraction": 0,
+              "triangles": 9550,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            },
+            {
+              "open_fraction": 0.5,
+              "triangles": 9550,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            },
+            {
+              "open_fraction": 1,
+              "triangles": 9550,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "vertices": 5367,
+          "polygons": 5431,
+          "fan_triangles": 10122,
+          "degenerate_fan_triangles": 0,
+          "extent_m": [
+            0.0847102887375025,
+            0.08863448802236717,
+            0.029563097645566548
+          ],
+          "folded_position_attribute_vertices": 2016,
+          "genuinely_moved_vertices": 2016,
+          "stable_tissue_vertices": 3351,
+          "max_fold_displacement_m": 0.05400505873008698,
+          "phase_geometry": [
+            {
+              "open_fraction": 0,
+              "triangles": 10122,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            },
+            {
+              "open_fraction": 0.5,
+              "triangles": 10122,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            },
+            {
+              "open_fraction": 1,
+              "triangles": 10122,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "vertices": 5079,
+          "polygons": 5145,
+          "fan_triangles": 9550,
+          "degenerate_fan_triangles": 0,
+          "extent_m": [
+            0.08295553586533269,
+            0.07898017632670334,
+            0.03003323584560561
+          ],
+          "folded_position_attribute_vertices": 1728,
+          "genuinely_moved_vertices": 1728,
+          "stable_tissue_vertices": 3351,
+          "max_fold_displacement_m": 0.05326947942525031,
+          "phase_geometry": [
+            {
+              "open_fraction": 0,
+              "triangles": 9550,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            },
+            {
+              "open_fraction": 0.5,
+              "triangles": 9550,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            },
+            {
+              "open_fraction": 1,
+              "triangles": 9550,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            }
+          ],
+          "variant": 2
+        },
+        {
+          "vertices": 5367,
+          "polygons": 5431,
+          "fan_triangles": 10122,
+          "degenerate_fan_triangles": 0,
+          "extent_m": [
+            0.0815750278235201,
+            0.0827714571260704,
+            0.03014482963536263
+          ],
+          "folded_position_attribute_vertices": 2016,
+          "genuinely_moved_vertices": 2016,
+          "stable_tissue_vertices": 3351,
+          "max_fold_displacement_m": 0.052538656944190194,
+          "phase_geometry": [
+            {
+              "open_fraction": 0,
+              "triangles": 10122,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            },
+            {
+              "open_fraction": 0.5,
+              "triangles": 10122,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            },
+            {
+              "open_fraction": 1,
+              "triangles": 10122,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            }
+          ],
+          "variant": 3
+        },
+        {
+          "vertices": 5079,
+          "polygons": 5145,
+          "fan_triangles": 9550,
+          "degenerate_fan_triangles": 0,
+          "extent_m": [
+            0.08352204208092195,
+            0.08916776849358238,
+            0.02967383657269899
+          ],
+          "folded_position_attribute_vertices": 1728,
+          "genuinely_moved_vertices": 1728,
+          "stable_tissue_vertices": 3351,
+          "max_fold_displacement_m": 0.05388991604671242,
+          "phase_geometry": [
+            {
+              "open_fraction": 0,
+              "triangles": 9550,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            },
+            {
+              "open_fraction": 0.5,
+              "triangles": 9550,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            },
+            {
+              "open_fraction": 1,
+              "triangles": 9550,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            }
+          ],
+          "variant": 4
+        },
+        {
+          "vertices": 5367,
+          "polygons": 5431,
+          "fan_triangles": 10122,
+          "degenerate_fan_triangles": 0,
+          "extent_m": [
+            0.0828249929783865,
+            0.08731939898288918,
+            0.0296204028081749
+          ],
+          "folded_position_attribute_vertices": 2016,
+          "genuinely_moved_vertices": 2016,
+          "stable_tissue_vertices": 3351,
+          "max_fold_displacement_m": 0.05056563434310697,
+          "phase_geometry": [
+            {
+              "open_fraction": 0,
+              "triangles": 10122,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            },
+            {
+              "open_fraction": 0.5,
+              "triangles": 10122,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            },
+            {
+              "open_fraction": 1,
+              "triangles": 10122,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            }
+          ],
+          "variant": 5
+        },
+        {
+          "vertices": 5079,
+          "polygons": 5145,
+          "fan_triangles": 9550,
+          "degenerate_fan_triangles": 0,
+          "extent_m": [
+            0.08472380986488526,
+            0.08728824392524141,
+            0.030155882975685375
+          ],
+          "folded_position_attribute_vertices": 1728,
+          "genuinely_moved_vertices": 1728,
+          "stable_tissue_vertices": 3351,
+          "max_fold_displacement_m": 0.054091660149872954,
+          "phase_geometry": [
+            {
+              "open_fraction": 0,
+              "triangles": 9550,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            },
+            {
+              "open_fraction": 0.5,
+              "triangles": 9550,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            },
+            {
+              "open_fraction": 1,
+              "triangles": 9550,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            }
+          ],
+          "variant": 6
+        },
+        {
+          "vertices": 5367,
+          "polygons": 5431,
+          "fan_triangles": 10122,
+          "degenerate_fan_triangles": 0,
+          "extent_m": [
+            0.09005767857118237,
+            0.08014227523750492,
+            0.030113746349274096
+          ],
+          "folded_position_attribute_vertices": 2016,
+          "genuinely_moved_vertices": 2016,
+          "stable_tissue_vertices": 3351,
+          "max_fold_displacement_m": 0.05378143771381792,
+          "phase_geometry": [
+            {
+              "open_fraction": 0,
+              "triangles": 10122,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            },
+            {
+              "open_fraction": 0.5,
+              "triangles": 10122,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            },
+            {
+              "open_fraction": 1,
+              "triangles": 10122,
+              "zero_area_triangles": 0,
+              "min_area_square_m": 3.937499999999851e-09
+            }
+          ],
+          "variant": 7
+        }
+      ],
+      "scope": "Actual pure source vertex/topology and timing geometry with restricted vector arithmetic only; native Blender modifier/shape/readback/render not run."
+    }
+  ]
+}

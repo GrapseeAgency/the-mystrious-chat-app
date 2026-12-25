@@ -1,0 +1,86 @@
+{
+  "schema": "anuxeve.rare-trees.ginkgo.v5.continuous-cambial-source-closure",
+  "edition": "native-v5",
+  "species": "ginkgo",
+  "taxon": "Ginkgo biloba 'Autumn Gold'",
+  "folder": "autumn-gold-ginkgo-v5-cambial-crown",
+  "expected_native": "Autumn-Gold-Ginkgo-Cambial-Crown-v5.blend",
+  "prior_folder": "autumn-gold-ginkgo-v4",
+  "previous_published_clean_master_sha256": "32fb53689ea155515115936ab19ac6156122c9a748dbef430824cfdd4a83fc4c",
+  "previous_actual_autumn_proof_sha256": "1680efaeb11c3d3b58ca928c7d21eacc48d36beb153942a4af1316e9abf60d56",
+  "source_structure": {
+    "axes": 19092,
+    "welded_parent_sockets": 19091,
+    "wood_vertices": 529964,
+    "wood_faces": 572794,
+    "closed_directed_pairs": 1102756,
+    "boundary_edges": 0,
+    "connected_components": 1,
+    "euler": 2,
+    "original_leaf_records": 82374,
+    "root_axes": 7,
+    "trunk_rings": 87,
+    "trunk_sides": 42,
+    "structural_collar_min_clearance_ratio": 0.189
+  },
+  "frames": [
+    1,
+    640,
+    24
+  ],
+  "peak_autumn_frame": 572,
+  "anatomy_cameras": [
+    "Anatomy | embedded individual root buttresses",
+    "Anatomy | integrated branch union"
+  ],
+  "files": {
+    "botanical_geometry.py": {
+      "bytes": 23491,
+      "sha256": "28a00283b473f557006f3e994c641035f9fd81fb9d8f79e711765611333d0dc4"
+    },
+    "botanical_presets.py": {
+      "bytes": 5832,
+      "sha256": "5e93cdef93fb6f8a27ba070d703ded6cf38a36e5465bd84d9999993d8fef4d74"
+    },
+    "botanical_nodes.py": {
+      "bytes": 8002,
+      "sha256": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937"
+    },
+    "cambial_geometry.py": {
+      "bytes": 17913,
+      "sha256": "c60c94e35358a8b8d5da2cf6ee58672907bb214e302c9bd2efac711069f3ec67"
+    },
+    "audit_cambial_geometry.py": {
+      "bytes": 4379,
+      "sha256": "2ea2115663f6a282fb6b99f8254b828d9b99eafd6ca68bb13755d9f7579840c5"
+    },
+    "author_rare_tree.py": {
+      "bytes": 28538,
+      "sha256": "c866554681f379a3ee2332b27256295753f422b1ea44b06453c522165613eb60"
+    },
+    "reopen_rare_tree.py": {
+      "bytes": 15096,
+      "sha256": "7ff7003994c13696db4254d4f1a7d42abbd4f6aa162d7b850d24ce61fa5e3fc6"
+    },
+    "rare_tree_native_guard.py": {
+      "bytes": 16607,
+      "sha256": "f1a3777cd094003955805b47ff89b0f5ed6ca6e7d328c72fcdbf5182fa0dcb95"
+    },
+    "README.md": {
+      "bytes": 3881,
+      "sha256": "b22bff9cc24a3b667561c68e9ab87d9961ab136e0f0445e0ff168844c963f980"
+    }
+  },
+  "author_runtime": {
+    "stock_blender_version": "4.3.2",
+    "stock_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "token": "rare-ginkgo-cambial-native-no-render-v5",
+    "cpu": 2,
+    "author_as_bytes": 5368709120,
+    "author_wall_seconds": 210,
+    "reopen_as_bytes": 6442450944,
+    "reopen_wall_seconds": 135,
+    "peak_rss_stop_kib": 2424832
+  },
+  "verification": "Actual pure geometry topology, source seat identity and root/neck physical checks. Actual native author/reopen/render/zoom art and new film not yet established. All earlier native assets remain unchanged."
+}

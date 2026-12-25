@@ -1,0 +1,167 @@
+{
+  "scope": "Pure NumPy structural correction on exact original native Blender binary KeyBlock float32 coordinate arrays at eight actual source dates. Exact original key identity extraction was complete; this witness evaluates the common-date subset, not the separate full-stored-key precompute, a native Blender scene save, rendered realism, or pollen transfer.",
+  "kernel_sha256": "3912406d2b2e5060c4e4bcabcfcb1d62c250b9c3e0981550eadf49f021a8c2c4",
+  "species": [
+    {
+      "slug": "persian-silk-tree",
+      "original_binary_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+      "axes": 576,
+      "original_key_blocks": 22731,
+      "discrete_true_source_date_pose_arrays": 4608,
+      "metrics": {
+        "1": {
+          "base_diameter_mm": 5.4238,
+          "original_base_diameter_mm": 5.4238,
+          "foot_z": -0.014235,
+          "tip_z": 0.40788,
+          "max_parent_seat_gap_mm": 0,
+          "active": 6
+        },
+        "30": {
+          "base_diameter_mm": 9.4968,
+          "original_base_diameter_mm": 9.4968,
+          "foot_z": -0.01441,
+          "tip_z": 0.668124,
+          "max_parent_seat_gap_mm": 0,
+          "active": 6
+        },
+        "175": {
+          "base_diameter_mm": 52.436,
+          "original_base_diameter_mm": 52.0226,
+          "foot_z": -0.016225,
+          "tip_z": 2.036577,
+          "max_parent_seat_gap_mm": 0,
+          "active": 13
+        },
+        "380": {
+          "base_diameter_mm": 641.8996,
+          "original_base_diameter_mm": 420.5951,
+          "foot_z": -0.031901,
+          "tip_z": 3.35024,
+          "max_parent_seat_gap_mm": 0,
+          "active": 380
+        },
+        "451": {
+          "base_diameter_mm": 842.9782,
+          "original_base_diameter_mm": 552.3279,
+          "foot_z": -0.037501,
+          "tip_z": 3.350359,
+          "max_parent_seat_gap_mm": 0,
+          "active": 575
+        },
+        "534": {
+          "base_diameter_mm": 842.9819,
+          "original_base_diameter_mm": 552.3279,
+          "foot_z": -0.037501,
+          "tip_z": 3.350039,
+          "max_parent_seat_gap_mm": 0,
+          "active": 575
+        },
+        "738": {
+          "base_diameter_mm": 842.9825,
+          "original_base_diameter_mm": 552.3279,
+          "foot_z": -0.037501,
+          "tip_z": 3.349886,
+          "max_parent_seat_gap_mm": 0,
+          "active": 575
+        },
+        "822": {
+          "base_diameter_mm": 842.9769,
+          "original_base_diameter_mm": 552.3279,
+          "foot_z": -0.037501,
+          "tip_z": 3.350457,
+          "max_parent_seat_gap_mm": 0,
+          "active": 575
+        }
+      },
+      "root_middle_exposed": 6,
+      "root_tips_buried": 6,
+      "maximum_parent_surface_gap_m": 0,
+      "maximum_primary_displacement_m": 0.27865031341218316,
+      "maximum_child_parent_radius_ratio": 0.8333853760969583,
+      "elapsed_s": 34.98,
+      "date_gate_passed": true
+    },
+    {
+      "slug": "cerrado-jacaranda-study",
+      "original_binary_sha256": "99de668b649a7b37f149dc301c6acaae73b92b2a52477fc4821f5ce01a94afa7",
+      "axes": 802,
+      "original_key_blocks": 31427,
+      "discrete_true_source_date_pose_arrays": 6416,
+      "metrics": {
+        "1": {
+          "base_diameter_mm": 4.7114,
+          "original_base_diameter_mm": 4.7114,
+          "foot_z": -0.014203,
+          "tip_z": 0.440757,
+          "max_parent_seat_gap_mm": 0,
+          "active": 6
+        },
+        "30": {
+          "base_diameter_mm": 8.2493,
+          "original_base_diameter_mm": 8.2493,
+          "foot_z": -0.014355,
+          "tip_z": 0.721996,
+          "max_parent_seat_gap_mm": 0,
+          "active": 6
+        },
+        "175": {
+          "base_diameter_mm": 45.3813,
+          "original_base_diameter_mm": 45.1891,
+          "foot_z": -0.015931,
+          "tip_z": 2.200805,
+          "max_parent_seat_gap_mm": 0,
+          "active": 13
+        },
+        "380": {
+          "base_diameter_mm": 557.3155,
+          "original_base_diameter_mm": 365.3475,
+          "foot_z": -0.029546,
+          "tip_z": 3.619694,
+          "max_parent_seat_gap_mm": 0,
+          "active": 496
+        },
+        "451": {
+          "base_diameter_mm": 731.9126,
+          "original_base_diameter_mm": 479.7764,
+          "foot_z": -0.03441,
+          "tip_z": 3.619649,
+          "max_parent_seat_gap_mm": 0,
+          "active": 801
+        },
+        "510": {
+          "base_diameter_mm": 731.919,
+          "original_base_diameter_mm": 479.7764,
+          "foot_z": -0.03441,
+          "tip_z": 3.619502,
+          "max_parent_seat_gap_mm": 0,
+          "active": 801
+        },
+        "774": {
+          "base_diameter_mm": 731.9151,
+          "original_base_diameter_mm": 479.7763,
+          "foot_z": -0.03441,
+          "tip_z": 3.620483,
+          "max_parent_seat_gap_mm": 0,
+          "active": 801
+        },
+        "822": {
+          "base_diameter_mm": 731.9135,
+          "original_base_diameter_mm": 479.7763,
+          "foot_z": -0.03441,
+          "tip_z": 3.6195,
+          "max_parent_seat_gap_mm": 0,
+          "active": 801
+        }
+      },
+      "root_middle_exposed": 6,
+      "root_tips_buried": 6,
+      "maximum_parent_surface_gap_m": 0,
+      "maximum_primary_displacement_m": 0.17625629975601473,
+      "maximum_child_parent_radius_ratio": 0.8349662538498219,
+      "elapsed_s": 50.8,
+      "date_gate_passed": true,
+      "identity": "Provisional Jacaranda cuspidifolia interpretation; photograph taxon not certified."
+    }
+  ]
+}

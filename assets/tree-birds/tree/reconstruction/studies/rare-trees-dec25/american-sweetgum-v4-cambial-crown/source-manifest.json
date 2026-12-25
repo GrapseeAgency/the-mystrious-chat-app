@@ -1,0 +1,86 @@
+{
+  "schema": "anuxeve.rare-trees.sweetgum.v4.continuous-cambial-source-closure",
+  "edition": "native-v4",
+  "species": "sweetgum",
+  "taxon": "Liquidambar styraciflua",
+  "folder": "american-sweetgum-v4-cambial-crown",
+  "expected_native": "American-Sweetgum-Cambial-Crown-v4.blend",
+  "prior_folder": "american-sweetgum-v3",
+  "previous_published_clean_master_sha256": "e94e70db790881a9f11fdbbaf236f1853e7a4af7a0a0e0569d870332d6a36e99",
+  "previous_actual_autumn_proof_sha256": "7e83d767ce2e0380f1b29cd6e5067713e221f82e93e70948ca97a83e1e173e8b",
+  "source_structure": {
+    "axes": 5865,
+    "welded_parent_sockets": 5864,
+    "wood_vertices": 290447,
+    "wood_faces": 308379,
+    "closed_directed_pairs": 598824,
+    "boundary_edges": 0,
+    "connected_components": 1,
+    "euler": 2,
+    "original_leaf_records": 49737,
+    "root_axes": 7,
+    "trunk_rings": 87,
+    "trunk_sides": 42,
+    "structural_collar_min_clearance_ratio": 0.193
+  },
+  "frames": [
+    1,
+    640,
+    24
+  ],
+  "peak_autumn_frame": 566,
+  "anatomy_cameras": [
+    "Anatomy | embedded individual root buttresses",
+    "Anatomy | integrated branch union"
+  ],
+  "files": {
+    "botanical_geometry.py": {
+      "bytes": 19121,
+      "sha256": "f8a2cccd8f3057bb600c48934014ccfccf306254149ea4a5575ce2bb68e58dcf"
+    },
+    "botanical_presets.py": {
+      "bytes": 5283,
+      "sha256": "857d9d0ba8be609e428f0e7b53b145c8c76be55ffea6fd9bd1e078d9d45e2748"
+    },
+    "botanical_nodes.py": {
+      "bytes": 8002,
+      "sha256": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937"
+    },
+    "cambial_geometry.py": {
+      "bytes": 17913,
+      "sha256": "c60c94e35358a8b8d5da2cf6ee58672907bb214e302c9bd2efac711069f3ec67"
+    },
+    "audit_cambial_geometry.py": {
+      "bytes": 4379,
+      "sha256": "2ea2115663f6a282fb6b99f8254b828d9b99eafd6ca68bb13755d9f7579840c5"
+    },
+    "author_rare_tree.py": {
+      "bytes": 27955,
+      "sha256": "59ad1e8897685c020f8b39c54d7f86feae2d74509f81fd1c18c6961aa36a25d5"
+    },
+    "reopen_rare_tree.py": {
+      "bytes": 14248,
+      "sha256": "efeca5bd74e32693407d907b971d8a81a8a78c7ef87069489508a37f8ef82695"
+    },
+    "rare_tree_native_guard.py": {
+      "bytes": 16614,
+      "sha256": "47a241d21c7a787fae42c20b181927e33dce981403587a825b7aff8631937bb2"
+    },
+    "README.md": {
+      "bytes": 3915,
+      "sha256": "68c05e22b9d4a0c2f44f03caf9de8892f0419b3597c0f9eaaaa607ee6ab5d6a7"
+    }
+  },
+  "author_runtime": {
+    "stock_blender_version": "4.3.2",
+    "stock_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "token": "rare-sweetgum-cambial-native-no-render-v4",
+    "cpu": 2,
+    "author_as_bytes": 5368709120,
+    "author_wall_seconds": 210,
+    "reopen_as_bytes": 6442450944,
+    "reopen_wall_seconds": 135,
+    "peak_rss_stop_kib": 2424832
+  },
+  "verification": "Actual pure geometry topology, source seat identity and root/neck physical checks. Actual native author/reopen/render/zoom art and new film not yet established. All earlier native assets remain unchanged."
+}
