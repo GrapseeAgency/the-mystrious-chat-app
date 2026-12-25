@@ -1,0 +1,2738 @@
+{
+  "scope": "Source-only census. Actual Blender evaluation and geometry equality must be checked during a separately authorized distinct native candidate. No native render or measured RSS reduction.",
+  "frame": 365,
+  "flower_sites": 524,
+  "visible": 186,
+  "hidden": 338,
+  "exact_source_mesh_fraction_groups": 90,
+  "source_visible_groups": 82,
+  "no_open_fraction_quantization": true,
+  "groups": [
+    {
+      "mesh_variant": 0,
+      "source_fraction_float32_hex": "00000000",
+      "sites": [
+        {
+          "site": 44,
+          "source_visible": false
+        },
+        {
+          "site": 101,
+          "source_visible": false
+        },
+        {
+          "site": 292,
+          "source_visible": false
+        },
+        {
+          "site": 398,
+          "source_visible": false
+        },
+        {
+          "site": 401,
+          "source_visible": false
+        },
+        {
+          "site": 443,
+          "source_visible": false
+        },
+        {
+          "site": 595,
+          "source_visible": false
+        },
+        {
+          "site": 658,
+          "source_visible": false
+        },
+        {
+          "site": 665,
+          "source_visible": false
+        },
+        {
+          "site": 678,
+          "source_visible": false
+        },
+        {
+          "site": 692,
+          "source_visible": false
+        },
+        {
+          "site": 727,
+          "source_visible": false
+        },
+        {
+          "site": 753,
+          "source_visible": false
+        },
+        {
+          "site": 798,
+          "source_visible": false
+        },
+        {
+          "site": 807,
+          "source_visible": false
+        },
+        {
+          "site": 927,
+          "source_visible": false
+        },
+        {
+          "site": 1129,
+          "source_visible": false
+        },
+        {
+          "site": 1204,
+          "source_visible": false
+        },
+        {
+          "site": 1277,
+          "source_visible": false
+        },
+        {
+          "site": 1332,
+          "source_visible": false
+        },
+        {
+          "site": 1430,
+          "source_visible": false
+        },
+        {
+          "site": 1439,
+          "source_visible": false
+        },
+        {
+          "site": 1495,
+          "source_visible": false
+        },
+        {
+          "site": 1683,
+          "source_visible": false
+        },
+        {
+          "site": 1690,
+          "source_visible": false
+        },
+        {
+          "site": 1739,
+          "source_visible": false
+        },
+        {
+          "site": 1765,
+          "source_visible": false
+        },
+        {
+          "site": 1798,
+          "source_visible": false
+        },
+        {
+          "site": 1801,
+          "source_visible": false
+        },
+        {
+          "site": 1851,
+          "source_visible": false
+        },
+        {
+          "site": 1904,
+          "source_visible": false
+        },
+        {
+          "site": 1929,
+          "source_visible": false
+        },
+        {
+          "site": 1931,
+          "source_visible": false
+        },
+        {
+          "site": 1978,
+          "source_visible": false
+        },
+        {
+          "site": 2064,
+          "source_visible": false
+        },
+        {
+          "site": 2069,
+          "source_visible": false
+        },
+        {
+          "site": 2143,
+          "source_visible": false
+        },
+        {
+          "site": 2182,
+          "source_visible": false
+        },
+        {
+          "site": 2214,
+          "source_visible": false
+        },
+        {
+          "site": 2220,
+          "source_visible": false
+        },
+        {
+          "site": 4055,
+          "source_visible": false
+        },
+        {
+          "site": 4441,
+          "source_visible": false
+        },
+        {
+          "site": 4567,
+          "source_visible": false
+        }
+      ],
+      "visible_instances": 0
+    },
+    {
+      "mesh_variant": 0,
+      "source_fraction_float32_hex": "0b318f3e",
+      "sites": [
+        {
+          "site": 1521,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 0,
+      "source_fraction_float32_hex": "0c3c773e",
+      "sites": [
+        {
+          "site": 71,
+          "source_visible": true
+        },
+        {
+          "site": 484,
+          "source_visible": true
+        },
+        {
+          "site": 3933,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 0,
+      "source_fraction_float32_hex": "32c9483e",
+      "sites": [
+        {
+          "site": 430,
+          "source_visible": true
+        },
+        {
+          "site": 863,
+          "source_visible": true
+        },
+        {
+          "site": 2158,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 0,
+      "source_fraction_float32_hex": "713d8a3e",
+      "sites": [
+        {
+          "site": 1994,
+          "source_visible": true
+        },
+        {
+          "site": 2043,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 0,
+      "source_fraction_float32_hex": "84d8993d",
+      "sites": [
+        {
+          "site": 851,
+          "source_visible": true
+        },
+        {
+          "site": 1029,
+          "source_visible": true
+        },
+        {
+          "site": 1442,
+          "source_visible": true
+        },
+        {
+          "site": 1854,
+          "source_visible": true
+        },
+        {
+          "site": 2285,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 5
+    },
+    {
+      "mesh_variant": 0,
+      "source_fraction_float32_hex": "8fc2753d",
+      "sites": [
+        {
+          "site": 439,
+          "source_visible": true
+        },
+        {
+          "site": 1022,
+          "source_visible": true
+        },
+        {
+          "site": 1502,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 0,
+      "source_fraction_float32_hex": "9f02603e",
+      "sites": [
+        {
+          "site": 335,
+          "source_visible": true
+        },
+        {
+          "site": 698,
+          "source_visible": true
+        },
+        {
+          "site": 1148,
+          "source_visible": true
+        },
+        {
+          "site": 1173,
+          "source_visible": true
+        },
+        {
+          "site": 2173,
+          "source_visible": true
+        },
+        {
+          "site": 4066,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 6
+    },
+    {
+      "mesh_variant": 0,
+      "source_fraction_float32_hex": "bada0a3e",
+      "sites": [
+        {
+          "site": 379,
+          "source_visible": true
+        },
+        {
+          "site": 787,
+          "source_visible": true
+        },
+        {
+          "site": 1211,
+          "source_visible": true
+        },
+        {
+          "site": 1548,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 4
+    },
+    {
+      "mesh_variant": 0,
+      "source_fraction_float32_hex": "bd3a873e",
+      "sites": [
+        {
+          "site": 501,
+          "source_visible": true
+        },
+        {
+          "site": 1065,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 0,
+      "source_fraction_float32_hex": "c0cfb83d",
+      "sites": [
+        {
+          "site": 1478,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 0,
+      "source_fraction_float32_hex": "f6d1293e",
+      "sites": [
+        {
+          "site": 764,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 0,
+      "source_fraction_float32_hex": "fcc6d73d",
+      "sites": [
+        {
+          "site": 990,
+          "source_visible": true
+        },
+        {
+          "site": 1302,
+          "source_visible": true
+        },
+        {
+          "site": 1549,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 1,
+      "source_fraction_float32_hex": "00000000",
+      "sites": [
+        {
+          "site": 39,
+          "source_visible": false
+        },
+        {
+          "site": 175,
+          "source_visible": false
+        },
+        {
+          "site": 222,
+          "source_visible": false
+        },
+        {
+          "site": 261,
+          "source_visible": false
+        },
+        {
+          "site": 299,
+          "source_visible": false
+        },
+        {
+          "site": 365,
+          "source_visible": false
+        },
+        {
+          "site": 371,
+          "source_visible": false
+        },
+        {
+          "site": 392,
+          "source_visible": false
+        },
+        {
+          "site": 588,
+          "source_visible": false
+        },
+        {
+          "site": 602,
+          "source_visible": false
+        },
+        {
+          "site": 733,
+          "source_visible": false
+        },
+        {
+          "site": 773,
+          "source_visible": false
+        },
+        {
+          "site": 806,
+          "source_visible": false
+        },
+        {
+          "site": 824,
+          "source_visible": false
+        },
+        {
+          "site": 849,
+          "source_visible": false
+        },
+        {
+          "site": 861,
+          "source_visible": false
+        },
+        {
+          "site": 879,
+          "source_visible": false
+        },
+        {
+          "site": 913,
+          "source_visible": false
+        },
+        {
+          "site": 923,
+          "source_visible": false
+        },
+        {
+          "site": 939,
+          "source_visible": false
+        },
+        {
+          "site": 953,
+          "source_visible": false
+        },
+        {
+          "site": 995,
+          "source_visible": false
+        },
+        {
+          "site": 1006,
+          "source_visible": false
+        },
+        {
+          "site": 1009,
+          "source_visible": false
+        },
+        {
+          "site": 1013,
+          "source_visible": false
+        },
+        {
+          "site": 1181,
+          "source_visible": false
+        },
+        {
+          "site": 1185,
+          "source_visible": false
+        },
+        {
+          "site": 1199,
+          "source_visible": false
+        },
+        {
+          "site": 1243,
+          "source_visible": false
+        },
+        {
+          "site": 1389,
+          "source_visible": false
+        },
+        {
+          "site": 1416,
+          "source_visible": false
+        },
+        {
+          "site": 1636,
+          "source_visible": false
+        },
+        {
+          "site": 1675,
+          "source_visible": false
+        },
+        {
+          "site": 1681,
+          "source_visible": false
+        },
+        {
+          "site": 1696,
+          "source_visible": false
+        },
+        {
+          "site": 1699,
+          "source_visible": false
+        },
+        {
+          "site": 1702,
+          "source_visible": false
+        },
+        {
+          "site": 1833,
+          "source_visible": false
+        },
+        {
+          "site": 1848,
+          "source_visible": false
+        },
+        {
+          "site": 1902,
+          "source_visible": false
+        },
+        {
+          "site": 2003,
+          "source_visible": false
+        },
+        {
+          "site": 2047,
+          "source_visible": false
+        },
+        {
+          "site": 2100,
+          "source_visible": false
+        },
+        {
+          "site": 2107,
+          "source_visible": false
+        },
+        {
+          "site": 2146,
+          "source_visible": false
+        },
+        {
+          "site": 2176,
+          "source_visible": false
+        }
+      ],
+      "visible_instances": 0
+    },
+    {
+      "mesh_variant": 1,
+      "source_fraction_float32_hex": "0b318f3e",
+      "sites": [
+        {
+          "site": 507,
+          "source_visible": true
+        },
+        {
+          "site": 761,
+          "source_visible": true
+        },
+        {
+          "site": 2080,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 1,
+      "source_fraction_float32_hex": "0c3c773e",
+      "sites": [
+        {
+          "site": 1254,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 1,
+      "source_fraction_float32_hex": "32c9483e",
+      "sites": [
+        {
+          "site": 194,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 1,
+      "source_fraction_float32_hex": "713d8a3e",
+      "sites": [
+        {
+          "site": 150,
+          "source_visible": true
+        },
+        {
+          "site": 559,
+          "source_visible": true
+        },
+        {
+          "site": 1334,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 1,
+      "source_fraction_float32_hex": "84d8993d",
+      "sites": [
+        {
+          "site": 912,
+          "source_visible": true
+        },
+        {
+          "site": 1055,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 1,
+      "source_fraction_float32_hex": "9f02603e",
+      "sites": [
+        {
+          "site": 366,
+          "source_visible": true
+        },
+        {
+          "site": 1054,
+          "source_visible": true
+        },
+        {
+          "site": 1142,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 1,
+      "source_fraction_float32_hex": "bada0a3e",
+      "sites": [
+        {
+          "site": 2019,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 1,
+      "source_fraction_float32_hex": "bd3a873e",
+      "sites": [
+        {
+          "site": 18,
+          "source_visible": true
+        },
+        {
+          "site": 975,
+          "source_visible": true
+        },
+        {
+          "site": 2216,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 1,
+      "source_fraction_float32_hex": "c0cfb83d",
+      "sites": [
+        {
+          "site": 799,
+          "source_visible": true
+        },
+        {
+          "site": 1597,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 1,
+      "source_fraction_float32_hex": "f6d1293e",
+      "sites": [
+        {
+          "site": 1344,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 1,
+      "source_fraction_float32_hex": "fcc6d73d",
+      "sites": [
+        {
+          "site": 1473,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 2,
+      "source_fraction_float32_hex": "00000000",
+      "sites": [
+        {
+          "site": 86,
+          "source_visible": false
+        },
+        {
+          "site": 355,
+          "source_visible": false
+        },
+        {
+          "site": 412,
+          "source_visible": false
+        },
+        {
+          "site": 426,
+          "source_visible": false
+        },
+        {
+          "site": 450,
+          "source_visible": false
+        },
+        {
+          "site": 592,
+          "source_visible": false
+        },
+        {
+          "site": 655,
+          "source_visible": false
+        },
+        {
+          "site": 700,
+          "source_visible": false
+        },
+        {
+          "site": 767,
+          "source_visible": false
+        },
+        {
+          "site": 886,
+          "source_visible": false
+        },
+        {
+          "site": 937,
+          "source_visible": false
+        },
+        {
+          "site": 1071,
+          "source_visible": false
+        },
+        {
+          "site": 1116,
+          "source_visible": false
+        },
+        {
+          "site": 1174,
+          "source_visible": false
+        },
+        {
+          "site": 1182,
+          "source_visible": false
+        },
+        {
+          "site": 1255,
+          "source_visible": false
+        },
+        {
+          "site": 1261,
+          "source_visible": false
+        },
+        {
+          "site": 1362,
+          "source_visible": false
+        },
+        {
+          "site": 1441,
+          "source_visible": false
+        },
+        {
+          "site": 1532,
+          "source_visible": false
+        },
+        {
+          "site": 1579,
+          "source_visible": false
+        },
+        {
+          "site": 1646,
+          "source_visible": false
+        },
+        {
+          "site": 1665,
+          "source_visible": false
+        },
+        {
+          "site": 1774,
+          "source_visible": false
+        },
+        {
+          "site": 1785,
+          "source_visible": false
+        },
+        {
+          "site": 2044,
+          "source_visible": false
+        },
+        {
+          "site": 2062,
+          "source_visible": false
+        },
+        {
+          "site": 2140,
+          "source_visible": false
+        },
+        {
+          "site": 2149,
+          "source_visible": false
+        },
+        {
+          "site": 2191,
+          "source_visible": false
+        },
+        {
+          "site": 2246,
+          "source_visible": false
+        },
+        {
+          "site": 2272,
+          "source_visible": false
+        },
+        {
+          "site": 4168,
+          "source_visible": false
+        },
+        {
+          "site": 4495,
+          "source_visible": false
+        },
+        {
+          "site": 4590,
+          "source_visible": false
+        }
+      ],
+      "visible_instances": 0
+    },
+    {
+      "mesh_variant": 2,
+      "source_fraction_float32_hex": "0c3c773e",
+      "sites": [
+        {
+          "site": 387,
+          "source_visible": true
+        },
+        {
+          "site": 2240,
+          "source_visible": true
+        },
+        {
+          "site": 4187,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 2,
+      "source_fraction_float32_hex": "32c9483e",
+      "sites": [
+        {
+          "site": 306,
+          "source_visible": true
+        },
+        {
+          "site": 327,
+          "source_visible": true
+        },
+        {
+          "site": 1237,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 2,
+      "source_fraction_float32_hex": "713d8a3e",
+      "sites": [
+        {
+          "site": 1225,
+          "source_visible": true
+        },
+        {
+          "site": 1607,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 2,
+      "source_fraction_float32_hex": "84d8993d",
+      "sites": [
+        {
+          "site": 1423,
+          "source_visible": true
+        },
+        {
+          "site": 1566,
+          "source_visible": true
+        },
+        {
+          "site": 1595,
+          "source_visible": true
+        },
+        {
+          "site": 1706,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 4
+    },
+    {
+      "mesh_variant": 2,
+      "source_fraction_float32_hex": "8fc2753d",
+      "sites": [
+        {
+          "site": 1003,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 2,
+      "source_fraction_float32_hex": "9f02603e",
+      "sites": [
+        {
+          "site": 227,
+          "source_visible": true
+        },
+        {
+          "site": 260,
+          "source_visible": true
+        },
+        {
+          "site": 487,
+          "source_visible": true
+        },
+        {
+          "site": 718,
+          "source_visible": true
+        },
+        {
+          "site": 2099,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 5
+    },
+    {
+      "mesh_variant": 2,
+      "source_fraction_float32_hex": "bada0a3e",
+      "sites": [
+        {
+          "site": 2016,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 2,
+      "source_fraction_float32_hex": "bd3a873e",
+      "sites": [
+        {
+          "site": 1262,
+          "source_visible": true
+        },
+        {
+          "site": 1974,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 2,
+      "source_fraction_float32_hex": "c0cfb83d",
+      "sites": [
+        {
+          "site": 785,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 2,
+      "source_fraction_float32_hex": "f6d1293e",
+      "sites": [
+        {
+          "site": 253,
+          "source_visible": true
+        },
+        {
+          "site": 722,
+          "source_visible": true
+        },
+        {
+          "site": 829,
+          "source_visible": true
+        },
+        {
+          "site": 1404,
+          "source_visible": true
+        },
+        {
+          "site": 1828,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 5
+    },
+    {
+      "mesh_variant": 2,
+      "source_fraction_float32_hex": "fcc6d73d",
+      "sites": [
+        {
+          "site": 497,
+          "source_visible": true
+        },
+        {
+          "site": 2049,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 3,
+      "source_fraction_float32_hex": "00000000",
+      "sites": [
+        {
+          "site": 58,
+          "source_visible": false
+        },
+        {
+          "site": 95,
+          "source_visible": false
+        },
+        {
+          "site": 119,
+          "source_visible": false
+        },
+        {
+          "site": 123,
+          "source_visible": false
+        },
+        {
+          "site": 157,
+          "source_visible": false
+        },
+        {
+          "site": 287,
+          "source_visible": false
+        },
+        {
+          "site": 297,
+          "source_visible": false
+        },
+        {
+          "site": 330,
+          "source_visible": false
+        },
+        {
+          "site": 347,
+          "source_visible": false
+        },
+        {
+          "site": 349,
+          "source_visible": false
+        },
+        {
+          "site": 531,
+          "source_visible": false
+        },
+        {
+          "site": 546,
+          "source_visible": false
+        },
+        {
+          "site": 608,
+          "source_visible": false
+        },
+        {
+          "site": 741,
+          "source_visible": false
+        },
+        {
+          "site": 792,
+          "source_visible": false
+        },
+        {
+          "site": 832,
+          "source_visible": false
+        },
+        {
+          "site": 981,
+          "source_visible": false
+        },
+        {
+          "site": 982,
+          "source_visible": false
+        },
+        {
+          "site": 1028,
+          "source_visible": false
+        },
+        {
+          "site": 1136,
+          "source_visible": false
+        },
+        {
+          "site": 1175,
+          "source_visible": false
+        },
+        {
+          "site": 1194,
+          "source_visible": false
+        },
+        {
+          "site": 1464,
+          "source_visible": false
+        },
+        {
+          "site": 1531,
+          "source_visible": false
+        },
+        {
+          "site": 1715,
+          "source_visible": false
+        },
+        {
+          "site": 1720,
+          "source_visible": false
+        },
+        {
+          "site": 1724,
+          "source_visible": false
+        },
+        {
+          "site": 1731,
+          "source_visible": false
+        },
+        {
+          "site": 1732,
+          "source_visible": false
+        },
+        {
+          "site": 1762,
+          "source_visible": false
+        },
+        {
+          "site": 1783,
+          "source_visible": false
+        },
+        {
+          "site": 1811,
+          "source_visible": false
+        },
+        {
+          "site": 1820,
+          "source_visible": false
+        },
+        {
+          "site": 1845,
+          "source_visible": false
+        },
+        {
+          "site": 1988,
+          "source_visible": false
+        },
+        {
+          "site": 2024,
+          "source_visible": false
+        },
+        {
+          "site": 2052,
+          "source_visible": false
+        },
+        {
+          "site": 2055,
+          "source_visible": false
+        },
+        {
+          "site": 2127,
+          "source_visible": false
+        },
+        {
+          "site": 2241,
+          "source_visible": false
+        },
+        {
+          "site": 3996,
+          "source_visible": false
+        },
+        {
+          "site": 4311,
+          "source_visible": false
+        }
+      ],
+      "visible_instances": 0
+    },
+    {
+      "mesh_variant": 3,
+      "source_fraction_float32_hex": "0b318f3e",
+      "sites": [
+        {
+          "site": 1466,
+          "source_visible": true
+        },
+        {
+          "site": 2165,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 3,
+      "source_fraction_float32_hex": "0c3c773e",
+      "sites": [
+        {
+          "site": 1641,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 3,
+      "source_fraction_float32_hex": "713d8a3e",
+      "sites": [
+        {
+          "site": 1998,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 3,
+      "source_fraction_float32_hex": "8fc2753d",
+      "sites": [
+        {
+          "site": 27,
+          "source_visible": true
+        },
+        {
+          "site": 1149,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 3,
+      "source_fraction_float32_hex": "bd3a873e",
+      "sites": [
+        {
+          "site": 520,
+          "source_visible": true
+        },
+        {
+          "site": 1278,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 3,
+      "source_fraction_float32_hex": "c0cfb83d",
+      "sites": [
+        {
+          "site": 38,
+          "source_visible": true
+        },
+        {
+          "site": 200,
+          "source_visible": true
+        },
+        {
+          "site": 988,
+          "source_visible": true
+        },
+        {
+          "site": 1619,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 4
+    },
+    {
+      "mesh_variant": 3,
+      "source_fraction_float32_hex": "f6d1293e",
+      "sites": [
+        {
+          "site": 1091,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 3,
+      "source_fraction_float32_hex": "fcc6d73d",
+      "sites": [
+        {
+          "site": 1898,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 4,
+      "source_fraction_float32_hex": "00000000",
+      "sites": [
+        {
+          "site": 52,
+          "source_visible": false
+        },
+        {
+          "site": 92,
+          "source_visible": false
+        },
+        {
+          "site": 133,
+          "source_visible": false
+        },
+        {
+          "site": 140,
+          "source_visible": false
+        },
+        {
+          "site": 172,
+          "source_visible": false
+        },
+        {
+          "site": 220,
+          "source_visible": false
+        },
+        {
+          "site": 251,
+          "source_visible": false
+        },
+        {
+          "site": 318,
+          "source_visible": false
+        },
+        {
+          "site": 451,
+          "source_visible": false
+        },
+        {
+          "site": 454,
+          "source_visible": false
+        },
+        {
+          "site": 463,
+          "source_visible": false
+        },
+        {
+          "site": 476,
+          "source_visible": false
+        },
+        {
+          "site": 525,
+          "source_visible": false
+        },
+        {
+          "site": 594,
+          "source_visible": false
+        },
+        {
+          "site": 597,
+          "source_visible": false
+        },
+        {
+          "site": 672,
+          "source_visible": false
+        },
+        {
+          "site": 895,
+          "source_visible": false
+        },
+        {
+          "site": 907,
+          "source_visible": false
+        },
+        {
+          "site": 922,
+          "source_visible": false
+        },
+        {
+          "site": 938,
+          "source_visible": false
+        },
+        {
+          "site": 1008,
+          "source_visible": false
+        },
+        {
+          "site": 1021,
+          "source_visible": false
+        },
+        {
+          "site": 1023,
+          "source_visible": false
+        },
+        {
+          "site": 1072,
+          "source_visible": false
+        },
+        {
+          "site": 1077,
+          "source_visible": false
+        },
+        {
+          "site": 1098,
+          "source_visible": false
+        },
+        {
+          "site": 1104,
+          "source_visible": false
+        },
+        {
+          "site": 1340,
+          "source_visible": false
+        },
+        {
+          "site": 1345,
+          "source_visible": false
+        },
+        {
+          "site": 1388,
+          "source_visible": false
+        },
+        {
+          "site": 1436,
+          "source_visible": false
+        },
+        {
+          "site": 1452,
+          "source_visible": false
+        },
+        {
+          "site": 1453,
+          "source_visible": false
+        },
+        {
+          "site": 1520,
+          "source_visible": false
+        },
+        {
+          "site": 1543,
+          "source_visible": false
+        },
+        {
+          "site": 1581,
+          "source_visible": false
+        },
+        {
+          "site": 1638,
+          "source_visible": false
+        },
+        {
+          "site": 1693,
+          "source_visible": false
+        },
+        {
+          "site": 1700,
+          "source_visible": false
+        },
+        {
+          "site": 1763,
+          "source_visible": false
+        },
+        {
+          "site": 1768,
+          "source_visible": false
+        },
+        {
+          "site": 1796,
+          "source_visible": false
+        },
+        {
+          "site": 1949,
+          "source_visible": false
+        },
+        {
+          "site": 2040,
+          "source_visible": false
+        },
+        {
+          "site": 2076,
+          "source_visible": false
+        },
+        {
+          "site": 2095,
+          "source_visible": false
+        },
+        {
+          "site": 2177,
+          "source_visible": false
+        },
+        {
+          "site": 2196,
+          "source_visible": false
+        },
+        {
+          "site": 2204,
+          "source_visible": false
+        },
+        {
+          "site": 2217,
+          "source_visible": false
+        },
+        {
+          "site": 2235,
+          "source_visible": false
+        },
+        {
+          "site": 2266,
+          "source_visible": false
+        },
+        {
+          "site": 2273,
+          "source_visible": false
+        },
+        {
+          "site": 4603,
+          "source_visible": false
+        }
+      ],
+      "visible_instances": 0
+    },
+    {
+      "mesh_variant": 4,
+      "source_fraction_float32_hex": "0b318f3e",
+      "sites": [
+        {
+          "site": 1467,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 4,
+      "source_fraction_float32_hex": "0c3c773e",
+      "sites": [
+        {
+          "site": 616,
+          "source_visible": true
+        },
+        {
+          "site": 1151,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 4,
+      "source_fraction_float32_hex": "32c9483e",
+      "sites": [
+        {
+          "site": 448,
+          "source_visible": true
+        },
+        {
+          "site": 1307,
+          "source_visible": true
+        },
+        {
+          "site": 1632,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 4,
+      "source_fraction_float32_hex": "84d8993d",
+      "sites": [
+        {
+          "site": 393,
+          "source_visible": true
+        },
+        {
+          "site": 1078,
+          "source_visible": true
+        },
+        {
+          "site": 1410,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 4,
+      "source_fraction_float32_hex": "8fc2753d",
+      "sites": [
+        {
+          "site": 474,
+          "source_visible": true
+        },
+        {
+          "site": 928,
+          "source_visible": true
+        },
+        {
+          "site": 1663,
+          "source_visible": true
+        },
+        {
+          "site": 2068,
+          "source_visible": true
+        },
+        {
+          "site": 2113,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 5
+    },
+    {
+      "mesh_variant": 4,
+      "source_fraction_float32_hex": "9f02603e",
+      "sites": [
+        {
+          "site": 485,
+          "source_visible": true
+        },
+        {
+          "site": 569,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 4,
+      "source_fraction_float32_hex": "bada0a3e",
+      "sites": [
+        {
+          "site": 679,
+          "source_visible": true
+        },
+        {
+          "site": 1161,
+          "source_visible": true
+        },
+        {
+          "site": 1751,
+          "source_visible": true
+        },
+        {
+          "site": 3939,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 4
+    },
+    {
+      "mesh_variant": 4,
+      "source_fraction_float32_hex": "bd3a873e",
+      "sites": [
+        {
+          "site": 107,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 4,
+      "source_fraction_float32_hex": "c0cfb83d",
+      "sites": [
+        {
+          "site": 120,
+          "source_visible": true
+        },
+        {
+          "site": 1313,
+          "source_visible": true
+        },
+        {
+          "site": 1350,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 4,
+      "source_fraction_float32_hex": "f6d1293e",
+      "sites": [
+        {
+          "site": 271,
+          "source_visible": true
+        },
+        {
+          "site": 813,
+          "source_visible": true
+        },
+        {
+          "site": 1497,
+          "source_visible": true
+        },
+        {
+          "site": 1892,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 4
+    },
+    {
+      "mesh_variant": 5,
+      "source_fraction_float32_hex": "00000000",
+      "sites": [
+        {
+          "site": 5,
+          "source_visible": false
+        },
+        {
+          "site": 56,
+          "source_visible": false
+        },
+        {
+          "site": 138,
+          "source_visible": false
+        },
+        {
+          "site": 228,
+          "source_visible": false
+        },
+        {
+          "site": 244,
+          "source_visible": false
+        },
+        {
+          "site": 259,
+          "source_visible": false
+        },
+        {
+          "site": 286,
+          "source_visible": false
+        },
+        {
+          "site": 367,
+          "source_visible": false
+        },
+        {
+          "site": 438,
+          "source_visible": false
+        },
+        {
+          "site": 506,
+          "source_visible": false
+        },
+        {
+          "site": 521,
+          "source_visible": false
+        },
+        {
+          "site": 534,
+          "source_visible": false
+        },
+        {
+          "site": 646,
+          "source_visible": false
+        },
+        {
+          "site": 759,
+          "source_visible": false
+        },
+        {
+          "site": 870,
+          "source_visible": false
+        },
+        {
+          "site": 909,
+          "source_visible": false
+        },
+        {
+          "site": 919,
+          "source_visible": false
+        },
+        {
+          "site": 976,
+          "source_visible": false
+        },
+        {
+          "site": 1193,
+          "source_visible": false
+        },
+        {
+          "site": 1210,
+          "source_visible": false
+        },
+        {
+          "site": 1229,
+          "source_visible": false
+        },
+        {
+          "site": 1268,
+          "source_visible": false
+        },
+        {
+          "site": 1395,
+          "source_visible": false
+        },
+        {
+          "site": 1422,
+          "source_visible": false
+        },
+        {
+          "site": 1585,
+          "source_visible": false
+        },
+        {
+          "site": 1726,
+          "source_visible": false
+        },
+        {
+          "site": 1822,
+          "source_visible": false
+        },
+        {
+          "site": 1858,
+          "source_visible": false
+        },
+        {
+          "site": 1871,
+          "source_visible": false
+        },
+        {
+          "site": 1885,
+          "source_visible": false
+        },
+        {
+          "site": 1948,
+          "source_visible": false
+        },
+        {
+          "site": 1967,
+          "source_visible": false
+        },
+        {
+          "site": 2004,
+          "source_visible": false
+        },
+        {
+          "site": 2031,
+          "source_visible": false
+        },
+        {
+          "site": 2124,
+          "source_visible": false
+        },
+        {
+          "site": 2139,
+          "source_visible": false
+        },
+        {
+          "site": 2178,
+          "source_visible": false
+        },
+        {
+          "site": 2222,
+          "source_visible": false
+        },
+        {
+          "site": 2252,
+          "source_visible": false
+        },
+        {
+          "site": 2277,
+          "source_visible": false
+        },
+        {
+          "site": 4124,
+          "source_visible": false
+        },
+        {
+          "site": 4205,
+          "source_visible": false
+        },
+        {
+          "site": 4281,
+          "source_visible": false
+        },
+        {
+          "site": 4519,
+          "source_visible": false
+        }
+      ],
+      "visible_instances": 0
+    },
+    {
+      "mesh_variant": 5,
+      "source_fraction_float32_hex": "0c3c773e",
+      "sites": [
+        {
+          "site": 266,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 5,
+      "source_fraction_float32_hex": "32c9483e",
+      "sites": [
+        {
+          "site": 111,
+          "source_visible": true
+        },
+        {
+          "site": 166,
+          "source_visible": true
+        },
+        {
+          "site": 455,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 5,
+      "source_fraction_float32_hex": "713d8a3e",
+      "sites": [
+        {
+          "site": 419,
+          "source_visible": true
+        },
+        {
+          "site": 800,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 5,
+      "source_fraction_float32_hex": "84d8993d",
+      "sites": [
+        {
+          "site": 627,
+          "source_visible": true
+        },
+        {
+          "site": 1809,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 5,
+      "source_fraction_float32_hex": "8fc2753d",
+      "sites": [
+        {
+          "site": 817,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 5,
+      "source_fraction_float32_hex": "9f02603e",
+      "sites": [
+        {
+          "site": 1649,
+          "source_visible": true
+        },
+        {
+          "site": 2105,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 5,
+      "source_fraction_float32_hex": "bada0a3e",
+      "sites": [
+        {
+          "site": 87,
+          "source_visible": true
+        },
+        {
+          "site": 1541,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 5,
+      "source_fraction_float32_hex": "bd3a873e",
+      "sites": [
+        {
+          "site": 724,
+          "source_visible": true
+        },
+        {
+          "site": 1133,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 5,
+      "source_fraction_float32_hex": "c0cfb83d",
+      "sites": [
+        {
+          "site": 386,
+          "source_visible": true
+        },
+        {
+          "site": 997,
+          "source_visible": true
+        },
+        {
+          "site": 2137,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 5,
+      "source_fraction_float32_hex": "f6d1293e",
+      "sites": [
+        {
+          "site": 614,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 6,
+      "source_fraction_float32_hex": "00000000",
+      "sites": [
+        {
+          "site": 17,
+          "source_visible": false
+        },
+        {
+          "site": 20,
+          "source_visible": false
+        },
+        {
+          "site": 36,
+          "source_visible": false
+        },
+        {
+          "site": 45,
+          "source_visible": false
+        },
+        {
+          "site": 67,
+          "source_visible": false
+        },
+        {
+          "site": 134,
+          "source_visible": false
+        },
+        {
+          "site": 158,
+          "source_visible": false
+        },
+        {
+          "site": 203,
+          "source_visible": false
+        },
+        {
+          "site": 229,
+          "source_visible": false
+        },
+        {
+          "site": 277,
+          "source_visible": false
+        },
+        {
+          "site": 291,
+          "source_visible": false
+        },
+        {
+          "site": 424,
+          "source_visible": false
+        },
+        {
+          "site": 432,
+          "source_visible": false
+        },
+        {
+          "site": 677,
+          "source_visible": false
+        },
+        {
+          "site": 854,
+          "source_visible": false
+        },
+        {
+          "site": 862,
+          "source_visible": false
+        },
+        {
+          "site": 959,
+          "source_visible": false
+        },
+        {
+          "site": 962,
+          "source_visible": false
+        },
+        {
+          "site": 1051,
+          "source_visible": false
+        },
+        {
+          "site": 1099,
+          "source_visible": false
+        },
+        {
+          "site": 1105,
+          "source_visible": false
+        },
+        {
+          "site": 1111,
+          "source_visible": false
+        },
+        {
+          "site": 1364,
+          "source_visible": false
+        },
+        {
+          "site": 1414,
+          "source_visible": false
+        },
+        {
+          "site": 1421,
+          "source_visible": false
+        },
+        {
+          "site": 1542,
+          "source_visible": false
+        },
+        {
+          "site": 1574,
+          "source_visible": false
+        },
+        {
+          "site": 1591,
+          "source_visible": false
+        },
+        {
+          "site": 1684,
+          "source_visible": false
+        },
+        {
+          "site": 1708,
+          "source_visible": false
+        },
+        {
+          "site": 1804,
+          "source_visible": false
+        },
+        {
+          "site": 1827,
+          "source_visible": false
+        },
+        {
+          "site": 1877,
+          "source_visible": false
+        },
+        {
+          "site": 1896,
+          "source_visible": false
+        },
+        {
+          "site": 1947,
+          "source_visible": false
+        },
+        {
+          "site": 1954,
+          "source_visible": false
+        },
+        {
+          "site": 1975,
+          "source_visible": false
+        },
+        {
+          "site": 2023,
+          "source_visible": false
+        },
+        {
+          "site": 2170,
+          "source_visible": false
+        },
+        {
+          "site": 2271,
+          "source_visible": false
+        }
+      ],
+      "visible_instances": 0
+    },
+    {
+      "mesh_variant": 6,
+      "source_fraction_float32_hex": "0b318f3e",
+      "sites": [
+        {
+          "site": 219,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 6,
+      "source_fraction_float32_hex": "0c3c773e",
+      "sites": [
+        {
+          "site": 285,
+          "source_visible": true
+        },
+        {
+          "site": 566,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 6,
+      "source_fraction_float32_hex": "32c9483e",
+      "sites": [
+        {
+          "site": 831,
+          "source_visible": true
+        },
+        {
+          "site": 1861,
+          "source_visible": true
+        },
+        {
+          "site": 3965,
+          "source_visible": true
+        },
+        {
+          "site": 4596,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 4
+    },
+    {
+      "mesh_variant": 6,
+      "source_fraction_float32_hex": "713d8a3e",
+      "sites": [
+        {
+          "site": 794,
+          "source_visible": true
+        },
+        {
+          "site": 868,
+          "source_visible": true
+        },
+        {
+          "site": 1907,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 6,
+      "source_fraction_float32_hex": "84d8993d",
+      "sites": [
+        {
+          "site": 1448,
+          "source_visible": true
+        },
+        {
+          "site": 1945,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 6,
+      "source_fraction_float32_hex": "8fc2753d",
+      "sites": [
+        {
+          "site": 414,
+          "source_visible": true
+        },
+        {
+          "site": 461,
+          "source_visible": true
+        },
+        {
+          "site": 1606,
+          "source_visible": true
+        },
+        {
+          "site": 1935,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 4
+    },
+    {
+      "mesh_variant": 6,
+      "source_fraction_float32_hex": "9f02603e",
+      "sites": [
+        {
+          "site": 146,
+          "source_visible": true
+        },
+        {
+          "site": 1276,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 6,
+      "source_fraction_float32_hex": "bada0a3e",
+      "sites": [
+        {
+          "site": 544,
+          "source_visible": true
+        },
+        {
+          "site": 577,
+          "source_visible": true
+        },
+        {
+          "site": 1248,
+          "source_visible": true
+        },
+        {
+          "site": 2009,
+          "source_visible": true
+        },
+        {
+          "site": 2029,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 5
+    },
+    {
+      "mesh_variant": 6,
+      "source_fraction_float32_hex": "bd3a873e",
+      "sites": [
+        {
+          "site": 873,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 6,
+      "source_fraction_float32_hex": "c0cfb83d",
+      "sites": [
+        {
+          "site": 1073,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 6,
+      "source_fraction_float32_hex": "fcc6d73d",
+      "sites": [
+        {
+          "site": 31,
+          "source_visible": true
+        },
+        {
+          "site": 493,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 7,
+      "source_fraction_float32_hex": "00000000",
+      "sites": [
+        {
+          "site": 69,
+          "source_visible": false
+        },
+        {
+          "site": 105,
+          "source_visible": false
+        },
+        {
+          "site": 135,
+          "source_visible": false
+        },
+        {
+          "site": 164,
+          "source_visible": false
+        },
+        {
+          "site": 165,
+          "source_visible": false
+        },
+        {
+          "site": 245,
+          "source_visible": false
+        },
+        {
+          "site": 411,
+          "source_visible": false
+        },
+        {
+          "site": 456,
+          "source_visible": false
+        },
+        {
+          "site": 522,
+          "source_visible": false
+        },
+        {
+          "site": 590,
+          "source_visible": false
+        },
+        {
+          "site": 642,
+          "source_visible": false
+        },
+        {
+          "site": 984,
+          "source_visible": false
+        },
+        {
+          "site": 1027,
+          "source_visible": false
+        },
+        {
+          "site": 1074,
+          "source_visible": false
+        },
+        {
+          "site": 1083,
+          "source_visible": false
+        },
+        {
+          "site": 1117,
+          "source_visible": false
+        },
+        {
+          "site": 1244,
+          "source_visible": false
+        },
+        {
+          "site": 1477,
+          "source_visible": false
+        },
+        {
+          "site": 1604,
+          "source_visible": false
+        },
+        {
+          "site": 1674,
+          "source_visible": false
+        },
+        {
+          "site": 1689,
+          "source_visible": false
+        },
+        {
+          "site": 1839,
+          "source_visible": false
+        },
+        {
+          "site": 1897,
+          "source_visible": false
+        },
+        {
+          "site": 1992,
+          "source_visible": false
+        },
+        {
+          "site": 2005,
+          "source_visible": false
+        },
+        {
+          "site": 2125,
+          "source_visible": false
+        },
+        {
+          "site": 2130,
+          "source_visible": false
+        },
+        {
+          "site": 2131,
+          "source_visible": false
+        },
+        {
+          "site": 2156,
+          "source_visible": false
+        },
+        {
+          "site": 2167,
+          "source_visible": false
+        },
+        {
+          "site": 2239,
+          "source_visible": false
+        },
+        {
+          "site": 2283,
+          "source_visible": false
+        },
+        {
+          "site": 4112,
+          "source_visible": false
+        },
+        {
+          "site": 4547,
+          "source_visible": false
+        }
+      ],
+      "visible_instances": 0
+    },
+    {
+      "mesh_variant": 7,
+      "source_fraction_float32_hex": "0b318f3e",
+      "sites": [
+        {
+          "site": 1600,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 7,
+      "source_fraction_float32_hex": "0c3c773e",
+      "sites": [
+        {
+          "site": 184,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 7,
+      "source_fraction_float32_hex": "32c9483e",
+      "sites": [
+        {
+          "site": 1561,
+          "source_visible": true
+        },
+        {
+          "site": 4165,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 7,
+      "source_fraction_float32_hex": "84d8993d",
+      "sites": [
+        {
+          "site": 805,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 7,
+      "source_fraction_float32_hex": "9f02603e",
+      "sites": [
+        {
+          "site": 1756,
+          "source_visible": true
+        },
+        {
+          "site": 2133,
+          "source_visible": true
+        },
+        {
+          "site": 2229,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 3
+    },
+    {
+      "mesh_variant": 7,
+      "source_fraction_float32_hex": "bada0a3e",
+      "sites": [
+        {
+          "site": 274,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 7,
+      "source_fraction_float32_hex": "bd3a873e",
+      "sites": [
+        {
+          "site": 190,
+          "source_visible": true
+        },
+        {
+          "site": 1769,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    },
+    {
+      "mesh_variant": 7,
+      "source_fraction_float32_hex": "c0cfb83d",
+      "sites": [
+        {
+          "site": 1281,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 1
+    },
+    {
+      "mesh_variant": 7,
+      "source_fraction_float32_hex": "fcc6d73d",
+      "sites": [
+        {
+          "site": 1814,
+          "source_visible": true
+        },
+        {
+          "site": 2152,
+          "source_visible": true
+        }
+      ],
+      "visible_instances": 2
+    }
+  ]
+}

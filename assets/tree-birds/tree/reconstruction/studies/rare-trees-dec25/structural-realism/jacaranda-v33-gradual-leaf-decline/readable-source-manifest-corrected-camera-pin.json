@@ -1,0 +1,61 @@
+{
+  "format": "source-closure-v1",
+  "study": "Cerrado Jacaranda, provisional Jacaranda cuspidifolia interpretation",
+  "revision": "V3.3 gradual dry-season leaf withdrawal (future additive source only)",
+  "status": "actual exact-input pure forecast passed both unchanged strict gates; native V3.3 not authored, reopened or rendered",
+  "base_native_sha256": "99de668b649a7b37f149dc301c6acaae73b92b2a52477fc4821f5ce01a94afa7",
+  "base_native_author_receipt_sha256": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+  "reviewed_v3_structural_kernel_sha256": "3912406d2b2e5060c4e4bcabcfcb1d62c250b9c3e0981550eadf49f021a8c2c4",
+  "required_future_author_parent": "independently clean, exact verified native V3.2 supported-owner and first-life-capsule source; require its actual SHA, author receipt and neutral identity, never infer them from V2 forecast",
+  "files": [
+    {
+      "path": "jac_staggered_abscission_kernel.py",
+      "bytes": 6583,
+      "sha256": "2a981be16d3152f10e66856811af42697660e37772faec622b1137923c5fbe4b",
+      "mode": "100644"
+    },
+    {
+      "path": "jac_gradual_leaf_decline_source_preview.py",
+      "bytes": 8002,
+      "sha256": "c1183ead1805cfd78906d7b982518d2cb8d95f9ba701c9bcfabff59eda9409c5",
+      "mode": "100644"
+    },
+    {
+      "path": "author_gradual_leaf_decline.py",
+      "bytes": 10856,
+      "sha256": "27715c4d2693e2f41d46ac94fc2e61b5744cb721b8b7290dc5fd2860fff286aa",
+      "mode": "100644"
+    },
+    {
+      "path": "jac_fixed_leaf_decline_camera.py",
+      "bytes": 8041,
+      "sha256": "5d38d54242ce37b6f233713a71ae6b9cdbc541ae52aafffc3536218e7e91e420",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-source-leaf-decline-preview-witness.json",
+      "bytes": 5092,
+      "sha256": "93626216be14b056e1cfd649168e93624303b5e9ad046fe6ac1e651f74907a4c",
+      "mode": "100644"
+    }
+  ],
+  "readback_requirements": [
+    "Recheck exact source payload sizes and SHA-256.",
+    "Run future actual native V3.3 guard only after the preceding source has independently passed original geometry and support gates.",
+    "Read back actual native leaf mesh/ownership and nonleaf action identities, source calendar, outside-window behavior, and both strict reductions before matched fixed-camera actual image proof."
+  ],
+  "limitations": [
+    "No native execution, binary or visual result in this closure.",
+    "Actual preview is a leaf-local-scale aggregate forecast, not canopy area, pollination or detached leaf physics.",
+    "All existing V2, V3, V3.1 and V3.2 source preserved."
+  ],
+  "metadata_correction": {
+    "scope": "One mistyped SHA-256 character in the previous manifest and informational future camera hash field in the unmodified actual forecast witness. Only this new manifest corrects metadata. All source bytes and the original witness remain unchanged.",
+    "previous_manifest_sha256": "b821af078311154c1f34a705857410a1c245c8efbc07db72699113e0e06e855d",
+    "incorrect_camera_sha256": "5d38d54242ce37b6f233715a71ae6b9cdbc541ae52aafffc3536218e7e91e420",
+    "verified_camera_sha256": "5d38d54242ce37b6f233713a71ae6b9cdbc541ae52aafffc3536218e7e91e420",
+    "verified_camera_bytes": 8041,
+    "unchanged_forecast_witness_sha256": "93626216be14b056e1cfd649168e93624303b5e9ad046fe6ac1e651f74907a4c",
+    "author_note": "Readback of complete durable Python fence and independent SHA-256 computation on 8041 exact UTF-8 bytes."
+  }
+}

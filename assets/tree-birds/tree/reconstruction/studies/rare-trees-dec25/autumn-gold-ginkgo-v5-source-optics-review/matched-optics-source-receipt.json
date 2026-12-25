@@ -1,0 +1,59 @@
+{
+  "schema": "anuxeve.rare-tree.ginkgo-v5-matched-source-optics-audit.v1",
+  "actual_prior_native_f572_sha256": "1680efaeb11c3d3b58ca928c7d21eacc48d36beb153942a4af1316e9abf60d56",
+  "new_source_manifest_sha256": "4b88995827abc22235fa5710730b71251a300fbaa7a1bbb3058fb6b43354c3f5",
+  "same_old_camera": true,
+  "source_stable_fan_record_equality": true,
+  "prior_v4": {
+    "active_source_rows": 78312,
+    "central_shoulder_fraction": 0.6317740834804877,
+    "leaf_width_px_10_90_percentiles": [
+      1.0721886139566152,
+      2.4601601734984317
+    ],
+    "median_leaf_width_px_at_384_world_projection": 1.7691000546507425,
+    "whole_leaf_pixels": 152370
+  },
+  "new_v5": {
+    "active_source_rows": 78312,
+    "central_shoulder_fraction": 0.6199055867061579,
+    "leaf_width_px_10_90_percentiles": [
+      1.0727312145450667,
+      2.462840401418729
+    ],
+    "median_leaf_width_px_at_384_world_projection": 1.7694821104982168,
+    "whole_leaf_pixels": 159834
+  },
+  "newly_covered": 34234,
+  "old_covered_retained": 125600,
+  "old_uncovered_by_new": 26770,
+  "optional_species_macro": {
+    "native_frame": 506,
+    "axis": 6511,
+    "parent": 6507,
+    "actual_wood_host": 207797,
+    "fan_count": 4,
+    "stable_organ_ids": [
+      30990,
+      30991,
+      30992,
+      30993
+    ],
+    "variant_ids": [
+      0,
+      1,
+      0,
+      2
+    ],
+    "spur_id": 195330000,
+    "short_shoot_length_m": 0.06651573833684976,
+    "parent_long_shoot_length_m": 0.4471755561079829,
+    "adult_source_xyz": [
+      3.9097280502319336,
+      -0.6662771701812744,
+      8.850008010864258
+    ],
+    "camera": "Suggested exact evaluated indexed source host plus front*0.48m and slight oblique offset; 65mm vertical lens. Actual native point identities and shade not yet witnessed."
+  },
+  "scope": "Actual earlier V4 native art viewed. New V5 source-only fan outline union under same old f572 lens and deterministic source formulas; no new native render or actual shade/occlusion proof. Native camera crops remain separate. Do not enlarge donors to make phone-scale fans falsely legible."
+}

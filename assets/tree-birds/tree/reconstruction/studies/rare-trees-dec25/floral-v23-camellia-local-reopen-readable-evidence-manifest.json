@@ -1,0 +1,26 @@
+{
+  "scope": "Additive readable evidence only: actual Camellia V2.3 local clean stock reopen succeeded. Three exposed and three embedded root axes verified. Local art guard prepared but not launched at this checkpoint. Binary transfer denied/held; no remote binary read-back, no opaque file upload.",
+  "prior_readable_manifest_sha256": "7743d45bea42fcb0ba42958a4888590ca2017c99f0fb4883113b719f9a95f0be",
+  "files": [
+    {
+      "file": "camellia-japonica/native-v23-root-ribs-clean-reopen/native-reopen-receipt.json",
+      "bytes": 15969,
+      "sha256": "0cc4ebfc966dd7844a5e7418812fe02b12e5d24a5401e93cf9a6efa7fd49d847"
+    },
+    {
+      "file": "camellia-japonica/native-v23-root-ribs-clean-reopen/guard-receipt.json",
+      "bytes": 2049,
+      "sha256": "5023c8b9e6b38996b1d9af8e31f41665e6ee11a194da89bf42b73550bae13928"
+    },
+    {
+      "file": "floral-v23-camellia-root-contact-local-exact/guard_native_scout.py",
+      "bytes": 17227,
+      "sha256": "2ee7f568eb1ebc752891a7bf2ad8771f97ddd3a27c5da13031c3d24425fbbbe1"
+    },
+    {
+      "file": "floral-v23-camellia-root-contact-local-exact/exact-local-source-shot-binding.json",
+      "bytes": 2080,
+      "sha256": "b4eac0d0d4f9f77c1f8ffe57150da219160e1df16816c867b2ab128ac1623417"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "species": "camellia-japonica",
+  "taxon": "Camellia japonica L.",
+  "axis_count": 2608,
+  "shoot_count": 3739,
+  "flower_count": 559,
+  "root_count": 6,
+  "visible_rib_count": 3,
+  "visible_rib_ids": [
+    3,
+    4,
+    6
+  ],
+  "embedded_ids": [
+    1,
+    2,
+    5
+  ],
+  "dominant_root_id": 4,
+  "clean_name": "Camellia-Japonica-Winter-Rose-v2.3-Root-Ribs.blend",
+  "clean_bytes": 26883891,
+  "clean_sha": "dca6c1040ea5593e4dff3b33b000160d7e50ca395078b32c046cc972abc8940a",
+  "original": {
+    "bytes": 28642568,
+    "sha256": "b575c2fbff251428963e5edf899228fa84215eaf8b848e4ac892c70c09f9bf5b"
+  },
+  "author_receipt": {
+    "bytes": 4746,
+    "sha256": "904d352db4a9b84200429f32305bcf75501d0d6a1bab37200dd0612d1591ea96"
+  },
+  "author_guard": {
+    "bytes": 2224,
+    "sha256": "601188ad54c6595cfc2364f121dbef955888cecc7350e7509a853f79dd2e1286"
+  },
+  "metadata_receipt": {
+    "bytes": 1199,
+    "sha256": "0a67fefdb419572ee334356308c70fc4d7c1ced073ee2a3c64f96a429fc328c2"
+  },
+  "parts_manifest": {
+    "bytes": 1787,
+    "sha256": "ae0685423d27aa243257ed5e81cd523b73aadbb8836d5f080b9302b46a20a345"
+  },
+  "local_preservation_manifest": {
+    "bytes": 2235,
+    "sha256": "a03205d5f1d7529f72e10e66323247d6b045a9cd1350e1bfa96f3db4a95e943f"
+  },
+  "reopen_bytes": 15969,
+  "reopen_sha": "0cc4ebfc966dd7844a5e7418812fe02b12e5d24a5401e93cf9a6efa7fd49d847",
+  "reopen_guard_bytes": 2049,
+  "reopen_guard_sha": "5023c8b9e6b38996b1d9af8e31f41665e6ee11a194da89bf42b73550bae13928",
+  "shot": "root-contact",
+  "frame": 365,
+  "camera_name": "V23 native living root contact",
+  "permit": "ROOT_COORDINATED_FLORAL_V23_CAMELLIA_LOCAL_ROOT_CONTACT_SCOUT_ONLY",
+  "local_art_only": true,
+  "remote_readback_verified": false,
+  "guard_sha256": "2ee7f568eb1ebc752891a7bf2ad8771f97ddd3a27c5da13031c3d24425fbbbe1",
+  "render_sha256": "6555393ed06767b2df1ecf4f5b39c17bcece89b55e648118095ca831692f0b4d",
+  "scope": "LOCAL ONLY. Binary transfer denied/held; no remote read-back. Exact source/reopen and local custody receipts. No native launch or transfer; separate root grant required."
+}

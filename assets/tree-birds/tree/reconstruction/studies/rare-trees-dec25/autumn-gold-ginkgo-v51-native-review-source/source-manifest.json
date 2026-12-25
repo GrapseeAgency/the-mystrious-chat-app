@@ -1,0 +1,29 @@
+{
+  "schema": "anuxeve.rare-tree.ginkgo-cambial-v5.1-native-review-source-closure",
+  "source_manifest_sha256": "ffe48e8464b57645251ad246c9a33cc7aa6c69b4d747c2e0c2e42da0c32aa71d",
+  "cache_sha256": "2888154105dbeaa30751b839f484ecbfc9187ae308399b39dd5234c9cd095481",
+  "raw_master_sha256": "c505615d04b68a2f36a7980f2fb75a18e9f5af43ad304e43fbd2ba66da5ea57d",
+  "raw_native_reopen_sha256": "d46545fa5e79f723311dc77b2b867ea4b6106e9e787f64cb37961d32f79a03d7",
+  "portable_clean_sha256": "c77ef4d4bb428187cd5f4fa9e7c318478c06314e6cfa081d7ae9d7b46800254e",
+  "files": {
+    "ginkgo_cambial_close_review_plan_v51.json": {
+      "bytes": 15409,
+      "sha256": "f82a1f69406fba75f15ce83f3275755296903f7060d74a4e8263c9e0a63d09cd"
+    },
+    "ginkgo_cambial_review_native_v51.py": {
+      "bytes": 14416,
+      "sha256": "a3bed13f28c806b09c092ccfb6396a9801150ba7a2272d96dcd8794bd6f8029f"
+    },
+    "ginkgo_cambial_review_guard_v51.py": {
+      "bytes": 13313,
+      "sha256": "58517b128471952a8d7eaea970269daacc3e088e4bceb77eee29256eed2f050e"
+    }
+  },
+  "prior_runtime_guard": {
+    "file": "rare_v3_film_guard.py",
+    "bytes": 25153,
+    "sha256": "ac7442c6c2bf32f0c1d5740eca2581da638942125d8854afd74686e8c24d2643",
+    "runtime_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4"
+  },
+  "scope": "Actual cached original authored geometry, source-only camera evidence and current native master/guard readback exact pins. No native beauty execution by worker. Root one shot per coordinated slot, previous memory/time/network caps unchanged."
+}

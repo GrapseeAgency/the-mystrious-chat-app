@@ -1,0 +1,141 @@
+{
+  "scope": "Provisional Cerrado Jacaranda V3 → V3.1 → V3.2 → V3.3 source dependency readiness. No native launch, pure materialization, binary transfer or claim of actual subsequent masters.",
+  "preflight_utc": "2026-12-25T12:20Z",
+  "taxon": "Jacaranda cuspidifolia interpretation; exact photographed cultivar/species identity unverified.",
+  "prior_v2_actual": {
+    "master_bytes": 59800840,
+    "decoded_raw_bytes": 418052349,
+    "master_sha256": "99de668b649a7b37f149dc301c6acaae73b92b2a52477fc4821f5ce01a94afa7",
+    "author_sha256": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+    "neutral_identity_sha256": "d13609d639b20ea4113fc0583e5069ec0b6f434259168ef423a1c5393a18c924",
+    "stock_native_reopen_sha256": "3cade01935f8f150a3db804b770d493437197fb2f9d884ffb60f9e5efb880e5a",
+    "stock_native_taper_bed_sha256": "37956da7d582173bdee2207e7255f244396746df26655d876a2d17d2caed36e4",
+    "wood_axes": 802,
+    "stored_wood_key_blocks": 31427,
+    "leaf_actors": 6128,
+    "flower_actors": 2644,
+    "fruit_actors": 320,
+    "all_existing_organs": 9092,
+    "actual_input_pins_rechecked": true
+  },
+  "stage_v3": {
+    "state": "Inputs and wrappers verified; actual precompute and native author output directories absent.",
+    "pure_work_directory": "structural-realism/persian-jacaranda-reviewed-v4-v3",
+    "pure_wrapper_sha256": "9c5771dd77af208f0b6a5cbc2264a70dc719b4e1f23b4f7a2039f9ddc3bb2892",
+    "pure_command_from_rare_trees_root": "bash structural-realism/persian-jacaranda-reviewed-v4-v3/run_structural_offline_precompute_guarded.sh cerrado-jacaranda-study",
+    "pure_exact_script_sha256": "965546af651742578d04ab961487610c73cff12812420c67bb39b2947166da4a",
+    "pure_exact_kernel_sha256": "3912406d2b2e5060c4e4bcabcfcb1d62c250b9c3e0981550eadf49f021a8c2c4",
+    "pure_exact_supervisor_sha256": "f43e7795121fb370297d8fb4615932b8d647ef6b12694bb83c91f9e01a7ad2cd",
+    "neutral_helper_sha256": "61a3504c9c7993f60575acdd2b97cc4e53561f817b9f33888d6d112e3e1c478d",
+    "pure_runtime_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "pure_existing_limits": "Nonblocking shared serial lock; network denied, single CPU affinity, AS 3 GiB, CPU 480/510s, wall 540+9s, max file 256 MiB, 4 GiB available RAM and 768 MiB available disk minimum. No change.",
+    "pure_expected_exact_outputs": [
+      "structural-realism/persian-jacaranda-reviewed-v4-v3/jacaranda-v3-offline-precompute-attempt1/structural-precompute-receipt.json",
+      "structural-realism/persian-jacaranda-reviewed-v4-v3/jacaranda-v3-offline-precompute-attempt1/corrected-native-ring-arrays.npz"
+    ],
+    "pure_completion_gates": [
+      "Actual all 802 original axes and all 31427 stored original key blocks read and corrected; one matching receipt and NPZ; exact parent hashes unchanged.",
+      "Root middle exposure >=4 and distal burial >=5, maximum source-sampled parent surface gap <35 mm. A separate adolescent support revision remains necessary; V3 is not final attachment."
+    ],
+    "native_author_existing_wrapper_path": "structural-realism/author_jac_v3_guarded_slot.sh",
+    "native_author_exact_wrapper_sha256": "d77d12f8b77bf12f5f378632f9ea515c50fca742b74e7ac3d9528e1c03203cf6",
+    "native_author_required_same_byte_copy_path": "structural-realism/persian-jacaranda-reviewed-v4-v3/author_jac_v3_guarded_slot.sh",
+    "native_author_path_reason": "This exact reviewed script calculates its base two directories above its own directory and expects its kernel, author, manifest and exact pure result in its own directory. Existing staged archive path one directory above is not an executable layout; keep original there and verify the additive same-byte copy.",
+    "native_command_after_actual_pure_receipts": "bash structural-realism/persian-jacaranda-reviewed-v4-v3/author_jac_v3_guarded_slot.sh ACTUAL_RECEIPT_SHA256 ACTUAL_NPZ_SHA256",
+    "native_author_sha256": "7cf5d5c7e9eda25c99c6eb28f362ad9c9ff9a72fd5dc48f4d089aa0309b3a83b",
+    "reviewed_source_date_witness_sha256": "c6503cc385369d5ba97ce81e11aee5a133715e5f2cab61f1cb1ed3de61048075",
+    "reviewed_source_manifest_sha256": "674656d952762c4771a8c62a062d6b34b37866b6cec70b989d4280ceb8c85b4e",
+    "native_runtime_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "native_no_network_guard_sha256": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd",
+    "native_existing_limits": "Nonblocking shared lock; original 155+9s cap, official Blender 4.3.2, no autoexec, network denied, 4 threads, 7 GiB VM, min 7 GiB available RAM and >1 GiB available disk. No modifications.",
+    "native_expected_fresh_master": "cerrado-jacaranda-study/v3-structural-native-author-attempt1/cerrado-jacaranda-native-v3-living-junctions.blend",
+    "native_expected_fresh_receipt": "same basename .author.json",
+    "native_boundary_gate": [
+      "Actually save and hash verified native V3 scene and exact author receipt.",
+      "Verify actual receipt records all 802 wood axes, all 31427 corrected absolute keys, all 9092 reseated organs, authored node residual <0.0025 mm, exposed root middle/buried distal tip conditions.",
+      "Use actual output hashes with separate neutral SDNA identity proof and independent native key/action readback. Do not inherit Persian proof, assume a neutral copy, or treat source prediction as actual."
+    ]
+  },
+  "stage_v31": {
+    "state": "Original exact future pure source sealed; additive correction only to wrong final printed receipt filename. No actual native V3 yet; bound real V3 master, cache and receipts first. Native V3.1 author/reopen source requires actual pure results, so deliberately not fabricated here.",
+    "original_source_sha256": "593ebc6e181b110ae3893a32052a9b00dea129fe8d4c12dc1df9d5dc31884a5f",
+    "corrected_source_bytes": 18507,
+    "corrected_source_sha256": "44f51eb5928616b30caafd4b8ea46c127c931833ba62917a39463a3edae55638",
+    "corrected_source_name": "jacaranda_v31_growth_ownership_receipt_path_correction.py",
+    "pure_arguments_order": [
+      "--materialize",
+      "actual verified V3 clean master path",
+      "exact neutral_factory_ui.py path",
+      "actual V3 structural NPZ path",
+      "actual V3 structural receipt path",
+      "actual clean native V3 SHA256",
+      "actual V3 author receipt SHA256",
+      "actual V3 precompute receipt SHA256",
+      "actual V3 structural NPZ SHA256",
+      "actual V3 neutral identity proof SHA256",
+      "fresh separate V3.1 pure output directory"
+    ],
+    "actual_gate_requirements": [
+      "The pure script checks all 31427 actual embedded native V3 KeyBlock payloads vs structural corrected arrays before using them, existing 802 axes and 9092 organs. Original hidden-parent count 577 axis-frames must match, actual V3 visible gaps measured afresh.",
+      "795 transform-axis curves; true-zero onset, supported parents, human-independent exact float32 integer seat gap <1 mm and midpoint gap <4 mm, no unsupported parents, adult identity f474+; actual maximum organ seat residual <0.05 mm. Keep strict thresholds.",
+      "Output exact `jacaranda-v31-actual-emergence-transform-curves.npz` and `jacaranda-v31-actual-emergence-receipt.json` generated only after actual input verification and pure gate success.",
+      "Rebind the same 9092 actual native actors to their own wood with identity inverse, preserve native actual 31427 key coordinates, compare actual every actor adult FCurve-authored/visible world matrices and true-zero hidden sentinel evaluated poses with earlier actual V3; do not use stale hidden dependency-graph matrices (Persian V4.1 failure already demonstrated). Actual support gate field names must match V3.2 and V3.3. Never copy Persian numeric counts."
+    ],
+    "bounded_resource_estimate_from_actual_v2_axes": {
+      "depth_histogram": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          19
+        ],
+        [
+          2,
+          42
+        ],
+        [
+          3,
+          150
+        ],
+        [
+          4,
+          463
+        ],
+        [
+          5,
+          127
+        ]
+      ],
+      "persistent_integer_and_half_frame_metric_array_bytes": 1235962464,
+      "largest_temporary_float64_full_pose_bytes": 5762328,
+      "actual_v2_decoded_raw_bytes": 418052349,
+      "caution": "Persistent calculated arrays plus native raw bytes are about 1.65 GB before Python object overhead and NPZ/key arrays. Actual V3 raw file size and process peak unknown; use exact previously approved no-network/single-core/as-existing-cap guard after real input binding. Never weaken cap or claim runtime."
+    }
+  },
+  "stage_v32": {
+    "state": "Future only; scene must come from actual independent stock-reopened V3.1.",
+    "preserved_earlier_unbounded_draft_sha256": "a472a10ded20a9f0e7d5d38f968e22423ac3f5d947c74716bbdfcf7f1cac45ab",
+    "preferred_separate_bounded_author_sha256": "1f54430198baf45c952db39cc1c35489342b4a799a98a72939c10d0ec2e23b8b",
+    "preferred_separate_author_bytes": 15404,
+    "gates": [
+      "Actual V3.1 clean master, author, neutral proof, independent supported-emergence readback; support actual parent bindings 9092, native absolute wood key payload identity 31427.",
+      "Only 118 inherited dry-prior-memory actors may change, 160 exact paired capsule sites. Existing green and later dry-run actions/mesh/parents exact, all flowers unchanged. Three only-ancestor sites not claimed as direct pollination. Recompute actual source timing and independent native readback before V3.3."
+    ]
+  },
+  "stage_v33": {
+    "state": "Exact source closure and actual V2/ reviewed V3 pure forecast passed both unchanged decline reduction guards. Actual V3.2→V3.3 native result still future.",
+    "kernel_sha256": "2a981be16d3152f10e66856811af42697660e37772faec622b1137923c5fbe4b",
+    "source_preview_sha256": "c1183ead1805cfd78906d7b982518d2cb8d95f9ba701c9bcfabff59eda9409c5",
+    "native_future_author_sha256": "27715c4d2693e2f41d46ac94fc2e61b5744cb721b8b7290dc5fd2860fff286aa",
+    "fixed_camera_corrected_pin": "5d38d54242ce37b6f233713a71ae6b9cdbc541ae52aafffc3536218e7e91e420",
+    "corrected_manifest_sha256": "988ae4c988fc70ab4c61e56a83542729df0e07083e0a5135c705571208e83117",
+    "gates": [
+      "Actual V3.2 verified source/author/neutral identity and native independent output; recompute staggered scales from actual V3.2 native input 6128 leaf actors without new mesh IDs or owner changes.",
+      "Both single-frame decline peak reduction <70 percent of actual prior peak, exact endpoints and exterior actions, all old wood and flower/fruit source actions/cameras retained. Then actual independent V3.3 native readback.",
+      "Only after exact native source checks, matched fixed common camera f451/462/474/486/498/510 and f702/726/738/750/762/774. No invented proof, detached/litter physics or species photo certification."
+    ]
+  },
+  "preservation": "Additive folders and real receipts only; every exact previous source and master preserved. Native source publication blocked for opaque binary at present; no transfer workaround. Root decides stage scheduling and independent main publication. No launch made in this source preflight."
+}

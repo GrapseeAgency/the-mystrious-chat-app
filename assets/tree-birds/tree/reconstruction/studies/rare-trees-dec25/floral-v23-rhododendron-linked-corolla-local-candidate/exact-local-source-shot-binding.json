@@ -1,0 +1,65 @@
+{
+  "species": "rhododendron-arboreum",
+  "taxon": "Rhododendron arboreum Sm.",
+  "axis_count": 3446,
+  "shoot_count": 4618,
+  "flower_count": 524,
+  "root_count": 7,
+  "visible_rib_count": 4,
+  "visible_rib_ids": [
+    2,
+    3,
+    5,
+    6
+  ],
+  "embedded_ids": [
+    1,
+    4,
+    7
+  ],
+  "dominant_root_id": 5,
+  "clean_name": "Rhododendron-Arboreum-Crimson-Corymb-v2.3-Root-Ribs.blend",
+  "clean_bytes": 36423064,
+  "clean_sha": "73bc30f363a4efe5cd6734b6175c37d7a0c52933607c2ea83744e2ebbc1dacd0",
+  "original": {
+    "bytes": 43224280,
+    "sha256": "e78ff4033693ceeb1d58381a468e196074d1f6d9d778bbb0666b35e9bada908d"
+  },
+  "author_receipt": {
+    "bytes": 4778,
+    "sha256": "d8d639c02e3fef9a7265d2d3c5b83499b0978116bc68f3a9e1dfbb90bdc53f1b"
+  },
+  "author_guard": {
+    "bytes": 2235,
+    "sha256": "e4dac4b8534fae3a7acd623ad2803c01afcbe780e742a3403948aad866e2d726"
+  },
+  "metadata_receipt": {
+    "bytes": 1217,
+    "sha256": "ee8b495650310e78daa1cfa3bd8a13e547d8052b105677b2e330634fba3e64a3"
+  },
+  "parts_manifest": {
+    "bytes": 2042,
+    "sha256": "15c613059769f920dbfbaa4277577df1a24651e0a8e576aa3c8afd5b74b7c9eb"
+  },
+  "local_preservation_manifest": {
+    "bytes": 2565,
+    "sha256": "7d18dc06abe67086c850ed0282122e8d3d3ef9b8df4e19ae09333b8268c80af2"
+  },
+  "reopen_bytes": 8257,
+  "reopen_sha": "410d73d91b6f1f4f1c2e68c1a4a36e32a40bd94dcf67f21d7a29be0b60c51d05",
+  "reopen_guard_bytes": 2051,
+  "reopen_guard_sha": "a2ed761a2dd07da9ac2eb649a301c212a43ab9f2c7a852569c0c7dbb0655906c",
+  "shot": "root-contact",
+  "frame": 365,
+  "camera_name": "V23 native living root contact",
+  "permit": "ROOT_COORDINATED_FLORAL_V23_RHODODENDRON_LINKED_COROLLA_LOCAL_SCOUT_ONLY",
+  "local_art_only": true,
+  "remote_readback_verified": false,
+  "prior_failed_scout_guard_sha256": "e48958e80b2f2946f5162363b025ca2afa89616432424c6971f3f2e5c2b28d00",
+  "prior_failed_scout_failure_receipt_sha256": "caa7ffa941d82155330cde42123ff5f908acef55fdc8d4ccb98e30e4ec0ada2f",
+  "exact_linked_corolla_candidate": true,
+  "guard_sha256": "7ee422a0ce727fa41ffb20fe91890786dd32ac430d7e65e1fc054db2bee59e16",
+  "render_sha256": "269fc262c3bbb35e6a3bf6d3496f610504940a4f1e0ceb00079c19c441e9eb33",
+  "optimizer_sha256": "b7f73026fa73ab5a9b06f76d7aa780bb3e798355b911c11a1c352938794c9d40",
+  "scope": "LOCAL ONLY distinct candidate after actual prior RSS guard stop. Exact original supervisor limits unchanged. No native launch, no binary transfer or readback. Separate root grant required."
+}

@@ -1,0 +1,11 @@
+{
+  "src/bark_age_fields.py": "5020e0f34f335609c20f131694937b03452b460a7cc1d39760d22c1b5c2ff3b9",
+  "src/botanical_primitives.py": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6",
+  "src/build_species.py": "26f6453f1952972667e6476801fe522fd1edbd0f922318a0878ec28fc3f4beb3",
+  "src/cambial_wood.py": "5e2e6f245b17582437c78b20afd9f8b1437bb5a43359da725d27ec1c1beb7522",
+  "src/fast_exact_author.py": "c5bdfc93307da20bb4d9f58ae9fafe0670a00fd7ed59b3e4c2a2b6893d0feea3",
+  "src/offline_blender_child.py": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7",
+  "src/plant_model.py": "a946771981e1dab924cdad04fc0969a81bce80a3234692e66e3047a4bb2056e3",
+  "src/probe_species.py": "2dc3022fc4554512462430cd31e092277abc4a21e3176143cc6795b38dce0c42",
+  "src/species_anatomy.py": "6d58cc5dcc47dd179d2db92a22e4a3da57debed81d54ef006a39948d0fb3f4fc"
+}

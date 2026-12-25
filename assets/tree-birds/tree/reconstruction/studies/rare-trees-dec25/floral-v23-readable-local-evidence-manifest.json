@@ -1,0 +1,97 @@
+{
+  "scope": "Readable V2.3 source/receipt evidence only. Native Blender original and clean masters/parts remain exact local-only; binary transfer approval denied/blocked, no remote binary preservation or remote read-back claim. All part manifests refer to locally retained binary files, not uploaded files. No logs, opaque binaries, encodings of binaries, or bypasses in this publication set.",
+  "species_status": {
+    "camellia-japonica": {
+      "author_success": true,
+      "metadata_only_local_preservation_verified": true,
+      "independent_local_reopen": "pending at this checkpoint",
+      "accepted_v23_actual_image_count": 0,
+      "remote_binary_readback_verified": false
+    },
+    "rhododendron-arboreum": {
+      "author_success": true,
+      "metadata_only_local_preservation_verified": true,
+      "independent_local_reopen": "passed",
+      "local_root_contact_scout": "stopped at RSS guard, no image",
+      "accepted_v23_actual_image_count": 0,
+      "remote_binary_readback_verified": false
+    }
+  },
+  "files": [
+    {
+      "file": "camellia-japonica/native-v23-root-ribs/native-source-receipt.json",
+      "bytes": 4746,
+      "sha256": "904d352db4a9b84200429f32305bcf75501d0d6a1bab37200dd0612d1591ea96"
+    },
+    {
+      "file": "camellia-japonica/native-v23-root-ribs/guard-receipt.json",
+      "bytes": 2224,
+      "sha256": "601188ad54c6595cfc2364f121dbef955888cecc7350e7509a853f79dd2e1286"
+    },
+    {
+      "file": "camellia-japonica/native-v23-root-ribs-clean/metadata-neutralization-receipt.json",
+      "bytes": 1199,
+      "sha256": "0a67fefdb419572ee334356308c70fc4d7c1ced073ee2a3c64f96a429fc328c2"
+    },
+    {
+      "file": "camellia-japonica/native-v23-root-ribs-clean-parts/scene-parts.manifest.json",
+      "bytes": 1787,
+      "sha256": "ae0685423d27aa243257ed5e81cd523b73aadbb8836d5f080b9302b46a20a345"
+    },
+    {
+      "file": "camellia-japonica/v23-native-portable-preservation-manifest.json",
+      "bytes": 2235,
+      "sha256": "a03205d5f1d7529f72e10e66323247d6b045a9cd1350e1bfa96f3db4a95e943f"
+    },
+    {
+      "file": "rhododendron-arboreum/native-v23-root-ribs/native-source-receipt.json",
+      "bytes": 4778,
+      "sha256": "d8d639c02e3fef9a7265d2d3c5b83499b0978116bc68f3a9e1dfbb90bdc53f1b"
+    },
+    {
+      "file": "rhododendron-arboreum/native-v23-root-ribs/guard-receipt.json",
+      "bytes": 2235,
+      "sha256": "e4dac4b8534fae3a7acd623ad2803c01afcbe780e742a3403948aad866e2d726"
+    },
+    {
+      "file": "rhododendron-arboreum/native-v23-root-ribs-clean/metadata-neutralization-receipt.json",
+      "bytes": 1217,
+      "sha256": "ee8b495650310e78daa1cfa3bd8a13e547d8052b105677b2e330634fba3e64a3"
+    },
+    {
+      "file": "rhododendron-arboreum/native-v23-root-ribs-clean-parts/scene-parts.manifest.json",
+      "bytes": 2042,
+      "sha256": "15c613059769f920dbfbaa4277577df1a24651e0a8e576aa3c8afd5b74b7c9eb"
+    },
+    {
+      "file": "rhododendron-arboreum/v23-native-portable-preservation-manifest.json",
+      "bytes": 2565,
+      "sha256": "7d18dc06abe67086c850ed0282122e8d3d3ef9b8df4e19ae09333b8268c80af2"
+    },
+    {
+      "file": "rhododendron-arboreum/native-v23-root-ribs-clean-reopen/native-reopen-receipt.json",
+      "bytes": 8257,
+      "sha256": "410d73d91b6f1f4f1c2e68c1a4a36e32a40bd94dcf67f21d7a29be0b60c51d05"
+    },
+    {
+      "file": "rhododendron-arboreum/native-v23-root-ribs-clean-reopen/guard-receipt.json",
+      "bytes": 2051,
+      "sha256": "a2ed761a2dd07da9ac2eb649a301c212a43ab9f2c7a852569c0c7dbb0655906c"
+    },
+    {
+      "file": "rhododendron-arboreum/v23-root-contact-local-scout-failure.json",
+      "bytes": 1738,
+      "sha256": "caa7ffa941d82155330cde42123ff5f908acef55fdc8d4ccb98e30e4ec0ada2f"
+    },
+    {
+      "file": "floral-v23-rhododendron-root-contact-local-exact/guard_native_scout.py",
+      "bytes": 17253,
+      "sha256": "e48958e80b2f2946f5162363b025ca2afa89616432424c6971f3f2e5c2b28d00"
+    },
+    {
+      "file": "floral-v23-rhododendron-root-contact-local-exact/exact-local-source-shot-binding.json",
+      "bytes": 2101,
+      "sha256": "a46a445f7749427b72029c044ce44b22983381b89bf71f1b337231c0d233e7fb"
+    }
+  ]
+}

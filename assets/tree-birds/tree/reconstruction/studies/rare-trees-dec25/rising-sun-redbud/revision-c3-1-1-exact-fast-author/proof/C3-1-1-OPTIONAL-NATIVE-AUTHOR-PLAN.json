@@ -1,0 +1,57 @@
+{
+  "actualAfterSuccess": "Bind actual author original/hash/report/guard log to reviewed stock metadata-only neutral/compact/ordered part method for exact selected edition; separately actual native reopened stock result and per-slot close/whole optics. No new native clip or app claim without acceptance; source and native renders preserved independently.",
+  "actualOpticalAcceptancePlanSHA256": "9ce478674a6786c5f9e2a667bb471a8bad9c903e24baf7e820fc776837babfa6",
+  "candidate": "Rising-Sun-Redbud-Cambial-Rootplate-C3-1-1-Exact-Fast-Author",
+  "exactSourceProofSHA256": "76a109b720b9de0fb010dfff12f422d0bf88dc4dff72a0c5d7f00256e9ad9cfa",
+  "executionClosureSHA256": "dc191b8bc1e0cef002f176a6e33dfbaa338cf2f2a2bc50892805c4a4c7c4fdb0",
+  "expectedNativeModelCounts": {
+    "axes": 2112,
+    "organStations": 23266,
+    "polys": 93591,
+    "sharedGrafts": 191,
+    "vertices": 99506,
+    "woodPoseCount": 23
+  },
+  "guardSHA256": "994c1d17ba8decd6234a27c5c3adc75034f74858f9b29d7956c1919c4aa73ce4",
+  "nativeAuthorArguments": [
+    "author",
+    "--blender",
+    "explicit exact verified stock Blender",
+    "--permit",
+    "ROOT_GRANTED_RARE_TREE_CROWN_B_AUTHOR_OR_ONE_BEAUTY"
+  ],
+  "nativeCheckpointStages": [
+    "source_graph_ready",
+    "exact_root_state_deck_ready",
+    "exact_wood_pose_deck_ready",
+    "wood",
+    "donors_ready",
+    "exact_attachment_decks_ready",
+    "organs",
+    "camera_ready",
+    "saved_native"
+  ],
+  "nativeStarted": false,
+  "optionalSelection": "No actual C3.1 timeout known. If already valid C3.1 native author exists, use its exact proof/film rather than a duplicate author for speed. Otherwise this independently exact faster source may be selected under separately assigned native slot. Never advance source silently.",
+  "previousC31SourceManifestSHA256": "62b723e486f2da03d78905a3a7380a49749ae1beed84d44b49d77ed5f8884a23",
+  "sameNativeGuard": {
+    "CPU": 2,
+    "addressSpaceBytes": 2684354560,
+    "authorWallSeconds": 260,
+    "fileCapBytes": 134217728,
+    "freshOutputOnly": true,
+    "inspectWallSeconds": 165,
+    "mandatoryOriginalUnprivilegedOfflineSeccomp": true,
+    "noRetryOrCapChange": true,
+    "singleBeautyWallSeconds": 150,
+    "soleExistingNonblockingLane": true
+  },
+  "sourceOnly": true,
+  "sourceWallSeconds": {
+    "optimizedCompared": 44.972083,
+    "originalCompared": 127.858626,
+    "ratio": 2.84307,
+    "sharedGraphSetup": 2.313019
+  },
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4"
+}

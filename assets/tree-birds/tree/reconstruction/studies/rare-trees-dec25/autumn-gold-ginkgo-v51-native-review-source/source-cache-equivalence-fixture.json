@@ -1,0 +1,32 @@
+{
+  "cache_metadata_loader_seconds": 3.908,
+  "same_axes": 19092,
+  "same_faces": 572794,
+  "same_organs": [
+    82374,
+    754
+  ],
+  "scope": "Actual sealed source topology, organs and selected key arrays, in-memory decoder fixture only; full real cache manifest still must be generated+verified on root.",
+  "source_init_seconds": 16.596,
+  "source_sample_exact_byte_equality": {
+    "0.0": {
+      "cached_decode_seconds": 0.6611,
+      "camera_sha256": "5a2f33d6c1f7c14c16394ef8bb1b44fcd76bb4e61abc46e61c91782fcf93dd9d",
+      "source_eval_seconds": 3.56,
+      "wood_sha256": "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c"
+    },
+    "0.221": {
+      "cached_decode_seconds": 1.0667,
+      "camera_sha256": "6b866ef4967b499f0e2508f36e9537aae90c6d0f5ee7e87db33c5081fbb9aa4c"
+    },
+    "1.0": {
+      "cached_decode_seconds": 0.8328,
+      "camera_sha256": "db878155c446f4b431c8419ff68bac96c8239f86f3a1dded19964ee07435abd4",
+      "source_eval_seconds": 2.885,
+      "wood_sha256": "ae69af77608df70790e410f32a1210738f6de33dc4973e710984a86902f852b9"
+    }
+  },
+  "schema": "anuxeve.rare-tree.ginkgo-cambial-v51.cached-source-equivalence-fixture",
+  "sealed_v5_source_manifest_sha256": "4b88995827abc22235fa5710730b71251a300fbaa7a1bbb3058fb6b43354c3f5",
+  "cache_source_sha256": "7050555b94e1c9f8e29191c8f7b58192f812d07b1ac8fe6d5acd66089f68c64a"
+}

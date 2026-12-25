@@ -1,0 +1,111 @@
+{
+  "actual_native_guard": {
+    "author_receipt_sha256": "12cc17e71c7cbdde32b212a4818a6880016a7669278a91219a4b2430e543b1f4",
+    "exact_source_cache_manifest_sha256": "2888154105dbeaa30751b839f484ecbfc9187ae308399b39dd5234c9cd095481",
+    "guards": {
+      "address_space_bytes": 6442450944,
+      "cpus": [
+        0,
+        1
+      ],
+      "mode": "proof",
+      "network_seccomp_deny_rules": 21,
+      "no_new_privileges": true,
+      "per_file_bytes": 4000000,
+      "socket_eperm_proofs": 3
+    },
+    "metadata_receipt_sha256": "5489f6783e038f5de1ca8e72359aeceae26a940f14b25671cff8170a6fb85e24",
+    "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "native_source_kind": "portable-clean",
+    "peak_sampled_descendant_rss_kib": 1366896,
+    "private_witness_sha256": "587e286be76a39e9eb0820c13090651b093a158e398e0d8f250b60ef338afa5d",
+    "readback_sha256": "a5ab9fe6bedf452049cbc4d9648a3161e60c57fafb8424907b0d562b2b14f1a2",
+    "reopen_receipt_sha256": "794c38208aeb69b4d95129d235c927ea77adbd3226ad394b386d1cff2c5b6df4",
+    "review_renderer_sha256": "a3bed13f28c806b09c092ccfb6396a9801150ba7a2272d96dcd8794bd6f8029f",
+    "schema": "anuxeve.rare-tree.cambial-review-guard.ginkgo.v5.1",
+    "source_manifest_sha256": "ffe48e8464b57645251ad246c9a33cc7aa6c69b4d747c2e0c2e42da0c32aa71d",
+    "wall_seconds": 126.781
+  },
+  "anatomy": {
+    "note": "Source geometry fit. Actual wood/soil/grass visibility must be judged in native image.",
+    "root_axes": {
+      "1": 119,
+      "2": 119,
+      "3": 119,
+      "4": 126,
+      "5": 120,
+      "6": 120,
+      "7": 119
+    }
+  },
+  "camera": {
+    "lens_mm": 42.0,
+    "location": [
+      2.293846607208252,
+      -2.0101661682128906,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1350672245025635,
+      4.201550396487619e-08,
+      0.851213812828064
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "denoiser": "OPENIMAGEDENOISE",
+  "edition": "5.1",
+  "exact_source_cache_manifest_sha256": "2888154105dbeaa30751b839f484ecbfc9187ae308399b39dd5234c9cd095481",
+  "frame": 506,
+  "growth_age": 1.0,
+  "height": 512,
+  "original_idat_chunks_crc_sha256": "41b874b62e535817f436216c5a62161f93eb22570dd0800182a0b9c5531634de",
+  "plan_sha256": "f82a1f69406fba75f15ce83f3275755296903f7060d74a4e8263c9e0a63d09cd",
+  "projection": {
+    "inside_fraction": 1.0,
+    "samples": 1028,
+    "uv_max": [
+      0.7703654152067055,
+      0.8263261670236357
+    ],
+    "uv_min": [
+      0.1592022543780594,
+      0.10994088963475643
+    ]
+  },
+  "raw_png": {
+    "bytes": 488311,
+    "file": "Cambial-ginkgo-adult-root-front-f0506.png",
+    "sha256": "3d631f5dc2f39ca7c8b3c1c4b28c8c7aa6c8d71add7426a53a49c3f28fc6ebc4"
+  },
+  "removed_chunks": [
+    "eXIf",
+    "oFFs",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt"
+  ],
+  "same_filtered_scanline_sha256": "7a470f06f75c752792ec8c7e493c18922761c6d8c16879d2f67ae94972326279",
+  "samples": 16,
+  "sanitized_png": {
+    "bytes": 487677,
+    "file": "Cambial-ginkgo-adult-root-front-f0506.png",
+    "sha256": "c08bd53850120c59ff66630e87796bc88bcfe4fe741bf4c358224beee75ea9f6"
+  },
+  "schema": "anuxeve.rare-tree.cambial-review-native-witness.ginkgo.v5.1",
+  "scope": "One actual native visual proof from exact raw authored or independently reopened UI-only portable-clean new tree; no save, source modification, final film or publication.",
+  "season_clock": 2.5299603939056396,
+  "shot": "adult-root-front",
+  "source_sha256": "c77ef4d4bb428187cd5f4fa9e7c318478c06314e6cfa081d7ae9d7b46800254e",
+  "source_unchanged": true,
+  "species": "ginkgo",
+  "view": "root",
+  "width": 768
+}

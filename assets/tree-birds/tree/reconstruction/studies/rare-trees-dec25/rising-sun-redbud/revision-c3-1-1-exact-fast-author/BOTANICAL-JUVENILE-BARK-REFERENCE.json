@@ -1,0 +1,14 @@
+{
+  "references": [
+    {
+      "trait": "Eastern redbud has smoother red-brown young exterior; old trunk develops shallow scaly plates.",
+      "url": "https://texastreeid.tfs.tamu.edu/content/TreeDetails/?id=29"
+    },
+    {
+      "trait": "Cercis twig with paler lenticels; younger bark smooth, aging into dark scaly exterior.",
+      "url": "https://dendro.cnre.vt.edu/dendrology/carddetail.cfm?ID=43"
+    }
+  ],
+  "scope": "Trait-guided exterior shader only; colors and source edit-frame windows are illustrative, not histologic/specimen measurements. No exposed inner bark anatomy or altered branch/root geometry.",
+  "species": "rising-sun-redbud"
+}

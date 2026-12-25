@@ -1,0 +1,35 @@
+{
+  "schema": "anuxeve.rare-tree.cambial-native-close-review-source.v2",
+  "files": {
+    "cambial_close_review_plan_v2.json": {
+      "bytes": 18809,
+      "sha256": "77fac29fc899614d66c0ace2cd4b4396197dc9640886787787680a81571f4755"
+    },
+    "cambial_review_native_v2.py": {
+      "bytes": 9817,
+      "sha256": "d804c9a63be22af91083c54dbe94b5b55334ad6545dc67125c085f60bbf9de4a"
+    },
+    "cambial_review_guard_v2.py": {
+      "bytes": 11674,
+      "sha256": "c2a6d5d99b9f77d8f8d2be8f625574d94af9fb59b6aa92a5331ab1ddc87282de"
+    }
+  },
+  "unchanged_runtime_guard": {
+    "file": "rare_v3_film_guard.py",
+    "bytes": 25153,
+    "sha256": "ac7442c6c2bf32f0c1d5740eca2581da638942125d8854afd74686e8c24d2643"
+  },
+  "native_runtime": {
+    "binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "proof_mode": "one-shot",
+    "cpus": 2,
+    "as_bytes": 6442450944,
+    "wall_seconds": 150,
+    "rss_kib": 2424832,
+    "per_file_bytes": 4000000,
+    "denoiser": "OPENIMAGEDENOISE",
+    "samples": 16
+  },
+  "prior_immutable_review_plan_sha256": "e18579c87b609a3c1fe82ed524b4439c46a8f9b7c0aa03df14579e6f52377272",
+  "scope": "Root and branch exact V1 source views retained, two source-proven original trunk ring macro views added. Raw original author+native reopen or independently actual metadata-only clean master+clean native reopen acceptable explicitly; no guessed clean hash. One native read-only frame per root-coordinated slot. No native execution by worker."
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "Additive source-only local visual optimization candidate after prior actual RSS cap; no native run or remote binary upload/readback. No original source/receipt changes.",
+  "files": [
+    {
+      "file": "floral-v23-rhododendron-linked-corolla-local-candidate/static_corolla_instances.py",
+      "bytes": 13166,
+      "sha256": "b7f73026fa73ab5a9b06f76d7aa780bb3e798355b911c11a1c352938794c9d40"
+    },
+    {
+      "file": "floral-v23-rhododendron-linked-corolla-local-candidate/render_linked_corolla_scout.py",
+      "bytes": 19028,
+      "sha256": "269fc262c3bbb35e6a3bf6d3496f610504940a4f1e0ceb00079c19c441e9eb33"
+    },
+    {
+      "file": "floral-v23-rhododendron-linked-corolla-local-candidate/guard_native_scout.py",
+      "bytes": 19317,
+      "sha256": "7ee422a0ce727fa41ffb20fe91890786dd32ac430d7e65e1fc054db2bee59e16"
+    },
+    {
+      "file": "floral-v23-rhododendron-linked-corolla-local-candidate/exact-local-source-shot-binding.json",
+      "bytes": 2479,
+      "sha256": "47cae20ce95cad6371d212eb00aee7071b379269ea1b312d4cba7a1ed3805295"
+    },
+    {
+      "file": "floral-v23-rhododendron-linked-corolla-local-candidate/source_clock_census.py",
+      "bytes": 2093,
+      "sha256": "8f2ad99030598fcfe81d7e7d35431e58027825a3c0506c3c8c6c977d18320ad2"
+    },
+    {
+      "file": "floral-v23-rhododendron-linked-corolla-local-candidate/source-clock-census.json",
+      "bytes": 54070,
+      "sha256": "5da98e56b2c8992bb8aca9de525571af7163d9ca0d4450b9da0e0ed0f1ff6d10"
+    },
+    {
+      "file": "floral-v23-rhododendron-linked-corolla-local-candidate/LOCAL-LINKED-COROLLA-MEMORY-CANDIDATE.md",
+      "bytes": 4894,
+      "sha256": "0dfd2688678093642b6372f0b2b709552681278fafd913e72043501180a3168c"
+    }
+  ]
+}

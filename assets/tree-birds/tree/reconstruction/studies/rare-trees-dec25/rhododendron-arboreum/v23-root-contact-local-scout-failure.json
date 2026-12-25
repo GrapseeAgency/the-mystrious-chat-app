@@ -1,0 +1,37 @@
+{
+  "species": "rhododendron-arboreum",
+  "scope": "Actual local V2.3 root-contact attempt stopped. No accepted image, no native scout completion, no remote upload or read-back.",
+  "source_frame": 365,
+  "clean_sha256": "73bc30f363a4efe5cd6734b6175c37d7a0c52933607c2ea83744e2ebbc1dacd0",
+  "source_native_reopen_sha256": "410d73d91b6f1f4f1c2e68c1a4a36e32a40bd94dcf67f21d7a29be0b60c51d05",
+  "exact_guard_sha256": "e48958e80b2f2946f5162363b025ca2afa89616432424c6971f3f2e5c2b28d00",
+  "exact_binding_sha256": "a46a445f7749427b72029c044ce44b22983381b89bf71f1b337231c0d233e7fb",
+  "supervisor_exit_reported": 1,
+  "stop_reason_reported": "Original conservative process-group RSS cap crossed; stopped with no retry or cap change.",
+  "original_rss_cap_kib": 2867200,
+  "actual_peak_rss_kib": null,
+  "effective_guard_launch": {
+    "cpus": [
+      0,
+      1
+    ],
+    "as_bytes": 6442450944,
+    "file_bytes": 100663296,
+    "blocked_syscalls": 21,
+    "socket_eperm_proofs": 3
+  },
+  "private_bounded_log_sha256": "c3c4dbf59cfb2c939f79a1cbfd95eddda9b43085774a45aeb9af96e6fe7ad7ed",
+  "private_bounded_log_bytes": 131098,
+  "private_log_retained_local_only": true,
+  "last_retained_native_stage": "Synchronizing open flower objects",
+  "last_retained_native_reported_allocator_MiB": 1598.57,
+  "last_retained_native_reported_allocator_peak_MiB": 1598.57,
+  "last_retained_native_render_elapsed": "00:13.50",
+  "allocator_note": "Blender allocator log figure is not total process-group RSS, which the supervisor bounds separately.",
+  "output_file_count": 0,
+  "accepted_native_frame_count": 0,
+  "successful_render_guard_receipt": false,
+  "remote_readback_verified": false,
+  "local_clean_master_retained": true,
+  "native_retry": false
+}

@@ -1,0 +1,49 @@
+{
+  "operation": "Metadata-only derivative; compressed bytes change, geometry and all other decoded bytes preserved.",
+  "source_file": "Rainbow-Eucalyptus-Native-E4.blend",
+  "source_bytes": 15137671,
+  "source_sha256": "12aee2af29cbb16e63ee8814f61e838e403a94d6d708e33fba6a29c835f98f2b",
+  "source_decoded_bytes": 91865034,
+  "source_decoded_sha256": "d7ed1c7c1c7b3c441b445587215aa63a747bcbe2ea83bd6477026c337d05d369",
+  "target_file": "Rainbow-Eucalyptus-Native-E4.blend",
+  "target_bytes": 14783845,
+  "target_sha256": "5f9f03b8c5159fc613c63c1421d013d4d741b5747b66cd79cd5143b6662482d3",
+  "target_decoded_bytes": 91865034,
+  "target_decoded_sha256": "12e02c4ddd3edaeeb5249c3b245fe13ba68d9e2a7335ddfed91ae96fdb7004e3",
+  "sdna_verified": {
+    "block_code": "DATA",
+    "struct": "FileSelectParams",
+    "struct_bytes": 2088,
+    "field": "dir[1090]",
+    "byte_offset_within_struct": 96,
+    "decoded_file_byte_offset": 171624,
+    "field_bytes": 1090,
+    "instances": 1,
+    "prior_value": "local per-process factory starting directory (withheld)",
+    "target_relative_value": "//"
+  },
+  "different_decoded_bytes": 82,
+  "all_other_decoded_bytes_equal": true,
+  "decoded_compressed_roundtrip_equal": true,
+  "recognized_private_path_markers_remaining": 0,
+  "unchanged_generic_blender_factory_render_path": {
+    "struct_field": "Scene.r.pic[1024]",
+    "value": "/tmp/",
+    "field_bytes": 1024
+  },
+  "original_verified_unchanged": true,
+  "native_reopen_of_sanitized_derivative": "Not performed by this metadata-only workflow; separate earlier native readback verified the exact author file.",
+  "compression": {
+    "library": "python-zstandard",
+    "version": "0.25.0",
+    "zstd_version": [
+      1,
+      5,
+      7
+    ],
+    "level": 5,
+    "threads": 0,
+    "content_size": true,
+    "frame_checksum": true
+  }
+}

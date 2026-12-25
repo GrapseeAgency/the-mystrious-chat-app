@@ -1,0 +1,504 @@
+{
+  "taxon": "Camellia japonica L.",
+  "sha256": "dca6c1040ea5593e4dff3b33b000160d7e50ca395078b32c046cc972abc8940a",
+  "axis_count": 2608,
+  "complete_stored_graph_proof": {
+    "axis_count": 2608,
+    "site_count": 3739,
+    "compact_json_bytes": 3662381,
+    "bounded_json_bytes": 3668734,
+    "bounded_lines": 6353,
+    "max_line_chars": 4077,
+    "canonical_graph_sha256": "d56e5270b44030dab229eb50bf4fb5c157cfad4fa9a1f30dcc3f010cfe986f26",
+    "decoded_compact_equals_bounded": true,
+    "compact_json_exact_after_removing_inserted_lf": true
+  },
+  "whole_connected_skin": {
+    "integrated_axes": 109,
+    "welded_child_junctions": 108,
+    "integrated_roots": 6,
+    "integrated_primary": 17,
+    "integrated_secondary": 85,
+    "leafy_twig_axes_remaining": 2499,
+    "fallback_overlapping_collars": 0,
+    "vertices": 32184,
+    "faces": 32454,
+    "manifold_edge_count": 64636,
+    "boundary_edges": 0,
+    "orientation_errors": 0,
+    "connected_components": 1,
+    "euler_characteristic": 2
+  },
+  "native_shape_state_evidence": {
+    "1": {
+      "max_native_shape_vertex_error_m": 3.7740139012697345e-09,
+      "native_key_value": 0.0,
+      "active_non_basis_shapes": 0,
+      "vertex_count": 32184
+    },
+    "85": {
+      "max_native_shape_vertex_error_m": 3.015740537732825e-08,
+      "native_key_value": 1.0,
+      "active_non_basis_shapes": 1,
+      "vertex_count": 32184
+    },
+    "180": {
+      "max_native_shape_vertex_error_m": 1.3265121603404644e-07,
+      "native_key_value": 1.0,
+      "active_non_basis_shapes": 1,
+      "vertex_count": 32184
+    },
+    "365": {
+      "max_native_shape_vertex_error_m": 2.435567043191525e-07,
+      "native_key_value": 1.0,
+      "active_non_basis_shapes": 1,
+      "vertex_count": 32184
+    },
+    "720": {
+      "max_native_shape_vertex_error_m": 2.443143079014081e-07,
+      "native_key_value": 1.0,
+      "active_non_basis_shapes": 1,
+      "vertex_count": 32184
+    }
+  },
+  "native_evaluated_welded_skin": {
+    "vertices": 129274,
+    "faces": 129272,
+    "edges": 258544,
+    "boundary_edges": 0,
+    "connected_components": 1,
+    "lowest_visible_wood_z_m": -0.158950537443161
+  },
+  "native_opening_surface_evidence": {
+    "335": {
+      "actual_modifier_open_fraction": 0.1658399999141693,
+      "evaluated_shape_error_m": 0.0,
+      "authored_corolla_vertex_differences": 1728,
+      "actual_geometry_vertex_count": 5079
+    },
+    "369": {
+      "actual_modifier_open_fraction": 1.0,
+      "evaluated_shape_error_m": 0.0,
+      "authored_corolla_vertex_differences": 1728,
+      "actual_geometry_vertex_count": 5079
+    }
+  },
+  "native_flower_count": 559,
+  "native_shoot_count": 3739,
+  "states": {
+    "1": {
+      "trunk_fraction": 0.017,
+      "trunk_radius_factor": 0.026,
+      "evergreen_cohorts": 0,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 0,
+      "resting_buds": 0,
+      "fruit": 0,
+      "visible_minor_axes": 0
+    },
+    "85": {
+      "trunk_fraction": 0.185,
+      "trunk_radius_factor": 0.15,
+      "evergreen_cohorts": 2,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 0,
+      "resting_buds": 0,
+      "fruit": 0,
+      "visible_minor_axes": 0
+    },
+    "180": {
+      "trunk_fraction": 0.6861015020482477,
+      "trunk_radius_factor": 0.5243013199817934,
+      "evergreen_cohorts": 14,
+      "pioneer_leaves": 315,
+      "open_corolla_instances": 0,
+      "resting_buds": 0,
+      "fruit": 0,
+      "visible_minor_axes": 386
+    },
+    "365": {
+      "trunk_fraction": 1.0,
+      "trunk_radius_factor": 0.965,
+      "evergreen_cohorts": 2160,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 400,
+      "resting_buds": 347,
+      "fruit": 0,
+      "visible_minor_axes": 2499
+    },
+    "390": {
+      "trunk_fraction": 1.0,
+      "trunk_radius_factor": 0.9654962825953938,
+      "evergreen_cohorts": 2160,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 559,
+      "resting_buds": 0,
+      "fruit": 0,
+      "visible_minor_axes": 2499
+    },
+    "533": {
+      "trunk_fraction": 1.0,
+      "trunk_radius_factor": 0.9810964119012827,
+      "evergreen_cohorts": 2160,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 0,
+      "resting_buds": 0,
+      "fruit": 170,
+      "visible_minor_axes": 2499
+    },
+    "628": {
+      "trunk_fraction": 1.0,
+      "trunk_radius_factor": 0.9941664281902484,
+      "evergreen_cohorts": 2160,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 0,
+      "resting_buds": 515,
+      "fruit": 0,
+      "visible_minor_axes": 2499
+    },
+    "648": {
+      "trunk_fraction": 1.0,
+      "trunk_radius_factor": 0.9962648537764975,
+      "evergreen_cohorts": 2160,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 99,
+      "resting_buds": 559,
+      "fruit": 0,
+      "visible_minor_axes": 2499
+    },
+    "659": {
+      "trunk_fraction": 1.0,
+      "trunk_radius_factor": 0.9972549241571229,
+      "evergreen_cohorts": 2160,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 226,
+      "resting_buds": 485,
+      "fruit": 0,
+      "visible_minor_axes": 2499
+    },
+    "680": {
+      "trunk_fraction": 1.0,
+      "trunk_radius_factor": 0.998767067790596,
+      "evergreen_cohorts": 2160,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 515,
+      "resting_buds": 210,
+      "fruit": 0,
+      "visible_minor_axes": 2499
+    },
+    "710": {
+      "trunk_fraction": 1.0,
+      "trunk_radius_factor": 0.9999182478325618,
+      "evergreen_cohorts": 2160,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 559,
+      "resting_buds": 0,
+      "fruit": 0,
+      "visible_minor_axes": 2499
+    },
+    "720": {
+      "trunk_fraction": 1.0,
+      "trunk_radius_factor": 1.0,
+      "evergreen_cohorts": 2160,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 559,
+      "resting_buds": 0,
+      "fruit": 0,
+      "visible_minor_axes": 2499
+    }
+  },
+  "camellia_winter_native_cohorts": {
+    "628": {
+      "total_sites": 559,
+      "visible_protective_buds": 515,
+      "closed_bud_sites": 515,
+      "enlarged_corolla_sites": 0,
+      "partially_emerging_sites": 0,
+      "substantially_unfolded_bloom_sites": 0,
+      "near_fully_unfolded_bloom_sites": 0,
+      "visible_fruit_sites": 0,
+      "max_actual_open_fraction": 0.0,
+      "complete_per_site_native_comparison": true,
+      "max_native_track_errors": [
+        5.563100180516756e-08,
+        2.526212491824791e-13,
+        2.526212491824791e-13,
+        0.0
+      ],
+      "expected_source_counts": {
+        "total_sites": 559,
+        "visible_protective_buds": 515,
+        "closed_bud_sites": 515,
+        "enlarged_corolla_sites": 0,
+        "partially_emerging_sites": 0,
+        "substantially_unfolded_bloom_sites": 0,
+        "near_fully_unfolded_bloom_sites": 0,
+        "visible_fruit_sites": 0,
+        "max_actual_open_fraction": 0.0
+      }
+    },
+    "648": {
+      "total_sites": 559,
+      "visible_protective_buds": 559,
+      "closed_bud_sites": 389,
+      "enlarged_corolla_sites": 99,
+      "partially_emerging_sites": 99,
+      "substantially_unfolded_bloom_sites": 0,
+      "near_fully_unfolded_bloom_sites": 0,
+      "visible_fruit_sites": 0,
+      "max_actual_open_fraction": 0.31025850772857666,
+      "complete_per_site_native_comparison": true,
+      "max_native_track_errors": [
+        5.563100180516756e-08,
+        4.017835908420864e-08,
+        2.526212491824791e-13,
+        1.6399114122211955e-08
+      ],
+      "expected_source_counts": {
+        "total_sites": 559,
+        "visible_protective_buds": 559,
+        "closed_bud_sites": 389,
+        "enlarged_corolla_sites": 99,
+        "partially_emerging_sites": 99,
+        "substantially_unfolded_bloom_sites": 0,
+        "near_fully_unfolded_bloom_sites": 0,
+        "visible_fruit_sites": 0,
+        "max_actual_open_fraction": 0.31025849786281295
+      }
+    },
+    "659": {
+      "total_sites": 559,
+      "visible_protective_buds": 485,
+      "closed_bud_sites": 236,
+      "enlarged_corolla_sites": 226,
+      "partially_emerging_sites": 226,
+      "substantially_unfolded_bloom_sites": 0,
+      "near_fully_unfolded_bloom_sites": 0,
+      "visible_fruit_sites": 0,
+      "max_actual_open_fraction": 0.529533863067627,
+      "complete_per_site_native_comparison": true,
+      "max_native_track_errors": [
+        4.4858014192072915e-08,
+        4.624728389135413e-08,
+        2.526212491824791e-13,
+        2.661281262028581e-08
+      ],
+      "expected_source_counts": {
+        "total_sites": 559,
+        "visible_protective_buds": 485,
+        "closed_bud_sites": 236,
+        "enlarged_corolla_sites": 226,
+        "partially_emerging_sites": 226,
+        "substantially_unfolded_bloom_sites": 0,
+        "near_fully_unfolded_bloom_sites": 0,
+        "visible_fruit_sites": 0,
+        "max_actual_open_fraction": 0.5295338896804396
+      }
+    },
+    "680": {
+      "total_sites": 559,
+      "visible_protective_buds": 210,
+      "closed_bud_sites": 0,
+      "enlarged_corolla_sites": 515,
+      "partially_emerging_sites": 289,
+      "substantially_unfolded_bloom_sites": 226,
+      "near_fully_unfolded_bloom_sites": 109,
+      "visible_fruit_sites": 0,
+      "max_actual_open_fraction": 1.0,
+      "complete_per_site_native_comparison": true,
+      "max_native_track_errors": [
+        2.461841530632114e-08,
+        4.624728389135413e-08,
+        2.526212491824791e-13,
+        4.2758113161234235e-08
+      ],
+      "expected_source_counts": {
+        "total_sites": 559,
+        "visible_protective_buds": 210,
+        "closed_bud_sites": 0,
+        "enlarged_corolla_sites": 515,
+        "partially_emerging_sites": 289,
+        "substantially_unfolded_bloom_sites": 226,
+        "near_fully_unfolded_bloom_sites": 109,
+        "visible_fruit_sites": 0,
+        "max_actual_open_fraction": 1.0
+      }
+    },
+    "710": {
+      "total_sites": 559,
+      "visible_protective_buds": 0,
+      "closed_bud_sites": 0,
+      "enlarged_corolla_sites": 559,
+      "partially_emerging_sites": 0,
+      "substantially_unfolded_bloom_sites": 559,
+      "near_fully_unfolded_bloom_sites": 500,
+      "visible_fruit_sites": 0,
+      "max_actual_open_fraction": 1.0,
+      "complete_per_site_native_comparison": true,
+      "max_native_track_errors": [
+        2.8659980083611813e-09,
+        4.618001814282735e-08,
+        2.526212491824791e-13,
+        4.664179142910285e-08
+      ],
+      "expected_source_counts": {
+        "total_sites": 559,
+        "visible_protective_buds": 0,
+        "closed_bud_sites": 0,
+        "enlarged_corolla_sites": 559,
+        "partially_emerging_sites": 0,
+        "substantially_unfolded_bloom_sites": 559,
+        "near_fully_unfolded_bloom_sites": 500,
+        "visible_fruit_sites": 0,
+        "max_actual_open_fraction": 1.0
+      }
+    },
+    "720": {
+      "total_sites": 559,
+      "visible_protective_buds": 0,
+      "closed_bud_sites": 0,
+      "enlarged_corolla_sites": 559,
+      "partially_emerging_sites": 0,
+      "substantially_unfolded_bloom_sites": 559,
+      "near_fully_unfolded_bloom_sites": 559,
+      "visible_fruit_sites": 0,
+      "max_actual_open_fraction": 1.0,
+      "complete_per_site_native_comparison": true,
+      "max_native_track_errors": [
+        2.526212491824791e-13,
+        2.8610229518832853e-08,
+        2.526212491824791e-13,
+        0.0
+      ],
+      "expected_source_counts": {
+        "total_sites": 559,
+        "visible_protective_buds": 0,
+        "closed_bud_sites": 0,
+        "enlarged_corolla_sites": 559,
+        "partially_emerging_sites": 0,
+        "substantially_unfolded_bloom_sites": 559,
+        "near_fully_unfolded_bloom_sites": 559,
+        "visible_fruit_sites": 0,
+        "max_actual_open_fraction": 1.0
+      }
+    }
+  },
+  "camellia_winter_native_vertex_witnesses": {
+    "648": {
+      "early_return": {
+        "site_index": 152,
+        "actual_geometry_open_fraction": 0.31025850772857666,
+        "max_vertex_morph_error_m": 0.0,
+        "vertices": 5079,
+        "moving_authored_vertices": 1728,
+        "visible_protective_bud_scale": 0.49626174569129944,
+        "native_corolla_scale": 0.7940179109573364
+      },
+      "later_return": {
+        "site_index": 2096,
+        "actual_geometry_open_fraction": 0.0,
+        "max_vertex_morph_error_m": 0.0,
+        "vertices": 5367,
+        "moving_authored_vertices": 2016,
+        "visible_protective_bud_scale": 0.6137114763259888,
+        "native_corolla_scale": 9.999999747378752e-06
+      }
+    },
+    "720": {
+      "early_return": {
+        "site_index": 152,
+        "actual_geometry_open_fraction": 1.0,
+        "max_vertex_morph_error_m": 0.0,
+        "vertices": 5079,
+        "moving_authored_vertices": 1728,
+        "visible_protective_bud_scale": 9.999999747378752e-06,
+        "native_corolla_scale": 0.9700000286102295
+      },
+      "later_return": {
+        "site_index": 2096,
+        "actual_geometry_open_fraction": 1.0,
+        "max_vertex_morph_error_m": 0.0,
+        "vertices": 5367,
+        "moving_authored_vertices": 2016,
+        "visible_protective_bud_scale": 9.999999747378752e-06,
+        "native_corolla_scale": 0.9700000286102295
+      }
+    }
+  },
+  "v22_actual_root_terrain_contact": {
+    "1": {
+      "terminal_ring_clearance_m": -0.14489169418811798,
+      "distal_ring_max_clearance_m": -0.0971938818693161,
+      "above_ground_ring_count": 0,
+      "visible_outer_radius_m": 0.0,
+      "actual_source_root_ring_samples": 288
+    },
+    "2": {
+      "terminal_ring_clearance_m": -0.15942412614822388,
+      "distal_ring_max_clearance_m": -0.09548795968294144,
+      "above_ground_ring_count": 0,
+      "visible_outer_radius_m": 0.0,
+      "actual_source_root_ring_samples": 288
+    },
+    "3": {
+      "terminal_ring_clearance_m": -0.15665267407894135,
+      "distal_ring_max_clearance_m": -0.08615610748529434,
+      "above_ground_ring_count": 1,
+      "visible_outer_radius_m": 0.1473676377914777,
+      "actual_source_root_ring_samples": 288
+    },
+    "4": {
+      "terminal_ring_clearance_m": -0.16062265634536743,
+      "distal_ring_max_clearance_m": -0.08598700910806656,
+      "above_ground_ring_count": 8,
+      "visible_outer_radius_m": 0.33534309073368807,
+      "actual_source_root_ring_samples": 288
+    },
+    "5": {
+      "terminal_ring_clearance_m": -0.15228113532066345,
+      "distal_ring_max_clearance_m": -0.10002335906028748,
+      "above_ground_ring_count": 0,
+      "visible_outer_radius_m": 0.0,
+      "actual_source_root_ring_samples": 288
+    },
+    "6": {
+      "terminal_ring_clearance_m": -0.14764507114887238,
+      "distal_ring_max_clearance_m": -0.07562018930912018,
+      "above_ground_ring_count": 5,
+      "visible_outer_radius_m": 0.20514648578284853,
+      "actual_source_root_ring_samples": 288
+    }
+  },
+  "v22_actual_root_contact_grid_nodes": 16641,
+  "v22_native_terrain_max_source_error_m": 6.257976865630482e-07,
+  "v22_native_bark_evidence": {
+    "rho_bark": {
+      "actual_native_bark_age_samples": {
+        "1": 0.05999999865889549,
+        "85": 0.18000000715255737,
+        "180": 0.5199999809265137,
+        "258": 0.7900000214576721,
+        "365": 0.9700000286102295,
+        "720": 1.0
+      },
+      "material_model": "Reddish gray-brown small shallow flaky plates and age progression"
+    },
+    "cam_bark": {
+      "actual_native_bark_age_samples": {
+        "1": 0.05999999865889549,
+        "85": 0.18000000715255737,
+        "180": 0.5199999809265137,
+        "258": 0.7900000214576721,
+        "365": 0.9700000286102295,
+        "720": 1.0
+      },
+      "material_model": "Gray-brown smooth mottling, subdued lenticel grain and age progression"
+    }
+  },
+  "v23_native_litter_shells": 250,
+  "v23_min_native_midrib_ground_contact_samples_per_leaf": 5,
+  "v23_native_curved_local_grass_blades": 255,
+  "camera": "Main fixed root portrait",
+  "editor_native": true,
+  "scope": "Actual Blender independent read-only source topology, shape and opening state. No render, no photographic or app integration claim."
+}
