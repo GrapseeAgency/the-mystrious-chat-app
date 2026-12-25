@@ -1,0 +1,224 @@
+{
+  "scope": "Additive cross-runtime portable geometry gate for E2 exact clean visual scout. Earlier v1 bark-root-before stopped before render and stays intact. No original scene, source geometry/phase/material change, no cap change, no automatic retry. One freshly assigned independent native shot only.",
+  "source": {
+    "species": "Eucalyptus deglupta",
+    "native_sha256": "b70a96de85a043d8ef655b773ed42ebc6c1259adba78b00a3ab7d7ec2611173b",
+    "native_bytes": 7638581,
+    "relative_native_path": "rainbow-eucalyptus/clean-derivative-e2/Rainbow-Eucalyptus-Native-E2.blend",
+    "source_manifest_sha256": "7734169655018ee2fe2c41344c546da61c4227d5a44588698386dda77d38d7f9",
+    "source_manifest_path": "rainbow-eucalyptus/revision-e2/checks/source-checkpoint.json",
+    "native_author_sha256": "88f3cc5b36fd4fce746c44246d10856e84c7cfac3e915adb3fdfa024e1825ff9",
+    "stage_source_relative_dir": "rainbow-eucalyptus/revision-e2/Source",
+    "native_source_camera": "Profile · same root in the whole portrait",
+    "frames": [
+      1,
+      696
+    ],
+    "fps": 24
+  },
+  "reference": {
+    "previous_D_f423_actual_receipt_path": "rainbow-eucalyptus/native-grounded-film-first-d-v1/film-0203-0001/native-exposures.jsonl",
+    "previous_D_f423_actual_receipt_sha256": "e3b65ed7a34252c542db3a5bc3ec47c69a32c9ac10947120c21ca05bb0b79535",
+    "previous_D_accepted_native_archive_sha256": "24d75566ce8d83ba5d2ae770ef7559727dc0f41a95e900f05cfe48c02268d835",
+    "old_bark_bands_limit": "Old actual matched portrait specifically retained as comparison, not new proof."
+  },
+  "provenance": {
+    "rainbow-eucalyptus/native-reopen-clean-e2/reopen-clean.json": "d85123a76d2235d6970611116dd63f3f49ed8773ff9227bd15dfdec70bc1d0b5",
+    "rainbow-eucalyptus/clean-derivative-e2/metadata-derivative-receipt.json": "cba3b453893fcb2c3663cf23096070a53543c8a228d1fe7d02ccfb58ff1363f8",
+    "rainbow-eucalyptus/native-author-guarded-e2/native-reopen.json": "24d9ee0e51eaa34869d5ba2883e5b74c1b8c6a3829d7f9e53111b8351e62525f",
+    "structural-realism/structural_close_framing.py": "4498aa921bcf48c198d71fc8b73b1374afff04b9929fcc4b7877cd305bc3ba71",
+    "rainbow-eucalyptus/native-grounded-film-first-d-v1/film-0203-0001/native-exposures.jsonl": "e3b65ed7a34252c542db3a5bc3ec47c69a32c9ac10947120c21ca05bb0b79535",
+    "eucalyptus-d-grounded-film-first-v1/safe_native_png.py": "62540db74358b35f309fe482b312f3aabd97227b8ca94632120982a4f6dc9941"
+  },
+  "official_runtime": {
+    "version": "4.3.2",
+    "build_hash": "32f5fdce0a0a",
+    "binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "oidn": {
+      "lib/libOpenImageDenoise.so.2.3.0": "008de166cfbaa56740891569fb61b22c8561aa8ff2ef9ec603647b54e13c2be8",
+      "lib/libOpenImageDenoise_core.so.2.3.0": "09b308ca836ffc8dfc8500cc72702d147ed161da587ac6934c7dff94f5d1db64",
+      "lib/libOpenImageDenoise_device_cpu.so.2.3.0": "5ef78fa226bddb5c961f345cea7581aaa53807e4c7dbad9950dcd30e57a28d3c"
+    },
+    "network_guard_sha256": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd"
+  },
+  "settings": {
+    "cycles_samples": 16,
+    "native_seed": 579,
+    "denoising": "OPENIMAGEDENOISE CPU",
+    "denoising_gpu": false,
+    "adaptive_sampling": false,
+    "animated_seed": false,
+    "source_exposure_ev": 0.4,
+    "film_only_exposure_ev": 0.95,
+    "source_view_transform": "AgX",
+    "source_look": "AgX - Medium High Contrast",
+    "lights_materials_geometry_clocks_unchanged": true,
+    "source_save_forbidden": true
+  },
+  "guard": {
+    "one_shot_only": true,
+    "threads": 2,
+    "max_virtual_bytes": 7516192768,
+    "wall_seconds_per_slot": 120,
+    "minimum_host_memavailable_kib": 4900000,
+    "min_disk_bytes": 4000000000,
+    "explicit_root_slot": true,
+    "no_retries": true
+  },
+  "shots": {
+    "bark-root-before": {
+      "width": 432,
+      "height": 832,
+      "target_day": 104,
+      "expected_visible": [
+        true,
+        true
+      ],
+      "priority": 1
+    },
+    "bark-root-middle": {
+      "width": 432,
+      "height": 832,
+      "target_day": 118,
+      "expected_visible": [
+        true,
+        false
+      ]
+    },
+    "bark-root-after": {
+      "width": 432,
+      "height": 832,
+      "target_day": 141,
+      "expected_visible": [
+        false,
+        false
+      ]
+    },
+    "portrait": {
+      "width": 432,
+      "height": 832,
+      "source_frame": 423,
+      "matched_corrected_camera": true
+    },
+    "root-young": {
+      "width": 432,
+      "height": 432,
+      "source_frame": 43
+    },
+    "root-adult": {
+      "width": 432,
+      "height": 432,
+      "source_frame": 241
+    },
+    "branch-before": {
+      "width": 432,
+      "height": 432,
+      "target_age": 10.62
+    },
+    "branch-mid": {
+      "width": 432,
+      "height": 432,
+      "target_age": 11.05
+    },
+    "branch-after": {
+      "width": 432,
+      "height": 432,
+      "target_age": 11.4
+    },
+    "continuation-after": {
+      "width": 432,
+      "height": 432,
+      "target_age": 12.4
+    },
+    "branch-mature": {
+      "width": 432,
+      "height": 432,
+      "source_frame": 423
+    },
+    "peel-before": {
+      "width": 432,
+      "height": 432,
+      "target_day": 104,
+      "expected_visible": [
+        true,
+        true
+      ]
+    },
+    "peel-middle": {
+      "width": 432,
+      "height": 432,
+      "target_day": 118,
+      "expected_visible": [
+        true,
+        false
+      ]
+    },
+    "peel-after": {
+      "width": 432,
+      "height": 432,
+      "target_day": 141,
+      "expected_visible": [
+        false,
+        false
+      ]
+    }
+  },
+  "acceptance": {
+    "selected_lower_bole_ribbons": [
+      3,
+      4
+    ],
+    "actual_source_wrap_days": [
+      131.24784,
+      106.05504
+    ],
+    "selected_retained_branch": 418,
+    "continuation": 428,
+    "root_ids": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "diagnostics": "Actual root plate must show physically grounded taper/emergence (no pebble/stone nub or doubled collar), natural irregular longitudinal green-to-old pigment and real peeling curl, no periodic bands; do not hide angular grass or flat terrain in render. Honest failure/hold if optical art is not credible."
+  },
+  "archive": {
+    "metadata_safe_per_slot_zip_max_bytes": 12000000,
+    "raw_png_private_unchanged": true,
+    "exact_rgb_IDAT_required": true
+  },
+  "portable_validation": {
+    "prior_failed_scope": "rainbow-eucalyptus/native-structural-scout-e2-v1/bark-root-before/native.log",
+    "prior_failed_log_sha256": "bb5b566e27810414ad226da55a197854d721f1295150715837c6c06fec68b6e2",
+    "prior_failure": "No PNG. Exact runtime/source guard passed; assertion on author-runtime float64 JSON serialization under official Python 3.11.9 stopped before rendering.",
+    "authoritative_stock_runtime": "Python 3.13.5",
+    "authoritative_stock_double_sha256": "9576cceae494c712ef2f8c3a388d134e95cafbe1d112f11861d7fb4d54347625",
+    "official_bundled_runtime": "Python 3.11.9",
+    "official_double_sha256": "fb371b66424305ca5d63110a28785d8f644ae58ecde5943a921ab4b03d800a67",
+    "cross_runtime_pure_source_actual_max_world_double_diff_m": 3.552713678800501e-15,
+    "cross_runtime_actual_max_phase_double_diff": 1.4432899320127035e-14,
+    "all_336_trunk_rings_48_ribbons_122_proximal_sources_float32_exact": true,
+    "all_faces_owner_ids_and_patch_indices_exact": true,
+    "native_world_coordinate_abs_scalar_tolerance_m": 0.0000011,
+    "native_local_coordinate_abs_scalar_tolerance_m": 1.3e-7,
+    "native_phase_abs_tolerance": 3.1e-8,
+    "observed_world_coordinate_quantization_max_m": 9.536725507075516e-7,
+    "observed_local_coordinate_quantization_max_m": 1.1917788889093117e-7,
+    "observed_phase_quantization_max": 2.9797682321586194e-8,
+    "expected_stored_aggregate": {
+      "trunk_full": "48420840b1976490c4f7dc2e4730e9bfda4c1e9ac506cacd7bf9ef9995a2293d",
+      "trunk_thin": "b255316f944179deb37dd43c5dfb09e444ac43f623b554076c1682640ac933fa",
+      "trunk_faces": "524293573eec3a3ffd12357a7dd912267b9867d50aaef95f5f2ddeb7d549a444",
+      "trunk_owner": "fad2cb592f1f6a708cb8a82e1d10a9bf8dec2bed231f19ab097f8051314f4fec",
+      "trunk_phase": "0dfb17a46f108f2c86679ae26e0deb20043c906d306fcbd9709bfb35e2899439",
+      "ribbons": "2c6bbb623f4c8ab22d7de3a19cbf6f5e94105fd0853b4b5c18ab0fafedce1720",
+      "branches": "abe322aedbcd74f1cba1beb393580260097dcd88d199bd10d25fe57da24ebe75"
+    },
+    "verifier_sha256": "e2f8bf2dd16c6272742b5d1923155443c84872010a358010c2f9e043fb607ec8",
+    "camera_sha256": "bd636bc8dc12916bcdd62019162728bdc0271cd308f24ba50338922bb94a8a43"
+  }
+}

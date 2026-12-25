@@ -1,0 +1,17 @@
+{
+  "kind": "metadata-safe-native-slot-archive",
+  "source_clean_sha256": "b70a96de85a043d8ef655b773ed42ebc6c1259adba78b00a3ab7d7ec2611173b",
+  "plan_sha256": "2b8b58e560e6cefa2b8e1b1aab1073fb659387673129bd840856bb0094c64f16",
+  "shot": "bark-root-before",
+  "source_frame": 261,
+  "count": 1,
+  "archive": "native-slot.zip",
+  "archive_bytes": 457362,
+  "archive_sha256": "ec1d82a8c15f53dd4fd0fc17863334408ac216915e98699df7c7f302d89939be",
+  "archive_manifest_sha256": "b5981ba26ece3b63b833141b63794f86bcf7724204ea9c9f92c08d885962b23b",
+  "archive_crc_valid": true,
+  "all_rgb_pixels_identical": true,
+  "decoded_native_pixel_sha256": "dc53f56cb0783c0e631d8c65d699463a4bacefe8aeb1684d1d401c327b336a52",
+  "no_raw_metadata_or_private_path_text": true,
+  "raw_pngs_unchanged": true
+}

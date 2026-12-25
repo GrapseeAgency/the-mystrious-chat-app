@@ -1,0 +1,517 @@
+{
+  "scope": "Pure final early-root settlement and bounded JSON source regression. No native author/reopen/render.",
+  "native_launched": false,
+  "old_guard_helpers_exact": true,
+  "source_pins": {
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "f750ef0daeb9f7b5a05163a9890c7344fd9135c895bc173011e8bc9523a1bb0d",
+    "root_refinement.py": "c156b3f8ad4560a6ac951ec341b6352a1f62b529cb52e47d69d650e97b7455cb",
+    "plant_graph.py": "b8bcf146768b58ae1899e3c9d41eeb0590a608e4f1b86bca84284bfd2a95637d",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "author.py": "0b055df7cb964874f6ff7ab93b2740d1dd13ad8529ca3acb2d47596f07bc6b92",
+    "verify_native.py": "3687def07f0e0ef4ad21e49110d77e8dd2647e007e08dbb5b609574d23b931da",
+    "bark_refinement.py": "d736da2c343639c8c591eca80c3636b6d542b6520e5832c8d412212126249770",
+    "guard_native_author.py": "e2c80b1cddbd5fc0e249167e8a36e55453a08bf6bb3ff4663e07008670c098a2",
+    "audit_v22_seedling_and_codec.py": "e52ebbcb4f0f34e1ebcfea2d7e5a21b05dbaf66aba58eaf9612d0c06032ac44d"
+  },
+  "species": [
+    {
+      "species": "camellia-japonica",
+      "topology_retained_exact": true,
+      "root_seedling_and_adult_contact": [
+        {
+          "frame": 1,
+          "distal_root_surface_max_soil_clearance_m": -0.01383612164000087,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.024280546660492706,
+            "2": -0.022406354077825843,
+            "3": -0.022588400335122473,
+            "4": -0.01383612164000087,
+            "5": -0.02501856579797846,
+            "6": -0.021408871000005446
+          },
+          "trunk_top_surface_m": 0.08105067431492585,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 9,
+          "distal_root_surface_max_soil_clearance_m": -0.02567090037233048,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.028541491740989404,
+            "2": -0.029537729019945547,
+            "3": -0.02582734557811605,
+            "4": -0.0264872974756645,
+            "5": -0.029116397620797055,
+            "6": -0.02567090037233048
+          },
+          "trunk_top_surface_m": 0.10066197513859088,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 17,
+          "distal_root_surface_max_soil_clearance_m": -0.031245789895551622,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.03570945737403711,
+            "2": -0.03925523944508081,
+            "3": -0.03130579759679805,
+            "4": -0.03788093224857541,
+            "5": -0.03615030354237315,
+            "6": -0.031245789895551622
+          },
+          "trunk_top_surface_m": 0.1454036425382083,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 25,
+          "distal_root_surface_max_soil_clearance_m": -0.03607874427463638,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.0408420505289629,
+            "2": -0.04485880806610693,
+            "3": -0.03607874427463638,
+            "4": -0.042045870840480455,
+            "5": -0.04066025296854344,
+            "6": -0.03629528635042334
+          },
+          "trunk_top_surface_m": 0.19412810696262708,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 33,
+          "distal_root_surface_max_soil_clearance_m": -0.038731341719129266,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.045198592128786574,
+            "2": -0.048912576556842516,
+            "3": -0.038731341719129266,
+            "4": -0.04525333507863551,
+            "5": -0.04623915808022209,
+            "6": -0.04022001213817939
+          },
+          "trunk_top_surface_m": 0.22566311469264064,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 36,
+          "distal_root_surface_max_soil_clearance_m": -0.04647050490535637,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.051190009788403504,
+            "2": -0.05351253492926738,
+            "3": -0.04647050490535637,
+            "4": -0.0561438798478634,
+            "5": -0.050883652386738226,
+            "6": -0.04802922135325555
+          },
+          "trunk_top_surface_m": 0.22873371751391855,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 41,
+          "distal_root_surface_max_soil_clearance_m": -0.052011868982224256,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.06029852540457427,
+            "2": -0.06311281631302154,
+            "3": -0.05773829594935238,
+            "4": -0.06683028347867524,
+            "5": -0.059478817837526336,
+            "6": -0.052011868982224256
+          },
+          "trunk_top_surface_m": 0.2477471935310707,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 49,
+          "distal_root_surface_max_soil_clearance_m": -0.07869728509908433,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.07869728509908433,
+            "2": -0.08871137547170828,
+            "3": -0.07932434338148313,
+            "4": -0.0904015683850247,
+            "5": -0.08479444252100528,
+            "6": -0.0798524441134528
+          },
+          "trunk_top_surface_m": 0.34228978396320553,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 57,
+          "distal_root_surface_max_soil_clearance_m": -0.10813193188743214,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.10813193188743214,
+            "2": -0.11843783427591378,
+            "3": -0.11188247053346495,
+            "4": -0.12844577320723555,
+            "5": -0.10988482415668469,
+            "6": -0.1169729162041321
+          },
+          "trunk_top_surface_m": 0.48611688170445766,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 65,
+          "distal_root_surface_max_soil_clearance_m": -0.11737772972410818,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.11897317723381765,
+            "2": -0.12732126298625257,
+            "3": -0.11819690040740077,
+            "4": -0.1360077433514523,
+            "5": -0.11737772972410818,
+            "6": -0.12684345726883034
+          },
+          "trunk_top_surface_m": 0.6452730339929582,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 73,
+          "distal_root_surface_max_soil_clearance_m": -0.11332750492661156,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.11774656787139998,
+            "2": -0.12153369352418934,
+            "3": -0.11524981150407472,
+            "4": -0.13235924949231395,
+            "5": -0.11332750492661156,
+            "6": -0.1232875742938009
+          },
+          "trunk_top_surface_m": 0.7855325743320452,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 81,
+          "distal_root_surface_max_soil_clearance_m": -0.10696268802913961,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.11974540861567019,
+            "2": -0.11802780611267717,
+            "3": -0.1154458683334715,
+            "4": -0.1268482961579335,
+            "5": -0.10696268802913961,
+            "6": -0.11853106823547543
+          },
+          "trunk_top_surface_m": 0.8722845366463948,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 85,
+          "distal_root_surface_max_soil_clearance_m": -0.10426333744544874,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.11380589695629748,
+            "2": -0.11600225641180255,
+            "3": -0.1146887095761636,
+            "4": -0.12276106035838374,
+            "5": -0.10426333744544874,
+            "6": -0.11520050361363271
+          },
+          "trunk_top_surface_m": 0.8847545743511239,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 89,
+          "distal_root_surface_max_soil_clearance_m": -0.10483464522830083,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.10557925657615327,
+            "2": -0.10725974871046409,
+            "3": -0.10886920701581018,
+            "4": -0.11728130618107978,
+            "5": -0.10483464522830083,
+            "6": -0.11489092372159176
+          },
+          "trunk_top_surface_m": 0.9051104716407122,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 365,
+          "distal_root_surface_max_soil_clearance_m": -0.09281742874330608,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.09283981213389912,
+            "2": -0.09281742874330608,
+            "3": -0.0934503375978479,
+            "4": -0.09994766360853595,
+            "5": -0.09301132638496877,
+            "6": -0.10040121816588875
+          },
+          "trunk_top_surface_m": 4.801321097774785,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 720,
+          "distal_root_surface_max_soil_clearance_m": -0.09195290869648973,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.0919960927353513,
+            "2": -0.09195290869648973,
+            "3": -0.0925786271151734,
+            "4": -0.0990357899560304,
+            "5": -0.09216977264398048,
+            "6": -0.09950716312076299
+          },
+          "trunk_top_surface_m": 4.801369013238119,
+          "exact_unmodified_stage": true
+        }
+      ],
+      "exact_bounded_full_graph_codec": {
+        "axis_count": 2608,
+        "site_count": 3739,
+        "compact_json_bytes": 3660685,
+        "bounded_json_bytes": 3667038,
+        "bounded_lines": 6353,
+        "max_line_chars": 4077,
+        "canonical_graph_sha256": "d4449e4e44236e99d920e90183e5dc1cf14063c7577f7039501cdaf385bec84c",
+        "decoded_compact_equals_bounded": true,
+        "compact_json_exact_after_removing_inserted_lf": true
+      }
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "topology_retained_exact": true,
+      "root_seedling_and_adult_contact": [
+        {
+          "frame": 1,
+          "distal_root_surface_max_soil_clearance_m": -0.035137860694217635,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.037976559078536976,
+            "2": -0.03723946472671498,
+            "3": -0.035137860694217635,
+            "4": -0.037357693761742514,
+            "5": -0.03795698651843178,
+            "6": -0.036633110292921114,
+            "7": -0.03536736005017313
+          },
+          "trunk_top_surface_m": 0.1249460134933434,
+          "exact_unmodified_stage": false
+        },
+        {
+          "frame": 9,
+          "distal_root_surface_max_soil_clearance_m": -0.03809111723580346,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.043703056236544066,
+            "2": -0.04190347259601701,
+            "3": -0.03809111723580346,
+            "4": -0.0424474263335685,
+            "5": -0.04230763951312463,
+            "6": -0.040976574735960065,
+            "7": -0.03852034602518849
+          },
+          "trunk_top_surface_m": 0.15518011417791994,
+          "exact_unmodified_stage": false
+        },
+        {
+          "frame": 17,
+          "distal_root_surface_max_soil_clearance_m": -0.04482318063887704,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.05558598493649504,
+            "2": -0.0500045294882269,
+            "3": -0.04482318063887704,
+            "4": -0.05310916665659929,
+            "5": -0.048366163499033214,
+            "6": -0.049887119272254116,
+            "7": -0.04584762932466665
+          },
+          "trunk_top_surface_m": 0.22415690723207915,
+          "exact_unmodified_stage": false
+        },
+        {
+          "frame": 25,
+          "distal_root_surface_max_soil_clearance_m": -0.04751273870867391,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.06336484855694594,
+            "2": -0.05496325284556857,
+            "3": -0.04751273870867391,
+            "4": -0.05905771330336799,
+            "5": -0.06003851303139985,
+            "6": -0.05424085020363441,
+            "7": -0.05183821575992213
+          },
+          "trunk_top_surface_m": 0.299273881525858,
+          "exact_unmodified_stage": false
+        },
+        {
+          "frame": 33,
+          "distal_root_surface_max_soil_clearance_m": -0.05248410040023538,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.07293733489197178,
+            "2": -0.06779475372338584,
+            "3": -0.05248410040023538,
+            "4": -0.06865920533922677,
+            "5": -0.07230232277045096,
+            "6": -0.06502838872669489,
+            "7": -0.06125808111145092
+          },
+          "trunk_top_surface_m": 0.34789040176179126,
+          "exact_unmodified_stage": false
+        },
+        {
+          "frame": 36,
+          "distal_root_surface_max_soil_clearance_m": -0.0647625271623263,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.08662200918222436,
+            "2": -0.08137217755456261,
+            "3": -0.0647625271623263,
+            "4": -0.08052809278683414,
+            "5": -0.09482514146626034,
+            "6": -0.0834815900037973,
+            "7": -0.07611625262306419
+          },
+          "trunk_top_surface_m": 0.35262425232267197,
+          "exact_unmodified_stage": false
+        },
+        {
+          "frame": 41,
+          "distal_root_surface_max_soil_clearance_m": -0.08715486783273524,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.10361213312775752,
+            "2": -0.1083849336635656,
+            "3": -0.09091820960345663,
+            "4": -0.10184560908433996,
+            "5": -0.10883564100986559,
+            "6": -0.10421120503682574,
+            "7": -0.08715486783273524
+          },
+          "trunk_top_surface_m": 0.3819367252644385,
+          "exact_unmodified_stage": false
+        },
+        {
+          "frame": 49,
+          "distal_root_surface_max_soil_clearance_m": -0.12861356161797,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.14475770002608548,
+            "2": -0.1452231431140543,
+            "3": -0.13624269649641185,
+            "4": -0.13610172902081633,
+            "5": -0.15187344469582686,
+            "6": -0.13397080822352367,
+            "7": -0.12861356161797
+          },
+          "trunk_top_surface_m": 0.5276901008986593,
+          "exact_unmodified_stage": false
+        },
+        {
+          "frame": 57,
+          "distal_root_surface_max_soil_clearance_m": -0.1785782784011598,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.18294734923988518,
+            "2": -0.20251781642405506,
+            "3": -0.1948964319186997,
+            "4": -0.18018477325569218,
+            "5": -0.21970303207339695,
+            "6": -0.18306860697750302,
+            "7": -0.1785782784011598
+          },
+          "trunk_top_surface_m": 0.7494239731835555,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 65,
+          "distal_root_surface_max_soil_clearance_m": -0.18736812327321956,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.19454767027000777,
+            "2": -0.22102588680188756,
+            "3": -0.20407739682643644,
+            "4": -0.18736812327321956,
+            "5": -0.22977262988568936,
+            "6": -0.19422837037602894,
+            "7": -0.1924776348520209
+          },
+          "trunk_top_surface_m": 0.9947903180088887,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 73,
+          "distal_root_surface_max_soil_clearance_m": -0.1766498457631855,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.18672123248626663,
+            "2": -0.2110624300629584,
+            "3": -0.19678100042426377,
+            "4": -0.1766498457631855,
+            "5": -0.21512941312412687,
+            "6": -0.18404337149646688,
+            "7": -0.18306963916647448
+          },
+          "trunk_top_surface_m": 1.2110244313345333,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 81,
+          "distal_root_surface_max_soil_clearance_m": -0.15975509946109875,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.18315481678957343,
+            "2": -0.19854288789280558,
+            "3": -0.18914420275445754,
+            "4": -0.15975509946109875,
+            "5": -0.19150285646310952,
+            "6": -0.16655250094722365,
+            "7": -0.1680909199315122
+          },
+          "trunk_top_surface_m": 1.3447674910706635,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 85,
+          "distal_root_surface_max_soil_clearance_m": -0.15148690765238051,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.168922583128821,
+            "2": -0.19089167975522184,
+            "3": -0.18282044285071358,
+            "4": -0.15148690765238051,
+            "5": -0.18130615358838947,
+            "6": -0.1580469939161132,
+            "7": -0.15917639053606947
+          },
+          "trunk_top_surface_m": 1.3639921789584182,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 89,
+          "distal_root_surface_max_soil_clearance_m": -0.15140460265415437,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.15347520046605112,
+            "2": -0.1808466941074677,
+            "3": -0.18006350192350776,
+            "4": -0.15140460265415437,
+            "5": -0.17879799542663205,
+            "6": -0.15758378516423643,
+            "7": -0.15604092896298455
+          },
+          "trunk_top_surface_m": 1.395374267190165,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 365,
+          "distal_root_surface_max_soil_clearance_m": -0.12660582268389806,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.13322561776916755,
+            "2": -0.15492313585013096,
+            "3": -0.1533606000127613,
+            "4": -0.12660582268389806,
+            "5": -0.1618488988414187,
+            "6": -0.13541987682603426,
+            "7": -0.1403239603942491
+          },
+          "trunk_top_surface_m": 7.40132589967642,
+          "exact_unmodified_stage": true
+        },
+        {
+          "frame": 720,
+          "distal_root_surface_max_soil_clearance_m": -0.1252770738276721,
+          "per_root_distal_surface_clearance_m": {
+            "1": -0.13190729465725273,
+            "2": -0.15349423130442874,
+            "3": -0.15195382055500314,
+            "4": -0.1252770738276721,
+            "5": -0.16040496149213068,
+            "6": -0.13401150298381906,
+            "7": -0.1389459070452638
+          },
+          "trunk_top_surface_m": 7.401373989301989,
+          "exact_unmodified_stage": true
+        }
+      ],
+      "exact_bounded_full_graph_codec": {
+        "axis_count": 3446,
+        "site_count": 4618,
+        "compact_json_bytes": 4713128,
+        "bounded_json_bytes": 4721198,
+        "bounded_lines": 8070,
+        "max_line_chars": 4080,
+        "canonical_graph_sha256": "9f82b56a49bce2a7dec9772945cda779df9b785b71bf6db865f6e8d839aab05b",
+        "decoded_compact_equals_bounded": true,
+        "compact_json_exact_after_removing_inserted_lf": true
+      }
+    }
+  ]
+}

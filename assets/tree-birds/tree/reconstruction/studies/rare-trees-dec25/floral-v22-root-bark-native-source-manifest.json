@@ -1,0 +1,115 @@
+{
+  "scope": "Distinct V2.2 actual refined root/soil geometry, age-aware metric bark and complete native author/verifier source closure; immutable earlier proof preserved; final source seedling and codec pure regression passed; no native launch.",
+  "files": [
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/V22-ROOT-BARK-ANATOMY-PLAN.md",
+      "bytes": 5209,
+      "sha256": "58b8607a7b0367c149054809aca38475eeee56a7c8cd5f608cc57dbafd656033"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/animation_plan.py",
+      "bytes": 6187,
+      "sha256": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/audit_root_soil_v22.py",
+      "bytes": 4846,
+      "sha256": "234dbbd0f942d60b728ed2c8caec2d4382cc7149e25305fcc1dc2283664a1bab"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/audit_v22_seedling_and_codec.py",
+      "bytes": 3085,
+      "sha256": "e52ebbcb4f0f34e1ebcfea2d7e5a21b05dbaf66aba58eaf9612d0c06032ac44d"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/author.py",
+      "bytes": 38887,
+      "sha256": "0b055df7cb964874f6ff7ab93b2740d1dd13ad8529ca3acb2d47596f07bc6b92"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/bark_refinement.py",
+      "bytes": 5612,
+      "sha256": "d736da2c343639c8c591eca80c3636b6d542b6520e5832c8d412212126249770"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/graph_text_codec.py",
+      "bytes": 2882,
+      "sha256": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/guard_native_author.py",
+      "bytes": 11017,
+      "sha256": "e2c80b1cddbd5fc0e249167e8a36e55453a08bf6bb3ff4663e07008670c098a2"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/legacy_plant_graph.py",
+      "bytes": 10733,
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/native_anatomy.py",
+      "bytes": 4310,
+      "sha256": "82e5e207684d5612eaeba841cc6e3da67a00a0e1f1941c3cd7797ba100636dc2"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/neutralize_factory_dir_v22.py",
+      "bytes": 5745,
+      "sha256": "d878cadcfa78d46df5a4325fb080d6430df94453ae549f117da6dc0f9cdc03a9"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/organs.py",
+      "bytes": 18858,
+      "sha256": "379798010a235cff6ba4f3065267a575cb99ca31954b909350a7b95796a0b74d"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/phenology_verify_plan.py",
+      "bytes": 3391,
+      "sha256": "320126267fa28beea7c767963345d49879a446fe8d735d51fcde889a11fb148f"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/plant_graph.py",
+      "bytes": 1110,
+      "sha256": "b8bcf146768b58ae1899e3c9d41eeb0590a608e4f1b86bca84284bfd2a95637d"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/prior_plant_graph.py",
+      "bytes": 8262,
+      "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/render_native.py",
+      "bytes": 2422,
+      "sha256": "c46da18d24494d7c83e615833803ce79705a202d414fc1c5258111ad9cd02f7f"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/root_refinement.py",
+      "bytes": 4924,
+      "sha256": "c156b3f8ad4560a6ac951ec341b6352a1f62b529cb52e47d69d650e97b7455cb"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/v22-final-seedling-codec-receipt.json",
+      "bytes": 19342,
+      "sha256": "31150bf637296ae61ea8108d652045b67bfd7f93a56ecd677e89dac8f504e04d"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/v22-root-soil-pure-receipt.json",
+      "bytes": 411061,
+      "sha256": "c92954141fa5e1db30053b140e503cf7a50bfcefdb36ddb20b9bc05e7b1ec240"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/vascular_skin.py",
+      "bytes": 13424,
+      "sha256": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/vascular_skin_final.py",
+      "bytes": 14179,
+      "sha256": "f750ef0daeb9f7b5a05163a9890c7344fd9135c895bc173011e8bc9523a1bb0d"
+    },
+    {
+      "file": "floral-pair-engine-v2.2-root-bark/verify_native.py",
+      "bytes": 16180,
+      "sha256": "3687def07f0e0ef4ad21e49110d77e8dd2647e007e08dbb5b609574d23b931da"
+    }
+  ]
+}
