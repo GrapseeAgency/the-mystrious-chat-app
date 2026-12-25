@@ -1,0 +1,76 @@
+{
+  "actualNativeFilmIndices": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "actualSourceFrames": [
+    49,
+    51,
+    53,
+    55,
+    57,
+    59
+  ],
+  "artAcceptanceSHA256": "25cce3ff5c06085e8fbc1823c86f5f44386f5671b9eac251f87eceae302311f5",
+  "files": {
+    "film-21s-b2/chunk-0024-0029.json": {
+      "bytes": 6654,
+      "sha256": "e96b3e446e13c57a9c411c4b8997e67f64dd908ae0f54d32912aaff875272c5d"
+    },
+    "film-21s-b2/frames/native-0024.json": {
+      "bytes": 960,
+      "sha256": "db65771481969542542a4652d1921616c7fcaf3e7d0555a21189f33222511175"
+    },
+    "film-21s-b2/frames/native-0024.png": {
+      "bytes": 324791,
+      "sha256": "d878e1fdb255b292918d7282826adc50c7e5320d3974086888b74c7736575a29"
+    },
+    "film-21s-b2/frames/native-0025.json": {
+      "bytes": 960,
+      "sha256": "22da10ad53462ed8545bb21bf167f867ed566ae18f2aad6db5231ac4d819d103"
+    },
+    "film-21s-b2/frames/native-0025.png": {
+      "bytes": 326336,
+      "sha256": "9ac51d9f1694980ca25e029b161652c3feaa42a40e320c8ccb549e6d646104e4"
+    },
+    "film-21s-b2/frames/native-0026.json": {
+      "bytes": 960,
+      "sha256": "b88af8fe9fbfe1c0ea9f9287534c3e598377ecb391e60c5b242c9acab5c701d5"
+    },
+    "film-21s-b2/frames/native-0026.png": {
+      "bytes": 328586,
+      "sha256": "7db922a90558e550cff427de8f8512cd59726b8ec53969e92d1d2332c53bcf8d"
+    },
+    "film-21s-b2/frames/native-0027.json": {
+      "bytes": 960,
+      "sha256": "50ce51154f60a15a9cf847d586c90810bbb223cd86ad5a1b2defbba36988296b"
+    },
+    "film-21s-b2/frames/native-0027.png": {
+      "bytes": 328187,
+      "sha256": "af3ba3956c101d433e8fa22a1ac33fcd75a703a269b289226788352ad413a36d"
+    },
+    "film-21s-b2/frames/native-0028.json": {
+      "bytes": 960,
+      "sha256": "a1d3ffa95a7144d84501fd1a53f2f1d1b36b54960a878571751f4e182b426a19"
+    },
+    "film-21s-b2/frames/native-0028.png": {
+      "bytes": 326954,
+      "sha256": "ce9c368848ed018ee59240212767f12d0e416e7213918741a39ec9dc842e40ef"
+    },
+    "film-21s-b2/frames/native-0029.json": {
+      "bytes": 960,
+      "sha256": "fc9fabb461c285d3c94448b5d86642252c5f40e95d8d1f95e502441179b75c3d"
+    },
+    "film-21s-b2/frames/native-0029.png": {
+      "bytes": 326940,
+      "sha256": "9fc2b99e50a8f6083700174b279b4d7266cf275b41a01c2d36e16cda3be0f9cc"
+    }
+  },
+  "privateLogsExcluded": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-b2/",
+  "sourceSHA256": "5e9427f31676ac796670911e879bd733b7edb346e38193d005ec377da19fc708"
+}

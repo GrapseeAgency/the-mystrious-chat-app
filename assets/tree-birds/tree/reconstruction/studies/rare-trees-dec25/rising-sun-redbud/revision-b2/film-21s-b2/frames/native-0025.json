@@ -1,0 +1,21 @@
+{
+  "actualNativeRender": true,
+  "artAcceptanceSHA256": "25cce3ff5c06085e8fbc1823c86f5f44386f5671b9eac251f87eceae302311f5",
+  "decodedCleanSHA256": "ffcaf1b3c751abfad11319846a88fdf06665dad305ce97777debe9b890f15ac3",
+  "exactIDAT_SHA256": "276bce95cfe6517e89dd7d9e464c6e86c0dbbe0139b010c92e0c897d29446305",
+  "filteredRasterSHA256": "f5417f6ab5b5d8eba6afeeb64885f626c47cca1b5dce38865ae5be337b7f103b",
+  "index": 25,
+  "rawNativePNG_SHA256": "0ba34c189dc2fc2e5493ca354b47bec7740ba36fd748832742851c6cb1c009c0",
+  "renderSeconds": 17.394,
+  "renderer": "Cycles CPU OIDN",
+  "resolution": [
+    360,
+    640
+  ],
+  "role": "accepted-film-sample",
+  "samples": 16,
+  "sanitizedPNG_SHA256": "9ac51d9f1694980ca25e029b161652c3feaa42a40e320c8ccb549e6d646104e4",
+  "sourceFrame": 51,
+  "sourceSHA256": "5e9427f31676ac796670911e879bd733b7edb346e38193d005ec377da19fc708",
+  "springAcceptedScoutSHA256": "7e6b75f33dbb1fedc5737a691df40599d1216ac8335c4ae087bc163261be315c"
+}
