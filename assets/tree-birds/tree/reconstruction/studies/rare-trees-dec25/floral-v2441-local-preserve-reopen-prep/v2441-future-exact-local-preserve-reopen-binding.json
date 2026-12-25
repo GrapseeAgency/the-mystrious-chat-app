@@ -1,0 +1,45 @@
+{
+  "scope": "Exact future local V244.1 successful guarded author receipt\u2192source-only SDNA metadata-neutral preservation\u2192separate guarded independent native reopen. Future actual native source SHA and actual receipts must be supplied; no hash prediction, native launch, current success or binary transfer.",
+  "source_original_full_verifier_sha256": "ec3fb757f9d6cca1d887400cd612bf0f9ad7528fadcffd4fa60f40f6408d3a3e",
+  "source_original_physical_verifier_sha256": "f36abcdb27d7bd74070eb8966da7b93020329b5592ced3cbd0d57a99aab052aa",
+  "author_guard_source_sha256": "bbf137271b07c81a5e6fb597eabe7853a39c3555ce8ed6ccbff7bb6b6153d0b6",
+  "native_guard_worker_supervisor_process_memory_time_network_body_byte_identical": true,
+  "exact_readonly_source_pin_count": 81,
+  "native_reopen_caps": {
+    "cpus": 2,
+    "address_space_bytes": 6442450944,
+    "file_cap_bytes": 100663296,
+    "rss_cap_kib": 2867200,
+    "host_floor_kib": 4718592,
+    "initial_host_floor_kib": 6291456,
+    "reopen_wall_seconds": 150,
+    "blocked_network_syscalls": 21,
+    "socket_eperm_proofs": 3
+  },
+  "root_only_reopen_permits": {
+    "camellia-japonica": "ROOT_COORDINATED_FLORAL_V2441_CAMELLIA_REOPEN_ONLY",
+    "rhododendron-arboreum": "ROOT_COORDINATED_FLORAL_V2441_RHODODENDRON_REOPEN_ONLY"
+  },
+  "actual_original_author_output_suffix": "native-v2441-limit-surface-author",
+  "local_neutral_output_suffix": "native-v2441-limit-surface-clean",
+  "native_independent_reopen_output_suffix": "native-v2441-limit-surface-clean-reopen",
+  "native_independent_reopen_state_suffix": "native-v2441-limit-surface-clean-reopen-state",
+  "files": {
+    "guard_v2441_exact_local_reopen.py": {
+      "bytes": 31880,
+      "sha256": "4707f46ded46770060eade20af693a2e2ce2f51228544a2e1488bcb34c035c90"
+    },
+    "neutralize_actual_v2441_local.py": {
+      "bytes": 6957,
+      "sha256": "84817743492c074960c1b1f681daeef7aef023f21196aafec6411c0028836441"
+    },
+    "v2441_actual_custody.py": {
+      "bytes": 11285,
+      "sha256": "03a54055a2c54670f5a5c6d8f2a842f289dbe4d8b05bd9fc2d7b9866f4777c69"
+    },
+    "verify_actual_v2441_complete_readback.py": {
+      "bytes": 5394,
+      "sha256": "4a0e8d384a1fd68b2812cb557ab85970ce2189d30d32c9f94e7347b69ce61354"
+    }
+  }
+}

@@ -1,0 +1,6030 @@
+{
+  "actual_all_object_field_difference_sha256": "7274c8f2e10fbf79fc6e91dd72491b3b39a4233c2b514887c4b8ef54871f63a7",
+  "actual_changed_group_after_explicit_view_update_sha256": {},
+  "actual_changed_group_count": 0,
+  "actual_changed_group_fields": [],
+  "actual_changed_ledger_top_level_fields": [
+    "same_scene_object_and_action_ledger_sha256"
+  ],
+  "actual_changed_mesh_digest_count": 0,
+  "actual_changed_mesh_digests": [],
+  "actual_changed_mesh_names": [],
+  "actual_changed_object_after_explicit_view_update": [
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0006 \u00b7 leader",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0119 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0120 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0121 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0122 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0123 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0137 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0138 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0139 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0140 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0141 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0149 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0150 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0151 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0152 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0153 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0154 \u00b7 lateral scaffold",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0167 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0168 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0169 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0170 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0171 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0172 \u00b7 lateral scaffold",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0179 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0180 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0181 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0182 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0183 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0184 \u00b7 lateral scaffold",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0197 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0198 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0199 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0200 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0201 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0202 \u00b7 lateral scaffold",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0214 \u00b7 lateral scaffold",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0232 \u00b7 lateral scaffold",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0113",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0114",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0115",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0116",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0117",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0118",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0131",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0132",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0133",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0134",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0135",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0136",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0143",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0144",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0145",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0146",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0147",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0148",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0161",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0162",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0163",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0164",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0165",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0166",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0178",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0196",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0005 \u00b7 leader",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0113 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0114 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0115 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0116 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0117 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0118 \u00b7 lateral scaffold",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0131 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0132 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0133 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0134 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0135 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0136 \u00b7 lateral scaffold",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0143 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0144 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0145 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0146 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0147 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0161 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0162 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0163 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0164 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood 0165 \u00b7 square leafy shoot",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood scar 0034 \u00b7 retained shoulder",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood scar 0052 \u00b7 retained shoulder",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood scar 0070 \u00b7 retained shoulder",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood scar 0088 \u00b7 retained shoulder",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood scar 0106 \u00b7 retained shoulder",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood scar 0124 \u00b7 retained shoulder",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood scar 0142 \u00b7 retained shoulder",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood scar 0160 \u00b7 retained shoulder",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood scar 0178 \u00b7 retained shoulder",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood scar 0196 \u00b7 retained shoulder",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood seamless proximal support 0148",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood seamless proximal support 0166",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood seamless proximal support 0178",
+      "now_equal_to_initial": false
+    },
+    {
+      "fields_still_changed": [
+        "matrix"
+      ],
+      "native_object": "Wood seamless proximal support 0196",
+      "now_equal_to_initial": false
+    }
+  ],
+  "actual_changed_object_count": 100,
+  "actual_changed_object_field_census": {
+    "matrix": 100
+  },
+  "actual_changed_object_names": [
+    "Alive axis 0006 \u00b7 leader",
+    "Alive axis 0119 \u00b7 square leafy shoot",
+    "Alive axis 0120 \u00b7 square leafy shoot",
+    "Alive axis 0121 \u00b7 square leafy shoot",
+    "Alive axis 0122 \u00b7 square leafy shoot",
+    "Alive axis 0123 \u00b7 square leafy shoot",
+    "Alive axis 0137 \u00b7 square leafy shoot",
+    "Alive axis 0138 \u00b7 square leafy shoot",
+    "Alive axis 0139 \u00b7 square leafy shoot",
+    "Alive axis 0140 \u00b7 square leafy shoot",
+    "Alive axis 0141 \u00b7 square leafy shoot",
+    "Alive axis 0149 \u00b7 square leafy shoot",
+    "Alive axis 0150 \u00b7 square leafy shoot",
+    "Alive axis 0151 \u00b7 square leafy shoot",
+    "Alive axis 0152 \u00b7 square leafy shoot",
+    "Alive axis 0153 \u00b7 square leafy shoot",
+    "Alive axis 0154 \u00b7 lateral scaffold",
+    "Alive axis 0167 \u00b7 square leafy shoot",
+    "Alive axis 0168 \u00b7 square leafy shoot",
+    "Alive axis 0169 \u00b7 square leafy shoot",
+    "Alive axis 0170 \u00b7 square leafy shoot",
+    "Alive axis 0171 \u00b7 square leafy shoot",
+    "Alive axis 0172 \u00b7 lateral scaffold",
+    "Alive axis 0179 \u00b7 square leafy shoot",
+    "Alive axis 0180 \u00b7 square leafy shoot",
+    "Alive axis 0181 \u00b7 square leafy shoot",
+    "Alive axis 0182 \u00b7 square leafy shoot",
+    "Alive axis 0183 \u00b7 square leafy shoot",
+    "Alive axis 0184 \u00b7 lateral scaffold",
+    "Alive axis 0197 \u00b7 square leafy shoot",
+    "Alive axis 0198 \u00b7 square leafy shoot",
+    "Alive axis 0199 \u00b7 square leafy shoot",
+    "Alive axis 0200 \u00b7 square leafy shoot",
+    "Alive axis 0201 \u00b7 square leafy shoot",
+    "Alive axis 0202 \u00b7 lateral scaffold",
+    "Alive axis 0214 \u00b7 lateral scaffold",
+    "Alive axis 0232 \u00b7 lateral scaffold",
+    "Native organs on 0113",
+    "Native organs on 0114",
+    "Native organs on 0115",
+    "Native organs on 0116",
+    "Native organs on 0117",
+    "Native organs on 0118",
+    "Native organs on 0131",
+    "Native organs on 0132",
+    "Native organs on 0133",
+    "Native organs on 0134",
+    "Native organs on 0135",
+    "Native organs on 0136",
+    "Native organs on 0143",
+    "Native organs on 0144",
+    "Native organs on 0145",
+    "Native organs on 0146",
+    "Native organs on 0147",
+    "Native organs on 0148",
+    "Native organs on 0161",
+    "Native organs on 0162",
+    "Native organs on 0163",
+    "Native organs on 0164",
+    "Native organs on 0165",
+    "Native organs on 0166",
+    "Native organs on 0178",
+    "Native organs on 0196",
+    "Wood 0005 \u00b7 leader",
+    "Wood 0113 \u00b7 square leafy shoot",
+    "Wood 0114 \u00b7 square leafy shoot",
+    "Wood 0115 \u00b7 square leafy shoot",
+    "Wood 0116 \u00b7 square leafy shoot",
+    "Wood 0117 \u00b7 square leafy shoot",
+    "Wood 0118 \u00b7 lateral scaffold",
+    "Wood 0131 \u00b7 square leafy shoot",
+    "Wood 0132 \u00b7 square leafy shoot",
+    "Wood 0133 \u00b7 square leafy shoot",
+    "Wood 0134 \u00b7 square leafy shoot",
+    "Wood 0135 \u00b7 square leafy shoot",
+    "Wood 0136 \u00b7 lateral scaffold",
+    "Wood 0143 \u00b7 square leafy shoot",
+    "Wood 0144 \u00b7 square leafy shoot",
+    "Wood 0145 \u00b7 square leafy shoot",
+    "Wood 0146 \u00b7 square leafy shoot",
+    "Wood 0147 \u00b7 square leafy shoot",
+    "Wood 0161 \u00b7 square leafy shoot",
+    "Wood 0162 \u00b7 square leafy shoot",
+    "Wood 0163 \u00b7 square leafy shoot",
+    "Wood 0164 \u00b7 square leafy shoot",
+    "Wood 0165 \u00b7 square leafy shoot",
+    "Wood scar 0034 \u00b7 retained shoulder",
+    "Wood scar 0052 \u00b7 retained shoulder",
+    "Wood scar 0070 \u00b7 retained shoulder",
+    "Wood scar 0088 \u00b7 retained shoulder",
+    "Wood scar 0106 \u00b7 retained shoulder",
+    "Wood scar 0124 \u00b7 retained shoulder",
+    "Wood scar 0142 \u00b7 retained shoulder",
+    "Wood scar 0160 \u00b7 retained shoulder",
+    "Wood scar 0178 \u00b7 retained shoulder",
+    "Wood scar 0196 \u00b7 retained shoulder",
+    "Wood seamless proximal support 0148",
+    "Wood seamless proximal support 0166",
+    "Wood seamless proximal support 0178",
+    "Wood seamless proximal support 0196"
+  ],
+  "actual_first_80_object_differences": [
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0006 \u00b7 leader"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0119 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0120 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0121 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0122 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0123 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0137 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0138 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0139 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0140 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0141 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0149 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0150 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0151 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0152 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0153 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0154 \u00b7 lateral scaffold"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0167 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0168 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0169 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0170 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0171 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0172 \u00b7 lateral scaffold"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0179 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0180 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0181 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0182 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0183 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0184 \u00b7 lateral scaffold"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0197 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0198 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0199 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0200 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0201 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0202 \u00b7 lateral scaffold"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0214 \u00b7 lateral scaffold"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Alive axis 0232 \u00b7 lateral scaffold"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0113"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0114"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0115"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0116"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0117"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0118"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0131"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0132"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0133"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0134"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0135"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0136"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0143"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0144"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0145"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0146"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0147"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0148"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0161"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0162"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0163"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0164"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0165"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0166"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0178"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Native organs on 0196"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0005 \u00b7 leader"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0113 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0114 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0115 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0116 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0117 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0118 \u00b7 lateral scaffold"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0131 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0132 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0133 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0134 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0135 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0136 \u00b7 lateral scaffold"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0143 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0144 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0145 \u00b7 square leafy shoot"
+    },
+    {
+      "after": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "before": {
+        "matrix": [
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "fields": [
+        "matrix"
+      ],
+      "native_object": "Wood 0146 \u00b7 square leafy shoot"
+    }
+  ],
+  "actual_ledger_after_nine_dates_and_frame43": {
+    "actual_modifier_RNA_IDProperties_census": {
+      "HOOK RNA rejects IDProperties": 107,
+      "NODES supported IDProperties": 2246
+    },
+    "actual_original_native_modifier_group_sha256": {
+      "Cohorts from fixed organic sites \u00b7 euc": "bf5f28bb527402b763c6e1a54e4581fedef35db5a5ba5831a7cda0ef92d12a01",
+      "Cohorts from fixed organic sites \u00b7 euc_leafy_fan_0": "08f743ac3eb8805e0974beed428d3955d1c47e956fbf6f808c65badc88cbeedc",
+      "Cohorts from fixed organic sites \u00b7 euc_leafy_fan_1": "e04c6c0257e1eafe435c86b03e8152f46463581b2edd33b82b1438b90c28fed8",
+      "Cohorts from fixed organic sites \u00b7 eucjuvenile": "8f85aa7c08496fdfe69cfc4265db946eb5ee7390aeef863c7e0f1408c3e39211"
+    },
+    "all_original_mesh_source_data_ledger_sha256": "b09dd0f5f5a0107b7af1d818948fd08b41dfaeae94fee2baa68c6f0e31aede8c",
+    "camera": "Profile \u00b7 same root in the whole portrait",
+    "frame_current": 43,
+    "mesh_objects": 5071,
+    "objects": 6416,
+    "same_scene_object_and_action_ledger_sha256": "8633808e70aa5be9b6d4446c72e248786394c59d521f2e7a3d5dd00b45ae1a9e",
+    "timeline": [
+      1,
+      696,
+      24
+    ],
+    "unique_meshes": 3661
+  },
+  "actual_max_matrix_component_delta": 1145290336.0,
+  "actual_still_changed_object_count_after_explicit_view_update": 100,
+  "all_actual_source_phase_witnesses": [
+    {
+      "actual_mature_root_crest_m": -1.0,
+      "actual_root_tip_highest_above_grade_m": -0.012628711760044098,
+      "actual_visible_peel_ids": [],
+      "age_years": 2.799999952316284,
+      "exact_dormant_legacy_state": {
+        "actual_legacy_count": 26,
+        "all_original_dormant_radius_drivers_exact_and_unevaluated": true,
+        "dormant_legacy_rows_sha256": "2f9082018e2a6a61c79cc9646d683b30b53338bfec183548ed184e6e40826a61",
+        "frame": 43
+      },
+      "frame": 43,
+      "local_day": 100.0
+    },
+    {
+      "actual_mature_root_crest_m": -1.0,
+      "actual_root_tip_highest_above_grade_m": -0.013313930481672287,
+      "actual_visible_peel_ids": [],
+      "age_years": 5.300000190734863,
+      "exact_dormant_legacy_state": {
+        "actual_legacy_count": 26,
+        "all_original_dormant_radius_drivers_exact_and_unevaluated": true,
+        "dormant_legacy_rows_sha256": "2f9082018e2a6a61c79cc9646d683b30b53338bfec183548ed184e6e40826a61",
+        "frame": 85
+      },
+      "frame": 85,
+      "local_day": 100.0
+    },
+    {
+      "actual_mature_root_crest_m": 0.20281243324279785,
+      "actual_root_tip_highest_above_grade_m": -0.06649041175842285,
+      "actual_visible_peel_ids": [
+        3,
+        4,
+        5,
+        10,
+        16,
+        28,
+        32,
+        37
+      ],
+      "age_years": 27.5,
+      "exact_dormant_legacy_state": {
+        "actual_legacy_count": 26,
+        "all_original_dormant_radius_drivers_exact_and_unevaluated": true,
+        "dormant_legacy_rows_sha256": "2f9082018e2a6a61c79cc9646d683b30b53338bfec183548ed184e6e40826a61",
+        "frame": 241
+      },
+      "frame": 241,
+      "local_day": 100.03807067871094
+    },
+    {
+      "actual_mature_root_crest_m": 0.20352965593338013,
+      "actual_root_tip_highest_above_grade_m": -0.06577372923493385,
+      "actual_visible_peel_ids": [
+        3,
+        4,
+        5,
+        10,
+        16,
+        24,
+        28,
+        32,
+        35,
+        37
+      ],
+      "age_years": 27.5,
+      "exact_dormant_legacy_state": {
+        "actual_legacy_count": 26,
+        "all_original_dormant_radius_drivers_exact_and_unevaluated": true,
+        "dormant_legacy_rows_sha256": "2f9082018e2a6a61c79cc9646d683b30b53338bfec183548ed184e6e40826a61",
+        "frame": 261
+      },
+      "frame": 261,
+      "local_day": 103.96784210205078
+    },
+    {
+      "actual_mature_root_crest_m": 0.20259779691696167,
+      "actual_root_tip_highest_above_grade_m": -0.06675386428833008,
+      "actual_visible_peel_ids": [
+        0,
+        13,
+        17,
+        20,
+        21,
+        30,
+        31,
+        39,
+        47
+      ],
+      "age_years": 27.5,
+      "exact_dormant_legacy_state": {
+        "actual_legacy_count": 26,
+        "all_original_dormant_radius_drivers_exact_and_unevaluated": true,
+        "dormant_legacy_rows_sha256": "2f9082018e2a6a61c79cc9646d683b30b53338bfec183548ed184e6e40826a61",
+        "frame": 423
+      },
+      "frame": 423,
+      "local_day": 203.0
+    },
+    {
+      "actual_mature_root_crest_m": 0.20213539898395538,
+      "actual_root_tip_highest_above_grade_m": -0.06628058850765228,
+      "actual_visible_peel_ids": [
+        12,
+        13,
+        14,
+        29,
+        34,
+        41,
+        42
+      ],
+      "age_years": 27.5,
+      "exact_dormant_legacy_state": {
+        "actual_legacy_count": 26,
+        "all_original_dormant_radius_drivers_exact_and_unevaluated": true,
+        "dormant_legacy_rows_sha256": "2f9082018e2a6a61c79cc9646d683b30b53338bfec183548ed184e6e40826a61",
+        "frame": 506
+      },
+      "frame": 506,
+      "local_day": 253.0
+    },
+    {
+      "actual_mature_root_crest_m": 0.2023961991071701,
+      "actual_root_tip_highest_above_grade_m": -0.06643937528133392,
+      "actual_visible_peel_ids": [
+        11,
+        19,
+        22,
+        26,
+        27,
+        34,
+        36,
+        41,
+        43,
+        45,
+        46
+      ],
+      "age_years": 27.5,
+      "exact_dormant_legacy_state": {
+        "actual_legacy_count": 26,
+        "all_original_dormant_radius_drivers_exact_and_unevaluated": true,
+        "dormant_legacy_rows_sha256": "2f9082018e2a6a61c79cc9646d683b30b53338bfec183548ed184e6e40826a61",
+        "frame": 593
+      },
+      "frame": 593,
+      "local_day": 307.0
+    },
+    {
+      "actual_mature_root_crest_m": 0.20278871059417725,
+      "actual_root_tip_highest_above_grade_m": -0.06664659082889557,
+      "actual_visible_peel_ids": [
+        1,
+        6,
+        15,
+        19,
+        26,
+        43
+      ],
+      "age_years": 27.5,
+      "exact_dormant_legacy_state": {
+        "actual_legacy_count": 26,
+        "all_original_dormant_radius_drivers_exact_and_unevaluated": true,
+        "dormant_legacy_rows_sha256": "2f9082018e2a6a61c79cc9646d683b30b53338bfec183548ed184e6e40826a61",
+        "frame": 672
+      },
+      "frame": 672,
+      "local_day": 357.0
+    },
+    {
+      "actual_mature_root_crest_m": 0.20304594933986664,
+      "actual_root_tip_highest_above_grade_m": -0.06632024794816971,
+      "actual_visible_peel_ids": [
+        1,
+        6,
+        7,
+        8,
+        15,
+        19,
+        26
+      ],
+      "age_years": 27.5,
+      "exact_dormant_legacy_state": {
+        "actual_legacy_count": 26,
+        "all_original_dormant_radius_drivers_exact_and_unevaluated": true,
+        "dormant_legacy_rows_sha256": "2f9082018e2a6a61c79cc9646d683b30b53338bfec183548ed184e6e40826a61",
+        "frame": 696
+      },
+      "frame": 696,
+      "local_day": 365.0
+    }
+  ],
+  "exact_initial_ledger_before": {
+    "actual_modifier_RNA_IDProperties_census": {
+      "HOOK RNA rejects IDProperties": 107,
+      "NODES supported IDProperties": 2246
+    },
+    "actual_original_native_modifier_group_sha256": {
+      "Cohorts from fixed organic sites \u00b7 euc": "bf5f28bb527402b763c6e1a54e4581fedef35db5a5ba5831a7cda0ef92d12a01",
+      "Cohorts from fixed organic sites \u00b7 euc_leafy_fan_0": "08f743ac3eb8805e0974beed428d3955d1c47e956fbf6f808c65badc88cbeedc",
+      "Cohorts from fixed organic sites \u00b7 euc_leafy_fan_1": "e04c6c0257e1eafe435c86b03e8152f46463581b2edd33b82b1438b90c28fed8",
+      "Cohorts from fixed organic sites \u00b7 eucjuvenile": "8f85aa7c08496fdfe69cfc4265db946eb5ee7390aeef863c7e0f1408c3e39211"
+    },
+    "all_original_mesh_source_data_ledger_sha256": "b09dd0f5f5a0107b7af1d818948fd08b41dfaeae94fee2baa68c6f0e31aede8c",
+    "camera": "Profile \u00b7 same root in the whole portrait",
+    "frame_current": 43,
+    "mesh_objects": 5071,
+    "objects": 6416,
+    "same_scene_object_and_action_ledger_sha256": "37810deff6fc2b55f715df32abf723471b4425925a8756c62cc520becd4e4789",
+    "timeline": [
+      1,
+      696,
+      24
+    ],
+    "unique_meshes": 3661
+  },
+  "scope": "Exact read-only E6 authored source and failed post-phase ledger investigation; no verification acceptance or save.",
+  "source_author_receipt_sha256": "9c2734d0fb9e8033f9c05df8ead9996ed364f37f8cb92f558ddb3c55a4ab8e38",
+  "source_frame_restored": 43,
+  "source_native_sha256": "98c7c5ba537bc327183b8c3a075ce9b50cf2c94168c73083fe80e94f58d9fe3d",
+  "source_previous_failed_reopen_sha256": "87572eafffd3f697a0204bd1eddd581cf397077bc89ef72739a3bbd36d9ffdbf"
+}

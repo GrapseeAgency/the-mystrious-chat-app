@@ -1,0 +1,50 @@
+{
+  "schema": "anuxeve.rare-trees.fine-root-garden-r3-actual-local-native-portability-readback.v1",
+  "ginkgo": {
+    "absolute_host_prefix_hits": 0,
+    "coherent_windows_absolute_path_hits": 0,
+    "decoded_bytes": 209088678,
+    "decoded_sha256": "8716eebfcf2b23ab363642d66267df1d080807788c4f84bd5d7c241707b8b04e",
+    "encoded_bytes": 64488917,
+    "encoded_sha256": "58a5302b56d16a2502281ccec23a930b5e3fdd624ffc2f3f45ae008c2a663201",
+    "factory_ui_fields": [
+      {
+        "actual_field_sha256": "69863f92c97b81c25611418b62f7acf019f2624aa06189ffa6f12b54591f7850",
+        "block_offset": 171504,
+        "bytes": 1090,
+        "field": "dir[1090]",
+        "field_offset": 171624,
+        "is_exact_relative_neutral": true,
+        "sdna_index": 804,
+        "structure": "FileSelectParams"
+      }
+    ],
+    "neutral_no_change_required": true,
+    "scope": "Read-only exact original native seekable frame/SDNA and local path scan; no native run or source modifications, no binary transfer.",
+    "seekable_frames": 262
+  },
+  "sweetgum": {
+    "absolute_host_prefix_hits": 0,
+    "coherent_windows_absolute_path_hits": 0,
+    "decoded_bytes": 125181512,
+    "decoded_sha256": "da93444a0992f090f8482572267554c41f3fae203353f3a492d83fa51a537681",
+    "encoded_bytes": 40650820,
+    "encoded_sha256": "18af429ff92c0146223255be5d71261286950eb10746e64aadb37e19721cb703",
+    "factory_ui_fields": [
+      {
+        "actual_field_sha256": "69863f92c97b81c25611418b62f7acf019f2624aa06189ffa6f12b54591f7850",
+        "block_offset": 171504,
+        "bytes": 1090,
+        "field": "dir[1090]",
+        "field_offset": 171624,
+        "is_exact_relative_neutral": true,
+        "sdna_index": 804,
+        "structure": "FileSelectParams"
+      }
+    ],
+    "neutral_no_change_required": true,
+    "scope": "Read-only exact original native seekable frame/SDNA and local path scan; no native run or source modifications, no binary transfer.",
+    "seekable_frames": 174
+  },
+  "scope": "Actual exact r3 original native master files, already relative-neutral. Entire native decoded stream local path scan and SDNA FileSelectParams field; zero changes. Original native files retained, no derivative or binary transfer."
+}

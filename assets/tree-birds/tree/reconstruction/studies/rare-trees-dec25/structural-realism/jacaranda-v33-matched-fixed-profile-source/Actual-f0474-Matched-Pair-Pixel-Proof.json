@@ -1,0 +1,95 @@
+{
+  "scope": "Actual matched native strict RGB optical pair at one exact source date. Same fixed camera/intrinsics, sampling/seed/engine, actual source actors and exact current source provenance. Pixel difference is descriptive, not a realism judgment or physical leaf area proof.",
+  "shot": "first-decline",
+  "actual_source_frame": 474,
+  "actual_pair_rows": [
+    {
+      "role": "V32",
+      "source_master_sha256": "f3a86df2129fc18ffa45463e61b7c95bf28f3c7fdf7c76ab6f956aba8a9fea7d",
+      "strict_png_sha256": "223ab440a05ba8d8c79af3556a427b13ab3fef61e5ced03afb80ced8ea763039",
+      "strict_proof_sha256": "07ae24ac9224275ffc0c6cf2c8a80f4e7ecbd082a2d222d332ffcd660e9f57b3",
+      "actual_native_receipt_sha256": "2534e7a56bc3e5e59b5b6d16f6d6cdd4d71e27c2667578c886dc84c57e547a1e",
+      "actual_native_geometry_sha256": "7f4b7a537b73c6e410e5d92755efe90332b36412616d42afacc0cab235c59b10",
+      "actual_source_visible_nonzero_counts": {
+        "wood": 802,
+        "leaf": 6077,
+        "bloom": 2483,
+        "fruit": 0
+      },
+      "actual_source_hidden_true_zero_counts": {
+        "wood": 0,
+        "leaf": 45,
+        "bloom": 0,
+        "fruit": 320
+      }
+    },
+    {
+      "role": "V33",
+      "source_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+      "strict_png_sha256": "e2f264b07d759879b7d35b8471214d429811fcb5efcc3c87b3fc3e0ef440190b",
+      "strict_proof_sha256": "113917586775456a9d4c19e31a46ea7b5735d62e557d7a6471e092eeece7bb7b",
+      "actual_native_receipt_sha256": "b8e4fd7b904fa97fe2b8a9a44b9b149fd4c2c2b1024c37339b2151c14937e11c",
+      "actual_native_geometry_sha256": "13a41cf554db126f2afe303d4c9cd22bf99995946dfc112f5a9df5d21f9080c3",
+      "actual_source_visible_nonzero_counts": {
+        "wood": 802,
+        "leaf": 6083,
+        "bloom": 2483,
+        "fruit": 0
+      },
+      "actual_source_hidden_true_zero_counts": {
+        "wood": 0,
+        "leaf": 45,
+        "bloom": 0,
+        "fruit": 320
+      }
+    }
+  ],
+  "actual_same_native_render_settings": {
+    "actual_v32_baseline_plan_sha256": "964514e02f1815bbb264c5c7f87dbed8bbe0516b9008ae1a12b48336c03e6ef2",
+    "actual_v33_candidate_plan_sha256": "f98517f3c2ec68f1035cae77b42eec41c2dce755cbc6ffd939d61a89e567b981",
+    "actual_render_camera_matrix": [
+      [
+        0.9975589513778687,
+        0.011006089858710766,
+        -0.06895633786916733,
+        -1.8712749481201172
+      ],
+      [
+        -0.06982915848493576,
+        0.15722975134849548,
+        -0.9850901961326599,
+        -19.701805114746094
+      ],
+      [
+        -2.344182847835441e-09,
+        0.9875007271766663,
+        0.15761449933052063,
+        7.267159938812256
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "actual_render_camera_ortho_scale_m": 14.36927604675293,
+    "dimensions": [
+      360,
+      612
+    ],
+    "samples": 16,
+    "native_seed": 579,
+    "native_denoising": "OPENIMAGEDENOISE",
+    "adaptive_sampling": false,
+    "motion_blur": false,
+    "film_transparent": false,
+    "stock_blender": "4.3.2"
+  },
+  "actual_decoded_RGB_pixel_count": 220320,
+  "actual_pixel_nonzero_RGB_difference_count": 75790,
+  "actual_pixel_difference_gt_3_levels_count": 33312,
+  "actual_mean_abs_channel_difference": 5.515755870249334,
+  "actual_maximum_channel_difference": 147,
+  "human_visual_review_required": true
+}

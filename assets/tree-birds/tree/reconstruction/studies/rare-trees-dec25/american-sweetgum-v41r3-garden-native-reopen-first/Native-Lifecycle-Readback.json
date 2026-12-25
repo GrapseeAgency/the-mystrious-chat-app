@@ -1,0 +1,1178 @@
+{
+  "actual_grounded_meadow_evaluations": [
+    {
+      "actual_clear_near_bend_max_m": 0.012462019920349121,
+      "age": 0.0,
+      "exact_inherited_far_vertices": 47335,
+      "frame": 1,
+      "rooted_contact_origin_max_error_m": 0.0,
+      "withdrawn_native_vertices": 0
+    },
+    {
+      "actual_clear_near_bend_max_m": 0.012604892253875732,
+      "age": 0.22100000083446503,
+      "exact_inherited_far_vertices": 47335,
+      "frame": 82,
+      "rooted_contact_origin_max_error_m": 0.0,
+      "withdrawn_native_vertices": 0
+    },
+    {
+      "actual_clear_near_bend_max_m": 0.012784481048583984,
+      "age": 0.7817407846450806,
+      "exact_inherited_far_vertices": 47335,
+      "frame": 233,
+      "rooted_contact_origin_max_error_m": 0.0,
+      "withdrawn_native_vertices": 3454
+    },
+    {
+      "actual_clear_near_bend_max_m": 0.012481778860092163,
+      "age": 1.0,
+      "exact_inherited_far_vertices": 47335,
+      "frame": 506,
+      "rooted_contact_origin_max_error_m": 0.0,
+      "withdrawn_native_vertices": 4246
+    },
+    {
+      "actual_clear_near_bend_max_m": 0.012697458267211914,
+      "age": 1.0,
+      "exact_inherited_far_vertices": 47335,
+      "frame": 615,
+      "rooted_contact_origin_max_error_m": 0.0,
+      "withdrawn_native_vertices": 4246
+    },
+    {
+      "actual_clear_near_bend_max_m": 0.012660741806030273,
+      "age": 1.0,
+      "exact_inherited_far_vertices": 47335,
+      "frame": 640,
+      "rooted_contact_origin_max_error_m": 0.0,
+      "withdrawn_native_vertices": 4246
+    }
+  ],
+  "actual_loam": {
+    "native_predecessor_sha256": "138769f31816ac302cf11a188a713d5459dd159b7524ad92fbef7e046af8cf01",
+    "new_ground_graph_sha256": "15671824285f3344fce2cf305cd2a478005e9f571532161f0668e95f5c97ecee",
+    "original_ground_graph_sha256": "758905f1e14f737d489495b1b8e7195e86b54f3b12cdeb8f8ba542adb71d1798",
+    "protected_except_soil_sha256": "1611346a62bdf1092b6cd5369371a9601dbc10db7f595666501e097c5fe0ece2",
+    "schema": "anuxeve.rare-trees.local-root-loam-operation.v1",
+    "scope": "Exact old terrain mesh and far haze retained; only fixed irregular metre-local root-zone color/normal-height input and roughness blended. No native author, new visual proof, app integration or transfer from this source operation.",
+    "species": "sweetgum"
+  },
+  "actual_meadow": {
+    "actual_clock_drivers_sha256": "3c9bf5a196bcb38e3f46eff491927d32ddbf1fa384520b53e8c304980d9f0722",
+    "actual_node_graph_sha256": "ceecb6d347349648707e471ab4ebf16188a44cea24da4cac8c65ba605cba0b6d",
+    "face_sizes_sha256": "971b96528e8d480a35e340e02eee41bd95cf045b3f551d2a476ba227d50b9d1e",
+    "faces": 55264,
+    "faces_flat_sha256": "d6a616981708c5286b41e9bc5125745144ac009cda53e82b98fa1ca28d0a4d01",
+    "fade_sha256": "0ea83e1a1c5e414e2c2a84c3871c77ce8c31391bc71141baf2707b280e852b58",
+    "near_sha256": "0b8616b5be9fe4afe218958907d7fbb9817d489ebc8f2367a94da3fa815cf59c",
+    "origin_sha256": "2607b83bf36962182b54c5078e4215d82a9ddaa91471bd9e7cf97d0b9cfbe570",
+    "retained_original_meadow_mesh": {
+      "face_sizes_sha256": "93457594e7df52b863d2623b97f476bc9398957f05a74966f65e479f773eb83d",
+      "faces_flat_sha256": "f0778e23240b18d1925acaed030041eb03079e6c66bf0b24ad6ba70fa7a0b23e",
+      "name": "Creased grass and dry fine stems",
+      "roles_sha256": "e01075f3b9d7ca2eac1da9c18bf1750da8c9ff49e107ba27caaec97db466a155",
+      "vertices_sha256": "cef9fb9aa32d7a75ddf1079c7de619ac36f09aec376d09b9d329f8d160265c1d"
+    },
+    "roles_sha256": "2d8623f5bdde559dca7a35e0b4704d6903103dbcdd118327025dfe952d9c5605",
+    "smooth_sha256": "c335c28e4d4895aa69824e6cabeeb1ac7e699d6e77c26625751f7962f66c04f3",
+    "vertices": 104425,
+    "vertices_sha256": "1d56c4fd4ef1a14fd0d57918778c57376e87a2d619345521fbf820d837b84dd6"
+  },
+  "anatomy_in_editable": {
+    "capsule_palette_stations": [
+      [
+        [
+          0.0,
+          [
+            0.17464740574359894,
+            0.13563333451747894,
+            0.04970656707882881,
+            1.0
+          ]
+        ],
+        [
+          0.1899999976158142,
+          [
+            0.17464740574359894,
+            0.13563333451747894,
+            0.04970656707882881,
+            1.0
+          ]
+        ],
+        [
+          0.30000001192092896,
+          [
+            0.13286831974983215,
+            0.22322796285152435,
+            0.052860647439956665,
+            1.0
+          ]
+        ],
+        [
+          0.5400000214576721,
+          [
+            0.13286831974983215,
+            0.22322796285152435,
+            0.052860647439956665,
+            1.0
+          ]
+        ],
+        [
+          0.6850000023841858,
+          [
+            0.2788942754268646,
+            0.32314321398735046,
+            0.08228270709514618,
+            1.0
+          ]
+        ],
+        [
+          0.8040000200271606,
+          [
+            0.17464740574359894,
+            0.13563333451747894,
+            0.04970656707882881,
+            1.0
+          ]
+        ],
+        [
+          1.0,
+          [
+            0.17464740574359894,
+            0.13563333451747894,
+            0.04970656707882881,
+            1.0
+          ]
+        ]
+      ],
+      [
+        [
+          0.0,
+          [
+            0.19806931912899017,
+            0.09530746936798096,
+            0.039546236395835876,
+            1.0
+          ]
+        ],
+        [
+          0.1899999976158142,
+          [
+            0.19806931912899017,
+            0.09530746936798096,
+            0.039546236395835876,
+            1.0
+          ]
+        ],
+        [
+          0.30000001192092896,
+          [
+            0.09530746936798096,
+            0.16513219475746155,
+            0.03071344457566738,
+            1.0
+          ]
+        ],
+        [
+          0.5400000214576721,
+          [
+            0.09530746936798096,
+            0.16513219475746155,
+            0.03071344457566738,
+            1.0
+          ]
+        ],
+        [
+          0.6850000023841858,
+          [
+            0.2581828534603119,
+            0.28314873576164246,
+            0.06480326503515244,
+            1.0
+          ]
+        ],
+        [
+          0.8040000200271606,
+          [
+            0.19806931912899017,
+            0.09530746936798096,
+            0.039546236395835876,
+            1.0
+          ]
+        ],
+        [
+          1.0,
+          [
+            0.19806931912899017,
+            0.09530746936798096,
+            0.039546236395835876,
+            1.0
+          ]
+        ]
+      ],
+      [
+        [
+          0.0,
+          [
+            0.4125426113605499,
+            0.22322796285152435,
+            0.07818742096424103,
+            1.0
+          ]
+        ],
+        [
+          0.1899999976158142,
+          [
+            0.4125426113605499,
+            0.22322796285152435,
+            0.07818742096424103,
+            1.0
+          ]
+        ],
+        [
+          0.30000001192092896,
+          [
+            0.16826939582824707,
+            0.2541520893573761,
+            0.04666508734226227,
+            1.0
+          ]
+        ],
+        [
+          0.5400000214576721,
+          [
+            0.16826939582824707,
+            0.2541520893573761,
+            0.04666508734226227,
+            1.0
+          ]
+        ],
+        [
+          0.6850000023841858,
+          [
+            0.3277781009674072,
+            0.32314321398735046,
+            0.07618538290262222,
+            1.0
+          ]
+        ],
+        [
+          0.8040000200271606,
+          [
+            0.4125426113605499,
+            0.22322796285152435,
+            0.07818742096424103,
+            1.0
+          ]
+        ],
+        [
+          1.0,
+          [
+            0.4125426113605499,
+            0.22322796285152435,
+            0.07818742096424103,
+            1.0
+          ]
+        ]
+      ],
+      [
+        [
+          0.0,
+          [
+            0.05612849071621895,
+            0.03189603239297867,
+            0.016807375475764275,
+            1.0
+          ]
+        ],
+        [
+          0.1899999976158142,
+          [
+            0.05612849071621895,
+            0.03189603239297867,
+            0.016807375475764275,
+            1.0
+          ]
+        ],
+        [
+          0.30000001192092896,
+          [
+            0.06480326503515244,
+            0.10702310502529144,
+            0.023153366521000862,
+            1.0
+          ]
+        ],
+        [
+          0.5400000214576721,
+          [
+            0.06480326503515244,
+            0.10702310502529144,
+            0.023153366521000862,
+            1.0
+          ]
+        ],
+        [
+          0.6850000023841858,
+          [
+            0.14702726900577545,
+            0.14995978772640228,
+            0.040915198624134064,
+            1.0
+          ]
+        ],
+        [
+          0.8040000200271606,
+          [
+            0.05612849071621895,
+            0.03189603239297867,
+            0.016807375475764275,
+            1.0
+          ]
+        ],
+        [
+          1.0,
+          [
+            0.05612849071621895,
+            0.03189603239297867,
+            0.016807375475764275,
+            1.0
+          ]
+        ]
+      ]
+    ],
+    "fine_terminal_axes": 3833,
+    "independent_nursery_lamina_donors": 4,
+    "native_boundary_edges": 0,
+    "native_closed_edges": 598824,
+    "native_connected_components": 1,
+    "native_euler": 2,
+    "native_oriented_edge_pairs": 598824,
+    "native_root_burial_f506": [
+      {
+        "axis": 1,
+        "distal_max_above_ground_m": -0.1866000488410517,
+        "visible_shoulder_max_above_ground_m": 0.07519808906163851
+      },
+      {
+        "axis": 2,
+        "distal_max_above_ground_m": -0.18706789524945064,
+        "visible_shoulder_max_above_ground_m": 0.08773454700038211
+      },
+      {
+        "axis": 3,
+        "distal_max_above_ground_m": -0.1874774047612534,
+        "visible_shoulder_max_above_ground_m": 0.06650072288475557
+      },
+      {
+        "axis": 4,
+        "distal_max_above_ground_m": -0.1873051756556913,
+        "visible_shoulder_max_above_ground_m": 0.04640817845309178
+      },
+      {
+        "axis": 5,
+        "distal_max_above_ground_m": -0.18697947910108986,
+        "visible_shoulder_max_above_ground_m": 0.09892165352494049
+      },
+      {
+        "axis": 6,
+        "distal_max_above_ground_m": -0.18708222440125985,
+        "visible_shoulder_max_above_ground_m": 0.05977315625855272
+      },
+      {
+        "axis": 7,
+        "distal_max_above_ground_m": -0.18632649575264876,
+        "visible_shoulder_max_above_ground_m": 0.11486372251776805
+      }
+    ],
+    "native_root_burial_f615": [
+      {
+        "axis": 1,
+        "distal_max_above_ground_m": -0.1866000488410517,
+        "visible_shoulder_max_above_ground_m": 0.07519803537529542
+      },
+      {
+        "axis": 2,
+        "distal_max_above_ground_m": -0.18706789524945064,
+        "visible_shoulder_max_above_ground_m": 0.0877344996412918
+      },
+      {
+        "axis": 3,
+        "distal_max_above_ground_m": -0.1874774047612534,
+        "visible_shoulder_max_above_ground_m": 0.06650073325430142
+      },
+      {
+        "axis": 4,
+        "distal_max_above_ground_m": -0.1873051756556913,
+        "visible_shoulder_max_above_ground_m": 0.046408208047412296
+      },
+      {
+        "axis": 5,
+        "distal_max_above_ground_m": -0.18697947910108986,
+        "visible_shoulder_max_above_ground_m": 0.09892172461989074
+      },
+      {
+        "axis": 6,
+        "distal_max_above_ground_m": -0.18708222440125985,
+        "visible_shoulder_max_above_ground_m": 0.05977316476371336
+      },
+      {
+        "axis": 7,
+        "distal_max_above_ground_m": -0.18632649575264876,
+        "visible_shoulder_max_above_ground_m": 0.11486367809475312
+      }
+    ],
+    "native_surface_faces": 308379,
+    "native_surface_vertices": 290447,
+    "native_welded_parent_sockets": 5864
+  },
+  "author_receipt_sha256": "c305f05ccde92a45edfae15e75c5ef92db8cc61480fa8541902b26a011510b53",
+  "bark_fields": {
+    "birth": {
+      "bytes": 1161788,
+      "sha256": "a0c894b62f279707ecfa436d9c35c1b4a3ca8cff707721623e0a3aaa3782955a"
+    },
+    "flow": {
+      "bytes": 3485364,
+      "sha256": "cceb0a1321cebe870ae9cccd370c62cfbb2ff5741d2d51ab8f1c8652a1b3b2bb"
+    },
+    "rest": {
+      "bytes": 3485364,
+      "sha256": "dcdec71ae9aa96bdb561e21bcf75d18fc3b398442ded13d5defe25371c2bd0c6"
+    }
+  },
+  "bark_graphs": {
+    "0": "81887b401cf317f98d1c75d92a704d8a764c4b4b470da91f68636084be9603bb",
+    "1": "fe3401d56c730d95cfb0911a1056d1b290fab216d1c813b429d770bb6967dc0c",
+    "2": "9a62f70f407afb530694a36b35bd7246baf3d2822eff54e4b7a0fd5a1011f62d"
+  },
+  "edition": "native-v4.1r3-garden",
+  "frames": [
+    {
+      "above_grade_wood_uvz": [
+        [
+          0.481257271879893,
+          0.5187473485801668
+        ],
+        [
+          0.24013146836385896,
+          0.6942897470592402
+        ],
+        [
+          1.3766711849567324,
+          1.3934453214528304
+        ]
+      ],
+      "above_grade_woody_crop_fraction": 0.0,
+      "frame": 1,
+      "growth_age": 0.0,
+      "native_organ_counts": {
+        "nursery": 8
+      },
+      "organ_height_ranges_m": {
+        "nursery": [
+          0.15906976163387299,
+          0.31813952326774597
+        ]
+      },
+      "root_anchor_camera": [
+        0.4999998211860657,
+        0.22767119109630585,
+        1.385567545890808
+      ],
+      "season_clock": 0.2840000092983246,
+      "subject": "graft or seed-origin young plant",
+      "wood_bounds_m": [
+        [
+          -0.008500000461935997,
+          0.008500000461935997
+        ],
+        [
+          -0.00847623310983181,
+          0.00847623310983181
+        ],
+        [
+          -0.004999999888241291,
+          0.36000001430511475
+        ]
+      ]
+    },
+    {
+      "above_grade_wood_uvz": [
+        [
+          0.3917583945457917,
+          0.6539831639749016
+        ],
+        [
+          0.13995735696420544,
+          0.8554958776268985
+        ],
+        [
+          4.157618862337818,
+          4.552209528625529
+        ]
+      ],
+      "above_grade_woody_crop_fraction": 0.0,
+      "frame": 82,
+      "growth_age": 0.22100000083446503,
+      "native_organ_counts": {
+        "leaf": 12,
+        "nursery": 10
+      },
+      "organ_height_ranges_m": {
+        "leaf": [
+          0.3907295763492584,
+          0.5835515260696411
+        ],
+        "nursery": [
+          0.771643877029419,
+          1.5436831712722778
+        ]
+      },
+      "root_anchor_camera": [
+        0.5000003576278687,
+        0.13880112767219543,
+        4.327255725860596
+      ],
+      "season_clock": 0.43799999356269836,
+      "subject": "first branches",
+      "wood_bounds_m": [
+        [
+          -0.23536787927150726,
+          0.24174275994300842
+        ],
+        [
+          -0.2943808436393738,
+          0.21946987509727478
+        ],
+        [
+          -0.022871484979987144,
+          1.746719479560852
+        ]
+      ]
+    },
+    {
+      "above_grade_wood_uvz": [
+        [
+          0.16025401729540473,
+          0.9250703110184284
+        ],
+        [
+          0.20360724756224796,
+          0.8153365351938768
+        ],
+        [
+          36.907034430981895,
+          47.23603851036167
+        ]
+      ],
+      "above_grade_woody_crop_fraction": 0.0,
+      "frame": 233,
+      "growth_age": 0.7817407846450806,
+      "native_organ_counts": {
+        "leaf": 17780
+      },
+      "organ_height_ranges_m": {
+        "leaf": [
+          3.127810001373291,
+          12.936369895935059
+        ]
+      },
+      "root_anchor_camera": [
+        0.4999997913837433,
+        0.20539680123329163,
+        42.22702407836914
+      ],
+      "season_clock": 1.3698163032531738,
+      "subject": "juvenile leafy crown",
+      "wood_bounds_m": [
+        [
+          -4.092947959899902,
+          6.842373371124268
+        ],
+        [
+          -5.539223670959473,
+          5.223754405975342
+        ],
+        [
+          -0.29325613379478455,
+          14.243595123291016
+        ]
+      ]
+    },
+    {
+      "above_grade_wood_uvz": [
+        [
+          0.12723836027722782,
+          0.9460541644619465
+        ],
+        [
+          0.1891864182460217,
+          0.865185516965882
+        ],
+        [
+          41.771162851983355,
+          53.28629400136053
+        ]
+      ],
+      "above_grade_woody_crop_fraction": 0.0,
+      "frame": 382,
+      "growth_age": 1.0,
+      "native_organ_counts": {
+        "capsule": 180,
+        "leaf": 19724,
+        "litter": 7932
+      },
+      "organ_height_ranges_m": {
+        "capsule": [
+          4.141030311584473,
+          16.49553108215332
+        ],
+        "leaf": [
+          0.10082674026489258,
+          16.67357063293457
+        ],
+        "litter": [
+          -0.02867545187473297,
+          0.02198745869100094
+        ]
+      },
+      "root_anchor_camera": [
+        0.4999997913837433,
+        0.1911207139492035,
+        47.8454475402832
+      ],
+      "season_clock": 1.9089701175689697,
+      "subject": "late adult release and resting scaffold",
+      "wood_bounds_m": [
+        [
+          -4.403326034545898,
+          7.885951042175293
+        ],
+        [
+          -6.3375468254089355,
+          5.566178798675537
+        ],
+        [
+          -0.3447183668613434,
+          16.970291137695312
+        ]
+      ]
+    },
+    {
+      "above_grade_wood_uvz": [
+        [
+          0.13592949993201847,
+          0.9383978509178691
+        ],
+        [
+          0.18918642335162136,
+          0.8650429995426485
+        ],
+        [
+          41.91650518172316,
+          53.152611470405255
+        ]
+      ],
+      "above_grade_woody_crop_fraction": 0.0,
+      "frame": 447,
+      "growth_age": 1.0,
+      "native_organ_counts": {
+        "bud": 3764,
+        "capsule": 176,
+        "litter": 12208,
+        "pistil": 180,
+        "raceme": 180
+      },
+      "organ_height_ranges_m": {
+        "bud": [
+          3.6622049808502197,
+          16.898374557495117
+        ],
+        "capsule": [
+          4.141030311584473,
+          16.49553108215332
+        ],
+        "litter": [
+          -0.02867545187473297,
+          0.02198745869100094
+        ],
+        "pistil": [
+          4.141030311584473,
+          16.49553108215332
+        ],
+        "raceme": [
+          4.138757228851318,
+          16.49757194519043
+        ]
+      },
+      "root_anchor_camera": [
+        0.4999997913837433,
+        0.1911207139492035,
+        47.8454475402832
+      ],
+      "season_clock": 2.214268445968628,
+      "subject": "mature reproductive spring",
+      "wood_bounds_m": [
+        [
+          -4.283401012420654,
+          7.735995769500732
+        ],
+        [
+          -6.28120756149292,
+          5.617680549621582
+        ],
+        [
+          -0.3447183668613434,
+          16.970291137695312
+        ]
+      ]
+    },
+    {
+      "above_grade_wood_uvz": [
+        [
+          0.12205684940858288,
+          0.9535217595561026
+        ],
+        [
+          0.189186421844016,
+          0.8650358814382763
+        ],
+        [
+          41.751096499401235,
+          53.300055047360495
+        ]
+      ],
+      "above_grade_woody_crop_fraction": 0.0,
+      "frame": 506,
+      "growth_age": 1.0,
+      "native_organ_counts": {
+        "capsule": 180,
+        "leaf": 48985
+      },
+      "organ_height_ranges_m": {
+        "capsule": [
+          4.141030311584473,
+          16.49553108215332
+        ],
+        "leaf": [
+          3.6060190200805664,
+          16.970287322998047
+        ]
+      },
+      "root_anchor_camera": [
+        0.4999997913837433,
+        0.1911207139492035,
+        47.8454475402832
+      ],
+      "season_clock": 2.5300071239471436,
+      "subject": "mature summer",
+      "wood_bounds_m": [
+        [
+          -4.40712308883667,
+          7.845041275024414
+        ],
+        [
+          -6.307158470153809,
+          5.606559753417969
+        ],
+        [
+          -0.3447183668613434,
+          16.970291137695312
+        ]
+      ]
+    },
+    {
+      "above_grade_wood_uvz": [
+        [
+          0.1360215866196289,
+          0.9397087929717525
+        ],
+        [
+          0.18918642906103744,
+          0.8676723098793915
+        ],
+        [
+          41.90614157812167,
+          53.216148241009925
+        ]
+      ],
+      "above_grade_woody_crop_fraction": 0.0,
+      "frame": 552,
+      "growth_age": 1.0,
+      "native_organ_counts": {
+        "capsule": 180,
+        "leaf": 48985
+      },
+      "organ_height_ranges_m": {
+        "capsule": [
+          4.141030311584473,
+          16.49553108215332
+        ],
+        "leaf": [
+          3.6060190200805664,
+          16.970287322998047
+        ]
+      },
+      "root_anchor_camera": [
+        0.4999997913837433,
+        0.1911207139492035,
+        47.8454475402832
+      ],
+      "season_clock": 2.7142112255096436,
+      "subject": "ripening autumn",
+      "wood_bounds_m": [
+        [
+          -4.353599548339844,
+          7.624940395355225
+        ],
+        [
+          -6.308030128479004,
+          5.603756427764893
+        ],
+        [
+          -0.3447183668613434,
+          16.970291137695312
+        ]
+      ]
+    },
+    {
+      "above_grade_wood_uvz": [
+        [
+          0.13434789562407257,
+          0.9392470428446256
+        ],
+        [
+          0.18918642662496107,
+          0.866558614005908
+        ],
+        [
+          41.89398755803678,
+          53.165438862820714
+        ]
+      ],
+      "above_grade_woody_crop_fraction": 0.0,
+      "frame": 566,
+      "growth_age": 1.0,
+      "native_organ_counts": {
+        "capsule": 180,
+        "leaf": 48985
+      },
+      "organ_height_ranges_m": {
+        "capsule": [
+          4.141030311584473,
+          16.49553108215332
+        ],
+        "leaf": [
+          3.6060190200805664,
+          16.970287322998047
+        ]
+      },
+      "root_anchor_camera": [
+        0.4999997913837433,
+        0.1911207139492035,
+        47.8454475402832
+      ],
+      "season_clock": 2.764833450317383,
+      "subject": "actual full attached autumn color before abscission",
+      "wood_bounds_m": [
+        [
+          -4.294407367706299,
+          7.647487640380859
+        ],
+        [
+          -6.3459038734436035,
+          5.575366020202637
+        ],
+        [
+          -0.3447183668613434,
+          16.970291137695312
+        ]
+      ]
+    },
+    {
+      "above_grade_wood_uvz": [
+        [
+          0.12588642739052475,
+          0.9446408506617608
+        ],
+        [
+          0.1891864185198698,
+          0.8638233542386042
+        ],
+        [
+          41.858992396021826,
+          53.19192429952146
+        ]
+      ],
+      "above_grade_woody_crop_fraction": 0.0,
+      "frame": 585,
+      "growth_age": 1.0,
+      "native_organ_counts": {
+        "capsule": 180,
+        "leaf": 45625,
+        "litter": 1431
+      },
+      "organ_height_ranges_m": {
+        "capsule": [
+          4.141030311584473,
+          16.49553108215332
+        ],
+        "leaf": [
+          0.12605953216552734,
+          16.931411743164062
+        ],
+        "litter": [
+          -0.02533155120909214,
+          0.021719902753829956
+        ]
+      },
+      "root_anchor_camera": [
+        0.4999997913837433,
+        0.1911207139492035,
+        47.8454475402832
+      ],
+      "season_clock": 2.8310000896453857,
+      "subject": "release and/or settled cohort",
+      "wood_bounds_m": [
+        [
+          -4.302413463592529,
+          7.840188980102539
+        ],
+        [
+          -6.320294380187988,
+          5.569838047027588
+        ],
+        [
+          -0.3447183668613434,
+          16.970291137695312
+        ]
+      ]
+    },
+    {
+      "above_grade_wood_uvz": [
+        [
+          0.12209473888191967,
+          0.9503638698374046
+        ],
+        [
+          0.1891864238562586,
+          0.8658791012817613
+        ],
+        [
+          41.79758321099807,
+          53.328988184642085
+        ]
+      ],
+      "above_grade_woody_crop_fraction": 0.0,
+      "frame": 615,
+      "growth_age": 1.0,
+      "native_organ_counts": {
+        "capsule": 180,
+        "litter": 12229
+      },
+      "organ_height_ranges_m": {
+        "capsule": [
+          4.141030311584473,
+          16.49553108215332
+        ],
+        "litter": [
+          -0.02867545187473297,
+          0.02198745869100094
+        ]
+      },
+      "root_anchor_camera": [
+        0.4999997913837433,
+        0.1911207139492035,
+        47.8454475402832
+      ],
+      "season_clock": 2.970280885696411,
+      "subject": "winter rest",
+      "wood_bounds_m": [
+        [
+          -4.442556858062744,
+          7.811050891876221
+        ],
+        [
+          -6.271459579467773,
+          5.627127647399902
+        ],
+        [
+          -0.3447183668613434,
+          16.970291137695312
+        ]
+      ]
+    },
+    {
+      "above_grade_wood_uvz": [
+        [
+          0.1331684717743934,
+          0.9468226782860314
+        ],
+        [
+          0.18918642598461619,
+          0.8666568819277432
+        ],
+        [
+          41.71652172935121,
+          53.296380658923226
+        ]
+      ],
+      "above_grade_woody_crop_fraction": 0.0,
+      "frame": 640,
+      "growth_age": 1.0,
+      "native_organ_counts": {
+        "leaf": 48975,
+        "pistil": 180,
+        "raceme": 180
+      },
+      "organ_height_ranges_m": {
+        "leaf": [
+          3.6060190200805664,
+          16.970287322998047
+        ],
+        "pistil": [
+          4.141030311584473,
+          16.49553108215332
+        ],
+        "raceme": [
+          4.138757228851318,
+          16.49757194519043
+        ]
+      },
+      "root_anchor_camera": [
+        0.4999997913837433,
+        0.1911207139492035,
+        47.8454475402832
+      ],
+      "season_clock": 3.3329999446868896,
+      "subject": "next spring opening foliage",
+      "wood_bounds_m": [
+        [
+          -4.4340105056762695,
+          7.739604473114014
+        ],
+        [
+          -6.263741493225098,
+          5.625304698944092
+        ],
+        [
+          -0.3447183668613434,
+          16.970291137695312
+        ]
+      ]
+    }
+  ],
+  "master_sha256": "18af429ff92c0146223255be5d71261286950eb10746e64aadb37e19721cb703",
+  "meadow_source_proof_sha256": "abf06b1f13ea1ee3956a4007d2956126e5c8faa00ab1fb9bb05a4dfd5396359f",
+  "native_key_positions": [
+    {
+      "changed_vertices": 0,
+      "key": "Basis | living nursery stem",
+      "sha256": "71e4caad16cded1e39efa323285481c8c1c46f2b372703a69ea5f8335f1aa033"
+    },
+    {
+      "changed_vertices": 0,
+      "key": "Age 01 | 0.038 structural envelope",
+      "sha256": "01b353ede7cb1ccf8fc80d8bb9030bc949003f82e2faa177edeedfd8dd7fa2f8"
+    },
+    {
+      "changed_vertices": 0,
+      "key": "Age 02 | 0.083 structural envelope",
+      "sha256": "bac1802b844a95cc1d80016baee00ea04c86ab4d413a38fa208568c8f3d31d90"
+    },
+    {
+      "changed_vertices": 0,
+      "key": "Age 03 | 0.130 structural envelope",
+      "sha256": "311e15d00d7725282eb9421fbd04e1feadc0fca22919c34a203239de5e7899bd"
+    },
+    {
+      "changed_vertices": 0,
+      "key": "Age 04 | 0.180 structural envelope",
+      "sha256": "57a3d7dcbe886399f4cece2d96e0f5eb1d240d238e1eafe5038ec41ac722ff91"
+    },
+    {
+      "changed_vertices": 0,
+      "key": "Age 05 | 0.236 structural envelope",
+      "sha256": "e89fa3f17df6585313b12247888399baa022af8b3b3a20fc063a881755c64da9"
+    },
+    {
+      "changed_vertices": 1264,
+      "key": "Age 06 | 0.290 structural envelope",
+      "sha256": "4bcb4209d1383ab5e295fe1c55dd3d8e432185b0adfb132eeb74c0661835f867"
+    },
+    {
+      "changed_vertices": 933,
+      "key": "Age 07 | 0.345 structural envelope",
+      "sha256": "8f02affefa8bcaa550ae7e938c2654527c6a70cd221d6364fdf15215d4c7cfac"
+    },
+    {
+      "changed_vertices": 610,
+      "key": "Age 08 | 0.404 structural envelope",
+      "sha256": "35c1278b47f92c799eaa6a3302eec523a2509a900a73c54001853072fc0fe21b"
+    },
+    {
+      "changed_vertices": 519,
+      "key": "Age 09 | 0.460 structural envelope",
+      "sha256": "28e7b38799412ca855c990385c53f8328f342f559e535351dad4703b5379fa93"
+    },
+    {
+      "changed_vertices": 453,
+      "key": "Age 10 | 0.516 structural envelope",
+      "sha256": "7d16d7e86f211c0770aced96b789785b8e88b2610277e9a5a1c0b14a5bb4b0f9"
+    },
+    {
+      "changed_vertices": 406,
+      "key": "Age 11 | 0.576 structural envelope",
+      "sha256": "264f09b459843a05e08530410221222da5b589b6cf49983ffb3831909ed245f8"
+    },
+    {
+      "changed_vertices": 376,
+      "key": "Age 12 | 0.635 structural envelope",
+      "sha256": "1e51533428106f79b7967577017f9b369514a0dd81d519fd0bc7955e1a6ef553"
+    },
+    {
+      "changed_vertices": 353,
+      "key": "Age 13 | 0.691 structural envelope",
+      "sha256": "796e52c986d8a6d4e80dbd84dbea30dac013d46617e17c5463fc8df7bd55956b"
+    },
+    {
+      "changed_vertices": 343,
+      "key": "Age 14 | 0.748 structural envelope",
+      "sha256": "15328a702531432e4bf104adcf182e4f4f5c90773fa9aa5db53ceec8e92c96d0"
+    },
+    {
+      "changed_vertices": 339,
+      "key": "Age 15 | 0.807 structural envelope",
+      "sha256": "16c675353ff3c4a6a15b205a3a5af8929ef4f0098a0f25cf267a6f794ed6b111"
+    },
+    {
+      "changed_vertices": 338,
+      "key": "Age 16 | 0.860 structural envelope",
+      "sha256": "54959542ae587188d7bd039e668a42973921dae280ed882fbd9312034a6b0561"
+    },
+    {
+      "changed_vertices": 337,
+      "key": "Age 17 | 0.906 structural envelope",
+      "sha256": "19e83c0b57d02645c3580655e31929057a6cb612ecbf9d1ef8844bf0f7b93f99"
+    },
+    {
+      "changed_vertices": 337,
+      "key": "Age 18 | 0.955 structural envelope",
+      "sha256": "cbfe9dc647f73d144f5345a8a3baeac7c3438a5116c106d2078cc79dde42dbf2"
+    },
+    {
+      "changed_vertices": 337,
+      "key": "Age 19 | 1.000 structural envelope",
+      "sha256": "dcdec71ae9aa96bdb561e21bcf75d18fc3b398442ded13d5defe25371c2bd0c6"
+    }
+  ],
+  "original_r2_master_sha256": "138769f31816ac302cf11a188a713d5459dd159b7524ad92fbef7e046af8cf01",
+  "protected_scene_sha256": "ee6a1c5b11b0a273f0e5c694a0c74b6fdabfc135806966863d02e99e149c86f9",
+  "root_source_proof_sha256": "774797b81d3991d8deda330927ec421eda1dcd22601c908791fab8e63f32f97f",
+  "schema": "anuxeve.rare-tree.fine-root-garden-native-reopen.v1",
+  "scope": "Actual native stock root/wood and organs, shader/near meadow fields and evaluated far/withdrawal/wind; no shaded close render, app or photorealism claim.",
+  "source_unchanged": true,
+  "species": "sweetgum"
+}

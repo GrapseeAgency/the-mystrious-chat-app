@@ -1,0 +1,1319 @@
+{
+  "actual_local_calyx_surface_contact": {
+    "aabb_overlapping_calyx_pairs": 30,
+    "aabb_overlapping_triangle_pairs": 4031,
+    "actual_candidate_calyx_surface_contact_pairs": [],
+    "scope": "Native candidate local inter-floret calyx triangles only; 2e-8m tolerance. Extents bound participating triangles, not exact intersection points. No whole-floret or crown contact claim."
+  },
+  "actual_one_fused_connected_organ_per_floret": true,
+  "actual_receptacle_lower_ring_max_outward_exact_terminal_stalk_face_distance_m": -1.8773285271714865e-05,
+  "actual_source_actor": "Silk V3 • true attached silk head 1286",
+  "actual_source_actor_native_scale_gate_curve_digest": "774f0ecd194aa0ade507d008a6ad568b4a2f22d92a7e97f7dd813fdb5532c035",
+  "actual_source_all_hidden_effective_zero_f613_f766": true,
+  "actual_source_axis": 574,
+  "actual_source_donor_materials_in_order": [
+    "Cream at stem of filament",
+    "Pink transition",
+    "Rose silk outer tip",
+    "Blush outer tip",
+    "Calyx and green floral pedicel"
+  ],
+  "actual_source_donor_mesh": "Actual flowering anatomy variant 2",
+  "actual_source_effective_world_scale_components_at_sampled_dates": [
+    [
+      1,
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      false,
+      false
+    ],
+    [
+      450,
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      false,
+      true
+    ],
+    [
+      486,
+      [
+        0.00541861355304718,
+        0.00541861355304718,
+        0.011198845691978931
+      ],
+      true,
+      true
+    ],
+    [
+      492,
+      [
+        0.10738405585289001,
+        0.10738405585289001,
+        0.14712978759780526
+      ],
+      true,
+      true
+    ],
+    [
+      498,
+      [
+        0.20934949815273285,
+        0.20934949815273285,
+        0.2830607295036316
+      ],
+      true,
+      true
+    ],
+    [
+      500,
+      [
+        0.3091488555073738,
+        0.3091488555073738,
+        0.37224217255910236
+      ],
+      true,
+      true
+    ],
+    [
+      506,
+      [
+        0.6085469275712967,
+        0.6085469275712967,
+        0.6397865017255147
+      ],
+      true,
+      true
+    ],
+    [
+      510,
+      [
+        0.8081456422805786,
+        0.8081456422805786,
+        0.8181493878364563
+      ],
+      true,
+      true
+    ],
+    [
+      514,
+      [
+        0.8541587789853414,
+        0.8541587789853414,
+        0.8608279426892599
+      ],
+      true,
+      true
+    ],
+    [
+      522,
+      [
+        0.9461850523948669,
+        0.9461850523948669,
+        0.9461850523948669
+      ],
+      true,
+      true
+    ],
+    [
+      534,
+      [
+        0.9461850523948669,
+        0.9461850523948669,
+        0.9461850523948669
+      ],
+      true,
+      true
+    ],
+    [
+      577,
+      [
+        0.1246758564375341,
+        0.1246758564375341,
+        0.16654915145287913
+      ],
+      true,
+      true
+    ],
+    [
+      605,
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      false,
+      true
+    ],
+    [
+      612,
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      false,
+      true
+    ],
+    [
+      738,
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      false,
+      true
+    ],
+    [
+      811,
+      [
+        0.10983129094044367,
+        0.10983129094044367,
+        0.15674547664821148
+      ],
+      true,
+      true
+    ],
+    [
+      815,
+      [
+        0.3033360516031583,
+        0.3033360516031583,
+        0.3446765001863241
+      ],
+      true,
+      true
+    ],
+    [
+      821,
+      [
+        0.5935931925972302,
+        0.5935931925972302,
+        0.6265730354934931
+      ],
+      true,
+      true
+    ],
+    [
+      830,
+      [
+        0.8447798291842142,
+        0.8447798291842142,
+        0.8553086320559183
+      ],
+      true,
+      true
+    ],
+    [
+      834,
+      [
+        0.9461850523948669,
+        0.9461850523948669,
+        0.9461850523948669
+      ],
+      true,
+      true
+    ],
+    [
+      840,
+      [
+        0.9461850523948669,
+        0.9461850523948669,
+        0.9461850523948669
+      ],
+      true,
+      true
+    ]
+  ],
+  "actual_source_first_peak_scale": 0.9461850523948669,
+  "actual_source_first_threshold_dates": [
+    492,
+    500,
+    506,
+    514,
+    522,
+    577
+  ],
+  "actual_source_original_owner_object": "Silk V3 • native subordinate branch 574",
+  "actual_source_owner_aware_gates_scale_840_digest": "4894b8382a8dd4591663d9c5297d7e247c0ce64d79b1bbda49d1c95f3ef2bc1e",
+  "actual_source_owner_native_scale_gate_curve_digest": "a43e96e19f0a32a8a2e7cce7f0151138091b28145f9c1836a8610f9a30583173",
+  "actual_source_return_peak_scale": 0.9461850523948669,
+  "actual_source_return_threshold_dates": [
+    811,
+    815,
+    821,
+    830,
+    834,
+    840
+  ],
+  "actual_source_smooth_face_sha256": "e6fd65f8c2536c127004fd4eb4e60ae5ba2b72ccf61744e42b2f05b7121d56d5",
+  "actual_source_station": 0.91,
+  "all_fourteen_actual_peripheral_pedicels_and_sessile_central_calyx_basal_rings_receptacle_seated": true,
+  "all_named_tissue_components_closed_oriented_connected_vertex_links": true,
+  "candidate_compact_receptacle_diameter_m": 0.0023400000862277156,
+  "candidate_corner_vertices_sha256": "de4e20c934e9fabc6f5edce21f0b88aea368903a584019b628b924bc93c48ce5",
+  "candidate_face_material_sha256": "4cde97e4f79c87b7e99587de184dc80e24a2f0b304b70793cda351efc27ee19d",
+  "candidate_face_offsets_sha256": "9d0003191f6c75bab8977e96e19af2560b5700d1cb927a53d845109b83ed6367",
+  "candidate_faces": 30816,
+  "candidate_floret_seat_pairwise_span_m": 0.002024509095074499,
+  "candidate_head_bounds_m": [
+    [
+      -0.03487071394920349,
+      -0.0353965125977993,
+      -0.0002482484560459852
+    ],
+    [
+      0.03488827869296074,
+      0.03650662675499916,
+      0.07717730104923248
+    ]
+  ],
+  "candidate_loops": 123452,
+  "candidate_position_sha256": "0ee47d51502ddf606d4a598c215a852c05ad806fae2442ce6616fa77f44a0d01",
+  "candidate_smooth_face_sha256": "8f1be385e5ed437f0a2af64837b6d78f07dfb3180a45c375b5b73b16abe16556",
+  "candidate_stamens": 425,
+  "candidate_tissue_component_count": 61,
+  "candidate_vertices": 30942,
+  "conservative_interfloret_envelopes": [
+    {
+      "minimum_conservative_cylinder_clearance_m": -0.0004621223227030992,
+      "nearest_floret_pair": [
+        0,
+        3
+      ],
+      "potentially_overlapping_envelope_pairs": 6,
+      "tissue": "calyx"
+    },
+    {
+      "minimum_conservative_cylinder_clearance_m": 0.0007734035495168849,
+      "nearest_floret_pair": [
+        2,
+        7
+      ],
+      "potentially_overlapping_envelope_pairs": 0,
+      "tissue": "corolla-shaft"
+    },
+    {
+      "minimum_conservative_cylinder_clearance_m": 0.001993644326000286,
+      "nearest_floret_pair": [
+        2,
+        7
+      ],
+      "potentially_overlapping_envelope_pairs": 0,
+      "tissue": "corolla-lips"
+    }
+  ],
+  "full_native_geometry_proof_sha256": "2fbaf6ba39a479626e7c06b498999cc64b4f480e75f5a7115b53d0ca444cbb94",
+  "full_tissue_component_proof_sha256": "4cc378ff9e3f412be03a4cf35a56427e459b58a584db9a40b62d63b342056be8",
+  "minimum_triangle_area_m2": 1.5099527328499045e-10,
+  "old_base_span_m": 0.034974510331430134,
+  "original_first_18_stalk_vertices_and_14_faces_exact": true,
+  "original_florets": 15,
+  "original_stamen_paths": 318,
+  "per_floret_numeric_rows": [
+    {
+      "actual_basal_ring_maximum_outward_receptacle_face_distance_m": -0.0001376390291804958,
+      "actual_basal_seat_retraction_m": 0.0,
+      "actual_candidate_axis": [
+        0.06646226991626046,
+        0.034600978447971616,
+        0.9971888181122075
+      ],
+      "actual_candidate_calyx_base_m": [
+        0.0,
+        3.614007241618348e-20,
+        0.04360781024575233
+      ],
+      "actual_candidate_receptacle_seat_m": [
+        0.0,
+        3.614007241618348e-20,
+        0.04360781024575233
+      ],
+      "actual_f32_calyx_length_diameter_m": [
+        0.004050001433622575,
+        0.0025300001673644614
+      ],
+      "actual_f32_corolla_length_diameter_m": [
+        0.009650001529736978,
+        0.002320000332778168
+      ],
+      "actual_f32_fused_tube_length_separation_diameter_m": [
+        0.013350001836764115,
+        0.001920000291672628
+      ],
+      "actual_maximum_calyx_diameter_m": 0.00253,
+      "actual_staminal_tube_mouth_diameter_m": 0.00192,
+      "added_interpolated_filament_count": 12,
+      "calyx_length_m": 0.00405,
+      "candidate_assembly_length_m_min_max": [
+        0.028525693522263924,
+        0.0365
+      ],
+      "candidate_floret_azimuth_rad": 6.242957147842555,
+      "candidate_free_filament_length_m_min_max": [
+        0.015175693522263925,
+        0.023149999999999997
+      ],
+      "central": true,
+      "corolla_length_m": 0.00965,
+      "fused_tube_length_m": 0.01335,
+      "index": 0,
+      "minimum_outer_sector_width_m": 0.0001942431782158689,
+      "new_candidate_stamens": 31,
+      "original_green_proxy_base_m": [
+        0.0,
+        0.0,
+        0.0497778095304966
+      ],
+      "original_source_strands": 19,
+      "pedicel_length_m": 0.0,
+      "shared_sector_root_ring_topology": true,
+      "source_and_new_filament_mapping_digest": "e8ab1ac5cc4b25e6b2cf793dcabf6e1566c9ce51e816b3834909d4bb675192c7",
+      "source_filament_indices_each_preserved_once": true,
+      "source_original_unique_paths_count": 19,
+      "source_spoke_azimuth_rad": 6.242957147842555
+    },
+    {
+      "actual_basal_ring_maximum_outward_receptacle_face_distance_m": -0.00011653696363327704,
+      "actual_basal_seat_retraction_m": 0.0,
+      "actual_candidate_axis": [
+        -0.7069703257977982,
+        0.07760791925525724,
+        0.7029722393595814
+      ],
+      "actual_candidate_calyx_base_m": [
+        -0.0010195264915859182,
+        0.00011191888365089014,
+        0.043905906636801904
+      ],
+      "actual_candidate_receptacle_seat_m": [
+        -0.0006170198893130525,
+        6.773357806023532e-05,
+        0.04350567630572334
+      ],
+      "actual_f32_calyx_length_diameter_m": [
+        0.0031447068609052682,
+        0.0014200024123916387
+      ],
+      "actual_f32_corolla_length_diameter_m": [
+        0.008352642373808627,
+        0.002320001423437379
+      ],
+      "actual_f32_fused_tube_length_separation_diameter_m": [
+        0.010111345409826738,
+        0.000960002499711311
+      ],
+      "actual_maximum_calyx_diameter_m": 0.00142,
+      "actual_staminal_tube_mouth_diameter_m": 0.00096,
+      "added_interpolated_filament_count": 8,
+      "calyx_length_m": 0.0031447059503006123,
+      "candidate_assembly_length_m_min_max": [
+        0.028377768643600344,
+        0.0365
+      ],
+      "candidate_floret_azimuth_rad": 3.03225509045308,
+      "candidate_free_filament_length_m_min_max": [
+        0.018266424760772303,
+        0.026388656117171956
+      ],
+      "central": false,
+      "corolla_length_m": 0.008352641196700783,
+      "fused_tube_length_m": 0.01011134388282804,
+      "index": 1,
+      "minimum_outer_sector_width_m": 0.0001074858970591716,
+      "new_candidate_stamens": 28,
+      "original_green_proxy_base_m": [
+        -0.005069316364824772,
+        -0.0002962190192192793,
+        0.04931114241480827
+      ],
+      "original_source_strands": 20,
+      "pedicel_length_m": 0.0005693401654710856,
+      "shared_sector_root_ring_topology": true,
+      "source_and_new_filament_mapping_digest": "b3b3a990853856ea4daa8009461071c6d911f90296aee1b87e007c5782b83d2f",
+      "source_filament_indices_each_preserved_once": true,
+      "source_original_unique_paths_count": 20,
+      "source_spoke_azimuth_rad": 3.1999600057035713
+    },
+    {
+      "actual_basal_ring_maximum_outward_receptacle_face_distance_m": -0.00018904281142514642,
+      "actual_basal_seat_retraction_m": 0.0,
+      "actual_candidate_axis": [
+        0.5220215938686952,
+        -0.5032766429173915,
+        0.6886262238897002
+      ],
+      "actual_candidate_calyx_base_m": [
+        0.0006053465677713091,
+        -0.0005836095518035991,
+        0.043790992570211844
+      ],
+      "actual_candidate_receptacle_seat_m": [
+        0.00036206889761966404,
+        -0.0003490675892320644,
+        0.04347007216132288
+      ],
+      "actual_f32_calyx_length_diameter_m": [
+        0.0031234813141542937,
+        0.0014200016613880135
+      ],
+      "actual_f32_corolla_length_diameter_m": [
+        0.008410115948609855,
+        0.002320002073708896
+      ],
+      "actual_f32_fused_tube_length_separation_diameter_m": [
+        0.010027082068793774,
+        0.0009600020894778556
+      ],
+      "actual_maximum_calyx_diameter_m": 0.00142,
+      "actual_staminal_tube_mouth_diameter_m": 0.00096,
+      "added_interpolated_filament_count": 9,
+      "calyx_length_m": 0.00312348042592322,
+      "candidate_assembly_length_m_min_max": [
+        0.028536736230987087,
+        0.036500000000000005
+      ],
+      "candidate_floret_azimuth_rad": 5.516067544755353,
+      "candidate_free_filament_length_m_min_max": [
+        0.018509655579586413,
+        0.026472919348599327
+      ],
+      "central": false,
+      "corolla_length_m": 0.008410114921241746,
+      "fused_tube_length_m": 0.010027080651400674,
+      "index": 2,
+      "minimum_outer_sector_width_m": 0.00010034732473694425,
+      "new_candidate_stamens": 30,
+      "original_green_proxy_base_m": [
+        0.00556922797113657,
+        -0.004533776547759771,
+        0.04884447529911995
+      ],
+      "original_source_strands": 21,
+      "pedicel_length_m": 0.00046602989801383015,
+      "shared_sector_root_ring_topology": true,
+      "source_and_new_filament_mapping_digest": "a6e52d8fdb0ef4f590e7bd78281765a16ba4183e4e6a8c0d77d13c84a5bbc788",
+      "source_filament_indices_each_preserved_once": true,
+      "source_original_unique_paths_count": 21,
+      "source_spoke_azimuth_rad": 5.599920018692478
+    },
+    {
+      "actual_basal_ring_maximum_outward_receptacle_face_distance_m": -0.00013048899611022713,
+      "actual_basal_seat_retraction_m": 0.0,
+      "actual_candidate_axis": [
+        -0.10431414526336046,
+        0.7098979154057349,
+        0.6965367964440692
+      ],
+      "actual_candidate_calyx_base_m": [
+        -0.00010718363315883415,
+        0.0007294258851756627,
+        0.04375352974619038
+      ],
+      "actual_candidate_receptacle_seat_m": [
+        -7.42309626488578e-05,
+        0.0005051702768588406,
+        0.043533494893837926
+      ],
+      "actual_f32_calyx_length_diameter_m": [
+        0.002960663248214189,
+        0.0014200011695083036
+      ],
+      "actual_f32_corolla_length_diameter_m": [
+        0.00822802286178049,
+        0.0023200002599954826
+      ],
+      "actual_f32_fused_tube_length_separation_diameter_m": [
+        0.009190800940703209,
+        0.0009600022906257762
+      ],
+      "actual_maximum_calyx_diameter_m": 0.00142,
+      "actual_staminal_tube_mouth_diameter_m": 0.00096,
+      "added_interpolated_filament_count": 5,
+      "calyx_length_m": 0.0029606623193144583,
+      "candidate_assembly_length_m_min_max": [
+        0.028355379220577452,
+        0.036500000000000005
+      ],
+      "candidate_floret_azimuth_rad": 1.7166946812419568,
+      "candidate_free_filament_length_m_min_max": [
+        0.01916457968458892,
+        0.027309200464011474
+      ],
+      "central": false,
+      "corolla_length_m": 0.008228022232829573,
+      "fused_tube_length_m": 0.009190799535988533,
+      "index": 3,
+      "minimum_outer_sector_width_m": 0.00011144919756021782,
+      "new_candidate_stamens": 27,
+      "original_green_proxy_base_m": [
+        -0.001278671018856888,
+        0.008701847866177559,
+        0.048377811908721924
+      ],
+      "original_source_strands": 22,
+      "pedicel_length_m": 0.0003158983896841718,
+      "shared_sector_root_ring_topology": true,
+      "source_and_new_filament_mapping_digest": "5b260c5bac9413ae59949fffa207c471e66eb132be7519f960a875d4d2878597",
+      "source_filament_indices_each_preserved_once": true,
+      "source_original_unique_paths_count": 22,
+      "source_spoke_azimuth_rad": 1.7166946835937853
+    },
+    {
+      "actual_basal_ring_maximum_outward_receptacle_face_distance_m": -8.248032278706847e-05,
+      "actual_basal_seat_retraction_m": 0.0,
+      "actual_candidate_axis": [
+        -0.3388348831337601,
+        -0.6030893474476849,
+        0.7221316784125018
+      ],
+      "actual_candidate_calyx_base_m": [
+        -0.0004371037819000372,
+        -0.000777997330602303,
+        0.04382989520304509
+      ],
+      "actual_candidate_receptacle_seat_m": [
+        -0.0003052988858193571,
+        -0.0005433989089978563,
+        0.04354898997289453
+      ],
+      "actual_f32_calyx_length_diameter_m": [
+        0.0028429532232628323,
+        0.0014200011830901949
+      ],
+      "actual_f32_corolla_length_diameter_m": [
+        0.007947032187716812,
+        0.002320000160871041
+      ],
+      "actual_f32_fused_tube_length_separation_diameter_m": [
+        0.00853134000624936,
+        0.0009600021805711552
+      ],
+      "actual_maximum_calyx_diameter_m": 0.00142,
+      "actual_staminal_tube_mouth_diameter_m": 0.00096,
+      "added_interpolated_filament_count": 6,
+      "calyx_length_m": 0.002842951959505358,
+      "candidate_assembly_length_m_min_max": [
+        0.028644747864070758,
+        0.036500000000000005
+      ],
+      "candidate_floret_azimuth_rad": 4.20050712106703,
+      "candidate_free_filament_length_m_min_max": [
+        0.020113409155058076,
+        0.02796866129098732
+      ],
+      "central": false,
+      "corolla_length_m": 0.00794703128123669,
+      "fused_tube_length_m": 0.008531338709012681,
+      "index": 4,
+      "minimum_outer_sector_width_m": 0.00010379425768698025,
+      "new_candidate_stamens": 29,
+      "original_green_proxy_base_m": [
+        -0.005698660388588905,
+        -0.008406433276832104,
+        0.0479111447930336
+      ],
+      "original_source_strands": 23,
+      "pedicel_length_m": 0.000388994470881111,
+      "shared_sector_root_ring_topology": true,
+      "source_and_new_filament_mapping_digest": "98c61fbd758a9eb6a34a3d3a8568534f88826103522ab196635a2c82c004bd8a",
+      "source_filament_indices_each_preserved_once": true,
+      "source_original_unique_paths_count": 23,
+      "source_spoke_azimuth_rad": 4.116654640901155
+    },
+    {
+      "actual_basal_ring_maximum_outward_receptacle_face_distance_m": -0.00018638540593185338,
+      "actual_basal_seat_retraction_m": 0.0,
+      "actual_candidate_axis": [
+        0.6075645667868245,
+        0.2576868993980808,
+        0.7513073665709273
+      ],
+      "actual_candidate_calyx_base_m": [
+        0.000834208267654772,
+        0.0003538134935700207,
+        0.043896755880740546
+      ],
+      "actual_candidate_receptacle_seat_m": [
+        0.0004977167294943879,
+        0.0002110970385917237,
+        0.04348065430861351
+      ],
+      "actual_f32_calyx_length_diameter_m": [
+        0.0029053268293845113,
+        0.0014200009055849677
+      ],
+      "actual_f32_corolla_length_diameter_m": [
+        0.007784211445854294,
+        0.002320002195425665
+      ],
+      "actual_f32_fused_tube_length_separation_diameter_m": [
+        0.008781147524273735,
+        0.0009600017551222702
+      ],
+      "actual_maximum_calyx_diameter_m": 0.00142,
+      "actual_staminal_tube_mouth_diameter_m": 0.00096,
+      "added_interpolated_filament_count": 2,
+      "calyx_length_m": 0.0029053255070990384,
+      "candidate_assembly_length_m_min_max": [
+        0.02858297342539043,
+        0.0365
+      ],
+      "candidate_floret_azimuth_rad": 0.4011342717403586,
+      "candidate_free_filament_length_m_min_max": [
+        0.01980182730407525,
+        0.02771885387868482
+      ],
+      "central": false,
+      "corolla_length_m": 0.007784209965278964,
+      "fused_tube_length_m": 0.008781146121315178,
+      "index": 5,
+      "minimum_outer_sector_width_m": 0.00011571521304510796,
+      "new_candidate_stamens": 26,
+      "original_green_proxy_base_m": [
+        0.011046720668673515,
+        0.0026265087071806192,
+        0.047444477677345276
+      ],
+      "original_source_strands": 24,
+      "pedicel_length_m": 0.0005538366727670747,
+      "shared_sector_root_ring_topology": true,
+      "source_and_new_filament_mapping_digest": "64c63d3f50f91bea9ed966c07f7ecb4f3822fd1ca3a29f841e685f58f45734e8",
+      "source_filament_indices_each_preserved_once": true,
+      "source_original_unique_paths_count": 24,
+      "source_spoke_azimuth_rad": 0.23342936036678846
+    },
+    {
+      "actual_basal_ring_maximum_outward_receptacle_face_distance_m": -0.00012400421417958505,
+      "actual_basal_seat_retraction_m": 0.0,
+      "actual_candidate_axis": [
+        -0.7759133456130666,
+        0.5740507139472915,
+        0.2615803087316455
+      ],
+      "actual_candidate_calyx_base_m": [
+        -0.0012227809701549097,
+        0.0009046606723383142,
+        0.0431955432481527
+      ],
+      "actual_candidate_receptacle_seat_m": [
+        -0.0008240272098193888,
+        0.000609647212260617,
+        0.04306111311838859
+      ],
+      "actual_f32_calyx_length_diameter_m": [
+        0.003076260682394074,
+        0.0014200004182663784
+      ],
+      "actual_f32_corolla_length_diameter_m": [
+        0.007865339554451086,
+        0.002320001970159184
+      ],
+      "actual_f32_fused_tube_length_separation_diameter_m": [
+        0.00966276727577878,
+        0.0009600022308251456
+      ],
+      "actual_maximum_calyx_diameter_m": 0.00142,
+      "actual_staminal_tube_mouth_diameter_m": 0.00096,
+      "added_interpolated_filament_count": 3,
+      "calyx_length_m": 0.003076260438580624,
+      "candidate_assembly_length_m_min_max": [
+        0.02861828092345287,
+        0.036500000000000005
+      ],
+      "candidate_floret_azimuth_rad": 2.5046265640679435,
+      "candidate_free_filament_length_m_min_max": [
+        0.018955514489466342,
+        0.026837233566013478
+      ],
+      "central": false,
+      "corolla_length_m": 0.007865339135681389,
+      "fused_tube_length_m": 0.009662766433986527,
+      "index": 6,
+      "minimum_outer_sector_width_m": 0.00010748589705917251,
+      "new_candidate_stamens": 28,
+      "original_green_proxy_base_m": [
+        -0.010866455733776093,
+        0.006052639801055193,
+        0.04697781056165695
+      ],
+      "original_source_strands": 25,
+      "pedicel_length_m": 0.0005139153264859191,
+      "shared_sector_root_ring_topology": true,
+      "source_and_new_filament_mapping_digest": "4b19927a6acd6a1246ce0e3785eb4159c303b78afb8afe7fb463892919ec91ec",
+      "source_filament_indices_each_preserved_once": true,
+      "source_original_unique_paths_count": 25,
+      "source_spoke_azimuth_rad": 2.633389387078985
+    },
+    {
+      "actual_basal_ring_maximum_outward_receptacle_face_distance_m": -0.00019703407335441817,
+      "actual_basal_seat_retraction_m": 0.0,
+      "actual_candidate_axis": [
+        0.44504254879464605,
+        -0.8492470606417132,
+        0.2841065992788189
+      ],
+      "actual_candidate_calyx_base_m": [
+        0.0005893332150124147,
+        -0.001124587979156938,
+        0.04317106631346062
+      ],
+      "actual_candidate_receptacle_seat_m": [
+        0.0004375563958966485,
+        -0.0008349616999242767,
+        0.04307417491275045
+      ],
+      "actual_f32_calyx_length_diameter_m": [
+        0.003159749455686234,
+        0.0014200005920562454
+      ],
+      "actual_f32_corolla_length_diameter_m": [
+        0.00812774606207589,
+        0.0023200024980417305
+      ],
+      "actual_f32_fused_tube_length_separation_diameter_m": [
+        0.00997774674699399,
+        0.0009600033797922352
+      ],
+      "actual_maximum_calyx_diameter_m": 0.00142,
+      "actual_staminal_tube_mouth_diameter_m": 0.00096,
+      "added_interpolated_filament_count": 13,
+      "calyx_length_m": 0.0031597490210559186,
+      "candidate_assembly_length_m_min_max": [
+        0.028877542583201847,
+        0.036500000000000005
+      ],
+      "candidate_floret_azimuth_rad": 5.1950859938728025,
+      "candidate_free_filament_length_m_min_max": [
+        0.018899796764574647,
+        0.026522254181372804
+      ],
+      "central": false,
+      "corolla_length_m": 0.008127745818627201,
+      "fused_tube_length_m": 0.0099777458186272,
+      "index": 7,
+      "minimum_outer_sector_width_m": 0.00010034732473694132,
+      "new_candidate_stamens": 30,
+      "original_green_proxy_base_m": [
+        0.00423845648765564,
+        -0.012748939916491508,
+        0.04651114344596863
+      ],
+      "original_source_strands": 17,
+      "pedicel_length_m": 0.00034103889510528557,
+      "shared_sector_root_ring_topology": true,
+      "source_and_new_filament_mapping_digest": "026f66bdf3e43bd3b44651c84185188d1320c0115a72615c25967711a27047b9",
+      "source_filament_indices_each_preserved_once": true,
+      "source_original_unique_paths_count": 17,
+      "source_spoke_azimuth_rad": 5.033349369554266
+    },
+    {
+      "actual_basal_ring_maximum_outward_receptacle_face_distance_m": -0.0001853047519362653,
+      "actual_basal_seat_retraction_m": 0.0,
+      "actual_candidate_axis": [
+        0.44588287706569096,
+        0.8459953275582591,
+        0.29237025445351955
+      ],
+      "actual_candidate_calyx_base_m": [
+        0.0005646779117362891,
+        0.0010713909402577818,
+        0.04327592884443259
+      ],
+      "actual_candidate_receptacle_seat_m": [
+        0.0004103272577429855,
+        0.0007785339170340389,
+        0.043174719441012414
+      ],
+      "actual_f32_calyx_length_diameter_m": [
+        0.0030600571088391483,
+        0.0014200009342852198
+      ],
+      "actual_f32_corolla_length_diameter_m": [
+        0.008368719064426485,
+        0.00232000303749888
+      ],
+      "actual_f32_fused_tube_length_separation_diameter_m": [
+        0.00979049476767057,
+        0.0009600027518652983
+      ],
+      "actual_maximum_calyx_diameter_m": 0.00142,
+      "actual_staminal_tube_mouth_diameter_m": 0.00096,
+      "added_interpolated_filament_count": 9,
+      "calyx_length_m": 0.003060056534700874,
+      "candidate_assembly_length_m_min_max": [
+        0.030830054196948127,
+        0.036500000000000005
+      ],
+      "candidate_floret_azimuth_rad": 1.0857426642044024,
+      "candidate_free_filament_length_m_min_max": [
+        0.021039560221915297,
+        0.02670950602496718
+      ],
+      "central": false,
+      "corolla_length_m": 0.008368718620815674,
+      "fused_tube_length_m": 0.00979049397503283,
+      "index": 8,
+      "minimum_outer_sector_width_m": 0.00011144919756021687,
+      "new_candidate_stamens": 27,
+      "original_green_proxy_base_m": [
+        0.005865335464477539,
+        0.013110436499118805,
+        0.046044476330280304
+      ],
+      "original_source_strands": 18,
+      "pedicel_length_m": 0.00034616860600045744,
+      "shared_sector_root_ring_topology": true,
+      "source_and_new_filament_mapping_digest": "44bc72b20c7e85b478060d78e7f19337ff8245488988d42918bf2f3557c3a957",
+      "source_filament_indices_each_preserved_once": true,
+      "source_original_unique_paths_count": 18,
+      "source_spoke_azimuth_rad": 1.1501240690678396
+    },
+    {
+      "actual_basal_ring_maximum_outward_receptacle_face_distance_m": -0.000144281018337183,
+      "actual_basal_seat_retraction_m": 0.0,
+      "actual_candidate_axis": [
+        -0.7722203063455465,
+        -0.5685073906744561,
+        0.28368141499948835
+      ],
+      "actual_candidate_calyx_base_m": [
+        -0.0011565352991580967,
+        -0.0008514394917414397,
+        0.043329428672960156
+      ],
+      "actual_candidate_receptacle_seat_m": [
+        -0.0007549209706068167,
+        -0.0005557716465604884,
+        0.04318189238043936
+      ],
+      "actual_f32_calyx_length_diameter_m": [
+        0.002891498900022422,
+        0.0014200031141976895
+      ],
+      "actual_f32_corolla_length_diameter_m": [
+        0.008402104492743766,
+        0.0023200010103971115
+      ],
+      "actual_f32_fused_tube_length_separation_diameter_m": [
+        0.008894737797970474,
+        0.0009600028173566759
+      ],
+      "actual_maximum_calyx_diameter_m": 0.00142,
+      "actual_staminal_tube_mouth_diameter_m": 0.00096,
+      "added_interpolated_filament_count": 10,
+      "calyx_length_m": 0.002891498398064933,
+      "candidate_assembly_length_m_min_max": [
+        0.028469797588246123,
+        0.036500000000000005
+      ],
+      "candidate_floret_azimuth_rad": 3.776202096560139,
+      "candidate_free_filament_length_m_min_max": [
+        0.01957506042266827,
+        0.027605262834422155
+      ],
+      "central": false,
+      "corolla_length_m": 0.00840210400404103,
+      "fused_tube_length_m": 0.008894737165577853,
+      "index": 9,
+      "minimum_outer_sector_width_m": 0.00010379425768698089,
+      "new_candidate_stamens": 29,
+      "original_green_proxy_base_m": [
+        -0.013980463147163391,
+        -0.006051287055015564,
+        0.04557780921459198
+      ],
+      "original_source_strands": 19,
+      "pedicel_length_m": 0.0005200773992228703,
+      "shared_sector_root_ring_topology": true,
+      "source_and_new_filament_mapping_digest": "1db5b223149046a4158be418a56aebf890dca577c9b8ba5ee846bbbebfc42784",
+      "source_filament_indices_each_preserved_once": true,
+      "source_original_unique_paths_count": 19,
+      "source_spoke_azimuth_rad": 3.550084061354186
+    },
+    {
+      "actual_basal_ring_maximum_outward_receptacle_face_distance_m": -0.00013102641865206136,
+      "actual_basal_seat_retraction_m": 0.0,
+      "actual_candidate_axis": [
+        0.9122977346845222,
+        -0.31569007543119654,
+        0.26086897010517474
+      ],
+      "actual_candidate_calyx_base_m": [
+        0.0014684202628314036,
+        -0.0005081298417322572,
+        0.043226255547229725
+      ],
+      "actual_candidate_receptacle_seat_m": [
+        0.000966704780208333,
+        -0.00033451700402303364,
+        0.04308279141675815
+      ],
+      "actual_f32_calyx_length_diameter_m": [
+        0.0028473574891426496,
+        0.0014200002038027729
+      ],
+      "actual_f32_corolla_length_diameter_m": [
+        0.008202111967260263,
+        0.0023200027102986812
+      ],
+      "actual_f32_fused_tube_length_separation_diameter_m": [
+        0.008504631083165053,
+        0.0009600033936527799
+      ],
+      "actual_maximum_calyx_diameter_m": 0.00142,
+      "actual_staminal_tube_mouth_diameter_m": 0.00096,
+      "added_interpolated_filament_count": 6,
+      "calyx_length_m": 0.0028473569200156658,
+      "candidate_assembly_length_m_min_max": [
+        0.029021381443533723,
+        0.036500000000000005
+      ],
+      "candidate_floret_azimuth_rad": 5.950044076581444,
+      "candidate_free_filament_length_m_min_max": [
+        0.020516751143507112,
+        0.027995369699973398
+      ],
+      "central": false,
+      "corolla_length_m": 0.008202111475951792,
+      "fused_tube_length_m": 0.008504630300026609,
+      "index": 10,
+      "minimum_outer_sector_width_m": 0.00011571521304510742,
+      "new_candidate_stamens": 26,
+      "original_green_proxy_base_m": [
+        0.015175062076499065,
+        -0.005251154691601793,
+        0.045111142098903656
+      ],
+      "original_source_strands": 20,
+      "pedicel_length_m": 0.0005499470880485815,
+      "shared_sector_root_ring_topology": true,
+      "source_and_new_filament_mapping_digest": "896a9b71ade61f199e342454f78781c54011cacf5624a5c77c2ca8829fdb6c0d",
+      "source_filament_indices_each_preserved_once": true,
+      "source_original_unique_paths_count": 20,
+      "source_spoke_azimuth_rad": 5.9500440777016514
+    },
+    {
+      "actual_basal_ring_maximum_outward_receptacle_face_distance_m": -0.00014377064454893168,
+      "actual_basal_seat_retraction_m": 0.0,
+      "actual_candidate_axis": [
+        -0.25939758203391655,
+        0.9376203298772156,
+        0.23147572537071612
+      ],
+      "actual_candidate_calyx_base_m": [
+        -0.0003656532908542286,
+        0.0013216929645342799,
+        0.043144109474447516
+      ],
+      "actual_candidate_receptacle_seat_m": [
+        -0.00026655054489159517,
+        0.0009634754798814248,
+        0.04305567426303166
+      ],
+      "actual_f32_calyx_length_diameter_m": [
+        0.0029782487446053064,
+        0.0014200007763213174
+      ],
+      "actual_f32_corolla_length_diameter_m": [
+        0.00792323766339182,
+        0.0023200005943024584
+      ],
+      "actual_f32_fused_tube_length_separation_diameter_m": [
+        0.009053456722804647,
+        0.0009600027380699769
+      ],
+      "actual_maximum_calyx_diameter_m": 0.00142,
+      "actual_staminal_tube_mouth_diameter_m": 0.00096,
+      "added_interpolated_filament_count": 7,
+      "calyx_length_m": 0.0029782482675591,
+      "candidate_assembly_length_m_min_max": [
+        0.030121311525286416,
+        0.036500000000000005
+      ],
+      "candidate_floret_azimuth_rad": 1.8407007535865687,
+      "candidate_free_filament_length_m_min_max": [
+        0.02106785543685957,
+        0.027446543911573154
+      ],
+      "central": false,
+      "corolla_length_m": 0.007923236964637852,
+      "fused_tube_length_m": 0.009053456088426849,
+      "index": 11,
+      "minimum_outer_sector_width_m": 0.00010748589705917048,
+      "new_candidate_stamens": 28,
+      "original_green_proxy_base_m": [
+        -0.008015489360938469,
+        0.014811981779833635,
+        0.04464447870850563
+      ],
+      "original_source_strands": 21,
+      "pedicel_length_m": 0.000382049613514422,
+      "shared_sector_root_ring_topology": true,
+      "source_and_new_filament_mapping_digest": "a195ffadec8238331618a174b643a0042bc3690fe80ce01777da143a9270af95",
+      "source_filament_indices_each_preserved_once": true,
+      "source_original_unique_paths_count": 21,
+      "source_spoke_azimuth_rad": 2.066818802882627
+    },
+    {
+      "actual_basal_ring_maximum_outward_receptacle_face_distance_m": -0.00016927136524469194,
+      "actual_basal_seat_retraction_m": 0.0,
+      "actual_candidate_axis": [
+        -0.17639427541374156,
+        -0.9626443152948835,
+        0.20542877556882394
+      ],
+      "actual_candidate_calyx_base_m": [
+        -0.00021925472752126564,
+        -0.0011965485645994642,
+        0.043214724391630245
+      ],
+      "actual_candidate_receptacle_seat_m": [
+        -0.00016309249919528948,
+        -0.0008900519410243292,
+        0.04314931785975068
+      ],
+      "actual_f32_calyx_length_diameter_m": [
+        0.003134082165291333,
+        0.0014200015612978408
+      ],
+      "actual_f32_corolla_length_diameter_m": [
+        0.007780913975072601,
+        0.0023200020790314028
+      ],
+      "actual_f32_fused_tube_length_separation_diameter_m": [
+        0.009630914018769362,
+        0.0009600031999592221
+      ],
+      "actual_maximum_calyx_diameter_m": 0.00142,
+      "actual_staminal_tube_mouth_diameter_m": 0.00096,
+      "added_interpolated_filament_count": 8,
+      "calyx_length_m": 0.003134081900013569,
+      "candidate_assembly_length_m_min_max": [
+        0.02867549233415835,
+        0.036500000000000005
+      ],
+      "candidate_floret_azimuth_rad": 4.531160178089482,
+      "candidate_free_filament_length_m_min_max": [
+        0.01904457893335066,
+        0.026869086599192318
+      ],
+      "central": false,
+      "corolla_length_m": 0.007780913400807691,
+      "fused_tube_length_m": 0.00963091340080769,
+      "index": 12,
+      "minimum_outer_sector_width_m": 0.00010034732473694212,
+      "new_candidate_stamens": 30,
+      "original_green_proxy_base_m": [
+        -0.004277119413018227,
+        -0.017062673345208168,
+        0.044177811592817307
+      ],
+      "original_source_strands": 22,
+      "pedicel_length_m": 0.00031839031167108374,
+      "shared_sector_root_ring_topology": true,
+      "source_and_new_filament_mapping_digest": "ff1669f10048da8160a6b78648c0f8759909c7112a302952467097688be8870c",
+      "source_filament_indices_each_preserved_once": true,
+      "source_original_unique_paths_count": 22,
+      "source_spoke_azimuth_rad": 4.466778764965807
+    },
+    {
+      "actual_basal_ring_maximum_outward_receptacle_face_distance_m": -0.00013503582331325805,
+      "actual_basal_seat_retraction_m": 0.0,
+      "actual_candidate_axis": [
+        0.89543003802602,
+        0.4018273512997526,
+        0.19167635938776018
+      ],
+      "actual_candidate_calyx_base_m": [
+        0.0012362603858247772,
+        0.0005547761581104622,
+        0.04328603513012513
+      ],
+      "actual_candidate_receptacle_seat_m": [
+        0.0008122955218190284,
+        0.0003645204473202024,
+        0.04319528092467085
+      ],
+      "actual_f32_calyx_length_diameter_m": [
+        0.003136166763651913,
+        0.0014200011712735615
+      ],
+      "actual_f32_corolla_length_diameter_m": [
+        0.007885087287595342,
+        0.002320003506166446
+      ],
+      "actual_f32_fused_tube_length_separation_diameter_m": [
+        0.009735087730605543,
+        0.0009600034570280171
+      ],
+      "actual_maximum_calyx_diameter_m": 0.00142,
+      "actual_staminal_tube_mouth_diameter_m": 0.00096,
+      "added_interpolated_filament_count": 4,
+      "calyx_length_m": 0.0031361664478543,
+      "candidate_assembly_length_m_min_max": [
+        0.028332785215555982,
+        0.03650000000000001
+      ],
+      "candidate_floret_azimuth_rad": 0.4218168409030435,
+      "candidate_free_filament_length_m_min_max": [
+        0.018597698268140075,
+        0.026764913052584105
+      ],
+      "central": false,
+      "corolla_length_m": 0.007885086947415907,
+      "fused_tube_length_m": 0.009735086947415907,
+      "index": 13,
+      "minimum_outer_sector_width_m": 0.00011144919756021715,
+      "new_candidate_stamens": 27,
+      "original_green_proxy_base_m": [
+        0.015278924256563187,
+        0.010088047944009304,
+        0.04371114447712898
+      ],
+      "original_source_strands": 23,
+      "pedicel_length_m": 0.0004734762583354713,
+      "shared_sector_root_ring_topology": true,
+      "source_and_new_filament_mapping_digest": "ce3456de03229afa8db1517d9d0f6b0360b9cafb0c72d92cebee2a4d3ede0b15",
+      "source_filament_indices_each_preserved_once": true,
+      "source_original_unique_paths_count": 23,
+      "source_spoke_azimuth_rad": 0.58355343556385
+    },
+    {
+      "actual_basal_ring_maximum_outward_receptacle_face_distance_m": -0.00015382606205644085,
+      "actual_basal_seat_retraction_m": 0.0,
+      "actual_candidate_axis": [
+        -0.9803846056291713,
+        0.02874954916359647,
+        0.19498586735510948
+      ],
+      "actual_candidate_calyx_base_m": [
+        -0.001536112406534494,
+        4.504613689250275e-05,
+        0.04322170706265256
+      ],
+      "actual_candidate_receptacle_seat_m": [
+        -0.000978913919410044,
+        2.8706421634340898e-05,
+        0.043110887462184444
+      ],
+      "actual_f32_calyx_length_diameter_m": [
+        0.002982111945790041,
+        0.0014200027094873509
+      ],
+      "actual_f32_corolla_length_diameter_m": [
+        0.008155283293086884,
+        0.0023200015665578114
+      ],
+      "actual_f32_fused_tube_length_separation_diameter_m": [
+        0.009492099154687933,
+        0.0009600032427248261
+      ],
+      "actual_maximum_calyx_diameter_m": 0.00142,
+      "actual_staminal_tube_mouth_diameter_m": 0.00096,
+      "added_interpolated_filament_count": 5,
+      "calyx_length_m": 0.0029821116009625262,
+      "candidate_assembly_length_m_min_max": [
+        0.02852081392373202,
+        0.036500000000000005
+      ],
+      "candidate_floret_azimuth_rad": 3.112276289106551,
+      "candidate_free_filament_length_m_min_max": [
+        0.019028715490388017,
+        0.027007901566656004
+      ],
+      "central": false,
+      "corolla_length_m": 0.008155282654126005,
+      "fused_tube_length_m": 0.009492098433344004,
+      "index": 14,
+      "minimum_outer_sector_width_m": 0.00010379425768697872,
+      "new_candidate_stamens": 29,
+      "original_green_proxy_base_m": [
+        -0.018763097003102303,
+        0.0029910109199893973,
+        0.04324447736144066
+      ],
+      "original_source_strands": 24,
+      "pedicel_length_m": 0.0005683468344210307,
+      "shared_sector_root_ring_topology": true,
+      "source_and_new_filament_mapping_digest": "473d88c33beb4da344dfba4bd5d60c215e88272164d3c9e542c0670318d4506b",
+      "source_filament_indices_each_preserved_once": true,
+      "source_original_unique_paths_count": 24,
+      "source_spoke_azimuth_rad": 2.983513488803163
+    }
+  ],
+  "primary_botanical_sources": [
+    {
+      "source": "NYBG Barneby Catalogue, Albizia julibrissin",
+      "url": "https://sweetgum.nybg.org/science/projects/barneby/narratives-details/?irn=5831",
+      "use": "Near-sessile peripheral flowers on 1.5–2.5mm receptacle, 12–20 flowers, central sessile and differentiated, distinct dimensions for peripheral and central calyx/corolla and fused staminal tube, peripheral separation diameter <=1mm and central ca.2mm."
+    },
+    {
+      "source": "Flora Reipublicae Popularis Sinicae, Albizia julibrissin",
+      "url": "https://www.iplant.cn/z/frps/13149",
+      "use": "Species typical calyx ca.3mm, corolla ca.8mm and lobes ca.1.5mm."
+    }
+  ],
+  "scope": "Read-only reproducible native-SDNA-based one-head local candidate proof; no new Blender scene saved, no actual macro or developmental acceptance. All old actor and owner native curves are measured and preserved as inputs; future author and independent stock readback must verify they remain exact. Geometry in local source metres, effective source adult sizes still follow the actual original scale. No claim of anther/pollen/whole-head or crown collision fidelity.",
+  "source_actual_vertices": 7068,
+  "source_author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+  "source_botanical_comparison_sha256": "5db16cf86cde26872131f55bfdd3235ef47e23b7a88940e29354237ad20fe159",
+  "source_head_bounds_m": [
+    [
+      -0.04680691286921501,
+      -0.045290108770132065,
+      -0.0002482484560459852
+    ],
+    [
+      0.041273556649684906,
+      0.04342547431588173,
+      0.08245095610618591
+    ]
+  ],
+  "source_identity_sha256": "41fef16d6dcd3391376747aeb4378321ad3041c190cce79998bd649315c0a0f4",
+  "source_kernel_sha256": "d35140e7bb8f8809bb123d82c236848f4c4923ca4cfb5f67be924002d5bb92e1",
+  "source_master_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+  "source_native_census_script_sha256": "1ce424f5e40e9e0f56e1718b5c973afc0fec4b79e08d3668431c3de09ae0d256",
+  "source_native_census_sha256": "39327b9bb2533348dc8bc77fcdd28a9fc78a7dfd0b22e21f47fd549085b39389",
+  "source_native_corner_vertices_sha256": "810b993494e212b1212a0d85e818922cb33a631cdff8a30e71f671b1d205fa65",
+  "source_native_face_material_sha256": "8fa9d9d8bba8bfb40d5d2ac6780d860d027d453665b23bea0e4a3e6ae3bdf737",
+  "source_native_face_offsets_sha256": "891153c8fcae9b1e75d7431a8ab8ea10ece162e9a96057e7871e046bd129e021",
+  "source_peduncle_smooth_flags_original_first14": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "source_position_sha256": "7cb53904c8231e56e657f21597cc2a4065a962a578c10f1b163a8df8995642ba",
+  "source_stock_receipts": {
+    "emergence": "49ec0be9fb68c655cc5a3e625d2f80ee81ad363f4f008a7208d14e62d8f9e627",
+    "keys": "7abdc320cfe54e1a4f4d264fa09c15bed2d6bc5853a934d501c79d122d03a5a2",
+    "season": "2a083f2fe5e18e204f32fe49c10c330d4defcd83efb6e20910fbc753cfb34af3",
+    "young": "e6f5b986256ef495ad3b582bda60890417b2e4293719cf83e8ceb0528801f715"
+  },
+  "stamens_per_floret_histogram": {
+    "26": 2,
+    "27": 3,
+    "28": 3,
+    "29": 3,
+    "30": 3,
+    "31": 1
+  },
+  "variant": 2
+}

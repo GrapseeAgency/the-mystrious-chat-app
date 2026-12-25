@@ -1,0 +1,346 @@
+{
+  "scope": "Source-only optical proof priorities for future exact V244.1 actual authored and independently reopened LOCAL native scenes. No predicted native output/hash/visual acceptance, no render launch or transfer. Directly reviewed both older real f180 pictures. Future each actual shot requires separately reviewed exact native render guard and successful current author + neutral byte identity + stock readback, explicit sole shared lane. Do not reuse stale V2421 old host-pure ledger or old source fall positions.",
+  "current_source_binding": {
+    "path": "floral-v2441-local-preserve-reopen-prep/v2441-future-exact-local-preserve-reopen-binding.json",
+    "bytes": 2249,
+    "sha256": "6ea365b362613bfff7ae8495ad797b1df706953dd76a29ebdab6992d31c3a62c"
+  },
+  "actual_current_master_and_reopen_hashes": "Require actual future local successful guarded author and independent stock reopen; intentionally absent.",
+  "old_actual_cam_f180": {
+    "receipt": {
+      "path": "camellia-japonica/native-v241-matched-local-whole-young-f0180/complete.json",
+      "bytes": 2142,
+      "sha256": "cbb29aa78e6ba6434afd39b727e2b678c30623d4a97d5785f73af5b141d55b43"
+    },
+    "image": {
+      "path": "camellia-japonica/native-v241-matched-local-whole-young-f0180/frame-0180.png",
+      "bytes": 370317,
+      "sha256": "1408a0cc68e7b307edc130b69439b7e06de68ddb363c1d19c40c7416eb027e2e"
+    },
+    "actual_prior_critique": {
+      "path": "camellia-japonica/native-v241-matched-local-whole-young-f0180/actual-young-visual-critique.json",
+      "bytes": 1050,
+      "sha256": "d1ecf0530ee820cb9338b1607eaa75216b4d9db28de795224e0982fefa78a5a8"
+    },
+    "image_directly_viewed_again": true,
+    "prior_whole_camera": {
+      "location_m": [
+        4.309022903442383,
+        -10.315986633300781,
+        3.538637161254883
+      ],
+      "lens_mm": 51,
+      "sensor_fit": "VERTICAL",
+      "sensor_height_mm": 24,
+      "direction_exact_source_expression": "Vector((.39,-1,.18)).normalized() then original fit direction.normalized() and (-direction).to_track_quat(-Z,Y)",
+      "prior_matrix_camera_signature": "19c9c313a9b2e81d609067cdad9996b6b7005df16d6cca3aa4624366624d9d96",
+      "prior_native_projection_range": [
+        0.11481425911188126,
+        0.9000000357627869
+      ],
+      "strict_comparison_note": "Reconstruct only original camera pose and require exact prior signature. Do not refit on changed leaves, crop, hide or change lights to make comparative picture. Independently actual new body/foliage/meristem fit checks; if old pose does not fit, report separate changed framing."
+    },
+    "observed_actual_shortcoming": [
+      "Long bare pale grey leader above dense old basal cluster; extremely fine twig sparse foliage",
+      "Uniform grey bark and flat distant horizon make a dead-stick garden impression"
+    ]
+  },
+  "old_actual_rhodo_f180": {
+    "image": {
+      "path": "rhododendron-arboreum/native-v1f-scout-early-peak/frame-0180.png",
+      "bytes": 334512,
+      "sha256": "1fcd743772f941b7de669df5b9c21cea9bde5941ec378205c3ab4cb839c2485d"
+    },
+    "image_directly_viewed": true,
+    "observed_actual_shortcoming": [
+      "Bare apex and broken-looking narrow tier branches; sparse leathery leaves most noticeable midcrown, trunk thin and gray",
+      "Flat barren horizon and isolated roots; this earlier V1f view is contextual, not same camera/body revision"
+    ]
+  },
+  "new_source_exact_early_counts": {
+    "camellia-japonica": {
+      "individual_visible_apical_f140_f180_f205": [
+        12,
+        27,
+        33
+      ],
+      "substantial_apical": [
+        11,
+        25,
+        33
+      ],
+      "f180_existing_branch_substantial_prior": 307,
+      "f180_existing_branch_substantial_new_source": 396,
+      "native_source_support_keys": 7255,
+      "preserved_near_field_blades_new_curved": 663,
+      "old_local_curved": 255,
+      "total_unchanged_ground_blades": 10918
+    },
+    "rhododendron-arboreum": {
+      "individual_visible_apical_f140_f180_f205": [
+        26,
+        58,
+        75
+      ],
+      "substantial_apical": [
+        24,
+        53,
+        74
+      ],
+      "f180_existing_branch_substantial_prior": 196,
+      "f180_existing_branch_substantial_new_source": 272,
+      "native_source_support_keys": 16730,
+      "preserved_near_field_blades_new_curved": 843,
+      "old_local_curved": 228,
+      "total_unchanged_ground_blades": 10930
+    }
+  },
+  "camera_prior_source_helpers": [
+    {
+      "path": "floral-v241-matched-optical-prep/render_v241_matched_scout.py",
+      "bytes": 18540,
+      "sha256": "2849d60f92a1dc702494d5257aad40ecfdc4ea50b1e61c700d3e587b8fbeee1e"
+    },
+    {
+      "path": "floral-v23-anatomy-scout-prep/render_v23_anatomy_scout.py",
+      "bytes": 18173,
+      "sha256": "6555393ed06767b2df1ecf4f5b39c17bcece89b55e648118095ca831692f0b4d"
+    }
+  ],
+  "old_upper_leader_source": {
+    "old_script": {
+      "path": "floral-v2421-matched-optical-prep/render_v2421_matched_apical.py",
+      "bytes": 16900,
+      "sha256": "574eb1369f15fa3b249f39ec68630aa3c374f621338ded34e73a4b9ffda0cc79"
+    },
+    "do_not_run_unmodified": "Old script hardcodes old host-pure ledger and uncorrected handoff positions; actual current future binder must use exact native ledger and actual corrected native handoff scene."
+  },
+  "priority_one_actual_shot_at_a_time": [
+    {
+      "priority": 1,
+      "species": "camellia-japonica",
+      "frame": 180,
+      "scope": "whole young, exact matched camera from actual prior V241 f180",
+      "checks": [
+        "real young alternate source apical leaves at advancing meristem and living branch tips graded from tiny developing blades to older leaves; no adult shrub inflated",
+        "actual trunk warm current-growth/local mature colors, visible root flare and young bark",
+        "real outer floor continues beyond original unchanged local root grade; actual same-population curved near grass and no grass hiding root; compare real prior pixels"
+      ],
+      "held_if": "missing exact prior camera signature or crop/body/leaf visibility; report rather than refit under matched label"
+    },
+    {
+      "priority": 2,
+      "species": "rhododendron-arboreum",
+      "frame": 180,
+      "scope": "whole young, actual body/real organ fit with true clustered juvenile leaves and root contact; previous V1f photo contextual only",
+      "checks": [
+        "real current flush groups separated by natural bare internodes, not Cam single-leaf alternation",
+        "actual growing leader and new local young bark against prior grey skeleton",
+        "visible organic rooted grade; no false matched V1f camera claim"
+      ],
+      "held_if": "actual earlier file/native proof unavailable or current native caps/source candidate incomplete"
+    },
+    {
+      "priority": 3,
+      "species": "both separately",
+      "frames": [
+        140,
+        180,
+        205
+      ],
+      "scope": "common source-body-only upper leader optics, one frame per guard; fixed species crop/pad based only on same true body position and real leaf projection",
+      "checks": [
+        "actual apical bud sheath, graduated lengths and attached petiole, no detached floating leaves",
+        "same-age prior V241 and V244.1 camera should be identical only if actual camera signature proves; different ages follow same advancing body coordinates"
+      ],
+      "species_crop_pad_m": {
+        "camellia-japonica": [
+          0.72,
+          0.19
+        ],
+        "rhododendron-arboreum": [
+          1.1,
+          0.29
+        ]
+      }
+    },
+    {
+      "priority": 4,
+      "species": "camellia-japonica",
+      "frame": 365,
+      "scope": "root plate and lower branching, actual hierarchy Cam 3 dominant exposed ribs and smaller embedded roots, exact native terrain contact",
+      "checks": [
+        "not pointed spikes/plastic lobes from rejected prior V2.2; asymmetric radial taper fades into uneven soil",
+        "actual lower welded primary branch and root flare connected; use only actual root geometry/visibility ray-guided camera",
+        "natural curved near grass, do not hide real existing blade field"
+      ],
+      "prior_actual_root_image": {
+        "path": "camellia-japonica/native-v22-root-contact-scout/frame-0365.png",
+        "bytes": 398573,
+        "sha256": "8d965b6d1258bcc8301224fed656207a0a65a8a108a78683f06d9d61ca180925"
+      }
+    },
+    {
+      "priority": 5,
+      "species": "camellia-japonica",
+      "frames": [
+        335,
+        390,
+        533,
+        648,
+        720
+      ],
+      "scope": "one actual flower/season proof at a time; actual bud/attached solitary flowers/green then capsule/new cycle; f390 real branch-level flower anatomy preferred before extra generic full renders",
+      "checks": [
+        "real persistent glossy evergreen crown; actual winter f648 some partial buds, not a bare deciduous winter or fake synchronized disappearance",
+        "track same genuine secondary branch, use actual fold values, disclose crop and actual source date"
+      ],
+      "source_bloom_peak_open": 473
+    },
+    {
+      "priority": 6,
+      "species": "rhododendron-arboreum",
+      "frames": [
+        365,
+        407,
+        533,
+        648,
+        710
+      ],
+      "scope": "hold adult optics until actual young result and separate resource review; prior mature root RSS stop remains, no retry or cap loosening. On explicit exact approval use actual flowering branches and persistent evergreen crown with terminal red truss and real seasonal buds/fruit",
+      "checks": [
+        "real compound red corymb anatomy visible on existing twig, no generic solitary flowers",
+        "exact evergreen f648 resting buds rather than generalized naked winter; source f710 return true age"
+      ],
+      "source_peak_substantial_corolla_sites": 480,
+      "actual_old_adult_rss_failure": {
+        "path": "rhododendron-arboreum/v23-root-contact-local-scout-failure.json",
+        "bytes": 1738,
+        "sha256": "caa7ffa941d82155330cde42123ff5f908acef55fdc8d4ccb98e30e4ec0ada2f"
+      }
+    },
+    {
+      "priority": 7,
+      "species": "both separately",
+      "scope": "same individual actual attached \u2192 native detached \u2192 genuine landed finite leaf (after actual future native proof); camera fixed across the three handoff times. Distinct real ground contact optical close-up, not macro trunk-only. Corrected source motion candidates below."
+    }
+  ],
+  "corrected_handoff_pure_source_candidates_not_native_claim": [
+    {
+      "species": "camellia-japonica",
+      "node_id": 0,
+      "same_camera_handoff_frames": [
+        297,
+        298,
+        300
+      ],
+      "source_ground_initial_land_frame": 326,
+      "pure_source_corrected_outward_drift_m": 0.2768351797861045,
+      "pure_source_corrected_handoff_world_m": [
+        0.22722319158839935,
+        0.1436752762244406,
+        1.3002685018816325
+      ],
+      "pure_source_corrected_landing_world_m": [
+        0.4777186031158177,
+        0.26153012581033624,
+        0.008510067261219298
+      ],
+      "must_rebind_exact_actual_stock_native_author_and_verified_source": "required"
+    },
+    {
+      "species": "camellia-japonica",
+      "node_id": 5,
+      "same_camera_handoff_frames": [
+        306,
+        307,
+        309
+      ],
+      "source_ground_initial_land_frame": 336,
+      "pure_source_corrected_outward_drift_m": 0.347900824189385,
+      "pure_source_corrected_handoff_world_m": [
+        0.2562392228699533,
+        0.07388904422376147,
+        1.6235181970689738
+      ],
+      "pure_source_corrected_landing_world_m": [
+        0.5892942657713104,
+        -0.03544079930249304,
+        0.007235080712768743
+      ],
+      "must_rebind_exact_actual_stock_native_author_and_verified_source": "required"
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "node_id": 1,
+      "same_camera_handoff_frames": [
+        313,
+        314,
+        316
+      ],
+      "source_ground_initial_land_frame": 344,
+      "pure_source_corrected_outward_drift_m": 0.36606572353231337,
+      "pure_source_corrected_handoff_world_m": [
+        0.1191871832284532,
+        0.25095617245909496,
+        2.032186233863463
+      ],
+      "pure_source_corrected_landing_world_m": [
+        -0.19995109813302503,
+        0.43823967145402437,
+        0.017661010987388707
+      ],
+      "must_rebind_exact_actual_stock_native_author_and_verified_source": "required"
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "node_id": 5,
+      "same_camera_handoff_frames": [
+        312,
+        313,
+        315
+      ],
+      "source_ground_initial_land_frame": 343,
+      "pure_source_corrected_outward_drift_m": 0.3732849371682821,
+      "pure_source_corrected_handoff_world_m": [
+        0.35846399515704813,
+        0.22902395676323878,
+        2.2073276959096044
+      ],
+      "pure_source_corrected_landing_world_m": [
+        0.6978060060238545,
+        0.3903693527107132,
+        0.01797357948730385
+      ],
+      "must_rebind_exact_actual_stock_native_author_and_verified_source": "required"
+    }
+  ],
+  "handed_source_motion_proof": {
+    "path": "floral-v244-fall-motion-source-proof/corrected-physical-source-fall-proof.json",
+    "bytes": 126350,
+    "sha256": "286a1f43e7a2af9a3f39094a4abed4a8d07297de1754a7b732b5a2828cbb7751"
+  },
+  "source_bloom_timing_proof": {
+    "path": "floral-v2421-matched-optical-prep/actual-older-appearance-and-existing-bloom-timing-evidence.json",
+    "bytes": 24787,
+    "sha256": "21aa29829a4ec2098dae3a6d79afa98e394299a2629cf6b7d66e5829ecc79b46"
+  },
+  "future_exact_native_render_scope": {
+    "cpus": 2,
+    "address_space_bytes": 6442450944,
+    "rss_cap_kib": 2867200,
+    "guard_wall_cap_seconds": 420,
+    "image_width": 360,
+    "image_height": 640,
+    "samples": 24,
+    "denoiser": "OPENIMAGEDENOISE",
+    "file_cap_bytes": 100663296,
+    "network_denied_syscalls": 21,
+    "one_exact_source_frame_per_guard": true,
+    "native_scene_save": false,
+    "source_visibility_changes": false,
+    "opaque_transfer": false,
+    "no_retry_or_cap_change": true
+  },
+  "future_full_lifecycle_plan": "Only after meaningful actual youth+ground+species phenology pixels accepted. Native scenes are still candidate art rather than production-final. Preserve former partial films and all old originals; source proof count is not a film."
+}

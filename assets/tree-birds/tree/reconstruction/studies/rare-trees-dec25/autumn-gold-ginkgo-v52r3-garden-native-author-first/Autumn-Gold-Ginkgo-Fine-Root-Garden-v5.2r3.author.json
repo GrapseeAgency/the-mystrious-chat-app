@@ -1,0 +1,197 @@
+{
+  "actual_bark_graphs": {
+    "0": "7cd361f8baf8c22f202e701bc26c3e34a6a7957644618e19a40960fd22debe9b",
+    "1": "04d633d2d2fcb4a7953d60c3ee5d705c6d0f6196cce00746376398f6c4e2ae5c",
+    "2": "0bd9ae2a7dc58b9cd50958ce8ee17f3477d636ba90c835a4954a9eeccaae7ace",
+    "3": "f1fa8f2eb521b6e1607489b4864f656c48b02c28140423fe6c074efe0b6ceb94"
+  },
+  "actual_loam": {
+    "native_predecessor_sha256": "52144e8ce9ed117a9af3d5933e66634064a26b3fc2fc84b3cd42dbbf993965f9",
+    "new_ground_graph_sha256": "f9b3493702d72850e85f9e3df1f2112c43856c0c2f77c533faa0930bcdb89ab0",
+    "original_ground_graph_sha256": "54f45dd6e9a3008a681f0bde30af48da5d9a10c4b8d2994648cd0065af812742",
+    "protected_except_soil_sha256": "6d903ac4ddd7fe40a2a4de39622083aa141f63bc27904ee93b42d346b85c4fd6",
+    "schema": "anuxeve.rare-trees.local-root-loam-operation.v1",
+    "scope": "Exact old terrain mesh and far haze retained; only fixed irregular metre-local root-zone color/normal-height input and roughness blended. No native author, new visual proof, app integration or transfer from this source operation.",
+    "species": "ginkgo"
+  },
+  "actual_meadow": {
+    "actual_clock_drivers_sha256": "3c9bf5a196bcb38e3f46eff491927d32ddbf1fa384520b53e8c304980d9f0722",
+    "actual_node_graph_sha256": "ceecb6d347349648707e471ab4ebf16188a44cea24da4cac8c65ba605cba0b6d",
+    "face_sizes_sha256": "287bc2183e54ca8bfaad25fdf3612cd76ed8c0198e0ac22bbab69ebcf103e14a",
+    "faces": 56362,
+    "faces_flat_sha256": "3e6328c475d725d1b3f68247965510d6c31444ec544de06eaa807fce5b83bc65",
+    "fade_sha256": "f706e45a450615c7ba741b20d71558df00e1b1aaefe0d3638beebbe022c7bb9f",
+    "near_sha256": "b8333a6eeb3d3748dd8e2fdd4de63c292f7465d728692d54436c3c618367b1b0",
+    "origin_sha256": "687102e9fdea79de8232b433bd935c597247b581c06eb6e24a17fa2f88dee5b4",
+    "retained_original_meadow_mesh": {
+      "face_sizes_sha256": "fa33102ec018eb03af0dade553ff4a190cf575f2530de9da2e180d1e7939aaee",
+      "faces_flat_sha256": "bc3f3cf00fa4e9547a974d1c8280b2116976746e67dd7dfa25b37b2e802fbd1f",
+      "name": "Creased grass and dry fine stems",
+      "roles_sha256": "f6488f45ed0815b94c7222096b723dd3ccf6b96868d7aa2baa9d3eaa710cee10",
+      "vertices_sha256": "15236a16e44c69b9106dcfb62e4295e4e070b1ca45ca8f7685e00cef59d52d33"
+    },
+    "roles_sha256": "d302dcd65e81b59383de2cc56c48abcdb43f30413c2f0ca271b244198ef8cbf8",
+    "smooth_sha256": "48f19086b3c24d9429f5c6d918b5a9ccb38f99d6ff95331926542bf8ee8dd77e",
+    "vertices": 106052,
+    "vertices_sha256": "9b7f1143c726907b06ce71b26f5883091c9ab58c87040fc625d9c561f393af51"
+  },
+  "actual_native_keys": [
+    {
+      "changed_vertices": 0,
+      "key": "Basis | living nursery stem",
+      "sha256": "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c"
+    },
+    {
+      "changed_vertices": 0,
+      "key": "Age 01 | 0.038 structural envelope",
+      "sha256": "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1"
+    },
+    {
+      "changed_vertices": 0,
+      "key": "Age 02 | 0.083 structural envelope",
+      "sha256": "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377"
+    },
+    {
+      "changed_vertices": 0,
+      "key": "Age 03 | 0.130 structural envelope",
+      "sha256": "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083"
+    },
+    {
+      "changed_vertices": 0,
+      "key": "Age 04 | 0.180 structural envelope",
+      "sha256": "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61"
+    },
+    {
+      "changed_vertices": 0,
+      "key": "Age 05 | 0.236 structural envelope",
+      "sha256": "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca"
+    },
+    {
+      "changed_vertices": 1274,
+      "key": "Age 06 | 0.290 structural envelope",
+      "sha256": "fd30f574c018c0f69e7e4a8c7d25585957f8df4cc2dbc3324916092aa2b2f62d"
+    },
+    {
+      "changed_vertices": 966,
+      "key": "Age 07 | 0.345 structural envelope",
+      "sha256": "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f"
+    },
+    {
+      "changed_vertices": 592,
+      "key": "Age 08 | 0.404 structural envelope",
+      "sha256": "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc"
+    },
+    {
+      "changed_vertices": 510,
+      "key": "Age 09 | 0.460 structural envelope",
+      "sha256": "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954"
+    },
+    {
+      "changed_vertices": 434,
+      "key": "Age 10 | 0.516 structural envelope",
+      "sha256": "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07"
+    },
+    {
+      "changed_vertices": 391,
+      "key": "Age 11 | 0.576 structural envelope",
+      "sha256": "3f50380e2bdea6a1964e6eac00a5a0b7522ea081105688b6fe83db7913ee5868"
+    },
+    {
+      "changed_vertices": 360,
+      "key": "Age 12 | 0.635 structural envelope",
+      "sha256": "1a4102fd5c8e8b7fd9ab8b03f0935ef45504b81bb8e70ff8f23f86a6cee340b2"
+    },
+    {
+      "changed_vertices": 338,
+      "key": "Age 13 | 0.691 structural envelope",
+      "sha256": "27e291c7bd7e6ff0157e040fded577891d5762f30392ee602d4be6a3bc40cf7d"
+    },
+    {
+      "changed_vertices": 331,
+      "key": "Age 14 | 0.748 structural envelope",
+      "sha256": "a1f5f68359c3cf3501002adfa2e202ced9f83e7b35b8ce3665c7a59da39fe5d2"
+    },
+    {
+      "changed_vertices": 324,
+      "key": "Age 15 | 0.807 structural envelope",
+      "sha256": "ef77cd72b48d47cdfee106c17e4a3a176e8511e617b1c21ad5352725c0d9744f"
+    },
+    {
+      "changed_vertices": 324,
+      "key": "Age 16 | 0.860 structural envelope",
+      "sha256": "0f6b77fc7457d70026b50b05e8883e0f2cdc503f0f2861994fab8d3279b1f782"
+    },
+    {
+      "changed_vertices": 324,
+      "key": "Age 17 | 0.906 structural envelope",
+      "sha256": "23d2b75df2897ab3e5c8db7ea900aebb618280e1bc983a0ded161c8334b642b1"
+    },
+    {
+      "changed_vertices": 323,
+      "key": "Age 18 | 0.955 structural envelope",
+      "sha256": "c873b2a501bbd51a707551ddb1d544bb7c6183f82a2daaabb00c75a7b7eaba4e"
+    },
+    {
+      "changed_vertices": 323,
+      "key": "Age 19 | 1.000 structural envelope",
+      "sha256": "c69075a46405a0d253f627a54dfb30757aab6050832d7fe1bd57fe3874604c7a"
+    }
+  ],
+  "edition": "native-v5.2r3-garden",
+  "local_bark_witness": {
+    "changed_flow_vertices": 588,
+    "changed_rest_vertices": 323,
+    "prior_flow_vertices_verified": 5984,
+    "selected_axes": 32,
+    "unchanged_birth_vertices": 529964,
+    "unrelated_saved_flow_vertices_exact": 523980
+  },
+  "meadow_source_proof_sha256": "ac8365ebc993500f931931088057f718cb85a4552a845982e6208b3c9a160fff",
+  "new_bark_fields": {
+    "birth": {
+      "bytes": 2119856,
+      "sha256": "165a497bb95b308aeedead9b8d20e6ef231eb27f88a25378579323582b461bb5"
+    },
+    "flow": {
+      "bytes": 6359568,
+      "sha256": "a6915ab41fba61d536d2cf7037d63b1802c5ced4b4c06122c4f9c29c43147364"
+    },
+    "rest": {
+      "bytes": 6359568,
+      "sha256": "c69075a46405a0d253f627a54dfb30757aab6050832d7fe1bd57fe3874604c7a"
+    }
+  },
+  "new_master": {
+    "bytes": 64488917,
+    "name": "Autumn-Gold-Ginkgo-Fine-Root-Garden-v5.2r3.blend",
+    "sha256": "58a5302b56d16a2502281ccec23a930b5e3fdd624ffc2f3f45ae008c2a663201"
+  },
+  "old_bark_fields": {
+    "birth": {
+      "bytes": 2119856,
+      "sha256": "165a497bb95b308aeedead9b8d20e6ef231eb27f88a25378579323582b461bb5"
+    },
+    "flow": {
+      "bytes": 6359568,
+      "sha256": "c4c3faae4f646fd5455c8c9a4550aba22b67406701043678bf41f894a7b830ec"
+    },
+    "rest": {
+      "bytes": 6359568,
+      "sha256": "dbbf8c884d8f67d3bbddde69efe8a753afb797313cf2e3e1b7e4c793846599b4"
+    }
+  },
+  "older_root_note_sha256": "d43b446cea47dd2e1959cf55c0993609f63d43b24aa174c8fbb6e251db917b9e",
+  "original_bark_graphs": {
+    "0": "fc4dce0443e3bf804eec62f1a4ed55704da344f50318ff5adc6f9b7221a253d7",
+    "1": "6e488079ce5ac2bfd0d8baa57262ab3c5db5d866f02f89d19562129e5c8400ee",
+    "2": "0bd9ae2a7dc58b9cd50958ce8ee17f3477d636ba90c835a4954a9eeccaae7ace",
+    "3": "f1fa8f2eb521b6e1607489b4864f656c48b02c28140423fe6c074efe0b6ceb94"
+  },
+  "original_r2_master_sha256": "52144e8ce9ed117a9af3d5933e66634064a26b3fc2fc84b3cd42dbbf993965f9",
+  "original_r2_readback_sha256": "9ff8ad1b1051bdc69723548236edfb83480a8d9d5eaca4d529c1c3d8ca6dc842",
+  "protected_scene_sha256": "dca6cd8839840b37ece9257817431d56a59c4e799707a65ef8657d3a97e12c0b",
+  "root_source_proof_sha256": "4d4e8084dbcea67c0a3cff25222490a82678d2df5c8c0ea52c0141441e0f45c5",
+  "schema": "anuxeve.rare-tree.fine-root-garden-native-operation.v1",
+  "scope": "Actual native new root/collar taper, genuine finer bark/loam and paired rooted curved meadow. Original other source, camera, clock, tree body and organ hosts exact. Independent stock reopen and matched optics required.",
+  "species": "ginkgo"
+}

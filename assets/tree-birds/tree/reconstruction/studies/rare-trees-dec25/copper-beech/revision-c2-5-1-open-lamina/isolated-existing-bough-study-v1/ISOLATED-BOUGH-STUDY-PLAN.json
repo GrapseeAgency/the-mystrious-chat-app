@@ -1,0 +1,158 @@
+{
+  "actualLocalCompactSHA256": "1858eb36be8ba20019ec936afd24c0f2cfbf7fc221187dedf4003821fbca4a18",
+  "actualPriorBindingSHA256": "92c83a1822c4cfac45173fbaa789b16b648256efdda3e047b1d07305e8b3dcd3",
+  "actualPriorStockReadbackSHA256": "ced6dcd6f53f68165a09772879a8b8f7d0b3384aa3f13e3daf898b9e8f420b9e",
+  "actualSelectedFineTwig": "arm/02/05/04/02",
+  "actualSourceFineTwigLeafBaseDistanceM": 0.2999574231907618,
+  "exactExistingSourceAxisCount": 56,
+  "exactOriginalCaps": {
+    "CPUCount": 2,
+    "addressSpaceAndRSSUpperLimitBytes": 2684354560,
+    "diskMinimumExclusiveBytes": 629145600,
+    "fileLimitBytes": 134217728,
+    "freshNonblockingOriginalLane": true,
+    "hostFreeRAMMinimumBytes": 5368709120,
+    "mandatoryUnprivilegedNetworkOffSeccomp": true,
+    "seconds": 150
+  },
+  "exactSelectedNativeAdultPointRows": 349,
+  "exactSelectedSourceBough": "arm/02/05",
+  "exactSourceMembers": {
+    "EXACT-BOUGH-LOCAL-DETAIL.json": {
+      "bytes": 2676,
+      "sha256": "0e6e73713e61645d9417281bc8379fb917ac6739ffff693ce3633c5a1a3b4119"
+    },
+    "EXACT-BOUGH-SOURCE-SELECTION.json": {
+      "bytes": 7617,
+      "sha256": "54b961475271567acd1266d6385673ded58ebcc811e757c024033f724633ef2d"
+    },
+    "branch_study_native.py": {
+      "bytes": 12946,
+      "sha256": "5d80cee4de0529f563f1f0d619911253191ac9d5f914865321c054ab16b4b8c8"
+    },
+    "choose_local_bough_detail.py": {
+      "bytes": 4676,
+      "sha256": "6b4874c1c08270f445389a27711fff1563ef1b0d9622d9e3e56c59583d3e51c2"
+    },
+    "run_branch_study.py": {
+      "bytes": 5981,
+      "sha256": "f7243d5c670c174e2a661eeb9ac6d0ccdf1337c50cdf38dde93aad2592cf72c3"
+    },
+    "select_actual_bough_source.py": {
+      "bytes": 6949,
+      "sha256": "b9304c9f8eae874e752a28951b7a9e7d2b61a66f60829d34d46ca48f1ab1d3a6"
+    }
+  },
+  "existingOriginalGuardSHA256": "9861732d59e242081f149e5b2cbbc16b5434c83d917f06fc3451e762feb7d7d6",
+  "existingReadinessWrapperSHA256": "0261e427b52ec556d962ca75bf95e0d3123aed82d5290b8fbe233ea1d0b7f5cb",
+  "existingSignedStockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "existingSourceManifestSHA256": "3f3b7df32ae857cea3858225edc912156bc37f37695f27ff1ca22f77d9cdaf2e",
+  "existingStockHelperSHA256": "b3aa941aa5e34954bb60f6b9fdf1eb348ebbe65546500ab48b97750880711fd6",
+  "expectedRetainedFullSizedBlades": 3490,
+  "freshExpectedOutputBasename": "Copper-Beech-C2-5-1-Isolated-Existing-Bough-f0470",
+  "kind": "source-only bounded isolated existing Copper Beech C2.5.1 bough study; no actual render in this source packet",
+  "limits": [
+    "Distinct source-local bough anatomy study, not the original whole portrait, nor equivalent crop. Omitted adult foliage changes visual background/occlusion and lighting. Full source native wood is retained and entire original geometry remains unchanged on disk.",
+    "Fine twig radius is below prior graft collar eligibility; not proof of substantial mature branch collar, root or trunk bark. Optical line of sight, render and OIDN success unproven until the single actual bounded attempt.",
+    "No new native scene, source edit, rendering, application, binary transfer or publication was performed while preparing this source."
+  ],
+  "method": "Audit exact stored native point attributes and source row/position digests. In a transient unsaved native scene, clone the four adult spray input point clouds and their existing geometry-node groups, add exact boolean source-subtree selection before the original wind field. Preserve exact selected leaf prototypes, all old attributes, pose/storage, motion and real full leaf sizes. Hide only the original unfiltered mature spray clouds, retaining all original wood, remaining original actor groups/environment. Independently evaluate every retained native leaf instance by actual mesh topology, original wind position, full scale, count, exact unique match. Temporary camera aimed at original source fine twig and leaf point, no scene save.",
+  "nativePermit": "ROOT_GRANTED_COPPER_ISOLATED_EXISTING_BOUGH_F470_ONLY",
+  "outsideBoughAdultSprayInstancesDeliberatelyOmitted": 26606,
+  "priorWholeF470Failure": {
+    "exit": 19,
+    "lastStage": "OpenImageDenoise out of memory",
+    "noRetryOrEquivalentWholeImageClaim": true,
+    "outputPNG": false,
+    "privateActualGuardLogSHA256": "3d999d177ab0e55a6a465a05aa40b0ce0f3f66525946716b20fa0291d030cba1",
+    "wallSeconds": 29.416
+  },
+  "render": {
+    "cycles": "CPU OIDN RGB_ALBEDO_NORMAL",
+    "frame": 470,
+    "png": "RGB8 critical chunks only, CRC raster and IDAT checked",
+    "resolution": [
+      360,
+      640
+    ],
+    "samples": 16
+  },
+  "sourceOnlyPreflightActual": {
+    "allNewPythonASTParsed": true,
+    "existingCompactAndStockMatched": true,
+    "nativeStarted": false,
+    "passed": true,
+    "sourcePinsMatched": true
+  },
+  "sourceTwigRootRadiusM": 0.0008557270558372419,
+  "temporaryDistinctLocalCamera": {
+    "aimM": [
+      7.695948626214712,
+      -6.838462373854763,
+      13.914486981847627
+    ],
+    "cameraDistanceM": 3.743054986078129,
+    "eyeM": [
+      11.207893295517628,
+      -8.040071091224025,
+      14.397023777233596
+    ],
+    "lensMM": 46.0,
+    "notOriginalWholeCameraOrEquivalentPixels": true,
+    "sensorHeightMM": 24.0,
+    "sourceProofEnvelopeNDC": [
+      [
+        0.6893543555916029,
+        0.43001742232458673
+      ],
+      [
+        0.6346133379982555,
+        0.4428163086270581
+      ],
+      [
+        0.7301212948268795,
+        0.4387212407790289
+      ],
+      [
+        0.5917576104317799,
+        0.43434373224243666
+      ],
+      [
+        0.6618789071171798,
+        0.4779364111740749
+      ],
+      [
+        0.6609712352059642,
+        0.39539127902025084
+      ],
+      [
+        0.41800326919894343,
+        0.5474861767569678
+      ],
+      [
+        0.28095156574628405,
+        0.572759833638375
+      ],
+      [
+        0.572917462949208,
+        0.5651758421145261
+      ],
+      [
+        0.10620159072950675,
+        0.556562617382686
+      ],
+      [
+        0.34345897089770383,
+        0.6982016284804025
+      ],
+      [
+        0.3463083243099541,
+        0.42623175275332625
+      ],
+      [
+        0.4021516642180495,
+        0.4931368171843157
+      ]
+    ]
+  }
+}

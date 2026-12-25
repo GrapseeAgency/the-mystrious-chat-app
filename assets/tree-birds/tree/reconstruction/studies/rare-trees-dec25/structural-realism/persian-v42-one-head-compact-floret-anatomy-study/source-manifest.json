@@ -1,0 +1,181 @@
+{
+  "scope": "Additive source-only exact genuine local anatomy candidate for one already seated Persian silk head 1286, Albizia julibrissin. Current original V4.2 and earlier local six-head anthesis experiment remain unchanged. No Blender launch or new master asserted; actual baseline macro and independent future native proof required.",
+  "proposed_source_directory": "structural-realism/persian-v42-one-head-compact-floret-anatomy-study",
+  "actual_verified_inputs": {
+    "master": {
+      "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/persian-silk-tree-native-v42-supported-emergence.blend",
+      "sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57"
+    },
+    "author": {
+      "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/persian-silk-tree-native-v42-supported-emergence.author.json",
+      "sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8"
+    },
+    "neutral_identity": {
+      "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/neutral-factory-ui-identity-proof.json",
+      "sha256": "41fef16d6dcd3391376747aeb4378321ad3041c190cce79998bd649315c0a0f4"
+    },
+    "stock_receipts": [
+      {
+        "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-emergence-attempt1/native-v42-emergence-reopen.json",
+        "sha256": "49ec0be9fb68c655cc5a3e625d2f80ee81ad363f4f008a7208d14e62d8f9e627"
+      },
+      {
+        "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-keys-attempt1/native-v42-keys-reopen.json",
+        "sha256": "7abdc320cfe54e1a4f4d264fa09c15bed2d6bc5853a934d501c79d122d03a5a2"
+      },
+      {
+        "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-season-attempt1/native-v42-season-reopen.json",
+        "sha256": "2a083f2fe5e18e204f32fe49c10c330d4defcd83efb6e20910fbc753cfb34af3"
+      },
+      {
+        "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-young-attempt1/native-v42-young-reopen.json",
+        "sha256": "e6f5b986256ef495ad3b582bda60890417b2e4293719cf83e8ceb0528801f715"
+      }
+    ],
+    "original_census_script": {
+      "path": "structural-realism/persian-v42-local-silk-extension-study/actual-floret-and-dry-wood-census.py",
+      "sha256": "1ce424f5e40e9e0f56e1718b5c973afc0fec4b79e08d3668431c3de09ae0d256"
+    },
+    "original_census_witness": {
+      "path": "structural-realism/persian-v42-local-silk-extension-study/actual-floret-and-dry-wood-census-compact.json",
+      "sha256": "39327b9bb2533348dc8bc77fcdd28a9fc78a7dfd0b22e21f47fd549085b39389"
+    },
+    "prior_botanical_comparison": {
+      "path": "structural-realism/persian-v42-silk-morphology-source/actual-silk-donor-morphology-primary-botanical-comparison.json",
+      "sha256": "5db16cf86cde26872131f55bfdd3235ef47e23b7a88940e29354237ad20fe159"
+    },
+    "pure_sDNA_dependency": {
+      "path": "neutral_factory_ui.py",
+      "sha256": "61a3504c9c7993f60575acdd2b97cc4e53561f817b9f33888d6d112e3e1c478d"
+    },
+    "original_pure_census_prelude": {
+      "path": "structural-realism/persian-jacaranda-intrinsic-bark-study/actual-native-bark-and-leaf-source-census.py",
+      "sha256": "e1722a8ff660c49a6d3bbe2a576b2041c932231dbf1e95e32a8cef16afb1c436"
+    }
+  },
+  "source_files": [
+    {
+      "path": "one_head_albizia_anatomy_kernel.py",
+      "bytes": 29150,
+      "sha256": "d35140e7bb8f8809bb123d82c236848f4c4923ca4cfb5f67be924002d5bb92e1",
+      "kind": "Reviewed source-only; not actual native output"
+    },
+    {
+      "path": "verify_one_head_actual_anatomy_source.py",
+      "bytes": 9966,
+      "sha256": "1aa508ade9d8435f55d25f23fff586c7c1a16defbb6aecff5cca42b65d1b4923",
+      "kind": "Reviewed source-only; not actual native output"
+    },
+    {
+      "path": "actual-one-head-anatomy-source-proof.json",
+      "bytes": 43384,
+      "sha256": "5cc9e93200cc7943d4ddbea5f1e5d254b386f4935ecb6a3a03cbe145ae9bf043",
+      "kind": "Actual read-only native-source candidate evidence"
+    },
+    {
+      "path": "author_one_head_albizia_anatomy_study.py",
+      "bytes": 15298,
+      "sha256": "1857ff4f8cd01f5242f807cd78f1a2f03e2c5b47d8d5eb6939d3b6dfd3f11c9a",
+      "kind": "Reviewed source-only; not actual native output"
+    }
+  ],
+  "actual_pure_results": {
+    "actor": "Silk V3 • true attached silk head 1286",
+    "axis": 574,
+    "station": 0.91,
+    "rooted_actual_donor": "Actual flowering anatomy variant 2",
+    "native_first_threshold_dates": [
+      492,
+      500,
+      506,
+      514,
+      522,
+      577
+    ],
+    "native_return_threshold_dates": [
+      811,
+      815,
+      821,
+      830,
+      834,
+      840
+    ],
+    "actual_effective_source_f534_scale": [
+      534,
+      [
+        0.9461850523948669,
+        0.9461850523948669,
+        0.9461850523948669
+      ],
+      true,
+      true
+    ],
+    "original_florets": 15,
+    "original_stamen_path_identities": 318,
+    "candidate_stamens": 425,
+    "old_base_span_mm": 34.97451033143013,
+    "new_base_span_mm": 2.024509095074499,
+    "actual_receptor_diameter_mm": 2.3400000862277155,
+    "actual_candidate_vertices": 30942,
+    "actual_candidate_faces": 30816,
+    "actual_closed_oriented_vertex_link_components": 61,
+    "actual_f32_scene_local_position_sha256": "0ee47d51502ddf606d4a598c215a852c05ad806fae2442ce6616fa77f44a0d01",
+    "actual_f32_scene_local_face_material_sha256": "4cde97e4f79c87b7e99587de184dc80e24a2f0b304b70793cda351efc27ee19d",
+    "actual_native_candidate_corner_vertices_sha256": "de4e20c934e9fabc6f5edce21f0b88aea368903a584019b628b924bc93c48ce5",
+    "actual_native_candidate_face_offsets_sha256": "9d0003191f6c75bab8977e96e19af2560b5700d1cb927a53d845109b83ed6367",
+    "actual_receptacle_lower_ring_penetration_min_mm": 0.018773285271714867,
+    "all_14_potential_peripheral_pedicels_and_central_sessile_base_exact_seated": true,
+    "actual_calyx_surface_contact": {
+      "aabb_overlapping_calyx_pairs": 30,
+      "aabb_overlapping_triangle_pairs": 4031,
+      "actual_candidate_calyx_surface_contact_pairs": [],
+      "scope": "Native candidate local inter-floret calyx triangles only; 2e-8m tolerance. Extents bound participating triangles, not exact intersection points. No whole-floret or crown contact claim."
+    },
+    "actual_calyx_conservative_envelopes": [
+      {
+        "minimum_conservative_cylinder_clearance_m": -0.0004621223227030992,
+        "nearest_floret_pair": [
+          0,
+          3
+        ],
+        "potentially_overlapping_envelope_pairs": 6,
+        "tissue": "calyx"
+      },
+      {
+        "minimum_conservative_cylinder_clearance_m": 0.0007734035495168849,
+        "nearest_floret_pair": [
+          2,
+          7
+        ],
+        "potentially_overlapping_envelope_pairs": 0,
+        "tissue": "corolla-shaft"
+      },
+      {
+        "minimum_conservative_cylinder_clearance_m": 0.001993644326000286,
+        "nearest_floret_pair": [
+          2,
+          7
+        ],
+        "potentially_overlapping_envelope_pairs": 0,
+        "tissue": "corolla-lips"
+      }
+    ],
+    "source_original_peduncle_exact": "First 18 source float32 vertices, first 14 actual native faces, per-face material and smooth state retained. Source peduncle is the real existing local attachment.",
+    "limitation": "No all-surface contact certification. The exact calyx triangle pairs had no contact, and conservative corolla shaft/lip envelopes are positive; the calyx broad envelope is conservative and still flags six close pairs. Candidate shows local mature anatomy only, original f534/f840 scale unchanged; not independently measured real-world specimen or full developmental simulation."
+  },
+  "exact_source_pure_replay": "Inside restored rare-trees-dec25 root, use single-core PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 bounded python -B structural-realism/persian-v42-one-head-compact-floret-anatomy-study/verify_one_head_actual_anatomy_source.py . structural-realism/persian-v42-one-head-compact-floret-anatomy-study/one_head_albizia_anatomy_kernel.py; stdout must match exact supplied actual-one-head-anatomy-source-proof.json. Source-only; <=3GiB native SDNA parser cap.",
+  "future_native_author_gate": "Not authorized or launched. First actual current full unhidden macro of the exact original head 1286 and human visual review. If worthwhile, root must separately bind the exact reviewed source to existing official native guard and one fresh output, unchanged lane 155+9s/4CPU/7GiB/512MiB FSIZE, disabled network and autoexec. Author takes target, exact kernel, exact pure proof; actual candidate geometry digest, all original action and parent pointers, and same sampled active world matrices required. No native guard invocation is supplied until real baseline gate.",
+  "native_author_review_only_output": "persian-silk-tree/v42-one-head-compact-floret-anatomy-author-attempt1/persian-silk-tree-native-v42-one-head-compact-floret-anatomy.blend (not created)",
+  "provenance": [
+    {
+      "source": "NYBG Barneby Catalogue, Albizia julibrissin",
+      "url": "https://sweetgum.nybg.org/science/projects/barneby/narratives-details/?irn=5831",
+      "use": "Near-sessile peripheral flowers on 1.5–2.5mm receptacle, 12–20 flowers, central sessile and differentiated, distinct dimensions for peripheral and central calyx/corolla and fused staminal tube, peripheral separation diameter <=1mm and central ca.2mm."
+    },
+    {
+      "source": "Flora Reipublicae Popularis Sinicae, Albizia julibrissin",
+      "url": "https://www.iplant.cn/z/frps/13149",
+      "use": "Species typical calyx ca.3mm, corolla ca.8mm and lobes ca.1.5mm."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "scope": "Source only original Persian V4.2 existing head 1286 fixed full-scene macro. Actual baseline required before evaluating a separate anatomy candidate. No native launch or rendered evidence. Source scene actor and leaf exact equality already established in prior adapter; actual macro must prove all source actors retained, parent seat, camera ray identity and genuine native image.",
+  "proposed_directory": "structural-realism/persian-v42-original-silk-head-macro-render-source",
+  "files": [
+    {
+      "path": "render_persian_v42_original_silk_head_macro.py",
+      "sha256": "0a7b90d44b29762bbb183f6e053326ab430e4d44c038859cb6ba8352793abd1d",
+      "bytes": 12598
+    },
+    {
+      "path": "render_persian_v42_original_silk_head_macro_guarded_slot.sh",
+      "sha256": "d520d365c80a53cfa85c28c8c5ae18192c8f36c111082cb71d821822165d37d4",
+      "bytes": 7198
+    },
+    {
+      "path": "seal_persian_v42_original_silk_head_macro_strict.py",
+      "sha256": "ea1ffe25c0d7087eec84edba5b66bfdbc6b7e994d7316b1fb421b8419d9dcf4f",
+      "bytes": 5298
+    }
+  ],
+  "deps": [
+    {
+      "path": "structural-realism/persian-v42-local-silk-fixed-macro-source/actual_silk_head_fixed_macro_camera.py",
+      "sha256": "830c819d71f2d0982201ec86b3fa526421d0aa6872feb19a5132a2cff3524e69"
+    },
+    {
+      "path": "structural-realism/persian-v42-local-silk-fixed-macro-source/actual_silk_head_fixed_macro_guarded_slot.sh",
+      "sha256": "ba7aecceabe4bbd4c6864a665f38fc73f21266df0b1c8390765766974925e0a2"
+    },
+    {
+      "path": "structural-realism/persian-v42-birth-collar-render-source/exact_parent_aware_leaf_pose_instances.py",
+      "sha256": "02019df15e96a6edf7774e0ed64874c3310b87cafae2f48a8c20ef328fe47e31"
+    },
+    {
+      "path": "structural-realism/persian-v42-one-head-compact-floret-anatomy-study/actual-one-head-anatomy-source-proof.json",
+      "sha256": "5cc9e93200cc7943d4ddbea5f1e5d254b386f4935ecb6a3a03cbe145ae9bf043"
+    }
+  ],
+  "actual_required_original_plan": "persian-silk-tree/v42-supported-emergence-clean-native-source/actual-silk-head-camera-v2-attempt1/actual-silk-macro-camera-plan.json; actual head 1286, axis574, variant2, f498/510/534, occlusion_review_required false and source unchanged.",
+  "future_root_camera_only": "After root restores exact camera source with census and existing extension proof dependencies, explicitly assign one slot: bash structural-realism/persian-v42-local-silk-fixed-macro-source/actual_silk_head_fixed_macro_guarded_slot.sh 2. No renderer unless actual ray gate passes.",
+  "future_root_renderer_only": "After actual passing camera plan and separate root review, prefer one f534 full grown original macro: bash structural-realism/persian-v42-original-silk-head-macro-render-source/render_persian_v42_original_silk_head_macro_guarded_slot.sh 534 ACTUAL_PLAN_SHA. Same existing native 155+9s, 4 CPU, 7GiB, 512MiB, disabled network and autoexec, no source save/other job.",
+  "strict_seal_args": "python -B seal_persian_v42_original_silk_head_macro_strict.py SLOT silk-head-1286 534 ACTUAL_RENDER_RECEIPT_SHA ACTUAL_GEOMETRY_SHA ACTUAL_PLAN_SHA",
+  "expected_native_output": "persian-silk-tree/v42-supported-emergence-clean-native-source/native-silk-head-1286-f0534-attempt1/frames (not created)",
+  "important_limits": "Actual baseline is not a candidate render. If original ray gate is occluded or native exact equality/guard fails, hold and preserve actual failure. Never hide source actors or fake a visual pass. Candidate uses same fixed world camera, root separately reviews exact candidate source when appropriate. No actual optics asserted."
+}

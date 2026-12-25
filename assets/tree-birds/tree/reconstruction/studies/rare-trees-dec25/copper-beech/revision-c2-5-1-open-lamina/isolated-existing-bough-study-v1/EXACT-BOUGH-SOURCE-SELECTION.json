@@ -1,0 +1,297 @@
+{
+  "actualBindingSHA256": "92c83a1822c4cfac45173fbaa789b16b648256efdda3e047b1d07305e8b3dcd3",
+  "actualIndependentStockSHA256": "ced6dcd6f53f68165a09772879a8b8f7d0b3384aa3f13e3daf898b9e8f420b9e",
+  "actualLocalCompactSHA256": "1858eb36be8ba20019ec936afd24c0f2cfbf7fc221187dedf4003821fbca4a18",
+  "actualParentBough": "arm/02",
+  "actualSourceBranchHostSeat": 0.7150639806450567,
+  "actualSourceSelectedBough": "arm/02/05",
+  "candidateSourceAlternativeCounts": [
+    {
+      "actualSprayPoints": 349,
+      "bough": "arm/02/05"
+    },
+    {
+      "actualSprayPoints": 338,
+      "bough": "arm/02/04"
+    },
+    {
+      "actualSprayPoints": 332,
+      "bough": "arm/02/00"
+    },
+    {
+      "actualSprayPoints": 325,
+      "bough": "arm/02/06"
+    },
+    {
+      "actualSprayPoints": 307,
+      "bough": "arm/02/07"
+    },
+    {
+      "actualSprayPoints": 299,
+      "bough": "arm/02/01"
+    },
+    {
+      "actualSprayPoints": 243,
+      "bough": "arm/02/03"
+    },
+    {
+      "actualSprayPoints": 241,
+      "bough": "arm/02/02"
+    },
+    {
+      "actualSprayPoints": 8,
+      "bough": "interior-b2/0009/00"
+    },
+    {
+      "actualSprayPoints": 8,
+      "bough": "interior-b2/0009/01"
+    },
+    {
+      "actualSprayPoints": 8,
+      "bough": "interior-b2/0009/02"
+    },
+    {
+      "actualSprayPoints": 8,
+      "bough": "interior-b2/0009/03"
+    },
+    {
+      "actualSprayPoints": 8,
+      "bough": "interior-b2/0009/04"
+    }
+  ],
+  "groups": {
+    "adult spray 0": {
+      "actualSourceSelectedRows": 87,
+      "oldAllRowCount": 6742,
+      "selectedActualOldNativeStoragePointSHA256": "2e54919aa5803c24f518b2b730ce8ec81dfae6b5c61b8f5ce6a77f325f36eb1e",
+      "selectedOriginalRowIndicesSHA256": "d95468399bbc3a84ebc73df9c20d44a23e78722419f1e5fc3f53eaeff9db583d"
+    },
+    "adult spray 1": {
+      "actualSourceSelectedRows": 86,
+      "oldAllRowCount": 6740,
+      "selectedActualOldNativeStoragePointSHA256": "9c0c741a71ddaeab653052c7a017e01e5be949871bd8d380761c8db12114bdc2",
+      "selectedOriginalRowIndicesSHA256": "b9d498e32d86b9ef29258ffed549fd66d65b2b1a2049c6aab45da1592bf55bc3"
+    },
+    "adult spray 2": {
+      "actualSourceSelectedRows": 86,
+      "oldAllRowCount": 6719,
+      "selectedActualOldNativeStoragePointSHA256": "9dbfd2b39c8cbccaf4641753ca809477288042976cdd031945d23e2790bc6d4a",
+      "selectedOriginalRowIndicesSHA256": "a92ef114c4ca5f979ef2fdf742aa4092923b853717e20d472a181174d3efbe90"
+    },
+    "adult spray 3": {
+      "actualSourceSelectedRows": 90,
+      "oldAllRowCount": 6754,
+      "selectedActualOldNativeStoragePointSHA256": "cee7a3a8991469f415edd18edbd6cba3d430b64152432197b93a4b0d49a64e7f",
+      "selectedOriginalRowIndicesSHA256": "bdc82e624fe45439d1af95692103d02e5eda735527604e084fec15f9caf6fe5b"
+    }
+  },
+  "kind": "Isolated actual existing bough native study proposal only, different from failed whole image",
+  "limitations": [
+    "Deliberately isolate actual one physical bough subtree native mature leaf points only; all actual retained donor geometry, scale, wind and per-point positions preserved. Full wood and existing garden still present; nonselected other mature leaves hidden in temporary in-memory copy, lighting and visibility differ.",
+    "Not a whole-tree image or same-camera crop. Current actual whole f470 failure retained. Actual native study and OIDN success not yet performed or guaranteed."
+  ],
+  "originalFailedWholePrivateLogSHA256": "3d999d177ab0e55a6a465a05aa40b0ce0f3f66525946716b20fa0291d030cba1",
+  "sourceActualSupportOrdinals": [
+    43,
+    247,
+    248,
+    249,
+    250,
+    251,
+    1041,
+    1042,
+    1043,
+    1044,
+    1045,
+    1046,
+    1047,
+    1048,
+    1049,
+    1050,
+    1051,
+    1052,
+    1053,
+    1054,
+    1055,
+    2679,
+    2680,
+    2681,
+    2682,
+    2683,
+    2684,
+    2685,
+    2686,
+    2687,
+    2688,
+    2689,
+    2690,
+    2691,
+    2692,
+    2693,
+    2694,
+    3988,
+    4023,
+    4035,
+    4146,
+    4212,
+    4233,
+    4286,
+    4322,
+    4372,
+    4573,
+    4598,
+    4674,
+    4693,
+    4712,
+    4738,
+    4819,
+    4821,
+    4891,
+    4971
+  ],
+  "sourceActualSupportOrdinalsSHA256": "e3e2d9e39088b9d44790b454cce3dd8c24a11a72f5b08f3ba1014221c5a3cd51",
+  "sourceFrame": 470,
+  "sourceManifestSHA256": "3f3b7df32ae857cea3858225edc912156bc37f37695f27ff1ca22f77d9cdaf2e",
+  "sourceNearestMatureSprayGroup": "adult spray 3",
+  "sourceNearestMatureSprayRow": 37,
+  "sourceNearestRealMatureSprayPointWorldM": [
+    3.0625405311584473,
+    -6.3437724113464355,
+    10.384218215942383
+  ],
+  "sourceNearestSprayDistanceFromJunctionM": 1.609722147538744,
+  "sourceOmittedOutsideBoughSprayPoints": 26606,
+  "sourcePhysicalSubtreeAxes": [
+    "arm/02/05",
+    "arm/02/05/00",
+    "arm/02/05/00/00",
+    "arm/02/05/00/01",
+    "arm/02/05/00/01/00",
+    "interior-b2/1042/00",
+    "arm/02/05/00/02",
+    "arm/02/05/00/02/00",
+    "interior-b2/0247/00",
+    "interior-b2/0247/01",
+    "arm/02/05/01",
+    "arm/02/05/01/00",
+    "arm/02/05/01/00/00",
+    "arm/02/05/01/00/01",
+    "arm/02/05/01/01",
+    "arm/02/05/01/01/00",
+    "arm/02/05/01/02",
+    "arm/02/05/01/02/00",
+    "interior-b2/0248/01",
+    "interior-b2/0248/00",
+    "arm/02/05/02",
+    "arm/02/05/02/00",
+    "arm/02/05/02/00/00",
+    "arm/02/05/02/00/01",
+    "interior-b2/1047/00",
+    "arm/02/05/02/01",
+    "arm/02/05/02/02",
+    "arm/02/05/02/02/00",
+    "interior-b2/0249/01",
+    "interior-b2/0249/00",
+    "arm/02/05/03",
+    "arm/02/05/03/00",
+    "arm/02/05/03/00/00",
+    "arm/02/05/03/00/01",
+    "interior-b2/1050/00",
+    "arm/02/05/03/01",
+    "arm/02/05/03/01/00",
+    "arm/02/05/03/02",
+    "arm/02/05/03/02/00",
+    "interior-b2/1052/00",
+    "interior-b2/0250/01",
+    "interior-b2/0250/00",
+    "arm/02/05/04",
+    "arm/02/05/04/00",
+    "arm/02/05/04/00/00",
+    "arm/02/05/04/00/01",
+    "arm/02/05/04/01",
+    "arm/02/05/04/01/00",
+    "arm/02/05/04/02",
+    "interior-b2/1055/00",
+    "interior-b2/0251/01",
+    "interior-b2/0251/00",
+    "interior-b2/0043/01",
+    "interior-b2/0043/02",
+    "interior-b2/0043/00",
+    "interior-b2/0043/03"
+  ],
+  "sourceRootJunctionWorldM": [
+    1.8981885234179754,
+    -5.362779681056226,
+    9.861587316104611
+  ],
+  "sourceSelectedRealMatureBlades": 3490,
+  "sourceSelectedSprayPoints": 349,
+  "sourceSubtreeActualAxisCount": 56,
+  "sourceWholeAdultSprayPoints": 26955,
+  "temporaryDistinctPhysicalCamera": {
+    "aimM": [
+      2.480364527288211,
+      -5.853276046201331,
+      10.122902766023497
+    ],
+    "cameraDistanceM": 9.494542330063409,
+    "eyeM": [
+      -3.3786832037289507,
+      -13.172275379392758,
+      11.622950266528733
+    ],
+    "lensMM": 48.0,
+    "notOriginalWholeCameraOrEquivalentPixels": true,
+    "sensorHeightMM": 24.0,
+    "sourceProofEnvelopeNDC": [
+      [
+        0.17317744172320448,
+        0.4432123131904782
+      ],
+      [
+        0.2596481060328208,
+        0.44996509272002133
+      ],
+      [
+        0.2464986781739102,
+        0.44235368220393984
+      ],
+      [
+        0.18777206102021632,
+        0.45078949909366045
+      ],
+      [
+        0.21745778165041502,
+        0.4178723805077538
+      ],
+      [
+        0.21614659963657767,
+        0.47549948845132906
+      ],
+      [
+        0.6794667550642373,
+        0.5472827247248861
+      ],
+      [
+        0.8889393779066351,
+        0.5605109592717092
+      ],
+      [
+        0.888363640470189,
+        0.5455395372986825
+      ],
+      [
+        0.691365608231612,
+        0.5620696969493167
+      ],
+      [
+        0.7849927687198508,
+        0.47467793323546525
+      ],
+      [
+        0.7886431326304797,
+        0.6344613352100054
+      ]
+    ]
+  }
+}

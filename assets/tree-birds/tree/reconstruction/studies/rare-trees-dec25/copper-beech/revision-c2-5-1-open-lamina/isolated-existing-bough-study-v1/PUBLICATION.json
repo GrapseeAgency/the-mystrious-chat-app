@@ -1,0 +1,37 @@
+{
+  "count": 7,
+  "files": {
+    "isolated-existing-bough-study-v1/EXACT-BOUGH-LOCAL-DETAIL.json": {
+      "bytes": 2676,
+      "sha256": "0e6e73713e61645d9417281bc8379fb917ac6739ffff693ce3633c5a1a3b4119"
+    },
+    "isolated-existing-bough-study-v1/EXACT-BOUGH-SOURCE-SELECTION.json": {
+      "bytes": 7617,
+      "sha256": "54b961475271567acd1266d6385673ded58ebcc811e757c024033f724633ef2d"
+    },
+    "isolated-existing-bough-study-v1/ISOLATED-BOUGH-STUDY-PLAN.json": {
+      "bytes": 6224,
+      "sha256": "d454b05822cc6b6d4eafd1d35a70cc3b5d72e56b525894cb7b703dfabfda0034"
+    },
+    "isolated-existing-bough-study-v1/branch_study_native.py": {
+      "bytes": 12946,
+      "sha256": "5d80cee4de0529f563f1f0d619911253191ac9d5f914865321c054ab16b4b8c8"
+    },
+    "isolated-existing-bough-study-v1/choose_local_bough_detail.py": {
+      "bytes": 4676,
+      "sha256": "6b4874c1c08270f445389a27711fff1563ef1b0d9622d9e3e56c59583d3e51c2"
+    },
+    "isolated-existing-bough-study-v1/run_branch_study.py": {
+      "bytes": 5981,
+      "sha256": "f7243d5c670c174e2a661eeb9ac6d0ccdf1337c50cdf38dde93aad2592cf72c3"
+    },
+    "isolated-existing-bough-study-v1/select_actual_bough_source.py": {
+      "bytes": 6949,
+      "sha256": "b9304c9f8eae874e752a28951b7a9e7d2b61a66f60829d34d46ca48f1ab1d3a6"
+    }
+  },
+  "kind": "separate source-only isolated Copper Beech actual existing bough optical scope, no rendered proof or opaque files",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-5-1-open-lamina/",
+  "sourcePlanSHA256": "d454b05822cc6b6d4eafd1d35a70cc3b5d72e56b525894cb7b703dfabfda0034",
+  "totalBytes": 47069
+}

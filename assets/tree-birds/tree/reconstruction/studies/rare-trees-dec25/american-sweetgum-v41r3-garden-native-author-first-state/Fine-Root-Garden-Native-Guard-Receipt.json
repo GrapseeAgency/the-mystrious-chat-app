@@ -1,0 +1,38 @@
+{
+  "edition": "native-v4.1r3-garden",
+  "guards": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "author",
+  "native_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_wall_seconds": 17.283,
+  "outputs": {
+    "American-Sweetgum-Fine-Root-Garden-v4.1r3.author.json": {
+      "bytes": 8549,
+      "sha256": "c305f05ccde92a45edfae15e75c5ef92db8cc61480fa8541902b26a011510b53"
+    },
+    "American-Sweetgum-Fine-Root-Garden-v4.1r3.blend": {
+      "bytes": 40650820,
+      "sha256": "18af429ff92c0146223255be5d71261286950eb10746e64aadb37e19721cb703"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 545132,
+  "prior_master_sha256": "138769f31816ac302cf11a188a713d5459dd159b7524ad92fbef7e046af8cf01",
+  "prior_readback_sha256": "8c791f14b3be0df81edb5071c06dcb347a0417aba35ed21e97db8c1c92cdd6d0",
+  "prior_reopen_guard_sha256": "32a9aa05a4c8eb9069936ab8742b5c3c3689668193aecbd6de58c3ef952e0f46",
+  "result": "success",
+  "schema": "anuxeve.rare-tree.fine-root-garden-native-slot.v1",
+  "scope": "Same exact earlier native guard; additive fine root garden source author or stock independent reopen only. No render, binary transfer or earlier master replacement.",
+  "source_manifest_sha256": "ebb872f8338d42bf8556d08e63968b38d136fe6859ea8059939fe3c017721e8e",
+  "species": "sweetgum"
+}

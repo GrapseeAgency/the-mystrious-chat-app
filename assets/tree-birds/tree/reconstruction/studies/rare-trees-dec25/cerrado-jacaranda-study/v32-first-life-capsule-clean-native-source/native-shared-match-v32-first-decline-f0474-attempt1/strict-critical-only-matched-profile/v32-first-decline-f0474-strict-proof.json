@@ -1,0 +1,62 @@
+{
+  "scope": "Actual exact local native V32/V33 matched fixed whole-profile PNG, not recompressed/image-edited. Critical image stream retained exactly, all ancillary metadata removed and orientation/RGB pixels independently equal. Original native files untouched. No finished film or visual quality certification.",
+  "role": "V32",
+  "shot_id": "first-decline",
+  "native_source_frame": 474,
+  "source_master_sha256": "f3a86df2129fc18ffa45463e61b7c95bf28f3c7fdf7c76ab6f956aba8a9fea7d",
+  "actual_camera_plan_sha256": "964514e02f1815bbb264c5c7f87dbed8bbe0516b9008ae1a12b48336c03e6ef2",
+  "actual_v32_baseline_plan_sha256": "964514e02f1815bbb264c5c7f87dbed8bbe0516b9008ae1a12b48336c03e6ef2",
+  "actual_v33_candidate_plan_sha256": "f98517f3c2ec68f1035cae77b42eec41c2dce755cbc6ffd939d61a89e567b981",
+  "actual_render_camera_matrix": [
+    [
+      0.9975589513778687,
+      0.011006089858710766,
+      -0.06895633786916733,
+      -1.8712749481201172
+    ],
+    [
+      -0.06982915848493576,
+      0.15722975134849548,
+      -0.9850901961326599,
+      -19.701805114746094
+    ],
+    [
+      -2.344182847835441e-09,
+      0.9875007271766663,
+      0.15761449933052063,
+      7.267159938812256
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "actual_render_camera_ortho_scale_m": 14.36927604675293,
+  "same_native_render_settings_exact": true,
+  "actual_native_receipt_sha256": "2534e7a56bc3e5e59b5b6d16f6d6cdd4d71e27c2667578c886dc84c57e547a1e",
+  "actual_native_geometry_sha256": "7f4b7a537b73c6e410e5d92755efe90332b36412616d42afacc0cab235c59b10",
+  "original_raw_png_sha256": "e6eb61166e28ae73d3380d610916e74ed189a812852a65910f97cbf2a109e3ff",
+  "strict_png_sha256": "223ab440a05ba8d8c79af3556a427b13ab3fef61e5ced03afb80ced8ea763039",
+  "strict_png_bytes": 234849,
+  "strict_chunk_whitelist": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+  ],
+  "removed_counts": {
+    "eXIf": 1,
+    "oFFs": 1,
+    "pHYs": 1,
+    "tEXt": 11
+  },
+  "retained_encoded_chunks_crc_and_bytes_exact": true,
+  "IDAT_payload_sha256": "9c7d391ebfa91adf7b6a866a4f8c89ffeeb0df45f16383dd8b3589395f8563e0",
+  "decoded_RGB_sha256": "9d1e102d89536fe60a062498edd9eeac13be9db00c2667f41cd397117467a09f",
+  "original_exif_orientation": 1,
+  "strict_default_orientation": 1,
+  "decoded_RGB_exact": true,
+  "oriented_RGB_exact": true,
+  "remaining_metadata_chunks": 0
+}

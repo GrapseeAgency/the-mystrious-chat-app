@@ -1,0 +1,34 @@
+{
+  "edition": "native-v5.2r3-garden",
+  "guards": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "reopen",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 1000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "reopen",
+  "native_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_wall_seconds": 34.074,
+  "outputs": {
+    "Native-Lifecycle-Readback.json": {
+      "bytes": 24603,
+      "sha256": "3ff5e10d6cbcb3f09de87cfa8a9eb1e3a399dc22b33b728a9104b7c9549a0c06"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 797044,
+  "prior_master_sha256": "52144e8ce9ed117a9af3d5933e66634064a26b3fc2fc84b3cd42dbbf993965f9",
+  "prior_readback_sha256": "9ff8ad1b1051bdc69723548236edfb83480a8d9d5eaca4d529c1c3d8ca6dc842",
+  "prior_reopen_guard_sha256": "9985261242ce2c75c19147052c49acaa88e0b3cdaa7e5f91f6138f5b1a9d908e",
+  "result": "success",
+  "schema": "anuxeve.rare-tree.fine-root-garden-native-slot.v1",
+  "scope": "Same exact earlier native guard; additive fine root garden source author or stock independent reopen only. No render, binary transfer or earlier master replacement.",
+  "source_manifest_sha256": "ebb872f8338d42bf8556d08e63968b38d136fe6859ea8059939fe3c017721e8e",
+  "species": "ginkgo"
+}

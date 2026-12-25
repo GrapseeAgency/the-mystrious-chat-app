@@ -1,0 +1,98 @@
+{
+  "actualBough": "arm/02/05",
+  "actualPriorMatureLeafSprayGroup": "adult spray 0",
+  "actualPriorMatureLeafSprayRow": 1922,
+  "actualSourceSpraySeatWorldM": [
+    7.722053527832031,
+    -6.959099292755127,
+    13.90948486328125
+  ],
+  "actualSourceTwigGraftEligibleNotNativeProof": false,
+  "actualSourceTwigRootRadiusM": 0.0008557270558372419,
+  "actualTwigToRealSprayBaseDistanceM": 0.2999574231907618,
+  "actualWitnessTwig": "arm/02/05/04/02",
+  "actualWitnessTwigParent": "arm/02/05/04",
+  "actualWitnessTwigRootWorldM": [
+    7.8371472065099015,
+    -6.703098695698639,
+    13.803694527416585
+  ],
+  "kind": "Actual source local twig and attached real mature spray witness within exact existing subtree",
+  "limits": [
+    "Temporary isolated branch study with deliberately omitted leaves outside selected source subtree; same original real bough and native foliage. Actual optical line of sight and OIDN success not proven.",
+    "Camera targets actual fixed twig collar and real native mature spray point; exact old source whole/proof untouched."
+  ],
+  "sourceManifestSHA256": "3f3b7df32ae857cea3858225edc912156bc37f37695f27ff1ca22f77d9cdaf2e",
+  "sourceSelectedMatureSprayPointsUnchanged": 349,
+  "temporaryDistinctNearPhysicalCamera": {
+    "aimM": [
+      7.695948626214712,
+      -6.838462373854763,
+      13.914486981847627
+    ],
+    "cameraDistanceM": 3.743054986078129,
+    "eyeM": [
+      11.207893295517628,
+      -8.040071091224025,
+      14.397023777233596
+    ],
+    "lensMM": 46.0,
+    "notOriginalWholeCameraOrEquivalentPixels": true,
+    "sensorHeightMM": 24.0,
+    "sourceProofEnvelopeNDC": [
+      [
+        0.6893543555916029,
+        0.43001742232458673
+      ],
+      [
+        0.6346133379982555,
+        0.4428163086270581
+      ],
+      [
+        0.7301212948268795,
+        0.4387212407790289
+      ],
+      [
+        0.5917576104317799,
+        0.43434373224243666
+      ],
+      [
+        0.6618789071171798,
+        0.4779364111740749
+      ],
+      [
+        0.6609712352059642,
+        0.39539127902025084
+      ],
+      [
+        0.41800326919894343,
+        0.5474861767569678
+      ],
+      [
+        0.28095156574628405,
+        0.572759833638375
+      ],
+      [
+        0.572917462949208,
+        0.5651758421145261
+      ],
+      [
+        0.10620159072950675,
+        0.556562617382686
+      ],
+      [
+        0.34345897089770383,
+        0.6982016284804025
+      ],
+      [
+        0.3463083243099541,
+        0.42623175275332625
+      ],
+      [
+        0.4021516642180495,
+        0.4931368171843157
+      ]
+    ]
+  },
+  "unchangedBoughSelectionSHA256": "54b961475271567acd1266d6385673ded58ebcc811e757c024033f724633ef2d"
+}
