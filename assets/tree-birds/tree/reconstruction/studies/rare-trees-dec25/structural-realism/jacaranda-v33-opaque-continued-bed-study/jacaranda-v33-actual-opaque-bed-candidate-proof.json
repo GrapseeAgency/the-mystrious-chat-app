@@ -1,0 +1,1853 @@
+{
+  "actual_fixed_474_camera_ray_witness": {
+    "all_sample_rays_hit_plane_in_clip": true,
+    "any_sample_origin_below_plane": false,
+    "camera_ortho_scale_m": 14.369275641441345,
+    "clip_end_m": 450.0,
+    "clip_start_m": 0.004000000189989805,
+    "frame_dimensions": [
+      360,
+      612
+    ],
+    "matrix_world": [
+      [
+        0.9975589513778687,
+        0.011006086133420467,
+        -0.06895633041858673,
+        -1.8712749481201172
+      ],
+      [
+        -0.06982915103435516,
+        0.15722975134849548,
+        -0.9850901961326599,
+        -19.701805114746094
+      ],
+      [
+        -4.737978898106121e-10,
+        0.9875007271766663,
+        0.15761449933052063,
+        7.267159938812256
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "maximum_forward_plane_hit_radius_m": 71.56092945154663,
+    "minimum_origin_z_m": 0.17232486434722105,
+    "ray_direction": [
+      0.06895633041858673,
+      0.9850901961326599,
+      -0.15761449933052063
+    ],
+    "samples": [
+      {
+        "flat_continuation_xy_m": [
+          -6.085648617562569,
+          -19.384298025445176
+        ],
+        "hit_distance_m": 1.1694664465467766,
+        "local_frame_xy_m": [
+          -4.226257541600396,
+          -7.184637820720672
+        ],
+        "origin_z_m": 0.1723248683520051,
+        "ray_hits_plane_in_source_clip": true,
+        "ray_origin_below_plane": false
+      },
+      {
+        "flat_continuation_xy_m": [
+          -1.8697075769869156,
+          -19.679414014142615
+        ],
+        "hit_distance_m": 1.1694664338424121,
+        "local_frame_xy_m": [
+          0.0,
+          -7.184637820720672
+        ],
+        "origin_z_m": 0.17232486634961308,
+        "ray_hits_plane_in_source_clip": true,
+        "ray_origin_below_plane": false
+      },
+      {
+        "flat_continuation_xy_m": [
+          2.346233463588738,
+          -19.974530002840062
+        ],
+        "hit_distance_m": 1.1694664211380477,
+        "local_frame_xy_m": [
+          4.226257541600396,
+          -7.184637820720672
+        ],
+        "origin_z_m": 0.17232486434722105,
+        "ray_hits_plane_in_source_clip": true,
+        "ray_origin_below_plane": false
+      },
+      {
+        "flat_continuation_xy_m": [
+          -2.9025841175816565,
+          26.08804087890712
+        ],
+        "hit_distance_m": 46.183314173745,
+        "local_frame_xy_m": [
+          -4.226257541600396,
+          0.0
+        ],
+        "origin_z_m": 7.267159940814648,
+        "ray_hits_plane_in_source_clip": true,
+        "ray_origin_below_plane": false
+      },
+      {
+        "flat_continuation_xy_m": [
+          1.313356922993997,
+          25.792924890209683
+        ],
+        "hit_distance_m": 46.18331416104064,
+        "local_frame_xy_m": [
+          0.0,
+          0.0
+        ],
+        "origin_z_m": 7.267159938812256,
+        "ray_hits_plane_in_source_clip": true,
+        "ray_origin_below_plane": false
+      },
+      {
+        "flat_continuation_xy_m": [
+          5.52929796356965,
+          25.49780890151224
+        ],
+        "hit_distance_m": 46.18331414833628,
+        "local_frame_xy_m": [
+          4.226257541600396,
+          0.0
+        ],
+        "origin_z_m": 7.267159936809864,
+        "ray_hits_plane_in_source_clip": true,
+        "ray_origin_below_plane": false
+      },
+      {
+        "flat_continuation_xy_m": [
+          0.2804803823992561,
+          71.56037978325942
+        ],
+        "hit_distance_m": 91.19716190094323,
+        "local_frame_xy_m": [
+          -4.226257541600396,
+          7.184637820720672
+        ],
+        "origin_z_m": 14.36199501327729,
+        "ray_hits_plane_in_source_clip": true,
+        "ray_origin_below_plane": false
+      },
+      {
+        "flat_continuation_xy_m": [
+          4.49642142297491,
+          71.26526379456199
+        ],
+        "hit_distance_m": 91.19716188823888,
+        "local_frame_xy_m": [
+          0.0,
+          7.184637820720672
+        ],
+        "origin_z_m": 14.3619950112749,
+        "ray_hits_plane_in_source_clip": true,
+        "ray_origin_below_plane": false
+      },
+      {
+        "flat_continuation_xy_m": [
+          8.712362463550562,
+          70.97014780586454
+        ],
+        "hit_distance_m": 91.1971618755345,
+        "local_frame_xy_m": [
+          4.226257541600396,
+          7.184637820720672
+        ],
+        "origin_z_m": 14.361995009272507,
+        "ray_hits_plane_in_source_clip": true,
+        "ray_origin_below_plane": false
+      }
+    ],
+    "source_frame": 474
+  },
+  "actual_max_all_source_profile_ground_plane_hit_radius_m": 70.45903350259368,
+  "actual_minimum_camera_ray_origin_z_m": 0.3442646378217411,
+  "actual_opaque_bed_candidate_geometry_proof": {
+    "actual_candidate_separate_exterior_annulus_geometry": {
+      "actual_total_projected_area_m2": 22791.68242752377,
+      "boundary_edges": 192,
+      "edges": 864,
+      "faces": 384,
+      "minimum_positive_projected_triangle_area_m2": 7.913775711448579,
+      "oriented_connected_disk_euler_characteristic": 0,
+      "vertices": 480
+    },
+    "actual_exact_seam_positions_sha256": "75debe7314647421758d8a16d6503920a9cf4f01579622c8a50eb2d934cbd4e5",
+    "actual_max_source_flat_plane_ray_hit_radius_m": 71.56092945154664,
+    "actual_original_two_pressure_key_outer_ring_byte_equal": true,
+    "actual_separate_annulus_corner_vertices_sha256": "f1109e349e332af3ea638af27635e02cfefd65066822a92c53fa70d494f30559",
+    "actual_separate_annulus_face_offsets_sha256": "dd2be2c5cc7855193043dbd39e42d8ef85392d9ab90493ee72b925dd99dd4737",
+    "actual_separate_annulus_smooth_face_sha256": "5cf4c99653bf7b21460a25273680c8992f5b25adba052ba176464ab1bd8ec3e2",
+    "actual_separate_annulus_vertex_sha256": "0a7f719aa298ceeb8b1cc728a729c0788bebefdb2e2a2c8ea8f986123b09a42e",
+    "all_existing_root_contact_surfaces_exact": true,
+    "all_original_vertices_faces_edges_and_smooth_flags_exact": true,
+    "appended_edges": 768,
+    "appended_faces": 384,
+    "appended_ring_radii_m": [
+      33.0,
+      49.0,
+      73.0,
+      88.0
+    ],
+    "appended_vertices": 384,
+    "existing_bed_mesh_and_shape_key_action_never_replaced": true,
+    "minimum_actual_candidate_boundary_margin_m": 16.42164106834166,
+    "original_corner_vertices_sha256": "85f8b3a2b622ef99b23fd6b9e01b65a684b1c76220586e1cb84ea9130fb265e6",
+    "original_edge_vertices_sha256": "f4cf37504d3bfe1fb826ccf1151d0568644b1619b09ae2521140c8e6eda29ec5",
+    "original_face_offsets_sha256": "c4bad8c171119baeab00f3c5c56862ebf471afff61d8dac8d76d7501d901f345",
+    "original_geometry": {
+      "actual_total_projected_area_m2": 1519.4454951682508,
+      "boundary_edges": 96,
+      "edges": 7872,
+      "faces": 3936,
+      "minimum_positive_projected_triangle_area_m2": 0.0008371597057945657,
+      "oriented_connected_disk_euler_characteristic": 1,
+      "vertices": 3937
+    },
+    "original_outer_height_m": -0.012000000104308128,
+    "original_outer_radius_m": 21.999999977511056,
+    "original_smooth_face_sha256": "f2ef4e3b27290e2e4b7ffa97d1e9d6fbfff517ff3111dd6d71e270839387615d",
+    "original_vertex_sha256": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7",
+    "outer_original_boundary_vertex_count": 96,
+    "scope": "Exact source-ground-only opaque continuation geometric candidate. Every original stored soil vertex, original face/corner/offset, original edge and smooth flag retained, no added local ground or overlapping cap. Only exterior same-plane rings added. Source support surfaces unchanged. Camera rays on the exterior reference plane, not actual optical or whole-landscape acceptance.",
+    "source_full_frame_ground_plane_hit_at_every_sample": true,
+    "source_original_animated_pressure_key_positions_sha256": "812a60fbb9e1d6cbfd99c8395fc649464b2793728eb3a53a43609782f4351b1f",
+    "source_original_basis_positions_sha256": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7",
+    "source_ray_samples": 7569,
+    "virtual_coincident_seam_union_geometry": {
+      "actual_total_projected_area_m2": 24311.127922692023,
+      "boundary_edges": 96,
+      "edges": 8640,
+      "faces": 4320,
+      "minimum_positive_projected_triangle_area_m2": 0.0008371597057945657,
+      "oriented_connected_disk_euler_characteristic": 1,
+      "vertices": 4321
+    },
+    "virtual_union_corner_vertices_sha256": "0f0d57bf6e9830b7ba6006a54ae1fcc980b7ce60e39c6ad36734578ff79a0bd3",
+    "virtual_union_edge_vertices_in_original_plus_appended_order_sha256": "9936aad53b51d4058679be886bdcd38d9af83ab47e77e192440bf1e1aa85d0af",
+    "virtual_union_face_offsets_sha256": "81b6bf727c25dd1d1bc3274c5f478311c8141990bfe3d129e8116ca67f5da2e2",
+    "virtual_union_smooth_face_sha256": "4819cb9cec9a1ac09d55577b2e39fa635ab3438bd49e5120fbfd58b541277a54",
+    "virtual_union_vertex_sha256": "24070eab46c32309c23f7e1eba1c5bf80ab8e086ac9b72cb68665d7002325ef7"
+  },
+  "actual_opaque_material_candidate_proposal": {
+    "actual_source_mean_soil_linear_RGB": [
+      0.335999995470047,
+      0.16450000181794167,
+      0.06199999898672104
+    ],
+    "actual_world_sky_linear_rgba": [
+      0.4399999976158142,
+      0.550000011920929,
+      0.6800000071525574,
+      1.0
+    ],
+    "distance_guard_world_radial_m": [
+      5.5,
+      13.0
+    ],
+    "distance_haze_camera_m": [
+      25.0,
+      92.0
+    ],
+    "explicit_no_transparent_surface_shader": true,
+    "far_bump_strength_at_max_mix": 0.16119,
+    "maximum_far_color_mix": 0.62,
+    "original_near_color_bump_exact_at_all_tested_r_le_5_5": true,
+    "proposed_far_opaque_tint_linear_RGBA": [
+      0.230394650620804,
+      0.28799332107861375,
+      0.356064465724958,
+      1.0
+    ],
+    "sampled_guard_values": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        0.0,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        0.0,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        0.0,
+        40.0,
+        0.0,
+        0.27
+      ],
+      [
+        0.0,
+        60.0,
+        0.0,
+        0.27
+      ],
+      [
+        0.0,
+        92.0,
+        0.0,
+        0.27
+      ],
+      [
+        0.0,
+        130.0,
+        0.0,
+        0.27
+      ],
+      [
+        2.0,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        2.0,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        2.0,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        2.0,
+        40.0,
+        0.0,
+        0.27
+      ],
+      [
+        2.0,
+        60.0,
+        0.0,
+        0.27
+      ],
+      [
+        2.0,
+        92.0,
+        0.0,
+        0.27
+      ],
+      [
+        2.0,
+        130.0,
+        0.0,
+        0.27
+      ],
+      [
+        4.0,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        4.0,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        4.0,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        4.0,
+        40.0,
+        0.0,
+        0.27
+      ],
+      [
+        4.0,
+        60.0,
+        0.0,
+        0.27
+      ],
+      [
+        4.0,
+        92.0,
+        0.0,
+        0.27
+      ],
+      [
+        4.0,
+        130.0,
+        0.0,
+        0.27
+      ],
+      [
+        5.5,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        5.5,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        5.5,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        5.5,
+        40.0,
+        0.0,
+        0.27
+      ],
+      [
+        5.5,
+        60.0,
+        0.0,
+        0.27
+      ],
+      [
+        5.5,
+        92.0,
+        0.0,
+        0.27
+      ],
+      [
+        5.5,
+        130.0,
+        0.0,
+        0.27
+      ],
+      [
+        8.0,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        8.0,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        8.0,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        8.0,
+        40.0,
+        0.020562702194086374,
+        0.2663912457649379
+      ],
+      [
+        8.0,
+        60.0,
+        0.08576477282900612,
+        0.25494828236850947
+      ],
+      [
+        8.0,
+        92.0,
+        0.16074074074074074,
+        0.24179
+      ],
+      [
+        8.0,
+        130.0,
+        0.16074074074074074,
+        0.24179
+      ],
+      [
+        13.0,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        13.0,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        13.0,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        13.0,
+        40.0,
+        0.07931327989147602,
+        0.25608051937904597
+      ],
+      [
+        13.0,
+        60.0,
+        0.3308069809118807,
+        0.21194337484996495
+      ],
+      [
+        13.0,
+        92.0,
+        0.62,
+        0.16119
+      ],
+      [
+        13.0,
+        130.0,
+        0.62,
+        0.16119
+      ],
+      [
+        22.0,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        22.0,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        22.0,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        22.0,
+        40.0,
+        0.07931327989147602,
+        0.25608051937904597
+      ],
+      [
+        22.0,
+        60.0,
+        0.3308069809118807,
+        0.21194337484996495
+      ],
+      [
+        22.0,
+        92.0,
+        0.62,
+        0.16119
+      ],
+      [
+        22.0,
+        130.0,
+        0.62,
+        0.16119
+      ],
+      [
+        40.0,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        40.0,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        40.0,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        40.0,
+        40.0,
+        0.07931327989147602,
+        0.25608051937904597
+      ],
+      [
+        40.0,
+        60.0,
+        0.3308069809118807,
+        0.21194337484996495
+      ],
+      [
+        40.0,
+        92.0,
+        0.62,
+        0.16119
+      ],
+      [
+        40.0,
+        130.0,
+        0.62,
+        0.16119
+      ],
+      [
+        90.0,
+        0.0,
+        0.0,
+        0.27
+      ],
+      [
+        90.0,
+        20.0,
+        0.0,
+        0.27
+      ],
+      [
+        90.0,
+        25.0,
+        0.0,
+        0.27
+      ],
+      [
+        90.0,
+        40.0,
+        0.07931327989147602,
+        0.25608051937904597
+      ],
+      [
+        90.0,
+        60.0,
+        0.3308069809118807,
+        0.21194337484996495
+      ],
+      [
+        90.0,
+        92.0,
+        0.62,
+        0.16119
+      ],
+      [
+        90.0,
+        130.0,
+        0.62,
+        0.16119
+      ]
+    ],
+    "scope": "Source-anchored material proposal: actual copied Principled remains the sole active surface, alpha1 and transmission0; old radial Transparent closure no longer feeds output. Existing Object coordinate noise/ramp/bump preserved, no bounding-box Generated-coordinate remapping. Only outer-distance pigment and bump attenuation. Near root material branch exact for r<=5.5m; source always opaque. Artistic distance color approximation, not actual atmospheric transport or rendered comparison.",
+    "source_linear_soil_ramp_colors": [
+      [
+        0.23800000548362732,
+        0.10599999874830246,
+        0.04100000113248825,
+        1.0
+      ],
+      [
+        0.4339999854564667,
+        0.22300000488758087,
+        0.08299999684095383,
+        1.0
+      ]
+    ],
+    "source_local_bump_strength": 0.27,
+    "source_texture_coordinates": "Texture Coordinate.Object, same existing ground object",
+    "target_surface_active": "Original copied Principled BSDF directly into Material Output Surface",
+    "target_surface_alpha": 1.0,
+    "target_surface_transmission_weight": 0.0
+  },
+  "actual_original_ground_material_graph_sha256": "4d9a07749ac8072485a868770c317022274ed2ac30664be228e6ee3db806b55a",
+  "actual_original_ground_material_links": [
+    [
+      "Texture Coordinate",
+      "Object",
+      "Vector Math",
+      "Vector"
+    ],
+    [
+      "Vector Math",
+      "Vector",
+      "Noise Texture",
+      "Vector"
+    ],
+    [
+      "Noise Texture",
+      "Fac",
+      "Color Ramp",
+      "Fac"
+    ],
+    [
+      "Color Ramp",
+      "Color",
+      "Principled BSDF",
+      "Base Color"
+    ],
+    [
+      "Vector Math",
+      "Vector",
+      "Noise Texture.001",
+      "Vector"
+    ],
+    [
+      "Noise Texture.001",
+      "Fac",
+      "Bump",
+      "Height"
+    ],
+    [
+      "Bump",
+      "Normal",
+      "Principled BSDF",
+      "Normal"
+    ],
+    [
+      "Geometry",
+      "Position",
+      "Vector Math.001",
+      "Vector"
+    ],
+    [
+      "Vector Math.001",
+      "Vector",
+      "Vector Math.002",
+      "Vector"
+    ],
+    [
+      "Vector Math.002",
+      "Value",
+      "Map Range",
+      "Value"
+    ],
+    [
+      "Map Range",
+      "Result",
+      "Mix Shader",
+      "Fac"
+    ],
+    [
+      "Transparent BSDF",
+      "BSDF",
+      "Mix Shader",
+      "Shader"
+    ],
+    [
+      "Principled BSDF",
+      "BSDF",
+      "Mix Shader",
+      "Shader_001"
+    ],
+    [
+      "Mix Shader",
+      "Shader",
+      "Material Output",
+      "Surface"
+    ]
+  ],
+  "actual_original_ground_material_nodes": {
+    "Bump": {
+      "custom1": 0,
+      "custom2": 0,
+      "external_id_bound": false,
+      "inputs": {
+        "Distance": 0.017999999225139618,
+        "Height": 1.0,
+        "Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Strength": 0.27000001072883606
+      },
+      "type": "ShaderNodeBump"
+    },
+    "Color Ramp": {
+      "color_band": [
+        {
+          "position": 0.23999999463558197,
+          "rgba": [
+            0.23800000548362732,
+            0.10599999874830246,
+            0.04100000113248825,
+            1.0
+          ]
+        },
+        {
+          "position": 0.7900000214576721,
+          "rgba": [
+            0.4339999854564667,
+            0.22300000488758087,
+            0.08299999684095383,
+            1.0
+          ]
+        }
+      ],
+      "color_interpolation_native": 0,
+      "color_mode_native": 0,
+      "custom1": 0,
+      "custom2": 0,
+      "external_id_bound": false,
+      "inputs": {
+        "Fac": 0.5
+      },
+      "type": "ShaderNodeValToRGB"
+    },
+    "Geometry": {
+      "custom1": 0,
+      "custom2": 0,
+      "external_id_bound": false,
+      "inputs": {},
+      "type": "ShaderNodeNewGeometry"
+    },
+    "Map Range": {
+      "custom1": 1,
+      "custom2": 0,
+      "external_id_bound": false,
+      "inputs": {
+        "From Max": 10.0,
+        "From Min": 4.0,
+        "From_Max_FLOAT3": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "From_Min_FLOAT3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Steps": 4.0,
+        "Steps_FLOAT3": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "To Max": 0.0,
+        "To Min": 1.0,
+        "To_Max_FLOAT3": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "To_Min_FLOAT3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Value": 1.0,
+        "Vector": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "map_range_native": {
+        "clamp": 1,
+        "data_type": 10,
+        "interpolation_type": 2
+      },
+      "type": "ShaderNodeMapRange"
+    },
+    "Material Output": {
+      "custom1": 0,
+      "custom2": 0,
+      "external_id_bound": false,
+      "inputs": {
+        "Displacement": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Surface": null,
+        "Thickness": 0.0,
+        "Volume": null
+      },
+      "type": "ShaderNodeOutputMaterial"
+    },
+    "Mix Shader": {
+      "custom1": 0,
+      "custom2": 0,
+      "external_id_bound": false,
+      "inputs": {
+        "Fac": 0.5,
+        "Shader": null,
+        "Shader_001": null
+      },
+      "type": "ShaderNodeMixShader"
+    },
+    "Noise Texture": {
+      "custom1": 0,
+      "custom2": 0,
+      "external_id_bound": false,
+      "inputs": {
+        "Detail": 4.0,
+        "Distortion": 0.0,
+        "Gain": 1.0,
+        "Lacunarity": 2.0,
+        "Offset": 0.0,
+        "Roughness": 0.5,
+        "Scale": 4.300000190734863,
+        "Vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "W": 0.0
+      },
+      "type": "ShaderNodeTexNoise"
+    },
+    "Noise Texture.001": {
+      "custom1": 0,
+      "custom2": 0,
+      "external_id_bound": false,
+      "inputs": {
+        "Detail": 2.0,
+        "Distortion": 0.0,
+        "Gain": 1.0,
+        "Lacunarity": 2.0,
+        "Offset": 0.0,
+        "Roughness": 0.5,
+        "Scale": 30.100000381469727,
+        "Vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "W": 0.0
+      },
+      "type": "ShaderNodeTexNoise"
+    },
+    "Principled BSDF": {
+      "custom1": 4,
+      "custom2": 4,
+      "external_id_bound": false,
+      "inputs": {
+        "Alpha": 1.0,
+        "Anisotropic": 0.0,
+        "Anisotropic Rotation": 0.0,
+        "Base Color": [
+          0.23800000548362732,
+          0.10599999874830246,
+          0.04100000113248825,
+          1.0
+        ],
+        "Coat IOR": 1.5,
+        "Coat Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Coat Roughness": 0.029999999329447746,
+        "Coat Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Coat Weight": 0.0,
+        "Diffuse Roughness": 0.0,
+        "Emission Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Strength": 0.0,
+        "IOR": 1.5,
+        "Metallic": 0.0,
+        "Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Roughness": 0.8600000143051147,
+        "Sheen Roughness": 0.5,
+        "Sheen Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Sheen Weight": 0.0,
+        "Specular IOR Level": 0.5,
+        "Specular Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Subsurface Anisotropy": 0.0,
+        "Subsurface IOR": 1.399999976158142,
+        "Subsurface Radius": [
+          1.0,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "Subsurface Scale": 0.05000000074505806,
+        "Subsurface Weight": 0.0,
+        "Tangent": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Thin Film IOR": 1.3300000429153442,
+        "Thin Film Thickness": 0.0,
+        "Transmission Weight": 0.0,
+        "Weight": 0.0
+      },
+      "type": "ShaderNodeBsdfPrincipled"
+    },
+    "Texture Coordinate": {
+      "custom1": 0,
+      "custom2": 0,
+      "external_id_bound": false,
+      "inputs": {},
+      "type": "ShaderNodeTexCoord"
+    },
+    "Transparent BSDF": {
+      "custom1": 0,
+      "custom2": 0,
+      "external_id_bound": false,
+      "inputs": {
+        "Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Weight": 0.0
+      },
+      "type": "ShaderNodeBsdfTransparent"
+    },
+    "Vector Math": {
+      "custom1": 2,
+      "custom2": 0,
+      "external_id_bound": false,
+      "inputs": {
+        "Scale": 1.0,
+        "Vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Vector_001": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Vector_002": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "type": "ShaderNodeVectorMath"
+    },
+    "Vector Math.001": {
+      "custom1": 2,
+      "custom2": 0,
+      "external_id_bound": false,
+      "inputs": {
+        "Scale": 1.0,
+        "Vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Vector_001": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "Vector_002": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "type": "ShaderNodeVectorMath"
+    },
+    "Vector Math.002": {
+      "custom1": 9,
+      "custom2": 0,
+      "external_id_bound": false,
+      "inputs": {
+        "Scale": 1.0,
+        "Vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Vector_001": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Vector_002": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "type": "ShaderNodeVectorMath"
+    }
+  },
+  "actual_pure_native_camera_f451_matrix_error_mixed_units": 1.4389422320348899e-08,
+  "actual_pure_native_camera_f451_ortho_error_m": 0.0,
+  "actual_selected_native_camera_pose_rows": [
+    {
+      "all_sample_rays_hit_plane_in_clip": true,
+      "any_sample_origin_below_plane": false,
+      "camera_ortho_scale_m": 1.1699999570846558,
+      "clip_end_m": 450.0,
+      "clip_start_m": 0.004000000189989805,
+      "frame_dimensions": [
+        540,
+        920
+      ],
+      "matrix_world": [
+        [
+          0.997558965767291,
+          0.011006086428689036,
+          -0.06895633313059167,
+          -1.364663004875183
+        ],
+        [
+          -0.06982914733327987,
+          0.15722975500003147,
+          -0.9850901960355393,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007190904492,
+          0.15761449741646766,
+          3.377074956893921
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "maximum_forward_plane_hit_radius_m": 5.208427364750529,
+      "minimum_origin_z_m": 2.7993870572527872,
+      "ray_direction": [
+        0.06895633313059167,
+        0.9850901960355393,
+        -0.15761449741646766
+      ],
+      "source_frame": 1
+    },
+    {
+      "all_sample_rays_hit_plane_in_clip": true,
+      "any_sample_origin_below_plane": false,
+      "camera_ortho_scale_m": 1.2452558279037498,
+      "clip_end_m": 450.0,
+      "clip_start_m": 0.004000000189989805,
+      "frame_dimensions": [
+        540,
+        920
+      ],
+      "matrix_world": [
+        [
+          0.997558965767291,
+          0.011006086428689036,
+          -0.06895633313059167,
+          -1.3586059808731077
+        ],
+        [
+          -0.06982914733327987,
+          0.15722975500003147,
+          -0.9850901960355393,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007190904492,
+          0.15761449741646766,
+          3.5205070972442636
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "maximum_forward_plane_hit_radius_m": 6.345670599687551,
+      "minimum_origin_z_m": 2.9056615843178486,
+      "ray_direction": [
+        0.06895633313059167,
+        0.9850901960355393,
+        -0.15761449741646766
+      ],
+      "source_frame": 30
+    },
+    {
+      "all_sample_rays_hit_plane_in_clip": true,
+      "any_sample_origin_below_plane": false,
+      "camera_ortho_scale_m": 3.8429100513458407,
+      "clip_end_m": 450.0,
+      "clip_start_m": 0.004000000189989805,
+      "frame_dimensions": [
+        540,
+        920
+      ],
+      "matrix_world": [
+        [
+          0.997558965767291,
+          0.011006086428689036,
+          -0.06895633313059167,
+          -1.3336509466171267
+        ],
+        [
+          -0.06982914733327987,
+          0.15722975500003147,
+          -0.9850901960355393,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007190904492,
+          0.15761449741646766,
+          4.274699687957766
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "maximum_forward_plane_hit_radius_m": 19.337054724423894,
+      "minimum_origin_z_m": 2.3772614678714463,
+      "ray_direction": [
+        0.06895633313059167,
+        0.9850901960355393,
+        -0.15761449741646766
+      ],
+      "source_frame": 175
+    },
+    {
+      "all_sample_rays_hit_plane_in_clip": true,
+      "any_sample_origin_below_plane": false,
+      "camera_ortho_scale_m": 12.390154600143402,
+      "clip_end_m": 450.0,
+      "clip_start_m": 0.004000000189989805,
+      "frame_dimensions": [
+        540,
+        920
+      ],
+      "matrix_world": [
+        [
+          0.997558965767291,
+          0.011006086428689036,
+          -0.06895633313059167,
+          -1.9726964533328997
+        ],
+        [
+          -0.06982914733327987,
+          0.15722975500003147,
+          -0.9850901960355393,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007190904492,
+          0.15761449741646766,
+          7.035023152828213
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "maximum_forward_plane_hit_radius_m": 63.805697931667034,
+      "minimum_origin_z_m": 0.9173798624636458,
+      "ray_direction": [
+        0.06895633313059167,
+        0.9850901960355393,
+        -0.15761449741646766
+      ],
+      "source_frame": 350
+    },
+    {
+      "all_sample_rays_hit_plane_in_clip": true,
+      "any_sample_origin_below_plane": false,
+      "camera_ortho_scale_m": 14.018805503845215,
+      "clip_end_m": 450.0,
+      "clip_start_m": 0.004000000189989805,
+      "frame_dimensions": [
+        540,
+        920
+      ],
+      "matrix_world": [
+        [
+          0.997558965767291,
+          0.011006086428689036,
+          -0.06895633313059167,
+          -1.8712749481201172
+        ],
+        [
+          -0.06982914733327987,
+          0.15722975500003147,
+          -0.9850901960355393,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007190904492,
+          0.15761449741646766,
+          7.267159938812256
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "maximum_forward_plane_hit_radius_m": 70.44417777288646,
+      "minimum_origin_z_m": 0.34536967894480064,
+      "ray_direction": [
+        0.06895633313059167,
+        0.9850901960355393,
+        -0.15761449741646766
+      ],
+      "source_frame": 451
+    },
+    {
+      "all_sample_rays_hit_plane_in_clip": true,
+      "any_sample_origin_below_plane": false,
+      "camera_ortho_scale_m": 13.967765808105469,
+      "clip_end_m": 450.0,
+      "clip_start_m": 0.004000000189989805,
+      "frame_dimensions": [
+        540,
+        920
+      ],
+      "matrix_world": [
+        [
+          0.997558965767291,
+          0.011006086428689036,
+          -0.06895633313059167,
+          -1.8791066408157349
+        ],
+        [
+          -0.06982914733327987,
+          0.15722975500003147,
+          -0.9850901960355393,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007190904492,
+          0.15761449741646766,
+          7.267971992492676
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "maximum_forward_plane_hit_radius_m": 70.28667378314738,
+      "minimum_origin_z_m": 0.37138260075489704,
+      "ray_direction": [
+        0.06895633313059167,
+        0.9850901960355393,
+        -0.15761449741646766
+      ],
+      "source_frame": 474
+    },
+    {
+      "all_sample_rays_hit_plane_in_clip": true,
+      "any_sample_origin_below_plane": false,
+      "camera_ortho_scale_m": 13.997512817382812,
+      "clip_end_m": 450.0,
+      "clip_start_m": 0.004000000189989805,
+      "frame_dimensions": [
+        540,
+        920
+      ],
+      "matrix_world": [
+        [
+          0.997558965767291,
+          0.011006086428689036,
+          -0.06895633313059167,
+          -1.8728611469268797
+        ],
+        [
+          -0.06982914733327987,
+          0.15722975500003147,
+          -0.9850901960355393,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007190904492,
+          0.15761449741646766,
+          7.268209457397461
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "maximum_forward_plane_hit_radius_m": 70.38292141673226,
+      "minimum_origin_z_m": 0.35693246912946197,
+      "ray_direction": [
+        0.06895633313059167,
+        0.9850901960355393,
+        -0.15761449741646766
+      ],
+      "source_frame": 534
+    },
+    {
+      "all_sample_rays_hit_plane_in_clip": true,
+      "any_sample_origin_below_plane": false,
+      "camera_ortho_scale_m": 14.021178245544434,
+      "clip_end_m": 450.0,
+      "clip_start_m": 0.004000000189989805,
+      "frame_dimensions": [
+        540,
+        920
+      ],
+      "matrix_world": [
+        [
+          0.997558965767291,
+          0.011006086428689036,
+          -0.06895633313059167,
+          -1.8702845573425293
+        ],
+        [
+          -0.06982914733327987,
+          0.15722975500003147,
+          -0.9850901960355393,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007190904492,
+          0.15761449741646766,
+          7.268326759338379
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "maximum_forward_plane_hit_radius_m": 70.45903350259368,
+      "minimum_origin_z_m": 0.34536495740349693,
+      "ray_direction": [
+        0.06895633313059167,
+        0.9850901960355393,
+        -0.15761449741646766
+      ],
+      "source_frame": 594
+    },
+    {
+      "all_sample_rays_hit_plane_in_clip": true,
+      "any_sample_origin_below_plane": false,
+      "camera_ortho_scale_m": 13.992583274841309,
+      "clip_end_m": 450.0,
+      "clip_start_m": 0.004000000189989805,
+      "frame_dimensions": [
+        540,
+        920
+      ],
+      "matrix_world": [
+        [
+          0.997558965767291,
+          0.011006086428689036,
+          -0.06895633313059167,
+          -1.8736994266510008
+        ],
+        [
+          -0.06982914733327987,
+          0.15722975500003147,
+          -0.9850901960355393,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007190904492,
+          0.15761449741646766,
+          7.268004894256592
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "maximum_forward_plane_hit_radius_m": 70.36593966589241,
+      "minimum_origin_z_m": 0.3591618693915395,
+      "ray_direction": [
+        0.06895633313059167,
+        0.9850901960355393,
+        -0.15761449741646766
+      ],
+      "source_frame": 630
+    },
+    {
+      "all_sample_rays_hit_plane_in_clip": true,
+      "any_sample_origin_below_plane": false,
+      "camera_ortho_scale_m": 13.99919319152832,
+      "clip_end_m": 450.0,
+      "clip_start_m": 0.004000000189989805,
+      "frame_dimensions": [
+        540,
+        920
+      ],
+      "matrix_world": [
+        [
+          0.997558965767291,
+          0.011006086428689036,
+          -0.06895633313059167,
+          -1.8755102157592776
+        ],
+        [
+          -0.06982914733327987,
+          0.15722975500003147,
+          -0.9850901960355393,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007190904492,
+          0.15761449741646766,
+          7.267134189605713
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "maximum_forward_plane_hit_radius_m": 70.38153865653665,
+      "minimum_origin_z_m": 0.3550275159989651,
+      "ray_direction": [
+        0.06895633313059167,
+        0.9850901960355393,
+        -0.15761449741646766
+      ],
+      "source_frame": 702
+    },
+    {
+      "all_sample_rays_hit_plane_in_clip": true,
+      "any_sample_origin_below_plane": false,
+      "camera_ortho_scale_m": 14.020251274108887,
+      "clip_end_m": 450.0,
+      "clip_start_m": 0.004000000189989805,
+      "frame_dimensions": [
+        540,
+        920
+      ],
+      "matrix_world": [
+        [
+          0.997558965767291,
+          0.011006086428689036,
+          -0.06895633313059167,
+          -1.8700454235076904
+        ],
+        [
+          -0.06982914733327987,
+          0.15722975500003147,
+          -0.9850901960355393,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007190904492,
+          0.15761449741646766,
+          7.267317295074463
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "maximum_forward_plane_hit_radius_m": 70.44977138755155,
+      "minimum_origin_z_m": 0.34481318561929974,
+      "ray_direction": [
+        0.06895633313059167,
+        0.9850901960355393,
+        -0.15761449741646766
+      ],
+      "source_frame": 738
+    },
+    {
+      "all_sample_rays_hit_plane_in_clip": true,
+      "any_sample_origin_below_plane": false,
+      "camera_ortho_scale_m": 13.985325813293457,
+      "clip_end_m": 450.0,
+      "clip_start_m": 0.004000000189989805,
+      "frame_dimensions": [
+        540,
+        920
+      ],
+      "matrix_world": [
+        [
+          0.997558965767291,
+          0.011006086428689036,
+          -0.06895633313059167,
+          -1.87503182888031
+        ],
+        [
+          -0.06982914733327987,
+          0.15722975500003147,
+          -0.9850901960355393,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007190904492,
+          0.15761449741646766,
+          7.267847537994385
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "maximum_forward_plane_hit_radius_m": 70.341837129794,
+      "minimum_origin_z_m": 0.36258788737897873,
+      "ray_direction": [
+        0.06895633313059167,
+        0.9850901960355393,
+        -0.15761449741646766
+      ],
+      "source_frame": 774
+    },
+    {
+      "all_sample_rays_hit_plane_in_clip": true,
+      "any_sample_origin_below_plane": false,
+      "camera_ortho_scale_m": 14.019713401794434,
+      "clip_end_m": 450.0,
+      "clip_start_m": 0.004000000189989805,
+      "frame_dimensions": [
+        540,
+        920
+      ],
+      "matrix_world": [
+        [
+          0.997558965767291,
+          0.011006086428689036,
+          -0.06895633313059167,
+          -1.8710025548934937
+        ],
+        [
+          -0.06982914733327987,
+          0.15722975500003147,
+          -0.9850901960355393,
+          -19.701805114746094
+        ],
+        [
+          -4.737978898106121e-10,
+          0.9875007190904492,
+          0.15761449741646766,
+          7.268200874328613
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "maximum_forward_plane_hit_radius_m": 70.45357818508799,
+      "minimum_origin_z_m": 0.3459623395221749,
+      "ray_direction": [
+        0.06895633313059167,
+        0.9850901960355393,
+        -0.15761449741646766
+      ],
+      "source_frame": 840
+    }
+  ],
+  "actual_source_actor_count": 9914,
+  "actual_source_all_840_integer_camera_profiles_sampled": true,
+  "actual_source_all_camera_ray_evaluations_sha256": "58c950cca0e2a4b9db9237b288e9c814dd83157d42a07bd15d08e89d3456a229",
+  "actual_source_below_plane_frames": [],
+  "actual_source_camera_clip_m": [
+    0.004000000189989805,
+    450.0
+  ],
+  "actual_source_camera_data_curve_sha256": "49cbb69f1ca823a354d686e5e2c1beb6e3eb481bc675e1f69f6b10705cabe191",
+  "actual_source_camera_frame_dimensions": [
+    540,
+    920
+  ],
+  "actual_source_camera_native_55_key_curves": true,
+  "actual_source_camera_object_curve_sha256": "6856ccdc6f143d4bf570957b5a177a8b02076f8bf5f79d5f11218a8e5fbe4c1d",
+  "actual_source_camera_origin_below_plane_frame_count": 0,
+  "actual_source_camera_plane_hit_failed_frame_count": 0,
+  "actual_source_failed_source_frames": [],
+  "actual_source_ground_actor": "Jacaranda V2 • seamless planted bed",
+  "actual_source_ground_corner_vertices_sha256": "85f8b3a2b622ef99b23fd6b9e01b65a684b1c76220586e1cb84ea9130fb265e6",
+  "actual_source_ground_edge_vertices_sha256": "f4cf37504d3bfe1fb826ccf1151d0568644b1619b09ae2521140c8e6eda29ec5",
+  "actual_source_ground_face_offsets_sha256": "c4bad8c171119baeab00f3c5c56862ebf471afff61d8dac8d76d7501d901f345",
+  "actual_source_ground_geometry": {
+    "actual_total_projected_area_m2": 1519.4454951682508,
+    "boundary_edges": 96,
+    "edges": 7872,
+    "faces": 3936,
+    "minimum_positive_projected_triangle_area_m2": 0.0008371597057945657,
+    "oriented_connected_disk_euler_characteristic": 1,
+    "vertices": 3937
+  },
+  "actual_source_ground_material": "Jacaranda V2 • seamless oxidized Cerrado ground",
+  "actual_source_ground_mesh": "Jacaranda V2 • continuous ground mesh",
+  "actual_source_ground_original_radius_m": 21.999999977511056,
+  "actual_source_ground_outer_plane_z_m": -0.012000000104308128,
+  "actual_source_ground_smooth_face_sha256": "f2ef4e3b27290e2e4b7ffa97d1e9d6fbfff517ff3111dd6d71e270839387615d",
+  "actual_source_ground_vertex_sha256": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7",
+  "actual_source_hidden_prior_floor_restrict_flags": {
+    "Continuous garden environment floor below local mineral soil": 5,
+    "Ground ledge with actual root contact": 5
+  },
+  "actual_source_native_relative_soil_shape_proof": {
+    "actual_all_840_original_shape_key_boundary_coordinates_unchanged": true,
+    "actual_max_native_relative_soil_relief_m": 0.00598719110712409,
+    "actual_nonzero_soil_relief_vertex_count": 454,
+    "actual_source_boundary_96_vertices_both_keys_exact": true,
+    "actual_source_boundary_positions_sha256": "75debe7314647421758d8a16d6503920a9cf4f01579622c8a50eb2d934cbd4e5",
+    "source_native_pressure_curve_5_key_handle_coordinate_sha256": "4c6c500258cc47978e1e119c0fce584d838e27bab7f6207279f042aaf11991e3",
+    "source_native_pressure_curve_all_840_values_sha256": "b96c03526b6226ea805561e3f6885dcf1a43c82032812493a38d0ff73e7c5c98",
+    "source_native_pressure_curve_key_center_values": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        175.0,
+        0.2199999988079071
+      ],
+      [
+        315.0,
+        0.6399999856948853
+      ],
+      [
+        451.0,
+        1.0
+      ],
+      [
+        840.0,
+        1.0
+      ]
+    ],
+    "source_native_pressure_weight_selected_dates": [
+      [
+        1,
+        0.0
+      ],
+      [
+        30,
+        0.0069294252467380114
+      ],
+      [
+        175,
+        0.21999999880791174
+      ],
+      [
+        315,
+        0.6399999856948922
+      ],
+      [
+        451,
+        1.0
+      ],
+      [
+        474,
+        1.0
+      ],
+      [
+        630,
+        1.0
+      ],
+      [
+        738,
+        1.0
+      ],
+      [
+        840,
+        1.0
+      ]
+    ],
+    "source_native_relative_pressure_path": "key_blocks[\"Gradual soil relief beside expanding true roots\"].value",
+    "source_native_relative_shape_key_rows": [
+      {
+        "name": "Original native planted loam",
+        "native_slider_range": [
+          0.0,
+          1.0
+        ],
+        "positions_sha256": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7",
+        "relative_to_basis": 0,
+        "vertex_count": 3937
+      },
+      {
+        "name": "Gradual soil relief beside expanding true roots",
+        "native_slider_range": [
+          0.0,
+          1.0
+        ],
+        "positions_sha256": "812a60fbb9e1d6cbfd99c8395fc649464b2793728eb3a53a43609782f4351b1f",
+        "relative_to_basis": 0,
+        "vertex_count": 3937
+      }
+    ]
+  },
+  "actual_source_profile_camera_name": "01 | Portrait from seedling through standing seasons",
+  "actual_source_v33_matched_fixed_camera_plan_sha256": "f98517f3c2ec68f1035cae77b42eec41c2dce755cbc6ffd939d61a89e567b981",
+  "actual_source_world_sky_inputs": {
+    "Color": [
+      0.4399999976158142,
+      0.550000011920929,
+      0.6800000071525574,
+      1.0
+    ],
+    "Strength": 0.6000000238418579,
+    "Weight": 0.0
+  },
+  "scope": "Actual current native source bed geometry, material node graph and original animated profile-camera stored Bezier curve audit. Candidate exterior ground-ray math is not a native render, actual camera edit or landscape acceptance.",
+  "source_author_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+  "source_identity_sha256": "e6b1ae41a5511a1fafea5f6e7497a782f92fd452719c91d265d4080e91d99a85",
+  "source_kernel_sha256": "1356b46e9c5c16e626597416cba23632ad068fe4fe7eb33a91ea9a92af449798",
+  "source_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+  "source_species": "Jacaranda cuspidifolia Mart.",
+  "source_stock_receipts": {
+    "leaf-wood": "e11b78772eca8fa5cf9123976f39f13835081a813890284ad5b38026d1beb03e"
+  }
+}

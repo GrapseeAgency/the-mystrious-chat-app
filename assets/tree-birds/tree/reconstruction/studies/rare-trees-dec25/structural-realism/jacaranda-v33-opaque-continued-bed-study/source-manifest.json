@@ -1,0 +1,177 @@
+{
+  "scope": "Actual-source-only opaque continued-ground study, provisional Jacaranda V33, separate assessment of actual Persian Silk V4.2. Current verified native originals never changed. Source audit, exact annulus geometry, copied opaque material recipe and future guard/author provided without native execution. This is scene presentation support, not tree anatomy or native optical completion.",
+  "proposed_source_directory": "structural-realism/jacaranda-v33-opaque-continued-bed-study",
+  "files": [
+    {
+      "path": "opaque_continued_bed_kernel.py",
+      "bytes": 13485,
+      "sha256": "1356b46e9c5c16e626597416cba23632ad068fe4fe7eb33a91ea9a92af449798"
+    },
+    {
+      "path": "audit_actual_bed_and_camera_rays.py",
+      "bytes": 20468,
+      "sha256": "72b7c76049735709b3a8254a69934b513cc594f91cab6cbd807c9e3e7572ff8c"
+    },
+    {
+      "path": "jacaranda-v33-actual-opaque-bed-candidate-proof.json",
+      "bytes": 44259,
+      "sha256": "b8388435440b8b2c5b025e81e127f0351c15d475e3619fd66ced60408387eac4"
+    },
+    {
+      "path": "persian-v42-actual-bed-and-camera-limit-proof.json",
+      "bytes": 37999,
+      "sha256": "a335d2461e0a060a8f72e5bd348f851541b4e73762997a301e60624a353ad1ad"
+    },
+    {
+      "path": "author_jac_v33_opaque_continued_bed_study.py",
+      "bytes": 20688,
+      "sha256": "1536f29a1e1a24c23db9a508cbe84faea3dbd1a4f4397b4f3e49f878793b6c1c"
+    },
+    {
+      "path": "author_jac_v33_opaque_continued_bed_guarded_slot.sh",
+      "bytes": 6480,
+      "sha256": "36537d21732c4269ca2e057fea5c943abcda24f4462ac8c507ca9344044b49f1"
+    }
+  ],
+  "actual_source_dependencies": {
+    "jacaranda_master": {
+      "path": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-clean-native-source/cerrado-jacaranda-native-v33-supported-gradual-decline-efficient.blend",
+      "sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369"
+    },
+    "jacaranda_author": {
+      "path": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-clean-native-source/cerrado-jacaranda-native-v33-supported-gradual-decline-efficient.author.json",
+      "sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f"
+    },
+    "jacaranda_identity": {
+      "path": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-clean-native-source/neutral-factory-ui-identity-proof.json",
+      "sha256": "e6b1ae41a5511a1fafea5f6e7497a782f92fd452719c91d265d4080e91d99a85"
+    },
+    "jacaranda_stock_leaf_wood": {
+      "path": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-clean-native-source/independent-stock-v33-leaf-wood-attempt1/native-v33-leaf-wood-reopen.json",
+      "sha256": "e11b78772eca8fa5cf9123976f39f13835081a813890284ad5b38026d1beb03e"
+    },
+    "jacaranda_exact_actual_matched_camera": {
+      "path": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-clean-native-source/actual-matched-fixed-profile-first-decline-attempt1/actual-matched-fixed-profile-plan.json",
+      "sha256": "f98517f3c2ec68f1035cae77b42eec41c2dce755cbc6ffd939d61a89e567b981"
+    },
+    "actual_prior_matched_visual_review": {
+      "path": "structural-realism/jacaranda-v33-matched-fixed-profile-source/Root-Actual-f0474-Matched-Visual-Review.json",
+      "scope": "Root actual directly viewed images, floating soil halo observed. Not used as a fake geometry/optical proof."
+    },
+    "persian_master": {
+      "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/persian-silk-tree-native-v42-supported-emergence.blend",
+      "sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57"
+    },
+    "persian_author": {
+      "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/persian-silk-tree-native-v42-supported-emergence.author.json",
+      "sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8"
+    },
+    "persian_identity": {
+      "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/neutral-factory-ui-identity-proof.json",
+      "sha256": "41fef16d6dcd3391376747aeb4378321ad3041c190cce79998bd649315c0a0f4"
+    },
+    "persian_stock_receipts": [
+      {
+        "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-emergence-attempt1/native-v42-emergence-reopen.json",
+        "sha256": "49ec0be9fb68c655cc5a3e625d2f80ee81ad363f4f008a7208d14e62d8f9e627"
+      },
+      {
+        "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-keys-attempt1/native-v42-keys-reopen.json",
+        "sha256": "7abdc320cfe54e1a4f4d264fa09c15bed2d6bc5853a934d501c79d122d03a5a2"
+      },
+      {
+        "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-season-attempt1/native-v42-season-reopen.json",
+        "sha256": "2a083f2fe5e18e204f32fe49c10c330d4defcd83efb6e20910fbc753cfb34af3"
+      },
+      {
+        "path": "persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-young-attempt1/native-v42-young-reopen.json",
+        "sha256": "e6f5b986256ef495ad3b582bda60890417b2e4293719cf83e8ceb0528801f715"
+      }
+    ],
+    "exact_sDNA_helper": {
+      "path": "neutral_factory_ui.py",
+      "sha256": "61a3504c9c7993f60575acdd2b97cc4e53561f817b9f33888d6d112e3e1c478d"
+    },
+    "future_native_guard": {
+      "path": "no_network_official_blender_432_exec.py",
+      "sha256": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd"
+    },
+    "official_stock_runtime_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4"
+  },
+  "actual_jac_native_opacity_defect": "Both actual current ground node graphs route a radial 4–10m smoothstep mask into Transparent BSDF versus original Principled soil, then into Material Output. No actual outer opaque ground in this profile. Actual f474 root directly reviewed halo. Same original object-coordinate mineral color and bump texture available.",
+  "exact_jac_source_candidate": {
+    "original_bed_vertices": 3937,
+    "original_bed_faces": 3936,
+    "original_relative_native_keys": 2,
+    "original_pressure_deformed_vertices": 454,
+    "original_native_soil_max_relief_m": 0.00598719110712409,
+    "source_pressure_key_animation_native_5_keys": [
+      [
+        1,
+        0
+      ],
+      [
+        175,
+        0.2199999988079071
+      ],
+      [
+        315,
+        0.6399999856948853
+      ],
+      [
+        451,
+        1
+      ],
+      [
+        840,
+        1
+      ]
+    ],
+    "source_both_key_exact_outer_96_sha256": "75debe7314647421758d8a16d6503920a9cf4f01579622c8a50eb2d934cbd4e5",
+    "actual_camera_source_samples": 7569,
+    "actual_source_camera_miss_frames": 0,
+    "actual_ray_hit_max_radius_m": 71.56092945154664,
+    "actual_annulus_ring_radii_m": [
+      33,
+      49,
+      73,
+      88
+    ],
+    "actual_annulus_vertices": 480,
+    "actual_annulus_faces": 384,
+    "actual_annulus_boundary_margin_m": 16.42164106834166,
+    "actual_separate_annulus_vertex_sha256": "0a7f719aa298ceeb8b1cc728a729c0788bebefdb2e2a2c8ea8f986123b09a42e",
+    "actual_separate_annulus_topology_sha256": "f1109e349e332af3ea638af27635e02cfefd65066822a92c53fa70d494f30559",
+    "candidate_method": "Original old bed mesh and relative pressure keys remain physically unchanged. New independent exterior-only mesh with exact 96 boundary coordinates common to both original native keys, no overlap or cap; virtual union connected disk Euler 1, separate annulus Euler 0. Same identity transforms/object-space soil sampling. Assign copied opaque material only via original object's per-object override; existing mesh's original material untouched. No original actor omitted, no camera or tree age/season changed.",
+    "material_proposal": {
+      "far_tint_linear_rgba": [
+        0.230394650620804,
+        0.28799332107861375,
+        0.356064465724958,
+        1
+      ],
+      "source_texture_coordinates": "Texture Coordinate.Object, same existing ground object",
+      "keep_near_color_bump_exact_by_spatial_mask_m": 5.5,
+      "ambient_distance_m": [
+        25,
+        92
+      ],
+      "far_color_mix_max": 0.62,
+      "active_surface": "Copied original opaque Principled directly to Material Output. Old radial Transparent closure retained only as unreachable original graph in copied material. Opaque original shader near roots; distant low-contrast hue/bump attenuation, artistic approximation, not physical atmospheric model."
+    }
+  },
+  "actual_persian_assessment": {
+    "same_transparent_halo_source_mat": true,
+    "actual_native_same_3937_vertex_bed_with_two_relative_pressure_keys": true,
+    "actual_source_camera_miss_frames": 498,
+    "actual_failed_contiguous_range": [
+      343,
+      840
+    ],
+    "lowest_actual_source_bottom_ray_origin_m": -1.2425056758249617,
+    "decision": "No Persian candidate geometry/material change. Opaque flat extension alone cannot cure 498 mature original dates with rays starting below the source plane. Requires separate actual visual and camera/environment judgment, don't hide roots or change original frame source without scope."
+  },
+  "exact_pure_replay": "From rare-trees-dec25 root: PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 60s python -B structural-realism/jacaranda-v33-opaque-continued-bed-study/audit_actual_bed_and_camera_rays.py . jac structural-realism/jacaranda-v33-opaque-continued-bed-study/opaque_continued_bed_kernel.py\nFor Persian substitute `silk` for `jac`. Each pure stdout must match the respective exact supplied witness; 3GiB parser cap.",
+  "future_root_native_only": "No native launch yet. Root separate reviewed author-only slot: bash structural-realism/jacaranda-v33-opaque-continued-bed-study/author_jac_v33_opaque_continued_bed_guarded_slot.sh. Actual exact inputs/current plan/proof and native no-network/autoexec 155+9s/4CPU/7GiB/512MiB guard. Fresh distinct compressed output only. If stop/failure preserve, no retry or cap change. The current 79MB compressed V33 must remain unchanged. Actual future independent native readback + same fixed-camera native f474 and early/wet/late visual required.",
+  "potential_optical_tradeoff": "An opaque continued ground changes true light/shadow bounce outside the original transparent region. Same tree vertex/action/camera/lights preserved, but no claim identical tree RGB or no seam before a genuine fixed-camera render. Exterior plane extent avoids finite disc edge for measured current Jac portrait rays. Camera-derived ray approximation independently matched actual f451 matrix/aperture; no new camera edit."
+}

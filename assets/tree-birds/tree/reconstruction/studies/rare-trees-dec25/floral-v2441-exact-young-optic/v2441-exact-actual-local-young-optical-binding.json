@@ -1,0 +1,165 @@
+{
+  "scope": "Readable exact LOCAL-only actual author/neutral+strict independently stock-reopened V244.1 f180 optical binding, one frame per separately authorized native slot. No new native launch or visual claims; source/custody pre-flight actual passed.",
+  "files": {
+    "guard_v2441_exact_whole_young_f180.py": {
+      "bytes": 18869,
+      "sha256": "ebf939ca898b558e318ef1a0b7a1b93c99f0bf03a097b2f0920d5f60b1108d72"
+    },
+    "render_v2441_whole_young_f180.py": {
+      "bytes": 14290,
+      "sha256": "10116afa83d93cc769a0f73ff87c8e65a4fd46e6168d47758d05353296b3aee4"
+    }
+  },
+  "prior_render_supervisor_exact_byte_equal": true,
+  "prior_render_supervisor_sha256": "649db8f06c4a166fa8df0a05973b42764766a2cef9fa4db80cf904f4fff9a76d",
+  "prior_render_guard": {
+    "bytes": 16087,
+    "sha256": "5a4c70b192d21af3b11df9b166a00ad8f941b909ef187db5d4ae79100b7d856f"
+  },
+  "current_native_worker_dependency": {
+    "bytes": 31880,
+    "sha256": "4707f46ded46770060eade20af693a2e2ce2f51228544a2e1488bcb34c035c90"
+  },
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "original_native_resource_limits": {
+    "cpus": 2,
+    "AS_bytes": 6442450944,
+    "per_file_bytes": 100663296,
+    "conservative_RSS_KiB": 2867200,
+    "host_floor_KiB": 4718592,
+    "initial_host_KiB": 6291456,
+    "wall_seconds": 420,
+    "network_syscalls_blocked": 21,
+    "socket_EPERM_proofs": 3,
+    "render": {
+      "width": 360,
+      "height": 640,
+      "samples": 24,
+      "denoiser": "OPENIMAGEDENOISE",
+      "CPU": true
+    }
+  },
+  "actual_local_binding": {
+    "camellia-japonica": {
+      "taxon": "Camellia japonica L.",
+      "name": "Camellia-Japonica-Winter-Rose-v2.4.4.1-Limit-Surface-Branch-Tissue-Floor.blend",
+      "nodes": 44,
+      "axes": 2608,
+      "sites": 3739,
+      "support_samples": 7255,
+      "apical": 27,
+      "substantial": 25,
+      "branches": 396,
+      "near": 663,
+      "ledger": "1575df2749e958bf2dc84999c90d06befe2e32177224c036b4d8c063f4721644",
+      "original": {
+        "bytes": 30786474,
+        "sha256": "7af66015ee21810073557a69b5a7d91904b1058b77f871ffe7201c243fddfb93"
+      },
+      "clean": {
+        "bytes": 28876126,
+        "sha256": "ad8001168de181f2e68ed6227d50794c405507fcbe7731b4107169d3f517e6ee"
+      },
+      "author": {
+        "bytes": 8063,
+        "sha256": "37fecfb4b9de04a1875dfa0d22df31ae8b945bd2b6e3f749fe76b4ccb2c1f3da"
+      },
+      "author_guard": {
+        "bytes": 12196,
+        "sha256": "c57075538cecd10109c85e549469e14818062a1c4ad80efd896a8528d492b87e"
+      },
+      "metadata": {
+        "bytes": 1869,
+        "sha256": "a6c223b679a90fd08a64b7bb96372b9d4dfe97c5f45928a37ba14170bd3ad249"
+      },
+      "reopen": {
+        "bytes": 79335,
+        "sha256": "d766dabef9e8b4c14e3895c58c64d9acec03bbad85ec55b0158463015f076fe1"
+      },
+      "reopen_guard": {
+        "bytes": 13094,
+        "sha256": "3d5defb3d732ea9ebdb2e80845d1d1617b5d78531c82bb61f6eeeb01c330155f"
+      },
+      "context_dir": "native-v241-matched-local-whole-young-f0180",
+      "context_receipt": {
+        "bytes": 2142,
+        "sha256": "cbb29aa78e6ba6434afd39b727e2b678c30623d4a97d5785f73af5b141d55b43"
+      },
+      "context_image": {
+        "bytes": 370317,
+        "sha256": "1408a0cc68e7b307edc130b69439b7e06de68ddb363c1d19c40c7416eb027e2e"
+      },
+      "permit": "ROOT_COORDINATED_FLORAL_V2441_CAMELLIA_F0180_WHOLE_YOUNG_SCOUT_ONLY",
+      "camera": "V2441 exact same f180 Camellia whole young camera",
+      "historical_matched": true
+    },
+    "rhododendron-arboreum": {
+      "taxon": "Rhododendron arboreum Sm.",
+      "name": "Rhododendron-Arboreum-Crimson-Corymb-v2.4.4.1-Limit-Surface-Branch-Tissue-Floor.blend",
+      "nodes": 100,
+      "axes": 3446,
+      "sites": 4618,
+      "support_samples": 16730,
+      "apical": 58,
+      "substantial": 53,
+      "branches": 272,
+      "near": 843,
+      "ledger": "c720abcfb011ac25169bcfa422b9ebbc33a29e6a1c8db27724ed6a1c7766abda",
+      "original": {
+        "bytes": 48599724,
+        "sha256": "dee0f5046cbed0d632a92740797d7db038a51e79cc8cea8eb1ea8e661d3f837c"
+      },
+      "clean": {
+        "bytes": 41403211,
+        "sha256": "3077b198f732429fc1384a2e3819d81f65d1a3b7ecac8bd5f9282edf3a399bae"
+      },
+      "author": {
+        "bytes": 8104,
+        "sha256": "c0db9da71b8ab9620e82d4ef71fc669a13309fec34a70d05b5aaa63ef349bf8f"
+      },
+      "author_guard": {
+        "bytes": 12208,
+        "sha256": "2489f12e492f41158f50a54d5d91b8782e0e1e5d75dcfa91a252b46acda26d31"
+      },
+      "metadata": {
+        "bytes": 1889,
+        "sha256": "d9e486d162e56ae4129dcd77daa0e08bc193165ec34da96c2c4c294dc5a62790"
+      },
+      "reopen": {
+        "bytes": 127831,
+        "sha256": "e144b2393243b2eeb969f1c085da29b211709bff2c6aea33d3489af148ce88d5"
+      },
+      "reopen_guard": {
+        "bytes": 13099,
+        "sha256": "815629fc172f6e5d93c98bc30c23618af7d442ea9997cb554c887d7d37c99ed7"
+      },
+      "context_dir": "native-v1f-scout-early-peak",
+      "context_receipt": {
+        "bytes": 697,
+        "sha256": "62e9e23ac81fdfa4e20aa490ef6978c871ed1a939cbef8948b966c835779d3cb"
+      },
+      "context_image": {
+        "bytes": 334512,
+        "sha256": "1fcd743772f941b7de669df5b9c21cea9bde5941ec378205c3ab4cb839c2485d"
+      },
+      "permit": "ROOT_COORDINATED_FLORAL_V2441_RHODODENDRON_F0180_WHOLE_YOUNG_SCOUT_ONLY",
+      "camera": "V2441 actual f180 Rhododendron whole young camera",
+      "historical_matched": false
+    }
+  },
+  "actual_local_preflight_custody_passed": {
+    "camellia-japonica": {
+      "actual_decoded_raw_bytes": 121297109
+    },
+    "rhododendron-arboreum": {
+      "actual_decoded_raw_bytes": 174047407
+    }
+  },
+  "optical_cautions": {
+    "camellia-japonica": "Exact old V241 camera signature MUST equal current camera. Same rooted live body shape and physical age; original real camera position, same 51mm sensor gate and direction, no reframe or hidden geometry. Actual render not yet run; camera and coverage remain native gates.",
+    "rhododendron-arboreum": "Whole genuine f180 current native living body/crown, same previous 51mm aim/margin fit recipe, older V1f contextual rather than matched camera or body. Prior unrelated mature native RSS stop remains held; no extra source frame."
+  },
+  "local_only": true,
+  "remote_readback_verified": false,
+  "native_launch_by_worker": false
+}

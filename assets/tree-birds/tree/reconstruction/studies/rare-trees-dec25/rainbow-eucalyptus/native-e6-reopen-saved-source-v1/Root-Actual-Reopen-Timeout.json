@@ -1,0 +1,11 @@
+{
+  "scope": "Exact existing authored E6 saved source, independent native reopen only. No render or source mutation.",
+  "actual_guard_exit_code": 124,
+  "existing_guard_timeout_s": 75,
+  "actual_native_receipt_present": false,
+  "actual_persistent_transform_pure_proof_exact": true,
+  "persistent_proof_sha256": "f6cd203ba261dd073dc0462cbaf0e4e0f9cae3132eb2ffe984eb52b4b8de33e5",
+  "actual_master_sha256": "98c7c5ba537bc327183b8c3a075ce9b50cf2c94168c73083fe80e94f58d9fe3d",
+  "native_log_sha256": "9b9aa8b9c3945b2453fe0b8a075f7387132f1a9d2361e4284900d422103a9092",
+  "decision": "Held; no identical retry or guard adjustment. Source-only computational diagnosis pending. No native verification, visual acceptance or binary remote delivery claim."
+}
