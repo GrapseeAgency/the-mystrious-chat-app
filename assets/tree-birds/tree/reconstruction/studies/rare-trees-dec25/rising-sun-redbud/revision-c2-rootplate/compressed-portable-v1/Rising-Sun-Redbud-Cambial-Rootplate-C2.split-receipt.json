@@ -1,0 +1,54 @@
+{
+  "canonicalCompactBytes": 29760102,
+  "canonicalCompactSHA256": "85c5493747c46a8d25e226f472c817892035e353c48eeb784b631b7b39f7ab21",
+  "compressionOnlyReceiptSHA256": "9a5f862e7abe8eb45e39226228044379f649e0aa4de087349a0e4a4e56ab7cc5",
+  "format": "ordered raw byte parts of one stock Blender-native seekable ZSTD file; parts themselves are NOT editable scenes",
+  "fullNativeDecodedByteEqualityToExistingNeutralRaw": true,
+  "fullPackedByteReassemblyEqualsExactExistingCompact": true,
+  "maximumPartBytes": 6291456,
+  "metadataOnlyReceiptSHA256": "cef5bd3680aebcb86654f5e7474668ee3387ad17728cb0860f4d45c5589e4477",
+  "nativeReopenAlreadyVerifiedSeparately": false,
+  "neutralDecodedBytes": 62547386,
+  "neutralDecodedSHA256": "1635d6f53bfe5959e70c788e096673175401cdc9ba437880874a4ce2127a5f3f",
+  "noFullBlendPublicationClaim": true,
+  "originalCompactNeutralRawAndPrivateMasterPreserved": true,
+  "originalPrivateNativeSHA256": "79dd64aa6644eff305a08b245cf63ee6da8c473b6ced61319555dcce14ccb914",
+  "parts": [
+    {
+      "bytes": 6291456,
+      "name": "Rising-Sun-Redbud-Cambial-Rootplate-C2.portable.blend.part01",
+      "offset": 0,
+      "order": 1,
+      "sha256": "b03861d7d8dd3d7dc9303e33713a02eaadadc1d27061d245e5802a9ad05f88f3"
+    },
+    {
+      "bytes": 6291456,
+      "name": "Rising-Sun-Redbud-Cambial-Rootplate-C2.portable.blend.part02",
+      "offset": 6291456,
+      "order": 2,
+      "sha256": "4e6c5749b6e2ac9df544145caef86c4771d4a31f32640d7766ce415efc43c797"
+    },
+    {
+      "bytes": 6291456,
+      "name": "Rising-Sun-Redbud-Cambial-Rootplate-C2.portable.blend.part03",
+      "offset": 12582912,
+      "order": 3,
+      "sha256": "4fd982aedc533de1b29797b352d78494d42ffecdf7f0dde3490b9855f1bc188a"
+    },
+    {
+      "bytes": 6291456,
+      "name": "Rising-Sun-Redbud-Cambial-Rootplate-C2.portable.blend.part04",
+      "offset": 18874368,
+      "order": 4,
+      "sha256": "e88a133f03917789c6ffddf8ed766aa7ae88468399d2a1200f46958b00f89c61"
+    },
+    {
+      "bytes": 4594278,
+      "name": "Rising-Sun-Redbud-Cambial-Rootplate-C2.portable.blend.part05",
+      "offset": 25165824,
+      "order": 5,
+      "sha256": "6a443f1e13f084cb57e1271ba2e83d42d0fd51c31c338442c6de4f81f89c0582"
+    }
+  ],
+  "sourceManifestSHA256": "a17bbb47da5ad327e7e3a9c2565af836e351f105bdde558a22f817abdfe7603b"
+}

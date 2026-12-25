@@ -1,0 +1,81 @@
+{
+  "canonicalCompactBytes": 29760102,
+  "canonicalCompactSHA256": "85c5493747c46a8d25e226f472c817892035e353c48eeb784b631b7b39f7ab21",
+  "decodedNeutralBytes": 62547386,
+  "decodedNeutralSHA256": "1635d6f53bfe5959e70c788e096673175401cdc9ba437880874a4ce2127a5f3f",
+  "files": {
+    "compressed-portable-v1/RECONSTRUCT-C2.md": {
+      "bytes": 1643,
+      "sha256": "88d4c3d54bccb342a84c7e14ba7f82396f290482ef5f75cda91684300d619d5b"
+    },
+    "compressed-portable-v1/Rising-Sun-Redbud-Cambial-Rootplate-C2.compression-only.json": {
+      "bytes": 1182,
+      "sha256": "9a5f862e7abe8eb45e39226228044379f649e0aa4de087349a0e4a4e56ab7cc5"
+    },
+    "compressed-portable-v1/Rising-Sun-Redbud-Cambial-Rootplate-C2.split-receipt.json": {
+      "bytes": 2312,
+      "sha256": "8e9b1219f86cf8af9eb75658ffbaeb427254502795338e5fcfece8d63e3cc6e9"
+    },
+    "compressed-portable-v1/parts-v1/Rising-Sun-Redbud-Cambial-Rootplate-C2.portable.blend.part01": {
+      "bytes": 6291456,
+      "sha256": "b03861d7d8dd3d7dc9303e33713a02eaadadc1d27061d245e5802a9ad05f88f3"
+    },
+    "compressed-portable-v1/parts-v1/Rising-Sun-Redbud-Cambial-Rootplate-C2.portable.blend.part02": {
+      "bytes": 6291456,
+      "sha256": "4e6c5749b6e2ac9df544145caef86c4771d4a31f32640d7766ce415efc43c797"
+    },
+    "compressed-portable-v1/parts-v1/Rising-Sun-Redbud-Cambial-Rootplate-C2.portable.blend.part03": {
+      "bytes": 6291456,
+      "sha256": "4fd982aedc533de1b29797b352d78494d42ffecdf7f0dde3490b9855f1bc188a"
+    },
+    "compressed-portable-v1/parts-v1/Rising-Sun-Redbud-Cambial-Rootplate-C2.portable.blend.part04": {
+      "bytes": 6291456,
+      "sha256": "e88a133f03917789c6ffddf8ed766aa7ae88468399d2a1200f46958b00f89c61"
+    },
+    "compressed-portable-v1/parts-v1/Rising-Sun-Redbud-Cambial-Rootplate-C2.portable.blend.part05": {
+      "bytes": 4594278,
+      "sha256": "6a443f1e13f084cb57e1271ba2e83d42d0fd51c31c338442c6de4f81f89c0582"
+    },
+    "deliver/Rising-Sun-Redbud-Cambial-Rootplate-C2.author.json": {
+      "bytes": 15577,
+      "sha256": "c7b6842e558d2b97e1265fa07732a4562dfb7be5511d74fd98849b227ecbaeef"
+    },
+    "proof/C2-AUTHOR-RUNTIME-RECEIPT-NOTE.json": {
+      "bytes": 1017,
+      "sha256": "b930c8776449ba50bba74b16f0a3cc3aca54b1fd0d292a7a40c5e082219cd014"
+    },
+    "proof/C2-NEUTRAL-REOPEN-PLAN.json": {
+      "bytes": 3861,
+      "sha256": "921fcd9e1918e9ff99676fdeda45149cbecf7314f0c3ca30378eb5012976a407"
+    },
+    "proof/pack_clean_c2.py": {
+      "bytes": 5124,
+      "sha256": "b223cbbc7c9a42ddf2a6718d67cc732eea7e2a2406e6a09c19981d49b3c36b3c"
+    },
+    "proof/probe_c2_neutral_compact.py": {
+      "bytes": 8981,
+      "sha256": "f0933ad5388c16a6661cbd858f760a455969952a16db476efe4200986dccbfc5"
+    },
+    "proof/run_c2_neutral_compact.py": {
+      "bytes": 5189,
+      "sha256": "05859378a14dfa7ba07c8606092588b43e224702e617f8f3f05b3802bc9d19ac"
+    },
+    "proof/split_exact_c2.py": {
+      "bytes": 5635,
+      "sha256": "f40712b1de6049e3db28b849db7cef89daffcc6b7b76907aa28d95cd6071a781"
+    },
+    "proof/strip_factory_browser_home_c2.py": {
+      "bytes": 6666,
+      "sha256": "38e9575571d2fd0e1aaa52c917c90a60a5113fd611536ca01b6692c916eff14c"
+    },
+    "sanitized-v1/Rising-Sun-Redbud-Cambial-Rootplate-C2.metadata-only.json": {
+      "bytes": 897,
+      "sha256": "cef5bd3680aebcb86654f5e7474668ee3387ad17728cb0860f4d45c5589e4477"
+    }
+  },
+  "nativeAuthorProduced": true,
+  "nativeReopenPerformed": false,
+  "privateLogsExcluded": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c2-rootplate/",
+  "transport": "ordered raw byte parts of exact native compact scene, direct complete .blend excluded"
+}

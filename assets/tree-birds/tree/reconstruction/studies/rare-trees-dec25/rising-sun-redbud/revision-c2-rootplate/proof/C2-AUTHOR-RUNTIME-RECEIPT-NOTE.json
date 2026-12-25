@@ -1,0 +1,13 @@
+{
+  "authorReceiptRuntimeSecondsRawValue": 47956.61,
+  "authorReceiptRuntimeValueValid": false,
+  "exactNativeSceneSHA256": "79dd64aa6644eff305a08b245cf63ee6da8c473b6ced61319555dcce14ccb914",
+  "exactPrivateOriginalBytes": 33297955,
+  "exactUnmodifiedAuthorReceiptSHA256": "c7b6842e558d2b97e1265fa07732a4562dfb7be5511d74fd98849b227ecbaeef",
+  "explanation": "In the C2 author script the top-level root corridor loop uses t0 as a local parameter and shadows the original script monotonic start. This affects only the report runtime arithmetic; actual native save, geometry and exact file identity passed. Preserve the author receipt byte-for-byte; use original guard wall time 114.302 seconds as the authoritative measured elapsed slot. No original receipt or source change.",
+  "nativeAuthorRSSPeakKiB": 475532,
+  "nativeGuardActualExit": 0,
+  "nativeGuardMeasuredWallSeconds": 114.302,
+  "privateAuthorLogSHA256": "4175d24012722d23d6d499c88f51486f33471a51f3976408233fb0b3cef3cf54",
+  "sourceAuthorSucceeded": true
+}

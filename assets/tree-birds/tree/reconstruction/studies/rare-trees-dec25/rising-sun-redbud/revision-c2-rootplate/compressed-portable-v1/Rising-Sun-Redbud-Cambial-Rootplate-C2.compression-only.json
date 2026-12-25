@@ -1,0 +1,25 @@
+{
+  "authorReceiptSHA256": "c7b6842e558d2b97e1265fa07732a4562dfb7be5511d74fd98849b227ecbaeef",
+  "compressedBytes": 29760102,
+  "compressedSHA256": "85c5493747c46a8d25e226f472c817892035e353c48eeb784b631b7b39f7ab21",
+  "encoder": "zstandard 0.25.0 level12 checksum and content size",
+  "everythingOutsideFileBrowserPathFieldByteIdentical": true,
+  "format": "Blender-native ZSTD seekable, single data frame, standard seek table descriptor 0",
+  "fullDecodedBytesEqualNeutralRaw": true,
+  "metadataOnlyReceiptSHA256": "cef5bd3680aebcb86654f5e7474668ee3387ad17728cb0860f4d45c5589e4477",
+  "nativeReopenPerformed": false,
+  "neutralRawBytes": 62547386,
+  "neutralRawSHA256": "1635d6f53bfe5959e70c788e096673175401cdc9ba437880874a4ce2127a5f3f",
+  "originalAndRawPreserved": true,
+  "originalDecodedSHA256": "27c518c3e5e59d600590e8840706819b666075025c223c4c58792706aafdb0de",
+  "originalNativeBytes": 33297955,
+  "originalNativeSHA256": "79dd64aa6644eff305a08b245cf63ee6da8c473b6ced61319555dcce14ccb914",
+  "seekRows": [
+    [
+      29760077,
+      62547386
+    ]
+  ],
+  "sourceManifestSHA256": "a17bbb47da5ad327e7e3a9c2565af836e351f105bdde558a22f817abdfe7603b",
+  "uiBytesChanged": 102
+}

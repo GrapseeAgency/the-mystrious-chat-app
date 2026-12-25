@@ -1,0 +1,78 @@
+{
+  "compressionOnlyReceiptSHA256": "9a5f862e7abe8eb45e39226228044379f649e0aa4de087349a0e4a4e56ab7cc5",
+  "decodedNeutralRawBytes": 62547386,
+  "decodedNeutralRawSHA256": "1635d6f53bfe5959e70c788e096673175401cdc9ba437880874a4ce2127a5f3f",
+  "executionClosureSHA256": "af98269911672c3d440996bd01c3cc11ad167e1489982efce8e268e8afcc6c21",
+  "fullDecodedByteEquality": true,
+  "guardSHA256": "1c8e2704fe4922e429bb1616824fac0de22fc4a5b472fc5faf38a87c81ffca7b",
+  "metadataOnlyReceiptSHA256": "cef5bd3680aebcb86654f5e7474668ee3387ad17728cb0860f4d45c5589e4477",
+  "nativeAuthorReceiptSHA256": "c7b6842e558d2b97e1265fa07732a4562dfb7be5511d74fd98849b227ecbaeef",
+  "nativeOriginalSHA256": "79dd64aa6644eff305a08b245cf63ee6da8c473b6ced61319555dcce14ccb914",
+  "nativeScope": {
+    "guard": "Exact previous 2.5GiB AS/two CPU/network-off seccomp/original file cap and time budget, nonblocking sole lane, fresh outputs. Stop actual failure.",
+    "inspect": {
+      "actualNativeAgeFrames": [
+        1,
+        18,
+        36,
+        37,
+        38,
+        58,
+        132,
+        226,
+        282
+      ],
+      "arguments": [
+        "inspect",
+        "--blender",
+        "<exact-stock-Blender>",
+        "--permit",
+        "ROOT_GRANTED_REDBUD_C2_NEUTRAL_INSPECT_OR_ONE_BEAUTY"
+      ],
+      "checks": [
+        "stock actual compact reopen, native saved99,506 vertices and93,591 polys/23 wood keys",
+        "actual Geometry Nodes evaluated face count and oriented closure/finiteness at births and ages",
+        "actual native saved C2 root camera location and39mm lens, authored source witness distinguished from pixels",
+        "self-contained exact source; no render"
+      ],
+      "timeLimitS": 165
+    },
+    "rootPlateBeauty": {
+      "actualProof": "One stock CPU Cycles OIDN16spp 360x640 RGB8 native PNG; exact IDAT and decoded raster, critical-only metadata; actual same mature wood closure. Separate root grant, no fork/retry.",
+      "arguments": [
+        "beauty",
+        "--frame",
+        "282",
+        "--shot",
+        "root",
+        "--blender",
+        "<exact-stock-Blender>",
+        "--permit",
+        "ROOT_GRANTED_REDBUD_C2_NEUTRAL_INSPECT_OR_ONE_BEAUTY"
+      ],
+      "camera": "C2 root plate close",
+      "timeLimitS": 150
+    }
+  },
+  "nativeStartedByPreflight": false,
+  "neutralCompactBytes": 29760102,
+  "neutralCompactSHA256": "85c5493747c46a8d25e226f472c817892035e353c48eeb784b631b7b39f7ab21",
+  "newPermit": "ROOT_GRANTED_REDBUD_C2_NEUTRAL_INSPECT_OR_ONE_BEAUTY",
+  "originalAndRawPreserved": true,
+  "preflight": "/usr/bin/python3 -I -B proof/run_c2_neutral_compact.py preflight",
+  "preflightPassed": true,
+  "privateLogsExcluded": true,
+  "runtimeReceiptNoteSHA256": "b930c8776449ba50bba74b16f0a3cc3aca54b1fd0d292a7a40c5e082219cd014",
+  "sourceHelperSHA256": {
+    "proof/pack_clean_c2.py": "b223cbbc7c9a42ddf2a6718d67cc732eea7e2a2406e6a09c19981d49b3c36b3c",
+    "proof/probe_c2_neutral_compact.py": "f0933ad5388c16a6661cbd858f760a455969952a16db476efe4200986dccbfc5",
+    "proof/run_c2_neutral_compact.py": "05859378a14dfa7ba07c8606092588b43e224702e617f8f3f05b3802bc9d19ac",
+    "proof/split_exact_c2.py": "f40712b1de6049e3db28b849db7cef89daffcc6b7b76907aa28d95cd6071a781",
+    "proof/strip_factory_browser_home_c2.py": "38e9575571d2fd0e1aaa52c917c90a60a5113fd611536ca01b6692c916eff14c"
+  },
+  "sourceManifestSHA256": "a17bbb47da5ad327e7e3a9c2565af836e351f105bdde558a22f817abdfe7603b",
+  "splitReceiptSHA256": "8e9b1219f86cf8af9eb75658ffbaeb427254502795338e5fcfece8d63e3cc6e9",
+  "status": "Actual C2 native author completed; exact neutral data and split reassembly verified. Independent native reopen and root plate render NOT executed; separate explicit single-lane grant required.",
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "stockNativeReopenPerformed": false
+}
