@@ -1,0 +1,48 @@
+{
+  "actualEvaluatedWood": [
+    {
+      "activeFaceEdgeCount": 173939,
+      "actualEvaluatedPolygonCount": 85404,
+      "boundaryOrNonmanifoldEdges": 0,
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 92858,
+      "expectedActiveFaceCountFromSavedFaceIntervals": 85404,
+      "finiteCoordinates": true,
+      "frame": 282,
+      "minimumNativePolygonAreaM2": 2.5944877357630958e-09,
+      "orientationErrors": 0
+    }
+  ],
+  "actualRendered": true,
+  "blender": "4.3.2",
+  "camera": "C1 root flare close",
+  "decodedNeutralRawSHA256": "62f4cbc8f00805ea89b76c47abe2eb32f28bd8771044c4fc8838695ef7d1a4d1",
+  "exactIDAT_SHA256": "5ab19210cc1c09f039f3a32c9315cf458a828da00dcf06efa030a41eb7db47ca",
+  "filteredRasterSHA256": "d2cad2a4738932aa89a4b83a1522099edb4c630fbbb0f09187686e605acbd97d",
+  "kind": "beauty",
+  "metadataOnlyReceiptSHA256": "c5e3e3665c812624fdd359e2fc6c888112d1e90265557b4a064e7251efeb6eb2",
+  "nativeGeometryOrOpticsActual": true,
+  "nativeLoaded": true,
+  "nativeRawPNG_SHA256": "3402621cee0ed9b5671600470166b20605f1d7bf8b99dc75afc7fd8b36bb62e6",
+  "pngCriticalOnlyRGB8": true,
+  "pngSHA256": "02c15c09314efcf800ef0b0357c7339a38e839b1dff522dd6a5a3352009bf16e",
+  "privateOriginalSHA256": "0b5ea84244cbde7dfb7d3df9411b4625e4d8e93fe06ad9a39261ea1b243632e4",
+  "processRSSPeakKiB": 848924,
+  "renderEngine": "Cycles CPU OIDN",
+  "renderedFrame": 282,
+  "resolution": [
+    360,
+    640
+  ],
+  "samples": 16,
+  "savedWoodPolygons": 86867,
+  "savedWoodPoseCount": 23,
+  "savedWoodVertices": 92858,
+  "selfContained": true,
+  "shot": "root",
+  "sourceBytes": 27670580,
+  "sourceSHA256": "5210907fd7784192a04bab2b36f44ae6bca265a1876a5784519144ac9424f457",
+  "sourceUnchanged": true,
+  "species": "rising-sun-redbud",
+  "wallSeconds": 38.499
+}

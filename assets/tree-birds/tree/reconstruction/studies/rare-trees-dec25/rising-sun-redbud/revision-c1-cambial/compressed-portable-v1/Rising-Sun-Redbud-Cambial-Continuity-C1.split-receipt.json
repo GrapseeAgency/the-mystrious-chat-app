@@ -1,0 +1,54 @@
+{
+  "canonicalCompactBytes": 27670580,
+  "canonicalCompactSHA256": "5210907fd7784192a04bab2b36f44ae6bca265a1876a5784519144ac9424f457",
+  "compressionOnlyReceiptSHA256": "b7b24eaabaadbb28b39abfc3a5d74d71dff60994448dd58a42aac5a888081e9d",
+  "format": "ordered raw byte parts of one stock Blender-native seekable ZSTD file; parts themselves are NOT editable scenes",
+  "fullNativeDecodedByteEqualityToExistingNeutralRaw": true,
+  "fullPackedByteReassemblyEqualsExactExistingCompact": true,
+  "maximumPartBytes": 6291456,
+  "metadataOnlyReceiptSHA256": "c5e3e3665c812624fdd359e2fc6c888112d1e90265557b4a064e7251efeb6eb2",
+  "nativeReopenAlreadyVerifiedSeparately": true,
+  "neutralDecodedBytes": 58970722,
+  "neutralDecodedSHA256": "62f4cbc8f00805ea89b76c47abe2eb32f28bd8771044c4fc8838695ef7d1a4d1",
+  "noFullBlendPublicationClaim": true,
+  "originalCompactNeutralRawAndPrivateMasterPreserved": true,
+  "originalPrivateNativeSHA256": "0b5ea84244cbde7dfb7d3df9411b4625e4d8e93fe06ad9a39261ea1b243632e4",
+  "parts": [
+    {
+      "bytes": 6291456,
+      "name": "Rising-Sun-Redbud-Cambial-Continuity-C1.portable.blend.part01",
+      "offset": 0,
+      "order": 1,
+      "sha256": "d6439418efc6fb4fade0098f2cb3074b5c85ad8ccb34b14d15a3bac1f28e9c53"
+    },
+    {
+      "bytes": 6291456,
+      "name": "Rising-Sun-Redbud-Cambial-Continuity-C1.portable.blend.part02",
+      "offset": 6291456,
+      "order": 2,
+      "sha256": "f5469f9a955702436f79429a75d43931574ee5fc2f44952185f3fee5b34e8bfb"
+    },
+    {
+      "bytes": 6291456,
+      "name": "Rising-Sun-Redbud-Cambial-Continuity-C1.portable.blend.part03",
+      "offset": 12582912,
+      "order": 3,
+      "sha256": "832a317a812147aa83868f6ddbf52616d87daf19a3867e45f85bfe7cf4855682"
+    },
+    {
+      "bytes": 6291456,
+      "name": "Rising-Sun-Redbud-Cambial-Continuity-C1.portable.blend.part04",
+      "offset": 18874368,
+      "order": 4,
+      "sha256": "d68d11fe768090cad22e50962ebbbe5d82f729659cc30de4825d802aafeabf99"
+    },
+    {
+      "bytes": 2504756,
+      "name": "Rising-Sun-Redbud-Cambial-Continuity-C1.portable.blend.part05",
+      "offset": 25165824,
+      "order": 5,
+      "sha256": "bceaaf8fefde5a5d4c58b23ad08d61fc4bd65cbc5e49746e6e7f8fa2c55b8e3a"
+    }
+  ],
+  "sourceManifestSHA256": "e7ff0485096240f97cb6ebb43f7086828335ab4447d87d9378554a99eb5fbbd5"
+}

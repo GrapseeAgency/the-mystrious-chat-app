@@ -1,0 +1,23 @@
+{
+  "bytesOutsideFieldUnchanged": true,
+  "candidateBytes": 58970722,
+  "candidateUncompressedNativeSHA256": "62f4cbc8f00805ea89b76c47abe2eb32f28bd8771044c4fc8838695ef7d1a4d1",
+  "changedByteCount": 100,
+  "changes": [
+    {
+      "afterLength": 0,
+      "beforeLength": 100,
+      "block": "FileSelectParams",
+      "field": "dir[1090]",
+      "offset": 171816,
+      "replacement": "empty, all 1090 field bytes zero; no replacement path"
+    }
+  ],
+  "nativeReopenPerformed": false,
+  "originalCloudSaveUnchanged": true,
+  "originalDecodedSHA256": "2c4e74370cb602458672dc033681b1ca7d0c3f08a18aa2a6acef80bd03967fec",
+  "scope": "Metadata-only portable derivative; requires separately coordinated native reopen before publication.",
+  "sealedOriginalBytes": 31159187,
+  "sealedOriginalSHA256": "0b5ea84244cbde7dfb7d3df9411b4625e4d8e93fe06ad9a39261ea1b243632e4",
+  "species": "rising-sun-redbud"
+}

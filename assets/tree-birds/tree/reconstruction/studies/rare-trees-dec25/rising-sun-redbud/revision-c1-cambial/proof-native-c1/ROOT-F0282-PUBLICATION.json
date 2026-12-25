@@ -1,0 +1,18 @@
+{
+  "actualNativeFrame": 282,
+  "files": {
+    "proof-native-c1/Rising-Sun-Redbud-Cambial-Continuity-C1.compact.f0282.root.json": {
+      "bytes": 1773,
+      "sha256": "b54e4a543559704859a3f8251e4d3a5c152241cccfb391379fb7ad1a0a564e5b"
+    },
+    "proof-native-c1/Rising-Sun-Redbud-Cambial-Continuity-C1.compact.f0282.root.png": {
+      "bytes": 253117,
+      "sha256": "02c15c09314efcf800ef0b0357c7339a38e839b1dff522dd6a5a3352009bf16e"
+    }
+  },
+  "nativeProofProduced": true,
+  "privateLogsExcluded": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c1-cambial/",
+  "shot": "root",
+  "sourceSHA256": "5210907fd7784192a04bab2b36f44ae6bca265a1876a5784519144ac9424f457"
+}
