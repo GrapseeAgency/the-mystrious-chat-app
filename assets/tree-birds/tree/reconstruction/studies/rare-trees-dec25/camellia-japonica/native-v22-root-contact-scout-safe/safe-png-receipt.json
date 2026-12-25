@@ -1,0 +1,32 @@
+{
+  "source_sha256": "1a289969c774acbe5a607cfafda4ee056ffc65c2bd0f3d748a2e6aae05212a2c",
+  "shot": "root-contact",
+  "source_frame": 365,
+  "exact_shot_binding_sha256": "20211694864996d3168dc959e2775660828477868539832a57199e02f276e6dc",
+  "actual_native_frame_receipt_sha256": "9ef3e8d6fefc10b7ab0f81e0151b528b1f63b7b65d51a774fd4f2c76439cde5d",
+  "actual_native_guard_receipt_sha256": "9c14bb533591722f20fc6913062eddb2b3b30a4f31243cf1e4c64997f3aedc81",
+  "raw_native_png_sha256": "8d965b6d1258bcc8301224fed656207a0a65a8a108a78683f06d9d61ca180925",
+  "safe_png_sha256": "ac558ec516ab61abc09c2356588d974b9d54745326f33efe683e8bccbfcd6750",
+  "safe_png_bytes": 397935,
+  "pixel_and_display_chunks_preserved": true,
+  "original_retained": true,
+  "png_ihdr_sha256": "5bd3f34711c1eb283d297b56512c3440ff6806960021c738edb1e010e35bf5d2",
+  "idat_sha256": "289adb81e4bf54c3bd421468425ad1551cfedca0f66b88f8ee6c25d5b58b0026",
+  "filtered_pixel_sha256": "889cf36a00ad006902c68bc0e824b973b0e248550a8c166663ab208c3505591d",
+  "filtered_pixel_bytes": 922240,
+  "removed_metadata_chunk_types": [
+    "eXIf",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt"
+  ],
+  "scope": "Actual native V2.2 PNG metadata-only derivative; no pixel art modification, no film or artist acceptance claim."
+}

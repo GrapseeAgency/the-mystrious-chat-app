@@ -1,0 +1,85 @@
+{
+  "schema": "anuxeve.rare-trees.ginkgo.v5.1.exact-cache-author-source-closure",
+  "edition": "native-v5.1",
+  "species": "Ginkgo biloba 'Autumn Gold'",
+  "folder": "autumn-gold-ginkgo-v51-cambial-crown",
+  "expected_native": "Autumn-Gold-Ginkgo-Cambial-Crown-v5.1.blend",
+  "prior_sealed_v5_source_manifest_sha256": "4b88995827abc22235fa5710730b71251a300fbaa7a1bbb3058fb6b43354c3f5",
+  "previous_v4_clean_master_sha256": "32fb53689ea155515115936ab19ac6156122c9a748dbef430824cfdd4a83fc4c",
+  "prior_v5_native_failure_receipt_sha256": "4a05b25c3e4453e79a197ca331e2f47a806ecb321bcd5c2569a39e53542f7020",
+  "exact_source_structure": {
+    "axes": 19092,
+    "vertices": 529964,
+    "faces": 572794,
+    "welded_parent_sockets": 19091,
+    "native_closed_edges_expected": 1102756,
+    "boundary_edges": 0,
+    "connected_components": 1,
+    "euler": 2,
+    "stable_leaf_records": 82374,
+    "male_reproductive_records": 754
+  },
+  "cache_requirement": {
+    "schema": "anuxeve.rare-tree.ginkgo-cambial-v5.1.exact-source-cache",
+    "actual_manifest_sha256": "required from actual verified pure source generation, not yet known",
+    "payload_members": 34,
+    "exact_shape_keys": 20,
+    "exact_camera_ages": 8,
+    "geometry_approximation": false
+  },
+  "files": {
+    "botanical_geometry.py": {
+      "bytes": 23491,
+      "sha256": "28a00283b473f557006f3e994c641035f9fd81fb9d8f79e711765611333d0dc4"
+    },
+    "botanical_presets.py": {
+      "bytes": 5832,
+      "sha256": "5e93cdef93fb6f8a27ba070d703ded6cf38a36e5465bd84d9999993d8fef4d74"
+    },
+    "botanical_nodes.py": {
+      "bytes": 8002,
+      "sha256": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937"
+    },
+    "cambial_geometry.py": {
+      "bytes": 17913,
+      "sha256": "c60c94e35358a8b8d5da2cf6ee58672907bb214e302c9bd2efac711069f3ec67"
+    },
+    "audit_cambial_geometry.py": {
+      "bytes": 4379,
+      "sha256": "2ea2115663f6a282fb6b99f8254b828d9b99eafd6ca68bb13755d9f7579840c5"
+    },
+    "cambial_v51_cache.py": {
+      "bytes": 11177,
+      "sha256": "7050555b94e1c9f8e29191c8f7b58192f812d07b1ac8fe6d5acd66089f68c64a"
+    },
+    "author_rare_tree.py": {
+      "bytes": 29444,
+      "sha256": "a1919ab9d2f48249529746ce8b5f12adf7529f24d86956ee02a7913756dbc23e"
+    },
+    "reopen_rare_tree.py": {
+      "bytes": 15554,
+      "sha256": "ef75a99357d8b895aa9d723b11d6b46a2f94684f5d8008d71a888cb70149788c"
+    },
+    "rare_tree_native_guard.py": {
+      "bytes": 19454,
+      "sha256": "93d2de174cb758be182f2f371297b57d1189a1e76e1fa7ae0ae56470635791d8"
+    },
+    "README.md": {
+      "bytes": 3380,
+      "sha256": "331b143a8efa09b5fb72489bbcc033a2bd9d5c2dbfa7ca9959cd1e1a53c529d4"
+    }
+  },
+  "author_runtime": {
+    "stock_blender_version": "4.3.2",
+    "stock_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "token": "rare-ginkgo-cambial-native-no-render-v5.1",
+    "cpu": 2,
+    "author_as_bytes": 5368709120,
+    "author_wall_seconds": 210,
+    "author_per_file_bytes": 80000000,
+    "reopen_as_bytes": 6442450944,
+    "reopen_wall_seconds": 135,
+    "peak_rss_stop_kib": 2424832
+  },
+  "verification": "Same sealed V5 source geometry and exact array/metadata format; no Blender run or actual cache receipt yet asserted by worker. No original retry or cap weakening."
+}

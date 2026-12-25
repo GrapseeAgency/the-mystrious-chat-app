@@ -1,0 +1,19 @@
+{
+  "source": "Rainbow-Eucalyptus-Native-E3.blend",
+  "bytes": 12100514,
+  "sha256": "d05c73c576903ae80d16de429464b930fe08f906a6aada6106a9bb4fbb1e2d70",
+  "parts": [
+    {
+      "path": "parts/Rainbow-Eucalyptus-Native-E3.blend.part01",
+      "bytes": 6291456,
+      "sha256": "f86cc2b9a5f99da1e5e3c09dd24100945cf653ff3859b36dcdb91b8ec38c1af3"
+    },
+    {
+      "path": "parts/Rainbow-Eucalyptus-Native-E3.blend.part02",
+      "bytes": 5809058,
+      "sha256": "4cbbad95d20071d791c1612808da2fecc8ae18a1cf5d1bf8dd5779cf10ebdc9d"
+    }
+  ],
+  "reassembled_exact": true,
+  "native_clean_reopen_pending": true
+}

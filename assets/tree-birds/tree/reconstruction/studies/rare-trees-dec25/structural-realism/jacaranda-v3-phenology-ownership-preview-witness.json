@@ -1,0 +1,253 @@
+{
+  "scope": "Read-only predicted V3 native-source organ actions from exact V2 native FCurves and reviewed V3 pure organ_scales, pair normalization and zero-hinge logic. No V3 saved/reopened or art acceptance. Provisional Jacaranda cuspidifolia reference interpretation only.",
+  "prior_native_master_sha256": "99de668b649a7b37f149dc301c6acaae73b92b2a52477fc4821f5ce01a94afa7",
+  "prior_author_sha256": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+  "reviewed_kernel_sha256": "3912406d2b2e5060c4e4bcabcfcb1d62c250b9c3e0981550eadf49f021a8c2c4",
+  "actual_read_only_preview_source_sha256": "a59f56b950e87fd1edb52f07c381e01cd8c78ac68bd0a56139803f87ffa24be1",
+  "actual_organ_count": {
+    "leaf": 6128,
+    "flower": 2644,
+    "fruit": 320
+  },
+  "actual_native_action_dates": 55,
+  "actual_paired_capsule_sites": 160,
+  "predicted_float32_visibility_hinge_count": {
+    "leaf": 24577,
+    "flower": 11061,
+    "fruit": 1036
+  },
+  "predicted_first_nonzero_dates": {
+    "leaf": 2,
+    "flower": 426,
+    "fruit": 426
+  },
+  "predicted_premature_nonzero_on_actual_original_hidden_native_wood": {
+    "leaf": {
+      "actors": 1224,
+      "frames": 9957,
+      "max_scale": 0.18296936383614174
+    },
+    "flower": {
+      "actors": 1,
+      "frames": 15,
+      "max_scale": 0.003601761284069373
+    },
+    "fruit": {
+      "actors": 3,
+      "frames": 35,
+      "max_scale": 0.1498720250450648
+    }
+  },
+  "actual_measured_preview_selected_frames": {
+    "30": {
+      "leaf": [
+        5,
+        4,
+        3.754042
+      ],
+      "flower": [
+        0,
+        0,
+        0
+      ],
+      "fruit": [
+        0,
+        0,
+        0
+      ]
+    },
+    "175": {
+      "leaf": [
+        25,
+        24,
+        21.287456
+      ],
+      "flower": [
+        0,
+        0,
+        0
+      ],
+      "fruit": [
+        0,
+        0,
+        0
+      ]
+    },
+    "425": {
+      "leaf": [
+        4215,
+        3958,
+        3132.522455
+      ],
+      "flower": [
+        0,
+        0,
+        0
+      ],
+      "fruit": [
+        0,
+        0,
+        0
+      ]
+    },
+    "446": {
+      "leaf": [
+        5539,
+        5340,
+        4286.247436
+      ],
+      "flower": [
+        14,
+        0,
+        0.094021
+      ],
+      "fruit": [
+        118,
+        118,
+        19.302361
+      ]
+    },
+    "451": {
+      "leaf": [
+        5539,
+        5362,
+        4560.94386
+      ],
+      "flower": [
+        14,
+        0,
+        0.116407
+      ],
+      "fruit": [
+        118,
+        118,
+        23.898161
+      ]
+    },
+    "474": {
+      "leaf": [
+        6077,
+        845,
+        161.30645
+      ],
+      "flower": [
+        2483,
+        2022,
+        861.954318
+      ],
+      "fruit": [
+        118,
+        118,
+        113.517169
+      ]
+    },
+    "510": {
+      "leaf": [
+        6083,
+        868,
+        179.524802
+      ],
+      "flower": [
+        2644,
+        2644,
+        2684.672291
+      ],
+      "fruit": [
+        118,
+        118,
+        92.461233
+      ]
+    },
+    "594": {
+      "leaf": [
+        6117,
+        6116,
+        5156.352883
+      ],
+      "flower": [
+        0,
+        0,
+        0
+      ],
+      "fruit": [
+        160,
+        160,
+        121.560522
+      ]
+    },
+    "666": {
+      "leaf": [
+        6117,
+        6117,
+        5699.929107
+      ],
+      "flower": [
+        0,
+        0,
+        0
+      ],
+      "fruit": [
+        160,
+        160,
+        153.613065
+      ]
+    },
+    "738": {
+      "leaf": [
+        6117,
+        6105,
+        4353.992686
+      ],
+      "flower": [
+        0,
+        0,
+        0
+      ],
+      "fruit": [
+        160,
+        160,
+        153.568893
+      ]
+    },
+    "774": {
+      "leaf": [
+        1150,
+        0,
+        19.43515
+      ],
+      "flower": [
+        1298,
+        969,
+        234.950867
+      ],
+      "fruit": [
+        160,
+        160,
+        153.568893
+      ]
+    },
+    "822": {
+      "leaf": [
+        6117,
+        6077,
+        1806.632758
+      ],
+      "flower": [
+        2644,
+        2644,
+        2366.438974
+      ],
+      "fruit": [
+        160,
+        160,
+        153.568893
+      ]
+    }
+  },
+  "selected_frame_tuple_schema": [
+    "active_nonzero_actor_count",
+    "active_count_above_scale_0.06",
+    "aggregate_local_scale"
+  ],
+  "interpretation": "Predicted first dry maturity foliage drop from f451 to f474 is ~96% aggregate scale and needs actual native motion review. Original V2 source explicitly assumes older prior-cycle capsules before first displayed adult bloom, but the depicted seed-to-adult chronology has no validated preceding crop. Distinct first-crop capsule retiming may be needed if depicting first reproductive life. Do not invent fruit/pollination or equate prediction with actual geometry. Exact V3 ownership pipeline must validate all native source dates and correct hidden-wood organs after actual structural author."
+}

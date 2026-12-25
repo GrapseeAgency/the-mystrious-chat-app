@@ -1,0 +1,121 @@
+{
+  "scope": "Read-only exact native V4 binary SDNA + mathematical native XYZ Euler scale composition witness explaining the actual failed V4.1 adult audit. No V4.2 author or native launch claimed.",
+  "source_master_sha256": "bc5db4765cee193f3cbcd136cdce977d9c70efa31a1890c18152826da1339a28",
+  "source_author_sha256": "0a3e26294e3e515e4f386295730d66b7a4dd160e7cdacc31755472db6c856dbe",
+  "failed_v41_native_author_log_sha256": "6ef7208e9ca974478d2996c69f080b0ca9abf420d487b06cb223a13ecad431f3",
+  "failed_actual_native_author_exit": 17,
+  "failed_actual_native_author_source_frame": 451,
+  "failed_actual_native_author_actor": "Bloom 0000 • axis 009 attached",
+  "failed_actual_native_author_reported_matrix_difference": 0.038555145263671875,
+  "actual_source_action_visibility_knots": [
+    {
+      "frame": 1,
+      "hide_render": true,
+      "hide_viewport": true
+    },
+    {
+      "frame": 498,
+      "hide_render": false,
+      "hide_viewport": false
+    },
+    {
+      "frame": 606,
+      "hide_render": true,
+      "hide_viewport": true
+    },
+    {
+      "frame": 810,
+      "hide_render": false,
+      "hide_viewport": false
+    }
+  ],
+  "actual_raw_saved_object_transform": {
+    "location": [
+      0.7170712947845459,
+      0.9366073608398438,
+      4.268832683563232
+    ],
+    "rotation_euler_xyz": [
+      0.0056825135834515095,
+      -0.024900786578655243,
+      2.525879383087158
+    ],
+    "scale": [
+      0.914707362651825,
+      0.914707362651825,
+      0.9188268184661865
+    ]
+  },
+  "actual_native_f451_action_transform": {
+    "location": [
+      0.7213970422744751,
+      0.9402109980583191,
+      4.268839359283447
+    ],
+    "rotation_euler_xyz": [
+      0.0056825135834515095,
+      -0.04640619084239006,
+      2.525879383087158
+    ],
+    "scale": [
+      0,
+      0,
+      0
+    ],
+    "hide_render": true,
+    "hide_viewport": true
+  },
+  "actual_native_f534_action_transform": {
+    "location": [
+      0.7161256074905396,
+      0.9362480640411377,
+      4.26898193359375
+    ],
+    "rotation_euler_xyz": [
+      0.0056825135834515095,
+      -0.013816493563354015,
+      2.525879383087158
+    ],
+    "scale": [
+      0.9571890830993652,
+      0.9571890830993652,
+      0.9571890830993652
+    ],
+    "hide_render": false,
+    "hide_viewport": false
+  },
+  "raw_saved_vs_true_f534_max_float32_matrix_component_difference": 0.038555145263671875,
+  "max_difference_zero_based_matrix_index": [
+    2,
+    2
+  ],
+  "raw_saved_vs_true_f451_max_matrix_difference": 0.9185271263122559,
+  "true_f534_vs_true_f451_max_matrix_difference": 0.9570822715759277,
+  "native_scene_tracked_actor_static_transform_check": {
+    "actors": 5183,
+    "all_actual_raw_rotation_mode_xyz": true,
+    "delta_location": [
+      0,
+      0,
+      0
+    ],
+    "delta_scale": [
+      1,
+      1,
+      1
+    ],
+    "delta_euler": [
+      0,
+      0,
+      0
+    ],
+    "delta_quaternion": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "parent_inverse_identity_count": 5183
+  },
+  "conclusion": "The exact failing f451 numeric difference is reproduced by comparing the hidden actor's raw stored stale transform with its authentic most-recent live f534 transform. Actual f451 authored native action is zero world-size with both hide flags. Do not treat cached hidden-object depsgraph matrix as the true authored pose. The correction compares native authored action matrices for every actor plus actual visible and forced hidden sentinel evaluations, without relaxing the matrix threshold or removing any actor."
+}
