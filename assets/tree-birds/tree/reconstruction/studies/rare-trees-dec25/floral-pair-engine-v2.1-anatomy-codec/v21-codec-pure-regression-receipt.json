@@ -1,0 +1,160 @@
+{
+  "scope": "V2.1 pure codec regression only; no native launch, save, render, geometry or clock change",
+  "native_launched": false,
+  "prior_failure": {
+    "private_original_log_sha256": "28f3d59caea9a74248d50d6ac86fb301c25267b9733484b10a7ffef3c2844519",
+    "private_original_log_bytes": 4961,
+    "raw_log_retained_not_copied": true,
+    "completed_native_source_stages": [
+      "metric_graph_validated",
+      "materials_ready",
+      "metric_wood_ready",
+      "connected_cambial_shape_block",
+      "connected_cambial_shape_block",
+      "connected_cambial_shape_block",
+      "connected_cambial_shape_block",
+      "connected_cambial_shape_block",
+      "connected_cambial_skin_ready",
+      "native_organ_prototypes_ready",
+      "shoot_batch",
+      "shoot_batch",
+      "shoot_batch",
+      "shoot_batch",
+      "shoot_batch",
+      "shoot_batch",
+      "shoot_batch",
+      "shoot_batch",
+      "shoot_batch",
+      "shoot_batch",
+      "all_shoot_instances_ready",
+      "vegetative_meristem_ready",
+      "metric_soil_ready",
+      "ground_grass_stones_ready",
+      "ground_litter_ready",
+      "detached_corollas_ready",
+      "native_cameras_light_ready",
+      "axial_graph_text_begin"
+    ],
+    "last_completed_stage": "axial_graph_text_begin",
+    "last_stage_elapsed_seconds": 86.337,
+    "failure": "Graph codec original per-axis single line cap exceeded after complete native geometry authoring; no save or render",
+    "native_output_created": false
+  },
+  "unchanged_geometry_clock_source_pins": {
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "vascular_skin.py": "838a3bfd54600a671b01a15f5ed1104d892f6659142099295008e58e47c4b513",
+    "native_anatomy.py": "82e5e207684d5612eaeba841cc6e3da67a00a0e1f1941c3cd7797ba100636dc2",
+    "organs.py": "379798010a235cff6ba4f3065267a575cb99ca31954b909350a7b95796a0b74d",
+    "animation_plan.py": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7",
+    "render_native.py": "c46da18d24494d7c83e615833803ce79705a202d414fc1c5258111ad9cd02f7f"
+  },
+  "author_only_revision_and_filename_changed": true,
+  "guard_only_pins_permit_and_filename_changed": true,
+  "oversized_indivisible_json_token_rejected": true,
+  "synthetic_nested_escaped_scalar_roundtrip": true,
+  "source_pins": {
+    "animation_plan.py": {
+      "bytes": 6187,
+      "sha256": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7"
+    },
+    "audit_graph_codec_v21.py": {
+      "bytes": 6971,
+      "sha256": "c3d713e71141cb36140ef25b3f52e1c2562add6d33f65ceb40df7209508a6a6e"
+    },
+    "author.py": {
+      "bytes": 38831,
+      "sha256": "836b1287048e140bafd270bd0dd51010c4479e9e2a3b1d5d982b3a45e40b5370"
+    },
+    "graph_text_codec.py": {
+      "bytes": 2882,
+      "sha256": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641"
+    },
+    "guard_native_author.py": {
+      "bytes": 10550,
+      "sha256": "83a7643a101d12b4f6675902ee5057769624b0e1f9e8c39494267d9d58116f1f"
+    },
+    "legacy_plant_graph.py": {
+      "bytes": 10733,
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    "native_anatomy.py": {
+      "bytes": 4310,
+      "sha256": "82e5e207684d5612eaeba841cc6e3da67a00a0e1f1941c3cd7797ba100636dc2"
+    },
+    "organs.py": {
+      "bytes": 18858,
+      "sha256": "379798010a235cff6ba4f3065267a575cb99ca31954b909350a7b95796a0b74d"
+    },
+    "plant_graph.py": {
+      "bytes": 8262,
+      "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    "render_native.py": {
+      "bytes": 2422,
+      "sha256": "c46da18d24494d7c83e615833803ce79705a202d414fc1c5258111ad9cd02f7f"
+    },
+    "vascular_skin.py": {
+      "bytes": 12329,
+      "sha256": "838a3bfd54600a671b01a15f5ed1104d892f6659142099295008e58e47c4b513"
+    },
+    "verify_native.py": {
+      "bytes": 9618,
+      "sha256": "b1692cef6d93670434031f0a024326906c1d5bb98f78d460a70d1f17ee3c8df1"
+    }
+  },
+  "species": [
+    {
+      "species": "rhododendron-arboreum",
+      "taxon": "Rhododendron arboreum Sm.",
+      "old_v2_line_cap_failure_reproduced": true,
+      "axis_record_length_max_chars": 6874,
+      "axes_with_previously_overlong_records": 1,
+      "overlong_axis_ids": [
+        0
+      ],
+      "polyline_points": 37994,
+      "radius_values": 37994,
+      "all_config_axis_site_fields_exact": true,
+      "all_long_axis_polyline_records_exact": true,
+      "canonical_graph_reconstructed_exact": true,
+      "compact_json_sha256": "ddc2219363b0fe61cbce54b4ae86826ce41ed7c19531713da79e6d994ee793e1",
+      "bounded_json_sha256": "d67a1a8376a8306a3401982f8b6356a8176feec30a3c4eda7a6c5e3706f91b2b",
+      "axis_count": 3446,
+      "site_count": 4618,
+      "compact_json_bytes": 4709577,
+      "bounded_json_bytes": 4717647,
+      "bounded_lines": 8070,
+      "max_line_chars": 4080,
+      "canonical_graph_sha256": "5ce95fea237ec02a7dc269b049edd6e1ea69343b347e35df4ab18a0e2ce81808",
+      "decoded_compact_equals_bounded": true,
+      "compact_json_exact_after_removing_inserted_lf": true
+    },
+    {
+      "species": "camellia-japonica",
+      "taxon": "Camellia japonica L.",
+      "old_v2_line_cap_failure_reproduced": true,
+      "axis_record_length_max_chars": 6916,
+      "axes_with_previously_overlong_records": 1,
+      "overlong_axis_ids": [
+        0
+      ],
+      "polyline_points": 28774,
+      "radius_values": 28774,
+      "all_config_axis_site_fields_exact": true,
+      "all_long_axis_polyline_records_exact": true,
+      "canonical_graph_reconstructed_exact": true,
+      "compact_json_sha256": "36ebc352dbd26ace7c58e6e7ad5028bc35b1a27ab1a723efdbc926db097fe341",
+      "bounded_json_sha256": "c8f03bab77820d956797c4c610572104f5f049c5a3f0afca19e9cd1cc965c237",
+      "axis_count": 2608,
+      "site_count": 3739,
+      "compact_json_bytes": 3657656,
+      "bounded_json_bytes": 3664009,
+      "bounded_lines": 6353,
+      "max_line_chars": 4077,
+      "canonical_graph_sha256": "1891f20fc0b5a551f116d2e916421c73f0441c692cb9f7eb74c7ddb1f41880fd",
+      "decoded_compact_equals_bounded": true,
+      "compact_json_exact_after_removing_inserted_lf": true
+    }
+  ]
+}

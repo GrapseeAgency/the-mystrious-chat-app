@@ -1,0 +1,80 @@
+{
+  "scope": "Additive V2.1 exact graph Text codec correction, actual pure source regression of both species, geometry and native caps unchanged, no native executed.",
+  "files": [
+    {
+      "file": "floral-pair-engine-v2.1-anatomy-codec/V21-CODEC-CORRECTION.md",
+      "bytes": 3743,
+      "sha256": "5dd10b8e19c0ed87c67165a102256d9a1d2b463f74f1047acd3687d4d0bdd019"
+    },
+    {
+      "file": "floral-pair-engine-v2.1-anatomy-codec/animation_plan.py",
+      "bytes": 6187,
+      "sha256": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7"
+    },
+    {
+      "file": "floral-pair-engine-v2.1-anatomy-codec/audit_graph_codec_v21.py",
+      "bytes": 6971,
+      "sha256": "c3d713e71141cb36140ef25b3f52e1c2562add6d33f65ceb40df7209508a6a6e"
+    },
+    {
+      "file": "floral-pair-engine-v2.1-anatomy-codec/author.py",
+      "bytes": 38831,
+      "sha256": "836b1287048e140bafd270bd0dd51010c4479e9e2a3b1d5d982b3a45e40b5370"
+    },
+    {
+      "file": "floral-pair-engine-v2.1-anatomy-codec/graph_text_codec.py",
+      "bytes": 2882,
+      "sha256": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641"
+    },
+    {
+      "file": "floral-pair-engine-v2.1-anatomy-codec/guard_native_author.py",
+      "bytes": 10550,
+      "sha256": "83a7643a101d12b4f6675902ee5057769624b0e1f9e8c39494267d9d58116f1f"
+    },
+    {
+      "file": "floral-pair-engine-v2.1-anatomy-codec/legacy_plant_graph.py",
+      "bytes": 10733,
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    {
+      "file": "floral-pair-engine-v2.1-anatomy-codec/native_anatomy.py",
+      "bytes": 4310,
+      "sha256": "82e5e207684d5612eaeba841cc6e3da67a00a0e1f1941c3cd7797ba100636dc2"
+    },
+    {
+      "file": "floral-pair-engine-v2.1-anatomy-codec/neutralize_factory_dir_v21.py",
+      "bytes": 5745,
+      "sha256": "fd98efda0a4493124f0f83c44034d0e1f2d13d3afb3634dc5c0c8694e20f1200"
+    },
+    {
+      "file": "floral-pair-engine-v2.1-anatomy-codec/organs.py",
+      "bytes": 18858,
+      "sha256": "379798010a235cff6ba4f3065267a575cb99ca31954b909350a7b95796a0b74d"
+    },
+    {
+      "file": "floral-pair-engine-v2.1-anatomy-codec/plant_graph.py",
+      "bytes": 8262,
+      "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    {
+      "file": "floral-pair-engine-v2.1-anatomy-codec/render_native.py",
+      "bytes": 2422,
+      "sha256": "c46da18d24494d7c83e615833803ce79705a202d414fc1c5258111ad9cd02f7f"
+    },
+    {
+      "file": "floral-pair-engine-v2.1-anatomy-codec/v21-codec-pure-regression-receipt.json",
+      "bytes": 6257,
+      "sha256": "65650917400cdce9d296d5a08b1abb47e95b40eadef100a9fe7c213fb3b1541f"
+    },
+    {
+      "file": "floral-pair-engine-v2.1-anatomy-codec/vascular_skin.py",
+      "bytes": 12329,
+      "sha256": "838a3bfd54600a671b01a15f5ed1104d892f6659142099295008e58e47c4b513"
+    },
+    {
+      "file": "floral-pair-engine-v2.1-anatomy-codec/verify_native.py",
+      "bytes": 9618,
+      "sha256": "b1692cef6d93670434031f0a024326906c1d5bb98f78d460a70d1f17ee3c8df1"
+    }
+  ]
+}
