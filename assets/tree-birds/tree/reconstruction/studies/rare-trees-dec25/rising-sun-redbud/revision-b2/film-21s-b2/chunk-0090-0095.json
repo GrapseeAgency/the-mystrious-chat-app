@@ -1,0 +1,136 @@
+{
+  "artAcceptanceSHA256": "25cce3ff5c06085e8fbc1823c86f5f44386f5671b9eac251f87eceae302311f5",
+  "decodedCleanSHA256": "ffcaf1b3c751abfad11319846a88fdf06665dad305ce97777debe9b890f15ac3",
+  "processRSSPeakKiB": 807256,
+  "role": "accepted-film-sample",
+  "samples": [
+    {
+      "actualNativeRender": true,
+      "artAcceptanceSHA256": "25cce3ff5c06085e8fbc1823c86f5f44386f5671b9eac251f87eceae302311f5",
+      "decodedCleanSHA256": "ffcaf1b3c751abfad11319846a88fdf06665dad305ce97777debe9b890f15ac3",
+      "exactIDAT_SHA256": "b21e574f23ab6c5c0572a66a14b30f2d1adb9237d46eda525fdebc3d9d848fc7",
+      "filteredRasterSHA256": "2813a3a7120287fc12e1c559bc4beb21054441ce5fe1552b6c6b58a16bc888ca",
+      "index": 90,
+      "rawNativePNG_SHA256": "032166212f59bb104f8f0fd78d81b4e982d5c69444b0e222b7d57b34925a6ada",
+      "renderSeconds": 14.824,
+      "renderer": "Cycles CPU OIDN",
+      "resolution": [
+        360,
+        640
+      ],
+      "role": "accepted-film-sample",
+      "samples": 16,
+      "sanitizedPNG_SHA256": "0c7499fa2ea803a2c687c6021c360bf8cd6927b6569058f0c1f67514ec633e2f",
+      "sourceFrame": 181,
+      "sourceSHA256": "5e9427f31676ac796670911e879bd733b7edb346e38193d005ec377da19fc708",
+      "springAcceptedScoutSHA256": "7e6b75f33dbb1fedc5737a691df40599d1216ac8335c4ae087bc163261be315c"
+    },
+    {
+      "actualNativeRender": true,
+      "artAcceptanceSHA256": "25cce3ff5c06085e8fbc1823c86f5f44386f5671b9eac251f87eceae302311f5",
+      "decodedCleanSHA256": "ffcaf1b3c751abfad11319846a88fdf06665dad305ce97777debe9b890f15ac3",
+      "exactIDAT_SHA256": "dcf17b71ddcdda0e58fb0359366acceeaaa2bd85830f3af708c99e6efb676fae",
+      "filteredRasterSHA256": "05f452575711c2aac8813c16894ec3065700a3dd7613aac0ac375b4bd390d5b3",
+      "index": 91,
+      "rawNativePNG_SHA256": "93d890aeafaa5c0205f54e815c6e28b0bcd283ff06321587762e85f1c79846c5",
+      "renderSeconds": 14.077,
+      "renderer": "Cycles CPU OIDN",
+      "resolution": [
+        360,
+        640
+      ],
+      "role": "accepted-film-sample",
+      "samples": 16,
+      "sanitizedPNG_SHA256": "44bec92da9683c54272009d5c8b9d24a07c937d1acbc686c7e143b3200121e3e",
+      "sourceFrame": 183,
+      "sourceSHA256": "5e9427f31676ac796670911e879bd733b7edb346e38193d005ec377da19fc708",
+      "springAcceptedScoutSHA256": "7e6b75f33dbb1fedc5737a691df40599d1216ac8335c4ae087bc163261be315c"
+    },
+    {
+      "actualNativeRender": true,
+      "artAcceptanceSHA256": "25cce3ff5c06085e8fbc1823c86f5f44386f5671b9eac251f87eceae302311f5",
+      "decodedCleanSHA256": "ffcaf1b3c751abfad11319846a88fdf06665dad305ce97777debe9b890f15ac3",
+      "exactIDAT_SHA256": "7c045d13df27cdd2fd1e5dd509646c9d64fe644cb903cd83a630681d378ad088",
+      "filteredRasterSHA256": "91743682a567020842b1ccf0b0a8b60393e3a830fa2009c85cb4167e10cc0e98",
+      "index": 92,
+      "rawNativePNG_SHA256": "38f38988dd4cbe4c64532fe9ddfd5787ff053c7c0f2e4e190c0460d340bc909f",
+      "renderSeconds": 13.626,
+      "renderer": "Cycles CPU OIDN",
+      "resolution": [
+        360,
+        640
+      ],
+      "role": "accepted-film-sample",
+      "samples": 16,
+      "sanitizedPNG_SHA256": "268d97d009ff0ee321f4a81a5c25c662a141b4c467d308400231c0de3339a812",
+      "sourceFrame": 185,
+      "sourceSHA256": "5e9427f31676ac796670911e879bd733b7edb346e38193d005ec377da19fc708",
+      "springAcceptedScoutSHA256": "7e6b75f33dbb1fedc5737a691df40599d1216ac8335c4ae087bc163261be315c"
+    },
+    {
+      "actualNativeRender": true,
+      "artAcceptanceSHA256": "25cce3ff5c06085e8fbc1823c86f5f44386f5671b9eac251f87eceae302311f5",
+      "decodedCleanSHA256": "ffcaf1b3c751abfad11319846a88fdf06665dad305ce97777debe9b890f15ac3",
+      "exactIDAT_SHA256": "e31f304b8ba556053e7270d1a0fd7b1ff4ef291d22052bd11e18ecb2401af6d7",
+      "filteredRasterSHA256": "74eea7d4045d9d0e1ec9f9cdd1a7b24b7558e35b34a60423652e1e4f3768f815",
+      "index": 93,
+      "rawNativePNG_SHA256": "42b0bb22fb43468d6b7a8f81f8bf2405aaeb4e4f0624ed33e78b63f4804e2cd7",
+      "renderSeconds": 13.828,
+      "renderer": "Cycles CPU OIDN",
+      "resolution": [
+        360,
+        640
+      ],
+      "role": "accepted-film-sample",
+      "samples": 16,
+      "sanitizedPNG_SHA256": "5f53d6a9a2190cc565832e5a8353bb978c93e2bacde45ea7661c4a6d0cf1cf85",
+      "sourceFrame": 187,
+      "sourceSHA256": "5e9427f31676ac796670911e879bd733b7edb346e38193d005ec377da19fc708",
+      "springAcceptedScoutSHA256": "7e6b75f33dbb1fedc5737a691df40599d1216ac8335c4ae087bc163261be315c"
+    },
+    {
+      "actualNativeRender": true,
+      "artAcceptanceSHA256": "25cce3ff5c06085e8fbc1823c86f5f44386f5671b9eac251f87eceae302311f5",
+      "decodedCleanSHA256": "ffcaf1b3c751abfad11319846a88fdf06665dad305ce97777debe9b890f15ac3",
+      "exactIDAT_SHA256": "8cf7f0902ff89f541526d74d2e6433d2796be5c5c25b00fc6cc24434e965b25b",
+      "filteredRasterSHA256": "093d21de1c2ac89c89af10cd52410d5cb62af221fd0b1295cfe498b5c886dfb9",
+      "index": 94,
+      "rawNativePNG_SHA256": "d3b22d27e1e4a1712d7516bf1d01f08c2845b635acd662a1e8f09018cdf3bfcf",
+      "renderSeconds": 13.441,
+      "renderer": "Cycles CPU OIDN",
+      "resolution": [
+        360,
+        640
+      ],
+      "role": "accepted-film-sample",
+      "samples": 16,
+      "sanitizedPNG_SHA256": "696c1d772184a619b7392815543832f7841f8cd22093939a570373d2222e2102",
+      "sourceFrame": 189,
+      "sourceSHA256": "5e9427f31676ac796670911e879bd733b7edb346e38193d005ec377da19fc708",
+      "springAcceptedScoutSHA256": "7e6b75f33dbb1fedc5737a691df40599d1216ac8335c4ae087bc163261be315c"
+    },
+    {
+      "actualNativeRender": true,
+      "artAcceptanceSHA256": "25cce3ff5c06085e8fbc1823c86f5f44386f5671b9eac251f87eceae302311f5",
+      "decodedCleanSHA256": "ffcaf1b3c751abfad11319846a88fdf06665dad305ce97777debe9b890f15ac3",
+      "exactIDAT_SHA256": "9fded00c9ccb95fbc0d5a4237dfebc4b8e6f7af2805498bc936cda723465b48a",
+      "filteredRasterSHA256": "d911d0794f6624fde3932421f61819e2c8ff29a59bb003c1fdb6232e7b1395b0",
+      "index": 95,
+      "rawNativePNG_SHA256": "799d9c00fe3df49317f644d0ce06915e76be81fe5e5b50c2969f17eafea779af",
+      "renderSeconds": 13.819,
+      "renderer": "Cycles CPU OIDN",
+      "resolution": [
+        360,
+        640
+      ],
+      "role": "accepted-film-sample",
+      "samples": 16,
+      "sanitizedPNG_SHA256": "248ecf80d24a51fb1c28d6ca0b144bad6ae133f51736f18d1001bf87e763ad5f",
+      "sourceFrame": 191,
+      "sourceSHA256": "5e9427f31676ac796670911e879bd733b7edb346e38193d005ec377da19fc708",
+      "springAcceptedScoutSHA256": "7e6b75f33dbb1fedc5737a691df40599d1216ac8335c4ae087bc163261be315c"
+    }
+  ],
+  "sourceSHA256": "5e9427f31676ac796670911e879bd733b7edb346e38193d005ec377da19fc708",
+  "wallSeconds": 83.764
+}
