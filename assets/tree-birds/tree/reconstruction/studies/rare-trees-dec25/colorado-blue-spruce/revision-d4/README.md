@@ -1,0 +1,3 @@
+# colorado-blue-spruce revision-d4: persistent living wood
+
+Additive source-only candidate from exact d54b7345dada324546cea4213ed2e94fd6e9fb59ee6414b026aa059627b79fa1. Older source, native masters, and all film evidence untouched. Morphology only; no native run or photoreal claim. Preserved distal organs/storage, stable parent IDs and local support clocks. Spruce changes only leader increment lengths. Eucalyptus green/blue/purple/orange/maroon bark fields renew locally; original reproductive and evergreen crown retained. Require separate guarded native author and independent reopen; a clear close root, collar and trunk surface review is mandatory.

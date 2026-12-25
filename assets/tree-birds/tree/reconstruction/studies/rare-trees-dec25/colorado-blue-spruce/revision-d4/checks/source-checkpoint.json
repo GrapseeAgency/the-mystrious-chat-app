@@ -1,0 +1,58 @@
+{
+  "parent_source_sha": "d54b7345dada324546cea4213ed2e94fd6e9fb59ee6414b026aa059627b79fa1",
+  "paths": [
+    {
+      "bytes": 656,
+      "path": "README.md",
+      "sha256": "efe7e7ceaf11e87fbebdf13de2247c16ebf24f3c304e7d20715e42fb9119fefd"
+    },
+    {
+      "bytes": 8693,
+      "path": "Source/architecture.py",
+      "sha256": "9e590678bc08080df8e091815fd2c449da88d8dbcc73f19e3d88dc0f7669d1ac"
+    },
+    {
+      "bytes": 43990,
+      "path": "Source/build_tree.py",
+      "sha256": "0d2d536d0ffad5e580ab9748f0ac2f06573a1040ce2de51d33aaefe1fac2facc"
+    },
+    {
+      "bytes": 17480,
+      "path": "Source/continuity_wood.py",
+      "sha256": "f17d1a52f3c96bb1a6e37e8a888e548ccbd3f325819940214d3c3e9e4b14cd1b"
+    },
+    {
+      "bytes": 7463,
+      "path": "Source/crown_modules.py",
+      "sha256": "36d5b275e19472d3f967622fbc037621898295ac797c266174e6e0549e736cbb"
+    },
+    {
+      "bytes": 9926,
+      "path": "Source/reopen_native.py",
+      "sha256": "6434d8fc98b157a5b12d43d609272c515d8b24c13fee809258ebdff7961bba71"
+    },
+    {
+      "bytes": 8613,
+      "path": "Source/verify_continuity.py",
+      "sha256": "b40ad54bfd7d6890b384b9b5e8f875c47577928fd3024d35108b640cf8b159d5"
+    },
+    {
+      "bytes": 1668,
+      "path": "checks/close-review-plan.json",
+      "sha256": "d57830e48d8d8258b7b0c8fbdecb01076479363b4dbfba13cd90b4b770cdd620"
+    },
+    {
+      "bytes": 5494,
+      "path": "checks/structural-source-proof.json",
+      "sha256": "d46a2d4298f3543e3b4c819dc9158549a4eacd51195e5f4134b353fd05c4e4b3"
+    },
+    {
+      "bytes": 2012248,
+      "path": "checks/wood-genome-final.json",
+      "sha256": "9541ef6adfeab23e9febe73271ad7a84164a3701b0281a6238524324890b28f3"
+    }
+  ],
+  "phase": "revision-d4",
+  "scope": "structural realism source-only candidate",
+  "species": "colorado-blue-spruce"
+}

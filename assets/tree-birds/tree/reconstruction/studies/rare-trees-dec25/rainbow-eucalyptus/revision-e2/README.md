@@ -1,0 +1,3 @@
+# rainbow-eucalyptus revision-e2: persistent living wood
+
+Additive source-only candidate from exact 7ab71563297730685eea71cb7ab799a18dc016ddb1393dc3fbcc1cd5de16d0f4. Older source, native masters, and all film evidence untouched. Morphology only; no native run or photoreal claim. Preserved distal organs/storage, stable parent IDs and local support clocks. Spruce changes only leader increment lengths. Eucalyptus green/blue/purple/orange/maroon bark fields renew locally; original reproductive and evergreen crown retained. Require separate guarded native author and independent reopen; a clear close root, collar and trunk surface review is mandatory.
