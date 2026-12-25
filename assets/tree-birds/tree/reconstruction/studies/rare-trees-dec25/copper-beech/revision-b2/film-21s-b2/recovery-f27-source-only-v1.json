@@ -1,0 +1,115 @@
+{
+  "artAcceptanceSHA256": "d420eb6baf53b2d6d0d3830c7caae24f3d9d42afff728b9a7dddade0f6fe901f",
+  "decodedCleanSHA256": "d995ba59d9bd5a25776a71100bdf1be6298869d2af927ef127b4c323dbef40fa",
+  "failure": {
+    "attemptedMissingIndex": 13,
+    "attemptedMissingSourceFrame": 27,
+    "completedNativeIndex": 12,
+    "completedSourceFrame": 25,
+    "crashStackDisposition": "Normal unchanged guard TemporaryDirectory cleanup; no retained backtrace.",
+    "failedChunk": [
+      12,
+      17
+    ],
+    "hostAvailableBeforeBytes": 9653534720,
+    "lastObservedStage": "Updating Geometry BVH Backdrop actual deciduous foliage prototype 3 19/19 | Building BVH",
+    "memoryConclusion": "No timeout or OOM evidence; resident peak not available for failed run; specific native allocator/BVH cause unproven.",
+    "nativeChunkReceiptExists": false,
+    "nativeExit": -11,
+    "outerExit": 245,
+    "privateLogSHA256": "939009767a14c84ec6697214d7b278435f6bc5fc58879fc992c0d9e2fca0b08c",
+    "retainedCrashStack": false,
+    "unattemptedIndices": [
+      14,
+      15,
+      16,
+      17
+    ],
+    "wallSeconds": 25.814
+  },
+  "nativeBinarySHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "preservedCompletedSample12": {
+    "actualNativeRender": true,
+    "pngBytes": 317705,
+    "pngSHA256": "ab5c62e101e668facb10d5fa81d656d0e3b25aeb1bc2bea2088d1c448f59296e",
+    "receiptBytes": 1003,
+    "receiptSHA256": "5ec23b6a400a4e43501551944c9f7217843d22f5de956e10e4abb8e66f88c1e4",
+    "renderSeconds": 22.363
+  },
+  "recoveryProposal": {
+    "guardChange": false,
+    "ifFailed": "Hold and preserve. New source/native diagnosis or distinct edition/provenance requires review. Do not hide backdrop geometry, change render settings/caps, use placeholders or silently rerender.",
+    "ifSuccessful": "Fresh serial count=1 guarded invocations for other unattempted indices 14 through 335, skipping234, in parent-coordinated blocks. Seal each exact frame. Never repeat12 or234.",
+    "runnerChange": false,
+    "sameExactEditableAndOptics": true,
+    "scopeOneShot": {
+      "addressLimitBytes": 2684354560,
+      "count": 1,
+      "cpuCount": 2,
+      "newLog": "chunk-0013-0013.log",
+      "newReceipt": "chunk-0013-0013.json",
+      "permit": "ROOT_GRANTED_COPPER_B2_FILM_CHUNK",
+      "sourceFrame": 27,
+      "start": 13,
+      "wallBudgetSeconds": 110
+    },
+    "status": "PROPOSED ONLY; NO RETRY OR NATIVE LAUNCH; NEW PARENT AUTHORIZATION REQUIRED",
+    "why": "Fresh stock Blender process isolates the attempted frame from preceding f25 renderer state; the original reviewed guard already permits count=1. No mesh or renderer changes. Explicit authorization is required for attempted index13."
+  },
+  "schema": "copper-native-f27-source-only-diagnosis-v1",
+  "sourceOnlyFindings": {
+    "allVisibleCoordinatesAndScalesFiniteAndPositive": true,
+    "backdropMeshes": "Three static shared foliage prototypes, no keyed geometry or animation; successfully built in prior frames through f25.",
+    "failureHypothesis": "Second native render in one process, possible render-state or allocator/BVH transient; source evidence does not establish exact defect.",
+    "frames": [
+      23,
+      25,
+      27,
+      29
+    ],
+    "maxScales": [
+      0.58,
+      0.6206513664591606,
+      0.63,
+      0.63
+    ],
+    "minScales": [
+      0.48,
+      0.48,
+      0.48,
+      0.48
+    ],
+    "pureModelAxes": 5023,
+    "pureModelStations": 54471,
+    "stemReach": [
+      0.05478228228228228,
+      0.058811311311311315,
+      0.06284034034034035,
+      0.06686936936936937
+    ],
+    "visibleAxisNames": [
+      "stem",
+      "root/00",
+      "root/01",
+      "root/02",
+      "root/03",
+      "root/04",
+      "root/05"
+    ],
+    "visibleNurseryLeavesPerFrame": [
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "sourcePins": {
+    "film-source-21s-b2/FILM-PINS.json": "b8e240dd4686a5932549d4b5cab52fa6554c72b36e1da815536ece41903afa03",
+    "film-source-21s-b2/render_native_film.py": "d28fd48c961b9462fa8999ded99e3daa5502e1157b8414423855dcb30d5a6cd9",
+    "film-source-21s-b2/run_native_film.py": "ec0e2ac863a4c4893e4c3291b917ad2206a392631cd69ce68977903d75acbd2c",
+    "src/bounded_native_entry.py": "d2a65831434c354ac143d7b9304fd66874989e0b1ca6a8b3d2254dbe628af907",
+    "src/build_species.py": "4fa91ee10b0d2ce33e5cd836bad7011e6020352ad485191743aef98180112b42",
+    "src/plant_model.py": "01333dfa4e5ffe56e550bde3336a67ab5b7bdf306def86b012ac7c88a086191f"
+  },
+  "sourceSHA256": "088c94255c441d4d52ece252ae30002aad4af42e3f09fe3beefe7e365925f893"
+}
