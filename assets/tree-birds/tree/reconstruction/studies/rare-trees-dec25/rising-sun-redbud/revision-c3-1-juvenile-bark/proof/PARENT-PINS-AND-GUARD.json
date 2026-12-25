@@ -1,0 +1,26 @@
+{
+  "actualParentJuvenileOpticsSourceSHA256": "7ab6fbf9d34029141a2840a5dab6d02f72cdcb33825a9e6ff1703904563b0213",
+  "allParentSourceMembersExact": true,
+  "existingBarkAndAllDonorFunctionsByteIdentical": true,
+  "nativeExecuted": false,
+  "newExecutionClosureSHA256": "aee336291deebc5714db8dd7b27379b8125cb0a4c2f9fbcc71be5ed92724ba69",
+  "newNativeGuardSHA256": "8286bd59d37b5c89cdd8592045ad80d5287be96b19427dbb82d53912142fb40d",
+  "parentNativeGuardSHA256": "14fe89825b3fa4453e38ef6af5f4695299b20c0d3201ad8b7c3de96a1a63d2a7",
+  "parentSourceManifestSHA256": "a9d25933a3fdddec2d7bb473d3d15e9d8a53b36970225f1783fb42d91af4ac4c",
+  "pinAllChangeOnlyMandatoryBarkSourceModule": true,
+  "referenceScope": "Original source visual limitation: actual old material index by axis level; pure source optics early stem scale; no actual juvenile rendered pixel claim.",
+  "sourceOnly": true,
+  "unchangedGuardExecutionFunctions": {
+    "digest": "4b01dbdc62e57522d32d46c8b4d50af96c23eb6747cbf15e33c92edf769a6150",
+    "environment": "d8c2b1503e1f8237ea5c662e0d8f2bad1ddf22548a75bfd6faf7a0808ac55567",
+    "require": "311698d32aea8c5b2bd9b2bb7b5509d92f90c1e372f1d31955f31767815f6554",
+    "run": "a4a24b4084c05be53d0c9c8586aa3a0d8cf97bcd0e79240c5c36c90a62875808"
+  },
+  "unchangedSourcePaths": {
+    "src/botanical_primitives.py": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6",
+    "src/cambial_wood.py": "b2381089c30499248aca619eb2ae8bd37dee7ed32ea9b85bfc78195e868e006a",
+    "src/offline_blender_child.py": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7",
+    "src/plant_model.py": "d487e2e58053e37166bf9c7dee1c6072b73f62cc19c418589537365eea59f123",
+    "src/verify_cambial.py": "510fb26a103c6bc57530c293554189a4d072d71a1f4ff042e67c454ef2daa500"
+  }
+}

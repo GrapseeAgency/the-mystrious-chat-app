@@ -1,0 +1,43 @@
+{
+  "blender_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "exact_source_cache_manifest_sha256": "2888154105dbeaa30751b839f484ecbfc9187ae308399b39dd5234c9cd095481",
+  "guards": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "author",
+  "native_wall_seconds": 30.872,
+  "outputs": {
+    "Autumn-Gold-Ginkgo-Cambial-Crown-v5.1.author.json": {
+      "bytes": 15483,
+      "sha256": "8f4be9ef40fdf05d745580d06974016095d00b2976091c2c94ef95fd34d51850"
+    },
+    "Autumn-Gold-Ginkgo-Cambial-Crown-v5.1.blend": {
+      "bytes": 55144246,
+      "sha256": "c505615d04b68a2f36a7980f2fb75a18e9f5af43ad304e43fbd2ba66da5ea57d"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 805840,
+  "result": "success",
+  "schema": "anuxeve.rare-tree-cambial-author-native-slot.ginkgo.v5.1",
+  "scope": "Author or actual native evaluated reopen only. No render, prior assets, device or app.",
+  "source_pins": {
+    "author_rare_tree.py": "a1919ab9d2f48249529746ce8b5f12adf7529f24d86956ee02a7913756dbc23e",
+    "botanical_geometry.py": "28a00283b473f557006f3e994c641035f9fd81fb9d8f79e711765611333d0dc4",
+    "botanical_nodes.py": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937",
+    "botanical_presets.py": "5e93cdef93fb6f8a27ba070d703ded6cf38a36e5465bd84d9999993d8fef4d74",
+    "cambial_geometry.py": "c60c94e35358a8b8d5da2cf6ee58672907bb214e302c9bd2efac711069f3ec67",
+    "cambial_v51_cache.py": "7050555b94e1c9f8e29191c8f7b58192f812d07b1ac8fe6d5acd66089f68c64a",
+    "reopen_rare_tree.py": "ef75a99357d8b895aa9d723b11d6b46a2f94684f5d8008d71a888cb70149788c"
+  },
+  "species": "ginkgo"
+}

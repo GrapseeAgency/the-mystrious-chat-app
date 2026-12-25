@@ -1,0 +1,14 @@
+{
+  "references": [
+    {
+      "trait": "Common beech has slender light brown to gray stems and thin smooth dark gray mature bark.",
+      "url": "https://plants.ces.ncsu.edu/plants/fagus-sylvatica/"
+    },
+    {
+      "trait": "Purple-leaved cultivar group retains Fagus smooth gray bark character; no novel cultivar-specific wood color asserted.",
+      "url": "https://plants.ces.ncsu.edu/plants/fagus-sylvatica-atropurpurea-group-purpurea/"
+    }
+  ],
+  "scope": "Trait-guided exterior shader only; colors and source edit-frame windows are illustrative, not histologic/specimen measurements. No exposed inner bark anatomy or altered branch/root geometry.",
+  "species": "copper-beech"
+}

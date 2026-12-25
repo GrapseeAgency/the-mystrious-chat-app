@@ -1,0 +1,40 @@
+{
+  "scope": "Source-only hierarchy-aware V2.3 anatomy scout and prior verified native packaging/readback pattern; no future actual source/reopen pins or native launch.",
+  "files": [
+    {
+      "file": "floral-v23-anatomy-scout-prep/V23-HIERARCHY-ANATOMY-REVIEW-PLAN.md",
+      "bytes": 7583,
+      "sha256": "e323a19af93698ff4bf324635944ae4e03433f9de39790035f7d8b93497b1178"
+    },
+    {
+      "file": "floral-v23-anatomy-scout-prep/bind_v23_scout_guard.py",
+      "bytes": 6081,
+      "sha256": "d03d64ca0652c4a557d0fdf720cd93117e6bca9c06049609782ce2d88b46760a"
+    },
+    {
+      "file": "floral-v23-anatomy-scout-prep/guard_v23_single_shot_template.py.txt",
+      "bytes": 9874,
+      "sha256": "2cf0303cf2cc80dcbfa8ac7b3176fe01468140cd5820d3ddf31e599c74c2cccb"
+    },
+    {
+      "file": "floral-v23-anatomy-scout-prep/package_v23_native.py",
+      "bytes": 7248,
+      "sha256": "53279691f1fd6ae1a9b655a97e129c1f031bc4364173cb99f567b55b9999b74b"
+    },
+    {
+      "file": "floral-v23-anatomy-scout-prep/reassemble_v23_native.py",
+      "bytes": 3294,
+      "sha256": "7c5736fc2796091d327542908515a6b4a980dd4bd64dc4f0cc49d545511cbbc6"
+    },
+    {
+      "file": "floral-v23-anatomy-scout-prep/render_v23_anatomy_scout.py",
+      "bytes": 18173,
+      "sha256": "6555393ed06767b2df1ecf4f5b39c17bcece89b55e648118095ca831692f0b4d"
+    },
+    {
+      "file": "floral-v23-anatomy-scout-prep/seal_v23_scout.py",
+      "bytes": 5329,
+      "sha256": "4bedaa768ebb5350bfceeca386b0609f43938067cb0f26410b58fd425fcae8aa"
+    }
+  ]
+}

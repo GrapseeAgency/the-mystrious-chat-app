@@ -1,0 +1,102 @@
+{
+  "file": "Autumn-Gold-Ginkgo-Cambial-Crown-v5.1.blend",
+  "bytes": 55144158,
+  "sha256": "c77ef4d4bb428187cd5f4fa9e7c318478c06314e6cfa081d7ae9d7b46800254e",
+  "parts": [
+    {
+      "bytes": 6291456,
+      "file": "Autumn-Gold-Ginkgo-Cambial-Crown-v5.1.blend.part01",
+      "git_blob_sha1": "7bc7cad0c492d7fe8c663d35296e830030f9df84",
+      "sha256": "b06c48b56cb75e69c91e55a7faf92148caead5f672221330a8a8f1b26f716dfb"
+    },
+    {
+      "bytes": 6291456,
+      "file": "Autumn-Gold-Ginkgo-Cambial-Crown-v5.1.blend.part02",
+      "git_blob_sha1": "a69bf42a8e9854e62db549e22c934e3ba7a33785",
+      "sha256": "6da789a57f2c0f02e3ee532426aa77f3b831351dfe9f92106489cfaf25e0a4e9"
+    },
+    {
+      "bytes": 6291456,
+      "file": "Autumn-Gold-Ginkgo-Cambial-Crown-v5.1.blend.part03",
+      "git_blob_sha1": "d260812bb18248c108bb0e708412adf14e34077e",
+      "sha256": "8b3459d117c8b7e6144616427f2e7ecee969a7c2db30f78a6c57ab3e4788aeb1"
+    },
+    {
+      "bytes": 6291456,
+      "file": "Autumn-Gold-Ginkgo-Cambial-Crown-v5.1.blend.part04",
+      "git_blob_sha1": "034e7af53fccf7b1627b81d30b6abc8a06d9aabe",
+      "sha256": "e2abe57d62db96af7c82884ef4a39591590c9abe92aec9df7c57d6c634aa9372"
+    },
+    {
+      "bytes": 6291456,
+      "file": "Autumn-Gold-Ginkgo-Cambial-Crown-v5.1.blend.part05",
+      "git_blob_sha1": "0ce7dd37910986bbd165e11938a4ee9487633397",
+      "sha256": "cae889b2a1718cf31b006214644eafe78e2d324725f17851bc6f273045ae5fcb"
+    },
+    {
+      "bytes": 6291456,
+      "file": "Autumn-Gold-Ginkgo-Cambial-Crown-v5.1.blend.part06",
+      "git_blob_sha1": "f54ed56d6ffe4bfec3fb7dc5092949816bfbcf9f",
+      "sha256": "2396256d7185fd916adbb9165c910f421268533bc521f9b915e119284f289c35"
+    },
+    {
+      "bytes": 6291456,
+      "file": "Autumn-Gold-Ginkgo-Cambial-Crown-v5.1.blend.part07",
+      "git_blob_sha1": "b8f8a37153e8973254ca12965e05862f1c8a457a",
+      "sha256": "0636976cc8adea6ae8a76b14870995b76cda7fc8c7bfb0060e36e1b4e7a591c4"
+    },
+    {
+      "bytes": 6291456,
+      "file": "Autumn-Gold-Ginkgo-Cambial-Crown-v5.1.blend.part08",
+      "git_blob_sha1": "c0590365e1757d4cafcc3ecf339e7ddb563ec51d",
+      "sha256": "a91c7e0a7834fb718e2b346868013a7bd89fd7249da38debde99d24b7ccbd0c0"
+    },
+    {
+      "bytes": 4812510,
+      "file": "Autumn-Gold-Ginkgo-Cambial-Crown-v5.1.blend.part09",
+      "git_blob_sha1": "c6d5ccae9188a4c52fd75ce2fabbf676da3c8aa0",
+      "sha256": "37b38422c45350d91c4302c90a5279e15898fe8b26970e5f161295a77162cc66"
+    }
+  ],
+  "receipts": [
+    {
+      "file": "Rare-Cambial-V51-Portable-Metadata-Receipt.json",
+      "bytes": 2048,
+      "sha256": "5489f6783e038f5de1ca8e72359aeceae26a940f14b25671cff8170a6fb85e24",
+      "scope": "exact independent in-memory deterministic UI-only derivative receipt"
+    },
+    {
+      "file": "Original-Author.json",
+      "scope": "actual native authored source scientific witness",
+      "bytes": 15483,
+      "sha256": "8f4be9ef40fdf05d745580d06974016095d00b2976091c2c94ef95fd34d51850"
+    },
+    {
+      "file": "Original-Guard-Author.json",
+      "scope": "actual guarded original authorship",
+      "bytes": 1845,
+      "sha256": "12cc17e71c7cbdde32b212a4818a6880016a7669278a91219a4b2430e543b1f4"
+    },
+    {
+      "file": "Original-Native-Lifecycle-Readback.json",
+      "scope": "actual independently reopened original master, eleven dates, one connected manifold",
+      "bytes": 16057,
+      "sha256": "d46545fa5e79f723311dc77b2b867ea4b6106e9e787f64cb37961d32f79a03d7"
+    },
+    {
+      "file": "Original-Guard-Reopen.json",
+      "scope": "actual guarded original master native reopen",
+      "bytes": 1657,
+      "sha256": "abcb0983a26856320fd7df40dc45e4deea97ebfe95cb43280ad83d9b3e171d4b"
+    },
+    {
+      "file": "Exact-Ginkgo-Cambial-Cache-Manifest.json",
+      "scope": "actual root independently reproduced source cache manifest, 34 exact payload members, source-only provenance",
+      "bytes": 4732,
+      "sha256": "2888154105dbeaa30751b839f484ecbfc9187ae308399b39dd5234c9cd095481"
+    }
+  ],
+  "published_source_manifest_sha256": "ffe48e8464b57645251ad246c9a33cc7aa6c69b4d747c2e0c2e42da0c32aa71d",
+  "exact_source_cache_manifest_sha256": "2888154105dbeaa30751b839f484ecbfc9187ae308399b39dd5234c9cd095481",
+  "scope": "Actual authored Ginkgo V5.1 Cambial Crown exact portable UI-only derivative. Full deterministic decoded and compressed closure independently verified in memory. Original native master reopened; cache manifest independently reproduced by root. Clean native reopen and art review separately pending. Raw private original retained."
+}

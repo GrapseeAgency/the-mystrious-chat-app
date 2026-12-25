@@ -1,0 +1,98 @@
+{
+  "archive": {
+    "metadata_safe_per_slot_zip_max_bytes": 8000000
+  },
+  "code": {
+    "archive_structural_scout.py": "c0ce2aaa970193d3300b635dc86b0c8a3b4284161e19a4f11efa433b1bac77de",
+    "e3_optical_gate.py": "8191f29fe47ac51adf20b25b7b38b0234b1409bee8be54a0f17a9ccaace52b39",
+    "guarded_structural_scout.sh": "d57f45c2fe186513447985997c4fe89050528d8ec6643a22cc08dc4531a7bd22",
+    "render_structural_scout.py": "19170af6969a48e9eb6765de706dd3af15751b889ca2aa2f4b040f4bbce3e6f9"
+  },
+  "guard": {
+    "lock_wait_seconds": 260,
+    "max_virtual_bytes": 7516192768,
+    "min_disk_bytes": 4000000000,
+    "minimum_host_memavailable_kib": 4900000,
+    "no_retry": true,
+    "one_shot_only": true,
+    "threads": 2,
+    "wall_seconds_per_slot": 120
+  },
+  "kind": "eucalyptus",
+  "official_runtime": {
+    "binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "build_hash": "32f5fdce0a0a",
+    "oidn": {
+      "lib/libOpenImageDenoise.so.2.3.0": "008de166cfbaa56740891569fb61b22c8561aa8ff2ef9ec603647b54e13c2be8",
+      "lib/libOpenImageDenoise_core.so.2.3.0": "09b308ca836ffc8dfc8500cc72702d147ed161da587ac6934c7dff94f5d1db64",
+      "lib/libOpenImageDenoise_device_cpu.so.2.3.0": "5ef78fa226bddb5c961f345cea7581aaa53807e4c7dbad9950dcd30e57a28d3c"
+    },
+    "version": "4.3.2"
+  },
+  "output_root": "rainbow-eucalyptus/native-structural-scout-e3",
+  "provenance": {
+    "e3-structural-scout-v1/e3-expected-geometry.json": "b6ae7f361d614e9683da50c228ddf2c4118a7263329ee252afeb4c45b0cb8f7a",
+    "eucalyptus-d-grounded-film-first-v1/safe_native_png.py": "62540db74358b35f309fe482b312f3aabd97227b8ca94632120982a4f6dc9941",
+    "eucalyptus-e2-structural-scout-portable-v2/structural_close_framing_portable.py": "bd636bc8dc12916bcdd62019162728bdc0271cd308f24ba50338922bb94a8a43",
+    "no_network_official_blender_432_exec.py": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd",
+    "rainbow-eucalyptus/clean-derivative-e3/Rainbow-Eucalyptus-Native-E3.blend": "d05c73c576903ae80d16de429464b930fe08f906a6aada6106a9bb4fbb1e2d70",
+    "rainbow-eucalyptus/clean-derivative-e3/metadata-derivative-receipt.json": "1d23c6bcea4f0e9c358ba0986c5bbd7b14ca60db35dbdd596429c619ff71cbf6",
+    "rainbow-eucalyptus/native-author-guarded-e3/native-reopen.json": "ccb7189c0e8f241dca0310c0dcadbd8eb55b55c5669f5f93bf2a35fb174f9f4d",
+    "rainbow-eucalyptus/native-reopen-clean-e3/reopen-clean.json": "888fe829d7c8ccd95c4f2a91a7f74c40c0f87115a5def8779214d9748846c10e",
+    "rainbow-eucalyptus/native-structural-scout-e2-portable-v2/bark-root-before/native-exposures.jsonl": "d1f52c93be5698743c74ba34027f71bfa7c8f93b01113f3bf97677029ea8c0bb",
+    "rainbow-eucalyptus/revision-e3/README.md": "cc186b2b8b7a407b779b424edab8a1cf6cb8632a40e1505c4bac2df39ecbbb4b",
+    "rainbow-eucalyptus/revision-e3/Source/architecture.py": "b25ceef50e7249992529267097f3f036f58fc5a11651483354bd2942e215c181",
+    "rainbow-eucalyptus/revision-e3/Source/bark_field_e3.py": "138df1e066019031b173f28efb249fc552a7002a78ee000e7e73e15177adf722",
+    "rainbow-eucalyptus/revision-e3/Source/build_tree.py": "e6a43bc1bd4af363d759cb0740695fdb4daeb58761f8602d6deaf429b49b3f26",
+    "rainbow-eucalyptus/revision-e3/Source/continuity_wood.py": "12e7afe3bd116a7f5a0cc74fe3dcb69a0a09d1d7c585d69fcfce6289578a78f2",
+    "rainbow-eucalyptus/revision-e3/Source/crown_modules.py": "36d5b275e19472d3f967622fbc037621898295ac797c266174e6e0549e736cbb",
+    "rainbow-eucalyptus/revision-e3/Source/reopen_native.py": "8cceb565e6216d00b2c681f49c3d035f1d033a6a68e6b3f524235c33e15449c2",
+    "rainbow-eucalyptus/revision-e3/Source/root_ground.py": "7e4a995b5a301e2d8f4907e0095462c3b09a790ed966fe01ac34f63c36a84b57",
+    "rainbow-eucalyptus/revision-e3/Source/verify_continuity.py": "780b5bbe7ceb4ac65a0a4c31fbd8158dd3e7502c5780d7efd4015433e0e8fd19",
+    "rainbow-eucalyptus/revision-e3/checks/close-review-plan.json": "97d7f26c5ed49c07d203a9e67c963dee02fd7ee021f4d2c800e62d934f109ab4",
+    "rainbow-eucalyptus/revision-e3/checks/source-checkpoint.json": "84f6ee2d73319f1da36600e9483e55abcbb36507c81f5600054335568c4be1d3",
+    "rainbow-eucalyptus/revision-e3/checks/structural-source-proof.json": "2a177a4a394e7bb7084f76491c6737e49b5f2153e7f71bd4b63066f431303b29",
+    "rainbow-eucalyptus/revision-e3/checks/wood-genome-final.json": "6d5cb78cb9f4350ea833ac3f93e82d50811e17bb0a88c38089989069fa97be20"
+  },
+  "scope": "One freshly root-assigned independent native scout. Exact source master unchanged. Native frames only, no visual acceptance yet.",
+  "settings": {
+    "denoising": "OPENIMAGEDENOISE CPU",
+    "native_seed": 579,
+    "samples": 16,
+    "scout_exposure_ev": 0.95,
+    "source_exposure_ev": 0.4,
+    "source_geometry_material_lights_and_clocks_untouched": true,
+    "source_look": "AgX - Medium High Contrast",
+    "source_raster": [
+      540,
+      1040,
+      100
+    ],
+    "source_timeline": [
+      1,
+      696,
+      24
+    ],
+    "source_view_transform": "AgX"
+  },
+  "shots": {
+    "matched-bark-root-f261": {
+      "frame": 261,
+      "height": 832,
+      "priority": 1,
+      "width": 432
+    }
+  },
+  "source": {
+    "e2_reference_receipt": "rainbow-eucalyptus/native-structural-scout-e2-portable-v2/bark-root-before/native-exposures.jsonl",
+    "expected_geometry": "e3-structural-scout-v1/e3-expected-geometry.json",
+    "independent_reopen": "rainbow-eucalyptus/native-reopen-clean-e3/reopen-clean.json",
+    "metadata": "rainbow-eucalyptus/clean-derivative-e3/metadata-derivative-receipt.json",
+    "native_bytes": 12100514,
+    "native_path": "rainbow-eucalyptus/clean-derivative-e3/Rainbow-Eucalyptus-Native-E3.blend",
+    "native_sha256": "d05c73c576903ae80d16de429464b930fe08f906a6aada6106a9bb4fbb1e2d70",
+    "original_independent_reopen": "rainbow-eucalyptus/native-author-guarded-e3/native-reopen.json",
+    "source_manifest": "rainbow-eucalyptus/revision-e3/checks/source-checkpoint.json",
+    "source_manifest_sha256": "84f6ee2d73319f1da36600e9483e55abcbb36507c81f5600054335568c4be1d3"
+  }
+}

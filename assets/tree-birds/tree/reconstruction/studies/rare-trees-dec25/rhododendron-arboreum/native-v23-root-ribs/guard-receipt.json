@@ -1,0 +1,48 @@
+{
+  "species": "rhododendron-arboreum",
+  "mode": "author",
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 145.165,
+    "peak_rss_kib": 1688164,
+    "min_host_kib": 7866296,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "source_pins": {
+    "surface_floor.py": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6",
+    "vascular_skin_final.py": "3f539ce04fe99716c49f1dd931ace09976474eb46dfc14d510c8d858544beea3",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "bark_refinement.py": "e03ba44cfcd10277b99ab9914904f71996dd87ad970bfea25a31f27f6057c476",
+    "phenology_verify_plan.py": "320126267fa28beea7c767963345d49879a446fe8d735d51fcde889a11fb148f",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "plant_graph.py": "9a022a41639ca4fc48871733633434bb4b4b14f56fdd2ad83e577b1bfabb788e",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "native_anatomy.py": "82e5e207684d5612eaeba841cc6e3da67a00a0e1f1941c3cd7797ba100636dc2",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "animation_plan.py": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7",
+    "organs.py": "379798010a235cff6ba4f3065267a575cb99ca31954b909350a7b95796a0b74d",
+    "author.py": "25680aecbc3738903ae302eb700c8c6b6165049ebcf2752b962f6125204f7bbb",
+    "verify_native.py": "ddcbd4f37f18d00361b5ce47874dac7378deb6a2dc5dcb56fe480ba0360c5949"
+  },
+  "output_files": {
+    "Rhododendron-Arboreum-Crimson-Corymb-v2.3-Root-Ribs.blend": {
+      "bytes": 43224280,
+      "sha256": "e78ff4033693ceeb1d58381a468e196074d1f6d9d778bbb0666b35e9bada908d"
+    },
+    "native-source-receipt.json": {
+      "bytes": 4778,
+      "sha256": "d8d639c02e3fef9a7265d2d3c5b83499b0978116bc68f3a9e1dfbb90bdc53f1b"
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "actualFieldsExpected": {
+    "materialSlots": 2,
+    "pointCount": 221272,
+    "pointFieldNames": [
+      "Bark maturation starts at",
+      "Bark maturation span",
+      "Bark root tissue weight"
+    ],
+    "pointFloat32ContentSHA256": {
+      "Bark maturation span": "8a7ce18381d45334f04a7c0bdc391a742a73d13c8d247e18c60d12dfb6fef415",
+      "Bark maturation starts at": "d5445b4b48ac7cf3ec64be44de3fc8f87115d75050eb7d1416cd6f62d8dc5aa4",
+      "Bark root tissue weight": "06f4d13ff1388b0f44614c1a506f4e111112cf1dfce594a52981895a3ed21cc9"
+    },
+    "sourceClockKeys": [
+      [
+        1,
+        1
+      ],
+      [
+        282,
+        282
+      ],
+      [
+        672,
+        282
+      ]
+    ],
+    "sourceComputedWeightsAtActualDate": {
+      "1": {
+        "stemBase": 0.0,
+        "stemTip": 0.0
+      },
+      "132": {
+        "stemBase": 0.8654045462608337,
+        "stemTip": 0.0
+      },
+      "18": {
+        "stemBase": 0.0,
+        "stemTip": 0.0
+      },
+      "282": {
+        "stemBase": 1.0,
+        "stemTip": 0.0
+      },
+      "651": {
+        "stemBase": 1.0,
+        "stemTip": 0.0
+      }
+    },
+    "sourceFieldStorageBytes": 2655264
+  },
+  "actualNativeReopenRequired": [
+    "Check exact structure counts, old face material slots, shape keys and unchanged camera/clock; saved attribute POINT float arrays exact content SHA from source proof. Confirm actual evaluated mesh still carries all three named finite attributes, with preserved identity; report actual fallback/absence instead of waiver.",
+    "Inspect native two bark material trees for exact named geometry attributes, native value clock f1/18/132/282/651, linear interpolation and original old finish connection, old bump strengths multiplied by smooth weight and only young bump activated when young. Saved nodes are not actual rendered colors."
+  ],
+  "actualOpticalShotsAfterIndividualGrants": [
+    {
+      "camera": {
+        "aim": [
+          0.0,
+          0.0,
+          0.010984591111743111
+        ],
+        "clipStartM": 0.005,
+        "distanceM": 0.5442846612171385,
+        "eye": [
+          0.2608039610876901,
+          -0.3713141140909486,
+          0.3115722072806063
+        ],
+        "lensMM": 39.0,
+        "note": "Proposed temporary proof camera only. Existing scene camera/animation unchanged.",
+        "rootAndBaseSourceWitnessNDC": [
+          0.13299381058845638,
+          0.8711390445942377,
+          0.37096083664597446,
+          0.606631787852538
+        ],
+        "sourceWitnessHeightPixels640": 150.82940877220068,
+        "sourceWitnessWidthPixels360": 265.7322842420813
+      },
+      "criteria": "Thin seedling root/base and exterior wood natural scale, no mature fissured bark, muted smooth species-appropriate young pigment, no exaggerated green roots or hidden grade; naturally buried roots okay.",
+      "frame": 18,
+      "shot": "temporary age-matched native root close"
+    },
+    {
+      "camera": {
+        "aim": [
+          0.0,
+          0.0,
+          0.12282941906498195
+        ],
+        "clipStartM": 0.005,
+        "distanceM": 7.393055572099892,
+        "eye": [
+          3.5425179416839265,
+          -5.0435848661262686,
+          4.205731453548153
+        ],
+        "lensMM": 39.0,
+        "note": "Proposed temporary proof camera only. Existing scene camera/animation unchanged.",
+        "rootAndBaseSourceWitnessNDC": [
+          0.13778853517979361,
+          0.8587421289615268,
+          0.36985713590682734,
+          0.5999886103377574
+        ],
+        "sourceWitnessHeightPixels640": 147.28414363579526,
+        "sourceWitnessWidthPixels360": 259.54329376142397
+      },
+      "criteria": "Gradual warm young-to-gray-brown established basal tissue, smooth youthful upper wood, connected collar and bark scale believable; no false sharp seam.",
+      "frame": 132,
+      "shot": "temporary age-matched native rooted juvenile close"
+    },
+    {
+      "criteria": "Original older basal finishes and source geometry; newly emerged/fine distal wood stays appropriately younger. No mature trunk artificial scales or removal of genuine bark texture.",
+      "frame": 282,
+      "shot": "original mature root plate close"
+    },
+    {
+      "criteria": "Preserve exact adult species silhouette, foliage, flower/fruit/litter clocks and coherent old/new bark tones, no changed camera.",
+      "frame": 470,
+      "shot": "original full portrait"
+    }
+  ],
+  "authorArguments": [
+    "author",
+    "--blender",
+    "explicit exact reviewed stock Blender path",
+    "--permit",
+    "ROOT_GRANTED_RARE_TREE_CROWN_B_AUTHOR_OR_ONE_BEAUTY"
+  ],
+  "candidate": "Copper-Beech-Cambial-Rootplate-C2-2-Juvenile-Bark",
+  "executionClosureSHA256": "67b74ff21ba7bd01388c79514a3c2bb94657f640bec5e6c5a8bfc54c5350f63d",
+  "guardSHA256": "e098bda07731c1170ecffd10924110ea8349ca7a29d51d0d762e72d37f1454e8",
+  "nativeAfterAuthor": "Preserve exact original and author/guard receipts; bind the existing proven metadata-only portable procedure to this new exact edition, source and actual output first, keep exact prior versions. Do not reuse hash or prior plan as an assertion of this new native artifact. Independently stock reopen with approved actual compact SHA, source pins and exact original guard.",
+  "nativeExecuted": false,
+  "opticsRule": "No crop or master edit. Temporary per-frame root camera only in in-memory separately approved stock probe, lens39 same original vertical sensor/DOF, 360x640 CPU OIDN16spp strict metadata-free RGB PNG. Actual direct visual review needed. Source optics proof is not pixels.",
+  "originalNativeGuardUnchanged": {
+    "CPU": 2,
+    "addressSpaceBytes": 2684354560,
+    "authorWallSeconds": 260,
+    "inspectWallSeconds": 165,
+    "noNetworkMandatoryUnprivilegedSeccomp": true,
+    "noRetryOrCapChange": true,
+    "oneBeautyWallSeconds": 150,
+    "singleExistingLane": true
+  },
+  "parentSourceManifestSHA256": "ecd2c6554ddeba08f8cb6642b2e48fe68105d6a655f957df0c9d00bde5045552",
+  "sourceOnly": true,
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4"
+}

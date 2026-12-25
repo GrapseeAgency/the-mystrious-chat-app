@@ -1,0 +1,90 @@
+{
+  "schema": "ordered-raw-parts-v1",
+  "filename": "persian-silk-tree-native-v42-supported-emergence.blend",
+  "bytes": 41718076,
+  "sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+  "scope": "Exact complete authored native Blender scene, same persistent Albizia julibrissin specimen, V4.2 supported juvenile emergence. The actual native author succeeded; all 15549 adult native action matrices were exactly equal and direct visible/forced-hidden witness differences zero. Actual authored scene raw bytes already have neutral factory browser data; no raw patch or recompression. Ordered part hashes were measured directly from the actual authored file; clean copy and neutral proof bytes must be checked before materialization/publication. Independent native reopen and actual visual review are separate, not claimed by this manifest.",
+  "native_author_receipt": {
+    "path": "persian-silk-tree-native-v42-supported-emergence.author.json",
+    "bytes": 950650,
+    "sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+    "git_blob": "4426d9b9c85c04671f0a70d8182ff3517679d669"
+  },
+  "neutral_identity_proof": {
+    "path": "neutral-factory-ui-identity-proof.json",
+    "bytes": 1500,
+    "sha256": "41fef16d6dcd3391376747aeb4378321ad3041c190cce79998bd649315c0a0f4",
+    "git_blob": "fb49e71cdc4424ac838be0fdcfd486ac9f46ef91"
+  },
+  "prior_native_v4_master_sha256": "bc5db4765cee193f3cbcd136cdce977d9c70efa31a1890c18152826da1339a28",
+  "actual_v41_transform_precompute_receipt_sha256": "e6a4b0db2021fee9e9291816ffcadd5b3eeeb01eabaa6ef6eb9f77511e3648a2",
+  "actual_v41_transform_npz_sha256": "8cfdbb5879cce2fa9d2d55a3e165937af240affd9842c1b57f25b83494267486",
+  "exact_v42_audited_author_source_sha256": "12aaa7cef69075598a43ef11da070f17986ee6a3aa89510e0189de86be77e518",
+  "exact_v42_neutral_copy_source_sha256": "72b11616c3ce484b8bbabc17d27304e7671744be1e0a7b70865a85d1e691e1ae",
+  "maximum_part_bytes": 6291456,
+  "parts": [
+    {
+      "path": "persian-silk-tree-native-v42-supported-emergence.blend.part-000",
+      "ordinal": 0,
+      "offset": 0,
+      "bytes": 6291456,
+      "sha256": "650532f797aa0c29c45655a0ed6c4883db75806429aebf97993fb038d9271a65",
+      "git_blob": "9a204fb518072847b53969ea0ce084c2181462f6"
+    },
+    {
+      "path": "persian-silk-tree-native-v42-supported-emergence.blend.part-001",
+      "ordinal": 1,
+      "offset": 6291456,
+      "bytes": 6291456,
+      "sha256": "ee96ce8f5645fc11bd76edf1157e923819918759f591ea94d45b6d04bc58f1c7",
+      "git_blob": "30b56615efa067852c1a7ac2fff85fa1ca4e491b"
+    },
+    {
+      "path": "persian-silk-tree-native-v42-supported-emergence.blend.part-002",
+      "ordinal": 2,
+      "offset": 12582912,
+      "bytes": 6291456,
+      "sha256": "182e0881248d446a6ed2bfae7dc2439364dc8b958dc770aa8c2c167d1a62ae85",
+      "git_blob": "7080a7b475c37e59c7044f77f84e19ade7ffb6f6"
+    },
+    {
+      "path": "persian-silk-tree-native-v42-supported-emergence.blend.part-003",
+      "ordinal": 3,
+      "offset": 18874368,
+      "bytes": 6291456,
+      "sha256": "2e617a4dd1db4c9d911fb4817c24af68af1fc78fe4ea634f7faaa95a0cf41009",
+      "git_blob": "da9c36526a0339c9d1599d892c72dfc1733fe5a2"
+    },
+    {
+      "path": "persian-silk-tree-native-v42-supported-emergence.blend.part-004",
+      "ordinal": 4,
+      "offset": 25165824,
+      "bytes": 6291456,
+      "sha256": "7a941a565a1216b428a43afaa9ea8da8fa249ad34194f89b7f5cd02c7486e800",
+      "git_blob": "74d063ce290ab8cbbd194bdd1a19657911fbedd8"
+    },
+    {
+      "path": "persian-silk-tree-native-v42-supported-emergence.blend.part-005",
+      "ordinal": 5,
+      "offset": 31457280,
+      "bytes": 6291456,
+      "sha256": "1dfd93d3b759a098b47df76aef188563e4c8aec88b6d71bc59dbae69f125228e",
+      "git_blob": "04dd7c6da1201f872da390c2f99db82ffc9681e4"
+    },
+    {
+      "path": "persian-silk-tree-native-v42-supported-emergence.blend.part-006",
+      "ordinal": 6,
+      "offset": 37748736,
+      "bytes": 3969340,
+      "sha256": "967e92777fb5855801f71901ac564a01c5b445aa9c993085e3f7c5e1467d0a38",
+      "git_blob": "9fb75b50dcf21b9188e6009ac30cd73cacd32713"
+    }
+  ],
+  "reassembly_verifier": "verify_or_join_scene_parts.py",
+  "reassembly_verifier_exact": {
+    "path": "verify_or_join_scene_parts.py",
+    "bytes": 1678,
+    "sha256": "89684b45faf4b5eded9fdcb55a3f263d788644bed1c9d2342b380a8675012703",
+    "git_blob": "3e96cd15ca29459049e8782226698ab7698ccb2d"
+  }
+}

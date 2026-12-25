@@ -1,0 +1,236 @@
+{
+  "actualJuvenileSourceCloseDistancesM": {
+    "1": 0.3044749639419224,
+    "132": 7.393055572099892,
+    "18": 0.5442846612171385
+  },
+  "actualSourceModelCounts": {
+    "axes": 5048,
+    "polygons": 205257,
+    "sharedGrafts": 323,
+    "vertices": 221272,
+    "woodPoseCount": 23
+  },
+  "allOldMaterialSlotYoungAtF1F18": true,
+  "attributeNames": [
+    "Bark maturation starts at",
+    "Bark maturation span",
+    "Bark root tissue weight"
+  ],
+  "barkFieldCount": 221272,
+  "everyAxisAndRingNominalSeatVerified": {
+    "axes": 5048,
+    "rings": 29662,
+    "sharedTransitionRings": 646
+  },
+  "exactRepeat": true,
+  "fieldRawFloat32SHA256": {
+    "Bark maturation span": "8a7ce18381d45334f04a7c0bdc391a742a73d13c8d247e18c60d12dfb6fef415",
+    "Bark maturation starts at": "d5445b4b48ac7cf3ec64be44de3fc8f87115d75050eb7d1416cd6f62d8dc5aa4",
+    "Bark root tissue weight": "06f4d13ff1388b0f44614c1a506f4e111112cf1dfce594a52981895a3ed21cc9"
+  },
+  "limits": "Actual pure-source field, clock, geometry roster and old shader code identity. No literal bark/inner phloem anatomy, color-pixel match, native node execution, Blender evaluated attribute propagation or rendered optical acceptance claim. Color/window are species-guided artistic calibration on editorial age clock.",
+  "maxNewJuvenileNormalTextureDistanceTimesStrengthMM": 0.018900000000000004,
+  "nativeExecuted": false,
+  "newJuvenileBumpDistanceM": 0.00018,
+  "newJuvenileBumpStrengthMax": 0.105,
+  "oldMatureMaterialBranchUnchanged": true,
+  "parentJuvenileSourceOpticsSHA256": "77f72baa82503d9fbe836b15b80eceb45486754f793762ed2d62da17321cd4f7",
+  "parentSourceManifestSHA256": "ecd2c6554ddeba08f8cb6642b2e48fe68105d6a655f957df0c9d00bde5045552",
+  "pureSourceAllSeasonAgeWeightsIdenticalToMature282": true,
+  "rootTissueRange": [
+    0.0,
+    1.0
+  ],
+  "schema": "Local exterior bark maturation source check",
+  "sourceOnly": true,
+  "species": "copper-beech",
+  "startRange": [
+    25.0,
+    306.0
+  ],
+  "states": [
+    {
+      "activeOriginalFinishPoints": 0,
+      "activePointCount": 11094,
+      "activePureYoungPoints": 11094,
+      "activeTransitionPoints": 0,
+      "frame": 1,
+      "meanActiveOldFinishWeight": 0.0,
+      "oldMaterialSlotFaces": 11090,
+      "stemBaseOldFinishWeight": 0.0,
+      "stemTipOldFinishWeight": 0.0
+    },
+    {
+      "activeOriginalFinishPoints": 0,
+      "activePointCount": 11094,
+      "activePureYoungPoints": 11094,
+      "activeTransitionPoints": 0,
+      "frame": 18,
+      "meanActiveOldFinishWeight": 0.0,
+      "oldMaterialSlotFaces": 11090,
+      "stemBaseOldFinishWeight": 0.0,
+      "stemTipOldFinishWeight": 0.0
+    },
+    {
+      "activeOriginalFinishPoints": 0,
+      "activePointCount": 11094,
+      "activePureYoungPoints": 9744,
+      "activeTransitionPoints": 1350,
+      "frame": 38,
+      "meanActiveOldFinishWeight": 0.0020694269333034754,
+      "oldMaterialSlotFaces": 11090,
+      "stemBaseOldFinishWeight": 0.024604754522442818,
+      "stemTipOldFinishWeight": 0.0
+    },
+    {
+      "activeOriginalFinishPoints": 0,
+      "activePointCount": 11094,
+      "activePureYoungPoints": 9024,
+      "activeTransitionPoints": 2070,
+      "frame": 58,
+      "meanActiveOldFinishWeight": 0.015940379351377487,
+      "oldMaterialSlotFaces": 11090,
+      "stemBaseOldFinishWeight": 0.14232808351516724,
+      "stemTipOldFinishWeight": 0.0
+    },
+    {
+      "activeOriginalFinishPoints": 0,
+      "activePointCount": 12398,
+      "activePureYoungPoints": 8574,
+      "activeTransitionPoints": 3824,
+      "frame": 95,
+      "meanActiveOldFinishWeight": 0.07622180134057999,
+      "oldMaterialSlotFaces": 12374,
+      "stemBaseOldFinishWeight": 0.5053955912590027,
+      "stemTipOldFinishWeight": 0.0
+    },
+    {
+      "activeOriginalFinishPoints": 0,
+      "activePointCount": 17849,
+      "activePureYoungPoints": 11887,
+      "activeTransitionPoints": 5962,
+      "frame": 132,
+      "meanActiveOldFinishWeight": 0.13110122084617615,
+      "oldMaterialSlotFaces": 17900,
+      "stemBaseOldFinishWeight": 0.8654045462608337,
+      "stemTipOldFinishWeight": 0.0
+    },
+    {
+      "activeOriginalFinishPoints": 2006,
+      "activePointCount": 60797,
+      "activePureYoungPoints": 38805,
+      "activeTransitionPoints": 19986,
+      "frame": 193,
+      "meanActiveOldFinishWeight": 0.105340376496315,
+      "oldMaterialSlotFaces": 40527,
+      "stemBaseOldFinishWeight": 1.0,
+      "stemTipOldFinishWeight": 0.0
+    },
+    {
+      "activeOriginalFinishPoints": 3472,
+      "activePointCount": 129527,
+      "activePureYoungPoints": 63019,
+      "activeTransitionPoints": 63036,
+      "frame": 226,
+      "meanActiveOldFinishWeight": 0.11682935804128647,
+      "oldMaterialSlotFaces": 54508,
+      "stemBaseOldFinishWeight": 1.0,
+      "stemTipOldFinishWeight": 0.0
+    },
+    {
+      "activeOriginalFinishPoints": 12408,
+      "activePointCount": 220474,
+      "activePureYoungPoints": 30125,
+      "activeTransitionPoints": 177941,
+      "frame": 282,
+      "meanActiveOldFinishWeight": 0.4062979221343994,
+      "oldMaterialSlotFaces": 62888,
+      "stemBaseOldFinishWeight": 1.0,
+      "stemTipOldFinishWeight": 0.0
+    },
+    {
+      "activeOriginalFinishPoints": 12408,
+      "activePointCount": 220474,
+      "activePureYoungPoints": 30125,
+      "activeTransitionPoints": 177941,
+      "frame": 290,
+      "meanActiveOldFinishWeight": 0.4062979221343994,
+      "oldMaterialSlotFaces": 62888,
+      "stemBaseOldFinishWeight": 1.0,
+      "stemTipOldFinishWeight": 0.0
+    },
+    {
+      "activeOriginalFinishPoints": 12408,
+      "activePointCount": 220474,
+      "activePureYoungPoints": 30125,
+      "activeTransitionPoints": 177941,
+      "frame": 365,
+      "meanActiveOldFinishWeight": 0.4062979221343994,
+      "oldMaterialSlotFaces": 62888,
+      "stemBaseOldFinishWeight": 1.0,
+      "stemTipOldFinishWeight": 0.0
+    },
+    {
+      "activeOriginalFinishPoints": 12408,
+      "activePointCount": 220474,
+      "activePureYoungPoints": 30125,
+      "activeTransitionPoints": 177941,
+      "frame": 470,
+      "meanActiveOldFinishWeight": 0.4062979221343994,
+      "oldMaterialSlotFaces": 62888,
+      "stemBaseOldFinishWeight": 1.0,
+      "stemTipOldFinishWeight": 0.0
+    },
+    {
+      "activeOriginalFinishPoints": 12408,
+      "activePointCount": 220474,
+      "activePureYoungPoints": 30125,
+      "activeTransitionPoints": 177941,
+      "frame": 548,
+      "meanActiveOldFinishWeight": 0.4062979221343994,
+      "oldMaterialSlotFaces": 62888,
+      "stemBaseOldFinishWeight": 1.0,
+      "stemTipOldFinishWeight": 0.0
+    },
+    {
+      "activeOriginalFinishPoints": 12408,
+      "activePointCount": 220474,
+      "activePureYoungPoints": 30125,
+      "activeTransitionPoints": 177941,
+      "frame": 583,
+      "meanActiveOldFinishWeight": 0.4062979221343994,
+      "oldMaterialSlotFaces": 62888,
+      "stemBaseOldFinishWeight": 1.0,
+      "stemTipOldFinishWeight": 0.0
+    },
+    {
+      "activeOriginalFinishPoints": 12408,
+      "activePointCount": 220474,
+      "activePureYoungPoints": 30125,
+      "activeTransitionPoints": 177941,
+      "frame": 651,
+      "meanActiveOldFinishWeight": 0.4062979221343994,
+      "oldMaterialSlotFaces": 62888,
+      "stemBaseOldFinishWeight": 1.0,
+      "stemTipOldFinishWeight": 0.0
+    },
+    {
+      "activeOriginalFinishPoints": 12408,
+      "activePointCount": 220474,
+      "activePureYoungPoints": 30125,
+      "activeTransitionPoints": 177941,
+      "frame": 672,
+      "meanActiveOldFinishWeight": 0.4062979221343994,
+      "oldMaterialSlotFaces": 62888,
+      "stemBaseOldFinishWeight": 1.0,
+      "stemTipOldFinishWeight": 0.0
+    }
+  ],
+  "unchangedOldBarkAndAllOrganDonorFunctions": true,
+  "unchangedStructureSources": true,
+  "windowRange": [
+    82.0,
+    139.0
+  ]
+}
