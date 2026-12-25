@@ -1,0 +1,55 @@
+{
+  "scope": "Exact safe author receipts and ordered raw parts of metadata-neutral master, full local byte and decoded equality; no native reopen or render",
+  "files": [
+    {
+      "file": "rhododendron-arboreum/native-v23-root-ribs/native-source-receipt.json",
+      "bytes": 4778,
+      "sha256": "d8d639c02e3fef9a7265d2d3c5b83499b0978116bc68f3a9e1dfbb90bdc53f1b"
+    },
+    {
+      "file": "rhododendron-arboreum/native-v23-root-ribs/guard-receipt.json",
+      "bytes": 2235,
+      "sha256": "e4dac4b8534fae3a7acd623ad2803c01afcbe780e742a3403948aad866e2d726"
+    },
+    {
+      "file": "rhododendron-arboreum/native-v23-root-ribs-clean/metadata-neutralization-receipt.json",
+      "bytes": 1217,
+      "sha256": "ee8b495650310e78daa1cfa3bd8a13e547d8052b105677b2e330634fba3e64a3"
+    },
+    {
+      "file": "rhododendron-arboreum/native-v23-root-ribs-clean-parts/Rhododendron-Arboreum-Crimson-Corymb-v2.3-Root-Ribs.blend.part-001",
+      "bytes": 6291456,
+      "sha256": "a29d7064cded675719bffe39ce54b65f48e74ff1b0dfcccc9057d24815999417"
+    },
+    {
+      "file": "rhododendron-arboreum/native-v23-root-ribs-clean-parts/Rhododendron-Arboreum-Crimson-Corymb-v2.3-Root-Ribs.blend.part-002",
+      "bytes": 6291456,
+      "sha256": "fb6994a4c9a01eb0853e353d04d1a01732d45ee3ca762e903c07da0c34d737fe"
+    },
+    {
+      "file": "rhododendron-arboreum/native-v23-root-ribs-clean-parts/Rhododendron-Arboreum-Crimson-Corymb-v2.3-Root-Ribs.blend.part-003",
+      "bytes": 6291456,
+      "sha256": "9eba001f66c3ebc52ebab3756641283f535164083b4fde7771ad270eeae08dad"
+    },
+    {
+      "file": "rhododendron-arboreum/native-v23-root-ribs-clean-parts/Rhododendron-Arboreum-Crimson-Corymb-v2.3-Root-Ribs.blend.part-004",
+      "bytes": 6291456,
+      "sha256": "59766de36dd96a0c428970e81fd05599374d371f649f2ea6430bc7b097844b8b"
+    },
+    {
+      "file": "rhododendron-arboreum/native-v23-root-ribs-clean-parts/Rhododendron-Arboreum-Crimson-Corymb-v2.3-Root-Ribs.blend.part-005",
+      "bytes": 6291456,
+      "sha256": "8d7b44cce647327c68b3431db1c34f37bc80c68515d48569b11a6c0f2ba0b681"
+    },
+    {
+      "file": "rhododendron-arboreum/native-v23-root-ribs-clean-parts/Rhododendron-Arboreum-Crimson-Corymb-v2.3-Root-Ribs.blend.part-006",
+      "bytes": 4965784,
+      "sha256": "b5484c7e136405e2b8a4b6350b71fe7510a559b8280e6f09fc3e63653d32e107"
+    },
+    {
+      "file": "rhododendron-arboreum/native-v23-root-ribs-clean-parts/scene-parts.manifest.json",
+      "bytes": 2042,
+      "sha256": "15c613059769f920dbfbaa4277577df1a24651e0a8e576aa3c8afd5b74b7c9eb"
+    }
+  ]
+}

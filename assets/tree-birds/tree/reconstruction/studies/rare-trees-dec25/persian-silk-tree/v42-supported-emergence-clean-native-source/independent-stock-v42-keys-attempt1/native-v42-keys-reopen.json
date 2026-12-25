@@ -1,0 +1,22 @@
+{
+  "phase": "keys",
+  "native_master_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+  "native_author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+  "neutral_identity_sha256": "41fef16d6dcd3391376747aeb4378321ad3041c190cce79998bd649315c0a0f4",
+  "exact_pure_recipe_sha256": "e6a4b0db2021fee9e9291816ffcadd5b3eeeb01eabaa6ef6eb9f77511e3648a2",
+  "exact_transform_archive_sha256": "8cfdbb5879cce2fa9d2d55a3e165937af240affd9842c1b57f25b83494267486",
+  "exact_prior_v4_key_archive_sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+  "native_stock": "4.3.2",
+  "camera_native_action_sha256": "b45b58f523c9120b9d0d3dd72650948605f17ca4481335be9eb72511d1316ba8",
+  "source_object_count": 5203,
+  "native_wood_axes": 576,
+  "original_absolute_wood_key_count": 22731,
+  "actual_new_transform_axes": 569,
+  "actual_native_organ_parents": 4607,
+  "scope": "Independent stock readback of actual new V4.2 retained wood keys and native action support transforms. Hidden FCurve state is evaluated at exact native date; excluded source actors must be genuinely zero world size, never compare stale viewport matrices. All actually visible native actor matrices and selected forced hidden sentinels independently checked. Pure whole-frame/midpoint checks separate. No source save, render, photoreal or full collision claim.",
+  "actual_all_22731_reopened_stored_wood_key_payloads_byte_equal": true,
+  "actual_transform_action_knots": 51131,
+  "actual_organ_local_location_knots": 760155,
+  "actual_local_organ_source_station_max_residual_m": 3.451183086255989e-07,
+  "actual_premature_visibility_gate_count": 518
+}

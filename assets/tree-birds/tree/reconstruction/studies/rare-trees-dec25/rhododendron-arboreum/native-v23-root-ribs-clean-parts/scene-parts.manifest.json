@@ -1,0 +1,44 @@
+{
+  "species": "rhododendron-arboreum",
+  "format": "consecutive raw bytes; concatenate in numeric order without decoding",
+  "file": "Rhododendron-Arboreum-Crimson-Corymb-v2.3-Root-Ribs.blend",
+  "size_bytes": 36423064,
+  "sha256": "73bc30f363a4efe5cd6734b6175c37d7a0c52933607c2ea83744e2ebbc1dacd0",
+  "parts": [
+    {
+      "file": "Rhododendron-Arboreum-Crimson-Corymb-v2.3-Root-Ribs.blend.part-001",
+      "size_bytes": 6291456,
+      "sha256": "a29d7064cded675719bffe39ce54b65f48e74ff1b0dfcccc9057d24815999417"
+    },
+    {
+      "file": "Rhododendron-Arboreum-Crimson-Corymb-v2.3-Root-Ribs.blend.part-002",
+      "size_bytes": 6291456,
+      "sha256": "fb6994a4c9a01eb0853e353d04d1a01732d45ee3ca762e903c07da0c34d737fe"
+    },
+    {
+      "file": "Rhododendron-Arboreum-Crimson-Corymb-v2.3-Root-Ribs.blend.part-003",
+      "size_bytes": 6291456,
+      "sha256": "9eba001f66c3ebc52ebab3756641283f535164083b4fde7771ad270eeae08dad"
+    },
+    {
+      "file": "Rhododendron-Arboreum-Crimson-Corymb-v2.3-Root-Ribs.blend.part-004",
+      "size_bytes": 6291456,
+      "sha256": "59766de36dd96a0c428970e81fd05599374d371f649f2ea6430bc7b097844b8b"
+    },
+    {
+      "file": "Rhododendron-Arboreum-Crimson-Corymb-v2.3-Root-Ribs.blend.part-005",
+      "size_bytes": 6291456,
+      "sha256": "8d7b44cce647327c68b3431db1c34f37bc80c68515d48569b11a6c0f2ba0b681"
+    },
+    {
+      "file": "Rhododendron-Arboreum-Crimson-Corymb-v2.3-Root-Ribs.blend.part-006",
+      "size_bytes": 4965784,
+      "sha256": "b5484c7e136405e2b8a4b6350b71fe7510a559b8280e6f09fc3e63653d32e107"
+    }
+  ],
+  "local_reassembly_sha256": "73bc30f363a4efe5cd6734b6175c37d7a0c52933607c2ea83744e2ebbc1dacd0",
+  "reassembled_decoded_bytes": 139673787,
+  "reassembled_decoded_sha256": "664ecf8da8ead9d6ef4f2313d3c4ea1db3d13307039be8311239e57cddb10561",
+  "reassembled_decode_matches_exact_clean_derivative": true,
+  "scope": "Exact metadata-neutral editable Blender source parts; local full reassembly/decode verified, remote read-back and independent native reopen still pending."
+}

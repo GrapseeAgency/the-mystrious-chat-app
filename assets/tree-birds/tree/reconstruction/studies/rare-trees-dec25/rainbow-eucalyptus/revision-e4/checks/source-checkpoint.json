@@ -1,0 +1,73 @@
+{
+  "parent_source_sha": "84f6ee2d73319f1da36600e9483e55abcbb36507c81f5600054335568c4be1d3",
+  "paths": [
+    {
+      "bytes": 929,
+      "path": "README.md",
+      "sha256": "66e22fb9f12c4c1ea2b0f778858b4e3a7e662c2627445d003d7715038323c622"
+    },
+    {
+      "bytes": 8377,
+      "path": "Source/architecture.py",
+      "sha256": "b25ceef50e7249992529267097f3f036f58fc5a11651483354bd2942e215c181"
+    },
+    {
+      "bytes": 17412,
+      "path": "Source/bark_field_e3.py",
+      "sha256": "138df1e066019031b173f28efb249fc552a7002a78ee000e7e73e15177adf722"
+    },
+    {
+      "bytes": 13711,
+      "path": "Source/bark_field_e4.py",
+      "sha256": "78c95d2c8de082deffec9af72270041797ae8024fd847d23830873e00934896b"
+    },
+    {
+      "bytes": 32337,
+      "path": "Source/build_tree.py",
+      "sha256": "c0f0f1ca38681d83ea79f071688f027e2e28a3a66b426f6d3c9b106a1914f341"
+    },
+    {
+      "bytes": 16063,
+      "path": "Source/continuity_wood.py",
+      "sha256": "3e1eec2b6ca60ccb22ba9e7610a7f0e819d6800a7e9bdaa356c4cf2585e41a45"
+    },
+    {
+      "bytes": 7463,
+      "path": "Source/crown_modules.py",
+      "sha256": "36d5b275e19472d3f967622fbc037621898295ac797c266174e6e0549e736cbb"
+    },
+    {
+      "bytes": 4743,
+      "path": "Source/reopen_native.py",
+      "sha256": "8cceb565e6216d00b2c681f49c3d035f1d033a6a68e6b3f524235c33e15449c2"
+    },
+    {
+      "bytes": 11169,
+      "path": "Source/root_ground.py",
+      "sha256": "d63c9eefa547a1cb07812a70e212c35f0807e7296ab25c087d85dcb9f4eb89ce"
+    },
+    {
+      "bytes": 9790,
+      "path": "Source/verify_continuity.py",
+      "sha256": "69ed4b9dbee8ab0ac952da15c0df27a3c88b0ec4bf35f79da6f2ca04f05f8a31"
+    },
+    {
+      "bytes": 1869,
+      "path": "checks/close-review-plan.json",
+      "sha256": "c867589d1f103e0a843084c2d3b76c3aa10bf6c67a3a5cfb72a2370e1f5b0713"
+    },
+    {
+      "bytes": 5599,
+      "path": "checks/structural-source-proof.json",
+      "sha256": "da2fd4c0caa4d5de1cd01bd7ebeb9947e159a979bbfe9ecbbccd92f37617e444"
+    },
+    {
+      "bytes": 732560,
+      "path": "checks/wood-genome-final.json",
+      "sha256": "4f21dcda885dfa6a9f814887e438870f332bf2c559121f182e9a37a52fb1f456"
+    }
+  ],
+  "phase": "revision-e4",
+  "scope": "E4 structural art source-only candidate",
+  "species": "rainbow-eucalyptus"
+}

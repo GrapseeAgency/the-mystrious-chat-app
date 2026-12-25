@@ -1,0 +1,68 @@
+{
+  "parent_source_sha": "54d5828cd1a1228b4e25690cb02a647390b131036137b350d7efcbec75d8dd6b",
+  "paths": [
+    {
+      "bytes": 635,
+      "path": "README.md",
+      "sha256": "b55b52634f10b8d9477e9ad1c6afc398c21ee016889bff3bb8f55f7f56ba0361"
+    },
+    {
+      "bytes": 8735,
+      "path": "Source/architecture.py",
+      "sha256": "3b4855f6d01d9d4001295b04839135de13271dab828ec68f4c2a1dc88fbf8e5d"
+    },
+    {
+      "bytes": 39872,
+      "path": "Source/build_tree.py",
+      "sha256": "d4fd998136fd8a89bba9d30383a6f54648d9737280c9fab246569774f334dc1d"
+    },
+    {
+      "bytes": 17827,
+      "path": "Source/continuity_wood.py",
+      "sha256": "b3c90105858b9a064c169551fed54a3e43b4e11637dd108b445f67176aab86fc"
+    },
+    {
+      "bytes": 7722,
+      "path": "Source/crown_modules.py",
+      "sha256": "8a473e6888158e1abf7d2570ea289985477fdace3e3b34250a2c24a3f90b6e90"
+    },
+    {
+      "bytes": 9926,
+      "path": "Source/reopen_native.py",
+      "sha256": "6434d8fc98b157a5b12d43d609272c515d8b24c13fee809258ebdff7961bba71"
+    },
+    {
+      "bytes": 10099,
+      "path": "Source/root_ground.py",
+      "sha256": "7e4a995b5a301e2d8f4907e0095462c3b09a790ed966fe01ac34f63c36a84b57"
+    },
+    {
+      "bytes": 18783,
+      "path": "Source/spruce_bark_maturity.py",
+      "sha256": "a4a60a5fcd49693c0640ff2f68b3f239340088054fc35f5d53a2be00e37282c0"
+    },
+    {
+      "bytes": 9140,
+      "path": "Source/verify_continuity.py",
+      "sha256": "762b4e8e619ef65e05b710943f2b333eb76019e4bc91c6f4ce27f80600a3ce37"
+    },
+    {
+      "bytes": 2082,
+      "path": "checks/close-review-plan.json",
+      "sha256": "d0e1c5e36ff75aed18b5fd8229e8f2e49e335b23ace88cc74ce03608eaffa8a7"
+    },
+    {
+      "bytes": 3288,
+      "path": "checks/structural-source-proof.json",
+      "sha256": "c3ce71cc99374bad5ddac3dbd4dae46022f0b61761364438f926fddb61d708c6"
+    },
+    {
+      "bytes": 1659607,
+      "path": "checks/wood-genome-final.json",
+      "sha256": "aba3371f80d8322db3990094424bb6e03553573ea0c971209aae5ed85d1c1861"
+    }
+  ],
+  "phase": "revision-d5-1",
+  "scope": "D5.1 bark maturity only source candidate",
+  "species": "colorado-blue-spruce"
+}

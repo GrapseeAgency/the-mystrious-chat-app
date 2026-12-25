@@ -1,0 +1,44 @@
+{
+  "blender_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "clean_master_sha256": "c77ef4d4bb428187cd5f4fa9e7c318478c06314e6cfa081d7ae9d7b46800254e",
+  "exact_source_cache_manifest_sha256": "2888154105dbeaa30751b839f484ecbfc9187ae308399b39dd5234c9cd095481",
+  "guard_effective": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "reopen",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 1000000,
+    "socket_eperm_proofs": 3
+  },
+  "mode": "reopen",
+  "native_wall_seconds": 30.4,
+  "original_author_sha256": "c505615d04b68a2f36a7980f2fb75a18e9f5af43ad304e43fbd2ba66da5ea57d",
+  "original_guarded_author_receipt_sha256": "12cc17e71c7cbdde32b212a4818a6880016a7669278a91219a4b2430e543b1f4",
+  "outputs": {
+    "Native-Lifecycle-Readback.json": {
+      "bytes": 16057,
+      "sha256": "a5ab9fe6bedf452049cbc4d9648a3161e60c57fafb8424907b0d562b2b14f1a2"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 744632,
+  "result": "success",
+  "schema": "anuxeve.rare-trees.cambial.ginkgo.v5.1.clean-native-reopen",
+  "scope": "Exact independently proved portable clean master reopened at eleven native evaluated ages/seasons; no save or shaded render.",
+  "source_manifest_sha256": "ffe48e8464b57645251ad246c9a33cc7aa6c69b4d747c2e0c2e42da0c32aa71d",
+  "source_pins": {
+    "author_rare_tree.py": "a1919ab9d2f48249529746ce8b5f12adf7529f24d86956ee02a7913756dbc23e",
+    "botanical_geometry.py": "28a00283b473f557006f3e994c641035f9fd81fb9d8f79e711765611333d0dc4",
+    "botanical_nodes.py": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937",
+    "botanical_presets.py": "5e93cdef93fb6f8a27ba070d703ded6cf38a36e5465bd84d9999993d8fef4d74",
+    "cambial_geometry.py": "c60c94e35358a8b8d5da2cf6ee58672907bb214e302c9bd2efac711069f3ec67",
+    "cambial_v51_cache.py": "7050555b94e1c9f8e29191c8f7b58192f812d07b1ac8fe6d5acd66089f68c64a",
+    "reopen_rare_tree.py": "ef75a99357d8b895aa9d723b11d6b46a2f94684f5d8008d71a888cb70149788c"
+  },
+  "source_unchanged": true,
+  "species": "ginkgo",
+  "ui_only_metadata_receipt_sha256": "5489f6783e038f5de1ca8e72359aeceae26a940f14b25671cff8170a6fb85e24"
+}

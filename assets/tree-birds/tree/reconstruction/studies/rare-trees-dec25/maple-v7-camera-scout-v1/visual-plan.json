@@ -1,0 +1,156 @@
+{
+  "archive": {
+    "metadata_safe_per_slot_zip_max_bytes": 8000000
+  },
+  "code": {
+    "archive_structural_scout.py": "1177d7a78f91d5e9f4a06d359581c0bcc7c99548877b5e4a03197f8b97f9b23e",
+    "guarded_structural_scout.sh": "62dd77b005d9d26791df536eda74cca8ceab76ea410f53596b86f7053d6ec178",
+    "render_structural_scout.py": "d632d32846bd98bf7b1590ccf629befc8d61adb4666ef08bec2e2c3eb7d7cfdc"
+  },
+  "exact_saved_marker_map": [
+    [
+      "Cotyledon seedling",
+      1,
+      null
+    ],
+    [
+      "First living crown",
+      110,
+      null
+    ],
+    [
+      "Established",
+      232,
+      null
+    ],
+    [
+      "Spring new leaves",
+      373,
+      null
+    ],
+    [
+      "Summer full crown",
+      484,
+      null
+    ],
+    [
+      "Autumn color begins",
+      552,
+      null
+    ],
+    [
+      "Release and settling",
+      595,
+      null
+    ],
+    [
+      "Bare winter",
+      686,
+      null
+    ],
+    [
+      "FINISH | seedling \u00b7 source cotyledons",
+      1,
+      "Optional early detail \u00b7 f1 cotyledon"
+    ],
+    [
+      "FINISH | first growing branch \u00b7 natural angle cut",
+      37,
+      "FINAL \u00b7 first branch portrait"
+    ],
+    [
+      "FINISH | establishing and four seasons \u00b7 fixed rooted overview",
+      111,
+      "FINAL \u00b7 whole mature garden / 3D portrait"
+    ],
+    [
+      "FINISH | summer into autumn \u00b7 native palmate close view",
+      505,
+      "FINAL \u00b7 original 3D palmate branch detail"
+    ],
+    [
+      "FINISH | autumn shedding and winter \u00b7 fixed rooted overview",
+      567,
+      "FINAL \u00b7 whole mature garden / 3D portrait"
+    ]
+  ],
+  "guard": {
+    "lock_wait_seconds": 260,
+    "max_virtual_bytes": 7516192768,
+    "min_disk_bytes": 4000000000,
+    "minimum_host_memavailable_kib": 4900000,
+    "no_retry": true,
+    "one_shot_only": true,
+    "threads": 2,
+    "wall_seconds_per_slot": 120
+  },
+  "kind": "maple",
+  "official_runtime": {
+    "binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "build_hash": "32f5fdce0a0a",
+    "oidn": {
+      "lib/libOpenImageDenoise.so.2.3.0": "008de166cfbaa56740891569fb61b22c8561aa8ff2ef9ec603647b54e13c2be8",
+      "lib/libOpenImageDenoise_core.so.2.3.0": "09b308ca836ffc8dfc8500cc72702d147ed161da587ac6934c7dff94f5d1db64",
+      "lib/libOpenImageDenoise_device_cpu.so.2.3.0": "5ef78fa226bddb5c961f345cea7581aaa53807e4c7dbad9950dcd30e57a28d3c"
+    },
+    "version": "4.3.2"
+  },
+  "output_root": "japanese-maple/native-structural-scout-v7-camera-v1",
+  "provenance": {
+    "eucalyptus-d-grounded-film-first-v1/safe_native_png.py": "62540db74358b35f309fe482b312f3aabd97227b8ca94632120982a4f6dc9941",
+    "eucalyptus-e2-structural-scout-portable-v2/structural_close_framing_portable.py": "bd636bc8dc12916bcdd62019162728bdc0271cd308f24ba50338922bb94a8a43",
+    "japanese-maple-structural-v7/author_structural_maple.py": "275e22fff5942cf7ed72a74814072051d5f52e370d8c1e2ed3ec433b66802ec2",
+    "japanese-maple/Maple-Through-Its-Years-Final-Garden.blend": "fb6bb918c1dc1f1ceffcc068078d0830ee2fa83c31fea318b7ebc754a7d72012",
+    "japanese-maple/maple-native-author-input.json": "d736387b4351199787e559cde7b13ef6c6ee1ee411cbbf667b8545fa3ec5892b",
+    "japanese-maple/native-author-guarded-structural-v7/Japanese-Maple-Structural-V7.blend": "82b6ba14f833f56345fb3bb968dce31ccfe1d9481ae746d5f74d1fd5a369c09f",
+    "japanese-maple/native-author-guarded-structural-v7/author-proof.json": "e7e5b77c13c8eb40a6149c447808d065f8f1221a3834fb5744443d78b23a55ca",
+    "japanese-maple/native-author-guarded-structural-v7/forensic-source-audit.json": "ff3aca72fe0730de063c41f4b18c4f15905f5c7eb855d4807c5f1d030021f81a",
+    "japanese-maple/native-author-guarded-structural-v7/reopen-proof.json": "769b72bb361268b76d8bfd23d2a3bbf4538317eb2e841f8b6d15876488f87f2d",
+    "japanese-maple/native-author-structural-v7-neutral/Japanese-Maple-Structural-V7.blend": "89d3d3ddeb3754b34eb299332d73e14178a568d82090f9338d1acb8cdd822e96",
+    "japanese-maple/native-author-structural-v7-neutral/metadata-only.json": "95308d9b279ee15f61ab607a95553ca6afe157aec1c3bb664981e97172f26217",
+    "japanese-maple/native-reopen-structural-v7-clean/reopen-proof.json": "34f240e0c6cbb13aeddb3949a17482ceeb707ad4d23000d947de58805c6a7d90",
+    "japanese-maple/native-structural-scout-v7/root-adult/native-exposures.jsonl": "34731a953d2f3e033b704c224e0df4c271386a68f2385e77cdd82b97e9393bda",
+    "japanese-maple/native-structural-scout-v7/root-adult/native.log": "13f776417f2a487b76ef1437095f50a2f10e215c645f114effc5cd45f109a2a0",
+    "japanese-maple/native-structural-scout-v7/root-adult/root-adult-f0366.png": "a1a3cab245c313be389101b3d139a70d6bdf8abc8c7da5f686b26c14cf313322",
+    "maple-v7-structural-scout-v1/render_structural_scout.py": "19170af6969a48e9eb6765de706dd3af15751b889ca2aa2f4b040f4bbce3e6f9",
+    "maple-v7-structural-scout-v1/visual-plan.json": "047cf60b438fe6082382cca03a5b7097fe709a09a8fe89b6b7eba8609ed5331c",
+    "no_network_official_blender_432_exec.py": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd"
+  },
+  "scope": "Distinct Maple V7.1 camera-marker-corrected root-adult f366 only. Exact V7 master unchanged, preserve actual failed prior render. Temporarily suspend only five camera marker pointer bindings in memory and restore after strict actual render camera capture. No source scene save/geometry changes.",
+  "settings": {
+    "denoising": "OPENIMAGEDENOISE CPU",
+    "native_seed": 579,
+    "samples": 16,
+    "scout_exposure_ev": 0.37,
+    "source_exposure_ev": 0.37,
+    "source_geometry_material_lights_and_clocks_untouched": true,
+    "source_look": "None",
+    "source_raster": [
+      390,
+      844,
+      100
+    ],
+    "source_timeline": [
+      1,
+      720,
+      24
+    ],
+    "source_view_transform": "AgX"
+  },
+  "shots": {
+    "root-adult-camera-fixed": {
+      "frame": 366,
+      "height": 432,
+      "priority": 1,
+      "width": 432
+    }
+  },
+  "source": {
+    "independent_reopen": "japanese-maple/native-reopen-structural-v7-clean/reopen-proof.json",
+    "metadata": "japanese-maple/native-author-structural-v7-neutral/metadata-only.json",
+    "native_bytes": 7545074,
+    "native_path": "japanese-maple/native-author-structural-v7-neutral/Japanese-Maple-Structural-V7.blend",
+    "native_sha256": "89d3d3ddeb3754b34eb299332d73e14178a568d82090f9338d1acb8cdd822e96",
+    "original_independent_reopen": "japanese-maple/native-author-guarded-structural-v7/reopen-proof.json"
+  }
+}

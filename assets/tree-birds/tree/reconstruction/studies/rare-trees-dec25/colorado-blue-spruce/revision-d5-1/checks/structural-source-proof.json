@@ -1,0 +1,88 @@
+{
+  "actual_same_bole_geometry_sha256": "65421a994fa57605676a74f84980d86cf3ec974c4e7f773517891e816e90cd5f",
+  "actual_unchanged_root_branch_native_source_meshes": 281,
+  "all_D5_architecture_ground_clock_and_existing_driver_paths_unchanged": true,
+  "exact_D5_parent_manifest": "54d5828cd1a1228b4e25690cb02a647390b131036137b350d7efcbec75d8dd6b",
+  "scope": "Pure source geometry/clock/skin law proof. NO native execution or art acceptance.",
+  "skin_maturity": {
+    "all_old_geometry_and_clock_source_unchanged": true,
+    "maturity_definition": "smooth local age 1.6\u20139.6 y times smooth live radius 8\u201363mm; artistic approximation not measured bark chronometry",
+    "tiny_distal_bump_max_m": 9.2e-05,
+    "tiny_real_distal_twig_max_source_radius_m": 0.004,
+    "trunk_base_age_progression": [
+      {
+        "age": 0.85,
+        "bump_distance_m": 0.00022110080150236573,
+        "bump_strength": 0.1,
+        "live_radius_m": 0.011055040075118287,
+        "local_tissue_age_y": 0.79,
+        "mature_bark_fraction": 0.0
+      },
+      {
+        "age": 2.8,
+        "bump_distance_m": 0.00028306166494668135,
+        "bump_strength": 0.10286911002237988,
+        "live_radius_m": 0.023151666940394406,
+        "local_tissue_age_y": 2.7399999999999998,
+        "mature_bark_fraction": 0.010246821508499558
+      },
+      {
+        "age": 6.2,
+        "bump_distance_m": 0.000690711367726478,
+        "bump_strength": 0.23106544272252585,
+        "live_radius_m": 0.04629672132474298,
+        "local_tissue_age_y": 6.140000000000001,
+        "mature_bark_fraction": 0.46809086686616375
+      },
+      {
+        "age": 13.2,
+        "bump_distance_m": 0.002554170473711457,
+        "bump_strength": 0.38,
+        "live_radius_m": 0.10216681894845826,
+        "local_tissue_age_y": 13.139999999999999,
+        "mature_bark_fraction": 1.0
+      },
+      {
+        "age": 23.2,
+        "bump_distance_m": 0.003,
+        "bump_strength": 0.38,
+        "live_radius_m": 0.20117283150856805,
+        "local_tissue_age_y": 23.14,
+        "mature_bark_fraction": 1.0
+      },
+      {
+        "age": 34.2,
+        "bump_distance_m": 0.003,
+        "bump_strength": 0.38,
+        "live_radius_m": 0.3361574258279788,
+        "local_tissue_age_y": 34.14,
+        "mature_bark_fraction": 1.0
+      }
+    ],
+    "young_mature_tree_terminal_tissue": {
+      "bump_distance_m": 0.0002484497167503534,
+      "bump_strength": 0.10018036201097257,
+      "live_radius_m": 0.012420485673434352,
+      "local_tissue_age_y": 2.5000000000000036,
+      "mature_bark_fraction": 0.0006441500391877312
+    }
+  },
+  "unchanged_distal_site_records": 5488,
+  "unchanged_original_genome_sha256": "aba3371f80d8322db3990094424bb6e03553573ea0c971209aae5ed85d1c1861",
+  "unchanged_two_templates": [
+    {
+      "actual_unchanged_faces": 6363,
+      "actual_unchanged_vertices": 7824,
+      "unchanged_source_geometry_sha256": "40aadb298e91d5a4c65c1bcf46d3dfd0024afd399d3d91d5b522f9ada3378bfd",
+      "variant": 0,
+      "wood_radius_max_m": 0.004
+    },
+    {
+      "actual_unchanged_faces": 6259,
+      "actual_unchanged_vertices": 7696,
+      "unchanged_source_geometry_sha256": "6240eb7d339e511fdcb804368ee5547e4eced62e35a0f46f6c0bc7826a328a53",
+      "variant": 1,
+      "wood_radius_max_m": 0.004
+    }
+  ]
+}
