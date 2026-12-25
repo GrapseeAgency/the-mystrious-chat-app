@@ -1,0 +1,48 @@
+{
+  "scope": "Standalone metadata-safe exact RNA-v2 source correction. One actual native Jacaranda author attempt failed before material or geometry changes. Preserve original masters/sources/log. No native retry or launch. Same proven helper mismatch also corrected in a separate unlaunched Persian source only; root controls any future slot.",
+  "actual_failure": {
+    "path": "cerrado-jacaranda-study/v33-opaque-continued-bed-author-attempt1/native-author.log",
+    "sha256": "551b534d5665f22424f77ad828147e4590a638cadbcae4819ea702236f008bf9",
+    "bytes": 1051,
+    "observed_exit_code": 17,
+    "reported_wall_s": 20.749,
+    "actual_error": "KeyError: 'operation' at author line 141, prior shader node signature Vector Math operation dispatch used wrong RNA type identifier. No native master output.",
+    "source_sha256": "1536f29a1e1a24c23db9a508cbe84faea3dbd1a4f4397b4f3e49f878793b6c1c",
+    "source_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369"
+  },
+  "actual_source_SDNA_evidence": [
+    "Both current native ground node graphs name actual Vector Math, Vector Math.001 and Vector Math.002 with native idname ShaderNodeVectorMath; custom1 values 2,2,9. Original V2 author source expressly sets MULTIPLY, MULTIPLY, LENGTH. Exact old source material graph/link proof already passed native author up to operation assertion. Failed helper tested n.type == 'VECTOR_MATH', which did not populate operation; use exact n.bl_idname == 'ShaderNodeVectorMath' to read actual RNA n.operation. Keep the three operation assertions and all remaining source and guard checks unchanged; no assumed expected values substituted for actual native property."
+  ],
+  "exact_native_author_single_line_change": {
+    "before": "  if n.type=='VECTOR_MATH':p['operation']=n.operation",
+    "after": "  if n.bl_idname=='ShaderNodeVectorMath':p['operation']=n.operation"
+  },
+  "files": [
+    {
+      "name": "author_jac_v33_opaque_continued_bed_study_rna_v2.py",
+      "bytes": 20702,
+      "sha256": "05e4906f082cee31898b9f0b40cdae11fe5a863e851f5157140902ff16aa0a0b",
+      "proposed_directory": "structural-realism/jacaranda-v33-opaque-continued-bed-study"
+    },
+    {
+      "name": "author_jac_v33_opaque_continued_bed_guarded_slot_rna_v2.sh",
+      "bytes": 6890,
+      "sha256": "31fa1f590b8cd0d5fd158e11835a5924f5d71df8a38cf2348430390d01f689d0",
+      "proposed_directory": "structural-realism/jacaranda-v33-opaque-continued-bed-study"
+    },
+    {
+      "name": "author_persian_v42_physical_camera_and_opaque_bed_study_rna_v2.py",
+      "bytes": 27633,
+      "sha256": "5865893c79edb4d0993622803cda690ab5719837e79ca9e2ce3210c889b6f045",
+      "proposed_directory": "structural-realism/persian-v42-physical-camera-axis-opaque-bed-study"
+    },
+    {
+      "name": "author_persian_v42_physical_camera_and_opaque_bed_guarded_slot_rna_v2.sh",
+      "bytes": 8002,
+      "sha256": "44d78ecdc8f984fc8d586a3895667786f4f4493ad17ca6b86d314f90c33c191a",
+      "proposed_directory": "structural-realism/persian-v42-physical-camera-axis-opaque-bed-study"
+    }
+  ],
+  "future_root_jac_native_only": "Distinct fresh output directory cerrado-jacaranda-study/v33-opaque-continued-bed-rna-v2-author-attempt2. Existing guard exact same; retains exact old source and failed log pin. Source-only wrapper: bash structural-realism/jacaranda-v33-opaque-continued-bed-study/author_jac_v33_opaque_continued_bed_guarded_slot_rna_v2.sh only after separate root-reviewed slot. Do not run original again.",
+  "future_root_persian_native_only": "Same proven helper correction, separate no-prior-native-run source. Fresh path persian-silk-tree/v42-physical-camera-axis-opaque-bed-rna-v2-author-attempt1. Existing exact same root native guard. Original Persian source retained. If root approves, use corrected wrapper only; no native candidate yet."
+}

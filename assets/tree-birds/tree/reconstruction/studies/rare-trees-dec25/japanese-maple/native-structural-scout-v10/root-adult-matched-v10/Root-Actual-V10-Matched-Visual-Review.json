@@ -1,0 +1,11 @@
+{
+  "scope": "Actual local direct visual comparison V9.1/V10 same f366 original camera. No production or remote binary claim.",
+  "prior_png_sha256": "e31b0b3ce0c5c5aff5bdd58b45a6e5e92e430b74405595eee2a87997acb90f16",
+  "actual_current_raw_png_sha256": "debd2c576e197e80a0a6a029c0e06985d56d416154d9e26d4ec9de98ba577b41",
+  "actual_metadata_safe_archive_receipt_sha256": "960a6271769c28663bb89620f322f9481849a3ccf1aba426316876a140894bed",
+  "actual_native_pixel_sha256": "cec2ec3ef296d3618a783c2b526aedf917f41f5a71e59c9e47d69a7d2fc2680a",
+  "actual_genuine_improvement": "Both deep black bark slits gone, more buried root transition.",
+  "remaining_art_defect": "Sharp torn-looking upper fork, blunt small ground lobes, pale smooth plaster-like bark, repetitive grass.",
+  "slit_repair_checkpoint_accepted": true,
+  "production_accepted": false
+}

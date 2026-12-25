@@ -1,0 +1,28 @@
+{
+  "files": {
+    "physical-distal-seat-audit-v1/ACTUAL-SOURCE-DISTAL-SEAT-CENSUS.json": {
+      "bytes": 90805,
+      "sha256": "205c8eaed8c91d16cbf033804e5b0a110782ca4651ad48fac0069a89a5e7a440"
+    },
+    "physical-distal-seat-audit-v1/DISTAL-CONTACT-SOURCE-RECEIPT.json": {
+      "bytes": 5259,
+      "sha256": "52d6ce84f98a438a4c934e8f6471e82608470ecb3e2cf5a81e608946c4acd10a"
+    },
+    "physical-distal-seat-audit-v1/EXACT-SOURCE-DISTAL-BASE-SEPARATION.json": {
+      "bytes": 115473,
+      "sha256": "841f30f17e6923b961daa8df0b85be9829548d61025c4886aae93a8efc06351b"
+    },
+    "physical-distal-seat-audit-v1/measure_source_distal_seats.py": {
+      "bytes": 6286,
+      "sha256": "d685238bfc29ff071e6aba24827616c3d63665ff95a042283bb1639127d124fe"
+    },
+    "physical-distal-seat-audit-v1/prove_exact_distal_base_separation.py": {
+      "bytes": 7791,
+      "sha256": "6f404d66fcbc5d34d128f36aee7cc605ed4b07067adcee37530d5d610255e6b1"
+    }
+  },
+  "kind": "readable exact old source geometry gap evidence only",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-7-cultivar-lamina-pigment/",
+  "sourceManifestSHA256": "6a83dc6e4745e79b0917475a640c80222c08df2450f669ca9a77e2b9b3a60994",
+  "strictSourceGeometryProofSHA256": "841f30f17e6923b961daa8df0b85be9829548d61025c4886aae93a8efc06351b"
+}

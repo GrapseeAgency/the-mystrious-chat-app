@@ -1,0 +1,44 @@
+{
+  "actual_source_all_early_cambial_keys_zero_from_age_19p5": true,
+  "local_cache": [
+    {
+      "bytes": 5390592,
+      "name": "juvenile-shape-keys.f32",
+      "sha256": "bb10155da87c574f33c732733bfd77470156b927dae7a09d4f82062a8c64f13d"
+    },
+    {
+      "bytes": 789407,
+      "name": "additive-single-needle-sites.json",
+      "sha256": "e55871590b49851127e492a91a3aeb181f2855598ad5c2a090b4f886cadf12fe"
+    }
+  ],
+  "new_source_additive_actual_single_needles": 1635,
+  "scope": "D8 source-only actual D7 juvenile bad-post correction: real per-age tapered wood, existing true direct needle surfaces plus additive physical needle cohorts; no native acceptance.",
+  "source_D51_cached_geometry_sha256": "8ec617390c2a30d5d51a8b940ebdc80447e7b32257190f607ed51f6792082801",
+  "source_D6_exact_manifest_sha256": "4064163478fd96a444014caab92fc9b41f0da30331f42b1a208e7c9ff318c794",
+  "source_D7_actual_base_sha256": "6962724a56d040441783ed50845c2de19738130fd0348a9e11ee299210cd4926",
+  "source_D7_actual_failed_art_exposures_sha256": "a9c6c3880a0e144f57a0c37cf73ba7f6bd274148c46703b60bf083f1ba6cba50",
+  "source_D7_actual_failed_art_png_sha256": "902709f5c5ec253dde9df770c121e313835c2a7f62b6a510da40c7d2ffc53a7d",
+  "source_D7_actual_juvenile_sha256": "317940917662bd5f8ae1e7e82c546147e90454d019ffe65eec1a95120cbe866c",
+  "source_D7_exact_root_key_source_sha256": "a2471ee6afadc08a8c82ac6ada71f9aa1569afd34d0300fc3034f00432b967cf",
+  "source_D7_native_sha256": "4c822d0acfe5e0c898023b991cdb7cf75991fd0dc034c4e75ca678f3f58884e3",
+  "source_all_original_D7_shape_key_data_retained": true,
+  "source_original_3110_axes_exact": true,
+  "source_original_5488_linked_sprays_unchanged": true,
+  "source_original_744_D6_direct_sites_retained": true,
+  "source_same_normal_needle_prototypes": true,
+  "source_selected_early_arms_and_roots": 156,
+  "actual_full_local_source_proof_sha256": "2853664c1fc92dfab7620c36c3f654a1a1efc9417da7967675e8eeb146333051",
+  "actual_full_local_source_proof_bytes": 1128561,
+  "actual_source_key_record_count": 157,
+  "actual_anatomical_witness_count": 17,
+  "actual_source_age_sample_count": 17,
+  "actual_native_master_sha256": "75f98ee20ca77059cf927524cdb1fe6c7e065d4104df4fcb3895260a5b9443af",
+  "actual_native_author_receipt_sha256": "f0a6347ceb19788a177f59cca25416e78d63b9c61b0116f025fe3778e7421ef6",
+  "actual_reopen_log_sha256": "447ea41726410266d0b49d8b48365897df9c25f87203c71adf52a7b3e31271be",
+  "actual_native_author_saved": true,
+  "actual_independent_reopen_exit": 17,
+  "actual_independent_reopen_complete": false,
+  "failure": "Expected Text key not found on native reopen. Actual source name/payload diagnosis pending. No reauthor or same retry.",
+  "scope_of_this_file": "Compact actual readable receipt; full local proof retained, no full proof remote claim."
+}

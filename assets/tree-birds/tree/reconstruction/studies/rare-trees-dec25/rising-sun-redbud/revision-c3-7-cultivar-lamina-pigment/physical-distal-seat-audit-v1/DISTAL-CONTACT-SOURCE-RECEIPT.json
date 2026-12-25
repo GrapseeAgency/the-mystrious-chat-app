@@ -1,0 +1,100 @@
+{
+  "dates": [
+    {
+      "actualEntireSourceAssignedBoundsDisjointWitnessCount": 3,
+      "actualSelectedUnweldedWitnessCount": 32,
+      "actualStrictNonzeroSourcePolygonSeparationWitnessCount": 7,
+      "exactNativeMatchedSourceCoordinateSHA256": "7cf6ba3d507ac5dfd97f63776ab3e45875f3bc2373fbb9c226be5d1f971a35d6",
+      "frame": 132,
+      "strongestStrictWitness": {
+        "actualCentrelineAtAssignedSeatM": [
+          -1.30235209574804,
+          -1.2442539149776792,
+          2.4583135345082123
+        ],
+        "actualChildActivePolygonCount": 26,
+        "actualChildRootOffsetFromAnalyticSeatM": 5.666405724829446e-07,
+        "actualChildRootOffsetFromDeformedHostCentreM": 0.024983506085550354,
+        "actualNativeMatchedSourceFrame": 132,
+        "actualOldChildBaseCentreM": [
+          -1.3269730408986409,
+          -1.2484429478645325,
+          2.458974321683248
+        ],
+        "actualParentActivePolygonCount": 38,
+        "actualParentShiftFromAnalyticSeatM": 0.024983139869928225,
+        "actualUnweldedProximalCapFaceIndex": 48977,
+        "actualVerifiedChildAndParentEntireBoundsDisjoint": true,
+        "actualVerifiedNoSourcePolygonSurfaceContact": true,
+        "assignedParent": "arm/00/03/03",
+        "axis": "arm/00/03/03/00",
+        "level": 4,
+        "minimumLowerBoundWitnessChildFaceIndex": 48955,
+        "minimumLowerBoundWitnessParentFaceIndex": 32729,
+        "originalAnalyticAssignedHostSeatM": [
+          -1.3269726218884785,
+          -1.2484432608442217,
+          2.4589741036104704
+        ],
+        "proximalCapNearestLowerBoundParentFaceIndex": 32729,
+        "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.020025014877319336,
+        "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.020025014877319336,
+        "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.020025014877319336,
+        "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.020025014877319336
+      }
+    },
+    {
+      "actualEntireSourceAssignedBoundsDisjointWitnessCount": 2,
+      "actualSelectedUnweldedWitnessCount": 37,
+      "actualStrictNonzeroSourcePolygonSeparationWitnessCount": 5,
+      "exactNativeMatchedSourceCoordinateSHA256": "fa3c3e7d84dcecd241318bd14acefa73005b54c47a02ade47a4c5b4e378bacc7",
+      "frame": 282,
+      "strongestStrictWitness": {
+        "actualCentrelineAtAssignedSeatM": [
+          -1.3023354600769061,
+          -1.2442501462171023,
+          2.458311218655036
+        ],
+        "actualChildActivePolygonCount": 26,
+        "actualChildRootOffsetFromAnalyticSeatM": 8.708798475898914e-06,
+        "actualChildRootOffsetFromDeformedHostCentreM": 0.025005856499357073,
+        "actualNativeMatchedSourceFrame": 282,
+        "actualOldChildBaseCentreM": [
+          -1.3269790212313335,
+          -1.2484386364618938,
+          2.458977778752645
+        ],
+        "actualParentActivePolygonCount": 38,
+        "actualParentShiftFromAnalyticSeatM": 0.025000227376364103,
+        "actualUnweldedProximalCapFaceIndex": 48977,
+        "actualVerifiedChildAndParentEntireBoundsDisjoint": true,
+        "actualVerifiedNoSourcePolygonSurfaceContact": true,
+        "assignedParent": "arm/00/03/03",
+        "axis": "arm/00/03/03/00",
+        "level": 4,
+        "minimumLowerBoundWitnessChildFaceIndex": 48955,
+        "minimumLowerBoundWitnessParentFaceIndex": 32729,
+        "originalAnalyticAssignedHostSeatM": [
+          -1.3269726218884785,
+          -1.2484432608442217,
+          2.4589741036104704
+        ],
+        "proximalCapNearestLowerBoundParentFaceIndex": 32729,
+        "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.01634228229522705,
+        "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.01634228229522705,
+        "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.01634228229522705,
+        "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.01634228229522705
+      }
+    }
+  ],
+  "geometryCauseEvidence": "Actual parent tube is displaced by authored curved collar, but old child rooted center remains close to old analytic (pre-deformation) host seat. Compare each actual source centerline with old analytic seat. Corrective work must propagate true deformed host seats to descendants AND their attached organs/flight anchors, preserving biological identity, original dimensions, growth clocks and other accepted geometry.",
+  "kind": "Exact prior native-matched old source actual distal branch seat separation; source-only evidence, no new native or geometry edits",
+  "limits": [
+    "Only selected strongest/largest previously flagged proxies are exact-confirmed; no claim all proxy flagged axes are detached. No actual native pixel proof or revised geometry yet.",
+    "Local actual source coordinates are byte-identical to previous native stored pose expectation; F632 visual and runtime evaluations remain unperformed."
+  ],
+  "noNativeLaunchOrNewGeometry": true,
+  "proxyCensusSHA256": "205c8eaed8c91d16cbf033804e5b0a110782ca4651ad48fac0069a89a5e7a440",
+  "sourceManifestSHA256": "6a83dc6e4745e79b0917475a640c80222c08df2450f669ca9a77e2b9b3a60994",
+  "strictSourceGeometryProofSHA256": "841f30f17e6923b961daa8df0b85be9829548d61025c4886aae93a8efc06351b"
+}

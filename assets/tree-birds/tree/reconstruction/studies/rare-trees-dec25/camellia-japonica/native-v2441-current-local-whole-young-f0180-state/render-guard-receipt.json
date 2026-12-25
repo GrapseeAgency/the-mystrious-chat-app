@@ -1,0 +1,37 @@
+{
+  "species": "camellia-japonica",
+  "mode": "scout",
+  "shot": "whole-young",
+  "source_sha256": "ad8001168de181f2e68ed6227d50794c405507fcbe7731b4107169d3f517e6ee",
+  "reopen_receipt_sha256": "d766dabef9e8b4c14e3895c58c64d9acec03bbad85ec55b0158463015f076fe1",
+  "reopen_guard_receipt_sha256": "3d5defb3d732ea9ebdb2e80845d1d1617b5d78531c82bb61f6eeeb01c330155f",
+  "frame_receipt_sha256": "0603d7ed2eda008ba96e2cb011a9b728f1e5b8c6c2d1a3cbe8dde69d68db1e83",
+  "frames": [
+    180
+  ],
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 66.422,
+    "peak_rss_kib": 2183780,
+    "min_host_kib": 7295684,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "bytes": 355316,
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "samples": 24,
+  "local_art_only": true,
+  "remote_readback_verified": false,
+  "metadata_neutralization_receipt_sha256": "a6c223b679a90fd08a64b7bb96372b9d4dfe97c5f45928a37ba14170bd3ad249",
+  "actual_exact_historical_camera_matched": false,
+  "camera_signature": "c0dce932201e288fe3c34ef6421339384694f4444b35d38316ed8fafd84edb3d",
+  "scope": "LOCAL ONLY distinct current-fit Camellia V244.1 genuine whole-young f180, not matched historical camera. Direct pixel review required; no remote asset readback, upload, full lifecycle, production or app claim."
+}

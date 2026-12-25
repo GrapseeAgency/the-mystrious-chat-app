@@ -1,0 +1,235 @@
+{
+  "actual_all_old_and_new_root_peel_shapes_and_materials_exact": true,
+  "actual_all_original_and_new_driver_catalog_exact": {
+    "actual_legacy_dual_hide_and_zero_key_values_at_f43": {
+      "actual_legacy_count": 26,
+      "all_original_dormant_radius_drivers_exact_and_unevaluated": true,
+      "dormant_legacy_rows_sha256": "2f9082018e2a6a61c79cc9646d683b30b53338bfec183548ed184e6e40826a61",
+      "frame": 43
+    },
+    "actual_new_material_driver_source_rows": [
+      {
+        "material": "E6 Rainbow eucalyptus \u00b7 living torn tissue and powdery weather",
+        "source": {
+          "driver_type": "SCRIPTED",
+          "expression": "d/365+1",
+          "index": 0,
+          "mesh_objects": [],
+          "owner": "Shader Nodetree",
+          "owner_type": "ShaderNodeTree",
+          "path": "nodes[\"Value\"].outputs[0].default_value",
+          "variables": [
+            {
+              "name": "d",
+              "targets": [
+                {
+                  "bone": "",
+                  "id_name": "Clock \u00b7 plant age apart from local weather",
+                  "id_type": "OBJECT",
+                  "path": "[\"Day\"]",
+                  "rotation_mode": "AUTO",
+                  "transform_space": "WORLD_SPACE",
+                  "transform_type": "LOC_X"
+                }
+              ],
+              "type": "SINGLE_PROP"
+            }
+          ]
+        }
+      },
+      {
+        "material": "E6 Rainbow eucalyptus \u00b7 living torn tissue and powdery weather",
+        "source": {
+          "driver_type": "SCRIPTED",
+          "expression": "min(1,max(0,(a-2)/6))",
+          "index": 0,
+          "mesh_objects": [],
+          "owner": "Shader Nodetree",
+          "owner_type": "ShaderNodeTree",
+          "path": "nodes[\"Mix (Legacy).004\"].inputs[0].default_value",
+          "variables": [
+            {
+              "name": "a",
+              "targets": [
+                {
+                  "bone": "",
+                  "id_name": "Clock \u00b7 plant age apart from local weather",
+                  "id_type": "OBJECT",
+                  "path": "[\"Years\"]",
+                  "rotation_mode": "AUTO",
+                  "transform_space": "WORLD_SPACE",
+                  "transform_type": "LOC_X"
+                }
+              ],
+              "type": "SINGLE_PROP"
+            }
+          ]
+        }
+      },
+      {
+        "material": "E6 true thin peeling cork \u00b7 inner",
+        "source": {
+          "driver_type": "SCRIPTED",
+          "expression": "d/365",
+          "index": 0,
+          "mesh_objects": [],
+          "owner": "Shader Nodetree",
+          "owner_type": "ShaderNodeTree",
+          "path": "nodes[\"Value\"].outputs[0].default_value",
+          "variables": [
+            {
+              "name": "d",
+              "targets": [
+                {
+                  "bone": "",
+                  "id_name": "Clock \u00b7 plant age apart from local weather",
+                  "id_type": "OBJECT",
+                  "path": "[\"Day\"]",
+                  "rotation_mode": "AUTO",
+                  "transform_space": "WORLD_SPACE",
+                  "transform_type": "LOC_X"
+                }
+              ],
+              "type": "SINGLE_PROP"
+            }
+          ]
+        }
+      },
+      {
+        "material": "E6 true thin peeling cork \u00b7 outer",
+        "source": {
+          "driver_type": "SCRIPTED",
+          "expression": "d/365",
+          "index": 0,
+          "mesh_objects": [],
+          "owner": "Shader Nodetree",
+          "owner_type": "ShaderNodeTree",
+          "path": "nodes[\"Value\"].outputs[0].default_value",
+          "variables": [
+            {
+              "name": "d",
+              "targets": [
+                {
+                  "bone": "",
+                  "id_name": "Clock \u00b7 plant age apart from local weather",
+                  "id_type": "OBJECT",
+                  "path": "[\"Day\"]",
+                  "rotation_mode": "AUTO",
+                  "transform_space": "WORLD_SPACE",
+                  "transform_type": "LOC_X"
+                }
+              ],
+              "type": "SINGLE_PROP"
+            }
+          ]
+        }
+      },
+      {
+        "material": "E6 true thin peeling cork \u00b7 rim",
+        "source": {
+          "driver_type": "SCRIPTED",
+          "expression": "d/365",
+          "index": 0,
+          "mesh_objects": [],
+          "owner": "Shader Nodetree",
+          "owner_type": "ShaderNodeTree",
+          "path": "nodes[\"Value\"].outputs[0].default_value",
+          "variables": [
+            {
+              "name": "d",
+              "targets": [
+                {
+                  "bone": "",
+                  "id_name": "Clock \u00b7 plant age apart from local weather",
+                  "id_type": "OBJECT",
+                  "path": "[\"Day\"]",
+                  "rotation_mode": "AUTO",
+                  "transform_space": "WORLD_SPACE",
+                  "transform_type": "LOC_X"
+                }
+              ],
+              "type": "SINGLE_PROP"
+            }
+          ]
+        }
+      }
+    ],
+    "actual_new_material_driver_source_sha256": "c3c40dd1fe1ccb029b4aad411804c1cd6c3b04796b554214f24e62b557d74129",
+    "actual_new_strict_simple_valid_count": 5,
+    "actual_original_all_driver_count": 17757,
+    "actual_original_all_driver_source_sha256": "cfa69e3875ae3f928bd62a653740744e9c1c7385d256aea71fead374ffa2e447",
+    "actual_original_dormant_hidden_non_simple_count": 26,
+    "actual_original_hidden_26_geometry_material_and_shape_key_sha256": "44da3736fd11443b38dc578111a268267dc1cd95659a2ab97d12c50e9e64600c",
+    "actual_original_strict_simple_valid_count": 17731,
+    "source_actual_E5_driver_compatibility_receipt_sha256": "2a35e2cc20752fad14362f2bc825cb50168bad4ffdf6353c9e8894c293de4814"
+  },
+  "actual_every_grade_field_by_mesh_exact": true,
+  "actual_exact_48_curl_sha256": [
+    "3b75c62a0aa52d82c1fee9139384c50966ef1f5307acb67169dc3a2691b03cf6",
+    "a4e203a4a7078ca1ff581710851d422be7a6f017ed182dcf001721af258abdf2",
+    "8ce432e568926a5b81febd6e3fe4ad6c1002809033cd9ec90684ae13e84e3ef7",
+    "a45da1969ac756f0c62ab3c032125058e7927c47e8346744a58bbfba1455822d",
+    "5719bfd96f686c44ba4304eea8b5963802fdfe2fe453253ca7f31b3611e1dd34",
+    "a55a94c1849fc53fc839689062ffe6d9d025b6522ebe5de302c8e2b64b323c67",
+    "6b9a4c44a054b754672ab959422c211d1a0d737b27ada0488cc00e369a8aa070",
+    "caebdda7556f09a3a1883e629562f2f3c5dfc034b264ec7fdf7e61d179018c82",
+    "c972f1376dfa48e0bea1835225fa22242b0f9abb7b603e7e841214a33b4d9712",
+    "f811be523aac7bd3b04f1c9c0ffb045a9da8620d40180262c5a17a670ebe8443",
+    "f9c72b12722597e8a45475109e198a8792c473c74a32363fd02fa9a304680952",
+    "e779cc9159fb3c9fa9447af78b259a876d1bd6b757e8f9a46e5f2773b1d7dfc4",
+    "2735bcb101897ed0a8c0b314582acf8775f7e76fb3c3b8a287132ae131342612",
+    "689c548254731458e03f39cc585882a85f501df3788be0fa1dfe537fdafe939c",
+    "f4d0f53313d709279c78587fab46313b3b0aff9c222ebbbb94fe40805a0a0104",
+    "15e816b17cfadc962d71761c4d83a8ca39804af85505eb4994bb9517ec814bab",
+    "46a7aca66b3515e0da3704a49a0eb34f157c3873476d369be7e343e6e3e63cdc",
+    "88e2651eb60d537e824f786ab5d1967c7847f73c3775c70c94b8c6e6c99d4f02",
+    "6d5368355cdbc771a7ce30170074eba90f4f38fb6f923ea733ab4ea8106818f3",
+    "19607e4e0d31c9d2523da3f5ecc8c4e839bf0ced889377c9c94521145dbe2c9d",
+    "6c19adaac02b2fc490785a231a6cbcca0ec826745036a14cb619d96e97918d1b",
+    "87a9fcc197ad720b72d445e823780865022423e1b32237468d55f83c042ac147",
+    "896a1c11459f031dd7288ff7bcc5d0fb59ada1c17ae3aab3fb39b3d4c884b344",
+    "1c42aa9b2db65cbf9baaacea194815f64eb3845375231eff3fc2c9677565976d",
+    "8fe844c72ab5cf07ac1001d85ecae69a6ecdfd14a63039cbee405ed25d596b78",
+    "62a399e269321c1975b36110da17615905abbed73682c8cfd77bbacc1a28d39f",
+    "fb96b9c26adc2499f7dae63608d00c9bb74382123efe59b125379f739bae91ca",
+    "94ea110e83a3d97ba158df2127d0afefd6192a919aa7e9d335c05e07cf85105a",
+    "df2e5450f3d4f934a22861cd5c4285283698b7923ab505c4a4a4905fe002fd65",
+    "9008bb272d4cc49c2dd4938c3a0f30b06bdf634855700306d0dc0ece634b1655",
+    "fb2568085424b6b7a1266d0500020c174e9aa86b0d44bfb2c9d0a9133862e077",
+    "0efba417ea53e1f0016ff461e56884eef5b37a367804b71bb4e93783cc09639f",
+    "3ef87efa5effe6d63a90fa4622ea16b3b751dd9b5e3d975fe8dfdca5d55a3004",
+    "a5f174ab2ba12c7605820a20c541f4ae69ab623c29a6cba3184ef16edbacebaa",
+    "14ebfb9a566187465bb565a1dc8c7ad6ddd5b436f057ab0857d6f20559a65789",
+    "861b8e9ff6ad07c1bd5feb84c00dba2a5321d245fcd4b517c161981188eaab19",
+    "59a0f9fd798760360aeccbb521e1e920d737dd29c901dc6581594df19fc3607c",
+    "0f84bafcc1f397dfe48d8dff8366342c5de973eb0ae6f3af9e8558d282e1f45f",
+    "7c5636047378e9172d268d16d8c1f2f54faba2982b6dda4b94c068bb2f6564b0",
+    "7f725786bf38ec4987af62ccc3b6beef30412f7460c5d2f3964507d2929b3f6d",
+    "4439d717f3ae68d5fa12a8210badb5d74b5c9632accabfb4fef3d08c3c67ea9b",
+    "118b016d89bb99b96c980daa3a8a4990b65d382f6a97bd030af8257909ca36f7",
+    "70488cd35abba98b71c98542461db072b15beb4438f0487214e30b78b04e5bb1",
+    "1d51eb1240a952e8fcd24e993e5bbab4e82f7cfeffcb39d8518e7e28a202b4b5",
+    "9d0fabeda0eb23db046a692c09f483329304679f5121899ea66afbaa27535568",
+    "fbe8b6f5dd697cacf5504efd2d5ac83f102058f62724e3a1963cb84d3740c25b",
+    "41e6b959f58843fa0c4cf765a81ff788c5c165c00efcfcec6eddd97821dbed98",
+    "03613eed83d420a40454490fdffb211ca7e4fbd70b9d792c61b3c011157d82c8"
+  ],
+  "actual_ground_material_exact": true,
+  "actual_material_users_and_layer_indices_exact": true,
+  "actual_new_root_shape_sha256": "48f7fc170bd38336186fbcf0f5d1dc3ad2ea121da828782703f690280695c37c",
+  "actual_old_E5_phase_image_sha256": [
+    "34e7a24df9dcea06f5cd0b06d3796ba956dfd66f08a467de453b73468fad69ef",
+    "9e84c378a64885e67ce93522f3b644759ebae15e165df3489739b6dcabae64ae"
+  ],
+  "actual_packed_phase_image_sha256": [
+    "1bdca16ed96f4ad26803cf75f308909eceedb41dba5cc7206169ea1774efd1ab",
+    "7a835f77563e0679490bf6b07b02d706cf60a42fdbc5cdc1d80bc47cae79fc54"
+  ],
+  "actual_retained_materials_exact": true,
+  "complete": true,
+  "mode": "static",
+  "native_bytes": 23851227,
+  "native_sha256": "98c7c5ba537bc327183b8c3a075ce9b50cf2c94168c73083fe80e94f58d9fe3d",
+  "previous_receipt_sha256": "28d833370d28f68ce0492bf5a5fd01054f848f7b5b1f3a0c700bd9a303bc964d",
+  "source_author_sha256": "9c2734d0fb9e8033f9c05df8ead9996ed364f37f8cb92f558ddb3c55a4ab8e38"
+}

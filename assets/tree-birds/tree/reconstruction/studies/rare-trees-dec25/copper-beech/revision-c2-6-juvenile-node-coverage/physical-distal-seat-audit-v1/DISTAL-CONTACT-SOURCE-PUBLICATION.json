@@ -1,0 +1,28 @@
+{
+  "files": {
+    "physical-distal-seat-audit-v1/ACTUAL-SOURCE-DISTAL-SEAT-CENSUS.json": {
+      "bytes": 47902,
+      "sha256": "a085c26890a8c00e18641d00b817e3cf15abf925557ad5153652dd98898c3f95"
+    },
+    "physical-distal-seat-audit-v1/DISTAL-CONTACT-SOURCE-RECEIPT.json": {
+      "bytes": 3654,
+      "sha256": "9338c0b9ea2d87bf3d69ac3943cffabc425271acbb0c53c3d3e52908bc4a84a1"
+    },
+    "physical-distal-seat-audit-v1/EXACT-SOURCE-DISTAL-BASE-SEPARATION.json": {
+      "bytes": 66115,
+      "sha256": "53b8948a47b00c85c444be00912840ed6ad677aa98b9fd9466011cf089982f2a"
+    },
+    "physical-distal-seat-audit-v1/measure_source_distal_seats.py": {
+      "bytes": 6286,
+      "sha256": "d685238bfc29ff071e6aba24827616c3d63665ff95a042283bb1639127d124fe"
+    },
+    "physical-distal-seat-audit-v1/prove_exact_distal_base_separation.py": {
+      "bytes": 7791,
+      "sha256": "6f404d66fcbc5d34d128f36aee7cc605ed4b07067adcee37530d5d610255e6b1"
+    }
+  },
+  "kind": "readable exact old source geometry gap evidence only",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-6-juvenile-node-coverage/",
+  "sourceManifestSHA256": "d5a6fbc08dc6efd8d727058c2db1d665b28456c4611ac0aebc420fe16fc32529",
+  "strictSourceGeometryProofSHA256": "53b8948a47b00c85c444be00912840ed6ad677aa98b9fd9466011cf089982f2a"
+}

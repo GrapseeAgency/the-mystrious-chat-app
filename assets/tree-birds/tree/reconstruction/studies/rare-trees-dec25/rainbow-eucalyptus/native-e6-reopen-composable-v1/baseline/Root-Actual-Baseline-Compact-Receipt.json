@@ -1,0 +1,57 @@
+{
+  "complete": true,
+  "initial_full_author_ledger": {
+    "actual_modifier_RNA_IDProperties_census": {
+      "HOOK RNA rejects IDProperties": 107,
+      "NODES supported IDProperties": 2246
+    },
+    "actual_original_native_modifier_group_sha256": {
+      "Cohorts from fixed organic sites \u00b7 euc": "bf5f28bb527402b763c6e1a54e4581fedef35db5a5ba5831a7cda0ef92d12a01",
+      "Cohorts from fixed organic sites \u00b7 euc_leafy_fan_0": "08f743ac3eb8805e0974beed428d3955d1c47e956fbf6f808c65badc88cbeedc",
+      "Cohorts from fixed organic sites \u00b7 euc_leafy_fan_1": "e04c6c0257e1eafe435c86b03e8152f46463581b2edd33b82b1438b90c28fed8",
+      "Cohorts from fixed organic sites \u00b7 eucjuvenile": "8f85aa7c08496fdfe69cfc4265db946eb5ee7390aeef863c7e0f1408c3e39211"
+    },
+    "all_original_mesh_source_data_ledger_sha256": "b09dd0f5f5a0107b7af1d818948fd08b41dfaeae94fee2baa68c6f0e31aede8c",
+    "camera": "Profile \u00b7 same root in the whole portrait",
+    "frame_current": 43,
+    "mesh_objects": 5071,
+    "objects": 6416,
+    "same_scene_object_and_action_ledger_sha256": "37810deff6fc2b55f715df32abf723471b4425925a8756c62cc520becd4e4789",
+    "timeline": [
+      1,
+      696,
+      24
+    ],
+    "unique_meshes": 3661
+  },
+  "mode": "baseline",
+  "native_bytes": 23851227,
+  "native_sha256": "98c7c5ba537bc327183b8c3a075ce9b50cf2c94168c73083fe80e94f58d9fe3d",
+  "previous_receipt_sha256": "-",
+  "row_digest_fields": [
+    "all_source_fields_except_only_derived_matrix_local",
+    "persistent_RNA_transform_and_basis",
+    "complete_actual_evaluated_world_basis_live_parent_condition",
+    "canonical_derived_matrix_local",
+    "derived_matrix_local_finite"
+  ],
+  "same_age_frame43_world_basis_proof": {
+    "actual_active_source_axes": 49,
+    "actual_all_6416_evaluated_world_and_basis_finite": true,
+    "actual_dormant_or_render_hidden_objects": 6254,
+    "actual_live_objects": 162,
+    "actual_live_world_and_basis_sha256": "bb0a00002740c9ac30552b8751747121589884ac6c3c39b26f2e96e5e987ceee",
+    "actual_max_active_parent_axil_error_m": 2.9802322387695312e-08,
+    "actual_world_and_evaluated_basis_sha256": "90159ccaa639f6434c15da21e491c8f0be980fa865293f62daf712a84ed0edd2",
+    "age_years": 2.799999952316284,
+    "frame": 43,
+    "local_day": 100.0
+  },
+  "source_author_sha256": "9c2734d0fb9e8033f9c05df8ead9996ed364f37f8cb92f558ddb3c55a4ab8e38",
+  "source_excluding_only_derived_matrix_local_sha256": "d859a21cf4dcbd388df696e867f07c680d193dd1f311571202fc9c2d498a66a7",
+  "source_persistent_transform_RNA_and_basis_sha256": "ba8b814ac602249280fe5204c11be7af3807132ce9e311cccd44f66151e3f786",
+  "actual_full_local_proof_sha256": "28d833370d28f68ce0492bf5a5fd01054f848f7b5b1f3a0c700bd9a303bc964d",
+  "actual_full_local_proof_bytes": 2280981,
+  "actual_initial_row_count": 6416,
+  "scope_of_this_receipt": "Compact actual baseline only. Full row ledger retained locally; further static, physical phase and restore gates still pending; no binary remote claim."
+}

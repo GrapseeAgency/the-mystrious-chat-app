@@ -1,0 +1,2516 @@
+{
+  "dates": [
+    {
+      "auditedActualUnweldedProxyWitnessCount": 32,
+      "exactEntireBoundsDisjointWitnessCount": 3,
+      "exactNonzeroSurfaceSeparationWitnessCount": 7,
+      "frame": 132,
+      "previousActualNativeMatchedSourceCoordinateSHA256": "7cf6ba3d507ac5dfd97f63776ab3e45875f3bc2373fbb9c226be5d1f971a35d6",
+      "sourceWitnesses": [
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.30235209574804,
+            -1.2442539149776792,
+            2.4583135345082123
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 5.666405724829446e-07,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.024983506085550354,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -1.3269730408986409,
+            -1.2484429478645325,
+            2.458974321683248
+          ],
+          "actualParentActivePolygonCount": 38,
+          "actualParentShiftFromAnalyticSeatM": 0.024983139869928225,
+          "actualUnweldedProximalCapFaceIndex": 48977,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": true,
+          "actualVerifiedNoSourcePolygonSurfaceContact": true,
+          "assignedParent": "arm/00/03/03",
+          "axis": "arm/00/03/03/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48955,
+          "minimumLowerBoundWitnessParentFaceIndex": 32729,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.3269726218884785,
+            -1.2484432608442217,
+            2.4589741036104704
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32729,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.020025014877319336,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.020025014877319336,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.020025014877319336,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.020025014877319336
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -2.26325020266315,
+            -0.2508597590658207,
+            2.459866524214978
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 1.3169703720859858e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.015362762376730931,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -2.26177450021108,
+            -0.23557106405496597,
+            2.460170785586039
+          ],
+          "actualParentActivePolygonCount": 38,
+          "actualParentShiftFromAnalyticSeatM": 0.01536266521399054,
+          "actualUnweldedProximalCapFaceIndex": 49679,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": true,
+          "actualVerifiedNoSourcePolygonSurfaceContact": true,
+          "assignedParent": "arm/00/05/02",
+          "axis": "arm/00/05/02/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 49655,
+          "minimumLowerBoundWitnessParentFaceIndex": 33193,
+          "originalAnalyticAssignedHostSeatM": [
+            -2.261771696433871,
+            -0.2355716937636702,
+            2.4601836379553306
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 33193,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.01134975254535675,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.01134975254535675,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.01134975254535675,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.01134975254535675
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.7274497015450088,
+            1.0448131111471424,
+            1.514643867038968
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 1.0971849089380736e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.028744861664610787,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -1.72642985979716,
+            1.0735356211662292,
+            1.5151382486025493
+          ],
+          "actualParentActivePolygonCount": 71,
+          "actualParentShiftFromAnalyticSeatM": 0.028734684895553378,
+          "actualUnweldedProximalCapFaceIndex": 48431,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": true,
+          "actualVerifiedNoSourcePolygonSurfaceContact": true,
+          "assignedParent": "arm/00/02/01",
+          "axis": "arm/00/02/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48409,
+          "minimumLowerBoundWitnessParentFaceIndex": 32276,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.726433691602663,
+            1.073525537717148,
+            1.5151402542928674
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32276,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0018279552459716797,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0021234750747680664,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0018279552459716797,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0021234750747680664
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.2211228087428698,
+            1.3320317340830976,
+            1.6364210846893685
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 8.736318752315593e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.006333194381663455,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -1.2273312211036682,
+            1.3328972657521565,
+            1.6373243133227031
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.006329596026578303,
+          "actualUnweldedProximalCapFaceIndex": 48379,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": true,
+          "assignedParent": "arm/00/02/00",
+          "axis": "arm/00/02/00/01",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48355,
+          "minimumLowerBoundWitnessParentFaceIndex": 32216,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.2273261541063887,
+            1.3329007965750594,
+            1.6373304924887908
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32216,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0011451244354248047,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0011451244354248047
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            1.282572982121426,
+            1.3924283628918515,
+            2.140990276813523
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 8.388135743713907e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.01162165472588423,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            1.271951715151469,
+            1.3971297939618428,
+            2.141375104586283
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.011621481746581022,
+          "actualUnweldedProximalCapFaceIndex": 52253,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": true,
+          "assignedParent": "arm/01/05/00",
+          "axis": "arm/01/05/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 52249,
+          "minimumLowerBoundWitnessParentFaceIndex": 35242,
+          "originalAnalyticAssignedHostSeatM": [
+            1.2719491857458058,
+            1.3971232663274742,
+            2.1413797255080307
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 35242,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0008497238159179688,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.009061932563781738
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.4459077128514037,
+            1.3736895099909496,
+            1.655827696425441
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 2.8583849486820856e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.008418052830538177,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -1.4386110703150432,
+            1.3694916168848674,
+            1.6558099587758381
+          ],
+          "actualParentActivePolygonCount": 71,
+          "actualParentShiftFromAnalyticSeatM": 0.008394204992393876,
+          "actualUnweldedProximalCapFaceIndex": 48509,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": true,
+          "assignedParent": "arm/00/02/02",
+          "axis": "arm/00/02/02/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48487,
+          "minimumLowerBoundWitnessParentFaceIndex": 32344,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.4386277563058714,
+            1.3695105224574173,
+            1.6557964979627822
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32344,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0005728006362915039,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0005728006362915039
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            1.3797580784136667,
+            1.1062186456125198,
+            1.7914630894703658
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 2.325646217932507e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.023387792015376354,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            1.402871350447337,
+            1.1026653051376343,
+            1.7918362418810527
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.02336940321741712,
+          "actualUnweldedProximalCapFaceIndex": 51161,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": true,
+          "assignedParent": "arm/01/02/01",
+          "axis": "arm/01/02/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 51139,
+          "minimumLowerBoundWitnessParentFaceIndex": 34384,
+          "originalAnalyticAssignedHostSeatM": [
+            1.4028553170157128,
+            1.1026816445466276,
+            1.7918321411716995
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 34384,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 9.393692016601562e-05,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 9.393692016601562e-05
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            0.2436106974477007,
+            1.0224687070419185,
+            1.1226980655568943
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 2.388684877974545e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.007693724249167433,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            0.24064211547374725,
+            1.015374203523,
+            1.122476855913798
+          ],
+          "actualParentActivePolygonCount": 71,
+          "actualParentShiftFromAnalyticSeatM": 0.007677325056810252,
+          "actualUnweldedProximalCapFaceIndex": 47573,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/00/00",
+          "axis": "arm/00/00/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 47549,
+          "minimumLowerBoundWitnessParentFaceIndex": 31499,
+          "originalAnalyticAssignedHostSeatM": [
+            0.24066394767608626,
+            1.0153830005965157,
+            1.122472787992558
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 31499,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            1.4738535762995852,
+            0.4239060472835104,
+            1.604433399923083
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 2.9071052565888552e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.017462068297461414,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            1.4587068955103557,
+            0.41521966954072315,
+            1.6046541531880696
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.017454152172758808,
+          "actualUnweldedProximalCapFaceIndex": 51083,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/01/02/00",
+          "axis": "arm/01/02/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 51059,
+          "minimumLowerBoundWitnessParentFaceIndex": 34316,
+          "originalAnalyticAssignedHostSeatM": [
+            1.4587271957800707,
+            0.4152004316750597,
+            1.6046620860104868
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 34316,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.1868700971392752,
+            1.1767221132939505,
+            1.545314961846985
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 2.0622432044078136e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.010275032708933358,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -1.1768258611361186,
+            1.1745606660842896,
+            1.545181671778361
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.010290829695243005,
+          "actualUnweldedProximalCapFaceIndex": 48353,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/02/00",
+          "axis": "arm/00/02/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48329,
+          "minimumLowerBoundWitnessParentFaceIndex": 32208,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.1768126632821092,
+            1.1745465034761768,
+            1.5451887796531774
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32208,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -0.9850913718897943,
+            0.04061254980958255,
+            1.1138645464393317
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 2.8062312999019596e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.0057760511090595235,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -0.9793585042158762,
+            0.041285244127114616,
+            1.1140754421552022
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.005790176433301561,
+          "actualUnweldedProximalCapFaceIndex": 48041,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/01/01",
+          "axis": "arm/00/01/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48017,
+          "minimumLowerBoundWitnessParentFaceIndex": 31908,
+          "originalAnalyticAssignedHostSeatM": [
+            -0.9793436628076277,
+            0.04127317438188488,
+            1.1140959737713623
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 31908,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            0.7561359134470187,
+            -0.6215344231647205,
+            0.7537224311549872
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 3.797526345561917e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.01235963868460932,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            0.7456210752328237,
+            -0.6280013918876648,
+            0.7543365657329559
+          ],
+          "actualParentActivePolygonCount": 71,
+          "actualParentShiftFromAnalyticSeatM": 0.012363384010129845,
+          "actualUnweldedProximalCapFaceIndex": 50303,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/01/00/00",
+          "axis": "arm/01/00/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 50279,
+          "minimumLowerBoundWitnessParentFaceIndex": 33635,
+          "originalAnalyticAssignedHostSeatM": [
+            0.745635243716823,
+            -0.6280329620135084,
+            0.7543209227840683
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 33635,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.2706254642051378,
+            0.010417208647473836,
+            1.275617935971626
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 7.209129691521889e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.010989639116366407,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -1.266030530134837,
+            0.0004348523507360369,
+            1.2757242918014526
+          ],
+          "actualParentActivePolygonCount": 71,
+          "actualParentShiftFromAnalyticSeatM": 0.010990236879432434,
+          "actualUnweldedProximalCapFaceIndex": 48119,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/01/02",
+          "axis": "arm/00/01/02/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48095,
+          "minimumLowerBoundWitnessParentFaceIndex": 31981,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.2660323145369887,
+            0.00043330292000050286,
+            1.2757174810214484
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 31981,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.003150555305182934
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.2923717114025937,
+            -0.28089654726860364,
+            2.0076888785444975
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 1.9336138562035546e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.034992886596429254,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -1.3037177522977192,
+            -0.31399791936079663,
+            2.007426897684733
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.03500052081445392,
+          "actualUnweldedProximalCapFaceIndex": 48743,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/03/00",
+          "axis": "arm/00/03/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48719,
+          "minimumLowerBoundWitnessParentFaceIndex": 32526,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.303715091369491,
+            -0.31400703046041856,
+            2.0074437438587536
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32527,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.008485734462738037,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.008485734462738037
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            1.0071061050170038,
+            -0.24211626346847226,
+            0.9195244509146548
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 1.5020914560585417e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.0117924819149558,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            1.014266828695933,
+            -0.25147495170434314,
+            0.9199734727541605
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.011796183127917864,
+          "actualUnweldedProximalCapFaceIndex": 50381,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/01/00/01",
+          "axis": "arm/01/00/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 50357,
+          "minimumLowerBoundWitnessParentFaceIndex": 33704,
+          "originalAnalyticAssignedHostSeatM": [
+            1.0142760106859845,
+            -0.251473142316367,
+            0.9199617234968187
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 33704,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.937934259356247,
+            0.7804283079630969,
+            1.990609575661156
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 2.7149297070909617e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.016356794786895147,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -1.9229286710421245,
+            0.7740079561869303,
+            1.9916848142941792
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.016377880353931156,
+          "actualUnweldedProximalCapFaceIndex": 49133,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/04/00",
+          "axis": "arm/00/04/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 49109,
+          "minimumLowerBoundWitnessParentFaceIndex": 32806,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.9229130140369748,
+            0.7739889414746461,
+            1.9916733957462007
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32806,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            1.5007185949792854,
+            0.5978482642051935,
+            2.139690150274367
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 7.4952823976408105e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.025267245337856632,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            1.4885630210240681,
+            0.5757016738255819,
+            2.14014208316803
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.025267793777540036,
+          "actualUnweldedProximalCapFaceIndex": 51863,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/01/04/00",
+          "axis": "arm/01/04/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 51839,
+          "minimumLowerBoundWitnessParentFaceIndex": 34956,
+          "originalAnalyticAssignedHostSeatM": [
+            1.4885643123230772,
+            0.575700489326952,
+            2.140149370744313
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 34956,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.0427068030206275,
+            -0.8691742589570506,
+            1.9885804821389121
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 2.5783081860856283e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.005479271367648415,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -1.0375712911287944,
+            -0.8673316041628519,
+            1.9890840252240498
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.005489729810343815,
+          "actualUnweldedProximalCapFaceIndex": 48821,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/03/01",
+          "axis": "arm/00/03/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48797,
+          "minimumLowerBoundWitnessParentFaceIndex": 32591,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.0375632047986374,
+            -0.8673298660363136,
+            1.989108445655884
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32591,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            1.2383638499133256,
+            1.0567617244056697,
+            1.7398386372254766
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 2.2500287478814027e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.018914620990099693,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            1.2245523532231648,
+            1.069684624671936,
+            1.7397746443748474
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.018907022424052976,
+          "actualUnweldedProximalCapFaceIndex": 50849,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/01/01/02",
+          "axis": "arm/01/01/02/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 50825,
+          "minimumLowerBoundWitnessParentFaceIndex": 34097,
+          "originalAnalyticAssignedHostSeatM": [
+            1.2245503259317145,
+            1.0696712300153643,
+            1.7397566795146662
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 34097,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.8578638168781465,
+            1.1399923265180647,
+            1.6439395282091815
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 2.0369727000245138e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.004532740840498158,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -1.8551674485206604,
+            1.1363492012023926,
+            1.6439940730730693
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.0045453370715752926,
+          "actualUnweldedProximalCapFaceIndex": 48587,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/02/03",
+          "axis": "arm/00/02/03/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48563,
+          "minimumLowerBoundWitnessParentFaceIndex": 32415,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.8551617977255725,
+            1.13633751156852,
+            1.643978377635743
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32415,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -2.2348676894605064,
+            0.41937174007670736,
+            2.4385363870207835
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 1.3891801960294277e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.004265110021626996,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -2.2335066000620523,
+            0.415382648507754,
+            2.437883893648783
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.004259236336962093,
+          "actualUnweldedProximalCapFaceIndex": 49211,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/04/01",
+          "axis": "arm/00/04/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 49187,
+          "minimumLowerBoundWitnessParentFaceIndex": 32870,
+          "originalAnalyticAssignedHostSeatM": [
+            -2.2334965739003168,
+            0.41539222126861597,
+            2.4378847994589385
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32870,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.4158902198689884,
+            0.00959942754317522,
+            1.2923567071784934
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 8.814673386491925e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.002998296544341759,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -1.4151503245035808,
+            0.009112872648984194,
+            1.295221249262492
+          ],
+          "actualParentActivePolygonCount": 71,
+          "actualParentShiftFromAnalyticSeatM": 0.002989862000400952,
+          "actualUnweldedProximalCapFaceIndex": 48145,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/01/02",
+          "axis": "arm/00/01/02/01",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48121,
+          "minimumLowerBoundWitnessParentFaceIndex": 31993,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.4151548470872524,
+            0.009113703103940218,
+            1.2952137289534285
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 31993,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            2.3048903625848003,
+            0.7720733297009164,
+            2.267547027551385
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 5.11137737045855e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.004787756881158476,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            2.300496498743693,
+            0.7739695012569427,
+            2.2674017349878945
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.004787810579999487,
+          "actualUnweldedProximalCapFaceIndex": 51317,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/01/02/03",
+          "axis": "arm/01/02/03/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 51293,
+          "minimumLowerBoundWitnessParentFaceIndex": 34517,
+          "originalAnalyticAssignedHostSeatM": [
+            2.30049446003814,
+            0.7739648571935545,
+            2.2674011005325867
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 34517,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            0.743259995993478,
+            0.7231564185506293,
+            1.5746728824376823
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 9.85653124965949e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.024394340099507635,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            0.7232384383678436,
+            0.7092326780160269,
+            1.5740808447202046
+          ],
+          "actualParentActivePolygonCount": 71,
+          "actualParentShiftFromAnalyticSeatM": 0.024393919788422907,
+          "actualUnweldedProximalCapFaceIndex": 50771,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/01/01/01",
+          "axis": "arm/01/01/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 50747,
+          "minimumLowerBoundWitnessParentFaceIndex": 34026,
+          "originalAnalyticAssignedHostSeatM": [
+            0.7232395197451991,
+            0.7092322791464117,
+            1.5740710558114646
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 34026,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -2.0737688772548286,
+            1.666261108213608,
+            1.7141912177060024
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 5.50098978446459e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.018708981647225814,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -2.0914926131566367,
+            1.6602776249249775,
+            1.7138860821723938
+          ],
+          "actualParentActivePolygonCount": 38,
+          "actualParentShiftFromAnalyticSeatM": 0.018709216142120448,
+          "actualUnweldedProximalCapFaceIndex": 48665,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/02/04",
+          "axis": "arm/00/02/04/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48641,
+          "minimumLowerBoundWitnessParentFaceIndex": 32488,
+          "originalAnalyticAssignedHostSeatM": [
+            -2.09149242252931,
+            1.6602766050736275,
+            1.7138806799086965
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32490,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.015793800354003906
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -0.43935822619379916,
+            1.1930817480430507,
+            1.2534882870236064
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 1.1692412642718563e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.018477613098704493,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -0.4275406052668889,
+            1.2072837154070537,
+            1.253223439057668
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.018469372499602635,
+          "actualUnweldedProximalCapFaceIndex": 47651,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/00/01",
+          "axis": "arm/00/00/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 47627,
+          "minimumLowerBoundWitnessParentFaceIndex": 31570,
+          "originalAnalyticAssignedHostSeatM": [
+            -0.427548098582613,
+            1.2072790833714107,
+            1.2532157509513557
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 31570,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -2.694231559156886,
+            0.5084188796940754,
+            2.4111365863819096
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 5.283387151319027e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.01473352529207772,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -2.6956267754236856,
+            0.49375659227371216,
+            2.4115206003189087
+          ],
+          "actualParentActivePolygonCount": 71,
+          "actualParentShiftFromAnalyticSeatM": 0.014732971967172053,
+          "actualUnweldedProximalCapFaceIndex": 49991,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/06/01",
+          "axis": "arm/00/06/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 49967,
+          "minimumLowerBoundWitnessParentFaceIndex": 33413,
+          "originalAnalyticAssignedHostSeatM": [
+            -2.695622677082711,
+            0.4937566719402333,
+            2.4115172669370986
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 33413,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -2.0837098413964945,
+            1.4776507070120053,
+            2.7549586126715138
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 1.0313674670389566e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.014066327962527268,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -2.0961517492930093,
+            1.4841560920079548,
+            2.7558191219965615
+          ],
+          "actualParentActivePolygonCount": 38,
+          "actualParentShiftFromAnalyticSeatM": 0.014063358070561787,
+          "actualUnweldedProximalCapFaceIndex": 49445,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/04/04",
+          "axis": "arm/00/04/04/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 49421,
+          "minimumLowerBoundWitnessParentFaceIndex": 33019,
+          "originalAnalyticAssignedHostSeatM": [
+            -2.096145710713004,
+            1.484161995180335,
+            2.7558132008486513
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 33019,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -2.1251236737867307,
+            0.9464573284603721,
+            2.7364885707476936
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 5.922018218838168e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.013082976200568003,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -2.1350090503692627,
+            0.9550269941488901,
+            2.7365550994873047
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.013082259518693812,
+          "actualUnweldedProximalCapFaceIndex": 50069,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/06/02",
+          "axis": "arm/00/06/02/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 50045,
+          "minimumLowerBoundWitnessParentFaceIndex": 33484,
+          "originalAnalyticAssignedHostSeatM": [
+            -2.1350122724180065,
+            0.9550221911492894,
+            2.736553826735753
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 33484,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -2.1663052164093797,
+            1.149307225400585,
+            2.751675526604324
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 4.688991786565006e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.014057583857655922,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -2.1803382635116577,
+            1.148889183998108,
+            2.750958244005839
+          ],
+          "actualParentActivePolygonCount": 38,
+          "actualParentShiftFromAnalyticSeatM": 0.0140610578170428,
+          "actualUnweldedProximalCapFaceIndex": 49289,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/04/02",
+          "axis": "arm/00/04/02/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 49265,
+          "minimumLowerBoundWitnessParentFaceIndex": 32943,
+          "originalAnalyticAssignedHostSeatM": [
+            -2.180341843935041,
+            1.1488878784906782,
+            2.750960975829904
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32943,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            1.4772772980866855,
+            1.321560857846461,
+            1.8345207658170093
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 8.431149464424398e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.011506799675900644,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            1.4660764932632446,
+            1.32202543814977,
+            1.837115486462911
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.011510966737388103,
+          "actualUnweldedProximalCapFaceIndex": 51187,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/01/02/01",
+          "axis": "arm/01/02/01/01",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 51163,
+          "minimumLowerBoundWitnessParentFaceIndex": 34387,
+          "originalAnalyticAssignedHostSeatM": [
+            1.4660713789981432,
+            1.3220192164527425,
+            1.837112992658616
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 34387,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.1560681200430056,
+            1.534595435646375,
+            1.6994805461164169
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 3.2494619660358073e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.012429938747627834,
+          "actualNativeMatchedSourceFrame": 132,
+          "actualOldChildBaseCentreM": [
+            -1.1676639715830486,
+            1.5380821029345195,
+            1.7022881706555684
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.01243193268182044,
+          "actualUnweldedProximalCapFaceIndex": 48405,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/02/00",
+          "axis": "arm/00/02/00/02",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48381,
+          "minimumLowerBoundWitnessParentFaceIndex": 32226,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.1676650480417736,
+            1.538083389197703,
+            1.7022909537773236
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32226,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        }
+      ]
+    },
+    {
+      "auditedActualUnweldedProxyWitnessCount": 37,
+      "exactEntireBoundsDisjointWitnessCount": 2,
+      "exactNonzeroSurfaceSeparationWitnessCount": 5,
+      "frame": 282,
+      "previousActualNativeMatchedSourceCoordinateSHA256": "fa3c3e7d84dcecd241318bd14acefa73005b54c47a02ade47a4c5b4e378bacc7",
+      "sourceWitnesses": [
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.3023354600769061,
+            -1.2442501462171023,
+            2.458311218655036
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 8.708798475898914e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.025005856499357073,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -1.3269790212313335,
+            -1.2484386364618938,
+            2.458977778752645
+          ],
+          "actualParentActivePolygonCount": 38,
+          "actualParentShiftFromAnalyticSeatM": 0.025000227376364103,
+          "actualUnweldedProximalCapFaceIndex": 48977,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": true,
+          "actualVerifiedNoSourcePolygonSurfaceContact": true,
+          "assignedParent": "arm/00/03/03",
+          "axis": "arm/00/03/03/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48955,
+          "minimumLowerBoundWitnessParentFaceIndex": 32729,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.3269726218884785,
+            -1.2484432608442217,
+            2.4589741036104704
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32729,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.01634228229522705,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.01634228229522705,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.01634228229522705,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.01634228229522705
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.6902887402170952,
+            0.9876718851627071,
+            3.888843469980905
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 1.0156963896782917e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.019938870077463814,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -1.6858672499656677,
+            1.0071114500363667,
+            3.8891785542170205
+          ],
+          "actualParentActivePolygonCount": 38,
+          "actualParentShiftFromAnalyticSeatM": 0.01993875168732197,
+          "actualUnweldedProximalCapFaceIndex": 66293,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": true,
+          "assignedParent": "arm/06/06/01",
+          "axis": "arm/06/06/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 66271,
+          "minimumLowerBoundWitnessParentFaceIndex": 43875,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.6858684682528726,
+            1.0071117767719326,
+            3.88916847587709
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 43875,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.01222383975982666,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.01222383975982666
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            0.7616256832732632,
+            -1.5282631222093623,
+            1.9227317760920373
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 2.0039754589610664e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.02251891081841951,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            0.7605719467004141,
+            -1.550756315390269,
+            1.9225144187609355
+          ],
+          "actualParentActivePolygonCount": 71,
+          "actualParentShiftFromAnalyticSeatM": 0.022521944977676525,
+          "actualUnweldedProximalCapFaceIndex": 53891,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": true,
+          "actualVerifiedNoSourcePolygonSurfaceContact": true,
+          "assignedParent": "arm/02/02/01",
+          "axis": "arm/02/02/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 53867,
+          "minimumLowerBoundWitnessParentFaceIndex": 36435,
+          "originalAnalyticAssignedHostSeatM": [
+            0.7605866555117146,
+            -1.5507599064987205,
+            1.9225012906775176
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 36435,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.007153868675231934,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.007153868675231934,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.007153868675231934,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.007153868675231934
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.796798413980771,
+            -0.4851026893388085,
+            2.260355247719946
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 1.0878370334206555e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.01820301401773192,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -1.8128466804822285,
+            -0.47651231785615283,
+            2.260446786880493
+          ],
+          "actualParentActivePolygonCount": 26,
+          "actualParentShiftFromAnalyticSeatM": 0.018206183450690954,
+          "actualUnweldedProximalCapFaceIndex": 72897,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": true,
+          "assignedParent": "arm/00/05/01/00",
+          "axis": "arm/00/05/01/00/00",
+          "level": 5,
+          "minimumLowerBoundWitnessChildFaceIndex": 72875,
+          "minimumLowerBoundWitnessParentFaceIndex": 49583,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.8128490877260381,
+            -0.4765099949601188,
+            2.2604364356355253
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 49583,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.005807280540466309,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.005807280540466309
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            0.5744887876833111,
+            1.4618781766485645,
+            1.8546677613635942
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 7.127283695630063e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.01599515003962532,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            0.5904674232006073,
+            1.4624749422073364,
+            1.855082372824351
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.01597624486095613,
+          "actualUnweldedProximalCapFaceIndex": 56621,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": true,
+          "assignedParent": "arm/03/02/01",
+          "axis": "arm/03/02/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 56601,
+          "minimumLowerBoundWitnessParentFaceIndex": 38408,
+          "originalAnalyticAssignedHostSeatM": [
+            0.590451252838265,
+            1.4624069507223887,
+            1.855068390884424
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 38408,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.004796028137207031,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.004796028137207031
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -0.4393884173997281,
+            1.19312573757878,
+            1.253444425814161
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 0.00011437128357578558,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.018535469878062552,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -0.4274747669696808,
+            1.207324504852295,
+            1.253290851910909
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.01845433930027255,
+          "actualUnweldedProximalCapFaceIndex": 47651,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/00/01",
+          "axis": "arm/00/00/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 47627,
+          "minimumLowerBoundWitnessParentFaceIndex": 31570,
+          "originalAnalyticAssignedHostSeatM": [
+            -0.427548098582613,
+            1.2072790833714107,
+            1.2532157509513557
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 31570,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            0.7562676844567309,
+            -0.6216696643923263,
+            0.7536365525887743
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 0.00010451464428796239,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.012401711352701114,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            0.7455962300300598,
+            -0.6279460787773132,
+            0.7543639640013377
+          ],
+          "actualParentActivePolygonCount": 71,
+          "actualParentShiftFromAnalyticSeatM": 0.01241002478916146,
+          "actualUnweldedProximalCapFaceIndex": 50303,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/01/00/00",
+          "axis": "arm/01/00/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 50279,
+          "minimumLowerBoundWitnessParentFaceIndex": 33633,
+          "originalAnalyticAssignedHostSeatM": [
+            0.745635243716823,
+            -0.6280329620135084,
+            0.7543209227840683
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 33633,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            1.007112070942782,
+            -0.24206809579568697,
+            0.9195539673920367
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 5.413391460197248e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.011816467046707314,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            1.0142428874969482,
+            -0.25147967288891476,
+            0.9200040400028229
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.01182975898915011,
+          "actualUnweldedProximalCapFaceIndex": 50381,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/01/00/01",
+          "axis": "arm/01/00/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 50357,
+          "minimumLowerBoundWitnessParentFaceIndex": 33704,
+          "originalAnalyticAssignedHostSeatM": [
+            1.0142760106859845,
+            -0.251473142316367,
+            0.9199617234968187
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 33704,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            0.7432493272023913,
+            0.723119079463491,
+            1.5746764684591734
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 5.508791239966732e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.02436632503055643,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            0.7232334911823273,
+            0.7092345257600149,
+            1.5741257667541504
+          ],
+          "actualParentActivePolygonCount": 71,
+          "actualParentShiftFromAnalyticSeatM": 0.024363951690855593,
+          "actualUnweldedProximalCapFaceIndex": 50771,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/01/01/01",
+          "axis": "arm/01/01/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 50747,
+          "minimumLowerBoundWitnessParentFaceIndex": 34026,
+          "originalAnalyticAssignedHostSeatM": [
+            0.7232395197451991,
+            0.7092322791464117,
+            1.5740710558114646
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 34026,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -0.6142643429656091,
+            0.49438371593836344,
+            1.8331140620794906
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 1.8935471153195195e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.011183770318261075,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -0.6076990763346354,
+            0.48533517122268677,
+            1.8328012824058533
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.0111777655697618,
+          "actualUnweldedProximalCapFaceIndex": 56231,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/03/01/01",
+          "axis": "arm/03/01/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 56207,
+          "minimumLowerBoundWitnessParentFaceIndex": 38086,
+          "originalAnalyticAssignedHostSeatM": [
+            -0.6076880845537951,
+            0.4853505894745124,
+            1.8328011807574662
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 38086,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            1.0898374619093858,
+            1.1503902644883544,
+            1.7328976266483582
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 2.9948508894764428e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.02441384778482765,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            1.0979745586713154,
+            1.1273748675982158,
+            1.7332369287808735
+          ],
+          "actualParentActivePolygonCount": 71,
+          "actualParentShiftFromAnalyticSeatM": 0.02442322178111419,
+          "actualUnweldedProximalCapFaceIndex": 55919,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/03/00/02",
+          "axis": "arm/03/00/02/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 55895,
+          "minimumLowerBoundWitnessParentFaceIndex": 37794,
+          "originalAnalyticAssignedHostSeatM": [
+            1.0979752673780065,
+            1.1273656119314703,
+            1.7332654023397123
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 37794,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -0.1558361753731257,
+            -1.4637922097375926,
+            1.2388230246771446
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 6.580639390452549e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.020564888771140502,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -0.17280780524015427,
+            -1.4753886063893635,
+            1.2394570708274841
+          ],
+          "actualParentActivePolygonCount": 71,
+          "actualParentShiftFromAnalyticSeatM": 0.020610336481980424,
+          "actualUnweldedProximalCapFaceIndex": 53111,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/02/00/01",
+          "axis": "arm/02/00/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 53087,
+          "minimumLowerBoundWitnessParentFaceIndex": 35752,
+          "originalAnalyticAssignedHostSeatM": [
+            -0.1728693263891336,
+            -1.475377931268573,
+            1.2394778475332646
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 35752,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -0.5176164991756734,
+            1.328197677367684,
+            1.3326413572680251
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 9.13314058656281e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.020692124118952146,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -0.5291635394096375,
+            1.3113641738891602,
+            1.3360270659128826
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.02073055590210801,
+          "actualUnweldedProximalCapFaceIndex": 47677,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/00/01",
+          "axis": "arm/00/00/01/01",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 47653,
+          "minimumLowerBoundWitnessParentFaceIndex": 31576,
+          "originalAnalyticAssignedHostSeatM": [
+            -0.5291680506771063,
+            1.3113060850336267,
+            1.3359567327128556
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 31576,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.1868848296460976,
+            1.1767024551488823,
+            1.5453254331533317
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 4.163019519160229e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.010269431377676264,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -1.176839292049408,
+            1.17457511027654,
+            1.5451744397481282
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.010301229880844616,
+          "actualUnweldedProximalCapFaceIndex": 48353,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/02/00",
+          "axis": "arm/00/02/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48329,
+          "minimumLowerBoundWitnessParentFaceIndex": 32208,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.1768126632821092,
+            1.1745465034761768,
+            1.5451887796531774
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32208,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.7274637992893596,
+            1.044831139679087,
+            1.5146274479919017
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 3.123661762650703e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.028746411327632084,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -1.7264227271080017,
+            1.0735542178153992,
+            1.5151345133781433
+          ],
+          "actualParentActivePolygonCount": 71,
+          "actualParentShiftFromAnalyticSeatM": 0.028717461080589587,
+          "actualUnweldedProximalCapFaceIndex": 48431,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/02/01",
+          "axis": "arm/00/02/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48408,
+          "minimumLowerBoundWitnessParentFaceIndex": 32276,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.726433691602663,
+            1.073525537717148,
+            1.5151402542928674
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32276,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            0.269193960168758,
+            -1.2858344788730556,
+            1.6005315725588267
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 7.01577410188388e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.008465776896848692,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            0.26402900119622547,
+            -1.279137670993805,
+            1.6009128093719482
+          ],
+          "actualParentActivePolygonCount": 71,
+          "actualParentShiftFromAnalyticSeatM": 0.008483594705107596,
+          "actualUnweldedProximalCapFaceIndex": 53813,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/02/02/00",
+          "axis": "arm/02/02/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 53789,
+          "minimumLowerBoundWitnessParentFaceIndex": 36362,
+          "originalAnalyticAssignedHostSeatM": [
+            0.2639650905516948,
+            -1.2791652764799142,
+            1.6009214970227938
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 36362,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            1.3797532678035087,
+            1.1062066896874159,
+            1.7914912165257084
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 8.054815364178502e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.02343557417302408,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            1.4029108087221782,
+            1.102625032265981,
+            1.7918464144070942
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.023371924410752667,
+          "actualUnweldedProximalCapFaceIndex": 51161,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/01/02/01",
+          "axis": "arm/01/02/01/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 51137,
+          "minimumLowerBoundWitnessParentFaceIndex": 34383,
+          "originalAnalyticAssignedHostSeatM": [
+            1.4028553170157128,
+            1.1026816445466276,
+            1.7918321411716995
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 34383,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            1.473876406020163,
+            0.42386659708506347,
+            1.604417966995892
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 5.6909464996526215e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.01747020529656677,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            1.4586874445279439,
+            0.41523808240890503,
+            1.6046465635299683
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.017454529151637112,
+          "actualUnweldedProximalCapFaceIndex": 51083,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/01/02/00",
+          "axis": "arm/01/02/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 51059,
+          "minimumLowerBoundWitnessParentFaceIndex": 34316,
+          "originalAnalyticAssignedHostSeatM": [
+            1.4587271957800707,
+            0.4152004316750597,
+            1.6046620860104868
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 34316,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -0.6718404036159883,
+            0.42682524098264646,
+            1.8950500530168295
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 2.3564856442901492e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.011386894626420447,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -0.6774834295113882,
+            0.43654675781726837,
+            1.8968693216641743
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.011394536168858138,
+          "actualUnweldedProximalCapFaceIndex": 56257,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/03/01/01",
+          "axis": "arm/03/01/01/01",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 56233,
+          "minimumLowerBoundWitnessParentFaceIndex": 38092,
+          "originalAnalyticAssignedHostSeatM": [
+            -0.6774929075706129,
+            0.4365461453249543,
+            1.896890887695466
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 38092,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -0.8573947747903905,
+            0.8620215787056339,
+            1.8291151620303672
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 5.8562210082760954e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.023034386449053146,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -0.8728447258472443,
+            0.844941516717275,
+            1.8295068939526875
+          ],
+          "actualParentActivePolygonCount": 71,
+          "actualParentShiftFromAnalyticSeatM": 0.023062223057319302,
+          "actualUnweldedProximalCapFaceIndex": 56309,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/03/01/02",
+          "axis": "arm/03/01/02/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 56285,
+          "minimumLowerBoundWitnessParentFaceIndex": 38159,
+          "originalAnalyticAssignedHostSeatM": [
+            -0.8728670430957107,
+            0.8449254266060318,
+            1.8295585909660523
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 38159,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            1.5095820748548692,
+            0.9124326921240887,
+            1.7515277653874355
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 7.426505100387671e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.02490922025000884,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            1.510244866212209,
+            0.9373236199220022,
+            1.7522145509719849
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.02492434395444788,
+          "actualUnweldedProximalCapFaceIndex": 51473,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/01/03/00",
+          "axis": "arm/01/03/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 51449,
+          "minimumLowerBoundWitnessParentFaceIndex": 34628,
+          "originalAnalyticAssignedHostSeatM": [
+            1.5102288765243728,
+            0.9373371081816736,
+            1.7522858089156441
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 34630,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.008673667907714844,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.010807991027832031
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.2923675525374871,
+            -0.2808859798060243,
+            2.007669990618356
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 4.4160536727965706e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.03499427677351493,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -1.3037211696306865,
+            -0.3139862020810445,
+            2.0074052810668945
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.03501173834003414,
+          "actualUnweldedProximalCapFaceIndex": 48743,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/03/00",
+          "axis": "arm/00/03/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48719,
+          "minimumLowerBoundWitnessParentFaceIndex": 32526,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.303715091369491,
+            -0.31400703046041856,
+            2.0074437438587536
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32527,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.002460390329360962,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.003220289945602417
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            0.7083289121277251,
+            1.1910331599658635,
+            1.7733815506162183
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 2.1649164288188328e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.008221666097612655,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            0.7090092400709788,
+            1.1828466852506,
+            1.7737200458844502
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.008229185681202839,
+          "actualUnweldedProximalCapFaceIndex": 56543,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/03/02/00",
+          "axis": "arm/03/02/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 56519,
+          "minimumLowerBoundWitnessParentFaceIndex": 38341,
+          "originalAnalyticAssignedHostSeatM": [
+            0.7090005387026084,
+            1.1828377046673244,
+            1.7737023732607942
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 38341,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            1.2383669805829092,
+            1.0567503442562598,
+            1.7397990324029562
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 7.333663825901852e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.01894187524301169,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            1.2245569427808125,
+            1.0697148044904072,
+            1.7398152947425842
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.018916950819763623,
+          "actualUnweldedProximalCapFaceIndex": 50849,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/01/01/02",
+          "axis": "arm/01/01/02/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 50825,
+          "minimumLowerBoundWitnessParentFaceIndex": 34097,
+          "originalAnalyticAssignedHostSeatM": [
+            1.2245503259317145,
+            1.0696712300153643,
+            1.7397566795146662
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 34097,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.3195141016378455,
+            1.546498637788893,
+            1.7340190078468567
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 1.4039816659110793e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.02495882464735838,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -1.300611178080241,
+            1.562239984671275,
+            1.7382418513298035
+          ],
+          "actualParentActivePolygonCount": 26,
+          "actualParentShiftFromAnalyticSeatM": 0.02494838325799279,
+          "actualUnweldedProximalCapFaceIndex": 71415,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/02/00/01",
+          "axis": "arm/00/02/00/01/00",
+          "level": 5,
+          "minimumLowerBoundWitnessChildFaceIndex": 71391,
+          "minimumLowerBoundWitnessParentFaceIndex": 48367,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.3006251070916737,
+            1.5622396875455873,
+            1.7382435864979955
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 48367,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            0.25602757156523376,
+            2.6541526603049075,
+            3.1790275335270084
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 3.3134056445396524e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.022650157044834186,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            0.26901908218860626,
+            2.6360140641530356,
+            3.182931582132975
+          ],
+          "actualParentActivePolygonCount": 26,
+          "actualParentShiftFromAnalyticSeatM": 0.02265125078688308,
+          "actualUnweldedProximalCapFaceIndex": 82023,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/03/04/03/00",
+          "axis": "arm/03/04/03/00/00",
+          "level": 5,
+          "minimumLowerBoundWitnessChildFaceIndex": 81999,
+          "minimumLowerBoundWitnessParentFaceIndex": 57545,
+          "originalAnalyticAssignedHostSeatM": [
+            0.2690204197935197,
+            2.6360143070443174,
+            3.1829346038003767
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 57545,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            0.8545799054383885,
+            1.7996401088110214,
+            1.9328271634618517
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 3.684286520063388e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.027981903447113092,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            0.8770762383937836,
+            1.816275139649709,
+            1.9324056506156921
+          ],
+          "actualParentActivePolygonCount": 83,
+          "actualParentShiftFromAnalyticSeatM": 0.02795330199199813,
+          "actualUnweldedProximalCapFaceIndex": 55997,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/03/00/03",
+          "axis": "arm/03/00/03/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 55973,
+          "minimumLowerBoundWitnessParentFaceIndex": 37865,
+          "originalAnalyticAssignedHostSeatM": [
+            0.8770566393031558,
+            1.8162529615398244,
+            1.9323837096994692
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 37865,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            1.5007071187985899,
+            0.5978481592991067,
+            2.1397108079964124
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 1.652988978649894e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.025260598430706507,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            1.488561471303304,
+            0.5757031242052714,
+            2.1401333014170327
+          ],
+          "actualParentActivePolygonCount": 65,
+          "actualParentShiftFromAnalyticSeatM": 0.025261816474297445,
+          "actualUnweldedProximalCapFaceIndex": 51863,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/01/04/00",
+          "axis": "arm/01/04/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 51839,
+          "minimumLowerBoundWitnessParentFaceIndex": 34956,
+          "originalAnalyticAssignedHostSeatM": [
+            1.4885643123230772,
+            0.575700489326952,
+            2.140149370744313
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 34956,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.0880070909450097,
+            -1.333004832065154,
+            2.8470695199022567
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 7.859219131416479e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.02047574843833737,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -1.078625778357188,
+            -1.3148046334584553,
+            2.8470651706059775
+          ],
+          "actualParentActivePolygonCount": 38,
+          "actualParentShiftFromAnalyticSeatM": 0.02047298067126394,
+          "actualUnweldedProximalCapFaceIndex": 60833,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/04/06/00",
+          "axis": "arm/04/06/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 60809,
+          "minimumLowerBoundWitnessParentFaceIndex": 41142,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.0786296353282143,
+            -1.3148057590685511,
+            2.8470719251675303
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 41142,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            0.44872465112087784,
+            -1.445373774325742,
+            2.488975117979781
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 8.065876320210063e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.021545015028468582,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            0.447230726480484,
+            -1.4238806168238323,
+            2.48896861076355
+          ],
+          "actualParentActivePolygonCount": 38,
+          "actualParentShiftFromAnalyticSeatM": 0.021540737854716385,
+          "actualUnweldedProximalCapFaceIndex": 59117,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/04/01/03",
+          "axis": "arm/04/01/03/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 59093,
+          "minimumLowerBoundWitnessParentFaceIndex": 40306,
+          "originalAnalyticAssignedHostSeatM": [
+            0.4472375052022325,
+            -1.4238844335916072,
+            2.4889707413916313
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 40308,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.00967872142791748,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.00967872142791748
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.2908191045964899,
+            -2.146384108840167,
+            3.108308053940861
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 7.816771632311954e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.01714405376659784,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -1.2749085227648418,
+            -2.152768055597941,
+            3.1081769466400146
+          ],
+          "actualParentActivePolygonCount": 38,
+          "actualParentShiftFromAnalyticSeatM": 0.017148256305408213,
+          "actualUnweldedProximalCapFaceIndex": 61067,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/04/06/03",
+          "axis": "arm/04/06/03/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 61043,
+          "minimumLowerBoundWitnessParentFaceIndex": 41256,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.2749027459361324,
+            -2.152764854741661,
+            3.10817276517043
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 41256,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -1.0140255105894205,
+            -0.39087887509688196,
+            1.9240388748323625
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 2.3440744650332457e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.018563425216149496,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -1.029022753238678,
+            -0.3799598117669423,
+            1.924715280532837
+          ],
+          "actualParentActivePolygonCount": 38,
+          "actualParentShiftFromAnalyticSeatM": 0.018556317303940115,
+          "actualUnweldedProximalCapFaceIndex": 58727,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/04/00/03",
+          "axis": "arm/04/00/03/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 58703,
+          "minimumLowerBoundWitnessParentFaceIndex": 40083,
+          "originalAnalyticAssignedHostSeatM": [
+            -1.0290258329752988,
+            -0.3799750626185926,
+            1.92469774784177
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 40083,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            2.66156217589497,
+            -0.5539566855520088,
+            2.2899742813709025
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 8.366018929478452e-06,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.0160458086021561,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            2.6559915939966836,
+            -0.5689965983231863,
+            2.2904617389043174
+          ],
+          "actualParentActivePolygonCount": 38,
+          "actualParentShiftFromAnalyticSeatM": 0.01604577322535334,
+          "actualUnweldedProximalCapFaceIndex": 55295,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/02/05/04",
+          "axis": "arm/02/05/04/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 55271,
+          "minimumLowerBoundWitnessParentFaceIndex": 37422,
+          "originalAnalyticAssignedHostSeatM": [
+            2.655988983047024,
+            -0.5689958476484817,
+            2.2904538262750394
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 37422,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            1.756750473334422,
+            -0.8435470472896018,
+            2.3150389212025804
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 2.6958358629500207e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.0197511862016395,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            1.77606995900472,
+            -0.8394403755664825,
+            2.3150844971338906
+          ],
+          "actualParentActivePolygonCount": 38,
+          "actualParentShiftFromAnalyticSeatM": 0.01973206284263228,
+          "actualUnweldedProximalCapFaceIndex": 54983,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/02/05/00",
+          "axis": "arm/02/05/00/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 54965,
+          "minimumLowerBoundWitnessParentFaceIndex": 37276,
+          "originalAnalyticAssignedHostSeatM": [
+            1.776049660916081,
+            -0.8394370968892193,
+            2.315101932470796
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 37272,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.010172843933105469,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.010172843933105469
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -2.2146158944226593,
+            1.329152236908302,
+            2.9281056803522985
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 1.1433367307698885e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.01799642945919767,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -2.232369820276896,
+            1.3289454976717632,
+            2.9310428301493325
+          ],
+          "actualParentActivePolygonCount": 38,
+          "actualParentShiftFromAnalyticSeatM": 0.018007858655746164,
+          "actualUnweldedProximalCapFaceIndex": 49315,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/04/02",
+          "axis": "arm/00/04/02/01",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 49291,
+          "minimumLowerBoundWitnessParentFaceIndex": 32955,
+          "originalAnalyticAssignedHostSeatM": [
+            -2.23238109839126,
+            1.3289456752282591,
+            2.9310446995069954
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32955,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -2.2425303419988456,
+            -0.6321677029796526,
+            2.691553738113413
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 1.6095603409764037e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.01807058291765005,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -2.260557254155477,
+            -0.630916565656662,
+            2.6914485692977905
+          ],
+          "actualParentActivePolygonCount": 73,
+          "actualParentShiftFromAnalyticSeatM": 0.018068675207636636,
+          "actualUnweldedProximalCapFaceIndex": 49757,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/05/03",
+          "axis": "arm/00/05/03/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 49733,
+          "minimumLowerBoundWitnessParentFaceIndex": 33231,
+          "originalAnalyticAssignedHostSeatM": [
+            -2.260555649225973,
+            -0.630919778041225,
+            2.6914642592065166
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 33231,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.0
+        },
+        {
+          "actualCentrelineAtAssignedSeatM": [
+            -2.0737733259757816,
+            1.6662632960967942,
+            1.714183921306409
+          ],
+          "actualChildActivePolygonCount": 26,
+          "actualChildRootOffsetFromAnalyticSeatM": 1.133498030798375e-05,
+          "actualChildRootOffsetFromDeformedHostCentreM": 0.018705129267713387,
+          "actualNativeMatchedSourceFrame": 282,
+          "actualOldChildBaseCentreM": [
+            -2.091492851575216,
+            1.6602787375450134,
+            1.7138918042182922
+          ],
+          "actualParentActivePolygonCount": 38,
+          "actualParentShiftFromAnalyticSeatM": 0.018705582253044438,
+          "actualUnweldedProximalCapFaceIndex": 48665,
+          "actualVerifiedChildAndParentEntireBoundsDisjoint": false,
+          "actualVerifiedNoSourcePolygonSurfaceContact": false,
+          "assignedParent": "arm/00/02/04",
+          "axis": "arm/00/02/04/00",
+          "level": 4,
+          "minimumLowerBoundWitnessChildFaceIndex": 48641,
+          "minimumLowerBoundWitnessParentFaceIndex": 32488,
+          "originalAnalyticAssignedHostSeatM": [
+            -2.09149242252931,
+            1.6602766050736275,
+            1.7138806799086965
+          ],
+          "proximalCapNearestLowerBoundParentFaceIndex": 32490,
+          "sourceFullChildAndAssignedHostGlobalAABBSeparationLowerBoundM": 0.0,
+          "sourceFullChildToAssignedHostFaceAABBMinimumLowerBoundM": 0.0,
+          "sourceProximalCapOutsideAssignedParentGlobalAABBLowerBoundM": 0.0,
+          "sourceProximalCapToAssignedParentFaceAABBLowerBoundM": 0.014153480529785156
+        }
+      ]
+    }
+  ],
+  "geometryCauseEvidence": "Actual parent tube is displaced by authored curved collar, but old child rooted center remains close to old analytic (pre-deformation) host seat. Compare each actual source centerline with old analytic seat. Corrective work must propagate true deformed host seats to descendants AND their attached organs/flight anchors, preserving biological identity, original dimensions, growth clocks and other accepted geometry.",
+  "kind": "Actual existing native-matched source geometry exact conservative polygon separation evidence, no Blender launch or model mutation",
+  "limits": [
+    "Only selected strongest/largest previously flagged proxies are exact-confirmed; no claim all proxy flagged axes are detached. No actual native pixel proof or revised geometry yet.",
+    "Local actual source coordinates are byte-identical to previous native stored pose expectation; F632 visual and runtime evaluations remain unperformed."
+  ],
+  "priorActualSourceDistalProxyCensusSHA256": "205c8eaed8c91d16cbf033804e5b0a110782ca4651ad48fac0069a89a5e7a440",
+  "proofMethod": "Full active stored source faces associated with assigned host (including mixed transition faces) and child. Positive minimum AABB-to-AABB distance over all polygon pairs is rigorous lower bound for surface separation, independent of native triangulation. Positive whole-object bounds separation additionally rules out embedding within the assigned host. This cannot prove the child does not touch a different neighboring branch.",
+  "sourceManifestSHA256": "6a83dc6e4745e79b0917475a640c80222c08df2450f669ca9a77e2b9b3a60994",
+  "species": "rising-sun-redbud"
+}

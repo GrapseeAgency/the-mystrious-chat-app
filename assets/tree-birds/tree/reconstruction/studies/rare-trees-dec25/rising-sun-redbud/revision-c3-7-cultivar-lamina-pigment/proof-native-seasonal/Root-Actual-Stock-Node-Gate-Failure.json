@@ -1,0 +1,13 @@
+{
+  "scope": "Actual C3.7 author saved native; exact local materialization succeeded. Independent stock stopped at cultivar pigment node identity f470.",
+  "author_saved_native_sha256": "ae7cf394f777c2745b2c2c0f546e0832fb5fddddd36f6bc3c1d1ba97d888bdac",
+  "actual_author_receipt_sha256": "e3871c4e04007ebaaabfcd54a5a40fbda3957017cf98f1c7331031acd206f36b",
+  "actual_compact_native_sha256": "6105988bda3168c616630e01d5d5fe45b3128ebe8172e6543f238e384a64e224",
+  "actual_binding_sha256": "2f44e39ab76e22f02f6205b1a5e591996b34c5b6ef3f5dc226d695752aef4004",
+  "actual_guard_exit": 19,
+  "actual_wall_seconds": 6.564,
+  "actual_stock_receipt": false,
+  "actual_private_log_sha256": "af2669f7524274a2be917b54f2f4b4b6e9bd07acafe510ff879a7c7e7d937d0a",
+  "reason": "Exact named cultivar pigment node missing; source evidence requested. No author retry, no lowered check.",
+  "local_only": true
+}
