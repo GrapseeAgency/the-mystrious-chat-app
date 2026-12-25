@@ -1,0 +1,124 @@
+{
+  "actualBindingReceiptSHA256": "3ea0d558ef333b4a7b071ceb222035dae49515748b725110b5845d8bb30c09d7",
+  "actualNativeSavedBarkFields": {
+    "Bark maturation span": {
+      "count": 99506,
+      "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+      "valueRange": [
+        94.0,
+        158.0
+      ]
+    },
+    "Bark maturation starts at": {
+      "count": 99506,
+      "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+      "valueRange": [
+        29.0,
+        310.0
+      ]
+    },
+    "Bark root tissue weight": {
+      "count": 99506,
+      "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+      "valueRange": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "actualPriorFrameEvaluation": {
+    "activeFaceEdgeCount": 187207,
+    "actualEvaluatedBarkPointFieldsExact": {
+      "Bark maturation span": {
+        "count": 99506,
+        "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+        "valueRange": [
+          94.0,
+          158.0
+        ]
+      },
+      "Bark maturation starts at": {
+        "count": 99506,
+        "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+        "valueRange": [
+          29.0,
+          310.0
+        ]
+      },
+      "Bark root tissue weight": {
+        "count": 99506,
+        "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+        "valueRange": [
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "actualEvaluatedPolygonCount": 92070,
+    "actualMaterialAgeClock": [
+      {
+        "actualNodeSocketValue": 282.0,
+        "evaluatedCurve": 282.0,
+        "material": "Cercis | old bark"
+      },
+      {
+        "actualNodeSocketValue": 282.0,
+        "evaluatedCurve": 282.0,
+        "material": "Cercis | young cane"
+      }
+    ],
+    "boundaryOrNonmanifoldEdges": 0,
+    "branchEventWitnesses": [],
+    "essentiallyZeroAreaFaces": 0,
+    "evaluatedVertexCount": 99506,
+    "expectedActiveFaces": 92070,
+    "finiteCoordinates": true,
+    "frame": 282,
+    "minimumNativePolygonAreaM2": 2.5944877357630958e-09,
+    "orientationErrors": 0
+  },
+  "actualPriorInspectSHA256": "5efb70d1cbc801c973b9d76f962aee5108d77d33fa856891e41ec30ce76cfb5b",
+  "actualRendered": true,
+  "actualRootSourceWitnessNotPixels": [
+    0.18406176283186704,
+    0.9069656988156607,
+    0.3560692444511262,
+    0.6354771298602726
+  ],
+  "camera": "C2 root plate close",
+  "decodedNeutralRawSHA256": "139f56b8f28408788f0af6fcf323eeb78e7ac25cdd72546810891aa2bbaf2ff5",
+  "exactIDAT_SHA256": "ef43bb6d0daf94a82e76ac7f07eb175c348ec76a0093927da3891cef22e8d0b5",
+  "filteredRasterSHA256": "eb587a8ead73867a2efaa651b2037a4b5bdfe171ee0bea1a584f8d9cdfe29b9c",
+  "kind": "beauty",
+  "metadataOnlyReceiptSHA256": "865d63609ee4fddda314bf1a079eff2ffb36938a5539199dddcb416c72839ad0",
+  "nativeLoaded": true,
+  "nativeMatureRootCameraLensMM": 39.0,
+  "nativeMatureRootCameraLocationM": [
+    2.097205638885498,
+    -2.985852003097534,
+    2.51183819770813
+  ],
+  "nativeRawPNG_SHA256": "69cabd2d3ab69057abeb417b4e02cd3a3dfc3656e9e1097368994404c742bca6",
+  "pngCriticalOnlyRGB8": true,
+  "pngSHA256": "f019e2dc974aad920824855e8e0138fc393124f3a034dba39769089a8ce9109e",
+  "processRSSPeakKiB": 917896,
+  "renderEngine": "Cycles CPU OIDN",
+  "renderedFrame": 282,
+  "resolution": [
+    360,
+    640
+  ],
+  "sameSceneNoDuplicateTopologyAllocationDuringRender": true,
+  "samples": 16,
+  "savedWoodPolygons": 93591,
+  "savedWoodPoseCount": 35,
+  "savedWoodVertices": 99506,
+  "selfContained": true,
+  "shot": "root",
+  "sourceBytes": 39709720,
+  "sourceSHA256": "c3f326f11c1bbbb06d2662d894c9e7fef81fb65341dbde294512e3ef3657c533",
+  "sourceUnchanged": true,
+  "species": "rising-sun-redbud",
+  "stockBlender": "4.3.2",
+  "wallSeconds": 76.936
+}

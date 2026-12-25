@@ -1,0 +1,33 @@
+{
+  "binaryOrRawLogIncluded": false,
+  "files": {
+    "native-readiness-v1/EXPECTED-STOCK-LEADER-READBACK.json": {
+      "bytes": 77977,
+      "sha256": "ef2b22e293b2b7d72f3ef16c549a424d203bdb1ef2f8e80dd8dc9760b5c00dad"
+    },
+    "native-readiness-v1/NATIVE-READINESS-PLAN.json": {
+      "bytes": 7613,
+      "sha256": "cb58e13f3401b829bb8cc16d20f148fdf36676cec5cd4e7a560f9b1568fa8a4f"
+    },
+    "native-readiness-v1/prepare_expected_leader_readback.py": {
+      "bytes": 14868,
+      "sha256": "ef1d7c73098cb91927d4219d6ceaf8a55ec60f9a99f2d19f27ea7dce82c09330"
+    },
+    "native-readiness-v1/prepare_local_leader.py": {
+      "bytes": 14829,
+      "sha256": "aa28aa5c4ffbfcac1ec3151b894165f93f8a5b7ae16a6f930b91bfe3dd7d68dc"
+    },
+    "native-readiness-v1/probe_leader_stock.py": {
+      "bytes": 21049,
+      "sha256": "d50c2648110975ddec2f85121ddaeac088a4c8188797c57bd75452472429e686"
+    },
+    "native-readiness-v1/run_leader_stock.py": {
+      "bytes": 6302,
+      "sha256": "b93a63e814a431e57a31c38d72824dc59e5e0965c574eef036e2266c00ae4f7b"
+    }
+  },
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-2-living-shoot-tip/",
+  "sourceManifestSHA256": "c67b693807a9391416b7cde166dc43f6bc4b7d6c2eb67b8dc08fc984b01a6482",
+  "sourceOnly": true
+}

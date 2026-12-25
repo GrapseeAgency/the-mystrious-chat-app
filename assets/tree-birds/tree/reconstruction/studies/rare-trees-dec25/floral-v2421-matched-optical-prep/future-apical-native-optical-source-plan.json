@@ -1,0 +1,125 @@
+{
+  "scope": "Future source-only one actual native optical shot at a time; requires root-reviewed exact separate scene/reopen source guard, fresh output and state under shared native lock. No native launch, no scope expansion, no opaque transfer.",
+  "common_upper_leader": {
+    "revisions": [
+      "v241",
+      "v2421"
+    ],
+    "species": [
+      "camellia-japonica",
+      "rhododendron-arboreum"
+    ],
+    "frames": [
+      140,
+      180,
+      205
+    ],
+    "same_age_camera_rule": "Only identical prior true cambial control-shape native coordinates, fixed species optical envelope, identical physical angle and focal length. Same-age camera signatures must match across versions; different growth ages intentionally advance with leader."
+  },
+  "individual_leaf_handoff": [
+    {
+      "species": "camellia-japonica",
+      "node": 0,
+      "matched_leaf_handoff_frames": [
+        297,
+        298,
+        300
+      ],
+      "ground_contact_frame": 326,
+      "actual_pure_source_support_at_drop_m": [
+        0.22767704170117906,
+        0.1432837375145694,
+        1.3130720899330217
+      ],
+      "actual_pure_source_land_m": [
+        0.4787805598509779,
+        0.26142469339708674,
+        0.0085149966710504
+      ],
+      "actual_pure_source_outward_drift_m": 0.2775072292464491
+    },
+    {
+      "species": "camellia-japonica",
+      "node": 5,
+      "matched_leaf_handoff_frames": [
+        306,
+        307,
+        309
+      ],
+      "ground_contact_frame": 336,
+      "actual_pure_source_support_at_drop_m": [
+        0.2560094691855556,
+        0.07378753512776308,
+        1.6277062165781762
+      ],
+      "actual_pure_source_land_m": [
+        0.5892578845751297,
+        -0.035580376998486346,
+        0.007235551519579387
+      ],
+      "actual_pure_source_outward_drift_m": 0.3480979082767813
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "node": 1,
+      "matched_leaf_handoff_frames": [
+        313,
+        314,
+        316
+      ],
+      "ground_contact_frame": 344,
+      "actual_pure_source_support_at_drop_m": [
+        0.12108888500051923,
+        0.2501804742728341,
+        2.044350747358227
+      ],
+      "actual_pure_source_land_m": [
+        -0.19844779658972012,
+        0.4377843366719298,
+        0.017825426751977153
+      ],
+      "actual_pure_source_outward_drift_m": 0.3665769528869145
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "node": 5,
+      "matched_leaf_handoff_frames": [
+        312,
+        313,
+        315
+      ],
+      "ground_contact_frame": 343,
+      "actual_pure_source_support_at_drop_m": [
+        0.35721874452160457,
+        0.22980799825432102,
+        2.193290193410648
+      ],
+      "actual_pure_source_land_m": [
+        0.6960791828535804,
+        0.39085257646705795,
+        0.017966683603434508
+      ],
+      "actual_pure_source_outward_drift_m": 0.3727171313776849
+    }
+  ],
+  "ground_contact_scope": "Exactly the selected actual native same leaf, individually tested real soil ray contact and scene visibility; qualified as native visual only after actual frame review.",
+  "existing_guard_resource_scope": {
+    "cpus": 2,
+    "address_space_bytes": 6442450944,
+    "rss_kib": 2867200,
+    "wall_seconds": 420,
+    "render_width": 360,
+    "render_height": 640,
+    "samples": 24,
+    "denoiser": "OPENIMAGEDENOISE",
+    "file_bytes": 100663296,
+    "network_syscalls_denied": 21,
+    "socket_eperm_proofs": 3
+  },
+  "explicit_unlaunched_source": "render_v2421_matched_apical.py",
+  "no_actual_native_source_hash_yet": true,
+  "exact_prior_native_helpers_sha256": {
+    "render_v241_matched_scout.py": "2849d60f92a1dc702494d5257aad40ecfdc4ea50b1e61c700d3e587b8fbeee1e",
+    "render_v23_anatomy_scout.py": "6555393ed06767b2df1ecf4f5b39c17bcece89b55e648118095ca831692f0b4d"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "binaryOrRawLogIncluded": false,
+  "files": {
+    "native-readiness-v1/EXPECTED-STOCK-LEADER-READBACK.json": {
+      "bytes": 64630,
+      "sha256": "7a808c39e38ccdad77942076a9dc729685dc8b613df7fb496f545ea01c605018"
+    },
+    "native-readiness-v1/NATIVE-READINESS-PLAN.json": {
+      "bytes": 7973,
+      "sha256": "d2fcfbf8690f66d996c4f13bff53cc0da029d8bff57e74ae8d78fbdf67c738ec"
+    },
+    "native-readiness-v1/prepare_expected_leader_readback.py": {
+      "bytes": 14868,
+      "sha256": "ef1d7c73098cb91927d4219d6ceaf8a55ec60f9a99f2d19f27ea7dce82c09330"
+    },
+    "native-readiness-v1/prepare_local_leader.py": {
+      "bytes": 14829,
+      "sha256": "aa28aa5c4ffbfcac1ec3151b894165f93f8a5b7ae16a6f930b91bfe3dd7d68dc"
+    },
+    "native-readiness-v1/probe_leader_stock.py": {
+      "bytes": 21049,
+      "sha256": "d50c2648110975ddec2f85121ddaeac088a4c8188797c57bd75452472429e686"
+    },
+    "native-readiness-v1/run_leader_stock.py": {
+      "bytes": 6302,
+      "sha256": "b93a63e814a431e57a31c38d72824dc59e5e0965c574eef036e2266c00ae4f7b"
+    }
+  },
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-3-1-synced-leader/",
+  "sourceManifestSHA256": "a15184fe8cefb52402b65e2fb22c49552bda8efb418922e0fc75b949205098de",
+  "sourceOnly": true
+}

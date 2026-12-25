@@ -1,0 +1,73 @@
+{
+  "schema": "anuxeve.rare-trees.first-cycle-juvenile-source-closure.v1",
+  "status": "Separate additive source-only edition from actual grounded native masters, not a merge with the independently staged meadow. All exact prior native/output files retained.",
+  "files": {
+    "juvenile_organ_plan.py": {
+      "bytes": 8988,
+      "sha256": "bcb2099af5bcade2fd76d7c42630e6d1360ea072f7981459e65f09a44b30b4a2"
+    },
+    "juvenile_native_operation.py": {
+      "bytes": 14200,
+      "sha256": "3dc2fd31725d6c9117f0e1165613299fc9e15a4ee788ae09c05458cef7589199"
+    },
+    "juvenile_native_author_reopen.py": {
+      "bytes": 11321,
+      "sha256": "55bb40682a2f5acfe395a682580faac229e33dfe2dfe3f9910e84f16d50acf28"
+    },
+    "grounded_saved_shape_key_extract_v2.py": {
+      "bytes": 4813,
+      "sha256": "00d48bd532029a5007703486ac529de9e90f6ce32989adeb3b5b9562881ced02"
+    },
+    "First-Cycle-Juvenile-Source-Observation.json": {
+      "bytes": 5198,
+      "sha256": "164297313c5490e1491652c289e8f6a6d408fa5232931237af8ea01fc0afdf82"
+    },
+    "First-Cycle-Juvenile-Authenticated-Key-Replay.json": {
+      "bytes": 10621,
+      "sha256": "800b2a9531b6b490ec0c7d488995c9daa6041ce48a10df8c6aa7e8f22f27e8fa"
+    }
+  },
+  "native_predecessors": {
+    "sweetgum": {
+      "edition": "native-v4.1",
+      "sha256": "179f29f741e117659e6870cca0391c50865b8a544d9a028fe1a4db0c24cc66ac",
+      "reopen_readback_sha256": "cd27bdb71acc8cd58a91114721bd5dd2a51b566076d73a9d7e1bc3cf8d71e137",
+      "reopen_guard_sha256": "af1fd57c06d0fb5b9530ccfab9051efbb14829bde5fabd4259a62881af622531",
+      "future_name": "American-Sweetgum-First-Cycle-Living-Shoots-v4.1j1.blend",
+      "authentic_new_candidate_addresses": 26,
+      "new_growth_enabled_at_f82": 10
+    },
+    "ginkgo": {
+      "edition": "native-v5.2",
+      "sha256": "22d1905496626235c58967fcb3e1582d29732ce4e187022d34f5871eba69f2b0",
+      "reopen_readback_sha256": "149d8338a16c3f781997af42ab4041a3c849b141a343c161d88beefb8f8c3e45",
+      "reopen_guard_sha256": "dc1b16240fe17616f7c81c1deb8515f5399eade2d8f8707972d7aa2606aaf35a",
+      "future_name": "Autumn-Gold-Ginkgo-First-Cycle-Living-Shoots-v5.2j1.blend",
+      "authentic_new_candidate_addresses": 21,
+      "new_growth_enabled_at_f82": 10
+    }
+  },
+  "existing_source_pins": {
+    "author_grounded_cambial.py": {
+      "bytes": 13813,
+      "sha256": "18050f775c89739cbf81554f6805d085a1ebd156c310e99d97842ba96089e999"
+    },
+    "grounded_root_relief.py": {
+      "bytes": 10653,
+      "sha256": "7dae240604da880ae041bf734400be7e90e8c427ec8c59afcb54a16d8361bf21"
+    },
+    "grounded_bark.py": {
+      "bytes": 9867,
+      "sha256": "3165cb306535a35afc29c6e187a5b6a5f30b97caf7527ca63d391de99efdf3bc"
+    },
+    "sweetgum_original_source_manifest": {
+      "bytes": 3051,
+      "sha256": "c0b080f1e27f3cd13c918ee83d364c0c0ef6d1ff0257d2155270210d615f3555"
+    },
+    "ginkgo_original_source_manifest": {
+      "bytes": 3301,
+      "sha256": "ffe48e8464b57645251ad246c9a33cc7aa6c69b4d747c2e0c2e42da0c32aa71d"
+    }
+  },
+  "scope": "Original ten nursery IDs, donor geometry and size retained; correct actual radial direction from evaluated original wood pair, select only true original long-shoot nodes with measured metric spacing, retain first annual cycle not age-fade; one matching local litter cohort through first winter that disappears after first spring. Later original mature cohorts, reproduction, exact wood/bark, meadow, soil, cameras, and clocks protected. Pure source extraction verified twenty actual native key arrays per species. No new native author or visual acceptance. Future guard must bind all exact inputs and keep unchanged native two CPU, 2368 MiB RSS, 5/6 GiB AS, 210/135s, no-network, fresh output; only root can allocate native lane."
+}

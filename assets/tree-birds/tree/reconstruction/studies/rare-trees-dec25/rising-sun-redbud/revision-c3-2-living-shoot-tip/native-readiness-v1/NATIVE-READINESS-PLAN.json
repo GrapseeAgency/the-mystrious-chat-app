@@ -1,0 +1,213 @@
+{
+  "actualFutureLocalPreparation": {
+    "commandArguments": [
+      "materialize",
+      "--permit",
+      "ROOT_GRANTED_LEADER_EXACT_LOCAL_PORTABLE_ONLY",
+      "--source-sha256",
+      "actual new native master SHA256",
+      "--author-sha256",
+      "actual new author receipt SHA256",
+      "--private-guard-sha256",
+      "actual new private guard log SHA256"
+    ],
+    "helperSHA256": "aa28aa5c4ffbfcac1ec3151b894165f93f8a5b7ae16a6f930b91bfe3dd7d68dc",
+    "notes": "Only if actual author succeeds and parent separately grants source-only local materialization. Requires exact actual input bytes, actual author camera/group counts/guard and host resources. No split/opaque transfer/Library/refs. Creates separate metadata-only raw/compact and readable exact binding. No Blender."
+  },
+  "actualFutureOneShotArguments": [
+    "beauty",
+    "--pins-sha256",
+    "exact binding SHA",
+    "--inspect-sha256",
+    "exact actual independent native inspect receipt SHA",
+    "--blender",
+    "same approved stock binary",
+    "--permit",
+    "ROOT_GRANTED_EXACT_NEW_LEADER_NEUTRAL_INSPECT_OR_ONE_BEAUTY",
+    "--frame",
+    "17 whole OR 18 young-apex OR 51 whole separately",
+    "--shot",
+    "whole or young-apex"
+  ],
+  "actualFutureStockReadback": {
+    "commandArguments": [
+      "inspect",
+      "--pins-sha256",
+      "actual newly materialized binding SHA",
+      "--blender",
+      "exact reviewed stock Blender",
+      "--permit",
+      "ROOT_GRANTED_EXACT_NEW_LEADER_NEUTRAL_INSPECT_OR_ONE_BEAUTY"
+    ],
+    "nativeInspectFrames": [
+      1,
+      17,
+      18,
+      38,
+      51,
+      132,
+      146,
+      147,
+      282,
+      291,
+      651
+    ],
+    "probeSHA256": "d50c2648110975ddec2f85121ddaeac088a4c8188797c57bd75452472429e686",
+    "requiredIndependentNativeWitnesses": [
+      "All original saved wood and every old organ point shape-deck float32 pin; Copper also all old landing fields.",
+      "All new actual stored point keys/clock, support axis ordinal, orientation, frozen release/grade and donor coordinates.",
+      "Actual evaluated wood topology, active cap ring centre and actual GN instance matrices on independent dates including young attached stem proximity, resting terminal/lateral rows and frozen planted new leaf target at f146/147. Fail on mismatch; no optical claim from source alone."
+    ],
+    "wrapperSHA256": "b93a63e814a431e57a31c38d72824dc59e5e0965c574eef036e2266c00ae4f7b"
+  },
+  "actualNativeCandidateOutputProduced": false,
+  "actualPreviousCutPostEvidence": [
+    {
+      "observation": "Visible flat-cut post apex, sparse upper foliage and angular ground grass. Actual older native image, not current candidate.",
+      "previousActualNativePNG_SHA256": "5958c5c9f27be38d792bf8c814ae03a7f3d36da3d28418bbb7e8f16dcbb97c93",
+      "previousActualNativeReceiptSHA256": "e935b824f66354af3a4f15274d7eb14fac20036dc461fb5d852b19c1ca5cf143",
+      "sourceFrame": 17
+    }
+  ],
+  "authorArguments": [
+    "author",
+    "--blender",
+    "exact reviewed stock 4.3.2 binary",
+    "--permit",
+    "ROOT_GRANTED_RARE_TREE_CROWN_B_AUTHOR_OR_ONE_BEAUTY"
+  ],
+  "authorFreshRelativeOutputs": {
+    "master": "deliver/Rising-Sun-Redbud-Cambial-Rootplate-C3-2-Living-Shoot-Tip.blend",
+    "privateLog": "deliver/Rising-Sun-Redbud-Cambial-Rootplate-C3-2-Living-Shoot-Tip.author.log",
+    "receipt": "deliver/Rising-Sun-Redbud-Cambial-Rootplate-C3-2-Living-Shoot-Tip.author.json"
+  },
+  "cameraPlanSourcePhysicalMacro": {
+    "apertureFstop": 11.0,
+    "capRingNativeVertexIndices": [
+      5520,
+      5521,
+      5522,
+      5523,
+      5524,
+      5525,
+      5526,
+      5527,
+      5528,
+      5529,
+      5530,
+      5531,
+      5532,
+      5533,
+      5534,
+      5535,
+      5536,
+      5537,
+      5538,
+      5539,
+      5540,
+      5541,
+      5542,
+      5543,
+      5544,
+      5545,
+      5546,
+      5547,
+      5548,
+      5549,
+      5550,
+      5551,
+      5552,
+      5553,
+      5554,
+      5555,
+      5556,
+      5557,
+      5558,
+      5559,
+      5560,
+      5561,
+      5562,
+      5563,
+      5564,
+      5565,
+      5566,
+      5567,
+      5568,
+      5569,
+      5570,
+      5571,
+      5572,
+      5573,
+      5574,
+      5575,
+      5576,
+      5577,
+      5578,
+      5579
+    ],
+    "clipStartM": 0.002,
+    "frame": 18,
+    "physicalLensMM": 60.0,
+    "physicalSensorHeightMM": 24.0,
+    "sourceCapCentreM": [
+      0.01254861696704692,
+      0.0003643446724862146,
+      0.1676089125383592
+    ],
+    "sourceEnvelopeNDCNotActualRenderedPixels": [
+      0.21370355912976663,
+      0.8426237934928336,
+      0.22223525826016005,
+      0.9110666766148416
+    ],
+    "sourcePreferredAimOffsetFromActualCapCentreM": [
+      -0.0009237307898416739,
+      -2.142587836030324e-05,
+      -0.011964374716617454
+    ],
+    "sourcePreferredEyeOffsetFromAimM": [
+      0.052320842329101586,
+      -0.09374150917297368,
+      0.023980386067504893
+    ],
+    "sourceStemRadiusM": 0.0006820909697125044,
+    "temporaryOnly": "After actual independent stock inspect, anchor to its evaluated native cap centre and use same physical offsets; never save or change original main portrait. Distinct macro, not B2 equivalent or full-frame replacement."
+  },
+  "edition": "revision-c3-2-living-shoot-tip",
+  "expectedReadbackSHA256": "ef2b22e293b2b7d72f3ef16c549a424d203bdb1ef2f8e80dd8dc9760b5c00dad",
+  "knownLimits": "Independent source expectations and read-only preflight only. Do not infer young apex optical quality from pinned fields. Older f17 cut-post image is genuine earlier native source, new whole same clock but evolved camera so non-equivalent pixel comparison. Temporary f18 macro is clearly different camera, no scene save. Copper C2.2.1 two exact full root OIDN holds preserved; no original retry or claim solving allocator failure.",
+  "limits": {
+    "CPU": 2,
+    "addressSpaceBytes": 2684354560,
+    "fileCapBytes": 134217728,
+    "mandatoryUnprivilegedNetworkOff": true,
+    "nativeAuthorSeconds": 260,
+    "nativeInspectSeconds": 165,
+    "nativeOneBeautySeconds": 150,
+    "originalNonblockingSoleLane": true,
+    "unchangedNativeProofQuality": "360x640 full exact RGB8, 16 spp Cycles CPU OIDN RGB_ALBEDO_NORMAL, critical-only PNG/IDAT/CRC/raster proof. No crop or quality substitution in these new scopes."
+  },
+  "nativeSourceAuthorGuardSHA256": "7b91984de572cac720b7a59db6278237c57e2ee4824d7437d685c658ae480c1d",
+  "nativeStarted": false,
+  "reviewedNextOptics": [
+    {
+      "frame": 17,
+      "meaning": "Same source frame as actual old B2 f17 cut-post image, retained current main camera (not claiming B2 camera-equivalent pixels). Full 360x640, original clock, no crop.",
+      "shot": "whole"
+    },
+    {
+      "frame": 18,
+      "meaning": "Distinct physical temporary macro of native anchored cap and folded active shoot, not full portrait; actual current young apex and immediately adjacent stem, actual evaluated attachment and camera root retained.",
+      "shot": "young-apex"
+    },
+    {
+      "frame": 51,
+      "meaning": "Especially Fagus optional separately authorized actual same time as B2 f51 long bare post. Existing current original main optics.",
+      "shot": "whole"
+    }
+  ],
+  "schema": "Exact native leader author, actual independent stock acceptance and one-shot visual scopes; all future native jobs separately granted",
+  "sourceExecutionClosureSHA256": "dfa8e2d94beaf113e852550c7c1d250348ad011d96098b3237b0cb2451862697",
+  "sourceSHA256": "c67b693807a9391416b7cde166dc43f6bc4b7d6c2eb67b8dc08fc984b01a6482",
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4"
+}

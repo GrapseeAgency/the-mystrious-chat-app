@@ -1,0 +1,19 @@
+{
+  "actual_native_matched_shot_passed": true,
+  "art_acceptance": false,
+  "critique": [
+    "Bright angular flat blobs look like paint rather than age-changing living bark",
+    "Layered peeling edge and fine longitudinal grain too weak; smooth bole and waxy root-grade boundary",
+    "Bland uniform ground with thin spear grass"
+  ],
+  "image_and_master_remain_local_only": true,
+  "native_pixel_sha256": "a287747ddde670300e60991a5995d8bf1355ed6fb89d914497f6d83914c32474",
+  "next_target": [
+    "Retain genuine vivid fresh green/blue/rust but add organic feathered multiscale age transitions",
+    "Thin physically layered peel edges with believable aged relief and grain",
+    "Round naturally embedded flare and blend soil grade without camera masking"
+  ],
+  "relative_to_E4": "Actual color patches are more irregular and saturated and root flare more grounded; still clearly artificial.",
+  "source_frame": 261,
+  "source_native_sha256": "0c6daa5bc3f60a8eff2957e05973f47450bc8a6f7a797afb308f475381e63f7e"
+}

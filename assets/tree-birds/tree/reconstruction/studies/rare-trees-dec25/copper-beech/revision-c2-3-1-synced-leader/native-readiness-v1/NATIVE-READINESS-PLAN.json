@@ -1,0 +1,223 @@
+{
+  "actualFutureLocalPreparation": {
+    "commandArguments": [
+      "materialize",
+      "--permit",
+      "ROOT_GRANTED_LEADER_EXACT_LOCAL_PORTABLE_ONLY",
+      "--source-sha256",
+      "actual new native master SHA256",
+      "--author-sha256",
+      "actual new author receipt SHA256",
+      "--private-guard-sha256",
+      "actual new private guard log SHA256"
+    ],
+    "helperSHA256": "aa28aa5c4ffbfcac1ec3151b894165f93f8a5b7ae16a6f930b91bfe3dd7d68dc",
+    "notes": "Only if actual author succeeds and parent separately grants source-only local materialization. Requires exact actual input bytes, actual author camera/group counts/guard and host resources. No split/opaque transfer/Library/refs. Creates separate metadata-only raw/compact and readable exact binding. No Blender."
+  },
+  "actualFutureOneShotArguments": [
+    "beauty",
+    "--pins-sha256",
+    "exact binding SHA",
+    "--inspect-sha256",
+    "exact actual independent native inspect receipt SHA",
+    "--blender",
+    "same approved stock binary",
+    "--permit",
+    "ROOT_GRANTED_EXACT_NEW_LEADER_NEUTRAL_INSPECT_OR_ONE_BEAUTY",
+    "--frame",
+    "17 whole OR 18 young-apex OR 51 whole separately",
+    "--shot",
+    "whole or young-apex"
+  ],
+  "actualFutureStockReadback": {
+    "commandArguments": [
+      "inspect",
+      "--pins-sha256",
+      "actual newly materialized binding SHA",
+      "--blender",
+      "exact reviewed stock Blender",
+      "--permit",
+      "ROOT_GRANTED_EXACT_NEW_LEADER_NEUTRAL_INSPECT_OR_ONE_BEAUTY"
+    ],
+    "nativeInspectFrames": [
+      1,
+      17,
+      18,
+      38,
+      51,
+      132,
+      146,
+      147,
+      282,
+      291,
+      651
+    ],
+    "probeSHA256": "d50c2648110975ddec2f85121ddaeac088a4c8188797c57bd75452472429e686",
+    "requiredIndependentNativeWitnesses": [
+      "All original saved wood and every old organ point shape-deck float32 pin; Copper also all old landing fields.",
+      "All new actual stored point keys/clock, support axis ordinal, orientation, frozen release/grade and donor coordinates.",
+      "Actual evaluated wood topology, active cap ring centre and actual GN instance matrices on independent dates including young attached stem proximity, resting terminal/lateral rows and frozen planted new leaf target at f146/147. Fail on mismatch; no optical claim from source alone."
+    ],
+    "wrapperSHA256": "b93a63e814a431e57a31c38d72824dc59e5e0965c574eef036e2266c00ae4f7b"
+  },
+  "actualNativeCandidateOutputProduced": false,
+  "actualPreviousCutPostEvidence": [
+    {
+      "observation": "Visible flat-cut post apex, sparse upper foliage and angular ground grass. Actual older native image, not current candidate.",
+      "previousActualNativePNG_SHA256": "16f8e2ff8b7fc7fa66cb344f1b2805283c77f40aff854bcac4acb765784551bd",
+      "previousActualNativeReceiptSHA256": "87a5eff2a35c2e709b3419a45941549cbf9c54fb3b617e4cd8a004cde34ba220",
+      "sourceFrame": 17
+    },
+    {
+      "observation": "Long gray bare cut leader and sparse leaves low down.",
+      "previousActualNativePNG_SHA256": "fea59949d27a72a0b49daa99d9d53e7227398a95d0d4421a58370a3586bf264f",
+      "previousActualNativeReceiptSHA256": "07d59783a0a1ccefb0263d0cfacfa64e7115b3ccd79d91d990592d25c92abed1",
+      "sourceFrame": 51
+    }
+  ],
+  "authorArguments": [
+    "author",
+    "--blender",
+    "exact reviewed stock 4.3.2 binary",
+    "--permit",
+    "ROOT_GRANTED_RARE_TREE_CROWN_B_AUTHOR_OR_ONE_BEAUTY"
+  ],
+  "authorFreshRelativeOutputs": {
+    "master": "deliver/Copper-Beech-Cambial-Rootplate-C2-3-1-Synced-Leader.blend",
+    "privateLog": "deliver/Copper-Beech-Cambial-Rootplate-C2-3-1-Synced-Leader.author.log",
+    "receipt": "deliver/Copper-Beech-Cambial-Rootplate-C2-3-1-Synced-Leader.author.json"
+  },
+  "cameraPlanSourcePhysicalMacro": {
+    "apertureFstop": 11.0,
+    "capRingNativeVertexIndices": [
+      5888,
+      5889,
+      5890,
+      5891,
+      5892,
+      5893,
+      5894,
+      5895,
+      5896,
+      5897,
+      5898,
+      5899,
+      5900,
+      5901,
+      5902,
+      5903,
+      5904,
+      5905,
+      5906,
+      5907,
+      5908,
+      5909,
+      5910,
+      5911,
+      5912,
+      5913,
+      5914,
+      5915,
+      5916,
+      5917,
+      5918,
+      5919,
+      5920,
+      5921,
+      5922,
+      5923,
+      5924,
+      5925,
+      5926,
+      5927,
+      5928,
+      5929,
+      5930,
+      5931,
+      5932,
+      5933,
+      5934,
+      5935,
+      5936,
+      5937,
+      5938,
+      5939,
+      5940,
+      5941,
+      5942,
+      5943,
+      5944,
+      5945,
+      5946,
+      5947,
+      5948,
+      5949,
+      5950,
+      5951
+    ],
+    "clipStartM": 0.002,
+    "frame": 18,
+    "physicalLensMM": 60.0,
+    "physicalSensorHeightMM": 24.0,
+    "sourceCapCentreM": [
+      0.030489638812055464,
+      -0.001018053620042003,
+      0.5461077000500969
+    ],
+    "sourceEnvelopeNDCNotActualRenderedPixels": [
+      0.2250487302538533,
+      0.8242518375411301,
+      0.17443199764108575,
+      0.954678267354856
+    ],
+    "sourcePreferredAimOffsetFromActualCapCentreM": [
+      -0.0013277898264498335,
+      0.00010649003815199874,
+      -0.021959636473506357
+    ],
+    "sourcePreferredEyeOffsetFromAimM": [
+      0.08085948359952064,
+      -0.14487324144914115,
+      0.03706059664978029
+    ],
+    "sourceStemRadiusM": 0.0014217916015546535,
+    "temporaryOnly": "After actual independent stock inspect, anchor to its evaluated native cap centre and use same physical offsets; never save or change original main portrait. Distinct macro, not B2 equivalent or full-frame replacement."
+  },
+  "edition": "revision-c2-3-1-synced-leader",
+  "expectedReadbackSHA256": "7a808c39e38ccdad77942076a9dc729685dc8b613df7fb496f545ea01c605018",
+  "knownLimits": "Independent source expectations and read-only preflight only. Do not infer young apex optical quality from pinned fields. Older f17 cut-post image is genuine earlier native source, new whole same clock but evolved camera so non-equivalent pixel comparison. Temporary f18 macro is clearly different camera, no scene save. Copper C2.2.1 two exact full root OIDN holds preserved; no original retry or claim solving allocator failure.",
+  "limits": {
+    "CPU": 2,
+    "addressSpaceBytes": 2684354560,
+    "fileCapBytes": 134217728,
+    "mandatoryUnprivilegedNetworkOff": true,
+    "nativeAuthorSeconds": 260,
+    "nativeInspectSeconds": 165,
+    "nativeOneBeautySeconds": 150,
+    "originalNonblockingSoleLane": true,
+    "unchangedNativeProofQuality": "360x640 full exact RGB8, 16 spp Cycles CPU OIDN RGB_ALBEDO_NORMAL, critical-only PNG/IDAT/CRC/raster proof. No crop or quality substitution in these new scopes."
+  },
+  "nativeSourceAuthorGuardSHA256": "65663d066ad7bff26c45db1a8082b408b1575518ff5c091e357e38b82d210f0b",
+  "nativeStarted": false,
+  "reviewedNextOptics": [
+    {
+      "frame": 17,
+      "meaning": "Same source frame as actual old B2 f17 cut-post image, retained current main camera (not claiming B2 camera-equivalent pixels). Full 360x640, original clock, no crop.",
+      "shot": "whole"
+    },
+    {
+      "frame": 18,
+      "meaning": "Distinct physical temporary macro of native anchored cap and folded active shoot, not full portrait; actual current young apex and immediately adjacent stem, actual evaluated attachment and camera root retained.",
+      "shot": "young-apex"
+    },
+    {
+      "frame": 51,
+      "meaning": "Especially Fagus optional separately authorized actual same time as B2 f51 long bare post. Existing current original main optics.",
+      "shot": "whole"
+    }
+  ],
+  "schema": "Exact native leader author, actual independent stock acceptance and one-shot visual scopes; all future native jobs separately granted",
+  "sourceExecutionClosureSHA256": "d83f386d5d384bdb615841781f0d37c97e6f211f03e0ba40c642fe19ae971c11",
+  "sourceSHA256": "a15184fe8cefb52402b65e2fb22c49552bda8efb418922e0fc75b949205098de",
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4"
+}

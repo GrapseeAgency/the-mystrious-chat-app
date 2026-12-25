@@ -1,0 +1,20 @@
+{
+  "scope": "Future exact source-only shared leader camera and true same-node handoff/ground optics; current evidence includes direct review of old native images but none are new native V2421 renders. No runtime launch or opaque transfer.",
+  "files": [
+    {
+      "file": "actual-older-appearance-and-existing-bloom-timing-evidence.json",
+      "bytes": 24787,
+      "sha256": "21aa29829a4ec2098dae3a6d79afa98e394299a2629cf6b7d66e5829ecc79b46"
+    },
+    {
+      "file": "future-apical-native-optical-source-plan.json",
+      "bytes": 3804,
+      "sha256": "78f2207a632588f411ce0d2da9a3f8bd1d9bb1f5bc8dd9a04696bd45181ae0ef"
+    },
+    {
+      "file": "render_v2421_matched_apical.py",
+      "bytes": 16900,
+      "sha256": "574eb1369f15fa3b249f39ec68630aa3c374f621338ded34e73a4b9ffda0cc79"
+    }
+  ]
+}

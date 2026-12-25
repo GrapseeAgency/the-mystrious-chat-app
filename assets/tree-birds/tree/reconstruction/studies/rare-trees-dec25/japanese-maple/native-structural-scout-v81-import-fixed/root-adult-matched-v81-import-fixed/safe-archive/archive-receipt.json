@@ -1,0 +1,19 @@
+{
+  "all_native_rgb_pixels_identical": true,
+  "archive": "native-slot.zip",
+  "archive_bytes": 257357,
+  "archive_crc_valid": true,
+  "archive_manifest_sha256": "5663ee7a1e5756ab9b757676c09d48c035e74009351ea28000a5f607aba29723",
+  "archive_sha256": "309265816549ecb68069337a3bfaf496c4ea712aa1c5227b0fe166f4859739cd",
+  "art_acceptance": "Requires actual human visual critique; not a photorealism claim.",
+  "count": 1,
+  "kind": "metadata-safe-native-structural-shot",
+  "native_pixel_sha256": "242921437df355e5c57987d1d3d60d793b8c7ac6f0e73cc8035d54c2c23853c9",
+  "no_raw_metadata_or_private_path_text": true,
+  "plan_sha256": "8f8bc42f9e963235e1256e06b30f14dc591926dc16cce5a5d0a796fb90e462a5",
+  "raw_png_unchanged": true,
+  "scope": "maple",
+  "shot": "root-adult-matched-v81-import-fixed",
+  "source_frame": 366,
+  "source_native_sha256": "022dd04b84542f162e585c230ed701800a3e3f1e890415ec563d4f8a83e35dce"
+}

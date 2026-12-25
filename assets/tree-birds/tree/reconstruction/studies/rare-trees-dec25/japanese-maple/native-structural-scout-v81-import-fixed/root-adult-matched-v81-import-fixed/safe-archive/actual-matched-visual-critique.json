@@ -1,0 +1,20 @@
+{
+  "actual_native_matched_root_shot_passed": true,
+  "art_acceptance": false,
+  "binary_image_and_master_remain_local_not_claimed_github": true,
+  "critique": [
+    "Deeply indented black horizontal slits and stacked collar seams at trunk and branch junctions; worse than prior V7.1 in some areas",
+    "Smooth pale-gray plaster material lacks natural bark detail",
+    "Broad triangular tab-like surface roots instead of organically rounded asymmetric buried roots",
+    "Sparse spear grass and muddy uniform plane"
+  ],
+  "native_pixel_sha256": "242921437df355e5c57987d1d3d60d793b8c7ac6f0e73cc8035d54c2c23853c9",
+  "next_target": [
+    "Investigate actual continuation tangent, ring self-overlap or inside-out local normals, not just topological closure",
+    "Smooth biologically plausible irregular parent-child union with natural cambial taper",
+    "Integrated root flare and mostly buried distal roots, no flattened tabs",
+    "Species-correct mature bark, real local ground blend; no camera masking"
+  ],
+  "source_frame": 366,
+  "source_native_sha256": "022dd04b84542f162e585c230ed701800a3e3f1e890415ec563d4f8a83e35dce"
+}

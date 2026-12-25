@@ -1,0 +1,17 @@
+{
+  "actual_image_and_native_master_remain_local_only": true,
+  "actual_native_matched_shot_passed": true,
+  "actual_native_render_receipt_sha256": "d854ed582fb18192003422ad6f4c5b5ec7e58553d7568b17d63351b26e7074e3",
+  "art_acceptance": false,
+  "critique": [
+    "Improved structural wood appearance but smooth synthetic bark and fork transitions",
+    "Foreground browned leaves visually large and many upright or hovering; distinguish true attached leaves from detached leaf landing before changing",
+    "Ground clutter obscures plausible root flare"
+  ],
+  "next_target": [
+    "Audit actual native leaf owner and handoff/contact, determine whether leaf dimensions/landing orientation are biologically plausible",
+    "Natural fine bark irregularity and genuine rooted boundary without hiding existing objects or altering camera"
+  ],
+  "png_sha256": "f019e2dc974aad920824855e8e0138fc393124f3a034dba39769089a8ce9109e",
+  "source_frame": 282
+}

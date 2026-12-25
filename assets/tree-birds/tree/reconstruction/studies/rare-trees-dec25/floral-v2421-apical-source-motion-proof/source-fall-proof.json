@@ -1,0 +1,3788 @@
+{
+  "scope": "Pure pre-native execution of exact V2421 fallen_leaf with audited vector and independent quaternion adapters; exact graph shape-key support and soil grade. No stock-native, transfer or image claim.",
+  "native_launch": false,
+  "source_hash": "b3bb6ea34ee37b2176e8543874fcc06b75a2126d9343ff9011d2de6ab7765cde",
+  "species": [
+    {
+      "species": "camellia-japonica",
+      "source_nodes": 44,
+      "all_source_falls_landed_before_frame365": true,
+      "min_land_frame": 324,
+      "max_land_frame": 340,
+      "minimum_source_ground_envelope_clearance_m": -0.00010067302761190139,
+      "min_source_outward_drift_m": 0.2775072292464491,
+      "max_source_outward_drift_m": 0.5565185004532226,
+      "actual_source_support_keys_used": [
+        289,
+        297,
+        305,
+        313
+      ],
+      "rows": [
+        {
+          "node_id": 0,
+          "drop_frame": 298,
+          "land_frame": 326,
+          "start_world_m": [
+            0.22767704170117906,
+            0.1432837375145694,
+            1.3130720899330217
+          ],
+          "end_world_m": [
+            0.4787805598509779,
+            0.26142469339708674,
+            0.0085149966710504
+          ],
+          "outward_drift_m": 0.2775072292464491,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.00013321781195405492,
+          "real_finite_blade_vertices": 1025,
+          "leaf_landing_surface_normal": [
+            6.245004513516506e-17,
+            4.163336342344337e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 17,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 1,
+          "drop_frame": 309,
+          "land_frame": 337,
+          "start_world_m": [
+            0.0711816267957843,
+            0.1342588231591893,
+            1.3931041886429245
+          ],
+          "end_world_m": [
+            -0.2638081060929001,
+            0.19770785396539836,
+            0.00922386813420275
+          ],
+          "outward_drift_m": 0.3366358016761937,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.00013100221784284084,
+          "real_finite_blade_vertices": 993,
+          "leaf_landing_surface_normal": [
+            -1.1102230246251565e-16,
+            5.551115123125783e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 17,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 3,
+          "drop_frame": 300,
+          "land_frame": 329,
+          "start_world_m": [
+            0.19245307145198762,
+            0.17434850164768462,
+            1.514197217294948
+          ],
+          "end_world_m": [
+            0.29089334740643336,
+            0.6207163741792738,
+            0.008961213167431311
+          ],
+          "outward_drift_m": 0.4526632653338238,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.0001192264374487613,
+          "real_finite_blade_vertices": 1057,
+          "leaf_landing_surface_normal": [
+            0.0,
+            1.1102230246251565e-16,
+            1.0
+          ],
+          "source_motion_keys": 18,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 4,
+          "drop_frame": 311,
+          "land_frame": 340,
+          "start_world_m": [
+            0.09738303938582751,
+            0.04899239476474507,
+            1.5756017979668075
+          ],
+          "end_world_m": [
+            -0.15504626707868535,
+            -0.09570730652417482,
+            0.008830755704510872
+          ],
+          "outward_drift_m": 0.29062757347418844,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 7.478923178575337e-05,
+          "real_finite_blade_vertices": 1057,
+          "leaf_landing_surface_normal": [
+            0.0,
+            6.938893903907228e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 18,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 5,
+          "drop_frame": 307,
+          "land_frame": 336,
+          "start_world_m": [
+            0.2560094691855556,
+            0.07378753512776308,
+            1.6277062165781762
+          ],
+          "end_world_m": [
+            0.5892578845751297,
+            -0.035580376998486346,
+            0.007235551519579387
+          ],
+          "outward_drift_m": 0.3480979082767813,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.00014736401103481594,
+          "real_finite_blade_vertices": 1025,
+          "leaf_landing_surface_normal": [
+            1.0408340855860843e-16,
+            6.938893903907228e-18,
+            1.0
+          ],
+          "source_motion_keys": 18,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 6,
+          "drop_frame": 303,
+          "land_frame": 332,
+          "start_world_m": [
+            0.12747371945448482,
+            0.14696698774717476,
+            1.7134093991060806
+          ],
+          "end_world_m": [
+            -0.18843930468360337,
+            0.41506975053291606,
+            0.008025178666866825
+          ],
+          "outward_drift_m": 0.40707671803016376,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00014484074469596877,
+          "real_finite_blade_vertices": 993,
+          "leaf_landing_surface_normal": [
+            -1.3877787807814457e-17,
+            1.0408340855860843e-17,
+            1.0
+          ],
+          "source_motion_keys": 18,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 7,
+          "drop_frame": 299,
+          "land_frame": 328,
+          "start_world_m": [
+            0.1667092800989282,
+            0.005593760265738488,
+            1.757196993285143
+          ],
+          "end_world_m": [
+            0.006690317180075164,
+            -0.4357636858865341,
+            0.008584257008892546
+          ],
+          "outward_drift_m": 0.46407116867398074,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00014473296899349467,
+          "real_finite_blade_vertices": 993,
+          "leaf_landing_surface_normal": [
+            1.6653345369377348e-16,
+            -8.326672684688674e-17,
+            1.0
+          ],
+          "source_motion_keys": 18,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 8,
+          "drop_frame": 309,
+          "land_frame": 338,
+          "start_world_m": [
+            0.24219163456771398,
+            0.12757681407029292,
+            1.8347115191691001
+          ],
+          "end_world_m": [
+            0.441601050225132,
+            0.3567504728981077,
+            0.00823118600560026
+          ],
+          "outward_drift_m": 0.3025418280813744,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00015000000000000083,
+          "real_finite_blade_vertices": 993,
+          "leaf_landing_surface_normal": [
+            3.469446951953614e-18,
+            2.0816681711721685e-17,
+            1.0
+          ],
+          "source_motion_keys": 18,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 10,
+          "drop_frame": 301,
+          "land_frame": 331,
+          "start_world_m": [
+            0.23316034204165584,
+            -0.0037528502083071166,
+            1.9926944688774904
+          ],
+          "end_world_m": [
+            0.4072094258095073,
+            -0.3921465735098591,
+            0.007338655299435178
+          ],
+          "outward_drift_m": 0.41939539648950286,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.00014999999999999996,
+          "real_finite_blade_vertices": 1025,
+          "leaf_landing_surface_normal": [
+            -7.589415207398531e-18,
+            2.2985086056692694e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 18,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 11,
+          "drop_frame": 297,
+          "land_frame": 327,
+          "start_world_m": [
+            0.19392563569765392,
+            0.1157233365027056,
+            2.097787724987501
+          ],
+          "end_world_m": [
+            0.10690137356908028,
+            0.592700963521666,
+            0.007554222756242929
+          ],
+          "outward_drift_m": 0.4788048999304104,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.00010759275104065946,
+          "real_finite_blade_vertices": 1057,
+          "leaf_landing_surface_normal": [
+            -2.7755575615628914e-17,
+            -5.551115123125783e-17,
+            1.0
+          ],
+          "source_motion_keys": 18,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 12,
+          "drop_frame": 307,
+          "land_frame": 337,
+          "start_world_m": [
+            0.1459811401742297,
+            -0.011467196590740018,
+            2.144353320861593
+          ],
+          "end_world_m": [
+            -0.10162681077727025,
+            -0.2114185490250991,
+            0.006494477089838466
+          ],
+          "outward_drift_m": 0.3157233274793274,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 8.09084479349775e-05,
+          "real_finite_blade_vertices": 1057,
+          "leaf_landing_surface_normal": [
+            -2.7755575615628914e-17,
+            0.0,
+            1.0
+          ],
+          "source_motion_keys": 18,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 13,
+          "drop_frame": 303,
+          "land_frame": 333,
+          "start_world_m": [
+            0.26815205244317514,
+            0.044004906963768284,
+            2.2233288793889243
+          ],
+          "end_world_m": [
+            0.6403471727590674,
+            0.0838732753823378,
+            0.008341115768571088
+          ],
+          "outward_drift_m": 0.37392997474766626,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 9.806479561442951e-05,
+          "real_finite_blade_vertices": 1025,
+          "leaf_landing_surface_normal": [
+            1.1102230246251565e-16,
+            2.7755575615628914e-17,
+            1.0
+          ],
+          "source_motion_keys": 18,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 14,
+          "drop_frame": 299,
+          "land_frame": 330,
+          "start_world_m": [
+            0.13729301672135427,
+            0.05946624079901604,
+            2.286248546408059
+          ],
+          "end_world_m": [
+            -0.27273601678773474,
+            0.20880910923261903,
+            0.009410649588486574
+          ],
+          "outward_drift_m": 0.4314441486195574,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 9.228216319136749e-05,
+          "real_finite_blade_vertices": 1057,
+          "leaf_landing_surface_normal": [
+            4.163336342344337e-17,
+            1.5612511283791264e-17,
+            1.0
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 15,
+          "drop_frame": 295,
+          "land_frame": 326,
+          "start_world_m": [
+            0.2113603048488945,
+            -0.04100923955011807,
+            2.3348044550806506
+          ],
+          "end_world_m": [
+            0.25009933373748006,
+            -0.5342534648256183,
+            0.00818745833844021
+          ],
+          "outward_drift_m": 0.4883608032082139,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00014250368601529274,
+          "real_finite_blade_vertices": 993,
+          "leaf_landing_surface_normal": [
+            -6.938893903907228e-18,
+            -1.3877787807814457e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 16,
+          "drop_frame": 305,
+          "land_frame": 336,
+          "start_world_m": [
+            0.23194578093836243,
+            0.06740593889038726,
+            2.4134673976321976
+          ],
+          "end_world_m": [
+            0.37696011920292555,
+            0.3643596483405591,
+            0.007973151010468776
+          ],
+          "outward_drift_m": 0.3264240610165534,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00015000000000000083,
+          "real_finite_blade_vertices": 1025,
+          "leaf_landing_surface_normal": [
+            -4.163336342344337e-17,
+            1.1102230246251565e-16,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 17,
+          "drop_frame": 301,
+          "land_frame": 332,
+          "start_world_m": [
+            0.12970676315361868,
+            -0.006952600949529486,
+            2.4722869575784734
+          ],
+          "end_world_m": [
+            -0.24266517544801888,
+            -0.09948375036493899,
+            0.009398504145143592
+          ],
+          "outward_drift_m": 0.38368209292121497,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00013705385203883515,
+          "real_finite_blade_vertices": 1057,
+          "leaf_landing_surface_normal": [
+            1.3877787807814457e-16,
+            3.469446951953614e-17,
+            1.0
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 18,
+          "drop_frame": 297,
+          "land_frame": 328,
+          "start_world_m": [
+            0.24530528608248642,
+            -0.023661215384864244,
+            2.546463601751435
+          ],
+          "end_world_m": [
+            0.6258270410739113,
+            -0.25453459082644514,
+            0.008138856063432653
+          ],
+          "outward_drift_m": 0.441491712262491,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00010910452877314729,
+          "real_finite_blade_vertices": 1025,
+          "leaf_landing_surface_normal": [
+            4.163336342344337e-17,
+            2.7755575615628914e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 19,
+          "drop_frame": 308,
+          "land_frame": 339,
+          "start_world_m": [
+            0.16760619415557715,
+            0.05363038071172171,
+            2.6049358932618136
+          ],
+          "end_world_m": [
+            -0.056537592205456816,
+            0.5062068068738171,
+            0.00815499684950765
+          ],
+          "outward_drift_m": 0.4986777655358769,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.00014466938385397903,
+          "real_finite_blade_vertices": 1057,
+          "leaf_landing_surface_normal": [
+            -2.7755575615628914e-17,
+            1.3877787807814457e-17,
+            1.0
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 20,
+          "drop_frame": 304,
+          "land_frame": 335,
+          "start_world_m": [
+            0.16426123555399824,
+            -0.06408047534791929,
+            2.663129820615814
+          ],
+          "end_world_m": [
+            0.010978350854527141,
+            -0.36913513559792155,
+            0.007754377416800342
+          ],
+          "outward_drift_m": 0.33582918428280223,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": -0.00010067302761190139,
+          "real_finite_blade_vertices": 993,
+          "leaf_landing_surface_normal": [
+            -2.7755575615628914e-17,
+            -5.551115123125783e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 21,
+          "drop_frame": 299,
+          "land_frame": 331,
+          "start_world_m": [
+            0.22320770404333137,
+            0.007701399657101109,
+            2.761877949108285
+          ],
+          "end_world_m": [
+            0.5733369301806969,
+            0.18962395075580843,
+            0.008154322894341572
+          ],
+          "outward_drift_m": 0.3944267847285296,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.00012714884017960178,
+          "real_finite_blade_vertices": 993,
+          "leaf_landing_surface_normal": [
+            4.85722573273506e-17,
+            1.3877787807814457e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 22,
+          "drop_frame": 295,
+          "land_frame": 327,
+          "start_world_m": [
+            0.1093908192282739,
+            -0.00965736061511332,
+            2.856711662850703
+          ],
+          "end_world_m": [
+            -0.3371603080069081,
+            0.07824725945259875,
+            0.008624544481105612
+          ],
+          "outward_drift_m": 0.4528217146783107,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00014653544594905865,
+          "real_finite_blade_vertices": 1057,
+          "leaf_landing_surface_normal": [
+            5.551115123125783e-17,
+            2.42861286636753e-17,
+            1.0
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 23,
+          "drop_frame": 306,
+          "land_frame": 338,
+          "start_world_m": [
+            0.18585797942749688,
+            -0.07196741962320805,
+            2.9294510859372016
+          ],
+          "end_world_m": [
+            0.441857508711964,
+            -0.5203551034982526,
+            0.008743815690581571
+          ],
+          "outward_drift_m": 0.5103876715810755,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00011413597488799717,
+          "real_finite_blade_vertices": 1057,
+          "leaf_landing_surface_normal": [
+            6.938893903907228e-18,
+            2.0816681711721685e-17,
+            1.0
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 24,
+          "drop_frame": 302,
+          "land_frame": 334,
+          "start_world_m": [
+            0.14881050738762852,
+            0.012357313377420909,
+            2.9929938232232645
+          ],
+          "end_world_m": [
+            0.1045258244309392,
+            0.364045926435669,
+            0.010075506727209829
+          ],
+          "outward_drift_m": 0.34760325395912034,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 6.0555661226186115e-05,
+          "real_finite_blade_vertices": 1057,
+          "leaf_landing_surface_normal": [
+            3.122502256758253e-17,
+            1.0408340855860843e-17,
+            1.0
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 25,
+          "drop_frame": 297,
+          "land_frame": 329,
+          "start_world_m": [
+            0.10112520453705737,
+            -0.07296834222357612,
+            3.0453225402124744
+          ],
+          "end_world_m": [
+            -0.2148141098574492,
+            -0.32658457486971404,
+            0.006907209719509353
+          ],
+          "outward_drift_m": 0.4044102303591198,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 9.920492446433872e-05,
+          "real_finite_blade_vertices": 1057,
+          "leaf_landing_surface_normal": [
+            -2.7755575615628914e-17,
+            -2.7755575615628914e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 26,
+          "drop_frame": 293,
+          "land_frame": 325,
+          "start_world_m": [
+            0.17543852451718664,
+            -0.045518680165270275,
+            3.117720076702388
+          ],
+          "end_world_m": [
+            0.6376235070670322,
+            -0.07464717836151538,
+            0.007713499491044626
+          ],
+          "outward_drift_m": 0.46188480149485545,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001499999999999991,
+          "pure_upper_quad_envelope_clearance_m": 0.00013380061999469523,
+          "real_finite_blade_vertices": 1057,
+          "leaf_landing_surface_normal": [
+            2.0176139515140222e-17,
+            -1.7787691892340307e-18,
+            1.0
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 27,
+          "drop_frame": 304,
+          "land_frame": 336,
+          "start_world_m": [
+            0.08827431427317699,
+            -0.017189216472568474,
+            3.1777957802521355
+          ],
+          "end_world_m": [
+            -0.3002775297356959,
+            0.33458897877512744,
+            0.008004232780897274
+          ],
+          "outward_drift_m": 0.5189164772420085,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.00014613158123865776,
+          "real_finite_blade_vertices": 1025,
+          "leaf_landing_surface_normal": [
+            -5.551115123125783e-17,
+            1.3877787807814457e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 28,
+          "drop_frame": 300,
+          "land_frame": 333,
+          "start_world_m": [
+            0.11072039643803643,
+            -0.09982096881022409,
+            3.24073558140092
+          ],
+          "end_world_m": [
+            0.0684268612520341,
+            -0.46125089927994467,
+            0.008150380310214436
+          ],
+          "outward_drift_m": 0.3560245179885221,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.0001397038625450108,
+          "real_finite_blade_vertices": 1057,
+          "leaf_landing_surface_normal": [
+            8.326672684688674e-17,
+            -2.7755575615628914e-17,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 29,
+          "drop_frame": 295,
+          "land_frame": 328,
+          "start_world_m": [
+            0.11843731845368485,
+            -0.034674842736440094,
+            3.3395057754446107
+          ],
+          "end_world_m": [
+            0.35383547504031343,
+            0.3082691725700374,
+            0.008465678511719504
+          ],
+          "outward_drift_m": 0.4142917763309934,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.00012845494194116923,
+          "real_finite_blade_vertices": 1057,
+          "leaf_landing_surface_normal": [
+            -6.938893903907228e-17,
+            2.7755575615628914e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 30,
+          "drop_frame": 291,
+          "land_frame": 324,
+          "start_world_m": [
+            0.03628447750616899,
+            -0.07832321342735339,
+            3.4277582649380807
+          ],
+          "end_world_m": [
+            -0.43442109722326344,
+            -0.12071447462876514,
+            0.007148125629583128
+          ],
+          "outward_drift_m": 0.4721704728696152,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 6.203946158997095e-05,
+          "real_finite_blade_vertices": 1025,
+          "leaf_landing_surface_normal": [
+            2.7755575615628914e-17,
+            6.071532165918825e-18,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 31,
+          "drop_frame": 302,
+          "land_frame": 335,
+          "start_world_m": [
+            0.09067977633801305,
+            -0.10925701559562091,
+            3.5273319031160497
+          ],
+          "end_world_m": [
+            0.47335567120206934,
+            -0.48259872607131377,
+            0.008537299827228957
+          ],
+          "outward_drift_m": 0.5303743095494053,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": -4.006819520371678e-05,
+          "real_finite_blade_vertices": 1025,
+          "leaf_landing_surface_normal": [
+            6.938893903907228e-17,
+            1.3877787807814457e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 32,
+          "drop_frame": 297,
+          "land_frame": 330,
+          "start_world_m": [
+            0.03964192183418108,
+            -0.0640416169943032,
+            3.6279562837620345
+          ],
+          "end_world_m": [
+            -0.0941429240219324,
+            0.28832063250234147,
+            0.008545780595541078
+          ],
+          "outward_drift_m": 0.368566337167513,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00014935190655142837,
+          "real_finite_blade_vertices": 993,
+          "leaf_landing_surface_normal": [
+            1.1102230246251565e-16,
+            1.3877787807814457e-16,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 33,
+          "drop_frame": 293,
+          "land_frame": 326,
+          "start_world_m": [
+            0.020673314325249492,
+            -0.13380336429636458,
+            3.6771798277095735
+          ],
+          "end_world_m": [
+            -0.22677183321009167,
+            -0.48293128247022826,
+            0.008019205428483306
+          ],
+          "outward_drift_m": 0.4251116892272486,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.00014159521138147092,
+          "real_finite_blade_vertices": 993,
+          "leaf_landing_surface_normal": [
+            2.7755575615628914e-17,
+            1.3877787807814457e-17,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 34,
+          "drop_frame": 304,
+          "land_frame": 338,
+          "start_world_m": [
+            0.05915443173617077,
+            -0.10870583239233154,
+            3.7582429463085307
+          ],
+          "end_world_m": [
+            0.5370516607185599,
+            -0.04092902825117816,
+            0.00834329171903083
+          ],
+          "outward_drift_m": 0.4826342589277056,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.00011180303805530863,
+          "real_finite_blade_vertices": 993,
+          "leaf_landing_surface_normal": [
+            2.3852447794681098e-17,
+            6.938893903907228e-18,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 35,
+          "drop_frame": 300,
+          "land_frame": 334,
+          "start_world_m": [
+            -0.010173819965579322,
+            -0.10854532607252244,
+            3.8135693138181166
+          ],
+          "end_world_m": [
+            -0.5253807449925914,
+            0.061450209132981645,
+            0.007199497210650953
+          ],
+          "outward_drift_m": 0.5393403467586854,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.00014309370332469314,
+          "real_finite_blade_vertices": 1057,
+          "leaf_landing_surface_normal": [
+            2.7755575615628914e-17,
+            4.163336342344337e-17,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 36,
+          "drop_frame": 296,
+          "land_frame": 330,
+          "start_world_m": [
+            0.02362202074431213,
+            -0.1561915043829178,
+            3.875544205593642
+          ],
+          "end_world_m": [
+            0.10673358304971305,
+            -0.5317530345196533,
+            0.0072590810187683815
+          ],
+          "outward_drift_m": 0.3762368230410924,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.0001340401611061217,
+          "real_finite_blade_vertices": 1025,
+          "leaf_landing_surface_normal": [
+            0.0,
+            2.7755575615628914e-17,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 37,
+          "drop_frame": 291,
+          "land_frame": 325,
+          "start_world_m": [
+            0.013557215559955316,
+            -0.11217182769530336,
+            3.9432308427849705
+          ],
+          "end_world_m": [
+            0.09331076052898124,
+            0.3178179089564988,
+            0.010949386053572508
+          ],
+          "outward_drift_m": 0.43329083938771873,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 6.93721880880762e-05,
+          "real_finite_blade_vertices": 993,
+          "leaf_landing_surface_normal": [
+            2.0816681711721685e-17,
+            1.214306433183765e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 38,
+          "drop_frame": 302,
+          "land_frame": 336,
+          "start_world_m": [
+            -0.0249759221295557,
+            -0.15716432273986983,
+            4.00356655297233
+          ],
+          "end_world_m": [
+            -0.47622353135655926,
+            -0.34856689532731,
+            0.007959511413005228
+          ],
+          "outward_drift_m": 0.4901069727492344,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00012768807589600122,
+          "real_finite_blade_vertices": 993,
+          "leaf_landing_surface_normal": [
+            5.551115123125783e-17,
+            1.3877787807814457e-17,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 39,
+          "drop_frame": 298,
+          "land_frame": 332,
+          "start_world_m": [
+            0.018382215329210163,
+            -0.16526905063618336,
+            4.097679466152965
+          ],
+          "end_world_m": [
+            0.52531215798061,
+            -0.3787392493811948,
+            0.007297875571890322
+          ],
+          "outward_drift_m": 0.5479127092447054,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.00012372692222723664,
+          "real_finite_blade_vertices": 1025,
+          "leaf_landing_surface_normal": [
+            4.0115480381963664e-17,
+            1.734723475976807e-17,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 40,
+          "drop_frame": 294,
+          "land_frame": 328,
+          "start_world_m": [
+            -0.020262151672424317,
+            -0.15088688388323546,
+            4.200950324999214
+          ],
+          "end_world_m": [
+            -0.2979481337522993,
+            0.12848107115520496,
+            0.008554674235193625
+          ],
+          "outward_drift_m": 0.38595463947644626,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 9.79453222477375e-05,
+          "real_finite_blade_vertices": 1025,
+          "leaf_landing_surface_normal": [
+            -2.220446049250313e-16,
+            2.7755575615628914e-16,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 42,
+          "drop_frame": 300,
+          "land_frame": 335,
+          "start_world_m": [
+            0.008458051342855752,
+            -0.1695318581086813,
+            4.327789406683908
+          ],
+          "end_world_m": [
+            0.3846465628306148,
+            0.15996703315321964,
+            0.008492764730467488
+          ],
+          "outward_drift_m": 0.4996400758216683,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.0001251501778924474,
+          "real_finite_blade_vertices": 993,
+          "leaf_landing_surface_normal": [
+            1.3877787807814457e-17,
+            8.326672684688674e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 43,
+          "drop_frame": 296,
+          "land_frame": 331,
+          "start_world_m": [
+            -0.021655479633394904,
+            -0.18541379301976788,
+            4.3931636159887315
+          ],
+          "end_world_m": [
+            -0.5792941606740569,
+            -0.17613608998016597,
+            0.007776256550194922
+          ],
+          "outward_drift_m": 0.5565185004532226,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000004,
+          "pure_upper_quad_envelope_clearance_m": 0.00012509081818078572,
+          "real_finite_blade_vertices": 993,
+          "leaf_landing_surface_normal": [
+            -2.7755575615628914e-17,
+            1.3877787807814457e-17,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 44,
+          "drop_frame": 293,
+          "land_frame": 328,
+          "start_world_m": [
+            0.010189541655765638,
+            -0.2034482055470428,
+            4.455970666442322
+          ],
+          "end_world_m": [
+            0.21302218618784627,
+            -0.5486703776228194,
+            0.006903486964159717
+          ],
+          "outward_drift_m": 0.393310042431739,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.00014533488506836886,
+          "real_finite_blade_vertices": 993,
+          "leaf_landing_surface_normal": [
+            -2.7755575615628914e-17,
+            -4.163336342344337e-17,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 45,
+          "drop_frame": 296,
+          "land_frame": 331,
+          "start_world_m": [
+            0.008927174564562294,
+            -0.18064186405479338,
+            4.524352058066707
+          ],
+          "end_world_m": [
+            -0.02327208430008329,
+            0.27452305094008117,
+            0.006276355243965222
+          ],
+          "outward_drift_m": 0.45024629211050365,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.00012028576312315704,
+          "real_finite_blade_vertices": 1025,
+          "leaf_landing_surface_normal": [
+            -1.0408340855860843e-17,
+            -6.938893903907228e-18,
+            0.9999999999999999
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 46,
+          "drop_frame": 298,
+          "land_frame": 333,
+          "start_world_m": [
+            0.005241392250424136,
+            -0.20516002897721605,
+            4.585677326980093
+          ],
+          "end_world_m": [
+            -0.38577671151705356,
+            -0.5296558886572196,
+            0.007609219946869842
+          ],
+          "outward_drift_m": 0.5069703358532135,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.0001009900590649834,
+          "real_finite_blade_vertices": 1057,
+          "leaf_landing_surface_normal": [
+            2.7755575615628914e-17,
+            -2.7755575615628914e-17,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        }
+      ]
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "source_nodes": 100,
+      "all_source_falls_landed_before_frame365": true,
+      "min_land_frame": 331,
+      "max_land_frame": 347,
+      "minimum_source_ground_envelope_clearance_m": -0.00042551631677759105,
+      "min_source_outward_drift_m": 0.24557018981001222,
+      "max_source_outward_drift_m": 0.7135885659343482,
+      "actual_source_support_keys_used": [
+        289,
+        297,
+        305,
+        313,
+        321
+      ],
+      "rows": [
+        {
+          "node_id": 1,
+          "drop_frame": 314,
+          "land_frame": 344,
+          "start_world_m": [
+            0.12108888500051923,
+            0.2501804742728341,
+            2.044350747358227
+          ],
+          "end_world_m": [
+            -0.19844779658972012,
+            0.4377843366719298,
+            0.017825426751977153
+          ],
+          "outward_drift_m": 0.3665769528869145,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000004,
+          "pure_upper_quad_envelope_clearance_m": 3.894228268729212e-05,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            5.551115123125783e-17,
+            2.7755575615628914e-17,
+            0.9999999999999999
+          ],
+          "source_motion_keys": 18,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 2,
+          "drop_frame": 310,
+          "land_frame": 340,
+          "start_world_m": [
+            0.24181799025265216,
+            0.03454381772607615,
+            2.0466844568762403
+          ],
+          "end_world_m": [
+            0.260038240871306,
+            -0.5117187834001764,
+            0.017936615485563332
+          ],
+          "outward_drift_m": 0.5457527410626675,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": -0.00012242579287730267,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            0.0,
+            1.1102230246251565e-16,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 18,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 3,
+          "drop_frame": 306,
+          "land_frame": 336,
+          "start_world_m": [
+            0.18933628534905286,
+            0.27414332100373817,
+            2.1737358782225753
+          ],
+          "end_world_m": [
+            -0.06376729550523387,
+            0.6891363592169126,
+            0.018885728086391905
+          ],
+          "outward_drift_m": 0.4819231376796293,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00014286665159376176,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            -1.1102230246251565e-16,
+            0.0,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 18,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 4,
+          "drop_frame": 317,
+          "land_frame": 347,
+          "start_world_m": [
+            0.19499344229419424,
+            0.035762003597289135,
+            2.180881997663472
+          ],
+          "end_world_m": [
+            -0.018425920111282745,
+            -0.2966783577682279,
+            0.020688839928440634
+          ],
+          "outward_drift_m": 0.38626616133556124,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000256,
+          "pure_upper_quad_envelope_clearance_m": -0.00032510798528035713,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            -1.3877787807814457e-17,
+            -1.3877787807814457e-17,
+            1.0
+          ],
+          "source_motion_keys": 18,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 5,
+          "drop_frame": 313,
+          "land_frame": 343,
+          "start_world_m": [
+            0.35721874452160457,
+            0.22980799825432102,
+            2.193290193410648
+          ],
+          "end_world_m": [
+            0.6960791828535804,
+            0.39085257646705795,
+            0.017966683603434508
+          ],
+          "outward_drift_m": 0.3727171313776849,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00014872642401509567,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            2.7755575615628914e-17,
+            6.938893903907228e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 18,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 6,
+          "drop_frame": 309,
+          "land_frame": 340,
+          "start_world_m": [
+            0.17010050382455033,
+            0.05416818205039588,
+            2.310687247026308
+          ],
+          "end_world_m": [
+            -0.05619845814449408,
+            -0.40613019255182387,
+            0.015227260876040314
+          ],
+          "outward_drift_m": 0.4990808751622082,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 8.333101786348052e-05,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            8.326672684688674e-17,
+            9.71445146547012e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 7,
+          "drop_frame": 304,
+          "land_frame": 335,
+          "start_world_m": [
+            0.3771976663703118,
+            0.17162440021252467,
+            2.315611129581548
+          ],
+          "end_world_m": [
+            0.8699034725057673,
+            0.17799706682364186,
+            0.018289947986586303
+          ],
+          "outward_drift_m": 0.4876055866231213,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.00014699632557605563,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            4.163336342344337e-17,
+            3.469446951953614e-18,
+            1.0
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 9,
+          "drop_frame": 311,
+          "land_frame": 342,
+          "start_world_m": [
+            0.27670614554998124,
+            0.028766039451415523,
+            2.3434640358478673
+          ],
+          "end_world_m": [
+            0.37411417721294077,
+            -0.33846346275614725,
+            0.010929597355052986
+          ],
+          "outward_drift_m": 0.37870052290673883,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000072,
+          "pure_upper_quad_envelope_clearance_m": -0.00037542460808685877,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            -2.7755575615628914e-17,
+            5.551115123125783e-17,
+            1.0
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 10,
+          "drop_frame": 307,
+          "land_frame": 338,
+          "start_world_m": [
+            0.38576224161276307,
+            0.11382713175748764,
+            2.449532168464831
+          ],
+          "end_world_m": [
+            0.7947012665544343,
+            -0.05850479911520495,
+            0.016041347672806
+          ],
+          "outward_drift_m": 0.4378117760575559,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00014838853834351403,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            1.734723475976807e-16,
+            0.0,
+            1.0
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 11,
+          "drop_frame": 303,
+          "land_frame": 334,
+          "start_world_m": [
+            0.19961336339932922,
+            0.24191887884097882,
+            2.4915244716452505
+          ],
+          "end_world_m": [
+            -0.13200528790131716,
+            0.6164876636161621,
+            0.01379501270951716
+          ],
+          "outward_drift_m": 0.4944147628662866,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000126,
+          "pure_upper_quad_envelope_clearance_m": 7.550810147977354e-05,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            0.0,
+            -8.326672684688674e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 13,
+          "drop_frame": 310,
+          "land_frame": 341,
+          "start_world_m": [
+            0.2530348248830313,
+            0.2445141201515819,
+            2.6233613120709895
+          ],
+          "end_world_m": [
+            0.20168776715598208,
+            0.6308571622453214,
+            0.015258109087913613
+          ],
+          "outward_drift_m": 0.38936152626953263,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": -5.903974109096495e-05,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            1.6653345369377348e-16,
+            8.326672684688674e-17,
+            1.0
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 14,
+          "drop_frame": 306,
+          "land_frame": 337,
+          "start_world_m": [
+            0.1959835651905843,
+            0.04107106723078301,
+            2.626114270819385
+          ],
+          "end_world_m": [
+            -0.056999674431251146,
+            -0.40601851819188167,
+            0.012468039873625514
+          ],
+          "outward_drift_m": 0.5031109583775955,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": -0.00014535468776880273,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            -2.7755575615628914e-17,
+            -6.938893903907228e-18,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 15,
+          "drop_frame": 302,
+          "land_frame": 333,
+          "start_world_m": [
+            0.390817590364189,
+            0.15289788524665965,
+            2.6388939970111758
+          ],
+          "end_world_m": [
+            0.8965165615420604,
+            0.17523472070683463,
+            0.015362872330618949
+          ],
+          "outward_drift_m": 0.49993607556571196,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.0001399143766807609,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            -1.7564075194265172e-17,
+            -1.0408340855860843e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 16,
+          "drop_frame": 313,
+          "land_frame": 345,
+          "start_world_m": [
+            0.1827271133177754,
+            0.05775271484441046,
+            2.762785952029575
+          ],
+          "end_world_m": [
+            -0.0514960998735602,
+            -0.4067531827752701,
+            0.010273424093541227
+          ],
+          "outward_drift_m": 0.4420648724410611,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 4.981447700649379e-05,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            -4.163336342344337e-17,
+            0.0,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 17,
+          "drop_frame": 309,
+          "land_frame": 341,
+          "start_world_m": [
+            0.3988101999162812,
+            0.09837124366736132,
+            2.7688942460377852
+          ],
+          "end_world_m": [
+            0.7890031019039614,
+            0.038934911698153093,
+            0.017702468095898035
+          ],
+          "outward_drift_m": 0.3946799367561602,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001499999999999991,
+          "pure_upper_quad_envelope_clearance_m": 0.00011643163850058027,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            1.249000902703301e-16,
+            2.0816681711721685e-17,
+            1.0
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 18,
+          "drop_frame": 304,
+          "land_frame": 336,
+          "start_world_m": [
+            0.2253337979142165,
+            0.21112872093581297,
+            2.803811774349505
+          ],
+          "end_world_m": [
+            0.037373151278931656,
+            0.6248890301101613,
+            0.01562719472284342
+          ],
+          "outward_drift_m": 0.4509350381357937,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00012091222214922603,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            4.85722573273506e-17,
+            -2.7755575615628914e-17,
+            1.0
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 19,
+          "drop_frame": 315,
+          "land_frame": 347,
+          "start_world_m": [
+            0.38654955147079306,
+            0.041550175123655234,
+            2.9009636058970374
+          ],
+          "end_world_m": [
+            0.8566685241591622,
+            -0.17022609510606743,
+            0.018928215136443865
+          ],
+          "outward_drift_m": 0.5093865845032824,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001499999999999991,
+          "pure_upper_quad_envelope_clearance_m": 0.00013077264178013807,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            -7.632783294297951e-17,
+            5.551115123125783e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 21,
+          "drop_frame": 307,
+          "land_frame": 339,
+          "start_world_m": [
+            0.2326400492923464,
+            0.008732433299566921,
+            2.933156194258407
+          ],
+          "end_world_m": [
+            0.02746126072499455,
+            -0.3354037985416688,
+            0.017474200799623602
+          ],
+          "outward_drift_m": 0.4005175155487266,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 9.024138121839671e-05,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            8.326672684688674e-17,
+            5.551115123125783e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 22,
+          "drop_frame": 303,
+          "land_frame": 335,
+          "start_world_m": [
+            0.3138815227707893,
+            0.19285357079754598,
+            3.0648839557088543
+          ],
+          "end_world_m": [
+            0.346263733402868,
+            0.6540630757287206,
+            0.014453824848259572
+          ],
+          "outward_drift_m": 0.46008171972403383,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00014653447638212714,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            1.734723475976807e-17,
+            -1.734723475976807e-17,
+            1.0
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 24,
+          "drop_frame": 310,
+          "land_frame": 342,
+          "start_world_m": [
+            0.40525957074626534,
+            0.07088102151826,
+            3.0753052637008693
+          ],
+          "end_world_m": [
+            0.7621168798452433,
+            0.08755587003836908,
+            0.018657986392983314
+          ],
+          "outward_drift_m": 0.3504385796314272,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000004,
+          "pure_upper_quad_envelope_clearance_m": 0.0001444045287920582,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            -1.1817803680091998e-17,
+            2.5153490401663703e-17,
+            1.0
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 25,
+          "drop_frame": 306,
+          "land_frame": 338,
+          "start_world_m": [
+            0.22717212553060512,
+            0.16591553940015238,
+            3.1044278577397213
+          ],
+          "end_world_m": [
+            -0.1796712007037407,
+            0.4533302288498474,
+            0.019898888519918334
+          ],
+          "outward_drift_m": 0.4845391849760461,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 9.09671237391968e-05,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            1.1102230246251565e-16,
+            -1.3877787807814457e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 19,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 27,
+          "drop_frame": 313,
+          "land_frame": 346,
+          "start_world_m": [
+            0.39204975464324376,
+            0.014308282518208119,
+            3.214815472045829
+          ],
+          "end_world_m": [
+            0.8700010704851462,
+            -0.20380618711923904,
+            0.015825099670778213
+          ],
+          "outward_drift_m": 0.5201588780354184,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.00011483393802107049,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            -3.469446951953614e-17,
+            0.0,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 28,
+          "drop_frame": 308,
+          "land_frame": 341,
+          "start_world_m": [
+            0.2780281220360403,
+            0.16636894020246681,
+            3.254084937984734
+          ],
+          "end_world_m": [
+            0.2660927070250697,
+            0.5305043081428875,
+            0.019737749692411818
+          ],
+          "outward_drift_m": 0.3564689887881868,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 2.0960049140874952e-05,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 29,
+          "drop_frame": 304,
+          "land_frame": 337,
+          "start_world_m": [
+            0.36683780428048346,
+            -0.016495581309161657,
+            3.345430814380039
+          ],
+          "end_world_m": [
+            0.6623373501452826,
+            -0.30952128730006734,
+            0.01546312504369126
+          ],
+          "outward_drift_m": 0.4144862267366054,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.0001408106947385591,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            -3.469446951953614e-18,
+            2.7755575615628914e-17,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 30,
+          "drop_frame": 300,
+          "land_frame": 333,
+          "start_world_m": [
+            0.3197326703015931,
+            0.15154786553738597,
+            3.3813345940705832
+          ],
+          "end_world_m": [
+            0.3775178614948092,
+            0.6190928632767657,
+            0.016396332876954873
+          ],
+          "outward_drift_m": 0.4706608668400822,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000256,
+          "pure_upper_quad_envelope_clearance_m": 0.0001383710181159471,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            -8.326672684688674e-17,
+            8.326672684688674e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 31,
+          "drop_frame": 311,
+          "land_frame": 344,
+          "start_world_m": [
+            0.228096976444798,
+            -0.014356645460589899,
+            3.3825127953027088
+          ],
+          "end_world_m": [
+            -0.31054156608957345,
+            -0.48274210064032647,
+            0.017551112711445518
+          ],
+          "outward_drift_m": 0.7135885659343482,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999953,
+          "pure_upper_quad_envelope_clearance_m": 0.00013892700157164392,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            -5.551115123125783e-17,
+            -4.163336342344337e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 32,
+          "drop_frame": 307,
+          "land_frame": 340,
+          "start_world_m": [
+            0.34558114513003885,
+            0.13027945274901176,
+            3.513606548666926
+          ],
+          "end_world_m": [
+            0.43141324930292435,
+            0.4936347764082462,
+            0.015471387350916067
+          ],
+          "outward_drift_m": 0.3649354002837341,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.0001386459070971133,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            -2.0816681711721685e-17,
+            -1.734723475976807e-17,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 33,
+          "drop_frame": 303,
+          "land_frame": 336,
+          "start_world_m": [
+            0.21255525874629613,
+            0.009007400334700022,
+            3.5162112443822116
+          ],
+          "end_world_m": [
+            -0.29646921763323847,
+            -0.021530571193896838,
+            0.0189806864517848
+          ],
+          "outward_drift_m": 0.4900192956411783,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": -0.0002873184683955046,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            1.1102230246251565e-16,
+            2.0816681711721685e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 34,
+          "drop_frame": 314,
+          "land_frame": 347,
+          "start_world_m": [
+            0.39604911375741964,
+            -0.0014522668417160313,
+            3.5328034128806687
+          ],
+          "end_world_m": [
+            0.8276899176101868,
+            -0.20114386411324894,
+            0.014406113885158486
+          ],
+          "outward_drift_m": 0.47554903933619763,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00012464870993089336,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            -4.163336342344337e-17,
+            5.551115123125783e-17,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 35,
+          "drop_frame": 310,
+          "land_frame": 343,
+          "start_world_m": [
+            0.20282057467142062,
+            0.034217667782120216,
+            3.6543678632397203
+          ],
+          "end_world_m": [
+            -0.33424524269203426,
+            0.009950238007886983,
+            0.014873883598883513
+          ],
+          "outward_drift_m": 0.5343968117273036,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 4.1614934404971514e-05,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            -5.551115123125783e-17,
+            1.214306433183765e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 36,
+          "drop_frame": 306,
+          "land_frame": 339,
+          "start_world_m": [
+            0.35957829324965407,
+            -0.04586765231015665,
+            3.6633234352763844
+          ],
+          "end_world_m": [
+            0.5291539816405423,
+            -0.38395869646139585,
+            0.018105413851749033
+          ],
+          "outward_drift_m": 0.36967772523250914,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00014251698206338773,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            1.6653345369377348e-16,
+            5.551115123125783e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 38,
+          "drop_frame": 312,
+          "land_frame": 346,
+          "start_world_m": [
+            0.32387243577871927,
+            -0.0714993426283239,
+            3.78649165115119
+          ],
+          "end_world_m": [
+            0.461914178113634,
+            -0.5349407304997216,
+            0.017970990666881508
+          ],
+          "outward_drift_m": 0.4835069159073821,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.0001427447891150643,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            0.0,
+            1.942890293094024e-16,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 39,
+          "drop_frame": 308,
+          "land_frame": 342,
+          "start_world_m": [
+            0.33318060771607655,
+            0.09625603841840412,
+            3.8189962546571774
+          ],
+          "end_world_m": [
+            0.5958656592529384,
+            0.569968559104058,
+            0.014862902636055168
+          ],
+          "outward_drift_m": 0.5395070277562347,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00015000000000000083,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            6.938893903907228e-18,
+            -1.3877787807814457e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 40,
+          "drop_frame": 304,
+          "land_frame": 338,
+          "start_world_m": [
+            0.21016485460807463,
+            -0.02119948926080809,
+            3.8189250242885944
+          ],
+          "end_world_m": [
+            0.09208509021974022,
+            -0.3995251383320232,
+            0.015468010611238415
+          ],
+          "outward_drift_m": 0.24557018981001222,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": -3.7912607867224626e-05,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            5.551115123125783e-17,
+            4.85722573273506e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 41,
+          "drop_frame": 300,
+          "land_frame": 334,
+          "start_world_m": [
+            0.38148092285328317,
+            -0.015661468965788725,
+            3.84332875561271
+          ],
+          "end_world_m": [
+            0.7749567603774188,
+            -0.2024202879523916,
+            0.01894028247440948
+          ],
+          "outward_drift_m": 0.4302529151377788,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00012647180258454176,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            -1.5265566588595902e-16,
+            4.163336342344337e-17,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 42,
+          "drop_frame": 311,
+          "land_frame": 345,
+          "start_world_m": [
+            0.35764674079950665,
+            0.05606090974888629,
+            3.9614518106171572
+          ],
+          "end_world_m": [
+            0.7206696268196903,
+            0.3841261132759735,
+            0.01987946458321266
+          ],
+          "outward_drift_m": 0.48884075463137994,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.00013596033565189437,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            -1.3877787807814457e-16,
+            2.7755575615628914e-17,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 43,
+          "drop_frame": 307,
+          "land_frame": 341,
+          "start_world_m": [
+            0.1984036989555159,
+            -0.004121845841615264,
+            3.960526930034017
+          ],
+          "end_world_m": [
+            -0.3441420164609241,
+            -0.056186415021767376,
+            0.0201908907356755
+          ],
+          "outward_drift_m": 0.543812871915418,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001499999999999991,
+          "pure_upper_quad_envelope_clearance_m": 0.00011032799436410008,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            0.0,
+            9.974659986866641e-18,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 44,
+          "drop_frame": 303,
+          "land_frame": 337,
+          "start_world_m": [
+            0.35193466520025507,
+            -0.0643415896347384,
+            3.978912196999349
+          ],
+          "end_world_m": [
+            0.5736240621299277,
+            -0.38120025781494504,
+            0.016673958831868115
+          ],
+          "outward_drift_m": 0.3793665299008837,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001499999999999991,
+          "pure_upper_quad_envelope_clearance_m": 0.00014683187352896448,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            -8.326672684688674e-17,
+            1.3877787807814457e-17,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 45,
+          "drop_frame": 299,
+          "land_frame": 333,
+          "start_world_m": [
+            0.20275465916323582,
+            0.026002718861499685,
+            4.093453572738422
+          ],
+          "end_world_m": [
+            -0.22116630164261056,
+            0.15805957366852894,
+            0.019818560310011935
+          ],
+          "outward_drift_m": 0.43778742028250417,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001499999999999991,
+          "pure_upper_quad_envelope_clearance_m": 7.457026024876648e-05,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            0.0,
+            1.3877787807814457e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 46,
+          "drop_frame": 310,
+          "land_frame": 344,
+          "start_world_m": [
+            0.3153301327275455,
+            -0.08947523869617939,
+            4.111428389369034
+          ],
+          "end_world_m": [
+            0.5048996305540853,
+            -0.5462046095762954,
+            0.01628349726229174
+          ],
+          "outward_drift_m": 0.4933198898711611,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.0001447836670176129,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            3.469446951953614e-18,
+            -2.0816681711721685e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 47,
+          "drop_frame": 306,
+          "land_frame": 340,
+          "start_world_m": [
+            0.29978144238314025,
+            0.06324033607509247,
+            4.142280005050611
+          ],
+          "end_world_m": [
+            0.4766588204538342,
+            0.5837446547805604,
+            0.019452683776193844
+          ],
+          "outward_drift_m": 0.5492311038191672,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.00014449957785679472,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            2.7755575615628914e-17,
+            0.0,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 48,
+          "drop_frame": 301,
+          "land_frame": 335,
+          "start_world_m": [
+            0.26386039417516316,
+            -0.10644082740973664,
+            4.241722496156906
+          ],
+          "end_world_m": [
+            0.3209913148663992,
+            -0.49551840718958035,
+            0.019790700520472368
+          ],
+          "outward_drift_m": 0.38714530937215746,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": -0.00012716726410020966,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            1.3877787807814457e-17,
+            1.734723475976807e-17,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 49,
+          "drop_frame": 312,
+          "land_frame": 346,
+          "start_world_m": [
+            0.3226056571081625,
+            0.03286964663427662,
+            4.273887371419625
+          ],
+          "end_world_m": [
+            0.6862386587398807,
+            0.29784008949198476,
+            0.014038200284266096
+          ],
+          "outward_drift_m": 0.4430805880121268,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00014620920059232184,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            8.326672684688674e-17,
+            2.0816681711721685e-17,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 50,
+          "drop_frame": 308,
+          "land_frame": 342,
+          "start_world_m": [
+            0.1809744146050149,
+            -0.04035251130976411,
+            4.268458356038135
+          ],
+          "end_world_m": [
+            -0.36391024661936816,
+            -0.188863263779462,
+            0.01171433014714638
+          ],
+          "outward_drift_m": 0.5606456244998123,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 2.1597809230161982e-05,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            4.440892098500626e-16,
+            4.85722573273506e-17,
+            1.0
+          ],
+          "source_motion_keys": 20,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 51,
+          "drop_frame": 304,
+          "land_frame": 339,
+          "start_world_m": [
+            0.32337063451681247,
+            -0.004441262862536879,
+            4.402098755916669
+          ],
+          "end_world_m": [
+            0.8253550665567436,
+            0.23661260740953605,
+            0.017856817831305626
+          ],
+          "outward_drift_m": 0.556774148961326,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 8.271915534140487e-05,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            1.3877787807814457e-17,
+            3.8163916471489756e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 52,
+          "drop_frame": 300,
+          "land_frame": 335,
+          "start_world_m": [
+            0.1725344003068347,
+            -0.010287284904467758,
+            4.404889716387613
+          ],
+          "end_world_m": [
+            -0.20207675280333257,
+            0.21799667079214946,
+            0.018692515786698432
+          ],
+          "outward_drift_m": 0.43124655901940123,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001499999999999991,
+          "pure_upper_quad_envelope_clearance_m": 2.0497519840908564e-05,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            -2.220446049250313e-16,
+            -2.7755575615628914e-17,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 53,
+          "drop_frame": 311,
+          "land_frame": 346,
+          "start_world_m": [
+            0.28716159686337517,
+            -0.10891959513071685,
+            4.430649830788551
+          ],
+          "end_world_m": [
+            0.5864633264127619,
+            -0.4511858098557685,
+            0.014371505512328178
+          ],
+          "outward_drift_m": 0.4475893061144022,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00014949383541717955,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            -4.163336342344337e-17,
+            -2.7755575615628914e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 54,
+          "drop_frame": 307,
+          "land_frame": 342,
+          "start_world_m": [
+            0.1733380918840252,
+            -0.0007342664360324282,
+            4.536085061011885
+          ],
+          "end_world_m": [
+            -0.1819592603745993,
+            0.3634343316088657,
+            0.012935380465115708
+          ],
+          "outward_drift_m": 0.5055770429412062,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00013058061396639502,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            0.0,
+            5.551115123125783e-17,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 55,
+          "drop_frame": 303,
+          "land_frame": 338,
+          "start_world_m": [
+            0.2372394642202693,
+            -0.12459373164169883,
+            4.547494942159177
+          ],
+          "end_world_m": [
+            0.28494287067832325,
+            -0.6834747101475414,
+            0.01916014582799187
+          ],
+          "outward_drift_m": 0.5608982750373518,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000256,
+          "pure_upper_quad_envelope_clearance_m": 0.00014995624611233594,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            -2.7755575615628914e-17,
+            0.0,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 56,
+          "drop_frame": 299,
+          "land_frame": 334,
+          "start_world_m": [
+            0.27303201475399874,
+            0.009747724171418396,
+            4.576403280882047
+          ],
+          "end_world_m": [
+            0.4590056301359411,
+            0.3638515011164366,
+            0.019611312219892835
+          ],
+          "outward_drift_m": 0.39671035671492,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001499999999999991,
+          "pure_upper_quad_envelope_clearance_m": 0.00010487736360654393,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            -1.3877787807814457e-16,
+            -1.1102230246251565e-16,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 57,
+          "drop_frame": 310,
+          "land_frame": 345,
+          "start_world_m": [
+            0.15153953297807948,
+            -0.0661982935006565,
+            4.567230897882429
+          ],
+          "end_world_m": [
+            -0.30681324650382386,
+            -0.0656396038493521,
+            0.016778279880813134
+          ],
+          "outward_drift_m": 0.45145296826027753,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000256,
+          "pure_upper_quad_envelope_clearance_m": -0.0003792108130285304,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            -1.1102230246251565e-16,
+            2.7755575615628914e-17,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 58,
+          "drop_frame": 305,
+          "land_frame": 340,
+          "start_world_m": [
+            0.18947504933810191,
+            -0.1304756796793333,
+            4.679519391059787
+          ],
+          "end_world_m": [
+            0.08731549342604433,
+            -0.6340462107116557,
+            0.019933433418878353
+          ],
+          "outward_drift_m": 0.5095863617974968,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001499999999999991,
+          "pure_upper_quad_envelope_clearance_m": 0.000144214805937206,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            2.220446049250313e-16,
+            5.551115123125783e-17,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 59,
+          "drop_frame": 301,
+          "land_frame": 336,
+          "start_world_m": [
+            0.26951598433049273,
+            -0.022439313498209528,
+            4.7187322637414955
+          ],
+          "end_world_m": [
+            0.745090989969246,
+            0.2843744998019196,
+            0.018376472876537757
+          ],
+          "outward_drift_m": 0.5656717180629258,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.00013591734115655108,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            2.6020852139652106e-18,
+            1.9081958235744878e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 60,
+          "drop_frame": 297,
+          "land_frame": 332,
+          "start_world_m": [
+            0.13568906172158973,
+            -0.052826567331389046,
+            4.7155758080319945
+          ],
+          "end_world_m": [
+            -0.29488571213658504,
+            -0.037416296953320785,
+            0.015421121991519255
+          ],
+          "outward_drift_m": 0.4272023418319866,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00011660007527040765,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            0.0,
+            -5.204170427930421e-18,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 61,
+          "drop_frame": 308,
+          "land_frame": 343,
+          "start_world_m": [
+            0.2633205058771524,
+            -0.06771844074957983,
+            4.851986170951016
+          ],
+          "end_world_m": [
+            0.7131988636271921,
+            0.05220261942712899,
+            0.01837981813142492
+          ],
+          "outward_drift_m": 0.45932669343389193,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.00014725403854640943,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            3.209238430557093e-17,
+            0.0,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 62,
+          "drop_frame": 304,
+          "land_frame": 339,
+          "start_world_m": [
+            0.12954656042039303,
+            -0.035007018501468014,
+            4.8485478636172115
+          ],
+          "end_world_m": [
+            -0.250222897565768,
+            0.31926487760733163,
+            0.015481485957932715
+          ],
+          "outward_drift_m": 0.5142330207148379,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 3.8187003971138596e-05,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            -1.1102230246251565e-16,
+            0.0,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 64,
+          "drop_frame": 311,
+          "land_frame": 347,
+          "start_world_m": [
+            0.13605811974690452,
+            -0.028026235497731748,
+            4.981646312241107
+          ],
+          "end_world_m": [
+            -0.1797550140457131,
+            0.2748735694010307,
+            0.01787516816491946
+          ],
+          "outward_drift_m": 0.41648832016172893,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.00010597248380009175,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            1.1102230246251565e-16,
+            -1.6653345369377348e-16,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 65,
+          "drop_frame": 307,
+          "land_frame": 343,
+          "start_world_m": [
+            0.15302150196278141,
+            -0.1543281525790558,
+            4.993228830017305
+          ],
+          "end_world_m": [
+            0.0017209244398376788,
+            -0.5977260711996565,
+            0.017902182644598547
+          ],
+          "outward_drift_m": 0.4631464061893227,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": -2.4631097413854545e-05,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            1.3877787807814457e-17,
+            2.0816681711721685e-17,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 66,
+          "drop_frame": 303,
+          "land_frame": 339,
+          "start_world_m": [
+            0.2169172300955851,
+            -0.05517931540217959,
+            5.033222242545158
+          ],
+          "end_world_m": [
+            0.6114205166415836,
+            0.29116455539857666,
+            0.01804923150715358
+          ],
+          "outward_drift_m": 0.519218127719235,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 4.338171415335136e-05,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            -8.326672684688674e-17,
+            2.7755575615628914e-17,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 67,
+          "drop_frame": 298,
+          "land_frame": 334,
+          "start_world_m": [
+            0.11093397640613739,
+            -0.15368972323363253,
+            5.121681550737911
+          ],
+          "end_world_m": [
+            -0.22962799083329474,
+            -0.6209745974394779,
+            0.017558880862867467
+          ],
+          "outward_drift_m": 0.5765735891625433,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000126,
+          "pure_upper_quad_envelope_clearance_m": 0.00014874235301944472,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            0.0,
+            -2.0816681711721685e-17,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 68,
+          "drop_frame": 309,
+          "land_frame": 345,
+          "start_world_m": [
+            0.20374489328087125,
+            -0.08884184522817991,
+            5.159876091502564
+          ],
+          "end_world_m": [
+            0.6090759937288536,
+            -0.010701894803837738,
+            0.017659894024134964
+          ],
+          "outward_drift_m": 0.4125843277182989,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.00011564830820565836,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            -6.938893903907228e-17,
+            6.938893903907228e-18,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 69,
+          "drop_frame": 305,
+          "land_frame": 341,
+          "start_world_m": [
+            0.07920921511315962,
+            -0.07622226946174644,
+            5.1568718994119855
+          ],
+          "end_world_m": [
+            -0.40275804972871904,
+            0.07671996727527118,
+            0.01636411398126486
+          ],
+          "outward_drift_m": 0.5005209966546106,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000213,
+          "pure_upper_quad_envelope_clearance_m": -5.4790144976971274e-05,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            5.551115123125783e-17,
+            -1.3877787807814457e-17,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 70,
+          "drop_frame": 301,
+          "land_frame": 337,
+          "start_world_m": [
+            0.18139701454859775,
+            -0.1263872673370272,
+            5.2813577532477485
+          ],
+          "end_world_m": [
+            0.685479088600258,
+            -0.29580214893463597,
+            0.018053059734600932
+          ],
+          "outward_drift_m": 0.5257744579303304,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.00014790766585738233,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            -3.0357660829594124e-17,
+            2.0816681711721685e-17,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 71,
+          "drop_frame": 297,
+          "land_frame": 333,
+          "start_world_m": [
+            0.07971095636639317,
+            -0.07205365638228745,
+            5.285741822282336
+          ],
+          "end_world_m": [
+            -0.33468697555775245,
+            0.3386637064715513,
+            0.01149510046002805
+          ],
+          "outward_drift_m": 0.5808888947400125,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000056,
+          "pure_upper_quad_envelope_clearance_m": 0.00013721896740180465,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            1.3877787807814457e-17,
+            -6.938893903907228e-18,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 72,
+          "drop_frame": 308,
+          "land_frame": 344,
+          "start_world_m": [
+            0.11187435571096634,
+            -0.17708584313418235,
+            5.2954861080905085
+          ],
+          "end_world_m": [
+            0.0894994836487564,
+            -0.5926277018175791,
+            0.014076192978915866
+          ],
+          "outward_drift_m": 0.416143078777114,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 6.964363191430635e-05,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            1.6653345369377348e-16,
+            1.6653345369377348e-16,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 73,
+          "drop_frame": 304,
+          "land_frame": 340,
+          "start_world_m": [
+            0.15600169098749564,
+            -0.0791665007152348,
+            5.328679594004717
+          ],
+          "end_world_m": [
+            0.5355772200057796,
+            0.2064404001229556,
+            0.018911184577475964
+          ],
+          "outward_drift_m": 0.47200719512978,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001499999999999991,
+          "pure_upper_quad_envelope_clearance_m": 2.9872753672998374e-05,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            -2.7755575615628914e-17,
+            4.163336342344337e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 74,
+          "drop_frame": 300,
+          "land_frame": 336,
+          "start_world_m": [
+            0.08383768713686132,
+            -0.0775733088243,
+            5.42962320930167
+          ],
+          "end_world_m": [
+            -0.2312429480180283,
+            0.3710862304590962,
+            0.017166792460495114
+          ],
+          "outward_drift_m": 0.5019203878032567,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 7.28033567261796e-05,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            8.326672684688674e-17,
+            5.551115123125783e-17,
+            1.0
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 76,
+          "drop_frame": 307,
+          "land_frame": 343,
+          "start_world_m": [
+            0.14294531902701751,
+            -0.11772269915290384,
+            5.468054753353513
+          ],
+          "end_world_m": [
+            0.5365753316734524,
+            0.03121142968248941,
+            0.016850188308629128
+          ],
+          "outward_drift_m": 0.4206064654427809,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001499999999999991,
+          "pure_upper_quad_envelope_clearance_m": 0.000135297828510184,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            2.2063514210080015e-17,
+            -6.179952383167375e-18,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 77,
+          "drop_frame": 302,
+          "land_frame": 338,
+          "start_world_m": [
+            0.034096740117658675,
+            -0.18391581157693299,
+            5.558456680885306
+          ],
+          "end_world_m": [
+            -0.28752817476994863,
+            -0.5399341323738623,
+            0.01491992662965629
+          ],
+          "outward_drift_m": 0.4779165534300678,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 3.625381141604111e-05,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            -5.551115123125783e-17,
+            5.551115123125783e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 21,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 78,
+          "drop_frame": 298,
+          "land_frame": 335,
+          "start_world_m": [
+            0.12312270788446111,
+            -0.15770128739273973,
+            5.595459557525457
+          ],
+          "end_world_m": [
+            0.6437815246911148,
+            -0.29860621419073663,
+            0.015295526461961667
+          ],
+          "outward_drift_m": 0.5338566850161655,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000126,
+          "pure_upper_quad_envelope_clearance_m": 0.00013780095205837527,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            -8.673617379884035e-19,
+            -3.642919299551295e-17,
+            1.0
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 79,
+          "drop_frame": 309,
+          "land_frame": 346,
+          "start_world_m": [
+            0.031149277244692773,
+            -0.11332935991369192,
+            5.607255334029868
+          ],
+          "end_world_m": [
+            -0.4115080458189725,
+            0.281955482179109,
+            0.02259185542468511
+          ],
+          "outward_drift_m": 0.5891557263368629,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 9.752276520568533e-05,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            -2.220446049250313e-16,
+            1.1102230246251565e-16,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 80,
+          "drop_frame": 305,
+          "land_frame": 342,
+          "start_world_m": [
+            0.09687593407742573,
+            -0.18830185417319684,
+            5.719630120553117
+          ],
+          "end_world_m": [
+            0.47192313718050566,
+            -0.3943431371995314,
+            0.01800465301801112
+          ],
+          "outward_drift_m": 0.42698897842245587,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000256,
+          "pure_upper_quad_envelope_clearance_m": 9.172486016977444e-05,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            6.7220534694101275e-18,
+            1.5612511283791264e-17,
+            1.0
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 81,
+          "drop_frame": 301,
+          "land_frame": 338,
+          "start_world_m": [
+            0.02871183242880792,
+            -0.1253550751377296,
+            5.737693424623123
+          ],
+          "end_world_m": [
+            -0.13695679630766483,
+            0.32872875600080237,
+            0.02049973059416627
+          ],
+          "outward_drift_m": 0.48244179465514925,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000256,
+          "pure_upper_quad_envelope_clearance_m": 7.836076662750754e-05,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            3.469446951953614e-17,
+            5.551115123125783e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 82,
+          "drop_frame": 297,
+          "land_frame": 334,
+          "start_world_m": [
+            0.025181619161331884,
+            -0.21455579294656954,
+            5.74593145466436
+          ],
+          "end_world_m": [
+            -0.13317497532529615,
+            -0.7333915834293759,
+            0.013899114237587891
+          ],
+          "outward_drift_m": 0.5376480713426858,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.000147017235669367,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            1.3877787807814457e-17,
+            6.938893903907228e-18,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 83,
+          "drop_frame": 308,
+          "land_frame": 345,
+          "start_world_m": [
+            0.03342407655125988,
+            -0.13975543933430956,
+            5.87200912753482
+          ],
+          "end_world_m": [
+            0.28266169902217303,
+            0.3794615727736675,
+            0.011757327352189668
+          ],
+          "outward_drift_m": 0.5328113849361434,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000104,
+          "pure_upper_quad_envelope_clearance_m": 0.00013312041763115104,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            7.632783294297951e-17,
+            6.938893903907228e-17,
+            0.9999999999999999
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 84,
+          "drop_frame": 304,
+          "land_frame": 341,
+          "start_world_m": [
+            -0.002506487730729634,
+            -0.21975452189916608,
+            5.87411685778549
+          ],
+          "end_world_m": [
+            -0.2734885700359642,
+            -0.5571776871224029,
+            0.014367035377684722
+          ],
+          "outward_drift_m": 0.43083892922391087,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 4.471729854075993e-05,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            -1.6653345369377348e-16,
+            -4.163336342344337e-17,
+            1.0
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 85,
+          "drop_frame": 300,
+          "land_frame": 337,
+          "start_world_m": [
+            0.07258774547465187,
+            -0.18756786235344486,
+            5.903882944653118
+          ],
+          "end_world_m": [
+            0.5577779055114691,
+            -0.14738002689064966,
+            0.019406258208962076
+          ],
+          "outward_drift_m": 0.48657488644086755,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001499999999999991,
+          "pure_upper_quad_envelope_clearance_m": 8.761562404561562e-05,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            2.2659825404947043e-17,
+            1.0842021724855044e-17,
+            1.0
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 86,
+          "drop_frame": 296,
+          "land_frame": 333,
+          "start_world_m": [
+            -0.026327461815344934,
+            -0.21641614951547675,
+            5.999118679723325
+          ],
+          "end_world_m": [
+            -0.5643386606501267,
+            -0.31944011235714787,
+            0.018065046109250627
+          ],
+          "outward_drift_m": 0.543917180491403,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00011146661118732748,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            1.3877787807814457e-17,
+            1.0408340855860843e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 87,
+          "drop_frame": 306,
+          "land_frame": 343,
+          "start_world_m": [
+            0.05287589078254968,
+            -0.22384270059937947,
+            6.022906113345193
+          ],
+          "end_world_m": [
+            0.6306900351916646,
+            -0.40228001755118276,
+            0.01966360577264982
+          ],
+          "outward_drift_m": 0.5994993175410953,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.0001498795734436887,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            -1.5265566588595902e-16,
+            1.3877787807814457e-17,
+            0.9999999999999999
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 89,
+          "drop_frame": 298,
+          "land_frame": 335,
+          "start_world_m": [
+            0.0016479091622848476,
+            -0.24810399531399857,
+            6.047930168639558
+          ],
+          "end_world_m": [
+            -0.10237164487264369,
+            -0.7270555493445544,
+            0.013445209878173919
+          ],
+          "outward_drift_m": 0.49011047834397486,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000126,
+          "pure_upper_quad_envelope_clearance_m": 0.00013829988916137965,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            3.122502256758253e-17,
+            2.42861286636753e-17,
+            1.0
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 90,
+          "drop_frame": 294,
+          "land_frame": 331,
+          "start_world_m": [
+            0.027505280948792683,
+            -0.25035191693028847,
+            6.158270382694898
+          ],
+          "end_world_m": [
+            0.44447058608041706,
+            -0.6099852838838735,
+            0.01838076739531551
+          ],
+          "outward_drift_m": 0.5477903516079838,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.00014498237025924524,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            -3.469446951953614e-18,
+            3.469446951953614e-18,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 91,
+          "drop_frame": 305,
+          "land_frame": 342,
+          "start_world_m": [
+            -0.0004763819877344896,
+            -0.18752964618041074,
+            6.1818404644444165
+          ],
+          "end_world_m": [
+            0.2617353628986951,
+            0.5108528161890549,
+            0.019758433503550905
+          ],
+          "outward_drift_m": 0.6897960381460432,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": -4.094772747598348e-05,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            8.326672684688674e-17,
+            0.0,
+            1.0
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 92,
+          "drop_frame": 301,
+          "land_frame": 338,
+          "start_world_m": [
+            -0.023051421614206855,
+            -0.25767459310896257,
+            6.189250206603646
+          ],
+          "end_world_m": [
+            -0.23410357744444493,
+            -0.6470420589150611,
+            0.015970397954689703
+          ],
+          "outward_drift_m": 0.438538444718754,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000256,
+          "pure_upper_quad_envelope_clearance_m": 0.0001465391465090317,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            -1.3877787807814457e-17,
+            6.938893903907228e-18,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 93,
+          "drop_frame": 297,
+          "land_frame": 335,
+          "start_world_m": [
+            0.0018655483638367737,
+            -0.2096849026119363,
+            6.312959505444208
+          ],
+          "end_world_m": [
+            0.2405019222461046,
+            0.19165914162758987,
+            0.012607723033203351
+          ],
+          "outward_drift_m": 0.45527689480995553,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000004,
+          "pure_upper_quad_envelope_clearance_m": 3.8988971088307857e-05,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            -1.6653345369377348e-16,
+            1.1102230246251565e-16,
+            1.0
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 95,
+          "drop_frame": 304,
+          "land_frame": 342,
+          "start_world_m": [
+            0.024553318589040384,
+            -0.25438875909742975,
+            6.342083597117337
+          ],
+          "end_world_m": [
+            0.6326858653824874,
+            -0.3246268711198014,
+            0.01820193779863959
+          ],
+          "outward_drift_m": 0.6072019255373626,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000256,
+          "pure_upper_quad_envelope_clearance_m": 0.00014452450474078003,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            -7.979727989493313e-17,
+            3.122502256758253e-17,
+            1.0
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 96,
+          "drop_frame": 300,
+          "land_frame": 338,
+          "start_world_m": [
+            -0.04433576815967488,
+            -0.26371101916635414,
+            6.458945372733324
+          ],
+          "end_world_m": [
+            -0.4947446126401597,
+            -0.26151822883439496,
+            0.021319256236414282
+          ],
+          "outward_drift_m": 0.4449734633822423,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001499999999999991,
+          "pure_upper_quad_envelope_clearance_m": 0.00014530321308421894,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            -8.326672684688674e-17,
+            -2.949029909160572e-17,
+            0.9999999999999999
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 97,
+          "drop_frame": 296,
+          "land_frame": 334,
+          "start_world_m": [
+            0.012828211582363446,
+            -0.2780802575408794,
+            6.472003151202197
+          ],
+          "end_world_m": [
+            0.43770873991067705,
+            -0.5433839789132411,
+            0.01750283056970503
+          ],
+          "outward_drift_m": 0.5002815837506607,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 7.557358861699087e-05,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            -4.336808689942018e-17,
+            5.898059818321144e-17,
+            1.0
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 98,
+          "drop_frame": 306,
+          "land_frame": 344,
+          "start_world_m": [
+            -0.01534467003444286,
+            -0.23217995076392783,
+            6.490520503030614
+          ],
+          "end_world_m": [
+            -0.20128791068991483,
+            0.2665510006548865,
+            0.015728369177992904
+          ],
+          "outward_drift_m": 0.5149376405829891,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": -0.00042551631677759105,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            1.1102230246251565e-16,
+            -1.6653345369377348e-16,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 99,
+          "drop_frame": 302,
+          "land_frame": 340,
+          "start_world_m": [
+            -0.0002444245776080811,
+            -0.29815074597640606,
+            6.599411759073264
+          ],
+          "end_world_m": [
+            0.22766125937135354,
+            -0.8722261562823006,
+            0.017288593769159716
+          ],
+          "outward_drift_m": 0.6132718432336222,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.00014969333215442224,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            3.469446951953614e-18,
+            -1.734723475976807e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 101,
+          "drop_frame": 294,
+          "land_frame": 332,
+          "start_world_m": [
+            -0.03519229669800778,
+            -0.2905553575469506,
+            6.6420987944708045
+          ],
+          "end_world_m": [
+            -0.630774781939101,
+            -0.3122837590347557,
+            0.014235282395073151
+          ],
+          "outward_drift_m": 0.5326350138922108,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": 0.0001466575949230194,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 102,
+          "drop_frame": 305,
+          "land_frame": 343,
+          "start_world_m": [
+            0.008899935609171076,
+            -0.26858593521173424,
+            6.746541088084181
+          ],
+          "end_world_m": [
+            0.39962349629646676,
+            0.1354134107472936,
+            0.015606116393781488
+          ],
+          "outward_drift_m": 0.5616892549774731,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000004,
+          "pure_upper_quad_envelope_clearance_m": 7.386484369071872e-05,
+          "real_finite_blade_vertices": 1277,
+          "leaf_landing_surface_normal": [
+            -2.7755575615628914e-17,
+            0.0,
+            1.0
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 103,
+          "drop_frame": 301,
+          "land_frame": 339,
+          "start_world_m": [
+            -0.030852586951416523,
+            -0.2903302791793079,
+            6.763825704307775
+          ],
+          "end_world_m": [
+            -0.6365167232242446,
+            -0.42612348592713073,
+            0.01594202040372377
+          ],
+          "outward_drift_m": 0.6170882729966507,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.00014971825805613903,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            0.0,
+            3.469446951953614e-18,
+            1.0
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 104,
+          "drop_frame": 297,
+          "land_frame": 335,
+          "start_world_m": [
+            0.015285589576966586,
+            -0.3002690757543333,
+            6.777405326218788
+          ],
+          "end_world_m": [
+            0.3751506127986633,
+            -0.5855774367402209,
+            0.01868190648616414
+          ],
+          "outward_drift_m": 0.4524014031619425,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00014999999999999996,
+          "pure_upper_quad_envelope_clearance_m": 0.00011538929175665836,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            -8.326672684688674e-17,
+            -9.71445146547012e-17,
+            0.9999999999999999
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 105,
+          "drop_frame": 297,
+          "land_frame": 335,
+          "start_world_m": [
+            -0.01102895415022955,
+            -0.2694956817136693,
+            6.798109191008642
+          ],
+          "end_world_m": [
+            -0.2087945351933211,
+            0.20091808210061102,
+            0.018184345070026187
+          ],
+          "outward_drift_m": 0.5078782068961091,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001499999999999991,
+          "pure_upper_quad_envelope_clearance_m": -0.00016287695178571378,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            -4.163336342344337e-17,
+            1.0408340855860843e-17,
+            1.0
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 106,
+          "drop_frame": 304,
+          "land_frame": 342,
+          "start_world_m": [
+            -0.016364341594966053,
+            -0.29205273815481564,
+            6.906654775489934
+          ],
+          "end_world_m": [
+            -0.5674735731534964,
+            -0.16575353350565178,
+            0.015960177282996497
+          ],
+          "outward_drift_m": 0.5653661820282176,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": -0.00014357858481531607,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            -1.0408340855860843e-17,
+            -8.673617379884035e-19,
+            1.0
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 107,
+          "drop_frame": 301,
+          "land_frame": 339,
+          "start_world_m": [
+            0.01660945764170549,
+            -0.31308698507783717,
+            6.9179129391242915
+          ],
+          "end_world_m": [
+            0.3322513691450798,
+            -0.8506086842451117,
+            0.01965382071538491
+          ],
+          "outward_drift_m": 0.6206231080313825,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001499999999999991,
+          "pure_upper_quad_envelope_clearance_m": 0.00013903533034017104,
+          "real_finite_blade_vertices": 1245,
+          "leaf_landing_surface_normal": [
+            -4.163336342344337e-17,
+            1.249000902703301e-16,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 108,
+          "drop_frame": 300,
+          "land_frame": 338,
+          "start_world_m": [
+            0.01092994782095853,
+            -0.2794550162057206,
+            6.935487200995541
+          ],
+          "end_world_m": [
+            0.21100577833462938,
+            0.20936600490384588,
+            0.017366994442847946
+          ],
+          "outward_drift_m": 0.5181734818508454,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000083,
+          "pure_upper_quad_envelope_clearance_m": -0.00025803540086526393,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            -4.163336342344337e-17,
+            -4.163336342344337e-17,
+            1.0
+          ],
+          "source_motion_keys": 22,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 109,
+          "drop_frame": 306,
+          "land_frame": 345,
+          "start_world_m": [
+            0.024096056213211814,
+            -0.3182237126034341,
+            7.050195040992794
+          ],
+          "end_world_m": [
+            0.08716739383707608,
+            -0.8314556880152701,
+            0.015830404317307423
+          ],
+          "outward_drift_m": 0.5136264405072124,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 6.425056481842648e-05,
+          "real_finite_blade_vertices": 1181,
+          "leaf_landing_surface_normal": [
+            -8.326672684688674e-17,
+            8.326672684688674e-17,
+            0.9999999999999999
+          ],
+          "source_motion_keys": 23,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 110,
+          "drop_frame": 305,
+          "land_frame": 344,
+          "start_world_m": [
+            0.029765496678474973,
+            -0.28913063965698793,
+            7.06758053340417
+          ],
+          "end_world_m": [
+            0.2906140575859955,
+            0.2166433176338583,
+            0.008425648856217634
+          ],
+          "outward_drift_m": 0.56901905849184,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.00015000000000000018,
+          "pure_upper_quad_envelope_clearance_m": 0.00012920478519489256,
+          "real_finite_blade_vertices": 1149,
+          "leaf_landing_surface_normal": [
+            0.0,
+            -5.551115123125783e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 23,
+          "source_motion_final_stable": true
+        },
+        {
+          "node_id": 111,
+          "drop_frame": 304,
+          "land_frame": 343,
+          "start_world_m": [
+            0.0092533675501527,
+            -0.308042923617288,
+            7.086992640940815
+          ],
+          "end_world_m": [
+            -0.575708302251205,
+            -0.5317512485486071,
+            0.013756400315028859
+          ],
+          "outward_drift_m": 0.6244568735049345,
+          "exact_pure_lower_quad_envelope_clearance_m": 0.0001500000000000017,
+          "pure_upper_quad_envelope_clearance_m": 0.0001330023245592494,
+          "real_finite_blade_vertices": 1213,
+          "leaf_landing_surface_normal": [
+            2.7755575615628914e-17,
+            1.3877787807814457e-17,
+            1.0000000000000002
+          ],
+          "source_motion_keys": 23,
+          "source_motion_final_stable": true
+        }
+      ]
+    }
+  ]
+}
