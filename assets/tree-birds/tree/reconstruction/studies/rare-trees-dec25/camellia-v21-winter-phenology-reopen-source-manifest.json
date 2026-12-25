@@ -1,0 +1,75 @@
+{
+  "scope": "Distinct exact clean Camellia V2.1 independent reopen-only source candidate; anatomy/author/clock unchanged; pure timing regression verified; no native execution or visual claim.",
+  "files": [
+    {
+      "file": "floral-pair-engine-v21-camellia-phenology-reopen/CAMELLIA-WINTER-PHENOLOGY-REOPEN.md",
+      "bytes": 5376,
+      "sha256": "bd1a1beb0a9cea6b37d63925402a270bfb3cb85c44d458091640e9fba974381c"
+    },
+    {
+      "file": "floral-pair-engine-v21-camellia-phenology-reopen/animation_plan.py",
+      "bytes": 6187,
+      "sha256": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7"
+    },
+    {
+      "file": "floral-pair-engine-v21-camellia-phenology-reopen/audit_camellia_winter_schedule.py",
+      "bytes": 6275,
+      "sha256": "adac927a89ddfc83e55274e2e601aa741237ceca3b448d7c9e20761df85c81de"
+    },
+    {
+      "file": "floral-pair-engine-v21-camellia-phenology-reopen/author.py",
+      "bytes": 38831,
+      "sha256": "836b1287048e140bafd270bd0dd51010c4479e9e2a3b1d5d982b3a45e40b5370"
+    },
+    {
+      "file": "floral-pair-engine-v21-camellia-phenology-reopen/camellia-winter-phenology-pure-receipt.json",
+      "bytes": 6714,
+      "sha256": "86764f9934346ba2d5bb6e3dda7547be31db81e56fcaab1e8c1488cbf1b60205"
+    },
+    {
+      "file": "floral-pair-engine-v21-camellia-phenology-reopen/graph_text_codec.py",
+      "bytes": 2882,
+      "sha256": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641"
+    },
+    {
+      "file": "floral-pair-engine-v21-camellia-phenology-reopen/guard_native_author.py",
+      "bytes": 10699,
+      "sha256": "4706ac9335ed22f85ae7ffe97f881d6d6fd7a2d8edbe3d05418e5f08a2767814"
+    },
+    {
+      "file": "floral-pair-engine-v21-camellia-phenology-reopen/legacy_plant_graph.py",
+      "bytes": 10733,
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    {
+      "file": "floral-pair-engine-v21-camellia-phenology-reopen/native_anatomy.py",
+      "bytes": 4310,
+      "sha256": "82e5e207684d5612eaeba841cc6e3da67a00a0e1f1941c3cd7797ba100636dc2"
+    },
+    {
+      "file": "floral-pair-engine-v21-camellia-phenology-reopen/organs.py",
+      "bytes": 18858,
+      "sha256": "379798010a235cff6ba4f3065267a575cb99ca31954b909350a7b95796a0b74d"
+    },
+    {
+      "file": "floral-pair-engine-v21-camellia-phenology-reopen/phenology_verify_plan.py",
+      "bytes": 3391,
+      "sha256": "320126267fa28beea7c767963345d49879a446fe8d735d51fcde889a11fb148f"
+    },
+    {
+      "file": "floral-pair-engine-v21-camellia-phenology-reopen/plant_graph.py",
+      "bytes": 8262,
+      "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    {
+      "file": "floral-pair-engine-v21-camellia-phenology-reopen/vascular_skin.py",
+      "bytes": 12329,
+      "sha256": "838a3bfd54600a671b01a15f5ed1104d892f6659142099295008e58e47c4b513"
+    },
+    {
+      "file": "floral-pair-engine-v21-camellia-phenology-reopen/verify_native.py",
+      "bytes": 12862,
+      "sha256": "eadc0a5dd1a76257ffcd14b6c86ab4cc11d27bc4acfa87587d5ce1b056e21fbd"
+    }
+  ]
+}

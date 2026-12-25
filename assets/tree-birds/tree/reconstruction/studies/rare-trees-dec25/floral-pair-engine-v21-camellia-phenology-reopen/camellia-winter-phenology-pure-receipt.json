@@ -1,0 +1,184 @@
+{
+  "scope": "Pure immutable-source regression and botanic schedule diagnosis; no native execution, native receipt or rendered evidence",
+  "native_launched": false,
+  "exact_clean_sha256": "c6ad2c5ed9b4fdd903414bd8da2fd082f3575e6b6d0f7b3fa7ef66580cf8be51",
+  "prior_failure_receipt_sha256": "541fa3bc93433c3cabbea1f9a378806b691eff0036c1015976bd61cd9da89e02",
+  "immutable_author_and_geometry_source_pins": {
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "vascular_skin.py": "838a3bfd54600a671b01a15f5ed1104d892f6659142099295008e58e47c4b513",
+    "native_anatomy.py": "82e5e207684d5612eaeba841cc6e3da67a00a0e1f1941c3cd7797ba100636dc2",
+    "animation_plan.py": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7",
+    "organs.py": "379798010a235cff6ba4f3065267a575cb99ca31954b909350a7b95796a0b74d",
+    "author.py": "836b1287048e140bafd270bd0dd51010c4479e9e2a3b1d5d982b3a45e40b5370",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641"
+  },
+  "earlier_independent_geometry_checks_unchanged": true,
+  "guard_only_pins_permit_narrowed_cli_and_exact_input_sha_changed": true,
+  "original_resource_limits_unchanged": true,
+  "source_phenology": {
+    "camellia_return_start_range_frames": [
+      635,
+      677
+    ],
+    "expected_source_cohorts": {
+      "628": {
+        "total_sites": 559,
+        "visible_protective_buds": 515,
+        "closed_bud_sites": 515,
+        "enlarged_corolla_sites": 0,
+        "partially_emerging_sites": 0,
+        "substantially_unfolded_bloom_sites": 0,
+        "near_fully_unfolded_bloom_sites": 0,
+        "visible_fruit_sites": 0,
+        "max_actual_open_fraction": 0.0
+      },
+      "648": {
+        "total_sites": 559,
+        "visible_protective_buds": 559,
+        "closed_bud_sites": 389,
+        "enlarged_corolla_sites": 99,
+        "partially_emerging_sites": 99,
+        "substantially_unfolded_bloom_sites": 0,
+        "near_fully_unfolded_bloom_sites": 0,
+        "visible_fruit_sites": 0,
+        "max_actual_open_fraction": 0.31025849786281295
+      },
+      "659": {
+        "total_sites": 559,
+        "visible_protective_buds": 485,
+        "closed_bud_sites": 236,
+        "enlarged_corolla_sites": 226,
+        "partially_emerging_sites": 226,
+        "substantially_unfolded_bloom_sites": 0,
+        "near_fully_unfolded_bloom_sites": 0,
+        "visible_fruit_sites": 0,
+        "max_actual_open_fraction": 0.5295338896804396
+      },
+      "680": {
+        "total_sites": 559,
+        "visible_protective_buds": 210,
+        "closed_bud_sites": 0,
+        "enlarged_corolla_sites": 515,
+        "partially_emerging_sites": 289,
+        "substantially_unfolded_bloom_sites": 226,
+        "near_fully_unfolded_bloom_sites": 109,
+        "visible_fruit_sites": 0,
+        "max_actual_open_fraction": 1.0
+      },
+      "710": {
+        "total_sites": 559,
+        "visible_protective_buds": 0,
+        "closed_bud_sites": 0,
+        "enlarged_corolla_sites": 559,
+        "partially_emerging_sites": 0,
+        "substantially_unfolded_bloom_sites": 559,
+        "near_fully_unfolded_bloom_sites": 500,
+        "visible_fruit_sites": 0,
+        "max_actual_open_fraction": 1.0
+      },
+      "720": {
+        "total_sites": 559,
+        "visible_protective_buds": 0,
+        "closed_bud_sites": 0,
+        "enlarged_corolla_sites": 559,
+        "partially_emerging_sites": 0,
+        "substantially_unfolded_bloom_sites": 559,
+        "near_fully_unfolded_bloom_sites": 559,
+        "visible_fruit_sites": 0,
+        "max_actual_open_fraction": 1.0
+      }
+    },
+    "cohort_threshold_margins": {
+      "628": 0.001,
+      "648": 0.001,
+      "659": 0.001,
+      "680": 0.00012212497455721394,
+      "710": 0.00012212497455721394,
+      "720": 0.09999999999999998
+    },
+    "native_numeric_comparison_tolerance": 5e-05,
+    "all_site_source_expected_track_values": 13416,
+    "critical_early_late_source_witnesses": {
+      "152": {
+        "site_index": 152,
+        "authored_schedule": [
+          330,
+          369,
+          413,
+          635,
+          680,
+          -21
+        ],
+        "f648_expected_bud_corolla_fruit_unfold": [
+          0.49626174347957436,
+          0.7940179116629351,
+          1e-05,
+          0.31025849786281295
+        ],
+        "f720_expected_bud_corolla_fruit_unfold": [
+          1e-05,
+          0.97,
+          1e-05,
+          1.0
+        ]
+      },
+      "2096": {
+        "site_index": 2096,
+        "authored_schedule": [
+          372,
+          411,
+          455,
+          677,
+          718,
+          21
+        ],
+        "f648_expected_bud_corolla_fruit_unfold": [
+          0.6137114951164537,
+          1e-05,
+          1e-05,
+          0.0
+        ],
+        "f720_expected_bud_corolla_fruit_unfold": [
+          1e-05,
+          0.97,
+          1e-05,
+          1.0
+        ]
+      }
+    },
+    "rhododendron_return_start_range_frames": [
+      661,
+      695
+    ],
+    "rhododendron_f648_expected_source_cohorts": {
+      "total_sites": 524,
+      "visible_protective_buds": 524,
+      "closed_bud_sites": 524,
+      "enlarged_corolla_sites": 0,
+      "partially_emerging_sites": 0,
+      "substantially_unfolded_bloom_sites": 0,
+      "near_fully_unfolded_bloom_sites": 0,
+      "visible_fruit_sites": 0,
+      "max_actual_open_fraction": 0.0
+    }
+  },
+  "conclusion": "Camellia earlier staggered winter opening is biological and intentional in distinct source timing. Prior f648 marker and scale-only gate were overbroad; at f648 some corollas enlarge but no corolla is yet substantially unfolded. New verifier must prove closed buds, progressive emergence and actual native petal geometry, not merely accept nonzero size.",
+  "references": [
+    {
+      "source": "Missouri Botanical Garden Plant Finder, Camellia japonica",
+      "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?basic=Camellia+japonica&isprofile=0&taxonid=287331",
+      "relevance": "Warm winter climates permit mid-to-late winter flowering; colder sites can flower later in early spring."
+    },
+    {
+      "source": "NC State Extension Plant Toolbox, Camellia japonica",
+      "url": "https://plants.ces.ncsu.edu/plants/camellia-japonica/",
+      "relevance": "Evergreen shrub/small tree, late winter to early spring blooming on old growth."
+    },
+    {
+      "source": "Rhododendron Species Botanical Garden, R. arboreum",
+      "url": "https://rhodygarden.org/eb-rhododendron-arboreum/",
+      "relevance": "Evergreen tree with round red inflorescences in spring; distinct phenology."
+    }
+  ]
+}

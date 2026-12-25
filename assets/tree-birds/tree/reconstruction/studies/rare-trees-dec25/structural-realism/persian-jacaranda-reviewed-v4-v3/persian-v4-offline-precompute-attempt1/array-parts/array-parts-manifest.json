@@ -1,0 +1,34 @@
+{
+  "scope": "Exact source-only offline array checkpoint; no native Blender master or visual claim.",
+  "archive": "corrected-native-ring-arrays.npz",
+  "bytes": 19016638,
+  "sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+  "parts": [
+    {
+      "file": "corrected-native-ring-arrays.npz.part-001",
+      "offset": 0,
+      "bytes": 6291456,
+      "sha256": "543d0abd7145052e930b6eac3d223e6b05a9c660e61015f02e1228040dfe28d0"
+    },
+    {
+      "file": "corrected-native-ring-arrays.npz.part-002",
+      "offset": 6291456,
+      "bytes": 6291456,
+      "sha256": "a4876459523ab755f200b7f3b75bbef9313dedd5d8010798e88f5317a574bfa5"
+    },
+    {
+      "file": "corrected-native-ring-arrays.npz.part-003",
+      "offset": 12582912,
+      "bytes": 6291456,
+      "sha256": "c4f7e42a020b4b0ffd3d1f2e2476b82437af2fe80ab6d4b3bc6c4de06bee01a4"
+    },
+    {
+      "file": "corrected-native-ring-arrays.npz.part-004",
+      "offset": 18874368,
+      "bytes": 142270,
+      "sha256": "b7b545f76fcdfb3f250095b307b7c1a3ecb69cd9e1762f1e0d9ffc8e1141a3df"
+    }
+  ],
+  "reassembly": "Concatenate the parts in numeric order, verify exact SHA256 before use.",
+  "source_receipt_sha256": "820a36b788efb42574314b1ffb2bdcd46238b3643cdbbfa0e1be98dd165842b4"
+}
