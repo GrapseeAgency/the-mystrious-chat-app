@@ -1,0 +1,72 @@
+{
+  "species": "rhododendron-arboreum",
+  "taxon": "Rhododendron arboreum Sm.",
+  "axis_count": 3446,
+  "shoot_count": 4618,
+  "flower_count": 524,
+  "root_count": 7,
+  "visible_rib_ids": [
+    2,
+    3,
+    5,
+    6
+  ],
+  "embedded_ids": [
+    1,
+    4,
+    7
+  ],
+  "dominant_root_id": 5,
+  "clean_name": "Rhododendron-Arboreum-Crimson-Corymb-v2.4.1-Surface-Laterals.blend",
+  "clean": {
+    "bytes": 38533535,
+    "sha256": "129e41578ab3ffe049113638a137e5f0328899eb0a50d1b954b845d665aaede5"
+  },
+  "original": {
+    "bytes": 45551856,
+    "sha256": "74ecce96b59e895ad0ac205b01dd74930c5b9a3bdc3a4d65c5b65b3d71349cbf"
+  },
+  "author_receipt": {
+    "bytes": 5461,
+    "sha256": "7dd6174e8c6ef22807c1759032bd173333f25ad680d517fbac0b8dd7a4ba4e4f"
+  },
+  "author_guard": {
+    "bytes": 4311,
+    "sha256": "300d0c51c6cbd65e4a7e6ef888c7db605dea049c9629e8350a06f14873de4639"
+  },
+  "metadata_receipt": {
+    "bytes": 1641,
+    "sha256": "054284888192f24ff9fde975ab9344e80c1068658a79fc810a5e1bd228d355e0"
+  },
+  "reopen": {
+    "bytes": 41991,
+    "sha256": "0c88df2b90131fa4094be84cedb20bfe6638edad0c6679118977143c1c5a1d4c"
+  },
+  "reopen_guard": {
+    "bytes": 4119,
+    "sha256": "3bbb6a16be80bbb90bcbd8d07a2e45bc5106ee9ffb25be8121df6c6f0a791700"
+  },
+  "permit": "ROOT_COORDINATED_FLORAL_V241_RHODODENDRON_YOUNG_MATCHED_LOCAL_SCOUT_ONLY",
+  "local_art_only": true,
+  "remote_readback_verified": false,
+  "prior_mature_scout_failure": {
+    "bytes": 1738,
+    "sha256": "caa7ffa941d82155330cde42123ff5f908acef55fdc8d4ccb98e30e4ec0ada2f"
+  },
+  "mature_native_render_held": true,
+  "guard_sha256": "f2cf25e9d7e38a394e7ed7699336cd9c3e9ed6a05a232a4287e057b27f2d11a9",
+  "render_sha256": "2849d60f92a1dc702494d5257aad40ecfdc4ea50b1e61c700d3e587b8fbeee1e",
+  "shots": {
+    "whole-young": [
+      1,
+      85,
+      180
+    ],
+    "upper-leader": [
+      140,
+      180
+    ]
+  },
+  "unchanged_previous_guard_supervisor": true,
+  "scope": "Exact local only actual V241 author, metadata-neutral master and actual independent stock reopen. Young-only, not another prior mature RSS render. No native launch or opaque transfer; each exact shot individually root-authorized. Mature/f365 root or f407 bloom or matched-fork mature reference held pending distinct justified memory-safe source. No remote verification or visual completion claim."
+}

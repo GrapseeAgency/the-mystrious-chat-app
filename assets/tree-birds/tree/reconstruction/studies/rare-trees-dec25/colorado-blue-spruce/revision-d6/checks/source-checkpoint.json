@@ -1,0 +1,83 @@
+{
+  "parent_source_sha": "1cd4c25d6c8cf7fdd99fdf70427718d3a7e206ff1e06cdcdce9defea65916e98",
+  "paths": [
+    {
+      "bytes": 1083,
+      "path": "README.md",
+      "sha256": "cc1c3e1f7982e33efb7b3e05d422cd32cbef2a5e7667ade344aeb7d0e4edd5ec"
+    },
+    {
+      "bytes": 8735,
+      "path": "Source/architecture.py",
+      "sha256": "3b4855f6d01d9d4001295b04839135de13271dab828ec68f4c2a1dc88fbf8e5d"
+    },
+    {
+      "bytes": 43399,
+      "path": "Source/build_tree.py",
+      "sha256": "e2ac1a8df183d4dd3597652533c79e566eec7ce68d4b47e0bdfc4ae365df8cb0"
+    },
+    {
+      "bytes": 17827,
+      "path": "Source/continuity_wood.py",
+      "sha256": "b3c90105858b9a064c169551fed54a3e43b4e11637dd108b445f67176aab86fc"
+    },
+    {
+      "bytes": 7722,
+      "path": "Source/crown_modules.py",
+      "sha256": "8a473e6888158e1abf7d2570ea289985477fdace3e3b34250a2c24a3f90b6e90"
+    },
+    {
+      "bytes": 9926,
+      "path": "Source/reopen_native.py",
+      "sha256": "6434d8fc98b157a5b12d43d609272c515d8b24c13fee809258ebdff7961bba71"
+    },
+    {
+      "bytes": 10439,
+      "path": "Source/root_ground.py",
+      "sha256": "c897061fc3bcff1bab0091c928b89222aa902300a7d7cf2585c5bf430897d888"
+    },
+    {
+      "bytes": 18783,
+      "path": "Source/spruce_bark_maturity.py",
+      "sha256": "a4a60a5fcd49693c0640ff2f68b3f239340088054fc35f5d53a2be00e37282c0"
+    },
+    {
+      "bytes": 9626,
+      "path": "Source/spruce_juvenile_d6.py",
+      "sha256": "c5d05fadd847f739824ce6cc3a2c08ea1c3c96d92af0fd07a5e3e43b4f205ffd"
+    },
+    {
+      "bytes": 9140,
+      "path": "Source/verify_continuity.py",
+      "sha256": "762b4e8e619ef65e05b710943f2b333eb76019e4bc91c6f4ce27f80600a3ce37"
+    },
+    {
+      "bytes": 10013,
+      "path": "Source/verify_juvenile_native.py",
+      "sha256": "c9b17fcc6429a68f44bc28fa389c90bf0f6a98f55cd5cdcec951838a41c6cd14"
+    },
+    {
+      "bytes": 2262,
+      "path": "checks/close-review-plan.json",
+      "sha256": "8f72eb084946698b1cc74d5a5cf1115732595b378f3e0306e20d24bbe0a8e3ed"
+    },
+    {
+      "bytes": 3372,
+      "path": "checks/juvenile-source-proof.json",
+      "sha256": "039a43b152da4f776be924fb13c61ecefb33c72d3b78967e4f417678aaa51cca"
+    },
+    {
+      "bytes": 3288,
+      "path": "checks/structural-source-proof.json",
+      "sha256": "c3ce71cc99374bad5ddac3dbd4dae46022f0b61761364438f926fddb61d708c6"
+    },
+    {
+      "bytes": 1659607,
+      "path": "checks/wood-genome-final.json",
+      "sha256": "aba3371f80d8322db3990094424bb6e03553573ea0c971209aae5ed85d1c1861"
+    }
+  ],
+  "phase": "revision-d6",
+  "scope": "Additive pure juvenile needle surface source; native and optics separate.",
+  "species": "colorado-blue-spruce"
+}

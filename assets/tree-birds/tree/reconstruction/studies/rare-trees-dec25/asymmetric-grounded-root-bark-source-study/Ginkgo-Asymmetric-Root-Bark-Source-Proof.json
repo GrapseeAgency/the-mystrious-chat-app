@@ -1,0 +1,553 @@
+{
+  "schema": "anuxeve.rare-tree.asymmetric-grounded-root-and-bark-source-proof.v1",
+  "species": "ginkgo",
+  "actual_rejected_reference": "Ginkgo V5.2 actual f506 cropped root proof SHA44eba26fad7ca7ac24e4ad00a037f0f94290dabb13266d9025de907e86450656; actual visual receipt d6244c4df41dd9f691657b248a3865833dc98d7b7cdd46623f3972be3e803bec. The genuine image is smooth plaster-like with seven widely exposed radial root toes. Sweetgum correction applies analogous exact source geometry evidence, not a claim of identical actual pixels.",
+  "actual_prior_master_sha256": "22d1905496626235c58967fcb3e1582d29732ce4e187022d34f5871eba69f2b0",
+  "source_modules": {
+    "asymmetric_root_burial.py": {
+      "bytes": 5602,
+      "sha256": "8eb4a5bb6992ccc695368d6d58a36332b3f036025490f41908d51e357d746d59"
+    },
+    "asymmetric_bark_fields.py": {
+      "bytes": 4595,
+      "sha256": "d390ae1209f281a3604074129c0c9c6ce2d3dedb01933f5f10e3864e537cebc9"
+    },
+    "asymmetric_bark_shader.py": {
+      "bytes": 8348,
+      "sha256": "fc5f14bfa5a60e874f449870716989ad9841d3137457be5cf96c0fcec283b591"
+    },
+    "extract_native_bark_fields.py": {
+      "bytes": 2258,
+      "sha256": "78ce625cfe83bb012254763e7e14efa177084e6dfd865821c264f4da8d8e77a5"
+    }
+  },
+  "final_key_and_midpoint_replay": {
+    "actual_extract": {
+      "duplicate_byte_identical_payloads": 2,
+      "full_decoded_sha256": "d5246f4f67c3eb5fb6e0c9e06d023eb3d5a60765705833a67add72c4ef72d43f",
+      "independent_native_readback_sha256": "149d8338a16c3f781997af42ab4041a3c849b141a343c161d88beefb8f8c3e45",
+      "native_key_payloads": 20,
+      "same_sized_DATA_candidates": 23
+    },
+    "bark_extract": {
+      "actual_bark_field_payloads": 3,
+      "current_readback_sha256": "149d8338a16c3f781997af42ab4041a3c849b141a343c161d88beefb8f8c3e45",
+      "decoded_sha256": "d5246f4f67c3eb5fb6e0c9e06d023eb3d5a60765705833a67add72c4ef72d43f",
+      "duplicate_byte_identical_payloads": 1
+    },
+    "bark_fields": {
+      "birth": {
+        "changed_vertices": 0,
+        "new": {
+          "bytes": 2119856,
+          "sha256": "165a497bb95b308aeedead9b8d20e6ef231eb27f88a25378579323582b461bb5"
+        },
+        "old": {
+          "bytes": 2119856,
+          "sha256": "165a497bb95b308aeedead9b8d20e6ef231eb27f88a25378579323582b461bb5"
+        }
+      },
+      "flow": {
+        "changed_vertices": 1722,
+        "new": {
+          "bytes": 6359568,
+          "sha256": "c4c3faae4f646fd5455c8c9a4550aba22b67406701043678bf41f894a7b830ec"
+        },
+        "old": {
+          "bytes": 6359568,
+          "sha256": "106d2a4aeb2ef1d11324f4892647ae73dc6c092d52d151e74cbb5871bf0fe170"
+        }
+      },
+      "rest": {
+        "changed_vertices": 1411,
+        "new": {
+          "bytes": 6359568,
+          "sha256": "dbbf8c884d8f67d3bbddde69efe8a753afb797313cf2e3e1b7e4c793846599b4"
+        },
+        "old": {
+          "bytes": 6359568,
+          "sha256": "5f6d082299dedb81d7e2da846db67df3d2326bbee44f7b9119af14e4d3239396"
+        }
+      }
+    },
+    "flow_norm_max_error": 5.960464477539063e-8,
+    "keys": [
+      {
+        "age": 0,
+        "changed": 0,
+        "new_sha": "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c",
+        "old_sha": "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c"
+      },
+      {
+        "age": 0.038,
+        "changed": 0,
+        "new_sha": "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+        "old_sha": "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1"
+      },
+      {
+        "age": 0.083,
+        "changed": 0,
+        "new_sha": "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+        "old_sha": "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377"
+      },
+      {
+        "age": 0.13,
+        "changed": 0,
+        "new_sha": "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083",
+        "old_sha": "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083"
+      },
+      {
+        "age": 0.18,
+        "changed": 0,
+        "new_sha": "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+        "old_sha": "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61"
+      },
+      {
+        "age": 0.236,
+        "changed": 1616,
+        "new_sha": "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca",
+        "old_sha": "e47d0a2bc3110f02b955aa9cd8d97b65ae37d9e4a51db3595269026c114b8da2"
+      },
+      {
+        "age": 0.29,
+        "changed": 1613,
+        "new_sha": "2d42299b4d668d11c3ad1cfacc92f994a95a51adff6184f9bc3336b5d915bad7",
+        "old_sha": "70c696f71545cd46c44baa5f62480a776c976ccf49e9c134305280f3cf5f22a4"
+      },
+      {
+        "age": 0.345,
+        "changed": 1611,
+        "new_sha": "205f6776b3fed0ca3a14e9a9171444818228a17ea0e21796b8fc466a2c532bc4",
+        "old_sha": "988bf9b6efdbed9ca9c37fd790a899abe47bc3f456beac592da740f81e554572"
+      },
+      {
+        "age": 0.404,
+        "changed": 1597,
+        "new_sha": "a1c47a0f06f2de69a28b73bc1e5f3b2a011dafc630973811f928fbfa7b88f279",
+        "old_sha": "bc81ac65bc808bf8635a02d8fef08157f2a688ea13177d98982fa21d048b5c62"
+      },
+      {
+        "age": 0.46,
+        "changed": 1575,
+        "new_sha": "be2f612ef9f0f498cef06b876e39388c1bf13a357ac1d0f1f1348d78c6a98eff",
+        "old_sha": "baf09b04b5eed3b15c102999d166bb2f7773a58057bb5238a20ddb5d3442f808"
+      },
+      {
+        "age": 0.516,
+        "changed": 1551,
+        "new_sha": "8da5da0bbc99b956b2a02bdc2037768f446594149e5371413ef9ce3ab94bc82a",
+        "old_sha": "c104f007e0357225e09346457df3839f4f673c72615b23eb78bf0890df5bd32b"
+      },
+      {
+        "age": 0.576,
+        "changed": 1500,
+        "new_sha": "0401c4d5783be564aa159355dcd6b4c53fe99abc12c206a3bc8c800dea6f1a4f",
+        "old_sha": "599230cd027ce1443005420e5115e37f726aaf838ced456b670d36e0af3b034c"
+      },
+      {
+        "age": 0.635,
+        "changed": 1482,
+        "new_sha": "ede6027ef37c537bb214242f2fe9e5303ba7d18b2033fcd3f0aee165782fde7c",
+        "old_sha": "deb4f3913f2dc92ed9ccaf9357c972a0125d3fe505e6464c9982482c50cbc851"
+      },
+      {
+        "age": 0.691,
+        "changed": 1473,
+        "new_sha": "3ab539c833c5ecdde9188f0fecb737354a6dd7026912e0ccf0b7144466784112",
+        "old_sha": "ac96fa4ed3b495a1224ce33b5eda2d9103168e582a545bfcb981df1d011d4466"
+      },
+      {
+        "age": 0.748,
+        "changed": 1447,
+        "new_sha": "3cb4c7f0520fff178f258d1eb5fc8f5e79723a784a5291f9cb86faf2768f4e4d",
+        "old_sha": "64d61d368a70ffad84ff02f135dca241707990ec98d4e05cab75906e3f74cc60"
+      },
+      {
+        "age": 0.807,
+        "changed": 1430,
+        "new_sha": "19b2ce02e02d5c8941b6645b90f513bcae48a2f71249a5c48da59bd44c020434",
+        "old_sha": "4608d5b749502974af3ee3f972ac95f64df044da5ec1262411b83d862a2f4ccc"
+      },
+      {
+        "age": 0.86,
+        "changed": 1424,
+        "new_sha": "06d55c9dc5f06d47d335ebefec3a2c7f015ab026977a71b080bbb58dfe8ad079",
+        "old_sha": "89fb6229be9522a0f1a4ddc1a985b7b743dc24bf3836b85ef471431b1525e2e9"
+      },
+      {
+        "age": 0.906,
+        "changed": 1413,
+        "new_sha": "e68b607136e1554a5842dc1cca40888fc0cfbc144849f84521823e6b558d7cf6",
+        "old_sha": "7d56961f11e1b57006b37fc5f969aea82f40ce56d12a7cb91debad5d7efa048e"
+      },
+      {
+        "age": 0.955,
+        "changed": 1411,
+        "new_sha": "a2ca4977e791a0a77a4bb046483792b559ad71f4cb0fa088df5af9b98d6b73eb",
+        "old_sha": "03336b605ccf6e7bab00e2495a3eec9b2bddfe670f25f8c6bc6e259608a9ed8b"
+      },
+      {
+        "age": 1,
+        "changed": 1411,
+        "new_sha": "dbbf8c884d8f67d3bbddde69efe8a753afb797313cf2e3e1b7e4c793846599b4",
+        "old_sha": "5f6d082299dedb81d7e2da846db67df3d2326bbee44f7b9119af14e4d3239396"
+      }
+    ],
+    "local_field_witness": {
+      "changed_flow_vertices": 1722,
+      "changed_rest_vertices": 1411,
+      "prior_flow_vertices_verified": 5984,
+      "selected_axes": 32,
+      "unchanged_birth_vertices": 529964,
+      "unrelated_saved_flow_vertices_exact": 523980
+    },
+    "midpoints": [
+      {
+        "age": 0.019,
+        "changed": 0,
+        "new_sha": "22a5aaa748a2ffd5a1b21e54bf4b56be40aef9e7ab11484ce3ac73f3a910f196"
+      },
+      {
+        "age": 0.0605,
+        "changed": 0,
+        "new_sha": "124758819d5d159517b4b19ae22bfde10173e16941aecee6c6bd6c669446bf6a"
+      },
+      {
+        "age": 0.10650000000000001,
+        "changed": 0,
+        "new_sha": "4b41493bf4ed6e2dbcad9b0a5b4a31718be7fbc8d7d943c5e9d8a1e4d4846abd"
+      },
+      {
+        "age": 0.155,
+        "changed": 0,
+        "new_sha": "d48375b3db3baae8962b871dcf157c36ffd7b58b341d842aa9fda97ceea05c6b"
+      },
+      {
+        "age": 0.208,
+        "changed": 1616,
+        "new_sha": "ae57ad72a4addb32563c7e80b9f49fad5ac74d3649d5f3ffc02986362d173a7d"
+      },
+      {
+        "age": 0.263,
+        "changed": 1616,
+        "new_sha": "f746f931a5738202f63aebd473a1168ec880a96ba1c179537bcf7fdd9630dca3"
+      },
+      {
+        "age": 0.3175,
+        "changed": 1614,
+        "new_sha": "b97e3e7e728ebcf89d838590b94bdc6a03a7318d8f61e8e51733116edcb4f7da"
+      },
+      {
+        "age": 0.3745,
+        "changed": 1622,
+        "new_sha": "429f9d40c3e35a6c5c79cb4827720c5bdd19f352a86899e1aef3a3d855ab6465"
+      },
+      {
+        "age": 0.43200000000000005,
+        "changed": 1614,
+        "new_sha": "c37644d5eb34c960a809230d91955036ecd9f078bfce4c59e38072de568109cb"
+      },
+      {
+        "age": 0.488,
+        "changed": 1582,
+        "new_sha": "e73caabb6bf22548cd2b78228feadcd6631c3b61edd97d031945140c5311c755"
+      },
+      {
+        "age": 0.546,
+        "changed": 1556,
+        "new_sha": "c79f882b5966ad99ead35e5e0f6bbb076a2edd92c88e58aaae805eed2a6a94fb"
+      },
+      {
+        "age": 0.6054999999999999,
+        "changed": 1501,
+        "new_sha": "d4b68c11cc984ce5c3a2b4f396eda66050900f4686940edc0bb69861c19eb83a"
+      },
+      {
+        "age": 0.663,
+        "changed": 1483,
+        "new_sha": "ad873769d7606d4bfb1410615e7d5b73655634e4d60a39036d755aaa734c8289"
+      },
+      {
+        "age": 0.7195,
+        "changed": 1475,
+        "new_sha": "6d2e47b8016c280ffd4cbe54cc1e5cc35db7fb4f2ca51a8e2dd8dc10419b613a"
+      },
+      {
+        "age": 0.7775000000000001,
+        "changed": 1448,
+        "new_sha": "2380b39fe54fbf9c375717c739760d8beb16238250e35594dd83f86a2fe72d0c"
+      },
+      {
+        "age": 0.8335,
+        "changed": 1430,
+        "new_sha": "d648db10d5e40dce875d52a7e28246276a553422b12c1753f0a9b84cac0363e2"
+      },
+      {
+        "age": 0.883,
+        "changed": 1424,
+        "new_sha": "b530dacb4984c520b64d2cbdaa54a70391e0228a0d71faebbaf1f632efc0201d"
+      },
+      {
+        "age": 0.9305,
+        "changed": 1413,
+        "new_sha": "8ff94a68477df285336f5f060c6a4c4aadb4c00734da3665b6d57f0a42f6f0da"
+      },
+      {
+        "age": 0.9775,
+        "changed": 1411,
+        "new_sha": "af02fe83b8f59a113e1e53eca7760805bd2695f24d94a83a4e933a0ac7a07880"
+      }
+    ],
+    "seconds": 11.014356060004502,
+    "species": "ginkgo"
+  },
+  "actual_terrain_grid_and_adult_geometry": {
+    "prior_intersection": {
+      "above_grade_face_ids": [],
+      "candidates": 7467,
+      "local_triangles": 3736,
+      "strict_above_grade_cross_pairs": 0,
+      "strict_nonadjacent_cross_pairs": 0
+    },
+    "new_intersection": {
+      "above_grade_face_ids": [],
+      "candidates": 8541,
+      "local_triangles": 3736,
+      "strict_above_grade_cross_pairs": 0,
+      "strict_nonadjacent_cross_pairs": 0
+    },
+    "actual_terrain_above_grade": [
+      {
+        "above_grade_any_triangle_rings": 2,
+        "actual_ground_distal_tip_max_m": -0.18685597788818734,
+        "actual_ground_max_above_m": 0.10067441149948747,
+        "analytic_vs_mesh_grade_bound_m": 0.0000332044030829481,
+        "axis": 1
+      },
+      {
+        "above_grade_any_triangle_rings": 2,
+        "actual_ground_distal_tip_max_m": -0.18747551370547078,
+        "actual_ground_max_above_m": 0.05892934956891893,
+        "analytic_vs_mesh_grade_bound_m": 0.00003482283896888666,
+        "axis": 2
+      },
+      {
+        "above_grade_any_triangle_rings": 3,
+        "actual_ground_distal_tip_max_m": -0.1871276807663299,
+        "actual_ground_max_above_m": 0.09223281476135392,
+        "analytic_vs_mesh_grade_bound_m": 0.000029038487923268956,
+        "axis": 3
+      },
+      {
+        "above_grade_any_triangle_rings": 1,
+        "actual_ground_distal_tip_max_m": -0.1878021682297861,
+        "actual_ground_max_above_m": 0.03302300056073401,
+        "analytic_vs_mesh_grade_bound_m": 0.000036608182586957095,
+        "axis": 4
+      },
+      {
+        "above_grade_any_triangle_rings": 3,
+        "actual_ground_distal_tip_max_m": -0.18699341255255997,
+        "actual_ground_max_above_m": 0.09284394954969846,
+        "analytic_vs_mesh_grade_bound_m": 0.00003456346397959567,
+        "axis": 5
+      },
+      {
+        "above_grade_any_triangle_rings": 1,
+        "actual_ground_distal_tip_max_m": -0.18727726485061638,
+        "actual_ground_max_above_m": 0.0456517617895695,
+        "analytic_vs_mesh_grade_bound_m": 0.0000374376970921895,
+        "axis": 6
+      },
+      {
+        "above_grade_any_triangle_rings": 2,
+        "actual_ground_distal_tip_max_m": -0.18620676102336944,
+        "actual_ground_max_above_m": 0.11182227646325502,
+        "analytic_vs_mesh_grade_bound_m": 0.0000381464025994583,
+        "axis": 7
+      }
+    ],
+    "actual_trunk_flare": [
+      {
+        "above_both_ground_tris": 0,
+        "max_above_ground_m": -0.2844122967371939,
+        "ring": 0,
+        "xy_diameter_m": 1.0339938402175903
+      },
+      {
+        "above_both_ground_tris": 0,
+        "max_above_ground_m": -0.08996537544245009,
+        "ring": 1,
+        "xy_diameter_m": 0.9772128462791443
+      },
+      {
+        "above_both_ground_tris": 0,
+        "max_above_ground_m": -0.04620785481929342,
+        "ring": 2,
+        "xy_diameter_m": 0.8859841823577881
+      },
+      {
+        "above_both_ground_tris": 6,
+        "max_above_ground_m": 0.06783301192641619,
+        "ring": 3,
+        "xy_diameter_m": 0.7868401408195496
+      },
+      {
+        "above_both_ground_tris": 20,
+        "max_above_ground_m": 0.2243238897681448,
+        "ring": 4,
+        "xy_diameter_m": 0.7133082151412964
+      },
+      {
+        "above_both_ground_tris": 42,
+        "max_above_ground_m": 0.6131828273470715,
+        "ring": 6,
+        "xy_diameter_m": 0.6206068396568298
+      },
+      {
+        "above_both_ground_tris": 42,
+        "max_above_ground_m": 0.9772355346090333,
+        "ring": 8,
+        "xy_diameter_m": 0.5640701651573181
+      },
+      {
+        "above_both_ground_tris": 42,
+        "max_above_ground_m": 1.8486846817812799,
+        "ring": 12,
+        "xy_diameter_m": 0.49632465839385986
+      }
+    ]
+  },
+  "transition_local_triangles": [
+    {
+      "age": 0.208,
+      "new": {
+        "above_grade_face_ids": [
+          3508,
+          3509,
+          4598,
+          4611,
+          4815,
+          4816
+        ],
+        "candidates": 5111,
+        "local_triangles": 3736,
+        "strict_above_grade_cross_pairs": 10,
+        "strict_nonadjacent_cross_pairs": 10
+      },
+      "prior": {
+        "above_grade_face_ids": [
+          3508,
+          3509,
+          4598,
+          4611,
+          4815,
+          4816
+        ],
+        "candidates": 5602,
+        "local_triangles": 3736,
+        "strict_above_grade_cross_pairs": 10,
+        "strict_nonadjacent_cross_pairs": 10
+      },
+      "species": "ginkgo"
+    },
+    {
+      "age": 0.236,
+      "new": {
+        "above_grade_face_ids": [],
+        "candidates": 5227,
+        "local_triangles": 3736,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "prior": {
+        "above_grade_face_ids": [],
+        "candidates": 5921,
+        "local_triangles": 3736,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "species": "ginkgo"
+    },
+    {
+      "age": 0.263,
+      "new": {
+        "above_grade_face_ids": [],
+        "candidates": 5375,
+        "local_triangles": 3736,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "prior": {
+        "above_grade_face_ids": [],
+        "candidates": 6118,
+        "local_triangles": 3736,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "species": "ginkgo"
+    },
+    {
+      "age": 0.29,
+      "new": {
+        "above_grade_face_ids": [],
+        "candidates": 6299,
+        "local_triangles": 3736,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "prior": {
+        "above_grade_face_ids": [],
+        "candidates": 6221,
+        "local_triangles": 3736,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "species": "ginkgo"
+    },
+    {
+      "age": 0.345,
+      "new": {
+        "above_grade_face_ids": [],
+        "candidates": 6460,
+        "local_triangles": 3736,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "prior": {
+        "above_grade_face_ids": [],
+        "candidates": 6306,
+        "local_triangles": 3736,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "species": "ginkgo"
+    },
+    {
+      "age": 0.516,
+      "new": {
+        "above_grade_face_ids": [],
+        "candidates": 7536,
+        "local_triangles": 3736,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "prior": {
+        "above_grade_face_ids": [],
+        "candidates": 6471,
+        "local_triangles": 3736,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "species": "ginkgo"
+    }
+  ],
+  "early_gate": "Previous early root geometry remains exact through age .18; smooth weight begins at .236 and full at .29; this avoids new buried crossings observed in the preliminary ungated Ginkgo .18 test. Ginkgo .208 retains exact inherited above-grade face IDs/count, all later sampled zero. Sweetgum all sampled zero. Not an unbounded continuous intersection guarantee.",
+  "scope": "All twenty independently authenticated actual source keys and nineteen linear midpoints preserve every original XY coordinate, seven true distal root ring arrays, original organ hosts and nonlocal wood. Adult original actual root geometry retained except proposed local grade-relative vertical map. Above-grade rings measured against both possible actual terrain quad triangulations. Actual existing bark arrays extracted by SHA. Old tangent values exactly verified in only affected axis/collar dependency set before update; all unrelated flow/birth bytes retained. New shader code is a warm grey-brown two-scale anisotropic single bump candidate, not a native shaded proof. No source edit, Blender launch, final art claim or binary transfer.",
+  "references": [
+    "https://mortonarb.org/plant-and-protect/trees-and-plants/ginkgo/",
+    "https://plants.ces.ncsu.edu/plants/ginkgo-biloba/common-name/ginkgo/",
+    "https://plants.ces.ncsu.edu/plants/liquidambar-styraciflua/",
+    "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/planting-and-transplanting-trees-and-shrubs"
+  ]
+}

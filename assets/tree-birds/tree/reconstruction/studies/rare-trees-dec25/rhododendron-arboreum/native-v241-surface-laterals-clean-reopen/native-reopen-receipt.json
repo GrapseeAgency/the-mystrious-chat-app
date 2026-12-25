@@ -1,0 +1,1337 @@
+{
+  "taxon": "Rhododendron arboreum Sm.",
+  "sha256": "129e41578ab3ffe049113638a137e5f0328899eb0a50d1b954b845d665aaede5",
+  "axis_count": 3446,
+  "complete_stored_graph_proof": {
+    "axis_count": 3446,
+    "site_count": 4618,
+    "compact_json_bytes": 4715580,
+    "bounded_json_bytes": 4723650,
+    "bounded_lines": 8070,
+    "max_line_chars": 4080,
+    "canonical_graph_sha256": "5f05186da0e71a9ca8dcce1fd9c88d8900e0519cd5ad6c00075150a125bab396",
+    "decoded_compact_equals_bounded": true,
+    "compact_json_exact_after_removing_inserted_lf": true
+  },
+  "whole_connected_skin": {
+    "integrated_axes": 116,
+    "welded_child_junctions": 115,
+    "integrated_roots": 7,
+    "integrated_primary": 18,
+    "integrated_secondary": 90,
+    "leafy_twig_axes_remaining": 3330,
+    "fallback_overlapping_collars": 0,
+    "vertices": 34265,
+    "faces": 34709,
+    "manifold_edge_count": 68972,
+    "boundary_edges": 0,
+    "orientation_errors": 0,
+    "connected_components": 1,
+    "euler_characteristic": 2
+  },
+  "native_shape_state_evidence": {
+    "1": {
+      "max_native_shape_vertex_error_m": 3.941289052874536e-09,
+      "native_key_value": 0.0,
+      "active_non_basis_shapes": 0,
+      "vertex_count": 34265
+    },
+    "85": {
+      "max_native_shape_vertex_error_m": 6.038742093525018e-08,
+      "native_key_value": 1.0,
+      "active_non_basis_shapes": 1,
+      "vertex_count": 34265
+    },
+    "180": {
+      "max_native_shape_vertex_error_m": 2.4395038241135654e-07,
+      "native_key_value": 1.0,
+      "active_non_basis_shapes": 1,
+      "vertex_count": 34265
+    },
+    "365": {
+      "max_native_shape_vertex_error_m": 2.560914835406832e-07,
+      "native_key_value": 1.0,
+      "active_non_basis_shapes": 1,
+      "vertex_count": 34265
+    },
+    "720": {
+      "max_native_shape_vertex_error_m": 2.604903067066442e-07,
+      "native_key_value": 1.0,
+      "active_non_basis_shapes": 1,
+      "vertex_count": 34265
+    }
+  },
+  "native_evaluated_welded_skin": {
+    "vertices": 137946,
+    "faces": 137944,
+    "edges": 275888,
+    "boundary_edges": 0,
+    "connected_components": 1,
+    "lowest_visible_wood_z_m": -0.24003738164901733
+  },
+  "native_opening_surface_evidence": {
+    "359": {
+      "actual_modifier_open_fraction": 0.1658399999141693,
+      "evaluated_shape_error_m": 0.0,
+      "authored_corolla_vertex_differences": 13300,
+      "actual_geometry_vertex_count": 23826
+    },
+    "389": {
+      "actual_modifier_open_fraction": 1.0,
+      "evaluated_shape_error_m": 0.0,
+      "authored_corolla_vertex_differences": 13300,
+      "actual_geometry_vertex_count": 23826
+    }
+  },
+  "native_flower_count": 524,
+  "native_shoot_count": 4618,
+  "states": {
+    "1": {
+      "trunk_fraction": 0.017,
+      "trunk_radius_factor": 0.026,
+      "evergreen_cohorts": 0,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 0,
+      "resting_buds": 0,
+      "fruit": 0,
+      "visible_minor_axes": 0
+    },
+    "85": {
+      "trunk_fraction": 0.185,
+      "trunk_radius_factor": 0.15,
+      "evergreen_cohorts": 0,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 0,
+      "resting_buds": 0,
+      "fruit": 0,
+      "visible_minor_axes": 0
+    },
+    "180": {
+      "trunk_fraction": 0.6861015020482477,
+      "trunk_radius_factor": 0.5243013199817934,
+      "evergreen_cohorts": 10,
+      "pioneer_leaves": 204,
+      "open_corolla_instances": 0,
+      "resting_buds": 0,
+      "fruit": 0,
+      "visible_minor_axes": 344
+    },
+    "365": {
+      "trunk_fraction": 1.0,
+      "trunk_radius_factor": 0.965,
+      "evergreen_cohorts": 2971,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 106,
+      "resting_buds": 458,
+      "fruit": 0,
+      "visible_minor_axes": 3330
+    },
+    "407": {
+      "trunk_fraction": 1.0,
+      "trunk_radius_factor": 0.9663537877293517,
+      "evergreen_cohorts": 2971,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 524,
+      "resting_buds": 0,
+      "fruit": 0,
+      "visible_minor_axes": 3330
+    },
+    "533": {
+      "trunk_fraction": 1.0,
+      "trunk_radius_factor": 0.9810964119012827,
+      "evergreen_cohorts": 2971,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 0,
+      "resting_buds": 0,
+      "fruit": 175,
+      "visible_minor_axes": 3330
+    },
+    "648": {
+      "trunk_fraction": 1.0,
+      "trunk_radius_factor": 0.9962648537764975,
+      "evergreen_cohorts": 2971,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 0,
+      "resting_buds": 524,
+      "fruit": 0,
+      "visible_minor_axes": 3330
+    },
+    "710": {
+      "trunk_fraction": 1.0,
+      "trunk_radius_factor": 0.9999182478325618,
+      "evergreen_cohorts": 2971,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 524,
+      "resting_buds": 0,
+      "fruit": 0,
+      "visible_minor_axes": 3330
+    },
+    "720": {
+      "trunk_fraction": 1.0,
+      "trunk_radius_factor": 1.0,
+      "evergreen_cohorts": 2971,
+      "pioneer_leaves": 0,
+      "open_corolla_instances": 524,
+      "resting_buds": 0,
+      "fruit": 0,
+      "visible_minor_axes": 3330
+    }
+  },
+  "camellia_winter_native_cohorts": {},
+  "camellia_winter_native_vertex_witnesses": {},
+  "v22_actual_root_terrain_contact": {
+    "1": {
+      "terminal_ring_clearance_m": -0.23715713620185852,
+      "distal_ring_max_clearance_m": -0.1439610868692398,
+      "above_ground_ring_count": 0,
+      "visible_outer_radius_m": 0.0,
+      "actual_source_root_ring_samples": 288
+    },
+    "2": {
+      "terminal_ring_clearance_m": -0.22482767701148987,
+      "distal_ring_max_clearance_m": -0.12790131568908691,
+      "above_ground_ring_count": 8,
+      "visible_outer_radius_m": 0.5134990615021362,
+      "actual_source_root_ring_samples": 288
+    },
+    "3": {
+      "terminal_ring_clearance_m": -0.19734720885753632,
+      "distal_ring_max_clearance_m": -0.14017975330352783,
+      "above_ground_ring_count": 5,
+      "visible_outer_radius_m": 0.326623362581185,
+      "actual_source_root_ring_samples": 288
+    },
+    "4": {
+      "terminal_ring_clearance_m": -0.2056787759065628,
+      "distal_ring_max_clearance_m": -0.1287287324666977,
+      "above_ground_ring_count": 0,
+      "visible_outer_radius_m": 0.0,
+      "actual_source_root_ring_samples": 288
+    },
+    "5": {
+      "terminal_ring_clearance_m": -0.23084621131420135,
+      "distal_ring_max_clearance_m": -0.1274828389286995,
+      "above_ground_ring_count": 9,
+      "visible_outer_radius_m": 0.6504892320287889,
+      "actual_source_root_ring_samples": 288
+    },
+    "6": {
+      "terminal_ring_clearance_m": -0.1941489726305008,
+      "distal_ring_max_clearance_m": -0.12549074739217758,
+      "above_ground_ring_count": 1,
+      "visible_outer_radius_m": 0.23501779135613568,
+      "actual_source_root_ring_samples": 288
+    },
+    "7": {
+      "terminal_ring_clearance_m": -0.24422460794448853,
+      "distal_ring_max_clearance_m": -0.14505691826343536,
+      "above_ground_ring_count": 0,
+      "visible_outer_radius_m": 0.0,
+      "actual_source_root_ring_samples": 288
+    }
+  },
+  "v22_actual_root_contact_grid_nodes": 16641,
+  "v22_native_terrain_max_source_error_m": 9.710649399572714e-07,
+  "v22_native_bark_evidence": {
+    "rho_bark": {
+      "actual_native_bark_age_samples": {
+        "1": 0.05999999865889549,
+        "85": 0.18000000715255737,
+        "180": 0.5199999809265137,
+        "258": 0.7900000214576721,
+        "365": 0.9700000286102295,
+        "720": 1.0
+      },
+      "material_model": "Reddish gray-brown small shallow flaky plates and age progression"
+    },
+    "cam_bark": {
+      "actual_native_bark_age_samples": {
+        "1": 0.05999999865889549,
+        "85": 0.18000000715255737,
+        "180": 0.5199999809265137,
+        "258": 0.7900000214576721,
+        "365": 0.9700000286102295,
+        "720": 1.0
+      },
+      "material_model": "Gray-brown smooth mottling, subdued lenticel grain and age progression"
+    }
+  },
+  "v23_native_litter_shells": 251,
+  "v23_min_native_midrib_ground_contact_samples_per_leaf": 5,
+  "v23_native_curved_local_grass_blades": 228,
+  "v24_native_juvenile_persistence": {
+    "scope": "Actual native juvenile wood, real individual source mesh & pivot tracks, staggered visibility handoff, two real evaluated poses and each fallen native actual soil contact. No rendered or app claim.",
+    "persistent_lower_wood_count": 6,
+    "native_attached_leaf_count": 135,
+    "native_fallen_leaf_count": 135,
+    "sites": [
+      {
+        "site_index": 2286,
+        "source_birth": 33,
+        "native_wood_retained_at_frame720": true,
+        "actual_individual_leaf_count": 26,
+        "source_variant": 7
+      },
+      {
+        "site_index": 2287,
+        "source_birth": 53,
+        "native_wood_retained_at_frame720": true,
+        "actual_individual_leaf_count": 25,
+        "source_variant": 1
+      },
+      {
+        "site_index": 2288,
+        "source_birth": 61,
+        "native_wood_retained_at_frame720": true,
+        "actual_individual_leaf_count": 25,
+        "source_variant": 3
+      },
+      {
+        "site_index": 2289,
+        "source_birth": 71,
+        "native_wood_retained_at_frame720": true,
+        "actual_individual_leaf_count": 19,
+        "source_variant": 4
+      },
+      {
+        "site_index": 2290,
+        "source_birth": 93,
+        "native_wood_retained_at_frame720": true,
+        "actual_individual_leaf_count": 21,
+        "source_variant": 6
+      },
+      {
+        "site_index": 2291,
+        "source_birth": 104,
+        "native_wood_retained_at_frame720": true,
+        "actual_individual_leaf_count": 19,
+        "source_variant": 4
+      }
+    ],
+    "actual_handoff_witnesses": [
+      {
+        "site_index": 2288,
+        "leaf_index": 24,
+        "actual_frame": 153,
+        "actual_world_translation_error_m": 6.828569911354542e-08,
+        "actual_orientation_error_rad": 0.0,
+        "attached_hidden_fallen_visible": true
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 1,
+        "actual_frame": 200,
+        "actual_world_translation_error_m": 2.1073424255447017e-08,
+        "actual_orientation_error_rad": 0.0,
+        "attached_hidden_fallen_visible": true
+      }
+    ],
+    "actual_ground_contacts": [
+      {
+        "site_index": 2286,
+        "leaf_index": 0,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 8.900836110115051e-05
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 1,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015009287744760513
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 2,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00012457184493541718
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 3,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015062466263771057
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 4,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015109684318304062
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 5,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014709820970892906
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 6,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014825724065303802
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 7,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014989636838436127
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 8,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": -0.00035464949905872345
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 9,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": -0.0001232009381055832
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 10,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001514088362455368
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 11,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": -2.111494541168213e-05
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 12,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 6.7749060690402985e-06
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 13,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": -5.178526043891907e-05
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 14,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": -0.00030370336025953293
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 15,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015062373131513596
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 16,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00010151136666536331
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 17,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 9.613670408725739e-05
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 18,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014991918578743935
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 19,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.000148894265294075
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 20,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 8.752662688493729e-05
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 21,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001496449112892151
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 22,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 6.239116191864014e-05
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 23,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015141209587454796
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 24,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015027634799480438
+      },
+      {
+        "site_index": 2286,
+        "leaf_index": 25,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": -6.006844341754913e-05
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 0,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001481901854276657
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 1,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001508546993136406
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 2,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015150010585784912
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 3,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 4.629278555512428e-05
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 4,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015130359679460526
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 5,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014936760999262333
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 6,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014797411859035492
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 7,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014943629503250122
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 8,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 1.1436641216278076e-05
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 9,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 2.9386021196842194e-05
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 10,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015115179121494293
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 11,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014949217438697815
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 12,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015059113502502441
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 13,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015202537178993225
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 14,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001508016139268875
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 15,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014912523329257965
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 16,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00010129064321517944
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 17,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 3.99220734834671e-05
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 18,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015018880367279053
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 19,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015187077224254608
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 20,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015307776629924774
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 21,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00011915154755115509
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 22,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00010476820170879364
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 23,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014900648966431618
+      },
+      {
+        "site_index": 2287,
+        "leaf_index": 24,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": -0.00017804745584726334
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 0,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001339116133749485
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 1,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001392308622598648
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 2,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00012510456144809723
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 3,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015188753604888916
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 4,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 2.899952232837677e-05
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 5,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001529306173324585
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 6,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.000151023268699646
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 7,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015200255438685417
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 8,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00013021007180213928
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 9,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001499764621257782
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 10,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001497305929660797
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 11,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 2.1908432245254517e-05
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 12,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": -0.0003751050680875778
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 13,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": -9.894371032714844e-05
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 14,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015026703476905823
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 15,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.000149410218000412
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 16,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 6.883963942527771e-05
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 17,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 7.364898920059204e-06
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 18,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": -2.3817643523216248e-05
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 19,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": -8.35023820400238e-05
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 20,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 2.3737549781799316e-05
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 21,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015163235366344452
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 22,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015020743012428284
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 23,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014950986951589584
+      },
+      {
+        "site_index": 2288,
+        "leaf_index": 24,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015112385153770447
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 0,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 4.753470420837402e-06
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 1,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014882301911711693
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 2,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": -5.311984568834305e-05
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 3,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015131523832678795
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 4,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014962395653128624
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 5,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": -1.4688819646835327e-05
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 6,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015182280912995338
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 7,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014888821169734
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 8,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": -0.0002993331290781498
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 9,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001516491174697876
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 10,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00013788300566375256
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 11,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": -3.548339009284973e-06
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 12,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001490446738898754
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 13,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014831265434622765
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 14,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015037227421998978
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 15,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00012590549886226654
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 16,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014986656606197357
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 17,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014398060739040375
+      },
+      {
+        "site_index": 2289,
+        "leaf_index": 18,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 3.726780414581299e-05
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 0,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00012594647705554962
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 1,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": -2.9141083359718323e-05
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 2,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015215110033750534
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 3,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015074852854013443
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 4,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001512458547949791
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 5,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00013189855962991714
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 6,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001506563276052475
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 7,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 3.364821895956993e-05
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 8,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014825351536273956
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 9,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001229727640748024
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 10,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 1.679360866546631e-05
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 11,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015082303434610367
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 12,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014695711433887482
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 13,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015309546142816544
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 14,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 6.522051990032196e-05
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 15,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001498684287071228
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 16,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 8.229631930589676e-05
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 17,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 3.23345884680748e-05
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 18,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001481352373957634
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 19,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 6.594671867787838e-05
+      },
+      {
+        "site_index": 2290,
+        "leaf_index": 20,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001506377011537552
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 0,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015039555728435516
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 1,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015077413991093636
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 2,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 4.9705442506819963e-05
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 3,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00013474375009536743
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 4,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015237554907798767
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 5,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014984561130404472
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 6,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014982465654611588
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 7,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00011901231482625008
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 8,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015183445066213608
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 9,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001511024311184883
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 10,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00011888076551258564
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 11,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014858227223157883
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 12,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015034247189760208
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 13,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014943629503250122
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 14,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00014916062355041504
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 15,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015002978034317493
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 16,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 3.485381603240967e-05
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 17,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.00015029148198664188
+      },
+      {
+        "site_index": 2291,
+        "leaf_index": 18,
+        "native_contact_vertices_tested": 5,
+        "minimum_actual_soil_clearance_m": 0.0001237969845533371
+      }
+    ],
+    "errors": {
+      "max_original_donor_vertex_error_m": 0.0,
+      "max_partition_native_vertex_error_m": 8.34300781934006e-09,
+      "max_native_pivot_track_error_m": 8.1915431690681e-09,
+      "max_native_wood_growth_track_error": 1.659393300545986e-08,
+      "max_handoff_source_fcurve_world_error_m": 1.210576058124894e-07,
+      "max_actual_handoff_pose_error_m": 6.828569911354542e-08,
+      "max_actual_landing_min_clearance_m": 0.00015309546142816544
+    }
+  },
+  "v241_native_surface_seated_laterals": {
+    "exact_existing_source_face_plans": 6,
+    "actual_native_cambial_support_track_max_error_m": 0.0,
+    "actual_subdivided_surface_contact_witnesses": [
+      {
+        "site_index": 2286,
+        "frame": 85,
+        "physical_inserted_depth_m": 0.001078502944437787,
+        "exterior_radial_tip_extension_m": 0.09623207850381732,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2287,
+        "frame": 85,
+        "physical_inserted_depth_m": 0.0010278761842528183,
+        "exterior_radial_tip_extension_m": 0.0853700164007023,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2288,
+        "frame": 85,
+        "physical_inserted_depth_m": 0.0008058812221514167,
+        "exterior_radial_tip_extension_m": 0.07399926158905146,
+        "actual_visible_wood_scale": 0.7818666696548462,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2289,
+        "frame": 85,
+        "physical_inserted_depth_m": 0.000639142055007369,
+        "exterior_radial_tip_extension_m": 0.034746638983051525,
+        "actual_visible_wood_scale": 0.386653333902359,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2286,
+        "frame": 180,
+        "physical_inserted_depth_m": 0.0037809651403222233,
+        "exterior_radial_tip_extension_m": 0.0916947815567255,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2287,
+        "frame": 180,
+        "physical_inserted_depth_m": 0.0036049507161806105,
+        "exterior_radial_tip_extension_m": 0.08279856346780434,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2288,
+        "frame": 180,
+        "physical_inserted_depth_m": 0.003165591107650023,
+        "exterior_radial_tip_extension_m": 0.0921643517431221,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2289,
+        "frame": 180,
+        "physical_inserted_depth_m": 0.0023524795196863124,
+        "exterior_radial_tip_extension_m": 0.08826567747746594,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2290,
+        "frame": 180,
+        "physical_inserted_depth_m": 0.003724207777850097,
+        "exterior_radial_tip_extension_m": 0.08979136776179075,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2291,
+        "frame": 180,
+        "physical_inserted_depth_m": 0.002794069307128666,
+        "exterior_radial_tip_extension_m": 0.08890902425628155,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2286,
+        "frame": 365,
+        "physical_inserted_depth_m": 0.006027010633260943,
+        "exterior_radial_tip_extension_m": 0.0907169166021049,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2287,
+        "frame": 365,
+        "physical_inserted_depth_m": 0.006031564669683576,
+        "exterior_radial_tip_extension_m": 0.08256102504674345,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2288,
+        "frame": 365,
+        "physical_inserted_depth_m": 0.0054665776883471295,
+        "exterior_radial_tip_extension_m": 0.09217497220015503,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2289,
+        "frame": 365,
+        "physical_inserted_depth_m": 0.00494769112629001,
+        "exterior_radial_tip_extension_m": 0.08774020650889724,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2290,
+        "frame": 365,
+        "physical_inserted_depth_m": 0.006318251755146775,
+        "exterior_radial_tip_extension_m": 0.0884855305776,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2291,
+        "frame": 365,
+        "physical_inserted_depth_m": 0.005204488079471048,
+        "exterior_radial_tip_extension_m": 0.08612527640070766,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2286,
+        "frame": 720,
+        "physical_inserted_depth_m": 0.00602815393358469,
+        "exterior_radial_tip_extension_m": 0.08879983518272638,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2287,
+        "frame": 720,
+        "physical_inserted_depth_m": 0.006031238295690855,
+        "exterior_radial_tip_extension_m": 0.08081701747141778,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2288,
+        "frame": 720,
+        "physical_inserted_depth_m": 0.005446617717123736,
+        "exterior_radial_tip_extension_m": 0.09019829028693493,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2289,
+        "frame": 720,
+        "physical_inserted_depth_m": 0.00494068937132397,
+        "exterior_radial_tip_extension_m": 0.08557014037796762,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2290,
+        "frame": 720,
+        "physical_inserted_depth_m": 0.006479642521298956,
+        "exterior_radial_tip_extension_m": 0.08656919281929731,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      },
+      {
+        "site_index": 2291,
+        "frame": 720,
+        "physical_inserted_depth_m": 0.005395855609094724,
+        "exterior_radial_tip_extension_m": 0.08683693199418485,
+        "actual_visible_wood_scale": 1.0,
+        "actual_native_trunk_surface_witness": true
+      }
+    ],
+    "scope": "Actual independent native shape-key support track and true stock evaluated subdivided cambial surface insertion; no image/photorealism/app claim."
+  },
+  "camera": "Main fixed root portrait",
+  "editor_native": true,
+  "scope": "Actual Blender independent read-only source topology, shape and opening state. No render, no photographic or app integration claim."
+}

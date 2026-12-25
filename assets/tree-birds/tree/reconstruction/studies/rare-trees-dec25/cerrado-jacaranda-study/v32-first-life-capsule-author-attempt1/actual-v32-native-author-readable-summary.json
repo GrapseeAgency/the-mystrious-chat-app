@@ -1,0 +1,2674 @@
+{
+  "first_displayed_reproductive_crop_revision": {
+    "actual_later_native_world_matrix_max_difference": 0.0,
+    "actual_native_capsule_pairs": 160,
+    "actual_native_capsule_witnesses": {
+      "594": {
+        "actual_before_after_world_matrix_error": 0.0,
+        "actual_later_hidden_zero_size_count": 160,
+        "actual_later_visible_native_capsule_matrices": 160
+      },
+      "774": {
+        "actual_before_after_world_matrix_error": 0.0,
+        "actual_later_hidden_zero_size_count": 160,
+        "actual_later_visible_native_capsule_matrices": 160
+      },
+      "822": {
+        "actual_before_after_world_matrix_error": 0.0,
+        "actual_later_hidden_zero_size_count": 160,
+        "actual_later_visible_native_capsule_matrices": 160
+      },
+      "pre_current_crop": {
+        "actual_original_prior_crop_actors_zero_and_hidden": 118,
+        "actual_source_frames_no_legacy_dry_memory": [
+          451,
+          510
+        ]
+      }
+    },
+    "actual_nearest_flowering_ancestor_only_sites": [
+      {
+        "capsule_axis": 740,
+        "material_station": 0.3560908,
+        "nearest_actual_flowering_ancestor_axis": 391
+      },
+      {
+        "capsule_axis": 785,
+        "material_station": 0.83,
+        "nearest_actual_flowering_ancestor_axis": 519
+      },
+      {
+        "capsule_axis": 795,
+        "material_station": 0.83,
+        "nearest_actual_flowering_ancestor_axis": 559
+      }
+    ],
+    "actual_source_capsule_site_chronology": [
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 9,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 009",
+        "existing_flowering_axis": 9,
+        "green_actor": "Growing woody capsule \u2022 axis 009",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 17,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 017",
+        "existing_flowering_axis": 17,
+        "green_actor": "Growing woody capsule \u2022 axis 017",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 442,
+        "axis": 24,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 024",
+        "existing_flowering_axis": 24,
+        "green_actor": "Growing woody capsule \u2022 axis 024",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 32,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 032",
+        "existing_flowering_axis": 32,
+        "green_actor": "Growing woody capsule \u2022 axis 032",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 464,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 33,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 033",
+        "existing_flowering_axis": 33,
+        "green_actor": "Growing woody capsule \u2022 axis 033",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 463,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 41,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 041",
+        "existing_flowering_axis": 41,
+        "green_actor": "Growing woody capsule \u2022 axis 041",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 461,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 446,
+        "axis": 48,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 048",
+        "existing_flowering_axis": 48,
+        "green_actor": "Growing woody capsule \u2022 axis 048",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 465,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 49,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 049",
+        "existing_flowering_axis": 49,
+        "green_actor": "Growing woody capsule \u2022 axis 049",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 56,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 056",
+        "existing_flowering_axis": 56,
+        "green_actor": "Growing woody capsule \u2022 axis 056",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 456,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 57,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 057",
+        "existing_flowering_axis": 57,
+        "green_actor": "Growing woody capsule \u2022 axis 057",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 464,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 64,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 064",
+        "existing_flowering_axis": 64,
+        "green_actor": "Growing woody capsule \u2022 axis 064",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 65,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 065",
+        "existing_flowering_axis": 65,
+        "green_actor": "Growing woody capsule \u2022 axis 065",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 72,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 072",
+        "existing_flowering_axis": 72,
+        "green_actor": "Growing woody capsule \u2022 axis 072",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 73,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 073",
+        "existing_flowering_axis": 73,
+        "green_actor": "Growing woody capsule \u2022 axis 073",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 80,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 080",
+        "existing_flowering_axis": 80,
+        "green_actor": "Growing woody capsule \u2022 axis 080",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 453,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 81,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 081",
+        "existing_flowering_axis": 81,
+        "green_actor": "Growing woody capsule \u2022 axis 081",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 88,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 088",
+        "existing_flowering_axis": 88,
+        "green_actor": "Growing woody capsule \u2022 axis 088",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 96,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 096",
+        "existing_flowering_axis": 96,
+        "green_actor": "Growing woody capsule \u2022 axis 096",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 97,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 097",
+        "existing_flowering_axis": 97,
+        "green_actor": "Growing woody capsule \u2022 axis 097",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 456,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 104,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 104",
+        "existing_flowering_axis": 104,
+        "green_actor": "Growing woody capsule \u2022 axis 104",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 460,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 112,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 112",
+        "existing_flowering_axis": 112,
+        "green_actor": "Growing woody capsule \u2022 axis 112",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 113,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 113",
+        "existing_flowering_axis": 113,
+        "green_actor": "Growing woody capsule \u2022 axis 113",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 458,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 120,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 120",
+        "existing_flowering_axis": 120,
+        "green_actor": "Growing woody capsule \u2022 axis 120",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 121,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 121",
+        "existing_flowering_axis": 121,
+        "green_actor": "Growing woody capsule \u2022 axis 121",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 459,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 128,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 128",
+        "existing_flowering_axis": 128,
+        "green_actor": "Growing woody capsule \u2022 axis 128",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 129,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 129",
+        "existing_flowering_axis": 129,
+        "green_actor": "Growing woody capsule \u2022 axis 129",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 464,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 136,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 136",
+        "existing_flowering_axis": 136,
+        "green_actor": "Growing woody capsule \u2022 axis 136",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 456,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 144,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 144",
+        "existing_flowering_axis": 144,
+        "green_actor": "Growing woody capsule \u2022 axis 144",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 145,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 145",
+        "existing_flowering_axis": 145,
+        "green_actor": "Growing woody capsule \u2022 axis 145",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 456,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 152,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 152",
+        "existing_flowering_axis": 152,
+        "green_actor": "Growing woody capsule \u2022 axis 152",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 153,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 153",
+        "existing_flowering_axis": 153,
+        "green_actor": "Growing woody capsule \u2022 axis 153",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 464,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 161,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 161",
+        "existing_flowering_axis": 161,
+        "green_actor": "Growing woody capsule \u2022 axis 161",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 458,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 168,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 168",
+        "existing_flowering_axis": 168,
+        "green_actor": "Growing woody capsule \u2022 axis 168",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 466,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 169,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 169",
+        "existing_flowering_axis": 169,
+        "green_actor": "Growing woody capsule \u2022 axis 169",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 459,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 176,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 176",
+        "existing_flowering_axis": 176,
+        "green_actor": "Growing woody capsule \u2022 axis 176",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 177,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 177",
+        "existing_flowering_axis": 177,
+        "green_actor": "Growing woody capsule \u2022 axis 177",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 457,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 184,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 184",
+        "existing_flowering_axis": 184,
+        "green_actor": "Growing woody capsule \u2022 axis 184",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 185,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 185",
+        "existing_flowering_axis": 185,
+        "green_actor": "Growing woody capsule \u2022 axis 185",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 192,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 192",
+        "existing_flowering_axis": 192,
+        "green_actor": "Growing woody capsule \u2022 axis 192",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 193,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 193",
+        "existing_flowering_axis": 193,
+        "green_actor": "Growing woody capsule \u2022 axis 193",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 465,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 201,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 201",
+        "existing_flowering_axis": 201,
+        "green_actor": "Growing woody capsule \u2022 axis 201",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 464,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 208,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 208",
+        "existing_flowering_axis": 208,
+        "green_actor": "Growing woody capsule \u2022 axis 208",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 209,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 209",
+        "existing_flowering_axis": 209,
+        "green_actor": "Growing woody capsule \u2022 axis 209",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 475,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 216,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 216",
+        "existing_flowering_axis": 216,
+        "green_actor": "Growing woody capsule \u2022 axis 216",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 217,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 217",
+        "existing_flowering_axis": 217,
+        "green_actor": "Growing woody capsule \u2022 axis 217",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 224,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 224",
+        "existing_flowering_axis": 224,
+        "green_actor": "Growing woody capsule \u2022 axis 224",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 457,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 225,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 225",
+        "existing_flowering_axis": 225,
+        "green_actor": "Growing woody capsule \u2022 axis 225",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 459,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 232,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 232",
+        "existing_flowering_axis": 232,
+        "green_actor": "Growing woody capsule \u2022 axis 232",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 463,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 233,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 233",
+        "existing_flowering_axis": 233,
+        "green_actor": "Growing woody capsule \u2022 axis 233",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 460,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 240,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 240",
+        "existing_flowering_axis": 240,
+        "green_actor": "Growing woody capsule \u2022 axis 240",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 457,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 241,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 241",
+        "existing_flowering_axis": 241,
+        "green_actor": "Growing woody capsule \u2022 axis 241",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 248,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 248",
+        "existing_flowering_axis": 248,
+        "green_actor": "Growing woody capsule \u2022 axis 248",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 249,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 249",
+        "existing_flowering_axis": 249,
+        "green_actor": "Growing woody capsule \u2022 axis 249",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 257,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 257",
+        "existing_flowering_axis": 257,
+        "green_actor": "Growing woody capsule \u2022 axis 257",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 469,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 264,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 264",
+        "existing_flowering_axis": 264,
+        "green_actor": "Growing woody capsule \u2022 axis 264",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 463,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 265,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 265",
+        "existing_flowering_axis": 265,
+        "green_actor": "Growing woody capsule \u2022 axis 265",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 272,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 272",
+        "existing_flowering_axis": 272,
+        "green_actor": "Growing woody capsule \u2022 axis 272",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 281,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 281",
+        "existing_flowering_axis": 281,
+        "green_actor": "Growing woody capsule \u2022 axis 281",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 466,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 289,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 289",
+        "existing_flowering_axis": 289,
+        "green_actor": "Growing woody capsule \u2022 axis 289",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 466,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 297,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 297",
+        "existing_flowering_axis": 297,
+        "green_actor": "Growing woody capsule \u2022 axis 297",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 463,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 304,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 304",
+        "existing_flowering_axis": 304,
+        "green_actor": "Growing woody capsule \u2022 axis 304",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 464,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 305,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 305",
+        "existing_flowering_axis": 305,
+        "green_actor": "Growing woody capsule \u2022 axis 305",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 461,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 313,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 313",
+        "existing_flowering_axis": 313,
+        "green_actor": "Growing woody capsule \u2022 axis 313",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 457,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 320,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 320",
+        "existing_flowering_axis": 320,
+        "green_actor": "Growing woody capsule \u2022 axis 320",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 458,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 321,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 321",
+        "existing_flowering_axis": 321,
+        "green_actor": "Growing woody capsule \u2022 axis 321",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 468,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 328,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 328",
+        "existing_flowering_axis": 328,
+        "green_actor": "Growing woody capsule \u2022 axis 328",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 428,
+        "axis": 329,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 329",
+        "existing_flowering_axis": 329,
+        "green_actor": "Growing woody capsule \u2022 axis 329",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 463,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 336,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 336",
+        "existing_flowering_axis": 336,
+        "green_actor": "Growing woody capsule \u2022 axis 336",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 465,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 337,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 337",
+        "existing_flowering_axis": 337,
+        "green_actor": "Growing woody capsule \u2022 axis 337",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 471,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 344,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 344",
+        "existing_flowering_axis": 344,
+        "green_actor": "Growing woody capsule \u2022 axis 344",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 457,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 352,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 352",
+        "existing_flowering_axis": 352,
+        "green_actor": "Growing woody capsule \u2022 axis 352",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 459,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 353,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 353",
+        "existing_flowering_axis": 353,
+        "green_actor": "Growing woody capsule \u2022 axis 353",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 464,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 361,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 361",
+        "existing_flowering_axis": 361,
+        "green_actor": "Growing woody capsule \u2022 axis 361",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 467,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 368,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 368",
+        "existing_flowering_axis": 368,
+        "green_actor": "Growing woody capsule \u2022 axis 368",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 456,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 376,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 376",
+        "existing_flowering_axis": 376,
+        "green_actor": "Growing woody capsule \u2022 axis 376",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 476,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 377,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 377",
+        "existing_flowering_axis": 377,
+        "green_actor": "Growing woody capsule \u2022 axis 377",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 468,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 384,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 384",
+        "existing_flowering_axis": 384,
+        "green_actor": "Growing woody capsule \u2022 axis 384",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 385,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 385",
+        "existing_flowering_axis": 385,
+        "green_actor": "Growing woody capsule \u2022 axis 385",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 392,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 392",
+        "existing_flowering_axis": 392,
+        "green_actor": "Growing woody capsule \u2022 axis 392",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 400,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 400",
+        "existing_flowering_axis": 400,
+        "green_actor": "Growing woody capsule \u2022 axis 400",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 459,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 401,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 401",
+        "existing_flowering_axis": 401,
+        "green_actor": "Growing woody capsule \u2022 axis 401",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 408,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 408",
+        "existing_flowering_axis": 408,
+        "green_actor": "Growing woody capsule \u2022 axis 408",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 463,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 409,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 409",
+        "existing_flowering_axis": 409,
+        "green_actor": "Growing woody capsule \u2022 axis 409",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 477,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 416,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 416",
+        "existing_flowering_axis": 416,
+        "green_actor": "Growing woody capsule \u2022 axis 416",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 460,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 417,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 417",
+        "existing_flowering_axis": 417,
+        "green_actor": "Growing woody capsule \u2022 axis 417",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 464,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 424,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 424",
+        "existing_flowering_axis": 424,
+        "green_actor": "Growing woody capsule \u2022 axis 424",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 460,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 425,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 425",
+        "existing_flowering_axis": 425,
+        "green_actor": "Growing woody capsule \u2022 axis 425",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 432,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 432",
+        "existing_flowering_axis": 432,
+        "green_actor": "Growing woody capsule \u2022 axis 432",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 433,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 433",
+        "existing_flowering_axis": 433,
+        "green_actor": "Growing woody capsule \u2022 axis 433",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 463,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 441,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 441",
+        "existing_flowering_axis": 441,
+        "green_actor": "Growing woody capsule \u2022 axis 441",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 448,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 448",
+        "existing_flowering_axis": 448,
+        "green_actor": "Growing woody capsule \u2022 axis 448",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 463,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 449,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 449",
+        "existing_flowering_axis": 449,
+        "green_actor": "Growing woody capsule \u2022 axis 449",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 456,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 456",
+        "existing_flowering_axis": 456,
+        "green_actor": "Growing woody capsule \u2022 axis 456",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 457,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 457",
+        "existing_flowering_axis": 457,
+        "green_actor": "Growing woody capsule \u2022 axis 457",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 463,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 464,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 464",
+        "existing_flowering_axis": 464,
+        "green_actor": "Growing woody capsule \u2022 axis 464",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 465,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 465",
+        "existing_flowering_axis": 465,
+        "green_actor": "Growing woody capsule \u2022 axis 465",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 465,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 472,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 472",
+        "existing_flowering_axis": 472,
+        "green_actor": "Growing woody capsule \u2022 axis 472",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 473,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 473",
+        "existing_flowering_axis": 473,
+        "green_actor": "Growing woody capsule \u2022 axis 473",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 457,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 480,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 480",
+        "existing_flowering_axis": 480,
+        "green_actor": "Growing woody capsule \u2022 axis 480",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 457,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 481,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 481",
+        "existing_flowering_axis": 481,
+        "green_actor": "Growing woody capsule \u2022 axis 481",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 457,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 489,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 489",
+        "existing_flowering_axis": 489,
+        "green_actor": "Growing woody capsule \u2022 axis 489",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 462,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 496,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 496",
+        "existing_flowering_axis": 496,
+        "green_actor": "Growing woody capsule \u2022 axis 496",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 456,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 505,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 505",
+        "existing_flowering_axis": 505,
+        "green_actor": "Growing woody capsule \u2022 axis 505",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 460,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 512,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 512",
+        "existing_flowering_axis": 512,
+        "green_actor": "Growing woody capsule \u2022 axis 512",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 462,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 520,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 520",
+        "existing_flowering_axis": 520,
+        "green_actor": "Growing woody capsule \u2022 axis 520",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 521,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 521",
+        "existing_flowering_axis": 521,
+        "green_actor": "Growing woody capsule \u2022 axis 521",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 528,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 528",
+        "existing_flowering_axis": 528,
+        "green_actor": "Growing woody capsule \u2022 axis 528",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 529,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 529",
+        "existing_flowering_axis": 529,
+        "green_actor": "Growing woody capsule \u2022 axis 529",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 462,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 536,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 536",
+        "existing_flowering_axis": 536,
+        "green_actor": "Growing woody capsule \u2022 axis 536",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 537,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 537",
+        "existing_flowering_axis": 537,
+        "green_actor": "Growing woody capsule \u2022 axis 537",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 459,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 545,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 545",
+        "existing_flowering_axis": 545,
+        "green_actor": "Growing woody capsule \u2022 axis 545",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 461,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 552,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 552",
+        "existing_flowering_axis": 552,
+        "green_actor": "Growing woody capsule \u2022 axis 552",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 463,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 553,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 553",
+        "existing_flowering_axis": 553,
+        "green_actor": "Growing woody capsule \u2022 axis 553",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 466,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 560,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 560",
+        "existing_flowering_axis": 560,
+        "green_actor": "Growing woody capsule \u2022 axis 560",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 456,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 568,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 568",
+        "existing_flowering_axis": 568,
+        "green_actor": "Growing woody capsule \u2022 axis 568",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 456,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 569,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 569",
+        "existing_flowering_axis": 569,
+        "green_actor": "Growing woody capsule \u2022 axis 569",
+        "material_station": 0.963,
+        "meaningful_existing_flower_first_live_frame": 471,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          534
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 576,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 576",
+        "existing_flowering_axis": 576,
+        "green_actor": "Growing woody capsule \u2022 axis 576",
+        "material_station": 0.823,
+        "meaningful_existing_flower_first_live_frame": 461,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 426,
+        "axis": 577,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Dry retained woody capsule \u2022 axis 577",
+        "existing_flowering_axis": 577,
+        "green_actor": "Growing woody capsule \u2022 axis 577",
+        "material_station": 0.893,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": [
+          451,
+          522
+        ]
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 595,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 595",
+        "existing_flowering_axis": 595,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 595",
+        "material_station": 0.33914125,
+        "meaningful_existing_flower_first_live_frame": 459,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 600,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 600",
+        "existing_flowering_axis": 600,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 600",
+        "material_station": 0.2803578,
+        "meaningful_existing_flower_first_live_frame": 463,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 667,
+        "axis": 605,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 605",
+        "existing_flowering_axis": 605,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 605",
+        "material_station": 0.61916356,
+        "meaningful_existing_flower_first_live_frame": 460,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 610,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 610",
+        "existing_flowering_axis": 610,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 610",
+        "material_station": 0.34232117,
+        "meaningful_existing_flower_first_live_frame": 456,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 615,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 615",
+        "existing_flowering_axis": 615,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 615",
+        "material_station": 0.75119997,
+        "meaningful_existing_flower_first_live_frame": 459,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 667,
+        "axis": 620,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 620",
+        "existing_flowering_axis": 620,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 620",
+        "material_station": 0.7609372,
+        "meaningful_existing_flower_first_live_frame": 458,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 625,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 625",
+        "existing_flowering_axis": 625,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 625",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 458,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 630,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 630",
+        "existing_flowering_axis": 630,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 630",
+        "material_station": 0.29863954,
+        "meaningful_existing_flower_first_live_frame": 456,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 635,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 635",
+        "existing_flowering_axis": 635,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 635",
+        "material_station": 0.45387348,
+        "meaningful_existing_flower_first_live_frame": 462,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 667,
+        "axis": 640,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 640",
+        "existing_flowering_axis": 640,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 640",
+        "material_station": 0.74663766,
+        "meaningful_existing_flower_first_live_frame": 458,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 667,
+        "axis": 645,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 645",
+        "existing_flowering_axis": 645,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 645",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 667,
+        "axis": 650,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 650",
+        "existing_flowering_axis": 650,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 650",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 655,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 655",
+        "existing_flowering_axis": 655,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 655",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 461,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 660,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 660",
+        "existing_flowering_axis": 660,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 660",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 667,
+        "axis": 665,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 665",
+        "existing_flowering_axis": 665,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 665",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 465,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 670,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 670",
+        "existing_flowering_axis": 670,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 670",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 456,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 675,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 675",
+        "existing_flowering_axis": 675,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 675",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 460,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 667,
+        "axis": 680,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 680",
+        "existing_flowering_axis": 680,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 680",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 460,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 685,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 685",
+        "existing_flowering_axis": 685,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 685",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 467,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 667,
+        "axis": 690,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 690",
+        "existing_flowering_axis": 690,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 690",
+        "material_station": 0.80839374,
+        "meaningful_existing_flower_first_live_frame": 461,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 695,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 695",
+        "existing_flowering_axis": 695,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 695",
+        "material_station": 0.26793364,
+        "meaningful_existing_flower_first_live_frame": 456,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 700,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 700",
+        "existing_flowering_axis": 700,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 700",
+        "material_station": 0.65263216,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 667,
+        "axis": 705,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 705",
+        "existing_flowering_axis": 705,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 705",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 667,
+        "axis": 710,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 710",
+        "existing_flowering_axis": 710,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 710",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 460,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 715,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 715",
+        "existing_flowering_axis": 715,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 715",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 458,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 667,
+        "axis": 720,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 720",
+        "existing_flowering_axis": 720,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 720",
+        "material_station": 0.7219799,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 725,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 725",
+        "existing_flowering_axis": 725,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 725",
+        "material_station": 0.69573136,
+        "meaningful_existing_flower_first_live_frame": 458,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 730,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 730",
+        "existing_flowering_axis": 730,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 730",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 463,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 735,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 735",
+        "existing_flowering_axis": 735,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 735",
+        "material_station": 0.37537829,
+        "meaningful_existing_flower_first_live_frame": 465,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 667,
+        "axis": 740,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": false,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 740",
+        "existing_flowering_axis": 391,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 740",
+        "material_station": 0.3560908,
+        "meaningful_existing_flower_first_live_frame": 463,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 745,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 745",
+        "existing_flowering_axis": 745,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 745",
+        "material_station": 0.47400118,
+        "meaningful_existing_flower_first_live_frame": 463,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 750,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 750",
+        "existing_flowering_axis": 750,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 750",
+        "material_station": 0.59429281,
+        "meaningful_existing_flower_first_live_frame": 462,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 755,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 755",
+        "existing_flowering_axis": 755,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 755",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 460,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 760,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 760",
+        "existing_flowering_axis": 760,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 760",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 465,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 765,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 765",
+        "existing_flowering_axis": 765,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 765",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 667,
+        "axis": 770,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 770",
+        "existing_flowering_axis": 770,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 770",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 455,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 775,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 775",
+        "existing_flowering_axis": 775,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 775",
+        "material_station": 0.78680987,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 667,
+        "axis": 780,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 780",
+        "existing_flowering_axis": 780,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 780",
+        "material_station": 0.81618114,
+        "meaningful_existing_flower_first_live_frame": 464,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 785,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": false,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 785",
+        "existing_flowering_axis": 519,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 785",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 454,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 559,
+        "actual_prior_dry_first_live_frame": 679,
+        "axis": 790,
+        "candidate_later_dry_first_positive_source_key": 690,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 790",
+        "existing_flowering_axis": 790,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 790",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 464,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 667,
+        "axis": 795,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": false,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 795",
+        "existing_flowering_axis": 559,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 795",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 459,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      },
+      {
+        "actual_green_first_live_frame": 547,
+        "actual_prior_dry_first_live_frame": 667,
+        "axis": 800,
+        "candidate_later_dry_first_positive_source_key": 678,
+        "direct_bearing_axis_has_real_flower": true,
+        "dry_actor": "Jacaranda V2 \u2022 retained dry woody capsule 800",
+        "existing_flowering_axis": 800,
+        "green_actor": "Jacaranda V2 \u2022 developing woody capsule 800",
+        "material_station": 0.83,
+        "meaningful_existing_flower_first_live_frame": 457,
+        "removed_previous_unshown_crop_nonzero_keys": []
+      }
+    ],
+    "all_existing_green_actor_actions_and_meshes_unchanged": true,
+    "all_existing_later_dry_runs_exact": true,
+    "all_existing_scene_actor_names_and_parent_bindings_preserved": true,
+    "all_native_flower_actor_actions_meshes_and_parents_unchanged": true,
+    "direct_bearing_axis_has_real_prior_flower_count": 157,
+    "exact_supported_predecessor_author_sha256": "f3db85a35eed432a3cafd66c814d1d17f86523b0de605353dc1c795f77b42e8e",
+    "exact_supported_predecessor_master_sha256": "1bcf2534e417d1e4ac2075964548362deed63402fd801a970e63cfb85b8d91eb",
+    "exact_supported_predecessor_neutral_proof_sha256": "3881a3e0282bfc99b2eb2abfabc853c3d64e3e01091851c735f5959c64f2aafb",
+    "old_source_camera_and_clock_unchanged": true,
+    "original_prior_unshown_dry_crop_actors_zeroed": 118,
+    "revision": "Provisional Jacaranda V3.2 first displayed reproductive crop chronology (bounded exact native gate scan)",
+    "scope": "First depicted life does not carry unshown previous-year dry capsules. Existing actual source capsule geometry and current green-to-dry trajectories preserved; 118 old prior-cycle runs gated from real zero size. Nearest flowering-ancestor evidence at three sites is not direct same-node flower or pollen-transfer proof. Provisional taxon only. Independent native readback and real reproductive visual/motion evidence remain required.",
+    "source_gate_sampling": "Actual native CONSTANT FCurve knot byte equality and exact integer date step evaluation, selected native actual poses directly checked."
+  },
+  "full_actual_author_receipt_local_only": {
+    "bytes": 1806730,
+    "full_actual_original_receipt_not_claimed_remote": true,
+    "sha256": "5b69a6c440b57d015897ec11518b4718c798f8bf2fc5799ddc3141cb6e25678b"
+  },
+  "master": "cerrado-jacaranda-native-v32-first-life-capsules.blend",
+  "nbytes": 65319769,
+  "physical_pose_frames": [
+    1,
+    15,
+    30,
+    48,
+    70,
+    90,
+    108,
+    132,
+    154,
+    175,
+    198,
+    220,
+    245,
+    270,
+    290,
+    315,
+    338,
+    362,
+    380,
+    401,
+    425,
+    451,
+    462,
+    474,
+    486,
+    498,
+    510,
+    522,
+    534,
+    546,
+    558,
+    570,
+    582,
+    594,
+    606,
+    618,
+    630,
+    642,
+    654,
+    666,
+    678,
+    690,
+    702,
+    714,
+    726,
+    738,
+    750,
+    762,
+    774,
+    786,
+    798,
+    810,
+    822,
+    834,
+    840
+  ],
+  "seed": 184107,
+  "sha256": "f3a86df2129fc18ffa45463e61b7c95bf28f3c7fdf7c76ab6f956aba8a9fea7d",
+  "species": "Jacaranda cuspidifolia Mart.",
+  "status": "Provisional visual interpretation only. User's reference explicitly asks species verification; photograph has no diagnostic close anatomy. Not claimed as identification of the pictured accession. Do not substitute Jacaranda mimosifolia or Fabaceae called jacaranda-do-cerrado. V2 corrective provisional Cerrado dry-season living crown. V3 Provisional rooted cambial crown and gradual dry tropical phenology V3.1 Provisional Jacaranda supported juvenile emergence and dependency-graph-correct native audit V3.2 first displayed reproductive chronology",
+  "summary": {
+    "native_flowering_cohorts": 2644,
+    "native_persistent_and_green_fruit_actors": 320,
+    "owned_wood_axis_count": 802,
+    "real_compound_leaf_count": 6128
+  },
+  "supported_juvenile_emergence_revision": {
+    "actual_adult_float32_exact_matrix_rows": 29682,
+    "actual_adult_matrix_rows_matched": 29682,
+    "actual_adult_native_action_and_depsgraph_witnesses": {
+      "474": {
+        "after": {
+          "forced_hidden_native_matrices": 4,
+          "hidden_zero_scale_authored_native_matrices": 247,
+          "max_forced_hidden_depsgraph_to_native_action_error": 0.0,
+          "max_visible_depsgraph_to_native_action_error": 0.0,
+          "visible_native_matrices": 9647
+        },
+        "before": {
+          "forced_hidden_native_matrices": 4,
+          "hidden_zero_scale_authored_native_matrices": 247,
+          "max_forced_hidden_depsgraph_to_native_action_error": 0.0,
+          "max_visible_depsgraph_to_native_action_error": 0.0,
+          "visible_native_matrices": 9647
+        },
+        "matched_all_native_action_world_rows": 9894,
+        "matched_forced_hidden_native_rows": 4,
+        "matched_visible_native_rows": 9647
+      },
+      "510": {
+        "after": {
+          "forced_hidden_native_matrices": 4,
+          "hidden_zero_scale_authored_native_matrices": 247,
+          "max_forced_hidden_depsgraph_to_native_action_error": 0.0,
+          "max_visible_depsgraph_to_native_action_error": 0.0,
+          "visible_native_matrices": 9647
+        },
+        "before": {
+          "forced_hidden_native_matrices": 4,
+          "hidden_zero_scale_authored_native_matrices": 247,
+          "max_forced_hidden_depsgraph_to_native_action_error": 0.0,
+          "max_visible_depsgraph_to_native_action_error": 0.0,
+          "visible_native_matrices": 9647
+        },
+        "matched_all_native_action_world_rows": 9894,
+        "matched_forced_hidden_native_rows": 4,
+        "matched_visible_native_rows": 9647
+      },
+      "774": {
+        "after": {
+          "forced_hidden_native_matrices": 6,
+          "hidden_zero_scale_authored_native_matrices": 5163,
+          "max_forced_hidden_depsgraph_to_native_action_error": 0.0,
+          "max_visible_depsgraph_to_native_action_error": 0.0,
+          "visible_native_matrices": 4731
+        },
+        "before": {
+          "forced_hidden_native_matrices": 6,
+          "hidden_zero_scale_authored_native_matrices": 5163,
+          "max_forced_hidden_depsgraph_to_native_action_error": 0.0,
+          "max_visible_depsgraph_to_native_action_error": 0.0,
+          "visible_native_matrices": 4731
+        },
+        "matched_all_native_action_world_rows": 9894,
+        "matched_forced_hidden_native_rows": 6,
+        "matched_visible_native_rows": 4731
+      }
+    },
+    "actual_juvenile_native_witnesses": {
+      "30": {
+        "actual_nonzero_organ_occurrences": 5,
+        "actual_visible_wood_axes_checked": 6,
+        "actual_world_organ_seat_residual_m": 2.848646439226105e-08,
+        "actual_world_parent_gap_m": 0.0
+      },
+      "350": {
+        "actual_nonzero_organ_occurrences": 252,
+        "actual_visible_wood_axes_checked": 185,
+        "actual_world_organ_seat_residual_m": 5.84797886765713e-07,
+        "actual_world_parent_gap_m": 0.0
+      },
+      "421": {
+        "actual_nonzero_organ_occurrences": 4209,
+        "actual_visible_wood_axes_checked": 727,
+        "actual_world_organ_seat_residual_m": 7.490050629092845e-07,
+        "actual_world_parent_gap_m": 0.0
+      }
+    },
+    "actual_organ_native_parent_bindings": 9092,
+    "actual_premature_organ_visibility_gate_corrections": 1355,
+    "all_existing_native_absolute_wood_key_payloads_byte_identical_count": 31427,
+    "all_existing_scene_mesh_actor_identities_retained": true,
+    "all_existing_scene_object_names_preserved": true,
+    "delayed_actual_birth_frames_count": 40,
+    "exact_prior_v3_author_sha256": "965c6144f57c91de20395476b50e6e3a07f470dcbe6ba601ec972a36c0ca1220",
+    "exact_prior_v3_keys_reopen_sha256": "a74fe73854e3dbe470a8a0e1bdf0d6930a952d50b08dcb09a3fbd72d935d93e6",
+    "exact_prior_v3_master_sha256": "ffccd2e16132754516d596684e26619b93ca3931b4434980eb7c567f0c10255f",
+    "exact_pure_precompute_receipt_sha256": "35bb3618ff67414ee7f360b8ef86c33091c00d2e18e4c8d7bcc401a98e860d7b",
+    "exact_transform_archive_sha256": "92b3945a8f82474f5187d6588b6fa3a02508ec5be76fea6227a98fa5aace019b",
+    "maximum_actual_adult_forced_hidden_depsgraph_matrix_difference": 0.0,
+    "maximum_actual_adult_visible_depsgraph_matrix_difference": 0.0,
+    "maximum_actual_adult_world_matrix_difference": 0.0,
+    "native_actual_support_binding_corrections": 795,
+    "native_actual_wood_action_knots": 84161,
+    "original_all_organ_local_meshes_and_nonvisibility_actions_preserved": true,
+    "original_camera_native_action_sha256": "b453ee755c3f10fee1b7e2466aeb6d9c606587a8d092da0f00fe2faf05ce4f6b",
+    "revision": "V3.1 Provisional Jacaranda supported juvenile emergence and dependency-graph-correct native audit",
+    "scope": "Additive native scene author with same absolute wood geometry, updated early native object transforms and real organ parent relationships, same exact actual pure V3.1 proposal. All adult authored native action matrices and visibility compared at correct source dates, visible actual depsgraph matrices and forced hidden sentinel actual native matrices compared unchanged at original strict threshold. No source rebuild or mature clock alteration. Separate independent guarded reopen, full native motion/art visual evidence and new exact render-parent adapter review are required.",
+    "species_specific_exact_mature_handoff_frame": 474
+  }
+}

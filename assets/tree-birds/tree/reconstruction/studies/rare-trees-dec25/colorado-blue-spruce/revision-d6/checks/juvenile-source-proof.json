@@ -1,0 +1,100 @@
+{
+  "actual_D51_held_root_young_receipt_sha256": "aaf39a2e9f2e8a67dc00ff5b70833162fdcd7d01dcb129ac3aacbf788cdbbf1f",
+  "actual_old_3110_axis_source_rows_exact": true,
+  "actual_old_5488_linked_distal_sites_unchanged": true,
+  "actual_old_root_and_terrain_geometry_exact": true,
+  "additional_corrected_direct_needle_sites": 395,
+  "all_original_later_direct_organs_rng_path_preserved": true,
+  "expected_native_stored_organ_seats": 67981,
+  "juvenile_actual_source_proof": {
+    "actual_2p8y_basal_radius_source_m": 0.023151666940394406,
+    "local_living_seat_states": [
+      {
+        "age_years": 0.85,
+        "longest_opened_needle_m": 0.026254922360546974,
+        "source_active_direct_single_needles": 30,
+        "visible_opening_count": 30
+      },
+      {
+        "age_years": 2.8,
+        "longest_opened_needle_m": 0.026254922360546974,
+        "source_active_direct_single_needles": 166,
+        "visible_opening_count": 166
+      },
+      {
+        "age_years": 6.2,
+        "longest_opened_needle_m": 0.02628021272825759,
+        "source_active_direct_single_needles": 630,
+        "visible_opening_count": 589
+      },
+      {
+        "age_years": 13.2,
+        "longest_opened_needle_m": 0.026490058133071388,
+        "source_active_direct_single_needles": 63,
+        "visible_opening_count": 63
+      },
+      {
+        "age_years": 23.2,
+        "longest_opened_needle_m": 0.0,
+        "source_active_direct_single_needles": 0,
+        "visible_opening_count": 0
+      },
+      {
+        "age_years": 34.2,
+        "longest_opened_needle_m": 0.0,
+        "source_active_direct_single_needles": 0,
+        "visible_opening_count": 0
+      }
+    ],
+    "new_foliage_is_local_stem_growth_not_adult_padded_sprays": true,
+    "normal_single_needle_length_range_m": [
+      0.012406407668278127,
+      0.026490058133071388
+    ],
+    "old_juvenile_leader_station_radial_m": 0.0022080000000000003,
+    "same_adult_linked_sprays": 5488,
+    "scope": "Pure D6 juvenile direct foliage site correction; same exact D5.1 old wood/crown source. Native and optical checks separately required.",
+    "selected_existing_axes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      39,
+      67,
+      95,
+      124,
+      152,
+      180,
+      208,
+      238,
+      265,
+      293,
+      323,
+      353,
+      381,
+      408,
+      438,
+      466,
+      494,
+      523,
+      551,
+      579,
+      609,
+      636,
+      664
+    ],
+    "source_new_actual_single_needle_sites": 744,
+    "source_sites_sha256": "69530a8f5e44fcb30b957c9246d23e3eee559a5b0a6910e78141fc37cb84bff4"
+  },
+  "new_selected_direct_count": 744,
+  "old_native_stored_organ_seats": 67586,
+  "old_selected_direct_count": 349,
+  "original_reproductive_objects_unchanged": 128,
+  "parent_source_manifest": "1cd4c25d6c8cf7fdd99fdf70427718d3a7e206ff1e06cdcdce9defea65916e98",
+  "scope": "D6 source-only actual juvenile surface seat and early single needle plan; no native or optical acceptance yet.",
+  "source_biology": "Single scattered stiff 4-angled needles and woody peg attachment, first-year soft new needles, small real terminal vegetative scale buds; local 4.7\u20138.1year retention only on selected young shoots; mature evergreen old source unchanged.",
+  "source_clocks": "f43/f239 local day=100 original; f241/f593 mature age=34.2 original; no new season or age driver."
+}

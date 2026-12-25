@@ -1,0 +1,539 @@
+{
+  "schema": "anuxeve.rare-tree.asymmetric-grounded-root-and-bark-source-proof.v1",
+  "species": "sweetgum",
+  "actual_rejected_reference": "Ginkgo V5.2 actual f506 cropped root proof SHA44eba26fad7ca7ac24e4ad00a037f0f94290dabb13266d9025de907e86450656; actual visual receipt d6244c4df41dd9f691657b248a3865833dc98d7b7cdd46623f3972be3e803bec. The genuine image is smooth plaster-like with seven widely exposed radial root toes. Sweetgum correction applies analogous exact source geometry evidence, not a claim of identical actual pixels.",
+  "actual_prior_master_sha256": "179f29f741e117659e6870cca0391c50865b8a544d9a028fe1a4db0c24cc66ac",
+  "source_modules": {
+    "asymmetric_root_burial.py": {
+      "bytes": 5602,
+      "sha256": "8eb4a5bb6992ccc695368d6d58a36332b3f036025490f41908d51e357d746d59"
+    },
+    "asymmetric_bark_fields.py": {
+      "bytes": 4595,
+      "sha256": "d390ae1209f281a3604074129c0c9c6ce2d3dedb01933f5f10e3864e537cebc9"
+    },
+    "asymmetric_bark_shader.py": {
+      "bytes": 8348,
+      "sha256": "fc5f14bfa5a60e874f449870716989ad9841d3137457be5cf96c0fcec283b591"
+    },
+    "extract_native_bark_fields.py": {
+      "bytes": 2258,
+      "sha256": "78ce625cfe83bb012254763e7e14efa177084e6dfd865821c264f4da8d8e77a5"
+    }
+  },
+  "final_key_and_midpoint_replay": {
+    "actual_extract": {
+      "duplicate_byte_identical_payloads": 2,
+      "full_decoded_sha256": "8bb42cedb7d3b78eb6056cb239e57a1381d33285482c701ad4a0944a58cfae6c",
+      "independent_native_readback_sha256": "cd27bdb71acc8cd58a91114721bd5dd2a51b566076d73a9d7e1bc3cf8d71e137",
+      "native_key_payloads": 20,
+      "same_sized_DATA_candidates": 23
+    },
+    "bark_extract": {
+      "actual_bark_field_payloads": 3,
+      "current_readback_sha256": "cd27bdb71acc8cd58a91114721bd5dd2a51b566076d73a9d7e1bc3cf8d71e137",
+      "decoded_sha256": "8bb42cedb7d3b78eb6056cb239e57a1381d33285482c701ad4a0944a58cfae6c",
+      "duplicate_byte_identical_payloads": 1
+    },
+    "bark_fields": {
+      "birth": {
+        "changed_vertices": 0,
+        "new": {
+          "bytes": 1161788,
+          "sha256": "a0c894b62f279707ecfa436d9c35c1b4a3ca8cff707721623e0a3aaa3782955a"
+        },
+        "old": {
+          "bytes": 1161788,
+          "sha256": "a0c894b62f279707ecfa436d9c35c1b4a3ca8cff707721623e0a3aaa3782955a"
+        }
+      },
+      "flow": {
+        "changed_vertices": 1719,
+        "new": {
+          "bytes": 3485364,
+          "sha256": "931e2621ca401cadb6864755b0820a6f85b904602bed816ec5f60eee66ad3cf4"
+        },
+        "old": {
+          "bytes": 3485364,
+          "sha256": "e724d2b39c1c31c4d76cddae2572fec256f96224f3b85d208ede464c392b7f84"
+        }
+      },
+      "rest": {
+        "changed_vertices": 1417,
+        "new": {
+          "bytes": 3485364,
+          "sha256": "6d61fcfd75418e23abe1ff461b86313f2226460a8befdbe0b95ab2d58518da56"
+        },
+        "old": {
+          "bytes": 3485364,
+          "sha256": "636b6b74346b707298279b97f601524238981515292cd5de3b0a66d516b74848"
+        }
+      }
+    },
+    "flow_norm_max_error": 5.960464477539063e-8,
+    "keys": [
+      {
+        "age": 0,
+        "changed": 0,
+        "new_sha": "71e4caad16cded1e39efa323285481c8c1c46f2b372703a69ea5f8335f1aa033",
+        "old_sha": "71e4caad16cded1e39efa323285481c8c1c46f2b372703a69ea5f8335f1aa033"
+      },
+      {
+        "age": 0.038,
+        "changed": 0,
+        "new_sha": "01b353ede7cb1ccf8fc80d8bb9030bc949003f82e2faa177edeedfd8dd7fa2f8",
+        "old_sha": "01b353ede7cb1ccf8fc80d8bb9030bc949003f82e2faa177edeedfd8dd7fa2f8"
+      },
+      {
+        "age": 0.083,
+        "changed": 0,
+        "new_sha": "bac1802b844a95cc1d80016baee00ea04c86ab4d413a38fa208568c8f3d31d90",
+        "old_sha": "bac1802b844a95cc1d80016baee00ea04c86ab4d413a38fa208568c8f3d31d90"
+      },
+      {
+        "age": 0.13,
+        "changed": 0,
+        "new_sha": "311e15d00d7725282eb9421fbd04e1feadc0fca22919c34a203239de5e7899bd",
+        "old_sha": "311e15d00d7725282eb9421fbd04e1feadc0fca22919c34a203239de5e7899bd"
+      },
+      {
+        "age": 0.18,
+        "changed": 0,
+        "new_sha": "57a3d7dcbe886399f4cece2d96e0f5eb1d240d238e1eafe5038ec41ac722ff91",
+        "old_sha": "57a3d7dcbe886399f4cece2d96e0f5eb1d240d238e1eafe5038ec41ac722ff91"
+      },
+      {
+        "age": 0.236,
+        "changed": 1631,
+        "new_sha": "e89fa3f17df6585313b12247888399baa022af8b3b3a20fc063a881755c64da9",
+        "old_sha": "838d0f4523d0457d7366259ac49d82774e502d2b0bf3512a40c4e22c830fc75b"
+      },
+      {
+        "age": 0.29,
+        "changed": 1621,
+        "new_sha": "012747ecc8c981dd50f37d064881281d0f8bd92c259b3d33c917f4a2e50d6376",
+        "old_sha": "2e9a5ce0f4e8aa5bad8001cb6a179335f6960b86e9635260bdaac53522ecd692"
+      },
+      {
+        "age": 0.345,
+        "changed": 1619,
+        "new_sha": "33009bfb645a4b13d1c85e158cd478b79dfc207c474eacf596e9870a2203e1e4",
+        "old_sha": "c8b54062085f93b35bd6aa97b17ed0c74383ecd5f3658bdef7e7a87f03461dbe"
+      },
+      {
+        "age": 0.404,
+        "changed": 1609,
+        "new_sha": "0c6ccae21f83b68ee03ebb800b16e6064758a74d14b7b382e9af1c122b9f9412",
+        "old_sha": "1fd4b06744cef4c456f49d6b69dafb846dc6a27253ae9788ba09d92666e1b188"
+      },
+      {
+        "age": 0.46,
+        "changed": 1577,
+        "new_sha": "a1597750ed1c384701e2f8969c1990e23088ee61b685c47f4fc3dcf3053ef82a",
+        "old_sha": "761a4a40e4773a9567dff6f48e6de016e4c8a3cdd39e87ab33cbda985bca6351"
+      },
+      {
+        "age": 0.516,
+        "changed": 1496,
+        "new_sha": "f8fe71766233b70ff13c6dac1d52c3c907ca65cf5280ca95a276e0adf8956a5e",
+        "old_sha": "a391c69f681291e61400bc0ed908e1547221688866e844d01bf9abb351e2a045"
+      },
+      {
+        "age": 0.576,
+        "changed": 1469,
+        "new_sha": "c849fe987255cf065a7f5afc5af84479ef54a30fe99a6f6d7d8d0721ca4d316c",
+        "old_sha": "d1ed4433ffa22444666a374de0a63941303cee1e12030c84b0587ae0347c8090"
+      },
+      {
+        "age": 0.635,
+        "changed": 1459,
+        "new_sha": "7112dd42b049e3b4d39fd574531fc4759ac307d8f85af10db713eaa872c9c00d",
+        "old_sha": "c13add97446f0105573e48b37e50abaee8563b2677bff273ec2252cf6fd33564"
+      },
+      {
+        "age": 0.691,
+        "changed": 1447,
+        "new_sha": "fdb024acab9a1ac9d8be4009ce2ad21747bbeae0df72971e68cde8cf549a5a56",
+        "old_sha": "c247391c7e812756ebb306473e5bbea7c688ded6110730872b4f355449e2b317"
+      },
+      {
+        "age": 0.748,
+        "changed": 1438,
+        "new_sha": "d92fcb11ae5847ced6c432af1ba32a9f37fd8e0b123616c32e6afd8d0a9c2dcd",
+        "old_sha": "66bd8f270b8c0eb79b6989240958960104bae80b54c4bf4432e7e8f42a8bb7ac"
+      },
+      {
+        "age": 0.807,
+        "changed": 1427,
+        "new_sha": "f79da8e8a68cba8cc5830763d1017178539342201434c3be391b78a82bbf1add",
+        "old_sha": "a972af767604fb7ac2eca0eba1ed64cd54cff274e734250bdbdf792ff75777b2"
+      },
+      {
+        "age": 0.86,
+        "changed": 1425,
+        "new_sha": "aa53d9e34b45dcdbf85fd0e8fa4bb356f42211a4d7b772924866d225a157a6b5",
+        "old_sha": "466f7c46861156585db14bde5518c79b856ff555d655bbc266f46d1896a19c99"
+      },
+      {
+        "age": 0.906,
+        "changed": 1420,
+        "new_sha": "d16d05a0a066dceaba37e2c4f3321257e29f6e89f4595ce49fb81703c4961f97",
+        "old_sha": "0bc790016347325ad39b3b56580618f540359f52795e6d43526a05ae2f910ee2"
+      },
+      {
+        "age": 0.955,
+        "changed": 1417,
+        "new_sha": "3d4d8bffa95dc0b8b12f1747436567adf1ec526195a6da747dd7ccd85e958abc",
+        "old_sha": "a8d6df020ac5aac8b7577b94d2d979e5a73ea05c3322291e879f4e182139ff27"
+      },
+      {
+        "age": 1,
+        "changed": 1417,
+        "new_sha": "6d61fcfd75418e23abe1ff461b86313f2226460a8befdbe0b95ab2d58518da56",
+        "old_sha": "636b6b74346b707298279b97f601524238981515292cd5de3b0a66d516b74848"
+      }
+    ],
+    "local_field_witness": {
+      "changed_flow_vertices": 1719,
+      "changed_rest_vertices": 1417,
+      "prior_flow_vertices_verified": 6177,
+      "selected_axes": 36,
+      "unchanged_birth_vertices": 290447,
+      "unrelated_saved_flow_vertices_exact": 284270
+    },
+    "midpoints": [
+      {
+        "age": 0.019,
+        "changed": 0,
+        "new_sha": "bf4e8a45da775f19d00ac5b816e8d2fffa803926d66910b50b85d59d1a737bd1"
+      },
+      {
+        "age": 0.0605,
+        "changed": 0,
+        "new_sha": "f698aca5782fe1eb043b08c2165db91a20699f31d33a42f2574c61f5f7d0126b"
+      },
+      {
+        "age": 0.10650000000000001,
+        "changed": 0,
+        "new_sha": "39186b470c06d69c6be66443abc8e4056ebb87ead9a809700fa0e151262123b5"
+      },
+      {
+        "age": 0.155,
+        "changed": 0,
+        "new_sha": "128ed2a3d70af2e797dd62ef9c1abc79e6d07176e3b88ecb0809d7b5a216fca0"
+      },
+      {
+        "age": 0.208,
+        "changed": 1631,
+        "new_sha": "3dbaedb3c8a4136e054ce354e93eaf0f7404bd8661d00e59fc09f2d4a0a372af"
+      },
+      {
+        "age": 0.263,
+        "changed": 1665,
+        "new_sha": "418724ad726e3bb537a8364d0cd9ab9c584819f2ef2a5eca95e42ee7d41832c4"
+      },
+      {
+        "age": 0.3175,
+        "changed": 1627,
+        "new_sha": "f05b5e8167eecff679f5e3f456d883c5406e9186d5bc372a64dff83f9759d6b5"
+      },
+      {
+        "age": 0.3745,
+        "changed": 1619,
+        "new_sha": "a80b14155bb6894329acbc3b6c71e4a30f46ff2a06ef6d3eb4bf78f4b0800371"
+      },
+      {
+        "age": 0.43200000000000005,
+        "changed": 1609,
+        "new_sha": "13265673e4d0726ef9c90b2845b20c4e6391c791ea523748715cf8e4620a918a"
+      },
+      {
+        "age": 0.488,
+        "changed": 1578,
+        "new_sha": "04f10ba66c62c57682fd7afcffa4bd4f03751828b36eedde8f78b8cb428ec63a"
+      },
+      {
+        "age": 0.546,
+        "changed": 1506,
+        "new_sha": "8396b9f80eccaa334bfb85b2dc00d29fb9dc9eaf735ff2c87756f252a862c929"
+      },
+      {
+        "age": 0.6054999999999999,
+        "changed": 1481,
+        "new_sha": "90d613991208b460f97553b21ac9749abadf2d69db92eeb2771007c595dd8259"
+      },
+      {
+        "age": 0.663,
+        "changed": 1461,
+        "new_sha": "f61a4d42ba2f40de9785015d566edb22f39ac0d08c8f82bbbd0460d3aa156c31"
+      },
+      {
+        "age": 0.7195,
+        "changed": 1448,
+        "new_sha": "fb8df0741ec33459547d270ee9cbf60d2a3feba3f79768f8af9fc53d6ef830a5"
+      },
+      {
+        "age": 0.7775000000000001,
+        "changed": 1439,
+        "new_sha": "72439e151f1fecc9fd049ec2003a11b22974468bdf3244f7c057f0c2823708bf"
+      },
+      {
+        "age": 0.8335,
+        "changed": 1428,
+        "new_sha": "de986209bc8bb1aab621741fdbd2985040787e1512789d8eb5ad920a3138e55d"
+      },
+      {
+        "age": 0.883,
+        "changed": 1425,
+        "new_sha": "b2c29e852a4271eb837652fd959961d72ef709477878db3c54f846d24edfd9f7"
+      },
+      {
+        "age": 0.9305,
+        "changed": 1421,
+        "new_sha": "a1088fadc7b780ff83923aac4372a90a7169869cf57da3c0fa5f924c1a210a39"
+      },
+      {
+        "age": 0.9775,
+        "changed": 1417,
+        "new_sha": "f38485c9caa80aab1e063b3c4612fff3afc72a33386f1a1944a0eb17554c3d4b"
+      }
+    ],
+    "seconds": 9.85616368400224,
+    "species": "sweetgum"
+  },
+  "actual_terrain_grid_and_adult_geometry": {
+    "prior_intersection": {
+      "above_grade_face_ids": [],
+      "candidates": 8244,
+      "local_triangles": 3758,
+      "strict_above_grade_cross_pairs": 0,
+      "strict_nonadjacent_cross_pairs": 0
+    },
+    "new_intersection": {
+      "above_grade_face_ids": [],
+      "candidates": 9275,
+      "local_triangles": 3758,
+      "strict_above_grade_cross_pairs": 0,
+      "strict_nonadjacent_cross_pairs": 0
+    },
+    "actual_terrain_above_grade": [
+      {
+        "above_grade_any_triangle_rings": 2,
+        "actual_ground_distal_tip_max_m": -0.18658507708568525,
+        "actual_ground_max_above_m": 0.07522754784343004,
+        "analytic_vs_mesh_grade_bound_m": 0.0000344745784911294,
+        "axis": 1
+      },
+      {
+        "above_grade_any_triangle_rings": 3,
+        "actual_ground_distal_tip_max_m": -0.1870561280995503,
+        "actual_ground_max_above_m": 0.08774361953294688,
+        "analytic_vs_mesh_grade_bound_m": 0.00003492357467557543,
+        "axis": 2
+      },
+      {
+        "above_grade_any_triangle_rings": 2,
+        "actual_ground_distal_tip_max_m": -0.18746971913653465,
+        "actual_ground_max_above_m": 0.0665294098614074,
+        "analytic_vs_mesh_grade_bound_m": 0.0000345199222459929,
+        "axis": 3
+      },
+      {
+        "above_grade_any_triangle_rings": 2,
+        "actual_ground_distal_tip_max_m": -0.18728621833396192,
+        "actual_ground_max_above_m": 0.046413812655794244,
+        "analytic_vs_mesh_grade_bound_m": 0.000035057505593475737,
+        "axis": 4
+      },
+      {
+        "above_grade_any_triangle_rings": 4,
+        "actual_ground_distal_tip_max_m": -0.18697601833541883,
+        "actual_ground_max_above_m": 0.09895223942805632,
+        "analytic_vs_mesh_grade_bound_m": 0.000031862472418575736,
+        "axis": 5
+      },
+      {
+        "above_grade_any_triangle_rings": 2,
+        "actual_ground_distal_tip_max_m": -0.18707913934129297,
+        "actual_ground_max_above_m": 0.05979895716145067,
+        "analytic_vs_mesh_grade_bound_m": 0.000028330721057459422,
+        "axis": 6
+      },
+      {
+        "above_grade_any_triangle_rings": 3,
+        "actual_ground_distal_tip_max_m": -0.1863157401673182,
+        "actual_ground_max_above_m": 0.11488668540295319,
+        "analytic_vs_mesh_grade_bound_m": 0.00003614916108451733,
+        "axis": 7
+      }
+    ],
+    "actual_trunk_flare": [
+      {
+        "above_both_ground_tris": 0,
+        "max_above_ground_m": -0.34222806231957437,
+        "ring": 0,
+        "xy_diameter_m": 1.2711533308029175
+      },
+      {
+        "above_both_ground_tris": 0,
+        "max_above_ground_m": -0.0635059866871678,
+        "ring": 1,
+        "xy_diameter_m": 1.19637131690979
+      },
+      {
+        "above_both_ground_tris": 0,
+        "max_above_ground_m": 0.002040083131679675,
+        "ring": 2,
+        "xy_diameter_m": 1.075021743774414
+      },
+      {
+        "above_both_ground_tris": 9,
+        "max_above_ground_m": 0.1468009449831573,
+        "ring": 3,
+        "xy_diameter_m": 0.9550753235816956
+      },
+      {
+        "above_both_ground_tris": 28,
+        "max_above_ground_m": 0.34519848409249143,
+        "ring": 4,
+        "xy_diameter_m": 0.8549325466156006
+      },
+      {
+        "above_both_ground_tris": 42,
+        "max_above_ground_m": 0.7720658537368131,
+        "ring": 6,
+        "xy_diameter_m": 0.7231014370918274
+      },
+      {
+        "above_both_ground_tris": 42,
+        "max_above_ground_m": 1.2305114303327869,
+        "ring": 8,
+        "xy_diameter_m": 0.6542489528656006
+      },
+      {
+        "above_both_ground_tris": 42,
+        "max_above_ground_m": 2.3327006834720834,
+        "ring": 12,
+        "xy_diameter_m": 0.5832918286323547
+      }
+    ]
+  },
+  "transition_local_triangles": [
+    {
+      "age": 0.208,
+      "new": {
+        "above_grade_face_ids": [],
+        "candidates": 5561,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "prior": {
+        "above_grade_face_ids": [],
+        "candidates": 5987,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "species": "sweetgum"
+    },
+    {
+      "age": 0.236,
+      "new": {
+        "above_grade_face_ids": [],
+        "candidates": 5613,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "prior": {
+        "above_grade_face_ids": [],
+        "candidates": 6256,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "species": "sweetgum"
+    },
+    {
+      "age": 0.263,
+      "new": {
+        "above_grade_face_ids": [],
+        "candidates": 5615,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "prior": {
+        "above_grade_face_ids": [],
+        "candidates": 6332,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "species": "sweetgum"
+    },
+    {
+      "age": 0.29,
+      "new": {
+        "above_grade_face_ids": [],
+        "candidates": 6513,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "prior": {
+        "above_grade_face_ids": [],
+        "candidates": 6403,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "species": "sweetgum"
+    },
+    {
+      "age": 0.345,
+      "new": {
+        "above_grade_face_ids": [],
+        "candidates": 6419,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "prior": {
+        "above_grade_face_ids": [],
+        "candidates": 6526,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "species": "sweetgum"
+    },
+    {
+      "age": 0.516,
+      "new": {
+        "above_grade_face_ids": [],
+        "candidates": 8016,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "prior": {
+        "above_grade_face_ids": [],
+        "candidates": 7436,
+        "local_triangles": 3758,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      },
+      "species": "sweetgum"
+    }
+  ],
+  "early_gate": "Previous early root geometry remains exact through age .18; smooth weight begins at .236 and full at .29; this avoids new buried crossings observed in the preliminary ungated Ginkgo .18 test. Ginkgo .208 retains exact inherited above-grade face IDs/count, all later sampled zero. Sweetgum all sampled zero. Not an unbounded continuous intersection guarantee.",
+  "scope": "All twenty independently authenticated actual source keys and nineteen linear midpoints preserve every original XY coordinate, seven true distal root ring arrays, original organ hosts and nonlocal wood. Adult original actual root geometry retained except proposed local grade-relative vertical map. Above-grade rings measured against both possible actual terrain quad triangulations. Actual existing bark arrays extracted by SHA. Old tangent values exactly verified in only affected axis/collar dependency set before update; all unrelated flow/birth bytes retained. New shader code is a warm grey-brown two-scale anisotropic single bump candidate, not a native shaded proof. No source edit, Blender launch, final art claim or binary transfer.",
+  "references": [
+    "https://mortonarb.org/plant-and-protect/trees-and-plants/ginkgo/",
+    "https://plants.ces.ncsu.edu/plants/ginkgo-biloba/common-name/ginkgo/",
+    "https://plants.ces.ncsu.edu/plants/liquidambar-styraciflua/",
+    "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/planting-and-transplanting-trees-and-shrubs"
+  ]
+}

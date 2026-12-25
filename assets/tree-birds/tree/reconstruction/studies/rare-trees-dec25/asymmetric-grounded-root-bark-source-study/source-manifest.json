@@ -1,0 +1,86 @@
+{
+  "schema": "anuxeve.rare-tree.asymmetric-grounded-root-bark-source-closure.v1",
+  "status": "Source-only deeper grounding and bark after actual Ginkgo V5.2 root crop visual rejection. Existing actual native V5.2 and V4.1 preserved; juvenile/meadow studies remain independently staged.",
+  "actual_art_evidence": {
+    "actual_ginkgo_crop": {
+      "bytes": 262733,
+      "sha256": "44eba26fad7ca7ac24e4ad00a037f0f94290dabb13266d9025de907e86450656",
+      "safe_receipt_sha256": "d6244c4df41dd9f691657b248a3865833dc98d7b7cdd46623f3972be3e803bec",
+      "view": "Original f506 42mm root-front, distinct cropped actual proof: 522x416 from full768x512.",
+      "art_status": "Rejected as final: grey plaster-like bark and broad evenly visible seven arms."
+    }
+  },
+  "native_predecessors": {
+    "ginkgo": {
+      "edition": "native-v5.2",
+      "sha256": "22d1905496626235c58967fcb3e1582d29732ce4e187022d34f5871eba69f2b0",
+      "reopen_readback_sha256": "149d8338a16c3f781997af42ab4041a3c849b141a343c161d88beefb8f8c3e45",
+      "reopen_guard_sha256": "dc1b16240fe17616f7c81c1deb8515f5399eade2d8f8707972d7aa2606aaf35a",
+      "future_name": "Autumn-Gold-Ginkgo-Asymmetric-Grounded-Crown-v5.2r2.blend"
+    },
+    "sweetgum": {
+      "edition": "native-v4.1",
+      "sha256": "179f29f741e117659e6870cca0391c50865b8a544d9a028fe1a4db0c24cc66ac",
+      "reopen_readback_sha256": "cd27bdb71acc8cd58a91114721bd5dd2a51b566076d73a9d7e1bc3cf8d71e137",
+      "reopen_guard_sha256": "af1fd57c06d0fb5b9530ccfab9051efbb14829bde5fabd4259a62881af622531",
+      "future_name": "American-Sweetgum-Asymmetric-Grounded-Crown-v4.1r2.blend"
+    }
+  },
+  "files": {
+    "asymmetric_root_burial.py": {
+      "bytes": 5602,
+      "sha256": "8eb4a5bb6992ccc695368d6d58a36332b3f036025490f41908d51e357d746d59"
+    },
+    "asymmetric_bark_fields.py": {
+      "bytes": 4595,
+      "sha256": "d390ae1209f281a3604074129c0c9c6ce2d3dedb01933f5f10e3864e537cebc9"
+    },
+    "asymmetric_bark_shader.py": {
+      "bytes": 8348,
+      "sha256": "fc5f14bfa5a60e874f449870716989ad9841d3137457be5cf96c0fcec283b591"
+    },
+    "extract_native_bark_fields.py": {
+      "bytes": 2258,
+      "sha256": "78ce625cfe83bb012254763e7e14efa177084e6dfd865821c264f4da8d8e77a5"
+    },
+    "Ginkgo-Asymmetric-Root-Bark-Source-Proof.json": {
+      "bytes": 19459,
+      "sha256": "05bef6ec9e8e4401a2552f9e890c6dfcb0021f68ad8795b3cdc978696617639f"
+    },
+    "Sweetgum-Asymmetric-Root-Bark-Source-Proof.json": {
+      "bytes": 19260,
+      "sha256": "98b234bfe687fc0c3949908b46d2e0b4eae44ebf8cbaebd7ea9130fe9ee2cda2"
+    },
+    "asymmetric_root_bark_native_author_reopen.py": {
+      "bytes": 12251,
+      "sha256": "573e14d5dd93d66c2b4f40964fd4754c1e67631fceb9c03fba1cb56961e80591"
+    }
+  },
+  "existing_source_pins": {
+    "grounded_saved_shape_key_extract_v2.py": {
+      "bytes": 4813,
+      "sha256": "00d48bd532029a5007703486ac529de9e90f6ce32989adeb3b5b9562881ced02"
+    },
+    "author_grounded_cambial.py": {
+      "bytes": 13813,
+      "sha256": "18050f775c89739cbf81554f6805d085a1ebd156c310e99d97842ba96089e999"
+    },
+    "grounded_root_relief.py": {
+      "bytes": 10653,
+      "sha256": "7dae240604da880ae041bf734400be7e90e8c427ec8c59afcb54a16d8361bf21"
+    },
+    "grounded_bark.py": {
+      "bytes": 9867,
+      "sha256": "3165cb306535a35afc29c6e187a5b6a5f30b97caf7527ca63d391de99efdf3bc"
+    },
+    "Ginkgo-V52-Source-Proof.json": {
+      "bytes": 37809,
+      "sha256": "f8e6dd4c1e1bc5a174e7ea9da2ea577bbaebac71449e9b472e88e2b726dc6109"
+    },
+    "Sweetgum-V41-Source-Proof.json": {
+      "bytes": 35179,
+      "sha256": "31a3d104c512862d3a5398eec1b8059736b3e3985903ebdb72a2d791907b92ca"
+    }
+  },
+  "scope": "All exact actual existing wood rings, topology, XY coordinates, distal tips, canopy, original organ hosts, rig, previous provenance, soil, grass and cameras retained; mostly buried asymmetrical load-bearing shoulders, gradual age-gated correction and revised gray-brown weathered directional bark. Existing actual V5.2 crop rejected; new candidate has exact source positional/field evidence only, no native authored or shaded result. Root to coordinate separately reviewed unchanged 2CPU/2368MiB RSS/5/6GiB AS/210/135s wall, fresh out/state and no network; no native launch/transfer here."
+}

@@ -1,0 +1,53 @@
+{
+  "accept": "Actual real surface attached 12\u201326.5 mm single glaucous needles on existing first leader and young whorls, visible tiny actual terminal vegetative bud, same authentic rooted taper. Fit only the living actual juvenile above soil plus nearby ground, not the 1.03m buried root extent. No fake adult spray padding or cosmetic concealment.",
+  "bark_age_scopes": [
+    {
+      "expected": "juvenile slim pale/smooth tissue and subtle fine scale",
+      "frame": 43
+    },
+    {
+      "expected": "gradually established tissue, no abrupt old bark",
+      "frame": 85
+    },
+    {
+      "expected": "mature base broken gray-brown shallow scales, young upper cambium still quiet",
+      "frame": 241
+    },
+    {
+      "expected": "same bark age pattern in season; evergreen needles and roots unchanged",
+      "frame": 423
+    }
+  ],
+  "branch_union": {
+    "axis_id": 438,
+    "birth_year": 4.78,
+    "extension_year": 0.57,
+    "frames": "read exact age control at native frames, select one each immediately before birth, middle extension, after extension and full maturity; retain root-to-parent spatial socket; camera point from evaluated actual centerline, view along radial tangent not a cropped texture detail",
+    "parent_id": 4,
+    "source_socket": 0.8683738361253694
+  },
+  "matched_portrait": {
+    "settings": "reuse published exact official grounded production camera, framing, resolution, exposure and OIDN settings; compare existing f423 actual",
+    "source_frame": 423
+  },
+  "peel": {
+    "camera": "same stable trunk rest-coordinate patch with at least two adjacent ribbons and both old and freshly exposed material; actual curled outer lip and local wrap, not annual synchronized band",
+    "enabled": false,
+    "source_frames": [
+      338,
+      423,
+      506,
+      593,
+      696
+    ]
+  },
+  "root_soil": {
+    "camera": "original support root seat at evaluated geometry; local eye along source root outward azimuth, 0.55m above terrain; frame mature entire base and exit beneath actual ground",
+    "root_id": 32,
+    "source_frames": [
+      43,
+      241
+    ]
+  },
+  "scope": "D6 actual native early juvenile visible stem and needle review, separate mature preservation evidence; previous f43 root view art held."
+}
