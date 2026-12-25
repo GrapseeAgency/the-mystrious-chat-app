@@ -1,0 +1,44 @@
+{
+  "species": "camellia-japonica",
+  "scene_file": "Camellia-Japonica-Winter-Rose-v2.1-Anatomy.blend",
+  "scene_sha256": "c6ad2c5ed9b4fdd903414bd8da2fd082f3575e6b6d0f7b3fa7ef66580cf8be51",
+  "scene_bytes": 26650037,
+  "source_revision": "V2.1 anatomy codec correction",
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "guard_sha256": "83a7643a101d12b4f6675902ee5057769624b0e1f9e8c39494267d9d58116f1f",
+  "verify_native_sha256": "b1692cef6d93670434031f0a024326906c1d5bb98f78d460a70d1f17ee3c8df1",
+  "graph_codec_sha256": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+  "private_failure_log_sha256": "d7b0ffe9190019808e9c987eeecff9e01fe3cda794e53cb595ffa78a88940b6c",
+  "private_failure_log_bytes": 828,
+  "private_log_retained_not_included": true,
+  "actual_stock_blender_read": true,
+  "guard_launch_proof": {
+    "cpus": [
+      0,
+      1
+    ],
+    "as_bytes": 6442450944,
+    "file_bytes": 100663296,
+    "blocked_syscalls": 21,
+    "socket_eperm_proofs": 3
+  },
+  "sequential_assertions_passed_before_failure": [
+    "complete canonical source graph stored in Blender Text, exact counts and bounded lines",
+    "original native axis identity, parent seat and control point checks; actual visibility and taper checks",
+    "native organ counts, actual animated shoot seats and wind phase checks",
+    "connected cambial mesh exact source topology and source-axis attribute; all 56 shape keys with exact witness coordinates f1,85,180,365,720",
+    "evaluated subdivided adult manifold connectivity/Euler/below-soil root depth",
+    "all flowers native geometry modifier and stored closed-position field; actual first-cycle partial and peak vertex interpolation for selected flower",
+    "native states f1,85,180,365,390,533 and adult foliage/wood condition at f648"
+  ],
+  "evidence_scope": "Reached the exact subsequent failed line in the immutable sequential verifier, establishing that preceding assertions did not raise. No successful native receipt or numerical values from the aborted verifier were emitted.",
+  "failed_frame": 648,
+  "failed_condition": "state['resting_buds']>0 and state['open_corolla_instances']==0",
+  "failure_result": "AssertionError; guard native process failure",
+  "native_reopen_verified": false,
+  "receipt_created": false,
+  "clean_scene_unchanged": true,
+  "no_render": true,
+  "no_retry": true,
+  "lane_released": true
+}

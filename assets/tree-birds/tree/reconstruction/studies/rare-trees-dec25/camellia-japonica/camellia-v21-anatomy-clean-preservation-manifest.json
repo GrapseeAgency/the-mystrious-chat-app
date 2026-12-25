@@ -1,0 +1,50 @@
+{
+  "scope": "Original native master retained privately; safe clean derivative represented only by ordered verified raw parts and safe native/neutralization receipts. No native reopen or render.",
+  "files": [
+    {
+      "file": "camellia-japonica/native-v21-anatomy-codec/native-source-receipt.json",
+      "bytes": 3845,
+      "sha256": "7f2d93bf014ea43fea5a9194c53fdfcc9ab2552f756cd793082a9fdde7708d45"
+    },
+    {
+      "file": "camellia-japonica/native-v21-anatomy-codec/guard-receipt.json",
+      "bytes": 1647,
+      "sha256": "7e810f7e413f46f56d31a0b39e2430b02b6d0532036afc02e4e3ca2f44f963f3"
+    },
+    {
+      "file": "camellia-japonica/native-v21-anatomy-codec-clean/metadata-neutralization-receipt.json",
+      "bytes": 1195,
+      "sha256": "6090dc4bce18cdbb619adcf60c8dd1d770f022e2fd30fe95c25603053619e930"
+    },
+    {
+      "file": "camellia-japonica/native-v21-anatomy-codec-clean-parts/Camellia-Japonica-Winter-Rose-v2.1-Anatomy.blend.part-001",
+      "bytes": 6291456,
+      "sha256": "11bad59d81bf052abd0b44f4fc42424f9820aa74e59c426962c87435020c907e"
+    },
+    {
+      "file": "camellia-japonica/native-v21-anatomy-codec-clean-parts/Camellia-Japonica-Winter-Rose-v2.1-Anatomy.blend.part-002",
+      "bytes": 6291456,
+      "sha256": "6760410673d6dd6299f545b678e3597186659b965c2a647e75d939cfa812d080"
+    },
+    {
+      "file": "camellia-japonica/native-v21-anatomy-codec-clean-parts/Camellia-Japonica-Winter-Rose-v2.1-Anatomy.blend.part-003",
+      "bytes": 6291456,
+      "sha256": "bed5ee0ad624aebbdbb988bff453e30491626576204a433e15e3a65379d7fdc0"
+    },
+    {
+      "file": "camellia-japonica/native-v21-anatomy-codec-clean-parts/Camellia-Japonica-Winter-Rose-v2.1-Anatomy.blend.part-004",
+      "bytes": 6291456,
+      "sha256": "b819556ef6c4dbaebbd5e42ccdff08854d3f177493856a54c6b38c99d81ddfa3"
+    },
+    {
+      "file": "camellia-japonica/native-v21-anatomy-codec-clean-parts/Camellia-Japonica-Winter-Rose-v2.1-Anatomy.blend.part-005",
+      "bytes": 1484213,
+      "sha256": "4d1b096502971695abcaf8a230572cd1996568962039dc80c87da59a94aba9c0"
+    },
+    {
+      "file": "camellia-japonica/native-v21-anatomy-codec-clean-parts/scene-parts.manifest.json",
+      "bytes": 1781,
+      "sha256": "312b5432ec815e7c8a292207f8d3799986a79a5c65995e4fbe670b18506f3388"
+    }
+  ]
+}

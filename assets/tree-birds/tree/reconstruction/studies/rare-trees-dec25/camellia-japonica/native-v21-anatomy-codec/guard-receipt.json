@@ -1,0 +1,42 @@
+{
+  "species": "camellia-japonica",
+  "mode": "author",
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 96.124,
+    "peak_rss_kib": 1390020,
+    "min_host_kib": 8201972,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "source_pins": {
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "vascular_skin.py": "838a3bfd54600a671b01a15f5ed1104d892f6659142099295008e58e47c4b513",
+    "native_anatomy.py": "82e5e207684d5612eaeba841cc6e3da67a00a0e1f1941c3cd7797ba100636dc2",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "animation_plan.py": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7",
+    "organs.py": "379798010a235cff6ba4f3065267a575cb99ca31954b909350a7b95796a0b74d",
+    "author.py": "836b1287048e140bafd270bd0dd51010c4479e9e2a3b1d5d982b3a45e40b5370",
+    "verify_native.py": "b1692cef6d93670434031f0a024326906c1d5bb98f78d460a70d1f17ee3c8df1"
+  },
+  "output_files": {
+    "Camellia-Japonica-Winter-Rose-v2.1-Anatomy.blend": {
+      "bytes": 28413775,
+      "sha256": "f755f89f6a39ad8252b83804c3129df867571ff76277a9c19c1b6c220b13857b"
+    },
+    "native-source-receipt.json": {
+      "bytes": 3845,
+      "sha256": "7f2d93bf014ea43fea5a9194c53fdfcc9ab2552f756cd793082a9fdde7708d45"
+    }
+  }
+}
