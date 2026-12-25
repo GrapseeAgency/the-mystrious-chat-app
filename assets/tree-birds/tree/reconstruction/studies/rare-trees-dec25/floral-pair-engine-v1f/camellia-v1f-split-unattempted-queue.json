@@ -1,0 +1,826 @@
+{
+  "species": "camellia-japonica",
+  "scene_sha256": "cd355595f40f6b191d0d751334ecaaacbcc5da047be235ddf1ca13790e96209b",
+  "original_guard_sha256": "e1c83d7a96108cd32ae4441211a6b71ca85ff0d6d6a527c3c6c11c28a2414626",
+  "split_guard_sha256": "2dc04c9f1ecd085089d8dd6709c414d9a41713f0e9556363d5aedfed1153d548",
+  "existing_verified_frames": 222,
+  "held_logical_chunk": 37,
+  "held_source_frames": [
+    445,
+    447,
+    449,
+    451,
+    453,
+    455
+  ],
+  "unattempted_native_frames": 132,
+  "new_native_jobs": 44,
+  "maximum_possible_verified_frames_without_separate_held_gap_resolution": 354,
+  "permit": "ROOT_COORDINATED_FLORAL_V1F_CAMELLIA_UNATTEMPTED_THREE_FRAME_ONLY",
+  "unchanged_native_limits": {
+    "cpus": 2,
+    "as_bytes": 6442450944,
+    "rss_limit_kib": 2867200,
+    "host_floor_kib": 4718592,
+    "file_bytes": 100663296,
+    "job_wall_seconds": 420,
+    "logical_chunk_aggregate_bytes": 125829120,
+    "half_aggregate_bytes": 62914560,
+    "samples": 24
+  },
+  "new_jobs": [
+    {
+      "chunk": 38,
+      "half": 0,
+      "job": "chunk-38-a",
+      "source_frames": [
+        457,
+        459,
+        461
+      ],
+      "logical_chunk_frames": [
+        457,
+        459,
+        461,
+        463,
+        465,
+        467
+      ]
+    },
+    {
+      "chunk": 38,
+      "half": 1,
+      "job": "chunk-38-b",
+      "source_frames": [
+        463,
+        465,
+        467
+      ],
+      "logical_chunk_frames": [
+        457,
+        459,
+        461,
+        463,
+        465,
+        467
+      ]
+    },
+    {
+      "chunk": 39,
+      "half": 0,
+      "job": "chunk-39-a",
+      "source_frames": [
+        469,
+        471,
+        473
+      ],
+      "logical_chunk_frames": [
+        469,
+        471,
+        473,
+        475,
+        477,
+        479
+      ]
+    },
+    {
+      "chunk": 39,
+      "half": 1,
+      "job": "chunk-39-b",
+      "source_frames": [
+        475,
+        477,
+        479
+      ],
+      "logical_chunk_frames": [
+        469,
+        471,
+        473,
+        475,
+        477,
+        479
+      ]
+    },
+    {
+      "chunk": 40,
+      "half": 0,
+      "job": "chunk-40-a",
+      "source_frames": [
+        481,
+        483,
+        485
+      ],
+      "logical_chunk_frames": [
+        481,
+        483,
+        485,
+        487,
+        489,
+        491
+      ]
+    },
+    {
+      "chunk": 40,
+      "half": 1,
+      "job": "chunk-40-b",
+      "source_frames": [
+        487,
+        489,
+        491
+      ],
+      "logical_chunk_frames": [
+        481,
+        483,
+        485,
+        487,
+        489,
+        491
+      ]
+    },
+    {
+      "chunk": 41,
+      "half": 0,
+      "job": "chunk-41-a",
+      "source_frames": [
+        493,
+        495,
+        497
+      ],
+      "logical_chunk_frames": [
+        493,
+        495,
+        497,
+        499,
+        501,
+        503
+      ]
+    },
+    {
+      "chunk": 41,
+      "half": 1,
+      "job": "chunk-41-b",
+      "source_frames": [
+        499,
+        501,
+        503
+      ],
+      "logical_chunk_frames": [
+        493,
+        495,
+        497,
+        499,
+        501,
+        503
+      ]
+    },
+    {
+      "chunk": 42,
+      "half": 0,
+      "job": "chunk-42-a",
+      "source_frames": [
+        505,
+        507,
+        509
+      ],
+      "logical_chunk_frames": [
+        505,
+        507,
+        509,
+        511,
+        513,
+        515
+      ]
+    },
+    {
+      "chunk": 42,
+      "half": 1,
+      "job": "chunk-42-b",
+      "source_frames": [
+        511,
+        513,
+        515
+      ],
+      "logical_chunk_frames": [
+        505,
+        507,
+        509,
+        511,
+        513,
+        515
+      ]
+    },
+    {
+      "chunk": 43,
+      "half": 0,
+      "job": "chunk-43-a",
+      "source_frames": [
+        517,
+        519,
+        521
+      ],
+      "logical_chunk_frames": [
+        517,
+        519,
+        521,
+        523,
+        525,
+        527
+      ]
+    },
+    {
+      "chunk": 43,
+      "half": 1,
+      "job": "chunk-43-b",
+      "source_frames": [
+        523,
+        525,
+        527
+      ],
+      "logical_chunk_frames": [
+        517,
+        519,
+        521,
+        523,
+        525,
+        527
+      ]
+    },
+    {
+      "chunk": 44,
+      "half": 0,
+      "job": "chunk-44-a",
+      "source_frames": [
+        529,
+        531,
+        533
+      ],
+      "logical_chunk_frames": [
+        529,
+        531,
+        533,
+        535,
+        537,
+        539
+      ]
+    },
+    {
+      "chunk": 44,
+      "half": 1,
+      "job": "chunk-44-b",
+      "source_frames": [
+        535,
+        537,
+        539
+      ],
+      "logical_chunk_frames": [
+        529,
+        531,
+        533,
+        535,
+        537,
+        539
+      ]
+    },
+    {
+      "chunk": 45,
+      "half": 0,
+      "job": "chunk-45-a",
+      "source_frames": [
+        541,
+        543,
+        545
+      ],
+      "logical_chunk_frames": [
+        541,
+        543,
+        545,
+        547,
+        549,
+        551
+      ]
+    },
+    {
+      "chunk": 45,
+      "half": 1,
+      "job": "chunk-45-b",
+      "source_frames": [
+        547,
+        549,
+        551
+      ],
+      "logical_chunk_frames": [
+        541,
+        543,
+        545,
+        547,
+        549,
+        551
+      ]
+    },
+    {
+      "chunk": 46,
+      "half": 0,
+      "job": "chunk-46-a",
+      "source_frames": [
+        553,
+        555,
+        557
+      ],
+      "logical_chunk_frames": [
+        553,
+        555,
+        557,
+        559,
+        561,
+        563
+      ]
+    },
+    {
+      "chunk": 46,
+      "half": 1,
+      "job": "chunk-46-b",
+      "source_frames": [
+        559,
+        561,
+        563
+      ],
+      "logical_chunk_frames": [
+        553,
+        555,
+        557,
+        559,
+        561,
+        563
+      ]
+    },
+    {
+      "chunk": 47,
+      "half": 0,
+      "job": "chunk-47-a",
+      "source_frames": [
+        565,
+        567,
+        569
+      ],
+      "logical_chunk_frames": [
+        565,
+        567,
+        569,
+        571,
+        573,
+        575
+      ]
+    },
+    {
+      "chunk": 47,
+      "half": 1,
+      "job": "chunk-47-b",
+      "source_frames": [
+        571,
+        573,
+        575
+      ],
+      "logical_chunk_frames": [
+        565,
+        567,
+        569,
+        571,
+        573,
+        575
+      ]
+    },
+    {
+      "chunk": 48,
+      "half": 0,
+      "job": "chunk-48-a",
+      "source_frames": [
+        577,
+        579,
+        581
+      ],
+      "logical_chunk_frames": [
+        577,
+        579,
+        581,
+        583,
+        585,
+        587
+      ]
+    },
+    {
+      "chunk": 48,
+      "half": 1,
+      "job": "chunk-48-b",
+      "source_frames": [
+        583,
+        585,
+        587
+      ],
+      "logical_chunk_frames": [
+        577,
+        579,
+        581,
+        583,
+        585,
+        587
+      ]
+    },
+    {
+      "chunk": 49,
+      "half": 0,
+      "job": "chunk-49-a",
+      "source_frames": [
+        589,
+        591,
+        593
+      ],
+      "logical_chunk_frames": [
+        589,
+        591,
+        593,
+        595,
+        597,
+        599
+      ]
+    },
+    {
+      "chunk": 49,
+      "half": 1,
+      "job": "chunk-49-b",
+      "source_frames": [
+        595,
+        597,
+        599
+      ],
+      "logical_chunk_frames": [
+        589,
+        591,
+        593,
+        595,
+        597,
+        599
+      ]
+    },
+    {
+      "chunk": 50,
+      "half": 0,
+      "job": "chunk-50-a",
+      "source_frames": [
+        601,
+        603,
+        605
+      ],
+      "logical_chunk_frames": [
+        601,
+        603,
+        605,
+        607,
+        609,
+        611
+      ]
+    },
+    {
+      "chunk": 50,
+      "half": 1,
+      "job": "chunk-50-b",
+      "source_frames": [
+        607,
+        609,
+        611
+      ],
+      "logical_chunk_frames": [
+        601,
+        603,
+        605,
+        607,
+        609,
+        611
+      ]
+    },
+    {
+      "chunk": 51,
+      "half": 0,
+      "job": "chunk-51-a",
+      "source_frames": [
+        613,
+        615,
+        617
+      ],
+      "logical_chunk_frames": [
+        613,
+        615,
+        617,
+        619,
+        621,
+        623
+      ]
+    },
+    {
+      "chunk": 51,
+      "half": 1,
+      "job": "chunk-51-b",
+      "source_frames": [
+        619,
+        621,
+        623
+      ],
+      "logical_chunk_frames": [
+        613,
+        615,
+        617,
+        619,
+        621,
+        623
+      ]
+    },
+    {
+      "chunk": 52,
+      "half": 0,
+      "job": "chunk-52-a",
+      "source_frames": [
+        625,
+        627,
+        629
+      ],
+      "logical_chunk_frames": [
+        625,
+        627,
+        629,
+        631,
+        633,
+        635
+      ]
+    },
+    {
+      "chunk": 52,
+      "half": 1,
+      "job": "chunk-52-b",
+      "source_frames": [
+        631,
+        633,
+        635
+      ],
+      "logical_chunk_frames": [
+        625,
+        627,
+        629,
+        631,
+        633,
+        635
+      ]
+    },
+    {
+      "chunk": 53,
+      "half": 0,
+      "job": "chunk-53-a",
+      "source_frames": [
+        637,
+        639,
+        641
+      ],
+      "logical_chunk_frames": [
+        637,
+        639,
+        641,
+        643,
+        645,
+        647
+      ]
+    },
+    {
+      "chunk": 53,
+      "half": 1,
+      "job": "chunk-53-b",
+      "source_frames": [
+        643,
+        645,
+        647
+      ],
+      "logical_chunk_frames": [
+        637,
+        639,
+        641,
+        643,
+        645,
+        647
+      ]
+    },
+    {
+      "chunk": 54,
+      "half": 0,
+      "job": "chunk-54-a",
+      "source_frames": [
+        649,
+        651,
+        653
+      ],
+      "logical_chunk_frames": [
+        649,
+        651,
+        653,
+        655,
+        657,
+        659
+      ]
+    },
+    {
+      "chunk": 54,
+      "half": 1,
+      "job": "chunk-54-b",
+      "source_frames": [
+        655,
+        657,
+        659
+      ],
+      "logical_chunk_frames": [
+        649,
+        651,
+        653,
+        655,
+        657,
+        659
+      ]
+    },
+    {
+      "chunk": 55,
+      "half": 0,
+      "job": "chunk-55-a",
+      "source_frames": [
+        661,
+        663,
+        665
+      ],
+      "logical_chunk_frames": [
+        661,
+        663,
+        665,
+        667,
+        669,
+        671
+      ]
+    },
+    {
+      "chunk": 55,
+      "half": 1,
+      "job": "chunk-55-b",
+      "source_frames": [
+        667,
+        669,
+        671
+      ],
+      "logical_chunk_frames": [
+        661,
+        663,
+        665,
+        667,
+        669,
+        671
+      ]
+    },
+    {
+      "chunk": 56,
+      "half": 0,
+      "job": "chunk-56-a",
+      "source_frames": [
+        673,
+        675,
+        677
+      ],
+      "logical_chunk_frames": [
+        673,
+        675,
+        677,
+        679,
+        681,
+        683
+      ]
+    },
+    {
+      "chunk": 56,
+      "half": 1,
+      "job": "chunk-56-b",
+      "source_frames": [
+        679,
+        681,
+        683
+      ],
+      "logical_chunk_frames": [
+        673,
+        675,
+        677,
+        679,
+        681,
+        683
+      ]
+    },
+    {
+      "chunk": 57,
+      "half": 0,
+      "job": "chunk-57-a",
+      "source_frames": [
+        685,
+        687,
+        689
+      ],
+      "logical_chunk_frames": [
+        685,
+        687,
+        689,
+        691,
+        693,
+        695
+      ]
+    },
+    {
+      "chunk": 57,
+      "half": 1,
+      "job": "chunk-57-b",
+      "source_frames": [
+        691,
+        693,
+        695
+      ],
+      "logical_chunk_frames": [
+        685,
+        687,
+        689,
+        691,
+        693,
+        695
+      ]
+    },
+    {
+      "chunk": 58,
+      "half": 0,
+      "job": "chunk-58-a",
+      "source_frames": [
+        697,
+        699,
+        701
+      ],
+      "logical_chunk_frames": [
+        697,
+        699,
+        701,
+        703,
+        705,
+        707
+      ]
+    },
+    {
+      "chunk": 58,
+      "half": 1,
+      "job": "chunk-58-b",
+      "source_frames": [
+        703,
+        705,
+        707
+      ],
+      "logical_chunk_frames": [
+        697,
+        699,
+        701,
+        703,
+        705,
+        707
+      ]
+    },
+    {
+      "chunk": 59,
+      "half": 0,
+      "job": "chunk-59-a",
+      "source_frames": [
+        709,
+        711,
+        713
+      ],
+      "logical_chunk_frames": [
+        709,
+        711,
+        713,
+        715,
+        717,
+        719
+      ]
+    },
+    {
+      "chunk": 59,
+      "half": 1,
+      "job": "chunk-59-b",
+      "source_frames": [
+        715,
+        717,
+        719
+      ],
+      "logical_chunk_frames": [
+        709,
+        711,
+        713,
+        715,
+        717,
+        719
+      ]
+    }
+  ],
+  "scope": "Proposal for unattempted source frames only. No native launch, retry, or film completion. Complete independent three-frame native receipts required; missing held chunk remains excluded."
+}

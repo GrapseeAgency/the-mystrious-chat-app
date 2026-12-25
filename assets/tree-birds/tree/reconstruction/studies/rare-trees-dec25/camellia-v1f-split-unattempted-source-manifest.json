@@ -1,0 +1,55 @@
+{
+  "scope": "Additive unattempted-chunk 38\u201359 three-frame native plan and read-only partial failure census. No native launch, retry, original modifications or full film claim.",
+  "files": [
+    {
+      "file": "floral-pair-engine-v1f/guard_camellia_film_v1f_split.py",
+      "bytes": 13475,
+      "sha256": "2dc04c9f1ecd085089d8dd6709c414d9a41713f0e9556363d5aedfed1153d548"
+    },
+    {
+      "file": "floral-pair-engine-v1f/camellia_film_split_receipts.py",
+      "bytes": 5920,
+      "sha256": "121cb851db1fa6c5a9e91ef1f32cc7008a7f52bfb3ab7796ea4c03509ceeb5f0"
+    },
+    {
+      "file": "floral-pair-engine-v1f/seal_camellia_film_half.py",
+      "bytes": 5046,
+      "sha256": "6afb02184443b4eacef1df2c9520699a086c026156f0cecfee2c2c22603deeb4"
+    },
+    {
+      "file": "floral-pair-engine-v1f/restore_camellia_film_half.py",
+      "bytes": 1789,
+      "sha256": "e7f999b5f69859d54100583d8d41ae8014540e8ff2032a8d24c526aa21140188"
+    },
+    {
+      "file": "floral-pair-engine-v1f/census_camellia_chunk37_partial.py",
+      "bytes": 4870,
+      "sha256": "8ccb3adb05372eba0777be8709ce5e69fad7809ba2d23a3a3eb5b1824a3ec5bb"
+    },
+    {
+      "file": "floral-pair-engine-v1f/verify_camellia_split_coverage.py",
+      "bytes": 3721,
+      "sha256": "892ec4916edfbc81408b122fcd414245c0994b38027267ad4ff0bc5d69a3f7a5"
+    },
+    {
+      "file": "floral-pair-engine-v1f/camellia-v1f-split-unattempted-queue.json",
+      "bytes": 12861,
+      "sha256": "d39aaa3bd9e9fee277d303bcbf28b6dc2d62ba0608310cb4a989cca4538c97ef"
+    },
+    {
+      "file": "floral-pair-engine-v1f/CAMELLIA-V1F-SPLIT-UNATTEMPTED.md",
+      "bytes": 4400,
+      "sha256": "18dbdb8d0dca8541aa5742e8b6964825f3894796f86c77e14dc384402880b973"
+    },
+    {
+      "file": "camellia-japonica/native-v1f-film/partial-evidence/chunk-37-census.json",
+      "bytes": 6589,
+      "sha256": "263b7edf4937ac7772c1d2f8a7559453e28fcae271ab0ec91d2e7a2fb2b64b52"
+    },
+    {
+      "file": "camellia-japonica/native-v1f-film/partial-evidence/verified-original-chunks00-36.json",
+      "bytes": 19497,
+      "sha256": "53c6ed2ea1027a09bbef9c96e84fdde686aa0bdbe2a5ad6c9ea950543128a93e"
+    }
+  ]
+}

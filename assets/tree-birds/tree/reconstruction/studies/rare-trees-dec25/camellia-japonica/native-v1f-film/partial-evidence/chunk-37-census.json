@@ -1,0 +1,191 @@
+{
+  "species": "camellia-japonica",
+  "logical_chunk": 37,
+  "planned_native_source_frames": [
+    445,
+    447,
+    449,
+    451,
+    453,
+    455
+  ],
+  "observed_raw_png_frames": [
+    445,
+    447,
+    449,
+    451,
+    453
+  ],
+  "missing_source_frames": [
+    455
+  ],
+  "verified_guarded_frames": 0,
+  "prior_scene_sha256": "cd355595f40f6b191d0d751334ecaaacbcc5da047be235ddf1ca13790e96209b",
+  "prior_guard_source_sha256": "e1c83d7a96108cd32ae4441211a6b71ca85ff0d6d6a527c3c6c11c28a2414626",
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "observed_guard_stop": "original 420 second render wall cap",
+  "private_log_sha256": "af686492638ece1c08fd9e0a018f8d1cf371d4b55d13eecdc6fb4b68b82395f2",
+  "private_log_bytes": 131098,
+  "effective_guard_start": {
+    "cpus": [
+      0,
+      1
+    ],
+    "as_bytes": 6442450944,
+    "file_bytes": 100663296,
+    "blocked_syscalls": 21,
+    "socket_eperm_proofs": 3
+  },
+  "retained_log_frame_markers": [
+    445,
+    455
+  ],
+  "private_log_has_bounded_middle_omission": true,
+  "completion_marker_present": false,
+  "native_complete_receipt_present": false,
+  "native_success_guard_receipt_present": false,
+  "safe_derivative_bytes_computed_only": true,
+  "rows": [
+    {
+      "frame": 445,
+      "file": "frame-0445.png",
+      "raw_file_sha256": "9c54b3e780916a3da7a58bfb47e5b8448f2ec5b39ce475c44207808135314806",
+      "raw_file_bytes": 442513,
+      "metadata_neutral_derivative_sha256": "89b525824d3a1d410f97be86930c68899af050fb8a2f1ac2e253c00e25677f2b",
+      "metadata_neutral_derivative_bytes": 441905,
+      "png_ihdr_sha256": "5bd3f34711c1eb283d297b56512c3440ff6806960021c738edb1e010e35bf5d2",
+      "idat_sha256": "ca0ee7cd8a51d513a1d6be5c056b3b5434bbeb0b615a5c76c52c82a891060cac",
+      "filtered_pixel_sha256": "5f202a0361b9546b781e2e579fd5d2a27fa11618f3a05dcb8621cd0820681338",
+      "filtered_pixel_bytes": 922240,
+      "removed_metadata_chunk_types": [
+        "eXIf",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt"
+      ],
+      "crc_and_filtered_pixels_valid": true,
+      "eligible_as_guarded_complete_frame": false
+    },
+    {
+      "frame": 447,
+      "file": "frame-0447.png",
+      "raw_file_sha256": "b554aa0e1ba9ac2fdd592ae7455db2df63734d1afb9a23fbf5de060d57aee900",
+      "raw_file_bytes": 442184,
+      "metadata_neutral_derivative_sha256": "db200bdf53a07ff0768f579d4894003a9d2693fe3918be3d93025cb4615f20bd",
+      "metadata_neutral_derivative_bytes": 441576,
+      "png_ihdr_sha256": "5bd3f34711c1eb283d297b56512c3440ff6806960021c738edb1e010e35bf5d2",
+      "idat_sha256": "f0aa7840d164b01b0659ed6c7ec4f17748f96b49dcad94227fe60d78d582e477",
+      "filtered_pixel_sha256": "d2d40ebe640c9eb54f970677f29a78ce980ace76dabf4cc7a3bdc738f5f96761",
+      "filtered_pixel_bytes": 922240,
+      "removed_metadata_chunk_types": [
+        "eXIf",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt"
+      ],
+      "crc_and_filtered_pixels_valid": true,
+      "eligible_as_guarded_complete_frame": false
+    },
+    {
+      "frame": 449,
+      "file": "frame-0449.png",
+      "raw_file_sha256": "c491326de9d52f4689b6fa2e3bab0db0e96caa1e69026983e67068849120a45f",
+      "raw_file_bytes": 442446,
+      "metadata_neutral_derivative_sha256": "1f56bd21c30981436b403606db525a932e98c7ac91c15245745e279020aa6ad2",
+      "metadata_neutral_derivative_bytes": 441838,
+      "png_ihdr_sha256": "5bd3f34711c1eb283d297b56512c3440ff6806960021c738edb1e010e35bf5d2",
+      "idat_sha256": "b2d20233094338f052056745c347e8d72362b511be02d75c3b760f96458d1cf0",
+      "filtered_pixel_sha256": "153598372371425be53f73ea25617419b9c5c6c0c1e0c559c4f3d32d133079a7",
+      "filtered_pixel_bytes": 922240,
+      "removed_metadata_chunk_types": [
+        "eXIf",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt"
+      ],
+      "crc_and_filtered_pixels_valid": true,
+      "eligible_as_guarded_complete_frame": false
+    },
+    {
+      "frame": 451,
+      "file": "frame-0451.png",
+      "raw_file_sha256": "b54c4e8de9acdd40bc9fba977883332047ea8f7e77e10ac4365cfe23af8069f7",
+      "raw_file_bytes": 442375,
+      "metadata_neutral_derivative_sha256": "f779ed4009297c94e7c9e1c0007af9f99b0633ef0b3f16801b0987955007f79e",
+      "metadata_neutral_derivative_bytes": 441767,
+      "png_ihdr_sha256": "5bd3f34711c1eb283d297b56512c3440ff6806960021c738edb1e010e35bf5d2",
+      "idat_sha256": "1b8d134f5ce505093b643ed8b46015c0dd5323cebe3feb86bb3221ecff64ef30",
+      "filtered_pixel_sha256": "01d40fa9b654dfa41c84aede3eac495968e53a2ed3f9e1a4592d04a748154d29",
+      "filtered_pixel_bytes": 922240,
+      "removed_metadata_chunk_types": [
+        "eXIf",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt"
+      ],
+      "crc_and_filtered_pixels_valid": true,
+      "eligible_as_guarded_complete_frame": false
+    },
+    {
+      "frame": 453,
+      "file": "frame-0453.png",
+      "raw_file_sha256": "dc0d8301cfa3ea5ee039674dabee8fbc14c9fcbfa50f8c4f5fd78b3f188bfa1b",
+      "raw_file_bytes": 441974,
+      "metadata_neutral_derivative_sha256": "57820502dc5555cd6f2b7f540670973c33623d218b1021998a51296b542151d6",
+      "metadata_neutral_derivative_bytes": 441366,
+      "png_ihdr_sha256": "5bd3f34711c1eb283d297b56512c3440ff6806960021c738edb1e010e35bf5d2",
+      "idat_sha256": "3c0ac970680ce4e4b094fb91e0e5e966692b9283bd5d4f4632adf103f49d2244",
+      "filtered_pixel_sha256": "c3d5cccb780ad54cdbb485e2b898a4d93ce122881e18af9e8a9e3a0458bd82c7",
+      "filtered_pixel_bytes": 922240,
+      "removed_metadata_chunk_types": [
+        "eXIf",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt"
+      ],
+      "crc_and_filtered_pixels_valid": true,
+      "eligible_as_guarded_complete_frame": false
+    }
+  ],
+  "scope": "Five structurally valid actual saved raw PNG files remain as partial evidence from a stopped native process. No certified completed frame receipt, no six-frame chunk, no film eligibility. Original raw files and private log are unchanged; no retry or replacement performed."
+}
