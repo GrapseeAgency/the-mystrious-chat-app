@@ -1,0 +1,33 @@
+{
+  "all_other_decoded_bytes_identical": true,
+  "changed_decoded_bytes": 68,
+  "compression": {
+    "checksum": true,
+    "content_size": true,
+    "level": 5,
+    "python_zstandard": "0.25.0",
+    "threads": 0,
+    "zstd_version": [
+      1,
+      5,
+      7
+    ]
+  },
+  "decoded_compressed_roundtrip_exact": true,
+  "derived_bytes": 7545074,
+  "derived_decoded_sha256": "9a5f17c93d3abc4f6e9e357dcc080d12505b4a5c0a9c87302e3305c289f3a4e4",
+  "derived_sha256": "89d3d3ddeb3754b34eb299332d73e14178a568d82090f9338d1acb8cdd822e96",
+  "field_bytes": 1090,
+  "field_value": "//",
+  "original_field_sha256": "e89369c29c16c8388cc2297b75f2694a3a31c505ac586889104df35fd9ceb034",
+  "original_tmp_render_path_count": 0,
+  "original_verified_unchanged": true,
+  "recognized_private_path_markers_remaining": 0,
+  "scope": "Metadata-only portable derivative, not native reopen; original remains intact.",
+  "source_bytes": 7605817,
+  "source_decoded_bytes": 18883890,
+  "source_decoded_sha256": "34a44a0dc68e1e34eb1f4f9f5090660f63947b011ffe677f3c7d3015196a2fd2",
+  "source_sha256": "82b6ba14f833f56345fb3bb968dce31ccfe1d9481ae746d5f74d1fd5a369c09f",
+  "verified_SDna_field": "FileSelectParams.dir[1090]",
+  "verified_decoded_byte_offset": 171816
+}

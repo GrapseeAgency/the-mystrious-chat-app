@@ -1,0 +1,162 @@
+{
+  "scope": "Read-only exact V5 SDNA ancestry, face ring runs and actual saved pose math; no Blender or writes",
+  "master_sha256": "fb6bb918c1dc1f1ceffcc068078d0830ee2fa83c31fea318b7ebc754a7d72012",
+  "decoded_native_sha256": "b6d47ec5f80740767dadf18a055c00d76afff8f6c36893268c65e67d80c6611b",
+  "provenance_text_sha256": "7ae70eeef73ff3965e8f4cff876325e63022702d96344625ad9bddd843ad4c06",
+  "full_ancestry_sha256": "ca5b5301cfac406678968454088f6216a4425446095128c2021afe662ebc14e0",
+  "authoritative_original_axes": 980,
+  "actual_appended_fan_axes": 60,
+  "exact_corner_index_sha256": "eedcc9868f13de980ff7a746a075b41c437fc213dc550724d3ad3f5b039f9b75",
+  "exact_face_offset_sha256": "665d92a765e65dadf42638bdfbe8dce063c3b287ba28310c0992d76143af63e4",
+  "actual_ring_run_sha256": "d13072c82c3aaf39fbc3c9134bad0a9ae2e5814f0c3c1f0d15c59829ab43ca44",
+  "original_wood_vertices": 49412,
+  "original_wood_faces": 45112,
+  "appended_fan_vertices": 2100,
+  "appended_fan_faces": 1800,
+  "exact_original_pose_coordinates_sha256": "03eaaa434d18c24a95b6cb19232b59e5ec868ab2acb3049c81026c260242f04e",
+  "exact_unchanged_appended_pose_sha256": "4c05a2fde8aa35012905d7fa393af5262efa74a8f2932ca00a5c9b8398a112f2",
+  "actual_per_pose_source_arithmetic": [
+    {
+      "frame": 1,
+      "root_flared_rings": 0,
+      "branch_collar_rings": 0,
+      "matched_leader_continuations": 0,
+      "maximum_axial_center_delta_m": 0.0,
+      "changed_original_native_float32_vertices": 0
+    },
+    {
+      "frame": 20,
+      "root_flared_rings": 0,
+      "branch_collar_rings": 0,
+      "matched_leader_continuations": 1,
+      "maximum_axial_center_delta_m": 5.421010862427522e-20,
+      "changed_original_native_float32_vertices": 8
+    },
+    {
+      "frame": 40,
+      "root_flared_rings": 0,
+      "branch_collar_rings": 12,
+      "matched_leader_continuations": 5,
+      "maximum_axial_center_delta_m": 1.3877787807814457e-17,
+      "changed_original_native_float32_vertices": 100
+    },
+    {
+      "frame": 64,
+      "root_flared_rings": 768,
+      "branch_collar_rings": 12,
+      "matched_leader_continuations": 10,
+      "maximum_axial_center_delta_m": 6.245004513516506e-17,
+      "changed_original_native_float32_vertices": 1284
+    },
+    {
+      "frame": 88,
+      "root_flared_rings": 768,
+      "branch_collar_rings": 12,
+      "matched_leader_continuations": 13,
+      "maximum_axial_center_delta_m": 1.1443916996305594e-16,
+      "changed_original_native_float32_vertices": 1780
+    },
+    {
+      "frame": 112,
+      "root_flared_rings": 197,
+      "branch_collar_rings": 39,
+      "matched_leader_continuations": 18,
+      "maximum_axial_center_delta_m": 2.2215299868541707e-16,
+      "changed_original_native_float32_vertices": 1778
+    },
+    {
+      "frame": 140,
+      "root_flared_rings": 158,
+      "branch_collar_rings": 66,
+      "matched_leader_continuations": 23,
+      "maximum_axial_center_delta_m": 2.220446049250313e-16,
+      "changed_original_native_float32_vertices": 1624
+    },
+    {
+      "frame": 168,
+      "root_flared_rings": 140,
+      "branch_collar_rings": 72,
+      "matched_leader_continuations": 29,
+      "maximum_axial_center_delta_m": 2.220446049250313e-16,
+      "changed_original_native_float32_vertices": 1554
+    },
+    {
+      "frame": 196,
+      "root_flared_rings": 125,
+      "branch_collar_rings": 193,
+      "matched_leader_continuations": 35,
+      "maximum_axial_center_delta_m": 2.254873622441467e-16,
+      "changed_original_native_float32_vertices": 1884
+    },
+    {
+      "frame": 224,
+      "root_flared_rings": 113,
+      "branch_collar_rings": 273,
+      "matched_leader_continuations": 41,
+      "maximum_axial_center_delta_m": 4.47545209131181e-16,
+      "changed_original_native_float32_vertices": 2116
+    },
+    {
+      "frame": 250,
+      "root_flared_rings": 103,
+      "branch_collar_rings": 341,
+      "matched_leader_continuations": 47,
+      "maximum_axial_center_delta_m": 4.965068306494546e-16,
+      "changed_original_native_float32_vertices": 2320
+    },
+    {
+      "frame": 280,
+      "root_flared_rings": 94,
+      "branch_collar_rings": 439,
+      "matched_leader_continuations": 53,
+      "maximum_axial_center_delta_m": 4.441434166503682e-16,
+      "changed_original_native_float32_vertices": 2628
+    },
+    {
+      "frame": 312,
+      "root_flared_rings": 88,
+      "branch_collar_rings": 517,
+      "matched_leader_continuations": 60,
+      "maximum_axial_center_delta_m": 4.440892098500626e-16,
+      "changed_original_native_float32_vertices": 2908
+    },
+    {
+      "frame": 340,
+      "root_flared_rings": 86,
+      "branch_collar_rings": 550,
+      "matched_leader_continuations": 64,
+      "maximum_axial_center_delta_m": 4.965068306494546e-16,
+      "changed_original_native_float32_vertices": 3036
+    },
+    {
+      "frame": 366,
+      "root_flared_rings": 86,
+      "branch_collar_rings": 562,
+      "matched_leader_continuations": 64,
+      "maximum_axial_center_delta_m": 4.443059973708341e-16,
+      "changed_original_native_float32_vertices": 3076
+    }
+  ],
+  "source_root_compass": [
+    [
+      -2.938547071572647,
+      0.025154814739063266
+    ],
+    [
+      -1.4440373061390104,
+      0.04428230217471488
+    ],
+    [
+      -0.4231320960089417,
+      0.011710034110776365
+    ],
+    [
+      0.8513665668477967,
+      0.027891737551934682
+    ],
+    [
+      2.377675640245094,
+      0.04213716402993107
+    ]
+  ]
+}

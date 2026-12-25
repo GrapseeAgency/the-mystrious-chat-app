@@ -1,0 +1,19 @@
+{
+  "source": "Japanese-Maple-Structural-V7.blend",
+  "bytes": 7545074,
+  "sha256": "89d3d3ddeb3754b34eb299332d73e14178a568d82090f9338d1acb8cdd822e96",
+  "parts": [
+    {
+      "path": "parts/Japanese-Maple-Structural-V7.blend.part01",
+      "bytes": 6291456,
+      "sha256": "2e5a3b57ce22a000babda0b003263b5645643b2cfc23a4cb84eebc3d11b1dff9"
+    },
+    {
+      "path": "parts/Japanese-Maple-Structural-V7.blend.part02",
+      "bytes": 1253618,
+      "sha256": "28b67be0c9218d2c9d80ef3e49f8dc7f385eacc8bc8cfe728f66ab92f3b33941"
+    }
+  ],
+  "reassembled_exact": true,
+  "native_reopen_of_neutral_pending": true
+}

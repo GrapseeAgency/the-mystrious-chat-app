@@ -1,0 +1,50 @@
+{
+  "scope": "Exact safe author receipts and ordered raw parts of metadata-neutral master, full local byte and decoded equality; no native reopen or render",
+  "files": [
+    {
+      "file": "camellia-japonica/native-v22-root-bark/native-source-receipt.json",
+      "bytes": 4524,
+      "sha256": "337e2fd7126edf168001b2a36fef2b30296022554880a67ea2d0442c256b946e"
+    },
+    {
+      "file": "camellia-japonica/native-v22-root-bark/guard-receipt.json",
+      "bytes": 2131,
+      "sha256": "af166fdf52344eff3aa4f52808674acb461d2b6ac31760759eab219325cacbe0"
+    },
+    {
+      "file": "camellia-japonica/native-v22-root-bark-clean/metadata-neutralization-receipt.json",
+      "bytes": 1199,
+      "sha256": "1897259fb1f22c5e901c6bbed9da42c03b45da84ddd9daf59fc5a4c0471ac467"
+    },
+    {
+      "file": "camellia-japonica/native-v22-root-bark-clean-parts/Camellia-Japonica-Winter-Rose-v2.2-Root-Bark.blend.part-001",
+      "bytes": 6291456,
+      "sha256": "74ba2304000b768c89e50c33231111511e25759dfe0e3182ac6e5c3b01e80022"
+    },
+    {
+      "file": "camellia-japonica/native-v22-root-bark-clean-parts/Camellia-Japonica-Winter-Rose-v2.2-Root-Bark.blend.part-002",
+      "bytes": 6291456,
+      "sha256": "44a290e8c93bd354757e8c8e50654340dcbdcd0d795b5e782c677c49844bff8b"
+    },
+    {
+      "file": "camellia-japonica/native-v22-root-bark-clean-parts/Camellia-Japonica-Winter-Rose-v2.2-Root-Bark.blend.part-003",
+      "bytes": 6291456,
+      "sha256": "5004a65f325af717a7f50e5a6ea0bb194378169031a0b05aa6ce460db04106c4"
+    },
+    {
+      "file": "camellia-japonica/native-v22-root-bark-clean-parts/Camellia-Japonica-Winter-Rose-v2.2-Root-Bark.blend.part-004",
+      "bytes": 6291456,
+      "sha256": "3252893c0550a7eac38d38c64d925a14b5a6dc9e22694bfb2412c1077094d465"
+    },
+    {
+      "file": "camellia-japonica/native-v22-root-bark-clean-parts/Camellia-Japonica-Winter-Rose-v2.2-Root-Bark.blend.part-005",
+      "bytes": 1708770,
+      "sha256": "4dbf598183422858099e83c0fb012e833ae1f1c897291240642cece36818369c"
+    },
+    {
+      "file": "camellia-japonica/native-v22-root-bark-clean-parts/scene-parts.manifest.json",
+      "bytes": 1787,
+      "sha256": "c4a93b83abdd18ed89e100284fd1dc227a341b35b84b0208db5551642ddb626a"
+    }
+  ]
+}
