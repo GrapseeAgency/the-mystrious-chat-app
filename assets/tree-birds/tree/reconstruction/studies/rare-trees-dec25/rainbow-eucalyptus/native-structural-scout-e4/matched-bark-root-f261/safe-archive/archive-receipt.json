@@ -1,0 +1,19 @@
+{
+  "all_native_rgb_pixels_identical": true,
+  "archive": "native-slot.zip",
+  "archive_bytes": 456464,
+  "archive_crc_valid": true,
+  "archive_manifest_sha256": "fdc735c4941dddade55a9c3641f04c29ee837e6f247daff14629830c2a934c95",
+  "archive_sha256": "86b587525bab20c6b34a75c1778b8953ad5a3a13d8d24ed319ec62d6214ad361",
+  "art_acceptance": "Requires actual human visual critique; not a photorealism claim.",
+  "count": 1,
+  "kind": "metadata-safe-native-structural-shot",
+  "native_pixel_sha256": "3a04d25952e0f1109983535c9cf96ba30a1a64bc6c8b0c95e7fee918ee5324de",
+  "no_raw_metadata_or_private_path_text": true,
+  "plan_sha256": "10f0e040a169abb723f54cd044c8fdb454b4a6accac5cbcf4cabddc7f753e51b",
+  "raw_png_unchanged": true,
+  "scope": "eucalyptus",
+  "shot": "matched-bark-root-f261",
+  "source_frame": 261,
+  "source_native_sha256": "5f9f03b8c5159fc613c63c1421d013d4d741b5747b66cd79cd5143b6662482d3"
+}

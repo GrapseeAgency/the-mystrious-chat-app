@@ -1,0 +1,43 @@
+{
+  "edition": "native-v5.2",
+  "guards": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "author",
+  "native_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_wall_seconds": 38.259,
+  "outputs": {
+    "Autumn-Gold-Ginkgo-Grounded-Cambial-Crown-v5.2.author.json": {
+      "bytes": 5192,
+      "sha256": "21a77ac4af336232ad8abc68d9f71cf1fd393d9b77d3548ad67969e2a20b16ee"
+    },
+    "Autumn-Gold-Ginkgo-Grounded-Cambial-Crown-v5.2.blend": {
+      "bytes": 61767804,
+      "sha256": "22d1905496626235c58967fcb3e1582d29732ce4e187022d34f5871eba69f2b0"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 714760,
+  "prior_clean_master_sha256": "c77ef4d4bb428187cd5f4fa9e7c318478c06314e6cfa081d7ae9d7b46800254e",
+  "prior_source_manifest_sha256": "ffe48e8464b57645251ad246c9a33cc7aa6c69b4d747c2e0c2e42da0c32aa71d",
+  "result": "success",
+  "schema": "anuxeve.rare-tree.grounded-cambial-native-slot.v1",
+  "scope": "Guarded new authored master or independent native reopen only. No render, no transfer, no prior master overwrite.",
+  "source_pins": {
+    "author_grounded_cambial.py": "18050f775c89739cbf81554f6805d085a1ebd156c310e99d97842ba96089e999",
+    "grounded_bark.py": "3165cb306535a35afc29c6e187a5b6a5f30b97caf7527ca63d391de99efdf3bc",
+    "grounded_root_relief.py": "7dae240604da880ae041bf734400be7e90e8c427ec8c59afcb54a16d8361bf21",
+    "reopen_grounded_cambial.py": "baa9f9adcc10a217df1969af4244da4cacaba71e867bcee962018b3c797144d1"
+  },
+  "source_proof_sha256": "f8e6dd4c1e1bc5a174e7ea9da2ea577bbaebac71449e9b472e88e2b726dc6109",
+  "species": "ginkgo"
+}

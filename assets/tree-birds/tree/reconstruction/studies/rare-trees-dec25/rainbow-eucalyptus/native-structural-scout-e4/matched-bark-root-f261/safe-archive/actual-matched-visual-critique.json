@@ -1,0 +1,19 @@
+{
+  "actual_matched_native_shot_passed": true,
+  "art_acceptance": false,
+  "binary_image_and_master_remain_local_not_claimed_github": true,
+  "critique": [
+    "Long near-parallel muted pastel vertical bands",
+    "Two sharply outlined flat leaf-shaped peeling patches",
+    "Rigid smooth trunk taper; sparse toe-like root base",
+    "Ground texture needs stronger natural microvariation"
+  ],
+  "native_pixel_sha256": "3a04d25952e0f1109983535c9cf96ba30a1a64bc6c8b0c95e7fee918ee5324de",
+  "next_target": [
+    "Irregular overlapping vividly colored fresh bark patches at multiple scales",
+    "Thin lifted irregular peel edges with appropriate thickness and attached transitions",
+    "Asymmetric embedded root flare and fine longitudinal structure",
+    "Retain matched camera and age for comparison"
+  ],
+  "source_native_sha256": "5f9f03b8c5159fc613c63c1421d013d4d741b5747b66cd79cd5143b6662482d3"
+}

@@ -1,0 +1,135 @@
+{
+  "bark_fields": {
+    "birth": {
+      "bytes": 2119856,
+      "sha256": "165a497bb95b308aeedead9b8d20e6ef231eb27f88a25378579323582b461bb5"
+    },
+    "birth_limits": [
+      0.00884266383945942,
+      0.9693999886512756
+    ],
+    "flow": {
+      "bytes": 6359568,
+      "sha256": "106d2a4aeb2ef1d11324f4892647ae73dc6c092d52d151e74cbb5871bf0fe170"
+    },
+    "flow_norm_max_error": 5.960464477539063e-08,
+    "rest": {
+      "bytes": 6359568,
+      "sha256": "5f6d082299dedb81d7e2da846db67df3d2326bbee44f7b9119af14e4d3239396"
+    }
+  },
+  "edition": "native-v5.2",
+  "key_positions": [
+    {
+      "changed_vertices": 0,
+      "key": "Basis | living nursery stem",
+      "sha256": "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c"
+    },
+    {
+      "changed_vertices": 0,
+      "key": "Age 01 | 0.038 structural envelope",
+      "sha256": "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1"
+    },
+    {
+      "changed_vertices": 683,
+      "key": "Age 02 | 0.083 structural envelope",
+      "sha256": "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377"
+    },
+    {
+      "changed_vertices": 1594,
+      "key": "Age 03 | 0.130 structural envelope",
+      "sha256": "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083"
+    },
+    {
+      "changed_vertices": 1591,
+      "key": "Age 04 | 0.180 structural envelope",
+      "sha256": "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61"
+    },
+    {
+      "changed_vertices": 1632,
+      "key": "Age 05 | 0.236 structural envelope",
+      "sha256": "e47d0a2bc3110f02b955aa9cd8d97b65ae37d9e4a51db3595269026c114b8da2"
+    },
+    {
+      "changed_vertices": 1629,
+      "key": "Age 06 | 0.290 structural envelope",
+      "sha256": "70c696f71545cd46c44baa5f62480a776c976ccf49e9c134305280f3cf5f22a4"
+    },
+    {
+      "changed_vertices": 1614,
+      "key": "Age 07 | 0.345 structural envelope",
+      "sha256": "988bf9b6efdbed9ca9c37fd790a899abe47bc3f456beac592da740f81e554572"
+    },
+    {
+      "changed_vertices": 1589,
+      "key": "Age 08 | 0.404 structural envelope",
+      "sha256": "bc81ac65bc808bf8635a02d8fef08157f2a688ea13177d98982fa21d048b5c62"
+    },
+    {
+      "changed_vertices": 1525,
+      "key": "Age 09 | 0.460 structural envelope",
+      "sha256": "baf09b04b5eed3b15c102999d166bb2f7773a58057bb5238a20ddb5d3442f808"
+    },
+    {
+      "changed_vertices": 1478,
+      "key": "Age 10 | 0.516 structural envelope",
+      "sha256": "c104f007e0357225e09346457df3839f4f673c72615b23eb78bf0890df5bd32b"
+    },
+    {
+      "changed_vertices": 1394,
+      "key": "Age 11 | 0.576 structural envelope",
+      "sha256": "599230cd027ce1443005420e5115e37f726aaf838ced456b670d36e0af3b034c"
+    },
+    {
+      "changed_vertices": 1363,
+      "key": "Age 12 | 0.635 structural envelope",
+      "sha256": "deb4f3913f2dc92ed9ccaf9357c972a0125d3fe505e6464c9982482c50cbc851"
+    },
+    {
+      "changed_vertices": 1340,
+      "key": "Age 13 | 0.691 structural envelope",
+      "sha256": "ac96fa4ed3b495a1224ce33b5eda2d9103168e582a545bfcb981df1d011d4466"
+    },
+    {
+      "changed_vertices": 1317,
+      "key": "Age 14 | 0.748 structural envelope",
+      "sha256": "64d61d368a70ffad84ff02f135dca241707990ec98d4e05cab75906e3f74cc60"
+    },
+    {
+      "changed_vertices": 1312,
+      "key": "Age 15 | 0.807 structural envelope",
+      "sha256": "4608d5b749502974af3ee3f972ac95f64df044da5ec1262411b83d862a2f4ccc"
+    },
+    {
+      "changed_vertices": 1311,
+      "key": "Age 16 | 0.860 structural envelope",
+      "sha256": "89fb6229be9522a0f1a4ddc1a985b7b743dc24bf3836b85ef471431b1525e2e9"
+    },
+    {
+      "changed_vertices": 1310,
+      "key": "Age 17 | 0.906 structural envelope",
+      "sha256": "7d56961f11e1b57006b37fc5f969aea82f40ce56d12a7cb91debad5d7efa048e"
+    },
+    {
+      "changed_vertices": 1310,
+      "key": "Age 18 | 0.955 structural envelope",
+      "sha256": "03336b605ccf6e7bab00e2495a3eec9b2bddfe670f25f8c6bc6e259608a9ed8b"
+    },
+    {
+      "changed_vertices": 1311,
+      "key": "Age 19 | 1.000 structural envelope",
+      "sha256": "5f6d082299dedb81d7e2da846db67df3d2326bbee44f7b9119af14e4d3239396"
+    }
+  ],
+  "native_master": "Autumn-Gold-Ginkgo-Grounded-Cambial-Crown-v5.2.blend",
+  "native_master_bytes": 61767804,
+  "native_master_sha256": "22d1905496626235c58967fcb3e1582d29732ce4e187022d34f5871eba69f2b0",
+  "original_provenance_sha256": "44d4139f2b2b3e8fa27d1f13bcba92d6a29fcc0252cbbb1f9e138f83cc589b95",
+  "prior_portable_master_sha256": "c77ef4d4bb428187cd5f4fa9e7c318478c06314e6cfa081d7ae9d7b46800254e",
+  "prior_source_manifest_sha256": "ffe48e8464b57645251ad246c9a33cc7aa6c69b4d747c2e0c2e42da0c32aa71d",
+  "protected_scene_sha256": "f8cd8872d5bd7380ef2b7d26d2bf4bb8dddcc5a26100afab3fa423f9f7a2043d",
+  "schema": "anuxeve.rare-tree.grounded-cambial-native-revision.v1",
+  "scope": "Original roots and contiguous basal trunk lowered by a single column map, original XY and all stable organ hosts untouched. Species-specific age/axis-directed shallow bark with no cellular slabs. New visual proof still required.",
+  "source_proof_sha256": "f8e6dd4c1e1bc5a174e7ea9da2ea577bbaebac71449e9b472e88e2b726dc6109",
+  "species": "ginkgo"
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "anuxeve.rare-tree.ginkgo-v5.2-grounded-source-cross-numpy-native-compatibility",
+  "scope": "Actual source-only replay under the installed system Python and NumPy used by stock Blender; Blender itself was never launched. Every transformed source age key and all bark attribute arrays match prior independently measured source SHA exactly.",
+  "installed_stock_python": "3.13.5",
+  "installed_stock_numpy": "2.2.4",
+  "prior_pure_proof_numpy": "2.3.5",
+  "original_cache_manifest_sha256": "2888154105dbeaa30751b839f484ecbfc9187ae308399b39dd5234c9cd095481",
+  "source_proof_sha256": "f8e6dd4c1e1bc5a174e7ea9da2ea577bbaebac71449e9b472e88e2b726dc6109",
+  "root_relief_sha256": "7dae240604da880ae041bf734400be7e90e8c427ec8c59afcb54a16d8361bf21",
+  "bark_sha256": "3165cb306535a35afc29c6e187a5b6a5f30b97caf7527ca63d391de99efdf3bc",
+  "keys": [
+    {
+      "key": "Wood-Age-0p000.f32le",
+      "sha256": "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p038.f32le",
+      "sha256": "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p083.f32le",
+      "sha256": "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p130.f32le",
+      "sha256": "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p180.f32le",
+      "sha256": "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p236.f32le",
+      "sha256": "e47d0a2bc3110f02b955aa9cd8d97b65ae37d9e4a51db3595269026c114b8da2",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p290.f32le",
+      "sha256": "70c696f71545cd46c44baa5f62480a776c976ccf49e9c134305280f3cf5f22a4",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p345.f32le",
+      "sha256": "988bf9b6efdbed9ca9c37fd790a899abe47bc3f456beac592da740f81e554572",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p404.f32le",
+      "sha256": "bc81ac65bc808bf8635a02d8fef08157f2a688ea13177d98982fa21d048b5c62",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p460.f32le",
+      "sha256": "baf09b04b5eed3b15c102999d166bb2f7773a58057bb5238a20ddb5d3442f808",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p516.f32le",
+      "sha256": "c104f007e0357225e09346457df3839f4f673c72615b23eb78bf0890df5bd32b",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p576.f32le",
+      "sha256": "599230cd027ce1443005420e5115e37f726aaf838ced456b670d36e0af3b034c",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p635.f32le",
+      "sha256": "deb4f3913f2dc92ed9ccaf9357c972a0125d3fe505e6464c9982482c50cbc851",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p691.f32le",
+      "sha256": "ac96fa4ed3b495a1224ce33b5eda2d9103168e582a545bfcb981df1d011d4466",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p748.f32le",
+      "sha256": "64d61d368a70ffad84ff02f135dca241707990ec98d4e05cab75906e3f74cc60",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p807.f32le",
+      "sha256": "4608d5b749502974af3ee3f972ac95f64df044da5ec1262411b83d862a2f4ccc",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p860.f32le",
+      "sha256": "89fb6229be9522a0f1a4ddc1a985b7b743dc24bf3836b85ef471431b1525e2e9",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p906.f32le",
+      "sha256": "7d56961f11e1b57006b37fc5f969aea82f40ce56d12a7cb91debad5d7efa048e",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-0p955.f32le",
+      "sha256": "03336b605ccf6e7bab00e2495a3eec9b2bddfe670f25f8c6bc6e259608a9ed8b",
+      "same": true
+    },
+    {
+      "key": "Wood-Age-1p000.f32le",
+      "sha256": "5f6d082299dedb81d7e2da846db67df3d2326bbee44f7b9119af14e4d3239396",
+      "same": true
+    }
+  ],
+  "bark_fields": {
+    "rest": true,
+    "flow": true,
+    "birth": true
+  },
+  "all_exact": true
+}

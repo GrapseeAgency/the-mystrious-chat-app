@@ -1,0 +1,24 @@
+{
+  "actualPriorRootFailed": true,
+  "files": {
+    "portable-preparation-v1/C221-MATCHED-ROOT-MEMORY-V2-PLAN.json": {
+      "bytes": 2485,
+      "sha256": "b323f9dee5aaccdb7c7f7dc7bf443af21a3e88a0c45c12f3b7bc03011b1b08e9"
+    },
+    "portable-preparation-v1/C221-ROOT-OIDN-FAILURE-MEMORY-EVIDENCE.json": {
+      "bytes": 3074,
+      "sha256": "98328e3e4433f570f3f8728150e6a55665a9986cc7a47b256f78ae91397469c4"
+    },
+    "portable-preparation-v1/probe_c221_root_memory_v2.py": {
+      "bytes": 8088,
+      "sha256": "305b70c4d310cb2a7ec1c0a35baa30d2849b21d94bc0e4c3596c6a114b79c9fe"
+    },
+    "portable-preparation-v1/run_c221_root_memory_v2.py": {
+      "bytes": 3936,
+      "sha256": "dc72bcc17a8d2434f0926007c26b6c36b1c08ec727a71cddaf4f223d839ef95e"
+    }
+  },
+  "nativeMemoryV2NotRun": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-2-1-exact-fast-author/",
+  "sourceAndReadableProofOnly": true
+}

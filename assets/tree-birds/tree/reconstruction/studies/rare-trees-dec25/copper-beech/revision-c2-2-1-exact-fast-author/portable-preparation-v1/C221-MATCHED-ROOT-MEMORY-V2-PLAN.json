@@ -1,0 +1,35 @@
+{
+  "actualExactCompactSHA256": "be3f342a32344d413b06f466ef852dcf9d1600d0cad136410bd9a64a56832314",
+  "actualFailedRootEvidenceSHA256": "98328e3e4433f570f3f8728150e6a55665a9986cc7a47b256f78ae91397469c4",
+  "actualPortableBindingSHA256": "e7b283e07c42e0c663775438965683b20df988ae1a563689e12e475d37c1d67e",
+  "actualProposedOperation": "one-root",
+  "distinctExpectedLocalPNG": "proof-native-c221/Copper-Beech-Cambial-Rootplate-C2-2-1-Exact-Fast-Author.compact.f0282.root.memory-v2.png",
+  "memoryReduction": "Actual prior independent matched stock inspect covers exact same scene, frame, 221272 points, 202816 active faces, 413840 closed edges and exact all 3 bark fields. Old render redundantly created full evaluated mesh+two Counters; conservative source container+tuple header estimate 65,118,272 bytes excluding ints and actual evaluated mesh. New recipe verifies prior actual signed-by-content proof/source, original saved mesh/bark/current clock and camera, then direct same settings native render, no duplicate to_mesh/Counter. Logs actual process VmSize/RSS before render to support future diagnosis. This is not a proved OIDN failure cause or guaranteed success.",
+  "nativeStarted": false,
+  "newMatchedRootProbeSHA256": "305b70c4d310cb2a7ec1c0a35baa30d2849b21d94bc0e4c3596c6a114b79c9fe",
+  "newMatchedRootWrapperSHA256": "dc72bcc17a8d2434f0926007c26b6c36b1c08ec727a71cddaf4f223d839ef95e",
+  "next": "Only if separately approved by root; preflight already proved exact binding/history files. One approved actual native memory-v2 shot, no auto retry, same previous failed artifact protected. If actual OIDN fails again, preserve both and stop; do not silently tile or reduce guides/denoising/quality.",
+  "noBinaryTransfer": true,
+  "noNativeRetryByThisPlan": true,
+  "oneFutureSeparateNativePermit": "ROOT_GRANTED_COPPER_C221_ROOT_MEMORY_V2_ONE_BEAUTY",
+  "previousExactActualF282StockInspectSHA256": "085101bfa262a6df6325749a86ce92c6c89392e36d38683317705c56e52fdbe1",
+  "sameEngineAndDenoiser": "Cycles CPU OIDN RGB_ALBEDO_NORMAL, same source settings/seed; no tile change",
+  "sameFrame": 282,
+  "sameGuard": [
+    "150s wall",
+    "2 CPU",
+    "2.5GiB AS",
+    "128MiB fsize",
+    "mandatory unprivileged offline seccomp",
+    "sole original nonblocking lane",
+    "fresh distinct local output"
+  ],
+  "sameOriginalRootCamera": "C2 root plate close",
+  "sameResolution": [
+    360,
+    640
+  ],
+  "sameSamples": 16,
+  "sourceOnly": true,
+  "sourcePreflightPassed": true
+}

@@ -1,0 +1,49 @@
+{
+  "actualBindingSHA256": "e7b283e07c42e0c663775438965683b20df988ae1a563689e12e475d37c1d67e",
+  "actualIndependentF282NativeTopology": {
+    "activeEdges": 413840,
+    "activeFaces": 202816,
+    "allActiveEdgesClosedAndOppositelyOriented": true,
+    "evaluatedVertices": 221272,
+    "noEssentiallyZeroAreaFace": true
+  },
+  "actualIndependentNativeF282InspectReceiptSHA256": "085101bfa262a6df6325749a86ce92c6c89392e36d38683317705c56e52fdbe1",
+  "actualOldShot": {
+    "actualExitCode": 19,
+    "actualOODINError": "OpenImageDenoise error: out of memory",
+    "actualPNGExists": false,
+    "actualProofReceiptExists": false,
+    "actualSample16Of16Observed": true,
+    "actualWallSeconds": 50.895,
+    "frame": 282,
+    "observedCyclesMemoryAtFailureMB": 174.94,
+    "observedCyclesPeakMB": 318.16,
+    "observedNativeRenderMemoryAtFailureMB": 432.75,
+    "observedNativeRenderMemoryPeakMB": 696.82,
+    "originalAddressSpaceBytes": 2684354560,
+    "originalHostAvailableBytesBefore": 9642332160,
+    "originalWallBudgetSeconds": 150,
+    "sameStockCPUOIDNDenoiseRequested": true,
+    "shot": "root"
+  },
+  "compactSHA256": "be3f342a32344d413b06f466ef852dcf9d1600d0cad136410bd9a64a56832314",
+  "duplicatedInRenderProof": [
+    "Old beauty probe called verify_mesh in same process after stock reopen. It created full evaluated mesh plus two Python Counters with one entry per active edge, then cleared local mesh. Native author and independent stock f282 proof already validated exact same compact source.",
+    "Avoid materializing duplicate full mesh and building Counters in fresh root beauty. Preserve saved scene identity/material field hash, exact actual f282 independent native proof, native material clock and original render settings. Not a waiver: require old source/binding and actual prior f282 exact receipt, no render if mismatch."
+  ],
+  "interpretation": "OIDN real failure at unchanged guard. Host had free memory; Cycles displayed memory is not process address space. Duplicate topology proof allocation is an avoidable candidate memory cost; freed arenas may retain address space. This is not a proven OIDN root cause or a success prediction. New recipe matches exact proven same scene/frame and removes redundant audit in the render process, no tile, camera, samples, denoiser, seed or quality change, no source mutation or cap relaxation. No attempt authorized or launched by this receipt.",
+  "nativeOriginalFailureLogBytes": 25005,
+  "nativeOriginalFailureLogSHA256PrivateOnly": "d5d51e02d4442b33053f29b066db24140aa528cf4c4de9ce12e9e04a322976c2",
+  "schema": "Actual native stock f282 root OIDN failure; conservative duplicate proof allocation analysis",
+  "sourceOnlyConservativeContainerSize": {
+    "CPythonCounterCapacityBytesAtSameCount": [
+      20971616,
+      20971616
+    ],
+    "basedOnActualNativeEdgeCount": 413840,
+    "excludesTupleMemberIntsAndEvaluatedMeshAndOtherBuffers": true,
+    "notActualNativeRSSOrASMeasurement": true,
+    "sharedTupleKeyHeaderBytesEstimate": 23175040,
+    "sumContainerAndOneTuplePerEdgeBytes": 65118272
+  }
+}

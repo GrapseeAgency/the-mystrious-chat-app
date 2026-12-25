@@ -1,0 +1,99 @@
+{
+  "archive": {
+    "metadata_safe_per_slot_zip_max_bytes": 8000000
+  },
+  "code": {
+    "archive_structural_scout.py": "d481991288c8e6762c7397bdb847a6af61f34a837c21bbcdf5fa2950960fa16a",
+    "guarded_structural_scout.sh": "fc512c1e0c70f012b746209f6c361892915b41039a7e7afd703eeda591c048ae",
+    "render_structural_scout.py": "1567c6b86a8d869295656118abdbb69d52da1aac07e9420af124d76abb2c8cbd",
+    "spruce_d51_optics.py": "131aeb75c07a26916ecb6fbba2455731a1f4007bad6481c573de5d41458aea2f"
+  },
+  "guard": {
+    "lock_wait_seconds": 260,
+    "max_virtual_bytes": 7516192768,
+    "min_disk_bytes": 4000000000,
+    "minimum_host_memavailable_kib": 4900000,
+    "no_retry": true,
+    "one_shot_only": true,
+    "threads": 2,
+    "wall_seconds_per_slot": 120
+  },
+  "kind": "spruce",
+  "official_runtime": {
+    "binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "build_hash": "32f5fdce0a0a",
+    "oidn": {
+      "lib/libOpenImageDenoise.so.2.3.0": "008de166cfbaa56740891569fb61b22c8561aa8ff2ef9ec603647b54e13c2be8",
+      "lib/libOpenImageDenoise_core.so.2.3.0": "09b308ca836ffc8dfc8500cc72702d147ed161da587ac6934c7dff94f5d1db64",
+      "lib/libOpenImageDenoise_device_cpu.so.2.3.0": "5ef78fa226bddb5c961f345cea7581aaa53807e4c7dbad9950dcd30e57a28d3c"
+    },
+    "version": "4.3.2"
+  },
+  "output_root": "colorado-blue-spruce/native-structural-scout-d5-1",
+  "provenance": {
+    "colorado-blue-spruce/clean-derivative-d5-1/Colorado-Blue-Spruce-Native-D5-1.blend": "ca6a77d83f63a0509f719192b825d6027e07dfd3284691b430a63143587f5240",
+    "colorado-blue-spruce/clean-derivative-d5-1/metadata-derivative-receipt.json": "8f83107ee0c31b7ed698c920264ff588e4a7061bb0f6735321cb91b9a6ade3c4",
+    "colorado-blue-spruce/native-author-guarded-d5-1/Colorado-Blue-Spruce-Native-D5-1.blend": "e49b3e6f26aa4664650d5c880183b21e404370d015106aa229f032aaf3528875",
+    "colorado-blue-spruce/native-author-guarded-d5-1/native-reopen.json": "b0255ed1b030fde0a557ba6a2c5248c56e875c7a3317899c9f33660ee877a1eb",
+    "colorado-blue-spruce/native-official-film-first-d2-v1/film-0203-0001/native-exposures.jsonl": "e159c7da058e5bafc5b9dc8baf93185332615e88eb08d4ed6a8ae3b635870775",
+    "colorado-blue-spruce/native-reopen-clean-d5-1-cached-v1/reopen-clean.json": "93af14f3dd5303cf39d8fef2c88fb89c2acbac4d351defa320e859f8cb553c9d",
+    "colorado-blue-spruce/revision-d5-1/README.md": "b55b52634f10b8d9477e9ad1c6afc398c21ee016889bff3bb8f55f7f56ba0361",
+    "colorado-blue-spruce/revision-d5-1/Source/architecture.py": "3b4855f6d01d9d4001295b04839135de13271dab828ec68f4c2a1dc88fbf8e5d",
+    "colorado-blue-spruce/revision-d5-1/Source/build_tree.py": "d4fd998136fd8a89bba9d30383a6f54648d9737280c9fab246569774f334dc1d",
+    "colorado-blue-spruce/revision-d5-1/Source/continuity_wood.py": "b3c90105858b9a064c169551fed54a3e43b4e11637dd108b445f67176aab86fc",
+    "colorado-blue-spruce/revision-d5-1/Source/crown_modules.py": "8a473e6888158e1abf7d2570ea289985477fdace3e3b34250a2c24a3f90b6e90",
+    "colorado-blue-spruce/revision-d5-1/Source/reopen_native.py": "6434d8fc98b157a5b12d43d609272c515d8b24c13fee809258ebdff7961bba71",
+    "colorado-blue-spruce/revision-d5-1/Source/root_ground.py": "7e4a995b5a301e2d8f4907e0095462c3b09a790ed966fe01ac34f63c36a84b57",
+    "colorado-blue-spruce/revision-d5-1/Source/spruce_bark_maturity.py": "a4a60a5fcd49693c0640ff2f68b3f239340088054fc35f5d53a2be00e37282c0",
+    "colorado-blue-spruce/revision-d5-1/Source/verify_continuity.py": "762b4e8e619ef65e05b710943f2b333eb76019e4bc91c6f4ce27f80600a3ce37",
+    "colorado-blue-spruce/revision-d5-1/checks/close-review-plan.json": "d0e1c5e36ff75aed18b5fd8229e8f2e49e335b23ace88cc74ce03608eaffa8a7",
+    "colorado-blue-spruce/revision-d5-1/checks/source-checkpoint.json": "1cd4c25d6c8cf7fdd99fdf70427718d3a7e206ff1e06cdcdce9defea65916e98",
+    "colorado-blue-spruce/revision-d5-1/checks/structural-source-proof.json": "c3ce71cc99374bad5ddac3dbd4dae46022f0b61761364438f926fddb61d708c6",
+    "colorado-blue-spruce/revision-d5-1/checks/wood-genome-final.json": "aba3371f80d8322db3990094424bb6e03553573ea0c971209aae5ed85d1c1861",
+    "d51-structural-scout-v1/d51-expected-geometry.json": "1f50b1db1604204a359ab865ac429d2de5bcb8c4e41657851e1d2c8a3717076d",
+    "eucalyptus-d-grounded-film-first-v1/safe_native_png.py": "62540db74358b35f309fe482b312f3aabd97227b8ca94632120982a4f6dc9941",
+    "eucalyptus-e2-structural-scout-portable-v2/structural_close_framing_portable.py": "bd636bc8dc12916bcdd62019162728bdc0271cd308f24ba50338922bb94a8a43",
+    "no_network_official_blender_432_exec.py": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd"
+  },
+  "scope": "One actual local D5.1 f43 young bark/root check after exact clean independent native proof; mature comparison separately, no art approval.",
+  "settings": {
+    "denoising": "OPENIMAGEDENOISE CPU",
+    "native_seed": 579,
+    "samples": 16,
+    "scout_exposure_ev": 0.56,
+    "source_exposure_ev": 0.56,
+    "source_geometry_material_lights_and_clocks_untouched": true,
+    "source_look": "AgX - Medium High Contrast",
+    "source_raster": [
+      540,
+      1040,
+      100
+    ],
+    "source_timeline": [
+      1,
+      696,
+      24
+    ],
+    "source_view_transform": "AgX"
+  },
+  "shots": {
+    "root-young": {
+      "frame": 43,
+      "height": 432,
+      "priority": 1,
+      "width": 432
+    }
+  },
+  "source": {
+    "d2_reference_receipt": "colorado-blue-spruce/native-official-film-first-d2-v1/film-0203-0001/native-exposures.jsonl",
+    "expected_geometry": "d51-structural-scout-v1/d51-expected-geometry.json",
+    "independent_reopen": "colorado-blue-spruce/native-reopen-clean-d5-1-cached-v1/reopen-clean.json",
+    "metadata": "colorado-blue-spruce/clean-derivative-d5-1/metadata-derivative-receipt.json",
+    "native_bytes": 24209925,
+    "native_path": "colorado-blue-spruce/clean-derivative-d5-1/Colorado-Blue-Spruce-Native-D5-1.blend",
+    "native_sha256": "ca6a77d83f63a0509f719192b825d6027e07dfd3284691b430a63143587f5240",
+    "original_independent_reopen": "colorado-blue-spruce/native-author-guarded-d5-1/native-reopen.json",
+    "source_manifest": "colorado-blue-spruce/revision-d5-1/checks/source-checkpoint.json",
+    "source_manifest_sha256": "1cd4c25d6c8cf7fdd99fdf70427718d3a7e206ff1e06cdcdce9defea65916e98"
+  }
+}

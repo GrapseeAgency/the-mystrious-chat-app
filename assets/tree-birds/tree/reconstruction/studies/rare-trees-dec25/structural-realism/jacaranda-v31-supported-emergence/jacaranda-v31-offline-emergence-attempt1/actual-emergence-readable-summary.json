@@ -1,0 +1,239 @@
+{
+  "actual_float32_transform_knots": 84161,
+  "actual_transform_archive_bytes": 2325602,
+  "actual_transform_archive_sha256": "92b3945a8f82474f5187d6588b6fa3a02508ec5be76fea6227a98fa5aace019b",
+  "age_delay_axis_count": 40,
+  "all_mature_integer_transforms_identity": true,
+  "all_native_local_organ_meshes_and_action_location_scale_retained": true,
+  "all_prior_native_shape_keys_retained": 31427,
+  "art_or_native_author_acceptance": false,
+  "corrected_native_object_transform_axes": 795,
+  "early_bloom_actor_frame_world_scale_changes": 317,
+  "first_actual_prior_native_bloom_frame": 426,
+  "first_candidate_supported_native_bloom_frame": 426,
+  "full_axis_curve_rows": 795,
+  "full_organ_parent_gate_rows": 9092,
+  "full_receipt_bytes": 4197720,
+  "full_receipt_saved_in_cloud_workspace_only_not_claimed_remote": true,
+  "full_receipt_sha256": "35bb3618ff67414ee7f360b8ef86c33091c00d2e18e4c8d7bcc401a98e860d7b",
+  "integer_frame_check": {
+    "max_native_axis_seat_gap_m": 0.0,
+    "unsupported_parent_axes": [],
+    "visible_axis_frame_pairs": 377786,
+    "worst_axis": 0,
+    "worst_frame": 0
+  },
+  "max_age_delay_frames": 400,
+  "max_new_birth_frame": 450,
+  "maximum_pure_organ_world_seat_residual_m": 4.88375209284919e-07,
+  "midpoint_frame_check": {
+    "max_native_axis_seat_gap_m": 0.0010178326371987827,
+    "unsupported_parent_axes": [],
+    "visible_axis_frame_pairs": 755566,
+    "worst_axis": 305,
+    "worst_frame": 352.5
+  },
+  "organ_actors_to_bind_to_actual_wood": 9092,
+  "organs_needing_premature_visibility_gate_change": 1355,
+  "prior_author_sha256": "965c6144f57c91de20395476b50e6e3a07f470dcbe6ba601ec972a36c0ca1220",
+  "prior_exact_clean_identity_sha256": "822877b23f4b56f35e5c51e393ab6e5a0b1621804045b443920964a34a8f806b",
+  "prior_exact_corrected_key_archive_sha256": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849",
+  "prior_exact_structural_precompute_sha256": "a6bc4f3fa039b6a07222d037288b82edcb20cbf16b9f4e4ffca3c9ed9a74acf9",
+  "prior_hidden_parent_axes": [
+    {
+      "axis": 96,
+      "count": 363,
+      "first": 1,
+      "last": 363,
+      "max_arc_mm": 0.0009458580174717516,
+      "max_hidden_parent_gap_mm": 348.10156042169984,
+      "parent": 93
+    },
+    {
+      "axis": 274,
+      "count": 11,
+      "first": 320,
+      "last": 330,
+      "max_arc_mm": 84.70640328477542,
+      "max_hidden_parent_gap_mm": 0.0,
+      "parent": 273
+    },
+    {
+      "axis": 285,
+      "count": 5,
+      "first": 326,
+      "last": 330,
+      "max_arc_mm": 72.47104475413356,
+      "max_hidden_parent_gap_mm": 0.0,
+      "parent": 273
+    },
+    {
+      "axis": 294,
+      "count": 27,
+      "first": 317,
+      "last": 343,
+      "max_arc_mm": 304.4931353973332,
+      "max_hidden_parent_gap_mm": 0.0,
+      "parent": 293
+    },
+    {
+      "axis": 297,
+      "count": 15,
+      "first": 329,
+      "last": 343,
+      "max_arc_mm": 101.4981035514527,
+      "max_hidden_parent_gap_mm": 90.43413092189702,
+      "parent": 293
+    },
+    {
+      "axis": 300,
+      "count": 6,
+      "first": 338,
+      "last": 343,
+      "max_arc_mm": 49.339287711641354,
+      "max_hidden_parent_gap_mm": 0.0,
+      "parent": 293
+    },
+    {
+      "axis": 304,
+      "count": 17,
+      "first": 327,
+      "last": 343,
+      "max_arc_mm": 101.69654658382707,
+      "max_hidden_parent_gap_mm": 0.0,
+      "parent": 293
+    },
+    {
+      "axis": 361,
+      "count": 7,
+      "first": 349,
+      "last": 355,
+      "max_arc_mm": 80.57297348975224,
+      "max_hidden_parent_gap_mm": 141.79473665076137,
+      "parent": 360
+    },
+    {
+      "axis": 362,
+      "count": 1,
+      "first": 355,
+      "last": 355,
+      "max_arc_mm": 31.303254520669178,
+      "max_hidden_parent_gap_mm": 0.0,
+      "parent": 360
+    },
+    {
+      "axis": 382,
+      "count": 10,
+      "first": 334,
+      "last": 343,
+      "max_arc_mm": 56.40633120159821,
+      "max_hidden_parent_gap_mm": 47.42102558681558,
+      "parent": 381
+    },
+    {
+      "axis": 386,
+      "count": 18,
+      "first": 326,
+      "last": 343,
+      "max_arc_mm": 117.76365124409011,
+      "max_hidden_parent_gap_mm": 142.27437359663958,
+      "parent": 381
+    },
+    {
+      "axis": 429,
+      "count": 13,
+      "first": 326,
+      "last": 338,
+      "max_arc_mm": 105.21216520955413,
+      "max_hidden_parent_gap_mm": 126.37000351128682,
+      "parent": 428
+    },
+    {
+      "axis": 456,
+      "count": 6,
+      "first": 353,
+      "last": 358,
+      "max_arc_mm": 32.46717188016751,
+      "max_hidden_parent_gap_mm": 139.29090104793664,
+      "parent": 455
+    },
+    {
+      "axis": 502,
+      "count": 4,
+      "first": 329,
+      "last": 332,
+      "max_arc_mm": 35.87059970049081,
+      "max_hidden_parent_gap_mm": 113.09597096360594,
+      "parent": 498
+    },
+    {
+      "axis": 506,
+      "count": 1,
+      "first": 332,
+      "last": 332,
+      "max_arc_mm": 11.791212493336257,
+      "max_hidden_parent_gap_mm": 77.56743341117641,
+      "parent": 498
+    },
+    {
+      "axis": 572,
+      "count": 4,
+      "first": 338,
+      "last": 341,
+      "max_arc_mm": 48.32806205450666,
+      "max_hidden_parent_gap_mm": 0.0,
+      "parent": 571
+    },
+    {
+      "axis": 575,
+      "count": 33,
+      "first": 309,
+      "last": 341,
+      "max_arc_mm": 317.430938106534,
+      "max_hidden_parent_gap_mm": 56.31345816881036,
+      "parent": 571
+    },
+    {
+      "axis": 579,
+      "count": 29,
+      "first": 313,
+      "last": 341,
+      "max_arc_mm": 486.8917450197614,
+      "max_hidden_parent_gap_mm": 18.773313015455905,
+      "parent": 571
+    },
+    {
+      "axis": 664,
+      "count": 4,
+      "first": 369,
+      "last": 372,
+      "max_arc_mm": 29.73692643740407,
+      "max_hidden_parent_gap_mm": 0.0,
+      "parent": 190
+    },
+    {
+      "axis": 714,
+      "count": 3,
+      "first": 368,
+      "last": 370,
+      "max_arc_mm": 34.016554783192156,
+      "max_hidden_parent_gap_mm": 0.0,
+      "parent": 319
+    }
+  ],
+  "prior_hidden_parent_axisframes": 577,
+  "prior_largest_visible_parent_gap_mm": 288.5806874816866,
+  "prior_master_sha256": "ffccd2e16132754516d596684e26619b93ca3931b4434980eb7c567f0c10255f",
+  "prior_premature_nonzero_organ_actors": 1228,
+  "prior_premature_nonzero_organ_axisframes": 10007,
+  "prior_visible_parent_gap_axes_over_2mm": 151,
+  "prior_visible_parent_gap_axisframes_over_2mm": 884,
+  "provisional_taxon": "Jacaranda cuspidifolia Mart. reference interpretation only",
+  "pure_visible_nonzero_organ_world_seat_checks": 2997974,
+  "scope": "Actual compressed native provisional Jac V3 object action SDNA and exact 31427 corrected KeyBlock arrays. Pure candidate native world transform actions; no Blender save, visual or independent native acceptance. Exact provisional Jac V3 stored geometry and f474+ mature world poses remain unchanged. Source author must preserve native object/mesh/key identity and verify actual world pose after parenting.",
+  "source_script_sha256": "44f51eb5928616b30caafd4b8ea46c127c931833ba62917a39463a3edae55638",
+  "species_specific_exact_mature_handoff_frame": 474,
+  "summary_of_exact_actual_pure_receipt": true,
+  "transform_archive_saved_in_cloud_workspace_only_not_claimed_remote": true,
+  "zero_size_opening_hinge_count": 795
+}
