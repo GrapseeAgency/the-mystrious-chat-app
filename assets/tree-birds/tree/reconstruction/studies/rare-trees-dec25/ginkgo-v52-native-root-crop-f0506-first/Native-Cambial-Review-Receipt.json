@@ -1,0 +1,159 @@
+{
+  "actual_native_guard": {
+    "author_native_receipt_sha256": "21a77ac4af336232ad8abc68d9f71cf1fd393d9b77d3548ad67969e2a20b16ee",
+    "author_receipt_sha256": "a441a5089060f453bf51004f41229fb2f6c9e27a98957c1aab0d0d28b13f7c39",
+    "exact_source_cache_manifest_sha256": "2888154105dbeaa30751b839f484ecbfc9187ae308399b39dd5234c9cd095481",
+    "grounded_source_proof_sha256": "f8e6dd4c1e1bc5a174e7ea9da2ea577bbaebac71449e9b472e88e2b726dc6109",
+    "guards": {
+      "address_space_bytes": 6442450944,
+      "cpus": [
+        0,
+        1
+      ],
+      "mode": "proof",
+      "network_seccomp_deny_rules": 21,
+      "no_new_privileges": true,
+      "per_file_bytes": 4000000,
+      "socket_eperm_proofs": 3
+    },
+    "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "native_source_kind": "authored-private",
+    "peak_sampled_descendant_rss_kib": 1329336,
+    "private_witness_sha256": "50227917d6eee0d1cf4e509020a18c67c552dd4d51f7725d0511932bc3fb4378",
+    "readback_sha256": "149d8338a16c3f781997af42ab4041a3c849b141a343c161d88beefb8f8c3e45",
+    "reopen_receipt_sha256": "dc1b16240fe17616f7c81c1deb8515f5399eade2d8f8707972d7aa2606aaf35a",
+    "review_renderer_sha256": "d1cef4d722a84daac5c1e3ce59b7c36b344a897899604dc7cfac2dc6072468f8",
+    "schema": "anuxeve.rare-tree.grounded-review-native-root-crop-guard.ginkgo.v5.2",
+    "source_manifest_sha256": "ffe48e8464b57645251ad246c9a33cc7aa6c69b4d747c2e0c2e42da0c32aa71d",
+    "wall_seconds": 70.041
+  },
+  "anatomy": {
+    "note": "Source geometry fit. Actual wood/soil/grass visibility must be judged in native image.",
+    "prior_same_lens_master_sha256": "c77ef4d4bb428187cd5f4fa9e7c318478c06314e6cfa081d7ae9d7b46800254e",
+    "prior_same_lens_root_front_png_sha256": "c08bd53850120c59ff66630e87796bc88bcfe4fe741bf4c358224beee75ea9f6",
+    "root_axes": {
+      "1": 64,
+      "2": 57,
+      "3": 61,
+      "4": 49,
+      "5": 63,
+      "6": 56,
+      "7": 62
+    }
+  },
+  "camera": {
+    "lens_mm": 42.0,
+    "location": [
+      2.293846607208252,
+      -2.0101661682128906,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1350672245025635,
+      4.201550396487619e-08,
+      0.851213812828064
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "crop": {
+    "actual_projected_margins_pixels": [
+      27.920444823745896,
+      21.06645534070617,
+      27.049560744821292,
+      24.92100248389852
+    ],
+    "full_reference_resolution": [
+      768,
+      512
+    ],
+    "native_full_frame_previous_failure": {
+      "last_observed_sample": 1,
+      "native_log_bytes": 16139,
+      "native_log_sha256": "103ecff404ab390f6bff8195fa1bdb7461a3bb5c50131699c51e26f2de568357",
+      "raw_png_produced": false,
+      "requested_samples": 16,
+      "wall_cap_seconds": 150
+    },
+    "output_resolution": [
+      522,
+      416
+    ],
+    "pixel_bounds_bottom_origin_exclusive": [
+      96,
+      32,
+      618,
+      448
+    ],
+    "scope": "Distinct bounded crop at unchanged full camera and per-pixel ray density. The original full frame failed; not a full-frame rerun or pixel-equivalence assertion. OIDN may differ at crop edges because denoiser context is smaller; judge the visible inner root region, not pixels at the cropped border.",
+    "source_projected_grounded_count": 543,
+    "source_projected_new_pixel_bounds": [
+      123,
+      53,
+      591,
+      424
+    ],
+    "source_projected_old_pixel_bounds": [
+      122,
+      56,
+      592,
+      424
+    ],
+    "source_projected_original_count": 1028
+  },
+  "denoiser": "OPENIMAGEDENOISE",
+  "edition": "5.2",
+  "exact_source_cache_manifest_sha256": "2888154105dbeaa30751b839f484ecbfc9187ae308399b39dd5234c9cd095481",
+  "frame": 506,
+  "growth_age": 1.0,
+  "height": 416,
+  "original_idat_chunks_crc_sha256": "1b7477bb2a7c8253387040e2bfdbc11cf516820738ffd0704f5d465ac70293c4",
+  "plan_sha256": "f82a1f69406fba75f15ce83f3275755296903f7060d74a4e8263c9e0a63d09cd",
+  "projection": {
+    "inside_fraction": 1.0,
+    "samples": 543,
+    "uv_max": [
+      0.7694667177801806,
+      0.8263261670236357
+    ],
+    "uv_min": [
+      0.16135474586425247,
+      0.10364542058731674
+    ]
+  },
+  "raw_png": {
+    "bytes": 263400,
+    "file": "Cambial-ginkgo-adult-root-front-cropped-f0506.png",
+    "sha256": "6070487a17a52f78a74afa1b7dae88decda40bcf26fbf94439ed6c2a78c073c9"
+  },
+  "removed_chunks": [
+    "eXIf",
+    "oFFs",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt"
+  ],
+  "same_filtered_scanline_sha256": "afbf1d41d4ed678f982463d39d9ca7f27f246608631dc14ff7951981fdb2dcec",
+  "samples": 16,
+  "sanitized_png": {
+    "bytes": 262733,
+    "file": "Cambial-ginkgo-adult-root-front-cropped-f0506.png",
+    "sha256": "44eba26fad7ca7ac24e4ad00a037f0f94290dabb13266d9025de907e86450656"
+  },
+  "schema": "anuxeve.rare-tree.grounded-review-native-root-crop.ginkgo.v5.2",
+  "scope": "One distinct actual root-only 522\u00d7416 native cropped proof at original 768\u00d7512 camera and sampling density. Earlier full frame failed; cropped denoising context differs near borders. Not full-frame equivalence, new master, final film, or binary publication.",
+  "season_clock": 2.5299603939056396,
+  "shot": "adult-root-front-cropped",
+  "source_sha256": "22d1905496626235c58967fcb3e1582d29732ce4e187022d34f5871eba69f2b0",
+  "source_unchanged": true,
+  "species": "ginkgo",
+  "view": "root",
+  "width": 522
+}

@@ -1,0 +1,1010 @@
+{
+  "actualPredictedNewLeaderDeckSHA256": {
+    "leader active shoot apex": [
+      {
+        "frame": 1,
+        "sha256": "1d2d220bec104019e63f6b6911a1f4368fc5b2292948088a3746fdbe77d932bf"
+      },
+      {
+        "frame": 9,
+        "sha256": "1c7fc9148939eedafa00f83ff056bcfc07724573d6d2499698f418a2252ba93b"
+      },
+      {
+        "frame": 18,
+        "sha256": "39cae239a6ba53657a00addee7081bbf262ee5eec9ac5514933bd95626a78a9b"
+      },
+      {
+        "frame": 28,
+        "sha256": "040397814b1e7b0d371e167a421ff257d58ecd9cd1a8a68cfff6c5bf25430c29"
+      },
+      {
+        "frame": 38,
+        "sha256": "043f4fe5ee853f0c1e904bf2b3b6de10286a929ab52c8fc259a2f2e9cf7b9348"
+      },
+      {
+        "frame": 48,
+        "sha256": "fed6fd5cbc3126f3a9e516c6038362547d4571d90c38d522d25d1a0c9dce1ebf"
+      },
+      {
+        "frame": 58,
+        "sha256": "f6868433cb7e99bd623bc39dce7ebee66b3bfe0285c2dd8991ec7ea22f9bf817"
+      },
+      {
+        "frame": 70,
+        "sha256": "2d179b1422fd8f1da4018af734cbf6d9efaaef6fde780c26dabb29fa79b56a8f"
+      },
+      {
+        "frame": 82,
+        "sha256": "559d5171b66677d4689fc3538dfc6c63491b6c67a402c0e136dfc631388bdca2"
+      },
+      {
+        "frame": 96,
+        "sha256": "3b7e92a61a518cb6963ca550245faedc2505aa7dc305197708c68d3821dcf2ad"
+      },
+      {
+        "frame": 106,
+        "sha256": "5601d1ba6132df77be6fcec710c511312065bce6425ddbebe7d5eba7242dd9e0"
+      },
+      {
+        "frame": 111,
+        "sha256": "998ca3db01d4a87d83ba31c61500047325a849f3ba2baec7ebd37e225a29d519"
+      },
+      {
+        "frame": 117,
+        "sha256": "69a27d9f4aef1f92d3abd15a550b5581021424846b7e75f77c417cf79d3986e2"
+      },
+      {
+        "frame": 129,
+        "sha256": "866b2d22b1f6a1481a368aff63385966fc475eb790b079b93fbee6fa850b498a"
+      },
+      {
+        "frame": 132,
+        "sha256": "f32d570fdc4c90fd057aa35df7ba3d731113d4cc217b0bfcc7b9a1f95b16ada9"
+      },
+      {
+        "frame": 138,
+        "sha256": "cf8b2dceb096551835e854fc3b070eaa51c438af2b4c27dc46585ebb2c10f718"
+      },
+      {
+        "frame": 148,
+        "sha256": "5fb0ac861a3f2d35c0f47b4e00d57470ea13152955de27a9ce4042af0f41a211"
+      },
+      {
+        "frame": 161,
+        "sha256": "bc222a08bda79a77f7abef850c95694b221be7cd8381cb119552dffe0d91defb"
+      },
+      {
+        "frame": 169,
+        "sha256": "cf328dfe31929237f865bbf671c15246a3aaab838962b4aa162f1da85d885888"
+      },
+      {
+        "frame": 193,
+        "sha256": "496b7618a3bb88afd554b3d139079b86c675bc76c3f1b6b0bb2494a37409470f"
+      },
+      {
+        "frame": 226,
+        "sha256": "ffb382ecc317d96c8eab1773236d90e0b33847ccf8b2b048d0cb071274268bbb"
+      },
+      {
+        "frame": 254,
+        "sha256": "a7560a59d3ecd9ccc3c9cddbd96b3e154927568ca30bda8cb13512d8c1e78edc"
+      },
+      {
+        "frame": 282,
+        "sha256": "5c2713968675d0eac8ce19b081d99139b880db65d14a4384505bd3a078f824ba"
+      }
+    ],
+    "leader juvenile leaf": [
+      {
+        "frame": 1,
+        "sha256": "f1179f6a25eddf8ac1289a19f45b23b280251201ab93fb20ad4b44bbe546cfe9"
+      },
+      {
+        "frame": 9,
+        "sha256": "83161d6fd2e34c6a93b2053a68ad94ac37b216a3586b7d21d0c3145f387ff918"
+      },
+      {
+        "frame": 18,
+        "sha256": "43265db07c5407713c534cbaaa424af7f7fa148728fb9f65c517663bda134eed"
+      },
+      {
+        "frame": 28,
+        "sha256": "9882efb2f1b02c9b58767e13944ba92651b9e3be82d232e933ce98c95c33a1f6"
+      },
+      {
+        "frame": 38,
+        "sha256": "c4f3f1ffc3a09c2ade6ed9df3f581dc38bad871a2fd176c351e7f2287397e5b0"
+      },
+      {
+        "frame": 48,
+        "sha256": "f3cf1faddb1463ceb6b4d6489eb6d03a76002ab7aa2bc0a99011f2fa4e8c592f"
+      },
+      {
+        "frame": 58,
+        "sha256": "608cefe08f5122401eb39c10266352ff8a4ea3427b84f5dae82d0795865e3c90"
+      },
+      {
+        "frame": 70,
+        "sha256": "0c1edfa0400dd9fb5fe6c66aeaa1d5b0472e926bd613e52c2ecc8142117e1d11"
+      },
+      {
+        "frame": 82,
+        "sha256": "b766d0176969ed8a0e7188a27561183d7e1cea274c8e914312f7fc6a680152cd"
+      },
+      {
+        "frame": 96,
+        "sha256": "4a53ec338f13dafc664e772754bdab062c2a30ccd438fbe837ae7642851aabc4"
+      },
+      {
+        "frame": 106,
+        "sha256": "ab7e1aa98bb5d3391b08c9c9f0995a6d4a397614e5c2c271478aef81b1758cc4"
+      },
+      {
+        "frame": 111,
+        "sha256": "59caad7a5647c5253a56d8d89bb84665482bfb1da3ad1eb92b55d97333254095"
+      },
+      {
+        "frame": 117,
+        "sha256": "8b7f99fe9e6609eab742de4f0457e886e9e3e44a2bf1b48c3448987bbc587e9d"
+      },
+      {
+        "frame": 129,
+        "sha256": "0078cd3523030f09347ded809a289af0ac3ceab68666a54b0422724e97b9469b"
+      },
+      {
+        "frame": 132,
+        "sha256": "16f8d35fc199694984a067514d147a245bcf770a4c4edcdcc38080e45465e593"
+      },
+      {
+        "frame": 138,
+        "sha256": "bbc34ae89c5a95137f80a31801976b013e67c05007c4763746aed08cf2cae2c4"
+      },
+      {
+        "frame": 148,
+        "sha256": "8f064d0e0fe5e4ef9859e9b30b7fc6da2831105b36cfa9253066f6df168ba377"
+      },
+      {
+        "frame": 161,
+        "sha256": "3cbba88c13e7365e7368e32cc1b9a73a1de8221e1bd7e06a6aff2ba29f120db3"
+      },
+      {
+        "frame": 169,
+        "sha256": "111a026146e6326102cef4fc3a473504d2b910cd940ad44f14c956b4634dfa10"
+      },
+      {
+        "frame": 193,
+        "sha256": "cbd079eff21e55d9a204db1095d9b16e04dbd9c40cee8dfc5928a7c5caa0f19a"
+      },
+      {
+        "frame": 226,
+        "sha256": "8875a88ddd4165d17aad8e9089f785ed9b3506dfbefaaf9e966653daff0757ad"
+      },
+      {
+        "frame": 254,
+        "sha256": "681561fe95868a6a7736d9dc3874dfbc1a25cdb11041b1f48e7d17fc4bdd2121"
+      },
+      {
+        "frame": 282,
+        "sha256": "d81d8a91089285ccb152a4292739cd47898b2e86b3507eb699081d54ff6d614a"
+      }
+    ],
+    "leader terminal winter bud": [
+      {
+        "frame": 1,
+        "sha256": "8142d3272b2408fd65434a5efc9dd3f280cf7e4a0946cacb206cda6f94b2cb21"
+      },
+      {
+        "frame": 9,
+        "sha256": "df07fa3c5133ea4522080718354fbb9fbcce1175ca7c6bc23f4e08ec23398c72"
+      },
+      {
+        "frame": 18,
+        "sha256": "5b514bcb98d917f2aa16950e48d09f2f7bef5901767de17cf05e452e73cb8e06"
+      },
+      {
+        "frame": 28,
+        "sha256": "b8eb1f1e2739c2f6a019716717e4f4f31f552f3ee525616c279568cbfb4ca865"
+      },
+      {
+        "frame": 38,
+        "sha256": "01ed87f16598d6d849d82f5f629e49b37c7ac0efec38722c1b068ef24ba29fbf"
+      },
+      {
+        "frame": 48,
+        "sha256": "99f26acd1fbb48e172ec1db1a9cc38807859ea8cadf7c78f07fb07220287b74c"
+      },
+      {
+        "frame": 58,
+        "sha256": "3100095617272fd6d5b2afc84e20b34cafa4822a1d362db058ff85d9f1c3dd07"
+      },
+      {
+        "frame": 70,
+        "sha256": "85fd2cbbace9b7a887af9380134d17003ca4416c8ed0c0893e7e7ba5d791564a"
+      },
+      {
+        "frame": 82,
+        "sha256": "281fe3602b7e46dc71e979cb078ffd82ff7a2380a377d55b7b721881167e99a8"
+      },
+      {
+        "frame": 96,
+        "sha256": "d98be4fe791e06e3c7475cc9f13fa14da1013c3c38ef0aeda0589597e83b209f"
+      },
+      {
+        "frame": 106,
+        "sha256": "2771d34dfcde2b4166237a491b7135ba88b10bd233e7becb7073639ed108f37a"
+      },
+      {
+        "frame": 111,
+        "sha256": "ea821b052d3da6b06a2c966cb9831158ee5d7fa81abf6177dadf0d8e60c44103"
+      },
+      {
+        "frame": 117,
+        "sha256": "808d798e0ec7368bec0100e1cc12af998c36e0e86d91ad8e043a44ec983f9ed2"
+      },
+      {
+        "frame": 129,
+        "sha256": "990cc723d88ecf6424629c14265219bcd0677b5687319721c6c61bac10341607"
+      },
+      {
+        "frame": 132,
+        "sha256": "eb37462594fd44e95910868ae2b3f58c3012def0ee5bfcd3865e6c8c3dcb3e6b"
+      },
+      {
+        "frame": 138,
+        "sha256": "02e740757e06aedd9945d646e4d0c23bf769a1d7b522e1005aa26b45632e0da2"
+      },
+      {
+        "frame": 148,
+        "sha256": "deb71b0e534fa640fb2fbacab53a6fa62bd7fb595db21bdfd6666e97e7b19128"
+      },
+      {
+        "frame": 161,
+        "sha256": "c3347e14a2983c6999d317fabea401f80a5136d2626eebd66c25088168e1dc72"
+      },
+      {
+        "frame": 169,
+        "sha256": "75a742f3c957ffd8696c0591344d2ec739f5b0f119a0f5fa3d2b79b2a3799982"
+      },
+      {
+        "frame": 193,
+        "sha256": "fbf0d76266887748a87633f0c33b28fc7eba75894939852cccc518e0710d74f5"
+      },
+      {
+        "frame": 226,
+        "sha256": "3933246296b9deb7f97c1f3c3ff0e896e57cbd403d32e3084388ee888b69fc06"
+      },
+      {
+        "frame": 254,
+        "sha256": "617dad0ed02496ddc6838049bd8a8c60fffeb95d7340dcf4182795c5ef89a64a"
+      },
+      {
+        "frame": 282,
+        "sha256": "bbd0822a1014818c2f8d3020deacd2ed7b2b3a3d92a5f19af6a33ba6b9ccae05"
+      }
+    ]
+  },
+  "exactAllPreviouslySampledNewLeaderStoredCoordinatesRetained": true,
+  "limits": "Lightweight actual source pre-wind values on exact authored stored float32 pose coordinates. No whole original group recomputation or native launch. Old original point/landing deck preservation is strict unchanged original function call and actual old exact source receipt; independent new stock reopen must verify against all old stored hashes and actual former root proof. Frozen new target ignores subsequent parent growth; no optical ground/occlusion claim.",
+  "measuredActualSourceApexCoarseKeyError": [
+    {
+      "frame": 96,
+      "newStoredApexDistanceToExactCenterlineM": 8.48174847053624e-08,
+      "oldCoarseActualSourceDeckDistanceToNewCapM": 0.07160957789075509
+    },
+    {
+      "frame": 111,
+      "newStoredApexDistanceToExactCenterlineM": 1.4210939633272214e-07,
+      "oldCoarseActualSourceDeckDistanceToNewCapM": 0.07859246099159324
+    },
+    {
+      "frame": 117,
+      "newStoredApexDistanceToExactCenterlineM": 9.004210516674053e-08,
+      "oldCoarseActualSourceDeckDistanceToNewCapM": 0.12336662384870152
+    },
+    {
+      "frame": 129,
+      "newStoredApexDistanceToExactCenterlineM": 1.373060090128996e-08,
+      "oldCoarseActualSourceDeckDistanceToNewCapM": 0.043984274880747805
+    },
+    {
+      "frame": 138,
+      "newStoredApexDistanceToExactCenterlineM": 4.554044998141945e-07,
+      "oldCoarseActualSourceDeckDistanceToNewCapM": 0.05932910370064364
+    },
+    {
+      "frame": 148,
+      "newStoredApexDistanceToExactCenterlineM": 1.1766221570324555e-07,
+      "oldCoarseActualSourceDeckDistanceToNewCapM": 0.06545086019636422
+    },
+    {
+      "frame": 169,
+      "newStoredApexDistanceToExactCenterlineM": 1.0442427270829601e-07,
+      "oldCoarseActualSourceDeckDistanceToNewCapM": 0.19853922646645955
+    }
+  ],
+  "measuredActualSourceNewFirstVisibleLeafCoarseVersusNewDeck": [
+    {
+      "firstVisibleIntegerFrame": 10,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 0
+    },
+    {
+      "firstVisibleIntegerFrame": 19,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 1
+    },
+    {
+      "firstVisibleIntegerFrame": 29,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 2
+    },
+    {
+      "firstVisibleIntegerFrame": 39,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 3
+    },
+    {
+      "firstVisibleIntegerFrame": 39,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 4
+    },
+    {
+      "firstVisibleIntegerFrame": 49,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 5
+    },
+    {
+      "firstVisibleIntegerFrame": 49,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 6
+    },
+    {
+      "firstVisibleIntegerFrame": 59,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 7
+    },
+    {
+      "firstVisibleIntegerFrame": 59,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 8
+    },
+    {
+      "firstVisibleIntegerFrame": 71,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 9
+    },
+    {
+      "firstVisibleIntegerFrame": 71,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 10
+    },
+    {
+      "firstVisibleIntegerFrame": 83,
+      "previousCoarseVersusNewStoredDeckM": 6.588262906379688e-05,
+      "station": 11
+    },
+    {
+      "firstVisibleIntegerFrame": 83,
+      "previousCoarseVersusNewStoredDeckM": 1.963445754305924e-05,
+      "station": 12
+    },
+    {
+      "firstVisibleIntegerFrame": 97,
+      "previousCoarseVersusNewStoredDeckM": 0.40976923017648326,
+      "station": 13
+    },
+    {
+      "firstVisibleIntegerFrame": 97,
+      "previousCoarseVersusNewStoredDeckM": 0.34450431521513536,
+      "station": 14
+    },
+    {
+      "firstVisibleIntegerFrame": 107,
+      "previousCoarseVersusNewStoredDeckM": 0.0005298506748542197,
+      "station": 15
+    },
+    {
+      "firstVisibleIntegerFrame": 107,
+      "previousCoarseVersusNewStoredDeckM": 0.0002871386118510081,
+      "station": 16
+    },
+    {
+      "firstVisibleIntegerFrame": 112,
+      "previousCoarseVersusNewStoredDeckM": 0.35683298361723637,
+      "station": 17
+    },
+    {
+      "firstVisibleIntegerFrame": 112,
+      "previousCoarseVersusNewStoredDeckM": 0.2287670094724475,
+      "station": 18
+    },
+    {
+      "firstVisibleIntegerFrame": 118,
+      "previousCoarseVersusNewStoredDeckM": 0.5947268447914786,
+      "station": 19
+    },
+    {
+      "firstVisibleIntegerFrame": 118,
+      "previousCoarseVersusNewStoredDeckM": 0.538088259066239,
+      "station": 20
+    },
+    {
+      "firstVisibleIntegerFrame": 162,
+      "previousCoarseVersusNewStoredDeckM": 0.0011700659367178123,
+      "station": 21
+    },
+    {
+      "firstVisibleIntegerFrame": 162,
+      "previousCoarseVersusNewStoredDeckM": 0.000813012516114646,
+      "station": 22
+    },
+    {
+      "firstVisibleIntegerFrame": 170,
+      "previousCoarseVersusNewStoredDeckM": 0.7882168449418904,
+      "station": 23
+    },
+    {
+      "firstVisibleIntegerFrame": 170,
+      "previousCoarseVersusNewStoredDeckM": 0.6525361698626339,
+      "station": 24
+    },
+    {
+      "firstVisibleIntegerFrame": 194,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 25
+    },
+    {
+      "firstVisibleIntegerFrame": 194,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 26
+    },
+    {
+      "firstVisibleIntegerFrame": 227,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 27
+    },
+    {
+      "firstVisibleIntegerFrame": 227,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 28
+    },
+    {
+      "firstVisibleIntegerFrame": 255,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 29
+    },
+    {
+      "firstVisibleIntegerFrame": 255,
+      "previousCoarseVersusNewStoredDeckM": 0.0,
+      "station": 30
+    }
+  ],
+  "measuredActualSourceReleaseDrift": [
+    {
+      "frozenNativeStoredReleaseRoundingM": 1.6763806343078613e-08,
+      "nativeFloat32ReleaseFrame": 120.0,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000209465142,
+      "newSourceSettledTargetWorldM": [
+        0.12593726068735123,
+        0.11180247738957405,
+        0.003306193742901087
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.006964449519325038,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.03008317594508453,
+      "station": 0
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 1.2810230876861417e-08,
+      "nativeFloat32ReleaseFrame": 122.3970947265625,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.0040000001422261615,
+      "newSourceSettledTargetWorldM": [
+        -0.13755036611109972,
+        -0.009520361199975014,
+        0.0035303663462400436
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.007333247631069084,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.03055216473456008,
+      "station": 1
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 2.7360136059160022e-08,
+      "nativeFloat32ReleaseFrame": 119.76420593261719,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000202731667,
+      "newSourceSettledTargetWorldM": [
+        0.151747427880764,
+        -0.0954946931451559,
+        0.0032166466116905212
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.00693914731589259,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.029917127507537458,
+      "station": 2
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 5.145300831693562e-08,
+      "nativeFloat32ReleaseFrame": 117.6260986328125,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000272008327,
+      "newSourceSettledTargetWorldM": [
+        0.06254169344902039,
+        0.12699084915220737,
+        0.0035055160988122225
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.006886772464781684,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.02950271046034473,
+      "station": 3
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 2.73675224991595e-08,
+      "nativeFloat32ReleaseFrame": 120.46931457519531,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.0040000001153132295,
+      "newSourceSettledTargetWorldM": [
+        -0.024197195656597614,
+        -0.11739863082766533,
+        0.003643335774540901
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.006942029635892055,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.03008658014432252,
+      "station": 4
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 1.1067866016905938e-08,
+      "nativeFloat32ReleaseFrame": 122.3277359008789,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.0040000002726417695,
+      "newSourceSettledTargetWorldM": [
+        0.22809874452650547,
+        0.023486251011490822,
+        0.0027455028612166643
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.007294774540650676,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.03046691460306316,
+      "station": 5
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 4.6280154524042825e-08,
+      "nativeFloat32ReleaseFrame": 119.30171203613281,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000115380724,
+      "newSourceSettledTargetWorldM": [
+        -0.013063444755971432,
+        0.06511561572551727,
+        0.0038893637247383595
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.006932918088334497,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.029801032431350776,
+      "station": 6
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 1.75932133097487e-08,
+      "nativeFloat32ReleaseFrame": 117.74095153808594,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000224824896,
+      "newSourceSettledTargetWorldM": [
+        0.1391704585403204,
+        -0.10335416346788406,
+        0.0032661270815879107
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.006907865012260517,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.029575736861262584,
+      "station": 7
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 8.162573169221253e-08,
+      "nativeFloat32ReleaseFrame": 120.92050170898438,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000257313899,
+      "newSourceSettledTargetWorldM": [
+        0.17173703014850616,
+        0.11123438598588109,
+        0.0029900092631578445
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.0069397169246572556,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.03020215758639578,
+      "station": 8
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 3.6272590269600686e-08,
+      "nativeFloat32ReleaseFrame": 122.16850280761719,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.0040000001499757715,
+      "newSourceSettledTargetWorldM": [
+        0.012060942128300667,
+        -0.00231117382645607,
+        0.003996200393885374
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.0072836040765796115,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.030658112681243403,
+      "station": 9
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 4.085867753480288e-09,
+      "nativeFloat32ReleaseFrame": 118.8661880493164,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.0040000000970218845,
+      "newSourceSettledTargetWorldM": [
+        0.2127002226188779,
+        -0.01803809590637684,
+        0.002904946217313409
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.0069623152915994175,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.029918569315865208,
+      "station": 10
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 8.053247898392407e-08,
+      "nativeFloat32ReleaseFrame": 117.94303131103516,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.0040000000751100806,
+      "newSourceSettledTargetWorldM": [
+        0.047835735604166985,
+        0.16441895626485348,
+        0.0032833791337907314
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.006977575222144768,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.029998171269006453,
+      "station": 11
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 7.665503872987098e-08,
+      "nativeFloat32ReleaseFrame": 121.33615112304688,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000046407643,
+      "newSourceSettledTargetWorldM": [
+        0.04138192906975746,
+        -0.012875361600890756,
+        0.003952761646360159
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.007086166564967682,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.030694887454808126,
+      "station": 12
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 2.160407443421086e-07,
+      "nativeFloat32ReleaseFrame": 121.925537109375,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000227811791,
+      "newSourceSettledTargetWorldM": [
+        0.04929262213408947,
+        0.1983372699469328,
+        0.0029923003166913986
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.007401465039387243,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.031880069971722824,
+      "station": 13
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 1.3190485142339014e-07,
+      "nativeFloat32ReleaseFrame": 118.47444152832031,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000112283864,
+      "newSourceSettledTargetWorldM": [
+        -0.07179050543345511,
+        0.18886041268706322,
+        0.0030141430906951427
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.0071175391706795234,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.031000676822802376,
+      "station": 14
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 1.5907307372417758e-07,
+      "nativeFloat32ReleaseFrame": 122.0,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000096873872,
+      "newSourceSettledTargetWorldM": [
+        -0.06229627504944801,
+        0.18723172508180141,
+        0.0030578426085412502
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.007589894903118691,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.033298810982325566,
+      "station": 15
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 4.008896295568641e-08,
+      "nativeFloat32ReleaseFrame": 122.0,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.00400000008876069,
+      "newSourceSettledTargetWorldM": [
+        -0.04108314961194992,
+        0.2862897249870002,
+        0.0020667954813688993
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.00754841650219296,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.03296233421459485,
+      "station": 16
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 1.5895057026156124e-07,
+      "nativeFloat32ReleaseFrame": 127.0,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000187757466,
+      "newSourceSettledTargetWorldM": [
+        -0.14034352265298367,
+        0.24887311831116676,
+        0.002109494060277939
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.008182786836121145,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.03545444902557878,
+      "station": 17
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 9.938956935773121e-09,
+      "nativeFloat32ReleaseFrame": 127.0,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000080934709,
+      "newSourceSettledTargetWorldM": [
+        -0.02318439446389675,
+        0.24252975918352604,
+        0.0025936465244740248
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.008150131064978923,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.035143344363609615,
+      "station": 18
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 0.0,
+      "nativeFloat32ReleaseFrame": 132.0,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000221973955,
+      "newSourceSettledTargetWorldM": [
+        -0.08746502734720707,
+        0.35116841830313206,
+        0.0011145401513203979
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.008521345189949743,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.03800021867281315,
+      "station": 19
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 0.0,
+      "nativeFloat32ReleaseFrame": 132.0,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000226492485,
+      "newSourceSettledTargetWorldM": [
+        -0.08696325495839119,
+        0.2362681981176138,
+        0.0025044356007128954
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.008490562412243427,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.03778821182902909,
+      "station": 20
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 4.011130596587537e-07,
+      "nativeFloat32ReleaseFrame": 258.59100341796875,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000118238476,
+      "newSourceSettledTargetWorldM": [
+        0.5655098557472229,
+        0.5232169823721051,
+        -0.004549786448478699
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 7.518481373297319e-09,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.007855335700829687,
+      "station": 21
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 3.6472103829764865e-07,
+      "nativeFloat32ReleaseFrame": 255.01400756835938,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000197897749,
+      "newSourceSettledTargetWorldM": [
+        0.19062057882547379,
+        0.28197352960705757,
+        0.0014086698647588491
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 2.2322494522753747e-10,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.00782650445060054,
+      "station": 22
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 1.9287722076121828e-07,
+      "nativeFloat32ReleaseFrame": 259.32244873046875,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000153153199,
+      "newSourceSettledTargetWorldM": [
+        0.6782197365537286,
+        0.16866767220199108,
+        -0.0036974751856178045
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 5.371435422313369e-09,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.007936072623178927,
+      "station": 23
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 5.223735808464719e-08,
+      "nativeFloat32ReleaseFrame": 264.70245361328125,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000116147584,
+      "newSourceSettledTargetWorldM": [
+        0.4200446233153343,
+        0.4840803863480687,
+        -0.0029353403951972723
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 1.8845149669226e-09,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.00790953201127279,
+      "station": 24
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 2.1303847544601357e-07,
+      "nativeFloat32ReleaseFrame": 262.6454162597656,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.0040000001927628015,
+      "newSourceSettledTargetWorldM": [
+        0.4178849905729294,
+        -0.20290825050324202,
+        -0.0003727492003235966
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 1.6653209277649086e-09,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.008240766659693973,
+      "station": 25
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 2.217328859677183e-07,
+      "nativeFloat32ReleaseFrame": 256.40460205078125,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.00400000028659978,
+      "newSourceSettledTargetWorldM": [
+        0.6594917438924313,
+        0.06664232723414898,
+        -0.0032305617351084948
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 7.89316599211486e-09,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.008218510656725037,
+      "station": 26
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 6.919645597905922e-07,
+      "nativeFloat32ReleaseFrame": 255.84999084472656,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000198308278,
+      "newSourceSettledTargetWorldM": [
+        0.26000780798494816,
+        -0.3301208168268204,
+        0.0002819683577399701
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 1.6927811720859463e-09,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.009702462361636133,
+      "station": 27
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 1.9887530803930457e-07,
+      "nativeFloat32ReleaseFrame": 261.8587341308594,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000216329482,
+      "newSourceSettledTargetWorldM": [
+        0.38521926291286945,
+        -0.4437469821423292,
+        -0.0021889247000217438
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 5.705796742425926e-09,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.00937991784869453,
+      "station": 28
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 4.854997407167849e-07,
+      "nativeFloat32ReleaseFrame": 264.9278564453125,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000197263444,
+      "newSourceSettledTargetWorldM": [
+        0.23404767736792564,
+        -0.38888096646405756,
+        -0.0002142700832337141
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 1.0484814389850292e-08,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.014234998156695178,
+      "station": 29
+    },
+    {
+      "frozenNativeStoredReleaseRoundingM": 4.0887829709208096e-07,
+      "nativeFloat32ReleaseFrame": 264.0,
+      "newAnchorIndependentOfSubsequentGrowthByConstruction": true,
+      "newGroundLiftM": 0.004000000190000243,
+      "newSourceSettledTargetWorldM": [
+        0.16729047149419785,
+        -0.4064095914363861,
+        -1.2804547395717236e-06
+      ],
+      "previousLiveAttachmentAfterNominalGroundXYDriftM": 0.0,
+      "previousLiveAttachmentDuringFlightXYDriftM": 0.012046182455746755,
+      "station": 30
+    }
+  ],
+  "nativeExecuted": false,
+  "newActualStoredFrozenLandingSHA256": "bc797fd5cb55ef723939affac6cd1ba20ea26278c0769d1f335854984205df43",
+  "newActualStoredFrozenReleaseCoordinateSHA256": "897f1425bac0392c306c60088e72237ec891ce9a99e2a12c5e3c7147eab262ee",
+  "newLeaderDates": [
+    1,
+    9,
+    18,
+    28,
+    38,
+    48,
+    58,
+    70,
+    82,
+    96,
+    106,
+    111,
+    117,
+    129,
+    132,
+    138,
+    148,
+    161,
+    169,
+    193,
+    226,
+    254,
+    282
+  ],
+  "newLeaderRows": {
+    "leader active shoot apex": 1,
+    "leader juvenile leaf": 31,
+    "leader terminal winter bud": 2
+  },
+  "newUnderlyingGradeAlgebraBeforeFreezeUnchanged": true,
+  "oldExistingOrganRowsAndSourceDatesUnchangedByConstruction": 54471,
+  "parentSourceManifestSHA256": "34214b3f531b1c4124650666f963fc507a308a09ec929c25582f7d6c18ad6775",
+  "previousMissingNewLeaderDates": [
+    96,
+    111,
+    117,
+    129,
+    138,
+    148,
+    169
+  ],
+  "priorFullApicalSourceProofSHA256": "13ccfe1b8e1cf4c3214c8b238b80b779ca6b61975120ebc5b777e685a0a60d5d",
+  "priorOldActualWoodDates": [
+    1,
+    9,
+    18,
+    28,
+    38,
+    48,
+    58,
+    70,
+    82,
+    96,
+    106,
+    111,
+    117,
+    129,
+    132,
+    138,
+    148,
+    161,
+    169,
+    193,
+    226,
+    254,
+    282
+  ],
+  "priorOldOrganDatesRetained": [
+    1,
+    9,
+    18,
+    28,
+    38,
+    48,
+    58,
+    70,
+    82,
+    106,
+    132,
+    161,
+    193,
+    226,
+    254,
+    282
+  ],
+  "sameSourceBiologyGeometryAndOriginalMaterialBytes": true,
+  "schema": "Copper distinct C2.3.1 exact lightweight source synchronization and leaf release proof",
+  "sourceOnly": true
+}

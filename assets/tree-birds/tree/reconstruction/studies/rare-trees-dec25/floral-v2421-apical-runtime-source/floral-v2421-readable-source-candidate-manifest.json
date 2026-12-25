@@ -1,0 +1,55 @@
+{
+  "scope": "Source-only additive correction and future verification recipe. No native launch or native result, no guard/permit, no opaque transfer.",
+  "original_V242_source_immutable": true,
+  "exact_apical_plan_byte_equal": true,
+  "only_apical_native_organs_change": "Import existing GOLDEN constant for actual falling leaf drift",
+  "all_python_lexical_globals_resolved_and_ast_compile_passed": true,
+  "existing_exact_source_evidence_f180": [
+    {
+      "species": "camellia-japonica",
+      "old_gap_m": 0.6355760174140274,
+      "new_gap_m": 0.18947127705486205,
+      "node_count": 44,
+      "omitted_count": 3
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "old_gap_m": 0.9798463601799587,
+      "new_gap_m": 0.3634402027211573,
+      "node_count": 100,
+      "omitted_count": 12
+    }
+  ],
+  "files": [
+    {
+      "file": "V2421-REVIEW-CANDIDATE.md",
+      "bytes": 4666,
+      "sha256": "907491df271d4681b2b0cdd7665f377eff0e6941e9833efd24c2e6bf22ab1212"
+    },
+    {
+      "file": "apical_native_organs.py",
+      "bytes": 11065,
+      "sha256": "b3bb6ea34ee37b2176e8543874fcc06b75a2126d9343ff9011d2de6ab7765cde"
+    },
+    {
+      "file": "apical_node_plan.py",
+      "bytes": 7845,
+      "sha256": "b416f10dbb40a18d5c1b12a8d23314cffc28d425c807c2f6d00236600e79ecc2"
+    },
+    {
+      "file": "author_v2421_candidate.py",
+      "bytes": 46629,
+      "sha256": "da88d07be9afc8e9eff0149483ccedbf9e3b3065f97b7d988bd0cf45ad8576aa"
+    },
+    {
+      "file": "verify_apical_native.py",
+      "bytes": 15675,
+      "sha256": "e92f8056eea171389da1101db3f29b6be84fc1de3d9b649bc9bd6a03e3cb5d5f"
+    },
+    {
+      "file": "verify_native_v2421_candidate.py",
+      "bytes": 19562,
+      "sha256": "0eef08021495c5b4e074d49ea1e1248fb99407504e486ac94e32446f42df1120"
+    }
+  ]
+}

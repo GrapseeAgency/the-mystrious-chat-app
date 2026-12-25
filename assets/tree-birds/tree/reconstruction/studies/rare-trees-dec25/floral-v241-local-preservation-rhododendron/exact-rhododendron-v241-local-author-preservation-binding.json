@@ -1,0 +1,46 @@
+{
+  "scope": "Actual local author + guarded native bytes, independent local-only metadata neutralizer bound. No raw neutral derivative created yet; no native reopen, transfer or remote verification claim. Preserve original opaque master.",
+  "original": {
+    "file": "rhododendron-arboreum/native-v241-surface-laterals-author/Rhododendron-Arboreum-Crimson-Corymb-v2.4.1-Surface-Laterals.blend",
+    "bytes": 45551856,
+    "sha256": "74ecce96b59e895ad0ac205b01dd74930c5b9a3bdc3a4d65c5b65b3d71349cbf"
+  },
+  "actual_author_receipt": {
+    "file": "rhododendron-arboreum/native-v241-surface-laterals-author/native-source-receipt.json",
+    "bytes": 5461,
+    "sha256": "7dd6174e8c6ef22807c1759032bd173333f25ad680d517fbac0b8dd7a4ba4e4f"
+  },
+  "actual_author_guard_receipt": {
+    "file": "rhododendron-arboreum/native-v241-surface-laterals-author/guard-receipt.json",
+    "bytes": 4311,
+    "sha256": "300d0c51c6cbd65e4a7e6ef888c7db605dea049c9629e8350a06f14873de4639"
+  },
+  "guard_native_source_sha256": "974a28433f1e19f9cb5f1da1165b3b88f3d034b672688a81eaa69fb2f68eeb62",
+  "actual_native_guard": {
+    "rc": 0,
+    "seconds": 117.341,
+    "peak_rss_kib": 1777192,
+    "min_host_kib": 7705016,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "metadata_neutralizer": {
+    "file": "floral-v241-local-preservation-rhododendron/neutralize_rhododendron_v241_local.py",
+    "bytes": 8777,
+    "sha256": "0ddc4b3e9126c7d250ec74484f4e3af7275aed8690886006af2f373c6acf4f74"
+  },
+  "unchanged_reviewed_sdna_and_raw_readback_code": true,
+  "actual_editable_axes": 3446,
+  "actual_supported_persistent_lower_wood": 6,
+  "actual_attached_and_fallen_individual_leaf_objects_each": 135,
+  "future_independent_local_native_reopen_guard": "974a28433f1e19f9cb5f1da1165b3b88f3d034b672688a81eaa69fb2f68eeb62",
+  "no_native_or_transfer": true
+}

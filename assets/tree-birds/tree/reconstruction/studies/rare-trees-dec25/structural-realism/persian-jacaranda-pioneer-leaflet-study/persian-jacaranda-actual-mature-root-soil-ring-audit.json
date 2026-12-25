@@ -1,0 +1,161 @@
+{
+  "scope": "Exact mature stored root ring geometry with actual independently stock-reopened native soil BVH clearance witnesses; no render or claim root visual silhouettes naturally read. Root radial spacing intentionally approximate and actual lengths/girth vary.",
+  "species": [
+    {
+      "species": "persian-silk-tree",
+      "actual_mature_root_frame": 534,
+      "actual_author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+      "actual_independent_season_receipt_sha256": "2a083f2fe5e18e204f32fe49c10c330d4defcd83efb6e20910fbc753cfb34af3",
+      "actual_wood_key_archive_sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+      "foot_center_burial_mm": 29.20528185892512,
+      "root_angle_gaps_deg": [
+        62.03936612810577,
+        52.03536068077631,
+        70.5664232908886,
+        51.3519565859244,
+        50.27035235101005,
+        73.73654096329489
+      ],
+      "all_six_actual_root_toes": [
+        {
+          "axis": 1,
+          "root_direction_deg": 348.8974377478828,
+          "root_horizontal_reach_mm": 829.030675239722,
+          "centerline_arc_mm": 850.8478759497809,
+          "root_base_radius_mm": 45.42959210150576,
+          "root_distal_radius_mm": 1.7604411221923917,
+          "actual_midroot_top_clearance_mm": 17.317499965429306,
+          "actual_distal_top_burial_mm": 130.15329837799072
+        },
+        {
+          "axis": 2,
+          "root_direction_deg": 62.63397871117769,
+          "root_horizontal_reach_mm": 688.80789020356,
+          "centerline_arc_mm": 712.0257058672238,
+          "root_base_radius_mm": 69.8424937377471,
+          "root_distal_radius_mm": 2.705698725546462,
+          "actual_midroot_top_clearance_mm": 30.777012929320335,
+          "actual_distal_top_burial_mm": 127.05077230930328
+        },
+        {
+          "axis": 3,
+          "root_direction_deg": 124.67334483928346,
+          "root_horizontal_reach_mm": 900.7248158763689,
+          "centerline_arc_mm": 919.5501149896479,
+          "root_base_radius_mm": 71.27367370712378,
+          "root_distal_radius_mm": 2.761382000082579,
+          "actual_midroot_top_clearance_mm": 33.296013250947,
+          "actual_distal_top_burial_mm": 132.28201866149902
+        },
+        {
+          "axis": 4,
+          "root_direction_deg": 176.70870552005977,
+          "root_horizontal_reach_mm": 571.2580733080357,
+          "centerline_arc_mm": 599.8287839558358,
+          "root_base_radius_mm": 47.026968566769405,
+          "root_distal_radius_mm": 1.8220418759761783,
+          "actual_midroot_top_clearance_mm": 17.65315607190132,
+          "actual_distal_top_burial_mm": 128.33240628242493
+        },
+        {
+          "axis": 5,
+          "root_direction_deg": 247.27512881094836,
+          "root_horizontal_reach_mm": 513.717173617761,
+          "centerline_arc_mm": 546.1423782749483,
+          "root_base_radius_mm": 73.52893541387414,
+          "root_distal_radius_mm": 2.8487561021703165,
+          "actual_midroot_top_clearance_mm": 32.05685690045357,
+          "actual_distal_top_burial_mm": 127.12125480175018
+        },
+        {
+          "axis": 6,
+          "root_direction_deg": 298.62708539687276,
+          "root_horizontal_reach_mm": 526.650460562832,
+          "centerline_arc_mm": 555.832451316244,
+          "root_base_radius_mm": 69.84039523877316,
+          "root_distal_radius_mm": 2.706543758556618,
+          "actual_midroot_top_clearance_mm": 30.123084783554077,
+          "actual_distal_top_burial_mm": 127.82308459281921
+        }
+      ]
+    },
+    {
+      "species": "cerrado-jacaranda-study",
+      "actual_mature_root_frame": 510,
+      "actual_author_sha256": "f3db85a35eed432a3cafd66c814d1d17f86523b0de605353dc1c795f77b42e8e",
+      "actual_independent_season_receipt_sha256": "6c55cf7603c9bc79021be485f017a2647e2eff02a0e5e0e212233e35d4d1926d",
+      "actual_wood_key_archive_sha256": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849",
+      "foot_center_burial_mm": 26.077254273166712,
+      "root_angle_gaps_deg": [
+        44.42312253250344,
+        76.29627735623615,
+        42.42462088559904,
+        68.57236753092883,
+        66.13161553665321,
+        62.15199615807933
+      ],
+      "all_six_actual_root_toes": [
+        {
+          "axis": 1,
+          "root_direction_deg": 4.831466082532984,
+          "root_horizontal_reach_mm": 798.0540530547277,
+          "centerline_arc_mm": 819.5335520033536,
+          "root_base_radius_mm": 48.672285227226126,
+          "root_distal_radius_mm": 1.8859849080557092,
+          "actual_midroot_top_clearance_mm": 19.979098811745644,
+          "actual_distal_top_burial_mm": 127.62206792831421
+        },
+        {
+          "axis": 2,
+          "root_direction_deg": 49.254588615036425,
+          "root_horizontal_reach_mm": 856.1129416124442,
+          "centerline_arc_mm": 875.885358133711,
+          "root_base_radius_mm": 58.16230074602362,
+          "root_distal_radius_mm": 2.25319576539563,
+          "actual_midroot_top_clearance_mm": 25.82087554037571,
+          "actual_distal_top_burial_mm": 124.11145865917206
+        },
+        {
+          "axis": 3,
+          "root_direction_deg": 125.55086597127257,
+          "root_horizontal_reach_mm": 640.7827182557327,
+          "centerline_arc_mm": 666.1491301869816,
+          "root_base_radius_mm": 61.49498259820722,
+          "root_distal_radius_mm": 2.3821085354775913,
+          "actual_midroot_top_clearance_mm": 27.071071788668633,
+          "actual_distal_top_burial_mm": 123.28392267227173
+        },
+        {
+          "axis": 4,
+          "root_direction_deg": 167.9754868568716,
+          "root_horizontal_reach_mm": 687.0448974314713,
+          "centerline_arc_mm": 709.7916487563323,
+          "root_base_radius_mm": 61.90970939479036,
+          "root_distal_radius_mm": 2.398502884007116,
+          "actual_midroot_top_clearance_mm": 27.42835134267807,
+          "actual_distal_top_burial_mm": 119.11886930465698
+        },
+        {
+          "axis": 5,
+          "root_direction_deg": 236.54785438780044,
+          "root_horizontal_reach_mm": 899.046065945897,
+          "centerline_arc_mm": 916.4087460456375,
+          "root_base_radius_mm": 61.45262910368402,
+          "root_distal_radius_mm": 2.3808669071167836,
+          "actual_midroot_top_clearance_mm": 28.433190658688545,
+          "actual_distal_top_burial_mm": 115.77662825584412
+        },
+        {
+          "axis": 6,
+          "root_direction_deg": 302.67946992445366,
+          "root_horizontal_reach_mm": 891.9314407563055,
+          "centerline_arc_mm": 909.9984195169176,
+          "root_base_radius_mm": 71.11803470599799,
+          "root_distal_radius_mm": 2.7558807351162313,
+          "actual_midroot_top_clearance_mm": 34.20171141624451,
+          "actual_distal_top_burial_mm": 110.9083741903305
+        }
+      ]
+    }
+  ]
+}

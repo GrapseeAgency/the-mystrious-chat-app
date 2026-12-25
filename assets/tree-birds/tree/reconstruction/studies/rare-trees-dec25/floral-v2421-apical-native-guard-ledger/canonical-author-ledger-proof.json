@@ -1,0 +1,24 @@
+{
+  "scope": "Pure actual source plan compared exactly to prior readable proof with its extra evidence-only field excluded. No native author, no native guard activity or transfer.",
+  "old_pure_proof_sha256": "95d4348ba4ecb8be0ed5f9fd292f70ee395de3f5d7164f065555a5e8f4485a41",
+  "species": [
+    {
+      "species": "camellia-japonica",
+      "exact_canonical_author_ledger_sha256": "2bd4857a528eb30819c54c6033de387b42cb5a2078d6bd1a089dfd4cca6ca978",
+      "prior_erroneous_pure_evidence_enriched_digest": "d25bebf105af0e00a60e5ee4f06314510a59053d51f2e829611a92a9561b5de6",
+      "pure_author_plan_matches_exact_filtered_readable_proof": true,
+      "only_readable_extra_node_field_excluded": "pure_source_surface_seats",
+      "active_nodes": 44,
+      "omitted_nodes": 3
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "exact_canonical_author_ledger_sha256": "4a80502716d449badd14b978066c05e37d306b5ae98926f2a2098533d5ad69b8",
+      "prior_erroneous_pure_evidence_enriched_digest": "0f600f0cbe56790209c271f718db4f59e72fe059500d12a2bcc74a541e9ea1a3",
+      "pure_author_plan_matches_exact_filtered_readable_proof": true,
+      "only_readable_extra_node_field_excluded": "pure_source_surface_seats",
+      "active_nodes": 100,
+      "omitted_nodes": 12
+    }
+  ]
+}

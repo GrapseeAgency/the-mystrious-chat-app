@@ -1,0 +1,20 @@
+{
+  "actual_image_sha256": "44eba26fad7ca7ac24e4ad00a037f0f94290dabb13266d9025de907e86450656",
+  "actual_native_cropped_proof_passed": true,
+  "actual_native_receipt_sha256": "d6244c4df41dd9f691657b248a3865833dc98d7b7cdd46623f3972be3e803bec",
+  "art_acceptance": false,
+  "critique": [
+    "Smooth gray plaster-like trunk with weak fine bark features",
+    "Unnaturally even thick exposed starfish-like roots with blunt tips",
+    "Uniform gray root and trunk paint; real Ginkgo requires age-appropriate fine irregular fissures and longitudinal texture",
+    "Flat soil and angular grass still prominent"
+  ],
+  "image_and_native_master_remain_local_not_claimed_remote": true,
+  "next_target": [
+    "Asymmetric natural root taper and predominantly below-grade distal roots",
+    "Irregular surface/branching flare without posed radial arms; actual graded contacts preserved",
+    "Species-correct gray-brown bark with directional fine shallow fissures and natural age variation",
+    "Grounded near-grass source improvement already separate; avoid artificial cosmetic camera hiding"
+  ],
+  "shot": "f506 original root-front camera, explicit native pixel crop 522x416"
+}
