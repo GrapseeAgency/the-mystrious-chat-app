@@ -1,0 +1,28 @@
+{
+  "candidateSourceManifestSHA256": "a9d25933a3fdddec2d7bb473d3d15e9d8a53b36970225f1783fb42d91af4ac4c",
+  "files": {
+    "portable-preparation-v1/JUVENILE-ROOT-SOURCE-OPTICS.json": {
+      "bytes": 9063,
+      "sha256": "7ab6fbf9d34029141a2840a5dab6d02f72cdcb33825a9e6ff1703904563b0213"
+    },
+    "portable-preparation-v1/PREPARATION-RECEIPT.json": {
+      "bytes": 1804,
+      "sha256": "5f6aa7bd05153e3efedba9eb9ad9870212cbecd999dbd942104253ea894fbe31"
+    },
+    "portable-preparation-v1/README-PORTABLE-PREPARATION.md": {
+      "bytes": 5699,
+      "sha256": "2ba3937b89417745541a82cad72e91f2d8a341a71ae49c95ebe56efa6b114b76"
+    },
+    "portable-preparation-v1/juvenile_root_optics.py": {
+      "bytes": 5874,
+      "sha256": "54f7105b1fe1f28dd20cc8347e37e10b927c92e105dd4622aa08e4a621ea1b64"
+    },
+    "portable-preparation-v1/prepare_exact_portable.py": {
+      "bytes": 21686,
+      "sha256": "f523960b5aa0652f99b3f8d2de1562f2e3b20195a65e9538649b112eb41ccafd"
+    }
+  },
+  "noNativeOutputProduced": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-grounded-litter/",
+  "sourceOnly": true
+}

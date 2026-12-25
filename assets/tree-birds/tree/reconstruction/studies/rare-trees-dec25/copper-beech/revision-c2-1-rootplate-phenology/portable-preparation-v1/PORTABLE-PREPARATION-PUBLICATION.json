@@ -1,0 +1,28 @@
+{
+  "candidateSourceManifestSHA256": "ecd2c6554ddeba08f8cb6642b2e48fe68105d6a655f957df0c9d00bde5045552",
+  "files": {
+    "portable-preparation-v1/JUVENILE-ROOT-SOURCE-OPTICS.json": {
+      "bytes": 10353,
+      "sha256": "77f72baa82503d9fbe836b15b80eceb45486754f793762ed2d62da17321cd4f7"
+    },
+    "portable-preparation-v1/PREPARATION-RECEIPT.json": {
+      "bytes": 1796,
+      "sha256": "670d9f120aa7dbb42484b2d564dad474a97fd818abd1541274f7a9f518183ca9"
+    },
+    "portable-preparation-v1/README-PORTABLE-PREPARATION.md": {
+      "bytes": 5693,
+      "sha256": "bee74d02b718b37067e020e139cb92d6b5668d74989f71c9e3f2f2a4de6ca923"
+    },
+    "portable-preparation-v1/juvenile_root_optics.py": {
+      "bytes": 5874,
+      "sha256": "54f7105b1fe1f28dd20cc8347e37e10b927c92e105dd4622aa08e4a621ea1b64"
+    },
+    "portable-preparation-v1/prepare_exact_portable.py": {
+      "bytes": 21686,
+      "sha256": "f523960b5aa0652f99b3f8d2de1562f2e3b20195a65e9538649b112eb41ccafd"
+    }
+  },
+  "noNativeOutputProduced": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-1-rootplate-phenology/",
+  "sourceOnly": true
+}

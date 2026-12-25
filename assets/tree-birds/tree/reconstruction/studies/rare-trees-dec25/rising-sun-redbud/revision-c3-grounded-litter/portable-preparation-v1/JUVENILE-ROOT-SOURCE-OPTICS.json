@@ -1,0 +1,257 @@
+{
+  "actualSourceBarkAssignment": "wood face material_index is selected by axis level (old bark for stem/main/secondary/root) rather than cambial age; geometric micro ridge amplitude is zero through f38 and increases with measured age. No actual separate inner bark/phloem cross section is modeled; exterior procedural bark and real shared-index cambial geometry are distinct. Young stem can retain too-old surface pigment/bump and requires an actual juvenile close proof before further changes.",
+  "existingMatureCamera": {
+    "aim": [
+      0.0,
+      0.0,
+      0.09472
+    ],
+    "distanceM": 4.376761757422869,
+    "eye": [
+      2.097205533076046,
+      -2.985851945396405,
+      2.511838241511376
+    ],
+    "lensMM": 39.0
+  },
+  "frames": [
+    {
+      "activeStemRadiusM": 0.003404,
+      "actualKeyedSourcePose": true,
+      "frame": 1,
+      "juvenileCloseOpticsCandidate": {
+        "aim": [
+          0.0,
+          0.0,
+          0.00217856
+        ],
+        "clipStartM": 0.005,
+        "distanceM": 0.2925612294455841,
+        "eye": [
+          0.14018606978463627,
+          -0.19958694681202455,
+          0.1637489455144961
+        ],
+        "lensMM": 39.0,
+        "note": "Proposed temporary proof camera only. Existing scene camera/animation unchanged.",
+        "rootAndBaseSourceWitnessNDC": [
+          0.2491045619961063,
+          0.9038111000943161,
+          0.4187079616541827,
+          0.5774816178220263
+        ],
+        "sourceWitnessHeightPixels640": 101.61513994741992,
+        "sourceWitnessWidthPixels360": 235.69435371535553
+      },
+      "limits": "Source active vertices and projection, not actual visibility, occlusion, light or native render. At tiny age do not invent mature exposed roots.",
+      "localizedBarkGeometricRidgeAmplitudeFactor": 0.0,
+      "matureCloseCameraNDC": [
+        0.48282717003250164,
+        0.5257082251446189,
+        0.46648067137324495,
+        0.47733162104852334
+      ],
+      "matureCloseCameraWitnessHeightPixels640": 6.944607792178168,
+      "matureCloseCameraWitnessWidthPixels360": 15.437179840362214,
+      "maxStemBaseGeometricRidgeEnvelopeMM": 0.0,
+      "shootHeightM": 0.11621058983781514,
+      "stemBaseWitnessVertices": 228,
+      "visibleSourceRootAxesOutsideBasalPlate": [
+        {
+          "activeAboveGradeOutsideBasalWitnessCount": 812,
+          "axis": "root/00",
+          "class": "primary",
+          "radialMaxM": 0.04219633117003617
+        },
+        {
+          "activeAboveGradeOutsideBasalWitnessCount": 816,
+          "axis": "root/01",
+          "class": "primary",
+          "radialMaxM": 0.028134260429226305
+        },
+        {
+          "activeAboveGradeOutsideBasalWitnessCount": 73,
+          "axis": "root/02",
+          "class": "primary",
+          "radialMaxM": 0.028752318799092912
+        },
+        {
+          "activeAboveGradeOutsideBasalWitnessCount": 32,
+          "axis": "root/03",
+          "class": "primary",
+          "radialMaxM": 0.020422165228976292
+        }
+      ],
+      "visibleSourceRootVertices": 1733
+    },
+    {
+      "activeStemRadiusM": 0.005241074091564609,
+      "actualKeyedSourcePose": true,
+      "frame": 18,
+      "juvenileCloseOpticsCandidate": {
+        "aim": [
+          0.0,
+          0.0,
+          0.00335428741860135
+        ],
+        "clipStartM": 0.005,
+        "distanceM": 0.4284890602744728,
+        "eye": [
+          0.20531837871826777,
+          -0.2923176917344829,
+          0.2399924188227066
+        ],
+        "lensMM": 39.0,
+        "note": "Proposed temporary proof camera only. Existing scene camera/animation unchanged.",
+        "rootAndBaseSourceWitnessNDC": [
+          0.3642930501538066,
+          0.9034634777504649,
+          0.43501375298055894,
+          0.5763982772235176
+        ],
+        "sourceWitnessHeightPixels640": 90.4860955154935,
+        "sourceWitnessWidthPixels360": 194.10135393479698
+      },
+      "limits": "Source active vertices and projection, not actual visibility, occlusion, light or native render. At tiny age do not invent mature exposed roots.",
+      "localizedBarkGeometricRidgeAmplitudeFactor": 0.0,
+      "matureCloseCameraNDC": [
+        0.48666364203192347,
+        0.5376693521551907,
+        0.46587304574803096,
+        0.48018173202756875
+      ],
+      "matureCloseCameraWitnessHeightPixels640": 9.15755921890419,
+      "matureCloseCameraWitnessWidthPixels360": 18.362055644376216,
+      "maxStemBaseGeometricRidgeEnvelopeMM": 0.0,
+      "shootHeightM": 0.1676089125383592,
+      "stemBaseWitnessVertices": 348,
+      "visibleSourceRootAxesOutsideBasalPlate": [
+        {
+          "activeAboveGradeOutsideBasalWitnessCount": 736,
+          "axis": "root/00",
+          "class": "primary",
+          "radialMaxM": 0.06180130677035666
+        },
+        {
+          "activeAboveGradeOutsideBasalWitnessCount": 816,
+          "axis": "root/01",
+          "class": "primary",
+          "radialMaxM": 0.04122857339014854
+        },
+        {
+          "activeAboveGradeOutsideBasalWitnessCount": 37,
+          "axis": "root/02",
+          "class": "primary",
+          "radialMaxM": 0.021505619201350475
+        },
+        {
+          "activeAboveGradeOutsideBasalWitnessCount": 35,
+          "axis": "root/03",
+          "class": "primary",
+          "radialMaxM": 0.021250162111915428
+        }
+      ],
+      "visibleSourceRootVertices": 1624
+    },
+    {
+      "activeStemRadiusM": 0.05706438063651465,
+      "actualKeyedSourcePose": true,
+      "frame": 132,
+      "juvenileCloseOpticsCandidate": {
+        "aim": [
+          0.0,
+          0.0,
+          0.03652120360736938
+        ],
+        "clipStartM": 0.005,
+        "distanceM": 3.0686609517969767,
+        "eye": [
+          1.470405081183229,
+          -2.0934580816845973,
+          1.7312253649710914
+        ],
+        "lensMM": 39.0,
+        "note": "Proposed temporary proof camera only. Existing scene camera/animation unchanged.",
+        "rootAndBaseSourceWitnessNDC": [
+          0.23117621340191125,
+          0.9083296726153121,
+          0.3755397887901023,
+          0.5719566864301242
+        ],
+        "sourceWitnessHeightPixels640": 125.70681448961402,
+        "sourceWitnessWidthPixels360": 243.77524531682428
+      },
+      "limits": "Source active vertices and projection, not actual visibility, occlusion, light or native render. At tiny age do not invent mature exposed roots.",
+      "localizedBarkGeometricRidgeAmplitudeFactor": 0.010884210526315788,
+      "matureCloseCameraNDC": [
+        0.3108278747999861,
+        0.781679557967348,
+        0.39670773609068294,
+        0.5318730785154436
+      ],
+      "matureCloseCameraWitnessHeightPixels640": 86.50581915184685,
+      "matureCloseCameraWitnessWidthPixels360": 169.5066059402503,
+      "maxStemBaseGeometricRidgeEnvelopeMM": 0.857119010714268,
+      "shootHeightM": 1.5147361718075998,
+      "stemBaseWitnessVertices": 1185,
+      "visibleSourceRootAxesOutsideBasalPlate": [
+        {
+          "activeAboveGradeOutsideBasalWitnessCount": 149,
+          "axis": "root/00",
+          "class": "primary",
+          "radialMaxM": 0.44259532958610237
+        },
+        {
+          "activeAboveGradeOutsideBasalWitnessCount": 153,
+          "axis": "root/01",
+          "class": "primary",
+          "radialMaxM": 0.28040355806273454
+        },
+        {
+          "activeAboveGradeOutsideBasalWitnessCount": 139,
+          "axis": "root/02",
+          "class": "primary",
+          "radialMaxM": 0.31778087350456224
+        },
+        {
+          "activeAboveGradeOutsideBasalWitnessCount": 126,
+          "axis": "root/03",
+          "class": "primary",
+          "radialMaxM": 0.3309243995691095
+        },
+        {
+          "activeAboveGradeOutsideBasalWitnessCount": 18,
+          "axis": "c1-buried-root/00/00",
+          "class": "lateral",
+          "radialMaxM": 0.409183523139669
+        },
+        {
+          "activeAboveGradeOutsideBasalWitnessCount": 12,
+          "axis": "c1-buried-root/01/00",
+          "class": "lateral",
+          "radialMaxM": 0.24107908088537364
+        },
+        {
+          "activeAboveGradeOutsideBasalWitnessCount": 6,
+          "axis": "c1-buried-root/02/00",
+          "class": "lateral",
+          "radialMaxM": 0.2875902268257931
+        },
+        {
+          "activeAboveGradeOutsideBasalWitnessCount": 1,
+          "axis": "c1-buried-root/03/00",
+          "class": "lateral",
+          "radialMaxM": 0.25782220491766594
+        }
+      ],
+      "visibleSourceRootVertices": 604
+    }
+  ],
+  "gradeAndMatureCameraUnchanged": true,
+  "nativeStarted": false,
+  "notRenderedPixels": true,
+  "reviewScope": "Only after exact stock reopen and separately approved one-shot, use actual evaluated source root+base geometry for this age-specific temporary camera. No crop, no edited scene/source, no fake enlarged roots; early roots may remain properly buried or occulted by grass.",
+  "sealedSourceManifestSHA256": "a9d25933a3fdddec2d7bb473d3d15e9d8a53b36970225f1783fb42d91af4ac4c",
+  "sourceOnly": true,
+  "species": "rising-sun-redbud"
+}

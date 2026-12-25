@@ -1,0 +1,30 @@
+{
+  "actualNativeProofRequiredSeparately": true,
+  "bothExactCandidatePreflightsPassed": true,
+  "candidate": "Copper-Beech-Cambial-Rootplate-C2-1",
+  "candidateClosureSHA256": "c0b4c530c168982e5b43b22ed056b64e4ec992266525f9937de62bef62307ca9",
+  "candidateGuardSHA256": "8ebc1986b606af0a7edcbb5da305fa2f56bb1837e471d87eddd98533b0a672e7",
+  "candidateSourceManifestSHA256": "ecd2c6554ddeba08f8cb6642b2e48fe68105d6a655f957df0c9d00bde5045552",
+  "codecVersion": "0.25.0",
+  "firstCodecPreflightNote": "System Python lacks zstandard; source-only existing managed Python 3.12.16 has exact codec and was used. No package installation or native binary change.",
+  "futureAuthorReceiptBound": false,
+  "helperSHA256": "f523960b5aa0652f99b3f8d2de1562f2e3b20195a65e9538649b112eb41ccafd",
+  "juvenileSourceOpticsSHA256": "77f72baa82503d9fbe836b15b80eceb45486754f793762ed2d62da17321cd4f7",
+  "localReadOnlyReferenceReplay": {
+    "canonicalCompactSHA256": "85c5493747c46a8d25e226f472c817892035e353c48eeb784b631b7b39f7ab21",
+    "completeByteEqualNeutralReplay": true,
+    "exactUIBytesChanged": 102,
+    "neutralRawSHA256": "1635d6f53bfe5959e70c788e096673175401cdc9ba437880874a4ce2127a5f3f",
+    "originalPrivateSourceSHA256": "79dd64aa6644eff305a08b245cf63ee6da8c473b6ced61319555dcce14ccb914",
+    "reference": "exact earlier Redbud C2 version, NOT future C2.1/C3 native master",
+    "referenceFileWrites": false,
+    "stockEncoderRebuiltExactPackedBytesInMemory": true,
+    "stockOneFrameCompleteDecodeByteEqual": true
+  },
+  "nativeStarted": false,
+  "portableOutputProduced": false,
+  "sourceOnly": true,
+  "sourceOnlyExistingInterpreterBinarySHA256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+  "sourceOnlyExistingInterpreterVersion": "3.12.16",
+  "species": "copper-beech"
+}
