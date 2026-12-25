@@ -1,0 +1,42 @@
+{
+  "accepted_original_baseline_sha256": "28d833370d28f68ce0492bf5a5fd01054f848f7b5b1f3a0c700bd9a303bc964d",
+  "accepted_original_static_sha256": "f79eb9c055cfef746a17f3a61eab34c40737f090a7b51e3bf763edc399ff80c6",
+  "actual_root_peel_lifecycle_observations": [
+    {
+      "actual_mature_root_crest_m": -1.0,
+      "actual_root_tip_highest_above_grade_m": -0.012628711760044098,
+      "actual_visible_peel_ids": [],
+      "actual_world_transform_authority": {
+        "actual_active_source_axes": 49,
+        "actual_all_6416_evaluated_world_and_basis_finite": true,
+        "actual_dormant_or_render_hidden_objects": 6254,
+        "actual_live_objects": 162,
+        "actual_live_world_and_basis_sha256": "bb0a00002740c9ac30552b8751747121589884ac6c3c39b26f2e96e5e987ceee",
+        "actual_max_active_parent_axil_error_m": 2.9802322387695312e-08,
+        "actual_world_and_evaluated_basis_sha256": "90159ccaa639f6434c15da21e491c8f0be980fa865293f62daf712a84ed0edd2",
+        "age_years": 2.799999952316284,
+        "frame": 43,
+        "local_day": 100.0
+      },
+      "age_years": 2.799999952316284,
+      "exact_dormant_legacy_state": {
+        "actual_legacy_count": 26,
+        "all_original_dormant_radius_drivers_exact_and_unevaluated": true,
+        "dormant_legacy_rows_sha256": "2f9082018e2a6a61c79cc9646d683b30b53338bfec183548ed184e6e40826a61",
+        "frame": 43
+      },
+      "frame": 43,
+      "local_day": 100.0
+    }
+  ],
+  "chronological_frames_traversed": [
+    43
+  ],
+  "complete": true,
+  "mode": "f043",
+  "native_bytes": 23851227,
+  "native_sha256": "98c7c5ba537bc327183b8c3a075ce9b50cf2c94168c73083fe80e94f58d9fe3d",
+  "preserved_failed_multidate_log_sha256": "f62e1a4924120bc683b80d3afce5263a6d26e33770f2625237984c4a523db2f5",
+  "previous_receipt_sha256": "f79eb9c055cfef746a17f3a61eab34c40737f090a7b51e3bf763edc399ff80c6",
+  "source_author_sha256": "9c2734d0fb9e8033f9c05df8ead9996ed364f37f8cb92f558ddb3c55a4ab8e38"
+}

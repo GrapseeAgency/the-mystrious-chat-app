@@ -1,0 +1,27 @@
+{
+  "scope": "Exact original source node plan identity on sealed geometry seam revision. Actual new stock physical evaluation still needed.",
+  "species": [
+    {
+      "species": "camellia-japonica",
+      "source_body_descriptors_and_parameters_exact": true,
+      "source_main_node_count": 44,
+      "source_main_ledger_sha256": "1575df2749e958bf2dc84999c90d06befe2e32177224c036b4d8c063f4721644",
+      "source_lower_six_original_seat_plans_exact": true,
+      "source_lower_six_seat_plan_sha256": "3a28d30eea15e7f8513c59dc1e51b0e0354abf831e4d8acf60a7c5efb772f08a",
+      "source_V245_real_branch_node_count": 17,
+      "source_V245_branch_ledger_sha256": "35707e380d98cf34148c00ba8317d1c8c623872d64c5930369c0e90f14216174",
+      "source_switching_seam_preserves_all_original_real_node_ids_dimensions_clocks": true
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "source_body_descriptors_and_parameters_exact": true,
+      "source_main_node_count": 100,
+      "source_main_ledger_sha256": "c720abcfb011ac25169bcfa422b9ebbc33a29e6a1c8db27724ed6a1c7766abda",
+      "source_lower_six_original_seat_plans_exact": true,
+      "source_lower_six_seat_plan_sha256": "cf274d3af722e7d8ddedcfe8a6be725480d3ec6dd860dd085586ba766a7eb46e",
+      "source_V245_real_branch_node_count": 64,
+      "source_V245_branch_ledger_sha256": "6c8468f6c563353a4bc44239b6c8c7d8902125e92a49a13df07f48e4eadcbe6c",
+      "source_switching_seam_preserves_all_original_real_node_ids_dimensions_clocks": true
+    }
+  ]
+}

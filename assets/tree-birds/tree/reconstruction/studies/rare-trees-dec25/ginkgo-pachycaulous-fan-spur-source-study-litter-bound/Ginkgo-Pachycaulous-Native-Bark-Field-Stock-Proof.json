@@ -1,0 +1,21 @@
+{
+  "actual_r3_master_sha256": "58a5302b56d16a2502281ccec23a930b5e3fdd624ffc2f3f45ae008c2a663201",
+  "actual_r3_stock_readback_sha256": "3ff5e10d6cbcb3f09de87cfa8a9eb1e3a399dc22b33b728a9104b7c9549a0c06",
+  "actual_old_field_bytes": {
+    "rest": "c69075a46405a0d253f627a54dfb30757aab6050832d7fe1bd57fe3874604c7a",
+    "flow": "a6915ab41fba61d536d2cf7037d63b1802c5ced4b4c06122c4f9c29c43147364",
+    "birth": "165a497bb95b308aeedead9b8d20e6ef231eb27f88a25378579323582b461bb5"
+  },
+  "changed_flow_vertices": 90042,
+  "checked_exact_vertices": 112968,
+  "maximum_flow_norm_error": 5.960464477539063e-8,
+  "new_candidate_hashes": {
+    "birth": "165a497bb95b308aeedead9b8d20e6ef231eb27f88a25378579323582b461bb5",
+    "flow": "d560991852b7320ab9a715042937cd96a0d0acabdce53d403a619ce185983b8e",
+    "rest": "0b7851720524fd7e3eb4efbfd30462c2ef660166aad6d2fcdb2cfb10ededf35a"
+  },
+  "numpy": "2.2.4",
+  "prior_mismatch_count": 0,
+  "unrelated_vertices_exact": 416996,
+  "scope": "Actual native r3 source DATA payloads matched independent readback SHA and complete decoded native stream. Separate one-core stock NumPy replay of exact source existing accepted 6276 spurs proved all old affected axial ring fields, then produced future native candidate axial field hashes. No Blender, native geometry edit or image."
+}

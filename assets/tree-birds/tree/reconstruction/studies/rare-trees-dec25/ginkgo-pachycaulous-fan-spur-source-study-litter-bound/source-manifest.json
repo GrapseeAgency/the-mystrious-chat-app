@@ -1,0 +1,137 @@
+{
+  "schema": "anuxeve.rare-tree.ginkgo-pachycaulous-fan-spur-readable-source-study.v1",
+  "status": "Source-only author/reopen binding including exact original actual native sampled litter subset (6,262 accepted source IDs, never a duplicate of 25,069 live fans). Earlier geometry source remains exact. Native author, independent stock reopen and real macro proof still pending.",
+  "edition": "native-v5.2r3s1-fan-spurs",
+  "actual_parent": {
+    "name": "Autumn-Gold-Ginkgo-Fine-Root-Garden-v5.2r3.blend",
+    "edition": "native-v5.2r3-garden",
+    "master": {
+      "bytes": 64488917,
+      "sha256": "58a5302b56d16a2502281ccec23a930b5e3fdd624ffc2f3f45ae008c2a663201"
+    },
+    "author": {
+      "bytes": 8700,
+      "sha256": "9e391fada3f6bf9718afe76a05a6fdce759831400da0a0aa046d22085171c992"
+    },
+    "author_guard": {
+      "bytes": 1551,
+      "sha256": "4efaf21cfb67313286ec8aeece993466bd902d129128107c8db8782312e6a9dc"
+    },
+    "reopen": {
+      "bytes": 24603,
+      "sha256": "3ff5e10d6cbcb3f09de87cfa8a9eb1e3a399dc22b33b728a9104b7c9549a0c06"
+    },
+    "reopen_guard": {
+      "bytes": 1355,
+      "sha256": "7902e2805a68eeebc6583a0c77a5851fbd77cf67920056ba6eb7d42cfc129da5"
+    }
+  },
+  "exact_prior_source_closures": {
+    "original_v51": {
+      "bytes": 3301,
+      "sha256": "ffe48e8464b57645251ad246c9a33cc7aa6c69b4d747c2e0c2e42da0c32aa71d"
+    },
+    "asymmetric_roots": {
+      "bytes": 4266,
+      "sha256": "f2fd9a8decbb491c838cbadcd6b500d5cf923c86ffa1100c653583a7994ea1e8"
+    },
+    "root_garden_r3": {
+      "bytes": 7297,
+      "sha256": "ebb872f8338d42bf8556d08e63968b38d136fe6859ea8059939fe3c017721e8e"
+    },
+    "guard_runtime": {
+      "bytes": 21833,
+      "sha256": "88ded8f2e948c646766bf6f93abb47562781987d4948d66601e0c8b968ee5e40"
+    }
+  },
+  "exact_stock_runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "files": {
+    "ginkgo_pachycaulous_spur_candidate.py": {
+      "bytes": 7211,
+      "sha256": "f4360cf14e5e99e70bfed7d72bc572b8d9ce39a0aea97682f72c3882aad16f6c"
+    },
+    "Ginkgo-Pachycaulous-Initial-Source-Proof.json": {
+      "bytes": 7094,
+      "sha256": "2a1fc3ffe24f8e37b506b5f21e35ee2f02bdfb55060305b300c2e62f8352725f"
+    },
+    "ginkgo_pachycaulous_spur_strict_triangle_gate.py": {
+      "bytes": 8597,
+      "sha256": "cf6b751ef07713501748123f478e31633139cb8646582a589f3d4ea45bf3354e"
+    },
+    "Ginkgo-Pachycaulous-Adult-Strict-Proof.json": {
+      "bytes": 41009,
+      "sha256": "714f5b95530755c9e1c5a7fd76b9007ef128721d9f608c6e667d40a0fabb873e"
+    },
+    "Ginkgo-Pachycaulous-All-Age-Strict-Gates.json": {
+      "bytes": 43576,
+      "sha256": "2be1b64f6a465b0ddebce67194ac28a82c5bfd67ade0a873805f3b0faa31b595"
+    },
+    "Ginkgo-Pachycaulous-Accepted-Axis-IDs.json": {
+      "bytes": 35428,
+      "sha256": "40f0b671227809b3675c6c54a9da42808b4a764489d2271b8388c89c302ca09a"
+    },
+    "Ginkgo-Pachycaulous-Final-Source-Proof.json": {
+      "bytes": 18641,
+      "sha256": "ae5b67506b0331d0131ca306ff03b5ac3830b11aaa06f84ebdee3e07d0a65c7f"
+    },
+    "ginkgo_pachycaulous_fan_cap_seat_plan.py": {
+      "bytes": 6749,
+      "sha256": "ada5c9e6dec0f95a69e2546adcd6043b3e51268b64976c5f26af62011b329fc6"
+    },
+    "ginkgo_pachycaulous_spur_scar_native_source.py": {
+      "bytes": 5249,
+      "sha256": "6e3e55be4f5520267dad0c474c94637d430a4b351cd6d24ebc639b9fc7547a5d"
+    },
+    "Ginkgo-Pachycaulous-Stock-System-Preflight.json": {
+      "bytes": 864,
+      "sha256": "a24a3cacc0c22467ad6af007d64a587ad7fe3c94e63746d1bccb2b05841d4650"
+    },
+    "Ginkgo-Pachycaulous-Short-Shoot-Macro-Plan.json": {
+      "bytes": 3383,
+      "sha256": "69615b651e905d76922aed5c3f6df5508fb654befdb9be592175cfbfb3328cb8"
+    },
+    "Ginkgo-Pachycaulous-Native-Bark-Field-Stock-Proof.json": {
+      "bytes": 1308,
+      "sha256": "b7d1980dac07ec7d17f85515072d7c6749a644bea1e6eaa8df4971341374bdd5"
+    },
+    "ginkgo_pachycaulous_native_operation.py": {
+      "bytes": 13588,
+      "sha256": "816d6dceeabfff62820c9e3e4b9ef803003943a0bf3e09aaa49b74081bdb4b82"
+    },
+    "ginkgo_pachycaulous_native_author_reopen.py": {
+      "bytes": 17067,
+      "sha256": "50bb9356989c3b1a8672152d1c5bb747665a48d77da697905fdfcec98926c0fc"
+    },
+    "Ginkgo-Pachycaulous-Existing-Litter-Subsample-Proof.json": {
+      "bytes": 4075,
+      "sha256": "8e146f85be4774c559dbbeec3b0fbb1763174f63ffe4009b424a26f4ad3590ba"
+    }
+  },
+  "source_botany": [
+    {
+      "doi": "10.3732/ajb.1300123",
+      "reference": "Little et al. (2013), shoot dimorphism in Ginkgo.",
+      "scope": "Long-lived pachycaulous short shoots have compressed internodes and can be thicker than subtending shoots; a needlepoint taper is inappropriate."
+    },
+    {
+      "url": "https://www.fs.usda.gov/psw/publications/critchfield/psw_1970_critchfield002.pdf",
+      "reference": "Critchfield, USDA Forest Service, shoot growth and heterophylly in Ginkgo biloba.",
+      "scope": "Shoots may extend only 1–2 mm in a season; terminal bud length 3–4.5 mm is not bud diameter. Exact modeled body dimensions are conservative choices, not measured specimen statistics."
+    }
+  ],
+  "source_result": {
+    "accepted_original_spurs": 6276,
+    "original_fan_leaves": 25069,
+    "original_dimensions_and_annual_times_unchanged": true,
+    "source_cap_angle_corrections": 437,
+    "unresolved_thin_neck_source_axes": 7128,
+    "additional_source_screen_rejected_axes": 1036,
+    "scope": "Source-screened local nonshared strict triangle intersections on actual 20 saved shape keys and 19 linear midpoints. Comprehensive dynamic leaf collisions, arbitrary interpolated times and unmodified adjacent fine-shoot populations are not proven. No final art, whole-tree, app or photorealism claim."
+  },
+  "exact_existing_litter_sampling": {
+    "original_staged_source_manifest_sha256": "4315376b2b9a3ab233e063edcfccb4982e297a9a6e20b089cf0a7bde1a72a60f",
+    "original_rule": "ordinary live leaf source stable organ ID % 4 == 0",
+    "accepted_live": 25069,
+    "accepted_original_litter_sample": 6262
+  }
+}

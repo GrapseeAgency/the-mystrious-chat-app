@@ -1,0 +1,169 @@
+{
+  "schema": "anuxeve.rare-tree.ginkgo.pachycaulous-short-shoot-candidate-source.v1",
+  "actual_current_master": "52144e8ce9ed117a9af3d5933e66634064a26b3fc2fc84b3cd42dbbf993965f9",
+  "source_bank_chain": [
+    "ae69af77608df70790e410f32a1210738f6de33dc4973e710984a86902f852b9",
+    "5f6d082299dedb81d7e2da846db67df3d2326bbee44f7b9119af14e4d3239396",
+    "dbbf8c884d8f67d3bbddde69efe8a753afb797313cf2e3e1b7e4c793846599b4"
+  ],
+  "actual_source_anatomy": {
+    "actual_adjacent_nonroot_source_unchanged": true,
+    "actual_base_ring_radius": [
+      9.593222786478581e-8,
+      0.00006197026439237871,
+      0.0005105742056299133,
+      0.0024096240179964797,
+      0.00419920273245055
+    ],
+    "actual_penultimate_ring_radius": [
+      3.9736429850260414e-8,
+      0.00002620043364763991,
+      0.00021715103298655965,
+      0.001021249490149503,
+      0.0020784736245840793
+    ],
+    "actual_spur_length": [
+      0.02966107458877294,
+      0.03946594054771024,
+      0.058596339160992175,
+      0.07904589093073779,
+      0.09785891868160515
+    ],
+    "actual_tip_diameter_under_0p2mm": 14440,
+    "actual_tip_ring_radius": [
+      0,
+      7.055360292826333e-7,
+      0.000005554676622733448,
+      0.0000261559277813924,
+      0.000045736445992815836
+    ],
+    "approx_parent_nearest_ring_radius": [
+      9.894295771815744e-8,
+      0.00004288306540071199,
+      0.0005215862983043494,
+      0.0028371702215889373,
+      0.008703472658959776
+    ],
+    "base_diameter_under_1mm": 7128,
+    "base_over_parent": [
+      0.30754764156634723,
+      0.7736111081346224,
+      0.8658715762741138,
+      1.2185551311006253,
+      17.783646243469647
+    ],
+    "full_original_base_ring": 14440,
+    "full_original_tip_ring": 14440,
+    "order5_axes_count": 14440,
+    "parent_types": {
+      "3": 456,
+      "4": 1656,
+      "6": 12328
+    },
+    "quantile_order": [
+      0,
+      10,
+      50,
+      90,
+      100
+    ],
+    "scope": "Exact original adult key from cache verified via grounded source proof; later r2 only changes basal root/trunk fields, untouched order5 coordinates. Parent nearby ring center estimate may be imperfect around welded holes; not native shaded evidence.",
+    "source_param_length": [
+      0.02900723910754876,
+      0.03374087610771648,
+      0.04987229236031207,
+      0.06628488959788965,
+      0.07199012784946568
+    ],
+    "source_param_radius": [
+      0.001331331336434994,
+      0.001352,
+      0.002334103377078507,
+      0.0037800000000000004,
+      0.0038
+    ],
+    "source_sha": "ae69af77608df70790e410f32a1210738f6de33dc4973e710984a86902f852b9",
+    "units": "meters"
+  },
+  "actual_native_recent_host_direction": {
+    "by_type": {
+      "all_single_leaves": {
+        "axial_forward_dot_median": -0.03632977161076599,
+        "inward_with_over_5mm_radius": 158,
+        "radial_dot_below_minus_0p2": 4769,
+        "radial_dot_below_minus_0p5": 2943,
+        "radial_dot_median": -0.008933483230308764,
+        "radius_max_m": 0.07647969312367717,
+        "radius_median_m": 0.0004897592976660973,
+        "total": 12038
+      },
+      "ginkgo_clustered": {
+        "axial_forward_dot_median": 0.019993024688344407,
+        "inward_with_over_5mm_radius": 806,
+        "radial_dot_below_minus_0p2": 26970,
+        "radial_dot_below_minus_0p5": 17362,
+        "radial_dot_median": -0.0018249963614199692,
+        "radius_max_m": 0.03654732811057671,
+        "radius_median_m": 0.000008450927952617967,
+        "total": 69958
+      },
+      "ginkgo_true_spur_order5": {
+        "axial_forward_dot_median": 0.02040698860564752,
+        "inward_with_over_5mm_radius": 0,
+        "radial_dot_below_minus_0p2": 21996,
+        "radial_dot_below_minus_0p5": 14214,
+        "radial_dot_median": -0.0022144561098943333,
+        "radius_max_m": 0.000046425386566429424,
+        "radius_median_m": 0.000005611847559644989,
+        "total": 57364
+      }
+    },
+    "scope": "Own original saved actual native mature key. Rest angles only, actual same local source vertex. Negative directional dot is an initial inward radial direction, not a triangle collision proof; clustered fans at actual spur tip require different axial treatment.",
+    "seconds": 20.93019712399837,
+    "source_rows": 82364,
+    "species": "ginkgo",
+    "unresolved_ring_rows": 368
+  },
+  "actual_source_candidate": {
+    "actual_original": {
+      "base_median_mm": 2.540362860138739,
+      "body_median_mm": 1.0759616147670807,
+      "count": 7312,
+      "tip_max_mm": 0.09147289198563167,
+      "tip_median_mm": 0.02763075415904692
+    },
+    "actual_source_candidate": {
+      "base_median_mm": 2.540362860138739,
+      "body_median_mm": 3.0307076351108297,
+      "count": 7312,
+      "tip_max_mm": 5.098472544897713,
+      "tip_median_mm": 2.6064174939389257
+    },
+    "candidate": {
+      "active_axes": 7312,
+      "candidate_shape_key_sha256": "21f25c10775ddbfdc4096bd3fe2e1374ceee138a0a45cf10185dc26c199dd83e",
+      "changed_vertices": 87744,
+      "exact_original_shape_key_sha256": "ae69af77608df70790e410f32a1210738f6de33dc4973e710984a86902f852b9"
+    },
+    "limits": "Only adult candidate geometry, no collision approval or native optical claim. Existing source unchanged.",
+    "source": {
+      "actual_original_axes": 14440,
+      "all_existing_first_rings_unchanged": true,
+      "candidate_supported_tip_diameter_median_m": 0.0026063710891066657,
+      "candidate_supported_tip_diameter_range_m": [
+        0.0010838179604698726,
+        0.00509808
+      ],
+      "maximum_candidate_body_radius_m": 0.002964,
+      "original_host_tip_diameter_median_m": 0.000011109353245466896,
+      "supported_necks_diameter_at_least_1mm": 7312,
+      "supported_original_tip_diameter_median_m": 0.00002763075415904692,
+      "too_thin_necks_held": 7128
+    }
+  },
+  "primary_references": [
+    "Little et al. (2013), Branch architecture in Ginkgo biloba: Wood anatomy and long shoot–short shoot interactions, https://doi.org/10.3732/ajb.1300123. Thick-stemmed short shoots may be thicker than some subtending long shoots; they increase diameter gradually.",
+    "Critchfield, Shoot Growth and Heterophylly in Ginkgo biloba, https://www.fs.usda.gov/psw/publications/critchfield/psw_1970_critchfield002.pdf. Annual spur extension measured at 1–2 mm and winter terminal buds 3–4.5 mm high; this supports avoiding a needlepoint representation, not a claimed diameter measurement."
+  ],
+  "limits": "Original source cache adult key exact; previous actual root/collar and asymmetric r2 authors changed only basal root/trunk and protected all nonlocal geometry. Adult actual current host-ring radii independently witnessed directly from r2 master. Candidate corrects body/terminal radial thickness of supported 7,312 of 14,440 existing spurs, preserves first rings and centers. Remaining 7,128 have <1 mm base diameter and are intentionally held for genuine parent cambial support; do not claim full short shoot completion. No local collision or all-age acceptance yet, no native author/render. Further physically conservative gate required before changing actual master."
+}

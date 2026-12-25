@@ -1,0 +1,76 @@
+{
+  "scope": "Exact actual V245 Camellia local f180 historic V241 camera identity, distinct corrected source with actual before-birth false buds zero and native new true branch leaf support. Previous V244.1 same camera failed because floating ghost-bud geometry; actual source now fixes. Actual scene coverage still native gate; no fallback, no native run or visual acceptance.",
+  "actual_exact_current_binding": {
+    "camellia-japonica": {
+      "taxon": "Camellia japonica L.",
+      "name": "Camellia-Japonica-Winter-Rose-v2.4.5-Chronological-Buds-Fixed-Branch-Leaves.blend",
+      "nodes": 44,
+      "axes": 2608,
+      "sites": 3739,
+      "support_samples": 7255,
+      "apical": 27,
+      "substantial": 25,
+      "branches": 396,
+      "near": 663,
+      "ledger": "1575df2749e958bf2dc84999c90d06befe2e32177224c036b4d8c063f4721644",
+      "original": {
+        "bytes": 30799206,
+        "sha256": "fd30027e8681089e356af70ff93fca17e7e7c00038ad516e4e4af8316dcac58a"
+      },
+      "clean": {
+        "bytes": 28957813,
+        "sha256": "aaf211f59651730a5a6433d4c3ad7050ad92e95dfe9a3bbd7fd8f290a83f2f57"
+      },
+      "author": {
+        "bytes": 9198,
+        "sha256": "74e032838513f317ab3a363225e498f9f87eb48ae9887111afbe5b331b3387a6"
+      },
+      "author_guard": {
+        "bytes": 15076,
+        "sha256": "182adc1122708d32aa3a88f892e37c87078750cedf36eea9ce7b2822c4448c46"
+      },
+      "metadata": {
+        "bytes": 2086,
+        "sha256": "db94ebd05032a0bfcf17159f3d51aac0f6dea9433bdb2fd411c1ebf16f38aaac"
+      },
+      "reopen": {
+        "bytes": 187611,
+        "sha256": "17ec1310056defc39e47e5a2b5b2c984a5d1ca5fae05a70e98edc91710d06f12"
+      },
+      "reopen_guard": {
+        "bytes": 16563,
+        "sha256": "8c88f8d9b39413a8d4ca30d2fc7ee23a733665bc1bc5367849f3ec05da5ca2b7"
+      },
+      "context_dir": "native-v241-matched-local-whole-young-f0180",
+      "context_receipt": {
+        "bytes": 2142,
+        "sha256": "cbb29aa78e6ba6434afd39b727e2b678c30623d4a97d5785f73af5b141d55b43"
+      },
+      "context_image": {
+        "bytes": 370317,
+        "sha256": "1408a0cc68e7b307edc130b69439b7e06de68ddb363c1d19c40c7416eb027e2e"
+      },
+      "permit": "ROOT_COORDINATED_FLORAL_V245_CAMELLIA_F0180_EXACT_HISTORICAL_WHOLE_YOUNG_ONLY",
+      "camera": "V245 exact historical f180 Camellia whole young camera",
+      "historical_matched": true,
+      "new_branch_nodes": 17,
+      "new_branch_keys": 2935,
+      "new_branch_ledger": "35707e380d98cf34148c00ba8317d1c8c623872d64c5930369c0e90f14216174",
+      "new_visible": 7,
+      "new_substantial": 7
+    }
+  },
+  "files": {
+    "render_v245_camellia_exact_whole_young_f180.py": {
+      "bytes": 16579,
+      "sha256": "c6336ec86c368bc4f1e2d3a733211e0c6cfbd5dfde317b3c12d13306e3db9aa2"
+    },
+    "guard_v245_camellia_exact_f180.py": {
+      "bytes": 19234,
+      "sha256": "7b9cdbbd6d4f30e8c746f868975cc398a7b83427f7ee1f958ad929563f7f0d83"
+    }
+  },
+  "actual_local_custody_preflight_passed": true,
+  "actual_local_decoded_raw_bytes": 110672841,
+  "previous_native_render_supervisor_byte_identical": true
+}

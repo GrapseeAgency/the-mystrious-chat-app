@@ -1,0 +1,26 @@
+{
+  "actual_20_source_key_mismatches": [],
+  "actual_spur_scar_source_fields": {
+    "ginkgo_spur_scar_distance_m": {
+      "bytes": 2119856,
+      "sha256": "5bf4ab05e4f6e61f469098e33ecaee39af101a3a4b1de879d808bd4ba970791d"
+    },
+    "ginkgo_spur_scar_flag": {
+      "bytes": 2119856,
+      "sha256": "e40edb20e55f5f2b4a9c57687a6bfe0dc5c4b43ede3214fc9c1b7b26ce14829a"
+    },
+    "ginkgo_spur_scar_phase": {
+      "bytes": 2119856,
+      "sha256": "f767775a636d12d67476b9441c5dee5091cf9bbe9e9648d8f0ea5a16b22a44ae"
+    }
+  },
+  "exact_native_target_fan_mapping": true,
+  "exact_spur_scar_source_fields": true,
+  "fan_hashes": [
+    "4e5626304c28e483accc1fb50c0d26c0c461ce0dfcf11d69745cfde51d299680",
+    "54f10bec250d4e71ab3d8adc049914926210b3cd43df92a1e35c948f2fc799ef"
+  ],
+  "seconds": 7.856156285000907,
+  "stock_numpy": "2.2.4",
+  "stock_python": "3.13.5"
+}

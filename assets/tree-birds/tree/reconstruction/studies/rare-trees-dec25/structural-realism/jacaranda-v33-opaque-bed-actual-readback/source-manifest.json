@@ -1,0 +1,71 @@
+{
+  "scope": "Exact future two independent native slots and off-lane image seal for actual locally authored Jacaranda opaque-bed variant, provisional taxon. No new native launch or visual acceptance claimed.",
+  "source_layout": "structural-realism/jacaranda-v33-opaque-bed-actual-readback",
+  "pins": {
+    "actual_new_master": "8a8dc71a0e8999d63f51508cf417ec36f250c323698573eb4fc7f27aac34751f",
+    "actual_new_author": "132d021ae664bb39743e3af04f2f40513d792909c2b1ffc23df7a330a9f857cf",
+    "actual_prior_master": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+    "prior_pure_trajectory": "4cb3eccdebafd449a58d97488a0f78b4c1d695f491ed0c3f10711bb5c8ca0f35",
+    "actual_prior_stock": "e11b78772eca8fa5cf9123976f39f13835081a813890284ad5b38026d1beb03e",
+    "actual_prior_fixed_camera_plan": "f98517f3c2ec68f1035cae77b42eec41c2dce755cbc6ffd939d61a89e567b981",
+    "actual_prior_geometry_receipt": "13a41cf554db126f2afe303d4c9cd22bf99995946dfc112f5a9df5d21f9080c3",
+    "actual_prior_render_receipt": "b8e4fd7b904fa97fe2b8a9a44b9b149fd4c2c2b1024c37339b2151c14937e11c",
+    "actual_prior_strict_png": "e2f264b07d759879b7d35b8471214d429811fcb5efcc3c87b3fc3e0ef440190b",
+    "bed_proof": "b8388435440b8b2c5b025e81e127f0351c15d475e3619fd66ced60408387eac4"
+  },
+  "files": [
+    {
+      "name": "verify_actual_jac_opaque_bed_stock.py",
+      "sha256": "8f561849a9b86e2237310c6999b867d43959de07ede51d9c31f93b7cdeb4a86f",
+      "mode": "100644"
+    },
+    {
+      "name": "reopen_actual_jac_opaque_bed_guarded_slot.sh",
+      "sha256": "c33b8acfd42c5adcd9a9d30ef8096ccb376ca890a79685a859b2ead9d8120bb3",
+      "mode": "100755"
+    },
+    {
+      "name": "render_actual_jac_opaque_bed_matched_f474.py",
+      "sha256": "a5ce65dff64bc99926d9d575dd20dbf968447eb2eed4adc087a9af1b33624199",
+      "mode": "100644"
+    },
+    {
+      "name": "render_actual_jac_opaque_bed_matched_f474_guarded_slot.sh",
+      "sha256": "1753e7877b2e467e3fd2fd40aee0161bc7cba274305926258368bd5c2f1adec2",
+      "mode": "100755"
+    },
+    {
+      "name": "seal_actual_jac_opaque_bed_matched_f474_strict.py",
+      "sha256": "991548302aaa3aa7cf7c1c73800aa1072da668eca20eed8b71dbd92167ff723d",
+      "mode": "100644"
+    }
+  ],
+  "native_unchanged_guard": {
+    "wall_seconds": 155,
+    "kill_after_seconds": 9,
+    "threads": 4,
+    "as_GiB": 7,
+    "output_limit_MiB": 512,
+    "no_network_and_no_autoexec": true
+  },
+  "steps": [
+    "Root only, materialize these five exact source files together under source_layout.",
+    "Run bash reopen_actual_jac_opaque_bed_guarded_slot.sh with zero arguments after exclusive slot approval. Read receipt at cerrado-jacaranda-study/v33-opaque-continued-bed-rna-v2-author-attempt2/independent-stock-opaque-bed-attempt1/native-opaque-bed-reopen.json. Stop on any failure.",
+    "After actual independent readback passes and root has the actual receipt SHA, separate native slot: bash render_actual_jac_opaque_bed_matched_f474_guarded_slot.sh ACTUAL_RECEIPT_SHA. No retry or source save.",
+    "After real complete native render receipt + geometry SHA, off-lane only: python -B seal_actual_jac_opaque_bed_matched_f474_strict.py cerrado-jacaranda-study/v33-opaque-continued-bed-rna-v2-author-attempt2/native-matched-opaque-bed-f0474-attempt1 ACTUAL_RENDER_RECEIPT_SHA ACTUAL_GEOMETRY_RECEIPT_SHA ACTUAL_NATIVE_REOPEN_SHA cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-clean-native-source/native-shared-match-v33-first-decline-f0474-attempt1. Preserve originals and visually inspect actual strict pair."
+  ],
+  "expected_native_readback": {
+    "actors": 9915,
+    "tracked_original_wood_organs": 9894,
+    "exact_original_absolute_wood_key_payloads": 31427,
+    "exact_camera_and_soil_pressure": true,
+    "one_new_exterior_annulus": true,
+    "actual_f474_evaluated_mesh_forward_ray_samples": 9
+  },
+  "not_claimed": [
+    "No future output hashes fabricated.",
+    "No actual new visual proof or production quality claim.",
+    "No opaque binary transfer or repository write.",
+    "Original source remains exact."
+  ]
+}

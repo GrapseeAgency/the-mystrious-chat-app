@@ -1,0 +1,89 @@
+{
+  "accepted_litter_angles_f32le_sha256": "a67f36d50236822cc4c1782ab448bba134b05ddfd71551f7840c947c6010b9c2",
+  "accepted_litter_cap_mapping_i32le_sha256": "8fa769df8694f8aa1e9e0e76b40c6ebf90793ce504c6da25a7adfe3087252018",
+  "actual_current_native_DATA_payload_match_counts": {
+    "200d8bcc6cd78690178de31fd2240551deeac645e06161c10daece1c5c00abc5": 1,
+    "24f2a6ccc37506bde37c8c3f62df134da2cdec5e8c6b7c03dd0b181c5e3d0dee": 1,
+    "4b940ad691f80b7aa2b0aff063a5d3e8a653d8b40a3ebd4d342403ad1cdfe98e": 1,
+    "654e8d560f77bce39fa774f201957a5843181b229be3e566bef7bc5bcffa9b95": 1,
+    "96c9f5cd10bd13922f0f1b6d4818a773fa53325477f047d859cc1bb1aa17d4dc": 1,
+    "b9833823eff8c14d7f895feb2e72aeeec2cbdc6568dd1c44f10606b1f8b88c6e": 1,
+    "d42c26d73fa0c951a9ad071f2bb4b2857dd8c59c6c04c10c9fc473f4d7758fd7": 1,
+    "ea87656675a8a35abd2cee9adda8718508b28ffde3fff8756dd5752417a66b3e": 1,
+    "edb53464052213663d7ecb5cd24ef6c676e104c3b1512f615d1a8fb8d047161a": 1,
+    "f217e81a3346b94f03a50f44d972a7eed6aa4a20331ac51981659a3935aaa9a6": 1,
+    "f77f1441e1eb49f9343c09ac5be18663e22c10297a91c1a391873d9ca5dd6870": 1,
+    "fde74aa10a47cb60c66ef96b1a71a60912fe9f2cb6519c534eea0d06d715b825": 1
+  },
+  "actual_existing_accepted_litter_sample_count": 6262,
+  "actual_existing_litter_source_groups": {
+    "0": {
+      "count": 5867,
+      "original_host": {
+        "bytes": 23468,
+        "sha256": "654e8d560f77bce39fa774f201957a5843181b229be3e566bef7bc5bcffa9b95"
+      },
+      "rest_angles": {
+        "bytes": 70404,
+        "sha256": "24f2a6ccc37506bde37c8c3f62df134da2cdec5e8c6b7c03dd0b181c5e3d0dee"
+      },
+      "stable_organ_id": {
+        "bytes": 23468,
+        "sha256": "4b940ad691f80b7aa2b0aff063a5d3e8a653d8b40a3ebd4d342403ad1cdfe98e"
+      }
+    },
+    "1": {
+      "count": 5832,
+      "original_host": {
+        "bytes": 23328,
+        "sha256": "d42c26d73fa0c951a9ad071f2bb4b2857dd8c59c6c04c10c9fc473f4d7758fd7"
+      },
+      "rest_angles": {
+        "bytes": 69984,
+        "sha256": "f217e81a3346b94f03a50f44d972a7eed6aa4a20331ac51981659a3935aaa9a6"
+      },
+      "stable_organ_id": {
+        "bytes": 23328,
+        "sha256": "b9833823eff8c14d7f895feb2e72aeeec2cbdc6568dd1c44f10606b1f8b88c6e"
+      }
+    },
+    "2": {
+      "count": 5885,
+      "original_host": {
+        "bytes": 23540,
+        "sha256": "96c9f5cd10bd13922f0f1b6d4818a773fa53325477f047d859cc1bb1aa17d4dc"
+      },
+      "rest_angles": {
+        "bytes": 70620,
+        "sha256": "fde74aa10a47cb60c66ef96b1a71a60912fe9f2cb6519c534eea0d06d715b825"
+      },
+      "stable_organ_id": {
+        "bytes": 23540,
+        "sha256": "f77f1441e1eb49f9343c09ac5be18663e22c10297a91c1a391873d9ca5dd6870"
+      }
+    },
+    "3": {
+      "count": 3003,
+      "original_host": {
+        "bytes": 12012,
+        "sha256": "ea87656675a8a35abd2cee9adda8718508b28ffde3fff8756dd5752417a66b3e"
+      },
+      "rest_angles": {
+        "bytes": 36036,
+        "sha256": "edb53464052213663d7ecb5cd24ef6c676e104c3b1512f615d1a8fb8d047161a"
+      },
+      "stable_organ_id": {
+        "bytes": 12012,
+        "sha256": "200d8bcc6cd78690178de31fd2240551deeac645e06161c10daece1c5c00abc5"
+      }
+    }
+  },
+  "actual_r3_parent_master_sha256": "58a5302b56d16a2502281ccec23a930b5e3fdd624ffc2f3f45ae008c2a663201",
+  "actual_r3_stock_readback_sha256": "3ff5e10d6cbcb3f09de87cfa8a9eb1e3a399dc22b33b728a9104b7c9549a0c06",
+  "all_proposed_live_angles_sha256": "54f10bec250d4e71ab3d8adc049914926210b3cd43df92a1e35c948f2fc799ef",
+  "all_proposed_live_mapping_sha256": "4e5626304c28e483accc1fb50c0d26c0c461ce0dfcf11d69745cfde51d299680",
+  "exact_existing_author_litter_sample": "original ordinary leaf stable source index % 4 == 0, per variant",
+  "full_accepted_live_fans": 25069,
+  "schema": "anuxeve.rare-tree.ginkgo-existing-litter-subsample-source-proof.v1",
+  "scope": "Existing source author and actual current r3 native DATA payloads verified. The original litter is sampled, not a new full copy of all leaves. Future native author must preserve existing all stable ids; independent native reopen validates each named actor."
+}

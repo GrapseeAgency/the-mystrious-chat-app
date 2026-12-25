@@ -1,0 +1,58 @@
+{
+  "accepted_original_baseline_sha256": "28d833370d28f68ce0492bf5a5fd01054f848f7b5b1f3a0c700bd9a303bc964d",
+  "accepted_original_static_sha256": "f79eb9c055cfef746a17f3a61eab34c40737f090a7b51e3bf763edc399ff80c6",
+  "actual_root_peel_lifecycle_observations": [
+    {
+      "actual_mature_root_crest_m": 0.20304594933986664,
+      "actual_root_tip_highest_above_grade_m": -0.06632024794816971,
+      "actual_visible_peel_ids": [
+        1,
+        6,
+        7,
+        8,
+        15,
+        19,
+        26
+      ],
+      "actual_world_transform_authority": {
+        "actual_active_source_axes": 918,
+        "actual_all_6416_evaluated_world_and_basis_finite": true,
+        "actual_dormant_or_render_hidden_objects": 1383,
+        "actual_live_objects": 5033,
+        "actual_live_world_and_basis_sha256": "35fcacb4bb0e005c61632e02e0bb395c61944f2c38ce7c0d77dea7cdff84eb40",
+        "actual_max_active_parent_axil_error_m": 1.9231159454466913e-06,
+        "actual_world_and_evaluated_basis_sha256": "28fd5bc1be9356de62827f7cd115b35c848388cf2fb2cf44ab2e3e13f6601d62",
+        "age_years": 27.5,
+        "frame": 696,
+        "local_day": 365.0
+      },
+      "age_years": 27.5,
+      "exact_dormant_legacy_state": {
+        "actual_legacy_count": 26,
+        "all_original_dormant_radius_drivers_exact_and_unevaluated": true,
+        "dormant_legacy_rows_sha256": "2f9082018e2a6a61c79cc9646d683b30b53338bfec183548ed184e6e40826a61",
+        "frame": 696
+      },
+      "frame": 696,
+      "local_day": 365.0
+    }
+  ],
+  "chronological_frames_traversed": [
+    43,
+    85,
+    241,
+    261,
+    423,
+    506,
+    593,
+    672,
+    696
+  ],
+  "complete": true,
+  "mode": "f696",
+  "native_bytes": 23851227,
+  "native_sha256": "98c7c5ba537bc327183b8c3a075ce9b50cf2c94168c73083fe80e94f58d9fe3d",
+  "preserved_failed_multidate_log_sha256": "f62e1a4924120bc683b80d3afce5263a6d26e33770f2625237984c4a523db2f5",
+  "previous_receipt_sha256": "c33d04c635f8da0946e636bc159a932051379cc4461193ac5fb302b8e07db9b9",
+  "source_author_sha256": "9c2734d0fb9e8033f9c05df8ead9996ed364f37f8cb92f558ddb3c55a4ab8e38"
+}
