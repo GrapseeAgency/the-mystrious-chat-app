@@ -1,0 +1,51 @@
+{
+  "scope": "Actual V3.3 efficient native author, independent pure source proof and local neutral identity passed. Native stock leaf-wood reopening and matched optical proof still separate.",
+  "source_master": {
+    "path": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-author-attempt2/cerrado-jacaranda-native-v33-supported-gradual-decline-efficient.blend",
+    "bytes": 79377437,
+    "sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369"
+  },
+  "source_author": {
+    "bytes": 1814434,
+    "sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f"
+  },
+  "actual_local_neutral_identity": {
+    "path": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-clean-native-source/neutral-factory-ui-identity-proof.json",
+    "bytes": 1634,
+    "sha256": "e6b1ae41a5511a1fafea5f6e7497a782f92fd452719c91d265d4080e91d99a85"
+  },
+  "actual_independent_pure_proof": {
+    "path": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-author-attempt2/independent-pure-native-trajectory-attempt2/actual-native-v33-trajectory-proof.json",
+    "bytes": 3218,
+    "sha256": "4cb3eccdebafd449a58d97488a0f78b4c1d695f491ed0c3f10711bb5c8ca0f35",
+    "elapsed_wall_s": 83.211
+  },
+  "actual_confirmed_native_author_efficiency": {
+    "elapsed_wall_s": 126.71,
+    "native_original_FCurves_retained": 46834,
+    "new_native_keyframe_points": 1075782,
+    "actual_written_points_values_checks": 3138422,
+    "actual_written_interpolation_checks": 3138422,
+    "actual_bulk_RNA_enum_read_and_write": true,
+    "decoded_raw_bytes": 539540789
+  },
+  "actual_independent_pure_trajectory": {
+    "leaf_actors": 6128,
+    "unchanged_outside_window_source_knots": 281888,
+    "new_sparse_dates": 179297,
+    "changed_gate_actor_pairs": 5033,
+    "original_native_wood_keys": 31427,
+    "original_owner_wood_flower_fruit_and_geometry_unchanged": true,
+    "new_leaf_group_sha256": "96c46539da7af99a34a8bc440f9061ef303193df0fc60c8c32a1d411f7e2da2d",
+    "window1_peak_decline": [
+      405.58365193906263,
+      94.0538150678758
+    ],
+    "window2_peak_decline": [
+      169.6559642958632,
+      95.97238516889047
+    ]
+  },
+  "root_exact_native_readback_command": "bash structural-realism/jacaranda-v33-gradual-leaf-decline/reopen_jac_v33_independent_leaf_wood_pure_paths_v2_guarded_slot.sh 78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369 cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f e6b1ae41a5511a1fafea5f6e7497a782f92fd452719c91d265d4080e91d99a85 4cb3eccdebafd449a58d97488a0f78b4c1d695f491ed0c3f10711bb5c8ca0f35",
+  "limits": "No independent native V33 or actual matched image result claimed yet. Pure and actual native author trajectory size diagnostic is not projected leaf area or physical detachment. Exact earlier masters and failures retained; local native source only, no opaque transfer."
+}

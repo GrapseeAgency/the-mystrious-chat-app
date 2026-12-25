@@ -1,0 +1,171 @@
+{
+  "RNAReview": {
+    "depsgraphObject": "Exact v4.3.2 iterator returns evaluated temporary object with generated instance geometry data (copied when needed), so inst.object.data read immediately is correct rather than raw source-object identity. No instance RNA references kept across iteration.",
+    "objectInfoOriginal": "Exact Blender v4.3.2 implementation outputs evaluated geometry untransformed when Original, so off-camera donor shelf positions do not enter source cloud world translations.",
+    "primarySources": [
+      "https://github.com/blender/blender/blob/v4.3.2/source/blender/nodes/geometry/nodes/node_geo_object_info.cc",
+      "https://github.com/blender/blender/blob/v4.3.2/source/blender/depsgraph/intern/depsgraph_query_iter.cc",
+      "https://github.com/blender/blender/blob/v4.3.2/source/blender/makesrna/intern/rna_depsgraph.cc",
+      "https://github.com/blender/blender/blob/v4.3.2/source/blender/nodes/geometry/nodes/node_geo_input_scene_time.cc",
+      "https://docs.blender.org/manual/en/4.3/animation/shape_keys/introduction.html",
+      "https://docs.blender.org/api/4.3/bpy.types.Keyframe.html"
+    ],
+    "sceneTime": "Exact v4.3.2 Scene Time node seconds current frame divided by scene FPS, correct mature source wind formula.",
+    "shapeKey": "Blender relative key semantics and Key/FCurve/Keyframe supported APIs; explicit new auto-clamped handles and one FCurve update. Actual assigned/evaluated key and mesh still must pass stock."
+  },
+  "actualPreflight": "Both isolated source preflights passed exact source/expected hashes, stock-compatible zstandard 0.25.0. No native process.",
+  "authorGuardSHA256": "9861732d59e242081f149e5b2cbbc16b5434c83d917f06fc3451e762feb7d7d6",
+  "boundedPureSourceMatcherMicrobenchmark": {
+    "actualExercisedSyntheticPointCount": 26955,
+    "actualNativeToleranceM": 0.0003,
+    "actualPythonWallSeconds": 3.787,
+    "kind": "Synthetic positions only; actual exact stock Python matching functions loaded by AST with fake mesh/matrix records, independent f32 wind arithmetic; not native scene nor native timing",
+    "maxNumericPositionErrorM": 1.3858244459576239e-06,
+    "sourceAlgorithmOverheadOnly": true
+  },
+  "executionClosureSHA256": "f634ec1fa5ee99094d5ac6a0a59a4a5b3c81003f46454360ebfbd6c7f19f6f20",
+  "expectedNativeStockSHA256": "5dcd152dd4d30cc853112437845bdbbbca77a69d91cc59e0c2c600d88ad75dc8",
+  "explicitNewActualStockAcceptance": "All prior wood/attachments, root/apex, earlier fruit/retention proof unchanged, actual new leaf relative action key points and auto-clamped handles for all unique current native leaf donors. At f51 actual nursery evaluated basis, f282 previous nursery/litter alternate=1, f470 actual adult evaluated basis=0, f651 prior preserved adult .65; small native donor meshes evaluated independently, actual native middle chord and shape geometry validated, no whole-tree realization or labels-only waiver.",
+  "laterOpticsAfterActualF470Review": [
+    {
+      "comparison": "Actual older same source date B2 f17 cut-post; evolved main camera not pixel equivalent.",
+      "frame": 17,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Physical original source cap-relative new temporary lens after actual evaluated cap evidence.",
+      "frame": 18,
+      "shot": "young-apex"
+    },
+    {
+      "comparison": "Actual older same B2 f51 bare long leader; evolved optics.",
+      "frame": 51,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Actual future source spring full, no old optical f365 claim.",
+      "frame": 365,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Same saved attached catkin detail camera, true flower after local leaves.",
+      "frame": 385,
+      "shot": "anatomy"
+    },
+    {
+      "comparison": "Older actual B2 f470 adult purple native scout, current camera lineage retained.",
+      "frame": 470,
+      "shot": "whole"
+    },
+    {
+      "comparison": "New actual autumn/mast and senescence only; earlier Copper complete film unavailable.",
+      "frame": 583,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Original source f651 marcescent 201 full retained spray rows; no prior complete video.",
+      "frame": 651,
+      "shot": "whole"
+    }
+  ],
+  "localPackHelperSHA256": "f0eebc3bf88aa8d07d189e5112b71d600d06d348010d88c1d588cacb0d501679",
+  "nativeOutputProduced": false,
+  "noFurtherReruns": "Previous Copper original full root f282 OIDN failures held; source geometry fold correction could change apparent occlusion/ray work, not a memory fix. Existing same strict guards remain.",
+  "noOpaqueTransfer": true,
+  "orderedSeparatelyGrantedNextSlots": [
+    {
+      "arguments": [
+        "author",
+        "--blender",
+        "exact original stock 4.3.2",
+        "--permit",
+        "ROOT_GRANTED_RARE_TREE_CROWN_B_AUTHOR_OR_ONE_BEAUTY"
+      ],
+      "entry": "src/bounded_native_entry.py",
+      "expectedFreshNativeFile": "Copper-Beech-Cambial-Rootplate-C2-5-1-Open-Lamina.blend",
+      "operation": "author only"
+    },
+    {
+      "arguments": [
+        "materialize",
+        "--permit",
+        "ROOT_GRANTED_SEASONAL_EXACT_LOCAL_PORTABLE_ONLY",
+        "--source-sha256",
+        "actual native SHA",
+        "--author-sha256",
+        "actual author receipt SHA",
+        "--private-guard-sha256",
+        "actual private guard SHA"
+      ],
+      "entry": "native-open-lamina-readiness-v3/prepare_local_seasonal.py",
+      "operation": "local-only lossless metadata neutral portable after actual author"
+    },
+    {
+      "arguments": [
+        "inspect",
+        "--pins-sha256",
+        "actual exact local native binding SHA",
+        "--blender",
+        "exact original stock 4.3.2",
+        "--permit",
+        "ROOT_GRANTED_EXACT_SEASONAL_NEUTRAL_INSPECT_OR_ONE_BEAUTY"
+      ],
+      "entry": "native-open-lamina-readiness-v3/run_seasonal_stock.py",
+      "operation": "independent stock inspect only",
+      "requiredDates": [
+        17,
+        18,
+        51,
+        146,
+        147,
+        282,
+        365,
+        385,
+        470,
+        548,
+        560,
+        583,
+        615,
+        651
+      ]
+    },
+    {
+      "acceptance": "Actual current profile portrait at f470, ordinary broad real modeled mature blade shape, source-open crown mass and natural wood, compare earlier true native B2 same-date portrait carefully; no pixel-equivalence because intervening source cameras evolved.",
+      "arguments": [
+        "beauty",
+        "--pins-sha256",
+        "actual exact local native binding SHA",
+        "--inspect-sha256",
+        "actual successful stock receipt SHA",
+        "--frame",
+        "470",
+        "--shot",
+        "whole",
+        "--blender",
+        "exact original stock 4.3.2",
+        "--permit",
+        "ROOT_GRANTED_EXACT_SEASONAL_NEUTRAL_INSPECT_OR_ONE_BEAUTY"
+      ],
+      "entry": "native-open-lamina-readiness-v3/run_seasonal_stock.py",
+      "operation": "one actual matched whole proof, only after independent stock and new grant"
+    }
+  ],
+  "originalSourcePriorFruitOrRetentionEvidence": "Be careful to preserve exact C2.5 distinct native variant mesh/transform proof, or C3.5 actual 99 unique native fruit-to-real-flower deck equality. Both retained without modifications by source verification.",
+  "sameBounds": {
+    "CPUs": 2,
+    "addressSpaceBytes": 2684354560,
+    "authorWallSec": 260,
+    "fileCapBytes": 134217728,
+    "inspectWallSec": 165,
+    "network": "original mandatory child seccomp; no bypass",
+    "oneBeautyWallSec": 150,
+    "serialization": "original single nonblocking native lane"
+  },
+  "sourceManifestName": "SOURCE-CHECKPOINT-C2-5-1.json",
+  "sourceManifestSHA256": "3f3b7df32ae857cea3858225edc912156bc37f37695f27ff1ca22f77d9cdaf2e",
+  "sourceOnly": true,
+  "sourceProofSHA256": "c55467b89c94fc2f3d4c26c298b1028ca7253b8cd0f7f1a27b75709742ec3df0",
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "stockProbeSHA256": "b3aa941aa5e34954bb60f6b9fdf1eb348ebbe65546500ab48b97750880711fd6",
+  "stockWrapperSHA256": "0261e427b52ec556d962ca75bf95e0d3123aed82d5290b8fbe233ea1d0b7f5cb"
+}

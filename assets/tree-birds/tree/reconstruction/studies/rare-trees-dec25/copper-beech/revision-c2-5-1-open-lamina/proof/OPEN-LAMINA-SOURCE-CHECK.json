@@ -1,0 +1,2008 @@
+{
+  "RNAReviewPrimarySources": [
+    "https://docs.blender.org/manual/en/4.3/animation/shape_keys/introduction.html",
+    "https://docs.blender.org/api/4.3/bpy.types.Key.html",
+    "https://docs.blender.org/api/4.3/bpy.types.Keyframe.html",
+    "https://docs.blender.org/api/4.3/bpy_types_enum_items/keyframe_handle_type_items.html",
+    "https://github.com/blender/blender/blob/v4.3.2/source/blender/nodes/geometry/nodes/node_geo_object_info.cc",
+    "https://github.com/blender/blender/blob/v4.3.2/source/blender/depsgraph/intern/depsgraph_query_iter.cc",
+    "https://github.com/blender/blender/blob/v4.3.2/source/blender/nodes/geometry/nodes/node_geo_input_scene_time.cc"
+  ],
+  "actualEarlierSourceOrganTimingSurvey": {
+    "actualAdultFullUpperQuartileF": [
+      381.8,
+      381.9,
+      381.8,
+      381.9
+    ],
+    "actualAdultSprayBirthMedianPercentileF": [
+      355.6,
+      355.4,
+      355.5,
+      355.7
+    ],
+    "actualYoungAttachedF245": 8768,
+    "actualYoungAttachedReleasedF267": [
+      3519,
+      3437
+    ],
+    "actualYoungAttachedReleasedF282": [
+      0,
+      3889
+    ]
+  },
+  "allSourceCurrentDonorGeometryKeyComparisons": [
+    {
+      "cohort": 0,
+      "geometrySourceSHA256": "41a81c1419f903a282d11216a05cd410b1e83e132d2844586a5a9952c9691aa1",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          327,
+          1.0
+        ],
+        [
+          343,
+          0.78
+        ],
+        [
+          364,
+          0.25
+        ],
+        [
+          384,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          352,
+          0.13
+        ],
+        [
+          366,
+          0.63
+        ],
+        [
+          380,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 0
+    },
+    {
+      "cohort": 0,
+      "geometrySourceSHA256": "fc45fe02a3c50989d5d0ced2dce013cae767ab94b533dbe13b009c6e0b5c3d6a",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          327,
+          1.0
+        ],
+        [
+          343,
+          0.78
+        ],
+        [
+          364,
+          0.25
+        ],
+        [
+          384,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          352,
+          0.13
+        ],
+        [
+          366,
+          0.63
+        ],
+        [
+          380,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 1
+    },
+    {
+      "cohort": 0,
+      "geometrySourceSHA256": "d57846d670b426de3f997f10dafed694393117d85e9ad1dbcfce8333825f1314",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          327,
+          1.0
+        ],
+        [
+          343,
+          0.78
+        ],
+        [
+          364,
+          0.25
+        ],
+        [
+          384,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          352,
+          0.13
+        ],
+        [
+          366,
+          0.63
+        ],
+        [
+          380,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 2
+    },
+    {
+      "cohort": 0,
+      "geometrySourceSHA256": "1ea9e053d119b1083761d5e01e3e447d4dd60ef04205a54b34ef5b9c87dc9a51",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          327,
+          1.0
+        ],
+        [
+          343,
+          0.78
+        ],
+        [
+          364,
+          0.25
+        ],
+        [
+          384,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          352,
+          0.13
+        ],
+        [
+          366,
+          0.63
+        ],
+        [
+          380,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 3
+    },
+    {
+      "cohort": 0,
+      "geometrySourceSHA256": "846eea81abc7302c4489e65e7516126f7d815387177457cea4dd4e151c08532c",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          327,
+          1.0
+        ],
+        [
+          343,
+          0.78
+        ],
+        [
+          364,
+          0.25
+        ],
+        [
+          384,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          352,
+          0.13
+        ],
+        [
+          366,
+          0.63
+        ],
+        [
+          380,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 4
+    },
+    {
+      "cohort": 0,
+      "geometrySourceSHA256": "3ec89c61015b92445c7c331d401849ad0fead1042ff7b86c49b92519a9503e54",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          327,
+          1.0
+        ],
+        [
+          343,
+          0.78
+        ],
+        [
+          364,
+          0.25
+        ],
+        [
+          384,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          352,
+          0.13
+        ],
+        [
+          366,
+          0.63
+        ],
+        [
+          380,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 5
+    },
+    {
+      "cohort": 1,
+      "geometrySourceSHA256": "11703e839b581b595501424145e77c2ffffc8985da70bf7966370a3eba9481a5",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          328,
+          1.0
+        ],
+        [
+          344,
+          0.78
+        ],
+        [
+          365,
+          0.25
+        ],
+        [
+          385,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          355,
+          0.13
+        ],
+        [
+          369,
+          0.63
+        ],
+        [
+          383,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 0
+    },
+    {
+      "cohort": 1,
+      "geometrySourceSHA256": "a1ef43cfc18a6a2b942313c63e1e92f3c7d276d76e5a6b0c2f24545fef1470dd",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          328,
+          1.0
+        ],
+        [
+          344,
+          0.78
+        ],
+        [
+          365,
+          0.25
+        ],
+        [
+          385,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          355,
+          0.13
+        ],
+        [
+          369,
+          0.63
+        ],
+        [
+          383,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 1
+    },
+    {
+      "cohort": 1,
+      "geometrySourceSHA256": "0af4fe43457fa1ec72a2372ec337b463e895863cc8489e7f8efe5f4f91f1aaf4",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          328,
+          1.0
+        ],
+        [
+          344,
+          0.78
+        ],
+        [
+          365,
+          0.25
+        ],
+        [
+          385,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          355,
+          0.13
+        ],
+        [
+          369,
+          0.63
+        ],
+        [
+          383,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 2
+    },
+    {
+      "cohort": 1,
+      "geometrySourceSHA256": "68fa7f3bd816bc09852fc0b520908a4a71fb93bc107ef7f898b148b1cddd1e1c",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          328,
+          1.0
+        ],
+        [
+          344,
+          0.78
+        ],
+        [
+          365,
+          0.25
+        ],
+        [
+          385,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          355,
+          0.13
+        ],
+        [
+          369,
+          0.63
+        ],
+        [
+          383,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 3
+    },
+    {
+      "cohort": 1,
+      "geometrySourceSHA256": "0c0df354a0a1cb5a13abcb46ca96258e8c73417d36978903710773c02e98d7f7",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          328,
+          1.0
+        ],
+        [
+          344,
+          0.78
+        ],
+        [
+          365,
+          0.25
+        ],
+        [
+          385,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          355,
+          0.13
+        ],
+        [
+          369,
+          0.63
+        ],
+        [
+          383,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 4
+    },
+    {
+      "cohort": 1,
+      "geometrySourceSHA256": "24a4bf06ad5200f142a979469f910450071cf2beb23ee29ace0b0d1d8741ee64",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          328,
+          1.0
+        ],
+        [
+          344,
+          0.78
+        ],
+        [
+          365,
+          0.25
+        ],
+        [
+          385,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          355,
+          0.13
+        ],
+        [
+          369,
+          0.63
+        ],
+        [
+          383,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 5
+    },
+    {
+      "cohort": 2,
+      "geometrySourceSHA256": "4fafaabfb9673ca50935d16813e27859fd46d044349e39686674faa9fe87bb15",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          329,
+          1.0
+        ],
+        [
+          345,
+          0.78
+        ],
+        [
+          366,
+          0.25
+        ],
+        [
+          386,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          358,
+          0.13
+        ],
+        [
+          372,
+          0.63
+        ],
+        [
+          386,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 0
+    },
+    {
+      "cohort": 2,
+      "geometrySourceSHA256": "002c447a8915a61931b1d6402771ba83cfa54e74e15efe66fb39f272ea55ec56",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          329,
+          1.0
+        ],
+        [
+          345,
+          0.78
+        ],
+        [
+          366,
+          0.25
+        ],
+        [
+          386,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          358,
+          0.13
+        ],
+        [
+          372,
+          0.63
+        ],
+        [
+          386,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 1
+    },
+    {
+      "cohort": 2,
+      "geometrySourceSHA256": "d72fd251c45b4fa482cccf6cfaa19c026901611cbc1c3e069bdcc91f43cc3213",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          329,
+          1.0
+        ],
+        [
+          345,
+          0.78
+        ],
+        [
+          366,
+          0.25
+        ],
+        [
+          386,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          358,
+          0.13
+        ],
+        [
+          372,
+          0.63
+        ],
+        [
+          386,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 2
+    },
+    {
+      "cohort": 2,
+      "geometrySourceSHA256": "1658461a5e41b4b4e942d7588ce9d1b9c7701da378bb39c4c1313adb432590cc",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          329,
+          1.0
+        ],
+        [
+          345,
+          0.78
+        ],
+        [
+          366,
+          0.25
+        ],
+        [
+          386,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          358,
+          0.13
+        ],
+        [
+          372,
+          0.63
+        ],
+        [
+          386,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 3
+    },
+    {
+      "cohort": 2,
+      "geometrySourceSHA256": "7ac261fc9116bc99a4965e4fa736bed133d203154a800228b0b55513d1d35ffe",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          329,
+          1.0
+        ],
+        [
+          345,
+          0.78
+        ],
+        [
+          366,
+          0.25
+        ],
+        [
+          386,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          358,
+          0.13
+        ],
+        [
+          372,
+          0.63
+        ],
+        [
+          386,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 4
+    },
+    {
+      "cohort": 2,
+      "geometrySourceSHA256": "a0c192e93ae5afded66225c530854a71627621b7d605f4da15f267915207f581",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          329,
+          1.0
+        ],
+        [
+          345,
+          0.78
+        ],
+        [
+          366,
+          0.25
+        ],
+        [
+          386,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          358,
+          0.13
+        ],
+        [
+          372,
+          0.63
+        ],
+        [
+          386,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 5
+    },
+    {
+      "cohort": 3,
+      "geometrySourceSHA256": "0bf1fad3a492d9636b88c8e5777ec2cbb3155bc03f82a52ff18faa7c0eae0871",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          330,
+          1.0
+        ],
+        [
+          346,
+          0.78
+        ],
+        [
+          367,
+          0.25
+        ],
+        [
+          387,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          361,
+          0.13
+        ],
+        [
+          375,
+          0.63
+        ],
+        [
+          389,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 0
+    },
+    {
+      "cohort": 3,
+      "geometrySourceSHA256": "bf94f620d214afa3d4e57d8bd2fe01d569e670e7560188580622d663a74dd4d0",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          330,
+          1.0
+        ],
+        [
+          346,
+          0.78
+        ],
+        [
+          367,
+          0.25
+        ],
+        [
+          387,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          361,
+          0.13
+        ],
+        [
+          375,
+          0.63
+        ],
+        [
+          389,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 1
+    },
+    {
+      "cohort": 3,
+      "geometrySourceSHA256": "4768426ec8b43966361beb0be0d3ff59e424a0c93963ce6174d5845dc4691c5a",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          330,
+          1.0
+        ],
+        [
+          346,
+          0.78
+        ],
+        [
+          367,
+          0.25
+        ],
+        [
+          387,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          361,
+          0.13
+        ],
+        [
+          375,
+          0.63
+        ],
+        [
+          389,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 2
+    },
+    {
+      "cohort": 3,
+      "geometrySourceSHA256": "2d8f3f0af2a028a3f03248a036b4ebeabd3c846bfb324e0dd8199c1910a4118f",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          330,
+          1.0
+        ],
+        [
+          346,
+          0.78
+        ],
+        [
+          367,
+          0.25
+        ],
+        [
+          387,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          361,
+          0.13
+        ],
+        [
+          375,
+          0.63
+        ],
+        [
+          389,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 3
+    },
+    {
+      "cohort": 3,
+      "geometrySourceSHA256": "6cab6b46530a73b8aa481e777ec071138a2d9bb9e71912bfe2f009c8d43c180c",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          330,
+          1.0
+        ],
+        [
+          346,
+          0.78
+        ],
+        [
+          367,
+          0.25
+        ],
+        [
+          387,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          361,
+          0.13
+        ],
+        [
+          375,
+          0.63
+        ],
+        [
+          389,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 4
+    },
+    {
+      "cohort": 3,
+      "geometrySourceSHA256": "ffbe1bd02088c3c5a842fd848d6f32934fa19927229775f4db5da969bff445fc",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          330,
+          1.0
+        ],
+        [
+          346,
+          0.78
+        ],
+        [
+          367,
+          0.25
+        ],
+        [
+          387,
+          0.0
+        ],
+        [
+          540,
+          0.0
+        ],
+        [
+          574,
+          0.08
+        ],
+        [
+          593,
+          0.24
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          361,
+          0.13
+        ],
+        [
+          375,
+          0.63
+        ],
+        [
+          389,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 5
+    },
+    {
+      "geometrySourceSHA256": "4cc14dd00b8548a84b0d03c0044a38dd41d4f3a0241d374d601254588d953d6d",
+      "newF51F245": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          12,
+          0.72
+        ],
+        [
+          30,
+          0.08
+        ],
+        [
+          48,
+          0.0
+        ],
+        [
+          248,
+          0.0
+        ],
+        [
+          260,
+          0.56
+        ],
+        [
+          267,
+          0.88
+        ],
+        [
+          278,
+          1.0
+        ]
+      ],
+      "nurseryKind": "nursery",
+      "oldAndNewF282": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.31
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          278,
+          1
+        ]
+      ],
+      "originalNativeSourceBasisAltColorsTopologyExactlyUnchanged": true
+    },
+    {
+      "geometrySourceSHA256": "11703e839b581b595501424145e77c2ffffc8985da70bf7966370a3eba9481a5",
+      "newF51F245": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          12,
+          0.72
+        ],
+        [
+          30,
+          0.08
+        ],
+        [
+          48,
+          0.0
+        ],
+        [
+          248,
+          0.0
+        ],
+        [
+          260,
+          0.56
+        ],
+        [
+          267,
+          0.88
+        ],
+        [
+          278,
+          1.0
+        ]
+      ],
+      "nurseryKind": "nursery spray",
+      "oldAndNewF282": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.31
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          278,
+          1
+        ]
+      ],
+      "originalNativeSourceBasisAltColorsTopologyExactlyUnchanged": true
+    }
+  ],
+  "currentExactPreviousAllWoodAndOrganRosterSourceUnchanged": true,
+  "kind": "Exact old/current actual source mesh & new relative fold-key correction. No bpy or native output.",
+  "limits": [
+    "Shared donor seasonal unfold clock is not individually keyed per leaf age.",
+    "Earlier optic images show stylization/sparsity, not causal per-pixel isolation of fold state.",
+    "No new native stock reopen, author, OIDN memory improvement or rendered quality proof."
+  ],
+  "newExecutionClosureSHA256": "f634ec1fa5ee99094d5ac6a0a59a4a5b3c81003f46454360ebfbd6c7f19f6f20",
+  "newMatureF470RelativeShapeWeight": 0.0,
+  "oldActualFullyFoldedMatureChordRatio": 0.51,
+  "oldActualSourceFoldAuditSHA256": "9220687060c93fef03b0624cf0d0a6a596cdd5ab4f8e70cb1c47f3035eb9ec29",
+  "sameExactEarlierF282LitterAndF651WinterDonorShape": true,
+  "sourceGeometryAndMaterialsUnchanged": true,
+  "sourceParentSHA256": "dbfde4efa828babfb329e1caaf62e387236fe2c017d8843fc8741d90d9d9fa31"
+}

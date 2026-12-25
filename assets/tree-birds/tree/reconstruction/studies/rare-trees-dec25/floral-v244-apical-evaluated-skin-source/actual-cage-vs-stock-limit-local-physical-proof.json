@@ -1,0 +1,480 @@
+{
+  "scope": "Actual local stored mesh topology, one Catmull-Clark level and source KeyBlock xyz coordinates; independent pure local one-level smooth-limit analytic prediction at actual selected visible dates. Not stock-native result for new seats, no scene/render/transfer. Original gate still failed, old files retained.",
+  "candidate_source_sha256": "6b515c8100ad5a06a1b05732e472cfad66317b98a71af7f350f1675b7410d874",
+  "recursive_stencil_source_sha256": "10fcf3913315bb4418601ba72f3cffe61d4aa29a8d46dc2630fad3e5ebfc5c23",
+  "actual_reader_sha256": "f43652b1ad70c27489d0a2bc36d8d2fc3697aefb5728d48fdd2d1f910705fdc8",
+  "species": [
+    {
+      "species": "camellia-japonica",
+      "actual_readonly_local_source_sha256": "6990b363b0ad858f1a54f7148a1d33e9e799230b681e34b576c1dfe7c0efb61f",
+      "original_exact_ledger_sha256": "1575df2749e958bf2dc84999c90d06befe2e32177224c036b4d8c063f4721644",
+      "actual_welded_native_faces": 32454,
+      "actual_welded_native_vertices": 32184,
+      "actual_source_keyframes": [
+        1,
+        9,
+        17,
+        25,
+        33,
+        36,
+        41,
+        49,
+        57,
+        65,
+        73,
+        81,
+        85,
+        89,
+        97,
+        105,
+        113,
+        121,
+        129,
+        137,
+        140,
+        145,
+        153,
+        161,
+        169,
+        177,
+        180,
+        185,
+        193,
+        201,
+        205,
+        209,
+        217,
+        225,
+        233,
+        241,
+        249,
+        257,
+        258,
+        263,
+        265,
+        273,
+        281,
+        289,
+        297,
+        305,
+        313,
+        321,
+        322,
+        329,
+        365,
+        407,
+        430,
+        533,
+        648,
+        720
+      ],
+      "source_support_sparse_control_vertices": 1634,
+      "actual_single_catmull_clark_limit_modifier_verified": true,
+      "sampled_visible_node_frames": 290,
+      "previous_cage_depth_failure_count": 11,
+      "new_candidate_local_depth_failure_count": 0,
+      "worst_old_depth_m": -0.001063382624243777,
+      "minimum_new_candidate_local_depth_m": 0.0003043571162228754,
+      "maximum_new_candidate_local_depth_m": 0.0009521486942599108,
+      "maximum_two_diag_local_disagreement_m": 0.00020214869425995286,
+      "actual_failed_node_13_f140": {
+        "node_id": 13,
+        "frame": 140,
+        "scale": 0.2733333333333333,
+        "source_radius_m": 0.08159029934331433,
+        "seat": [
+          0.19978658947556885,
+          0.035639500279736044,
+          2.201387654172636
+        ],
+        "source_surface": [
+          0.20052780820791657,
+          0.035753508321629615,
+          2.2013975008573787
+        ],
+        "physical_tissue_inset": 0.00075,
+        "absolute_native_triangulation_disagreement": 7.123902351051816e-07,
+        "cage_to_smoothed_shift": 0.0005249380754808672,
+        "old_radial_depth_both_diagonals": [
+          -0.0004622051867873818,
+          -0.0004621463320573979
+        ],
+        "corrected_radial_depth_both_diagonals": [
+          0.0007507123902351276,
+          0.0007500000000000224
+        ],
+        "actual_stock_previous_failure_depth_m": -0.00046218985211510244,
+        "nearest_source_prediction_error_m": 1.5334672279383732e-08
+      },
+      "previous_local_failures": [
+        {
+          "node_id": 11,
+          "frame": 130,
+          "old_depth_both_diagonals": [
+            6.868579403486975e-05,
+            6.868086810962901e-05
+          ],
+          "new_depth_both_diagonals": [
+            0.0003048667536455548,
+            0.0003048613171993075
+          ]
+        },
+        {
+          "node_id": 13,
+          "frame": 140,
+          "old_depth_both_diagonals": [
+            -0.0004622051867873818,
+            -0.0004621463320573979
+          ],
+          "new_depth_both_diagonals": [
+            0.0007507123902351276,
+            0.0007500000000000224
+          ]
+        },
+        {
+          "node_id": 13,
+          "frame": 141,
+          "old_depth_both_diagonals": [
+            -0.00036349460581888574,
+            -0.0003634448788008006
+          ],
+          "new_depth_both_diagonals": [
+            0.0007508364481171664,
+            0.0007499999999999973
+          ]
+        },
+        {
+          "node_id": 13,
+          "frame": 144,
+          "old_depth_both_diagonals": [
+            -8.913028219484382e-05,
+            -8.909746700701275e-05
+          ],
+          "new_depth_both_diagonals": [
+            0.0007512073231313755,
+            0.0007500000000000171
+          ]
+        },
+        {
+          "node_id": 37,
+          "frame": 218,
+          "old_depth_both_diagonals": [
+            -0.00029219986327244895,
+            -0.0002921895679170795
+          ],
+          "new_depth_both_diagonals": [
+            0.0003084987185604218,
+            0.00030847864797622785
+          ]
+        },
+        {
+          "node_id": 37,
+          "frame": 233,
+          "old_depth_both_diagonals": [
+            5.934315853999593e-05,
+            5.9288357762031845e-05
+          ],
+          "new_depth_both_diagonals": [
+            0.00035393624315994076,
+            0.0003538360591627466
+          ]
+        },
+        {
+          "node_id": 46,
+          "frame": 243,
+          "old_depth_both_diagonals": [
+            -8.127935741468623e-06,
+            -8.20211652301423e-06
+          ],
+          "new_depth_both_diagonals": [
+            0.0003043571162228754,
+            0.0003044887340312522
+          ]
+        },
+        {
+          "node_id": 46,
+          "frame": 246,
+          "old_depth_both_diagonals": [
+            -0.00018209658904253355,
+            -0.00018218959828872504
+          ],
+          "new_depth_both_diagonals": [
+            0.00030728082457026537,
+            0.0003075505480036546
+          ]
+        },
+        {
+          "node_id": 46,
+          "frame": 249,
+          "old_depth_both_diagonals": [
+            -0.000293239344461065,
+            -0.0002933420831964206
+          ],
+          "new_depth_both_diagonals": [
+            0.0003102045361238139,
+            0.0003106102505011031
+          ]
+        },
+        {
+          "node_id": 46,
+          "frame": 258,
+          "old_depth_both_diagonals": [
+            -0.001063382624243777,
+            -0.0010615704863648537
+          ],
+          "new_depth_both_diagonals": [
+            0.00032815993109229963,
+            0.0003305008816087515
+          ]
+        },
+        {
+          "node_id": 46,
+          "frame": 297,
+          "old_depth_both_diagonals": [
+            -0.0010568688369855979,
+            -0.0010549301727124176
+          ],
+          "new_depth_both_diagonals": [
+            0.00032978555455163565,
+            0.00033226429295029204
+          ]
+        }
+      ],
+      "new_local_failures": []
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "actual_readonly_local_source_sha256": "40da7e43706d271e32510cc177fe34fa5824022f676e3bf3f69848bf7d39c18b",
+      "original_exact_ledger_sha256": "c720abcfb011ac25169bcfa422b9ebbc33a29e6a1c8db27724ed6a1c7766abda",
+      "actual_welded_native_faces": 34709,
+      "actual_welded_native_vertices": 34265,
+      "actual_source_keyframes": [
+        1,
+        9,
+        17,
+        25,
+        33,
+        36,
+        41,
+        49,
+        57,
+        65,
+        73,
+        81,
+        85,
+        89,
+        97,
+        105,
+        113,
+        121,
+        129,
+        137,
+        140,
+        145,
+        153,
+        161,
+        169,
+        177,
+        180,
+        185,
+        193,
+        201,
+        205,
+        209,
+        217,
+        225,
+        233,
+        241,
+        249,
+        257,
+        258,
+        263,
+        265,
+        273,
+        281,
+        289,
+        297,
+        305,
+        313,
+        321,
+        322,
+        329,
+        365,
+        407,
+        430,
+        533,
+        648,
+        720
+      ],
+      "source_support_sparse_control_vertices": 2203,
+      "actual_single_catmull_clark_limit_modifier_verified": true,
+      "sampled_visible_node_frames": 650,
+      "previous_cage_depth_failure_count": 13,
+      "new_candidate_local_depth_failure_count": 0,
+      "worst_old_depth_m": -0.0019981070269662867,
+      "minimum_new_candidate_local_depth_m": 0.00030442937052752034,
+      "maximum_new_candidate_local_depth_m": 0.0016620197881941187,
+      "maximum_two_diag_local_disagreement_m": 0.0009120197881941301,
+      "actual_failed_node_13_f140": null,
+      "previous_local_failures": [
+        {
+          "node_id": 80,
+          "frame": 203,
+          "old_depth_both_diagonals": [
+            null,
+            null
+          ],
+          "new_depth_both_diagonals": [
+            0.0003223890184349161,
+            0.0003231164844490597
+          ]
+        },
+        {
+          "node_id": 80,
+          "frame": 205,
+          "old_depth_both_diagonals": [
+            null,
+            null
+          ],
+          "new_depth_both_diagonals": [
+            0.0003239709453531011,
+            0.0003255895855437977
+          ]
+        },
+        {
+          "node_id": 85,
+          "frame": 210,
+          "old_depth_both_diagonals": [
+            null,
+            null
+          ],
+          "new_depth_both_diagonals": [
+            0.0003094280044697072,
+            0.000309905237889165
+          ]
+        },
+        {
+          "node_id": 86,
+          "frame": 217,
+          "old_depth_both_diagonals": [
+            6.970506947449762e-05,
+            7.008901587392006e-05
+          ],
+          "new_depth_both_diagonals": [
+            0.00030712001071896085,
+            0.00030726635958042885
+          ]
+        },
+        {
+          "node_id": 86,
+          "frame": 234,
+          "old_depth_both_diagonals": [
+            -3.093004887256495e-05,
+            -2.8888528635700266e-05
+          ],
+          "new_depth_both_diagonals": [
+            0.00038032839832522717,
+            0.0003816555580350015
+          ]
+        },
+        {
+          "node_id": 109,
+          "frame": 253,
+          "old_depth_both_diagonals": [
+            -4.798629193095379e-05,
+            -4.697349600708592e-05
+          ],
+          "new_depth_both_diagonals": [
+            0.0003123402578117641,
+            0.00031325699675682463
+          ]
+        },
+        {
+          "node_id": 109,
+          "frame": 263,
+          "old_depth_both_diagonals": [
+            -0.0005453543691371558,
+            -0.0005500757013100892
+          ],
+          "new_depth_both_diagonals": [
+            0.00033471919829841407,
+            0.0003392545049243132
+          ]
+        },
+        {
+          "node_id": 109,
+          "frame": 305,
+          "old_depth_both_diagonals": [
+            -0.0005292800936626509,
+            -0.0005343491189672508
+          ],
+          "new_depth_both_diagonals": [
+            0.00033717105709980854,
+            0.00034204307393566027
+          ]
+        },
+        {
+          "node_id": 111,
+          "frame": 247,
+          "old_depth_both_diagonals": [
+            -5.985793194405929e-05,
+            -5.989581272787253e-05
+          ],
+          "new_depth_both_diagonals": [
+            0.0007500000000000096,
+            0.0007505721202970202
+          ]
+        },
+        {
+          "node_id": 111,
+          "frame": 250,
+          "old_depth_both_diagonals": [
+            -0.00031976382509101594,
+            -0.0003206371269033971
+          ],
+          "new_depth_both_diagonals": [
+            0.000749999999999993,
+            0.000750877774732608
+          ]
+        },
+        {
+          "node_id": 111,
+          "frame": 254,
+          "old_depth_both_diagonals": [
+            -0.00079354763278062,
+            -0.0007936741869420628
+          ],
+          "new_depth_both_diagonals": [
+            0.0007499999999999389,
+            0.0007514285323863227
+          ]
+        },
+        {
+          "node_id": 111,
+          "frame": 264,
+          "old_depth_both_diagonals": [
+            -0.0019929859255824567,
+            -0.0019981070269662867
+          ],
+          "new_depth_both_diagonals": [
+            0.0007500000000000035,
+            0.0007555498141938651
+          ]
+        },
+        {
+          "node_id": 111,
+          "frame": 303,
+          "old_depth_both_diagonals": [
+            -0.0019839594056196112,
+            -0.0019881886103540343
+          ],
+          "new_depth_both_diagonals": [
+            0.000750000000000044,
+            0.0007559161121315058
+          ]
+        }
+      ],
+      "new_local_failures": []
+    }
+  ]
+}

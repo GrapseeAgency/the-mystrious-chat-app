@@ -1,0 +1,32 @@
+{
+  "files": {
+    "native-open-lamina-readiness-v3/EXPECTED-STOCK-SEASONAL-READBACK.json": {
+      "bytes": 275947,
+      "sha256": "5dcd152dd4d30cc853112437845bdbbbca77a69d91cc59e0c2c600d88ad75dc8"
+    },
+    "native-open-lamina-readiness-v3/NATIVE-OPEN-LAMINA-READINESS-PLAN.json": {
+      "bytes": 8114,
+      "sha256": "182ccfbbdbb9d626c7fe366e1563ca95f966ec103b28a066030543155b0231a3"
+    },
+    "native-open-lamina-readiness-v3/prepare_local_seasonal.py": {
+      "bytes": 15722,
+      "sha256": "f0eebc3bf88aa8d07d189e5112b71d600d06d348010d88c1d588cacb0d501679"
+    },
+    "native-open-lamina-readiness-v3/prepare_open_lamina_stock_readiness.py": {
+      "bytes": 11418,
+      "sha256": "1c095faad02603c359c0c6dde8d2bbcc9ee0ae30c1565806028b6b464dd0fac5"
+    },
+    "native-open-lamina-readiness-v3/probe_seasonal_stock.py": {
+      "bytes": 48916,
+      "sha256": "b3aa941aa5e34954bb60f6b9fdf1eb348ebbe65546500ab48b97750880711fd6"
+    },
+    "native-open-lamina-readiness-v3/run_seasonal_stock.py": {
+      "bytes": 8191,
+      "sha256": "0261e427b52ec556d962ca75bf95e0d3123aed82d5290b8fbe233ea1d0b7f5cb"
+    }
+  },
+  "nativeOutputProduced": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-5-1-open-lamina/",
+  "sourceManifestSHA256": "3f3b7df32ae857cea3858225edc912156bc37f37695f27ff1ca22f77d9cdaf2e",
+  "sourceOnly": true
+}

@@ -1,0 +1,57 @@
+{
+  "scope": "Actual pure direct native V3.2→V3.3 semantic scene comparison of stored leaf trajectory and support. Current exact original owner/material geometry unchanged. Source proxy, not image or detached leaf physics proof.",
+  "actual_native_v32_master_sha256": "f3a86df2129fc18ffa45463e61b7c95bf28f3c7fdf7c76ab6f956aba8a9fea7d",
+  "actual_native_v33_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+  "actual_native_v33_author_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+  "actual_stock_v32_leaf_wood_sha256": "cd0df2c940ade0633dda5f7792d4edbf5a86349a95d0d5da6f776f63ec388cc6",
+  "actual_stock_v32_crop_sha256": "4a86fb0b1866e85d19eea55b2ccbb54216043e4c3a64a253a2ce03327387144e",
+  "actual_original_pure_crop_leaf_equality_sha256": "3a28609bf75d76db4e612e9d659b2786311834cc45dcb1d2288f3b84bf368d0e",
+  "actual_existing_forecast_sha256": "f9b73e3c1ec4d48ad12d08fa598b48419ccaea02c6f5a6fd8017cf095a21584d",
+  "actual_kernel_sha256": "2a981be16d3152f10e66856811af42697660e37772faec622b1137923c5fbe4b",
+  "actual_exact_all_6128_written_leaf_scale_rotation_and_gate_arrays": 6128,
+  "actual_unchanged_outside_original_scale_rotation_knots": 281888,
+  "actual_new_sparse_source_dates": 179297,
+  "actual_changed_visibility_actor_pairs": 5033,
+  "actual_native_wood_key_payload_group_sha256": "8c08e5540e93b461a3a291f455cb6f582d63ace948595a7c0db92707e471f6f9",
+  "actual_original_wood_key_count": 31427,
+  "actual_original_owner_wood_flower_and_fruit_records_unchanged": true,
+  "actual_all_original_organ_mesh_donors_unchanged": true,
+  "actual_all_leaf_other_actions_and_owner_bindings_unchanged": true,
+  "actual_outside_window_source_owner_aggregate_and_counts_unchanged": true,
+  "actual_parent_aware_forecast_all_selected_source_dates_exact": true,
+  "actual_parent_aware_decline_windows": [
+    {
+      "window": [
+        451,
+        510
+      ],
+      "same_initial_aggregate": 4559.322331059177,
+      "same_dry_endpoint": 179.5248015918769,
+      "old_peak_single_frame_decline": 405.58365193906263,
+      "new_peak_single_frame_decline": 94.0538150678758,
+      "new_retained_fraction_23_dates": 0.6526858426644846
+    },
+    {
+      "window": [
+        702,
+        774
+      ],
+      "same_initial_aggregate": 5699.92910695076,
+      "same_dry_endpoint": 19.435150104109198,
+      "old_peak_single_frame_decline": 169.6559642958632,
+      "new_peak_single_frame_decline": 95.97238516889047,
+      "new_retained_fraction_23_dates": 0.717561321019779
+    }
+  ],
+  "actual_native_v33_actor_group_sha256": {
+    "wood": "96f95c6afb0dfb47ebfa788bda0b1d8648a92f248c1a75074063b1572f849027",
+    "leaf": "96c46539da7af99a34a8bc440f9061ef303193df0fc60c8c32a1d411f7e2da2d",
+    "flower": "3ab3199fd82906e491ed1416692e3f4f1e24c6aca734cd3f95342c5dba4f7c39",
+    "fruit": "787c085583cc8c579b56a25cea1bf54040b8fb5385fbbeefa4cdae897c57e291"
+  },
+  "actual_native_v33_shared_organ_geometry_sha256": {
+    "leaf": "466910a81be9d7039187a21991b9cb83f324d36827e6bb351f88b5f63bcb1242",
+    "flower": "5e73e487be12b64003915cf1babffbf8faeaec421d312714b4a3b99aed97c580",
+    "fruit": "41fcb4b0e298f353e3933253d0617f729008e8004f4151862ccb403a69ac903d"
+  }
+}

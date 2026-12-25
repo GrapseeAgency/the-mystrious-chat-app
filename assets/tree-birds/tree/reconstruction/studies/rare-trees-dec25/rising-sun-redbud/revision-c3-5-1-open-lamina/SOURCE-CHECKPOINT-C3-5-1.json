@@ -1,0 +1,109 @@
+{
+  "actualInheritedLeafFoldAuditSHA256": "9220687060c93fef03b0624cf0d0a6a596cdd5ab4f8e70cb1c47f3035eb9ec29",
+  "executionClosureSHA256": "c843d10463543b3f6a4519e8ed4403dae40464412215f8ef107ae5073011da22",
+  "files": {
+    "BOTANICAL-SEASONAL-HANDOFF-REFERENCES.json": {
+      "bytes": 1315,
+      "sha256": "e5e6fd9724dc6e3808baa29c6bf628cddcc88243cb447ba04c0a2c564676d635"
+    },
+    "EXECUTION-PINS.json": {
+      "bytes": 1449,
+      "sha256": "c843d10463543b3f6a4519e8ed4403dae40464412215f8ef107ae5073011da22"
+    },
+    "README-OPEN-LAMINA.md": {
+      "bytes": 2944,
+      "sha256": "1d79c7d487bc51ef05e6405914666e4be652c2ba589b057933c08a3508a55bb1"
+    },
+    "proof/ACTUAL-LEAF-FOLD-SOURCE-AUDIT.json": {
+      "bytes": 21223,
+      "sha256": "9220687060c93fef03b0624cf0d0a6a596cdd5ab4f8e70cb1c47f3035eb9ec29"
+    },
+    "proof/OPEN-LAMINA-SOURCE-CHECK.json": {
+      "bytes": 7460,
+      "sha256": "33a76e27b84ea783553334a53d59924bdb52857f5d68632ae545816b5260a554"
+    },
+    "proof/verify_actual_leaf_fold.py": {
+      "bytes": 6738,
+      "sha256": "5b1fe90cbeacfaa9ab814c7d1084f3f9e9729b457053a8a223652dafb4850e3a"
+    },
+    "proof/verify_open_lamina_source.py": {
+      "bytes": 7685,
+      "sha256": "136357952babfe55655f753d91c1b2ae020951929a2f96bb6a2e85f0df49dc3a"
+    },
+    "src/apical_growth.py": {
+      "bytes": 6442,
+      "sha256": "acef106c6b35e322754a8da2d14c2747bb9ef17792c1db36548dbb841bbeb08c"
+    },
+    "src/bark_age_fields.py": {
+      "bytes": 2732,
+      "sha256": "5020e0f34f335609c20f131694937b03452b460a7cc1d39760d22c1b5c2ff3b9"
+    },
+    "src/bark_axis_texture.py": {
+      "bytes": 1602,
+      "sha256": "d49c0289bcf18cf558f98eb17f4775601f9d47989f2edca3d977f0f4a99414a9"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 7727,
+      "sha256": "a178537d9ea5ef546f24554c913f1cd92c89d22b52e0b7f6045478c1e1ba4b76"
+    },
+    "src/build_species.py": {
+      "bytes": 49083,
+      "sha256": "92fd227dbaeb82567e76aa75ff2d9b611da1888d4a57dfa843588a1f2f7a371d"
+    },
+    "src/cambial_wood.py": {
+      "bytes": 31542,
+      "sha256": "843caf6fb20c7809b99f75bbba41f99820ddf051d0271b505ab82a3665617935"
+    },
+    "src/fast_exact_author.py": {
+      "bytes": 3490,
+      "sha256": "c5bdfc93307da20bb4d9f58ae9fafe0670a00fd7ed59b3e4c2a2b6893d0feea3"
+    },
+    "src/fruit_node_continuity.py": {
+      "bytes": 2561,
+      "sha256": "9a7527136735c84751e52e8446cdff1c58e4d990760b7ddf89e06653ab522c5c"
+    },
+    "src/late_leaf_fall.py": {
+      "bytes": 1603,
+      "sha256": "e5fea4ce2ca25697ee7e742f4b69ddb4703d8c26f07843257eb14cb2d02cd61b"
+    },
+    "src/leaf_fold_clock.py": {
+      "bytes": 1075,
+      "sha256": "f72674321fe666e1505562555d8dd0bd0277d2e6fdb135ccec6ba03be39fc6ad"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/plant_model.py": {
+      "bytes": 20583,
+      "sha256": "a946771981e1dab924cdad04fc0969a81bce80a3234692e66e3047a4bb2056e3"
+    },
+    "src/probe_species.py": {
+      "bytes": 4030,
+      "sha256": "7f42db97aecd21a52de164db5d8794c7bebf6f2c54146209e7922da0980bb17b"
+    },
+    "src/season_handoff.py": {
+      "bytes": 3668,
+      "sha256": "98ef93a1fba0f090b97e29ef96bf9dd7913213443679a641af859204b0d900f5"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 26215,
+      "sha256": "a11c175a2a8a18b23d352f45c57456436cb9c4ccf9ebb5b3db8fcac022a238c7"
+    },
+    "src/verify_cambial.py": {
+      "bytes": 10921,
+      "sha256": "510fb26a103c6bc57530c293554189a4d072d71a1f4ff042e67c454ef2daa500"
+    }
+  },
+  "kind": "Correct inverted authored relative leaf fold clock, no leaf mesh change",
+  "nativeGuardSHA256": "a178537d9ea5ef546f24554c913f1cd92c89d22b52e0b7f6045478c1e1ba4b76",
+  "nativeOutputProduced": false,
+  "parentSourceManifestSHA256": "9d8c12e0c14a9c3557b5491c871e0df10dd3bb46eebe1de8b522bb113fbb9db8",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-5-1-open-lamina/",
+  "sourceOnly": true,
+  "sourceProofSHA256": "33a76e27b84ea783553334a53d59924bdb52857f5d68632ae545816b5260a554"
+}

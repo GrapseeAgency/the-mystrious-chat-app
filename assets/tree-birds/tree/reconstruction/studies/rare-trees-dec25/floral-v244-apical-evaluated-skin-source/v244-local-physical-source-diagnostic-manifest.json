@@ -1,0 +1,37 @@
+{
+  "scope": "Local read-only actual prior source and native topology analysis; native original verification failure preserved, no new Blender execution or native visual claim; exact separate candidate support geometry source. Original anatomy and leaf clocks unchanged.",
+  "files": {
+    "subdivided_apical_seats.py": {
+      "bytes": 7506,
+      "sha256": "10fcf3913315bb4418601ba72f3cffe61d4aa29a8d46dc2630fad3e5ebfc5c23"
+    },
+    "limit_apical_seats.py": {
+      "bytes": 2426,
+      "sha256": "6b515c8100ad5a06a1b05732e472cfad66317b98a71af7f350f1675b7410d874"
+    },
+    "read_actual_cambial_shapes.py": {
+      "bytes": 7802,
+      "sha256": "f2c2b68c47274684a22c5a10dbec3ef65ce8780d7b5abef24d3fb77a535193e0"
+    },
+    "read_actual_limit_cambial_shapes.py": {
+      "bytes": 8374,
+      "sha256": "f43652b1ad70c27489d0a2bc36d8d2fc3697aefb5728d48fdd2d1f910705fdc8"
+    },
+    "audit_actual_cambial_seats.py": {
+      "bytes": 5797,
+      "sha256": "78bdd24da3422425a3417c826cc8b8487bf491f0ff143cb6f261ab305dcdb14d"
+    },
+    "audit_actual_limit_cambial_seats.py": {
+      "bytes": 6042,
+      "sha256": "0cadf3bc3829a9fa390ddce595fe41e2acda1472f15b98cf7b141001cb210d9c"
+    },
+    "actual-cage-vs-recursive-onelevel-diagnostic.json": {
+      "bytes": 10612,
+      "sha256": "0d9a67c7b23f1833319545a8ced5db86d837ce5b40e38b251ece1743f34bb619"
+    },
+    "actual-cage-vs-stock-limit-local-physical-proof.json": {
+      "bytes": 12561,
+      "sha256": "75f483a765e4f98d586fa7fc2bf85fc9d9bbd7e867227e8dc80aca4691a9f558"
+    }
+  }
+}

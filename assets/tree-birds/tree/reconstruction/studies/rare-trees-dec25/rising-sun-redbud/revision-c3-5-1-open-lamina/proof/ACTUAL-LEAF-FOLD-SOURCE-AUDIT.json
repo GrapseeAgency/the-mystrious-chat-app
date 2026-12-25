@@ -1,0 +1,899 @@
+{
+  "actualOlderVisualWitnesses": [
+    {
+      "actualExistingPNG_SHA256": "809fa29880fd41a8c396d3146e761eed25cdc866644dfe58883719b60e694d49",
+      "label": "Copper B2 actual mature f470 portrait",
+      "visual": "Sparse small reddish-burgundy wisps rather than broad coherent blade silhouettes."
+    },
+    {
+      "actualExistingPNG_SHA256": "37406f2c957a0e758c15460aaac9f203448002a76120a158c0ba2f9a9eca84d8",
+      "label": "Redbud B2 actual mature f470 film sample234",
+      "visual": "Small narrow, pointed and golden-green patches rather than the full broad-heart shape at this scale."
+    },
+    {
+      "actualExistingPNG_SHA256": "f019e2dc974aad920824855e8e0138fc393124f3a034dba39769089a8ce9109e",
+      "label": "Redbud C312 actual root f282",
+      "visual": "Earlier many cupped brown leaves clutter and obscure the basal root plate; later C3.3 source specifically improves the flight/grade; preserve the old f282 donor shape in a corrective patch."
+    }
+  ],
+  "conclusion": "Basis uses fold argument 1.0, Alternate uses .51. Blender relative shape-key value 1 is alternate, not full open. Current fully-grown donor retains only 51% middle width, even though row scale reaches 1. Earlier juveniles also reach alternate at f30. Source evidence supports a focused leaf fold timing correction without enlarging true geometry, moving old seats or changing material/color.",
+  "kind": "Pure source relative shape-key direction and actual blade geometry audit, no native execution",
+  "sourceFruitPhase": {
+    "copper": "Existing four-valved source husk valve schedule f536:0, f561:.20, f581:.96, f626:1; verify actual old topology/valve and pigment on future reopen, no change here.",
+    "redbud": "Existing green phase .82 f400, .72 f450, .52 f478, 0 f522 then original brown tint; no inverted progression in preserved C3.5 fruit donor."
+  },
+  "species": [
+    {
+      "adultDonors": [
+        {
+          "actualFoldedChordsToBasisRatio": [
+            0.51
+          ],
+          "actualMatureF470ShapeValue": 1.0,
+          "actualMatureFoldedMiddleChordWidthMM": [
+            76.74236466431402
+          ],
+          "actualShapeKeys": [
+            [
+              1,
+              0.06
+            ],
+            [
+              404,
+              0.13
+            ],
+            [
+              418,
+              0.63
+            ],
+            [
+              432,
+              1.0
+            ],
+            [
+              593,
+              1.0
+            ],
+            [
+              644,
+              0.65
+            ]
+          ],
+          "alternateIsFolded": true,
+          "basisIsOpen": true,
+          "basisOpenMiddleChordWidthMM": [
+            150.4752248319883
+          ],
+          "donor": 0,
+          "nativeSourceFoldedSurfaceAreaToBasisRatio": [
+            0.5229347854208429
+          ],
+          "sourceBladeCount": 1,
+          "sourceSeasonalPigmentKeys": [
+            [
+              1,
+              "9c8037"
+            ],
+            [
+              393,
+              "d48547"
+            ],
+            [
+              434,
+              "b8a14e"
+            ],
+            [
+              475,
+              "77924c"
+            ],
+            [
+              525,
+              "5f8240"
+            ],
+            [
+              566,
+              "b49b4a"
+            ],
+            [
+              604,
+              "bf8949"
+            ],
+            [
+              672,
+              "856336"
+            ]
+          ]
+        },
+        {
+          "actualFoldedChordsToBasisRatio": [
+            0.51
+          ],
+          "actualMatureF470ShapeValue": 1.0,
+          "actualMatureFoldedMiddleChordWidthMM": [
+            66.70540633189015
+          ],
+          "actualShapeKeys": [
+            [
+              1,
+              0.06
+            ],
+            [
+              410,
+              0.13
+            ],
+            [
+              424,
+              0.63
+            ],
+            [
+              438,
+              1.0
+            ],
+            [
+              593,
+              1.0
+            ],
+            [
+              644,
+              0.65
+            ]
+          ],
+          "alternateIsFolded": true,
+          "basisIsOpen": true,
+          "basisOpenMiddleChordWidthMM": [
+            130.79491437625518
+          ],
+          "donor": 1,
+          "nativeSourceFoldedSurfaceAreaToBasisRatio": [
+            0.5280017067461228
+          ],
+          "sourceBladeCount": 1,
+          "sourceSeasonalPigmentKeys": [
+            [
+              1,
+              "9c8037"
+            ],
+            [
+              400,
+              "d48547"
+            ],
+            [
+              441,
+              "d2aa49"
+            ],
+            [
+              482,
+              "a4a347"
+            ],
+            [
+              532,
+              "789341"
+            ],
+            [
+              573,
+              "b49b4a"
+            ],
+            [
+              611,
+              "bf8949"
+            ],
+            [
+              672,
+              "856336"
+            ]
+          ]
+        },
+        {
+          "actualFoldedChordsToBasisRatio": [
+            0.51
+          ],
+          "actualMatureF470ShapeValue": 1.0,
+          "actualMatureFoldedMiddleChordWidthMM": [
+            57.48866367944231
+          ],
+          "actualShapeKeys": [
+            [
+              1,
+              0.06
+            ],
+            [
+              416,
+              0.13
+            ],
+            [
+              430,
+              0.63
+            ],
+            [
+              444,
+              1.0
+            ],
+            [
+              593,
+              1.0
+            ],
+            [
+              644,
+              0.65
+            ]
+          ],
+          "alternateIsFolded": true,
+          "basisIsOpen": true,
+          "basisOpenMiddleChordWidthMM": [
+            112.7228699596908
+          ],
+          "donor": 2,
+          "nativeSourceFoldedSurfaceAreaToBasisRatio": [
+            0.5272702707971914
+          ],
+          "sourceBladeCount": 1,
+          "sourceSeasonalPigmentKeys": [
+            [
+              1,
+              "9c8037"
+            ],
+            [
+              407,
+              "d48547"
+            ],
+            [
+              448,
+              "db9b4a"
+            ],
+            [
+              489,
+              "b5aa43"
+            ],
+            [
+              539,
+              "8b9a43"
+            ],
+            [
+              580,
+              "b49b4a"
+            ],
+            [
+              618,
+              "bf8949"
+            ],
+            [
+              672,
+              "856336"
+            ]
+          ]
+        },
+        {
+          "actualFoldedChordsToBasisRatio": [
+            0.5100000000000001
+          ],
+          "actualMatureF470ShapeValue": 1.0,
+          "actualMatureFoldedMiddleChordWidthMM": [
+            71.52780065300371
+          ],
+          "actualShapeKeys": [
+            [
+              1,
+              0.06
+            ],
+            [
+              422,
+              0.13
+            ],
+            [
+              436,
+              0.63
+            ],
+            [
+              450,
+              1.0
+            ],
+            [
+              593,
+              1.0
+            ],
+            [
+              644,
+              0.65
+            ]
+          ],
+          "alternateIsFolded": true,
+          "basisIsOpen": true,
+          "basisOpenMiddleChordWidthMM": [
+            140.25058951569352
+          ],
+          "donor": 3,
+          "nativeSourceFoldedSurfaceAreaToBasisRatio": [
+            0.5238582040258282
+          ],
+          "sourceBladeCount": 1,
+          "sourceSeasonalPigmentKeys": [
+            [
+              1,
+              "9c8037"
+            ],
+            [
+              414,
+              "d48547"
+            ],
+            [
+              455,
+              "e79650"
+            ],
+            [
+              496,
+              "d89748"
+            ],
+            [
+              546,
+              "afaa4e"
+            ],
+            [
+              587,
+              "b49b4a"
+            ],
+            [
+              625,
+              "bf8949"
+            ],
+            [
+              672,
+              "856336"
+            ]
+          ]
+        }
+      ],
+      "juvenileDonor": {
+        "actualShapeKeys": [
+          [
+            1,
+            0.31
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            278,
+            1
+          ]
+        ],
+        "foldedMiddleChordWidthMM": 66.70540633189015,
+        "sourcePigmentKeys": [
+          [
+            1,
+            "a99954"
+          ],
+          [
+            35,
+            "87a15b"
+          ],
+          [
+            150,
+            "77934c"
+          ],
+          [
+            252,
+            "a1a35c"
+          ],
+          [
+            280,
+            "986e4c"
+          ]
+        ],
+        "trueMiddleChordBasisWidthMM": 130.79491437625518
+      },
+      "nativeOpticsNotCausallyAttributed": true,
+      "sourceGeometryFromActualLeafFunction": true,
+      "sourceManifestSHA256": "9d8c12e0c14a9c3557b5491c871e0df10dd3bb46eebe1de8b522bb113fbb9db8",
+      "species": "rising-sun-redbud"
+    },
+    {
+      "adultDonors": [
+        {
+          "actualFoldedChordsToBasisRatio": [
+            0.51,
+            0.5100000000000001,
+            0.5100000000000003,
+            0.5099999999999997,
+            0.5100000000000001,
+            0.5099999999999996,
+            0.5100000000000001,
+            0.5099999999999999,
+            0.5100000000000003,
+            0.5099999999999993
+          ],
+          "actualMatureF470ShapeValue": 1.0,
+          "actualMatureFoldedMiddleChordWidthMM": [
+            30.481148736478183,
+            32.15384382364418,
+            29.60875662857201,
+            27.167318098510997,
+            35.72846556002964,
+            30.041330570076926,
+            29.64775132017856,
+            36.322853897914214,
+            42.76845676646761,
+            38.81002117583295
+          ],
+          "actualShapeKeys": [
+            [
+              1,
+              0.06
+            ],
+            [
+              352,
+              0.13
+            ],
+            [
+              366,
+              0.63
+            ],
+            [
+              380,
+              1.0
+            ],
+            [
+              593,
+              1.0
+            ],
+            [
+              644,
+              0.65
+            ]
+          ],
+          "alternateIsFolded": true,
+          "basisIsOpen": true,
+          "basisOpenMiddleChordWidthMM": [
+            59.766958306819966,
+            63.04675259538073,
+            58.056385546219595,
+            53.269251173551005,
+            70.05581482358751,
+            58.90456974524892,
+            58.132845725840305,
+            71.22128215277299,
+            83.85971914993644,
+            76.09808073692744
+          ],
+          "donor": 0,
+          "nativeSourceFoldedSurfaceAreaToBasisRatio": [
+            0.5365613182738789,
+            0.5484385959827458,
+            0.5586291888067022,
+            0.5582824280889759,
+            0.5330499196666272,
+            0.5489561142663393,
+            0.5444362911950721,
+            0.5345157502089888,
+            0.5452891593336205,
+            0.5532848409343707
+          ],
+          "sourceBladeCount": 10,
+          "sourceSeasonalPigmentKeys": [
+            [
+              1,
+              "ad6659"
+            ],
+            [
+              352,
+              "cb7c68"
+            ],
+            [
+              393,
+              "853740"
+            ],
+            [
+              470,
+              "923f48"
+            ],
+            [
+              520,
+              "75563e"
+            ],
+            [
+              574,
+              "bd7541"
+            ],
+            [
+              626,
+              "926544"
+            ],
+            [
+              672,
+              "78563e"
+            ]
+          ]
+        },
+        {
+          "actualFoldedChordsToBasisRatio": [
+            0.51,
+            0.5099999999999999,
+            0.51,
+            0.51,
+            0.5100000000000003,
+            0.5099999999999998,
+            0.5100000000000001,
+            0.5100000000000002,
+            0.5099999999999997,
+            0.5099999999999999
+          ],
+          "actualMatureF470ShapeValue": 1.0,
+          "actualMatureFoldedMiddleChordWidthMM": [
+            38.94220198578863,
+            32.158745797871816,
+            38.9167951376356,
+            32.847544872934115,
+            29.51232213440316,
+            45.57495761583472,
+            33.876596422129545,
+            32.937397933124984,
+            39.524779379358854,
+            39.83394365842157
+          ],
+          "actualShapeKeys": [
+            [
+              1,
+              0.06
+            ],
+            [
+              355,
+              0.13
+            ],
+            [
+              369,
+              0.63
+            ],
+            [
+              383,
+              1.0
+            ],
+            [
+              593,
+              1.0
+            ],
+            [
+              644,
+              0.65
+            ]
+          ],
+          "alternateIsFolded": true,
+          "basisIsOpen": true,
+          "basisOpenMiddleChordWidthMM": [
+            76.35725879566398,
+            63.056364309552585,
+            76.30744144634431,
+            64.40695073124336,
+            57.86729830275125,
+            89.36266199183282,
+            66.42469886692065,
+            64.58313320220583,
+            77.49956741050761,
+            78.10577187925799
+          ],
+          "donor": 1,
+          "nativeSourceFoldedSurfaceAreaToBasisRatio": [
+            0.5516059394480788,
+            0.5482408973054662,
+            0.5563712350488335,
+            0.5414160585063469,
+            0.5491259394823405,
+            0.5310502253028831,
+            0.5474945024976117,
+            0.5537515712083064,
+            0.5408681417723442,
+            0.5378705669873352
+          ],
+          "sourceBladeCount": 10,
+          "sourceSeasonalPigmentKeys": [
+            [
+              1,
+              "ad6659"
+            ],
+            [
+              352,
+              "cb7c68"
+            ],
+            [
+              393,
+              "95464a"
+            ],
+            [
+              470,
+              "823744"
+            ],
+            [
+              520,
+              "914d47"
+            ],
+            [
+              574,
+              "c1834b"
+            ],
+            [
+              626,
+              "926544"
+            ],
+            [
+              672,
+              "78563e"
+            ]
+          ]
+        },
+        {
+          "actualFoldedChordsToBasisRatio": [
+            0.51,
+            0.5100000000000001,
+            0.5099999999999999,
+            0.5099999999999999,
+            0.51,
+            0.5100000000000001,
+            0.5099999999999997,
+            0.5099999999999999,
+            0.5100000000000003,
+            0.5100000000000001
+          ],
+          "actualMatureF470ShapeValue": 1.0,
+          "actualMatureFoldedMiddleChordWidthMM": [
+            37.79865296630721,
+            32.38872565086526,
+            30.588661539566225,
+            25.560022815083677,
+            45.77752971570449,
+            35.64181397937469,
+            34.326308762812936,
+            38.194188443458756,
+            34.42621384427526,
+            32.95835121713172
+          ],
+          "actualShapeKeys": [
+            [
+              1,
+              0.06
+            ],
+            [
+              358,
+              0.13
+            ],
+            [
+              372,
+              0.63
+            ],
+            [
+              386,
+              1.0
+            ],
+            [
+              593,
+              1.0
+            ],
+            [
+              644,
+              0.65
+            ]
+          ],
+          "alternateIsFolded": true,
+          "basisIsOpen": true,
+          "basisOpenMiddleChordWidthMM": [
+            74.11500581628864,
+            63.50730519777502,
+            59.97776772463966,
+            50.117691794281725,
+            89.75986218765584,
+            69.88590976347976,
+            67.30648777022148,
+            74.89056557540935,
+            67.50238008681418,
+            64.62421807280727
+          ],
+          "donor": 2,
+          "nativeSourceFoldedSurfaceAreaToBasisRatio": [
+            0.5460581078235681,
+            0.5464375571676886,
+            0.5429772633230633,
+            0.5521575570440993,
+            0.5314403691230164,
+            0.54865147593486,
+            0.5541463074988431,
+            0.5402007079165032,
+            0.5423198178345451,
+            0.5545691549043485
+          ],
+          "sourceBladeCount": 10,
+          "sourceSeasonalPigmentKeys": [
+            [
+              1,
+              "ad6659"
+            ],
+            [
+              352,
+              "cb7c68"
+            ],
+            [
+              393,
+              "763245"
+            ],
+            [
+              470,
+              "763342"
+            ],
+            [
+              520,
+              "655a3d"
+            ],
+            [
+              574,
+              "bf8a57"
+            ],
+            [
+              626,
+              "926544"
+            ],
+            [
+              672,
+              "78563e"
+            ]
+          ]
+        },
+        {
+          "actualFoldedChordsToBasisRatio": [
+            0.5100000000000001,
+            0.5100000000000001,
+            0.51,
+            0.5100000000000002,
+            0.5099999999999998,
+            0.5099999999999998,
+            0.5099999999999998,
+            0.5099999999999999,
+            0.5100000000000003,
+            0.5099999999999996
+          ],
+          "actualMatureF470ShapeValue": 1.0,
+          "actualMatureFoldedMiddleChordWidthMM": [
+            28.68916836643022,
+            30.885575985465483,
+            35.68693297506711,
+            36.68138419561988,
+            38.0266770832139,
+            40.67767051742783,
+            30.227917113609877,
+            42.69287084696812,
+            35.89534888836607,
+            26.72241964058778
+          ],
+          "actualShapeKeys": [
+            [
+              1,
+              0.06
+            ],
+            [
+              361,
+              0.13
+            ],
+            [
+              375,
+              0.63
+            ],
+            [
+              389,
+              1.0
+            ],
+            [
+              593,
+              1.0
+            ],
+            [
+              644,
+              0.65
+            ]
+          ],
+          "alternateIsFolded": true,
+          "basisIsOpen": true,
+          "basisOpenMiddleChordWidthMM": [
+            56.25327130672591,
+            60.5599529126774,
+            69.97437838248452,
+            71.92428273650954,
+            74.56211192787042,
+            79.76013826946637,
+            59.270425712960574,
+            83.7115114646434,
+            70.38303703601187,
+            52.39690125605451
+          ],
+          "donor": 3,
+          "nativeSourceFoldedSurfaceAreaToBasisRatio": [
+            0.558733656771408,
+            0.5585993357031371,
+            0.5558159178884611,
+            0.5310968496718352,
+            0.536051987096192,
+            0.5442923073301758,
+            0.5494668311212789,
+            0.5417587658327754,
+            0.5316723050142335,
+            0.551049038055071
+          ],
+          "sourceBladeCount": 10,
+          "sourceSeasonalPigmentKeys": [
+            [
+              1,
+              "ad6659"
+            ],
+            [
+              352,
+              "cb7c68"
+            ],
+            [
+              393,
+              "a6514f"
+            ],
+            [
+              470,
+              "ab5152"
+            ],
+            [
+              520,
+              "98694b"
+            ],
+            [
+              574,
+              "be7649"
+            ],
+            [
+              626,
+              "926544"
+            ],
+            [
+              672,
+              "78563e"
+            ]
+          ]
+        }
+      ],
+      "juvenileDonor": {
+        "actualShapeKeys": [
+          [
+            1,
+            0.31
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            278,
+            1
+          ]
+        ],
+        "foldedMiddleChordWidthMM": 35.098285539439324,
+        "sourcePigmentKeys": [
+          [
+            1,
+            "a37a62"
+          ],
+          [
+            35,
+            "793d48"
+          ],
+          [
+            150,
+            "773647"
+          ],
+          [
+            252,
+            "9c6646"
+          ],
+          [
+            280,
+            "986e4c"
+          ]
+        ],
+        "trueMiddleChordBasisWidthMM": 68.82016772439084
+      },
+      "nativeOpticsNotCausallyAttributed": true,
+      "sourceGeometryFromActualLeafFunction": true,
+      "sourceManifestSHA256": "dbfde4efa828babfb329e1caaf62e387236fe2c017d8843fc8741d90d9d9fa31",
+      "species": "copper-beech"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "files": {
+    "native-open-lamina-readiness-v3/EXPECTED-STOCK-SEASONAL-READBACK.json": {
+      "bytes": 901531,
+      "sha256": "38ecebc33e889be005095eb5cbf7780d984b49050ffe13978b1002f5b63d2e66"
+    },
+    "native-open-lamina-readiness-v3/NATIVE-OPEN-LAMINA-READINESS-PLAN.json": {
+      "bytes": 8568,
+      "sha256": "009d0efa10428890f76f409bc2b343f780804ec3781326e25caf1fbcb627f7f0"
+    },
+    "native-open-lamina-readiness-v3/prepare_local_seasonal.py": {
+      "bytes": 15722,
+      "sha256": "be576cb8e0c1a72eb81bfd29381c3a302fa30bb5a9b52db3c0ca1b400ca75504"
+    },
+    "native-open-lamina-readiness-v3/prepare_open_lamina_stock_readiness.py": {
+      "bytes": 11418,
+      "sha256": "1c095faad02603c359c0c6dde8d2bbcc9ee0ae30c1565806028b6b464dd0fac5"
+    },
+    "native-open-lamina-readiness-v3/probe_seasonal_stock.py": {
+      "bytes": 48916,
+      "sha256": "82f4071ea2495f9271ba0f3dadd6f909ef4bd3e9e255ff389a6334ee8af7a0a9"
+    },
+    "native-open-lamina-readiness-v3/run_seasonal_stock.py": {
+      "bytes": 8191,
+      "sha256": "79685b13f9f94f811cc095edceafebd1614cbfe35b08c4be1720544db497d4e6"
+    }
+  },
+  "nativeOutputProduced": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-5-1-open-lamina/",
+  "sourceManifestSHA256": "c4d6a5b350c6faf78d5d8fe1e9ff1771d56a88d9d0ce092cb90b34e1733337d6",
+  "sourceOnly": true
+}

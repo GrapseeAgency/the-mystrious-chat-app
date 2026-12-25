@@ -1,0 +1,183 @@
+{
+  "RNAReview": {
+    "depsgraphObject": "Exact v4.3.2 iterator returns evaluated temporary object with generated instance geometry data (copied when needed), so inst.object.data read immediately is correct rather than raw source-object identity. No instance RNA references kept across iteration.",
+    "objectInfoOriginal": "Exact Blender v4.3.2 implementation outputs evaluated geometry untransformed when Original, so off-camera donor shelf positions do not enter source cloud world translations.",
+    "primarySources": [
+      "https://github.com/blender/blender/blob/v4.3.2/source/blender/nodes/geometry/nodes/node_geo_object_info.cc",
+      "https://github.com/blender/blender/blob/v4.3.2/source/blender/depsgraph/intern/depsgraph_query_iter.cc",
+      "https://github.com/blender/blender/blob/v4.3.2/source/blender/makesrna/intern/rna_depsgraph.cc",
+      "https://github.com/blender/blender/blob/v4.3.2/source/blender/nodes/geometry/nodes/node_geo_input_scene_time.cc",
+      "https://docs.blender.org/manual/en/4.3/animation/shape_keys/introduction.html",
+      "https://docs.blender.org/api/4.3/bpy.types.Keyframe.html"
+    ],
+    "sceneTime": "Exact v4.3.2 Scene Time node seconds current frame divided by scene FPS, correct mature source wind formula.",
+    "shapeKey": "Blender relative key semantics and Key/FCurve/Keyframe supported APIs; explicit new auto-clamped handles and one FCurve update. Actual assigned/evaluated key and mesh still must pass stock."
+  },
+  "actualPreflight": "Both isolated source preflights passed exact source/expected hashes, stock-compatible zstandard 0.25.0. No native process.",
+  "authorGuardSHA256": "a178537d9ea5ef546f24554c913f1cd92c89d22b52e0b7f6045478c1e1ba4b76",
+  "executionClosureSHA256": "c843d10463543b3f6a4519e8ed4403dae40464412215f8ef107ae5073011da22",
+  "expectedNativeStockSHA256": "38ecebc33e889be005095eb5cbf7780d984b49050ffe13978b1002f5b63d2e66",
+  "explicitNewActualStockAcceptance": "All prior wood/attachments, root/apex, earlier fruit/retention proof unchanged, actual new leaf relative action key points and auto-clamped handles for all unique current native leaf donors. At f51 actual nursery evaluated basis, f282 previous nursery/litter alternate=1, f470 actual adult evaluated basis=0, f651 prior preserved adult .65; small native donor meshes evaluated independently, actual native middle chord and shape geometry validated, no whole-tree realization or labels-only waiver.",
+  "laterOpticsAfterActualF470Review": [
+    {
+      "comparison": "Actual older f17 cut-post, current original camera (not earlier camera-equivalent).",
+      "frame": 17,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Physical cap macro only after actual independent readback, camera unsaved.",
+      "frame": 18,
+      "shot": "young-apex"
+    },
+    {
+      "comparison": "Same exact original C312 root camera f282 actual optical PNG; frame and camera fixed.",
+      "frame": 282,
+      "shot": "late-root"
+    },
+    {
+      "comparison": "Original attached close flower camera at early bud; new actual local opening geometry not a whole-frame substitute.",
+      "frame": 330,
+      "shot": "anatomy"
+    },
+    {
+      "comparison": "Same saved flower detail camera at original peak fully open corolla; prior whole is genuine older image not macro comparator.",
+      "frame": 347,
+      "shot": "anatomy"
+    },
+    {
+      "comparison": "Earlier real same-source-date B2 pink bloom, evolved main camera.",
+      "frame": 347,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Actual old near-bare f391 interval versus new fading flowers/young leaves; current original camera retained.",
+      "frame": 391,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Earlier genuine B2 f405 orange first leaves; gradual transition source-native readback.",
+      "frame": 405,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Actual older mature same-date leaf canopy; earlier image not substitute.",
+      "frame": 470,
+      "shot": "whole"
+    },
+    {
+      "comparison": "Fixed same actual verified old flower/fruit base row65, independent temporary detail camera, not saved portrait or whole-tree comparator.",
+      "frame": 347,
+      "shot": "fruit-node"
+    },
+    {
+      "comparison": "Fixed same actual verified old flower/fruit base row65, independent temporary detail camera, not saved portrait or whole-tree comparator.",
+      "frame": 397,
+      "shot": "fruit-node"
+    },
+    {
+      "comparison": "Fixed same actual verified old flower/fruit base row65, independent temporary detail camera, not saved portrait or whole-tree comparator.",
+      "frame": 470,
+      "shot": "fruit-node"
+    }
+  ],
+  "localPackHelperSHA256": "be576cb8e0c1a72eb81bfd29381c3a302fa30bb5a9b52db3c0ca1b400ca75504",
+  "nativeOutputProduced": false,
+  "noFurtherReruns": "Source early leaf correction exact old f282 donor state retained; root camera/litter source still needs actual C3.3/5.1 optics. No whole-life acceptance from prior B2.",
+  "noOpaqueTransfer": true,
+  "orderedSeparatelyGrantedNextSlots": [
+    {
+      "arguments": [
+        "author",
+        "--blender",
+        "exact original stock 4.3.2",
+        "--permit",
+        "ROOT_GRANTED_RARE_TREE_CROWN_B_AUTHOR_OR_ONE_BEAUTY"
+      ],
+      "entry": "src/bounded_native_entry.py",
+      "expectedFreshNativeFile": "Rising-Sun-Redbud-Cambial-Rootplate-C3-5-1-Open-Lamina.blend",
+      "operation": "author only"
+    },
+    {
+      "arguments": [
+        "materialize",
+        "--permit",
+        "ROOT_GRANTED_SEASONAL_EXACT_LOCAL_PORTABLE_ONLY",
+        "--source-sha256",
+        "actual native SHA",
+        "--author-sha256",
+        "actual author receipt SHA",
+        "--private-guard-sha256",
+        "actual private guard SHA"
+      ],
+      "entry": "native-open-lamina-readiness-v3/prepare_local_seasonal.py",
+      "operation": "local-only lossless metadata neutral portable after actual author"
+    },
+    {
+      "arguments": [
+        "inspect",
+        "--pins-sha256",
+        "actual exact local native binding SHA",
+        "--blender",
+        "exact original stock 4.3.2",
+        "--permit",
+        "ROOT_GRANTED_EXACT_SEASONAL_NEUTRAL_INSPECT_OR_ONE_BEAUTY"
+      ],
+      "entry": "native-open-lamina-readiness-v3/run_seasonal_stock.py",
+      "operation": "independent stock inspect only",
+      "requiredDates": [
+        17,
+        18,
+        51,
+        146,
+        147,
+        282,
+        330,
+        347,
+        391,
+        397,
+        405,
+        470,
+        560,
+        651
+      ]
+    },
+    {
+      "acceptance": "Actual current profile portrait at f470, ordinary broad real modeled mature blade shape, source-open crown mass and natural wood, compare earlier true native B2 same-date portrait carefully; no pixel-equivalence because intervening source cameras evolved.",
+      "arguments": [
+        "beauty",
+        "--pins-sha256",
+        "actual exact local native binding SHA",
+        "--inspect-sha256",
+        "actual successful stock receipt SHA",
+        "--frame",
+        "470",
+        "--shot",
+        "whole",
+        "--blender",
+        "exact original stock 4.3.2",
+        "--permit",
+        "ROOT_GRANTED_EXACT_SEASONAL_NEUTRAL_INSPECT_OR_ONE_BEAUTY"
+      ],
+      "entry": "native-open-lamina-readiness-v3/run_seasonal_stock.py",
+      "operation": "one actual matched whole proof, only after independent stock and new grant"
+    }
+  ],
+  "originalSourcePriorFruitOrRetentionEvidence": "Be careful to preserve exact C2.5 distinct native variant mesh/transform proof, or C3.5 actual 99 unique native fruit-to-real-flower deck equality. Both retained without modifications by source verification.",
+  "sameBounds": {
+    "CPUs": 2,
+    "addressSpaceBytes": 2684354560,
+    "authorWallSec": 260,
+    "fileCapBytes": 134217728,
+    "inspectWallSec": 165,
+    "network": "original mandatory child seccomp; no bypass",
+    "oneBeautyWallSec": 150,
+    "serialization": "original single nonblocking native lane"
+  },
+  "sourceManifestName": "SOURCE-CHECKPOINT-C3-5-1.json",
+  "sourceManifestSHA256": "c4d6a5b350c6faf78d5d8fe1e9ff1771d56a88d9d0ce092cb90b34e1733337d6",
+  "sourceOnly": true,
+  "sourceProofSHA256": "33a76e27b84ea783553334a53d59924bdb52857f5d68632ae545816b5260a554",
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "stockProbeSHA256": "82f4071ea2495f9271ba0f3dadd6f909ef4bd3e9e255ff389a6334ee8af7a0a9",
+  "stockWrapperSHA256": "79685b13f9f94f811cc095edceafebd1614cbfe35b08c4be1720544db497d4e6"
+}

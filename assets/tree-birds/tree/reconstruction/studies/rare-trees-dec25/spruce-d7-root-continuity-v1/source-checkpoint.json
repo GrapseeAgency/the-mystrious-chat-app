@@ -1,0 +1,280 @@
+{
+  "schema": "spruce-d7-source-closure-v1",
+  "scope": "Additive source candidate, no native or artistic acceptance yet. Real original D6 root exposure corrects a visible juvenile scale fault; native master and proof remain local.",
+  "source_D6_clean_sha256": "75f55f54c78a41205260a0ea5c50411d2d81484c6c42445ad9ccc83493bebb0c",
+  "source_D6_actual_base_receipt_sha256": "205f66469e1fa6a65aef7f5f193ac854f161b52daef01859000f3b5e592d7e30",
+  "source_D6_actual_juvenile_receipt_sha256": "78909eb16c17d81b04f03dfbe937ea6239529c5f87d3bc621733adcb56823bda",
+  "source_D6_actual_failed_f43_bounds_sha256": "f618a3c02c48a1bfc8e026cc9b6a92e24622758a1894fc2701d668f9b45431f6",
+  "source_D6_exact_manifest_sha256": "4064163478fd96a444014caab92fc9b41f0da30331f42b1a208e7c9ff318c794",
+  "source_original_root_geometry_cache_sha256": "8ec617390c2a30d5d51a8b940ebdc80447e7b32257190f607ed51f6792082801",
+  "source_expected_root_proof": {
+    "bytes": 319200,
+    "sha256": "a2471ee6afadc08a8c82ac6ada71f9aa1569afd34d0300fc3034f00432b967cf",
+    "generated_locally_from_source": true
+  },
+  "files": [
+    {
+      "path": "d7_root_source.py",
+      "bytes": 8179,
+      "sha256": "22ff03a4548e7dc29b6c020eb0a6922ea4aebb0bb32720ea787046efac83dcfb"
+    },
+    {
+      "path": "d7_root_native.py",
+      "bytes": 7882,
+      "sha256": "be9601145ac8cc5ca6a630095b38c411350f203b7b4e30aa4d7f16bb237f6e80"
+    },
+    {
+      "path": "verify_d7_cached.py",
+      "bytes": 17098,
+      "sha256": "2811a655f7e3b9dcb30fbe2e0cfc9ea075beed556d9af80f04689045df93d1fd"
+    },
+    {
+      "path": "reopen_d7_cached.py",
+      "bytes": 10098,
+      "sha256": "90bea19393417c29c0bd38ea57681abcfd2756756c61a8a962462ba85af571e5"
+    },
+    {
+      "path": "verify_d7_receipts.py",
+      "bytes": 5595,
+      "sha256": "6ef373213b0ffc84872e7264cdc7021fbe7bf1ca19ce764068869dc01adeac00"
+    },
+    {
+      "path": "guard_d7_native.sh",
+      "bytes": 6041,
+      "sha256": "b06c7c40557e250c7cba90c767264e4a14caca53c2838c24f14b573df7915d12"
+    }
+  ],
+  "source_actual_check_summary": {
+    "bytes": 319200,
+    "sha256": "a2471ee6afadc08a8c82ac6ada71f9aa1569afd34d0300fc3034f00432b967cf",
+    "ages": [
+      {
+        "age_years": 0.85,
+        "actual_birth_extension_unchanged": true,
+        "root_grade_correction_value": 1,
+        "old_exposed_radius_m": 0.00724267370124396,
+        "new_exposed_radius_m": 0.00724267406616545,
+        "old_exposed_above_3mm_radius_m": 0.00724267370124396,
+        "new_exposed_above_3mm_radius_m": 0.00724267406616545,
+        "actual_new_tip_max_above_grade_m": 0.029306281622605932,
+        "actual_new_max_raised_shoulder_m": 0.030683524156415894,
+        "mature_original_geometry_exact": false
+      },
+      {
+        "age_years": 2.8,
+        "actual_birth_extension_unchanged": true,
+        "root_grade_correction_value": 1,
+        "old_exposed_radius_m": 0.6865538407192047,
+        "new_exposed_radius_m": 0.057428364763797014,
+        "old_exposed_above_3mm_radius_m": 0.6865538407192047,
+        "new_exposed_above_3mm_radius_m": 0.057428364763797014,
+        "actual_new_tip_max_above_grade_m": -0.15924219482220534,
+        "actual_new_max_raised_shoulder_m": 0.03383327518528637,
+        "mature_original_geometry_exact": false
+      },
+      {
+        "age_years": 4.5,
+        "actual_birth_extension_unchanged": true,
+        "root_grade_correction_value": 0.9710222067249917,
+        "old_exposed_radius_m": 0.7055639490222652,
+        "new_exposed_radius_m": 0.0644989164316797,
+        "old_exposed_above_3mm_radius_m": 0.7055639490222652,
+        "new_exposed_above_3mm_radius_m": 0.0644989164316797,
+        "actual_new_tip_max_above_grade_m": -0.1880056491109563,
+        "actual_new_max_raised_shoulder_m": 0.03593523947873208,
+        "mature_original_geometry_exact": false
+      },
+      {
+        "age_years": 6.2,
+        "actual_birth_extension_unchanged": true,
+        "root_grade_correction_value": 0.8925277559907615,
+        "old_exposed_radius_m": 0.769410210105023,
+        "new_exposed_radius_m": 0.06473605218853838,
+        "old_exposed_above_3mm_radius_m": 0.70570539233677,
+        "new_exposed_above_3mm_radius_m": 0.06473605218853838,
+        "actual_new_tip_max_above_grade_m": -0.17742189609800973,
+        "actual_new_max_raised_shoulder_m": 0.037755513404734986,
+        "mature_original_geometry_exact": false
+      },
+      {
+        "age_years": 8,
+        "actual_birth_extension_unchanged": true,
+        "root_grade_correction_value": 0.7695122859805864,
+        "old_exposed_radius_m": 0.7696787179635999,
+        "new_exposed_radius_m": 0.12931184110287489,
+        "old_exposed_above_3mm_radius_m": 0.7058641284926748,
+        "new_exposed_above_3mm_radius_m": 0.12915762453245525,
+        "actual_new_tip_max_above_grade_m": -0.16088374682165765,
+        "actual_new_max_raised_shoulder_m": 0.03979166421900515,
+        "mature_original_geometry_exact": false
+      },
+      {
+        "age_years": 9.5,
+        "actual_birth_extension_unchanged": true,
+        "root_grade_correction_value": 0.6462745919828026,
+        "old_exposed_radius_m": 0.7697703315738951,
+        "new_exposed_radius_m": 0.18315260989723536,
+        "old_exposed_above_3mm_radius_m": 0.7060035220064454,
+        "new_exposed_above_3mm_radius_m": 0.18315260989723536,
+        "actual_new_tip_max_above_grade_m": -0.1443310409606939,
+        "actual_new_max_raised_shoulder_m": 0.04157394381194105,
+        "mature_original_geometry_exact": false
+      },
+      {
+        "age_years": 11,
+        "actual_birth_extension_unchanged": true,
+        "root_grade_correction_value": 0.5134716046053399,
+        "old_exposed_radius_m": 0.76986609564955,
+        "new_exposed_radius_m": 0.3038602028960588,
+        "old_exposed_above_3mm_radius_m": 0.7061494402955742,
+        "new_exposed_above_3mm_radius_m": 0.24385652758136636,
+        "actual_new_tip_max_above_grade_m": -0.1264971756296313,
+        "actual_new_max_raised_shoulder_m": 0.04343393908474313,
+        "mature_original_geometry_exact": false
+      },
+      {
+        "age_years": 13.2,
+        "actual_birth_extension_unchanged": true,
+        "root_grade_correction_value": 0.31956775609382193,
+        "old_exposed_radius_m": 0.7701593842767575,
+        "new_exposed_radius_m": 0.4490714055270216,
+        "old_exposed_above_3mm_radius_m": 0.706375375818766,
+        "new_exposed_above_3mm_radius_m": 0.38504136286131796,
+        "actual_new_tip_max_above_grade_m": -0.09994749927151997,
+        "actual_new_max_raised_shoulder_m": 0.04630251118157491,
+        "mature_original_geometry_exact": false
+      },
+      {
+        "age_years": 15,
+        "actual_birth_extension_unchanged": true,
+        "root_grade_correction_value": 0.17869707177491267,
+        "old_exposed_radius_m": 0.7703110809340563,
+        "new_exposed_radius_m": 0.578057084315671,
+        "old_exposed_above_3mm_radius_m": 0.7065708944557345,
+        "new_exposed_above_3mm_radius_m": 0.5775920764012488,
+        "actual_new_tip_max_above_grade_m": -0.08034094417218243,
+        "actual_new_max_raised_shoulder_m": 0.04877386980359283,
+        "mature_original_geometry_exact": false
+      },
+      {
+        "age_years": 17.5,
+        "actual_birth_extension_unchanged": true,
+        "root_grade_correction_value": 0.03959237035270058,
+        "old_exposed_radius_m": 0.7705341201690484,
+        "new_exposed_radius_m": 0.706858583428153,
+        "old_exposed_above_3mm_radius_m": 0.7698201117734095,
+        "new_exposed_above_3mm_radius_m": 0.7065808158195037,
+        "actual_new_tip_max_above_grade_m": -0.06090850076103724,
+        "actual_new_max_raised_shoulder_m": 0.052391966459403354,
+        "mature_original_geometry_exact": false
+      },
+      {
+        "age_years": 19,
+        "actual_birth_extension_unchanged": true,
+        "root_grade_correction_value": 0.0026355550221226487,
+        "old_exposed_radius_m": 0.7706749111894079,
+        "new_exposed_radius_m": 0.7706749112231323,
+        "old_exposed_above_3mm_radius_m": 0.7698839153894816,
+        "new_exposed_above_3mm_radius_m": 0.7698839154262117,
+        "actual_new_tip_max_above_grade_m": -0.05566583407124976,
+        "actual_new_max_raised_shoulder_m": 0.054666445360202875,
+        "mature_original_geometry_exact": false
+      },
+      {
+        "age_years": 21,
+        "actual_birth_extension_unchanged": true,
+        "root_grade_correction_value": 0,
+        "old_exposed_radius_m": 0.7708708556147686,
+        "new_exposed_radius_m": 0.7708708556147686,
+        "old_exposed_above_3mm_radius_m": 0.7706121423544116,
+        "new_exposed_above_3mm_radius_m": 0.7706121423544116,
+        "actual_new_tip_max_above_grade_m": -0.05510989394873629,
+        "actual_new_max_raised_shoulder_m": 0.05781997495302829,
+        "mature_original_geometry_exact": true
+      },
+      {
+        "age_years": 23.2,
+        "actual_birth_extension_unchanged": true,
+        "root_grade_correction_value": 0,
+        "old_exposed_radius_m": 0.7710973726083148,
+        "new_exposed_radius_m": 0.7710973726083148,
+        "old_exposed_above_3mm_radius_m": 0.7708018092302512,
+        "new_exposed_above_3mm_radius_m": 0.7708018092302512,
+        "actual_new_tip_max_above_grade_m": -0.05488905369960343,
+        "actual_new_max_raised_shoulder_m": 0.061448433701441915,
+        "mature_original_geometry_exact": true
+      },
+      {
+        "age_years": 34.2,
+        "actual_birth_extension_unchanged": true,
+        "root_grade_correction_value": 0,
+        "old_exposed_radius_m": 0.8349385702829998,
+        "new_exposed_radius_m": 0.8349385702829998,
+        "old_exposed_above_3mm_radius_m": 0.7724081090030641,
+        "new_exposed_above_3mm_radius_m": 0.7724081090030641,
+        "actual_new_tip_max_above_grade_m": -0.05363222987338663,
+        "actual_new_max_raised_shoulder_m": 0.08209835338482208,
+        "mature_original_geometry_exact": true
+      }
+    ],
+    "root_rows": [
+      {
+        "root_axis": 32,
+        "actual_max_local_juvenile_Z_change_m": 0.1436842811308482,
+        "source_actual_new_key_sha256": "6122c2d8b1f58c10963c1550367815cd5220e9c718c4f4ec0bcc5dd8e9318668",
+        "actual_original_first_root_ring_exact": true,
+        "actual_original_XY_coordinates_exact": true,
+        "source_original_root_socket": 0.055
+      },
+      {
+        "root_axis": 33,
+        "actual_max_local_juvenile_Z_change_m": 0.1589389075785554,
+        "source_actual_new_key_sha256": "0fe3c86dc147d78f4d5f377fcf60b0494c892d6d1e8afc464d80fa5b51050d0c",
+        "actual_original_first_root_ring_exact": true,
+        "actual_original_XY_coordinates_exact": true,
+        "source_original_root_socket": 0.055
+      },
+      {
+        "root_axis": 34,
+        "actual_max_local_juvenile_Z_change_m": 0.16014396125548022,
+        "source_actual_new_key_sha256": "019ade1d25195bbb388598fd3fc94082aae3f6fb8a00d4505c66ef5ac9ed4e4f",
+        "actual_original_first_root_ring_exact": true,
+        "actual_original_XY_coordinates_exact": true,
+        "source_original_root_socket": 0.055
+      },
+      {
+        "root_axis": 35,
+        "actual_max_local_juvenile_Z_change_m": 0.14582964225124126,
+        "source_actual_new_key_sha256": "98233fc9d356eeaf7b0175dde023899587d2efb09399a109cfb4d3ac3aa9bc18",
+        "actual_original_first_root_ring_exact": true,
+        "actual_original_XY_coordinates_exact": true,
+        "source_original_root_socket": 0.055
+      },
+      {
+        "root_axis": 36,
+        "actual_max_local_juvenile_Z_change_m": 0.13345507723585798,
+        "source_actual_new_key_sha256": "7ec2eb4f65bcc39c23a00bd7c2078acfb63d38145381055c5b764fa96d1fba13",
+        "actual_original_first_root_ring_exact": true,
+        "actual_original_XY_coordinates_exact": true,
+        "source_original_root_socket": 0.055
+      },
+      {
+        "root_axis": 37,
+        "actual_max_local_juvenile_Z_change_m": 0.1381134814734301,
+        "source_actual_new_key_sha256": "62e802d1dee0c80acd4b0ee1868e0762c17ff47189b81d87983ae6a62110dab5",
+        "actual_original_first_root_ring_exact": true,
+        "actual_original_XY_coordinates_exact": true,
+        "source_original_root_socket": 0.055
+      },
+      {
+        "root_axis": 38,
+        "actual_max_local_juvenile_Z_change_m": 0.15412301500776798,
+        "source_actual_new_key_sha256": "939fcf6311d008d29a37ee1aca180d3c5bd4abaf3d5848b9fa4fa14771ec72b1",
+        "actual_original_first_root_ring_exact": true,
+        "actual_original_XY_coordinates_exact": true,
+        "source_original_root_socket": 0.055
+      }
+    ]
+  },
+  "native_guard": "Original stock, restricted autoexec/no network, 2 threads/7GiB, 120s author/75s strict base reopen/75s unchanged focused D6 juvenile readback. No worker execution."
+}

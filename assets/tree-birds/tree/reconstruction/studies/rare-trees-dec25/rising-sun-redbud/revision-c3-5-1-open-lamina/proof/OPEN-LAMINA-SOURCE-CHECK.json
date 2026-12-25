@@ -1,0 +1,397 @@
+{
+  "RNAReviewPrimarySources": [
+    "https://docs.blender.org/manual/en/4.3/animation/shape_keys/introduction.html",
+    "https://docs.blender.org/api/4.3/bpy.types.Key.html",
+    "https://docs.blender.org/api/4.3/bpy.types.Keyframe.html",
+    "https://docs.blender.org/api/4.3/bpy_types_enum_items/keyframe_handle_type_items.html",
+    "https://github.com/blender/blender/blob/v4.3.2/source/blender/nodes/geometry/nodes/node_geo_object_info.cc",
+    "https://github.com/blender/blender/blob/v4.3.2/source/blender/depsgraph/intern/depsgraph_query_iter.cc",
+    "https://github.com/blender/blender/blob/v4.3.2/source/blender/nodes/geometry/nodes/node_geo_input_scene_time.cc"
+  ],
+  "actualEarlierSourceOrganTimingSurvey": {
+    "actualAdultFullUpperQuartileF": [
+      424.4,
+      431.4,
+      437.2,
+      440.8
+    ],
+    "actualAdultLeafBirthMedianPercentileF": [
+      390.9,
+      402.2,
+      411.4,
+      415.5
+    ],
+    "actualYoungAttachedF245": 5567,
+    "actualYoungAttachedReleasedF267": [
+      705,
+      5274
+    ],
+    "actualYoungAttachedReleasedF282": [
+      0,
+      5968
+    ]
+  },
+  "allSourceCurrentDonorGeometryKeyComparisons": [
+    {
+      "cohort": 0,
+      "geometrySourceSHA256": "a5c134c68936c480cd38c25efe2e10283a735a3f36ea00408ade70d311c90f6a",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          370,
+          1.0
+        ],
+        [
+          382,
+          0.76
+        ],
+        [
+          397,
+          0.26
+        ],
+        [
+          424,
+          0.0
+        ],
+        [
+          548,
+          0.0
+        ],
+        [
+          584,
+          0.12
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          404,
+          0.13
+        ],
+        [
+          418,
+          0.63
+        ],
+        [
+          432,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 0
+    },
+    {
+      "cohort": 1,
+      "geometrySourceSHA256": "e1d3061af05933cea4842ea916aa8717a50a92114152cdaca6eb252a79a98145",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          370,
+          1.0
+        ],
+        [
+          382,
+          0.76
+        ],
+        [
+          408,
+          0.26
+        ],
+        [
+          431,
+          0.0
+        ],
+        [
+          548,
+          0.0
+        ],
+        [
+          584,
+          0.12
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          410,
+          0.13
+        ],
+        [
+          424,
+          0.63
+        ],
+        [
+          438,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 0
+    },
+    {
+      "cohort": 2,
+      "geometrySourceSHA256": "4b80f5334cf721eccac48202a6745012551b77e1c50ac1dd7ba45fe77a08225b",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          370,
+          1.0
+        ],
+        [
+          382,
+          0.76
+        ],
+        [
+          416,
+          0.26
+        ],
+        [
+          437,
+          0.0
+        ],
+        [
+          548,
+          0.0
+        ],
+        [
+          584,
+          0.12
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          416,
+          0.13
+        ],
+        [
+          430,
+          0.63
+        ],
+        [
+          444,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 0
+    },
+    {
+      "cohort": 3,
+      "geometrySourceSHA256": "3efdc3d0994dc7347861a468365aec22120c02cf755158968b574d5d19ef5d86",
+      "nativeSourceBasisAltColorsTopologyExactlyUnchanged": true,
+      "newF470": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          370,
+          1.0
+        ],
+        [
+          382,
+          0.76
+        ],
+        [
+          421,
+          0.26
+        ],
+        [
+          441,
+          0.0
+        ],
+        [
+          548,
+          0.0
+        ],
+        [
+          584,
+          0.12
+        ],
+        [
+          615,
+          0.48
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "oldAndNewWinterF651": 0.65,
+      "oldF470": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.06
+        ],
+        [
+          422,
+          0.13
+        ],
+        [
+          436,
+          0.63
+        ],
+        [
+          450,
+          1.0
+        ],
+        [
+          593,
+          1.0
+        ],
+        [
+          644,
+          0.65
+        ]
+      ],
+      "retainedDonorOrdinal": 0
+    },
+    {
+      "geometrySourceSHA256": "e1d3061af05933cea4842ea916aa8717a50a92114152cdaca6eb252a79a98145",
+      "newF51F245": 0.0,
+      "newKeys": [
+        [
+          1,
+          1.0
+        ],
+        [
+          12,
+          0.72
+        ],
+        [
+          30,
+          0.08
+        ],
+        [
+          48,
+          0.0
+        ],
+        [
+          248,
+          0.0
+        ],
+        [
+          260,
+          0.56
+        ],
+        [
+          267,
+          0.88
+        ],
+        [
+          278,
+          1.0
+        ]
+      ],
+      "nurseryKind": "nursery",
+      "oldAndNewF282": 1.0,
+      "oldKeys": [
+        [
+          1,
+          0.31
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          278,
+          1
+        ]
+      ],
+      "originalNativeSourceBasisAltColorsTopologyExactlyUnchanged": true
+    }
+  ],
+  "currentExactPreviousAllWoodAndOrganRosterSourceUnchanged": true,
+  "kind": "Exact old/current actual source mesh & new relative fold-key correction. No bpy or native output.",
+  "limits": [
+    "Shared donor seasonal unfold clock is not individually keyed per leaf age.",
+    "Earlier optic images show stylization/sparsity, not causal per-pixel isolation of fold state.",
+    "No new native stock reopen, author, OIDN memory improvement or rendered quality proof."
+  ],
+  "newExecutionClosureSHA256": "c843d10463543b3f6a4519e8ed4403dae40464412215f8ef107ae5073011da22",
+  "newMatureF470RelativeShapeWeight": 0.0,
+  "oldActualFullyFoldedMatureChordRatio": 0.51,
+  "oldActualSourceFoldAuditSHA256": "9220687060c93fef03b0624cf0d0a6a596cdd5ab4f8e70cb1c47f3035eb9ec29",
+  "sameExactEarlierF282LitterAndF651WinterDonorShape": true,
+  "sourceGeometryAndMaterialsUnchanged": true,
+  "sourceParentSHA256": "9d8c12e0c14a9c3557b5491c871e0df10dd3bb46eebe1de8b522bb113fbb9db8"
+}

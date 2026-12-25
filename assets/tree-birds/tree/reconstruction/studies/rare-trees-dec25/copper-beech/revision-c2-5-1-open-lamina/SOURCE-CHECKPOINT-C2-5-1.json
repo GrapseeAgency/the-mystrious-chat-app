@@ -1,0 +1,105 @@
+{
+  "actualInheritedLeafFoldAuditSHA256": "9220687060c93fef03b0624cf0d0a6a596cdd5ab4f8e70cb1c47f3035eb9ec29",
+  "executionClosureSHA256": "f634ec1fa5ee99094d5ac6a0a59a4a5b3c81003f46454360ebfbd6c7f19f6f20",
+  "files": {
+    "BOTANICAL-SEASONAL-HANDOFF-REFERENCES.json": {
+      "bytes": 1310,
+      "sha256": "8a5ea0c996c6c3994d54b186eeaa9106b063e57169946f534eebbacca148ddd1"
+    },
+    "EXECUTION-PINS.json": {
+      "bytes": 1341,
+      "sha256": "f634ec1fa5ee99094d5ac6a0a59a4a5b3c81003f46454360ebfbd6c7f19f6f20"
+    },
+    "README-OPEN-LAMINA.md": {
+      "bytes": 2944,
+      "sha256": "1d79c7d487bc51ef05e6405914666e4be652c2ba589b057933c08a3508a55bb1"
+    },
+    "proof/ACTUAL-LEAF-FOLD-SOURCE-AUDIT.json": {
+      "bytes": 21223,
+      "sha256": "9220687060c93fef03b0624cf0d0a6a596cdd5ab4f8e70cb1c47f3035eb9ec29"
+    },
+    "proof/OPEN-LAMINA-SOURCE-CHECK.json": {
+      "bytes": 31878,
+      "sha256": "c55467b89c94fc2f3d4c26c298b1028ca7253b8cd0f7f1a27b75709742ec3df0"
+    },
+    "proof/verify_actual_leaf_fold.py": {
+      "bytes": 6738,
+      "sha256": "5b1fe90cbeacfaa9ab814c7d1084f3f9e9729b457053a8a223652dafb4850e3a"
+    },
+    "proof/verify_open_lamina_source.py": {
+      "bytes": 7685,
+      "sha256": "136357952babfe55655f753d91c1b2ae020951929a2f96bb6a2e85f0df49dc3a"
+    },
+    "src/apical_growth.py": {
+      "bytes": 6442,
+      "sha256": "acef106c6b35e322754a8da2d14c2747bb9ef17792c1db36548dbb841bbeb08c"
+    },
+    "src/bark_age_fields.py": {
+      "bytes": 2732,
+      "sha256": "5020e0f34f335609c20f131694937b03452b460a7cc1d39760d22c1b5c2ff3b9"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 7685,
+      "sha256": "9861732d59e242081f149e5b2cbbc16b5434c83d917f06fc3451e762feb7d7d6"
+    },
+    "src/build_species.py": {
+      "bytes": 44009,
+      "sha256": "4b7971c5c1002241bfd83c39e103857979cc588b17a27cb8330282ab2966a9d3"
+    },
+    "src/cambial_wood.py": {
+      "bytes": 28439,
+      "sha256": "30c3815a9debabcd68468b9812da1b9a856eb4382aaeba1b284dbe44d2e9308c"
+    },
+    "src/fast_exact_author.py": {
+      "bytes": 4374,
+      "sha256": "5f0d148240031a78e368cd3b92cbf2c0d937bb2cc9cf5edbc7d6935d11a20479"
+    },
+    "src/leader_sync.py": {
+      "bytes": 1795,
+      "sha256": "deafbc865690984d62140b7aa04f306a7e8b040f8dfe37aae53534583a660528"
+    },
+    "src/leaf_fold_clock.py": {
+      "bytes": 1075,
+      "sha256": "f72674321fe666e1505562555d8dd0bd0277d2e6fdb135ccec6ba03be39fc6ad"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/plant_model.py": {
+      "bytes": 24096,
+      "sha256": "cd436c7d069fe4904f4cbf76b64166db2062315f079d1ac4af9ad71f636d6c69"
+    },
+    "src/probe_species.py": {
+      "bytes": 4030,
+      "sha256": "da334fa4957b2444c9e08ba6c90f235438fcdc7065ee0456cc8d2a927b9d628e"
+    },
+    "src/season_handoff.py": {
+      "bytes": 3668,
+      "sha256": "98ef93a1fba0f090b97e29ef96bf9dd7913213443679a641af859204b0d900f5"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 25230,
+      "sha256": "adfbdfc4535ec05594cf2a66b9fc180cb3dc210d0f4d4ef337c3fdbbb649b30a"
+    },
+    "src/spray_shedding.py": {
+      "bytes": 950,
+      "sha256": "09758ee9b86e682f82cc611f058ff2b937e01ec10ac4d19d1df74b265aea76ff"
+    },
+    "src/verify_cambial.py": {
+      "bytes": 10921,
+      "sha256": "510fb26a103c6bc57530c293554189a4d072d71a1f4ff042e67c454ef2daa500"
+    }
+  },
+  "kind": "Correct inverted authored relative leaf fold clock, no leaf mesh change",
+  "nativeGuardSHA256": "9861732d59e242081f149e5b2cbbc16b5434c83d917f06fc3451e762feb7d7d6",
+  "nativeOutputProduced": false,
+  "parentSourceManifestSHA256": "dbfde4efa828babfb329e1caaf62e387236fe2c017d8843fc8741d90d9d9fa31",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-5-1-open-lamina/",
+  "sourceOnly": true,
+  "sourceProofSHA256": "c55467b89c94fc2f3d4c26c298b1028ca7253b8cd0f7f1a27b75709742ec3df0"
+}

@@ -1,0 +1,237 @@
+{
+  "scope": "Derived measurements from actual current Persian V4.2 native donor SDNA floret centerline census, compared with primary species taxonomy. No new flower geometry, physical anthesis, or rendered macro claim.",
+  "source_master_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+  "source_author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+  "actual_census_source_sha256": "1ce424f5e40e9e0f56e1718b5c973afc0fec4b79e08d3668431c3de09ae0d256",
+  "actual_compact_native_census_witness_sha256": "39327b9bb2533348dc8bc77fcdd28a9fc78a7dfd0b22e21f47fd549085b39389",
+  "actual_shared_bloom_actors": 1290,
+  "actual_existing_native_donor_variants": 6,
+  "actual_measured_native_floret_rows": 84,
+  "actual_native_floret_rows_under_reference_24_filaments": 67,
+  "actual_native_donor_morphology": [
+    {
+      "variant": 0,
+      "actual_existing_florets": 13,
+      "actual_native_floret_green_base_pairwise_span_mm": 34.66872484963101,
+      "actual_green_tube_centerline_length_mm_min": 11.999998197968743,
+      "actual_green_tube_centerline_length_mm_max": 12.000001895981917,
+      "actual_filaments_per_floret_min": 17,
+      "actual_filaments_per_floret_max": 25,
+      "actual_florets_below_24_filaments": 11,
+      "actual_total_filament_tubes": 263,
+      "actual_local_head_bounds_m": [
+        [
+          -0.04438905045390129,
+          -0.04529016464948654,
+          -0.0002482484560459852
+        ],
+        [
+          0.042990680783987045,
+          0.0439550057053566,
+          0.07954742014408112
+        ]
+      ],
+      "actual_filament_centerline_lengths_mm_min_median_max": [
+        21.53466578930474,
+        26.783427298121996,
+        31.34609677770647
+      ]
+    },
+    {
+      "variant": 1,
+      "actual_existing_florets": 14,
+      "actual_native_floret_green_base_pairwise_span_mm": 34.73444114504931,
+      "actual_green_tube_centerline_length_mm_min": 11.999997751484955,
+      "actual_green_tube_centerline_length_mm_max": 12.0000013866773,
+      "actual_filaments_per_floret_min": 17,
+      "actual_filaments_per_floret_max": 25,
+      "actual_florets_below_24_filaments": 12,
+      "actual_total_filament_tubes": 289,
+      "actual_local_head_bounds_m": [
+        [
+          -0.04088819399476051,
+          -0.04288897290825844,
+          -0.0002482484560459852
+        ],
+        [
+          0.0475413016974926,
+          0.04261093586683273,
+          0.07771491259336472
+        ]
+      ],
+      "actual_filament_centerline_lengths_mm_min_median_max": [
+        21.51661709481309,
+        26.52976531458739,
+        31.257451784081127
+      ]
+    },
+    {
+      "variant": 2,
+      "actual_existing_florets": 15,
+      "actual_native_floret_green_base_pairwise_span_mm": 34.97451033143013,
+      "actual_green_tube_centerline_length_mm_min": 11.99999785735656,
+      "actual_green_tube_centerline_length_mm_max": 12.000001639290437,
+      "actual_filaments_per_floret_min": 17,
+      "actual_filaments_per_floret_max": 25,
+      "actual_florets_below_24_filaments": 12,
+      "actual_total_filament_tubes": 318,
+      "actual_local_head_bounds_m": [
+        [
+          -0.04680691286921501,
+          -0.045290108770132065,
+          -0.0002482484560459852
+        ],
+        [
+          0.041273556649684906,
+          0.04342547431588173,
+          0.08245095610618591
+        ]
+      ],
+      "actual_filament_centerline_lengths_mm_min_median_max": [
+        21.532785215555982,
+        26.407586703276507,
+        31.379540686145152
+      ]
+    },
+    {
+      "variant": 3,
+      "actual_existing_florets": 13,
+      "actual_native_floret_green_base_pairwise_span_mm": 34.66872416332353,
+      "actual_green_tube_centerline_length_mm_min": 11.999997334478792,
+      "actual_green_tube_centerline_length_mm_max": 12.000003777473804,
+      "actual_filaments_per_floret_min": 17,
+      "actual_filaments_per_floret_max": 25,
+      "actual_florets_below_24_filaments": 11,
+      "actual_total_filament_tubes": 275,
+      "actual_local_head_bounds_m": [
+        [
+          -0.0424058698117733,
+          -0.04727090522646904,
+          -0.0002482484560459852
+        ],
+        [
+          0.04284503310918808,
+          0.04330547899007797,
+          0.08467620611190796
+        ]
+      ],
+      "actual_filament_centerline_lengths_mm_min_median_max": [
+        21.516236059888836,
+        26.64222243158756,
+        31.34612617088882
+      ]
+    },
+    {
+      "variant": 4,
+      "actual_existing_florets": 14,
+      "actual_native_floret_green_base_pairwise_span_mm": 34.73444123163102,
+      "actual_green_tube_centerline_length_mm_min": 11.999996838949446,
+      "actual_green_tube_centerline_length_mm_max": 12.000002094882483,
+      "actual_filaments_per_floret_min": 17,
+      "actual_filaments_per_floret_max": 25,
+      "actual_florets_below_24_filaments": 10,
+      "actual_total_filament_tubes": 304,
+      "actual_local_head_bounds_m": [
+        [
+          -0.0443950779736042,
+          -0.04527082294225693,
+          -0.0002482484560459852
+        ],
+        [
+          0.04344731196761131,
+          0.044856179505586624,
+          0.08846089988946915
+        ]
+      ],
+      "actual_filament_centerline_lengths_mm_min_median_max": [
+        21.50445203766505,
+        26.393759536529387,
+        31.377648856196718
+      ]
+    },
+    {
+      "variant": 5,
+      "actual_existing_florets": 15,
+      "actual_native_floret_green_base_pairwise_span_mm": 34.974510897852944,
+      "actual_green_tube_centerline_length_mm_min": 11.999997388105179,
+      "actual_green_tube_centerline_length_mm_max": 12.000002076654363,
+      "actual_filaments_per_floret_min": 17,
+      "actual_filaments_per_floret_max": 25,
+      "actual_florets_below_24_filaments": 11,
+      "actual_total_filament_tubes": 318,
+      "actual_local_head_bounds_m": [
+        [
+          -0.04234326630830765,
+          -0.04275580123066902,
+          -0.0002482484560459852
+        ],
+        [
+          0.042193297296762466,
+          0.04528167471289635,
+          0.0801268219947815
+        ]
+      ],
+      "actual_filament_centerline_lengths_mm_min_median_max": [
+        21.503794383714432,
+        26.33473645490942,
+        31.2385994343128
+      ]
+    }
+  ],
+  "primary_botanical_evidence": [
+    {
+      "title": "New York Botanical Garden, Barneby Catalogue species treatment, Albizia julibrissin",
+      "url": "https://sweetgum.nybg.org/science/projects/barneby/narratives-details/?irn=5831",
+      "paraphrased_anatomy_range": {
+        "florets_per_head": [
+          12,
+          20
+        ],
+        "receptacle_diameter_mm": [
+          1.5,
+          2.5
+        ],
+        "peripheral_pedicel_maximum_mm": 0.8,
+        "peripheral_calyx_length_mm": [
+          2.2,
+          4.2
+        ],
+        "peripheral_corolla_length_mm": [
+          7,
+          11
+        ],
+        "peripheral_stamens_count": [
+          24,
+          34
+        ],
+        "peripheral_staminal_assembly_length_mm": [
+          24,
+          38
+        ],
+        "peripheral_fused_staminal_tube_length_mm": [
+          6.5,
+          13
+        ],
+        "central_fused_staminal_tube_length_mm": [
+          11,
+          16.5
+        ]
+      },
+      "use": "Actual species treatment. Compact receptacle and almost sessile florets, distinct central/peripheral floral organization. Preserve actual confirmed taxon; no named accession claim."
+    },
+    {
+      "title": "Flora of China volume10 pp62–66, Albizia treatment (2010)",
+      "url": "https://www.iplant.cn/foc/pdf/Albizia.pdf",
+      "paraphrased_anatomy_range": {
+        "approximate_species_calyx_length_mm": 3,
+        "approximate_species_corolla_length_mm": 8,
+        "corolla_lobes": 5,
+        "approximate_corolla_lobe_length_mm": 1.5,
+        "approximate_species_filament_length_mm": 25
+      },
+      "use": "Genus has basal fusion of stamens, tiny anthers, and differentiated central floral tubes. Species text supplies approximate scale; numerical ranges differ among described accessions."
+    }
+  ],
+  "source_specific_gap": "Original current native donor generator makes a long-spoked receptacle-like structure: measured green floret base span 34.67–34.97mm, each green combined tube 12mm, peripheral modeled filament tubes 17–25, all variants have separate outward filament tubes rather than explicit distinct floral corolla and basal fused staminal tube. Treat these as actual artistic simplifications; the green tube may be proxy for multiple native tissues, not literal anatomical calyx. Actual true head count and filament length are plausible, so preserve original identities, owner/clock, and rooted peduncle.",
+  "next_evidence_led_candidate": "Current exact local six-head filament extension study remains separately preserved; it cannot fix an over-spread floral core. Actual matched native head macro f498/f510/f534 and optical review first. If documented head silhouette/source geometry remains visibly mechanical, make separate additive local anatomy study in existing genuine donor actor only: bring actual floret bases toward species-size receptacle, preserve peduncle base and existing owner/scale/gates, define central and peripheral green tissue separately using cited dimensions and retain existing believable filament length with documented staminal basal fusion. Do not add opaque full-crown donors, invent pollination/date/visual proof or change confirmed species."
+}

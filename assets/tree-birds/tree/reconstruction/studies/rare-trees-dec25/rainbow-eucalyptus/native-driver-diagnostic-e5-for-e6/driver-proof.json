@@ -1,0 +1,4346 @@
+{
+  "all_shape_key_driver_count": 1511,
+  "all_stored_driver_count": 17757,
+  "failed_native_guard_log_sha256": "6cd70a55395899edd4b1a4116b2dc7514b90c431fd547e93e972f818051e796c",
+  "frame_restored": 43,
+  "native_master_sha256": "0c6daa5bc3f60a8eff2957e05973f47450bc8a6f7a797afb308f475381e63f7e",
+  "observations": [
+    {
+      "actual_fractional_radius_witnesses": [
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0000 · leader"
+            ],
+            "owner": "Key",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0001 · leader"
+            ],
+            "owner": "Key.001",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0002 · leader"
+            ],
+            "owner": "Key.002",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0003 · leader"
+            ],
+            "owner": "Key.003",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0004 · leader"
+            ],
+            "owner": "Key.004",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0005 · leader"
+            ],
+            "owner": "Key.005",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0006 · leader"
+            ],
+            "owner": "Key.006",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0007 · leader"
+            ],
+            "owner": "Key.007",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0008 · leader"
+            ],
+            "owner": "Key.008",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0009 · leader"
+            ],
+            "owner": "Key.009",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0010 · leader"
+            ],
+            "owner": "Key.010",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0011 · leader"
+            ],
+            "owner": "Key.011",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0012 · leader"
+            ],
+            "owner": "Key.012",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0013 · leader"
+            ],
+            "owner": "Key.013",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0014 · leader"
+            ],
+            "owner": "Key.014",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0015 · leader"
+            ],
+            "owner": "Key.015",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0016 · leader"
+            ],
+            "owner": "Key.016",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0017 · leader"
+            ],
+            "owner": "Key.017",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0018 · leader"
+            ],
+            "owner": "Key.018",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0019 · leader"
+            ],
+            "owner": "Key.019",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0020 · leader"
+            ],
+            "owner": "Key.020",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0021 · leader"
+            ],
+            "owner": "Key.021",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0022 · leader"
+            ],
+            "owner": "Key.022",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0023 · leader"
+            ],
+            "owner": "Key.023",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0024 · leader"
+            ],
+            "owner": "Key.024",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 0.057515071317642365,
+          "expected_intended_fraction": 0.057515071317642365,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 0.057515071317642365,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0025 · leader"
+            ],
+            "owner": "Key.025",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        }
+      ],
+      "actual_invalid": [],
+      "actual_non_simple": [
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0000 · leader"
+            ],
+            "owner": "Key",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0001 · leader"
+            ],
+            "owner": "Key.001",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0002 · leader"
+            ],
+            "owner": "Key.002",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0003 · leader"
+            ],
+            "owner": "Key.003",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0004 · leader"
+            ],
+            "owner": "Key.004",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0005 · leader"
+            ],
+            "owner": "Key.005",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0006 · leader"
+            ],
+            "owner": "Key.006",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0007 · leader"
+            ],
+            "owner": "Key.007",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0008 · leader"
+            ],
+            "owner": "Key.008",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0009 · leader"
+            ],
+            "owner": "Key.009",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0010 · leader"
+            ],
+            "owner": "Key.010",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0011 · leader"
+            ],
+            "owner": "Key.011",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0012 · leader"
+            ],
+            "owner": "Key.012",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0013 · leader"
+            ],
+            "owner": "Key.013",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0014 · leader"
+            ],
+            "owner": "Key.014",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0015 · leader"
+            ],
+            "owner": "Key.015",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0016 · leader"
+            ],
+            "owner": "Key.016",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0017 · leader"
+            ],
+            "owner": "Key.017",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0018 · leader"
+            ],
+            "owner": "Key.018",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0019 · leader"
+            ],
+            "owner": "Key.019",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0020 · leader"
+            ],
+            "owner": "Key.020",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0021 · leader"
+            ],
+            "owner": "Key.021",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0022 · leader"
+            ],
+            "owner": "Key.022",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0023 · leader"
+            ],
+            "owner": "Key.023",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0024 · leader"
+            ],
+            "owner": "Key.024",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0025 · leader"
+            ],
+            "owner": "Key.025",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        }
+      ],
+      "age": 2.799999952316284,
+      "all_driver_status_counts": [
+        {
+          "FCurve_valid": true,
+          "count": 26,
+          "driver_valid": true,
+          "muted": false,
+          "simple": false
+        },
+        {
+          "FCurve_valid": true,
+          "count": 17731,
+          "driver_valid": true,
+          "muted": false,
+          "simple": true
+        }
+      ],
+      "driver_source_ledger_sha256": "cfa69e3875ae3f928bd62a653740744e9c1c7385d256aea71fead374ffa2e447",
+      "expressions_sha256": "1a60c0abf89334c10b415858f7cf8e613cb906d1ab7af9179b8434aeca923d6f",
+      "frame": 43,
+      "owner_type_census": {
+        "Key": 1511,
+        "Object": 16242,
+        "ShaderNodeTree": 4
+      },
+      "type_census": {
+        "SCRIPTED": 17757
+      }
+    },
+    {
+      "actual_fractional_radius_witnesses": [
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0000 · leader"
+            ],
+            "owner": "Key",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0001 · leader"
+            ],
+            "owner": "Key.001",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0002 · leader"
+            ],
+            "owner": "Key.002",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0003 · leader"
+            ],
+            "owner": "Key.003",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0004 · leader"
+            ],
+            "owner": "Key.004",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0005 · leader"
+            ],
+            "owner": "Key.005",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0006 · leader"
+            ],
+            "owner": "Key.006",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0007 · leader"
+            ],
+            "owner": "Key.007",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0008 · leader"
+            ],
+            "owner": "Key.008",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0009 · leader"
+            ],
+            "owner": "Key.009",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0010 · leader"
+            ],
+            "owner": "Key.010",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0011 · leader"
+            ],
+            "owner": "Key.011",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0012 · leader"
+            ],
+            "owner": "Key.012",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0013 · leader"
+            ],
+            "owner": "Key.013",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0014 · leader"
+            ],
+            "owner": "Key.014",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0015 · leader"
+            ],
+            "owner": "Key.015",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0016 · leader"
+            ],
+            "owner": "Key.016",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0017 · leader"
+            ],
+            "owner": "Key.017",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0018 · leader"
+            ],
+            "owner": "Key.018",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0019 · leader"
+            ],
+            "owner": "Key.019",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0020 · leader"
+            ],
+            "owner": "Key.020",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0021 · leader"
+            ],
+            "owner": "Key.021",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0022 · leader"
+            ],
+            "owner": "Key.022",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0023 · leader"
+            ],
+            "owner": "Key.023",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0024 · leader"
+            ],
+            "owner": "Key.024",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        },
+        {
+          "actual_evaluated_key_value": 0.0,
+          "actual_original_key_value": 0.0,
+          "collection_render_flags": {
+            "02 · continuous stem sections": false
+          },
+          "evaluated_hide_render": true,
+          "evaluated_hide_viewport": true,
+          "evaluated_value_delta": 1.0,
+          "expected_intended_fraction": 1.0,
+          "original_hide_render": true,
+          "original_hide_viewport": true,
+          "original_value_delta": 1.0,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0025 · leader"
+            ],
+            "owner": "Key.025",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          },
+          "status": {
+            "FCurve_is_valid": true,
+            "FCurve_muted": false,
+            "driver_is_valid": true,
+            "simple_expression": false
+          }
+        }
+      ],
+      "actual_invalid": [],
+      "actual_non_simple": [
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0000 · leader"
+            ],
+            "owner": "Key",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0001 · leader"
+            ],
+            "owner": "Key.001",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0002 · leader"
+            ],
+            "owner": "Key.002",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0003 · leader"
+            ],
+            "owner": "Key.003",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0004 · leader"
+            ],
+            "owner": "Key.004",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0005 · leader"
+            ],
+            "owner": "Key.005",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0006 · leader"
+            ],
+            "owner": "Key.006",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0007 · leader"
+            ],
+            "owner": "Key.007",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0008 · leader"
+            ],
+            "owner": "Key.008",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0009 · leader"
+            ],
+            "owner": "Key.009",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0010 · leader"
+            ],
+            "owner": "Key.010",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0011 · leader"
+            ],
+            "owner": "Key.011",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0012 · leader"
+            ],
+            "owner": "Key.012",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0013 · leader"
+            ],
+            "owner": "Key.013",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0014 · leader"
+            ],
+            "owner": "Key.014",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0015 · leader"
+            ],
+            "owner": "Key.015",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0016 · leader"
+            ],
+            "owner": "Key.016",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0017 · leader"
+            ],
+            "owner": "Key.017",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0018 · leader"
+            ],
+            "owner": "Key.018",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0019 · leader"
+            ],
+            "owner": "Key.019",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0020 · leader"
+            ],
+            "owner": "Key.020",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0021 · leader"
+            ],
+            "owner": "Key.021",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0022 · leader"
+            ],
+            "owner": "Key.022",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0023 · leader"
+            ],
+            "owner": "Key.023",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0024 · leader"
+            ],
+            "owner": "Key.024",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        },
+        {
+          "FCurve_is_valid": true,
+          "FCurve_muted": false,
+          "driver_is_valid": true,
+          "simple_expression": false,
+          "source": {
+            "driver_type": "SCRIPTED",
+            "expression": "min(1.0,max(0.0,a/27.5)**1.25)",
+            "index": 0,
+            "mesh_objects": [
+              "Wood 0025 · leader"
+            ],
+            "owner": "Key.025",
+            "owner_type": "Key",
+            "path": "key_blocks[\"Radius settles without moving the living centre lines\"].value",
+            "variables": [
+              {
+                "name": "a",
+                "targets": [
+                  {
+                    "bone": "",
+                    "id_name": "Clock · plant age apart from local weather",
+                    "id_type": "OBJECT",
+                    "path": "[\"Years\"]",
+                    "rotation_mode": "AUTO",
+                    "transform_space": "WORLD_SPACE",
+                    "transform_type": "LOC_X"
+                  }
+                ],
+                "type": "SINGLE_PROP"
+              }
+            ]
+          }
+        }
+      ],
+      "age": 27.5,
+      "all_driver_status_counts": [
+        {
+          "FCurve_valid": true,
+          "count": 26,
+          "driver_valid": true,
+          "muted": false,
+          "simple": false
+        },
+        {
+          "FCurve_valid": true,
+          "count": 17731,
+          "driver_valid": true,
+          "muted": false,
+          "simple": true
+        }
+      ],
+      "driver_source_ledger_sha256": "cfa69e3875ae3f928bd62a653740744e9c1c7385d256aea71fead374ffa2e447",
+      "expressions_sha256": "1a60c0abf89334c10b415858f7cf8e613cb906d1ab7af9179b8434aeca923d6f",
+      "frame": 241,
+      "owner_type_census": {
+        "Key": 1511,
+        "Object": 16242,
+        "ShaderNodeTree": 4
+      },
+      "type_census": {
+        "SCRIPTED": 17757
+      }
+    }
+  ],
+  "original_stored_fractional_radius_count": 26,
+  "prior_clean_stock_receipt_sha256": "927aa80e220e41436c8d9836c9ba1ffa8679e3a51a3eed53adc381552866d83d",
+  "scope": "Read-only native source compatibility diagnosis. Driver classification is observed, not approval of any non-simple expression or bypass; no scripts enabled, no save/render."
+}
