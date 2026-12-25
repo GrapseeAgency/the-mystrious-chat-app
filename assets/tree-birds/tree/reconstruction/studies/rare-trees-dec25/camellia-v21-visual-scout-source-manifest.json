@@ -1,0 +1,25 @@
+{
+  "scope": "Exact clean native single anatomy visual scout source only, no native render; prior bounded supervisor unchanged.",
+  "files": [
+    {
+      "file": "floral-pair-engine-v21-camellia-visual-scout/CAMELLIA-V21-NATIVE-VISUAL-SCOUT.md",
+      "bytes": 2898,
+      "sha256": "827d48017f31c37114f3fec8d08d1159cbf47a7da8972c1c96a7b98c87d97735"
+    },
+    {
+      "file": "floral-pair-engine-v21-camellia-visual-scout/guard_native_scout.py",
+      "bytes": 10720,
+      "sha256": "18c8b564e5f7e780813896555a4d31464c4ed8ed4372a923599f986d1292a02b"
+    },
+    {
+      "file": "floral-pair-engine-v21-camellia-visual-scout/render_native_scout.py",
+      "bytes": 14763,
+      "sha256": "0d36cf503ecf5b836ec54fe3bd67617f0aca661da67bd983bf151597b31f4ba0"
+    },
+    {
+      "file": "floral-pair-engine-v21-camellia-visual-scout/seal_native_scout.py",
+      "bytes": 5286,
+      "sha256": "528e86101489e6e3bad5d34486347e66718d600e1d71249dbed27139a4213d94"
+    }
+  ]
+}

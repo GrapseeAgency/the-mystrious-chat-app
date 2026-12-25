@@ -1,0 +1,194 @@
+{
+  "scope": "One root-assigned authentic native Eucalyptus E2 visual proof per shot. No batch, no retries, no source save; all source materials, lights, clock, wood, roots and leaves intact. Temporary camera and same previous production exposure only.",
+  "source": {
+    "species": "Eucalyptus deglupta",
+    "native_sha256": "b70a96de85a043d8ef655b773ed42ebc6c1259adba78b00a3ab7d7ec2611173b",
+    "native_bytes": 7638581,
+    "relative_native_path": "rainbow-eucalyptus/clean-derivative-e2/Rainbow-Eucalyptus-Native-E2.blend",
+    "source_manifest_sha256": "7734169655018ee2fe2c41344c546da61c4227d5a44588698386dda77d38d7f9",
+    "source_manifest_path": "rainbow-eucalyptus/revision-e2/checks/source-checkpoint.json",
+    "native_author_sha256": "88f3cc5b36fd4fce746c44246d10856e84c7cfac3e915adb3fdfa024e1825ff9",
+    "stage_source_relative_dir": "rainbow-eucalyptus/revision-e2/Source",
+    "native_source_camera": "Profile · same root in the whole portrait",
+    "frames": [
+      1,
+      696
+    ],
+    "fps": 24
+  },
+  "reference": {
+    "previous_D_f423_actual_receipt_path": "rainbow-eucalyptus/native-grounded-film-first-d-v1/film-0203-0001/native-exposures.jsonl",
+    "previous_D_f423_actual_receipt_sha256": "e3b65ed7a34252c542db3a5bc3ec47c69a32c9ac10947120c21ca05bb0b79535",
+    "previous_D_accepted_native_archive_sha256": "24d75566ce8d83ba5d2ae770ef7559727dc0f41a95e900f05cfe48c02268d835",
+    "old_bark_bands_limit": "Old actual matched portrait specifically retained as comparison, not new proof."
+  },
+  "provenance": {
+    "rainbow-eucalyptus/native-reopen-clean-e2/reopen-clean.json": "d85123a76d2235d6970611116dd63f3f49ed8773ff9227bd15dfdec70bc1d0b5",
+    "rainbow-eucalyptus/clean-derivative-e2/metadata-derivative-receipt.json": "cba3b453893fcb2c3663cf23096070a53543c8a228d1fe7d02ccfb58ff1363f8",
+    "rainbow-eucalyptus/native-author-guarded-e2/native-reopen.json": "24d9ee0e51eaa34869d5ba2883e5b74c1b8c6a3829d7f9e53111b8351e62525f",
+    "structural-realism/structural_close_framing.py": "4498aa921bcf48c198d71fc8b73b1374afff04b9929fcc4b7877cd305bc3ba71",
+    "rainbow-eucalyptus/native-grounded-film-first-d-v1/film-0203-0001/native-exposures.jsonl": "e3b65ed7a34252c542db3a5bc3ec47c69a32c9ac10947120c21ca05bb0b79535",
+    "eucalyptus-d-grounded-film-first-v1/safe_native_png.py": "62540db74358b35f309fe482b312f3aabd97227b8ca94632120982a4f6dc9941"
+  },
+  "official_runtime": {
+    "version": "4.3.2",
+    "build_hash": "32f5fdce0a0a",
+    "binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "oidn": {
+      "lib/libOpenImageDenoise.so.2.3.0": "008de166cfbaa56740891569fb61b22c8561aa8ff2ef9ec603647b54e13c2be8",
+      "lib/libOpenImageDenoise_core.so.2.3.0": "09b308ca836ffc8dfc8500cc72702d147ed161da587ac6934c7dff94f5d1db64",
+      "lib/libOpenImageDenoise_device_cpu.so.2.3.0": "5ef78fa226bddb5c961f345cea7581aaa53807e4c7dbad9950dcd30e57a28d3c"
+    },
+    "network_guard_sha256": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd"
+  },
+  "settings": {
+    "cycles_samples": 16,
+    "native_seed": 579,
+    "denoising": "OPENIMAGEDENOISE CPU",
+    "denoising_gpu": false,
+    "adaptive_sampling": false,
+    "animated_seed": false,
+    "source_exposure_ev": 0.4,
+    "film_only_exposure_ev": 0.95,
+    "source_view_transform": "AgX",
+    "source_look": "AgX - Medium High Contrast",
+    "lights_materials_geometry_clocks_unchanged": true,
+    "source_save_forbidden": true
+  },
+  "guard": {
+    "one_shot_only": true,
+    "threads": 2,
+    "max_virtual_bytes": 7516192768,
+    "wall_seconds_per_slot": 120,
+    "minimum_host_memavailable_kib": 4900000,
+    "min_disk_bytes": 4000000000,
+    "explicit_root_slot": true,
+    "no_retries": true
+  },
+  "shots": {
+    "bark-root-before": {
+      "width": 432,
+      "height": 832,
+      "target_day": 104,
+      "expected_visible": [
+        true,
+        true
+      ],
+      "priority": 1
+    },
+    "bark-root-middle": {
+      "width": 432,
+      "height": 832,
+      "target_day": 118,
+      "expected_visible": [
+        true,
+        false
+      ]
+    },
+    "bark-root-after": {
+      "width": 432,
+      "height": 832,
+      "target_day": 141,
+      "expected_visible": [
+        false,
+        false
+      ]
+    },
+    "portrait": {
+      "width": 432,
+      "height": 832,
+      "source_frame": 423,
+      "matched_corrected_camera": true
+    },
+    "root-young": {
+      "width": 432,
+      "height": 432,
+      "source_frame": 43
+    },
+    "root-adult": {
+      "width": 432,
+      "height": 432,
+      "source_frame": 241
+    },
+    "branch-before": {
+      "width": 432,
+      "height": 432,
+      "target_age": 10.62
+    },
+    "branch-mid": {
+      "width": 432,
+      "height": 432,
+      "target_age": 11.05
+    },
+    "branch-after": {
+      "width": 432,
+      "height": 432,
+      "target_age": 11.4
+    },
+    "continuation-after": {
+      "width": 432,
+      "height": 432,
+      "target_age": 12.4
+    },
+    "branch-mature": {
+      "width": 432,
+      "height": 432,
+      "source_frame": 423
+    },
+    "peel-before": {
+      "width": 432,
+      "height": 432,
+      "target_day": 104,
+      "expected_visible": [
+        true,
+        true
+      ]
+    },
+    "peel-middle": {
+      "width": 432,
+      "height": 432,
+      "target_day": 118,
+      "expected_visible": [
+        true,
+        false
+      ]
+    },
+    "peel-after": {
+      "width": 432,
+      "height": 432,
+      "target_day": 141,
+      "expected_visible": [
+        false,
+        false
+      ]
+    }
+  },
+  "acceptance": {
+    "selected_lower_bole_ribbons": [
+      3,
+      4
+    ],
+    "actual_source_wrap_days": [
+      131.24784,
+      106.05504
+    ],
+    "selected_retained_branch": 418,
+    "continuation": 428,
+    "root_ids": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "diagnostics": "Actual root plate must show physically grounded taper/emergence (no pebble/stone nub or doubled collar), natural irregular longitudinal green-to-old pigment and real peeling curl, no periodic bands; do not hide angular grass or flat terrain in render. Honest failure/hold if optical art is not credible."
+  },
+  "archive": {
+    "metadata_safe_per_slot_zip_max_bytes": 12000000,
+    "raw_png_private_unchanged": true,
+    "exact_rgb_IDAT_required": true
+  }
+}

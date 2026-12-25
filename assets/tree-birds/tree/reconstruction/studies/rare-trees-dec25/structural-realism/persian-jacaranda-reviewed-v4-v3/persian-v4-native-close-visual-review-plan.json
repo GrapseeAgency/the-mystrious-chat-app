@@ -1,0 +1,136 @@
+{
+  "scope": "Source-only review plan for actual Persian Silk V4 Living Junctions (Albizia julibrissin). Current exact V3.1 remains preserved; new author and independent native proof are pending. No new native launch is authorized by this plan.",
+  "source_dependencies": {
+    "prior_native_master_sha256": "846b6d42d5de0778e64668da617f6cc09e4498b41cd52569b291b74d638e3dd3",
+    "prior_native_author_sha256": "cdfaf6f0f9ad16931fbb8b7934738618f596e28d642c6d51a2ea48b3c2204583",
+    "reviewed_structural_author_sha256": "7cf5d5c7e9eda25c99c6eb28f362ad9c9ff9a72fd5dc48f4d089aa0309b3a83b",
+    "exact_offline_corrected_arrays_sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+    "exact_offline_receipt_sha256": "820a36b788efb42574314b1ffb2bdcd46238b3643cdbbfa0e1be98dd165842b4",
+    "native_author_wrapper_sha256": "86ea362d85c36cb7e0955007a67b38e424273f4d2694509ed96794c6058e68f4",
+    "independent_stock_audit_sha256": "54936f667af4534090d1df8e11b3a9c4e9d87e3a90db90aca984ad711a15d384",
+    "independent_stock_wrapper_sha256": "95a40a1192f0220aa21649cc6124fd69030d0d4741ad0941042b885b9c7877f9",
+    "exact_linked_leaf_adapter_sha256": "fc0da124bcfe379febc45280a64d44598c977e8aa6f0260e333125c80a6ecebe",
+    "actual_close_camera_helper_sha256": "c21c72b94c2d16f62d5c86e5f6db396d62b0add7b224e020c4d0cc8a7ff487b3",
+    "optional_separate_microdetail_author_sha256": "4c5832de5587e43291e9adf05beeef2482e8e22c5a39733a3963bdb2fffb589c",
+    "official_runtime_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "unchanged_no_network_guard_sha256": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd"
+  },
+  "required_future_exact_bindings": [
+    "Actual V4 exact author output SHA and byte count, author receipt SHA.",
+    "Independent SDNA/container path scan; clean source master SHA, author SHA and exact neutral identity proof. If already neutral, identity only, retain exact original bytes. If private UI field exists, stop publication, prepare separate exact proven UI-only derivative with no art change and independently review before use.",
+    "Independent stock keys/age/season receipt SHAs from the exact same clean master. All must pass before native visual review."
+  ],
+  "native_limits": {
+    "max_images_per_slot": 1,
+    "root_assigns_each_fresh_single_slot": true,
+    "wall_seconds": 155,
+    "kill_grace_seconds": 9,
+    "blender_threads": 4,
+    "blas_threads": 1,
+    "vm_bytes": 7516192768,
+    "cpu_hard_seconds": 300,
+    "file_bytes": 536870912,
+    "no_network_seccomp": true,
+    "no_autoexec": true,
+    "serialize_existing_native_lock": true,
+    "minimum_free_disk_bytes": 4294967296,
+    "fail_policy": "Stop before any unsupported execution, cap, material/pose equality failure, or missing prerequisite; preserve actual partial evidence; no retry, cap change, geometry omission or unsupported substitution."
+  },
+  "native_render_settings": {
+    "engine": "Cycles",
+    "device": "CPU",
+    "samples": 16,
+    "denoiser": "OPENIMAGEDENOISE",
+    "denoising_gpu": false,
+    "seed": 579,
+    "animated_seed": false,
+    "adaptive_sampling": false,
+    "motion_blur": false,
+    "image_mode": "RGB8 PNG",
+    "transparent_film": false,
+    "original_scene_material_and_lighting": "Keep unchanged from exact native master.",
+    "portrait_dimensions": [
+      360,
+      612
+    ],
+    "close_dimensions": [
+      768,
+      768
+    ],
+    "exact_linked_leaf_proof": "At each exact integer source date, rerun existing immutable seven-prototype adapter on all actual 3081 leaf occurrences. Must compare actual float32 geometry, full topology and attributes/normals, native triangles, material slots, matrices/ray visibility and all nonleaf object state and actual geometry. Source count 5203 and 2122 nonleaf actors remain expected for structural-only V4. No tiny nonzero culling. The source disk master is never saved. Complete proof BEFORE adding the in-memory close camera. If optional separate microdetail derivative is tested, record its genuinely new actor identity and separately review actual equality; do not fabricate V4 proof."
+  },
+  "visual_order": [
+    {
+      "id": "root-overview",
+      "frame": 605,
+      "view": "actual-close",
+      "priority": "first structural close",
+      "criterion": "A readable whole radial collar and natural woody toes emerging then disappearing into the loam, no fake flat slab, angular six-fork pattern or buried floating bole. Native soil ray result is supporting evidence, not visual acceptance."
+    },
+    {
+      "id": "major-union",
+      "frame": 738,
+      "view": "actual-close",
+      "priority": "second structural close",
+      "criterion": "Branch 246 actually connected to original trunk material station 0.7116, gradual collar and taper, not cylinders sticking into a pole or a cut-looking join. Bare scaffold shape follows the same tree."
+    },
+    {
+      "id": "root-bark",
+      "frame": 605,
+      "view": "actual-close",
+      "priority": "separate detail if overview sufficiently readable",
+      "criterion": "Rootward cambial continuity, rooted soil contact and scale. Inspect whether the retained coarse bark still reads as stone and if the existing angular grass dominates. Optional microdetail is a separately verified derivative, not an excuse to call the first structural result solved."
+    },
+    {
+      "id": "young",
+      "frame": 30,
+      "view": "original-profile",
+      "criterion": "Thin living young shoot, progressive leaf emergence and real ground scale, not floating leaves or too-thick root."
+    },
+    {
+      "id": "juvenile",
+      "frame": 175,
+      "view": "original-profile",
+      "criterion": "Same stem develops supported juvenile branches and early leaf cohorts; no arbitrary replacement or scale pop."
+    },
+    {
+      "id": "bloom",
+      "frame": 534,
+      "view": "original-profile",
+      "criterion": "Mature broad spreading Albizia, genuine fine pink filament heads along visible support; no generic pom-pom spheres or artificial poles."
+    },
+    {
+      "id": "green",
+      "frame": 594,
+      "view": "original-profile",
+      "criterion": "Same mature scaffold supports bipinnate canopy, distinct actual fruit handoff, coherent physical scale."
+    },
+    {
+      "id": "late-rest",
+      "frame": 738,
+      "view": "original-profile",
+      "criterion": "Cool-season deciduous bare umbrella with retained pods and naturally narrowing limb tips; root and branching identity clearly same."
+    },
+    {
+      "id": "return",
+      "frame": 822,
+      "view": "original-profile",
+      "criterion": "New visible leaf and flower movement belongs to the same persistent branch structure; not a repeated still or fabricated motion."
+    }
+  ],
+  "matched_comparison": {
+    "portrait": "For f30, f534 and f738 the prior genuine strict V3.1 profile scout may be used only if its source frame, camera matrix/ortho and optical settings are exactly the same as the actual V4 scout; label prior and current independently. Otherwise obtain a new separately authorized matched old shot. Do not reuse old proof as V4 evidence.",
+    "macro": "Actual new helper turns toward true current roots or union. Render new source with helper first and persist exact camera matrix/ortho/clip/size in receipt. For matched old V3.1 view, recreate only that temporary camera matrix and data on exact old source after its own leaf equality proof, with unchanged source frame/settings. Compare side by side, not independently cropped views. No saved camera mutation. Requires separately reviewed native runner and actual future hash bind.",
+    "minimum_gate": "Start root overview, primary union and one matched full portrait; do not render an entire lifecycle if close and whole art still fail. Complete age, seasonal visual and meaningful verified native motion before deciding the new master is a film candidate."
+  },
+  "strict_publication": {
+    "raw_native_png_and_log": "Preserve privately as exact engine evidence; no publication of raw metadata or raw logs.",
+    "allowed_chunks": [
+      "IHDR",
+      "IDAT",
+      "IEND"
+    ],
+    "required_checks": "Verify each original PNG CRC and IHDR RGB8 dimensions, remove every ancillary chunk, keep IDAT compressed bytes and CRC exact, require EXIF orientation 1 and byte-identical decoded RGB/oriented RGB; no tEXt,zTXt,iTXt,eXIf,tIME,pHYs,oFFs or remaining metadata. Exact source/shot/render/pose/camera receipt hashes and strict derivative manifest; scan JSON for private paths.",
+    "final_status": "This plan and future readback are not a complete lifecycle film or photoreal claim. Native art and all source/motion/season evidence still must be observed; no app runtime claim."
+  }
+}

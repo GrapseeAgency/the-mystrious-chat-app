@@ -1,0 +1,15 @@
+{
+  "scope": "Actual one-shot E2 read-only native scout stopped before any render. No visual claim and no retry.",
+  "clean_native_sha256": "b70a96de85a043d8ef655b773ed42ebc6c1259adba78b00a3ab7d7ec2611173b",
+  "source_plan_sha256": "a537ffc391a9571264b4def8e4c5ea491d1373d842777f7636b44bd46922d189",
+  "guard_sha256": "11d550532e882d7e9c00d28cc331914e35f310a03ec73f6d279dd4e2655c41d5",
+  "actual_return_code": 17,
+  "stage": "After exact source/runtime preflight and native clean load; renderer blueprint SHA assertion line 35 failed before photos.",
+  "expected_blueprint_sha256": "9576cceae494c712ef2f8c3a388d134e95cafbe1d112f11861d7fb4d54347625",
+  "actual_blueprint_sha256": null,
+  "raw_private_log_sha256": "bb5b566e27810414ad226da55a197854d721f1295150715837c6c06fec68b6e2",
+  "rendered_pixels": false,
+  "whole_original_source_unchanged": true,
+  "lane_released": true,
+  "diagnosis": "Possibly runtime floating point difference; source-only investigation pending, no validated root or bark appearance."
+}
