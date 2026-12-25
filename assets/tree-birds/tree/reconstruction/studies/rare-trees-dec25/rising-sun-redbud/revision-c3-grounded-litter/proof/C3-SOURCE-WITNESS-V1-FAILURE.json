@@ -1,0 +1,8 @@
+{
+  "actualSourceGeometryStagesPassed": "GRAPH 2112; SIX_POSES_OK 6; subsequent root/stem identity and camera comparison assertions reached before final litter threshold",
+  "exit": 1,
+  "failure": "actual old landing source motion not evidenced: sample maximum did not satisfy >0.01 m lateral displacement requirement. Exact source-only verifier preserved. No Blender process or native output.",
+  "newVerifierSHA256": "c1aa14bec17c5e1d60f338e726c738998499372cceed9f8b136caba0b233a90d",
+  "originalVerifierSHA256": "1e6de5ead15c923952bd43aea435c75b97a1cb8f7a97110d4121d7bbb5c3cd78",
+  "revisedScope": "Measure old and new actual source grade lift independently and report sampled displacement magnitude, with all nursery/juvenile stems present in sampled settled dates. Do not assert arbitrary >1cm motion or treat original assertion as a pass."
+}

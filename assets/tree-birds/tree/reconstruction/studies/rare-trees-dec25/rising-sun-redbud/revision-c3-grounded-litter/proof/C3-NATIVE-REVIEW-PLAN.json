@@ -1,0 +1,82 @@
+{
+  "actualOpticalReview": [
+    {
+      "criteria": "Same C2 portrait/view; real connected root plate; lower right branch shoulder less rounded without a loose gap; old Cercis wood reads fine matte gray-brown scale patina; real leaf-size litter rests low with visible ground and subtle non-uniform layers, no oversized tan carpet or hovering artifacts implausibly called landed. Distinguish legitimate leaves still in flight.",
+      "frame": 282,
+      "shot": "root"
+    },
+    {
+      "criteria": "Genuine exposed shared-index soft branch collar and taper; branch junction does not look like a separate rounded cylinder.",
+      "frame": 282,
+      "shot": "fork"
+    },
+    {
+      "criteria": "Same rooted juvenile with connected living structure and naturally changing attached foliage.",
+      "frame": 132,
+      "shot": "whole"
+    },
+    {
+      "criteria": "Same spring flower/twig structure, no direct donor resize or old clock change.",
+      "frame": 347,
+      "shot": "whole"
+    },
+    {
+      "criteria": "Same mature recognizable foliage and camera, no material shift on living leaf.",
+      "frame": 470,
+      "shot": "whole"
+    },
+    {
+      "criteria": "Same tree resting and actual older litter retained only through original lifespan, no hidden canopy swap.",
+      "frame": 651,
+      "shot": "whole"
+    }
+  ],
+  "beautySettings": "Stock CPU OIDN 16spp 360x640 exact original camera; one authorized real image at a time; strict CRC critical-only RGB PNG preserves IDAT and filtered raster.",
+  "candidate": "Rising-Sun-Redbud-Cambial-Rootplate-C3",
+  "executionClosureSHA256": "dac3e7bbf788a80843926d684e9a473a1228aee7dff782fefccc94844ee0fd4f",
+  "expectedWood": {
+    "axes": 2112,
+    "polygons": 93591,
+    "poses": 23,
+    "primaryBranches": 10,
+    "primaryRoots": 4,
+    "sharedGrafts": 191,
+    "stationCount": 23266,
+    "vertices": 99506
+  },
+  "independentReopen": "Check same self-contained saved source, actual Geometry Nodes evaluated topology at 1,18,36,37,38,58,132,226,282, native root/portrait camera and original clock. Reopen proof separately; summarize genuine evaluated instance transforms and release anchors for detached witness if feasible under limits, distinguish source attrs from actual instance result. For sampled old cohorts inspect expected frozen release+drift, grade-relative base and actual matrix transform at f282, with legitimate flight/attached stages kept separate; no unsupported output if enumeration is inaccessible.",
+  "limitsUnchanged": {
+    "CPU": 2,
+    "addressSpaceBytes": 2684354560,
+    "authorWallSeconds": 260,
+    "beautyWallSeconds": 150,
+    "diskFreeMinimumExclusiveBytes": 629145600,
+    "fileCapBytes": 134217728,
+    "hostMemAvailableMinimumBytes": 5368709120,
+    "inspectWallSeconds": 165,
+    "lock": "sole existing native lane; one action per explicit slot; no actual retry or cap changes",
+    "network": "pinned original unprivileged seccomp fail closed"
+  },
+  "nativeAuthorThenNeutral": "Author exactly new fresh isolated source; preserve raw original and receipt; neutral-only UI correction and stock-native lossless compress if needed. Reconstruct exact compact bytes via ordered <=6 MiB parts; specialize separate prior reviewed stock reopen with exact resulting pins only after actual author.",
+  "nativeLaunched": false,
+  "permit": "ROOT_GRANTED_RARE_TREE_CROWN_B_AUTHOR_OR_ONE_BEAUTY",
+  "rootCameraSourceWitness": {
+    "eye": [
+      2.097205533076046,
+      -2.985851945396405,
+      2.511838241511376
+    ],
+    "lensMM": 39.0,
+    "rootPlateVisibleNDC": [
+      0.18406176283186704,
+      0.9069656988156607,
+      0.3560692444511262,
+      0.6354771298602726
+    ],
+    "sameC2": true
+  },
+  "schema": "Redbud C3 one coordinated author, separate neutral stock verify and one optical close",
+  "sourceGuardSHA256": "14fe89825b3fa4453e38ef6af5f4695299b20c0d3201ad8b7c3de96a1a63d2a7",
+  "sourceOnly": true,
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4"
+}

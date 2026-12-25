@@ -1,0 +1,23 @@
+{
+  "schema": "anuxeve.rare-tree.ginkgo-cambial-v5-native-failure.v1",
+  "species": "ginkgo",
+  "edition": "native-v5",
+  "source_manifest_sha256": "4b88995827abc22235fa5710730b71251a300fbaa7a1bbb3058fb6b43354c3f5",
+  "native_guard_sha256": "f1a3777cd094003955805b47ff89b0f5ed6ca6e7d328c72fcdbf5182fa0dcb95",
+  "result": "held-at-fixed-wall-cap",
+  "configured_wall_seconds": 210,
+  "native_exec_positive": true,
+  "completed_native_master": false,
+  "positive_author_receipt": false,
+  "bounded_private_log": {
+    "bytes": 253,
+    "sha256": "a8a36a693ddf89c0cf31c790765c56759058ab3e71bcbea2725ab3fcc24987e3"
+  },
+  "incomplete_native_write": {
+    "file": "Autumn-Gold-Ginkgo-Cambial-Crown-v5.blend@",
+    "bytes": 3172966,
+    "sha256": "aee5fdc1b514ad79951aab775277c3b6c381c25485fd0ccc991b2aed65f33ca7",
+    "scope": "Incomplete native compressed save staging; not an editable, never publish or treat as completed."
+  },
+  "observation": "Guarded native process reached Blender compressed save staging before fixed cap. No author success declaration and no complete master. Log contains guard proof only; fine-grained timing not available. Preserve partial and sealed V5 source, no retry or cap change."
+}

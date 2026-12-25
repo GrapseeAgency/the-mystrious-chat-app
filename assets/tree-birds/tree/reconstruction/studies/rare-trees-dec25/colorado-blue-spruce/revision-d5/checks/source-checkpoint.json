@@ -1,0 +1,63 @@
+{
+  "parent_source_sha": "467bb9a3db48d760bdeed8b6c7c40d1f743298cfb8b57ee7563f74fa06960478",
+  "paths": [
+    {
+      "bytes": 569,
+      "path": "README.md",
+      "sha256": "c7cc5131f633910931e42b3fc79f75fb442d70b2de7f20204dbc6274b48630a9"
+    },
+    {
+      "bytes": 8735,
+      "path": "Source/architecture.py",
+      "sha256": "3b4855f6d01d9d4001295b04839135de13271dab828ec68f4c2a1dc88fbf8e5d"
+    },
+    {
+      "bytes": 42048,
+      "path": "Source/build_tree.py",
+      "sha256": "58295548370582acc1a1eedeb5cbdb35d3c8758c54551b3bf1316e68ddd17294"
+    },
+    {
+      "bytes": 17620,
+      "path": "Source/continuity_wood.py",
+      "sha256": "b6bd88814ddd23f05ba2e688146158d0d3e7fd79145f399157ad4bc19aea21b0"
+    },
+    {
+      "bytes": 7463,
+      "path": "Source/crown_modules.py",
+      "sha256": "36d5b275e19472d3f967622fbc037621898295ac797c266174e6e0549e736cbb"
+    },
+    {
+      "bytes": 9926,
+      "path": "Source/reopen_native.py",
+      "sha256": "6434d8fc98b157a5b12d43d609272c515d8b24c13fee809258ebdff7961bba71"
+    },
+    {
+      "bytes": 10099,
+      "path": "Source/root_ground.py",
+      "sha256": "7e4a995b5a301e2d8f4907e0095462c3b09a790ed966fe01ac34f63c36a84b57"
+    },
+    {
+      "bytes": 8757,
+      "path": "Source/verify_continuity.py",
+      "sha256": "29c04514a40fc0b7b32c269359d93378c6a5b02a22c9d8502fe818f37c8f1a99"
+    },
+    {
+      "bytes": 1573,
+      "path": "checks/close-review-plan.json",
+      "sha256": "615ff56f67a0630bfc145ab64851bead3d82c437a4d1388a18b7667c4da2c410"
+    },
+    {
+      "bytes": 2996,
+      "path": "checks/structural-source-proof.json",
+      "sha256": "4ba680da74050e1f397a84d6dd531c1d95c51431182042e93db33c46a8e5a8a9"
+    },
+    {
+      "bytes": 1659607,
+      "path": "checks/wood-genome-final.json",
+      "sha256": "aba3371f80d8322db3990094424bb6e03553573ea0c971209aae5ed85d1c1861"
+    }
+  ],
+  "phase": "revision-d5",
+  "scope": "source-only E3 or D5 structural art candidate",
+  "species": "colorado-blue-spruce"
+}

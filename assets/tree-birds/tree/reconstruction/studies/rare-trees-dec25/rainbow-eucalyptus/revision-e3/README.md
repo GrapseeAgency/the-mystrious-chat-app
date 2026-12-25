@@ -1,0 +1,2 @@
+# rainbow-eucalyptus revision-e3
+Additive exact revision-e2 source. Root IDs/clocks remain intact; non-root ancestry/crown/cameras/phenology unchanged. Native author/reopen/optics are NOT YET RUN. Eucalyptus bark field is generated, not copied from a photo. Botanical references: NParks E. deglupta species and Heritage Trees HT2003-53; PROSEA E. deglupta; Cernusak New Phytologist 246:416–418 (2025), DOI 10.1111/nph.20459, actual Cairns tree photograph; IUCN Global Tree Assessment specimen photos. Real morphology inspiration, not exact individual measurements.

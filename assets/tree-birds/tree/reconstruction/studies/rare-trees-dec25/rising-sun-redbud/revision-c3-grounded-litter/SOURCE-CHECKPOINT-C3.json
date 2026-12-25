@@ -1,0 +1,83 @@
+{
+  "executionClosureSHA256": "dac3e7bbf788a80843926d684e9a473a1228aee7dff782fefccc94844ee0fd4f",
+  "files": {
+    "BOTANICAL-REFERENCE-C2.json": {
+      "bytes": 1183,
+      "sha256": "d1050d909a8970d8c19dda8d3c88f9d35af9831c7cb2633273328627a11c53ed"
+    },
+    "EXECUTION-PINS.json": {
+      "bytes": 675,
+      "sha256": "dac3e7bbf788a80843926d684e9a473a1228aee7dff782fefccc94844ee0fd4f"
+    },
+    "README-C3.md": {
+      "bytes": 2868,
+      "sha256": "49102f2692208b1ae09f038007d377118b687bef844448e107f7a0171ec79ece"
+    },
+    "proof/C3-NATIVE-REVIEW-PLAN.json": {
+      "bytes": 4010,
+      "sha256": "f6db0e5dc9353ca31c646fbe83d5a3788e1f3f579218020084bbd07059050d85"
+    },
+    "proof/C3-PARENT-AND-GUARD.json": {
+      "bytes": 1277,
+      "sha256": "77b91ab7c476c1671d73bbcbef17ea1af1b9a16413486f6c98a734340ce9cc01"
+    },
+    "proof/C3-SOURCE-WITNESS-V1-FAILURE.json": {
+      "bytes": 849,
+      "sha256": "881ae80028cf5fbb2febae42b86183fa796ad64d41dcf9062823115ae276d79a"
+    },
+    "proof/C3-STRUCTURE-AND-LITTER-SOURCE-CHECK.json": {
+      "bytes": 97237,
+      "sha256": "2963fc66569c3e63796de4d0184aba3d3f841d1b893b2809cd820504169052f4"
+    },
+    "proof/verify_c3_changes.py": {
+      "bytes": 7204,
+      "sha256": "1e6de5ead15c923952bd43aea435c75b97a1cb8f7a97110d4121d7bbb5c3cd78"
+    },
+    "proof/verify_c3_changes_v2.py": {
+      "bytes": 8141,
+      "sha256": "c1aa14bec17c5e1d60f338e726c738998499372cceed9f8b136caba0b233a90d"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 7505,
+      "sha256": "14fe89825b3fa4453e38ef6af5f4695299b20c0d3201ad8b7c3de96a1a63d2a7"
+    },
+    "src/build_species.py": {
+      "bytes": 42992,
+      "sha256": "00c075aa9590fd51a40190f57260f48d6a5cff3ea01ac0474348216a7e9c3341"
+    },
+    "src/cambial_wood.py": {
+      "bytes": 28130,
+      "sha256": "b2381089c30499248aca619eb2ae8bd37dee7ed32ea9b85bfc78195e868e006a"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/plant_model.py": {
+      "bytes": 20298,
+      "sha256": "d487e2e58053e37166bf9c7dee1c6072b73f62cc19c418589537365eea59f123"
+    },
+    "src/probe_species.py": {
+      "bytes": 4030,
+      "sha256": "4fc916a838985fc5dbcc2b3214ceac134409e4706016bae69f5e8003804a9c51"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 17005,
+      "sha256": "bf868d665519fce54bf747f00fada749f4d10d6cfd270ff8b14a9f89d8d92205"
+    },
+    "src/verify_cambial.py": {
+      "bytes": 10921,
+      "sha256": "510fb26a103c6bc57530c293554189a4d072d71a1f4ff042e67c454ef2daa500"
+    }
+  },
+  "nativeGuardSHA256": "14fe89825b3fa4453e38ef6af5f4695299b20c0d3201ad8b7c3de96a1a63d2a7",
+  "nativeOutputProduced": false,
+  "parentC2SourceManifestSHA256": "a17bbb47da5ad327e7e3a9c2565af836e351f105bdde558a22f817abdfe7603b",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-grounded-litter/",
+  "sourceOnly": true,
+  "sourceProofSHA256": "2963fc66569c3e63796de4d0184aba3d3f841d1b893b2809cd820504169052f4"
+}

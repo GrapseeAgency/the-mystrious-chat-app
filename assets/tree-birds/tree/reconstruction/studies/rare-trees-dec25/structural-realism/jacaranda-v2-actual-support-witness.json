@@ -1,0 +1,203 @@
+{
+  "scope": "Exact V2 predecessor binary SDNA, actual 31427 woody KeyBlock payloads and every native actor FCurve at all 840 integer frames. This is a provisional Jacaranda cuspidifolia botanical model reference interpretation, not a confirmed photographic taxon. No new V3 source or native acceptance.",
+  "source_master_sha256": "99de668b649a7b37f149dc301c6acaae73b92b2a52477fc4821f5ce01a94afa7",
+  "source_author_sha256": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+  "read_only_actual_census_source_sha256": "3c91bf7a08891505533e9cbc97b35cde83672e9d4303671bb81770d85914ba20",
+  "woody_axes": 802,
+  "stored_keyblocks": 31427,
+  "latest_prior_wood_birth": 450,
+  "actual_early_hidden_parent_axisframes": 577,
+  "actual_hidden_parent_axes": [
+    {
+      "axis": 96,
+      "parent": 93,
+      "first": 1,
+      "last": 363,
+      "count": 363,
+      "max_arc_mm": 0.00709306443368358,
+      "max_hidden_parent_gap_mm": 341.32095062600445
+    },
+    {
+      "axis": 274,
+      "parent": 273,
+      "first": 320,
+      "last": 330,
+      "count": 11,
+      "max_arc_mm": 147.37050898234799,
+      "max_hidden_parent_gap_mm": 0.3188611434462316
+    },
+    {
+      "axis": 285,
+      "parent": 273,
+      "first": 326,
+      "last": 330,
+      "count": 5,
+      "max_arc_mm": 204.14381283417654,
+      "max_hidden_parent_gap_mm": 1.3149501225650382
+    },
+    {
+      "axis": 294,
+      "parent": 293,
+      "first": 317,
+      "last": 343,
+      "count": 27,
+      "max_arc_mm": 383.6149204907063,
+      "max_hidden_parent_gap_mm": 1.098615507579408
+    },
+    {
+      "axis": 297,
+      "parent": 293,
+      "first": 329,
+      "last": 343,
+      "count": 15,
+      "max_arc_mm": 187.24878924407955,
+      "max_hidden_parent_gap_mm": 82.36370431881146
+    },
+    {
+      "axis": 300,
+      "parent": 293,
+      "first": 338,
+      "last": 343,
+      "count": 6,
+      "max_arc_mm": 71.82672891640448,
+      "max_hidden_parent_gap_mm": 1.2211587388832619
+    },
+    {
+      "axis": 304,
+      "parent": 293,
+      "first": 327,
+      "last": 343,
+      "count": 17,
+      "max_arc_mm": 182.4279255240126,
+      "max_hidden_parent_gap_mm": 1.3701808174329533
+    },
+    {
+      "axis": 361,
+      "parent": 360,
+      "first": 349,
+      "last": 355,
+      "count": 7,
+      "max_arc_mm": 203.1624260455632,
+      "max_hidden_parent_gap_mm": 147.47110913658165
+    },
+    {
+      "axis": 362,
+      "parent": 360,
+      "first": 355,
+      "last": 355,
+      "count": 1,
+      "max_arc_mm": 174.1025276666215,
+      "max_hidden_parent_gap_mm": 0.31252526435248923
+    },
+    {
+      "axis": 382,
+      "parent": 381,
+      "first": 334,
+      "last": 343,
+      "count": 10,
+      "max_arc_mm": 108.17025203727366,
+      "max_hidden_parent_gap_mm": 40.39092956361813
+    },
+    {
+      "axis": 386,
+      "parent": 381,
+      "first": 326,
+      "last": 343,
+      "count": 18,
+      "max_arc_mm": 203.70218101226052,
+      "max_hidden_parent_gap_mm": 194.26915115853876
+    },
+    {
+      "axis": 429,
+      "parent": 428,
+      "first": 326,
+      "last": 338,
+      "count": 13,
+      "max_arc_mm": 298.95247000681,
+      "max_hidden_parent_gap_mm": 121.77725399660075
+    },
+    {
+      "axis": 456,
+      "parent": 455,
+      "first": 353,
+      "last": 358,
+      "count": 6,
+      "max_arc_mm": 133.8321304101765,
+      "max_hidden_parent_gap_mm": 168.08513633784312
+    },
+    {
+      "axis": 502,
+      "parent": 498,
+      "first": 329,
+      "last": 332,
+      "count": 4,
+      "max_arc_mm": 149.29909603249328,
+      "max_hidden_parent_gap_mm": 137.85068698474734
+    },
+    {
+      "axis": 506,
+      "parent": 498,
+      "first": 332,
+      "last": 332,
+      "count": 1,
+      "max_arc_mm": 81.93424367361126,
+      "max_hidden_parent_gap_mm": 121.27913517021231
+    },
+    {
+      "axis": 572,
+      "parent": 571,
+      "first": 338,
+      "last": 341,
+      "count": 4,
+      "max_arc_mm": 73.71151816879714,
+      "max_hidden_parent_gap_mm": 0.6408305869261329
+    },
+    {
+      "axis": 575,
+      "parent": 571,
+      "first": 309,
+      "last": 341,
+      "count": 33,
+      "max_arc_mm": 338.3373857988581,
+      "max_hidden_parent_gap_mm": 73.92740608014533
+    },
+    {
+      "axis": 579,
+      "parent": 571,
+      "first": 313,
+      "last": 341,
+      "count": 29,
+      "max_arc_mm": 560.678527848502,
+      "max_hidden_parent_gap_mm": 69.14630453465722
+    },
+    {
+      "axis": 664,
+      "parent": 190,
+      "first": 369,
+      "last": 372,
+      "count": 4,
+      "max_arc_mm": 92.12816083713219,
+      "max_hidden_parent_gap_mm": 0.2693683024074901
+    },
+    {
+      "axis": 714,
+      "parent": 319,
+      "first": 368,
+      "last": 370,
+      "count": 3,
+      "max_arc_mm": 94.42720650236618,
+      "max_hidden_parent_gap_mm": 0.10001551835276044
+    }
+  ],
+  "prior_visible_parent_gap_axes_over_2mm": 377,
+  "prior_visible_parent_gap_axisframes_over_2mm": 10911,
+  "maximum_prior_visible_parent_surface_gap_mm": 198.20874909383895,
+  "late_visible_gap_axis_count": 11,
+  "actual_premature_nonzero_organ_actors": 6123,
+  "actual_premature_nonzero_organ_frames": 2288258,
+  "worst_premature_organ_scale": 0.2444144455321993,
+  "prior_max_supported_organ_station_residual_m": 0.8710658097428114,
+  "first_actual_nonzero_native_bloom_frame": 446,
+  "maximum_native_bloom_scale_before451": 0.028835728970499564,
+  "prior_exact_witness_key_payload_sha256": "559605c845f399c3f2a281bd0380b882e662eca5008e997bdf909e010977dfd1"
+}

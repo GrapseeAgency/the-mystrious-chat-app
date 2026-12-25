@@ -1,0 +1,68 @@
+{
+  "parent_source_sha": "7734169655018ee2fe2c41344c546da61c4227d5a44588698386dda77d38d7f9",
+  "paths": [
+    {
+      "bytes": 567,
+      "path": "README.md",
+      "sha256": "cc186b2b8b7a407b779b424edab8a1cf6cb8632a40e1505c4bac2df39ecbbb4b"
+    },
+    {
+      "bytes": 8377,
+      "path": "Source/architecture.py",
+      "sha256": "b25ceef50e7249992529267097f3f036f58fc5a11651483354bd2942e215c181"
+    },
+    {
+      "bytes": 17412,
+      "path": "Source/bark_field_e3.py",
+      "sha256": "138df1e066019031b173f28efb249fc552a7002a78ee000e7e73e15177adf722"
+    },
+    {
+      "bytes": 32341,
+      "path": "Source/build_tree.py",
+      "sha256": "e6a43bc1bd4af363d759cb0740695fdb4daeb58761f8602d6deaf429b49b3f26"
+    },
+    {
+      "bytes": 15427,
+      "path": "Source/continuity_wood.py",
+      "sha256": "12e7afe3bd116a7f5a0cc74fe3dcb69a0a09d1d7c585d69fcfce6289578a78f2"
+    },
+    {
+      "bytes": 7463,
+      "path": "Source/crown_modules.py",
+      "sha256": "36d5b275e19472d3f967622fbc037621898295ac797c266174e6e0549e736cbb"
+    },
+    {
+      "bytes": 4743,
+      "path": "Source/reopen_native.py",
+      "sha256": "8cceb565e6216d00b2c681f49c3d035f1d033a6a68e6b3f524235c33e15449c2"
+    },
+    {
+      "bytes": 10099,
+      "path": "Source/root_ground.py",
+      "sha256": "7e4a995b5a301e2d8f4907e0095462c3b09a790ed966fe01ac34f63c36a84b57"
+    },
+    {
+      "bytes": 9389,
+      "path": "Source/verify_continuity.py",
+      "sha256": "780b5bbe7ceb4ac65a0a4c31fbd8158dd3e7502c5780d7efd4015433e0e8fd19"
+    },
+    {
+      "bytes": 1616,
+      "path": "checks/close-review-plan.json",
+      "sha256": "97d7f26c5ed49c07d203a9e67c963dee02fd7ee021f4d2c800e62d934f109ab4"
+    },
+    {
+      "bytes": 5053,
+      "path": "checks/structural-source-proof.json",
+      "sha256": "2a177a4a394e7bb7084f76491c6737e49b5f2153e7f71bd4b63066f431303b29"
+    },
+    {
+      "bytes": 732561,
+      "path": "checks/wood-genome-final.json",
+      "sha256": "6d5cb78cb9f4350ea833ac3f93e82d50811e17bb0a88c38089989069fa97be20"
+    }
+  ],
+  "phase": "revision-e3",
+  "scope": "source-only E3 or D5 structural art candidate",
+  "species": "rainbow-eucalyptus"
+}

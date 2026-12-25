@@ -1,0 +1,23 @@
+{
+  "species": "camellia-japonica",
+  "taxon": "Camellia japonica L.",
+  "axis_count": 2608,
+  "shoot_count": 3739,
+  "flower_count": 559,
+  "root_count": 6,
+  "clean_name": "Camellia-Japonica-Winter-Rose-v2.2-Root-Bark.blend",
+  "clean_bytes": 26874594,
+  "clean_sha": "1a289969c774acbe5a607cfafda4ee056ffc65c2bd0f3d748a2e6aae05212a2c",
+  "readback_receipt_sha": "b0360dd4157321ed4172a10a4e80bcb9e99760bb1cbdbac6ef3b5cee0ac55696",
+  "reopen_bytes": 15555,
+  "reopen_sha": "095f059cecab1c50c69546881a0e13a62e0c3d3f9a0db99bd9d7c5d9f1f2eb54",
+  "reopen_guard_bytes": 1957,
+  "reopen_guard_sha": "fb0169958a46c6eb2c592eea0dd6bb90f3f4185979440ee947387e151eb5bf38",
+  "shot": "root-contact",
+  "frame": 365,
+  "camera_name": "V22 native living root contact",
+  "permit": "ROOT_COORDINATED_FLORAL_V22_CAMELLIA_JAPONICA_ROOT_CONTACT_SCOUT_ONLY",
+  "guard_sha256": "318868fecab24f00d10ea62a7d92e68d2d2f5952f922de63f2b83c7386ea29de",
+  "render_sha256": "e3501f994727132e1e19e86d9f3f7dd65d3c069de58cbe74be8ddedf1a1e6013",
+  "scope": "Exact generated source only, separate root native grant required"
+}

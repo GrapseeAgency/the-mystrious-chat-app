@@ -1,0 +1,196 @@
+{
+  "actual_root_tip_contact": [
+    {
+      "high_shoulder_above_grade_m": 0.12037223769829031,
+      "id": 26,
+      "max_tip_above_grade_m": -0.1256501912223112,
+      "reach_m": 1.5330721055856253
+    },
+    {
+      "high_shoulder_above_grade_m": 0.11874366072606657,
+      "id": 27,
+      "max_tip_above_grade_m": -0.12685957297356426,
+      "reach_m": 1.783592019325948
+    },
+    {
+      "high_shoulder_above_grade_m": 0.10511470929344222,
+      "id": 28,
+      "max_tip_above_grade_m": -0.12786655884871745,
+      "reach_m": 1.7026465597588503
+    },
+    {
+      "high_shoulder_above_grade_m": 0.12073865654708875,
+      "id": 29,
+      "max_tip_above_grade_m": -0.1265415502962363,
+      "reach_m": 1.119591582935393
+    },
+    {
+      "high_shoulder_above_grade_m": 0.10028736258508875,
+      "id": 30,
+      "max_tip_above_grade_m": -0.12644502361627402,
+      "reach_m": 1.4032247174555363
+    },
+    {
+      "high_shoulder_above_grade_m": 0.12245681027955305,
+      "id": 31,
+      "max_tip_above_grade_m": -0.12820153894590075,
+      "reach_m": 0.992872876741212
+    },
+    {
+      "high_shoulder_above_grade_m": 0.11289858613225354,
+      "id": 32,
+      "max_tip_above_grade_m": -0.12768556628597577,
+      "reach_m": 1.477148578366514
+    },
+    {
+      "high_shoulder_above_grade_m": 0.1243458870140806,
+      "id": 33,
+      "max_tip_above_grade_m": -0.12702746429415318,
+      "reach_m": 1.4782281797462773
+    }
+  ],
+  "all_nonroot_rows_exact": true,
+  "bole": {
+    "actual_peeling_mesh_count": 48,
+    "basal_root_dirs": 8,
+    "boundary_edges": 0,
+    "edges": 26840,
+    "existing_leader_chain": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "faces": 13402,
+    "geometry_sha256": "fd2e55c3579bfb96404ceb7307b36bf3d233819e209f5b9515727572ac3980a9",
+    "internal_annual_caps": 0,
+    "irregular_bark_field": {
+      "actual_visible_patch_ids": 685,
+      "atlas_bytes_sha256": "a130bae565b5edb54b47b98a8b6dc51d8bcce237a7cc950a43f223384b7b4f9c",
+      "atlas_pixels": [
+        768,
+        3072
+      ],
+      "limitations": "Mathematically authored field, not measured individual bark chemistry; final optical judgement separate.",
+      "max_axial_patch_run_m": 2.71194263497109,
+      "max_phase_quantization_days": 0.29470146724401125,
+      "median_axial_patch_run_m": 0.4867589344819905,
+      "min_physical_sheet_core_field_coverage": 1.0,
+      "physical_peel_phase_offsets_days": [
+        147.57420277333853,
+        334.1758815446874,
+        193.4502893361267,
+        233.75215665265296,
+        258.9449571994804,
+        245.96760750907526,
+        328.39491146869887,
+        302.05286113451905,
+        304.38315634424697,
+        280.5781406114622,
+        226.83470080756447,
+        18.648027788974588,
+        58.706911221007076,
+        96.6293598218047,
+        62.9235315654751,
+        318.60696548725866,
+        240.1934884150528,
+        160.13214671567212,
+        173.4200627467813,
+        359.5528030002847,
+        130.1971338461908,
+        129.421358566479,
+        35.81026447466994,
+        290.9590069825231,
+        196.96250414761806,
+        173.3080896317815,
+        361.8428418486041,
+        34.048764763008066,
+        253.28179407936474,
+        89.53839314172579,
+        153.85746643433214,
+        141.25326943814738,
+        225.50766239512453,
+        291.5895620098256,
+        46.465192282006775,
+        196.8550542606832,
+        16.88234491017324,
+        204.47266525514118,
+        298.49821243313636,
+        136.87993477254264,
+        280.6103978878816,
+        53.78713035878495,
+        76.29374551525356,
+        7.81537454880632,
+        288.5810945862748,
+        16.24247646430962,
+        33.65279756664758,
+        157.72957740371098
+      ]
+    },
+    "leader_axis_ids": 26,
+    "patches": 685,
+    "rings": 336,
+    "vertices": 13440
+  },
+  "changed_root_ids": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+  ],
+  "clock_and_crown_source_exact_except_ground_material": true,
+  "exact_parent_manifest_sha256": "7734169655018ee2fe2c41344c546da61c4227d5a44588698386dda77d38d7f9",
+  "grass_actual_quads": 21426,
+  "ground_vertices": 6561,
+  "litter_actual_quads": 4550,
+  "scope": "Pure geometry and field evidence only; no native author, reopen or rendered pixels.",
+  "source_growing_root_tip_contacts": [
+    {
+      "age": 2.8,
+      "max_root_tip_above_analytic_grade_m": -0.027599302878402968
+    },
+    {
+      "age": 5.3,
+      "max_root_tip_above_analytic_grade_m": -0.13214482472040875
+    },
+    {
+      "age": 10.5,
+      "max_root_tip_above_analytic_grade_m": -0.13124315302577594
+    },
+    {
+      "age": 17.1,
+      "max_root_tip_above_analytic_grade_m": -0.12986196330088012
+    },
+    {
+      "age": 27.5,
+      "max_root_tip_above_analytic_grade_m": -0.12714797592062574
+    }
+  ],
+  "stable_axes": 1336
+}

@@ -1,0 +1,3146 @@
+{
+  "allOriginalFaceTopologyAndActivationEventsUnchanged": true,
+  "allOriginalGrowthAxisPathsOrganStationsAndClockFunctionsUnchanged": true,
+  "allOriginalRootAndStemVerticesBitIdenticalAtMaturity": true,
+  "completeC3SourceGeometryProof": {
+    "allAerialAxisIdsAndParentSeatsRetained": true,
+    "estimatedWoodPoseCoordinateBytes": 27463656,
+    "eventSweep": {
+      "allActiveEdgesExactlyTwoOppositeDirections": true,
+      "checkedDistinctEvents": 193,
+      "frames": [
+        1,
+        37,
+        48,
+        66,
+        72,
+        73,
+        78,
+        82,
+        83,
+        86,
+        89,
+        90,
+        93,
+        94,
+        95,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        111,
+        112,
+        113,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278
+      ],
+      "nonmanifoldEdges": 0,
+      "openEdges": 0,
+      "orientationErrors": 0
+    },
+    "geometryPoses": [
+      {
+        "activeFaceCount": 9016,
+        "activeGrafts": 4,
+        "elapsedSeconds": 2.512,
+        "essentiallyZeroAreaFaceCount": 0,
+        "finite": true,
+        "frame": 1,
+        "meshVertexCount": 99506,
+        "positiveAreaMinimumM2": 7.46212451684937e-11,
+        "stemBasalCambialRadiusM": 0.003404,
+        "stemTipHeightM": 0.11621058983781514
+      },
+      {
+        "activeFaceCount": 9016,
+        "activeGrafts": 4,
+        "elapsedSeconds": 2.226,
+        "essentiallyZeroAreaFaceCount": 0,
+        "finite": true,
+        "frame": 18,
+        "meshVertexCount": 99506,
+        "positiveAreaMinimumM2": 5.549480331685786e-10,
+        "stemBasalCambialRadiusM": 0.005241074091564609,
+        "stemTipHeightM": 0.1676089125383592
+      },
+      {
+        "activeFaceCount": 10326,
+        "activeGrafts": 6,
+        "elapsedSeconds": 1.791,
+        "essentiallyZeroAreaFaceCount": 0,
+        "finite": true,
+        "frame": 58,
+        "meshVertexCount": 99506,
+        "positiveAreaMinimumM2": 7.957539455447977e-09,
+        "stemBasalCambialRadiusM": 0.014731715149085677,
+        "stemTipHeightM": 0.4370678522237704
+      },
+      {
+        "activeFaceCount": 22304,
+        "activeGrafts": 78,
+        "elapsedSeconds": 1.746,
+        "essentiallyZeroAreaFaceCount": 0,
+        "finite": true,
+        "frame": 132,
+        "meshVertexCount": 99506,
+        "positiveAreaMinimumM2": 8.190047307516115e-10,
+        "stemBasalCambialRadiusM": 0.05706438063651465,
+        "stemTipHeightM": 1.5147361718075998
+      },
+      {
+        "activeFaceCount": 65045,
+        "activeGrafts": 175,
+        "elapsedSeconds": 2.038,
+        "essentiallyZeroAreaFaceCount": 0,
+        "finite": true,
+        "frame": 226,
+        "meshVertexCount": 99506,
+        "positiveAreaMinimumM2": 8.992169049218828e-10,
+        "stemBasalCambialRadiusM": 0.13074186810434466,
+        "stemTipHeightM": 3.670916277609108
+      },
+      {
+        "activeFaceCount": 92070,
+        "activeGrafts": 191,
+        "elapsedSeconds": 2.261,
+        "essentiallyZeroAreaFaceCount": 0,
+        "finite": true,
+        "frame": 282,
+        "meshVertexCount": 99506,
+        "positiveAreaMinimumM2": 2.677694089460439e-09,
+        "stemBasalCambialRadiusM": 0.148,
+        "stemTipHeightM": 4.1385000000000005
+      }
+    ],
+    "limits": "Combinatorial active-face closure and finite pure-source coordinates only; not native BMesh/depsgraph, self-intersection, visible quality or rendered lifecycle proof. Fine distal tubes remain small seated overlaps.",
+    "maturePrimaryRootSockets": 4,
+    "matureScaffoldSockets": 10,
+    "maxDistalPathBendM": 0.028653586039030395,
+    "maxOnePoseCoordinateBytes": 1194072,
+    "model": {
+      "axisCount": 2112,
+      "cambialSharedVertexGraftCount": 191,
+      "distalOverlapStillPresent": true,
+      "graftCandidateCount": 195,
+      "graftFallbackCount": 4,
+      "graftedBuriedLaterals": 8,
+      "graftedPrimaryRoots": 4,
+      "graftsByLevel": {
+        "1": 10,
+        "2": 69,
+        "3": 96
+      },
+      "groups": {
+        "adult leaf 0": 2654,
+        "adult leaf 1": 2375,
+        "adult leaf 2": 2521,
+        "adult leaf 3": 806,
+        "age-fill leaf": 1431,
+        "dormant bud": 695,
+        "flat pods": 99,
+        "flower cluster 0": 2327,
+        "flower cluster 1": 2560,
+        "flower cluster 2": 2478,
+        "juvenile leaf": 7,
+        "next-year bud": 695,
+        "nursery leaf": 4,
+        "young heart": 4614
+      },
+      "heightAtFirstPoseMeters": 0.11621058983781514,
+      "keyFrames": [
+        1,
+        9,
+        18,
+        28,
+        38,
+        48,
+        58,
+        70,
+        82,
+        106,
+        132,
+        161,
+        193,
+        226,
+        254,
+        282
+      ],
+      "majorBoughs": 10,
+      "matureTerminalBoundsM": [
+        [
+          -3.1647211346922224,
+          -2.716597567035456,
+          0.6252307985388891
+        ],
+        [
+          2.953158486493506,
+          3.1271144712962657,
+          4.234304045317192
+        ]
+      ],
+      "organStationCount": 23266,
+      "persistentRootAndBranchSeatMaxErrorM": 0.0,
+      "references": [
+        "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=257370",
+        "https://www.rhs.org.uk/plants/285375/cercis-canadensis-the-rising-sun-jn2/details",
+        "https://plants.ces.ncsu.edu/plants/cercis-canadensis/"
+      ],
+      "rootAxisCount": 17,
+      "seasons": {
+        "Apricot hearts unfold": 410,
+        "Autumn ochre and dry pods": 560,
+        "Bare winter with a few retained pods": 651,
+        "Dormant brown buds": 291,
+        "Gold and lime canopy": 467,
+        "Rose-lavender pea flowers on bare old wood": 347,
+        "Summer green with young orange tips": 515
+      },
+      "sourceOnly": true,
+      "taxon": "Cercis canadensis 'JN2'",
+      "twoCurvedCollarRings": true,
+      "woodKeyFrames": [
+        1,
+        9,
+        18,
+        28,
+        37,
+        38,
+        48,
+        58,
+        70,
+        82,
+        90,
+        106,
+        119,
+        132,
+        135,
+        152,
+        161,
+        173,
+        192,
+        193,
+        226,
+        254,
+        282
+      ],
+      "woodPolygons": 93591,
+      "woodVertices": 99506
+    },
+    "nativeActualEvaluatedTopologyVerified": false,
+    "nativeExecuted": false,
+    "oldAerialAxisCount": 2095,
+    "rootGrade": [
+      {
+        "axis": "root/00",
+        "class": "primary",
+        "proximalTopRelativeToSoilM": 0.029270999133586884,
+        "terminalTopRelativeToSoilM": -0.08777562528848648,
+        "weldedSocket": true
+      },
+      {
+        "axis": "root/01",
+        "class": "primary",
+        "proximalTopRelativeToSoilM": 0.051019199192523956,
+        "terminalTopRelativeToSoilM": -0.06728915125131607,
+        "weldedSocket": true
+      },
+      {
+        "axis": "root/02",
+        "class": "primary",
+        "proximalTopRelativeToSoilM": 0.054149236530065536,
+        "terminalTopRelativeToSoilM": -0.08909627795219421,
+        "weldedSocket": true
+      },
+      {
+        "axis": "root/03",
+        "class": "primary",
+        "proximalTopRelativeToSoilM": 0.031123798340559006,
+        "terminalTopRelativeToSoilM": -0.10801135748624802,
+        "weldedSocket": true
+      },
+      {
+        "axis": "c1-buried-root/00/00",
+        "class": "lateral",
+        "proximalTopRelativeToSoilM": 0.006566481199115515,
+        "terminalTopRelativeToSoilM": -0.117082379758358,
+        "weldedSocket": true
+      },
+      {
+        "axis": "c2-buried-feeder/00",
+        "class": "feeder",
+        "proximalTopRelativeToSoilM": -0.036875221878290176,
+        "terminalTopRelativeToSoilM": -0.11544673889875412,
+        "weldedSocket": true
+      },
+      {
+        "axis": "c1-buried-root/00/01",
+        "class": "lateral",
+        "proximalTopRelativeToSoilM": -0.013062447309494019,
+        "terminalTopRelativeToSoilM": -0.1384003609418869,
+        "weldedSocket": true
+      },
+      {
+        "axis": "c1-buried-root/01/00",
+        "class": "lateral",
+        "proximalTopRelativeToSoilM": 0.009091291576623917,
+        "terminalTopRelativeToSoilM": -0.11569906771183014,
+        "weldedSocket": true
+      },
+      {
+        "axis": "c2-buried-feeder/01",
+        "class": "feeder",
+        "proximalTopRelativeToSoilM": -0.03929413855075836,
+        "terminalTopRelativeToSoilM": -0.1152130588889122,
+        "weldedSocket": true
+      },
+      {
+        "axis": "c1-buried-root/01/01",
+        "class": "lateral",
+        "proximalTopRelativeToSoilM": -0.015623667277395725,
+        "terminalTopRelativeToSoilM": -0.19812139868736267,
+        "weldedSocket": true
+      },
+      {
+        "axis": "c1-buried-root/02/00",
+        "class": "lateral",
+        "proximalTopRelativeToSoilM": 0.007705027237534523,
+        "terminalTopRelativeToSoilM": -0.1971733719110489,
+        "weldedSocket": true
+      },
+      {
+        "axis": "c2-buried-feeder/02",
+        "class": "feeder",
+        "proximalTopRelativeToSoilM": -0.0765046626329422,
+        "terminalTopRelativeToSoilM": -0.2052678018808365,
+        "weldedSocket": true
+      },
+      {
+        "axis": "c1-buried-root/02/01",
+        "class": "lateral",
+        "proximalTopRelativeToSoilM": -0.010289022698998451,
+        "terminalTopRelativeToSoilM": -0.18201413750648499,
+        "weldedSocket": true
+      },
+      {
+        "axis": "c1-buried-root/03/00",
+        "class": "lateral",
+        "proximalTopRelativeToSoilM": -0.0006260760128498077,
+        "terminalTopRelativeToSoilM": -0.16910065710544586,
+        "weldedSocket": true
+      },
+      {
+        "axis": "c2-buried-feeder/03",
+        "class": "feeder",
+        "proximalTopRelativeToSoilM": -0.06716208904981613,
+        "terminalTopRelativeToSoilM": -0.17601729929447174,
+        "weldedSocket": true
+      },
+      {
+        "axis": "c1-buried-root/03/01",
+        "class": "lateral",
+        "proximalTopRelativeToSoilM": -0.01238322164863348,
+        "terminalTopRelativeToSoilM": -0.14743949472904205,
+        "weldedSocket": true
+      },
+      {
+        "axis": "c1-buried-sinker",
+        "class": "sinker",
+        "proximalTopRelativeToSoilM": 0.003611986991018057,
+        "terminalTopRelativeToSoilM": -0.9094563126564026,
+        "weldedSocket": false
+      }
+    ],
+    "rootPlateCameraSourceWitness": {
+      "actualVisibleRootAndBaseWitnessVertices": 3039,
+      "aim": [
+        0.0,
+        0.0,
+        0.09472
+      ],
+      "cameraDistanceM": 4.376761757422869,
+      "eye": [
+        2.097205533076046,
+        -2.985851945396405,
+        2.511838241511376
+      ],
+      "lensMM": 39.0,
+      "rootMetrics": [
+        {
+          "axis": "root/00",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 0.6272367683205975,
+          "planarLengthM": 0.931432045332556,
+          "terminalTopRelativeGradeM": -0.08777562807807913,
+          "visibleLengthOutsideCollarM": 0.4301231466735274
+        },
+        {
+          "axis": "root/01",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 0.43346948153204984,
+          "planarLengthM": 0.5631747191015987,
+          "terminalTopRelativeGradeM": -0.06728914833167089,
+          "visibleLengthOutsideCollarM": 0.23828548422910734
+        },
+        {
+          "axis": "root/02",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 0.5214357379182909,
+          "planarLengthM": 0.6777123336432607,
+          "terminalTopRelativeGradeM": -0.08909627389692792,
+          "visibleLengthOutsideCollarM": 0.32658257273223806
+        },
+        {
+          "axis": "root/03",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 0.48846427368071926,
+          "planarLengthM": 0.6375757267864971,
+          "terminalTopRelativeGradeM": -0.10801135717086355,
+          "visibleLengthOutsideCollarM": 0.2918536998067601
+        },
+        {
+          "axis": "c1-buried-root/00/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.4217175869559011,
+          "planarLengthM": 0.47725482296581434,
+          "terminalTopRelativeGradeM": -0.11708237680077745,
+          "visibleLengthOutsideCollarM": 0.03256435991976813
+        },
+        {
+          "axis": "c2-buried-feeder/00",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.3631193086293374,
+          "terminalTopRelativeGradeM": -0.11544673617893751,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/00/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.2531267860050336,
+          "terminalTopRelativeGradeM": -0.1384003656749884,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/01/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.30824895068932157,
+          "planarLengthM": 0.5400993469681074,
+          "terminalTopRelativeGradeM": -0.11569906964085637,
+          "visibleLengthOutsideCollarM": 0.08536874054049541
+        },
+        {
+          "axis": "c2-buried-feeder/01",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.36394916852830184,
+          "terminalTopRelativeGradeM": -0.11521305944675365,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/01/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.3375559179328757,
+          "terminalTopRelativeGradeM": -0.19812139803579157,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/02/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.344393908572273,
+          "planarLengthM": 0.2821332962324398,
+          "terminalTopRelativeGradeM": -0.197173369909875,
+          "visibleLengthOutsideCollarM": 0.005275748087545504
+        },
+        {
+          "axis": "c2-buried-feeder/02",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.2433012537227564,
+          "terminalTopRelativeGradeM": -0.20526780317651439,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/02/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.4432176354625182,
+          "terminalTopRelativeGradeM": -0.18201413395333202,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/03/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.30815863694118395,
+          "terminalTopRelativeGradeM": -0.16910065228939414,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c2-buried-feeder/03",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.21704305973217153,
+          "terminalTopRelativeGradeM": -0.17601730575838936,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/03/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.3002931904590216,
+          "terminalTopRelativeGradeM": -0.14743949932620412,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-sinker",
+          "class": "sinker",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.17114524966569852,
+          "terminalTopRelativeGradeM": -0.9094563117386546,
+          "visibleLengthOutsideCollarM": 0.0
+        }
+      ],
+      "rootPlateVisibleNDC": [
+        0.18406176283186704,
+        0.9069656988156607,
+        0.3560692444511262,
+        0.6354771298602726
+      ]
+    },
+    "sourceOnly": true,
+    "species": "rising-sun-redbud",
+    "totalScaffoldAxes": 10,
+    "unweldedCandidateExceptionCount": 4,
+    "unweldedCandidateExceptions": [
+      [
+        "arm/00/06",
+        "near axial diverging leader"
+      ],
+      [
+        "arm/00/00/04",
+        "adjacent scaffold collar reservation"
+      ],
+      [
+        "arm/01/00/02",
+        "near axial diverging leader"
+      ],
+      [
+        "arm/03/00/01",
+        "adjacent scaffold collar reservation"
+      ]
+    ],
+    "woodPoseCount": 23
+  },
+  "limits": "Exact source deck interpolation and grade math only, not actual native evaluated instances, collision or image. Dry shrink and flatter ground geometry are source parameters; actual contact, shadow, bark, optical quality and native motion need independent proof. Same original organ sizes before detachment.",
+  "litterClockSettledStationCounts": {
+    "122": 0,
+    "151": 2,
+    "193": 0,
+    "226": 0,
+    "265": 0,
+    "275": 548,
+    "282": 3702,
+    "53": 0,
+    "620": 2717,
+    "65": 0,
+    "651": 1999,
+    "92": 0
+  },
+  "litterSamples": [
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0030006408029967734,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 151,
+      "group": "juvenile leaf",
+      "oldFurtherGrowthXYShift13FramesM": 0.010722410653642534,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.009083347006038812,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.022088685765782823,
+      "releaseFrame": 122.0,
+      "settledZScale": 0.26,
+      "stationIndex": 0
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0036409478949773304,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 151,
+      "group": "juvenile leaf",
+      "oldFurtherGrowthXYShift13FramesM": 0.01068296633067954,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.014558699941385774,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.018181085948800916,
+      "releaseFrame": 128.0,
+      "settledZScale": 0.26,
+      "stationIndex": 1
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003924713715275908,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.016860067174993925,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 7.443442398088488e-07,
+      "releaseFrame": 250.17229386125277,
+      "settledZScale": 0.26,
+      "stationIndex": 2995
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.00494356310854803,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.025520286686476,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 1.7144718875537768e-06,
+      "releaseFrame": 250.99889643120477,
+      "settledZScale": 0.26,
+      "stationIndex": 1194
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0034588774575246848,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.012900457751878192,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.002908207302599332,
+      "releaseFrame": 253.5207591230256,
+      "settledZScale": 0.26,
+      "stationIndex": 2748
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0035283226326972062,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.013490742642282887,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0015530007961059914,
+      "releaseFrame": 253.8277577753611,
+      "settledZScale": 0.26,
+      "stationIndex": 1003
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003994047981119768,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01744940718313155,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 252.9008329115204,
+      "settledZScale": 0.26,
+      "stationIndex": 615
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003256677527504503,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.011181759462464786,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 2.1469538918712066e-08,
+      "releaseFrame": 253.47496595908208,
+      "settledZScale": 0.26,
+      "stationIndex": 3061
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003592394823848483,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01403535615081012,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 251.7024773102717,
+      "settledZScale": 0.26,
+      "stationIndex": 1647
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004806812700489023,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02435790804672317,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0004984377337013926,
+      "releaseFrame": 252.28257775127915,
+      "settledZScale": 0.26,
+      "stationIndex": 54
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004225287795185354,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.019414946326333407,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.001501016150295005,
+      "releaseFrame": 253.42328026838612,
+      "settledZScale": 0.26,
+      "stationIndex": 1026
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0031718664089192515,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01046086318669296,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 253.74185732057023,
+      "settledZScale": 0.26,
+      "stationIndex": 3543
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003089336532766331,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 4.5904284121839294e-07,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.009759361935348045,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 8.678899345643717e-05,
+      "releaseFrame": 253.95362344409992,
+      "settledZScale": 0.26,
+      "stationIndex": 4252
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004909160285775234,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.025227862183289755,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 252.48221298298,
+      "settledZScale": 0.26,
+      "stationIndex": 624
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003021844393297189,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.00918567817092749,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 253.06031581020068,
+      "settledZScale": 0.26,
+      "stationIndex": 669
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004176187145889324,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.0189975907324343,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 2.0817335003117202e-07,
+      "releaseFrame": 251.84381553537665,
+      "settledZScale": 0.26,
+      "stationIndex": 903
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004718491706553957,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 3.440200203840493e-07,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02360717002067678,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.00018536100030529349,
+      "releaseFrame": 253.80614798626564,
+      "settledZScale": 0.26,
+      "stationIndex": 2366
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004634915959046616,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.022896785553947703,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 251.2743640736503,
+      "settledZScale": 0.26,
+      "stationIndex": 1788
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004598264008053738,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02258524430282923,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 253.6894233355416,
+      "settledZScale": 0.26,
+      "stationIndex": 1651
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004445794822599965,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.021289255816974106,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.002709230310931625,
+      "releaseFrame": 251.91830547471764,
+      "settledZScale": 0.26,
+      "stationIndex": 4448
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004037912997441209,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 2.1073424255447017e-07,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.017822257161470616,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.002863651405251177,
+      "releaseFrame": 250.25085765334126,
+      "settledZScale": 0.26,
+      "stationIndex": 4138
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0045150741045590125,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 2.3136212241236762e-06,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02187821350017522,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0020174313221412794,
+      "releaseFrame": 252.68622427361296,
+      "settledZScale": 0.26,
+      "stationIndex": 2796
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.00398861776155319,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.017403251266630365,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 1.1190877817438355e-05,
+      "releaseFrame": 252.1888928844894,
+      "settledZScale": 0.26,
+      "stationIndex": 93
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0037790515978629253,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.015621938757024485,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 1.1770106206864434e-06,
+      "releaseFrame": 252.3765928950996,
+      "settledZScale": 0.26,
+      "stationIndex": 1158
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004717803076489901,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.023601326129028148,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.00012165168599042835,
+      "releaseFrame": 252.17968903612672,
+      "settledZScale": 0.26,
+      "stationIndex": 1019
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004124614210098547,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 5.595004061386894e-06,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.018559164134058982,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 2.437418003158431e-05,
+      "releaseFrame": 251.22519175843763,
+      "settledZScale": 0.26,
+      "stationIndex": 2244
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0035138149283376035,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01336742687195874,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 4.859237301205676e-06,
+      "releaseFrame": 252.21408051783305,
+      "settledZScale": 0.26,
+      "stationIndex": 455
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004175992865974287,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01899593899698516,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 252.38918560190868,
+      "settledZScale": 0.26,
+      "stationIndex": 3895
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003915610208910795,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.016782687724957775,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 252.726061683488,
+      "settledZScale": 0.26,
+      "stationIndex": 2079
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004973116555818195,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.025771489428962402,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 252.52682776033387,
+      "settledZScale": 0.26,
+      "stationIndex": 1536
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.00400602622668815,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.017551220996798747,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 1.7361476730039646e-07,
+      "releaseFrame": 250.96893460298807,
+      "settledZScale": 0.26,
+      "stationIndex": 1443
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004438252743971197,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.021225148800097092,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 5.078491010130693e-06,
+      "releaseFrame": 250.8930211460845,
+      "settledZScale": 0.26,
+      "stationIndex": 517
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004910923625892256,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.025242851186677902,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0005257843168777696,
+      "releaseFrame": 252.2604798519587,
+      "settledZScale": 0.26,
+      "stationIndex": 2443
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0033603481271469136,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.012062957686015275,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 6.89454620695704e-07,
+      "releaseFrame": 250.95319687573314,
+      "settledZScale": 0.26,
+      "stationIndex": 1392
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.00371527974337885,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01507987756555309,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 3.234357701236122e-06,
+      "releaseFrame": 252.69516490547093,
+      "settledZScale": 0.26,
+      "stationIndex": 2433
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0038209217670623265,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.015977835507208195,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 253.01559762393669,
+      "settledZScale": 0.26,
+      "stationIndex": 3592
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004613753552834707,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02271690620992073,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 252.06357032582608,
+      "settledZScale": 0.26,
+      "stationIndex": 671
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003947305213653319,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 275,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01705209448548831,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 253.5238799444333,
+      "settledZScale": 0.26,
+      "stationIndex": 3521
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0048912008152950884,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02507501013435294,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 1.65103071895962e-05,
+      "releaseFrame": 259.91081346501863,
+      "settledZScale": 0.26,
+      "stationIndex": 850
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0032220463546199264,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.010887394083950452,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 258.05961615634794,
+      "settledZScale": 0.26,
+      "stationIndex": 45
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003807218717425785,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.015861064866417057,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 4.3446900867889594e-05,
+      "releaseFrame": 258.00758596269543,
+      "settledZScale": 0.26,
+      "stationIndex": 2148
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004224205557791917,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.019405748352168076,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 257.4772856551517,
+      "settledZScale": 0.26,
+      "stationIndex": 1151
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003954973834061605,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "age-fill leaf",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01711727790568989,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 263.0,
+      "settledZScale": 0.26,
+      "stationIndex": 487
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004938993322657135,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02548144278861053,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 257.3375941798271,
+      "settledZScale": 0.26,
+      "stationIndex": 2020
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004320170345770969,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02022144825043712,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 259.3395601956285,
+      "settledZScale": 0.26,
+      "stationIndex": 4376
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0037460054037440488,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "age-fill leaf",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.015341045683276041,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 265.0,
+      "settledZScale": 0.26,
+      "stationIndex": 1046
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004349606193219092,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "age-fill leaf",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.020471677708807253,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 3.3927558590788143e-06,
+      "releaseFrame": 261.0,
+      "settledZScale": 0.26,
+      "stationIndex": 879
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003115324921586747,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.00998026192728615,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 6.30948045809987e-07,
+      "releaseFrame": 257.300379483204,
+      "settledZScale": 0.26,
+      "stationIndex": 4570
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0047030728218983,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.023476118758073393,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 250.35373784919855,
+      "settledZScale": 0.26,
+      "stationIndex": 3409
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.00416513867650699,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01890367809605074,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 260.3806507021517,
+      "settledZScale": 0.26,
+      "stationIndex": 539
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004631962171533005,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "age-fill leaf",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.022871679108817752,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 263.0,
+      "settledZScale": 0.26,
+      "stationIndex": 337
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003592625708707612,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "age-fill leaf",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.014037318441328816,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 261.0,
+      "settledZScale": 0.26,
+      "stationIndex": 390
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0048870572826112055,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02503998641652893,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 258.937515880632,
+      "settledZScale": 0.26,
+      "stationIndex": 2478
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004182171428738462,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "age-fill leaf",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.019048456934722076,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 265.0,
+      "settledZScale": 0.26,
+      "stationIndex": 1295
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003349901757041727,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "age-fill leaf",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.011974165482961197,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 265.0,
+      "settledZScale": 0.26,
+      "stationIndex": 1415
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004561521012743641,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "age-fill leaf",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.022272928518178896,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 5.551115123125783e-17,
+      "releaseFrame": 263.0,
+      "settledZScale": 0.26,
+      "stationIndex": 1342
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0031515764782535207,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.010288399917987835,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 256.7902965202484,
+      "settledZScale": 0.26,
+      "stationIndex": 2971
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004561639298034135,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "age-fill leaf",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02227393381231687,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 265.0,
+      "settledZScale": 0.26,
+      "stationIndex": 761
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004357947927264005,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02054255741362359,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 258.5495095516233,
+      "settledZScale": 0.26,
+      "stationIndex": 4109
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004286557410666039,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.019935738448490302,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0012265621585750691,
+      "releaseFrame": 253.56248386100367,
+      "settledZScale": 0.26,
+      "stationIndex": 2488
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004968909670731898,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.025735732618788813,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 260.60983271296953,
+      "settledZScale": 0.26,
+      "stationIndex": 897
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004262085234595869,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "age-fill leaf",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.019727723915076045,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 265.0,
+      "settledZScale": 0.26,
+      "stationIndex": 437
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004269813636277948,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.019793416364250943,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 259.62956641574897,
+      "settledZScale": 0.26,
+      "stationIndex": 2930
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0039039518081742885,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.016683590809437394,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0019795308201682616,
+      "releaseFrame": 252.26800798398392,
+      "settledZScale": 0.26,
+      "stationIndex": 4377
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004741152900423014,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "age-fill leaf",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.023799799406669174,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 265.0,
+      "settledZScale": 0.26,
+      "stationIndex": 902
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003488374193725736,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.013151181767392852,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 255.36063544200672,
+      "settledZScale": 0.26,
+      "stationIndex": 1629
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004342857981598457,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "age-fill leaf",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02041429265247685,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 263.0,
+      "settledZScale": 0.26,
+      "stationIndex": 514
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004034365656272826,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01779210784067567,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 4.440892098500626e-16,
+      "releaseFrame": 256.4816526489229,
+      "settledZScale": 0.26,
+      "stationIndex": 1578
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0037922032361852945,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "age-fill leaf",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01573372723627164,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 263.0,
+      "settledZScale": 0.26,
+      "stationIndex": 991
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0045141120417318895,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02186994937019005,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 256.8679772489489,
+      "settledZScale": 0.26,
+      "stationIndex": 1447
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0037540849778393507,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.015409723139941394,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 252.54076351568952,
+      "settledZScale": 0.26,
+      "stationIndex": 3392
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0034854615615273928,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.013126423279081487,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 255.41975827909087,
+      "settledZScale": 0.26,
+      "stationIndex": 3421
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0040458707493718216,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.017889901452060195,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 253.339737624206,
+      "settledZScale": 0.26,
+      "stationIndex": 3378
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003277971115138308,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 282,
+      "group": "young heart",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01136275440042985,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 256.741844165606,
+      "settledZScale": 0.26,
+      "stationIndex": 1626
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003934934966472778,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.016946946479669454,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 596.8795190608552,
+      "settledZScale": 0.26,
+      "stationIndex": 1093
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004759860856296647,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.023958817342619485,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 589.9869054399462,
+      "settledZScale": 0.26,
+      "stationIndex": 872
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004458428713098744,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.021396643938481997,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 590.0463635357007,
+      "settledZScale": 0.26,
+      "stationIndex": 323
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0033669638212620485,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 3",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.012119192645098902,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 570.0549375311571,
+      "settledZScale": 0.26,
+      "stationIndex": 196
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004285282561069168,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.019924901889692193,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 594.1527132050132,
+      "settledZScale": 0.26,
+      "stationIndex": 1613
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0034513152983389715,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 1",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.012836179805326399,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 550.7928045647192,
+      "settledZScale": 0.26,
+      "stationIndex": 2315
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004283011995227227,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 3",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01990560168532662,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 596.3481537036391,
+      "settledZScale": 0.26,
+      "stationIndex": 193
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003400848653326998,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.012407213460153636,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 596.6313574407604,
+      "settledZScale": 0.26,
+      "stationIndex": 1374
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0048550011843725965,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.024767510191709363,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 588.1737788954538,
+      "settledZScale": 0.26,
+      "stationIndex": 2321
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0033888577520470205,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 1",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.012305290103790605,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 590.6378961567881,
+      "settledZScale": 0.26,
+      "stationIndex": 1634
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004870045192922583,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.024895383976120986,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 564.7153733821773,
+      "settledZScale": 0.26,
+      "stationIndex": 847
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003281835446130796,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 1",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.011395599470432827,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 568.3934332630892,
+      "settledZScale": 0.26,
+      "stationIndex": 188
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004783893699022539,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.024163095433713474,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 584.1292966265407,
+      "settledZScale": 0.26,
+      "stationIndex": 2435
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0035599088802784023,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.013759225662407946,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 572.2632678095387,
+      "settledZScale": 0.26,
+      "stationIndex": 969
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004271820702791588,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 3",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.0198104768400451,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 587.1549919837837,
+      "settledZScale": 0.26,
+      "stationIndex": 592
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003320232813332224,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 3",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.011721978880425393,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 598.564685681988,
+      "settledZScale": 0.26,
+      "stationIndex": 335
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004627260858915681,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02283171744111633,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 555.9907408032283,
+      "settledZScale": 0.26,
+      "stationIndex": 520
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003493670630558939,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.013196200862829025,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 569.8987666035256,
+      "settledZScale": 0.26,
+      "stationIndex": 1455
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003314286580712646,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 3",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.011671435747234025,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 594.9893710489547,
+      "settledZScale": 0.26,
+      "stationIndex": 146
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004747851880886084,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 3",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.023856738475313215,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 564.7666271929132,
+      "settledZScale": 0.26,
+      "stationIndex": 694
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004370297815624779,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02064753212237346,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 596.3085518839919,
+      "settledZScale": 0.26,
+      "stationIndex": 363
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0042771775903927,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01985601074104988,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 593.1919031116288,
+      "settledZScale": 0.26,
+      "stationIndex": 219
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003312756353250481,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.011658428934589233,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 589.4510577513446,
+      "settledZScale": 0.26,
+      "stationIndex": 1396
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004932273867429018,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02542432820554371,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 602.1738438797951,
+      "settledZScale": 0.26,
+      "stationIndex": 2105
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003917311670865533,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01679714907083662,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 600.2974188899419,
+      "settledZScale": 0.26,
+      "stationIndex": 1978
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003774320183440441,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 3",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.015581721653723377,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 583.620713891515,
+      "settledZScale": 0.26,
+      "stationIndex": 545
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004782261101451963,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.024149219500938936,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 551.3896545882756,
+      "settledZScale": 0.26,
+      "stationIndex": 446
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004493245320931661,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 3",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.021692584756297446,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 589.1802751767092,
+      "settledZScale": 0.26,
+      "stationIndex": 612
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004028851834153517,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 3",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01774524081010148,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 598.3357366910165,
+      "settledZScale": 0.26,
+      "stationIndex": 76
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003585959956836981,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.013980659982338706,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 568.7108208067422,
+      "settledZScale": 0.26,
+      "stationIndex": 2650
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0048741305787129985,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.024930111598598204,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 581.7895617240332,
+      "settledZScale": 0.26,
+      "stationIndex": 1847
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003004921727313447,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 1",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.009041834581131945,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 554.6228298966596,
+      "settledZScale": 0.26,
+      "stationIndex": 1185
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004878927715682475,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02497088537755475,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 556.3930399027523,
+      "settledZScale": 0.26,
+      "stationIndex": 2450
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0038526237043351452,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.016247299733169573,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 582.1892686577531,
+      "settledZScale": 0.26,
+      "stationIndex": 1005
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003293896135131053,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 3",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.011498116963630088,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 576.6481919303249,
+      "settledZScale": 0.26,
+      "stationIndex": 83
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0037067122619817315,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 620,
+      "group": "adult leaf 1",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.015007054255569334,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 599.6361958628338,
+      "settledZScale": 0.26,
+      "stationIndex": 1039
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003907602697144571,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.016714623901023642,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 616.3801617686556,
+      "settledZScale": 0.26,
+      "stationIndex": 1547
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004371935602852933,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.020661452631114137,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 616.3382129037936,
+      "settledZScale": 0.26,
+      "stationIndex": 718
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0034435656391983236,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.012770308008586294,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 553.2758871349093,
+      "settledZScale": 0.26,
+      "stationIndex": 1725
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0033678783059487936,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01212696519158956,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 589.4437953342484,
+      "settledZScale": 0.26,
+      "stationIndex": 1035
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004405290699035608,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.020944971343395676,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 575.7987446460342,
+      "settledZScale": 0.26,
+      "stationIndex": 553
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0041415283981611865,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.0187029921501273,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 609.7081269235887,
+      "settledZScale": 0.26,
+      "stationIndex": 1589
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004883711452309131,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 1",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02501154717212053,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 613.465627634077,
+      "settledZScale": 0.26,
+      "stationIndex": 696
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0030138154623685267,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.009117431157114242,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 587.8940175056152,
+      "settledZScale": 0.26,
+      "stationIndex": 2225
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003749271494610174,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.015368808068462978,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 594.6858027619809,
+      "settledZScale": 0.26,
+      "stationIndex": 1650
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004967985794296323,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 1",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02572787943884485,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 605.5579512531579,
+      "settledZScale": 0.26,
+      "stationIndex": 1284
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004504763619103744,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02179049089473463,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 609.1742435957526,
+      "settledZScale": 0.26,
+      "stationIndex": 2630
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0031003046146848897,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.00985258930282067,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 562.7652858837976,
+      "settledZScale": 0.26,
+      "stationIndex": 788
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003409244388509411,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 1",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.012478575349369556,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 608.683427893482,
+      "settledZScale": 0.26,
+      "stationIndex": 757
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0048611870515579,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 1",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.024820090258054366,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 590.9294872360001,
+      "settledZScale": 0.26,
+      "stationIndex": 1870
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003475587183771764,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.013042490115792997,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 602.5042054212744,
+      "settledZScale": 0.26,
+      "stationIndex": 1201
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003226418809447198,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 3",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.0109245602843711,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 571.7608705223447,
+      "settledZScale": 0.26,
+      "stationIndex": 791
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004846040957947226,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 3",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02469134824887253,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 560.9282594496764,
+      "settledZScale": 0.26,
+      "stationIndex": 594
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0033654082101280403,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.012105970710921555,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 605.0002123928409,
+      "settledZScale": 0.26,
+      "stationIndex": 1362
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004229913161485696,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.019454261620008777,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 555.5057237422634,
+      "settledZScale": 0.26,
+      "stationIndex": 1635
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003389852193962461,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.012313741828253049,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 614.8777797011721,
+      "settledZScale": 0.26,
+      "stationIndex": 1055
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0035454557732489678,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 1",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.013636373274137754,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 563.6939808501993,
+      "settledZScale": 0.26,
+      "stationIndex": 741
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003666911607796967,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.014668749156615904,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 616.7998437952425,
+      "settledZScale": 0.26,
+      "stationIndex": 1353
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0031515839846451513,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.010288463956159016,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 613.3213368086938,
+      "settledZScale": 0.26,
+      "stationIndex": 774
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004984512584562329,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.025868356544879262,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 572.9016336297622,
+      "settledZScale": 0.26,
+      "stationIndex": 1373
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003041328901479942,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.00935129595501685,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 580.7494086366132,
+      "settledZScale": 0.26,
+      "stationIndex": 2270
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0036014943764929273,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.014112703056244957,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 613.2809235583461,
+      "settledZScale": 0.26,
+      "stationIndex": 2442
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004891636777929205,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.025078912739277075,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 609.599090761699,
+      "settledZScale": 0.26,
+      "stationIndex": 184
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0037309333592095446,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.015212933139183168,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 574.5358553877046,
+      "settledZScale": 0.26,
+      "stationIndex": 959
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.003479782017109501,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 3",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.013078146333618,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 585.5507028441586,
+      "settledZScale": 0.26,
+      "stationIndex": 227
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0036392539977184836,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 1",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.014433659013574763,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 561.7258476385324,
+      "settledZScale": 0.26,
+      "stationIndex": 1480
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0038407918232722903,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 3",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.016146730522478843,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 548.4262933928429,
+      "settledZScale": 0.26,
+      "stationIndex": 296
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.0038508487197044354,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01623221389741126,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 591.878762237209,
+      "settledZScale": 0.26,
+      "stationIndex": 213
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004166354848534087,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.01891401549007344,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 587.493782577372,
+      "settledZScale": 0.26,
+      "stationIndex": 1312
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004110554574634674,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 2",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.0184397141714958,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 589.3463349757644,
+      "settledZScale": 0.26,
+      "stationIndex": 2135
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004904457925641143,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 1",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.02518789234912068,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 568.9893702257815,
+      "settledZScale": 0.26,
+      "stationIndex": 666
+    },
+    {
+      "correctedFrozenBaseHeightAboveGradeM": 0.004033280699347597,
+      "correctedFurtherXYShiftM": 0.0,
+      "dryXYScaleRange": [
+        0.78,
+        0.86
+      ],
+      "frame": 651,
+      "group": "adult leaf 0",
+      "oldFurtherGrowthXYShift13FramesM": 0.0,
+      "oldPetioleHeightAboveActualFinalGradeM": 0.017782885453598532,
+      "oldSettledSourcePointFollowingGrowthXYDistanceM": 0.0,
+      "releaseFrame": 592.1671842102812,
+      "settledZScale": 0.26,
+      "stationIndex": 663
+    }
+  ],
+  "nativeExecuted": false,
+  "newRestingBaseLiftM": [
+    0.0030006408029967734,
+    0.004984512584562329
+  ],
+  "oldMaxSettledXYDistanceFromReleaseM": 0.022088685765782823,
+  "oldPetioleHeightRangeM": [
+    0.009041834581131945,
+    0.025868356544879262
+  ],
+  "oldRootPlateCameraAndSourceWitnessExact": true,
+  "originalUnprovenThreshold": "The first source-only proof did not demonstrate >1cm sampled lateral drift; exact failure preserved. Report the actual measured displacement, never waive its magnitude.",
+  "parentSourceManifestSHA256": "a17bbb47da5ad327e7e3a9c2565af836e351f105bdde558a22f817abdfe7603b",
+  "primaryCollarRingMetrics": [
+    {
+      "axis": "arm/00",
+      "newFirstRingMeanRadiusM": 0.09335717078046996,
+      "oldFirstRingMeanRadiusM": 0.1011250628221073,
+      "reductionPercent": 7.681470670927659,
+      "tipRingCenterDifferenceM": 4.995779578414182e-07
+    },
+    {
+      "axis": "arm/01",
+      "newFirstRingMeanRadiusM": 0.08671744217410128,
+      "oldFirstRingMeanRadiusM": 0.09393287822247459,
+      "reductionPercent": 7.681480845592715,
+      "tipRingCenterDifferenceM": 2.1782518779008062e-07
+    },
+    {
+      "axis": "arm/02",
+      "newFirstRingMeanRadiusM": 0.07629274326542113,
+      "oldFirstRingMeanRadiusM": 0.08264078962216702,
+      "reductionPercent": 7.681492862990669,
+      "tipRingCenterDifferenceM": 3.6024549087909755e-07
+    },
+    {
+      "axis": "arm/03",
+      "newFirstRingMeanRadiusM": 0.08636601161404643,
+      "oldFirstRingMeanRadiusM": 0.09355222463147393,
+      "reductionPercent": 7.681498805331277,
+      "tipRingCenterDifferenceM": 2.6100859546267133e-07
+    },
+    {
+      "axis": "arm/04",
+      "newFirstRingMeanRadiusM": 0.04036984105580141,
+      "oldFirstRingMeanRadiusM": 0.04372886571712055,
+      "reductionPercent": 7.681481342435159,
+      "tipRingCenterDifferenceM": 1.358978987035089e-07
+    },
+    {
+      "axis": "arm/05",
+      "newFirstRingMeanRadiusM": 0.03920266734226673,
+      "oldFirstRingMeanRadiusM": 0.04246457283053585,
+      "reductionPercent": 7.681474864439264,
+      "tipRingCenterDifferenceM": 6.524863331601765e-08
+    },
+    {
+      "axis": "arm/06",
+      "newFirstRingMeanRadiusM": 0.045635127866336236,
+      "oldFirstRingMeanRadiusM": 0.04943226037828122,
+      "reductionPercent": 7.681486711081709,
+      "tipRingCenterDifferenceM": 3.4695995293244954e-08
+    },
+    {
+      "axis": "arm/07",
+      "newFirstRingMeanRadiusM": 0.03795644989038361,
+      "oldFirstRingMeanRadiusM": 0.04111464492599746,
+      "reductionPercent": 7.681435754335963,
+      "tipRingCenterDifferenceM": 9.621494679251118e-08
+    },
+    {
+      "axis": "arm/08",
+      "newFirstRingMeanRadiusM": 0.03652958701840041,
+      "oldFirstRingMeanRadiusM": 0.03956906942818721,
+      "reductionPercent": 7.681460427830067,
+      "tipRingCenterDifferenceM": 6.240590678827698e-08
+    },
+    {
+      "axis": "arm/09",
+      "newFirstRingMeanRadiusM": 0.02582701164898381,
+      "oldFirstRingMeanRadiusM": 0.02797597273028173,
+      "reductionPercent": 7.681452587962534,
+      "tipRingCenterDifferenceM": 1.0052067381301476e-07
+    }
+  ],
+  "schema": "Redbud C3 source-only physical seats and collar shape",
+  "sourceOnly": true,
+  "unchangedRootAndStemParts": 18
+}
