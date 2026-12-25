@@ -1,0 +1,95 @@
+{
+  "scope": "Independent pure read-only actual stored native Blender Text SDNA extraction and semantic numeric comparison from local original author output. No stock native reopen, no guard-success claim, no binary transfer or remote verification claim. Previous post-author exact cross-runtime digest failure remains.",
+  "source_master_sha256": "5b86ec4b292e51ab7af7f14e534107f0698183d7e742a1d3a19a514dc5d73359",
+  "source_author_receipt_sha256": "3d4f590d7d457f9abf964396e6b2da9fe02e1f040fa98cf0735c91c0764b98c0",
+  "raw_decoded_scan_bytes": 118866573,
+  "actual_native_ledger_canonical_sha256": "1575df2749e958bf2dc84999c90d06befe2e32177224c036b4d8c063f4721644",
+  "pure_exact_previous_native_ledger_expected_sha256": "2bd4857a528eb30819c54c6033de387b42cb5a2078d6bd1a089dfd4cca6ca978",
+  "extracted_actual_native_text_lines": 5477,
+  "actual_source_node_count": 44,
+  "actual_omitted_nodes": 3,
+  "actual_legacy_site_count": 18,
+  "discrete_and_numeric_values": {
+    "float_count": 1650,
+    "float_values_with_nonzero_difference": 43,
+    "maximum_absolute_float_difference": 2.220446049250313e-16,
+    "exact_discrete_scalar_count": 1599,
+    "changed_discrete_values": 0
+  },
+  "largest_numeric_differences": [
+    {
+      "path": "ledger.active_nodes[9].actual_side_direction[0]",
+      "difference": 2.220446049250313e-16,
+      "pure": -0.9995037438493541,
+      "actual_native": -0.9995037438493539
+    },
+    {
+      "path": "ledger.active_nodes[8].actual_side_direction[1]",
+      "difference": 2.220446049250313e-16,
+      "pure": 0.5556431364199178,
+      "actual_native": 0.5556431364199176
+    },
+    {
+      "path": "ledger.active_nodes[8].actual_radial_direction[1]",
+      "difference": 2.220446049250313e-16,
+      "pure": -0.8249943654848932,
+      "actual_native": -0.824994365484893
+    },
+    {
+      "path": "ledger.active_nodes[6].actual_side_direction[0]",
+      "difference": 2.220446049250313e-16,
+      "pure": 0.9791779468651752,
+      "actual_native": 0.979177946865175
+    },
+    {
+      "path": "ledger.active_nodes[42].actual_side_direction[0]",
+      "difference": 2.220446049250313e-16,
+      "pure": -0.9899854061642114,
+      "actual_native": -0.9899854061642116
+    },
+    {
+      "path": "ledger.active_nodes[41].actual_side_direction[0]",
+      "difference": 2.220446049250313e-16,
+      "pure": 0.7503967010234243,
+      "actual_native": 0.750396701023424
+    },
+    {
+      "path": "ledger.active_nodes[37].actual_side_direction[1]",
+      "difference": 2.220446049250313e-16,
+      "pure": 0.9447023915103633,
+      "actual_native": 0.9447023915103635
+    },
+    {
+      "path": "ledger.active_nodes[37].actual_radial_direction[0]",
+      "difference": 2.220446049250313e-16,
+      "pure": 0.9521517420783343,
+      "actual_native": 0.9521517420783345
+    },
+    {
+      "path": "ledger.active_nodes[11].actual_radial_direction[0]",
+      "difference": 2.220446049250313e-16,
+      "pure": 0.9882916431303043,
+      "actual_native": 0.988291643130304
+    },
+    {
+      "path": "ledger.active_nodes[8].actual_side_direction[0]",
+      "difference": 1.1102230246251565e-16,
+      "pure": 0.8309474977842608,
+      "actual_native": 0.8309474977842607
+    },
+    {
+      "path": "ledger.active_nodes[8].actual_radial_direction[0]",
+      "difference": 1.1102230246251565e-16,
+      "pure": 0.5552213672519364,
+      "actual_native": 0.5552213672519365
+    },
+    {
+      "path": "ledger.active_nodes[7].actual_radial_direction[1]",
+      "difference": 1.1102230246251565e-16,
+      "pure": 0.6917628503042852,
+      "actual_native": 0.6917628503042853
+    }
+  ],
+  "original_untouched": true,
+  "native_launch": false
+}

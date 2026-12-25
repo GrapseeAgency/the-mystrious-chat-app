@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Rainbow Eucalyptus E6 exact additive local bark/crest author + independent
+# reopen. No render, source overwrite, opaque transfer, retry or cap change.
+set -euo pipefail
+umask 077
+base=/workspace/shared/rare-trees-dec25
+test -n "${RARE_NATIVE_SLOT:-}" || exit 29
+[ "$#" = 0 ] || exit 30
+here="$(cd "$(dirname "$0")" && pwd)"
+master="$base/rainbow-eucalyptus/native-author-e5-neutral/Rainbow-Eucalyptus-Native-E5.blend"
+old="$base/rainbow-eucalyptus/native-reopen-clean-e5/reopen-clean.json"
+orig="$base/rainbow-eucalyptus/native-author-guarded-e5/Rainbow-Eucalyptus-Native-E5.blend"
+metadata="$base/rainbow-eucalyptus/native-author-e5-neutral/metadata-only.json"
+hold="$base/rainbow-eucalyptus/native-structural-scout-e5/matched-bark-root-f261"
+cache="$base/rainbow-eucalyptus/e5-pure-expectations/source-expectations.json";csha=c5bf44ec968d6eda1025ce8beecaa9335754597ed9cc00e2e084c50a6b089c49
+g="$base/no_network_native_exec.py";source="$here/e6_author.py";surface="$here/e6_surface.py";mat="$here/e6_material.py";pure="$here/e6-pure-expected.json";p_sha=e71dc2d276a36a4ddebf4b046f4e148520d2cebd1d4ba07de84ec9edc0bd6b57
+for f in "$master" "$old" "$orig" "$metadata" "$hold/native-exposures.jsonl" "$hold/matched-bark-root-f261-f0261.png" "$cache" "${cache%/*}/phase-primary.raw" "${cache%/*}/phase-neighbor.raw" "$g" "$source" "$surface" "$mat" "$pure" /usr/bin/blender;do test -f "$f"&&test ! -L "$f";done
+printf '%s %s\n' \
+ 0c6daa5bc3f60a8eff2957e05973f47450bc8a6f7a797afb308f475381e63f7e "$master" \
+ 927aa80e220e41436c8d9836c9ba1ffa8679e3a51a3eed53adc381552866d83d "$old" \
+ 6cac4bac6511f3d9cc649094a035e7cc9c6ebf4fec48e8dd331d06ec76985146 "$orig" \
+ e8eac4ea7abd2da6a7fbca6bf583d1845312cfd8112f4981a20c5ece31b6717f "$metadata" \
+ 2a1d246c8d2c0c68a650344f8b8f8db00ab372a2b0230427a86d6338af4f4f08 "$hold/native-exposures.jsonl" \
+ 14aa5c54b5079082fbcc402696c0c315b50f3188db269f95541b5db78191dd1a "$hold/matched-bark-root-f261-f0261.png" \
+ "$csha" "$cache" \
+ 34e7a24df9dcea06f5cd0b06d3796ba956dfd66f08a467de453b73468fad69ef "${cache%/*}/phase-primary.raw" \
+ 9e84c378a64885e67ce93522f3b644759ebae15e165df3489739b6dcabae64ae "${cache%/*}/phase-neighbor.raw" \
+ 38a32aebad48767218a133aafd859b96cdc347146a5b20219614880c48000e02 "$g" \
+ 30f2131b07a149d0087f443e874513f29a63aee7cd35913701268aaa8be281d7 "$source" \
+ 1c0a71dde01eb9a5883c18f928455b4354173fdfafe3550b7369ebe3e41c5675 "$surface" \
+ b3d45030e79f04ecec57a241835e026b5f99fdb8797db7e095d2ef6bff6aae5d "$mat" \
+ "$p_sha" "$pure" \
+ 0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4 /usr/bin/blender | sha256sum -c -
+test "$(df -B1 --output=avail "$base"|tail -1)" -gt 2000000000
+w="$base/rainbow-eucalyptus/native-author-guarded-e6";test ! -e "$w"&&test ! -L "$w"
+mkdir -m700 "$w";mkdir -m700 "$w"/{home,tmp,config,cache}
+out="$w/Rainbow-Eucalyptus-Native-E6.blend"
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B "$surface" "$cache" >"$w/pure-source-audit.json"
+printf '%s %s\n' "$p_sha" "$w/pure-source-audit.json"|sha256sum -c -
+cmp "$pure" "$w/pure-source-audit.json"
+runner(){
+ [ "$(awk '/MemAvailable:/{print $2}' /proc/meminfo)" -ge 4900000 ] || return 86
+ lim=$1;shift
+ /usr/bin/timeout --kill-after=9s "$lim" /usr/bin/nice -n8 /usr/bin/env -i PATH=/usr/bin:/bin LANG=C.UTF-8 HOME="$w/home" TMPDIR="$w/tmp" BLENDER_USER_CONFIG="$w/config" XDG_CACHE_HOME="$w/cache" OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 SDL_AUDIODRIVER=dummy /usr/bin/python3 "$g" /usr/bin/blender --disable-autoexec --factory-startup "$@"
+}
+(
+ flock -w 260 9
+ date -u '+Eucalyptus E6 exact additive local cortex author-only %FT%TZ'
+ runner 120s --background "$master" --threads 2 --python-exit-code 17 -P "$source" -- author "$old" "$cache" "$pure" "$p_sha" "$out" "$w/author-proof.json"
+) 9>/tmp/anuxeve-native.lock >"$w/author.log" 2>&1
+test -s "$out"&&test -s "$w/author-proof.json"
+! grep -qEi 'Error in PyDriver|BPY_driver_exec: restricted|Traceback|Out of memory' "$w/author.log"||exit 87
+(
+ flock -w 260 9
+ date -u '+Eucalyptus E6 exact independent native reopen %FT%TZ'
+ runner 75s --background "$out" --threads 2 --python-exit-code 17 -P "$source" -- verify "$old" "$cache" "$pure" "$p_sha" "$w/native-reopen.json"
+) 9>/tmp/anuxeve-native.lock >"$w/reopen.log" 2>&1
+test -s "$w/native-reopen.json"
+! grep -qEi 'Error in PyDriver|BPY_driver_exec: restricted|Traceback|Out of memory' "$w/reopen.log"||exit 87
+python3 -B - "$w/author-proof.json" "$w/native-reopen.json" "$out" <<'PY'
+import json,sys,hashlib
+from pathlib import Path
+a,b=[json.loads(Path(p).read_bytes())for p in sys.argv[1:3]]
+with Path(sys.argv[3]).open('rb')as f:h=hashlib.file_digest(f,'sha256').hexdigest()
+assert a['native_sha256']==b['native_sha256']==h and b['independent_reopen']
+assert {k:v for k,v in b.items()if k not in ('independent_reopen','actual_root_peel_lifecycle_observations')}==a
+assert len(b['actual_root_peel_lifecycle_observations'])==9
+PY
+printf '%s %s\n' 0c6daa5bc3f60a8eff2957e05973f47450bc8a6f7a797afb308f475381e63f7e "$master"|sha256sum -c -
+sha256sum "$out" "$w/pure-source-audit.json" "$w/author-proof.json" "$w/native-reopen.json" >"$w/EXACT_OUTPUTS.sha256"
+cat "$w/EXACT_OUTPUTS.sha256"

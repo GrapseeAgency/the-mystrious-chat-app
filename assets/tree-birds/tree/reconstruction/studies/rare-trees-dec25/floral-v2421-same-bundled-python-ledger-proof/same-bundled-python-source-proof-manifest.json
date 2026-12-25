@@ -1,0 +1,20 @@
+{
+  "scope": "Exact actual source-only independent bundled Python calculation, calibrated to actual Cam native ledger first; Rhodo pure future expected ledger, NOT actual native Rhodo authored result. No bpy/Blender or opaque transfer.",
+  "files": [
+    {
+      "file": "calculate_same_runtime_ledger.py",
+      "bytes": 7433,
+      "sha256": "4478c2da259a90d9b24208de668cf6c25563c09db07d31693ec36bcad2c08391"
+    },
+    {
+      "file": "same-runtime-readable-proof/rhododendron-expected-same-runtime-pure-ledger-canonical.json",
+      "bytes": 129967,
+      "sha256": "c720abcfb011ac25169bcfa422b9ebbc33a29e6a1c8db27724ed6a1c7766abda"
+    },
+    {
+      "file": "same-runtime-readable-proof/same-runtime-cam-calibrated-rhodo-ledger-proof.json",
+      "bytes": 4930,
+      "sha256": "2c5135501d433117abb5bae517d415283b8e89ba3cafe238b24332d7197bbb1c"
+    }
+  ]
+}

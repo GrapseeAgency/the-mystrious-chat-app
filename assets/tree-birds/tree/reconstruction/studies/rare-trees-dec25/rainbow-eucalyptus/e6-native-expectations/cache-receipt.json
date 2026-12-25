@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "bytes": 9437184,
+      "name": "phase-neighbor.raw",
+      "sha256": "7a835f77563e0679490bf6b07b02d706cf60a42fdbc5cdc1d80bc47cae79fc54"
+    },
+    {
+      "bytes": 9437184,
+      "name": "phase-primary.raw",
+      "sha256": "1bdca16ed96f4ad26803cf75f308909eceedb41dba5cc7206169ea1774efd1ab"
+    },
+    {
+      "bytes": 519552,
+      "name": "rind-curls.f32",
+      "sha256": "14e954ce0c246cf95ad47370c963d5c732a654073a1a3e441447365f85535a92"
+    },
+    {
+      "bytes": 274956,
+      "name": "root-full.f32",
+      "sha256": "48f7fc170bd38336186fbcf0f5d1dc3ad2ea121da828782703f690280695c37c"
+    }
+  ],
+  "scope": "Exact root-local E6 source cache, no native scene or transfer.",
+  "source_E5_cache_sha256": "c5bf44ec968d6eda1025ce8beecaa9335754597ed9cc00e2e084c50a6b089c49",
+  "source_E6_pure_proof_sha256": "e71dc2d276a36a4ddebf4b046f4e148520d2cebd1d4ba07de84ec9edc0bd6b57"
+}

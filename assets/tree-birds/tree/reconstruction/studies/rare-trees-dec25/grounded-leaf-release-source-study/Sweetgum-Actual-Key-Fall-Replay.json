@@ -1,0 +1,278 @@
+{
+  "actual_f585_native_clock": 2.8310000896453857,
+  "actual_f585_native_visible_leaf": 45625,
+  "actual_mature_native_attached_f506": 48985,
+  "adult_original_attached_rows": 48985,
+  "extract": {
+    "duplicate_byte_identical_payloads": 2,
+    "full_decoded_sha256": "877039db511df39060609f16c9ed0358e2e29d6f011c6bea67254a9980070038",
+    "independent_native_readback_sha256": "8c791f14b3be0df81edb5071c06dcb347a0417aba35ed21e97db8c1c92cdd6d0",
+    "native_key_payloads": 20,
+    "same_sized_DATA_candidates": 23
+  },
+  "field_hashes": {
+    "fall_adult_eligible": {
+      "bytes": 198908,
+      "sha256": "239b079c44e50673c49c928e78ad489070d8a47bdb00d812b0f88f3183b0b4d0"
+    },
+    "fall_adult_ground": {
+      "bytes": 596724,
+      "sha256": "baef4aa709aeb55100f28dc7a6ed7900f259230b4224f77af3acd98e2e471b7e"
+    },
+    "fall_airborne_fraction": {
+      "bytes": 198908,
+      "sha256": "72dc163fac48fc45998ee2c3cc14e22a74ac09c6882a32125462b270f14cf150"
+    },
+    "fall_first_eligible": {
+      "bytes": 198908,
+      "sha256": "3c8beed9693949576ba46485ac8be22ad79179c1262390fa04a9f2d32747eb88"
+    },
+    "fall_first_ground": {
+      "bytes": 596724,
+      "sha256": "188ca8d5da5a76474a433a1a6e6688cbdacee5825bc6e56cb0288cfe51e29d6d"
+    },
+    "fall_first_release_seat": {
+      "bytes": 596724,
+      "sha256": "2d0ecda92cf853cff7195de18a06f99544fd61bafa29e8dcaae8f505b22d10b2"
+    },
+    "fall_has_paired_litter": {
+      "bytes": 198908,
+      "sha256": "62dc51835d91d003910aabbadf1422b85b3aa73a4f1ec4091d37aba6b6d17982"
+    }
+  },
+  "first_year_carry_eligible_paired_rows": 128,
+  "first_year_eligible_leaf_rows": 467,
+  "first_year_land_new_offset_m_max": 0.6209987998008728,
+  "first_year_land_new_offset_m_median": 0.2923015356063843,
+  "first_year_land_old_offset_m_max": 7.3204474449157715,
+  "first_year_land_old_offset_m_median": 2.620063304901123,
+  "mature_release_samples": [
+    {
+      "old": {
+        "airborne": 0,
+        "attached": 48985,
+        "settling": 0
+      },
+      "phase": 0.53,
+      "same_timing_new_contact": {
+        "airborne": 0,
+        "attached": 48985,
+        "settling": 0
+      }
+    },
+    {
+      "old": {
+        "airborne": 0,
+        "attached": 48985,
+        "settling": 0
+      },
+      "phase": 0.73,
+      "same_timing_new_contact": {
+        "airborne": 0,
+        "attached": 48985,
+        "settling": 0
+      }
+    },
+    {
+      "old": {
+        "airborne": 2609,
+        "attached": 46376,
+        "settling": 0
+      },
+      "phase": 0.78,
+      "same_timing_new_contact": {
+        "airborne": 2609,
+        "attached": 46376,
+        "settling": 0
+      }
+    },
+    {
+      "old": {
+        "airborne": 6306,
+        "attached": 42679,
+        "settling": 0
+      },
+      "phase": 0.79,
+      "same_timing_new_contact": {
+        "airborne": 6306,
+        "attached": 42679,
+        "settling": 0
+      }
+    },
+    {
+      "old": {
+        "airborne": 10000,
+        "attached": 38985,
+        "settling": 0
+      },
+      "phase": 0.8,
+      "same_timing_new_contact": {
+        "airborne": 9626,
+        "attached": 38985,
+        "settling": 374
+      }
+    },
+    {
+      "old": {
+        "airborne": 13649,
+        "attached": 35336,
+        "settling": 0
+      },
+      "phase": 0.81,
+      "same_timing_new_contact": {
+        "airborne": 10521,
+        "attached": 35336,
+        "settling": 3128
+      }
+    },
+    {
+      "old": {
+        "airborne": 15283,
+        "attached": 31585,
+        "settling": 2111
+      },
+      "phase": 0.82,
+      "same_timing_new_contact": {
+        "airborne": 10883,
+        "attached": 31585,
+        "settling": 6511
+      }
+    },
+    {
+      "old": {
+        "airborne": 15596,
+        "attached": 27592,
+        "settling": 2437
+      },
+      "phase": 0.8310000896453857,
+      "same_timing_new_contact": {
+        "airborne": 11140,
+        "attached": 27592,
+        "settling": 6893
+      }
+    },
+    {
+      "old": {
+        "airborne": 15985,
+        "attached": 24224,
+        "settling": 2457
+      },
+      "phase": 0.84,
+      "same_timing_new_contact": {
+        "airborne": 11330,
+        "attached": 24224,
+        "settling": 7112
+      }
+    },
+    {
+      "old": {
+        "airborne": 16342,
+        "attached": 20450,
+        "settling": 2590
+      },
+      "phase": 0.85,
+      "same_timing_new_contact": {
+        "airborne": 11571,
+        "attached": 20450,
+        "settling": 7361
+      }
+    },
+    {
+      "old": {
+        "airborne": 16518,
+        "attached": 16843,
+        "settling": 2692
+      },
+      "phase": 0.86,
+      "same_timing_new_contact": {
+        "airborne": 11737,
+        "attached": 16843,
+        "settling": 7473
+      }
+    },
+    {
+      "old": {
+        "airborne": 16948,
+        "attached": 13140,
+        "settling": 2566
+      },
+      "phase": 0.87,
+      "same_timing_new_contact": {
+        "airborne": 11933,
+        "attached": 13140,
+        "settling": 7581
+      }
+    },
+    {
+      "old": {
+        "airborne": 17699,
+        "attached": 5636,
+        "settling": 2802
+      },
+      "phase": 0.89,
+      "same_timing_new_contact": {
+        "airborne": 12628,
+        "attached": 5636,
+        "settling": 7873
+      }
+    },
+    {
+      "old": {
+        "airborne": 16638,
+        "attached": 0,
+        "settling": 2759
+      },
+      "phase": 0.91,
+      "same_timing_new_contact": {
+        "airborne": 11431,
+        "attached": 0,
+        "settling": 7966
+      }
+    },
+    {
+      "old": {
+        "airborne": 9929,
+        "attached": 0,
+        "settling": 2954
+      },
+      "phase": 0.93,
+      "same_timing_new_contact": {
+        "airborne": 4186,
+        "attached": 0,
+        "settling": 8697
+      }
+    },
+    {
+      "old": {
+        "airborne": 0,
+        "attached": 0,
+        "settling": 2723
+      },
+      "phase": 0.96,
+      "same_timing_new_contact": {
+        "airborne": 0,
+        "attached": 0,
+        "settling": 2723
+      }
+    },
+    {
+      "old": {
+        "airborne": 0,
+        "attached": 0,
+        "settling": 0
+      },
+      "phase": 0.971362352371216,
+      "same_timing_new_contact": {
+        "airborne": 0,
+        "attached": 0,
+        "settling": 0
+      }
+    }
+  ],
+  "old_carry_potential_newborn_ghost_rows": 1062,
+  "original_paired_litter_rows": 12447,
+  "scope": "Stored plan fields describe actual original source leaf rows. Native author must use bounded precision actual FCurve age mapping; pure linear source time estimates are diagnostic only. Original drop date, duration, leaf fade and sampled litter fade timings stay identical. Native reedits and shaded motion remain separate; original litter is representative 1-in-4 geometry, not a literal all-leaf carpet.",
+  "seconds": 3.3718007239949657,
+  "source_rows": 49727,
+  "species": "sweetgum"
+}

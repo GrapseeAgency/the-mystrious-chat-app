@@ -1,0 +1,37 @@
+{
+  "scope": "Actual prior V2421 Cam local native authored source master and receipt exist; original supervisor reported exit1 at the post-author exact cross-runtime canonical digest check. No guarded author success, no native reopen, no transfer/remote readback. Exact effective process marker and actual native source marker read from bounded private log only; raw log not disclosed.",
+  "source_master_sha256": "5b86ec4b292e51ab7af7f14e534107f0698183d7e742a1d3a19a514dc5d73359",
+  "source_master_bytes": 30384557,
+  "source_author_receipt_sha256": "3d4f590d7d457f9abf964396e6b2da9fe02e1f040fa98cf0735c91c0764b98c0",
+  "source_author_receipt_bytes": 6058,
+  "original_author_guard_sha256": "aa925be1baa4b37fabf467052133d93131bb498866e80a567ea15905be8ea3e7",
+  "reported_original_supervisor_exit_code": 1,
+  "failed_postcondition": "cross-runtime exact pure/native canonical ledger digest, not node/organ count",
+  "native_author_source_marker_exact_to_readable_receipt": true,
+  "effective_native_guard_marker": {
+    "cpus": [
+      0,
+      1
+    ],
+    "as_bytes": 6442450944,
+    "file_bytes": 100663296,
+    "blocked_syscalls": 21,
+    "socket_eperm_proofs": 3
+  },
+  "private_bounded_log_sha256": "3a8d43e3604f4bdffde412b865ce2fe80891fc69c7d98bc44c2d3ef0d19fbec3",
+  "private_bounded_log_bytes": 11715,
+  "original_author_guard_success_receipt_exists": false,
+  "original_retained_local_only": true,
+  "actual_native_ledger_extracted_sha256": "1575df2749e958bf2dc84999c90d06befe2e32177224c036b4d8c063f4721644",
+  "prior_pure_exact_ledger_sha256": "2bd4857a528eb30819c54c6033de387b42cb5a2078d6bd1a089dfd4cca6ca978",
+  "read_only_ledger_comparison_sha256": "a88447a0125bd8c39c0df6ec189794ff2fa47b0940e83251b76e5b696187f68a",
+  "observed_float_values": {
+    "float_count": 1650,
+    "float_values_with_nonzero_difference": 43,
+    "maximum_absolute_float_difference": 2.220446049250313e-16,
+    "exact_discrete_scalar_count": 1599,
+    "changed_discrete_values": 0
+  },
+  "no_retry": true,
+  "remote_readback_verified": false
+}

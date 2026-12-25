@@ -1,0 +1,119 @@
+{
+  "scope": "Bounded standalone bundled Python3.11 pure exact source calculations. Known actual Cam native ledger reproduced byte-for-byte before computing Rhodo future expected ledger. No bpy, Blender process, native Rhodo authored/reopened asset, native claim or binary transfer.",
+  "source_runtime_python_sha256": "8cdd0a850fb71c7d83e8c8748651f7175ab9af85167ca5c08d0f0acac1ca7d85",
+  "source_runtime_python_version": "3.11.9",
+  "one_cpu_affinity": [
+    8
+  ],
+  "as_limit_bytes": 536870912,
+  "cpu_limit_seconds": 35,
+  "source_guard_sha256": "aa925be1baa4b37fabf467052133d93131bb498866e80a567ea15905be8ea3e7",
+  "actual_cam_native_ledger_sha256": "1575df2749e958bf2dc84999c90d06befe2e32177224c036b4d8c063f4721644",
+  "prior_pure_evidence_sha256": "95d4348ba4ecb8be0ed5f9fd292f70ee395de3f5d7164f065555a5e8f4485a41",
+  "species": [
+    {
+      "species": "camellia-japonica",
+      "expected_author_native_runtime_pure_canonical_sha256": "1575df2749e958bf2dc84999c90d06befe2e32177224c036b4d8c063f4721644",
+      "old_host_pure_canonical_sha256": "2bd4857a528eb30819c54c6033de387b42cb5a2078d6bd1a089dfd4cca6ca978",
+      "actual_native_canonical_exactly_compared": true,
+      "actual_native_author_not_claimed_for_rhododendron": false,
+      "active_nodes": 44,
+      "planned_nodes": 47,
+      "omitted_nodes": 3,
+      "legacy_sites": 18,
+      "every_nested_field_comparison_to_prior_host_pure": {
+        "float_count": 1650,
+        "float_values_with_nonzero_difference": 43,
+        "maximum_absolute_float_difference": 2.220446049250313e-16,
+        "exact_discrete_scalar_count": 1599,
+        "changed_discrete_values": 0
+      },
+      "largest_float_drift_fields": [
+        {
+          "field": "ledger.active_nodes[9].actual_side_direction[0]",
+          "absolute_difference": 2.220446049250313e-16
+        },
+        {
+          "field": "ledger.active_nodes[8].actual_side_direction[1]",
+          "absolute_difference": 2.220446049250313e-16
+        },
+        {
+          "field": "ledger.active_nodes[8].actual_radial_direction[1]",
+          "absolute_difference": 2.220446049250313e-16
+        },
+        {
+          "field": "ledger.active_nodes[6].actual_side_direction[0]",
+          "absolute_difference": 2.220446049250313e-16
+        },
+        {
+          "field": "ledger.active_nodes[42].actual_side_direction[0]",
+          "absolute_difference": 2.220446049250313e-16
+        },
+        {
+          "field": "ledger.active_nodes[41].actual_side_direction[0]",
+          "absolute_difference": 2.220446049250313e-16
+        },
+        {
+          "field": "ledger.active_nodes[37].actual_side_direction[1]",
+          "absolute_difference": 2.220446049250313e-16
+        },
+        {
+          "field": "ledger.active_nodes[37].actual_radial_direction[0]",
+          "absolute_difference": 2.220446049250313e-16
+        }
+      ]
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "expected_author_native_runtime_pure_canonical_sha256": "c720abcfb011ac25169bcfa422b9ebbc33a29e6a1c8db27724ed6a1c7766abda",
+      "old_host_pure_canonical_sha256": "4a80502716d449badd14b978066c05e37d306b5ae98926f2a2098533d5ad69b8",
+      "actual_native_canonical_exactly_compared": false,
+      "actual_native_author_not_claimed_for_rhododendron": true,
+      "active_nodes": 100,
+      "planned_nodes": 112,
+      "omitted_nodes": 12,
+      "legacy_sites": 18,
+      "every_nested_field_comparison_to_prior_host_pure": {
+        "float_count": 3864,
+        "float_values_with_nonzero_difference": 82,
+        "maximum_absolute_float_difference": 2.220446049250313e-16,
+        "exact_discrete_scalar_count": 3755,
+        "changed_discrete_values": 0
+      },
+      "largest_float_drift_fields": [
+        {
+          "field": "ledger.active_nodes[98].actual_side_direction[1]",
+          "absolute_difference": 2.220446049250313e-16
+        },
+        {
+          "field": "ledger.active_nodes[98].actual_radial_direction[1]",
+          "absolute_difference": 2.220446049250313e-16
+        },
+        {
+          "field": "ledger.active_nodes[96].actual_side_direction[0]",
+          "absolute_difference": 2.220446049250313e-16
+        },
+        {
+          "field": "ledger.active_nodes[95].actual_radial_direction[1]",
+          "absolute_difference": 2.220446049250313e-16
+        },
+        {
+          "field": "ledger.active_nodes[87].actual_side_direction[0]",
+          "absolute_difference": 2.220446049250313e-16
+        },
+        {
+          "field": "ledger.active_nodes[83].actual_side_direction[0]",
+          "absolute_difference": 2.220446049250313e-16
+        },
+        {
+          "field": "ledger.active_nodes[82].actual_radial_direction[1]",
+          "absolute_difference": 2.220446049250313e-16
+        },
+        {
+          "field": "ledger.active_nodes[81].actual_side_direction[0]",
+          "absolute_difference": 2.220446049250313e-16
+        }
+      ]
+    }
+  ]
+}

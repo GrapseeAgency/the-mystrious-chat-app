@@ -1,0 +1,10 @@
+{
+  "scope": "Final post-timeout native author evidence; no valid V3.3 master or receipt",
+  "exit_code": 124,
+  "actual_log": "Wall=155.826 s, user=161.916 s, system=28.150 s\nJac V3.3 supported native author lane released 2026-12-25T14:13:45Z\n",
+  "actual_log_sha256": "ef0873c297f1da43b6d34529faabef0c3d7e2fbe04c7afeb64b958086ea3a8ef",
+  "temporary_incomplete_output_bytes": 51531199,
+  "final_native_file_exists": false,
+  "prior_v32_preserved": true,
+  "restriction": "Temporary file is not accepted as a source master. No identical retry or cap change."
+}

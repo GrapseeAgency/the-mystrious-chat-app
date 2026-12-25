@@ -1,0 +1,624 @@
+{
+  "adultSprayStations": 26955,
+  "allOriginalAndNewLeaderStationsUnchanged": 54505,
+  "dates": [
+    {
+      "frame": 347,
+      "liveActors": 2951,
+      "liveDonorCounts": {
+        "10": 2951
+      },
+      "newLinearSizeMedianOfPartialActors": null,
+      "newMinusPriorAreaProxy": 0.0,
+      "newNormalizedAreaProxy": 0.0008124008312242053,
+      "newPartialActualFullSizeBladeSprays": 0,
+      "oldUniformlyReducedClosedSprays": 0,
+      "originalLinearSizeMedianOfPartialActors": null,
+      "priorNormalizedAreaProxy": 0.0008124008312242053,
+      "retainedOldEnd721Counts": {
+        "10": 22
+      }
+    },
+    {
+      "frame": 385,
+      "liveActors": 26955,
+      "liveDonorCounts": {
+        "10": 26955
+      },
+      "newLinearSizeMedianOfPartialActors": null,
+      "newMinusPriorAreaProxy": 0.0,
+      "newNormalizedAreaProxy": 0.9824455803703972,
+      "newPartialActualFullSizeBladeSprays": 0,
+      "oldUniformlyReducedClosedSprays": 0,
+      "originalLinearSizeMedianOfPartialActors": null,
+      "priorNormalizedAreaProxy": 0.9824455803703972,
+      "retainedOldEnd721Counts": {
+        "10": 201
+      }
+    },
+    {
+      "frame": 470,
+      "liveActors": 26955,
+      "liveDonorCounts": {
+        "10": 26955
+      },
+      "newLinearSizeMedianOfPartialActors": null,
+      "newMinusPriorAreaProxy": 0.0,
+      "newNormalizedAreaProxy": 1.0,
+      "newPartialActualFullSizeBladeSprays": 0,
+      "oldUniformlyReducedClosedSprays": 0,
+      "originalLinearSizeMedianOfPartialActors": null,
+      "priorNormalizedAreaProxy": 1.0,
+      "retainedOldEnd721Counts": {
+        "10": 201
+      }
+    },
+    {
+      "frame": 520,
+      "liveActors": 26955,
+      "liveDonorCounts": {
+        "10": 26955
+      },
+      "newLinearSizeMedianOfPartialActors": null,
+      "newMinusPriorAreaProxy": 0.0,
+      "newNormalizedAreaProxy": 1.0,
+      "newPartialActualFullSizeBladeSprays": 0,
+      "oldUniformlyReducedClosedSprays": 0,
+      "originalLinearSizeMedianOfPartialActors": null,
+      "priorNormalizedAreaProxy": 1.0,
+      "retainedOldEnd721Counts": {
+        "10": 201
+      }
+    },
+    {
+      "frame": 560,
+      "liveActors": 25316,
+      "liveDonorCounts": {
+        "1": 3048,
+        "10": 19002,
+        "2": 773,
+        "4": 841,
+        "6": 796,
+        "8": 856
+      },
+      "newLinearSizeMedianOfPartialActors": 1.0,
+      "newMinusPriorAreaProxy": 0.00808358865761968,
+      "newNormalizedAreaProxy": 0.779011982122383,
+      "newPartialActualFullSizeBladeSprays": 6314,
+      "oldUniformlyReducedClosedSprays": 7357,
+      "originalLinearSizeMedianOfPartialActors": 0.40964611991918376,
+      "priorNormalizedAreaProxy": 0.7709283934647634,
+      "retainedOldEnd721Counts": {
+        "10": 201
+      }
+    },
+    {
+      "frame": 574,
+      "liveActors": 19937,
+      "liveDonorCounts": {
+        "1": 3172,
+        "10": 13530,
+        "2": 746,
+        "4": 784,
+        "6": 817,
+        "8": 888
+      },
+      "newLinearSizeMedianOfPartialActors": 1.0,
+      "newMinusPriorAreaProxy": 0.008291204580447006,
+      "newNormalizedAreaProxy": 0.57654098092115,
+      "newPartialActualFullSizeBladeSprays": 6407,
+      "oldUniformlyReducedClosedSprays": 7390,
+      "originalLinearSizeMedianOfPartialActors": 0.3932423586469116,
+      "priorNormalizedAreaProxy": 0.5682497763407031,
+      "retainedOldEnd721Counts": {
+        "10": 201
+      }
+    },
+    {
+      "frame": 583,
+      "liveActors": 16451,
+      "liveDonorCounts": {
+        "1": 3154,
+        "10": 10075,
+        "2": 764,
+        "4": 838,
+        "6": 753,
+        "8": 867
+      },
+      "newLinearSizeMedianOfPartialActors": 1.0,
+      "newMinusPriorAreaProxy": 0.00832284998935438,
+      "newNormalizedAreaProxy": 0.4474078294585459,
+      "newPartialActualFullSizeBladeSprays": 6376,
+      "oldUniformlyReducedClosedSprays": 7344,
+      "originalLinearSizeMedianOfPartialActors": 0.39252065001642217,
+      "priorNormalizedAreaProxy": 0.4390849794691915,
+      "retainedOldEnd721Counts": {
+        "10": 201
+      }
+    },
+    {
+      "frame": 590,
+      "liveActors": 13714,
+      "liveDonorCounts": {
+        "1": 3129,
+        "10": 7386,
+        "2": 769,
+        "4": 771,
+        "6": 797,
+        "8": 862
+      },
+      "newLinearSizeMedianOfPartialActors": 1.0,
+      "newMinusPriorAreaProxy": 0.008048215615969363,
+      "newNormalizedAreaProxy": 0.34766936309213725,
+      "newPartialActualFullSizeBladeSprays": 6328,
+      "oldUniformlyReducedClosedSprays": 7360,
+      "originalLinearSizeMedianOfPartialActors": 0.3954181240139524,
+      "priorNormalizedAreaProxy": 0.3396211474761679,
+      "retainedOldEnd721Counts": {
+        "10": 201
+      }
+    },
+    {
+      "frame": 600,
+      "liveActors": 9901,
+      "liveDonorCounts": {
+        "1": 3165,
+        "10": 3493,
+        "2": 852,
+        "4": 807,
+        "6": 722,
+        "8": 862
+      },
+      "newLinearSizeMedianOfPartialActors": 1.0,
+      "newMinusPriorAreaProxy": 0.008508368505177001,
+      "newNormalizedAreaProxy": 0.20231760859658837,
+      "newPartialActualFullSizeBladeSprays": 6408,
+      "oldUniformlyReducedClosedSprays": 7498,
+      "originalLinearSizeMedianOfPartialActors": 0.394729712236669,
+      "priorNormalizedAreaProxy": 0.19380924009141137,
+      "retainedOldEnd721Counts": {
+        "10": 201
+      }
+    },
+    {
+      "frame": 615,
+      "liveActors": 3976,
+      "liveDonorCounts": {
+        "1": 3116,
+        "10": 201,
+        "2": 420,
+        "4": 181,
+        "6": 56,
+        "8": 2
+      },
+      "newLinearSizeMedianOfPartialActors": 1.0,
+      "newMinusPriorAreaProxy": 0.007888938512157663,
+      "newNormalizedAreaProxy": 0.02616586093709257,
+      "newPartialActualFullSizeBladeSprays": 3775,
+      "oldUniformlyReducedClosedSprays": 3775,
+      "originalLinearSizeMedianOfPartialActors": 0.15896018398371187,
+      "priorNormalizedAreaProxy": 0.018276922424934908,
+      "retainedOldEnd721Counts": {
+        "10": 201
+      }
+    },
+    {
+      "frame": 626,
+      "liveActors": 201,
+      "liveDonorCounts": {
+        "10": 201
+      },
+      "newLinearSizeMedianOfPartialActors": null,
+      "newMinusPriorAreaProxy": 0.0,
+      "newNormalizedAreaProxy": 0.0072368390522926625,
+      "newPartialActualFullSizeBladeSprays": 0,
+      "oldUniformlyReducedClosedSprays": 0,
+      "originalLinearSizeMedianOfPartialActors": null,
+      "priorNormalizedAreaProxy": 0.0072368390522926625,
+      "retainedOldEnd721Counts": {
+        "10": 201
+      }
+    },
+    {
+      "frame": 651,
+      "liveActors": 201,
+      "liveDonorCounts": {
+        "10": 201
+      },
+      "newLinearSizeMedianOfPartialActors": null,
+      "newMinusPriorAreaProxy": 0.0,
+      "newNormalizedAreaProxy": 0.0072368390522926625,
+      "newPartialActualFullSizeBladeSprays": 0,
+      "oldUniformlyReducedClosedSprays": 0,
+      "originalLinearSizeMedianOfPartialActors": null,
+      "priorNormalizedAreaProxy": 0.0072368390522926625,
+      "retainedOldEnd721Counts": {
+        "10": 201
+      }
+    },
+    {
+      "frame": 671,
+      "liveActors": 201,
+      "liveDonorCounts": {
+        "10": 201
+      },
+      "newLinearSizeMedianOfPartialActors": null,
+      "newMinusPriorAreaProxy": 0.0,
+      "newNormalizedAreaProxy": 0.0072368390522926625,
+      "newPartialActualFullSizeBladeSprays": 0,
+      "oldUniformlyReducedClosedSprays": 0,
+      "originalLinearSizeMedianOfPartialActors": null,
+      "priorNormalizedAreaProxy": 0.0072368390522926625,
+      "retainedOldEnd721Counts": {
+        "10": 201
+      }
+    }
+  ],
+  "exactDonorSourceComparisons": [
+    {
+      "cohort": 0,
+      "oldGeometryExactlyEqualsNewFull": true,
+      "originalFullGeometrySHA256": "ebe9cfe693790d81289da17b6a5412af5b1b8e07f61672e6152256423694fe0b",
+      "subsets": [
+        {
+          "count": 10,
+          "exactSubsetSourceSHA256": "ebe9cfe693790d81289da17b6a5412af5b1b8e07f61672e6152256423694fe0b",
+          "faces": 612,
+          "oldOriginalBladeIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 795
+        },
+        {
+          "count": 8,
+          "exactSubsetSourceSHA256": "f4579970b73b4fb91d3dd2c4daf82554ea8cc44d60dad75193c278e0a99f1228",
+          "faces": 492,
+          "oldOriginalBladeIndices": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 639
+        },
+        {
+          "count": 6,
+          "exactSubsetSourceSHA256": "00adc493c58b00e0992fe74821becb316c60c3783dbbe5e747b12562ef1a570b",
+          "faces": 372,
+          "oldOriginalBladeIndices": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            8
+          ],
+          "points": 483
+        },
+        {
+          "count": 4,
+          "exactSubsetSourceSHA256": "df6400400a77d181d6246e8a2577c7d91a7fb69223279095baf9fad153db559c",
+          "faces": 252,
+          "oldOriginalBladeIndices": [
+            3,
+            6,
+            7,
+            8
+          ],
+          "points": 327
+        },
+        {
+          "count": 2,
+          "exactSubsetSourceSHA256": "e3b9399addcfec384d8f2db52f8eb0a6f36e0c57c8334fc3e60d8190af0ac95e",
+          "faces": 132,
+          "oldOriginalBladeIndices": [
+            3,
+            8
+          ],
+          "points": 171
+        },
+        {
+          "count": 1,
+          "exactSubsetSourceSHA256": "2c7636b395668f0a44af4014b1bce2cade68900d15e9c67eef1583b46d87f538",
+          "faces": 72,
+          "oldOriginalBladeIndices": [
+            3
+          ],
+          "points": 93
+        }
+      ]
+    },
+    {
+      "cohort": 1,
+      "oldGeometryExactlyEqualsNewFull": true,
+      "originalFullGeometrySHA256": "67f79542b1a35102c0fff4bb7ef6952c64756d4d2e425a173f1fd6384730ed2f",
+      "subsets": [
+        {
+          "count": 10,
+          "exactSubsetSourceSHA256": "67f79542b1a35102c0fff4bb7ef6952c64756d4d2e425a173f1fd6384730ed2f",
+          "faces": 612,
+          "oldOriginalBladeIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 795
+        },
+        {
+          "count": 8,
+          "exactSubsetSourceSHA256": "ffd89977cf679c8126d91123a3f1682e6af68bc2ba1e72ffe08a0e083251bc0a",
+          "faces": 492,
+          "oldOriginalBladeIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            9
+          ],
+          "points": 639
+        },
+        {
+          "count": 6,
+          "exactSubsetSourceSHA256": "42d295760a3b9fbcf44a94dbcbbb1796812e452a9c4b8b200527135dacf6fcf7",
+          "faces": 372,
+          "oldOriginalBladeIndices": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            9
+          ],
+          "points": 483
+        },
+        {
+          "count": 4,
+          "exactSubsetSourceSHA256": "3b24878140ba1b15bc9ce9c20b30ec2e2371bc5e03627eb741f91c0db214805f",
+          "faces": 252,
+          "oldOriginalBladeIndices": [
+            3,
+            4,
+            6,
+            9
+          ],
+          "points": 327
+        },
+        {
+          "count": 2,
+          "exactSubsetSourceSHA256": "5fdf05a8ab627b3d7a390c755e7a20a2db17253b47e431a58cbbebe0bcc4f04b",
+          "faces": 132,
+          "oldOriginalBladeIndices": [
+            3,
+            6
+          ],
+          "points": 171
+        },
+        {
+          "count": 1,
+          "exactSubsetSourceSHA256": "35909ecaa6ae1c4aa94a99f174d7635e3a076ee435c1ea79fb7f699bce99b41c",
+          "faces": 72,
+          "oldOriginalBladeIndices": [
+            6
+          ],
+          "points": 93
+        }
+      ]
+    },
+    {
+      "cohort": 2,
+      "oldGeometryExactlyEqualsNewFull": true,
+      "originalFullGeometrySHA256": "5a66893c55887335c7696bef26da824049bcc0e2904efd96585d24b0371e0b7a",
+      "subsets": [
+        {
+          "count": 10,
+          "exactSubsetSourceSHA256": "5a66893c55887335c7696bef26da824049bcc0e2904efd96585d24b0371e0b7a",
+          "faces": 612,
+          "oldOriginalBladeIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 795
+        },
+        {
+          "count": 8,
+          "exactSubsetSourceSHA256": "eed450a23071c01b6e069abafff0fdc8d4642fd7360cae6d78967452c0c2b6dc",
+          "faces": 492,
+          "oldOriginalBladeIndices": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 639
+        },
+        {
+          "count": 6,
+          "exactSubsetSourceSHA256": "21a829b51a88dfa27bc87f85e09397afe2f9e0a5dbce95b0b45dd4d0c4c8be93",
+          "faces": 372,
+          "oldOriginalBladeIndices": [
+            2,
+            3,
+            4,
+            7,
+            8,
+            9
+          ],
+          "points": 483
+        },
+        {
+          "count": 4,
+          "exactSubsetSourceSHA256": "49a6bfa663ced46e147c94058c7bbc5aa4f36242f4eb4abb9eaf6b93ae6f4d21",
+          "faces": 252,
+          "oldOriginalBladeIndices": [
+            2,
+            3,
+            8,
+            9
+          ],
+          "points": 327
+        },
+        {
+          "count": 2,
+          "exactSubsetSourceSHA256": "a3af15e3560e1eb2cd6ec7501474a8519fbc73910af24b7ec702118256675e6d",
+          "faces": 132,
+          "oldOriginalBladeIndices": [
+            2,
+            9
+          ],
+          "points": 171
+        },
+        {
+          "count": 1,
+          "exactSubsetSourceSHA256": "d7f5a0139dc7b3a39a7bee27e58fee303799fdc2bb5ed72eb6389a20999d9cbc",
+          "faces": 72,
+          "oldOriginalBladeIndices": [
+            9
+          ],
+          "points": 93
+        }
+      ]
+    },
+    {
+      "cohort": 3,
+      "oldGeometryExactlyEqualsNewFull": true,
+      "originalFullGeometrySHA256": "b0b20fd3af1cebba91dd7447f56c5b321065ee4103cd4b422950baf955e52f67",
+      "subsets": [
+        {
+          "count": 10,
+          "exactSubsetSourceSHA256": "b0b20fd3af1cebba91dd7447f56c5b321065ee4103cd4b422950baf955e52f67",
+          "faces": 612,
+          "oldOriginalBladeIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 795
+        },
+        {
+          "count": 8,
+          "exactSubsetSourceSHA256": "a81e418978f03e10508d9c51c890a5da5b379dac89de5743f5924429c5085367",
+          "faces": 492,
+          "oldOriginalBladeIndices": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 639
+        },
+        {
+          "count": 6,
+          "exactSubsetSourceSHA256": "689689c2e274194d20685dc72d6581dd34de74ddffb023b21184b975503b374b",
+          "faces": 372,
+          "oldOriginalBladeIndices": [
+            1,
+            2,
+            3,
+            4,
+            7,
+            8
+          ],
+          "points": 483
+        },
+        {
+          "count": 4,
+          "exactSubsetSourceSHA256": "2aa0da022afd177589541956422bfa64e39873fab064fbbf826d08b9489f8607",
+          "faces": 252,
+          "oldOriginalBladeIndices": [
+            1,
+            2,
+            4,
+            7
+          ],
+          "points": 327
+        },
+        {
+          "count": 2,
+          "exactSubsetSourceSHA256": "6c0f64c729bb9b56b92624f8b1da4d225c7d8f4dea03bf4376ddbceed887dab9",
+          "faces": 132,
+          "oldOriginalBladeIndices": [
+            2,
+            4
+          ],
+          "points": 171
+        },
+        {
+          "count": 1,
+          "exactSubsetSourceSHA256": "30ba2d4c7e8771e6db8cbb8c81f9973612fb8c3196c573c5522dfd046a54b5bb",
+          "faces": 72,
+          "oldOriginalBladeIndices": [
+            4
+          ],
+          "points": 93
+        }
+      ]
+    }
+  ],
+  "kind": "Exact source geometry subset and old station temporal comparison, not Blender-native evaluation or pixels",
+  "limits": [
+    "Old independent falling-leaf representatives still do not correspond one-to-one to individual lost canopy blades.",
+    "Temporary fine green spray donor support remains until the same old actor exit; permanent woody graph remains exact.",
+    "No Blender process or revised optics; exact stock geometry nodes, instance matrices, leaf silhouettes and autumn motion remain to prove.",
+    "Previous Copper original full root OIDN failures remain held; no render-memory claim."
+  ],
+  "newExecutionClosureSHA256": "6fa15773e8274800c1b0f0ae14920f83faa0a87666bd7dceaddd5c660301a936",
+  "newVariants": [
+    10,
+    8,
+    6,
+    4,
+    2,
+    1
+  ],
+  "oldFullAdultSprayExactSourceGeometryAndTransformsAtF470": true,
+  "oldIndependentFallingLeafStationsUnchanged": 8913,
+  "oldRosterSHA256": "439ebe51c52e6a67060223995ca4c3e56e75d9c5dd019064d3feff0a11d881b5",
+  "originalMarcescentEnd721Sprays": 201,
+  "parentSourceManifestSHA256": "fcf534f7790f9021c8b445ae8ee326f39f06e5712dec1ae34cc21fc6eea7e947"
+}

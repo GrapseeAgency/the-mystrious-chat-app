@@ -1,0 +1,9 @@
+{
+  "scope": "Actual bounded V3.3 native author attempt; no successful native save claimed",
+  "exit_code": 124,
+  "native_log_bytes": 116,
+  "native_log_sha256": "ef0873c297f1da43b6d34529faabef0c3d7e2fbe04c7afeb64b958086ea3a8ef",
+  "exact_author_sha256": "fe68adcca0c195d1f704f2fb4b36b99bb920ba450d9d57e9c1c6b0fbe37f8f10",
+  "prior_v32_native_source_preserved": true,
+  "next": "Diagnose source insertion overhead; no identical retry or resource increase."
+}

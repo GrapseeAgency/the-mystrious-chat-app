@@ -1,0 +1,117 @@
+{
+  "schema": "anuxeve.rare-trees.grounded-leaf-release-source.v1",
+  "scope": "Additive source-only candidate for existing anatomy. Preserves original release calendar, mature leaf visibility and all earlier Blender masters; real source leaves land earlier and locally within the same original fall interval. No new native run or rendered acceptance.",
+  "actual_native_parents": {
+    "ginkgo": {
+      "master": {
+        "bytes": 61778890,
+        "sha256": "52144e8ce9ed117a9af3d5933e66634064a26b3fc2fc84b3cd42dbbf993965f9"
+      },
+      "reopen": {
+        "bytes": 19679,
+        "sha256": "9ff8ad1b1051bdc69723548236edfb83480a8d9d5eaca4d529c1c3d8ca6dc842"
+      },
+      "reopen_guard": {
+        "bytes": 1264,
+        "sha256": "9985261242ce2c75c19147052c49acaa88e0b3cdaa7e5f91f6138f5b1a9d908e"
+      },
+      "original_organ_rows": {
+        "bytes": 20109147,
+        "sha256": "3e87e6b607e6df528a61dadc1bdaf30943fde704ddff4dbaabfc993ca8993d41"
+      },
+      "source_stage_manifest": {
+        "bytes": 3301,
+        "sha256": "ffe48e8464b57645251ad246c9a33cc7aa6c69b4d747c2e0c2e42da0c32aa71d"
+      },
+      "future_name": "Autumn-Gold-Ginkgo-Leaf-Release-v5.2r2-fall1.blend"
+    },
+    "sweetgum": {
+      "master": {
+        "bytes": 38016656,
+        "sha256": "138769f31816ac302cf11a188a713d5459dd159b7524ad92fbef7e046af8cf01"
+      },
+      "reopen": {
+        "bytes": 25468,
+        "sha256": "8c791f14b3be0df81edb5071c06dcb347a0417aba35ed21e97db8c1c92cdd6d0"
+      },
+      "reopen_guard": {
+        "bytes": 1266,
+        "sha256": "32a9aa05a4c8eb9069936ab8742b5c3c3689668193aecbd6de58c3ef952e0f46"
+      },
+      "original_organ_rows": {
+        "bytes": 11813822,
+        "sha256": "60d923a1f78842a9836c2ac5b2e674d5fbfa324860c72443c0e8183d158bbd0d"
+      },
+      "source_stage_manifest": {
+        "bytes": 3051,
+        "sha256": "c0b080f1e27f3cd13c918ee83d364c0c0ef6d1ff0257d2155270210d615f3555"
+      },
+      "future_name": "American-Sweetgum-Leaf-Release-v4.1r2-fall1.blend"
+    }
+  },
+  "exact_existing_guard_runtime": {
+    "bytes": 21833,
+    "sha256": "88ded8f2e948c646766bf6f93abb47562781987d4948d66601e0c8b968ee5e40"
+  },
+  "files": {
+    "seasonal_detachment_plan.py": {
+      "bytes": 7747,
+      "sha256": "090ff2a8f6ef64e56dc7aa778a0b0cdce2f6c65aa6cb7c2960ff723cb1555e44"
+    },
+    "extract_actual_r2_keys.py": {
+      "bytes": 4813,
+      "sha256": "1cd85fa9a30dc2aa1f1835bbf4b3c0efeb404c32be1223aa531f1cb42cd6935c"
+    },
+    "Sweetgum-Actual-Key-Fall-Replay.json": {
+      "bytes": 6815,
+      "sha256": "99f9d86548a769054e082278a2141f871c0dfd99c5903a8ba7624761421f19df"
+    },
+    "Ginkgo-Actual-Key-Fall-Replay.json": {
+      "bytes": 6675,
+      "sha256": "7098a63655b3cf8fd83c90e000dd72a1161641944b2fdd229835e9801f6c7e3f"
+    },
+    "seasonal_detachment_native_operation.py": {
+      "bytes": 22816,
+      "sha256": "9333ea1a22dfa9b833ef06f250128c7370988e072882d4fda53c880bfab5def4"
+    },
+    "seasonal_detachment_native_author_reopen.py": {
+      "bytes": 9255,
+      "sha256": "f4d40a96594fc93bbb1785585cba225864ea6df905866991693e684f5cd6f813"
+    }
+  },
+  "actual_source_evidence": {
+    "ginkgo": {
+      "actual_native_mature_peak": 78312,
+      "actual_native_f585_visible": 78312,
+      "unchanged_release": [
+        0.811,
+        0.023,
+        0.035
+      ],
+      "original_airborne_f585": 68016,
+      "source_predicted_before_contact_f585": 49756,
+      "source_first_landing_displacement_median_m": [
+        2.2806413173675537,
+        0.24349109828472137
+      ],
+      "source_potential_next_year_ghost_litter_rows": 1455
+    },
+    "sweetgum": {
+      "actual_native_mature_peak": 48985,
+      "actual_native_f585_visible": 45625,
+      "unchanged_release": [
+        0.773,
+        0.132,
+        0.064
+      ],
+      "original_airborne_f585": 15596,
+      "source_predicted_before_contact_f585": 11140,
+      "source_first_landing_displacement_median_m": [
+        2.62,
+        0.292
+      ],
+      "source_potential_next_year_ghost_litter_rows": 1062
+    }
+  },
+  "limits": "Read-only source replay authenticates actual current native keys. First-cycle time estimates in replay are provisional linear source diagnostics; future native author samples original FCurve inversions at high precision. Actual final native geometry, shaded motion, root/grass collision, litter fade imagery and combined juvenile/meadow changes are not yet verified. All existing prior assets retained."
+}

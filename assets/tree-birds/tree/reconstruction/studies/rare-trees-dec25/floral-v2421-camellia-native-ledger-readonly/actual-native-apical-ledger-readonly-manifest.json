@@ -1,0 +1,20 @@
+{
+  "scope": "Exact actual local stored Blender Text read-only compare, no native reopen, no guard success claim, no opaque upload or native source edits.",
+  "files": [
+    {
+      "file": "actual-apical-native-ledger-comparison/actual-native-apical-ledger-canonical.json",
+      "bytes": 55295,
+      "sha256": "1575df2749e958bf2dc84999c90d06befe2e32177224c036b4d8c063f4721644"
+    },
+    {
+      "file": "actual-apical-native-ledger-comparison/actual-native-apical-ledger-comparison.json",
+      "bytes": 3665,
+      "sha256": "a88447a0125bd8c39c0df6ec189794ff2fa47b0940e83251b76e5b696187f68a"
+    },
+    {
+      "file": "extract_actual_apical_text.py",
+      "bytes": 9315,
+      "sha256": "3155fa0aff690c12c2f5a92fd8653fb72d66b54ca63288a1993119838067b982"
+    }
+  ]
+}

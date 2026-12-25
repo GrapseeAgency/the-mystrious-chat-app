@@ -1,0 +1,1215 @@
+{
+  "original_source_branch_count": 122,
+  "peels": [
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "3b75c62a0aa52d82c1fee9139384c50966ef1f5307acb67169dc3a2691b03cf6",
+      "actual_original_attached_full_key_sha256": "53b53303d56273d47d96dfe8215bd532316f84914e26c6df9ff3cead92afa97e",
+      "actual_original_curl_key_sha256": "5f1339e55e94894bda7c704ca7811d7569d5b5a6c2b3304f3005ba2f8a7ab95e",
+      "actual_original_thin_key_sha256": "fa296150ed8dde809346c9bccc1caf9bae83ff1ec9982ac01c0e75e3e48763fa",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.01550187226497125,
+      "new_outer_lift_max_m": 0.049357894053593136,
+      "old_outer_lift_max_m": 0.034846394295117676,
+      "original_strip_phase_offset_days": 147.57420277333853,
+      "patch_id": 4
+    },
+    {
+      "actual_core_vertices": 696,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "a4e203a4a7078ca1ff581710851d422be7a6f017ed182dcf001721af258abdf2",
+      "actual_original_attached_full_key_sha256": "cd538f2bb72fd9ddf360bf86708f15bee3f89651f6ab96ddf9d5786fae12c320",
+      "actual_original_curl_key_sha256": "422d61819e780ffd3b8d4894a3ccb5f76fd45d2e99a6db7d571ecb91677a097e",
+      "actual_original_thin_key_sha256": "f37de7326c9374822a9f36555ddfb5b0a68fad33fcbdcc83198534f3cf651bc2",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.010826625472168073,
+      "new_outer_lift_max_m": 0.03358515999121188,
+      "old_outer_lift_max_m": 0.023906120460893725,
+      "original_strip_phase_offset_days": 334.1758815446874,
+      "patch_id": 8
+    },
+    {
+      "actual_core_vertices": 700,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "8ce432e568926a5b81febd6e3fe4ad6c1002809033cd9ec90684ae13e84e3ef7",
+      "actual_original_attached_full_key_sha256": "091560fba4b5c094dc646d785c4616fb8753e5b401986706321d04af413e41dc",
+      "actual_original_curl_key_sha256": "89f66bf393c95ff8137ef043ea3136c55889cdb9bf45d1f3ca7c1ac247240522",
+      "actual_original_thin_key_sha256": "5cad467e6590505ec3fd87ccd31bfee2759d5ba312f590dddbb07faae93b8090",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.009582478747470525,
+      "new_outer_lift_max_m": 0.028872255922703368,
+      "old_outer_lift_max_m": 0.02145920191117121,
+      "original_strip_phase_offset_days": 193.4502893361267,
+      "patch_id": 12
+    },
+    {
+      "actual_core_vertices": 700,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "a45da1969ac756f0c62ab3c032125058e7927c47e8346744a58bbfba1455822d",
+      "actual_original_attached_full_key_sha256": "1cb11a747934292bee8d455b3e5bb624941247852f97f009b3414f603f302404",
+      "actual_original_curl_key_sha256": "bf9bd109ecdaf4308bc4ec197d6dbd63da0d4504dc23cf8951492934bef6ad21",
+      "actual_original_thin_key_sha256": "cdc6c2ba2e7e8dc1a4725bb05913b4e2e20985045d25d1dd48ca023aa632a886",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.011419313970932644,
+      "new_outer_lift_max_m": 0.03387682729145745,
+      "old_outer_lift_max_m": 0.022457513320524803,
+      "original_strip_phase_offset_days": 233.75215665265296,
+      "patch_id": 16
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "5719bfd96f686c44ba4304eea8b5963802fdfe2fe453253ca7f31b3611e1dd34",
+      "actual_original_attached_full_key_sha256": "3680f60ee6af1e683cf4ef404e0ae501c65e74bd04ddda61daf60638db94cff1",
+      "actual_original_curl_key_sha256": "9b8932891968ef0d5955ea7f5262414024ef00537f5552ea2c9e0da9c9031a9e",
+      "actual_original_thin_key_sha256": "d0eb69dcdb9beb12e0611a5a1c869b62d8439fad8baf424d4a5db5df62a45da5",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.009316365986589095,
+      "new_outer_lift_max_m": 0.030175987401220974,
+      "old_outer_lift_max_m": 0.023147948898545077,
+      "original_strip_phase_offset_days": 258.9449571994804,
+      "patch_id": 20
+    },
+    {
+      "actual_core_vertices": 696,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "a55a94c1849fc53fc839689062ffe6d9d025b6522ebe5de302c8e2b64b323c67",
+      "actual_original_attached_full_key_sha256": "7df9fe28265d00cf1e98568b332f627b0c20f35292e920a6725fa7d9de18b6c6",
+      "actual_original_curl_key_sha256": "8aeb725295b609002190873f11f11ed9f4b5bf37fb113683a275a3d24a06a646",
+      "actual_original_thin_key_sha256": "f29206a2c2d0a57db1330940c146f29ac58b2c45f27192ee8aee362e20cdad0b",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.00861990080771696,
+      "new_outer_lift_max_m": 0.027482287419906878,
+      "old_outer_lift_max_m": 0.019704002079337167,
+      "original_strip_phase_offset_days": 245.96760750907526,
+      "patch_id": 24
+    },
+    {
+      "actual_core_vertices": 700,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "6b9a4c44a054b754672ab959422c211d1a0d737b27ada0488cc00e369a8aa070",
+      "actual_original_attached_full_key_sha256": "a3ce261ccaa42bc28eaaa35b1e1065cf15008cf288c18b7c5ae12a9a5aa44d38",
+      "actual_original_curl_key_sha256": "ee4d09d982029401bb8c678e4782e1bda6af1ee845b7561e52a86999949633c2",
+      "actual_original_thin_key_sha256": "e96d8e0df15b46f5c1a5707be43e807829fc82c7ae9a928e0d657f3e24433f0c",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.009528107240201778,
+      "new_outer_lift_max_m": 0.03185899314536344,
+      "old_outer_lift_max_m": 0.025662075851086617,
+      "original_strip_phase_offset_days": 328.39491146869887,
+      "patch_id": 28
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "caebdda7556f09a3a1883e629562f2f3c5dfc034b264ec7fdf7e61d179018c82",
+      "actual_original_attached_full_key_sha256": "220018c7ff0609b9fca849500d75d5c885b0a38a07659f754e62f8b203e60f59",
+      "actual_original_curl_key_sha256": "6f7e1faa17622c90f6874efa7890be843c5d4fb3a5ba91bf3af049249e547a19",
+      "actual_original_thin_key_sha256": "7bb70a85fde3c38e360ef3ab6452eb66a67d9d928f8de51c45eeb1b667819f58",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.007112762373714529,
+      "new_outer_lift_max_m": 0.0275045039115254,
+      "old_outer_lift_max_m": 0.020967667126420637,
+      "original_strip_phase_offset_days": 302.05286113451905,
+      "patch_id": 32
+    },
+    {
+      "actual_core_vertices": 696,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "c972f1376dfa48e0bea1835225fa22242b0f9abb7b603e7e841214a33b4d9712",
+      "actual_original_attached_full_key_sha256": "f52b5cf93986b847e5ef5ed196adbe535d499698ca5dbd466f19fdcd3da2ecf5",
+      "actual_original_curl_key_sha256": "b4c204a54bf4e20219e72726e00c3489dacd6295361413fe0a57df8dde5e1089",
+      "actual_original_thin_key_sha256": "7e5decbc6fdd6be89f3c033e6d76dd604b579fa01ddb05b9673c1599433b71d1",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.009918145212419386,
+      "new_outer_lift_max_m": 0.03361683076645123,
+      "old_outer_lift_max_m": 0.02510196245725218,
+      "original_strip_phase_offset_days": 304.38315634424697,
+      "patch_id": 36
+    },
+    {
+      "actual_core_vertices": 696,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "f811be523aac7bd3b04f1c9c0ffb045a9da8620d40180262c5a17a670ebe8443",
+      "actual_original_attached_full_key_sha256": "162b99e90e6b2937ccb15ac0942c5aac8466d9541c979ed7bd524920f9b83852",
+      "actual_original_curl_key_sha256": "5294ed1e71b0d80bc9fa501ac49c5a4c9b210fe60480897554455950cb17244a",
+      "actual_original_thin_key_sha256": "fb0603f93e71c5fd831b568eaaf26888383613423677b2a827366621e4cc617f",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.010047025631302265,
+      "new_outer_lift_max_m": 0.033710184620441896,
+      "old_outer_lift_max_m": 0.023663158989139642,
+      "original_strip_phase_offset_days": 280.5781406114622,
+      "patch_id": 40
+    },
+    {
+      "actual_core_vertices": 700,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "f9c72b12722597e8a45475109e198a8792c473c74a32363fd02fa9a304680952",
+      "actual_original_attached_full_key_sha256": "8e052e383c2798c89eed761d30083321c3a5429c4e4059932d1298704f73bce1",
+      "actual_original_curl_key_sha256": "a3561cc88ee523eededeeb8d57ceaf09f6b4b12f417240ad123f7e1f8c37c1a0",
+      "actual_original_thin_key_sha256": "219f5d5bae41642cc57b664a6ac88c3d088abd98a2634ce80875ba850d3dd83d",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.009862056887688039,
+      "new_outer_lift_max_m": 0.03162052007903244,
+      "old_outer_lift_max_m": 0.021758463191344432,
+      "original_strip_phase_offset_days": 226.83470080756447,
+      "patch_id": 44
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "e779cc9159fb3c9fa9447af78b259a876d1bd6b757e8f9a46e5f2773b1d7dfc4",
+      "actual_original_attached_full_key_sha256": "b98c47f7c1d98acd79e0c19445b8919b38e095c3c32fd51306450e84474b1d3c",
+      "actual_original_curl_key_sha256": "ed3ef39aa6b3be20b8c022487e72cc2eec69167b12afaa668e0b37a1411ab300",
+      "actual_original_thin_key_sha256": "4d93635af6cf98de03aaa1f37d321a24708f5a5b503576ef34a52df60af8b01a",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.01007789987141701,
+      "new_outer_lift_max_m": 0.03301172861421901,
+      "old_outer_lift_max_m": 0.022933828742801986,
+      "original_strip_phase_offset_days": 18.648027788974588,
+      "patch_id": 48
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "2735bcb101897ed0a8c0b314582acf8775f7e76fb3c3b8a287132ae131342612",
+      "actual_original_attached_full_key_sha256": "c0ef5e2f974666b36cb4237abb9a1035338762d87b414d021d43521e4055aa7c",
+      "actual_original_curl_key_sha256": "420ef4afe8a2dde5d5791a6002546003274acbd769022bf30844aa133103d76a",
+      "actual_original_thin_key_sha256": "e0e53315721ca29020ff31534ca17a8b8c67fed8871fdfb8b1a47ba379754ae5",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.009565976811132155,
+      "new_outer_lift_max_m": 0.03226561423460145,
+      "old_outer_lift_max_m": 0.025757625046121415,
+      "original_strip_phase_offset_days": 58.706911221007076,
+      "patch_id": 52
+    },
+    {
+      "actual_core_vertices": 700,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "689c548254731458e03f39cc585882a85f501df3788be0fa1dfe537fdafe939c",
+      "actual_original_attached_full_key_sha256": "69df5af41173165d8078adf65da5654d6ccce2ddef64b42729ddbf0c80cc24fd",
+      "actual_original_curl_key_sha256": "6f852d176c77d738dc84f2d476af405693aa7b883e0f564630b21075f263fa05",
+      "actual_original_thin_key_sha256": "a1bf3ffb7662da09d47f244570fe0038af6400d010e9889536d717cc320f9cd6",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.0075321096312502694,
+      "new_outer_lift_max_m": 0.026465564986639323,
+      "old_outer_lift_max_m": 0.021440175839731783,
+      "original_strip_phase_offset_days": 96.6293598218047,
+      "patch_id": 56
+    },
+    {
+      "actual_core_vertices": 700,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "f4d0f53313d709279c78587fab46313b3b0aff9c222ebbbb94fe40805a0a0104",
+      "actual_original_attached_full_key_sha256": "c9568124938e6c6e072e58aac1852aeecab70afede4d05c920df649b8a636139",
+      "actual_original_curl_key_sha256": "172ed5a28f44316a9f8f06b0c37d3b10706e1dee6c741c27afb7b5097b905f7e",
+      "actual_original_thin_key_sha256": "d6f4d66ae4221808fde86703d592ec098e5dada79a05775bfcfef97cf739bc18",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.0086567744531378,
+      "new_outer_lift_max_m": 0.025338959190978613,
+      "old_outer_lift_max_m": 0.019750140406579568,
+      "original_strip_phase_offset_days": 62.9235315654751,
+      "patch_id": 60
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "15e816b17cfadc962d71761c4d83a8ca39804af85505eb4994bb9517ec814bab",
+      "actual_original_attached_full_key_sha256": "5e0f524f3b6c2c31ec558e80018ce9d802fd805b2de86c12cd2ae8ec8bf59717",
+      "actual_original_curl_key_sha256": "df54a80b5f365b78a5da5d31fbbea80b06d8cc86e1aa8057625573dec6dad962",
+      "actual_original_thin_key_sha256": "028cf04b5cf3507ebc5fdb24917836418d0e14bae171489f8cb4eb01c2cec7c8",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.013013451010827909,
+      "new_outer_lift_max_m": 0.03812403526371122,
+      "old_outer_lift_max_m": 0.025110584252883317,
+      "original_strip_phase_offset_days": 318.60696548725866,
+      "patch_id": 64
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "46a7aca66b3515e0da3704a49a0eb34f157c3873476d369be7e343e6e3e63cdc",
+      "actual_original_attached_full_key_sha256": "b20d2514a4f8c388548c4202c7dfeda3f10fa31927a7fe9a405715ebe4d5973b",
+      "actual_original_curl_key_sha256": "a22def3525f067e65f3568ce2a71176e7f818338a59db2f7dfec646e22096093",
+      "actual_original_thin_key_sha256": "41cb457a48d91fd6fe22ef90822c643910a480cee7e4244b4374625bff45680a",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.011659964951318652,
+      "new_outer_lift_max_m": 0.03564975739470747,
+      "old_outer_lift_max_m": 0.024756606700427168,
+      "original_strip_phase_offset_days": 240.1934884150528,
+      "patch_id": 68
+    },
+    {
+      "actual_core_vertices": 702,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "88e2651eb60d537e824f786ab5d1967c7847f73c3775c70c94b8c6e6c99d4f02",
+      "actual_original_attached_full_key_sha256": "58066643099c7789e975fa37f0b2b204a2e0d426983fce234757d077a8a9888a",
+      "actual_original_curl_key_sha256": "dacc44e0f2a2413a41081a34eee3e4b8ceaa0f3471c4f2afdecfc5b2e4d51167",
+      "actual_original_thin_key_sha256": "32dec41bc1140b75ae1345bfe6388c95c5f32a5cc7c2bc11da69d0d0dc950898",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.011034530230880036,
+      "new_outer_lift_max_m": 0.033612407403619024,
+      "old_outer_lift_max_m": 0.023770718608679818,
+      "original_strip_phase_offset_days": 160.13214671567212,
+      "patch_id": 72
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "6d5368355cdbc771a7ce30170074eba90f4f38fb6f923ea733ab4ea8106818f3",
+      "actual_original_attached_full_key_sha256": "8e83895fa2fc9cac0e382aa3c0ae57403b29c1e7d6c0cd6092a5fad07f5bcfad",
+      "actual_original_curl_key_sha256": "27971761032833d0868a7f470a738af977a9b5fba1c827703c138bad685ef605",
+      "actual_original_thin_key_sha256": "2c36878762e5b0e94f8ee6186ffdae51d4b8ddccbad41132e2879433505c4d16",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.011962293920242433,
+      "new_outer_lift_max_m": 0.036129172718306846,
+      "old_outer_lift_max_m": 0.025871255814955574,
+      "original_strip_phase_offset_days": 173.4200627467813,
+      "patch_id": 76
+    },
+    {
+      "actual_core_vertices": 696,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "19607e4e0d31c9d2523da3f5ecc8c4e839bf0ced889377c9c94521145dbe2c9d",
+      "actual_original_attached_full_key_sha256": "bf2930e9e576934f5c9ae14b1816df13b140ada3759783d6bab2f8fafe55eabd",
+      "actual_original_curl_key_sha256": "f64ea9ab9a8b03ee240a0f599c6ad6ad8c78bc94655777c21f977289d18103dc",
+      "actual_original_thin_key_sha256": "df2fe7e032445648f1f14c2af78d5f1f6515f0839636fd67ed2115042237a3ba",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.010643583292429658,
+      "new_outer_lift_max_m": 0.03302712281111357,
+      "old_outer_lift_max_m": 0.022500438074451876,
+      "original_strip_phase_offset_days": 359.5528030002847,
+      "patch_id": 80
+    },
+    {
+      "actual_core_vertices": 696,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "6c19adaac02b2fc490785a231a6cbcca0ec826745036a14cb619d96e97918d1b",
+      "actual_original_attached_full_key_sha256": "219fcfabb57a76cc4dd34aedfb6f82d1bb5fd8f1d1cade4fddf3ab28907d05b7",
+      "actual_original_curl_key_sha256": "949cc7a4aa767fc03d237ee4e8353c5afb3d3cbca5af8e1a4ce26916f69f7751",
+      "actual_original_thin_key_sha256": "1e26f9a73dae24b9636617e9b2c9483d18ae86a69669d144a0287101527e0c74",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.009480618640206419,
+      "new_outer_lift_max_m": 0.031246240384144773,
+      "old_outer_lift_max_m": 0.023527763578226214,
+      "original_strip_phase_offset_days": 130.1971338461908,
+      "patch_id": 84
+    },
+    {
+      "actual_core_vertices": 700,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "87a9fcc197ad720b72d445e823780865022423e1b32237468d55f83c042ac147",
+      "actual_original_attached_full_key_sha256": "7dcab3b6917363973fafa301a926e0dda5ffe42b9ed1a354826f181dc0371ca5",
+      "actual_original_curl_key_sha256": "bf1baec712fbe8aa5c45ea3d80656e3248ce798b979fb2d5cfb04a49066f0300",
+      "actual_original_thin_key_sha256": "bfe3ad38c82e30e1634a18de70672dbb8c417ff6cba9e732e8fb4fc5db81170f",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.009192946203049808,
+      "new_outer_lift_max_m": 0.03011593447976176,
+      "old_outer_lift_max_m": 0.021274557391346188,
+      "original_strip_phase_offset_days": 129.421358566479,
+      "patch_id": 88
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "896a1c11459f031dd7288ff7bcc5d0fb59ada1c17ae3aab3fb39b3d4c884b344",
+      "actual_original_attached_full_key_sha256": "97bb7ceb5720350099a4174ee7d67f8c59481cff87f526fb2c7c90c8e40b5ce8",
+      "actual_original_curl_key_sha256": "cfd7551141c4ec9eabca445e372e4cc9bab0d2ace23865779e2d8e063eae7de2",
+      "actual_original_thin_key_sha256": "aea240c84166191bd55f85c52cdf823143d5254afbccbac36c67b986d1f6faa0",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.009850752157872787,
+      "new_outer_lift_max_m": 0.031544060159222065,
+      "old_outer_lift_max_m": 0.021778463057289893,
+      "original_strip_phase_offset_days": 35.81026447466994,
+      "patch_id": 92
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "1c42aa9b2db65cbf9baaacea194815f64eb3845375231eff3fc2c9677565976d",
+      "actual_original_attached_full_key_sha256": "f75a379bb7aecb12cd3d3cd10de52b699dc875476b4f883b28a863b163e9b07b",
+      "actual_original_curl_key_sha256": "b69e3fb6fbe407641f3a32a5327e9406460cb22748387552293b0e2fafcb04f5",
+      "actual_original_thin_key_sha256": "09a0aab0c53ec568fae7161365084e86fba29860189903c5f6926c10a8a510e0",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.008277376695556804,
+      "new_outer_lift_max_m": 0.026924358334555136,
+      "old_outer_lift_max_m": 0.019535964829554747,
+      "original_strip_phase_offset_days": 290.9590069825231,
+      "patch_id": 96
+    },
+    {
+      "actual_core_vertices": 700,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "8fe844c72ab5cf07ac1001d85ecae69a6ecdfd14a63039cbee405ed25d596b78",
+      "actual_original_attached_full_key_sha256": "3a8f37a68c4c434f53cef738de3f0b83497c6ec3f14819210e8f9d1702ef8cca",
+      "actual_original_curl_key_sha256": "cf15c8cc3c127f10414edb6409d7b7eedc917bd9c7c152289ccf0ae719cf0114",
+      "actual_original_thin_key_sha256": "d114c0d56696214f61dff4d4f162bf89dd67cc53fb087e6ea1ca0afd6da6c299",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.007538668362159338,
+      "new_outer_lift_max_m": 0.025695522617747088,
+      "old_outer_lift_max_m": 0.018407792624899298,
+      "original_strip_phase_offset_days": 196.96250414761806,
+      "patch_id": 100
+    },
+    {
+      "actual_core_vertices": 700,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "62a399e269321c1975b36110da17615905abbed73682c8cfd77bbacc1a28d39f",
+      "actual_original_attached_full_key_sha256": "99e2a5ce800e1636da64088e9b45714982c5f2b3b564808dea831f7eaf86fadb",
+      "actual_original_curl_key_sha256": "af39a49c8b8fb855ef2eb82b631e1543c03788a3ad161913fa9ca2490e94e38d",
+      "actual_original_thin_key_sha256": "ea0182ae73f27801be1f9b303f43eb67e93831ae51735e48ffe79040b49ddf3e",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.008568442535403028,
+      "new_outer_lift_max_m": 0.03070182166240769,
+      "old_outer_lift_max_m": 0.023591618061919808,
+      "original_strip_phase_offset_days": 173.3080896317815,
+      "patch_id": 104
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "fb96b9c26adc2499f7dae63608d00c9bb74382123efe59b125379f739bae91ca",
+      "actual_original_attached_full_key_sha256": "61de56adef8187836c89ffc6e304ed731411f241285d2223bfa4c959f01d4593",
+      "actual_original_curl_key_sha256": "86a6ecfea0b40102e2a356bc227aa6ff074e3eb987da6b6c8763e960e6045b11",
+      "actual_original_thin_key_sha256": "a7c2f5d2e1e2ec5dc5a826e250c0fcfa59b66a6e61eeaca44d27146628c5a00b",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.007613429265671548,
+      "new_outer_lift_max_m": 0.02866464319242221,
+      "old_outer_lift_max_m": 0.02269158850270744,
+      "original_strip_phase_offset_days": 361.8428418486041,
+      "patch_id": 108
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "94ea110e83a3d97ba158df2127d0afefd6192a919aa7e9d335c05e07cf85105a",
+      "actual_original_attached_full_key_sha256": "a8fa18df5f3ff747216c7064f910fc4576275e89b102eb572cb570491e384c95",
+      "actual_original_curl_key_sha256": "4022f40b0e29ada6a3d58c44aa21d58d532ec23aa27915da69f0745cda0257a8",
+      "actual_original_thin_key_sha256": "41db96303d821fd5882a881d9770c1e7bb3279f70c0200158b08f8a2bb20d478",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.00792218125879903,
+      "new_outer_lift_max_m": 0.026700354234942054,
+      "old_outer_lift_max_m": 0.020071271390931962,
+      "original_strip_phase_offset_days": 34.048764763008066,
+      "patch_id": 112
+    },
+    {
+      "actual_core_vertices": 702,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "df2e5450f3d4f934a22861cd5c4285283698b7923ab505c4a4a4905fe002fd65",
+      "actual_original_attached_full_key_sha256": "0ca040b9a335099e9db2406c5367de979a43f04f3c1782fc069d01338c72a85a",
+      "actual_original_curl_key_sha256": "50e4ffe86dd8a45bb08f4d515d5ef66136cef44a97e5468ba0df17dc5a460ab9",
+      "actual_original_thin_key_sha256": "e96a3a0f31ed34738f2630c29285d9a8a213396f7996a539e030100301c443c1",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.008606134062707835,
+      "new_outer_lift_max_m": 0.02728549913287387,
+      "old_outer_lift_max_m": 0.018778759538766867,
+      "original_strip_phase_offset_days": 253.28179407936474,
+      "patch_id": 116
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "9008bb272d4cc49c2dd4938c3a0f30b06bdf634855700306d0dc0ece634b1655",
+      "actual_original_attached_full_key_sha256": "19cfb331dfb1cd301ef6367c39809d6f088e02f625db8b87e52d4bc1208faa2c",
+      "actual_original_curl_key_sha256": "7a68a05e3512f55f6b38c618ba2923ed88a7490e8a71cfde01271384ec475c97",
+      "actual_original_thin_key_sha256": "050859a4d15cba256232bb3bf427a6b6d25ace5558109c8efb6e2f68d6e89da4",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.00863111624636912,
+      "new_outer_lift_max_m": 0.026488683376146935,
+      "old_outer_lift_max_m": 0.018247715516340985,
+      "original_strip_phase_offset_days": 89.53839314172579,
+      "patch_id": 120
+    },
+    {
+      "actual_core_vertices": 696,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "fb2568085424b6b7a1266d0500020c174e9aa86b0d44bfb2c9d0a9133862e077",
+      "actual_original_attached_full_key_sha256": "0bbfdd5909e8b1c8c8f8ed56114b566c990f6e5f66fa5cb2243926f24f1ccae2",
+      "actual_original_curl_key_sha256": "8cf92c7836105a51e4ea7ea6304f0426d1893d852f2c6d5959e4a9533e4674d3",
+      "actual_original_thin_key_sha256": "26d1b1cd7d68e6c3e281551963dd3532869042dd91b367fa2eae717768794ecc",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.010578269311765446,
+      "new_outer_lift_max_m": 0.03230999800436695,
+      "old_outer_lift_max_m": 0.021965113570168174,
+      "original_strip_phase_offset_days": 153.85746643433214,
+      "patch_id": 124
+    },
+    {
+      "actual_core_vertices": 696,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "0efba417ea53e1f0016ff461e56884eef5b37a367804b71bb4e93783cc09639f",
+      "actual_original_attached_full_key_sha256": "07505633d2094671aa09a4491088c3f54abbfa9d59fadffd02269eee8df0a448",
+      "actual_original_curl_key_sha256": "2b36f3b70693c00a68250a956525048c9227b64926aded7758717074b7f656f9",
+      "actual_original_thin_key_sha256": "fe662bc6d4021668f8d5765ddb3d37409c877e27eb3bd0c7346b74a47bcc957a",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.008808712998879623,
+      "new_outer_lift_max_m": 0.0273763820860594,
+      "old_outer_lift_max_m": 0.01940221024858959,
+      "original_strip_phase_offset_days": 141.25326943814738,
+      "patch_id": 128
+    },
+    {
+      "actual_core_vertices": 700,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "3ef87efa5effe6d63a90fa4622ea16b3b751dd9b5e3d975fe8dfdca5d55a3004",
+      "actual_original_attached_full_key_sha256": "4ebe6867254c3b454707e2b7bd14c4dd57915b816c49326a9df036c93296dbd8",
+      "actual_original_curl_key_sha256": "1fa044989a2573979718233415d327146e8cd4f89699624be99861174bb8b201",
+      "actual_original_thin_key_sha256": "0b42d0f801cc7b085872bff2252e57429ffc1cc232c853864133841bbe521361",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.0079536281029805,
+      "new_outer_lift_max_m": 0.024916307233192842,
+      "old_outer_lift_max_m": 0.018928608628232348,
+      "original_strip_phase_offset_days": 225.50766239512453,
+      "patch_id": 132
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "a5f174ab2ba12c7605820a20c541f4ae69ab623c29a6cba3184ef16edbacebaa",
+      "actual_original_attached_full_key_sha256": "eeebca149376cb1b1cee40fb2c51fa566dfbf284ea1f93d2bd2fffe2b541f9f1",
+      "actual_original_curl_key_sha256": "53f4896cfcf15d88681e4d50d293a6f01bcb856d225432d6593e9f1f598114c0",
+      "actual_original_thin_key_sha256": "04435f2aff6411cd769289b69add845faa1b57ed324fb6acdd6d74beb51099e8",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.008686103060131121,
+      "new_outer_lift_max_m": 0.027382349271164327,
+      "old_outer_lift_max_m": 0.01911199449143533,
+      "original_strip_phase_offset_days": 291.5895620098256,
+      "patch_id": 136
+    },
+    {
+      "actual_core_vertices": 696,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "14ebfb9a566187465bb565a1dc8c7ad6ddd5b436f057ab0857d6f20559a65789",
+      "actual_original_attached_full_key_sha256": "f8956f2f7da3b98e77b48ddec5fad209c11d285d2da68b350963caf9889e479c",
+      "actual_original_curl_key_sha256": "ba406ca8b91186746fbf7befe29c268092cafb972d031f9aee9a49bffe683849",
+      "actual_original_thin_key_sha256": "937766ca1f6d5a02cbb58a0879712d60438ba054605542d7104841c5a8ced222",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.009619059067090733,
+      "new_outer_lift_max_m": 0.03000356476200067,
+      "old_outer_lift_max_m": 0.02038450569490991,
+      "original_strip_phase_offset_days": 46.465192282006775,
+      "patch_id": 140
+    },
+    {
+      "actual_core_vertices": 700,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "861b8e9ff6ad07c1bd5feb84c00dba2a5321d245fcd4b517c161981188eaab19",
+      "actual_original_attached_full_key_sha256": "2244d699f9ae3e062d604a114671f27fb5670e117ba9ccbb6b9174776e0bba6f",
+      "actual_original_curl_key_sha256": "a74ec71949539a7c063b7dcb89832325e45dacd4ab117412698a131867c61df2",
+      "actual_original_thin_key_sha256": "8c6d2b06c41087616499adbda8bb491de9fba1425b06fcb34ca767d717ecee8f",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.009875963217186173,
+      "new_outer_lift_max_m": 0.029535494379230785,
+      "old_outer_lift_max_m": 0.020389482000020505,
+      "original_strip_phase_offset_days": 196.8550542606832,
+      "patch_id": 144
+    },
+    {
+      "actual_core_vertices": 700,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "59a0f9fd798760360aeccbb521e1e920d737dd29c901dc6581594df19fc3607c",
+      "actual_original_attached_full_key_sha256": "d1a9c7ab733a3c13b65484e4eec1468a3ad6152d78bd34a402f31a7132a0c6f4",
+      "actual_original_curl_key_sha256": "649e6857de9cf876cc2844793753052abd6d846fe5386db7249b3ae0c5c1db41",
+      "actual_original_thin_key_sha256": "cc6c4dad27405a8eb13248014fdeaafc60c8ad3ea8872c8221a6b31b8f01ab93",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.010749972721840797,
+      "new_outer_lift_max_m": 0.030852622282013707,
+      "old_outer_lift_max_m": 0.020544684677635535,
+      "original_strip_phase_offset_days": 16.88234491017324,
+      "patch_id": 148
+    },
+    {
+      "actual_core_vertices": 696,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "0f84bafcc1f397dfe48d8dff8366342c5de973eb0ae6f3af9e8558d282e1f45f",
+      "actual_original_attached_full_key_sha256": "1a7a4cf1f62e22f9c46ccec1ef31b3152525093270ded664b248e4942ebaa17f",
+      "actual_original_curl_key_sha256": "7237edcb7a3b66dd80bda6a548bfed3a083bbd756970989c1796a743b3c7efab",
+      "actual_original_thin_key_sha256": "b45835ab46be9e78b7d6bf852ee91934ba6e5834e023d0ebe1a8bb95a2e89fd1",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.00972324960872891,
+      "new_outer_lift_max_m": 0.027866754066149742,
+      "old_outer_lift_max_m": 0.01846167066449977,
+      "original_strip_phase_offset_days": 204.47266525514118,
+      "patch_id": 152
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "7c5636047378e9172d268d16d8c1f2f54faba2982b6dda4b94c068bb2f6564b0",
+      "actual_original_attached_full_key_sha256": "3da27e7a4f65d998f43d16408a91078f43ce4c0642b4b787d796805ce7c6bc9b",
+      "actual_original_curl_key_sha256": "e0d1cec9134cb6abc22942dfad0563289615403d7a331309ae9b074b6ab14e14",
+      "actual_original_thin_key_sha256": "d518b68e93ac410226fa06f9df118fb09361419d9055cb98455e6143ccb3c004",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.00864390654609819,
+      "new_outer_lift_max_m": 0.024539783950930857,
+      "old_outer_lift_max_m": 0.017727593112264312,
+      "original_strip_phase_offset_days": 298.49821243313636,
+      "patch_id": 156
+    },
+    {
+      "actual_core_vertices": 702,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "7f725786bf38ec4987af62ccc3b6beef30412f7460c5d2f3964507d2929b3f6d",
+      "actual_original_attached_full_key_sha256": "aaf6b31854d23569e7333271d7f1bce266ff79c9fe22c39f4a27793b764ce7ec",
+      "actual_original_curl_key_sha256": "eecbaf690e607fffdf15d010334eedee1f2e54d11929c0d3c49dc0bfd65cbaf4",
+      "actual_original_thin_key_sha256": "594d0970f72b60428b5cae9c7ab814688ffd5f21e65b53f2b69bec93123ab1f3",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.007742064510726557,
+      "new_outer_lift_max_m": 0.02706722898378282,
+      "old_outer_lift_max_m": 0.021354625072793357,
+      "original_strip_phase_offset_days": 136.87993477254264,
+      "patch_id": 160
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "4439d717f3ae68d5fa12a8210badb5d74b5c9632accabfb4fef3d08c3c67ea9b",
+      "actual_original_attached_full_key_sha256": "63cb2d3982071a938ef1c33359a3b16740e9c6e2f0dbf3e0f7894289ab038fef",
+      "actual_original_curl_key_sha256": "88a41b283e11ecdcb811066a3acc276943a20736cde0a3ad2c25b9e220d13228",
+      "actual_original_thin_key_sha256": "5afd05ba4e1ed2f13abb765c2b711a9bb73ad7860b2557ca555f76c299efa0ca",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.008296856936778854,
+      "new_outer_lift_max_m": 0.026355152955277388,
+      "old_outer_lift_max_m": 0.018233208321457518,
+      "original_strip_phase_offset_days": 280.6103978878816,
+      "patch_id": 164
+    },
+    {
+      "actual_core_vertices": 696,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "118b016d89bb99b96c980daa3a8a4990b65d382f6a97bd030af8257909ca36f7",
+      "actual_original_attached_full_key_sha256": "ce715f5babfd69777b095e8da4b6d40c1b72a406f798258ffde35880eccf68ea",
+      "actual_original_curl_key_sha256": "f7bef7533d0393d2a76f64bd1217fdf85740b798b894d4e826017403346697c8",
+      "actual_original_thin_key_sha256": "b631b73a7600e1ac45942bba9e1b8c40fafbd1e4617600ecb6f01126c8987ca2",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.008493427589106307,
+      "new_outer_lift_max_m": 0.026189375633311984,
+      "old_outer_lift_max_m": 0.017797253636941804,
+      "original_strip_phase_offset_days": 53.78713035878495,
+      "patch_id": 168
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "70488cd35abba98b71c98542461db072b15beb4438f0487214e30b78b04e5bb1",
+      "actual_original_attached_full_key_sha256": "be36963e47c9ac6177016d7d0cb415a0966f63aecf563b6e01884773ba1205aa",
+      "actual_original_curl_key_sha256": "51700a790830a5b947ef5ad0af866dab6e9f376b470a7e6436bf6f3bf10c1128",
+      "actual_original_thin_key_sha256": "c29b27ba528ae40b69c83b7ac225c46cfa1e050b0461ad59ea6d63ce3528f69e",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.009721995255017615,
+      "new_outer_lift_max_m": 0.029797750997170476,
+      "old_outer_lift_max_m": 0.020455412781567647,
+      "original_strip_phase_offset_days": 76.29374551525356,
+      "patch_id": 172
+    },
+    {
+      "actual_core_vertices": 700,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "1d51eb1240a952e8fcd24e993e5bbab4e82f7cfeffcb39d8518e7e28a202b4b5",
+      "actual_original_attached_full_key_sha256": "5f8b5140c393d66dfb6e255ce82310b63242007834b4c482020b471d59cb5c4a",
+      "actual_original_curl_key_sha256": "6ff8309870a2cbfdb4a8c44abfb9d0e357da82170520c4a3bf0ce84716fdcd82",
+      "actual_original_thin_key_sha256": "4d028c368f17449b4119a3b4d1308f491254c1abc9ca675657d695d37855cb86",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.007779045576454581,
+      "new_outer_lift_max_m": 0.0246585140465679,
+      "old_outer_lift_max_m": 0.017603323808549273,
+      "original_strip_phase_offset_days": 7.81537454880632,
+      "patch_id": 176
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "9d0fabeda0eb23db046a692c09f483329304679f5121899ea66afbaa27535568",
+      "actual_original_attached_full_key_sha256": "2dab656d00185fac1593532d24a89d9a8da7231c44bb4325b61ffd5250b43a1e",
+      "actual_original_curl_key_sha256": "c69fb8af7236680c3d384c50642cb65ff2cf3624b9a58def3b571533fda1fe52",
+      "actual_original_thin_key_sha256": "86eb7dbc30b8a9ef5990955fbfbfa6a52026f2e4f52ac66618f105a88c509ae6",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.007979109045000612,
+      "new_outer_lift_max_m": 0.027741701257329627,
+      "old_outer_lift_max_m": 0.020898056611778983,
+      "original_strip_phase_offset_days": 288.5810945862748,
+      "patch_id": 180
+    },
+    {
+      "actual_core_vertices": 696,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "fbe8b6f5dd697cacf5504efd2d5ac83f102058f62724e3a1963cb84d3740c25b",
+      "actual_original_attached_full_key_sha256": "58eb5223b88186f9b525b995825a97c5e8be119c96a40c32f12f8d7d8e02044f",
+      "actual_original_curl_key_sha256": "f1156fa921000c7316d521d97d6acc46395c6bd2420abd186302be73b7ff657b",
+      "actual_original_thin_key_sha256": "71cc2d8fb3f3b3e39adf41b929c36acfbc41cdf88b2326044ddfedcd45775d7b",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.00645636370505237,
+      "new_outer_lift_max_m": 0.02347546828790803,
+      "old_outer_lift_max_m": 0.018924848689356472,
+      "original_strip_phase_offset_days": 16.24247646430962,
+      "patch_id": 184
+    },
+    {
+      "actual_core_vertices": 700,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "41e6b959f58843fa0c4cf765a81ff788c5c165c00efcfcec6eddd97821dbed98",
+      "actual_original_attached_full_key_sha256": "2b287edd69b8fca3f7a0348d425c1ba542afa8554ba5eb51ddaaabbbcc8e7cfe",
+      "actual_original_curl_key_sha256": "0e15fd23dd93ac2f320d2ba8a41229732132f4c9a882f5f1eb2619a269afb0f6",
+      "actual_original_thin_key_sha256": "b2879c6af984c6f823992fefcf103d3b6d443b1aa35afedbcb8e7d47b2381d99",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.00772747867111817,
+      "new_outer_lift_max_m": 0.024820943282668897,
+      "old_outer_lift_max_m": 0.018423582155079336,
+      "original_strip_phase_offset_days": 33.65279756664758,
+      "patch_id": 188
+    },
+    {
+      "actual_core_vertices": 698,
+      "actual_face_role_counts": [
+        400,
+        400,
+        100
+      ],
+      "actual_new_curl_key_sha256": "03613eed83d420a40454490fdffb211ca7e4fbd70b9d792c61b3c011157d82c8",
+      "actual_original_attached_full_key_sha256": "ed7753e62d6bdc83de99d83defcdd46b6bad88227fe278e6e08f4b51cdf3c899",
+      "actual_original_curl_key_sha256": "664985099a8c2543a1ca257226f74ac6ee117ceb4905c693a9f2ef736d622746",
+      "actual_original_thin_key_sha256": "8cf0d2697e6fb7c3f60317d95a5820cde7682bf3302b53d46ebdbc629dc253a8",
+      "actual_thickness_vectors_exact": true,
+      "max_additional_free_lip_shift_m": 0.008483843117991264,
+      "new_outer_lift_max_m": 0.02573151734446198,
+      "old_outer_lift_max_m": 0.017644703272401373,
+      "original_strip_phase_offset_days": 157.72957740371098,
+      "patch_id": 192
+    }
+  ],
+  "pigment": {
+    "actual_local_color_palette": [
+      [
+        0.0,
+        [
+          0.041,
+          0.197,
+          0.034,
+          1
+        ]
+      ],
+      [
+        0.1,
+        [
+          0.075,
+          0.238,
+          0.051,
+          1
+        ]
+      ],
+      [
+        0.2,
+        [
+          0.158,
+          0.219,
+          0.069,
+          1
+        ]
+      ],
+      [
+        0.32,
+        [
+          0.066,
+          0.156,
+          0.112,
+          1
+        ]
+      ],
+      [
+        0.43,
+        [
+          0.06,
+          0.133,
+          0.176,
+          1
+        ]
+      ],
+      [
+        0.55,
+        [
+          0.12,
+          0.078,
+          0.127,
+          1
+        ]
+      ],
+      [
+        0.65,
+        [
+          0.211,
+          0.109,
+          0.066,
+          1
+        ]
+      ],
+      [
+        0.77,
+        [
+          0.282,
+          0.126,
+          0.042,
+          1
+        ]
+      ],
+      [
+        0.88,
+        [
+          0.179,
+          0.064,
+          0.04,
+          1
+        ]
+      ],
+      [
+        0.999,
+        [
+          0.089,
+          0.044,
+          0.031,
+          1
+        ]
+      ]
+    ],
+    "actual_new_weather_mean": 0.29286390815685,
+    "metric_micro_margin_field": true,
+    "new_neighbor_sha256": "7a835f77563e0679490bf6b07b02d706cf60a42fdbc5cdc1d80bc47cae79fc54",
+    "new_primary_sha256": "1bdca16ed96f4ad26803cf75f308909eceedb41dba5cc7206169ea1774efd1ab",
+    "new_transition_fraction": 0.27570215861002606,
+    "old_neighbor_sha256": "9e84c378a64885e67ce93522f3b644759ebae15e165df3489739b6dcabae64ae",
+    "old_primary_sha256": "34e7a24df9dcea06f5cd0b06d3796ba956dfd66f08a467de453b73468fad69ef",
+    "old_transition_fraction": 0.23595216539171007,
+    "original_two_local_phase_fields_and_alpha_exact": true,
+    "physical_exposure_clocks_and_sheet_ids_unchanged": true
+  },
+  "root": {
+    "actual_changed_root_crest_vertices": 1344,
+    "actual_new_visible_reach_m": 1.180537311564728,
+    "actual_old_visible_reach_m": 1.2145117110491426,
+    "actual_original_outer_root_tip_above_grade_m": -0.06699999999999999,
+    "actual_root_crest_profiles": [
+      {
+        "loop": 0,
+        "new_above_grade_fraction": 1.0,
+        "new_max_shoulder_m": 0.188468099561234,
+        "old_above_grade_fraction": 1.0,
+        "old_max_shoulder_m": 0.18856641016369874
+      },
+      {
+        "loop": 1,
+        "new_above_grade_fraction": 1.0,
+        "new_max_shoulder_m": 0.18960572147946336,
+        "old_above_grade_fraction": 1.0,
+        "old_max_shoulder_m": 0.1891746020507432
+      },
+      {
+        "loop": 2,
+        "new_above_grade_fraction": 1.0,
+        "new_max_shoulder_m": 0.1933559869676082,
+        "old_above_grade_fraction": 1.0,
+        "old_max_shoulder_m": 0.19205120521829883
+      },
+      {
+        "loop": 3,
+        "new_above_grade_fraction": 1.0,
+        "new_max_shoulder_m": 0.18707105635754806,
+        "old_above_grade_fraction": 1.0,
+        "old_max_shoulder_m": 0.1848998806842533
+      },
+      {
+        "loop": 4,
+        "new_above_grade_fraction": 1.0,
+        "new_max_shoulder_m": 0.1866972412666575,
+        "old_above_grade_fraction": 1.0,
+        "old_max_shoulder_m": 0.1714016379667603
+      },
+      {
+        "loop": 5,
+        "new_above_grade_fraction": 1.0,
+        "new_max_shoulder_m": 0.1938050491515465,
+        "old_above_grade_fraction": 1.0,
+        "old_max_shoulder_m": 0.15786795274172133
+      },
+      {
+        "loop": 6,
+        "new_above_grade_fraction": 0.890625,
+        "new_max_shoulder_m": 0.19992365817929145,
+        "old_above_grade_fraction": 1.0,
+        "old_max_shoulder_m": 0.1442481143193441
+      },
+      {
+        "loop": 7,
+        "new_above_grade_fraction": 0.765625,
+        "new_max_shoulder_m": 0.20349541781338418,
+        "old_above_grade_fraction": 1.0,
+        "old_max_shoulder_m": 0.13057834956303407
+      },
+      {
+        "loop": 8,
+        "new_above_grade_fraction": 0.640625,
+        "new_max_shoulder_m": 0.20273023262535633,
+        "old_above_grade_fraction": 1.0,
+        "old_max_shoulder_m": 0.11683970518309292
+      },
+      {
+        "loop": 9,
+        "new_above_grade_fraction": 0.46875,
+        "new_max_shoulder_m": 0.19178791100474724,
+        "old_above_grade_fraction": 1.0,
+        "old_max_shoulder_m": 0.10279108310709234
+      },
+      {
+        "loop": 10,
+        "new_above_grade_fraction": 0.359375,
+        "new_max_shoulder_m": 0.1702045167131992,
+        "old_above_grade_fraction": 1.0,
+        "old_max_shoulder_m": 0.08858859744936429
+      },
+      {
+        "loop": 11,
+        "new_above_grade_fraction": 0.25,
+        "new_max_shoulder_m": 0.14012921308284793,
+        "old_above_grade_fraction": 0.90625,
+        "old_max_shoulder_m": 0.07429736662534012
+      },
+      {
+        "loop": 12,
+        "new_above_grade_fraction": 0.09375,
+        "new_max_shoulder_m": 0.10462930536747184,
+        "old_above_grade_fraction": 0.71875,
+        "old_max_shoulder_m": 0.05984072981578216
+      },
+      {
+        "loop": 13,
+        "new_above_grade_fraction": 0.0625,
+        "new_max_shoulder_m": 0.06728096895788059,
+        "old_above_grade_fraction": 0.5625,
+        "old_max_shoulder_m": 0.04503720861424063
+      },
+      {
+        "loop": 14,
+        "new_above_grade_fraction": 0.015625,
+        "new_max_shoulder_m": 0.030352925793348723,
+        "old_above_grade_fraction": 0.359375,
+        "old_max_shoulder_m": 0.0306503263933275
+      },
+      {
+        "loop": 15,
+        "new_above_grade_fraction": 0.0,
+        "new_max_shoulder_m": -0.0025441182827663014,
+        "old_above_grade_fraction": 0.203125,
+        "old_max_shoulder_m": 0.016609694143257733
+      },
+      {
+        "loop": 16,
+        "new_above_grade_fraction": 0.0,
+        "new_max_shoulder_m": -0.03203958751659182,
+        "old_above_grade_fraction": 0.03125,
+        "old_max_shoulder_m": 0.0024788304816982937
+      },
+      {
+        "loop": 17,
+        "new_above_grade_fraction": 0.0,
+        "new_max_shoulder_m": -0.062159530327226147,
+        "old_above_grade_fraction": 0.0,
+        "old_max_shoulder_m": -0.01175717343067912
+      },
+      {
+        "loop": 18,
+        "new_above_grade_fraction": 0.0,
+        "new_max_shoulder_m": -0.08807554825804619,
+        "old_above_grade_fraction": 0.0,
+        "old_max_shoulder_m": -0.026059290107302138
+      },
+      {
+        "loop": 19,
+        "new_above_grade_fraction": 0.0,
+        "new_max_shoulder_m": -0.08877812512614212,
+        "old_above_grade_fraction": 0.0,
+        "old_max_shoulder_m": -0.04031850099504635
+      },
+      {
+        "loop": 20,
+        "new_above_grade_fraction": 0.0,
+        "new_max_shoulder_m": -0.0722799859674565,
+        "old_above_grade_fraction": 0.0,
+        "old_max_shoulder_m": -0.0543055016913996
+      },
+      {
+        "loop": 21,
+        "new_above_grade_fraction": 0.0,
+        "new_max_shoulder_m": -0.06699999999999999,
+        "old_above_grade_fraction": 0.0,
+        "old_max_shoulder_m": -0.06699999999999999
+      }
+    ],
+    "all_original_upper_bole_shape_key_positions_unchanged": true,
+    "all_previous_root_XY_coordinates_unchanged": true,
+    "new_root_full_sha256": "48f7fc170bd38336186fbcf0f5d1dc3ad2ea121da828782703f690280695c37c",
+    "new_root_max_visible_height_m": 0.20349541781338418,
+    "old_root_full_sha256": "44056eb12c27f76ff0662ca5682c1e284d0c81b11ad82ad9555180efc7ac1b91",
+    "old_root_max_visible_height_m": 0.19205120521829883,
+    "original_buried_outer_ring_all_positions_exact": true,
+    "original_shared_bole_indices": [
+      255,
+      254,
+      253,
+      252,
+      251,
+      250,
+      249,
+      248,
+      247,
+      246,
+      245,
+      244,
+      243,
+      242,
+      241,
+      240,
+      239,
+      238,
+      237,
+      236,
+      235,
+      234,
+      233,
+      232,
+      231,
+      230,
+      229,
+      228,
+      227,
+      226,
+      225,
+      224,
+      223,
+      222,
+      221,
+      220,
+      219,
+      218,
+      217,
+      216,
+      215,
+      214,
+      213,
+      212,
+      211,
+      210,
+      209,
+      208,
+      207,
+      206,
+      205,
+      204,
+      203,
+      202,
+      201,
+      200,
+      199,
+      198,
+      197,
+      196,
+      195,
+      194,
+      193,
+      192
+    ],
+    "original_shared_bole_ring": 3
+  },
+  "same_original_122_branch_geometry": true,
+  "same_original_48_ribbon_attachment_and_phase_ids": true,
+  "scope": "E6 actual source derivation from exact E5 geometry/cache. No native or artistic claim.",
+  "source_E5_cache_sha256": "c5bf44ec968d6eda1025ce8beecaa9335754597ed9cc00e2e084c50a6b089c49",
+  "source_E5_master_sha256": "0c6daa5bc3f60a8eff2957e05973f47450bc8a6f7a797afb308f475381e63f7e",
+  "source_E5_native_reopen_sha256": "927aa80e220e41436c8d9836c9ba1ffa8679e3a51a3eed53adc381552866d83d"
+}

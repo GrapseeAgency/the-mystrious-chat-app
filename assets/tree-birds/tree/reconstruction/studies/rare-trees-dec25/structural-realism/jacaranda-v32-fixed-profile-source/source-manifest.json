@@ -1,0 +1,63 @@
+{
+  "scope": "Actual independently stock-verified Jac V3.2 whole-profile fixed native camera and one-frame optical source. No rendered image or actual camera result yet. All original V3.2/V3.1 masters and proof preserved.",
+  "folder": "structural-realism/jacaranda-v32-fixed-profile-source",
+  "actual_native_source_sha256": "f3a86df2129fc18ffa45463e61b7c95bf28f3c7fdf7c76ab6f956aba8a9fea7d",
+  "actual_stock_leaf_wood_sha256": "cd0df2c940ade0633dda5f7792d4edbf5a86349a95d0d5da6f776f63ec388cc6",
+  "actual_stock_crop_sha256": "4a86fb0b1866e85d19eea55b2ccbb54216043e4c3a64a253a2ce03327387144e",
+  "exact_existing_camera_helper_sha256": "5d38d54242ce37b6f233713a71ae6b9cdbc541ae52aafffc3536218e7e91e420",
+  "files": [
+    {
+      "path": "actual_jac_v32_bounded_fixed_profile_camera.py",
+      "bytes": 6308,
+      "sha256": "3bfe5fe62507179ef88045269b47bca78ea43f6718b9e1ca3a014c929c8711a5",
+      "mode": "100644"
+    },
+    {
+      "path": "actual_jac_v32_bounded_fixed_profile_guarded_slot.sh",
+      "bytes": 3837,
+      "sha256": "5a530de8ae0f8f04b2feebc8ebd1e137a6c0212302a23368c239f014757b1e4d",
+      "mode": "100644"
+    },
+    {
+      "path": "render_jac_v32_fixed_profile.py",
+      "bytes": 10706,
+      "sha256": "5a74f13e2b949f2f27e85a793e189ddd3083fbb9b61dd5d0e70f9229e6a8a595",
+      "mode": "100644"
+    },
+    {
+      "path": "render_jac_v32_fixed_profile_guarded_slot.sh",
+      "bytes": 5520,
+      "sha256": "b70cfd282df708159bc1a8a193eac6990c04c032b5d820a4a93f5fc9612ad6c6",
+      "mode": "100644"
+    },
+    {
+      "path": "seal_jac_v32_fixed_profile_strict.py",
+      "bytes": 4683,
+      "sha256": "93a6c9591637bd21237fa29abad3f11283c7a53969ed2116e1503e5f68e431a1",
+      "mode": "100644"
+    }
+  ],
+  "actual_date_slices": {
+    "first-decline": [
+      451,
+      462,
+      474
+    ],
+    "second-decline": [
+      702,
+      726,
+      774
+    ],
+    "first-crop": [
+      510,
+      594,
+      774
+    ]
+  },
+  "future_root_commands": [
+    "One exact camera-only slot: `bash actual_jac_v32_bounded_fixed_profile_guarded_slot.sh first-decline cd0df2c940ade0633dda5f7792d4edbf5a86349a95d0d5da6f776f63ec388cc6 4a86fb0b1866e85d19eea55b2ccbb54216043e4c3a64a253a2ce03327387144e` (other named slices separate). Fixed historical f451 matrix, actual projected whole mesh bbox across exactly three authentic dates, one common aperture widened only if required with 3.5% margin. If factor cannot remain <1.70, stop and review.",
+    "After actual camera plan SHA and projection proof, root one actual frame `bash render_jac_v32_fixed_profile_guarded_slot.sh first-decline 462 ACTUAL_PLAN_SHA` or specified one slice/date. Geometry proof all 9,914 actors retained/9,894 tracked native source, current real owner/wood/gates, seven exact shared leaf donors; temporary camera only, 360x612 16spp CPU OIDN. Same unchanged native155+9s/4CPU/7GiB, no worker execution or cap retry.",
+    "After actual renderer proof, strict helper args ASSET_SLOT SHOT FRAME ACTUAL_FRAME_RECEIPT_SHA ACTUAL_GEOMETRY_SHA ACTUAL_PLAN_SHA. Preserve original native PNG and all IDAT bytes, strict critical-only decoded RGB/orientation exact proof, no raw logs/private metadata."
+  ],
+  "candidate_follow_through": "Future V3.3 actual independent native result must pass same first-decline source camera matrix and common aperture (not create a separately zoomed frame). A matched f451/462/474 camera subset is actual gradual seasonal comparison; root should not declare visual acceptance from source trajectory alone. Current first crop source f510/594/774 optical slice is separate."
+}
