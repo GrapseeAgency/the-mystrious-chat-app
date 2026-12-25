@@ -1,0 +1,10 @@
+{
+  "scope": "Isolated actual existing mature bough arm/02/05 only. Not full tree.",
+  "guard_exit": 19,
+  "wall_seconds": 69.369,
+  "native_sample_count": 16,
+  "denoiser_failed": "OpenImageDenoise out of memory",
+  "actual_output_exists": false,
+  "actual_log_sha256": "790b2f458a08ebe1ab13b6b3241236c7eaea64c883230d9f6b21adce1971dcba",
+  "disposition": "Hold optics under unchanged limits; no same retry or cap increase. Source remains preserved."
+}

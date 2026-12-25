@@ -1,0 +1,9 @@
+{
+  "scope": "Actual V10 native author stopped at independent source hash gate before mutation.",
+  "guard_exit": 17,
+  "actual_forensic_receipt_size": 75597,
+  "actual_forensic_receipt_sha256": "be431989b817a8472718fe4a2ce1fe4d84d846044f7bbe0623b5a2030e27e2e9",
+  "actual_log_sha256": "d3786dc7e9feb92a103e92d15a222a1462d972decf492468552ae5d1927718d8",
+  "failure": "Malformed expected SHA literal; original v9.1 source remains unchanged.",
+  "disposition": "Distinct independently corrected checksum-only wrapper sealed; no native success yet."
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "Sanitized actual local guarded source optical stop, before native render. Original camera and source body checks and exact current native organ census ran before failed projection. No accepted image, no native source loss or render completion. Remains preserved and not retried.",
+  "original_local_clean_sha256": "ad8001168de181f2e68ed6227d50794c405507fcbe7731b4107169d3f517e6ee",
+  "independent_stock_sha256": "d766dabef9e8b4c14e3895c58c64d9acec03bbad85ec55b0158463015f076fe1",
+  "old_guard_sha256": "ebf939ca898b558e318ef1a0b7a1b93c99f0bf03a097b2f0920d5f60b1108d72",
+  "old_render_sha256": "10116afa83d93cc769a0f73ff87c8e65a4fd46e6168d47758d05353296b3aee4",
+  "existing_private_failure_log_sha256": "64649c4f6110d8c806d1773a9ad60ef1d559b54bdcfe6ae63ff9892ca068ca5b",
+  "source_frame": 180,
+  "actual_old_projection_ranges": {
+    "x": [
+      0.11481422930955887,
+      0.9000000357627869
+    ],
+    "y": [
+      0.18981947004795074,
+      1.1655290126800537
+    ],
+    "depth": [
+      10.137511253356934,
+      12.469122886657715
+    ]
+  },
+  "old_exact_camera_signature": "19c9c313a9b2e81d609067cdad9996b6b7005df16d6cca3aa4624366624d9d96",
+  "coverage_failed": true,
+  "native_render_executed": false,
+  "accepted_frame": false,
+  "accepted_same_camera_match": false,
+  "local_only": true,
+  "remote_readback_verified": false
+}

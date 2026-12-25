@@ -1,0 +1,124 @@
+{
+  "actual_crop": {
+    "actual_projected_margins_pixels": [
+      112.36374063412552,
+      89.4689249188132,
+      92.78955792162878,
+      24.92100248389852
+    ],
+    "full_reference_resolution": [
+      768,
+      512
+    ],
+    "output_resolution": [
+      522,
+      416
+    ],
+    "pixel_bounds_bottom_origin_exclusive": [
+      96,
+      32,
+      618,
+      448
+    ],
+    "previous_same_crop_png_sha256": "482d84f64a1f74bfa149e8cba41559d956acc4a43940a8c8e018ca052fefdcaf",
+    "scope": "Same 522x416 crop at 768x512 camera/ray density. OIDN context differs at crop edges from a full frame."
+  },
+  "actual_date": 506,
+  "actual_png": {
+    "bytes": 269244,
+    "sha256": "3758f2b82f0af81450eab07f2dca0335865a2a904a5385b7ebb240c738711eb3"
+  },
+  "actual_prior_same_lens_png": {
+    "bytes": 275252,
+    "sha256": "482d84f64a1f74bfa149e8cba41559d956acc4a43940a8c8e018ca052fefdcaf"
+  },
+  "actual_projection": {
+    "inside_fraction": 1.0,
+    "samples": 327,
+    "uv_max": [
+      0.6838677631228792,
+      0.8263261670236357
+    ],
+    "uv_min": [
+      0.27130695395068427,
+      0.23724399398205703
+    ]
+  },
+  "actual_root_axes": {
+    "1": 33,
+    "2": 23,
+    "3": 36,
+    "4": 22,
+    "5": 34,
+    "6": 22,
+    "7": 27
+  },
+  "actual_same_camera": {
+    "lens_mm": 42.0,
+    "location": [
+      2.293846607208252,
+      -2.0101661682128906,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1350672245025635,
+      4.201550396487619e-08,
+      0.851213812828064
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "bounded_private_log_sha256": "4f0ad8e4c81cf4d5a218c123a290d839e23d95a3a0191564b6b0c4d9520409fa",
+  "failed_guard_sha256": "520e331ab397bce761b79c65144a7f77efa9e726b4ef2cda7a78e7ce96e57a4b",
+  "failed_renderer_sha256": "7116ade9cdf7c15d35138958cad6d2d2f6955a212cd5ec5563934424aa1c6de9",
+  "full_guard_peak_sampled_descendant_rss_kib": null,
+  "full_guard_wall_seconds": null,
+  "native_master": {
+    "bytes": 64488917,
+    "sha256": "58a5302b56d16a2502281ccec23a930b5e3fdd624ffc2f3f45ae008c2a663201"
+  },
+  "native_render_and_save_reported_seconds": 68.04,
+  "native_samples_completed": 16,
+  "privacy_safe_in_memory_candidate": {
+    "bytes": 268585,
+    "not_written_or_transferred": true,
+    "original_idat_chunks_crc_sha256": "371c0c7f29ccb05a677d6a6089b1fc198069f82d096520e60cb37bb32e9b7c80",
+    "removed_chunks": [
+      "eXIf",
+      "oFFs",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt"
+    ],
+    "same_filtered_scanline_sha256": "d78092a10f28b926ebd2843ac0f51a5fee676e5d5fb263989177ccec61a98019",
+    "sha256": "a3ba71e5ad20df75e8f3d4c8c30f2cc044645a611bc0a22936c61cafdded7af7"
+  },
+  "private_render_witness": {
+    "bytes": 2716,
+    "sha256": "b857bdb3c12b81245bd594b417e7c529a63afc6f3814eca45d892a4c43fe61a5"
+  },
+  "process_exit": "failure after saved PNG and complete JSON witness; progress logger shadowed numeric frame f with TextIOWrapper",
+  "schema": "anuxeve.rare-tree.ginkgo-r3-rendered-image-postsave-wrapper-failure-readonly-recovery.v1",
+  "scope": "Exact read-only checks on already saved native artifact, independently pinned master/author/reopen and previous real lens. Post-render wrapper process failed; no success receipt reconstructed, no new native process, no PNG written, no rendering retry.",
+  "source_guard_exec_preamble": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "proof",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 4000000,
+    "socket_eperm_proofs": 3
+  },
+  "source_unchanged_at_independent_readback": true,
+  "status": "Native render and private file/witness observed; outer wrapper failed after save. Not a completed native guard receipt. No optical acceptance."
+}

@@ -1,0 +1,121 @@
+{
+  "actual_original_spur_ring_ids": [
+    [
+      152187,
+      152188,
+      152189,
+      152190,
+      152191,
+      152192
+    ],
+    [
+      152193,
+      152194,
+      152195,
+      152196,
+      152197,
+      152198
+    ],
+    [
+      152199,
+      152200,
+      152201,
+      152202,
+      152203,
+      152204
+    ]
+  ],
+  "actual_parent_native_sha256": "58a5302b56d16a2502281ccec23a930b5e3fdd624ffc2f3f45ae008c2a663201",
+  "actual_parent_stock_readback_sha256": "3ff5e10d6cbcb3f09de87cfa8a9eb1e3a399dc22b33b728a9104b7c9549a0c06",
+  "actual_source_spur_body_old_radius_mm": [
+    3.9197064066851426,
+    1.8286758833996364,
+    0.04252928222329218
+  ],
+  "approx_other_original_leaf_host_count_in_foreground_cylinder_14cm": 0,
+  "camera_direction": [
+    -0.8219478208136446,
+    -0.5639525506483266,
+    -0.07974522228289
+  ],
+  "candidate_adult_source_sha256": "0b7851720524fd7e3eb4efbfd30462c2ef660166aad6d2fcdb2cfb10ededf35a",
+  "candidate_true_tip_radius_mm": 2.5490399999999998,
+  "current_actual_adult_source_sha256": "c69075a46405a0d253f627a54dfb30757aab6050832d7fe1bd57fe3874604c7a",
+  "distance_m": 0.68,
+  "lens_mm": 65,
+  "original_existing_true_spur_axis": 3958,
+  "original_parent_long_shoot_axis": 3957,
+  "proposed_dates": [
+    506,
+    615
+  ],
+  "reference_resolution": [
+    768,
+    640
+  ],
+  "relative_to_actual_evaluated_cap_center_target_m": [
+    0.007200445731480931,
+    0.0064930280049639855,
+    -0.006682284673054539
+  ],
+  "same_original_four_fan_source_rows": [
+    {
+      "age": 0.7307515002573298,
+      "branch": 3958,
+      "host": 152202,
+      "index": 22944,
+      "kind": "leaf",
+      "phase": 0.7837291891558453,
+      "roll": 0.150399506642718,
+      "scale": 0.7906663040562644,
+      "spin": 16.46247815810264,
+      "spur": 118740000,
+      "tilt": 0.927315831405773,
+      "variant": 2
+    },
+    {
+      "age": 0.7307515002573298,
+      "branch": 3958,
+      "host": 152202,
+      "index": 22945,
+      "kind": "leaf",
+      "phase": 0.5598381306101543,
+      "roll": -0.36082530763564036,
+      "scale": 1.0723808859461919,
+      "spin": 18.03327448489754,
+      "spur": 118740000,
+      "tilt": -0.5528117112823145,
+      "variant": 2
+    },
+    {
+      "age": 0.7307515002573298,
+      "branch": 3958,
+      "host": 152202,
+      "index": 22946,
+      "kind": "leaf",
+      "phase": 0.2893923043671266,
+      "roll": -0.01739462408095968,
+      "scale": 0.8167986591527368,
+      "spin": 19.604070811692434,
+      "spur": 118740000,
+      "tilt": -0.9784341297159663,
+      "variant": 0
+    },
+    {
+      "age": 0.7307515002573298,
+      "branch": 3958,
+      "host": 152202,
+      "index": 22947,
+      "kind": "leaf",
+      "phase": 0.6284630042539843,
+      "roll": 0.41284934115327987,
+      "scale": 0.9490696568794121,
+      "spin": 21.17486713848733,
+      "spur": 118740000,
+      "tilt": -0.5596098720511877,
+      "variant": 1
+    }
+  ],
+  "scope": "Source-only physical macro selection on distinct original accepted real spur/four stable original fan IDs. Earlier original comparison axis6511 was held; no prior pixels for this new actual source sample claimed. Both later unchanged source and modified source should use exact same relative-to-actual-cap-center pose at identical age/season. No hiding other vegetation or occlusion guarantee; actual native proof still required.",
+  "sensor_height_mm": 24
+}

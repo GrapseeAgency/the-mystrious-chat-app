@@ -1,0 +1,80 @@
+{
+  "scope": "Distinct actual current-fit optical source for same actual V244.1 independently reopened local Camellia f180. Old exact historical view genuinely failed coverage before rendering; original source and private failure log preserved. Current fit uses all exact actual native points (same 51mm vertical gate, same original aim, same .10 fit margin, no clipping or hides). Not a matched historical camera or a retry of old camera. No new native launch.",
+  "files": {
+    "render_v2441_current_camellia_whole_young_f180.py": {
+      "bytes": 15957,
+      "sha256": "c655ccf8189edc71143538441128ae72826fb4ca8c50ad8585939d6183c4937a"
+    },
+    "guard_v2441_current_camellia_f180.py": {
+      "bytes": 18959,
+      "sha256": "50404252ba7d86e4efe1804fb4e2dd1ca66d4aa616291b3f389be6236025d39c"
+    },
+    "actual-old-camera-coverage-failure.json": {
+      "bytes": 1348,
+      "sha256": "f2135ef458521393d6d081b62e6aa2f6f542b7d8a131f5179dbef2165471395e"
+    }
+  },
+  "exact_previous_guard_sha256": "ebf939ca898b558e318ef1a0b7a1b93c99f0bf03a097b2f0920d5f60b1108d72",
+  "unchanged_bounded_render_supervisor": true,
+  "exact_actual_local_binding": {
+    "camellia-japonica": {
+      "taxon": "Camellia japonica L.",
+      "name": "Camellia-Japonica-Winter-Rose-v2.4.4.1-Limit-Surface-Branch-Tissue-Floor.blend",
+      "nodes": 44,
+      "axes": 2608,
+      "sites": 3739,
+      "support_samples": 7255,
+      "apical": 27,
+      "substantial": 25,
+      "branches": 396,
+      "near": 663,
+      "ledger": "1575df2749e958bf2dc84999c90d06befe2e32177224c036b4d8c063f4721644",
+      "original": {
+        "bytes": 30786474,
+        "sha256": "7af66015ee21810073557a69b5a7d91904b1058b77f871ffe7201c243fddfb93"
+      },
+      "clean": {
+        "bytes": 28876126,
+        "sha256": "ad8001168de181f2e68ed6227d50794c405507fcbe7731b4107169d3f517e6ee"
+      },
+      "author": {
+        "bytes": 8063,
+        "sha256": "37fecfb4b9de04a1875dfa0d22df31ae8b945bd2b6e3f749fe76b4ccb2c1f3da"
+      },
+      "author_guard": {
+        "bytes": 12196,
+        "sha256": "c57075538cecd10109c85e549469e14818062a1c4ad80efd896a8528d492b87e"
+      },
+      "metadata": {
+        "bytes": 1869,
+        "sha256": "a6c223b679a90fd08a64b7bb96372b9d4dfe97c5f45928a37ba14170bd3ad249"
+      },
+      "reopen": {
+        "bytes": 79335,
+        "sha256": "d766dabef9e8b4c14e3895c58c64d9acec03bbad85ec55b0158463015f076fe1"
+      },
+      "reopen_guard": {
+        "bytes": 13094,
+        "sha256": "3d5defb3d732ea9ebdb2e80845d1d1617b5d78531c82bb61f6eeeb01c330155f"
+      },
+      "context_dir": "native-v241-matched-local-whole-young-f0180",
+      "context_receipt": {
+        "bytes": 2142,
+        "sha256": "cbb29aa78e6ba6434afd39b727e2b678c30623d4a97d5785f73af5b141d55b43"
+      },
+      "context_image": {
+        "bytes": 370317,
+        "sha256": "1408a0cc68e7b307edc130b69439b7e06de68ddb363c1d19c40c7416eb027e2e"
+      },
+      "permit": "ROOT_COORDINATED_FLORAL_V2441_CAMELLIA_F0180_CURRENT_WHOLE_YOUNG_SCOUT_ONLY",
+      "camera": "V2441 distinct current f180 Camellia whole young camera",
+      "historical_matched": false
+    }
+  },
+  "actual_clean_stock_and_raw_custody_preflight_passed": true,
+  "prior_exact_historical_camera_projection_failure_held": true,
+  "new_optical_proof_requires_current_real_camera_signature_distinct_and_actual_coverage": true,
+  "source_geometry_unchanged": true,
+  "remote_readback_verified": false,
+  "native_launch_by_worker": false
+}

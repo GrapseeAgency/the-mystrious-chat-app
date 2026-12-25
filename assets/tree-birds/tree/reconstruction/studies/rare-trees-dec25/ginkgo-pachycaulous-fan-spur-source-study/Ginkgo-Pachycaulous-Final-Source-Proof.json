@@ -1,0 +1,438 @@
+{
+  "accepted_axis_ids_sha256": "877380ee268afee9ea191613145c2e643f6079f558a0bda70a435b6aa08ca09c",
+  "accepted_original_short_shoot_count": 6276,
+  "actual_current_parent_keys": {
+    "actual_exact_key_sha256s": [
+      "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c",
+      "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+      "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+      "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083",
+      "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+      "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca",
+      "fd30f574c018c0f69e7e4a8c7d25585957f8df4cc2dbc3324916092aa2b2f62d",
+      "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "3f50380e2bdea6a1964e6eac00a5a0b7522ea081105688b6fe83db7913ee5868",
+      "1a4102fd5c8e8b7fd9ab8b03f0935ef45504b81bb8e70ff8f23f86a6cee340b2",
+      "27e291c7bd7e6ff0157e040fded577891d5762f30392ee602d4be6a3bc40cf7d",
+      "a1f5f68359c3cf3501002adfa2e202ced9f83e7b35b8ce3665c7a59da39fe5d2",
+      "ef77cd72b48d47cdfee106c17e4a3a176e8511e617b1c21ad5352725c0d9744f",
+      "0f6b77fc7457d70026b50b05e8883e0f2cdc503f0f2861994fab8d3279b1f782",
+      "23d2b75df2897ab3e5c8db7ea900aebb618280e1bc983a0ded161c8334b642b1",
+      "c873b2a501bbd51a707551ddb1d544bb7c6183f82a2daaabb00c75a7b7eaba4e",
+      "c69075a46405a0d253f627a54dfb30757aab6050832d7fe1bd57fe3874604c7a"
+    ],
+    "block_header_counts": 33181,
+    "native_frames_decoded": 197,
+    "requested_keys": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "scope": "Exact SHA-pinned compressed native master, selective addressed key payloads independently stock hash matched. No full decoded stream claim.",
+    "source_compressed_sha256": "58a5302b56d16a2502281ccec23a930b5e3fdd624ffc2f3f45ae008c2a663201",
+    "total_native_frames": 262
+  },
+  "actual_fan_cap_seats": {
+    "actual_original_fan_leaves": 25069,
+    "fan_attachment_address_sha256": "4e5626304c28e483accc1fb50c0d26c0c461ce0dfcf11d69745cfde51d299680",
+    "final_native_rest_angle_sha256": "54f10bec250d4e71ab3d8adc049914926210b3cd43df92a1e35c948f2fc799ef",
+    "maximum_source_tip_seat_displacement_m": 0.002646268581429261,
+    "minimal_fan_angle_corrections": 437,
+    "new_radial_or_forward_apical_exit_gate": 25069,
+    "new_tip_leaf_radial_dot_below_minus_0p2": 3,
+    "original_shared_tip_leaf_radial_dot_below_minus_0p2": 9542,
+    "physically_supported_existing_short_shoots": 6276,
+    "scope": "Actual original fan IDs and source rest angles on original existing ring geometry. Effective future cap seats distinct, historical original_host unchanged, true per-source leaf dimensions unchanged. Rest-axis physical direction check only; native wind/optical and exact full blade collision remain distinct."
+  },
+  "actual_original_adult": {
+    "base_median_mm": 2.5099833342880915,
+    "body_median_mm": 1.0603418870971801,
+    "count": 6276,
+    "tip_max_mm": 0.09147289198563167,
+    "tip_median_mm": 0.027216998490459325
+  },
+  "actual_r3_parent_master_sha256": "58a5302b56d16a2502281ccec23a930b5e3fdd624ffc2f3f45ae008c2a663201",
+  "actual_r3_stock_readback_sha256": "3ff5e10d6cbcb3f09de87cfa8a9eb1e3a399dc22b33b728a9104b7c9549a0c06",
+  "actual_spur_scar_field_hashes": {
+    "ginkgo_spur_scar_distance_m": {
+      "bytes": 2119856,
+      "sha256": "5bf4ab05e4f6e61f469098e33ecaee39af101a3a4b1de879d808bd4ba970791d"
+    },
+    "ginkgo_spur_scar_flag": {
+      "bytes": 2119856,
+      "sha256": "e40edb20e55f5f2b4a9c57687a6bfe0dc5c4b43ede3214fc9c1b7b26ce14829a"
+    },
+    "ginkgo_spur_scar_phase": {
+      "bytes": 2119856,
+      "sha256": "f767775a636d12d67476b9441c5dee5091cf9bbe9e9648d8f0ea5a16b22a44ae"
+    }
+  },
+  "additional_supported_axes_held_by_sampled_geometry_gate": 1036,
+  "all_existing_spurs": 14440,
+  "all_true_initially_supported": 7312,
+  "candidate_new_adult": {
+    "base_median_mm": 2.5099833342880915,
+    "body_median_mm": 2.988729272286523,
+    "count": 6276,
+    "tip_max_mm": 5.098472544897713,
+    "tip_median_mm": 2.5704556417528854
+  },
+  "final_20_19_key_witnesses": [
+    {
+      "active_axes": 0,
+      "age": 0,
+      "candidate_shape_key_sha256": "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c",
+      "changed_vertex_min_z_m": null,
+      "changed_vertices": 0,
+      "exact_original_shape_key_sha256": "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 0,
+      "age": 0.038,
+      "candidate_shape_key_sha256": "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+      "changed_vertex_min_z_m": null,
+      "changed_vertices": 0,
+      "exact_original_shape_key_sha256": "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 0,
+      "age": 0.083,
+      "candidate_shape_key_sha256": "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+      "changed_vertex_min_z_m": null,
+      "changed_vertices": 0,
+      "exact_original_shape_key_sha256": "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 0,
+      "age": 0.13,
+      "candidate_shape_key_sha256": "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083",
+      "changed_vertex_min_z_m": null,
+      "changed_vertices": 0,
+      "exact_original_shape_key_sha256": "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 0,
+      "age": 0.18,
+      "candidate_shape_key_sha256": "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+      "changed_vertex_min_z_m": null,
+      "changed_vertices": 0,
+      "exact_original_shape_key_sha256": "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 0,
+      "age": 0.236,
+      "candidate_shape_key_sha256": "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca",
+      "changed_vertex_min_z_m": null,
+      "changed_vertices": 0,
+      "exact_original_shape_key_sha256": "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 0,
+      "age": 0.29,
+      "candidate_shape_key_sha256": "fd30f574c018c0f69e7e4a8c7d25585957f8df4cc2dbc3324916092aa2b2f62d",
+      "changed_vertex_min_z_m": null,
+      "changed_vertices": 0,
+      "exact_original_shape_key_sha256": "fd30f574c018c0f69e7e4a8c7d25585957f8df4cc2dbc3324916092aa2b2f62d",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 0,
+      "age": 0.345,
+      "candidate_shape_key_sha256": "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "changed_vertex_min_z_m": null,
+      "changed_vertices": 0,
+      "exact_original_shape_key_sha256": "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 3,
+      "age": 0.404,
+      "candidate_shape_key_sha256": "0e5027d8b945bf7edba4abfb8f5c66a5043d1cf9a565ae124c376cca77dee26e",
+      "changed_vertex_min_z_m": 1.132171630859375,
+      "changed_vertices": 36,
+      "exact_original_shape_key_sha256": "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 25,
+      "age": 0.46,
+      "candidate_shape_key_sha256": "6330b711f2cc618651d6c5bf380b1fc2501ef0a420bfb2d46cc26339f022bbf0",
+      "changed_vertex_min_z_m": 1.324072241783142,
+      "changed_vertices": 300,
+      "exact_original_shape_key_sha256": "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 107,
+      "age": 0.516,
+      "candidate_shape_key_sha256": "fbfa00d6229c3171213b5f662a71afbc1ea985ca2de870c61895ab03fdf0a2fc",
+      "changed_vertex_min_z_m": 1.643726110458374,
+      "changed_vertices": 1092,
+      "exact_original_shape_key_sha256": "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 671,
+      "age": 0.576,
+      "candidate_shape_key_sha256": "cd4a500b5a79fba8b4b4361e7b495644b0c028278c88ed83dac3e9d78ea4b501",
+      "changed_vertex_min_z_m": 1.8176448345184326,
+      "changed_vertices": 7320,
+      "exact_original_shape_key_sha256": "3f50380e2bdea6a1964e6eac00a5a0b7522ea081105688b6fe83db7913ee5868",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 1899,
+      "age": 0.635,
+      "candidate_shape_key_sha256": "b825642835098f5c85065bcc4daf41a6f322613b49a7baa75e102662dee45d91",
+      "changed_vertex_min_z_m": 2.1365787982940674,
+      "changed_vertices": 21984,
+      "exact_original_shape_key_sha256": "1a4102fd5c8e8b7fd9ab8b03f0935ef45504b81bb8e70ff8f23f86a6cee340b2",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 2731,
+      "age": 0.691,
+      "candidate_shape_key_sha256": "b21c96f833f004277a608ff9a88bdabe7fc80fdeb366893de97bffd6cdd81179",
+      "changed_vertex_min_z_m": 2.3743879795074463,
+      "changed_vertices": 32098,
+      "exact_original_shape_key_sha256": "27e291c7bd7e6ff0157e040fded577891d5762f30392ee602d4be6a3bc40cf7d",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 3389,
+      "age": 0.748,
+      "candidate_shape_key_sha256": "122e19a3976329e7f6466d3ac27afcdac33e6954925956de298ac7a537302a30",
+      "changed_vertex_min_z_m": 2.5907950401306152,
+      "changed_vertices": 40070,
+      "exact_original_shape_key_sha256": "a1f5f68359c3cf3501002adfa2e202ced9f83e7b35b8ce3665c7a59da39fe5d2",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 4284,
+      "age": 0.807,
+      "candidate_shape_key_sha256": "b0be306891d08a44f1f23b8c96a1509303c1a7d6f4b4a1783ce5a94efd977d97",
+      "changed_vertex_min_z_m": 2.7858848571777344,
+      "changed_vertices": 50808,
+      "exact_original_shape_key_sha256": "ef77cd72b48d47cdfee106c17e4a3a176e8511e617b1c21ad5352725c0d9744f",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 5308,
+      "age": 0.86,
+      "candidate_shape_key_sha256": "9b62f07a43ed5baf6cea880d3a693fc9caa22da94d3277ac5e8d959a4e0ef67a",
+      "changed_vertex_min_z_m": 2.9281890392303467,
+      "changed_vertices": 63222,
+      "exact_original_shape_key_sha256": "0f6b77fc7457d70026b50b05e8883e0f2cdc503f0f2861994fab8d3279b1f782",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 5957,
+      "age": 0.906,
+      "candidate_shape_key_sha256": "5620cd6c4fe0b3ea7dcdf765c443f2ef66eb21fe84a3b3605783c0cfb08c6e36",
+      "changed_vertex_min_z_m": 3.0208945274353027,
+      "changed_vertices": 71424,
+      "exact_original_shape_key_sha256": "23d2b75df2897ab3e5c8db7ea900aebb618280e1bc983a0ded161c8334b642b1",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 6276,
+      "age": 0.955,
+      "candidate_shape_key_sha256": "9e1a06a35b3270648a8596e4e931b7ef74d5c1c777745855883901350adcf033",
+      "changed_vertex_min_z_m": 3.0829761028289795,
+      "changed_vertices": 75312,
+      "exact_original_shape_key_sha256": "c873b2a501bbd51a707551ddb1d544bb7c6183f82a2daaabb00c75a7b7eaba4e",
+      "kind": "saved_key"
+    },
+    {
+      "active_axes": 6276,
+      "age": 1,
+      "candidate_shape_key_sha256": "0b7851720524fd7e3eb4efbfd30462c2ef660166aad6d2fcdb2cfb10ededf35a",
+      "changed_vertex_min_z_m": 3.1022064685821533,
+      "changed_vertices": 75312,
+      "exact_original_shape_key_sha256": "c69075a46405a0d253f627a54dfb30757aab6050832d7fe1bd57fe3874604c7a",
+      "kind": "saved_key"
+    },
+    {
+      "age": 0.019,
+      "changed_vertex_min_z_m": null,
+      "changed_vertices": 0,
+      "kind": "linear_midpoint",
+      "new_sha": "22a5aaa748a2ffd5a1b21e54bf4b56be40aef9e7ab11484ce3ac73f3a910f196",
+      "old_sha": "22a5aaa748a2ffd5a1b21e54bf4b56be40aef9e7ab11484ce3ac73f3a910f196"
+    },
+    {
+      "age": 0.0605,
+      "changed_vertex_min_z_m": null,
+      "changed_vertices": 0,
+      "kind": "linear_midpoint",
+      "new_sha": "124758819d5d159517b4b19ae22bfde10173e16941aecee6c6bd6c669446bf6a",
+      "old_sha": "124758819d5d159517b4b19ae22bfde10173e16941aecee6c6bd6c669446bf6a"
+    },
+    {
+      "age": 0.10650000000000001,
+      "changed_vertex_min_z_m": null,
+      "changed_vertices": 0,
+      "kind": "linear_midpoint",
+      "new_sha": "4b41493bf4ed6e2dbcad9b0a5b4a31718be7fbc8d7d943c5e9d8a1e4d4846abd",
+      "old_sha": "4b41493bf4ed6e2dbcad9b0a5b4a31718be7fbc8d7d943c5e9d8a1e4d4846abd"
+    },
+    {
+      "age": 0.155,
+      "changed_vertex_min_z_m": null,
+      "changed_vertices": 0,
+      "kind": "linear_midpoint",
+      "new_sha": "d48375b3db3baae8962b871dcf157c36ffd7b58b341d842aa9fda97ceea05c6b",
+      "old_sha": "d48375b3db3baae8962b871dcf157c36ffd7b58b341d842aa9fda97ceea05c6b"
+    },
+    {
+      "age": 0.208,
+      "changed_vertex_min_z_m": null,
+      "changed_vertices": 0,
+      "kind": "linear_midpoint",
+      "new_sha": "ae57ad72a4addb32563c7e80b9f49fad5ac74d3649d5f3ffc02986362d173a7d",
+      "old_sha": "ae57ad72a4addb32563c7e80b9f49fad5ac74d3649d5f3ffc02986362d173a7d"
+    },
+    {
+      "age": 0.263,
+      "changed_vertex_min_z_m": null,
+      "changed_vertices": 0,
+      "kind": "linear_midpoint",
+      "new_sha": "7d103585ea3005535e99fee00019290a3864e49ae8d40349e3667ffb4ba5415c",
+      "old_sha": "7d103585ea3005535e99fee00019290a3864e49ae8d40349e3667ffb4ba5415c"
+    },
+    {
+      "age": 0.3175,
+      "changed_vertex_min_z_m": null,
+      "changed_vertices": 0,
+      "kind": "linear_midpoint",
+      "new_sha": "526411b9635ef3176e30db48ed5f028bc33c6abf0cf1b9eb9299a542761c5d7b",
+      "old_sha": "526411b9635ef3176e30db48ed5f028bc33c6abf0cf1b9eb9299a542761c5d7b"
+    },
+    {
+      "age": 0.3745,
+      "changed_vertex_min_z_m": 0.966569185256958,
+      "changed_vertices": 36,
+      "kind": "linear_midpoint",
+      "new_sha": "c9e50541c0f7f8d167a642b479add1f5c9607c6090abed751ac4329629442202",
+      "old_sha": "8a161e9700413c3f36b21680c836b182cb4e55556e903980c6c6e01b2969d170"
+    },
+    {
+      "age": 0.43200000000000005,
+      "changed_vertex_min_z_m": 1.1758613586425781,
+      "changed_vertices": 300,
+      "kind": "linear_midpoint",
+      "new_sha": "91cf5f8856f7000f7b6efbb4c7bc14104cc30840d434bb6b3d138023eee5a7c9",
+      "old_sha": "4475158e80c0b05002cbf9b82653cf1fbaa04c14c1fe81f4341513753519e92e"
+    },
+    {
+      "age": 0.488,
+      "changed_vertex_min_z_m": 1.479804277420044,
+      "changed_vertices": 1092,
+      "kind": "linear_midpoint",
+      "new_sha": "3391c2190c84e5ccda972b261e23a999c1f5b2454d41d092b3c51cbaca69f399",
+      "old_sha": "22f917050f9b39d2fcf0660652e253b9cc89a1808c6c2bfaac42bb1e8cf7cb25"
+    },
+    {
+      "age": 0.546,
+      "changed_vertex_min_z_m": 1.6503527164459229,
+      "changed_vertices": 7314,
+      "kind": "linear_midpoint",
+      "new_sha": "017dfaa93f13e31a92cbe9d7818d28e8fecc84bbb5cebcb04c062475005dd333",
+      "old_sha": "c8908232a736c4602bcf3fbfed1293acb89801ed6acf3e87fe5d0fbebb079662"
+    },
+    {
+      "age": 0.6054999999999999,
+      "changed_vertex_min_z_m": 1.97711181640625,
+      "changed_vertices": 21982,
+      "kind": "linear_midpoint",
+      "new_sha": "56be01e952e9d3b89bd57cc20affff065ef5b6676cfbce5522a01edc37e2f7d9",
+      "old_sha": "f8e85ef7bcd03eb6564d58e2a9217b00111403ff8863cd7fd13cea4ec53b36c5"
+    },
+    {
+      "age": 0.663,
+      "changed_vertex_min_z_m": 2.255483388900757,
+      "changed_vertices": 32094,
+      "kind": "linear_midpoint",
+      "new_sha": "40fba2fbcb7da30d2c0b9d9ae713a3aa4c1ce69fcc4e8820d88963817e810192",
+      "old_sha": "19508b613fba5584e003e7cd875e0829c7a73cbb7b58863607893d4148fcffd7"
+    },
+    {
+      "age": 0.7195,
+      "changed_vertex_min_z_m": 2.4825916290283203,
+      "changed_vertices": 40058,
+      "kind": "linear_midpoint",
+      "new_sha": "b1e6470992142493e21baf8482dd017dd35fa28d81f14e965a6bfe2251369fef",
+      "old_sha": "8eb52ed646b9afb9b30f049667928a8e8922b17bab3ce35ae326b098a49a8db8"
+    },
+    {
+      "age": 0.7775000000000001,
+      "changed_vertex_min_z_m": 2.688339948654175,
+      "changed_vertices": 50799,
+      "kind": "linear_midpoint",
+      "new_sha": "82e1f019b5024a33c77064ba57d12bcd1828da686930087c3e8525a5af8dc0e8",
+      "old_sha": "905eabd228882aded7fcdbeabe6ff61557755c5701013815872a1204be7a1f57"
+    },
+    {
+      "age": 0.8335,
+      "changed_vertex_min_z_m": 2.85703706741333,
+      "changed_vertices": 63208,
+      "kind": "linear_midpoint",
+      "new_sha": "3432a682c9f78da0e58bfb2a99ee91217dd35f41da4bdc8c569b17219965d510",
+      "old_sha": "ef29afda2f4c3262eed365faf381734908c3eba6f7ed0b048fdb7f203aac4d39"
+    },
+    {
+      "age": 0.883,
+      "changed_vertex_min_z_m": 2.974541664123535,
+      "changed_vertices": 71421,
+      "kind": "linear_midpoint",
+      "new_sha": "ef011d28a386a9433f51625b8c552cb5f86198da69bf32a2c9a2da5528f995ed",
+      "old_sha": "39ba6795b4fdab2ea37fd4d25043cc5ef01fdfc5f712bdb735e67a3ae118a029"
+    },
+    {
+      "age": 0.9305,
+      "changed_vertex_min_z_m": 3.0519351959228516,
+      "changed_vertices": 75312,
+      "kind": "linear_midpoint",
+      "new_sha": "8c1ae3b13eedca8872886c1a1744f06554a4bc0f441c4dda4bebb44af294bbab",
+      "old_sha": "47e8795b290aab4031b9986b85364033ae775715ff97e51c4579d8abbacbb276"
+    },
+    {
+      "age": 0.9775,
+      "changed_vertex_min_z_m": 3.0925912857055664,
+      "changed_vertices": 75312,
+      "kind": "linear_midpoint",
+      "new_sha": "1930c7ce68eb74987359fc84a54d9db06bb55703770e9ff3b42f644468cb91ac",
+      "old_sha": "722a4bb13787fa279f3e9e4af62a7f926d322c00f9165c998972f0cb00d943ff"
+    }
+  ],
+  "schema": "anuxeve.rare-tree.ginkgo-true-spur-body-and-real-cap-seat-final-source.v1",
+  "scope": "Final deterministic source-only geometry candidate after exact actual source sampled strict triangle gates. All actual r3 root, trunk and existing foliage source identities remain. Existing selected mature spur bodies thicken; true fan effective cap addresses are derived from genuine six original rim members, historical original_host kept. Future native operation and native art/independent stock gates remain; held original thin necks are not claimed fixed.",
+  "seconds": 7.197766584999044,
+  "unresolved_thin_neck_source_axes": 7128
+}
