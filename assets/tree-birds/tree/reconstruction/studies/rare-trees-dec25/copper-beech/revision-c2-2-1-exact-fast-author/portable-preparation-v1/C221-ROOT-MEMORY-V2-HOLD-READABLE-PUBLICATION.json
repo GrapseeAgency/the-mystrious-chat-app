@@ -1,0 +1,12 @@
+{
+  "actualNativeArtHeld": true,
+  "files": {
+    "portable-preparation-v1/C221-ROOT-MEMORY-V2-ACTUAL-HOLD.json": {
+      "bytes": 1601,
+      "sha256": "108c9845cdd8b21e099e2c8f746e386072298928938e180b024b9625f4692bb0"
+    }
+  },
+  "noRawLogOrNativeBinary": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-2-1-exact-fast-author/",
+  "sourceManifestSHA256": "3c20d340fc9a62b29328328fdc7a1df3def5b2b184d285a7e188902d4c529a6d"
+}

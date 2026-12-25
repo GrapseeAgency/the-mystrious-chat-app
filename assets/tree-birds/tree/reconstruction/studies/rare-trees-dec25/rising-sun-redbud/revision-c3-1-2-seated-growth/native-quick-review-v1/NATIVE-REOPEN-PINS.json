@@ -1,0 +1,52 @@
+{
+  "actualAuthorRSSPeakKiB": 526948,
+  "actualAuthorReceiptSHA256": "688c58eac89d6958be11d6120c4382e54a48b461f68dcbb6a3942ea41c8a12e2",
+  "actualNativeReopenPerformed": false,
+  "actualOpticalProofPerformed": false,
+  "actualPrivateGuardLogSHA256": "17c77e5bdb51f6d4a0d9811153fbdc06c866800c24c5fe0b406fc7fd22094c4a",
+  "authorWallSeconds": 85.013,
+  "compactBytes": 39709720,
+  "compactSHA256": "c3f326f11c1bbbb06d2662d894c9e7fef81fb65341dbde294512e3ef3657c533",
+  "compressionOnlyReceiptSHA256": "6179c486843cdbf19fe6db2ea7f2bd2fe40b3686925a3abbdecdfc148249dee0",
+  "executionClosureSHA256": "9827dd55af3b8e6d325def7115e82b7c5964e37cf666dbaa971e4aa746aef6f6",
+  "guardWallSeconds": 87.807,
+  "helperSHA256": "c1e7e1b280de47909b1cef0ee4d8660430b3a79a7de7b47c5e0d03156336144c",
+  "localOnlyNoOpaqueTransfer": true,
+  "matureRootSourceOptics": {
+    "aim": [
+      0.0,
+      0.0,
+      0.09472
+    ],
+    "cameraDistanceM": 4.376761757422869,
+    "eye": [
+      2.097205533076046,
+      -2.985851945396405,
+      2.511838241511376
+    ],
+    "lensMM": 39.0,
+    "rootPlateVisibleNDC": [
+      0.18406176283186704,
+      0.9069656988156607,
+      0.3560692444511262,
+      0.6354771298602726
+    ]
+  },
+  "metadataOnlyReceiptSHA256": "865d63609ee4fddda314bf1a079eff2ffb36938a5539199dddcb416c72839ad0",
+  "neutralRawBytes": 81324798,
+  "neutralRawSHA256": "139f56b8f28408788f0af6fcf323eeb78e7ac25cdd72546810891aa2bbaf2ff5",
+  "originalNativeBytes": 46292156,
+  "originalNativeSHA256": "bb51228ee9d4ec6f7e5e588b37cce7c3bcdded5dfe2cc8a34e6782111d59cdad",
+  "probeSHA256": "7197678eb0058d8a63987c6c6dfef9c240839b49106998353057ec3e3121d3aa",
+  "quickSourceOpticsSHA256": "d59e894e4e08cf6ccf6d4a2e9133297b5753d418ab05daad3b78022d066b3e1e",
+  "sourceBarkFieldHashes": {
+    "Bark maturation span": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+    "Bark maturation starts at": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+    "Bark root tissue weight": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4"
+  },
+  "sourceGrowthProofSHA256": "369a0c946faac16c8ca1d1a6169bcc9d32ea9a8cea9ed4ec9327715edf62ea72",
+  "sourceGuardSHA256": "047ca5e5e2ee965525f06e64a2f25468e576c16898b1d07013c62ef2a52433bd",
+  "sourceManifestSHA256": "221027dcecb1b61b9c55dfdb9f4d3aa94764434727017d7df6a525b37c83f20b",
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "wrapperSHA256": "411b3b8bbe245ab2e637bbe43a416c681d8837b508021fe85ffba283cf2a9613"
+}

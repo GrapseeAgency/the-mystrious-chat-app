@@ -1,0 +1,624 @@
+{
+  "authoredClockFPS": 24,
+  "blenderVersion": "4.3.2",
+  "cameraWitness": [
+    {
+      "distanceM": 0.6,
+      "eyeHeightM": 0.139,
+      "frame": 1,
+      "screenCenterOffsetM": 0.004488231295595353,
+      "targetHeightM": 0.08,
+      "viewYawDegrees": -2.100728871773618,
+      "witnessBoundsNDC": [
+        0.4722813432531935,
+        0.5277186673601953,
+        0.18884815594979654,
+        0.6278500832768643
+      ]
+    },
+    {
+      "distanceM": 0.69,
+      "eyeHeightM": 0.151,
+      "frame": 18,
+      "screenCenterOffsetM": 0.009322341724152096,
+      "targetHeightM": 0.097,
+      "viewYawDegrees": -10.298402984342749,
+      "witnessBoundsNDC": [
+        0.08569486938903892,
+        0.9143051564586109,
+        0.17638058706136284,
+        0.7176713538714747
+      ]
+    },
+    {
+      "distanceM": 1.12,
+      "eyeHeightM": 0.213,
+      "frame": 38,
+      "screenCenterOffsetM": 0.010922444803901555,
+      "targetHeightM": 0.172,
+      "viewYawDegrees": -15.532844067343147,
+      "witnessBoundsNDC": [
+        0.2399741261066225,
+        0.7600258739625593,
+        0.15718618244794974,
+        0.647685840677431
+      ]
+    },
+    {
+      "distanceM": 2.422334058228863,
+      "eyeHeightM": 0.295,
+      "frame": 58,
+      "screenCenterOffsetM": -0.13738915054856599,
+      "targetHeightM": 0.27,
+      "viewYawDegrees": -19.59996973510367,
+      "witnessBoundsNDC": [
+        0.0618364707393641,
+        0.9381642163547466,
+        0.25468791908246113,
+        0.7057236130813686
+      ]
+    },
+    {
+      "distanceM": 8.103359123453684,
+      "eyeHeightM": 0.48,
+      "frame": 82,
+      "screenCenterOffsetM": -0.3600472638595532,
+      "targetHeightM": 0.51,
+      "viewYawDegrees": -23.71196925003864,
+      "witnessBoundsNDC": [
+        0.052239453733034125,
+        0.9477605427970732,
+        0.36360626384069594,
+        0.7808532891962597
+      ]
+    },
+    {
+      "distanceM": 15.222508606084332,
+      "eyeHeightM": 0.7,
+      "frame": 106,
+      "screenCenterOffsetM": -0.4040663400073435,
+      "targetHeightM": 0.78,
+      "viewYawDegrees": -27.30789536995312,
+      "witnessBoundsNDC": [
+        0.06402877854361044,
+        0.9359712211574469,
+        0.38969218961554153,
+        0.720400541074592
+      ]
+    },
+    {
+      "distanceM": 21.03014629658218,
+      "eyeHeightM": 0.93,
+      "frame": 132,
+      "screenCenterOffsetM": -0.47411684815078337,
+      "targetHeightM": 1.13,
+      "viewYawDegrees": -30.809572086619262,
+      "witnessBoundsNDC": [
+        0.0519245272192958,
+        0.9480754725182634,
+        0.384759232498593,
+        0.7095004978443674
+      ]
+    },
+    {
+      "distanceM": 23.88138534774483,
+      "eyeHeightM": 1.15,
+      "frame": 161,
+      "screenCenterOffsetM": -0.3957290729019324,
+      "targetHeightM": 1.47,
+      "viewYawDegrees": -34.36562415913081,
+      "witnessBoundsNDC": [
+        0.05486322521352316,
+        0.9451367693513184,
+        0.36822170288982176,
+        0.6756142545204686
+      ]
+    },
+    {
+      "distanceM": 23.749080234371345,
+      "eyeHeightM": 1.39,
+      "frame": 193,
+      "screenCenterOffsetM": -0.29829241079132285,
+      "targetHeightM": 1.81,
+      "viewYawDegrees": -37.968769638587325,
+      "witnessBoundsNDC": [
+        0.047123122649000704,
+        0.9528768773499363,
+        0.33698163848621215,
+        0.6382002169553624
+      ]
+    },
+    {
+      "distanceM": 23.544058999999994,
+      "eyeHeightM": 1.56,
+      "frame": 226,
+      "screenCenterOffsetM": -0.29939193805897985,
+      "targetHeightM": 2.06,
+      "viewYawDegrees": -41.41232806729912,
+      "witnessBoundsNDC": [
+        0.05386345835254813,
+        0.9461365415769787,
+        0.312904474511609,
+        0.6450265150159351
+      ]
+    },
+    {
+      "distanceM": 23.1,
+      "eyeHeightM": 1.65,
+      "frame": 254,
+      "screenCenterOffsetM": -0.296286319129548,
+      "targetHeightM": 2.05,
+      "viewYawDegrees": -43.0,
+      "witnessBoundsNDC": [
+        0.04616866383300178,
+        0.9538313296516508,
+        0.3102617338548162,
+        0.7026108124118748
+      ]
+    },
+    {
+      "distanceM": 26.018587649999997,
+      "eyeHeightM": 1.67,
+      "frame": 282,
+      "screenCenterOffsetM": -0.29875087329428135,
+      "targetHeightM": 2.04,
+      "viewYawDegrees": -43.0,
+      "witnessBoundsNDC": [
+        0.06341328398866425,
+        0.936586697917309,
+        0.3274637128412103,
+        0.7041914429044265
+      ]
+    }
+  ],
+  "executedBeautyFrames": 0,
+  "framesAuthored": 672,
+  "hostIndependentAssetFiles": 0,
+  "model": {
+    "axisCount": 2112,
+    "cambialSharedVertexGraftCount": 191,
+    "distalOverlapStillPresent": true,
+    "graftCandidateCount": 195,
+    "graftFallbackCount": 4,
+    "graftedBuriedLaterals": 8,
+    "graftedPrimaryRoots": 4,
+    "graftsByLevel": {
+      "1": 10,
+      "2": 69,
+      "3": 96
+    },
+    "groups": {
+      "adult leaf 0": 2654,
+      "adult leaf 1": 2375,
+      "adult leaf 2": 2521,
+      "adult leaf 3": 806,
+      "age-fill leaf": 1431,
+      "dormant bud": 695,
+      "flat pods": 99,
+      "flower cluster 0": 2327,
+      "flower cluster 1": 2560,
+      "flower cluster 2": 2478,
+      "juvenile leaf": 7,
+      "next-year bud": 695,
+      "nursery leaf": 4,
+      "young heart": 4614
+    },
+    "heightAtFirstPoseMeters": 0.11621058983781514,
+    "keyFrames": [
+      1,
+      9,
+      18,
+      28,
+      38,
+      48,
+      58,
+      70,
+      82,
+      106,
+      132,
+      161,
+      193,
+      226,
+      254,
+      282
+    ],
+    "majorBoughs": 10,
+    "matureTerminalBoundsM": [
+      [
+        -3.1647211346922224,
+        -2.716597567035456,
+        0.6252307985388891
+      ],
+      [
+        2.953158486493506,
+        3.1271144712962657,
+        4.234304045317192
+      ]
+    ],
+    "organStationCount": 23266,
+    "originalConservativeCameraBirthWitnessCount": 108,
+    "outerBarkMaturitySource": {
+      "geometryUnchanged": true,
+      "localAttributeNames": [
+        "Bark maturation starts at",
+        "Bark maturation span",
+        "Bark root tissue weight"
+      ],
+      "notAClaimOfInternalBarkAnatomy": true,
+      "pointCount": 99506,
+      "sourceStationReachBased": true,
+      "startFramesRange": [
+        29.0,
+        310.0
+      ],
+      "windowRange": [
+        94.0,
+        158.0
+      ],
+      "youngToOldClockHeldAt": 282
+    },
+    "persistentRootAndBranchSeatMaxErrorM": 0.0,
+    "references": [
+      "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=257370",
+      "https://www.rhs.org.uk/plants/285375/cercis-canadensis-the-rising-sun-jn2/details",
+      "https://plants.ces.ncsu.edu/plants/cercis-canadensis/"
+    ],
+    "rootAxisCount": 17,
+    "rootPlateCameraSourceWitness": {
+      "actualVisibleRootAndBaseWitnessVertices": 3039,
+      "aim": [
+        0.0,
+        0.0,
+        0.09472
+      ],
+      "cameraDistanceM": 4.376761757422869,
+      "eye": [
+        2.097205533076046,
+        -2.985851945396405,
+        2.511838241511376
+      ],
+      "lensMM": 39.0,
+      "rootMetrics": [
+        {
+          "axis": "root/00",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 0.6272367683205975,
+          "planarLengthM": 0.931432045332556,
+          "terminalTopRelativeGradeM": -0.08777562807807913,
+          "visibleLengthOutsideCollarM": 0.4301231466735274
+        },
+        {
+          "axis": "root/01",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 0.43346948153204984,
+          "planarLengthM": 0.5631747191015987,
+          "terminalTopRelativeGradeM": -0.06728914833167089,
+          "visibleLengthOutsideCollarM": 0.23828548422910734
+        },
+        {
+          "axis": "root/02",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 0.5214357379182909,
+          "planarLengthM": 0.6777123336432607,
+          "terminalTopRelativeGradeM": -0.08909627389692792,
+          "visibleLengthOutsideCollarM": 0.32658257273223806
+        },
+        {
+          "axis": "root/03",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 0.48846427368071926,
+          "planarLengthM": 0.6375757267864971,
+          "terminalTopRelativeGradeM": -0.10801135717086355,
+          "visibleLengthOutsideCollarM": 0.2918536998067601
+        },
+        {
+          "axis": "c1-buried-root/00/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.4217175869559011,
+          "planarLengthM": 0.47725482296581434,
+          "terminalTopRelativeGradeM": -0.11708237680077745,
+          "visibleLengthOutsideCollarM": 0.03256435991976813
+        },
+        {
+          "axis": "c2-buried-feeder/00",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.3631193086293374,
+          "terminalTopRelativeGradeM": -0.11544673617893751,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/00/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.2531267860050336,
+          "terminalTopRelativeGradeM": -0.1384003656749884,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/01/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.30824895068932157,
+          "planarLengthM": 0.5400993469681074,
+          "terminalTopRelativeGradeM": -0.11569906964085637,
+          "visibleLengthOutsideCollarM": 0.08536874054049541
+        },
+        {
+          "axis": "c2-buried-feeder/01",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.36394916852830184,
+          "terminalTopRelativeGradeM": -0.11521305944675365,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/01/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.3375559179328757,
+          "terminalTopRelativeGradeM": -0.19812139803579157,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/02/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.344393908572273,
+          "planarLengthM": 0.2821332962324398,
+          "terminalTopRelativeGradeM": -0.197173369909875,
+          "visibleLengthOutsideCollarM": 0.005275748087545504
+        },
+        {
+          "axis": "c2-buried-feeder/02",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.2433012537227564,
+          "terminalTopRelativeGradeM": -0.20526780317651439,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/02/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.4432176354625182,
+          "terminalTopRelativeGradeM": -0.18201413395333202,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/03/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.30815863694118395,
+          "terminalTopRelativeGradeM": -0.16910065228939414,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c2-buried-feeder/03",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.21704305973217153,
+          "terminalTopRelativeGradeM": -0.17601730575838936,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/03/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.3002931904590216,
+          "terminalTopRelativeGradeM": -0.14743949932620412,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-sinker",
+          "class": "sinker",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.17114524966569852,
+          "terminalTopRelativeGradeM": -0.9094563117386546,
+          "visibleLengthOutsideCollarM": 0.0
+        }
+      ],
+      "rootPlateVisibleNDC": [
+        0.18406176283186704,
+        0.9069656988156607,
+        0.3560692444511262,
+        0.6354771298602726
+      ]
+    },
+    "seasons": {
+      "Apricot hearts unfold": 410,
+      "Autumn ochre and dry pods": 560,
+      "Bare winter with a few retained pods": 651,
+      "Dormant brown buds": 291,
+      "Gold and lime canopy": 467,
+      "Rose-lavender pea flowers on bare old wood": 347,
+      "Summer green with young orange tips": 515
+    },
+    "seatedGrowthScope": "Original shape/seat paths and season clocks; extra authored emergence birth keys, corrected premature tissue activation, matched actual release interpolation.",
+    "sourceOnly": true,
+    "syncedWoodAndOrganPoseDates": [
+      1,
+      9,
+      18,
+      28,
+      37,
+      38,
+      48,
+      58,
+      70,
+      82,
+      90,
+      106,
+      119,
+      125,
+      132,
+      135,
+      143,
+      152,
+      161,
+      173,
+      183,
+      192,
+      193,
+      205,
+      216,
+      225,
+      226,
+      233,
+      240,
+      248,
+      254,
+      263,
+      270,
+      275,
+      282
+    ],
+    "taxon": "Cercis canadensis 'JN2'",
+    "twoCurvedCollarRings": true,
+    "woodKeyFrames": [
+      1,
+      9,
+      18,
+      28,
+      37,
+      38,
+      48,
+      58,
+      70,
+      82,
+      90,
+      106,
+      119,
+      125,
+      132,
+      135,
+      143,
+      152,
+      161,
+      173,
+      183,
+      192,
+      193,
+      205,
+      216,
+      225,
+      226,
+      233,
+      240,
+      248,
+      254,
+      263,
+      270,
+      275,
+      282
+    ],
+    "woodPolygons": 93591,
+    "woodVertices": 99506
+  },
+  "nativeSceneBytes": 46292156,
+  "nativeSceneSHA256": "bb51228ee9d4ec6f7e5e588b37cce7c3bcdded5dfe2cc8a34e6782111d59cdad",
+  "note": "This receipt proves native author/save only, not optical quality. Close and whole-tree proof use the same edits.",
+  "organAssets": [
+    {
+      "animatedFall": true,
+      "faces": 254,
+      "group": "nursery leaf",
+      "prototype": "Nursery true leaf | anatomical veins and real petiole",
+      "stations": 4
+    },
+    {
+      "animatedFall": false,
+      "faces": 1295,
+      "group": "flower cluster 0",
+      "prototype": "Cercis fascicle 1 | individual 5-part pea flowers",
+      "stations": 2327
+    },
+    {
+      "animatedFall": false,
+      "faces": 1813,
+      "group": "flower cluster 1",
+      "prototype": "Cercis fascicle 2 | individual 5-part pea flowers",
+      "stations": 2560
+    },
+    {
+      "animatedFall": false,
+      "faces": 2072,
+      "group": "flower cluster 2",
+      "prototype": "Cercis fascicle 3 | individual 5-part pea flowers",
+      "stations": 2478
+    },
+    {
+      "animatedFall": true,
+      "faces": 254,
+      "group": "juvenile leaf",
+      "prototype": "Nursery true leaf | anatomical veins and real petiole",
+      "stations": 7
+    },
+    {
+      "animatedFall": true,
+      "faces": 254,
+      "group": "young heart",
+      "prototype": "Nursery true leaf | anatomical veins and real petiole",
+      "stations": 4614
+    },
+    {
+      "animatedFall": true,
+      "faces": 254,
+      "group": "adult leaf 0",
+      "prototype": "Mature lamina donor 1 | distinct anatomy",
+      "stations": 2654
+    },
+    {
+      "animatedFall": true,
+      "faces": 254,
+      "group": "adult leaf 1",
+      "prototype": "Mature lamina donor 2 | distinct anatomy",
+      "stations": 2375
+    },
+    {
+      "animatedFall": true,
+      "faces": 254,
+      "group": "adult leaf 2",
+      "prototype": "Mature lamina donor 3 | distinct anatomy",
+      "stations": 2521
+    },
+    {
+      "animatedFall": true,
+      "faces": 254,
+      "group": "adult leaf 3",
+      "prototype": "Mature lamina donor 4 | distinct anatomy",
+      "stations": 806
+    },
+    {
+      "animatedFall": false,
+      "faces": 140,
+      "group": "dormant bud",
+      "prototype": "Cercis naked red-brown bud on old node",
+      "stations": 695
+    },
+    {
+      "animatedFall": false,
+      "faces": 140,
+      "group": "next-year bud",
+      "prototype": "Cercis naked red-brown bud on old node",
+      "stations": 695
+    },
+    {
+      "animatedFall": true,
+      "faces": 254,
+      "group": "age-fill leaf",
+      "prototype": "Nursery true leaf | anatomical veins and real petiole",
+      "stations": 1431
+    },
+    {
+      "animatedFall": false,
+      "faces": 384,
+      "group": "flat pods",
+      "prototype": "Cercis leathery flat legumes, paired on short hanging stems",
+      "stations": 99
+    }
+  ],
+  "processRssPeakKiB": 526948,
+  "runtimeSeconds": 85.013,
+  "sourceRig": "same measured-in-construction 3D axes and native organ seats; independently authored not scan",
+  "species": "rising-sun-redbud",
+  "taxon": "Cercis canadensis 'JN2'"
+}

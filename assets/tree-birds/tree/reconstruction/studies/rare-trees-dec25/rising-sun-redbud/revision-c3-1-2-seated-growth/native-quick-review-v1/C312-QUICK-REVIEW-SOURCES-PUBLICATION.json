@@ -1,0 +1,29 @@
+{
+  "files": {
+    "native-quick-review-v1/QUICK-GROWTH-OPTICS-AND-PRIOR-ART.json": {
+      "bytes": 22901,
+      "sha256": "d59e894e4e08cf6ccf6d4a2e9133297b5753d418ab05daad3b78022d066b3e1e"
+    },
+    "native-quick-review-v1/prepare_local_c312.py": {
+      "bytes": 14864,
+      "sha256": "c1e7e1b280de47909b1cef0ee4d8660430b3a79a7de7b47c5e0d03156336144c"
+    },
+    "native-quick-review-v1/probe_c312_stock.py": {
+      "bytes": 16846,
+      "sha256": "7197678eb0058d8a63987c6c6dfef9c240839b49106998353057ec3e3121d3aa"
+    },
+    "native-quick-review-v1/run_c312_stock.py": {
+      "bytes": 6248,
+      "sha256": "411b3b8bbe245ab2e637bbe43a416c681d8837b508021fe85ffba283cf2a9613"
+    },
+    "native-quick-review-v1/verify_growth_close_optics.py": {
+      "bytes": 11716,
+      "sha256": "328b01d1fed83432651a0268ba6bfb76170e06aca7b0c8a28b515af1e65ec11c"
+    }
+  },
+  "nativeStartedByPreparation": false,
+  "noOpaqueTransfer": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-1-2-seated-growth/",
+  "sourceManifestSHA256": "221027dcecb1b61b9c55dfdb9f4d3aa94764434727017d7df6a525b37c83f20b",
+  "sourceOnly": true
+}

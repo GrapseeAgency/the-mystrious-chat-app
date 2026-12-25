@@ -1,0 +1,29 @@
+{
+  "actualError": "OpenImageDenoise error: out of memory",
+  "actualOutputNativeProofProduced": false,
+  "actualOutputPNGProduced": false,
+  "bindingSHA256": "e7b283e07c42e0c663775438965683b20df988ae1a563689e12e475d37c1d67e",
+  "duplicateTopologyPassRemovedButInsufficient": true,
+  "frame": 282,
+  "independentStockInspectSHA256": "085101bfa262a6df6325749a86ce92c6c89392e36d38683317705c56e52fdbe1",
+  "limits": "No proof that exact original duplicated edge data caused OIDN failure, and no new root or crop images. A future differently scoped narrower optical question requires independent review and clear non-equivalence. Actual stock inspect remains valid.",
+  "memoryV2ActualGuardExit": 19,
+  "memoryV2ActualGuardWallSeconds": 42.815,
+  "memoryV2ActualPrivateLogSHA256": "23151e1c1323c6f4a874684b2989ba0d4e55f64113c9489a883bc6d12c4d0676",
+  "memoryV2PrivateLogBytes": 24979,
+  "nativeFailureScopePreserved": true,
+  "noFurtherRetryCapChangeQualitySubstitution": true,
+  "originalLimits": {
+    "CPUs": 2,
+    "addressSpaceBytes": 2684354560,
+    "fileBytes": 134217728,
+    "mandatoryUnprivilegedNetworkOff": true,
+    "wallSeconds": 150
+  },
+  "originalMatchedRootAttemptExit": 19,
+  "originalMatchedRootAttemptPrivateLogSHA256": "d5d51e02d4442b33053f29b066db24140aa528cf4c4de9ce12e9e04a322976c2",
+  "originalMatchedRootAttemptWallSeconds": 50.895,
+  "sameSceneCameraResolutionSppDenoisingGuard": true,
+  "schema": "Copper C221 exact same-source matched memory-v2 root optical attempt, actual HOLD",
+  "sourceCompactSHA256": "be3f342a32344d413b06f466ef852dcf9d1600d0cad136410bd9a64a56832314"
+}

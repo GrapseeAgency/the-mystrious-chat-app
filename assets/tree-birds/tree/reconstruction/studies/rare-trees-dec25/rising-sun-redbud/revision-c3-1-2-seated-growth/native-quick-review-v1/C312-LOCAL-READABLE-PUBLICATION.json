@@ -1,0 +1,26 @@
+{
+  "actualPrivateOriginalNativeSHA256": "bb51228ee9d4ec6f7e5e588b37cce7c3bcdded5dfe2cc8a34e6782111d59cdad",
+  "binaryAndPrivateLogExcluded": true,
+  "exactActualLocalPortableProofOnly": true,
+  "files": {
+    "compressed-portable-v1/Rising-Sun-Redbud-Cambial-Rootplate-C3-1-2-Seated-Growth.compression-only.json": {
+      "bytes": 844,
+      "sha256": "6179c486843cdbf19fe6db2ea7f2bd2fe40b3686925a3abbdecdfc148249dee0"
+    },
+    "deliver/Rising-Sun-Redbud-Cambial-Rootplate-C3-1-2-Seated-Growth.author.json": {
+      "bytes": 16853,
+      "sha256": "688c58eac89d6958be11d6120c4382e54a48b461f68dcbb6a3942ea41c8a12e2"
+    },
+    "native-quick-review-v1/NATIVE-REOPEN-PINS.json": {
+      "bytes": 2524,
+      "sha256": "3ea0d558ef333b4a7b071ceb222035dae49515748b725110b5845d8bb30c09d7"
+    },
+    "sanitized-v1/Rising-Sun-Redbud-Cambial-Rootplate-C3-1-2-Seated-Growth.metadata-only.json": {
+      "bytes": 975,
+      "sha256": "865d63609ee4fddda314bf1a079eff2ffb36938a5539199dddcb416c72839ad0"
+    }
+  },
+  "localCompactSHA256": "c3f326f11c1bbbb06d2662d894c9e7fef81fb65341dbde294512e3ef3657c533",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-1-2-seated-growth/",
+  "sourceManifestSHA256": "221027dcecb1b61b9c55dfdb9f4d3aa94764434727017d7df6a525b37c83f20b"
+}
