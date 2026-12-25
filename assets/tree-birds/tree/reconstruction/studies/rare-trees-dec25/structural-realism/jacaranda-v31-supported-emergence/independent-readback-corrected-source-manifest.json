@@ -1,0 +1,20 @@
+{
+  "scope": "Future provisional Jacaranda V3.1 source-only independent native stock phase check, actual prior V3 and pure support proof verified. No actual V3.1 stock reopen claim.",
+  "files": [
+    {
+      "path": "verify_jac_v31_independent_stock.py",
+      "bytes": 18547,
+      "sha256": "8ce820fa8cc053e973bddb6b4ae26be7adab35e0e3f3b20c8be0f0a1158c30eb",
+      "mode": "100644"
+    },
+    {
+      "path": "reopen_jac_v31_guarded_phase_corrected_verifier_pin.sh",
+      "bytes": 5305,
+      "sha256": "0bc5305100f2ea0f6d36d1b7b419254bc787f8b73346cba5bb0e130b20671799",
+      "mode": "100644"
+    }
+  ],
+  "preserved_superseded_wrapper_sha256": "42b7a7917c11a3f4c7f8298e6bfefc1072f238fe7547bb2b102423de186db2d4",
+  "metadata_correction": "Previous wrapper expected truncated SHA; only verifier expected metadata digest corrected, original wrapper and verifier unchanged. Corrected wrapper required.",
+  "actual_next_source_required": "Actual V3.1 clean native master, native author receipt and local neutral proof with exact hashes; root assigns one keys/young/emergence/season native phase at a time under unchanged existing guard. No source save or render."
+}

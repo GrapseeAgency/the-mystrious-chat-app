@@ -1,0 +1,42 @@
+{
+  "scope": "Additive V2.4.1 actual surface-seat native author/read-only verifier candidate; prior V2.4/actual V2.3 preserved, no native launch or binary transfer. Same exact native resource helper functions.",
+  "prior_surface_source_checkpoint_sha256": "156e67416cc8ec45eb13d8d434c325b319356aaff68fdde39f55a299d32af986",
+  "prior_juvenile_source_checkpoint_sha256": "d5360c8fdca2939bdce89e5fe09052ac9582af5ee35619afea04430ac227ad69",
+  "files": [
+    {
+      "file": "floral-v241-juvenile-surface-seats/juvenile_living_organs_v241.py",
+      "bytes": 14064,
+      "sha256": "9444edeef31b818aea81ed0613b521586707b6ebbfe38ca9dc570ac3cfc74bf6"
+    },
+    {
+      "file": "floral-v241-juvenile-surface-seats/author_v241.py",
+      "bytes": 43058,
+      "sha256": "0b9082f76ba7fbf6d1fe7514b495d21666c4fc72342385ac6b17a53720009134"
+    },
+    {
+      "file": "floral-v241-juvenile-surface-seats/verify_surface_supports.py",
+      "bytes": 4039,
+      "sha256": "c2471bafbd69320342d8055e2eea7a6c79184fa22e0c9b5af48a58175747bcc1"
+    },
+    {
+      "file": "floral-v241-juvenile-surface-seats/verify_juvenile_native_v241.py",
+      "bytes": 9497,
+      "sha256": "9aa2ae2be092a9441cc18aa30d7fc1533e279dfb8ecfbd0068d347acbf4e5800"
+    },
+    {
+      "file": "floral-v241-juvenile-surface-seats/verify_native_v241.py",
+      "bytes": 18749,
+      "sha256": "32758f1bbfc4d17f93cd033de6da877e7b1e7a1872ff32c5fa252e370157b6d1"
+    },
+    {
+      "file": "floral-v241-juvenile-surface-seats/guard_native_v241.py",
+      "bytes": 14286,
+      "sha256": "974a28433f1e19f9cb5f1da1165b3b88f3d034b672688a81eaa69fb2f68eeb62"
+    },
+    {
+      "file": "floral-v241-juvenile-surface-seats/V241-TRUE-CAMBIAL-SURFACE-SEATS.md",
+      "bytes": 3839,
+      "sha256": "d4801e1910c2cbb2c06356466f7f161ef784164850c3d79b6972dd86e1dce58d"
+    }
+  ]
+}

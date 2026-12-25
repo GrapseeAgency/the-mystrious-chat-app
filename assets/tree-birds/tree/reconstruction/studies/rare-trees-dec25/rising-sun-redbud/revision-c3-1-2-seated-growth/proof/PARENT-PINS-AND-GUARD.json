@@ -1,0 +1,49 @@
+{
+  "actualPairedSeatedSourceProofSHA256": "369a0c946faac16c8ca1d1a6169bcc9d32ea9a8cea9ed4ec9327715edf62ea72",
+  "addedExactEmergenceFrames": [
+    125,
+    143,
+    183,
+    205,
+    216,
+    225,
+    233,
+    240,
+    248,
+    263,
+    270,
+    275
+  ],
+  "cameraReserveChange": "Recorded original birth for conservative camera-fit guide only; original row correction and all wood/point/release outputs unchanged. Separate exact source camera witness verification required.",
+  "guardFunctionsUnchanged": {
+    "digest": "4b01dbdc62e57522d32d46c8b4d50af96c23eb6747cbf15e33c92edf769a6150",
+    "environment": "d8c2b1503e1f8237ea5c662e0d8f2bad1ddf22548a75bfd6faf7a0808ac55567",
+    "pin_all": "bee3e85601178b72106c3633b7bf1e115669ff0d3ff02e1b00b4bdde2f0780dd",
+    "require": "311698d32aea8c5b2bd9b2bb7b5509d92f90c1e372f1d31955f31767815f6554",
+    "run": "a4a24b4084c05be53d0c9c8586aa3a0d8cf97bcd0e79240c5c36c90a62875808"
+  },
+  "nativeStarted": false,
+  "newExecutionClosureSHA256": "9827dd55af3b8e6d325def7115e82b7c5964e37cf666dbaa971e4aa746aef6f6",
+  "newGuardSHA256": "047ca5e5e2ee965525f06e64a2f25468e576c16898b1d07013c62ef2a52433bd",
+  "newWoodAndOrganPoseCount": 35,
+  "originalWoodPoseCount": 23,
+  "parentExactAllSourcePinsVerified": true,
+  "parentExactFastSourceProofSHA256": "76a109b720b9de0fb010dfff12f422d0bf88dc4dff72a0c5d7f00256e9ad9cfa",
+  "parentSourceManifestSHA256": "f2a7b944edd5f32c1b1165df738d0b36679987a4474eb2b38454d2fe699f76f1",
+  "selectionBasis": "Two missed primary switches plus ten real source birth-event dates greedily reducing squared positive reach-interpolation excess weighted by mature modeled axis arc. Actual paired geometry witness required; proxy not a rendered visual claim.",
+  "sourceOnly": true,
+  "unchangedDonorBarkPlantAndFastSources": true,
+  "unchangedExactGeometryAndReleaseFunctions": [
+    "wood_at",
+    "wood_geom",
+    "roots_at",
+    "grow_tree",
+    "reach",
+    "radius_from",
+    "settled_release_anchor",
+    "settled_leaf_ground",
+    "root_plate_view",
+    "organ_point_cached",
+    "phenology_spans"
+  ]
+}

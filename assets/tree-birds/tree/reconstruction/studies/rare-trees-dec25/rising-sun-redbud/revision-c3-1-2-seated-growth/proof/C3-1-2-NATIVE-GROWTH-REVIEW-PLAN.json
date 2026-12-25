@@ -1,0 +1,55 @@
+{
+  "cameraWitnessProofSHA256": "3c857c39ccfb4675a494e90a4ffc2986d7e72d3521219da8e4c41b276db07627",
+  "candidate": "Rising-Sun-Redbud-Cambial-Rootplate-C3-1-2-Seated-Growth",
+  "executionClosureSHA256": "9827dd55af3b8e6d325def7115e82b7c5964e37cf666dbaa971e4aa746aef6f6",
+  "expectedActualNativeSource": {
+    "allOriginalCameraFitGuideInputsPreserved": true,
+    "axes": 2112,
+    "extraRawOrganCoordinateUpperBoundBytes": 5304648,
+    "extraRawWoodCoordinateBytes": 14328864,
+    "note": "Mature-only station groups can retain their original omitted redundant keys. Exact fast author approach inherited. Added pose data may cost more than C3.1.1; no actual author time promise.",
+    "onlyCorrectedOrganBirthRows": 108,
+    "organStations": 23266,
+    "originalOrganKeysRetained": 16,
+    "originalWoodKeysRetained": 23,
+    "polygons": 93591,
+    "sharedGrafts": 191,
+    "syncedOrganPoseDateCount": 35,
+    "vertices": 99506,
+    "woodShapeKeys": 35
+  },
+  "guardSHA256": "047ca5e5e2ee965525f06e64a2f25468e576c16898b1d07013c62ef2a52433bd",
+  "nativeAfterSuccess": "Bind actual source author master and receipt then reviewed metadata-only clean/compact proof with exact candidate stock and fresh pins. Separate approved independent actual stock reopen verifies 35 wooden shape keys, synchronized early attachment pose locations and modified source Birth attrs against exact models, original bark field hashes, camera and timeline closure. Do not claim all fractional between-key attachment positions or native visual acceptance from source.",
+  "nativeAuthorArguments": [
+    "author",
+    "--blender",
+    "exact stock approved Blender path",
+    "--permit",
+    "ROOT_GRANTED_RARE_TREE_CROWN_B_AUTHOR_OR_ONE_BEAUTY"
+  ],
+  "nativeStarted": false,
+  "nativeTemporalPriorities": [
+    "Actual early root close f18 and intermediate f132, exact prior temporary physical-scale optics; mature original root/fork f282, same camera, real supported branches and natural bark/litter.",
+    "If separately authorized after exact native reopen, choose an actual temporal wood emergence check around f204\u2013206 for arm08 and f224\u2013226 for arm09 (actual source first-visible arc reduction, not pixels). Verify genuine living branch transitions and actual station support; no forced fully exposed young root or oversized twig. One native proof/clip slot at a time.",
+    "Original mature spring347, summer470, autumn560, rest651 full portrait, then actual 336 distinct unique source-frame lifecycle after optical approval. Previous B2/C2 recordings not substituted."
+  ],
+  "originalActualRealismOpticalAcceptancePlanSHA256": "9ce478674a6786c5f9e2a667bb471a8bad9c903e24baf7e820fc776837babfa6",
+  "parentSourceManifestSHA256": "f2a7b944edd5f32c1b1165df738d0b36679987a4474eb2b38454d2fe699f76f1",
+  "schema": "Redbud C3.1.2 seated-growth actual native acceptance and author plan",
+  "scope": "Same root/trunk/fork shapes and intact mature frames, no artificial geometry or clock overhaul. Earlier originals/actual candidate proofs untouched; no native process under this plan.",
+  "sourceGrowthProofSHA256": "369a0c946faac16c8ca1d1a6169bcc9d32ea9a8cea9ed4ec9327715edf62ea72",
+  "sourceOnly": true,
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "unchangedNativeLimits": {
+    "CPU": 2,
+    "addressSpaceBytes": 2684354560,
+    "authorWallSeconds": 260,
+    "fileCapBytes": 134217728,
+    "freshOutputOnly": true,
+    "inspectWallSeconds": 165,
+    "mandatoryUnprivilegedOfflineSeccomp": true,
+    "noRetryOrCapChange": true,
+    "oneBeautyWallSeconds": 150,
+    "soleOriginalNonblockingLane": true
+  }
+}

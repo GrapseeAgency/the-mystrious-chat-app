@@ -1,0 +1,86 @@
+{
+  "actualPriorCorrected108BirthFieldRowsExact": true,
+  "allOriginalMatureFullEnvelopePreserved": true,
+  "allOriginalPortraitGuideArraysDoubleByteIdentical": true,
+  "conservativeGuideBirthMapCount": 108,
+  "frameWitnesses": [
+    {
+      "exactOriginalCameraGuideSHA256": "6f8aba456b3f112b81f0c0d6ad74b0b4e46595adbbdca89963954a1f44c52d3e",
+      "extraConservativeGuideOnlyBeforeCorrectedTissueStarts": 0,
+      "frame": 1,
+      "guidePointCount": 4
+    },
+    {
+      "exactOriginalCameraGuideSHA256": "4a95611ddb51da2c8d4e2680b52dc5f99b802085acaa88e563d36fb9902b5cbb",
+      "extraConservativeGuideOnlyBeforeCorrectedTissueStarts": 0,
+      "frame": 18,
+      "guidePointCount": 7
+    },
+    {
+      "exactOriginalCameraGuideSHA256": "ad0642d76de2b7c54861ea0d60a53ba0acd1fa33736e3e31a9e7a6fdf3a7f4f7",
+      "extraConservativeGuideOnlyBeforeCorrectedTissueStarts": 0,
+      "frame": 38,
+      "guidePointCount": 10
+    },
+    {
+      "exactOriginalCameraGuideSHA256": "e5595ae2fe0eaceaddbb4e81150feeec78345f67694e73e208e3f5e560353a21",
+      "extraConservativeGuideOnlyBeforeCorrectedTissueStarts": 0,
+      "frame": 58,
+      "guidePointCount": 15
+    },
+    {
+      "exactOriginalCameraGuideSHA256": "c2c621ba96d3cd2945690bffe300e756a699d5e201e3b13da6c6d520defdb3e1",
+      "extraConservativeGuideOnlyBeforeCorrectedTissueStarts": 0,
+      "frame": 82,
+      "guidePointCount": 37
+    },
+    {
+      "exactOriginalCameraGuideSHA256": "d360d5a7432b3c49fbddda1079a22624df310934d5282b0f83a889ac71db7a3d",
+      "extraConservativeGuideOnlyBeforeCorrectedTissueStarts": 4,
+      "frame": 106,
+      "guidePointCount": 141
+    },
+    {
+      "exactOriginalCameraGuideSHA256": "164d4ea8443e528a88e3cfc633c8b8c8044631bda0bfe483a890af947e8776d4",
+      "extraConservativeGuideOnlyBeforeCorrectedTissueStarts": 3,
+      "frame": 132,
+      "guidePointCount": 646
+    },
+    {
+      "exactOriginalCameraGuideSHA256": "638aa9d5b9648742063358ecf976a3f7ed379777a2d96e6208c303f70f1b83b6",
+      "extraConservativeGuideOnlyBeforeCorrectedTissueStarts": 2,
+      "frame": 161,
+      "guidePointCount": 2972
+    },
+    {
+      "exactOriginalCameraGuideSHA256": "98dcb3708187b7a4f342a1f1d2cb64341b7a106d4a3f81a75a1ad102e8b58364",
+      "extraConservativeGuideOnlyBeforeCorrectedTissueStarts": 0,
+      "frame": 193,
+      "guidePointCount": 2334
+    },
+    {
+      "exactOriginalCameraGuideSHA256": "a0f1d9d09bd7b710a1bab2fe72304de44624867b4187cb06d776b42c05653ab2",
+      "extraConservativeGuideOnlyBeforeCorrectedTissueStarts": 0,
+      "frame": 226,
+      "guidePointCount": 3750
+    },
+    {
+      "exactOriginalCameraGuideSHA256": "098d76508f1dedddb9c30813a65b957d687b9f36073266cf8ee465e8acc4b71c",
+      "extraConservativeGuideOnlyBeforeCorrectedTissueStarts": 0,
+      "frame": 254,
+      "guidePointCount": 5109
+    },
+    {
+      "exactOriginalCameraGuideSHA256": "fe387cbdf89dfb3ae7bcb1b0955632a6bd385d35027c37cde54be7815d1aef30",
+      "extraConservativeGuideOnlyBeforeCorrectedTissueStarts": 0,
+      "frame": 282,
+      "guidePointCount": 154844
+    }
+  ],
+  "nativeExecuted": false,
+  "parentExactCameraProofSHA256": "76a109b720b9de0fb010dfff12f422d0bf88dc4dff72a0c5d7f00256e9ad9cfa",
+  "schema": "Exact prior portrait fit guide preserved despite corrected live tissue birth",
+  "scope": "Guide coordinates only for original exact conservative camera fit, not actual visible tissue or geometry. Current living tissue starts on real host; old invalid activation never reintroduced. Exact C3 camera fitting algorithm, all point rows, actual root/wood source and synchronized release proof unchanged. Native optical proof still pending.",
+  "seatedGrowthProofSHA256": "369a0c946faac16c8ca1d1a6169bcc9d32ea9a8cea9ed4ec9327715edf62ea72",
+  "sourceOnly": true
+}

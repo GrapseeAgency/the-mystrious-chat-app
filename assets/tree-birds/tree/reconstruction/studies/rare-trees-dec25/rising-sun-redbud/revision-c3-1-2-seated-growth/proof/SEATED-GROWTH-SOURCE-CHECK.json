@@ -1,0 +1,4243 @@
+{
+  "actualModel": {
+    "axes": 2112,
+    "faces": 93591,
+    "newOrganKeys": 35,
+    "newSyncWoodOrganPoses": 35,
+    "oldOrganKeys": 16,
+    "originalWoodPoses": 23,
+    "sharedGrafts": 191,
+    "stationCount": 23266,
+    "vertices": 99506
+  },
+  "actualModeledStoredDeckFirstArcComparison": {
+    "newOver10PercentMature": 641,
+    "newOver20PercentMature": 155,
+    "newTargetErrorM": 0.0,
+    "oldOver10PercentMature": 1484,
+    "oldOver20PercentMature": 1045,
+    "primaryBranchWitnesses": [
+      {
+        "axis": "arm/00",
+        "exactGrowthReachFractionAtBirth": 0.0018437500000000006,
+        "firstVisibleFrame": 37,
+        "level": 1,
+        "matureTubeArcM": 3.1396582055079056,
+        "newExactKeyAtBirth": true,
+        "newFractionOfMatureArc": 0.0008060122504739755,
+        "newStoredDeckFirstArcM": 0.0025306029759405105,
+        "oldFractionOfMatureArc": 0.0008060122504739755,
+        "oldStoredDeckFirstArcM": 0.0025306029759405105
+      },
+      {
+        "axis": "arm/01",
+        "exactGrowthReachFractionAtBirth": 0.0019889033213371216,
+        "firstVisibleFrame": 48,
+        "level": 1,
+        "matureTubeArcM": 3.2065535936588523,
+        "newExactKeyAtBirth": true,
+        "newFractionOfMatureArc": 0.0008703554627255851,
+        "newStoredDeckFirstArcM": 0.0027908414367633382,
+        "oldFractionOfMatureArc": 0.0008703554627255851,
+        "oldStoredDeckFirstArcM": 0.0027908414367633382
+      },
+      {
+        "axis": "arm/02",
+        "exactGrowthReachFractionAtBirth": 0.0021518962351686974,
+        "firstVisibleFrame": 90,
+        "level": 1,
+        "matureTubeArcM": 2.88490835562972,
+        "newExactKeyAtBirth": true,
+        "newFractionOfMatureArc": 0.001406815188471109,
+        "newStoredDeckFirstArcM": 0.004058532892047102,
+        "oldFractionOfMatureArc": 0.001406815188471109,
+        "oldStoredDeckFirstArcM": 0.004058532892047102
+      },
+      {
+        "axis": "arm/03",
+        "exactGrowthReachFractionAtBirth": 0.0023357762125221075,
+        "firstVisibleFrame": 119,
+        "level": 1,
+        "matureTubeArcM": 2.7742411499141633,
+        "newExactKeyAtBirth": true,
+        "newFractionOfMatureArc": 0.0005288120023557187,
+        "newStoredDeckFirstArcM": 0.0014670520175037404,
+        "oldFractionOfMatureArc": 0.0005288120023557187,
+        "oldStoredDeckFirstArcM": 0.0014670520175037404
+      },
+      {
+        "axis": "arm/04",
+        "exactGrowthReachFractionAtBirth": 0.00254427030327702,
+        "firstVisibleFrame": 135,
+        "level": 1,
+        "matureTubeArcM": 2.463844128180566,
+        "newExactKeyAtBirth": true,
+        "newFractionOfMatureArc": 0.0013686954202476618,
+        "newStoredDeckFirstArcM": 0.0033722521744448336,
+        "oldFractionOfMatureArc": 0.0013686954202476618,
+        "oldStoredDeckFirstArcM": 0.0033722521744448336
+      },
+      {
+        "axis": "arm/05",
+        "exactGrowthReachFractionAtBirth": 0.002781975421028676,
+        "firstVisibleFrame": 152,
+        "level": 1,
+        "matureTubeArcM": 2.2410829504717227,
+        "newExactKeyAtBirth": true,
+        "newFractionOfMatureArc": 0.00114572968001994,
+        "newStoredDeckFirstArcM": 0.00256767525174211,
+        "oldFractionOfMatureArc": 0.00114572968001994,
+        "oldStoredDeckFirstArcM": 0.00256767525174211
+      },
+      {
+        "axis": "arm/06",
+        "exactGrowthReachFractionAtBirth": 0.0030546138095397936,
+        "firstVisibleFrame": 173,
+        "level": 1,
+        "matureTubeArcM": 1.9517360025301782,
+        "newExactKeyAtBirth": true,
+        "newFractionOfMatureArc": 0.002011939844582462,
+        "newStoredDeckFirstArcM": 0.003926775429596563,
+        "oldFractionOfMatureArc": 0.002011939844582462,
+        "oldStoredDeckFirstArcM": 0.003926775429596563
+      },
+      {
+        "axis": "arm/07",
+        "exactGrowthReachFractionAtBirth": 0.0033693805111525525,
+        "firstVisibleFrame": 192,
+        "level": 1,
+        "matureTubeArcM": 1.526378102877927,
+        "newExactKeyAtBirth": true,
+        "newFractionOfMatureArc": 0.0022291818724309146,
+        "newStoredDeckFirstArcM": 0.003402574397410965,
+        "oldFractionOfMatureArc": 0.0022291818724309146,
+        "oldStoredDeckFirstArcM": 0.003402574397410965
+      },
+      {
+        "axis": "arm/08",
+        "exactGrowthReachFractionAtBirth": 0.0037354227405247808,
+        "firstVisibleFrame": 205,
+        "level": 1,
+        "matureTubeArcM": 1.1542610331008751,
+        "newExactKeyAtBirth": true,
+        "newFractionOfMatureArc": 0.01104694563994319,
+        "newStoredDeckFirstArcM": 0.012751058886970033,
+        "oldFractionOfMatureArc": 0.13565931871278206,
+        "oldStoredDeckFirstArcM": 0.1565862653671767
+      },
+      {
+        "axis": "arm/09",
+        "exactGrowthReachFractionAtBirth": 0.0041645116438402165,
+        "firstVisibleFrame": 225,
+        "level": 1,
+        "matureTubeArcM": 0.7948880950761052,
+        "newExactKeyAtBirth": true,
+        "newFractionOfMatureArc": 0.016195605038999833,
+        "newStoredDeckFirstArcM": 0.01287369363805555,
+        "oldFractionOfMatureArc": 0.031486955086352277,
+        "oldStoredDeckFirstArcM": 0.025028605748337443
+      }
+    ],
+    "sourceInterpolationOnlyNotActualNativePixels": true,
+    "targetMostVisibleOldErrors": [
+      {
+        "axis": "arm/08",
+        "frame": 205,
+        "newExactSourceArcM": 0.012751058886970033,
+        "oldApproximationAbsErrorM": 0.14383520648020667,
+        "oldSourceDeckArcM": 0.1565862653671767
+      },
+      {
+        "axis": "arm/00/05/04",
+        "frame": 125,
+        "newExactSourceArcM": 0.016824386786525047,
+        "oldApproximationAbsErrorM": 0.1424097455735814,
+        "oldSourceDeckArcM": 0.15923413236010645
+      },
+      {
+        "axis": "arm/09/05/01",
+        "frame": 275,
+        "newExactSourceArcM": 0.025988997223883804,
+        "oldApproximationAbsErrorM": 0.14158321264437046,
+        "oldSourceDeckArcM": 0.16757220986825427
+      },
+      {
+        "axis": "arm/09/01/02",
+        "frame": 270,
+        "newExactSourceArcM": 0.009631946251872584,
+        "oldApproximationAbsErrorM": 0.14144446219156803,
+        "oldSourceDeckArcM": 0.1510764084434406
+      },
+      {
+        "axis": "arm/09/05",
+        "frame": 263,
+        "newExactSourceArcM": 0.01051595044143175,
+        "oldApproximationAbsErrorM": 0.1301405472342891,
+        "oldSourceDeckArcM": 0.14065649767572086
+      },
+      {
+        "axis": "arm/06/04",
+        "frame": 216,
+        "newExactSourceArcM": 0.004269545639735369,
+        "oldApproximationAbsErrorM": 0.12847925028507776,
+        "oldSourceDeckArcM": 0.13274879592481312
+      },
+      {
+        "axis": "arm/04/01/00/00",
+        "frame": 205,
+        "newExactSourceArcM": 0.0026193275491676387,
+        "oldApproximationAbsErrorM": 0.12068901355306089,
+        "oldSourceDeckArcM": 0.12330834110222852
+      },
+      {
+        "axis": "arm/06/01/04",
+        "frame": 240,
+        "newExactSourceArcM": 0.004059874064169011,
+        "oldApproximationAbsErrorM": 0.11782096849274631,
+        "oldSourceDeckArcM": 0.12188084255691532
+      },
+      {
+        "axis": "arm/03/00/03/00",
+        "frame": 205,
+        "newExactSourceArcM": 0.003979327840867013,
+        "oldApproximationAbsErrorM": 0.11711210986961165,
+        "oldSourceDeckArcM": 0.12109143771047867
+      },
+      {
+        "axis": "arm/08/05/04",
+        "frame": 270,
+        "newExactSourceArcM": 0.007470715151399819,
+        "oldApproximationAbsErrorM": 0.11399672370902064,
+        "oldSourceDeckArcM": 0.12146743886042047
+      },
+      {
+        "axis": "arm/06/03/01/00",
+        "frame": 240,
+        "newExactSourceArcM": 0.004503286543520736,
+        "oldApproximationAbsErrorM": 0.10646392498213812,
+        "oldSourceDeckArcM": 0.11096721152565886
+      },
+      {
+        "axis": "arm/09/03/01",
+        "frame": 270,
+        "newExactSourceArcM": 0.006667403494749969,
+        "oldApproximationAbsErrorM": 0.1038404634693242,
+        "oldSourceDeckArcM": 0.11050786696407416
+      },
+      {
+        "axis": "arm/08/05/01/00",
+        "frame": 275,
+        "newExactSourceArcM": 0.016043635404885542,
+        "oldApproximationAbsErrorM": 0.10120376328133245,
+        "oldSourceDeckArcM": 0.11724739868621799
+      },
+      {
+        "axis": "arm/06/04/00",
+        "frame": 233,
+        "newExactSourceArcM": 0.0031601294390714405,
+        "oldApproximationAbsErrorM": 0.09308581797747177,
+        "oldSourceDeckArcM": 0.09624594741654321
+      },
+      {
+        "axis": "arm/09/01/01/00",
+        "frame": 275,
+        "newExactSourceArcM": 0.020414839899189765,
+        "oldApproximationAbsErrorM": 0.0930408016578711,
+        "oldSourceDeckArcM": 0.11345564155706087
+      },
+      {
+        "axis": "arm/05/04/02/02",
+        "frame": 240,
+        "newExactSourceArcM": 0.017518244507761307,
+        "oldApproximationAbsErrorM": 0.09159369908748866,
+        "oldSourceDeckArcM": 0.10911194359524996
+      },
+      {
+        "axis": "arm/08/02/01/00",
+        "frame": 270,
+        "newExactSourceArcM": 0.006305680034292037,
+        "oldApproximationAbsErrorM": 0.0911199870960517,
+        "oldSourceDeckArcM": 0.09742566713034373
+      },
+      {
+        "axis": "arm/08/02",
+        "frame": 233,
+        "newExactSourceArcM": 0.006526638210994881,
+        "oldApproximationAbsErrorM": 0.09038092490400686,
+        "oldSourceDeckArcM": 0.09690756311500173
+      },
+      {
+        "axis": "arm/07/05/03/01",
+        "frame": 270,
+        "newExactSourceArcM": 0.008571417053127105,
+        "oldApproximationAbsErrorM": 0.08870658589974767,
+        "oldSourceDeckArcM": 0.09727800295287478
+      },
+      {
+        "axis": "arm/09/01/00",
+        "frame": 263,
+        "newExactSourceArcM": 0.004161508182687219,
+        "oldApproximationAbsErrorM": 0.08745205468995837,
+        "oldSourceDeckArcM": 0.09161356287264559
+      },
+      {
+        "axis": "arm/07/00/02",
+        "frame": 240,
+        "newExactSourceArcM": 0.0022808406485368077,
+        "oldApproximationAbsErrorM": 0.08569029710406313,
+        "oldSourceDeckArcM": 0.08797113775259995
+      },
+      {
+        "axis": "arm/03/06/04/00",
+        "frame": 216,
+        "newExactSourceArcM": 0.005319381314474319,
+        "oldApproximationAbsErrorM": 0.0854384418438501,
+        "oldSourceDeckArcM": 0.09075782315832442
+      },
+      {
+        "axis": "arm/05/05/02",
+        "frame": 216,
+        "newExactSourceArcM": 0.002648685788263775,
+        "oldApproximationAbsErrorM": 0.0840359507903814,
+        "oldSourceDeckArcM": 0.08668463657864517
+      },
+      {
+        "axis": "arm/03/00/00/02",
+        "frame": 205,
+        "newExactSourceArcM": 0.003669806938891974,
+        "oldApproximationAbsErrorM": 0.08348693908239153,
+        "oldSourceDeckArcM": 0.08715674602128351
+      },
+      {
+        "axis": "arm/03/05/03/00",
+        "frame": 205,
+        "newExactSourceArcM": 0.0018676838915618825,
+        "oldApproximationAbsErrorM": 0.08307158677848239,
+        "oldSourceDeckArcM": 0.08493927067004428
+      },
+      {
+        "axis": "arm/09/03/00",
+        "frame": 270,
+        "newExactSourceArcM": 0.007148047757982126,
+        "oldApproximationAbsErrorM": 0.08284163008992236,
+        "oldSourceDeckArcM": 0.08998967784790449
+      },
+      {
+        "axis": "arm/07/00/04/01",
+        "frame": 270,
+        "newExactSourceArcM": 0.005379576868336377,
+        "oldApproximationAbsErrorM": 0.07979699741461208,
+        "oldSourceDeckArcM": 0.08517657428294845
+      },
+      {
+        "axis": "arm/04/00/00/00",
+        "frame": 205,
+        "newExactSourceArcM": 0.0014322596258668507,
+        "oldApproximationAbsErrorM": 0.07874404838152915,
+        "oldSourceDeckArcM": 0.080176308007396
+      },
+      {
+        "axis": "arm/01/01/04/02",
+        "frame": 143,
+        "newExactSourceArcM": 0.02033920810691629,
+        "oldApproximationAbsErrorM": 0.0778812148449729,
+        "oldSourceDeckArcM": 0.0982204229518892
+      },
+      {
+        "axis": "arm/07/03/00/01",
+        "frame": 270,
+        "newExactSourceArcM": 0.0075154541653199595,
+        "oldApproximationAbsErrorM": 0.07334260681772561,
+        "oldSourceDeckArcM": 0.08085806098304557
+      }
+    ],
+    "targetOldTotalAbsFirstArcErrorVsTrueSourceM": 7.667154257482672,
+    "targetRealBirthDateAxisCount": 168
+  },
+  "actualNewFixedSeatAhead": {},
+  "actualNewPrematureOwnerActiveVisibility": {},
+  "actualOldFixedSeatAhead": {
+    "age-fill leaf": 49
+  },
+  "actualOldPrematureOwnerActiveVisibility": {
+    "dormant bud": 51
+  },
+  "actualPriorStoredPoseProofSHA256": "76a109b720b9de0fb010dfff12f422d0bf88dc4dff72a0c5d7f00256e9ad9cfa",
+  "actualSourceGreedyProxy": {
+    "addedDates": [
+      125,
+      143,
+      183,
+      205,
+      216,
+      225,
+      233,
+      240,
+      248,
+      263,
+      270,
+      275
+    ],
+    "mandatoryPrimaryDates": [
+      205,
+      225
+    ],
+    "newMaxM": 0.1761369204751515,
+    "newOver20mm": 286,
+    "newOver50mm": 45,
+    "newSquaredPhysicalExcess": 0.6264142092920904,
+    "notActualNativeLength": true,
+    "oldMaxM": 0.3646941173246946,
+    "oldOver20mm": 1269,
+    "oldOver50mm": 537,
+    "oldSquaredPhysicalExcess": 5.997210028787974
+  },
+  "addedBirthKeySourceGeometryProof": [
+    {
+      "activeFaces": 20230,
+      "activePositiveAreaMinimumM2": 1.6475815674999516e-09,
+      "finiteAllVertices": true,
+      "frame": 125,
+      "storedFloat32SHA256": "206504b8e743b09b58531098bb08acde207e05ec181416dcac411753e4ce251c"
+    },
+    {
+      "activeFaces": 28489,
+      "activePositiveAreaMinimumM2": 8.070725873238586e-10,
+      "finiteAllVertices": true,
+      "frame": 143,
+      "storedFloat32SHA256": "d792863a73508a35fb3c2eb082ad946cef54c4c4e361278f8eb5865d0409f15f"
+    },
+    {
+      "activeFaces": 43204,
+      "activePositiveAreaMinimumM2": 2.678819362595691e-09,
+      "finiteAllVertices": true,
+      "frame": 183,
+      "storedFloat32SHA256": "6b817b7a7773920645f438f7f6c9998710101a0ac72ab1e26d3d5da9046909be"
+    },
+    {
+      "activeFaces": 54256,
+      "activePositiveAreaMinimumM2": 1.4300854714219916e-09,
+      "finiteAllVertices": true,
+      "frame": 205,
+      "storedFloat32SHA256": "99ae84f41ec8448cabf35b2fafd214cdecce9601934b5129a769e9d57de59166"
+    },
+    {
+      "activeFaces": 58874,
+      "activePositiveAreaMinimumM2": 7.78714589911961e-10,
+      "finiteAllVertices": true,
+      "frame": 216,
+      "storedFloat32SHA256": "3b1dc4e5b01c2fa6f0505112a34c2e645d4aebef5a63e2cd3e0b074333361809"
+    },
+    {
+      "activeFaces": 64441,
+      "activePositiveAreaMinimumM2": 5.222404639457889e-10,
+      "finiteAllVertices": true,
+      "frame": 225,
+      "storedFloat32SHA256": "724ea386dfe81f1b7668906007663fd4d14835f69fb1a2b8a624b942966c63a4"
+    },
+    {
+      "activeFaces": 69251,
+      "activePositiveAreaMinimumM2": 6.197227566885057e-10,
+      "finiteAllVertices": true,
+      "frame": 233,
+      "storedFloat32SHA256": "f4719fd3445f57dae2dcafa9df0845e41f625b0d0aa5190f9e860272bba431bd"
+    },
+    {
+      "activeFaces": 72799,
+      "activePositiveAreaMinimumM2": 6.709912167885836e-10,
+      "finiteAllVertices": true,
+      "frame": 240,
+      "storedFloat32SHA256": "661b6d77fe7c50913e5d762cf3c5572d40c097ee1a4b59be6faed83d8e95c682"
+    },
+    {
+      "activeFaces": 76863,
+      "activePositiveAreaMinimumM2": 3.29711813622288e-10,
+      "finiteAllVertices": true,
+      "frame": 248,
+      "storedFloat32SHA256": "da38150ee92bb1651044a30f7657c0c33bead44d9cc0610ccc4edf2788e79d9d"
+    },
+    {
+      "activeFaces": 84133,
+      "activePositiveAreaMinimumM2": 9.82186890845718e-10,
+      "finiteAllVertices": true,
+      "frame": 263,
+      "storedFloat32SHA256": "696cddddcd691a6c1791c9a14adbcf75b84d718dc73171b425082ee5d62d8b7d"
+    },
+    {
+      "activeFaces": 87387,
+      "activePositiveAreaMinimumM2": 2.5630232948670655e-09,
+      "finiteAllVertices": true,
+      "frame": 270,
+      "storedFloat32SHA256": "7a961c079df64b1578c9abdb54144bee86bcc7dfb506103de2513df626231d00"
+    },
+    {
+      "activeFaces": 90240,
+      "activePositiveAreaMinimumM2": 2.677694089460439e-09,
+      "finiteAllVertices": true,
+      "frame": 275,
+      "storedFloat32SHA256": "01be2e35f02bf7aad61bd30b4ff2bf5a9ce55669de200fe11da97b1c87ddb234"
+    }
+  ],
+  "all2112AxisHostsAndNominalSeatsLiveAtBirth": true,
+  "allOldRootTrunkForkAndMatureCanopyPoseBytesRetained": true,
+  "allOriginalTreeGeometryFunctionsAndDonorBarkCodeUnchanged": true,
+  "allOtherOrganRowsFieldsExact": true,
+  "barkFieldHashesExact": {
+    "Bark maturation span": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+    "Bark maturation starts at": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+    "Bark root tissue weight": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4"
+  },
+  "changedBirthCount": 108,
+  "changedBirthsByGroup": {
+    "age-fill leaf": 52,
+    "dormant bud": 56
+  },
+  "changedRows": [
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 272.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/09/06",
+      "ownerFaceActivation": 272,
+      "seat": 0.995,
+      "stationIndex": 23
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 271.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/08/06/04",
+      "ownerFaceActivation": 271,
+      "seat": 0.995,
+      "stationIndex": 128
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 276.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/09/01/04",
+      "ownerFaceActivation": 276,
+      "seat": 0.995,
+      "stationIndex": 131
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 272.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/09/02/02",
+      "ownerFaceActivation": 272,
+      "seat": 0.995,
+      "stationIndex": 132
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 270.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/09/03/01",
+      "ownerFaceActivation": 270,
+      "seat": 0.995,
+      "stationIndex": 133
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 272.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/09/04/00",
+      "ownerFaceActivation": 272,
+      "seat": 0.995,
+      "stationIndex": 134
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 274.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/09/05/00",
+      "ownerFaceActivation": 274,
+      "seat": 0.995,
+      "stationIndex": 135
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 274.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/02/04/01",
+      "ownerFaceActivation": 274,
+      "seat": 0.995,
+      "stationIndex": 394
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 278.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/03/00/02",
+      "ownerFaceActivation": 278,
+      "seat": 0.995,
+      "stationIndex": 395
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 271.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/03/01/02",
+      "ownerFaceActivation": 271,
+      "seat": 0.995,
+      "stationIndex": 396
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 276.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/03/02/02",
+      "ownerFaceActivation": 276,
+      "seat": 0.995,
+      "stationIndex": 397
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 272.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/04/03/00",
+      "ownerFaceActivation": 272,
+      "seat": 0.995,
+      "stationIndex": 401
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 271.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/04/04/00",
+      "ownerFaceActivation": 271,
+      "seat": 0.995,
+      "stationIndex": 402
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 271.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/05/00/01",
+      "ownerFaceActivation": 271,
+      "seat": 0.995,
+      "stationIndex": 403
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 273.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/05/01/01",
+      "ownerFaceActivation": 273,
+      "seat": 0.995,
+      "stationIndex": 404
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 270.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/05/03/01",
+      "ownerFaceActivation": 270,
+      "seat": 0.995,
+      "stationIndex": 406
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 272.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/06/02/01",
+      "ownerFaceActivation": 272,
+      "seat": 0.995,
+      "stationIndex": 409
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 274.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/06/04/01",
+      "ownerFaceActivation": 274,
+      "seat": 0.995,
+      "stationIndex": 411
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 273.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/08/00/00/01",
+      "ownerFaceActivation": 273,
+      "seat": 0.995,
+      "stationIndex": 412
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 275.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/08/00/01/01",
+      "ownerFaceActivation": 275,
+      "seat": 0.995,
+      "stationIndex": 413
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 273.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/08/00/02/01",
+      "ownerFaceActivation": 273,
+      "seat": 0.995,
+      "stationIndex": 414
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 276.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/08/00/03/01",
+      "ownerFaceActivation": 276,
+      "seat": 0.995,
+      "stationIndex": 415
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 278.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/08/01/02/01",
+      "ownerFaceActivation": 278,
+      "seat": 0.995,
+      "stationIndex": 418
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 270.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/08/02/01/00",
+      "ownerFaceActivation": 270,
+      "seat": 0.995,
+      "stationIndex": 420
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 277.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/08/02/02/01",
+      "ownerFaceActivation": 277,
+      "seat": 0.995,
+      "stationIndex": 421
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 272.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/08/03/00/01",
+      "ownerFaceActivation": 272,
+      "seat": 0.995,
+      "stationIndex": 422
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 273.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/08/03/01/01",
+      "ownerFaceActivation": 273,
+      "seat": 0.995,
+      "stationIndex": 423
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 278.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/08/03/03/02",
+      "ownerFaceActivation": 278,
+      "seat": 0.995,
+      "stationIndex": 424
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 275.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/08/05/01/00",
+      "ownerFaceActivation": 275,
+      "seat": 0.995,
+      "stationIndex": 425
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 274.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/08/05/02/00",
+      "ownerFaceActivation": 274,
+      "seat": 0.995,
+      "stationIndex": 426
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 277.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/08/05/04/00",
+      "ownerFaceActivation": 277,
+      "seat": 0.995,
+      "stationIndex": 427
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 277.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/08/06/02/00",
+      "ownerFaceActivation": 277,
+      "seat": 0.995,
+      "stationIndex": 428
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 277.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/09/01/00/01",
+      "ownerFaceActivation": 277,
+      "seat": 0.995,
+      "stationIndex": 429
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 272.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/06/00/03/00/01",
+      "ownerFaceActivation": 272,
+      "seat": 0.995,
+      "stationIndex": 657
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 272.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/06/02/04/02/00",
+      "ownerFaceActivation": 272,
+      "seat": 0.995,
+      "stationIndex": 667
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 270.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/06/04/00/00/00",
+      "ownerFaceActivation": 270,
+      "seat": 0.995,
+      "stationIndex": 671
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 274.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/06/04/00/02/00",
+      "ownerFaceActivation": 274,
+      "seat": 0.995,
+      "stationIndex": 672
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 275.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/06/04/01/02/01",
+      "ownerFaceActivation": 275,
+      "seat": 0.995,
+      "stationIndex": 673
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 276.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/06/04/02/01/01",
+      "ownerFaceActivation": 276,
+      "seat": 0.995,
+      "stationIndex": 674
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 278.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/06/04/03/01/00",
+      "ownerFaceActivation": 278,
+      "seat": 0.995,
+      "stationIndex": 675
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 271.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/06/05/00/01/00",
+      "ownerFaceActivation": 271,
+      "seat": 0.995,
+      "stationIndex": 677
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 271.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/06/05/02/01/00",
+      "ownerFaceActivation": 271,
+      "seat": 0.995,
+      "stationIndex": 679
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 278.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/06/06/00/00/00",
+      "ownerFaceActivation": 278,
+      "seat": 0.995,
+      "stationIndex": 681
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 272.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/06/06/01/01/00",
+      "ownerFaceActivation": 272,
+      "seat": 0.995,
+      "stationIndex": 682
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 276.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/06/06/02/00/00",
+      "ownerFaceActivation": 276,
+      "seat": 0.995,
+      "stationIndex": 683
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 275.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/06/06/03/02/00",
+      "ownerFaceActivation": 275,
+      "seat": 0.995,
+      "stationIndex": 684
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 270.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/00/00/01/00",
+      "ownerFaceActivation": 270,
+      "seat": 0.995,
+      "stationIndex": 685
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 278.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/00/03/01/00",
+      "ownerFaceActivation": 278,
+      "seat": 0.995,
+      "stationIndex": 686
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 276.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/01/00/00/00",
+      "ownerFaceActivation": 276,
+      "seat": 0.995,
+      "stationIndex": 687
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 275.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/01/02/01/01",
+      "ownerFaceActivation": 275,
+      "seat": 0.995,
+      "stationIndex": 688
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 274.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/01/03/01/00",
+      "ownerFaceActivation": 274,
+      "seat": 0.995,
+      "stationIndex": 689
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 276.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/02/01/01/00",
+      "ownerFaceActivation": 276,
+      "seat": 0.995,
+      "stationIndex": 690
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 278.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/02/03/00/00",
+      "ownerFaceActivation": 278,
+      "seat": 0.995,
+      "stationIndex": 691
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 276.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/04/01/00/00",
+      "ownerFaceActivation": 276,
+      "seat": 0.995,
+      "stationIndex": 692
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 278.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/05/03/00/00",
+      "ownerFaceActivation": 278,
+      "seat": 0.995,
+      "stationIndex": 693
+    },
+    {
+      "group": "dormant bud",
+      "newBirthFrame": 277.0,
+      "oldBirthFrame": 269.0,
+      "owner": "arm/07/06/00/01/00",
+      "ownerFaceActivation": 277,
+      "seat": 0.995,
+      "stationIndex": 694
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 107.0,
+      "oldBirthFrame": 99.0,
+      "owner": "arm/00/01",
+      "ownerFaceActivation": 73,
+      "seat": 0.64,
+      "stationIndex": 1
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 120.0,
+      "oldBirthFrame": 103.0,
+      "owner": "arm/00/01",
+      "ownerFaceActivation": 73,
+      "seat": 0.92,
+      "stationIndex": 2
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 109.0,
+      "oldBirthFrame": 108.0,
+      "owner": "arm/00/03",
+      "ownerFaceActivation": 82,
+      "seat": 0.64,
+      "stationIndex": 4
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 120.0,
+      "oldBirthFrame": 112.0,
+      "owner": "arm/00/03",
+      "ownerFaceActivation": 82,
+      "seat": 0.92,
+      "stationIndex": 5
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 97.0,
+      "oldBirthFrame": 94.0,
+      "owner": "arm/01/00",
+      "ownerFaceActivation": 72,
+      "seat": 0.36,
+      "stationIndex": 9
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 109.0,
+      "oldBirthFrame": 98.0,
+      "owner": "arm/01/00",
+      "ownerFaceActivation": 72,
+      "seat": 0.64,
+      "stationIndex": 10
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 124.0,
+      "oldBirthFrame": 102.0,
+      "owner": "arm/01/00",
+      "ownerFaceActivation": 72,
+      "seat": 0.92,
+      "stationIndex": 11
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 123.0,
+      "oldBirthFrame": 116.0,
+      "owner": "arm/01/02",
+      "ownerFaceActivation": 86,
+      "seat": 0.92,
+      "stationIndex": 14
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 152.0,
+      "oldBirthFrame": 147.0,
+      "owner": "arm/02/01",
+      "ownerFaceActivation": 121,
+      "seat": 0.64,
+      "stationIndex": 22
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 165.0,
+      "oldBirthFrame": 151.0,
+      "owner": "arm/02/01",
+      "ownerFaceActivation": 121,
+      "seat": 0.92,
+      "stationIndex": 23
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 167.0,
+      "oldBirthFrame": 164.0,
+      "owner": "arm/02/03",
+      "ownerFaceActivation": 134,
+      "seat": 0.92,
+      "stationIndex": 26
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 166.0,
+      "oldBirthFrame": 164.0,
+      "owner": "arm/03/00",
+      "ownerFaceActivation": 142,
+      "seat": 0.36,
+      "stationIndex": 30
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 178.0,
+      "oldBirthFrame": 168.0,
+      "owner": "arm/03/00",
+      "ownerFaceActivation": 142,
+      "seat": 0.64,
+      "stationIndex": 31
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 193.0,
+      "oldBirthFrame": 172.0,
+      "owner": "arm/03/00",
+      "ownerFaceActivation": 142,
+      "seat": 0.92,
+      "stationIndex": 32
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 191.0,
+      "oldBirthFrame": 184.0,
+      "owner": "arm/03/02",
+      "ownerFaceActivation": 154,
+      "seat": 0.92,
+      "stationIndex": 35
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 191.0,
+      "oldBirthFrame": 189.0,
+      "owner": "arm/04/01",
+      "ownerFaceActivation": 163,
+      "seat": 0.64,
+      "stationIndex": 43
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 202.0,
+      "oldBirthFrame": 193.0,
+      "owner": "arm/04/01",
+      "ownerFaceActivation": 163,
+      "seat": 0.92,
+      "stationIndex": 44
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 212.0,
+      "oldBirthFrame": 205.0,
+      "owner": "arm/04/03",
+      "ownerFaceActivation": 175,
+      "seat": 0.92,
+      "stationIndex": 47
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 204.0,
+      "oldBirthFrame": 197.0,
+      "owner": "arm/05/00",
+      "ownerFaceActivation": 171,
+      "seat": 0.64,
+      "stationIndex": 52
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 217.0,
+      "oldBirthFrame": 201.0,
+      "owner": "arm/05/00",
+      "ownerFaceActivation": 171,
+      "seat": 0.92,
+      "stationIndex": 53
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 224.0,
+      "oldBirthFrame": 217.0,
+      "owner": "arm/05/02",
+      "ownerFaceActivation": 187,
+      "seat": 0.92,
+      "stationIndex": 56
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 238.0,
+      "oldBirthFrame": 231.0,
+      "owner": "arm/06/01",
+      "ownerFaceActivation": 201,
+      "seat": 0.92,
+      "stationIndex": 65
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 132.0,
+      "oldBirthFrame": 126.0,
+      "owner": "arm/00/00/01",
+      "ownerFaceActivation": 100,
+      "seat": 0.64,
+      "stationIndex": 67
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 146.0,
+      "oldBirthFrame": 130.0,
+      "owner": "arm/00/00/01",
+      "ownerFaceActivation": 100,
+      "seat": 0.92,
+      "stationIndex": 68
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 131.0,
+      "oldBirthFrame": 124.0,
+      "owner": "arm/00/01/00",
+      "ownerFaceActivation": 94,
+      "seat": 0.92,
+      "stationIndex": 74
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 134.0,
+      "oldBirthFrame": 132.0,
+      "owner": "arm/00/02/01",
+      "ownerFaceActivation": 102,
+      "seat": 0.92,
+      "stationIndex": 83
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 126.0,
+      "oldBirthFrame": 121.0,
+      "owner": "arm/01/00/00",
+      "ownerFaceActivation": 95,
+      "seat": 0.64,
+      "stationIndex": 118
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 138.0,
+      "oldBirthFrame": 125.0,
+      "owner": "arm/01/00/00",
+      "ownerFaceActivation": 95,
+      "seat": 0.92,
+      "stationIndex": 119
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 142.0,
+      "oldBirthFrame": 139.0,
+      "owner": "arm/01/00/02",
+      "ownerFaceActivation": 109,
+      "seat": 0.92,
+      "stationIndex": 122
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 140.0,
+      "oldBirthFrame": 138.0,
+      "owner": "arm/01/01/01",
+      "ownerFaceActivation": 108,
+      "seat": 0.92,
+      "stationIndex": 128
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 147.0,
+      "oldBirthFrame": 146.0,
+      "owner": "arm/01/03/01",
+      "ownerFaceActivation": 116,
+      "seat": 0.92,
+      "stationIndex": 143
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 174.0,
+      "oldBirthFrame": 172.0,
+      "owner": "arm/02/00/01",
+      "ownerFaceActivation": 146,
+      "seat": 0.64,
+      "stationIndex": 172
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 186.0,
+      "oldBirthFrame": 176.0,
+      "owner": "arm/02/00/01",
+      "ownerFaceActivation": 146,
+      "seat": 0.92,
+      "stationIndex": 173
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 173.0,
+      "oldBirthFrame": 168.0,
+      "owner": "arm/02/01/00",
+      "ownerFaceActivation": 142,
+      "seat": 0.64,
+      "stationIndex": 178
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 185.0,
+      "oldBirthFrame": 172.0,
+      "owner": "arm/02/01/00",
+      "ownerFaceActivation": 142,
+      "seat": 0.92,
+      "stationIndex": 179
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 191.0,
+      "oldBirthFrame": 187.0,
+      "owner": "arm/02/02/01",
+      "ownerFaceActivation": 157,
+      "seat": 0.92,
+      "stationIndex": 188
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 184.0,
+      "oldBirthFrame": 182.0,
+      "owner": "arm/02/03/00",
+      "ownerFaceActivation": 152,
+      "seat": 0.92,
+      "stationIndex": 194
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 203.0,
+      "oldBirthFrame": 196.0,
+      "owner": "arm/03/00/00",
+      "ownerFaceActivation": 166,
+      "seat": 0.92,
+      "stationIndex": 224
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 214.0,
+      "oldBirthFrame": 208.0,
+      "owner": "arm/03/00/02",
+      "ownerFaceActivation": 178,
+      "seat": 0.92,
+      "stationIndex": 227
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 218.0,
+      "oldBirthFrame": 215.0,
+      "owner": "arm/04/00/01",
+      "ownerFaceActivation": 185,
+      "seat": 0.92,
+      "stationIndex": 278
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 218.0,
+      "oldBirthFrame": 214.0,
+      "owner": "arm/04/01/00",
+      "ownerFaceActivation": 184,
+      "seat": 0.92,
+      "stationIndex": 284
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 226.0,
+      "oldBirthFrame": 224.0,
+      "owner": "arm/04/02/01",
+      "ownerFaceActivation": 194,
+      "seat": 0.92,
+      "stationIndex": 293
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 226.0,
+      "oldBirthFrame": 224.0,
+      "owner": "arm/04/03/00",
+      "ownerFaceActivation": 194,
+      "seat": 0.92,
+      "stationIndex": 299
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 227.0,
+      "oldBirthFrame": 222.0,
+      "owner": "arm/05/00/00",
+      "ownerFaceActivation": 192,
+      "seat": 0.92,
+      "stationIndex": 314
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 236.0,
+      "oldBirthFrame": 233.0,
+      "owner": "arm/05/00/02",
+      "ownerFaceActivation": 203,
+      "seat": 0.92,
+      "stationIndex": 317
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 240.0,
+      "oldBirthFrame": 236.0,
+      "owner": "arm/05/01/01",
+      "ownerFaceActivation": 206,
+      "seat": 0.92,
+      "stationIndex": 320
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 243.0,
+      "oldBirthFrame": 236.0,
+      "owner": "arm/05/02/00",
+      "ownerFaceActivation": 206,
+      "seat": 0.92,
+      "stationIndex": 323
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 166.0,
+      "oldBirthFrame": 160.0,
+      "owner": "arm/00/00/01/00",
+      "ownerFaceActivation": 130,
+      "seat": 0.92,
+      "stationIndex": 329
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 156.0,
+      "oldBirthFrame": 152.0,
+      "owner": "arm/01/00/00/00",
+      "ownerFaceActivation": 122,
+      "seat": 0.92,
+      "stationIndex": 482
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 166.0,
+      "oldBirthFrame": 164.0,
+      "owner": "arm/01/03/01/00",
+      "ownerFaceActivation": 134,
+      "seat": 0.92,
+      "stationIndex": 554
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 206.0,
+      "oldBirthFrame": 205.0,
+      "owner": "arm/02/00/00/01",
+      "ownerFaceActivation": 175,
+      "seat": 0.92,
+      "stationIndex": 641
+    },
+    {
+      "group": "age-fill leaf",
+      "newBirthFrame": 202.0,
+      "oldBirthFrame": 198.0,
+      "owner": "arm/02/01/00/00",
+      "ownerFaceActivation": 168,
+      "seat": 0.92,
+      "stationIndex": 662
+    }
+  ],
+  "extraOrganRawCoordinateUpperBoundBytes": 5304648,
+  "extraWoodRawCoordinateDeckBytes": 14328864,
+  "frozenReleaseSource": {
+    "actualCorrectedSourceGroundLiftRangeM": [
+      0.003000329540848487,
+      0.004999955556315547
+    ],
+    "allAdultFinalReleaseAnchorExactRows": 8356,
+    "juvenileReleaseChangedComparedOldCoarseDeckCount": 2367,
+    "juvenileReleaseComparedOldCoarseDeckRows": 6056,
+    "juvenileReleaseDeltaMaxM": 0.04245575639196564,
+    "juvenileReleaseDeltaP95M": 3.927303679937224e-05,
+    "releaseAndDryNativeSourceAlgorithmUnchanged": true,
+    "releaseEligibleRows": 14412,
+    "sameActualSyncedLivePointDeckAtRelease": true,
+    "sourceGradeNotActualNativeOcclusion": true
+  },
+  "limits": "Pure-source actual modeled float32 geometry and growth key interpolation, not actual stock Blender evaluation or optical quality. Added 12 source event keys improve selected birth timing, not all tiny twigs exact at every fractional date. Some source short late axes have intrinsically fast growth; no new calendar timing invented. Juvenile release anchors deliberately follow the real more finely keyed live attachment positions and can differ from previous coarse deck. All adult release anchors and original donor/source season clocks aside corrected juvenile birth are preserved.",
+  "matureAdultSeasonSnapshotsEqualFrom295": true,
+  "nativeExecuted": false,
+  "newSyncPointDeckHashes": [
+    {
+      "group": "nursery leaf",
+      "nativeFloat32PointPoseHashes": [
+        {
+          "frame": 1,
+          "sha256": "ff6db4e638c7edfe806a00c521fad919fe0e555702e79f0a9b4df8c9b8a39bfa"
+        },
+        {
+          "frame": 9,
+          "sha256": "d923a7c4f8218c2a4b5ac5c5b402b045391682297802b56bd55ee8f55812cfb0"
+        },
+        {
+          "frame": 18,
+          "sha256": "a5383f6a61e9013d0829f7d1d4a687336bf99b430ce4e71fe90875455c334d66"
+        },
+        {
+          "frame": 28,
+          "sha256": "896882841c3f288d9517461af67824702e0b8028f1b7701ecd2bf5b5902893a0"
+        },
+        {
+          "frame": 37,
+          "sha256": "3fa89b6413e9ca9be582e58721d81ee99a1717e9429a9b74ef8c6c0146bc0036"
+        },
+        {
+          "frame": 38,
+          "sha256": "31f1e0d7a55ec20d831552717e2e6a33681d6b7a1b5507b007c1f9b286ae8f5e"
+        },
+        {
+          "frame": 48,
+          "sha256": "3b801709522e5e045d3a70042c31d3228f6e5c09e0a6f13f018c5cf17b37e617"
+        },
+        {
+          "frame": 58,
+          "sha256": "c3b1a20e2301ac7e75c7183cba3313ac52b555c105fc9fa4e516886e764a4018"
+        },
+        {
+          "frame": 70,
+          "sha256": "f623f56fb491dd542fd025672ed4d08d818d866055ea8ff868e66189bd99bd7f"
+        },
+        {
+          "frame": 82,
+          "sha256": "7a8f238d78675755c8e14f6e77abebdd8a22813308ab9087b435712eacc8abc3"
+        },
+        {
+          "frame": 90,
+          "sha256": "f163dcfe102314873e26fa5f89615748f4b677ea09124e271168fc3e23531841"
+        },
+        {
+          "frame": 106,
+          "sha256": "706740e4cc9621a6b8a7aeabb40430299b73ee69a6be93ce752e4d59449e0a77"
+        },
+        {
+          "frame": 119,
+          "sha256": "96db66eaef3f5973736d97e95f9493d3d1069d33a601a913ae53030fd42295c1"
+        },
+        {
+          "frame": 125,
+          "sha256": "a462cc954a02cc0d240fb65e0edeb3d90bf2439472bf0c76c51edcaab206e109"
+        },
+        {
+          "frame": 132,
+          "sha256": "820e6d21311961b4932ffba9456187f057cbd98bb6d6c607779f213d2f10f761"
+        },
+        {
+          "frame": 135,
+          "sha256": "91911bc80f7dde442c58569cecb12e74700c55ad5299b7e6edf29f27e042d0aa"
+        },
+        {
+          "frame": 143,
+          "sha256": "35106aa29c8336c409aa18364d19ca763fcb9f3ad6352120899ccd3f57696aba"
+        },
+        {
+          "frame": 152,
+          "sha256": "0ca9f4db8b18aa2ed238c58fd469b007813eaa2381b979f8173b458490f87f60"
+        },
+        {
+          "frame": 161,
+          "sha256": "bf5cd4b2a5e15244a59663fa3f69c661f2ef4ab2abba5d7c7dd987e664e34274"
+        },
+        {
+          "frame": 173,
+          "sha256": "0149586a7a47b80ed0c49cb9e954bd8ae8e0e79b07935009817ef755ca59410e"
+        },
+        {
+          "frame": 183,
+          "sha256": "3f133a52d2ed7c68a23de4e50992b9462378499905edcee334d9ffc32c872d26"
+        },
+        {
+          "frame": 192,
+          "sha256": "0db5f3c8265cc9246a4c3a28ab9a4a28d4c8a2fb9dec5a5f5a23c39a24242787"
+        },
+        {
+          "frame": 193,
+          "sha256": "cf6ae40b5df60c7fa56d3441a8b3a9cc87dfa2352b96ab84439f14cf3248d2d6"
+        },
+        {
+          "frame": 205,
+          "sha256": "be667542f257bf73187f3e5f0058868a11b831f0e5166fd25df26395fecc9fca"
+        },
+        {
+          "frame": 216,
+          "sha256": "34ba8c44fb46370ccfad9af1d8ec22c1e99f2c79aa5b04491505a6fa3c80ab6d"
+        },
+        {
+          "frame": 225,
+          "sha256": "966df9bfe227198ed0741c7e6b9d2f5853bc94108e0d530cd65b6927b4dc8803"
+        },
+        {
+          "frame": 226,
+          "sha256": "04e37a0c2dcb7468525ba67fc2a59046eae51ac19d505e2073dc03fb6b6dc5e9"
+        },
+        {
+          "frame": 233,
+          "sha256": "8516eff110680257116f736d9054510ca68e521f296875bbd4951d5fa702b294"
+        },
+        {
+          "frame": 240,
+          "sha256": "03f897f2fc30fea18034c1e9cd46bbc2ca917f6e603d3dd5f68b7c1fdeee0a13"
+        },
+        {
+          "frame": 248,
+          "sha256": "12e206f88427a221dfa720cd2138adfd0dc6ecfb4ec65ac2aa22999abb3b7913"
+        },
+        {
+          "frame": 254,
+          "sha256": "e0b460e9e437f95086bd56a154f9bc4f9ae7da0d6fa259dc45071edf482f3f80"
+        },
+        {
+          "frame": 263,
+          "sha256": "e7cf470c316b972e07c2c87c5040c31abe98e993a52a96c98eb52958a295ebd6"
+        },
+        {
+          "frame": 270,
+          "sha256": "f2709102905a5c68ce48534bbeb0225d178384e36ec360c6ead579be4a941b40"
+        },
+        {
+          "frame": 275,
+          "sha256": "4213c0dd32241b2d1bcf44cd4fd4293a32c044d7276bc4bcef0af1be594cd316"
+        },
+        {
+          "frame": 282,
+          "sha256": "bb2876f3f5648e32ff3d281e5d7af823ad4b4f796d481c2f416a587f8c473d14"
+        }
+      ],
+      "stations": 4
+    },
+    {
+      "group": "flower cluster 0",
+      "nativeFloat32PointPoseHashes": [
+        {
+          "frame": 1,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 9,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 18,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 28,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 37,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 38,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 48,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 58,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 70,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 82,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 90,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 106,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 119,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 125,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 132,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 135,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 143,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 152,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 161,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 173,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 183,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 192,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 193,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 205,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 216,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 225,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 226,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 233,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 240,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 248,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 254,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 263,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 270,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 275,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        },
+        {
+          "frame": 282,
+          "sha256": "a49099506fe6528d39655bc6e47c1adde244c2232c4cd4e35f956109b2bf27dd"
+        }
+      ],
+      "stations": 2327
+    },
+    {
+      "group": "flower cluster 1",
+      "nativeFloat32PointPoseHashes": [
+        {
+          "frame": 1,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 9,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 18,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 28,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 37,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 38,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 48,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 58,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 70,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 82,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 90,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 106,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 119,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 125,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 132,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 135,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 143,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 152,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 161,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 173,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 183,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 192,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 193,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 205,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 216,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 225,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 226,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 233,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 240,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 248,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 254,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 263,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 270,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 275,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        },
+        {
+          "frame": 282,
+          "sha256": "0405ab0c76b4b52dd7209a1c3b3f61c4cbdffa83e72b07f9a2b3d8891b62f25f"
+        }
+      ],
+      "stations": 2560
+    },
+    {
+      "group": "flower cluster 2",
+      "nativeFloat32PointPoseHashes": [
+        {
+          "frame": 1,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 9,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 18,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 28,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 37,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 38,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 48,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 58,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 70,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 82,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 90,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 106,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 119,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 125,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 132,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 135,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 143,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 152,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 161,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 173,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 183,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 192,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 193,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 205,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 216,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 225,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 226,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 233,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 240,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 248,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 254,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 263,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 270,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 275,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        },
+        {
+          "frame": 282,
+          "sha256": "9573a64d35680164de62d5eea98983bc8212aaa117a0d5c824eb5d9a2f02d769"
+        }
+      ],
+      "stations": 2478
+    },
+    {
+      "group": "juvenile leaf",
+      "nativeFloat32PointPoseHashes": [
+        {
+          "frame": 1,
+          "sha256": "5d460cc7914a57acce93a030819cded733f3e160884edcd528546cc52bcf0d7c"
+        },
+        {
+          "frame": 9,
+          "sha256": "1b23bb6bc50c0760ee9060629ce80096c61c84d8406400c596f2bba1f66d11f1"
+        },
+        {
+          "frame": 18,
+          "sha256": "34b7fd28dd58876e9ad524e9a9ec8a3f7096ac86abf9fd59e6611e8ecde5ef35"
+        },
+        {
+          "frame": 28,
+          "sha256": "1752f616a28b98c2700c2e3cd08c248c32fc6d6f848a06619604fe01f21b2483"
+        },
+        {
+          "frame": 37,
+          "sha256": "5093e5657c1a26b4ee11792bed68e7c3e764ce6e6292cdd1a8be343c06f396d1"
+        },
+        {
+          "frame": 38,
+          "sha256": "0e1b50079ec59929971f5b679ab92137dad2bbd2f0904020e9a2cbb45b871b21"
+        },
+        {
+          "frame": 48,
+          "sha256": "feb1ae8c8bbea48d76d74979e7859e6b81e5d89e6c18dd19695a675ba4689f89"
+        },
+        {
+          "frame": 58,
+          "sha256": "b6a0c07869a8d6a6b3458aaa0feabe639830f9b494c36ee155f39c69eb8b8725"
+        },
+        {
+          "frame": 70,
+          "sha256": "1755c696bb0b41fa862d8babbbbd6a3bca5ce39ecf985da0d595ac2cfebab263"
+        },
+        {
+          "frame": 82,
+          "sha256": "a3ad0e37353bda0467d2c9649faec1e1cac938255412e9e15640aa4d45d820bd"
+        },
+        {
+          "frame": 90,
+          "sha256": "87453a71bd1eb139e6029c27d14ab69a1805b5ee2270eff0cb5311a97d3a35a9"
+        },
+        {
+          "frame": 106,
+          "sha256": "99ac707d66714e5986fe6fee9f8648a65cd20177a77251e98edbf0d8436b0cfe"
+        },
+        {
+          "frame": 119,
+          "sha256": "6a03c0dcf5ee014c5fe5fc4f534453dbd2c8d8fb6ec3e40cdc3b0b4c3bc3aae0"
+        },
+        {
+          "frame": 125,
+          "sha256": "a23040957e88d23ed9ce074df20daef6a460c39517b787af1dd761b787d458cb"
+        },
+        {
+          "frame": 132,
+          "sha256": "0f1f51feb8f0bd29e7b2718f94aa9296c45132525687463d4172b1c4273a53b6"
+        },
+        {
+          "frame": 135,
+          "sha256": "d4ed0b6bb89c4d1aaf9183b2711c20f130dfd42354b63d8cba4aa81b87c0bca1"
+        },
+        {
+          "frame": 143,
+          "sha256": "55dc49859dd33f29ab4e39fbe70761ccc23aec798f21c02d123124b17b9a8b72"
+        },
+        {
+          "frame": 152,
+          "sha256": "2de249c3baea90217147f3cc0042e45982b63597ffb259f4a920798808adc673"
+        },
+        {
+          "frame": 161,
+          "sha256": "5fc182fad578123539f88b61b3f5ebdd2bf688d79938f054b0ff43116f8c054f"
+        },
+        {
+          "frame": 173,
+          "sha256": "8d8337dce1d3ef22495bc60db3546a848d22dfeaf63f1d9a03fbf0889155b82a"
+        },
+        {
+          "frame": 183,
+          "sha256": "16ee12fbdf0b7c7e80163013020b80204636906ee701ce59381dd09cd99c18e0"
+        },
+        {
+          "frame": 192,
+          "sha256": "6284eb96cc9466c444b0a175d42563b35651fd03497c43a5eb114f8d0a84de60"
+        },
+        {
+          "frame": 193,
+          "sha256": "0a6764a3c27e2f742b63417d804567189d8d19a10d31fcb7769bfd3e775abf2d"
+        },
+        {
+          "frame": 205,
+          "sha256": "ebe4c73a8a94c977a482f8c274c162ea2aecaa71237e605ac31c8c09fa8ddeee"
+        },
+        {
+          "frame": 216,
+          "sha256": "e3cebb22c00f9e1a0622be066c4e5d4b7b55b920a2683f816c402d71a6b3aed6"
+        },
+        {
+          "frame": 225,
+          "sha256": "e507f3ed40b620b8835d67c7ba55feaa184f3cdf8e1ffc878f1aca7464f25cd8"
+        },
+        {
+          "frame": 226,
+          "sha256": "605f11ae6ef10960b1e80101d1faf017a8fe30562319e5ac3ffc3617c9cd56d4"
+        },
+        {
+          "frame": 233,
+          "sha256": "5a9ee685aa20d78ed5352fff5858bb693c08689ca5cee03776b8011a946e702c"
+        },
+        {
+          "frame": 240,
+          "sha256": "44b53a1d61dd4a79b3bf2ab7cc7883724d4b60aa23b3acf710a121bf4adbf703"
+        },
+        {
+          "frame": 248,
+          "sha256": "f6fa0cef4c6a26a4df5f0850a84f9cdceef590738bc2792b96468ef571977317"
+        },
+        {
+          "frame": 254,
+          "sha256": "ac21f5f41682408e9a2c86921deadef6cab6c3921f4b1c151b6daa6b0db31976"
+        },
+        {
+          "frame": 263,
+          "sha256": "3d9161b1ca7d21ad166bd4a34eb9bf9320d7ec60db4425f62dbf5b40eabb29df"
+        },
+        {
+          "frame": 270,
+          "sha256": "d9c90c9b6de81c2cee9cbcfbd19d01728cce6dee35926ad5214b425262c29e29"
+        },
+        {
+          "frame": 275,
+          "sha256": "ff1c1ed8befd54468fa484a7206afac972ad416ba20a8cf524e7115b1ef80b1a"
+        },
+        {
+          "frame": 282,
+          "sha256": "1582b0ff5f6ecd0781a78c02d11175c9d0527a507cb00dc1da2917097f96354c"
+        }
+      ],
+      "stations": 7
+    },
+    {
+      "group": "young heart",
+      "nativeFloat32PointPoseHashes": [
+        {
+          "frame": 1,
+          "sha256": "b016938c915f6a917bcc20c5bc7717845a94a408ae44ba48e0f124a269d8ed5b"
+        },
+        {
+          "frame": 9,
+          "sha256": "7a3005cfe069f7ed38e9a12a899cdf1b47746ce4356383ea78d2c9547bc82665"
+        },
+        {
+          "frame": 18,
+          "sha256": "3036d06cf07d6b48be7949a5ad9bc7965fdc826a49d34059c253abc4af646e89"
+        },
+        {
+          "frame": 28,
+          "sha256": "3e59c541d50f209756affe18c3ecb73a02ac25adeeb7718bef2e7c8e79dda352"
+        },
+        {
+          "frame": 37,
+          "sha256": "6c20f5845da46e8f036fcbc422bd9650e4a42b9780daa0e1eea8fb94d33318f2"
+        },
+        {
+          "frame": 38,
+          "sha256": "37a9a2025204188f8dfcca2c6472380c8b55623d3bccfef8850dc82df5d251c4"
+        },
+        {
+          "frame": 48,
+          "sha256": "204e25014a74292362c73db11e122b09b4382a111a6def897fe4d4286be71958"
+        },
+        {
+          "frame": 58,
+          "sha256": "30ba5ae4971762948ca692402f2c41a5a9e67a710b2cf302d61c3c45d53dd905"
+        },
+        {
+          "frame": 70,
+          "sha256": "94a5a80b97e16e58b48ca3fa248218c9053e9ae8998fb7d35f1751d10316feb4"
+        },
+        {
+          "frame": 82,
+          "sha256": "2db239ec93357abd22ac0103e93c16f9233193926994e678214a8f4e6b4ba25c"
+        },
+        {
+          "frame": 90,
+          "sha256": "35e14ba54cc13b13170b27430ce9bfc722bfcb06a523ce0b547622df0331687d"
+        },
+        {
+          "frame": 106,
+          "sha256": "897b7f3aba727715d67a90d3dfa31b3b516addb4338d3e838ec99d20efe450a0"
+        },
+        {
+          "frame": 119,
+          "sha256": "fc3e1280fc228de07abe4dd409c0b82684de8ab00376e1cc0b9de2418ab9cfb6"
+        },
+        {
+          "frame": 125,
+          "sha256": "479984ad32efbf66d7d173bc19392c1224cfa3856b4f6798396e98bce822e630"
+        },
+        {
+          "frame": 132,
+          "sha256": "06aeef95cc34d312f271619b74122c9c786b7bd596671d7c952a855453797cc6"
+        },
+        {
+          "frame": 135,
+          "sha256": "b300d48be3d0587103151f4add3b585af0ecdf583063d73fd1692d642b807274"
+        },
+        {
+          "frame": 143,
+          "sha256": "8d9c9c616873e0f900de177ef118d247da309218ea9e18fadc758ba9f3001672"
+        },
+        {
+          "frame": 152,
+          "sha256": "3080b92dd48b4eab34a0c6481e4bb67712c7e2628ac83fffc2c33e67e620888a"
+        },
+        {
+          "frame": 161,
+          "sha256": "9c97b1a61a0d39aa220662db3d9a897fee7eb1c2ef037e517a68f2d7ba5c96e9"
+        },
+        {
+          "frame": 173,
+          "sha256": "f3bc2c24b2a4969a67c88fae15376b3ad90f4b83fa5e95d2db30224b3ad76b57"
+        },
+        {
+          "frame": 183,
+          "sha256": "d66b5250e2cdac2ea1e833697bb4c4fca33b112e41ddba1b70af2fc481b0beca"
+        },
+        {
+          "frame": 192,
+          "sha256": "bc31b64887d4a3aeebce3eba5e1f05e9842d0435e442ab2afd6f0d9c19762bca"
+        },
+        {
+          "frame": 193,
+          "sha256": "1993e5722160f6e800b07e9445a1fb7bae42379234fb0212a80181358f1bcd18"
+        },
+        {
+          "frame": 205,
+          "sha256": "2d8cb7df501ae7cdd32fce9e7dbbe1fbceb40cbd8a1471d8fd6312da4c31e152"
+        },
+        {
+          "frame": 216,
+          "sha256": "b23675d1240af98f80f2ac7ac10ba5e30b5308ef5c432c192427eee8196a6384"
+        },
+        {
+          "frame": 225,
+          "sha256": "78644184bad39a9448717d5b2c1dcf977db2d1b295b90451d682d1f8d31afdde"
+        },
+        {
+          "frame": 226,
+          "sha256": "3f750b306521604e4a6cf85f8bb0adb6f72355609e5f51bdd73c84370fe4266d"
+        },
+        {
+          "frame": 233,
+          "sha256": "4fdcdf222c102707b8651dab57dac5a28c2b38868398a394c1552ccf19b7391e"
+        },
+        {
+          "frame": 240,
+          "sha256": "647178b13ff9fcade2cf996673be76606b991def28272db6e6b4eaaba26aaf11"
+        },
+        {
+          "frame": 248,
+          "sha256": "b2c140ac2bda9adf42bace2d76b8569a3d29deab40c31aaee0c7092e6d4c4fe3"
+        },
+        {
+          "frame": 254,
+          "sha256": "e920683d3d5f2861970428fa2d03f6cb3832345cc3e3df6d47cfff67b3b08121"
+        },
+        {
+          "frame": 263,
+          "sha256": "0d66ff704de17193ffd4c9ccd1578f4fcfe00a35008b0a5a66447d00d029f808"
+        },
+        {
+          "frame": 270,
+          "sha256": "3ef48cc0ce8aba47288bb6928a59797c531630a3b5151fc3eec71d3568dc5a17"
+        },
+        {
+          "frame": 275,
+          "sha256": "9ccac946abc083a3df3d39ab0798fbdd94fdb4588b97a8613ad5ed15bce08461"
+        },
+        {
+          "frame": 282,
+          "sha256": "fb60f95e56b47586865d58a18a4e40ec3ad7d83eef50171fded8e9e6f1ece205"
+        }
+      ],
+      "stations": 4614
+    },
+    {
+      "group": "adult leaf 0",
+      "nativeFloat32PointPoseHashes": [
+        {
+          "frame": 1,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 9,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 18,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 28,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 37,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 38,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 48,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 58,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 70,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 82,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 90,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 106,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 119,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 125,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 132,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 135,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 143,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 152,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 161,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 173,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 183,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 192,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 193,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 205,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 216,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 225,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 226,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 233,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 240,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 248,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 254,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 263,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 270,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 275,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        },
+        {
+          "frame": 282,
+          "sha256": "f750c28f8fab6a44a719a05544464af6a1ea4ac965db26791d037e76dc524367"
+        }
+      ],
+      "stations": 2654
+    },
+    {
+      "group": "adult leaf 1",
+      "nativeFloat32PointPoseHashes": [
+        {
+          "frame": 1,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 9,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 18,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 28,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 37,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 38,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 48,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 58,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 70,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 82,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 90,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 106,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 119,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 125,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 132,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 135,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 143,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 152,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 161,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 173,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 183,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 192,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 193,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 205,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 216,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 225,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 226,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 233,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 240,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 248,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 254,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 263,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 270,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 275,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        },
+        {
+          "frame": 282,
+          "sha256": "bbcb548d665b1c43bf264ed8d94e58b200077ef9570ee0db9912f64c3c3e1722"
+        }
+      ],
+      "stations": 2375
+    },
+    {
+      "group": "adult leaf 2",
+      "nativeFloat32PointPoseHashes": [
+        {
+          "frame": 1,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 9,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 18,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 28,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 37,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 38,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 48,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 58,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 70,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 82,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 90,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 106,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 119,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 125,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 132,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 135,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 143,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 152,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 161,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 173,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 183,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 192,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 193,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 205,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 216,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 225,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 226,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 233,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 240,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 248,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 254,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 263,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 270,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 275,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        },
+        {
+          "frame": 282,
+          "sha256": "5cbf49afff4376eaff29a0b7a4494a8f63de7a85a83ac2d656ff4491a51b9370"
+        }
+      ],
+      "stations": 2521
+    },
+    {
+      "group": "adult leaf 3",
+      "nativeFloat32PointPoseHashes": [
+        {
+          "frame": 1,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 9,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 18,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 28,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 37,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 38,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 48,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 58,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 70,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 82,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 90,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 106,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 119,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 125,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 132,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 135,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 143,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 152,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 161,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 173,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 183,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 192,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 193,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 205,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 216,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 225,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 226,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 233,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 240,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 248,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 254,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 263,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 270,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 275,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        },
+        {
+          "frame": 282,
+          "sha256": "ab8a04de9efbd6fbc3b3c4e871039bcd74b68b0d1d667911a89677f45ff8f07b"
+        }
+      ],
+      "stations": 806
+    },
+    {
+      "group": "dormant bud",
+      "nativeFloat32PointPoseHashes": [
+        {
+          "frame": 1,
+          "sha256": "f67dda705abe74ceff55ada6f82558c7b3bc350b93763b90ef727e5f12a9ee26"
+        },
+        {
+          "frame": 9,
+          "sha256": "47ee4ba0a311af73f605d38225162021fc32bf32c460a5642ac10368ffcd639f"
+        },
+        {
+          "frame": 18,
+          "sha256": "a375640e459e5b9db2076016295c472aa017187b450e570165630fefcdbd37cd"
+        },
+        {
+          "frame": 28,
+          "sha256": "41db31471a36c68d9c184ebf6c1ce40dd92f002d6b6c827f638c6ecaee6ba8e8"
+        },
+        {
+          "frame": 37,
+          "sha256": "b12986cbecafec648374bac2e594ad53d238442f046e9e0568b9c9bb1d91e8b3"
+        },
+        {
+          "frame": 38,
+          "sha256": "5fdc1b8daeba0a9f95fc7d03f7d3ba58e56eeed3697a9d086960619fda8c8176"
+        },
+        {
+          "frame": 48,
+          "sha256": "d9261a6fd4c329d2ab4304861fbc25146028560d0f6bbc6117896d73acf66f0a"
+        },
+        {
+          "frame": 58,
+          "sha256": "67e4705ba8b46a840ae88f7e792597c6a56c14ec49b6f11f41ece78672544d98"
+        },
+        {
+          "frame": 70,
+          "sha256": "a7e6a356fecfe7867f9cee922a4b9274ba4e108a18bb04633f943e9b3b41348c"
+        },
+        {
+          "frame": 82,
+          "sha256": "4656513e5ba41202695fe9a1027fb3e3fc72605f5fc36eaa7ac22edd6fd17be8"
+        },
+        {
+          "frame": 90,
+          "sha256": "618b4b1e277abe9ed745a0a4482aee8c8f16956fe1077a3f8844c88a701e01b5"
+        },
+        {
+          "frame": 106,
+          "sha256": "c46ae4808c6f498b230d2b2b71ce281769954f3b883d611e11ac0b7b61c76b28"
+        },
+        {
+          "frame": 119,
+          "sha256": "2ed461af9916ddaabfbfa96c4dbd19f6e7b978c8d3bd30700c49c0429a8a339e"
+        },
+        {
+          "frame": 125,
+          "sha256": "70148d8fd24dfb9a1827a63ab1747983d5bc4ae6f26f7c715cd79127e67fb0ee"
+        },
+        {
+          "frame": 132,
+          "sha256": "0ebfbc0276807aa54f86cf203f21107e77e9ab67d220d42f6acc65bd54640a5c"
+        },
+        {
+          "frame": 135,
+          "sha256": "6a0e97c0d3fedbc7d67b1d6932ef900861f8b22da724907c76c9834c5fb36a2b"
+        },
+        {
+          "frame": 143,
+          "sha256": "9e5405db5a913d93b7e566f6122587f295b09680fdceb4fc763be08aac0f3cba"
+        },
+        {
+          "frame": 152,
+          "sha256": "9add4223a53260cb46b37685b1288fea9da0e3375eced86302ac1855a22fd8d9"
+        },
+        {
+          "frame": 161,
+          "sha256": "ca672a04bd5a1ce824c579667c7c8bdff7c29c2ca2844e324afc10901fcce263"
+        },
+        {
+          "frame": 173,
+          "sha256": "f1fca4c5145b79a80b64a74038bc10e855d9c6ae2d0ed9443db511e7efe6583d"
+        },
+        {
+          "frame": 183,
+          "sha256": "2adf402012b60473d295430e9addcb93c9358eaa0a81cc370915acb8604a8ff0"
+        },
+        {
+          "frame": 192,
+          "sha256": "eb16d8ec761724050999ca3c2f97ee4a07e12a22186018ed71d862749adf0dd2"
+        },
+        {
+          "frame": 193,
+          "sha256": "4acd6125d6f477990b0a3c9c19c43e99a334b65960d07946e5dd0d9b9aef0bf1"
+        },
+        {
+          "frame": 205,
+          "sha256": "dafa6a08f4afca92b5287f60e28b390b1559dc7bba0bca9e9015d875428c0f37"
+        },
+        {
+          "frame": 216,
+          "sha256": "d93e309cff18b18d5cfcb093d2d6da15554a038f72049c0a1ab7f53f7d159b3d"
+        },
+        {
+          "frame": 225,
+          "sha256": "23f42079c6585cbddac19de0f409da65b2889d20fc6cca55e88157752f0825fe"
+        },
+        {
+          "frame": 226,
+          "sha256": "29ea6e0e303d37c8636047e63bebde5b24c92a649b8b02729c16f24e2ec0ffa9"
+        },
+        {
+          "frame": 233,
+          "sha256": "fbd05f1997675212ef0d67a5ac7a663d7cb7229b894a959ed623710d2eea4666"
+        },
+        {
+          "frame": 240,
+          "sha256": "e524b49d265cc2db7be6358bd2a3953c3b3d87be292eaff59249d28ced0f8647"
+        },
+        {
+          "frame": 248,
+          "sha256": "a4519432cd72cbcd7f65d2e8f805a09c49a55edef39bb27f7e09166ed950a76f"
+        },
+        {
+          "frame": 254,
+          "sha256": "2fc45bd3ae07968a85a1ba61db7ac81170d941a5d2f9be37ba912dc64e687c88"
+        },
+        {
+          "frame": 263,
+          "sha256": "b747b0d7fe0bf546ac92b26e6545fc23816b3330307aae5a42685cb2024a11d8"
+        },
+        {
+          "frame": 270,
+          "sha256": "0405dfc56f36c624f453ad557a7b715ef8a7d9f8014b2bb24afd0c523078c763"
+        },
+        {
+          "frame": 275,
+          "sha256": "78d2949ac8343c35cc9358d2013bf4e88f7ce0b6e29cd43b057a9aa2caf44504"
+        },
+        {
+          "frame": 282,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        }
+      ],
+      "stations": 695
+    },
+    {
+      "group": "next-year bud",
+      "nativeFloat32PointPoseHashes": [
+        {
+          "frame": 1,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 9,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 18,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 28,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 37,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 38,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 48,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 58,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 70,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 82,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 90,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 106,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 119,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 125,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 132,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 135,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 143,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 152,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 161,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 173,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 183,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 192,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 193,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 205,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 216,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 225,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 226,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 233,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 240,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 248,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 254,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 263,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 270,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 275,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        },
+        {
+          "frame": 282,
+          "sha256": "ab922e2ff78d13b5581bcf7fb1b81dcccb52e2e6314fe193c1f83a10bd3727de"
+        }
+      ],
+      "stations": 695
+    },
+    {
+      "group": "age-fill leaf",
+      "nativeFloat32PointPoseHashes": [
+        {
+          "frame": 1,
+          "sha256": "5452b001bfb86a8eeb984bb7abe3d8bbf085e66da3c752869d2e50d688144b24"
+        },
+        {
+          "frame": 9,
+          "sha256": "927f7896c9e6e83ee4410a45256d513fe8306b30475c520282e77b3eb0faa943"
+        },
+        {
+          "frame": 18,
+          "sha256": "a7a27e81654dea9dcedde80aa56e88a4777bedfbf14890b66953d21e106a5b44"
+        },
+        {
+          "frame": 28,
+          "sha256": "86d2928527dd6f7f15133581b1fd644390c438d7f7238bde522c110ff9ec3861"
+        },
+        {
+          "frame": 37,
+          "sha256": "1638298bfea8a56508912f15fcd270cc7bd643a661945431c42249a46ee03b94"
+        },
+        {
+          "frame": 38,
+          "sha256": "e910b5ce18bc9fd77784afa869567f54cae49619c77cafb6fabdc4f7840a7454"
+        },
+        {
+          "frame": 48,
+          "sha256": "59d52d675b81be3343182a8be1870179f3b458362043532b666d773bfc3fd936"
+        },
+        {
+          "frame": 58,
+          "sha256": "9e43868f198ed5fce9ab332daab17bcbeaee135a300b30d9920e59ff99892e4d"
+        },
+        {
+          "frame": 70,
+          "sha256": "c3ebd4d441961c28bf518f1cfc147518dbb6b4979aa638d63c8cac79cf7ce377"
+        },
+        {
+          "frame": 82,
+          "sha256": "4009319277abc5e1a6cc820d2a2c0b3a0084313bb3ab474f0ba87fede089276d"
+        },
+        {
+          "frame": 90,
+          "sha256": "feb0518f26f48ca840a0f19d4782106a0cfdc09a04009806d20a954589e2a2af"
+        },
+        {
+          "frame": 106,
+          "sha256": "9c1db8229b0fafd243c7507fd1a011cbd39816b1797d951f55d28136c41bd103"
+        },
+        {
+          "frame": 119,
+          "sha256": "8523e5140747a0cf6eebc71509b4896e36318e07b95ce7c6b669efab22506adc"
+        },
+        {
+          "frame": 125,
+          "sha256": "47c2a968f650c11c55a1dce2fab925a8677ac708b7bb7e81af10e22e73a7e0b1"
+        },
+        {
+          "frame": 132,
+          "sha256": "c677b63b06ae42058c94430cefd7678d650b070b36b25b8a68962b545e873df1"
+        },
+        {
+          "frame": 135,
+          "sha256": "fb22892ad40da988595c17034464c79c62af5c0ef85b76d1fb3e1b0575921316"
+        },
+        {
+          "frame": 143,
+          "sha256": "28d4d3a624a822befbbad8f074e7885e790ea7696542fb9bf8655a5bbf7cd32f"
+        },
+        {
+          "frame": 152,
+          "sha256": "067ad796c6b1e79e6c8d074cefaf7b0b86dc77651bca3c91fd8febc4a01fa6fe"
+        },
+        {
+          "frame": 161,
+          "sha256": "f9e175f45db6e1dd5860405de3a5652da311931904a7aebbbc93bc643e83a1bb"
+        },
+        {
+          "frame": 173,
+          "sha256": "b9ec8b96e4ba50ae2d03135cc7ec46095a4f677030c6efa1ba20f7db5af95e3c"
+        },
+        {
+          "frame": 183,
+          "sha256": "f6bd305027452c50542c9b05afaba07323b6f5b2c02f09c8527304913b6d2e6e"
+        },
+        {
+          "frame": 192,
+          "sha256": "76de14bb0bc5b865a3f707899c04710bdf5389e5e4065dec2629524b6dd7e5bf"
+        },
+        {
+          "frame": 193,
+          "sha256": "c6fbfbe3972b9afea1622297cc409704b1ecd594a27c8c0359fb37aef1309fff"
+        },
+        {
+          "frame": 205,
+          "sha256": "4cfbe4da5b1bd15d54b2be64ed724094e7d83ebd5478bc26aedc8911d6d53c88"
+        },
+        {
+          "frame": 216,
+          "sha256": "e7de65e5537ce4b833e06ab71ab80a74198a745901c2ddffecca1fa5bb56b5be"
+        },
+        {
+          "frame": 225,
+          "sha256": "790cc91e9e64c01f5ce92558f94b94be35da60fdbb76b31d022b2145d5c51ba5"
+        },
+        {
+          "frame": 226,
+          "sha256": "90cb214b1a7cfe6fc610a5d6fcde8317b84f6108e42603fe15f5a9efc00c3d7d"
+        },
+        {
+          "frame": 233,
+          "sha256": "42515e5a09eb83779fc227b74757a5daad86331ff5d83b7a31e232ba54c48726"
+        },
+        {
+          "frame": 240,
+          "sha256": "c5d6c9707eb80a218d13afea4f8adf9111e1a6feb08dec38a55e7522e26527bb"
+        },
+        {
+          "frame": 248,
+          "sha256": "9df54961ea4d1c019cbd5a72fa8abbf296080deef7906e883c89cba8f3960e5e"
+        },
+        {
+          "frame": 254,
+          "sha256": "e615de3cdea4759e553a86ea657e34b9faab22e92d0231bb162ccf37d193ea78"
+        },
+        {
+          "frame": 263,
+          "sha256": "a4f90bd3244485316b481930a495b79b3cc951a84485af5cf69262bf3fc30094"
+        },
+        {
+          "frame": 270,
+          "sha256": "ae2ea0706580ea838583e3640a41f9541d5ec5fe318309892f9dc8db2a9d34e1"
+        },
+        {
+          "frame": 275,
+          "sha256": "ae2ea0706580ea838583e3640a41f9541d5ec5fe318309892f9dc8db2a9d34e1"
+        },
+        {
+          "frame": 282,
+          "sha256": "ae2ea0706580ea838583e3640a41f9541d5ec5fe318309892f9dc8db2a9d34e1"
+        }
+      ],
+      "stations": 1431
+    },
+    {
+      "group": "flat pods",
+      "nativeFloat32PointPoseHashes": [
+        {
+          "frame": 1,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 9,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 18,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 28,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 37,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 38,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 48,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 58,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 70,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 82,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 90,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 106,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 119,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 125,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 132,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 135,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 143,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 152,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 161,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 173,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 183,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 192,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 193,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 205,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 216,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 225,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 226,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 233,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 240,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 248,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 254,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 263,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 270,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 275,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        },
+        {
+          "frame": 282,
+          "sha256": "02aa02422c0005435dfa972da7cf16722f24fbfc9f6b0559f4e9c9750e54482a"
+        }
+      ],
+      "stations": 99
+    }
+  ],
+  "newSyncedLiveStationSourceOffsets": {
+    "commonVisibleAttachedWitnessRowDates": 39089,
+    "newExactAtAddedPoseKeys": true,
+    "notNativeAttachmentPixels": true,
+    "oldInterpolationErrorP95M": 0.023776619303280285,
+    "oldInterpolationErrorVsTrueSourceMaxM": 0.4423367053167879
+  },
+  "oldAll16OrganPointPoseHashesExactRowCountIncludingRepeatedMature": 372256,
+  "oldAll23WoodPoseHashesExact": true,
+  "parentSourceManifestSHA256": "f2a7b944edd5f32c1b1165df738d0b36679987a4474eb2b38454d2fe699f76f1",
+  "schema": "Redbud C3.1.2 paired seated emergence source proof",
+  "seasonSourceWitnesses": [
+    {
+      "frame": 1,
+      "new": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {}
+      },
+      "old": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {}
+      }
+    },
+    {
+      "frame": 18,
+      "new": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {
+          "attached": 4
+        },
+        "young heart": {}
+      },
+      "old": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {
+          "attached": 4
+        },
+        "young heart": {}
+      }
+    },
+    {
+      "frame": 58,
+      "new": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {
+          "attached": 3
+        },
+        "next-year bud": {},
+        "nursery leaf": {
+          "attached": 1,
+          "flight": 2
+        },
+        "young heart": {}
+      },
+      "old": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {
+          "attached": 3
+        },
+        "next-year bud": {},
+        "nursery leaf": {
+          "attached": 1,
+          "flight": 2
+        },
+        "young heart": {}
+      }
+    },
+    {
+      "frame": 132,
+      "new": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {
+          "attached": 33
+        },
+        "dormant bud": {},
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {
+          "attached": 5,
+          "flight": 2
+        },
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {
+          "attached": 41,
+          "flight": 36
+        }
+      },
+      "old": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {
+          "attached": 36
+        },
+        "dormant bud": {},
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {
+          "attached": 5,
+          "flight": 2
+        },
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {
+          "attached": 41,
+          "flight": 36
+        }
+      }
+    },
+    {
+      "frame": 226,
+      "new": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {
+          "attached": 1251
+        },
+        "dormant bud": {},
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {
+          "attached": 3164
+        }
+      },
+      "old": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {
+          "attached": 1254
+        },
+        "dormant bud": {},
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {
+          "attached": 3164
+        }
+      }
+    },
+    {
+      "frame": 270,
+      "new": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {
+          "flight": 1431
+        },
+        "dormant bud": {
+          "attached": 639
+        },
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {
+          "attached": 130,
+          "flight": 4407
+        }
+      },
+      "old": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {
+          "flight": 1431
+        },
+        "dormant bud": {
+          "attached": 695
+        },
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {
+          "attached": 130,
+          "flight": 4407
+        }
+      }
+    },
+    {
+      "frame": 282,
+      "new": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {
+          "landed": 1431
+        },
+        "dormant bud": {
+          "attached": 695
+        },
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {
+          "flight": 2266,
+          "landed": 2271
+        }
+      },
+      "old": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {
+          "landed": 1431
+        },
+        "dormant bud": {
+          "attached": 695
+        },
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {
+          "flight": 2266,
+          "landed": 2271
+        }
+      }
+    },
+    {
+      "frame": 290,
+      "new": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {
+          "landed": 954
+        },
+        "dormant bud": {
+          "attached": 695
+        },
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {
+          "flight": 220,
+          "landed": 3391
+        }
+      },
+      "old": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {
+          "landed": 954
+        },
+        "dormant bud": {
+          "attached": 695
+        },
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {
+          "flight": 220,
+          "landed": 3391
+        }
+      }
+    },
+    {
+      "frame": 295,
+      "new": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {
+          "attached": 695
+        },
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {
+          "landed": 2058
+        }
+      },
+      "old": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {
+          "attached": 695
+        },
+        "flat pods": {},
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {
+          "landed": 2058
+        }
+      }
+    },
+    {
+      "frame": 347,
+      "new": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {
+          "attached": 695
+        },
+        "flat pods": {},
+        "flower cluster 0": {
+          "attached": 2327
+        },
+        "flower cluster 1": {
+          "attached": 2560
+        },
+        "flower cluster 2": {
+          "attached": 2478
+        },
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {}
+      },
+      "old": {
+        "adult leaf 0": {},
+        "adult leaf 1": {},
+        "adult leaf 2": {},
+        "adult leaf 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {
+          "attached": 695
+        },
+        "flat pods": {},
+        "flower cluster 0": {
+          "attached": 2327
+        },
+        "flower cluster 1": {
+          "attached": 2560
+        },
+        "flower cluster 2": {
+          "attached": 2478
+        },
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {}
+      }
+    },
+    {
+      "frame": 470,
+      "new": {
+        "adult leaf 0": {
+          "attached": 2654
+        },
+        "adult leaf 1": {
+          "attached": 2375
+        },
+        "adult leaf 2": {
+          "attached": 2521
+        },
+        "adult leaf 3": {
+          "attached": 806
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "flat pods": {
+          "attached": 99
+        },
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {}
+      },
+      "old": {
+        "adult leaf 0": {
+          "attached": 2654
+        },
+        "adult leaf 1": {
+          "attached": 2375
+        },
+        "adult leaf 2": {
+          "attached": 2521
+        },
+        "adult leaf 3": {
+          "attached": 806
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "flat pods": {
+          "attached": 99
+        },
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "young heart": {}
+      }
+    },
+    {
+      "frame": 560,
+      "new": {
+        "adult leaf 0": {
+          "attached": 2192,
+          "flight": 462
+        },
+        "adult leaf 1": {
+          "attached": 1977,
+          "flight": 398
+        },
+        "adult leaf 2": {
+          "attached": 2041,
+          "flight": 480
+        },
+        "adult leaf 3": {
+          "attached": 684,
+          "flight": 122
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "flat pods": {
+          "attached": 99
+        },
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {
+          "attached": 695
+        },
+        "nursery leaf": {},
+        "young heart": {}
+      },
+      "old": {
+        "adult leaf 0": {
+          "attached": 2192,
+          "flight": 462
+        },
+        "adult leaf 1": {
+          "attached": 1977,
+          "flight": 398
+        },
+        "adult leaf 2": {
+          "attached": 2041,
+          "flight": 480
+        },
+        "adult leaf 3": {
+          "attached": 684,
+          "flight": 122
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "flat pods": {
+          "attached": 99
+        },
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {
+          "attached": 695
+        },
+        "nursery leaf": {},
+        "young heart": {}
+      }
+    },
+    {
+      "frame": 651,
+      "new": {
+        "adult leaf 0": {
+          "landed": 631
+        },
+        "adult leaf 1": {
+          "landed": 598
+        },
+        "adult leaf 2": {
+          "landed": 587
+        },
+        "adult leaf 3": {
+          "landed": 183
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "flat pods": {
+          "attached": 50
+        },
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {
+          "attached": 695
+        },
+        "nursery leaf": {},
+        "young heart": {}
+      },
+      "old": {
+        "adult leaf 0": {
+          "landed": 631
+        },
+        "adult leaf 1": {
+          "landed": 598
+        },
+        "adult leaf 2": {
+          "landed": 587
+        },
+        "adult leaf 3": {
+          "landed": 183
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "flat pods": {
+          "attached": 50
+        },
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {
+          "attached": 695
+        },
+        "nursery leaf": {},
+        "young heart": {}
+      }
+    },
+    {
+      "frame": 672,
+      "new": {
+        "adult leaf 0": {
+          "landed": 518
+        },
+        "adult leaf 1": {
+          "landed": 497
+        },
+        "adult leaf 2": {
+          "landed": 491
+        },
+        "adult leaf 3": {
+          "landed": 156
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "flat pods": {
+          "attached": 50
+        },
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {
+          "attached": 695
+        },
+        "nursery leaf": {},
+        "young heart": {}
+      },
+      "old": {
+        "adult leaf 0": {
+          "landed": 518
+        },
+        "adult leaf 1": {
+          "landed": 497
+        },
+        "adult leaf 2": {
+          "landed": 491
+        },
+        "adult leaf 3": {
+          "landed": 156
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "flat pods": {
+          "attached": 50
+        },
+        "flower cluster 0": {},
+        "flower cluster 1": {},
+        "flower cluster 2": {},
+        "juvenile leaf": {},
+        "next-year bud": {
+          "attached": 695
+        },
+        "nursery leaf": {},
+        "young heart": {}
+      }
+    }
+  ],
+  "sourceOnly": true
+}
