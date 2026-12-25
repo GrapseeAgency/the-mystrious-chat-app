@@ -1,0 +1,60 @@
+{
+  "schema": "anuxeve.rare-trees.grounded-cambial.local-native-portability-readback.v1",
+  "scope": "Read-only full native seekable Zstd and Blender SDNA validation of the two actual authored masters. Both already contain the exact relative factory browser directory copied from the prior portable native source. No decoded or encoded byte modified; no publication, transfer, or generalized secret scan.",
+  "parser": {
+    "source": "clean_ginkgo_cambial_v51_blend.py",
+    "bytes": 12463,
+    "sha256": "c584e73607c7a601ebf5277c07b0b69e05801e0a7389d2fbf7940d75a1a807e0",
+    "python_zstandard": "0.25.0",
+    "libzstd": "1.5.7",
+    "resource_cap": "1 CPU affinity, 1536 MiB AS, 60 CPU seconds"
+  },
+  "field": {
+    "structure": "FileSelectParams",
+    "member": "dir[1090]",
+    "block_offset": 171504,
+    "block_sdna_index": 804,
+    "field_offset": 171624,
+    "field_bytes": 1090,
+    "relative_value": "//",
+    "zero_padded": true
+  },
+  "native": [
+    {
+      "species": "ginkgo",
+      "edition": "native-v5.2",
+      "name": "Autumn-Gold-Ginkgo-Grounded-Cambial-Crown-v5.2.blend",
+      "encoded": {
+        "bytes": 61767804,
+        "sha256": "22d1905496626235c58967fcb3e1582d29732ce4e187022d34f5871eba69f2b0"
+      },
+      "decoded": {
+        "bytes": 201385063,
+        "sha256": "d5246f4f67c3eb5fb6e0c9e06d023eb3d5a60765705833a67add72c4ef72d43f"
+      },
+      "native_frames": 252,
+      "author_guard_sha256": "a441a5089060f453bf51004f41229fb2f6c9e27a98957c1aab0d0d28b13f7c39",
+      "absolute_host_paths_remaining": 0,
+      "coherent_windows_paths_remaining": 0,
+      "encoded_bytes_changed": 0
+    },
+    {
+      "species": "sweetgum",
+      "edition": "native-v4.1",
+      "name": "American-Sweetgum-Grounded-Cambial-Crown-v4.1.blend",
+      "encoded": {
+        "bytes": 38007516,
+        "sha256": "179f29f741e117659e6870cca0391c50865b8a544d9a028fe1a4db0c24cc66ac"
+      },
+      "decoded": {
+        "bytes": 117645409,
+        "sha256": "8bb42cedb7d3b78eb6056cb239e57a1381d33285482c701ad4a0944a58cfae6c"
+      },
+      "native_frames": 164,
+      "author_guard_sha256": "b90f163ad1df5d6ffb8def82e743d081f6a2f976a0b0abdc24fdac5b0560b10f",
+      "absolute_host_paths_remaining": 0,
+      "coherent_windows_paths_remaining": 0,
+      "encoded_bytes_changed": 0
+    }
+  ]
+}

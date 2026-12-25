@@ -1,0 +1,42 @@
+{
+  "scope": "Persian V4.2 matched local birth-collar source-only closure. Actual master and independent keys/young/emergence source receipts already passed; actual camera-plan and local still not yet run. No native launch, image, visual acceptance or opaque transfer.",
+  "archive_folder": "structural-realism/persian-v42-birth-collar-render-source",
+  "actual_native_master_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+  "actual_native_source_receipts": [
+    "7abdc320cfe54e1a4f4d264fa09c15bed2d6bc5853a934d501c79d122d03a5a2",
+    "e6f5b986256ef495ad3b582bda60890417b2e4293719cf83e8ceb0528801f715",
+    "49ec0be9fb68c655cc5a3e625d2f80ee81ad363f4f008a7208d14e62d8f9e627"
+  ],
+  "native_camera_source_dependency": {
+    "path": "structural-realism/persian-v42-supported-emergence/actual_v42_supported_close_camera.py",
+    "sha256": "7dcb70cca5959d3aa9f4f698ade05819ecd8c2194a676000c455e273cc201286"
+  },
+  "actual_camera_shot_binding_sha256": "d7a10fd6f19b137eead28d7b819374bb217f31bd63f422d37fba9e6f771624e9",
+  "new_readable_files": [
+    {
+      "path": "exact_parent_aware_leaf_pose_instances.py",
+      "bytes": 15167,
+      "sha256": "02019df15e96a6edf7774e0ed64874c3310b87cafae2f48a8c20ef328fe47e31",
+      "mode": "100644"
+    },
+    {
+      "path": "render_persian_v42_birth_collar.py",
+      "bytes": 6969,
+      "sha256": "098bc865f86c645ce19a2fa7acb6045ef8a8b1ee65a8414ebc88d9313bce7919",
+      "mode": "100644"
+    },
+    {
+      "path": "render_persian_v42_birth_collar_guarded_slot.sh",
+      "bytes": 6149,
+      "sha256": "c97b21b4447e76522ccca1cae43bff1abb314b2f7b415e44faa0e0817bece031",
+      "mode": "100644"
+    },
+    {
+      "path": "seal_persian_v42_birth_collar_strict.py",
+      "bytes": 4386,
+      "sha256": "f19e0a0c9b8b72c39bf03e27cee9095473dcda37d35eb09eeba20366a519bf68",
+      "mode": "100644"
+    }
+  ],
+  "native_slots": "One actual camera-only plan first, then explicit root-assigned separate actual single-frame 155+9s/4thread/7GiB native slots at selected true date(s). Same fixed camera before/after, 768-square Cycles CPU official OIDN 16 spp, no scene save/hidden source change. If actual camera occlusion gate needs review, no native render. Every actor preserved and true zero hidden source matrix proof; strict PNG local derivative only after actual receipt."
+}

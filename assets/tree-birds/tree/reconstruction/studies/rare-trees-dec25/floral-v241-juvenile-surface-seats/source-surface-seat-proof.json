@@ -1,0 +1,1465 @@
+{
+  "scope": "Pure exact existing V2.3 control mesh source triangle, shape coordinates and stable surface anchor/radial extension. Native subdivided tissue contact and actual pose still require independent proof; no native launch, render or binary transfer.",
+  "species_rows": [
+    {
+      "species": "camellia-japonica",
+      "source_graph_unchanged": true,
+      "source_root_skin_topology": {
+        "integrated_axes": 109,
+        "welded_child_junctions": 108,
+        "integrated_roots": 6,
+        "integrated_primary": 17,
+        "integrated_secondary": 85,
+        "leafy_twig_axes_remaining": 2499,
+        "fallback_overlapping_collars": 0,
+        "vertices": 32184,
+        "faces": 32454,
+        "manifold_edge_count": 64636,
+        "boundary_edges": 0,
+        "orientation_errors": 0,
+        "connected_components": 1,
+        "euler_characteristic": 2
+      },
+      "persistent_physical_lateral_seats": [
+        {
+          "site_index": 2159,
+          "original_station": 0.045000000000000005,
+          "original_source_center_m": [
+            0.030243379165844023,
+            0.027127809239868867,
+            0.21434151832726794
+          ],
+          "trunk_face_indices": [
+            614,
+            615,
+            663,
+            662
+          ],
+          "triangle_indices": [
+            614,
+            615,
+            663
+          ],
+          "barycentric_weights": [
+            0.8,
+            0.03333333333333316,
+            0.16666666666666685
+          ],
+          "angular_cell": 5,
+          "angular_fraction": 0.2,
+          "radial_direction": [
+            0.7701858752618119,
+            0.611191747885644,
+            -0.18236876065732383
+          ],
+          "ascending_lateral_direction": [
+            0.6831272230988495,
+            0.5541062273624188,
+            0.4757136595258141
+          ],
+          "parent_radius_m": 0.13363562823398933,
+          "original_donor_centerline_tangent": [
+            0.13353541031330257,
+            0.12507254809148508,
+            0.9831201106204476
+          ],
+          "previous_twig_radial_projection_fraction": 4.163336342344337e-17,
+          "new_twig_radial_projection_fraction": 0.7780447813380325,
+          "expected_base_to_tip_radial_extension_after_inset_m": 0.10580511196181097,
+          "source_shape_seats": [
+            {
+              "frame": 1,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.011642943923558658,
+                0.010272352078278493,
+                0.08094222289700416
+              ],
+              "physical_support_seat_m": [
+                0.011527416042269386,
+                0.010180673316095647,
+                0.08096957821110276
+              ],
+              "inset_m": 0.00015
+            },
+            {
+              "frame": 85,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.043626651608992116,
+                0.037392731949281686,
+                0.19223200134464574
+              ],
+              "physical_support_seat_m": [
+                0.04308629917417994,
+                0.036963927734981014,
+                0.1923599489051244
+              ],
+              "inset_m": 0.0007015870482284441
+            },
+            {
+              "frame": 180,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.08533149337161997,
+                0.0707967421340244,
+                0.2013018039398285
+              ],
+              "physical_support_seat_m": [
+                0.0834427767394373,
+                0.06929792469688041,
+                0.2017490244388112
+              ],
+              "inset_m": 0.002452286769788689
+            },
+            {
+              "frame": 365,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.1316569932906159,
+                0.10750179838939118,
+                0.19033852068118554
+              ],
+              "physical_support_seat_m": [
+                0.1281807259599909,
+                0.10474315794405685,
+                0.19116164998693153
+              ],
+              "inset_m": 0.00451354334360299
+            },
+            {
+              "frame": 720,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.13533613409743173,
+                0.11041688987295262,
+                0.1894678239184073
+              ],
+              "physical_support_seat_m": [
+                0.13173378453201723,
+                0.10755819511094813,
+                0.19032080765493165
+              ],
+              "inset_m": 0.004677246988189627
+            }
+          ]
+        },
+        {
+          "site_index": 2160,
+          "original_station": 0.07500000000000001,
+          "original_source_center_m": [
+            0.04913840126169863,
+            0.045159262914552606,
+            0.3574155894980816
+          ],
+          "trunk_face_indices": [
+            728,
+            729,
+            777,
+            776
+          ],
+          "triangle_indices": [
+            728,
+            729,
+            777
+          ],
+          "barycentric_weights": [
+            0.47081411747548785,
+            0.2660279862364229,
+            0.2631578962880893
+          ],
+          "angular_cell": 23,
+          "angular_fraction": 0.5291858825245122,
+          "radial_direction": [
+            -0.9901783996594304,
+            0.07648282198329025,
+            0.11703467344920368
+          ],
+          "ascending_lateral_direction": [
+            -0.6607307434375153,
+            0.1375703647402086,
+            0.7379087202505161
+          ],
+          "parent_radius_m": 0.12688310290338517,
+          "original_donor_centerline_tangent": [
+            0.1257511164165743,
+            0.1213677620557089,
+            0.9846098329051837
+          ],
+          "previous_twig_radial_projection_fraction": 1.214306433183765e-17,
+          "new_twig_radial_projection_fraction": 0.7511239859691852,
+          "expected_base_to_tip_radial_extension_after_inset_m": 0.1022186974060058,
+          "source_shape_seats": [
+            {
+              "frame": 1,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.011513848818213488,
+                0.010235042921533486,
+                0.08096801007258575
+              ],
+              "physical_support_seat_m": [
+                0.011662375578162403,
+                0.010223570498235994,
+                0.08095045487156836
+              ],
+              "inset_m": 0.00015
+            },
+            {
+              "frame": 85,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.02611411413800188,
+                0.04426618355865746,
+                0.3399235107796963
+              ],
+              "physical_support_seat_m": [
+                0.02677370790382954,
+                0.044215235575354214,
+                0.33984554973649506
+              ],
+              "inset_m": 0.0006661362902427722
+            },
+            {
+              "frame": 180,
+              "actual_pure_shape_triangle_surface_point_m": [
+                -0.021857566793284246,
+                0.05066789251988209,
+                0.36580367226782556
+              ],
+              "physical_support_seat_m": [
+                -0.019552060912782894,
+                0.05048981188724007,
+                0.36553117174877514
+              ],
+              "inset_m": 0.00232837424174707
+            },
+            {
+              "frame": 365,
+              "actual_pure_shape_triangle_surface_point_m": [
+                -0.08152251864107146,
+                0.05530509957379273,
+                0.3728520618747406
+              ],
+              "physical_support_seat_m": [
+                -0.07727913208091353,
+                0.05497733421454184,
+                0.3723505124968127
+              ],
+              "inset_m": 0.004285476800561835
+            },
+            {
+              "frame": 720,
+              "actual_pure_shape_triangle_surface_point_m": [
+                -0.0862610699673116,
+                0.05567338351528347,
+                0.3734118403524793
+              ],
+              "physical_support_seat_m": [
+                -0.08186377819512722,
+                0.05533373029326182,
+                0.37289210006447115
+              ],
+              "inset_m": 0.004440908601618481
+            }
+          ]
+        },
+        {
+          "site_index": 2161,
+          "original_station": 0.10500000000000001,
+          "original_source_center_m": [
+            0.06684708296613925,
+            0.06230863387925642,
+            0.500749367149179
+          ],
+          "trunk_face_indices": [
+            794,
+            795,
+            843,
+            842
+          ],
+          "triangle_indices": [
+            794,
+            843,
+            842
+          ],
+          "barycentric_weights": [
+            0.09677419180020774,
+            0.8,
+            0.10322580819979221
+          ],
+          "angular_cell": 41,
+          "angular_fraction": 0.8,
+          "radial_direction": [
+            0.6835611640741788,
+            -0.7298913594013595,
+            0.0016548234918179056
+          ],
+          "ascending_lateral_direction": [
+            0.6502386835700227,
+            -0.5745765330322439,
+            0.4970427165523813
+          ],
+          "parent_radius_m": 0.12206861165800632,
+          "original_donor_centerline_tangent": [
+            0.11780775443603161,
+            0.11256677131128506,
+            0.9866357255802634
+          ],
+          "previous_twig_radial_projection_fraction": 3.0357660829594124e-17,
+          "new_twig_radial_projection_fraction": 0.8646788762059988,
+          "expected_base_to_tip_radial_extension_after_inset_m": 0.11851199901322161,
+          "source_shape_seats": [
+            {
+              "frame": 1,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.011637618404280051,
+                0.010176968538390521,
+                0.0809603656143506
+              ],
+              "physical_support_seat_m": [
+                0.011535084229668924,
+                0.010286452242300724,
+                0.08096011739082683
+              ],
+              "inset_m": 0.00015
+            },
+            {
+              "frame": 85,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.07634237137061495,
+                0.047738478681042036,
+                0.4830711062028331
+              ],
+              "physical_support_seat_m": [
+                0.07590430421863516,
+                0.04820623701178436,
+                0.48307004569230066
+              ],
+              "inset_m": 0.0006408602112045333
+            },
+            {
+              "frame": 180,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.11163012948786902,
+                0.014431243651019665,
+                0.5008648033251026
+              ],
+              "physical_support_seat_m": [
+                0.11009893491437787,
+                0.016066219052624186,
+                0.5008610964779557
+              ],
+              "inset_m": 0.002240025697722318
+            },
+            {
+              "frame": 365,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.14928500763435332,
+                -0.025792286197387295,
+                0.5009579706874694
+              ],
+              "physical_support_seat_m": [
+                0.1464667756232833,
+                -0.022783040936278375,
+                0.5009511480697105
+              ],
+              "inset_m": 0.004122867358749164
+            },
+            {
+              "frame": 720,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.15227553334927607,
+                -0.028986812545040715,
+                0.5009653699782561
+              ],
+              "physical_support_seat_m": [
+                0.14935508566941078,
+                -0.025868423673425255,
+                0.5009582999080396
+              ],
+              "inset_m": 0.004272401408030222
+            }
+          ]
+        },
+        {
+          "site_index": 2162,
+          "original_station": 0.14500000000000002,
+          "original_source_center_m": [
+            0.0886771536243958,
+            0.08236006888626192,
+            0.6923848902252617
+          ],
+          "trunk_face_indices": [
+            909,
+            910,
+            958,
+            957
+          ],
+          "triangle_indices": [
+            909,
+            910,
+            958
+          ],
+          "barycentric_weights": [
+            0.8,
+            0.1400000011759998,
+            0.0599999988240002
+          ],
+          "angular_cell": 12,
+          "angular_fraction": 0.2,
+          "radial_direction": [
+            -0.026024837055133736,
+            0.9956633295802968,
+            -0.08931540732332233
+          ],
+          "ascending_lateral_direction": [
+            0.0384572355527967,
+            0.8774277157753206,
+            0.4781648717994035
+          ],
+          "parent_radius_m": 0.11656619697990583,
+          "original_donor_centerline_tangent": [
+            0.10764759573098237,
+            0.09161739104291848,
+            0.989958710650009
+          ],
+          "previous_twig_radial_projection_fraction": 1.8214596497756474e-17,
+          "new_twig_radial_projection_fraction": 0.8299142673735698,
+          "expected_base_to_tip_radial_extension_after_inset_m": 0.11376800907275018,
+          "source_shape_seats": [
+            {
+              "frame": 1,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.011587464568744566,
+                0.010297630416462722,
+                0.08095582259525066
+              ],
+              "physical_support_seat_m": [
+                0.011591368294302835,
+                0.010148280917025678,
+                0.08096921990634916
+              ],
+              "inset_m": 0.00015
+            },
+            {
+              "frame": 85,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.08731060846442829,
+                0.08848048885527551,
+                0.6810873134937081
+              ],
+              "physical_support_seat_m": [
+                0.08732653494991162,
+                0.08787117024431751,
+                0.6811419720698659
+              ],
+              "inset_m": 0.0006119725341445057
+            },
+            {
+              "frame": 180,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.08709511682212438,
+                0.14163252084846892,
+                0.6870691375433914
+              ],
+              "physical_support_seat_m": [
+                0.08715078533786824,
+                0.1395027438350372,
+                0.6872601879675772
+              ],
+              "inset_m": 0.002139053382963783
+            },
+            {
+              "frame": 365,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.08579518987023922,
+                0.1915429449964692,
+                0.682590188023164
+              ],
+              "physical_support_seat_m": [
+                0.08589765026018197,
+                0.18762299526597268,
+                0.6829418248631125
+              ],
+              "inset_m": 0.0039370233029963194
+            },
+            {
+              "frame": 720,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.08569195052467528,
+                0.19550679813328328,
+                0.6822344727911567
+              ],
+              "physical_support_seat_m": [
+                0.08579812709456414,
+                0.19144467406022989,
+                0.6825988632988753
+              ],
+              "inset_m": 0.004079816894296704
+            }
+          ]
+        },
+        {
+          "site_index": 2163,
+          "original_station": 0.19000000000000003,
+          "original_source_center_m": [
+            0.11107652435306661,
+            0.09884538343447467,
+            0.9087515698682259
+          ],
+          "trunk_face_indices": [
+            1023,
+            1024,
+            1072,
+            1071
+          ],
+          "triangle_indices": [
+            1023,
+            1024,
+            1072
+          ],
+          "barycentric_weights": [
+            0.4677084974603538,
+            0.1982848201269672,
+            0.334006682412679
+          ],
+          "angular_cell": 30,
+          "angular_fraction": 0.5322915025396462,
+          "radial_direction": [
+            -0.6529999903967356,
+            -0.7497123514531315,
+            0.10734245488379393
+          ],
+          "ascending_lateral_direction": [
+            -0.4107197251567538,
+            -0.5095521860439016,
+            0.7560858926504593
+          ],
+          "parent_radius_m": 0.11098593792712146,
+          "original_donor_centerline_tangent": [
+            0.09805360688768625,
+            0.05685078171985748,
+            0.9935559766787961
+          ],
+          "previous_twig_radial_projection_fraction": 2.0816681711721685e-17,
+          "new_twig_radial_projection_fraction": 0.7313776599902722,
+          "expected_base_to_tip_radial_extension_after_inset_m": 0.09997111989116939,
+          "source_shape_seats": [
+            {
+              "frame": 1,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.011544887249949431,
+                0.010179406104511755,
+                0.08098083081845589
+              ],
+              "physical_support_seat_m": [
+                0.011642837248508942,
+                0.010291862957229725,
+                0.08096472945022332
+              ],
+              "inset_m": 0.00015
+            },
+            {
+              "frame": 85,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.1064032552156948,
+                0.09563760379739347,
+                0.8693017593658505
+              ],
+              "physical_support_seat_m": [
+                0.10678374275179786,
+                0.09607444332202673,
+                0.8692392134749185
+              ],
+              "inset_m": 0.0005826761741173877
+            },
+            {
+              "frame": 180,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.07343966048060174,
+                0.05544076027095224,
+                0.914970900093182
+              ],
+              "physical_support_seat_m": [
+                0.07476959459670478,
+                0.05696766386685516,
+                0.914752280805348
+              ],
+              "inset_m": 0.002036652581411251
+            },
+            {
+              "frame": 365,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.04187152536615565,
+                0.019259645673753645,
+                0.9201755886313604
+              ],
+              "physical_support_seat_m": [
+                0.04431932851508534,
+                0.022069979948894293,
+                0.9197732100663641
+              ],
+              "inset_m": 0.003748550053488527
+            },
+            {
+              "frame": 720,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.03936440478898494,
+                0.016386165292896514,
+                0.9205889415799753
+              ],
+              "physical_support_seat_m": [
+                0.04190098836300534,
+                0.019298428790451586,
+                0.9201719689737615
+              ],
+              "inset_m": 0.003884507827449251
+            }
+          ]
+        },
+        {
+          "site_index": 2164,
+          "original_station": 0.24000000000000002,
+          "original_source_center_m": [
+            0.1338359792490734,
+            0.10725985807767774,
+            1.149908571724243
+          ],
+          "trunk_face_indices": [
+            1089,
+            1090,
+            1138,
+            1137
+          ],
+          "triangle_indices": [
+            1089,
+            1138,
+            1137
+          ],
+          "barycentric_weights": [
+            0.16275245851310116,
+            0.8,
+            0.037247541486898794
+          ],
+          "angular_cell": 0,
+          "angular_fraction": 0.8,
+          "radial_direction": [
+            0.9904902908482296,
+            0.10346605202521943,
+            -0.09068494810994943
+          ],
+          "ascending_lateral_direction": [
+            0.8694991808934674,
+            0.09214980502947041,
+            0.4852623907316741
+          ],
+          "parent_radius_m": 0.10544332610361087,
+          "original_donor_centerline_tangent": [
+            0.08995104257405291,
+            0.011746959673970495,
+            0.9958769095015001
+          ],
+          "previous_twig_radial_projection_fraction": 3.686287386450715e-18,
+          "new_twig_radial_projection_fraction": 0.8267588783735491,
+          "expected_base_to_tip_radial_extension_after_inset_m": 0.1137092443154176,
+          "source_shape_seats": [
+            {
+              "frame": 1,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.011660884646879657,
+                0.010237042355669405,
+                0.08096144923523471
+              ],
+              "physical_support_seat_m": [
+                0.011512311103252423,
+                0.010221522447865623,
+                0.08097505197745121
+              ],
+              "inset_m": 0.00015
+            },
+            {
+              "frame": 85,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.10874866814517062,
+                0.09738121555906029,
+                0.8846729373889252
+              ],
+              "physical_support_seat_m": [
+                0.10820035504378367,
+                0.09732393908457246,
+                0.8847231385323454
+              ],
+              "inset_m": 0.0005535774620439571
+            },
+            {
+              "frame": 180,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.18978286702229144,
+                0.11276033268111844,
+                1.1448234019680812
+              ],
+              "physical_support_seat_m": [
+                0.18786632513682153,
+                0.1125601318065993,
+                1.1449988721398137
+              ],
+              "inset_m": 0.0019349426270787859
+            },
+            {
+              "frame": 365,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.23685264522908844,
+                0.11764172546486219,
+                1.140540788440846
+              ],
+              "physical_support_seat_m": [
+                0.23332516427683245,
+                0.11727324681232383,
+                1.1408637491301832
+              ],
+              "inset_m": 0.0035613483391494574
+            },
+            {
+              "frame": 720,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.24059089612915885,
+                0.11802940247679237,
+                1.1402006660845754
+              ],
+              "physical_support_seat_m": [
+                0.2369354754532459,
+                0.11764755931354018,
+                1.140535340374044
+              ],
+              "inset_m": 0.003690516413626381
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "source_graph_unchanged": true,
+      "source_root_skin_topology": {
+        "integrated_axes": 116,
+        "welded_child_junctions": 115,
+        "integrated_roots": 7,
+        "integrated_primary": 18,
+        "integrated_secondary": 90,
+        "leafy_twig_axes_remaining": 3330,
+        "fallback_overlapping_collars": 0,
+        "vertices": 34265,
+        "faces": 34709,
+        "manifold_edge_count": 68972,
+        "boundary_edges": 0,
+        "orientation_errors": 0,
+        "connected_components": 1,
+        "euler_characteristic": 2
+      },
+      "persistent_physical_lateral_seats": [
+        {
+          "site_index": 2286,
+          "original_station": 0.045000000000000005,
+          "original_source_center_m": [
+            0.04662520954734287,
+            0.041822039244797826,
+            0.3304431740878714
+          ],
+          "trunk_face_indices": [
+            699,
+            700,
+            748,
+            747
+          ],
+          "triangle_indices": [
+            699,
+            700,
+            748
+          ],
+          "barycentric_weights": [
+            0.8,
+            0.03333333333333316,
+            0.16666666666666685
+          ],
+          "angular_cell": 5,
+          "angular_fraction": 0.2,
+          "radial_direction": [
+            0.7701858752618119,
+            0.611191747885644,
+            -0.18236876065732383
+          ],
+          "ascending_lateral_direction": [
+            0.729356647074884,
+            0.5886068382499381,
+            0.34868448679729713
+          ],
+          "parent_radius_m": 0.20534634936714732,
+          "original_donor_centerline_tangent": [
+            0.13353541031330257,
+            0.12507254809148508,
+            0.9831201106204476
+          ],
+          "previous_twig_radial_projection_fraction": 4.163336342344337e-17,
+          "new_twig_radial_projection_fraction": 0.8579026721751541,
+          "expected_base_to_tip_radial_extension_after_inset_m": 0.09008509928361726,
+          "source_shape_seats": [
+            {
+              "frame": 1,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.017920998407651507,
+                0.015813936082530972,
+                0.12479285322180267
+              ],
+              "physical_support_seat_m": [
+                0.017777077487036077,
+                0.015699725627816578,
+                0.1248269315927107
+              ],
+              "inset_m": 0.00018686517792410406
+            },
+            {
+              "frame": 85,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.06775340168948109,
+                0.058053011413504836,
+                0.2962383817206024
+              ],
+              "physical_support_seat_m": [
+                0.06692308868593053,
+                0.057394104943998714,
+                0.29643498770661025
+              ],
+              "inset_m": 0.0010780683341775235
+            },
+            {
+              "frame": 180,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.13317453949004437,
+                0.11047724529181416,
+                0.30995120883132365
+              ],
+              "physical_support_seat_m": [
+                0.13027231146498033,
+                0.10817414174710346,
+                0.31063841401785863
+              ],
+              "inset_m": 0.0037682176709323252
+            },
+            {
+              "frame": 365,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.20595623114431771,
+                0.1681840376468073,
+                0.29272244787447993
+              ],
+              "physical_support_seat_m": [
+                0.20133511589274683,
+                0.16451688715949345,
+                0.29381666043842386
+              ],
+              "inset_m": 0.006
+            },
+            {
+              "frame": 720,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.21173650533936259,
+                0.17276707323098767,
+                0.29135415098404077
+              ],
+              "physical_support_seat_m": [
+                0.2071153900877917,
+                0.1690999227436738,
+                0.2924483635479847
+              ],
+              "inset_m": 0.006
+            }
+          ]
+        },
+        {
+          "site_index": 2287,
+          "original_station": 0.075,
+          "original_source_center_m": [
+            0.07575503527845204,
+            0.06962053032660193,
+            0.551015700476209
+          ],
+          "trunk_face_indices": [
+            813,
+            814,
+            862,
+            861
+          ],
+          "triangle_indices": [
+            813,
+            814,
+            862
+          ],
+          "barycentric_weights": [
+            0.47081411747548785,
+            0.26602798623642393,
+            0.2631578962880882
+          ],
+          "angular_cell": 23,
+          "angular_fraction": 0.5291858825245122,
+          "radial_direction": [
+            -0.9901783996594304,
+            0.07648282198329026,
+            0.11703467344920372
+          ],
+          "ascending_lateral_direction": [
+            -0.7584204077862,
+            0.13057119560694483,
+            0.638552776151813
+          ],
+          "parent_radius_m": 0.19451461405285997,
+          "original_donor_centerline_tangent": [
+            0.12575111641657433,
+            0.12136776205570893,
+            0.9846098329051838
+          ],
+          "previous_twig_radial_projection_fraction": 4.336808689942018e-17,
+          "new_twig_radial_projection_fraction": 0.8356907747975535,
+          "expected_base_to_tip_radial_extension_after_inset_m": 0.08759736677732599,
+          "source_shape_seats": [
+            {
+              "frame": 1,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.017794103775247122,
+                0.01577555622875968,
+                0.12481990547449173
+              ],
+              "physical_support_seat_m": [
+                0.017969373569267564,
+                0.015762018134553905,
+                0.12479918936604527
+              ],
+              "inset_m": 0.0001770082987881026
+            },
+            {
+              "frame": 85,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.041787652358656016,
+                0.06812724552233379,
+                0.5238660198920995
+              ],
+              "physical_support_seat_m": [
+                0.04279882424723549,
+                0.06804914113268508,
+                0.5237465038818314
+              ],
+              "inset_m": 0.001021201723777515
+            },
+            {
+              "frame": 180,
+              "actual_pure_shape_triangle_surface_point_m": [
+                -0.02839815946046151,
+                0.07771003300138432,
+                0.5633200278402173
+              ],
+              "physical_support_seat_m": [
+                -0.024863767754390177,
+                0.0774370314374564,
+                0.5629022784939339
+              ],
+              "inset_m": 0.0035694494116282256
+            },
+            {
+              "frame": 365,
+              "actual_pure_shape_triangle_surface_point_m": [
+                -0.11592764567739663,
+                0.08452034796615722,
+                0.5736590212781651
+              ],
+              "physical_support_seat_m": [
+                -0.10998657527944006,
+                0.08406145103425748,
+                0.5729568132374699
+              ],
+              "inset_m": 0.006
+            },
+            {
+              "frame": 720,
+              "actual_pure_shape_triangle_surface_point_m": [
+                -0.12287918003975543,
+                0.08506121871203101,
+                0.5744801373530153
+              ],
+              "physical_support_seat_m": [
+                -0.11693810964179885,
+                0.08460232178013127,
+                0.5737779293123201
+              ],
+              "inset_m": 0.006
+            }
+          ]
+        },
+        {
+          "site_index": 2288,
+          "original_station": 0.10499999999999998,
+          "original_source_center_m": [
+            0.103055919572798,
+            0.09605914389718698,
+            0.7719886076883173
+          ],
+          "trunk_face_indices": [
+            879,
+            880,
+            928,
+            927
+          ],
+          "triangle_indices": [
+            879,
+            928,
+            927
+          ],
+          "barycentric_weights": [
+            0.09677419180020908,
+            0.8,
+            0.10322580819979088
+          ],
+          "angular_cell": 41,
+          "angular_fraction": 0.8,
+          "radial_direction": [
+            0.6835611640741788,
+            -0.7298913594013595,
+            0.0016548234918177807
+          ],
+          "ascending_lateral_direction": [
+            0.67752146724456,
+            -0.6335578854317457,
+            0.37358943672169553
+          ],
+          "parent_radius_m": 0.18788566399493184,
+          "original_donor_centerline_tangent": [
+            0.11780775443603166,
+            0.11256677131128492,
+            0.9866357255802634
+          ],
+          "previous_twig_radial_projection_fraction": 8.673617379884035e-19,
+          "new_twig_radial_projection_fraction": 0.9261740136683467,
+          "expected_base_to_tip_radial_extension_after_inset_m": 0.09773148953085484,
+          "source_shape_seats": [
+            {
+              "frame": 1,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.017914560135015075,
+                0.015718238484991792,
+                0.12481408136958355
+              ],
+              "physical_support_seat_m": [
+                0.01779768761270924,
+                0.015843032356653606,
+                0.12481379843455795
+              ],
+              "inset_m": 0.000170975954235388
+            },
+            {
+              "frame": 85,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.11735704744498919,
+                0.07395853106890823,
+                0.7447334409436362
+              ],
+              "physical_support_seat_m": [
+                0.11668278289322476,
+                0.074678495713111,
+                0.7447318086261808
+              ],
+              "inset_m": 0.0009863997359733923
+            },
+            {
+              "frame": 180,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.1715655437366829,
+                0.02283452921343466,
+                0.7721628154026936
+              ],
+              "physical_support_seat_m": [
+                0.16920875843996938,
+                0.02535105196873953,
+                0.772157109894717
+              ],
+              "inset_m": 0.0034478045573369475
+            },
+            {
+              "frame": 365,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.2291705640959909,
+                -0.03868388258452794,
+                0.7723032910059374
+              ],
+              "physical_support_seat_m": [
+                0.22506919711154583,
+                -0.03430453442811979,
+                0.7722933620649866
+              ],
+              "inset_m": 0.006
+            },
+            {
+              "frame": 720,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.23374551701505228,
+                -0.043569634483852294,
+                0.7723144474861731
+              ],
+              "physical_support_seat_m": [
+                0.2296441500306072,
+                -0.03919028632744414,
+                0.7723045185452222
+              ],
+              "inset_m": 0.006
+            }
+          ]
+        },
+        {
+          "site_index": 2289,
+          "original_station": 0.145,
+          "original_source_center_m": [
+            0.13671061183761016,
+            0.12697177286632041,
+            1.0674267057639448
+          ],
+          "trunk_face_indices": [
+            994,
+            995,
+            1043,
+            1042
+          ],
+          "triangle_indices": [
+            994,
+            995,
+            1043
+          ],
+          "barycentric_weights": [
+            0.8,
+            0.1400000011760006,
+            0.05999999882399942
+          ],
+          "angular_cell": 12,
+          "angular_fraction": 0.2,
+          "radial_direction": [
+            -0.026024837055133736,
+            0.9956633295802969,
+            -0.08931540732332244
+          ],
+          "ascending_lateral_direction": [
+            0.023628830363577675,
+            0.9356133804938817,
+            0.3522346953615736
+          ],
+          "parent_radius_m": 0.18071216543001326,
+          "original_donor_centerline_tangent": [
+            0.10764759573098248,
+            0.09161739104291858,
+            0.9899587106500088
+          ],
+          "previous_twig_radial_projection_fraction": 1.5612511283791264e-17,
+          "new_twig_radial_projection_fraction": 0.8994810118727745,
+          "expected_base_to_tip_radial_extension_after_inset_m": 0.09474187332975074,
+          "source_shape_seats": [
+            {
+              "frame": 1,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.0178649320119221,
+                0.015840365612176378,
+                0.12481120294853756
+              ],
+              "physical_support_seat_m": [
+                0.01786921174616197,
+                0.01567663069871816,
+                0.1248258906949415
+              ],
+              "inset_m": 0.00016444807054131206
+            },
+            {
+              "frame": 85,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.13460101380039885,
+                0.1365182655310165,
+                1.0499994104511305
+              ],
+              "physical_support_seat_m": [
+                0.13462570457485964,
+                0.135573641030296,
+                1.0500841474496148
+              ],
+              "inset_m": 0.0009487388685075697
+            },
+            {
+              "frame": 180,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.13420217372903762,
+                0.2209758881116715,
+                1.0589958404874555
+              ],
+              "physical_support_seat_m": [
+                0.13428847643331202,
+                0.21767410229423884,
+                1.0592920252884994
+              ],
+              "inset_m": 0.003316166940510346
+            },
+            {
+              "frame": 365,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.1321397314906099,
+                0.30012818702327826,
+                1.051892637797116
+              ],
+              "physical_support_seat_m": [
+                0.1322958805129407,
+                0.2941542070457965,
+                1.052428530241056
+              ],
+              "inset_m": 0.006
+            },
+            {
+              "frame": 720,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.1319759336813176,
+                0.30641441066658887,
+                1.0513285061002577
+              ],
+              "physical_support_seat_m": [
+                0.1321320827036484,
+                0.3004404306891071,
+                1.0518643985441978
+              ],
+              "inset_m": 0.006
+            }
+          ]
+        },
+        {
+          "site_index": 2290,
+          "original_station": 0.19,
+          "original_source_center_m": [
+            0.17124297504431102,
+            0.1523866327948151,
+            1.4009920035468482
+          ],
+          "trunk_face_indices": [
+            1060,
+            1061,
+            1109,
+            1108
+          ],
+          "triangle_indices": [
+            1060,
+            1061,
+            1109
+          ],
+          "barycentric_weights": [
+            0.4677084974603538,
+            0.2122915032116462,
+            0.319999999328
+          ],
+          "angular_cell": 30,
+          "angular_fraction": 0.5322915025396462,
+          "radial_direction": [
+            -0.6529999903967357,
+            -0.7497123514531315,
+            0.10734245488379407
+          ],
+          "ascending_lateral_direction": [
+            -0.47868101794584744,
+            -0.5815368788271305,
+            0.6577836586768684
+          ],
+          "parent_radius_m": 0.17270419275377422,
+          "original_donor_centerline_tangent": [
+            0.09805360688768629,
+            0.0568507817198576,
+            0.993555976678796
+          ],
+          "previous_twig_radial_projection_fraction": 2.0816681711721685e-17,
+          "new_twig_radial_projection_fraction": 0.8191721937087596,
+          "expected_base_to_tip_radial_extension_after_inset_m": 0.08574728569538108,
+          "source_shape_seats": [
+            {
+              "frame": 1,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.017822291854044773,
+                0.0157203910468463,
+                0.12483860661484734
+              ],
+              "physical_support_seat_m": [
+                0.01792491786499559,
+                0.015838216451320577,
+                0.12482173658711013
+              ],
+              "inset_m": 0.00015716081540593453
+            },
+            {
+              "frame": 85,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.16287027733586895,
+                0.14662044254047044,
+                1.3296164921924087
+              ],
+              "physical_support_seat_m": [
+                0.16346235047596983,
+                0.1473002044893605,
+                1.3295191651093095
+              ],
+              "inset_m": 0.0009066970119573147
+            },
+            {
+              "frame": 180,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.11212257166858203,
+                0.08404507639312919,
+                1.4107612073955744
+              ],
+              "physical_support_seat_m": [
+                0.11419206986111972,
+                0.08642107697363885,
+                1.4104210159413149
+              ],
+              "inset_m": 0.003169216267951787
+            },
+            {
+              "frame": 365,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.06257856419157684,
+                0.027285059791924055,
+                1.4189211314318655
+              ],
+              "physical_support_seat_m": [
+                0.06638756805955914,
+                0.03165819499645002,
+                1.4182949938639267
+              ],
+              "inset_m": 0.0058330841102587246
+            },
+            {
+              "frame": 720,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.058643811626346666,
+                0.02277721651687701,
+                1.4195691872446456
+              ],
+              "physical_support_seat_m": [
+                0.06256181156872707,
+                0.027275490625595797,
+                1.418925132515343
+              ],
+              "inset_m": 0.006
+            }
+          ]
+        },
+        {
+          "site_index": 2291,
+          "original_station": 0.24000000000000005,
+          "original_source_center_m": [
+            0.2063304680089882,
+            0.1653589478697532,
+            1.772775714741541
+          ],
+          "trunk_face_indices": [
+            1078,
+            1079,
+            1127,
+            1126
+          ],
+          "triangle_indices": [
+            1078,
+            1079,
+            1127
+          ],
+          "barycentric_weights": [
+            0.19999999999999996,
+            0.08000000011199881,
+            0.7199999998880012
+          ],
+          "angular_cell": 0,
+          "angular_fraction": 0.8,
+          "radial_direction": [
+            0.9904902908482296,
+            0.10346605202521941,
+            -0.09068494810994977
+          ],
+          "ascending_lateral_direction": [
+            0.9282354583553842,
+            0.09800201296680273,
+            0.3588516954205794
+          ],
+          "parent_radius_m": 0.1629522162669984,
+          "original_donor_centerline_tangent": [
+            0.08995104257405323,
+            0.011746959673970582,
+            0.9958769095015
+          ],
+          "previous_twig_radial_projection_fraction": 1.3010426069826053e-18,
+          "new_twig_radial_projection_fraction": 0.8970056431158809,
+          "expected_base_to_tip_radial_extension_after_inset_m": 0.09476130445963372,
+          "source_shape_seats": [
+            {
+              "frame": 1,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.017938832410346987,
+                0.015778742235455053,
+                0.1248214631364091
+              ],
+              "physical_support_seat_m": [
+                0.01779025886671975,
+                0.01576322232765127,
+                0.1248350658786256
+              ],
+              "inset_m": 0.00015
+            },
+            {
+              "frame": 85,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.16761564076113483,
+                0.1501255411543731,
+                1.3638748626576245
+              ],
+              "physical_support_seat_m": [
+                0.16676827717369036,
+                0.1500370260363221,
+                1.3639524435523265
+              ],
+              "inset_m": 0.0008554991354017417
+            },
+            {
+              "frame": 180,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.29246804769718027,
+                0.17344715472403577,
+                1.764966739440843
+              ],
+              "physical_support_seat_m": [
+                0.28950622204783594,
+                0.17313776410248585,
+                1.7652379112108272
+              ],
+              "inset_m": 0.0029902621728961076
+            },
+            {
+              "frame": 365,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.3649870194472047,
+                0.18092993977864089,
+                1.7583809297064128
+              ],
+              "physical_support_seat_m": [
+                0.3595356470346452,
+                0.1803604925191794,
+                1.7588800334623291
+              ],
+              "inset_m": 0.005503711104417872
+            },
+            {
+              "frame": 720,
+              "actual_pure_shape_triangle_surface_point_m": [
+                0.3707464285998393,
+                0.18152421765780397,
+                1.7578578890186223
+              ],
+              "physical_support_seat_m": [
+                0.3650973380168761,
+                0.18093411687079725,
+                1.7583750949833024
+              ],
+              "inset_m": 0.005703327569344945
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

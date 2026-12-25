@@ -1,0 +1,43 @@
+{
+  "edition": "native-v4.1",
+  "guards": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "author",
+  "native_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_wall_seconds": 22.9,
+  "outputs": {
+    "American-Sweetgum-Grounded-Cambial-Crown-v4.1.author.json": {
+      "bytes": 5195,
+      "sha256": "1636469be28ab5d071f74f3ea7129fbcd22048360e78e4a81d208846e53100de"
+    },
+    "American-Sweetgum-Grounded-Cambial-Crown-v4.1.blend": {
+      "bytes": 38007516,
+      "sha256": "179f29f741e117659e6870cca0391c50865b8a544d9a028fe1a4db0c24cc66ac"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 500236,
+  "prior_clean_master_sha256": "ee4547f1bf104ca9c6613f79e2ad62ade1256e322875e9013457152b1835481b",
+  "prior_source_manifest_sha256": "c0b080f1e27f3cd13c918ee83d364c0c0ef6d1ff0257d2155270210d615f3555",
+  "result": "success",
+  "schema": "anuxeve.rare-tree.grounded-cambial-native-slot.v1",
+  "scope": "Guarded new authored master or independent native reopen only. No render, no transfer, no prior master overwrite.",
+  "source_pins": {
+    "author_grounded_cambial.py": "18050f775c89739cbf81554f6805d085a1ebd156c310e99d97842ba96089e999",
+    "grounded_bark.py": "3165cb306535a35afc29c6e187a5b6a5f30b97caf7527ca63d391de99efdf3bc",
+    "grounded_root_relief.py": "7dae240604da880ae041bf734400be7e90e8c427ec8c59afcb54a16d8361bf21",
+    "reopen_grounded_cambial.py": "baa9f9adcc10a217df1969af4244da4cacaba71e867bcee962018b3c797144d1"
+  },
+  "source_proof_sha256": "31a3d104c512862d3a5398eec1b8059736b3e3985903ebdb72a2d791907b92ca",
+  "species": "sweetgum"
+}

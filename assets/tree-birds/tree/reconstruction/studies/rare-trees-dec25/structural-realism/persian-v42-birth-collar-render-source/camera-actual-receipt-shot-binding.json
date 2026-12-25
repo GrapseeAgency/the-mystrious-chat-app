@@ -1,0 +1,58 @@
+{
+  "scope": "Actual Persian Silk V4.2 independent stock source/receipt pin binding for separately assigned camera-only geometry plans; no image/render or native launch claimed.",
+  "source_master_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+  "author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+  "neutral_identity_sha256": "41fef16d6dcd3391376747aeb4378321ad3041c190cce79998bd649315c0a0f4",
+  "actual_keys_receipt_sha256": "7abdc320cfe54e1a4f4d264fa09c15bed2d6bc5853a934d501c79d122d03a5a2",
+  "actual_young_receipt_sha256": "e6f5b986256ef495ad3b582bda60890417b2e4293719cf83e8ceb0528801f715",
+  "actual_emergence_receipt_sha256": "49ec0be9fb68c655cc5a3e625d2f80ee81ad363f4f008a7208d14e62d8f9e627",
+  "actual_season_receipt_sha256": "2a083f2fe5e18e204f32fe49c10c330d4defcd83efb6e20910fbc753cfb34af3",
+  "camera_source_sha256": "7dcb70cca5959d3aa9f4f698ade05819ecd8c2194a676000c455e273cc201286",
+  "camera_wrapper_sha256": "8dd81f4036b4bfdf2b133cd8c43c4a33959f2209a747745e29f048a6073f1826",
+  "actual_input_pins_independently_rechecked": true,
+  "selected_shots": [
+    {
+      "shot": "birth-collar",
+      "axis": 181,
+      "parent_axis": 174,
+      "original_prior_birth": 328,
+      "supported_actual_birth": 336,
+      "source_dates": [
+        335,
+        336,
+        339,
+        342,
+        345,
+        348,
+        350
+      ],
+      "purpose": "Show same parent seat before actual supported hinge, true-zero emerging child then natural branch growth using one fixed world camera.",
+      "fresh_output_absent": true,
+      "command_from_rare_trees_root": "bash structural-realism/persian-v42-supported-emergence/camera_plan_guarded_slot.sh birth-collar 7abdc320cfe54e1a4f4d264fa09c15bed2d6bc5853a934d501c79d122d03a5a2 e6f5b986256ef495ad3b582bda60890417b2e4293719cf83e8ceb0528801f715 49ec0be9fb68c655cc5a3e625d2f80ee81ad363f4f008a7208d14e62d8f9e627"
+    },
+    {
+      "shot": "root-overview",
+      "source_dates": [
+        605
+      ],
+      "purpose": "All six original root paths, lower bole and actual native ground together. Camera plan derives real ray-tested readability with no hidden scenery.",
+      "fresh_output_absent": true,
+      "command_from_rare_trees_root": "bash structural-realism/persian-v42-supported-emergence/camera_plan_guarded_slot.sh root-overview 7abdc320cfe54e1a4f4d264fa09c15bed2d6bc5853a934d501c79d122d03a5a2 e6f5b986256ef495ad3b582bda60890417b2e4293719cf83e8ceb0528801f715 49ec0be9fb68c655cc5a3e625d2f80ee81ad363f4f008a7208d14e62d8f9e627 2a083f2fe5e18e204f32fe49c10c330d4defcd83efb6e20910fbc753cfb34af3"
+    },
+    {
+      "shot": "root-bark",
+      "source_dates": [
+        605
+      ],
+      "purpose": "Tighter real root emerging bark/soil detail; intentionally limited framing, not whole tree.",
+      "fresh_output_absent": true,
+      "command_from_rare_trees_root": "bash structural-realism/persian-v42-supported-emergence/camera_plan_guarded_slot.sh root-bark 7abdc320cfe54e1a4f4d264fa09c15bed2d6bc5853a934d501c79d122d03a5a2 e6f5b986256ef495ad3b582bda60890417b2e4293719cf83e8ceb0528801f715 49ec0be9fb68c655cc5a3e625d2f80ee81ad363f4f008a7208d14e62d8f9e627 2a083f2fe5e18e204f32fe49c10c330d4defcd83efb6e20910fbc753cfb34af3"
+    }
+  ],
+  "separate_optional_shots": [
+    "birth-established-parent f349,350,353,356,359,362 on axis187 parent174",
+    "birth-late-twig f400,401,404,407,410,413,421 on axis299 parent296",
+    "major-union f738 on actual parent axis0 child246"
+  ],
+  "guards": "Original unchanged 155+9s wall; 4 threads, 7 GiB VM guard, nonblocking shared native lock; no render or save. Root grants one shot at a time. Any actual visual work later must retain exact independent parent-aware geometry and matching camera plan; no synthetic proof."
+}

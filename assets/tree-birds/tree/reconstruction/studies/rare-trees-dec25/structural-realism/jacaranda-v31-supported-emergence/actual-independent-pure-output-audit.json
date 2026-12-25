@@ -1,0 +1,30 @@
+{
+  "scope": "Actual independent pure V3.1 output all-member archive and organism ownership check. Not actual V3.1 native master or image.",
+  "receipt_sha256": "35bb3618ff67414ee7f360b8ef86c33091c00d2e18e4c8d7bcc401a98e860d7b",
+  "receipt_bytes": 4197720,
+  "transform_npz_sha256": "92b3945a8f82474f5187d6588b6fa3a02508ec5be76fea6227a98fa5aace019b",
+  "transform_npz_bytes": 2325602,
+  "all_actual_array_members_exact": 2385,
+  "actual_axes": 795,
+  "actual_float32_transform_knots": 84161,
+  "actual_delayed_axes": 40,
+  "all_actual_organ_name_axis_kind_bindings_match_native_v3_author": 9092,
+  "actual_gate_changed": 1355,
+  "exact_adult_identity_handoff": 474,
+  "integer_pair_witness": {
+    "max_native_axis_seat_gap_m": 0.0,
+    "worst_axis": 0,
+    "worst_frame": 0,
+    "visible_axis_frame_pairs": 377786,
+    "unsupported_parent_axes": []
+  },
+  "midpoint_pair_witness": {
+    "max_native_axis_seat_gap_m": 0.0010178326371987827,
+    "worst_axis": 305,
+    "worst_frame": 352.5,
+    "visible_axis_frame_pairs": 755566,
+    "unsupported_parent_axes": []
+  },
+  "actual_pure_organ_world_seat_residual_m": 4.88375209284919e-07,
+  "actual_first_bloom_preserved": 426
+}

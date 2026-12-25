@@ -1,0 +1,20 @@
+{
+  "scope": "Additive pure true juvenile lateral wood surface-seat geometry source. Prior V2.4 retained; no native launch, render or transfer. Native integration and evaluated tissue contact verification follow.",
+  "files": [
+    {
+      "file": "floral-v241-juvenile-surface-seats/surface_seats.py",
+      "bytes": 5488,
+      "sha256": "420f092979b2d64733525ed94ce0f0424b53c452b6ed9b3ff25d2479c58f603c"
+    },
+    {
+      "file": "floral-v241-juvenile-surface-seats/source_surface_seat_audit.py",
+      "bytes": 2614,
+      "sha256": "b3e7ec27598c8a8e59510df7473affad1339ea73528d8732280ec8c97541e8fd"
+    },
+    {
+      "file": "floral-v241-juvenile-surface-seats/source-surface-seat-proof.json",
+      "bytes": 46392,
+      "sha256": "f9b3e583dd54c2d5dfa65c3f2946d1fce9dbf32b196e3e1b63c2641180a81b34"
+    }
+  ]
+}

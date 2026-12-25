@@ -1,0 +1,61 @@
+{
+  "scope": "Additive actual provisional Jacaranda V3.1 source-only publication closure and actual pure output independent audit. Existing native V3 and prior source remain unchanged; no V3.1 native or visual claim; no opaque binary transfer.",
+  "archive_folder": "structural-realism/jacaranda-v31-supported-emergence",
+  "actual_parent_native_sha256": "ffccd2e16132754516d596684e26619b93ca3931b4434980eb7c567f0c10255f",
+  "actual_parent_stock_keys_sha256": "a74fe73854e3dbe470a8a0e1bdf0d6930a952d50b08dcb09a3fbd72d935d93e6",
+  "new_readable_files": [
+    {
+      "path": "author_supported_emergence_audited.py",
+      "bytes": 23151,
+      "sha256": "5fee1a337b2e3e02e96c88cb7dd05cd43555a138730167e0a053c6a84cb1e891",
+      "mode": "100644"
+    },
+    {
+      "path": "author_jac_v31_guarded_slot.sh",
+      "bytes": 6777,
+      "sha256": "1929ce28a8a388c4e236f7f31bdb0cd0b904d22bd32c8394057867c3f5eb54ab",
+      "mode": "100644"
+    },
+    {
+      "path": "independent-pure-output-audit.py",
+      "bytes": 4655,
+      "sha256": "36410cb6d0705ea230875dbaef6ae416d9aa1525c833f94e4b4acc4c17879460",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-independent-pure-output-audit.json",
+      "bytes": 1176,
+      "sha256": "214d747bcdf7f564ac7a0f14d1c8e003ec492ed6b435087c2f0c88a036355d1b",
+      "mode": "100644"
+    }
+  ],
+  "already_sealed_readable_dependencies": [
+    {
+      "path": "jacaranda_v31_growth_ownership_receipt_path_correction.py",
+      "bytes": 18507,
+      "sha256": "44f51eb5928616b30caafd4b8ea46c127c931833ba62917a39463a3edae55638"
+    },
+    {
+      "path": "no_network_pure_jac_v31_exec.py",
+      "bytes": 4859,
+      "sha256": "323e543297b3ef634b988b9b08e158aa0cd2b8793bb67de35bd93b3f40c970f0"
+    },
+    {
+      "path": "run_pure_jac_v31_guarded.sh",
+      "bytes": 4965,
+      "sha256": "d2b2b230467e98ad7a9bbded2ddb7f7d01c66632550e6c7be9c7ac028f10aab3"
+    }
+  ],
+  "actual_pure_receipt_local": {
+    "path": "jacaranda-v31-offline-emergence-attempt1/jacaranda-v31-actual-emergence-receipt.json",
+    "bytes": 4197720,
+    "sha256": "35bb3618ff67414ee7f360b8ef86c33091c00d2e18e4c8d7bcc401a98e860d7b"
+  },
+  "actual_pure_transform_npz_local_only": {
+    "path": "jacaranda-v31-offline-emergence-attempt1/jacaranda-v31-actual-emergence-transform-curves.npz",
+    "bytes": 2325602,
+    "sha256": "92b3945a8f82474f5187d6588b6fa3a02508ec5be76fea6227a98fa5aace019b"
+  },
+  "native_author_root_command_from_rare_trees_root": "bash structural-realism/jacaranda-v31-supported-emergence/author_jac_v31_guarded_slot.sh 35bb3618ff67414ee7f360b8ef86c33091c00d2e18e4c8d7bcc401a98e860d7b 92b3945a8f82474f5187d6588b6fa3a02508ec5be76fea6227a98fa5aace019b",
+  "actual_native_next": "Root reviews and assigns one guarded author-only slot. Verify new actual native master/receipt, actual adult and supported juvenile gates, then independent native reopen. Future V3.2 crop and V3.3 seasons remain separate."
+}
