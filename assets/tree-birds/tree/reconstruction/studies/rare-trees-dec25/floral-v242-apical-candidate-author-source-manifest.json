@@ -1,0 +1,16 @@
+{
+  "scope": "Additive readable V242 native author candidate and actual botanical/model evidence, no executable guard or native launch. Exact earlier V241 source/master unchanged. No binary or remote readback.",
+  "prior_source_checkpoint_sha256": "540138f2d0fac15defb89d9586036ba8a6c7f37cf89d893d3b3a2f3c36c61c14",
+  "files": [
+    {
+      "file": "floral-v242-apical-emergence/author_v242_candidate.py",
+      "bytes": 46591,
+      "sha256": "86d8b368222089844d689882ee965bc2d7da8e9abcfb200f9ac8e892b6d894ed"
+    },
+    {
+      "file": "floral-v242-apical-emergence/V242-SPECIES-APICAL-BUD-AND-EMERGENCE.md",
+      "bytes": 9018,
+      "sha256": "5f1e628e965c7465d4acc9cb0e46f5b590c592310fba533573b042d16f42a43b"
+    }
+  ]
+}

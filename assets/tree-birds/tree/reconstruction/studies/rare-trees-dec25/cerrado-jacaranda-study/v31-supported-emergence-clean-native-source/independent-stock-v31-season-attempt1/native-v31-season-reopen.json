@@ -1,0 +1,119 @@
+{
+  "phase": "season",
+  "native_master_sha256": "1bcf2534e417d1e4ac2075964548362deed63402fd801a970e63cfb85b8d91eb",
+  "native_author_sha256": "f3db85a35eed432a3cafd66c814d1d17f86523b0de605353dc1c795f77b42e8e",
+  "neutral_identity_sha256": "3881a3e0282bfc99b2eb2abfabc853c3d64e3e01091851c735f5959c64f2aafb",
+  "exact_pure_recipe_sha256": "35bb3618ff67414ee7f360b8ef86c33091c00d2e18e4c8d7bcc401a98e860d7b",
+  "exact_transform_archive_sha256": "92b3945a8f82474f5187d6588b6fa3a02508ec5be76fea6227a98fa5aace019b",
+  "exact_prior_v3_key_archive_sha256": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849",
+  "native_stock": "4.3.2",
+  "camera_native_action_sha256": "b453ee755c3f10fee1b7e2466aeb6d9c606587a8d092da0f00fe2faf05ce4f6b",
+  "source_object_count": 9914,
+  "native_wood_axes": 802,
+  "original_absolute_wood_key_count": 31427,
+  "actual_new_transform_axes": 795,
+  "actual_native_organ_parents": 9092,
+  "scope": "Independent stock readback of actual new provisional Jac V3.1 retained wood keys and native action support transforms. Hidden FCurve state is evaluated at exact native date; excluded source actors must be genuinely zero world size, never compare stale viewport matrices. All actually visible native actor matrices and selected forced hidden sentinels independently checked. Pure whole-frame/midpoint checks separate. No source save, render, photoreal or full collision claim.",
+  "actual_reopened_native_pose_checks": {
+    "510": {
+      "visible_wood_axes": 802,
+      "actual_native_local_ring_max_coordinate_residual_m": 4.76837158203125e-07,
+      "actual_native_world_transform_max_residual": 0.0,
+      "actual_supported_wood_max_gap_m": 0.0,
+      "actual_nonzero_organ_world_support_count": 8845,
+      "actual_organ_world_station_max_residual_m": 4.088062524472265e-07,
+      "actual_hidden_wood_zero_size_source_fcurve_count": 0,
+      "actual_hidden_organ_zero_size_source_fcurve_count": 247,
+      "actual_visible_zero_size_organ_count": 0,
+      "actual_visible_organ_matrix_to_authored_native_max_error": 0.0,
+      "actual_native_root_soil": {
+        "foot_center_burial_m": 0.026077254273166713,
+        "actual_root_toes": [
+          {
+            "axis": 1,
+            "midroot_top_clearance_m": 0.019979098811745644,
+            "distal_top_clearance_m": -0.1276220679283142
+          },
+          {
+            "axis": 2,
+            "midroot_top_clearance_m": 0.02582087554037571,
+            "distal_top_clearance_m": -0.12411145865917206
+          },
+          {
+            "axis": 3,
+            "midroot_top_clearance_m": 0.027071071788668633,
+            "distal_top_clearance_m": -0.12328392267227173
+          },
+          {
+            "axis": 4,
+            "midroot_top_clearance_m": 0.02742835134267807,
+            "distal_top_clearance_m": -0.11911886930465698
+          },
+          {
+            "axis": 5,
+            "midroot_top_clearance_m": 0.028433190658688545,
+            "distal_top_clearance_m": -0.11577662825584412
+          },
+          {
+            "axis": 6,
+            "midroot_top_clearance_m": 0.03420171141624451,
+            "distal_top_clearance_m": -0.1109083741903305
+          }
+        ]
+      }
+    },
+    "594": {
+      "visible_wood_axes": 802,
+      "actual_native_local_ring_max_coordinate_residual_m": 4.76837158203125e-07,
+      "actual_native_world_transform_max_residual": 0.0,
+      "actual_supported_wood_max_gap_m": 0.0,
+      "actual_nonzero_organ_world_support_count": 6277,
+      "actual_organ_world_station_max_residual_m": 4.735189223777991e-07,
+      "actual_hidden_wood_zero_size_source_fcurve_count": 0,
+      "actual_hidden_organ_zero_size_source_fcurve_count": 2815,
+      "actual_visible_zero_size_organ_count": 0,
+      "actual_visible_organ_matrix_to_authored_native_max_error": 0.0
+    },
+    "702": {
+      "visible_wood_axes": 802,
+      "actual_native_local_ring_max_coordinate_residual_m": 4.76837158203125e-07,
+      "actual_native_world_transform_max_residual": 0.0,
+      "actual_supported_wood_max_gap_m": 0.0,
+      "actual_nonzero_organ_world_support_count": 6437,
+      "actual_organ_world_station_max_residual_m": 4.104876793660579e-07,
+      "actual_hidden_wood_zero_size_source_fcurve_count": 0,
+      "actual_hidden_organ_zero_size_source_fcurve_count": 2655,
+      "actual_visible_zero_size_organ_count": 0,
+      "actual_visible_organ_matrix_to_authored_native_max_error": 0.0
+    },
+    "774": {
+      "visible_wood_axes": 802,
+      "actual_native_local_ring_max_coordinate_residual_m": 4.76837158203125e-07,
+      "actual_native_world_transform_max_residual": 0.0,
+      "actual_supported_wood_max_gap_m": 0.0,
+      "actual_nonzero_organ_world_support_count": 2608,
+      "actual_organ_world_station_max_residual_m": 4.7538802282254564e-07,
+      "actual_hidden_wood_zero_size_source_fcurve_count": 0,
+      "actual_hidden_organ_zero_size_source_fcurve_count": 5163,
+      "actual_visible_zero_size_organ_count": 1321,
+      "actual_visible_organ_matrix_to_authored_native_max_error": 0.0,
+      "independent_hidden_sentinel_native_reopen": {
+        "actual_independently_forced_hidden_zero_scale_native_actor_count": 6,
+        "max_native_matrix_to_authored_error_mixed_units": 0.0,
+        "original_render_and_viewport_gates_restored": true
+      }
+    },
+    "822": {
+      "visible_wood_axes": 802,
+      "actual_native_local_ring_max_coordinate_residual_m": 4.76837158203125e-07,
+      "actual_native_world_transform_max_residual": 0.0,
+      "actual_supported_wood_max_gap_m": 0.0,
+      "actual_nonzero_organ_world_support_count": 8921,
+      "actual_organ_world_station_max_residual_m": 4.2438288449728163e-07,
+      "actual_hidden_wood_zero_size_source_fcurve_count": 0,
+      "actual_hidden_organ_zero_size_source_fcurve_count": 171,
+      "actual_visible_zero_size_organ_count": 0,
+      "actual_visible_organ_matrix_to_authored_native_max_error": 0.0
+    }
+  }
+}

@@ -1,0 +1,701 @@
+{
+  "actualBindingReceiptSHA256": "3ea0d558ef333b4a7b071ceb222035dae49515748b725110b5845d8bb30c09d7",
+  "actualEvaluatedWood": [
+    {
+      "activeFaceEdgeCount": 18050,
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 99506,
+          "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+          "valueRange": [
+            94.0,
+            158.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 99506,
+          "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+          "valueRange": [
+            29.0,
+            310.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 99506,
+          "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedPolygonCount": 9016,
+      "actualMaterialAgeClock": [
+        {
+          "actualNodeSocketValue": 1.0,
+          "evaluatedCurve": 1.0,
+          "material": "Cercis | old bark"
+        },
+        {
+          "actualNodeSocketValue": 1.0,
+          "evaluatedCurve": 1.0,
+          "material": "Cercis | young cane"
+        }
+      ],
+      "boundaryOrNonmanifoldEdges": 0,
+      "branchEventWitnesses": [],
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaces": 9016,
+      "finiteCoordinates": true,
+      "frame": 1,
+      "minimumNativePolygonAreaM2": 7.462191975449173e-11,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 18050,
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 99506,
+          "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+          "valueRange": [
+            94.0,
+            158.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 99506,
+          "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+          "valueRange": [
+            29.0,
+            310.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 99506,
+          "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedPolygonCount": 9016,
+      "actualMaterialAgeClock": [
+        {
+          "actualNodeSocketValue": 18.0,
+          "evaluatedCurve": 18.0,
+          "material": "Cercis | old bark"
+        },
+        {
+          "actualNodeSocketValue": 18.0,
+          "evaluatedCurve": 18.0,
+          "material": "Cercis | young cane"
+        }
+      ],
+      "boundaryOrNonmanifoldEdges": 0,
+      "branchEventWitnesses": [],
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaces": 9016,
+      "finiteCoordinates": true,
+      "frame": 18,
+      "minimumNativePolygonAreaM2": 5.557095339447926e-10,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 44580,
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 99506,
+          "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+          "valueRange": [
+            94.0,
+            158.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 99506,
+          "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+          "valueRange": [
+            29.0,
+            310.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 99506,
+          "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedPolygonCount": 22304,
+      "actualMaterialAgeClock": [
+        {
+          "actualNodeSocketValue": 132.0,
+          "evaluatedCurve": 132.0,
+          "material": "Cercis | old bark"
+        },
+        {
+          "actualNodeSocketValue": 132.0,
+          "evaluatedCurve": 132.0,
+          "material": "Cercis | young cane"
+        }
+      ],
+      "boundaryOrNonmanifoldEdges": 0,
+      "branchEventWitnesses": [],
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaces": 22304,
+      "finiteCoordinates": true,
+      "frame": 132,
+      "minimumNativePolygonAreaM2": 8.007046137237239e-10,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 107579,
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 99506,
+          "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+          "valueRange": [
+            94.0,
+            158.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 99506,
+          "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+          "valueRange": [
+            29.0,
+            310.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 99506,
+          "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedPolygonCount": 53319,
+      "actualMaterialAgeClock": [
+        {
+          "actualNodeSocketValue": 204.0,
+          "evaluatedCurve": 204.0,
+          "material": "Cercis | old bark"
+        },
+        {
+          "actualNodeSocketValue": 204.0,
+          "evaluatedCurve": 204.0,
+          "material": "Cercis | young cane"
+        }
+      ],
+      "boundaryOrNonmanifoldEdges": 0,
+      "branchEventWitnesses": [
+        {
+          "actualEvaluatedArcMWithWind": 0.012194103382350904,
+          "actualHostWitnessActive": true,
+          "actualLiveRingVertices": 0,
+          "axis": "arm/08",
+          "expectedLiveRingVertices": 0
+        }
+      ],
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaces": 53319,
+      "finiteCoordinates": true,
+      "frame": 204,
+      "minimumNativePolygonAreaM2": 2.4738646686728316e-09,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 109464,
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 99506,
+          "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+          "valueRange": [
+            94.0,
+            158.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 99506,
+          "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+          "valueRange": [
+            29.0,
+            310.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 99506,
+          "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedPolygonCount": 54256,
+      "actualMaterialAgeClock": [
+        {
+          "actualNodeSocketValue": 205.0,
+          "evaluatedCurve": 205.0,
+          "material": "Cercis | old bark"
+        },
+        {
+          "actualNodeSocketValue": 205.0,
+          "evaluatedCurve": 205.0,
+          "material": "Cercis | young cane"
+        }
+      ],
+      "boundaryOrNonmanifoldEdges": 0,
+      "branchEventWitnesses": [
+        {
+          "actualEvaluatedArcMWithWind": 0.012872164806086054,
+          "actualHostWitnessActive": true,
+          "actualLiveRingVertices": 638,
+          "axis": "arm/08",
+          "expectedLiveRingVertices": 638
+        }
+      ],
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaces": 54256,
+      "finiteCoordinates": true,
+      "frame": 205,
+      "minimumNativePolygonAreaM2": 1.4185009833411755e-09,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 110977,
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 99506,
+          "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+          "valueRange": [
+            94.0,
+            158.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 99506,
+          "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+          "valueRange": [
+            29.0,
+            310.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 99506,
+          "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedPolygonCount": 54997,
+      "actualMaterialAgeClock": [
+        {
+          "actualNodeSocketValue": 206.0,
+          "evaluatedCurve": 206.0,
+          "material": "Cercis | old bark"
+        },
+        {
+          "actualNodeSocketValue": 206.0,
+          "evaluatedCurve": 206.0,
+          "material": "Cercis | young cane"
+        }
+      ],
+      "boundaryOrNonmanifoldEdges": 0,
+      "branchEventWitnesses": [
+        {
+          "actualEvaluatedArcMWithWind": 0.027051507666946115,
+          "actualHostWitnessActive": true,
+          "actualLiveRingVertices": 638,
+          "axis": "arm/08",
+          "expectedLiveRingVertices": 638
+        }
+      ],
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaces": 54997,
+      "finiteCoordinates": true,
+      "frame": 206,
+      "minimumNativePolygonAreaM2": 2.5093946920407006e-09,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 128185,
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 99506,
+          "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+          "valueRange": [
+            94.0,
+            158.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 99506,
+          "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+          "valueRange": [
+            29.0,
+            310.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 99506,
+          "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedPolygonCount": 63374,
+      "actualMaterialAgeClock": [
+        {
+          "actualNodeSocketValue": 224.0,
+          "evaluatedCurve": 224.0,
+          "material": "Cercis | old bark"
+        },
+        {
+          "actualNodeSocketValue": 224.0,
+          "evaluatedCurve": 224.0,
+          "material": "Cercis | young cane"
+        }
+      ],
+      "boundaryOrNonmanifoldEdges": 0,
+      "branchEventWitnesses": [
+        {
+          "actualEvaluatedArcMWithWind": 0.011730649589890382,
+          "actualHostWitnessActive": true,
+          "actualLiveRingVertices": 0,
+          "axis": "arm/09",
+          "expectedLiveRingVertices": 0
+        }
+      ],
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaces": 63374,
+      "finiteCoordinates": true,
+      "frame": 224,
+      "minimumNativePolygonAreaM2": 3.9670708384953457e-10,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 130340,
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 99506,
+          "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+          "valueRange": [
+            94.0,
+            158.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 99506,
+          "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+          "valueRange": [
+            29.0,
+            310.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 99506,
+          "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedPolygonCount": 64441,
+      "actualMaterialAgeClock": [
+        {
+          "actualNodeSocketValue": 225.0,
+          "evaluatedCurve": 225.0,
+          "material": "Cercis | old bark"
+        },
+        {
+          "actualNodeSocketValue": 225.0,
+          "evaluatedCurve": 225.0,
+          "material": "Cercis | young cane"
+        }
+      ],
+      "boundaryOrNonmanifoldEdges": 0,
+      "branchEventWitnesses": [
+        {
+          "actualEvaluatedArcMWithWind": 0.012801543008932404,
+          "actualHostWitnessActive": true,
+          "actualLiveRingVertices": 638,
+          "axis": "arm/09",
+          "expectedLiveRingVertices": 638
+        }
+      ],
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaces": 64441,
+      "finiteCoordinates": true,
+      "frame": 225,
+      "minimumNativePolygonAreaM2": 5.007334547002529e-10,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 131548,
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 99506,
+          "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+          "valueRange": [
+            94.0,
+            158.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 99506,
+          "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+          "valueRange": [
+            29.0,
+            310.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 99506,
+          "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedPolygonCount": 65045,
+      "actualMaterialAgeClock": [
+        {
+          "actualNodeSocketValue": 226.0,
+          "evaluatedCurve": 226.0,
+          "material": "Cercis | old bark"
+        },
+        {
+          "actualNodeSocketValue": 226.0,
+          "evaluatedCurve": 226.0,
+          "material": "Cercis | young cane"
+        }
+      ],
+      "boundaryOrNonmanifoldEdges": 0,
+      "branchEventWitnesses": [
+        {
+          "actualEvaluatedArcMWithWind": 0.02559403296886233,
+          "actualHostWitnessActive": true,
+          "actualLiveRingVertices": 638,
+          "axis": "arm/09",
+          "expectedLiveRingVertices": 638
+        }
+      ],
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaces": 65045,
+      "finiteCoordinates": true,
+      "frame": 226,
+      "minimumNativePolygonAreaM2": 8.71935579294103e-10,
+      "orientationErrors": 0
+    },
+    {
+      "activeFaceEdgeCount": 187207,
+      "actualEvaluatedBarkPointFieldsExact": {
+        "Bark maturation span": {
+          "count": 99506,
+          "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+          "valueRange": [
+            94.0,
+            158.0
+          ]
+        },
+        "Bark maturation starts at": {
+          "count": 99506,
+          "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+          "valueRange": [
+            29.0,
+            310.0
+          ]
+        },
+        "Bark root tissue weight": {
+          "count": 99506,
+          "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+          "valueRange": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "actualEvaluatedPolygonCount": 92070,
+      "actualMaterialAgeClock": [
+        {
+          "actualNodeSocketValue": 282.0,
+          "evaluatedCurve": 282.0,
+          "material": "Cercis | old bark"
+        },
+        {
+          "actualNodeSocketValue": 282.0,
+          "evaluatedCurve": 282.0,
+          "material": "Cercis | young cane"
+        }
+      ],
+      "boundaryOrNonmanifoldEdges": 0,
+      "branchEventWitnesses": [],
+      "essentiallyZeroAreaFaces": 0,
+      "evaluatedVertexCount": 99506,
+      "expectedActiveFaces": 92070,
+      "finiteCoordinates": true,
+      "frame": 282,
+      "minimumNativePolygonAreaM2": 2.5944877357630958e-09,
+      "orientationErrors": 0
+    }
+  ],
+  "actualNativeOrganDecks": [
+    {
+      "allStoredFloat32CoordinatesExact": true,
+      "count": 4,
+      "name": "Attachment cloud \u2022 nursery leaf",
+      "shapeKeys": 35
+    },
+    {
+      "count": 2327,
+      "name": "Attachment cloud \u2022 flower cluster 0",
+      "staticAllDatesByteExact": true
+    },
+    {
+      "count": 2560,
+      "name": "Attachment cloud \u2022 flower cluster 1",
+      "staticAllDatesByteExact": true
+    },
+    {
+      "count": 2478,
+      "name": "Attachment cloud \u2022 flower cluster 2",
+      "staticAllDatesByteExact": true
+    },
+    {
+      "allStoredFloat32CoordinatesExact": true,
+      "count": 7,
+      "name": "Attachment cloud \u2022 juvenile leaf",
+      "shapeKeys": 35
+    },
+    {
+      "allStoredFloat32CoordinatesExact": true,
+      "count": 4614,
+      "name": "Attachment cloud \u2022 young heart",
+      "shapeKeys": 35
+    },
+    {
+      "count": 2654,
+      "name": "Attachment cloud \u2022 adult leaf 0",
+      "staticAllDatesByteExact": true
+    },
+    {
+      "count": 2375,
+      "name": "Attachment cloud \u2022 adult leaf 1",
+      "staticAllDatesByteExact": true
+    },
+    {
+      "count": 2521,
+      "name": "Attachment cloud \u2022 adult leaf 2",
+      "staticAllDatesByteExact": true
+    },
+    {
+      "count": 806,
+      "name": "Attachment cloud \u2022 adult leaf 3",
+      "staticAllDatesByteExact": true
+    },
+    {
+      "allStoredFloat32CoordinatesExact": true,
+      "count": 695,
+      "name": "Attachment cloud \u2022 dormant bud",
+      "shapeKeys": 35
+    },
+    {
+      "count": 695,
+      "name": "Attachment cloud \u2022 next-year bud",
+      "staticAllDatesByteExact": true
+    },
+    {
+      "allStoredFloat32CoordinatesExact": true,
+      "count": 1431,
+      "name": "Attachment cloud \u2022 age-fill leaf",
+      "shapeKeys": 35
+    },
+    {
+      "count": 99,
+      "name": "Attachment cloud \u2022 flat pods",
+      "staticAllDatesByteExact": true
+    }
+  ],
+  "actualNativeSavedBarkFields": {
+    "Bark maturation span": {
+      "count": 99506,
+      "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+      "valueRange": [
+        94.0,
+        158.0
+      ]
+    },
+    "Bark maturation starts at": {
+      "count": 99506,
+      "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+      "valueRange": [
+        29.0,
+        310.0
+      ]
+    },
+    "Bark root tissue weight": {
+      "count": 99506,
+      "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+      "valueRange": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "actualNativeWoodDeck": {
+    "allStoredFloat32CoordinatesExact": true,
+    "count": 99506,
+    "name": "Rooted perennial cambium; shared-vertex host collars",
+    "shapeKeys": 35
+  },
+  "actualRendered": false,
+  "actualRootSourceWitnessNotPixels": [
+    0.18406176283186704,
+    0.9069656988156607,
+    0.3560692444511262,
+    0.6354771298602726
+  ],
+  "all108CorrectedNativeBirthRowsExact": true,
+  "decodedNeutralRawSHA256": "139f56b8f28408788f0af6fcf323eeb78e7ac25cdd72546810891aa2bbaf2ff5",
+  "kind": "inspect",
+  "metadataOnlyReceiptSHA256": "865d63609ee4fddda314bf1a079eff2ffb36938a5539199dddcb416c72839ad0",
+  "nativeLoaded": true,
+  "nativeMatureRootCameraLensMM": 39.0,
+  "nativeMatureRootCameraLocationM": [
+    2.097205638885498,
+    -2.985852003097534,
+    2.51183819770813
+  ],
+  "processRSSPeakKiB": 482696,
+  "savedWoodPolygons": 93591,
+  "savedWoodPoseCount": 35,
+  "savedWoodVertices": 99506,
+  "selfContained": true,
+  "sourceBytes": 39709720,
+  "sourceSHA256": "c3f326f11c1bbbb06d2662d894c9e7fef81fb65341dbde294512e3ef3657c533",
+  "sourceUnchanged": true,
+  "species": "rising-sun-redbud",
+  "stockBlender": "4.3.2",
+  "wallSeconds": 8.965
+}

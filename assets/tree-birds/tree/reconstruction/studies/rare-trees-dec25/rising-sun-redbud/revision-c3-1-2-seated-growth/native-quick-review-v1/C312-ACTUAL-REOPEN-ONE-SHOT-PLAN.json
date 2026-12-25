@@ -1,0 +1,132 @@
+{
+  "actualBindingSHA256": "3ea0d558ef333b4a7b071ceb222035dae49515748b725110b5845d8bb30c09d7",
+  "actualInspectionNativeWallSeconds": 8.965,
+  "actualInspectionProcessRSSPeakKiB": 482696,
+  "actualNativeEventFrameWitnesses": [
+    {
+      "events": [
+        {
+          "actualEvaluatedArcMWithWind": 0.012194103382350904,
+          "actualHostWitnessActive": true,
+          "actualLiveRingVertices": 0,
+          "axis": "arm/08",
+          "expectedLiveRingVertices": 0
+        }
+      ],
+      "frame": 204
+    },
+    {
+      "events": [
+        {
+          "actualEvaluatedArcMWithWind": 0.012872164806086054,
+          "actualHostWitnessActive": true,
+          "actualLiveRingVertices": 638,
+          "axis": "arm/08",
+          "expectedLiveRingVertices": 638
+        }
+      ],
+      "frame": 205
+    },
+    {
+      "events": [
+        {
+          "actualEvaluatedArcMWithWind": 0.027051507666946115,
+          "actualHostWitnessActive": true,
+          "actualLiveRingVertices": 638,
+          "axis": "arm/08",
+          "expectedLiveRingVertices": 638
+        }
+      ],
+      "frame": 206
+    },
+    {
+      "events": [
+        {
+          "actualEvaluatedArcMWithWind": 0.011730649589890382,
+          "actualHostWitnessActive": true,
+          "actualLiveRingVertices": 0,
+          "axis": "arm/09",
+          "expectedLiveRingVertices": 0
+        }
+      ],
+      "frame": 224
+    },
+    {
+      "events": [
+        {
+          "actualEvaluatedArcMWithWind": 0.012801543008932404,
+          "actualHostWitnessActive": true,
+          "actualLiveRingVertices": 638,
+          "axis": "arm/09",
+          "expectedLiveRingVertices": 638
+        }
+      ],
+      "frame": 225
+    },
+    {
+      "events": [
+        {
+          "actualEvaluatedArcMWithWind": 0.02559403296886233,
+          "actualHostWitnessActive": true,
+          "actualLiveRingVertices": 638,
+          "axis": "arm/09",
+          "expectedLiveRingVertices": 638
+        }
+      ],
+      "frame": 226
+    }
+  ],
+  "actualSourceWoodKeyCount": 35,
+  "all108ActualCorrectedBirthRowsExact": true,
+  "argvTemplate": [
+    "beauty",
+    "--pins-sha256",
+    "3ea0d558ef333b4a7b071ceb222035dae49515748b725110b5845d8bb30c09d7",
+    "--inspect-sha256",
+    "5efb70d1cbc801c973b9d76f962aee5108d77d33fa856891e41ec30ce76cfb5b",
+    "--blender",
+    "exact stock binary approved by parent",
+    "--permit",
+    "ROOT_GRANTED_REDBUD_C312_NEUTRAL_INSPECT_OR_ONE_BEAUTY",
+    "--frame",
+    "EXACT ONE APPROVED FRAME",
+    "--shot",
+    "EXACT ONE APPROVED SHOT"
+  ],
+  "independentActualStockInspectSHA256": "5efb70d1cbc801c973b9d76f962aee5108d77d33fa856891e41ec30ce76cfb5b",
+  "localSourceCompactSHA256": "c3f326f11c1bbbb06d2662d894c9e7fef81fb65341dbde294512e3ef3657c533",
+  "nativeQuality": "Exact original 360x640 16spp Cycles CPU OIDN RGB_ALBEDO_NORMAL; unchanged 2 CPU/2.5 GiB address space/150s/mandatory seccomp and no retry or cap change. Independent topology evidence is actual, retained without reallocating duplicate edge maps in separate render process. Copper same method failed independently; no promise new art succeeds. No native launch in preparing this plan.",
+  "probeSHA256": "7197678eb0058d8a63987c6c6dfef9c240839b49106998353057ec3e3121d3aa",
+  "recommendedOrderedOneShotScopes": [
+    {
+      "comparatorActualOldC2PNG_SHA256": "eb91a6d38737be061303dc3176b6cf44d40b686cbc9c72384419c4849336e644",
+      "frame": 282,
+      "meaning": "Same existing mature close camera; test actual C3 collar, ground leaf contact and local bark.",
+      "shot": "root"
+    },
+    {
+      "frame": 18,
+      "meaning": "Actual same lifecycle optics; read natural tapered young growing tip and planted ground.",
+      "shot": "whole"
+    },
+    {
+      "frame": 18,
+      "meaning": "Temporary physically measured close root lens only if whole insufficient; no crop or model scaling.",
+      "shot": "juvenile-root"
+    },
+    {
+      "frame": 205,
+      "meaning": "Fixed source optical close at actual graft activation, neighboring dates separately if requested; original camera not replaced.",
+      "shot": "arm08"
+    },
+    {
+      "frame": 132,
+      "meaning": "Intermediate whole and live seats; optional separate juvenile root.",
+      "shot": "whole"
+    }
+  ],
+  "schema": "Actual independent C312 stock readback matched one-shot plans, not new render",
+  "sourceOpticsSHA256": "d59e894e4e08cf6ccf6d4a2e9133297b5753d418ab05daad3b78022d066b3e1e",
+  "wrapperRelative": "native-quick-review-v1/run_c312_stock.py",
+  "wrapperSHA256": "411b3b8bbe245ab2e637bbe43a416c681d8837b508021fe85ffba283cf2a9613"
+}

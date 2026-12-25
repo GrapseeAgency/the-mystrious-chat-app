@@ -1,0 +1,21 @@
+{
+  "scope": "Actual guarded Camellia V241 author and strict original metadata read-only audit. Local-only original remains; no clean master created at this checkpoint, no binary upload/remote readback, no native independent reopen yet.",
+  "local_only": true,
+  "remote_readback_verified": false,
+  "actual_native_author_seconds": 134.164,
+  "actual_native_author_peak_rss_kib": 1411976,
+  "actual_source_bytes": 29500639,
+  "actual_source_sha256": "ceb30c1eee77948310964418723332765a5c57da427254c8296d7c6e9d8ab2ba",
+  "actual_author_receipt_sha256": "e07aba6f11db32bb0da5b23bde7c6593b77a6d55705fcd8fc1f24f3e9d2d1157",
+  "actual_guard_receipt_sha256": "484536c8b0a70da4f80a3640c020f8509d33d4eb0c07eab71bb9638ad8c31c4a",
+  "actual_original_decoded_bytes": 112444080,
+  "actual_original_decoded_sha256": "9c27ad59d56c1e032d01fb5a7beae765143b026ae61d31245e8eb03e7b33eacf",
+  "expected_metadata_only_neutral_decoded_sha256": "ae34503b40106ccb9c75bc14c375022491756a3282fe03a852cc87176b8d5356",
+  "strict_sdna_structure": "FileSelectParams",
+  "strict_sdna_field": "char dir[1090]",
+  "field_offset": 96,
+  "field_size": 1090,
+  "absolute_raw_offset": 171624,
+  "exact_ui_path_value_bytes": 99,
+  "only_known_metadata_value_eligible": true
+}

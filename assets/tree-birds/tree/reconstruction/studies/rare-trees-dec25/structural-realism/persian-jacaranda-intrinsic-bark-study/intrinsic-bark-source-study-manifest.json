@@ -1,0 +1,73 @@
+{
+  "scope": "Actual stored native source bark/leaf/fork evidence for exact existing Persian V4.2 and provisional Jacaranda V3.1; later material-only source candidate. Both actual census and ring audit executed read-only; native bark study and camera results not claimed.",
+  "archive_folder": "structural-realism/persian-jacaranda-intrinsic-bark-study",
+  "files": [
+    {
+      "path": "actual-native-bark-and-leaf-source-census.py",
+      "bytes": 8711,
+      "sha256": "e1722a8ff660c49a6d3bbe2a576b2041c932231dbf1e95e32a8cef16afb1c436",
+      "mode": "100644"
+    },
+    {
+      "path": "persian-v42-actual-native-bark-leaf-source-census.json",
+      "bytes": 6489,
+      "sha256": "82e2017f78ad89bb1a5d98553a0ee2c7014d1061822c9f8acd73154cb51c571a",
+      "mode": "100644"
+    },
+    {
+      "path": "jacaranda-v31-actual-native-bark-leaf-source-census.json",
+      "bytes": 6833,
+      "sha256": "6b11513342a05bccf085459abc4cba9d578544fdb71ad64482bf08cc0b890d88",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-mature-fork-ring-audit.py",
+      "bytes": 4177,
+      "sha256": "49d0a2ef17c6737da0ea6a2d1599c47cd2a59cc937d9b792276c733c7506393e",
+      "mode": "100644"
+    },
+    {
+      "path": "persian-jacaranda-actual-mature-fork-ring-audit.json",
+      "bytes": 26417,
+      "sha256": "fa13d72c8d22f5a8c05a85b1a9ad9b02dee30b72a0868c9c398b0c94ca14c8c4",
+      "mode": "100644"
+    },
+    {
+      "path": "author_intrinsic_bark_material_study.py",
+      "bytes": 18301,
+      "sha256": "80345def09bbdb286a4634a43d3400c806b70d9f9456b43b83a01bce0762a8e5",
+      "mode": "100644"
+    },
+    {
+      "path": "author_intrinsic_bark_study_guarded_slot.sh",
+      "bytes": 5842,
+      "sha256": "84fa0bad7ce9aa36b9ec84380bdaad4659be7a7a0f20953cae1ba57c95ecb8dc",
+      "mode": "100644"
+    }
+  ],
+  "actual_findings": {
+    "persian_active_age_bark_axes": 54,
+    "persian_twig_axes": 522,
+    "jac_active_age_bark_axes": 62,
+    "jac_twig_axes": 740,
+    "active_copy_color_curves": "all four RGBA channels, 9 native keys each",
+    "old_nominal_bump_distance": 0.018,
+    "old_nominal_bump_strength": 0.27,
+    "actual_mature_primary_fork_uniform_base_radius_ratio_count": [
+      7,
+      8
+    ],
+    "scope_of_leaf_proxy": "Jac V3.1 actual first dry decline 97.70% in 12 source frames; Persian actual broad late dry decline already gradual, preserve current seasonal source."
+  },
+  "later_optional_jac_camera_source": {
+    "path": "structural-realism/jacaranda-v31-actual_mature_root_fork_camera.py",
+    "bytes": 12806,
+    "sha256": "dc1c7d90e3612947388f2caaaa70e66492cf0f0d4afb9b43f0c61bd59ae84d92",
+    "scope": "Future exact actual four-stock-receipt local camera-only plan for axis7 main fork f510/774 and f510 root views; no geometry modification."
+  },
+  "limits": [
+    "Actual shader node/default and FCurve proxy evidence, not rendered material appearance or measured botanical tissue. Material-only author source not yet executed.",
+    "Original three-dimensional ring topology and native deformation remain exactly unchanged in candidate; any fused union/topology refinement requires actual matched macro evidence and separate deliberate source lineage.",
+    "Exact current native originals and stock receipts held local, no opaque binary transfer. Jac crop and staggered leaf-season stages remain separate; do not treat optional bark study as replacing later biological candidate."
+  ]
+}

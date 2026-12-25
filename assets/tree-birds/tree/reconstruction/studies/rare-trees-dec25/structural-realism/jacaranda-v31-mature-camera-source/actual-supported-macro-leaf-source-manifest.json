@@ -1,0 +1,40 @@
+{
+  "scope": "Actual supported Jac V3.1 later matched macro/seasonal source preparation. Actual source forecast and mature geometry audit only; future native camera and V3.3 scene not executed.",
+  "separate_camera_folder": "structural-realism/jacaranda-v31-mature-camera-source",
+  "camera_files": [
+    {
+      "path": "actual_mature_root_fork_camera.py",
+      "bytes": 12806,
+      "sha256": "dc1c7d90e3612947388f2caaaa70e66492cf0f0d4afb9b43f0c61bd59ae84d92",
+      "mode": "100644"
+    },
+    {
+      "path": "actual_mature_root_fork_camera_guarded_slot.sh",
+      "bytes": 4345,
+      "sha256": "8f7f505deeececd6a48b7b587899b51685807363b04d3b384e1a06a2bfb5b64e",
+      "mode": "100644"
+    }
+  ],
+  "actual_source_forecast_files": [
+    {
+      "path": "actual-supported-v33-leaf-forecast.py",
+      "bytes": 7554,
+      "sha256": "6ff7a385e2b76db64978cadd97ca44d094d8c713949ab858d498b2be7ec13cb9",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-supported-v33-leaf-forecast-witness.json",
+      "bytes": 3224,
+      "sha256": "f9b73e3c1ec4d48ad12d08fa598b48419ccaea02c6f5a6fd8017cf095a21584d",
+      "mode": "100644"
+    }
+  ],
+  "existing_actual_source_master_sha256": "1bcf2534e417d1e4ac2075964548362deed63402fd801a970e63cfb85b8d91eb",
+  "actual_stock_keys_sha256": "558b30fe96707106ce4e7ed448a3c42edd592dfbe5973a4ca0ff2bebdf0cef04",
+  "actual_stock_young_sha256": "9356ff6c2fc4864a70c858db860ede7e6172399b42662119bc62cdc12ff75932",
+  "gates": [
+    "Future actual stock emergence and season phase receipt hashes required for any Jac camera slot. Root schedules one shared native slot only.",
+    "V3.3 actual supported-parent pure forecast passed strict unchanged per-frame decline guard and outside-window equality, but actual V3.2 crop scene must prove original leaves/owner/season actions unchanged before actual V3.3 author. No native V3.2/V3.3 scene or projected optical claim.",
+    "Camera actual f510/f774 same original primary axis7, one fixed world camera; camera-only ray visibility check precedes any actual macro. No geometry, source camera or original scene edit."
+  ]
+}

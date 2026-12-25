@@ -1,0 +1,37 @@
+{
+  "scope": "Distinct readable V242 apical emergence node/native organ source candidate; V241 immutable. Pure measured control skin timing and finite source organ topology only; no native author, reopen, actual visual or transfer. Compact JSON evidence is ordinary readable JSON, decoded exactly equals full local proof; no binary/opaque data.",
+  "full_local_readable_proof_sha256": "a14bb76b345c2829a02f1892bc913e41fc3e4461020cf9609ccd4ba643d98b41",
+  "compact_decoded_equal": true,
+  "files": [
+    {
+      "file": "floral-v242-apical-emergence/apical_node_plan.py",
+      "bytes": 7845,
+      "sha256": "b416f10dbb40a18d5c1b12a8d23314cffc28d425c807c2f6d00236600e79ecc2"
+    },
+    {
+      "file": "floral-v242-apical-emergence/apical_native_organs.py",
+      "bytes": 11058,
+      "sha256": "7dcd58efe53ea65cfd402ee20b5d38ed0dea0e1b101ac18dea5a09e76a34d46c"
+    },
+    {
+      "file": "floral-v242-apical-emergence/source_apical_audit.py",
+      "bytes": 4051,
+      "sha256": "0db2a6ccec886f65c4d1897584c1093c960513ca3f80d9dd87bd36e3ffcabc48"
+    },
+    {
+      "file": "floral-v242-apical-emergence/source-apical-proof-readable-compact.json",
+      "bytes": 360302,
+      "sha256": "95d4348ba4ecb8be0ed5f9fd292f70ee395de3f5d7164f065555a5e8f4485a41"
+    },
+    {
+      "file": "floral-v242-apical-emergence/source_apical_organ_geometry_audit.py",
+      "bytes": 3550,
+      "sha256": "f60279734a7517dae3ec76a26116dd539f3f15012123b703473630bab54c7be7"
+    },
+    {
+      "file": "floral-v242-apical-emergence/source-apical-organ-geometry-proof.json",
+      "bytes": 110513,
+      "sha256": "34f2dfff0a09dc6f71afd9c1abebf40ec8b84928e0d55b82d68f2749dc6f0bbf"
+    }
+  ]
+}

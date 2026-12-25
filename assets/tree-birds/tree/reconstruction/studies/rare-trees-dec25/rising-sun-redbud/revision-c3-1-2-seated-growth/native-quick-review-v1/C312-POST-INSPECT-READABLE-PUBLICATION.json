@@ -1,0 +1,16 @@
+{
+  "actualNativeReadbackPassed": true,
+  "actualOpticalProofPendingInThisManifest": true,
+  "files": {
+    "native-quick-review-v1/C312-ACTUAL-REOPEN-ONE-SHOT-PLAN.json": {
+      "bytes": 4584,
+      "sha256": "06684b4856250c9dd340f8bec9500ba45074fc69b1572daf2fec4e5b6d729a5d"
+    },
+    "proof-native-c312/Rising-Sun-Redbud-Cambial-Rootplate-C3-1-2-Seated-Growth.compact.inspect.json": {
+      "bytes": 20349,
+      "sha256": "5efb70d1cbc801c973b9d76f962aee5108d77d33fa856891e41ec30ce76cfb5b"
+    }
+  },
+  "noNativeBinaryOrPrivateLogIncluded": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-1-2-seated-growth/"
+}

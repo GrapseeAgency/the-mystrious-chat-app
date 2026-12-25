@@ -1,0 +1,3226 @@
+{
+  "scope": "Pure source shape and actual finite mesh topology/actual petiole ring centre under audited Vec3 fallback. No actual stock-native evaluation or image result; bud compact dimensions are model choices with Flora-informed Rhodo winter size and smaller Cam vegetative bud, not a measured active meristem.",
+  "native_launch": false,
+  "species": [
+    {
+      "species": "camellia-japonica",
+      "compact_protective_bud_target_length_m": 0.0086,
+      "compact_protective_bud_target_diameter_m": 0.0048,
+      "whole_apical_bud_with_young_blade_sheaths": {
+        "vertices": 2792,
+        "faces": 2712,
+        "finite_geometry": true,
+        "bounds_m": [
+          [
+            -0.012237337080278259,
+            -0.003869563388999072,
+            0.000344
+          ],
+          [
+            0.007297633730976319,
+            0.006747428914177742,
+            0.019849838405523658
+          ]
+        ],
+        "source_surface_sha256": "da5ad7649f52522a20cb70b780e4ea3ff2c03278514f2cfd71ac5ecf41ed1818"
+      },
+      "individual_leaf_donor_count": 44,
+      "individual_leaf_donors": [
+        {
+          "node_id": 0,
+          "declared_source_leaf_blade_length_m": 0.08685012972093994,
+          "declared_source_petiole_length_m": 0.00865917989726973,
+          "basal_petiole_ring_centre_error_m": 7.061096852924603e-20,
+          "vertices": 1025,
+          "faces": 984,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00035106079060928647,
+              -0.020076130537332426,
+              -0.0006958852788332161
+            ],
+            [
+              0.0933693196181331,
+              0.020076130537332426,
+              0.021572588839288122
+            ]
+          ],
+          "source_surface_sha256": "57cc44fbd5c568d94a42de0d31af794df2731b189d284c70f3c65dc723f9cc1b"
+        },
+        {
+          "node_id": 1,
+          "declared_source_leaf_blade_length_m": 0.060142641609424924,
+          "declared_source_petiole_length_m": 0.009765115775368004,
+          "basal_petiole_ring_centre_error_m": 5.1654036988904374e-20,
+          "vertices": 993,
+          "faces": 956,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.000417373975242215,
+              -0.016159011663396443,
+              -0.000658254483304528
+            ],
+            [
+              0.06600340965919825,
+              0.016159011663396443,
+              0.024023866228990772
+            ]
+          ],
+          "source_surface_sha256": "b2052c248c7417565e5e8b1330b135dfdad8358a47db9bd429e1fae2418d263f"
+        },
+        {
+          "node_id": 3,
+          "declared_source_leaf_blade_length_m": 0.0879352594688147,
+          "declared_source_petiole_length_m": 0.005585330353417163,
+          "basal_petiole_ring_centre_error_m": 5.1698930876190456e-20,
+          "vertices": 1057,
+          "faces": 1012,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0004143545213464805,
+              -0.021006357223491135,
+              -0.0006601593221637707
+            ],
+            [
+              0.09173945680830663,
+              0.021006357223491135,
+              0.019937135926063217
+            ]
+          ],
+          "source_surface_sha256": "9e564bd188e7d9573aaa68ff884038244e4801c047ce8109ca8e21139d4d88a4"
+        },
+        {
+          "node_id": 4,
+          "declared_source_leaf_blade_length_m": 0.0579003470980519,
+          "declared_source_petiole_length_m": 0.0076442220451883045,
+          "basal_petiole_ring_centre_error_m": 7.252384573280355e-20,
+          "vertices": 1057,
+          "faces": 1012,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -6.079443628497389e-05,
+              -0.014949198617946906,
+              -0.012992601864761503
+            ],
+            [
+              0.06447174260667524,
+              0.014949198617946906,
+              0.0012024750551363223
+            ]
+          ],
+          "source_surface_sha256": "9e9489235c202db1b4e17aadcad3981b22ba09bf83bba2bd09d6b8c47b6efaa4"
+        },
+        {
+          "node_id": 5,
+          "declared_source_leaf_blade_length_m": 0.05635626913205114,
+          "declared_source_petiole_length_m": 0.005427212912703709,
+          "basal_petiole_ring_centre_error_m": 5.03243167137933e-20,
+          "vertices": 1025,
+          "faces": 984,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0004952726313722169,
+              -0.01534510064745158,
+              -0.0006018347120378155
+            ],
+            [
+              0.058710765773968734,
+              0.01534510064745158,
+              0.020246353657050256
+            ]
+          ],
+          "source_surface_sha256": "3af571cbec4035404c36093a657fbc7f8874c959313b74ae88d67d6674cb6967"
+        },
+        {
+          "node_id": 6,
+          "declared_source_leaf_blade_length_m": 0.08328263347100237,
+          "declared_source_petiole_length_m": 0.005539452803247534,
+          "basal_petiole_ring_centre_error_m": 7.204126887709345e-20,
+          "vertices": 993,
+          "faces": 956,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00018734416453729502,
+              -0.022856249458770038,
+              -0.01061436507874626
+            ],
+            [
+              0.0883733417985578,
+              0.022856249458770038,
+              0.00247575053839577
+            ]
+          ],
+          "source_surface_sha256": "ebe383ba9d4aa70b1f491d4db7fb2f7853fd82c62242a4a043977466b608fb14"
+        },
+        {
+          "node_id": 7,
+          "declared_source_leaf_blade_length_m": 0.0912192532634053,
+          "declared_source_petiole_length_m": 0.009384165226499694,
+          "basal_petiole_ring_centre_error_m": 4.6145368441744274e-20,
+          "vertices": 993,
+          "faces": 956,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0004245227539835285,
+              -0.023153053238572783,
+              -0.0006536669116226097
+            ],
+            [
+              0.09489718817332021,
+              0.023153053238572783,
+              0.03448104561750012
+            ]
+          ],
+          "source_surface_sha256": "0fcc5081904cc46944744ae2a5ea53cc68c9192886b5b10e29c357f853ce72c0"
+        },
+        {
+          "node_id": 8,
+          "declared_source_leaf_blade_length_m": 0.08458191123556122,
+          "declared_source_petiole_length_m": 0.00870677970461975,
+          "basal_petiole_ring_centre_error_m": 7.135463681578578e-20,
+          "vertices": 993,
+          "faces": 956,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0002798794956688534,
+              -0.023090809504404192,
+              -0.000727438978818257
+            ],
+            [
+              0.09273184226817244,
+              0.023090809504404192,
+              0.014291370328342424
+            ]
+          ],
+          "source_surface_sha256": "add59f35af66b1b6aa40b6e68203c7c1f647131b875c7cf53f591edb1ef55791"
+        },
+        {
+          "node_id": 10,
+          "declared_source_leaf_blade_length_m": 0.064747895543004,
+          "declared_source_petiole_length_m": 0.00879843853749884,
+          "basal_petiole_ring_centre_error_m": 7.222200259495559e-20,
+          "vertices": 1025,
+          "faces": 984,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00015308651511739704,
+              -0.017331374695100325,
+              -0.0036360862756843063
+            ],
+            [
+              0.07356394890554471,
+              0.017331374695100325,
+              0.004044721220333903
+            ]
+          ],
+          "source_surface_sha256": "c7ecc9e046e98115389994ad7adda6ef34605a51b1cdbbc08b09540113d61b6a"
+        },
+        {
+          "node_id": 11,
+          "declared_source_leaf_blade_length_m": 0.0709371049439535,
+          "declared_source_petiole_length_m": 0.009904462504725597,
+          "basal_petiole_ring_centre_error_m": 7.085949189474139e-20,
+          "vertices": 1057,
+          "faces": 1012,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00032932741583970536,
+              -0.019484622775939268,
+              -0.0007064300766362808
+            ],
+            [
+              0.07910742144965462,
+              0.019484622775939268,
+              0.01825240581567904
+            ]
+          ],
+          "source_surface_sha256": "3a51b188bdb48ecd864ba2657355e124c4739f07c7b78eb67fe00dd5b67a6a8c"
+        },
+        {
+          "node_id": 12,
+          "declared_source_leaf_blade_length_m": 0.056147553954613134,
+          "declared_source_petiole_length_m": 0.005326529629873278,
+          "basal_petiole_ring_centre_error_m": 3.718365742930083e-20,
+          "vertices": 1057,
+          "faces": 1012,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0004276331595461509,
+              -0.013292125547184619,
+              -0.0006516363102656085
+            ],
+            [
+              0.06023342996997577,
+              0.013292125547184619,
+              0.013697768197244031
+            ]
+          ],
+          "source_surface_sha256": "da0751f9ef06365ced1f9874606b794620b5c6d1e2b957fa2ef404b4c5ccd1e7"
+        },
+        {
+          "node_id": 13,
+          "declared_source_leaf_blade_length_m": 0.07847909180635493,
+          "declared_source_petiole_length_m": 0.005896147984937528,
+          "basal_petiole_ring_centre_error_m": 3.120738392917526e-20,
+          "vertices": 1025,
+          "faces": 984,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0005447829034265491,
+              -0.020399622000959097,
+              -0.0005574150950002513
+            ],
+            [
+              0.07678143996549826,
+              0.020399622000959097,
+              0.03595515103125117
+            ]
+          ],
+          "source_surface_sha256": "e859387473244cb8a586b6a79dace3cd7285b8913396bc4cc34ed4be67228c2f"
+        },
+        {
+          "node_id": 14,
+          "declared_source_leaf_blade_length_m": 0.08721311208013825,
+          "declared_source_petiole_length_m": 0.009504755164997807,
+          "basal_petiole_ring_centre_error_m": 7.240083445459611e-20,
+          "vertices": 1057,
+          "faces": 1012,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00010853611047864108,
+              -0.023168969656465095,
+              -0.008960992192606092
+            ],
+            [
+              0.09646802513073463,
+              0.023168969656465095,
+              0.0031749204231418084
+            ]
+          ],
+          "source_surface_sha256": "5d9762a3dad819f0e599801f0f880bed9d5cc079a0b2072149e32cea7b44b495"
+        },
+        {
+          "node_id": 15,
+          "declared_source_leaf_blade_length_m": 0.08357134650734435,
+          "declared_source_petiole_length_m": 0.0055757701706967335,
+          "basal_petiole_ring_centre_error_m": 5.273522201657231e-20,
+          "vertices": 993,
+          "faces": 956,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0003342191168724929,
+              -0.023227899735880426,
+              -0.0007041289526194552
+            ],
+            [
+              0.08893332310794767,
+              0.023227899735880426,
+              0.011671369944872324
+            ]
+          ],
+          "source_surface_sha256": "3555545cbebb5ba3c942ee8a05ef5a40d862818afdcea3b7f86c4ffd5da03b38"
+        },
+        {
+          "node_id": 16,
+          "declared_source_leaf_blade_length_m": 0.0788478002326392,
+          "declared_source_petiole_length_m": 0.005893817577118345,
+          "basal_petiole_ring_centre_error_m": 6.6522891709608e-20,
+          "vertices": 1025,
+          "faces": 984,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0005224289787362193,
+              -0.019910688055538753,
+              -0.0005784185008941462
+            ],
+            [
+              0.07844931786242891,
+              0.019910688055538753,
+              0.03305107083046034
+            ]
+          ],
+          "source_surface_sha256": "c22ee888d040bd18d8c74665efa0812044800aeae3accf75ba0711c483419040"
+        },
+        {
+          "node_id": 17,
+          "declared_source_leaf_blade_length_m": 0.08499545736627043,
+          "declared_source_petiole_length_m": 0.009193600207736654,
+          "basal_petiole_ring_centre_error_m": 7.256279527025749e-20,
+          "vertices": 1057,
+          "faces": 1012,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -3.3539518464353716e-05,
+              -0.01938267556446261,
+              -0.018332885623892008
+            ],
+            [
+              0.09263810977988522,
+              0.01938267556446261,
+              0.0010865347200903108
+            ]
+          ],
+          "source_surface_sha256": "6c2ce32681fbcaa0bc61ad9df182a0bd0fb8a20d72cd5238ccb04ac97753a4d9"
+        },
+        {
+          "node_id": 18,
+          "declared_source_leaf_blade_length_m": 0.06854556593633383,
+          "declared_source_petiole_length_m": 0.008827938930839647,
+          "basal_petiole_ring_centre_error_m": 7.12311173548279e-20,
+          "vertices": 1025,
+          "faces": 984,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0002931380979158861,
+              -0.015928486549070114,
+              -0.0007221980722421354
+            ],
+            [
+              0.07669869217955391,
+              0.015928486549070114,
+              0.01291475337483559
+            ]
+          ],
+          "source_surface_sha256": "656d001440e76534c95dd7a2b3df1bfa79b37d3e5eb5d1e99589a0f4eec1b955"
+        },
+        {
+          "node_id": 19,
+          "declared_source_leaf_blade_length_m": 0.07722344457361968,
+          "declared_source_petiole_length_m": 0.008135284150445897,
+          "basal_petiole_ring_centre_error_m": 7.149871337392037e-20,
+          "vertices": 1057,
+          "faces": 1012,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0002634412433521502,
+              -0.02039866161145043,
+              -0.0007335521190079634
+            ],
+            [
+              0.08516091833658168,
+              0.02039866161145043,
+              0.010959038196728747
+            ]
+          ],
+          "source_surface_sha256": "22dfefbb447695b9732f52fea93d15554ff3cfa2a357a5af1e77ec9044a29097"
+        },
+        {
+          "node_id": 20,
+          "declared_source_leaf_blade_length_m": 0.06145428801193414,
+          "declared_source_petiole_length_m": 0.007673520753649004,
+          "basal_petiole_ring_centre_error_m": 5.2235905719554997e-20,
+          "vertices": 993,
+          "faces": 956,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0003756178604794727,
+              -0.01618512347247491,
+              -0.0006829430597705959
+            ],
+            [
+              0.06743139710411965,
+              0.01618512347247491,
+              0.016516660431444785
+            ]
+          ],
+          "source_surface_sha256": "f538a8f665c7ad56bb7f6d98709c6ce1313c90107ba51853dd3e6acc0ec8310a"
+        },
+        {
+          "node_id": 21,
+          "declared_source_leaf_blade_length_m": 0.07453474053437138,
+          "declared_source_petiole_length_m": 0.008843303652205751,
+          "basal_petiole_ring_centre_error_m": 7.014099551370604e-20,
+          "vertices": 993,
+          "faces": 956,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0003880710591003598,
+              -0.017104567187734024,
+              -0.0006759444156798142
+            ],
+            [
+              0.08032341277012933,
+              0.017104567187734024,
+              0.023466423593682305
+            ]
+          ],
+          "source_surface_sha256": "1713a312c8d3e0b773edf29685fe4d9c9ecc39679e4c601c460fb34a26127b52"
+        },
+        {
+          "node_id": 22,
+          "declared_source_leaf_blade_length_m": 0.06518205363163782,
+          "declared_source_petiole_length_m": 0.0050371538234576215,
+          "basal_petiole_ring_centre_error_m": 5.4080077400300616e-20,
+          "vertices": 1057,
+          "faces": 1012,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00016759596743031412,
+              -0.018131880632403535,
+              -0.012261909661134754
+            ],
+            [
+              0.06935716675187005,
+              0.018131880632403535,
+              0.0014983980718918264
+            ]
+          ],
+          "source_surface_sha256": "e44abb61369fc3eb9eeeecf7c0bdfc616aebdaa022059dd6ba4a6a9b14f252e3"
+        },
+        {
+          "node_id": 23,
+          "declared_source_leaf_blade_length_m": 0.09080287370572163,
+          "declared_source_petiole_length_m": 0.008016667767067805,
+          "basal_petiole_ring_centre_error_m": 5.434745678081593e-20,
+          "vertices": 1057,
+          "faces": 1012,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00010338521153634268,
+              -0.021434559182213563,
+              -0.013224438949756136
+            ],
+            [
+              0.09813556992951354,
+              0.021434559182213563,
+              0.001565396039647058
+            ]
+          ],
+          "source_surface_sha256": "1961cc9d799874c3fc37e9cef90e1da1c74b7ef38bc5f4bf21192b146f000180"
+        },
+        {
+          "node_id": 24,
+          "declared_source_leaf_blade_length_m": 0.06321817235521152,
+          "declared_source_petiole_length_m": 0.005812387170354947,
+          "basal_petiole_ring_centre_error_m": 7.142896925605553e-20,
+          "vertices": 1057,
+          "faces": 1012,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00027154010658507715,
+              -0.015946441504463112,
+              -0.0007305928897243423
+            ],
+            [
+              0.06909907140143812,
+              0.015946441504463112,
+              0.005980477431577077
+            ]
+          ],
+          "source_surface_sha256": "92319e9fee59834c56c199c88b6d10a686889b2ba7a8e5e92bb9ef846e54eea2"
+        },
+        {
+          "node_id": 25,
+          "declared_source_leaf_blade_length_m": 0.05732925290039366,
+          "declared_source_petiole_length_m": 0.009843860380997764,
+          "basal_petiole_ring_centre_error_m": 5.265817088897659e-20,
+          "vertices": 1057,
+          "faces": 1012,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0003410215495500821,
+              -0.014663002532084825,
+              -0.0007008596883417258
+            ],
+            [
+              0.06549781737878665,
+              0.014663002532084825,
+              0.016150111104695646
+            ]
+          ],
+          "source_surface_sha256": "4defe2ff45741b3a67f858047e7fa2ae66d72ef90912b655d785ebef0dc90987"
+        },
+        {
+          "node_id": 26,
+          "declared_source_leaf_blade_length_m": 0.06527297495649176,
+          "declared_source_petiole_length_m": 0.007385197012581366,
+          "basal_petiole_ring_centre_error_m": 7.204286329681394e-20,
+          "vertices": 1057,
+          "faces": 1012,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00018707075063575425,
+              -0.015028091759697977,
+              -0.0031406456759770517
+            ],
+            [
+              0.07269244667404808,
+              0.015028091759697977,
+              0.0040683927176513365
+            ]
+          ],
+          "source_surface_sha256": "b1807509bba704856ea28c6d7aa6349aa1d02763b29e7e1cc8c9e1b80322cde9"
+        },
+        {
+          "node_id": 27,
+          "declared_source_leaf_blade_length_m": 0.07004028098865415,
+          "declared_source_petiole_length_m": 0.005707607064154281,
+          "basal_petiole_ring_centre_error_m": 3.39831805716767e-20,
+          "vertices": 1025,
+          "faces": 984,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00038937937565879555,
+              -0.018324887411976333,
+              -0.0006751916037774511
+            ],
+            [
+              0.07473863498454267,
+              0.018324887411976333,
+              0.014562259758795526
+            ]
+          ],
+          "source_surface_sha256": "3463de2563db65fbf6a0c1b22b3f7edb52c58d274ecf164f266ba8e11bb9182a"
+        },
+        {
+          "node_id": 28,
+          "declared_source_leaf_blade_length_m": 0.07431785536965121,
+          "declared_source_petiole_length_m": 0.007512914786305551,
+          "basal_petiole_ring_centre_error_m": 7.021729971700794e-20,
+          "vertices": 1057,
+          "faces": 1012,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0003823765513635024,
+              -0.018545913695202042,
+              -0.000679181988105806
+            ],
+            [
+              0.07973273715925906,
+              0.018545913695202042,
+              0.019714844336864965
+            ]
+          ],
+          "source_surface_sha256": "15f77ea4fcd9e49f9fb480d50b95a410c3d84909c358cf2fd7005add2092ca33"
+        },
+        {
+          "node_id": 29,
+          "declared_source_leaf_blade_length_m": 0.09152255773669392,
+          "declared_source_petiole_length_m": 0.006323077995713394,
+          "basal_petiole_ring_centre_error_m": 3.270752069531201e-20,
+          "vertices": 1057,
+          "faces": 1012,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0004709326010266325,
+              -0.02530304144801387,
+              -0.0006210656046588723
+            ],
+            [
+              0.09285112267680107,
+              0.02530304144801387,
+              0.03197217197223574
+            ]
+          ],
+          "source_surface_sha256": "ef6659ec50d4403c0647b92599c8bce7540f2ab81a0d0ecaf5a058c575aaf538"
+        },
+        {
+          "node_id": 30,
+          "declared_source_leaf_blade_length_m": 0.06188440993299358,
+          "declared_source_petiole_length_m": 0.0073612429416113415,
+          "basal_petiole_ring_centre_error_m": 7.140989111416477e-20,
+          "vertices": 1025,
+          "faces": 984,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00027370819783503834,
+              -0.014327518505011322,
+              -0.0007297834078943529
+            ],
+            [
+              0.06913107917228226,
+              0.014327518505011322,
+              0.008490711065942937
+            ]
+          ],
+          "source_surface_sha256": "07e6f1e452d8265d4a50598d1d7de562ffae35388ea3082fcb62f4dbaac0f873"
+        },
+        {
+          "node_id": 31,
+          "declared_source_leaf_blade_length_m": 0.08506418564529888,
+          "declared_source_petiole_length_m": 0.007857384050587283,
+          "basal_petiole_ring_centre_error_m": 6.995773528604809e-20,
+          "vertices": 1025,
+          "faces": 984,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.000401311053350651,
+              -0.021579692455890212,
+              -0.0006681687200539928
+            ],
+            [
+              0.08965848959617365,
+              0.021579692455890212,
+              0.025564178446256167
+            ]
+          ],
+          "source_surface_sha256": "fc8d06d4cace50feb7e5169e0e278ab78438971bc886825ac655468f070674f7"
+        },
+        {
+          "node_id": 32,
+          "declared_source_leaf_blade_length_m": 0.06329758529207744,
+          "declared_source_petiole_length_m": 0.009276579838897115,
+          "basal_petiole_ring_centre_error_m": 3.843908371555888e-20,
+          "vertices": 993,
+          "faces": 956,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00048090065139287083,
+              -0.017779290105344164,
+              -0.0006133796242865528
+            ],
+            [
+              0.06607790906106224,
+              0.017779290105344164,
+              0.03094137031811937
+            ]
+          ],
+          "source_surface_sha256": "df4d9a4c94274b654d6640dc2736bfde68c06432b536707669bf90f02eb9ab78"
+        },
+        {
+          "node_id": 33,
+          "declared_source_leaf_blade_length_m": 0.08160783935647502,
+          "declared_source_petiole_length_m": 0.00578872674334113,
+          "basal_petiole_ring_centre_error_m": 7.139406292021216e-20,
+          "vertices": 993,
+          "faces": 956,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0002754922011355481,
+              -0.022469405475758493,
+              -0.0007291118207199023
+            ],
+            [
+              0.08747957765783894,
+              0.022469405475758493,
+              0.007775466599466797
+            ]
+          ],
+          "source_surface_sha256": "9861a24ceffffb14afa8ec7cf2a4a3f514684ef9fb1d8fe0b0bde4c8e55b83f5"
+        },
+        {
+          "node_id": 34,
+          "declared_source_leaf_blade_length_m": 0.08363972214037385,
+          "declared_source_petiole_length_m": 0.007290019727410932,
+          "basal_petiole_ring_centre_error_m": 7.239917541454483e-20,
+          "vertices": 993,
+          "faces": 956,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00010903552007570756,
+              -0.02288846084079275,
+              -0.013462693672367642
+            ],
+            [
+              0.09013912323449517,
+              0.02288846084079275,
+              0.0014439558770517513
+            ]
+          ],
+          "source_surface_sha256": "50ef333d651a4b139072abb46b1986d0be63b9617b5514c35905a606debd591b"
+        },
+        {
+          "node_id": 35,
+          "declared_source_leaf_blade_length_m": 0.06378950610689968,
+          "declared_source_petiole_length_m": 0.006346165976470283,
+          "basal_petiole_ring_centre_error_m": 7.03582553718038e-20,
+          "vertices": 1057,
+          "faces": 1012,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0003715535792145852,
+              -0.016650830865656698,
+              -0.0006851627089770948
+            ],
+            [
+              0.06915752653999498,
+              0.016650830865656698,
+              0.013735241539974057
+            ]
+          ],
+          "source_surface_sha256": "b49c4d1daa3eab0161e271ba248e29e90c59e868a70d2e5afa09c9ed3d2a1a40"
+        },
+        {
+          "node_id": 36,
+          "declared_source_leaf_blade_length_m": 0.059582780288490914,
+          "declared_source_petiole_length_m": 0.009210747280594681,
+          "basal_petiole_ring_centre_error_m": 6.962985419501384e-20,
+          "vertices": 1025,
+          "faces": 984,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.000423613094023121,
+              -0.014911857172290176,
+              -0.0006542567894734901
+            ],
+            [
+              0.06498938018621166,
+              0.014911857172290176,
+              0.02354866613181231
+            ]
+          ],
+          "source_surface_sha256": "e03aaf67ec1a7ba2d7c2b33c1d245e0b71ce8114144af1036a185743d59ef5b3"
+        },
+        {
+          "node_id": 37,
+          "declared_source_leaf_blade_length_m": 0.09355379834213724,
+          "declared_source_petiole_length_m": 0.007508185726545072,
+          "basal_petiole_ring_centre_error_m": 7.21513913937662e-20,
+          "vertices": 993,
+          "faces": 956,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00016734953728050856,
+              -0.021588431866646652,
+              -0.0066254431103798805
+            ],
+            [
+              0.10099403155402804,
+              0.021588431866646652,
+              0.0044063714440162275
+            ]
+          ],
+          "source_surface_sha256": "08873e0f2482b5d99d21d2116618db30b3c44a2dad42e5b8047228680b01bc96"
+        },
+        {
+          "node_id": 38,
+          "declared_source_leaf_blade_length_m": 0.08459486829488463,
+          "declared_source_petiole_length_m": 0.008922388250352041,
+          "basal_petiole_ring_centre_error_m": 7.149594842035887e-20,
+          "vertices": 993,
+          "faces": 956,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0002637676825931924,
+              -0.019399378239489704,
+              -0.0007334348025689924
+            ],
+            [
+              0.0931331556495109,
+              0.019399378239489704,
+              0.012883377067063113
+            ]
+          ],
+          "source_surface_sha256": "522d88f1060443f793491ba4e7f832b2fe58c3ba1fa0710705a99b38abfa0c7a"
+        },
+        {
+          "node_id": 39,
+          "declared_source_leaf_blade_length_m": 0.05570935074325748,
+          "declared_source_petiole_length_m": 0.00517416236447663,
+          "basal_petiole_ring_centre_error_m": 7.12556307738266e-20,
+          "vertices": 1025,
+          "faces": 984,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00029056246630760924,
+              -0.014607761363246444,
+              -0.0007232381718170299
+            ],
+            [
+              0.06094696199131569,
+              0.014607761363246444,
+              0.005155108367107355
+            ]
+          ],
+          "source_surface_sha256": "35f54efd7ea0925d4c0c700a8922608419d7c8029e20f8dfaae228cf5d15a44f"
+        },
+        {
+          "node_id": 40,
+          "declared_source_leaf_blade_length_m": 0.06709054400340002,
+          "declared_source_petiole_length_m": 0.005420733490106751,
+          "basal_petiole_ring_centre_error_m": 6.878251067649287e-20,
+          "vertices": 1025,
+          "faces": 984,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00047455237200091005,
+              -0.018237325820747784,
+              -0.0006183041696675756
+            ],
+            [
+              0.06964593559589605,
+              0.018237325820747784,
+              0.021258613123829557
+            ]
+          ],
+          "source_surface_sha256": "847b18ca7b4898ef2a0cbe098e78d126dab89c0d59077324319994c1da958d61"
+        },
+        {
+          "node_id": 42,
+          "declared_source_leaf_blade_length_m": 0.06430162345367631,
+          "declared_source_petiole_length_m": 0.008670098310816252,
+          "basal_petiole_ring_centre_error_m": 7.099237961490816e-20,
+          "vertices": 993,
+          "faces": 956,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0003169518648087718,
+              -0.01675499155162177,
+              -0.0007120684766188167
+            ],
+            [
+              0.07200387004883382,
+              0.01675499155162177,
+              0.014008552160371793
+            ]
+          ],
+          "source_surface_sha256": "2e62324acbcb3d3f950c3de3ba993e939648a2e1dfb907fd70abb82bae6c36d3"
+        },
+        {
+          "node_id": 43,
+          "declared_source_leaf_blade_length_m": 0.08271818402692258,
+          "declared_source_petiole_length_m": 0.005350953869983701,
+          "basal_petiole_ring_centre_error_m": 5.2078516733100345e-20,
+          "vertices": 993,
+          "faces": 956,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00038751199618228054,
+              -0.020562345857893034,
+              -0.0006762650758503091
+            ],
+            [
+              0.08720332118018068,
+              0.020562345857893034,
+              0.015252508406183318
+            ]
+          ],
+          "source_surface_sha256": "5c5f77a5cfb4ece3a1cd72d97c1d4776b511a8f9e7c43cef6c920aaf5e360306"
+        },
+        {
+          "node_id": 44,
+          "declared_source_leaf_blade_length_m": 0.05515242872051466,
+          "declared_source_petiole_length_m": 0.008317638317972002,
+          "basal_petiole_ring_centre_error_m": 7.108557129959752e-20,
+          "vertices": 993,
+          "faces": 956,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0003079150250806018,
+              -0.01400771063850765,
+              -0.0007160225815779922
+            ],
+            [
+              0.06283997248866297,
+              0.01400771063850765,
+              0.011254631052769925
+            ]
+          ],
+          "source_surface_sha256": "0ff474817e60c1318dc1bd6270a3442e26fc3d180a19573d3d46e658624aefa8"
+        },
+        {
+          "node_id": 45,
+          "declared_source_leaf_blade_length_m": 0.08418102061680498,
+          "declared_source_petiole_length_m": 0.00531028220842833,
+          "basal_petiole_ring_centre_error_m": 5.380833749209201e-20,
+          "vertices": 1025,
+          "faces": 984,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00021332683019035178,
+              -0.02192802756484505,
+              -0.008766352543583591
+            ],
+            [
+              0.08923083596806287,
+              0.02192802756484505,
+              0.003134935189729398
+            ]
+          ],
+          "source_surface_sha256": "c8bc8eb790a04a80716c916244cbade2c199cba0336effe1a7afa11ac705be2d"
+        },
+        {
+          "node_id": 46,
+          "declared_source_leaf_blade_length_m": 0.08227775517603969,
+          "declared_source_petiole_length_m": 0.009001898054632373,
+          "basal_petiole_ring_centre_error_m": 3.4848124282026204e-20,
+          "vertices": 1057,
+          "faces": 1012,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00031735029449136043,
+              -0.019699467215589152,
+              -0.000711890996281205
+            ],
+            [
+              0.08994683837619898,
+              0.019699467215589152,
+              0.017697827339861673
+            ]
+          ],
+          "source_surface_sha256": "46f292276f73db6fb2fe15a49c4abaab53a9c375cc61b43c5cd7fdc1ba1742eb"
+        }
+      ]
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "compact_protective_bud_target_length_m": 0.0115,
+      "compact_protective_bud_target_diameter_m": 0.0057,
+      "whole_apical_bud_with_young_blade_sheaths": {
+        "vertices": 4439,
+        "faces": 4176,
+        "finite_geometry": true,
+        "bounds_m": [
+          [
+            -0.015101917649707962,
+            -0.016822113064370627,
+            0.00046
+          ],
+          [
+            0.011014149706228358,
+            0.005938535112282196,
+            0.02653282240691612
+          ]
+        ],
+        "source_surface_sha256": "ae6ad884c274a169f8b9ecf52cebe71a055033f1f6cc93f7b5689cc10fa45ff3"
+      },
+      "individual_leaf_donor_count": 100,
+      "individual_leaf_donors": [
+        {
+          "node_id": 1,
+          "declared_source_leaf_blade_length_m": 0.12075627011796011,
+          "declared_source_petiole_length_m": 0.012456797421576722,
+          "basal_petiole_ring_centre_error_m": 9.530675711070524e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00035417843107599784,
+              -0.017906550825161648,
+              -0.07608756105909968
+            ],
+            [
+              0.11081818651213185,
+              0.017906550825161648,
+              0.0009770146564717158
+            ]
+          ],
+          "source_surface_sha256": "e70a385dbf620f0ad6022699d0b0138cf9c809c5118ccaf02d782dbe9d4ccb51"
+        },
+        {
+          "node_id": 2,
+          "declared_source_leaf_blade_length_m": 0.07999029547307797,
+          "declared_source_petiole_length_m": 0.016885922552606725,
+          "basal_petiole_ring_centre_error_m": 9.487805323733518e-20,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00040081783378625925,
+              -0.01210930555179334,
+              -0.055433457371579
+            ],
+            [
+              0.0805476829057738,
+              0.01210930555179334,
+              0.0009588248349510411
+            ]
+          ],
+          "source_surface_sha256": "d80637c025365df6010edaf4e626ce3d8014e939f3377e86823225fc7e800b45"
+        },
+        {
+          "node_id": 3,
+          "declared_source_leaf_blade_length_m": 0.11570241780943061,
+          "declared_source_petiole_length_m": 0.01704718946526578,
+          "basal_petiole_ring_centre_error_m": 7.635182977482793e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0004442951585513173,
+              -0.016726373361928892,
+              -0.08131054318398653
+            ],
+            [
+              0.10640764043441715,
+              0.016726373361928892,
+              0.0009394688989465593
+            ]
+          ],
+          "source_surface_sha256": "612d87217d0e9f44f2bec26b94d93cf648d7167808cb61f79665b0a200faf18a"
+        },
+        {
+          "node_id": 4,
+          "declared_source_leaf_blade_length_m": 0.10005063177071309,
+          "declared_source_petiole_length_m": 0.01939881160865363,
+          "basal_petiole_ring_centre_error_m": 9.608080793549985e-20,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00024533215612324645,
+              -0.016129205103016925,
+              -0.0010098574816140736
+            ],
+            [
+              0.11998195689167274,
+              0.016129205103016925,
+              0.012253284472068795
+            ]
+          ],
+          "source_surface_sha256": "464fa6ce2ac174111545e903478294b4f2325798280fd501a89d043a5fd52c9b"
+        },
+        {
+          "node_id": 5,
+          "declared_source_leaf_blade_length_m": 0.11211373283698767,
+          "declared_source_petiole_length_m": 0.014965345506788495,
+          "basal_petiole_ring_centre_error_m": 1.314476363668228e-19,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00035408398087106156,
+              -0.017124409034033353,
+              -0.0697072094182166
+            ],
+            [
+              0.10759842977235229,
+              0.017124409034033353,
+              0.0009770488905323533
+            ]
+          ],
+          "source_surface_sha256": "714a2a8b54b3db9cec0f47e44f96e4bd8a73d3f0076ded12e704df5a90c839ac"
+        },
+        {
+          "node_id": 6,
+          "declared_source_leaf_blade_length_m": 0.09995838286670547,
+          "declared_source_petiole_length_m": 0.020299812418669256,
+          "basal_petiole_ring_centre_error_m": 9.658875604639271e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00012725641223795977,
+              -0.016008105624245577,
+              -0.03738301985849421
+            ],
+            [
+              0.11519897428666498,
+              0.016008105624245577,
+              0.0010314096206378545
+            ]
+          ],
+          "source_surface_sha256": "3809887516e5044ecc4dc9c81dbb9a0c15515145b333d3b8b0b172111ab11e5e"
+        },
+        {
+          "node_id": 7,
+          "declared_source_leaf_blade_length_m": 0.10881638994639062,
+          "declared_source_petiole_length_m": 0.012920257503171299,
+          "basal_petiole_ring_centre_error_m": 9.65203227292459e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00014891403809542774,
+              -0.01704652577333715,
+              -0.046935144654198506
+            ],
+            [
+              0.1134190826399295,
+              0.01704652577333715,
+              0.0010285060083723935
+            ]
+          ],
+          "source_surface_sha256": "a40b2f9691fef921253e7fe10d4a3be45abf0e01aaf8e97f82b59142f455797e"
+        },
+        {
+          "node_id": 9,
+          "declared_source_leaf_blade_length_m": 0.09358759921720594,
+          "declared_source_petiole_length_m": 0.01076136101176755,
+          "basal_petiole_ring_centre_error_m": 9.654947526351414e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0001401052027527042,
+              -0.014250443248010093,
+              -0.04215085806213524
+            ],
+            [
+              0.09646967318078253,
+              0.014250443248010093,
+              0.0010297429447010669
+            ]
+          ],
+          "source_surface_sha256": "ebf031353deb5fa9841d451c9a0fd8f358aad297a7718b7e6174bde86b300486"
+        },
+        {
+          "node_id": 10,
+          "declared_source_leaf_blade_length_m": 0.093708089865083,
+          "declared_source_petiole_length_m": 0.01972827806161747,
+          "basal_petiole_ring_centre_error_m": 9.557930206640171e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0003204874136040193,
+              -0.015689023455008985,
+              -0.05539297258201979
+            ],
+            [
+              0.1000689789596981,
+              0.015689023455008985,
+              0.000988578685649962
+            ]
+          ],
+          "source_surface_sha256": "a77953eb5dd52757812ac07af964fddcb1d8c930ac0907e67bb10b3b7adca955"
+        },
+        {
+          "node_id": 11,
+          "declared_source_leaf_blade_length_m": 0.08211369879062173,
+          "declared_source_petiole_length_m": 0.02176068818081282,
+          "basal_petiole_ring_centre_error_m": 7.686431735805279e-20,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0003950548379974534,
+              -0.014235302224670171,
+              -0.05643141419379325
+            ],
+            [
+              0.08825893898882008,
+              0.014235302224670171,
+              0.0009612136468937621
+            ]
+          ],
+          "source_surface_sha256": "d230cd8532ea7e48e2531dec1e47df9147642b572d324b1a97630d56571e2fbf"
+        },
+        {
+          "node_id": 13,
+          "declared_source_leaf_blade_length_m": 0.07711375098395196,
+          "declared_source_petiole_length_m": 0.010330819916900082,
+          "basal_petiole_ring_centre_error_m": 5.980598937622694e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.000267773038751632,
+              -0.013242081959514011,
+              -0.04554549226227022
+            ],
+            [
+              0.0756862714196854,
+              0.013242081959514011,
+              0.0010041402291103157
+            ]
+          ],
+          "source_surface_sha256": "61ae2382baad3ffdb77b1fae622b38dbecc464f54309335743df7a50843a0a42"
+        },
+        {
+          "node_id": 14,
+          "declared_source_leaf_blade_length_m": 0.08457938757408115,
+          "declared_source_petiole_length_m": 0.012102539004887438,
+          "basal_petiole_ring_centre_error_m": 9.670926199769598e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -7.497176664717382e-05,
+              -0.012607521929981512,
+              -0.017897153064536292
+            ],
+            [
+              0.09570116658240757,
+              0.012607521929981512,
+              0.0013516142155624764
+            ]
+          ],
+          "source_surface_sha256": "e19ed011d1c2fe70476d3d33f67ffd8dc383f9440de6ed9b532ffe62e1bbaf28"
+        },
+        {
+          "node_id": 15,
+          "declared_source_leaf_blade_length_m": 0.08455255223649359,
+          "declared_source_petiole_length_m": 0.011769969057229532,
+          "basal_petiole_ring_centre_error_m": 9.602629544938222e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0002546645344971334,
+              -0.013237560573307808,
+              -0.0013791904077716539
+            ],
+            [
+              0.09688291070915692,
+              0.013237560573307808,
+              0.0068729957355503695
+            ]
+          ],
+          "source_surface_sha256": "3cb384911842098ad15ad6de0b9082bea7fd7a92b645358c97047ed04683db2d"
+        },
+        {
+          "node_id": 16,
+          "declared_source_leaf_blade_length_m": 0.07875009952943232,
+          "declared_source_petiole_length_m": 0.020657678121489123,
+          "basal_petiole_ring_centre_error_m": 9.677308015139064e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -2.419721799148451e-07,
+              -0.01316607794474428,
+              -0.018455079786044402
+            ],
+            [
+              0.09829207958897891,
+              0.01316607794474428,
+              0.0010392304563711864
+            ]
+          ],
+          "source_surface_sha256": "9239201ba02db3bf761c91d6cd92c4a86175ee9a699f5d5eaad598d57c35dc4f"
+        },
+        {
+          "node_id": 17,
+          "declared_source_leaf_blade_length_m": 0.11254565686392967,
+          "declared_source_petiole_length_m": 0.010587751549247335,
+          "basal_petiole_ring_centre_error_m": 1.1331260542260287e-19,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00036160296351720616,
+              -0.018920445776115985,
+              -0.07375061799225692
+            ],
+            [
+              0.10006852958219013,
+              0.018920445776115985,
+              0.0009742911765871508
+            ]
+          ],
+          "source_surface_sha256": "41809261e1cb763fabdac27c37036da1ba31cc87ea291e43ea55c6cdb74f7386"
+        },
+        {
+          "node_id": 18,
+          "declared_source_leaf_blade_length_m": 0.08987922445661009,
+          "declared_source_petiole_length_m": 0.019395847193394267,
+          "basal_petiole_ring_centre_error_m": 9.643409909586437e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00017230056878070872,
+              -0.013226405926720971,
+              -0.0031251152563202284
+            ],
+            [
+              0.10979651384922534,
+              0.013226405926720971,
+              0.006509508452999107
+            ]
+          ],
+          "source_surface_sha256": "0c420a25ae2d8cc6bd663ad7aa5f295c3d389b9d6340fcba34fe6d7be3f43729"
+        },
+        {
+          "node_id": 19,
+          "declared_source_leaf_blade_length_m": 0.11790233057537006,
+          "declared_source_petiole_length_m": 0.020936759196631127,
+          "basal_petiole_ring_centre_error_m": 6.014960092346801e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0002054516411153401,
+              -0.019632738484382666,
+              -0.053030603077940594
+            ],
+            [
+              0.12942774688350028,
+              0.019632738484382666,
+              0.0010187195998718264
+            ]
+          ],
+          "source_surface_sha256": "b77bd71e1729a5a65bf7fbfa6bcbaf6f552ce41a81711f2d0e63f5689b91e5f9"
+        },
+        {
+          "node_id": 21,
+          "declared_source_leaf_blade_length_m": 0.08508687528525731,
+          "declared_source_petiole_length_m": 0.01664214540817097,
+          "basal_petiole_ring_centre_error_m": 9.643056890009111e-20,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00017318913998104815,
+              -0.01391421039413303,
+              -0.037906837730833136
+            ],
+            [
+              0.09528180632011564,
+              0.01391421039413303,
+              0.0010246977709513303
+            ]
+          ],
+          "source_surface_sha256": "34c2732776d909b731768443ff3000fcb44e9b0adbec13472718127c04aad633"
+        },
+        {
+          "node_id": 22,
+          "declared_source_leaf_blade_length_m": 0.08431789009008911,
+          "declared_source_petiole_length_m": 0.01658482695693949,
+          "basal_petiole_ring_centre_error_m": 6.02805622638092e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0001756648375153164,
+              -0.013423627531353613,
+              -0.004332305975289935
+            ],
+            [
+              0.10135172188997023,
+              0.013423627531353613,
+              0.005449654506810293
+            ]
+          ],
+          "source_surface_sha256": "d67ccca94d70434dae99edfc0f97c72bebcb5fca0202fd4d579fedde222ba158"
+        },
+        {
+          "node_id": 24,
+          "declared_source_leaf_blade_length_m": 0.12145997864294143,
+          "declared_source_petiole_length_m": 0.015293470497134524,
+          "basal_petiole_ring_centre_error_m": 9.624431260206152e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00021477435665061734,
+              -0.018568686674196408,
+              -0.0025961248780694227
+            ],
+            [
+              0.13754100299860694,
+              0.018568686674196408,
+              0.009111324192047916
+            ]
+          ],
+          "source_surface_sha256": "3b705ee178f44a8ccd077685e856b66349bbcbd3af634ba6dff37cf387a8b1a0"
+        },
+        {
+          "node_id": 25,
+          "declared_source_leaf_blade_length_m": 0.09388670770268609,
+          "declared_source_petiole_length_m": 0.011083043007595737,
+          "basal_petiole_ring_centre_error_m": 9.642410013695162e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00017480531198427301,
+              -0.014805129337322826,
+              -0.04515831621295855
+            ],
+            [
+              0.09580688440371954,
+              0.014805129337322826,
+              0.0010244233025961881
+            ]
+          ],
+          "source_surface_sha256": "77e6956a3fdd6f54edcf554ff82c763614ba06366ba9d38b852fca6ea3949b86"
+        },
+        {
+          "node_id": 27,
+          "declared_source_leaf_blade_length_m": 0.09228074879890474,
+          "declared_source_petiole_length_m": 0.016824069329520686,
+          "basal_petiole_ring_centre_error_m": 9.61760279086433e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00022806043609420446,
+              -0.01537772246721527,
+              -0.0460528982444666
+            ],
+            [
+              0.09990245432873324,
+              0.01537772246721527,
+              0.0010138976464557563
+            ]
+          ],
+          "source_surface_sha256": "708256047a849d413436034e6b866d53904df4f9fc4b5139feee63adc0618806"
+        },
+        {
+          "node_id": 28,
+          "declared_source_leaf_blade_length_m": 0.11879089810963647,
+          "declared_source_petiole_length_m": 0.022472476592238763,
+          "basal_petiole_ring_centre_error_m": 6.030147258708916e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00017041076639495186,
+              -0.0203427323100866,
+              -0.048493554221963005
+            ],
+            [
+              0.1337443262302414,
+              0.0203427323100866,
+              0.0010251634848631147
+            ]
+          ],
+          "source_surface_sha256": "f1c01d7af50ffb03f995dbe1c2208353bc015c35790857878f6c08ba9f4f8ca9"
+        },
+        {
+          "node_id": 29,
+          "declared_source_leaf_blade_length_m": 0.09045985056621163,
+          "declared_source_petiole_length_m": 0.020660092320466814,
+          "basal_petiole_ring_centre_error_m": 9.6710519435709e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -7.423045246536235e-05,
+              -0.015555673549649826,
+              -0.02868644178440809
+            ],
+            [
+              0.10812360380337394,
+              0.015555673549649826,
+              0.0010365760174375965
+            ]
+          ],
+          "source_surface_sha256": "725175c205331a2b34a44b40bdcecf66b5c73e40f3568b423114106fb952a4da"
+        },
+        {
+          "node_id": 30,
+          "declared_source_leaf_blade_length_m": 0.10217873241505204,
+          "declared_source_petiole_length_m": 0.01458346357247299,
+          "basal_petiole_ring_centre_error_m": 7.713971450164731e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0003653329050484589,
+              -0.01736368648766654,
+              -0.06542212641809869
+            ],
+            [
+              0.0979947999526147,
+              0.01736368648766654,
+              0.0009728986938468228
+            ]
+          ],
+          "source_surface_sha256": "42ee00b7d41361b52870e610667d9e7f553392d605e4046f7fcfde1acecbdc8d"
+        },
+        {
+          "node_id": 31,
+          "declared_source_leaf_blade_length_m": 0.11322388607808218,
+          "declared_source_petiole_length_m": 0.020134024578649594,
+          "basal_petiole_ring_centre_error_m": 6.038283940574335e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00014815332005616177,
+              -0.018191238254753564,
+              -0.04436589091526633
+            ],
+            [
+              0.12678425635494467,
+              0.018191238254753564,
+              0.0010286158630685885
+            ]
+          ],
+          "source_surface_sha256": "f64f61b0f13c57b1e3fddfdcaf9de6078c894bfce93e18b441b8bc22df2d194a"
+        },
+        {
+          "node_id": 32,
+          "declared_source_leaf_blade_length_m": 0.10242453052352249,
+          "declared_source_petiole_length_m": 0.012709808238966686,
+          "basal_petiole_ring_centre_error_m": 9.635557555894705e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00019106395073002864,
+              -0.01539918185943164,
+              -0.007701531156451746
+            ],
+            [
+              0.11557251436378733,
+              0.01539918185943164,
+              0.005018390611466146
+            ]
+          ],
+          "source_surface_sha256": "13984a29bc876a71adc4b03745e5e97b65f1a318a3522267f5ab815007d727f1"
+        },
+        {
+          "node_id": 33,
+          "declared_source_leaf_blade_length_m": 0.11166453362702931,
+          "declared_source_petiole_length_m": 0.01310145881876215,
+          "basal_petiole_ring_centre_error_m": 9.641081282116981e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00017807771989975982,
+              -0.018250627844352867,
+              -0.05116692267018531
+            ],
+            [
+              0.11493899243115853,
+              0.018250627844352867,
+              0.0010238595243856957
+            ]
+          ],
+          "source_surface_sha256": "94112a7d63f8dcfd3326a5659987f2fc1fa8eae8c50a3f91fbdde4e7944bc528"
+        },
+        {
+          "node_id": 34,
+          "declared_source_leaf_blade_length_m": 0.08111520949716315,
+          "declared_source_petiole_length_m": 0.010043148096315997,
+          "basal_petiole_ring_centre_error_m": 6.062953294052186e-20,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -1.7506410403579154e-05,
+              -0.012313229118954981,
+              -0.02467710290454627
+            ],
+            [
+              0.088521179642471,
+              0.012313229118954981,
+              0.0010390830215121318
+            ]
+          ],
+          "source_surface_sha256": "5136d7e00784b380759c2e8fb91014f66dac692d21fdc1f012797114464ae70f"
+        },
+        {
+          "node_id": 35,
+          "declared_source_leaf_blade_length_m": 0.10281473220269498,
+          "declared_source_petiole_length_m": 0.01904053645343048,
+          "basal_petiole_ring_centre_error_m": 9.6156182582182e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00023177213960436078,
+              -0.014929339867223886,
+              -0.05038819411181692
+            ],
+            [
+              0.11200025777861977,
+              0.014929339867223886,
+              0.0010130556131344504
+            ]
+          ],
+          "source_surface_sha256": "b4997c2dbdda58d0eec2d617b52795cdacf9d41b6cdc167cc81ddafd59971f83"
+        },
+        {
+          "node_id": 36,
+          "declared_source_leaf_blade_length_m": 0.1106467941907503,
+          "declared_source_petiole_length_m": 0.012487790961862918,
+          "basal_petiole_ring_centre_error_m": 7.713245959031152e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00036615160904146396,
+              -0.016636893505484165,
+              -0.07146353754243918
+            ],
+            [
+              0.10167649669660454,
+              0.016636893505484165,
+              0.0009725908693774311
+            ]
+          ],
+          "source_surface_sha256": "3259ba74b90fb0fb182fab3afd38e3ad4d2f0f74cbd4cb4ffd1659ff34454e41"
+        },
+        {
+          "node_id": 38,
+          "declared_source_leaf_blade_length_m": 0.11044095259126446,
+          "declared_source_petiole_length_m": 0.01850330614484571,
+          "basal_petiole_ring_centre_error_m": 7.675560160142567e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0004060970294523561,
+              -0.01635818481189194,
+              -0.0736942259944022
+            ],
+            [
+              0.10715648777894973,
+              0.01635818481189194,
+              0.0009566008585977608
+            ]
+          ],
+          "source_surface_sha256": "bd63a8d0a47e06dadbcb029f8884766bc4b95621892218e6444e332a4718dba0"
+        },
+        {
+          "node_id": 39,
+          "declared_source_leaf_blade_length_m": 0.0863575219671264,
+          "declared_source_petiole_length_m": 0.017013339324598323,
+          "basal_petiole_ring_centre_error_m": 9.675422233500105e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -4.077333028878051e-05,
+              -0.012660590462868467,
+              -0.02560812073869492
+            ],
+            [
+              0.10089419376474082,
+              0.012660590462868467,
+              0.0010384303229091312
+            ]
+          ],
+          "source_surface_sha256": "82fc553d0c07c5c2070fc9472e88032a23c6e91cca85ab8387db9f659ce26d4d"
+        },
+        {
+          "node_id": 40,
+          "declared_source_leaf_blade_length_m": 0.08409220299625196,
+          "declared_source_petiole_length_m": 0.010077392749907764,
+          "basal_petiole_ring_centre_error_m": 9.653941708322706e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00014320686277713912,
+              -0.012770544154287179,
+              -0.039252919002468876
+            ],
+            [
+              0.08655799052851534,
+              0.012770544154287179,
+              0.0010293161780782084
+            ]
+          ],
+          "source_surface_sha256": "67dd4ce85586b2b9d07f38ff4836e6f43417e14e23a6849f4e9a4195528893c1"
+        },
+        {
+          "node_id": 41,
+          "declared_source_leaf_blade_length_m": 0.11901246057020143,
+          "declared_source_petiole_length_m": 0.013984829074583312,
+          "basal_petiole_ring_centre_error_m": 6.020370021473026e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00019372228678552007,
+              -0.020072863143111238,
+              -0.0553347167134203
+            ],
+            [
+              0.12214712726231274,
+              0.020072863143111238,
+              0.0010210150222218029
+            ]
+          ],
+          "source_surface_sha256": "01abc98ac713fedf1c1042ba72ca47bedc1a16fc5818275e06c1ce5e0a8957d7"
+        },
+        {
+          "node_id": 42,
+          "declared_source_leaf_blade_length_m": 0.12696041426708674,
+          "declared_source_petiole_length_m": 0.019186219898519014,
+          "basal_petiole_ring_centre_error_m": 7.632587438619888e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.000446616407655176,
+              -0.019491003135862342,
+              -0.08835497269541709
+            ],
+            [
+              0.11795889469204585,
+              0.019491003135862342,
+              0.0009383676168822036
+            ]
+          ],
+          "source_surface_sha256": "65d64c56f6077eda6f9cb6906b49dd22adaa98f87adaac1db474145a2d0d0bd5"
+        },
+        {
+          "node_id": 43,
+          "declared_source_leaf_blade_length_m": 0.1130696048748632,
+          "declared_source_petiole_length_m": 0.016230782504088326,
+          "basal_petiole_ring_centre_error_m": 9.438144683537805e-20,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0004479035398235354,
+              -0.016516403670385704,
+              -0.08018361471982174
+            ],
+            [
+              0.10290597611923416,
+              0.016516403670385704,
+              0.0009377539224197075
+            ]
+          ],
+          "source_surface_sha256": "058791ffcdd8cb4c80e291b788669b2cd474916d25ec7637a71c5bbd761f533b"
+        },
+        {
+          "node_id": 44,
+          "declared_source_leaf_blade_length_m": 0.0932785235920905,
+          "declared_source_petiole_length_m": 0.015661070297446036,
+          "basal_petiole_ring_centre_error_m": 9.636458921388342e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00018900776286362992,
+              -0.013616844237267936,
+              -0.0430675298514967
+            ],
+            [
+              0.10103796817025561,
+              0.013616844237267936,
+              0.0010218982657668454
+            ]
+          ],
+          "source_surface_sha256": "ef20d6659a143bc60dc0c05be741516184829752b9b6a3f33857f3d31374719d"
+        },
+        {
+          "node_id": 45,
+          "declared_source_leaf_blade_length_m": 0.11935574171367441,
+          "declared_source_petiole_length_m": 0.016547700675633208,
+          "basal_petiole_ring_centre_error_m": 9.64221798971104e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00017528211847876458,
+              -0.01814301719791281,
+              -0.051521180114984994
+            ],
+            [
+              0.12690458184736933,
+              0.01814301719791281,
+              0.001024341827195198
+            ]
+          ],
+          "source_surface_sha256": "0f9706139989291d6895c0c6975c95b602470e9469ac18dd0dec5f538a88992f"
+        },
+        {
+          "node_id": 46,
+          "declared_source_leaf_blade_length_m": 0.09723928783093684,
+          "declared_source_petiole_length_m": 0.013485857357142708,
+          "basal_petiole_ring_centre_error_m": 6.003373350058519e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00022847917079700118,
+              -0.014929595674345226,
+              -0.002279750526914334
+            ],
+            [
+              0.11135218908330191,
+              0.014929595674345226,
+              0.007385314521146274
+            ]
+          ],
+          "source_surface_sha256": "1c8e92c04d5a0f45a6ad2162f5f9753b9ee5ef4fe1223b31cbeab1ec529cb143"
+        },
+        {
+          "node_id": 47,
+          "declared_source_leaf_blade_length_m": 0.12459941339270927,
+          "declared_source_petiole_length_m": 0.018255704538751107,
+          "basal_petiole_ring_centre_error_m": 5.921353445391479e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0003486461516481859,
+              -0.01994219540343534,
+              -0.07486233788632558
+            ],
+            [
+              0.12305657960001457,
+              0.01994219540343534,
+              0.0009790024826020157
+            ]
+          ],
+          "source_surface_sha256": "ce2fecd2d3cc0c397fe746d75f2d3c14e74ca71d59ce95fefef8eb69c0249b97"
+        },
+        {
+          "node_id": 48,
+          "declared_source_leaf_blade_length_m": 0.122388532701598,
+          "declared_source_petiole_length_m": 0.01654420556602962,
+          "basal_petiole_ring_centre_error_m": 9.653072441528196e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00014583329928747336,
+              -0.01919911587127416,
+              -0.01067667888526044
+            ],
+            [
+              0.13934903467416873,
+              0.01919911587127416,
+              0.005219114838981156
+            ]
+          ],
+          "source_surface_sha256": "572e44546eae2cc89b4b6e13837477b98ba7ff5ee0446ffd0b6dbd3f76b66be4"
+        },
+        {
+          "node_id": 49,
+          "declared_source_leaf_blade_length_m": 0.07879040046992612,
+          "declared_source_petiole_length_m": 0.012101035262100643,
+          "basal_petiole_ring_centre_error_m": 9.556675421637796e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0003221250424784799,
+              -0.012546846738240035,
+              -0.0009880462828269925
+            ],
+            [
+              0.09126203082845791,
+              0.012546846738240035,
+              0.010551014032804224
+            ]
+          ],
+          "source_surface_sha256": "e56b2f0f69db89ea6910a31e632e250607b862c27e0706ba16b2eed3db3c715b"
+        },
+        {
+          "node_id": 50,
+          "declared_source_leaf_blade_length_m": 0.11557293832599161,
+          "declared_source_petiole_length_m": 0.01791307762812266,
+          "basal_petiole_ring_centre_error_m": 9.48336645119994e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0004052938434292634,
+              -0.017558066339447818,
+              -0.07667089811299072
+            ],
+            [
+              0.11066936597923298,
+              0.017558066339447818,
+              0.0009569414300145731
+            ]
+          ],
+          "source_surface_sha256": "9cbd8ddf75e488790ce52af6cac9a2837e994941d104a5816e4a33ce03a877da"
+        },
+        {
+          "node_id": 51,
+          "declared_source_leaf_blade_length_m": 0.10829057138089201,
+          "declared_source_petiole_length_m": 0.014977652444592426,
+          "basal_petiole_ring_centre_error_m": 9.588532464503099e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00027725661195439225,
+              -0.017423435475034832,
+              -0.0010015631638232167
+            ],
+            [
+              0.12388212431158074,
+              0.017423435475034832,
+              0.012697722729104034
+            ]
+          ],
+          "source_surface_sha256": "cab749a9880fb5f7145ed477e2e9a224ec9466e035921e63e5c0143d6d673072"
+        },
+        {
+          "node_id": 52,
+          "declared_source_leaf_blade_length_m": 0.12450595667109338,
+          "declared_source_petiole_length_m": 0.01840223582172297,
+          "basal_petiole_ring_centre_error_m": 7.575578246417655e-20,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0004942441229626698,
+              -0.020536187883568844,
+              -0.09266690729245475
+            ],
+            [
+              0.11040875871504066,
+              0.020536187883568844,
+              0.0009141787281034609
+            ]
+          ],
+          "source_surface_sha256": "37fa01466742ef558d5a21544c4b6fd91bacf306489a20107ecfcaee42fa62b3"
+        },
+        {
+          "node_id": 53,
+          "declared_source_leaf_blade_length_m": 0.08142105655225912,
+          "declared_source_petiole_length_m": 0.015762643798834797,
+          "basal_petiole_ring_centre_error_m": 1.3272556212621878e-19,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00012837469140711705,
+              -0.012518708466120888,
+              -0.03281026826693867
+            ],
+            [
+              0.09229297896313295,
+              0.012518708466120888,
+              0.0010312710306248926
+            ]
+          ],
+          "source_surface_sha256": "aa0444b9387a123fa9bac3005d66d36f09971e1047ac786e5c2314ce7f1c33b9"
+        },
+        {
+          "node_id": 54,
+          "declared_source_leaf_blade_length_m": 0.08114419456386826,
+          "declared_source_petiole_length_m": 0.021157362523223075,
+          "basal_petiole_ring_centre_error_m": 6.019890168396301e-20,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00019479230409826344,
+              -0.01279756734031214,
+              -0.001020811421499627
+            ],
+            [
+              0.10279661564942891,
+              0.01279756734031214,
+              0.008075162337390621
+            ]
+          ],
+          "source_surface_sha256": "31e30ad5b8422386da2a54f970d2773de43b9b29bd266d31ed24de0d742a3d59"
+        },
+        {
+          "node_id": 55,
+          "declared_source_leaf_blade_length_m": 0.12257032890772429,
+          "declared_source_petiole_length_m": 0.0201773579674565,
+          "basal_petiole_ring_centre_error_m": 9.677263268882884e-20,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -6.286439952604662e-06,
+              -0.019621736048801026,
+              -0.026956412967888768
+            ],
+            [
+              0.14110481582751036,
+              0.019621736048801026,
+              0.0010392114706221842
+            ]
+          ],
+          "source_surface_sha256": "a1768c45e9050dbe7093584d61eabd11d9c8126401e30d9d758a63fdb37412c4"
+        },
+        {
+          "node_id": 56,
+          "declared_source_leaf_blade_length_m": 0.11117218283754704,
+          "declared_source_petiole_length_m": 0.015484242554029515,
+          "basal_petiole_ring_centre_error_m": 7.681655840543398e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0003999497858381082,
+              -0.01610301163262905,
+              -0.07397990119200762
+            ],
+            [
+              0.10419762161970385,
+              0.01610301163262905,
+              0.0009591872438726713
+            ]
+          ],
+          "source_surface_sha256": "609c54a1cb1efffd884b2fdb96d8a6b2db8f840272c580a195d6cd5facb4a1ec"
+        },
+        {
+          "node_id": 57,
+          "declared_source_leaf_blade_length_m": 0.0947186121943081,
+          "declared_source_petiole_length_m": 0.013927641156857802,
+          "basal_petiole_ring_centre_error_m": 9.571018794697443e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00030282217945957937,
+              -0.014936808615515995,
+              -0.05551728551860233
+            ],
+            [
+              0.09453918749699798,
+              0.014936808615515995,
+              0.0009941321479699518
+            ]
+          ],
+          "source_surface_sha256": "2ce0f9e5fae79a410b38b7d8a4562706e38b18352ccfadab2ffe5bd3d9cf94fd"
+        },
+        {
+          "node_id": 58,
+          "declared_source_leaf_blade_length_m": 0.1165994390842633,
+          "declared_source_petiole_length_m": 0.01229331953710453,
+          "basal_petiole_ring_centre_error_m": 9.606022472918152e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00024889958785729476,
+              -0.02004916463049618,
+              -0.062119458889081935
+            ],
+            [
+              0.11422942799388475,
+              0.02004916463049618,
+              0.0010089841401947155
+            ]
+          ],
+          "source_surface_sha256": "8dd7719849b7bb2ce0031e587462598b331ddb019d1ea3216b557e97685ce4ad"
+        },
+        {
+          "node_id": 59,
+          "declared_source_leaf_blade_length_m": 0.11436797080849212,
+          "declared_source_petiole_length_m": 0.019839885724103404,
+          "basal_petiole_ring_centre_error_m": 9.653111138243311e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00014571740616939983,
+              -0.018075713795768923,
+              -0.007444269669970411
+            ],
+            [
+              0.13473831483752902,
+              0.018075713795768923,
+              0.006314497500756372
+            ]
+          ],
+          "source_surface_sha256": "4de67563edc99497c42ba7084b67f201f4bebfb784a2f8e20a68a9fb836072a2"
+        },
+        {
+          "node_id": 60,
+          "declared_source_leaf_blade_length_m": 0.09001784211663068,
+          "declared_source_petiole_length_m": 0.014413240037278735,
+          "basal_petiole_ring_centre_error_m": 9.676036681570183e-20,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -3.3480441952261664e-05,
+              -0.013196301439076411,
+              -0.02741496701282199
+            ],
+            [
+              0.10156867408598065,
+              0.013196301439076411,
+              0.0010386910320238072
+            ]
+          ],
+          "source_surface_sha256": "a8f87d574296de19260e1b14e88229b0e5265d3e950c06bffb333edda61cc9b8"
+        },
+        {
+          "node_id": 61,
+          "declared_source_leaf_blade_length_m": 0.12024370655417793,
+          "declared_source_petiole_length_m": 0.014853672701786835,
+          "basal_petiole_ring_centre_error_m": 9.66555048444962e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0001017053772180373,
+              -0.01838308734002556,
+              -0.04388254345105171
+            ],
+            [
+              0.12886448426137814,
+              0.01838308734002556,
+              0.0010342417590896904
+            ]
+          ],
+          "source_surface_sha256": "a28b860550f4c152a8602ca42fbeb0207a85c92e7fb6f02b507788d3832ed51b"
+        },
+        {
+          "node_id": 62,
+          "declared_source_leaf_blade_length_m": 0.11401106196183375,
+          "declared_source_petiole_length_m": 0.015694642020069222,
+          "basal_petiole_ring_centre_error_m": 9.59119316091364e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00027314569084066953,
+              -0.01943808063421639,
+              -0.06128975635134226
+            ],
+            [
+              0.11554981617120844,
+              0.01943808063421639,
+              0.0010026920921076287
+            ]
+          ],
+          "source_surface_sha256": "059a21d3f24958301bcc7f1ac24f9f8fdc039f060519b12dc30e665f3936e2d8"
+        },
+        {
+          "node_id": 64,
+          "declared_source_leaf_blade_length_m": 0.12346478544808653,
+          "declared_source_petiole_length_m": 0.011655431335361866,
+          "basal_petiole_ring_centre_error_m": 9.599615528965224e-20,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0002596716549170177,
+              -0.020583483700125037,
+              -0.06744960909523628
+            ],
+            [
+              0.11846123412045212,
+              0.020583483700125037,
+              0.0010062656864032768
+            ]
+          ],
+          "source_surface_sha256": "7373fa7c4d9c3c116daf885cff3da6b67edb1cb3110f668d6ff119e010f466a1"
+        },
+        {
+          "node_id": 65,
+          "declared_source_leaf_blade_length_m": 0.10266881300389583,
+          "declared_source_petiole_length_m": 0.02167369030153605,
+          "basal_petiole_ring_centre_error_m": 9.676623539110604e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -2.4568366843370025e-05,
+              -0.01605846849075907,
+              -0.020109676710467553
+            ],
+            [
+              0.12345498489260215,
+              0.01605846849075907,
+              0.0011486786081356417
+            ]
+          ],
+          "source_surface_sha256": "ae21a5da42639ec60d5a6ff5637d9a0c339607a42b11673ed93d5fc7e4db2ee9"
+        },
+        {
+          "node_id": 66,
+          "declared_source_leaf_blade_length_m": 0.11019466997041917,
+          "declared_source_petiole_length_m": 0.013098102827442991,
+          "basal_petiole_ring_centre_error_m": 7.661594700766985e-20,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00041978136580733574,
+              -0.018995876452752098,
+              -0.07638174395902092
+            ],
+            [
+              0.09824795818196987,
+              0.018995876452752098,
+              0.0009506753414919984
+            ]
+          ],
+          "source_surface_sha256": "e7ebec20935fb74bf38543ecdbd91dfdba501d268977308246da878e10d033b6"
+        },
+        {
+          "node_id": 67,
+          "declared_source_leaf_blade_length_m": 0.11954041633282611,
+          "declared_source_petiole_length_m": 0.013541133615131274,
+          "basal_petiole_ring_centre_error_m": 9.602036910109923e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00025565731692932974,
+              -0.01868056795421497,
+              -0.001007293073688336
+            ],
+            [
+              0.13388864522543428,
+              0.01868056795421497,
+              0.01067016200042855
+            ]
+          ],
+          "source_surface_sha256": "a5de80682ad9bc3f544d347f39760a58fd26993dc9e758b89856a2bfd3428779"
+        },
+        {
+          "node_id": 68,
+          "declared_source_leaf_blade_length_m": 0.11523760634727181,
+          "declared_source_petiole_length_m": 0.012060849058283297,
+          "basal_petiole_ring_centre_error_m": 9.603726102244328e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0002528166410154176,
+              -0.017125407803526813,
+              -0.06211285139131276
+            ],
+            [
+              0.11240895197952698,
+              0.017125407803526813,
+              0.0010080097946080094
+            ]
+          ],
+          "source_surface_sha256": "5b430e76a21ddf986090046e7a73753ff83b7c24cb212808ce036762cf2af95d"
+        },
+        {
+          "node_id": 69,
+          "declared_source_leaf_blade_length_m": 0.10498870817181946,
+          "declared_source_petiole_length_m": 0.013602977300079921,
+          "basal_petiole_ring_centre_error_m": 9.66225119887608e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00011505500276445341,
+              -0.01570016734036425,
+              -0.041194171986728104
+            ],
+            [
+              0.11222028610182155,
+              0.01570016734036425,
+              0.0010328418786720802
+            ]
+          ],
+          "source_surface_sha256": "3fd306f62daf2e5d88abbaa90c8a883304d1fb33f18bc17f8d794bea8919f42b"
+        },
+        {
+          "node_id": 70,
+          "declared_source_leaf_blade_length_m": 0.11313123642742964,
+          "declared_source_petiole_length_m": 0.020851463913922973,
+          "basal_petiole_ring_centre_error_m": 9.650870252225734e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0001522804756138705,
+              -0.01873064451530711,
+              -0.04461771243579424
+            ],
+            [
+              0.1273542199135162,
+              0.01873064451530711,
+              0.001028012965262021
+            ]
+          ],
+          "source_surface_sha256": "4c3f520aa728d8e31d061bf2988f60cb7b47cb124703ed3c9bde82a0e5476046"
+        },
+        {
+          "node_id": 71,
+          "declared_source_leaf_blade_length_m": 0.09381182483169877,
+          "declared_source_petiole_length_m": 0.020759116815851544,
+          "basal_petiole_ring_centre_error_m": 9.633429268324725e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00019583036817808185,
+              -0.01387154610847244,
+              -0.0010206127898959708
+            ],
+            [
+              0.1151573375534068,
+              0.01387154610847244,
+              0.00877934615086181
+            ]
+          ],
+          "source_surface_sha256": "a0f4ad29cda007dcb9eda886b739059439e6abdcbfe8e5aeaa3c5e13c7338e43"
+        },
+        {
+          "node_id": 72,
+          "declared_source_leaf_blade_length_m": 0.08267052323641258,
+          "declared_source_petiole_length_m": 0.020143873983242272,
+          "basal_petiole_ring_centre_error_m": 9.379090274621005e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0004969745726376042,
+              -0.012731792630079184,
+              -0.06562725970677862
+            ],
+            [
+              0.08035156301949146,
+              0.012731792630079184,
+              0.0009126972521880796
+            ]
+          ],
+          "source_surface_sha256": "d6be77ac67dc7c38605967b05cf30b097aa97788f33a0bf2159c264d9e53d1cc"
+        },
+        {
+          "node_id": 73,
+          "declared_source_leaf_blade_length_m": 0.11682980410858612,
+          "declared_source_petiole_length_m": 0.014849306036778975,
+          "basal_petiole_ring_centre_error_m": 9.605613457982848e-20,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00024960204623362405,
+              -0.017415736783303194,
+              -0.060353425314777456
+            ],
+            [
+              0.11827803521126165,
+              0.017415736783303194,
+              0.0010088105959574318
+            ]
+          ],
+          "source_surface_sha256": "e9912186750be841bbab16c32621b3b715802079521ad8e26ca14dd95d1641c1"
+        },
+        {
+          "node_id": 74,
+          "declared_source_leaf_blade_length_m": 0.08972589046750817,
+          "declared_source_petiole_length_m": 0.012537932357999168,
+          "basal_petiole_ring_centre_error_m": 5.997458802452737e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00023934238168125754,
+              -0.013631719749519176,
+              -0.047928826059034285
+            ],
+            [
+              0.09139372695939385,
+              0.013631719749519176,
+              0.0010112938367908427
+            ]
+          ],
+          "source_surface_sha256": "b2963695be1bd316e4a6ebe18c2d8ebc50ec190e384b56af8a2cf94f6680f276"
+        },
+        {
+          "node_id": 76,
+          "declared_source_leaf_blade_length_m": 0.12288278448532061,
+          "declared_source_petiole_length_m": 0.010039464498993789,
+          "basal_petiole_ring_centre_error_m": 9.640389816105584e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00017975640122782586,
+              -0.01872185540983037,
+              -0.0158024055910699
+            ],
+            [
+              0.13288713974043365,
+              0.01872185540983037,
+              0.0031375854379434936
+            ]
+          ],
+          "source_surface_sha256": "9feb7f9c6552a6bd0da7aab681758f409b2ac13e5bc328e4f94322ea83c222d3"
+        },
+        {
+          "node_id": 77,
+          "declared_source_leaf_blade_length_m": 0.09280839890713047,
+          "declared_source_petiole_length_m": 0.022002458570662874,
+          "basal_petiole_ring_centre_error_m": 9.508224891108141e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00037942771128151806,
+              -0.01384090683128196,
+              -0.060890354863455357
+            ],
+            [
+              0.09845054164784217,
+              0.01384090683128196,
+              0.0009674888174607858
+            ]
+          ],
+          "source_surface_sha256": "03fea0175680cf99581451d66ca2b38b4943de61007013ee563a48b7fa4b7c4a"
+        },
+        {
+          "node_id": 78,
+          "declared_source_leaf_blade_length_m": 0.09428684816193461,
+          "declared_source_petiole_length_m": 0.01088169240542667,
+          "basal_petiole_ring_centre_error_m": 9.661754813007527e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00011693021179303573,
+              -0.014384145957306393,
+              -0.01719869761012632
+            ],
+            [
+              0.10449639385603575,
+              0.014384145957306393,
+              0.0015483796302382482
+            ]
+          ],
+          "source_surface_sha256": "29878f6aa93a2d5550b45b87db5cd03fc2a56b3955a329bdcd3c150dcdfae090"
+        },
+        {
+          "node_id": 79,
+          "declared_source_leaf_blade_length_m": 0.12425713565824184,
+          "declared_source_petiole_length_m": 0.015782461190227328,
+          "basal_petiole_ring_centre_error_m": 1.1265972147231195e-19,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0004289154175555892,
+              -0.018569378749689464,
+              -0.08510445445396331
+            ],
+            [
+              0.11276222668359798,
+              0.018569378749689464,
+              0.000946589438237674
+            ]
+          ],
+          "source_surface_sha256": "438313e259d65533ede03eeabe577673dda11b021f9ce2171171f3eb4604df05"
+        },
+        {
+          "node_id": 80,
+          "declared_source_leaf_blade_length_m": 0.09950469899957418,
+          "declared_source_petiole_length_m": 0.016620818683407666,
+          "basal_petiole_ring_centre_error_m": 9.655564031548538e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00013816900911207844,
+              -0.01665843149310992,
+              -0.009454952840610428
+            ],
+            [
+              0.11641084432867937,
+              0.01665843149310992,
+              0.004239261296287081
+            ]
+          ],
+          "source_surface_sha256": "4e898e682c1650c93503fd41c240be11e92b67dd0db2cee5d66db9f5f95dc2cf"
+        },
+        {
+          "node_id": 81,
+          "declared_source_leaf_blade_length_m": 0.10135531294764165,
+          "declared_source_petiole_length_m": 0.02173226918577758,
+          "basal_petiole_ring_centre_error_m": 6.034817519523801e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0001580285117513044,
+              -0.01703856304980401,
+              -0.0039734542385945724
+            ],
+            [
+              0.12365811997364226,
+              0.01703856304980401,
+              0.007281094089531922
+            ]
+          ],
+          "source_surface_sha256": "37ec2f2c92de66fe24398304f4a00bf9691a3094d2e8e9c8e6fc5cc985e4d4db"
+        },
+        {
+          "node_id": 82,
+          "declared_source_leaf_blade_length_m": 0.08005990178497448,
+          "declared_source_petiole_length_m": 0.016381830742083037,
+          "basal_petiole_ring_centre_error_m": 9.633955988864436e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00019466200657564412,
+              -0.011864432707158446,
+              -0.002422619036443613
+            ],
+            [
+              0.09692411612678088,
+              0.011864432707158446,
+              0.00605886470716413
+            ]
+          ],
+          "source_surface_sha256": "c8cb4656f3673e837db6d77d899d7eb10be4b8c5db53fdb8d68a5730e20326bc"
+        },
+        {
+          "node_id": 83,
+          "declared_source_leaf_blade_length_m": 0.07839133894026706,
+          "declared_source_petiole_length_m": 0.013505439209921834,
+          "basal_petiole_ring_centre_error_m": 9.606016096184034e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00024891055565296534,
+              -0.0115126569463015,
+              -0.001008981434558898
+            ],
+            [
+              0.09241305214412146,
+              0.0115126569463015,
+              0.00727459979190523
+            ]
+          ],
+          "source_surface_sha256": "0373334d16ed9581253b19a2c21080ebb6a807d8c728183e1e0286cd2c1cbbd8"
+        },
+        {
+          "node_id": 84,
+          "declared_source_leaf_blade_length_m": 0.09031738853837665,
+          "declared_source_petiole_length_m": 0.011149734803176414,
+          "basal_petiole_ring_centre_error_m": 6.046222733529888e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00012250898418617596,
+              -0.015163449451494102,
+              -0.038775045985672246
+            ],
+            [
+              0.09472488940665953,
+              0.015163449451494102,
+              0.0010319842773965462
+            ]
+          ],
+          "source_surface_sha256": "3de13b49d111acbab90227489f40fd50d32db7e64dd4583b4ca437d9b654e5f4"
+        },
+        {
+          "node_id": 85,
+          "declared_source_leaf_blade_length_m": 0.10626109737189827,
+          "declared_source_petiole_length_m": 0.018686560399950675,
+          "basal_petiole_ring_centre_error_m": 9.643501516632145e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00017206921725481013,
+              -0.01591075684231795,
+              -0.004412152512857334
+            ],
+            [
+              0.12555514718554953,
+              0.01591075684231795,
+              0.007088045045433661
+            ]
+          ],
+          "source_surface_sha256": "1218e9f70fca509da5c671d79b2ca0c4b9cb934e9941831c8c1407ee2e329d34"
+        },
+        {
+          "node_id": 86,
+          "declared_source_leaf_blade_length_m": 0.10386120521456509,
+          "declared_source_petiole_length_m": 0.010085913511012913,
+          "basal_petiole_ring_centre_error_m": 9.608091571648306e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.000245313331060644,
+              -0.015663643829733568,
+              -0.00596351479118645
+            ],
+            [
+              0.11451010504621176,
+              0.015663643829733568,
+              0.0058835640501688925
+            ]
+          ],
+          "source_surface_sha256": "3eb0da20152150ce78a175690f6c48e003086d8de58a603dbc778a0ae02cf0b9"
+        },
+        {
+          "node_id": 87,
+          "declared_source_leaf_blade_length_m": 0.1263648827370918,
+          "declared_source_petiole_length_m": 0.018025947905615257,
+          "basal_petiole_ring_centre_error_m": 9.424507952653385e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00045982155547098346,
+              -0.01943927983808214,
+              -0.0897134018301054
+            ],
+            [
+              0.1147181555116299,
+              0.01943927983808214,
+              0.0009319678841699672
+            ]
+          ],
+          "source_surface_sha256": "c59dba4818374182f7e19353c5417afb406f4bcf8693db4b11e1fe5fc26f5f2d"
+        },
+        {
+          "node_id": 89,
+          "declared_source_leaf_blade_length_m": 0.07629239572920146,
+          "declared_source_petiole_length_m": 0.019731762882512334,
+          "basal_petiole_ring_centre_error_m": 6.059237282105071e-20,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -5.983833030507596e-05,
+              -0.012167357382025616,
+              -0.012790005367250099
+            ],
+            [
+              0.09571526764358665,
+              0.012167357382025616,
+              0.0014934966146919048
+            ]
+          ],
+          "source_surface_sha256": "ff077c11c96d9d16491185f3254660d8e1397be14f4f418e4852b024fcb78c00"
+        },
+        {
+          "node_id": 90,
+          "declared_source_leaf_blade_length_m": 0.11567038950522313,
+          "declared_source_petiole_length_m": 0.021643079702166772,
+          "basal_petiole_ring_centre_error_m": 9.645229307633133e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00016764424539127912,
+              -0.018419310927260863,
+              -0.003458195008964094
+            ],
+            [
+              0.1380055626686352,
+              0.018419310927260863,
+              0.008451098197369118
+            ]
+          ],
+          "source_surface_sha256": "c06d6c6757a8016059473abf29545529bf62173c2a809ab79f1f15b68dc27518"
+        },
+        {
+          "node_id": 91,
+          "declared_source_leaf_blade_length_m": 0.1043157732063535,
+          "declared_source_petiole_length_m": 0.020209136017250197,
+          "basal_petiole_ring_centre_error_m": 9.656379925037665e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.000135563332645841,
+              -0.017874693094172795,
+              -0.03979751225664163
+            ],
+            [
+              0.11893555112908835,
+              0.017874693094172795,
+              0.0010303507086628092
+            ]
+          ],
+          "source_surface_sha256": "64cc49ae053a4f7cb84cb5dfdc9c412f4baf493a5556e07a9acd75eb876eac3a"
+        },
+        {
+          "node_id": 92,
+          "declared_source_leaf_blade_length_m": 0.10407305587495008,
+          "declared_source_petiole_length_m": 0.01226316600672486,
+          "basal_petiole_ring_centre_error_m": 9.583580238452514e-20,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00028473816482726965,
+              -0.016846329091495284,
+              -0.0009994619439932663
+            ],
+            [
+              0.11701808333643858,
+              0.016846329091495284,
+              0.010548915138218555
+            ]
+          ],
+          "source_surface_sha256": "fcb78f64eb199fdb89bff9662de024e71829b23303f025b44ef0ceb627808b8b"
+        },
+        {
+          "node_id": 93,
+          "declared_source_leaf_blade_length_m": 0.10716997632363671,
+          "declared_source_petiole_length_m": 0.021342776173730333,
+          "basal_petiole_ring_centre_error_m": 7.561933096652935e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0005048061120597367,
+              -0.016925376241868375,
+              -0.08269562613982856
+            ],
+            [
+              0.09980085807757089,
+              0.016925376241868375,
+              0.0009083891177392718
+            ]
+          ],
+          "source_surface_sha256": "fe56587d6c16cb68ebcc77c8659212b8d997950ae315394feeafcd2b9fda36c5"
+        },
+        {
+          "node_id": 95,
+          "declared_source_leaf_blade_length_m": 0.11528535944164274,
+          "declared_source_petiole_length_m": 0.01243481772140937,
+          "basal_petiole_ring_centre_error_m": 9.657062656622475e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0001333431130629611,
+              -0.017172661007104694,
+              -0.04819661189106238
+            ],
+            [
+              0.11941299437879659,
+              0.017172661007104694,
+              0.001030640390339268
+            ]
+          ],
+          "source_surface_sha256": "945eda3bfae77509caeddb29088afb1991c49952feef2fb2af5aa684cec4d447"
+        },
+        {
+          "node_id": 96,
+          "declared_source_leaf_blade_length_m": 0.12285448678895594,
+          "declared_source_petiole_length_m": 0.019249317644378486,
+          "basal_petiole_ring_centre_error_m": 6.042742079459476e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00013436670190341326,
+              -0.018727001021802216,
+              -0.04625853448802662
+            ],
+            [
+              0.1354532351834116,
+              0.018727001021802216,
+              0.0010305074426803522
+            ]
+          ],
+          "source_surface_sha256": "951e1473cea40a545924ac38e11e5f0578e2dd1c19ed95a4b7df0af69fe04555"
+        },
+        {
+          "node_id": 97,
+          "declared_source_leaf_blade_length_m": 0.10873650317275153,
+          "declared_source_petiole_length_m": 0.015098081466844522,
+          "basal_petiole_ring_centre_error_m": 9.677060427329947e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -1.4778090558823325e-05,
+              -0.016164496608066552,
+              -0.026379656470441007
+            ],
+            [
+              0.1218700396362133,
+              0.016164496608066552,
+              0.001039125405347899
+            ]
+          ],
+          "source_surface_sha256": "dc2310018f863dda4737937db5aa0c29193d21a3565910faeee5cdf34dbacd88"
+        },
+        {
+          "node_id": 98,
+          "declared_source_leaf_blade_length_m": 0.08406300605276809,
+          "declared_source_petiole_length_m": 0.015071580648369364,
+          "basal_petiole_ring_centre_error_m": 9.452707471993757e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0004347306159596786,
+              -0.013760047772276952,
+              -0.06084509527124136
+            ],
+            [
+              0.0794747333105986,
+              0.013760047772276952,
+              0.0009439328850862855
+            ]
+          ],
+          "source_surface_sha256": "ff30e8383ac0d9676cb9bf4137f0718136cad1dfc2184e194b3ee1fcf0409016"
+        },
+        {
+          "node_id": 99,
+          "declared_source_leaf_blade_length_m": 0.10710192213319009,
+          "declared_source_petiole_length_m": 0.019655715143461584,
+          "basal_petiole_ring_centre_error_m": 9.675522683105204e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -3.9672984002357314e-05,
+              -0.01759605687976017,
+              -0.020031409964429092
+            ],
+            [
+              0.12595098749189185,
+              0.01759605687976017,
+              0.0012804575204886407
+            ]
+          ],
+          "source_surface_sha256": "f0ad25c1df7b42084492dfef15e6dcc0238dc7f3d4032c75448e145d14d85da1"
+        },
+        {
+          "node_id": 101,
+          "declared_source_leaf_blade_length_m": 0.08029749719588497,
+          "declared_source_petiole_length_m": 0.017057580315904486,
+          "basal_petiole_ring_centre_error_m": 9.627978087350834e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00020752201335058973,
+              -0.013317142199436978,
+              -0.038960151645614616
+            ],
+            [
+              0.0900937068457253,
+              0.013317142199436978,
+              0.001018299864467691
+            ]
+          ],
+          "source_surface_sha256": "07298758ca227fdec62b36f33cb5cc8409b35c5a82fd372024720d7f79c5c918"
+        },
+        {
+          "node_id": 102,
+          "declared_source_leaf_blade_length_m": 0.1032846443511977,
+          "declared_source_petiole_length_m": 0.01012782070796345,
+          "basal_petiole_ring_centre_error_m": 7.686509580620291e-20,
+          "vertices": 1277,
+          "faces": 1180,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0003949744641224535,
+              -0.01516743425097698,
+              -0.07170833619510836
+            ],
+            [
+              0.08931236171969566,
+              0.01516743425097698,
+              0.0009612466762965585
+            ]
+          ],
+          "source_surface_sha256": "fdc5f300fe5886ea87d1f76e58f73a8cf786cab9f599c4f74b55142e97d070b0"
+        },
+        {
+          "node_id": 103,
+          "declared_source_leaf_blade_length_m": 0.09540751219057458,
+          "declared_source_petiole_length_m": 0.01620049184400407,
+          "basal_petiole_ring_centre_error_m": 9.598488973703834e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.000261516959704579,
+              -0.015545532992945681,
+              -0.05097422462421827
+            ],
+            [
+              0.10035324447079952,
+              0.015545532992945681,
+              0.0010057876912086734
+            ]
+          ],
+          "source_surface_sha256": "6eaf555fd7a30d27781166a0310888b89f38ffeb39328ae11ff316f67f6d87aa"
+        },
+        {
+          "node_id": 104,
+          "declared_source_leaf_blade_length_m": 0.11625291707673518,
+          "declared_source_petiole_length_m": 0.010832680921865118,
+          "basal_petiole_ring_centre_error_m": 1.131759775410378e-19,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00037685436520422866,
+              -0.019244411016765408,
+              -0.07733811211145453
+            ],
+            [
+              0.1023584913647855,
+              0.019244411016765408,
+              0.0009684940822878155
+            ]
+          ],
+          "source_surface_sha256": "f47bb398c47e3be75e43cb4ac3cfc00e321498f1cf9d3fa21d189b006152f9f4"
+        },
+        {
+          "node_id": 105,
+          "declared_source_leaf_blade_length_m": 0.10464386281641991,
+          "declared_source_petiole_length_m": 0.016558068696522894,
+          "basal_petiole_ring_centre_error_m": 9.642294670648366e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00017509187561325765,
+              -0.017718138482175433,
+              -0.005625847039815857
+            ],
+            [
+              0.12175736322535607,
+              0.017718138482175433,
+              0.006476071759568671
+            ]
+          ],
+          "source_surface_sha256": "8145c8743db4297d6685da87dc12d8e35f156675d46783279ab137741a96f04d"
+        },
+        {
+          "node_id": 106,
+          "declared_source_leaf_blade_length_m": 0.08479879564090749,
+          "declared_source_petiole_length_m": 0.013383003681951972,
+          "basal_petiole_ring_centre_error_m": 9.662069588528662e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00011574464541258005,
+              -0.014490241469102142,
+              -0.012822560487172794
+            ],
+            [
+              0.0979720806110742,
+              0.014490241469102142,
+              0.001749947865358533
+            ]
+          ],
+          "source_surface_sha256": "57c5566f1558171a3fffc7b42e8fe7bb9f27404956717659e1701e8606c2a22f"
+        },
+        {
+          "node_id": 107,
+          "declared_source_leaf_blade_length_m": 0.12626672087472482,
+          "declared_source_petiole_length_m": 0.011453632852233723,
+          "basal_petiole_ring_centre_error_m": 9.649530327670285e-20,
+          "vertices": 1245,
+          "faces": 1152,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00015607026315865227,
+              -0.020915225244913186,
+              -0.056545447523455444
+            ],
+            [
+              0.12684835353303872,
+              0.020915225244913186,
+              0.001027444437893159
+            ]
+          ],
+          "source_surface_sha256": "5d2e2c617568af9fbbc0816390badb7bfc76f0978967253269e90d34772574f2"
+        },
+        {
+          "node_id": 108,
+          "declared_source_leaf_blade_length_m": 0.12145749377319714,
+          "declared_source_petiole_length_m": 0.012500646596424997,
+          "basal_petiole_ring_centre_error_m": 9.677287252599617e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -4.285870331657414e-06,
+              -0.018499528210032812,
+              -0.0345879840130869
+            ],
+            [
+              0.1304507096027898,
+              0.018499528210032812,
+              0.001039221646866298
+            ]
+          ],
+          "source_surface_sha256": "133a8b6b5f5cdab7940cd11d45a8fd74318e9f68200ad3a9e04a143af2d027d6"
+        },
+        {
+          "node_id": 109,
+          "declared_source_leaf_blade_length_m": 0.0914185271288244,
+          "declared_source_petiole_length_m": 0.017266513115590455,
+          "basal_petiole_ring_centre_error_m": 9.636501680143773e-20,
+          "vertices": 1181,
+          "faces": 1096,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.00018890964666808905,
+              -0.01537839951535996,
+              -0.04169497779730188
+            ],
+            [
+              0.10130607746238873,
+              0.01537839951535996,
+              0.0010219164082231667
+            ]
+          ],
+          "source_surface_sha256": "81ac828250b302dd8c95cd146fd674b0c0634d8d8ee5d3291d3add51ff193ce4"
+        },
+        {
+          "node_id": 110,
+          "declared_source_leaf_blade_length_m": 0.0820113302872777,
+          "declared_source_petiole_length_m": 0.013936053988237242,
+          "basal_petiole_ring_centre_error_m": 5.915062031780289e-20,
+          "vertices": 1149,
+          "faces": 1068,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -0.0003560530566795123,
+              -0.012634086705991877,
+              -0.053300293235724466
+            ],
+            [
+              0.08088880333561028,
+              0.012634086705991877,
+              0.0009763330481086749
+            ]
+          ],
+          "source_surface_sha256": "0fae87a6d56f9dc6a5ba1e865105629072c4aeba931774b9123222a94f5612bf"
+        },
+        {
+          "node_id": 111,
+          "declared_source_leaf_blade_length_m": 0.07732810212398608,
+          "declared_source_petiole_length_m": 0.016948323003274764,
+          "basal_petiole_ring_centre_error_m": 6.062585137010986e-20,
+          "vertices": 1213,
+          "faces": 1124,
+          "finite_geometry": true,
+          "bounds_m": [
+            [
+              -2.5121242311772866e-05,
+              -0.01289347210874282,
+              -0.02186589082617388
+            ],
+            [
+              0.09237133563606507,
+              0.01289347210874282,
+              0.0010389268131994252
+            ]
+          ],
+          "source_surface_sha256": "8cc989b4c33a4d6d006108fcb64ff72f3920d47ece5bf6f4f413bea8f1c4ab2d"
+        }
+      ]
+    }
+  ]
+}

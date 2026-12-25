@@ -1,0 +1,183 @@
+{
+  "scope": "Actual V3.1 supported parent-aware leaf native-action source preview using exact reviewed V3.3 staggered cohort kernel. Pure forecast only; no native V3.2/V3.3, visual or physical leaf detachment/area claim. V3.2 real crop must reverify unchanged leaf source before actual V3.3.",
+  "actual_native_v31_sha256": "1bcf2534e417d1e4ac2075964548362deed63402fd801a970e63cfb85b8d91eb",
+  "actual_native_author_sha256": "f3db85a35eed432a3cafd66c814d1d17f86523b0de605353dc1c795f77b42e8e",
+  "exact_existing_stagger_kernel_sha256": "2a981be16d3152f10e66856811af42697660e37772faec622b1137923c5fbe4b",
+  "actual_leaf_actor_count": 6128,
+  "actual_unchanged_outside_scale_rotation_source_knots": 281888,
+  "additional_sparse_dates": 179297,
+  "actual_proposed_changed_gate_curves": 5033,
+  "selected_source_dates": [
+    [
+      446,
+      4282.123485,
+      4282.123485,
+      5310,
+      5310
+    ],
+    [
+      451,
+      4559.322331,
+      4559.322331,
+      5352,
+      5352
+    ],
+    [
+      462,
+      99.505354,
+      4094.34197,
+      352,
+      5131
+    ],
+    [
+      474,
+      161.30645,
+      2975.805138,
+      845,
+      4073
+    ],
+    [
+      486,
+      179.524802,
+      1857.842218,
+      868,
+      2990
+    ],
+    [
+      498,
+      179.524802,
+      739.5935,
+      868,
+      1823
+    ],
+    [
+      510,
+      179.524802,
+      179.524802,
+      868,
+      868
+    ],
+    [
+      534,
+      179.524802,
+      179.524802,
+      868,
+      868
+    ],
+    [
+      558,
+      802.152352,
+      802.152352,
+      3953,
+      3953
+    ],
+    [
+      594,
+      5156.352883,
+      5156.352883,
+      6116,
+      6116
+    ],
+    [
+      666,
+      5699.929107,
+      5699.929107,
+      6117,
+      6117
+    ],
+    [
+      702,
+      5699.929107,
+      5699.929107,
+      6117,
+      6117
+    ],
+    [
+      714,
+      5699.929107,
+      5130.658831,
+      6117,
+      5751
+    ],
+    [
+      726,
+      5495.946197,
+      3996.13206,
+      6117,
+      4545
+    ],
+    [
+      738,
+      4353.992686,
+      2859.658728,
+      6105,
+      3328
+    ],
+    [
+      750,
+      2318.121114,
+      1722.982979,
+      6084,
+      2115
+    ],
+    [
+      762,
+      623.909205,
+      586.295215,
+      3083,
+      914
+    ],
+    [
+      774,
+      19.43515,
+      19.43515,
+      0,
+      0
+    ],
+    [
+      786,
+      0.0,
+      0.0,
+      0,
+      0
+    ],
+    [
+      798,
+      0.0,
+      0.0,
+      0,
+      0
+    ],
+    [
+      822,
+      1806.632758,
+      1806.632758,
+      6077,
+      6077
+    ]
+  ],
+  "decline_windows": [
+    {
+      "window": [
+        451,
+        510
+      ],
+      "same_initial_aggregate": 4559.322331059177,
+      "same_dry_endpoint": 179.5248015918769,
+      "old_peak_single_frame_decline": 405.58365193906263,
+      "new_peak_single_frame_decline": 94.0538150678758,
+      "new_retained_fraction_23_dates": 0.6526858426644846
+    },
+    {
+      "window": [
+        702,
+        774
+      ],
+      "same_initial_aggregate": 5699.92910695076,
+      "same_dry_endpoint": 19.435150104109198,
+      "old_peak_single_frame_decline": 169.6559642958632,
+      "new_peak_single_frame_decline": 95.97238516889047,
+      "new_retained_fraction_23_dates": 0.717561321019779
+    }
+  ]
+}

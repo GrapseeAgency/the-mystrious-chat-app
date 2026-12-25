@@ -1,0 +1,30 @@
+{
+  "scope": "Actual Camellia V241 native author and local metadata audit/readable preservation tools only. No native opaque binaries or remote readback; independent native reopen later under separately granted lane.",
+  "files": [
+    {
+      "file": "floral-v241-local-preservation/neutralize_camellia_v241_local.py",
+      "bytes": 8749,
+      "sha256": "cf261d3b8e157871fb711bdb0520f75cc402974acfbaa1129078a3e347193f1c"
+    },
+    {
+      "file": "floral-v241-local-preservation/verify_camellia_v241_clean_local.py",
+      "bytes": 3550,
+      "sha256": "2b9ad35cdc086f891f9e23cc0540270b6ef1be8644fd8ee6ef93c810e8e4cabd"
+    },
+    {
+      "file": "floral-v241-local-preservation/camellia-v241-local-author-metadata-audit.json",
+      "bytes": 1237,
+      "sha256": "f398af6ff5e2cbce0afd23db90cb2a5476e8abf97ee7795d066efae3e6664222"
+    },
+    {
+      "file": "camellia-japonica/native-v241-surface-laterals-author/native-source-receipt.json",
+      "bytes": 5427,
+      "sha256": "e07aba6f11db32bb0da5b23bde7c6593b77a6d55705fcd8fc1f24f3e9d2d1157"
+    },
+    {
+      "file": "camellia-japonica/native-v241-surface-laterals-author/guard-receipt.json",
+      "bytes": 4300,
+      "sha256": "484536c8b0a70da4f80a3640c020f8509d33d4eb0c07eab71bb9638ad8c31c4a"
+    }
+  ]
+}
